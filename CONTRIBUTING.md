@@ -80,4 +80,14 @@ export const { meta, examples } = defineExamples(
 ```bash
 pnpm --filter @revido-llc/kit test        # component tests + token/contrast + boundary
 pnpm --filter @revido-llc/kit typecheck
+pnpm --filter @revido-llc/kit smoke       # pack → fresh Next.js + Vite apps → browser checks (~3 min)
 ```
+
+## Releasing
+
+The Kit is published to GitHub Packages as `@revido-llc/kit`. If your change
+reaches consumers (components, tokens, CSS, exports), add a changeset:
+`pnpm changeset` → `@revido-llc/kit`, patch or minor (pre-1.0: breaking =
+minor), one changelog line. Releases are cut on staging and published from
+main — see `.changeset/README.md`. Never publish by hand with `npm publish`
+(it ignores `publishConfig` and would ship `src/`).

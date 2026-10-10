@@ -15,7 +15,8 @@ Arrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.
 
 Use inline when the date is the main input (scheduling). In forms use
 DatePicker, which opens this in a popover. Values are
-`@internationalized/date` objects (`parseDate("2026-10-10")`, `today(tz)`).
+`@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,
+`getLocalTimeZone` and friends (`parseDate("2026-10-10")`, `today(tz)`).
 
 ## When to use
 

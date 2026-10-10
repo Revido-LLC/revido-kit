@@ -1,7 +1,7 @@
 import { defineTokens } from "./definitions";
 import { scaleEntries } from "./ramp";
 import { revidoTheme } from "./theme";
-import type { ThemeInput, TokenDef } from "./types";
+import type { Mode, ThemeInput, TokenDef } from "./types";
 
 /**
  * Pure renderers shared by scripts/build-tokens.ts and the tests. The build
@@ -26,9 +26,26 @@ function block(selector: string, scheme: "light" | "dark", lines: string[]): str
   return `${selector} {\n  color-scheme: ${scheme};\n${lines.join("\n")}\n}\n`;
 }
 
-function declaration(t: TokenDef, value: string, mode: "light" | "dark"): string {
+function tokenValue(t: TokenDef, value: string, mode: Mode): string {
+  return t.ref?.[mode] ? `var(--${t.ref[mode]})` : value;
+}
+
+function declaration(t: TokenDef, value: string, mode: Mode): string {
   const note = t.deprecated ? ` /* deprecated → --${t.deprecated} */` : "";
-  return `  --${t.name}: ${t.ref?.[mode] ? `var(--${t.ref[mode]})` : value};${note}`;
+  return `  --${t.name}: ${tokenValue(t, value, mode)};${note}`;
+}
+
+/** A complete standalone custom-property map for a scoped light or dark preview. */
+export function themeVariables(theme: ThemeInput, mode: Mode, transform: ColorTransform = (c) => c): Record<string, string> {
+  const variables: Record<string, string> = {};
+  for (const { name, value } of scaleEntries(theme)) variables[`--${name}`] = transform(value);
+  for (const token of transformed(defineTokens(theme), transform)) {
+    variables[`--${token.name}`] = tokenValue(token, token.light, "light");
+    if (mode === "dark" && token.dark !== undefined && (token.type === "color" || token.dark !== token.light)) {
+      variables[`--${token.name}`] = tokenValue(token, token.dark, "dark");
+    }
+  }
+  return variables;
 }
 
 /** CSS custom properties per theme × mode. The default theme owns :root. */

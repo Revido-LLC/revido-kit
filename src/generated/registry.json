@@ -650,7 +650,7 @@
       "category": "forms",
       "status": "beta",
       "description": "Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.",
-      "docs": "A month grid for picking one date. Click the month or year in the header\nto jump (12-month and 20-year pickers); week start, weekday and month names\nfollow the locale (KitProvider `locale`). Today is cobalt with a dot, the\nselection a cobalt cap; a footer shows the choice and a Today shortcut.\nArrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects (`parseDate(\"2026-10-10\")`, `today(tz)`).",
+      "docs": "A month grid for picking one date. Click the month or year in the header\nto jump (12-month and 20-year pickers); week start, weekday and month names\nfollow the locale (KitProvider `locale`). Today is cobalt with a dot, the\nselection a cobalt cap; a footer shows the choice and a Today shortcut.\nArrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,\n`getLocalTimeZone` and friends (`parseDate(\"2026-10-10\")`, `today(tz)`).",
       "whenToUse": [
         "Inline date picking where the calendar is the main input (scheduling, availability).",
         "Reporting periods: RangeCalendar with `presets` and `visibleMonths={2}`."

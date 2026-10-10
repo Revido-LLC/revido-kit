@@ -8,7 +8,9 @@
  */
 export { revidoTheme, createTheme } from "./theme";
 export { defineTokens } from "./definitions";
-export { renderTokensCss, renderThemeCss, renderTokensJson } from "./render";
+export { renderTokensCss, renderThemeCss, renderTokensJson, themeVariables } from "./render";
+export { contrastReport, contrastRatio, clampToSrgb, CONTRAST_PAIRS } from "./contrast";
+export type { ContrastResult } from "./contrast";
 export { hexToOklch } from "./color";
 export { NEUTRAL_STEPS, ACCENT_STEPS, SCALE_STEPS, neutral, accent, scale, scaleEntries, oklch } from "./ramp";
 export type { ScaleName } from "./ramp";

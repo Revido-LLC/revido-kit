@@ -42,6 +42,19 @@ or switching views (use `Tabs`).
 
 ## Examples
 
+### View controls
+
+The list toolbar with state: FilterButton, SortMenu and DisplayOptions show what's applied, chips list active filters, Reset view restores the defaults.
+
+```tsx
+<Toolbar aria-label="View controls">
+  <FilterButton … />
+  <SortMenu … />
+  <ToolbarSeparator />
+  <DisplayOptions … />
+</Toolbar>
+```
+
 ### Filter bar
 
 ```tsx

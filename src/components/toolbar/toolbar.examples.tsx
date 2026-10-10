@@ -3,6 +3,7 @@ import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { Menu, MenuItem, MenuSection, MenuTrigger } from "../menu/menu";
 import { Tab, TabList, Tabs } from "../tabs/tabs";
+import { ViewControlsDemo } from "../filter-bar/view-controls.demo";
 import { Toolbar, ToolbarSeparator } from "./toolbar";
 
 /**
@@ -91,6 +92,17 @@ export const { meta, examples } = defineExamples(
 </Toolbar>`,
   },
   [
+    {
+      name: "View controls",
+      description: "The list toolbar with state: FilterButton, SortMenu and DisplayOptions show what's applied, chips list active filters, Reset view restores the defaults.",
+      render: () => <ViewControlsDemo initialFilters={{ status: { values: ["in-progress", "todo"] } }} />,
+      code: `<Toolbar aria-label="View controls">
+  <FilterButton … />
+  <SortMenu … />
+  <ToolbarSeparator />
+  <DisplayOptions … />
+</Toolbar>`,
+    },
     {
       name: "Filter bar",
       render: () => (

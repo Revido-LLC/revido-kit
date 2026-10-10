@@ -68,8 +68,11 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.
 
 - [Breadcrumbs](/design/components/breadcrumbs.md) [beta]: Hierarchy trail for the page top bar; the middle of long trails collapses into a … menu.
 - [Command](/design/components/command.md) [beta]: Searchable action list (cmdk) and the ⌘K palette (CommandDialog).
+- [DisplayOptions](/design/components/display-options.md) [beta]: How a list looks: grouping, empty groups and visible row properties; a dot marks a customised view.
+- [FilterBar](/design/components/filter-bar.md) [beta]: Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters.
 - [Link](/design/components/link.md) [beta]: Inline text link through the Kit router; external URLs open in a new tab with ↗.
 - [Sidebar](/design/components/sidebar.md) [beta]: App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.
+- [SortMenu](/design/components/sort-menu.md) [beta]: Order a list by a field and direction; the button shows the applied sort and offers Reset to default.
 - [Tabs](/design/components/tabs.md) [beta]: Segmented tabs: a pill track with the selected tab raised — the one tab system in the Kit.
 
 ### Layout

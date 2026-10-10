@@ -14,7 +14,9 @@ import * as comboBoxExamples from "../components/combobox/combobox.examples";
 import * as commandExamples from "../components/command/command.examples";
 import * as datePickerExamples from "../components/date-picker/date-picker.examples";
 import * as dialogExamples from "../components/dialog/dialog.examples";
+import * as displayOptionsExamples from "../components/display-options/display-options.examples";
 import * as fieldLabelExamples from "../components/field/field.examples";
+import * as filterBarExamples from "../components/filter-bar/filter-bar.examples";
 import * as inputExamples from "../components/input/input.examples";
 import * as kbdExamples from "../components/kbd/kbd.examples";
 import * as labelExamples from "../components/label/label.examples";
@@ -31,6 +33,7 @@ import * as sheetExamples from "../components/sheet/sheet.examples";
 import * as sidebarExamples from "../components/sidebar/sidebar.examples";
 import * as skeletonExamples from "../components/skeleton/skeleton.examples";
 import * as sliderExamples from "../components/slider/slider.examples";
+import * as sortMenuExamples from "../components/sort-menu/sort-menu.examples";
 import * as spinnerExamples from "../components/spinner/spinner.examples";
 import * as statusIconExamples from "../components/status-icon/status-icon.examples";
 import * as switchExamples from "../components/switch/switch.examples";
@@ -64,7 +67,9 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "command": commandExamples,
   "date-picker": datePickerExamples,
   "dialog": dialogExamples,
+  "display-options": displayOptionsExamples,
   "field-label": fieldLabelExamples,
+  "filter-bar": filterBarExamples,
   "input": inputExamples,
   "kbd": kbdExamples,
   "label": labelExamples,
@@ -81,6 +86,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "sidebar": sidebarExamples,
   "skeleton": skeletonExamples,
   "slider": sliderExamples,
+  "sort-menu": sortMenuExamples,
   "spinner": spinnerExamples,
   "status-icon": statusIconExamples,
   "switch": switchExamples,

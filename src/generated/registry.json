@@ -1843,6 +1843,108 @@
       ]
     },
     {
+      "slug": "display-options",
+      "component": "DisplayOptions",
+      "category": "navigation",
+      "status": "beta",
+      "description": "How a list looks: grouping, empty groups and visible row properties; a dot marks a customised view.",
+      "docs": "How a list looks, Linear-style: grouping, empty groups, and which\nproperties rows show (pill toggles). The **Display** button turns cobalt\nwith a dot once anything differs from the view's defaults; the panel ends\nwith **Reset to default**.\n\nControlled — persist `value` per view (cookie / user settings). Put it last\nin the view `Toolbar`. Sorting is `SortMenu`; filtering is `FilterButton`.",
+      "whenToUse": [
+        "The Display control at the end of a view toolbar (lists, boards)."
+      ],
+      "whenNotToUse": [
+        "Ordering — use SortMenu.",
+        "Filtering — use FilterBar.",
+        "App-wide preferences — put them in settings."
+      ],
+      "keyboard": [
+        "Enter / Space — open",
+        "Tab — move through grouping, switches and property pills",
+        "Escape — close"
+      ],
+      "tokens": [
+        "primary-subtle",
+        "primary-text",
+        "secondary",
+        "border"
+      ],
+      "related": [
+        "SortMenu",
+        "FilterBar",
+        "Toolbar"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "custom": {
+          "type": "boolean",
+          "default": false,
+          "description": "Start customised"
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/display-options/display-options.examples.tsx",
+      "examples": [
+        {
+          "name": "Default vs customised",
+          "description": "The dot and cobalt tint say the view no longer matches its defaults.",
+          "code": "<DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />"
+        },
+        {
+          "name": "In the view toolbar",
+          "description": "Group by assignee, hide properties, show empty groups — the list follows.",
+          "code": "<DisplayOptions groupOptions={groups} properties={properties} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "defaultValue",
+          "type": "DisplayValue",
+          "required": true,
+          "description": "The view's defaults: the button shows a dot when customised, and \"Reset\" returns here.",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "(next: DisplayValue) => void",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "properties",
+          "type": "readonly DisplayChoice[]",
+          "required": true,
+          "description": "Row / card properties the user can show or hide.",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "DisplayValue",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "groupOptions",
+          "type": "readonly DisplayChoice[]",
+          "required": false,
+          "description": "Fields a list can be grouped by (\"No grouping\" is always offered).",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "\"Display\"",
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "field-label",
       "component": "FieldLabel",
       "category": "forms",
@@ -1929,6 +2031,108 @@
           "type": "string",
           "required": false,
           "source": "dom"
+        }
+      ]
+    },
+    {
+      "slug": "filter-bar",
+      "component": "FilterBar",
+      "category": "navigation",
+      "status": "beta",
+      "description": "Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters.",
+      "docs": "Linear-style filtering for lists and boards: **Filter** opens a searchable\nlist of fields → pick values (with counts; several = \"is any of\"); typing\nalso matches values across fields. Each active field becomes a chip —\nfield · operator (is / is not) · values · remove — and **Clear filters**\nresets them.\n\nControlled and app-agnostic: you own `value` (store it in the URL) and\napply it to your data. `FilterBar` lays the trigger and chips out inline;\nin a view toolbar use `FilterButton` there and `FilterChips` on the row\nbelow. Not for a single on/off toggle (Switch / segmented Tabs) or free-text\nsearch (SearchField).",
+      "whenToUse": [
+        "Narrowing a list or board by properties (status, assignee, priority…).",
+        "In a view toolbar: FilterButton in the bar, FilterChips on the row below."
+      ],
+      "whenNotToUse": [
+        "Free-text search — use SearchField.",
+        "A single on/off condition — use a Switch or segmented Tabs.",
+        "Ordering or layout — use SortMenu and DisplayOptions."
+      ],
+      "keyboard": [
+        "Enter / Space on Filter — open the field list (type to search fields and values)",
+        "Arrow keys + Enter — choose a field, then toggle values",
+        "Backspace in an empty search — back to fields",
+        "Escape — close"
+      ],
+      "tokens": [
+        "primary-subtle",
+        "primary-text",
+        "background-raised",
+        "border",
+        "radius-control"
+      ],
+      "related": [
+        "SortMenu",
+        "DisplayOptions",
+        "Toolbar",
+        "Command"
+      ],
+      "subcomponents": [
+        "FilterButton",
+        "FilterChips",
+        "isFilterActive"
+      ],
+      "controls": {
+        "withFilters": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start with active filters"
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/filter-bar/filter-bar.examples.tsx",
+      "examples": [
+        {
+          "name": "View toolbar (filter · sort · display · reset)",
+          "description": "The full pattern on live data. Applied filters show as chips under the bar; a changed sort or display turns its button cobalt; Reset view appears once anything differs from the defaults.",
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />\n  <ToolbarSeparator />\n  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />\n</Toolbar>\n{modified ? <Button variant=\"ghost\" size=\"xs\" onPress={resetView}><RotateCcw /> Reset view</Button> : null}\n<FilterChips fields={fields} value={filters} onChange={setFilters} />"
+        },
+        {
+          "name": "Nothing applied",
+          "description": "Quiet ghost buttons and no chip row: the default view.",
+          "code": "<FilterButton fields={fields} value={{}} onChange={setFilters} />"
+        },
+        {
+          "name": "Inline bar",
+          "description": "FilterBar = trigger + chips on one wrapping row, for compact headers.",
+          "code": "<FilterBar fields={fields} value={filters} onChange={setFilters} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "fields",
+          "type": "readonly FilterField[]",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "(next: FilterValue) => void",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "FilterValue",
+          "required": true,
+          "description": "Active filters (controlled). Keep it in the URL so views are shareable.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "\"Filter\"",
+          "description": "Trigger label. Default \"Filter\".",
+          "source": "kit"
         }
       ]
     },
@@ -4442,6 +4646,96 @@
       ]
     },
     {
+      "slug": "sort-menu",
+      "component": "SortMenu",
+      "category": "navigation",
+      "status": "beta",
+      "description": "Order a list by a field and direction; the button shows the applied sort and offers Reset to default.",
+      "docs": "Order a list: pick a field and a direction. The button stays a quiet\n**Sort** while the default order applies; once changed it turns cobalt and\nreads \"Updated ↓\", and the menu offers **Reset to default**.\n\nControlled — keep `value` in the URL next to filters. Put it in the view\n`Toolbar` after the filter trigger. Not for column-header sorting in a data\ntable (the table owns that).",
+      "whenToUse": [
+        "Ordering lists and boards from a view toolbar, next to FilterButton."
+      ],
+      "whenNotToUse": [
+        "Column-header sorting in a data table — the table owns it."
+      ],
+      "keyboard": [
+        "Enter / Space — open",
+        "Arrow keys + Enter — choose field or direction",
+        "Escape — close"
+      ],
+      "tokens": [
+        "primary-subtle",
+        "primary-text"
+      ],
+      "related": [
+        "FilterBar",
+        "DisplayOptions",
+        "Toolbar"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "custom": {
+          "type": "boolean",
+          "default": false,
+          "description": "Start with a non-default sort"
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/sort-menu/sort-menu.examples.tsx",
+      "examples": [
+        {
+          "name": "Default vs applied",
+          "description": "A quiet “Sort” on the default order; “Priority ↓” in cobalt once changed.",
+          "code": "<SortMenu options={options} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />"
+        },
+        {
+          "name": "In the view toolbar",
+          "description": "Change the order and watch the list and the button follow.",
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton … />\n  <SortMenu … />\n</Toolbar>"
+        }
+      ],
+      "props": [
+        {
+          "name": "defaultValue",
+          "type": "SortValue",
+          "required": true,
+          "description": "The view's default order: the button shows the sort only when it differs, and \"Reset\" returns here.",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "(next: SortValue) => void",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "options",
+          "type": "readonly SortOption[]",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "SortValue",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "\"Sort\"",
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "spinner",
       "component": "Spinner",
       "category": "feedback",
@@ -5147,6 +5441,11 @@
       "hasPlayground": true,
       "source": "src/components/toolbar/toolbar.examples.tsx",
       "examples": [
+        {
+          "name": "View controls",
+          "description": "The list toolbar with state: FilterButton, SortMenu and DisplayOptions show what's applied, chips list active filters, Reset view restores the defaults.",
+          "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton … />\n  <SortMenu … />\n  <ToolbarSeparator />\n  <DisplayOptions … />\n</Toolbar>"
+        },
         {
           "name": "Filter bar",
           "code": "<Toolbar aria-label=\"Tasks controls\">\n  <MenuTrigger>\n    <Button variant=\"outline\" size=\"sm\"><Filter /> Filter</Button>\n    <Menu aria-label=\"Filter by\">…</Menu>\n  </MenuTrigger>\n  <MenuTrigger>\n    <Button variant=\"ghost\" size=\"sm\"><ArrowDownUp /> Sort</Button>\n    <Menu aria-label=\"Sort by\" selectionMode=\"single\" defaultSelectedKeys={[\"updated\"]}>…</Menu>\n  </MenuTrigger>\n  <ToolbarSeparator />\n  <MenuTrigger>\n    <Button variant=\"ghost\" size=\"sm\"><SlidersHorizontal /> Display</Button>\n    <Menu aria-label=\"Display properties\" selectionMode=\"multiple\">…</Menu>\n  </MenuTrigger>\n</Toolbar>"

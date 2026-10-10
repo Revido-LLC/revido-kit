@@ -69,11 +69,32 @@ md (32px) is the default; sm (28px) for toolbars and dense tables.
 <Button size="lg">Create project</Button>
 ```
 
-### With icon
+### Leading icon
+
+Icon before the label for creation and file actions; 16px, stroke follows the text colour.
 
 ```tsx
 <Button><Plus /> New task</Button>
-<Button variant="ghost" size="icon" aria-label="Add"><Plus /></Button>
+<Button variant="secondary"><ListFilter /> Filter</Button>
+<Button variant="danger"><Trash2 /> Delete</Button>
+```
+
+### Trailing icon
+
+After the label for menus (chevron), next steps (arrow) and external destinations.
+
+```tsx
+<Button variant="secondary">Status <ChevronDown /></Button>
+<Button>Continue <ArrowRight /></Button>
+```
+
+### Icon only
+
+Square sizes matching each text size (24/28/32/36). Always pass aria-label; add a Tooltip.
+
+```tsx
+<Button variant="ghost" size="icon" aria-label="More actions"><MoreHorizontal /></Button>
+<Button variant="outline" size="icon-sm" aria-label="Add"><Plus /></Button>
 ```
 
 ### States

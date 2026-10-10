@@ -532,6 +532,17 @@
           "type": "text",
           "default": "Save changes"
         },
+        "icon": {
+          "type": "select",
+          "options": [
+            "none",
+            "leading",
+            "trailing",
+            "only"
+          ],
+          "default": "none",
+          "description": "Icon position (Plus)"
+        },
         "loading": {
           "type": "boolean",
           "default": false
@@ -555,8 +566,19 @@
           "code": "<Button size=\"sm\">Filter</Button>\n<Button>Save</Button>\n<Button size=\"lg\">Create project</Button>"
         },
         {
-          "name": "With icon",
-          "code": "<Button><Plus /> New task</Button>\n<Button variant=\"ghost\" size=\"icon\" aria-label=\"Add\"><Plus /></Button>"
+          "name": "Leading icon",
+          "description": "Icon before the label for creation and file actions; 16px, stroke follows the text colour.",
+          "code": "<Button><Plus /> New task</Button>\n<Button variant=\"secondary\"><ListFilter /> Filter</Button>\n<Button variant=\"danger\"><Trash2 /> Delete</Button>"
+        },
+        {
+          "name": "Trailing icon",
+          "description": "After the label for menus (chevron), next steps (arrow) and external destinations.",
+          "code": "<Button variant=\"secondary\">Status <ChevronDown /></Button>\n<Button>Continue <ArrowRight /></Button>"
+        },
+        {
+          "name": "Icon only",
+          "description": "Square sizes matching each text size (24/28/32/36). Always pass aria-label; add a Tooltip.",
+          "code": "<Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\"><MoreHorizontal /></Button>\n<Button variant=\"outline\" size=\"icon-sm\" aria-label=\"Add\"><Plus /></Button>"
         },
         {
           "name": "States",

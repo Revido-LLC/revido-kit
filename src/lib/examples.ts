@@ -55,6 +55,12 @@ export interface ExamplesMeta<C extends Controls = Controls> {
   /** Live controls for the playground; `playground` receives their values. */
   controls?: C;
   playground?: (values: ControlValues<C>) => ReactNode;
+  /**
+   * Snippet for the current control values, when the generic one can't say it
+   * (controls that aren't props, e.g. an `icon` position). Optional — by
+   * default the hub writes JSX from the controls that are real props.
+   */
+  playgroundCode?: (values: ControlValues<C>) => string;
 }
 
 export interface Example {

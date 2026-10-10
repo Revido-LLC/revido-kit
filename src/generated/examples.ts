@@ -42,7 +42,10 @@ import * as topProgressBarExamples from "../components/top-progress-bar/top-prog
 
 /** An examples module with its control types erased (call `playground` with the control values). */
 export interface KitExamplesModule {
-  meta: Omit<ExamplesMeta, "playground"> & { playground?: (values: never) => ReactNode };
+  meta: Omit<ExamplesMeta, "playground" | "playgroundCode"> & {
+    playground?: (values: never) => ReactNode;
+    playgroundCode?: (values: never) => string;
+  };
   examples: Example[];
 }
 

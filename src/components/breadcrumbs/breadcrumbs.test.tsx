@@ -1,0 +1,50 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { Breadcrumbs } from "./breadcrumbs";
+
+afterEach(cleanup);
+
+const SHORT = [
+  { label: "Projects", href: "/dash/projects" },
+  { label: "Website redesign", href: "/dash/projects/42" },
+  { label: "Tasks" },
+];
+
+const LONG = [
+  { label: "Clients", href: "/dash/clients" },
+  { label: "Acme", href: "/dash/clients/1" },
+  { label: "Projects", href: "/dash/clients/1/projects" },
+  { label: "Website", href: "/dash/clients/1/projects/42" },
+  { label: "Tasks", href: "/dash/clients/1/projects/42/tasks" },
+  { label: "REV-128" },
+];
+
+describe("Breadcrumbs", () => {
+  it("renders a navigation landmark with links and a current page", () => {
+    render(<Breadcrumbs items={SHORT} />);
+    const nav = screen.getByRole("navigation", { name: "Breadcrumbs" });
+    const links = within(nav).getAllByRole("link");
+    expect(links).toHaveLength(3);
+    expect(links[0]).toHaveAttribute("href", "/dash/projects");
+    expect(links[2]).toHaveAttribute("aria-current", "page");
+    expect(links[0]!.className).toContain("text-foreground-tertiary");
+    expect(links[2]!.className).toContain("current:text-foreground");
+  });
+
+  it("keeps up to four items visible", () => {
+    render(<Breadcrumbs items={LONG.slice(0, 4)} />);
+    expect(screen.getAllByRole("link")).toHaveLength(4);
+    expect(screen.queryByRole("button", { name: "Show hidden breadcrumbs" })).toBeNull();
+  });
+
+  it("collapses the middle of long trails into a menu", () => {
+    render(<Breadcrumbs items={LONG} />);
+    const visible = screen.getAllByRole("link").map((link) => link.textContent);
+    expect(visible).toEqual(["Clients", "Tasks", "REV-128"]);
+    fireEvent.click(screen.getByRole("button", { name: "Show hidden breadcrumbs" }));
+    const items = within(screen.getByRole("menu")).getAllByRole("menuitem");
+    expect(items.map((item) => item.textContent)).toEqual(["Acme", "Projects", "Website"]);
+    expect(items[0]).toHaveAttribute("href", "/dash/clients/1");
+  });
+});

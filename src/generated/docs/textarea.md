@@ -1,0 +1,64 @@
+# Textarea
+
+> Multi-line native text input styled like Input; grows with its content.
+
+- Status: **stable**
+- Category: Forms
+- Import: `import { Textarea } from "@revido/kit";`
+- Live docs: /design/components/textarea
+
+Multi-line text input: a native `<textarea>` (every textarea prop and
+`ref`) styled like Input, at least 80px tall and growing with its content
+where `field-sizing` is supported.
+
+For new forms with a label and validation, use `<TextField multiline>`.
+
+## When to use
+
+- Notes, descriptions and comments — free text longer than one line.
+
+## When not to use
+
+- Rich text (mentions, formatting) — use the document editor.
+- New forms with label + validation — use `<TextField multiline>`.
+
+## Keyboard
+
+- Tab — move focus
+- Enter — new line
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Default
+
+```tsx
+<Label htmlFor="notes">Notes</Label>
+<Textarea id="notes" placeholder="Add a note…" />
+```
+
+### States
+
+```tsx
+<Textarea aria-invalid />
+<Textarea disabled />
+```
+
+## Tokens
+
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.71 0.16 27))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+
+## Related
+
+- [Input](/design/components/input.md)
+- TextField (not in the Kit yet)

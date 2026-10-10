@@ -1,0 +1,122 @@
+# Menu
+
+> Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.
+
+- Status: **beta**
+- Category: Overlays
+- Import: `import { Menu, MenuTrigger, MenuItem, MenuSection, MenuSeparator, SubmenuTrigger, ContextMenu, useContextMenu } from "@revido/kit";`
+- Live docs: /design/components/menu
+
+A list of actions or options in a popover: row actions, "more" buttons,
+display options. Items support a leading icon, a trailing shortcut,
+destructive tone, sections, separators, submenus and single/multiple
+selection (`selectionMode`).
+
+Use inside `MenuTrigger` (or `SubmenuTrigger`); for right-click menus use
+`ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for
+navigation lists (use links).
+
+## When to use
+
+- Row and record actions behind a "more" button.
+- Display options (group by, visible properties) with selection.
+- Right-click menus via ContextMenu — always mirrored in a visible menu.
+
+## When not to use
+
+- Choosing a form value — use Select or ComboBox.
+- Searching many commands — use Command.
+- Navigation between pages — use links.
+
+## Keyboard
+
+- Enter / Space / ArrowDown on the trigger — open
+- ArrowUp / ArrowDown — move
+- ArrowRight — open submenu
+- Type a letter — jump to item
+- Enter — run
+- Escape — close
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `className` | `string` |  | Classes for the popover surface. |
+| `offset` | `number` |  | Distance from the trigger in px. Default 6. |
+| `placement` | `Placement` |  | Popover placement relative to the trigger. Default `bottom start`. |
+| `autoFocus` | `boolean \| FocusStrategy` |  | Where the focus should be set. |
+| `children` | `ReactNode \| ((item: T) => ReactNode)` |  | The contents of the collection. |
+| `defaultSelectedKeys` | `Iterable<Key> \| "all"` |  | The initial selected keys in the collection (uncontrolled). |
+| `dependencies` | `readonly any[]` |  | Values that should invalidate the item cache when using dynamic collections. |
+| `disabledKeys` | `Iterable<Key>` |  | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
+| `disallowEmptySelection` | `boolean` |  | Whether the collection allows empty selection. |
+| `escapeKeyBehavior` | `"none" \| "clearSelection"` | `'clearSelection'` | Whether pressing the escape key should clear selection in the menu or not. Most experiences should not modify this option as it eliminates a keyboard user's ability to easily clear selection. Only use if the escape key is being handled externally or should not trigger selection clearing contextually. |
+| `items` | `Iterable<T>` |  | Item objects in the collection. |
+| `onAction` | `((key: Key, value: T) => void)` |  | Handler that is called when an item is selected. |
+| `onClose` | `(() => void)` |  | Handler that is called when the menu should close after selecting an item. |
+| `render` | `DOMRenderFunction<"div", MenuRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `renderEmptyState` | `(() => ReactNode)` |  | Provides content to display when there are no items in the menu. |
+| `selectedKeys` | `Iterable<Key> \| "all"` |  | The currently selected keys in the collection (controlled). |
+| `selectionMode` | `SelectionMode` |  | The type of selection that is allowed in the collection. |
+| `shouldCloseOnSelect` | `boolean` |  | Whether the menu should close when the menu item is selected. |
+| `shouldFocusWrap` | `boolean` |  | Whether keyboard navigation is circular. |
+
+## Examples
+
+### Row actions
+
+Leading icons, trailing shortcuts, destructive last and separated.
+
+```tsx
+<MenuTrigger>
+  <Button variant="ghost" size="icon" aria-label="More actions"><Ellipsis /></Button>
+  <Menu onAction={(key) => run(key)}>
+    <MenuItem id="edit" icon={<Pencil />} shortcut="E">Edit</MenuItem>
+    <SubmenuTrigger>
+      <MenuItem>Move to</MenuItem>
+      <Menu>…</Menu>
+    </SubmenuTrigger>
+    <MenuSeparator />
+    <MenuItem id="delete" icon={<Trash2 />} tone="destructive">Delete</MenuItem>
+  </Menu>
+</MenuTrigger>
+```
+
+### Selection
+
+Single (dot) and multiple (check) selection per section.
+
+```tsx
+<Menu aria-label="Display options">
+  <MenuSection title="Group by" selectionMode="single" selectedKeys={groupBy} onSelectionChange={setGroupBy}>
+    <MenuItem id="status">Status</MenuItem>
+  </MenuSection>
+</Menu>
+```
+
+### Context menu
+
+Right-click the card. Mirror these actions in a visible menu.
+
+```tsx
+const menu = useContextMenu();
+<div {...menu.triggerProps}>…</div>
+<ContextMenu {...menu.menuProps} onAction={run}>
+  <MenuItem id="open">Open</MenuItem>
+</ContextMenu>
+```
+
+## Tokens
+
+- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
+- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.71 0.16 27))
+- `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `z-popover`
+
+## Related
+
+- [Button](/design/components/button.md)
+- [Command](/design/components/command.md)
+- [Popover](/design/components/popover.md)

@@ -1,0 +1,90 @@
+import { defineExamples } from "../../lib/examples";
+import { Button } from "../button/button";
+import { toast, Toaster } from "./toast";
+
+const KINDS = ["message", "success", "error", "info", "warning"] as const;
+
+/** Each live example owns a Toaster id, so hub previews never double up with the app's Toaster. */
+const PLAYGROUND = { toasterId: "kit-toast-playground" };
+const KINDS_ID = { toasterId: "kit-toast-kinds" };
+const UNDO_ID = { toasterId: "kit-toast-undo" };
+
+export const { meta, examples } = defineExamples(
+  {
+    component: "Toaster",
+    category: "feedback",
+    status: "beta",
+    description: "Bottom-center toasts (sonner) on the popover surface; call `toast()` from anywhere.",
+    whenToUse: [
+      "Brief confirmation of something the user just did (saved, sent, archived).",
+      "Offering Undo instead of asking for confirmation.",
+    ],
+    whenNotToUse: [
+      "Errors the user must act on — show them inline or in an AlertDialog.",
+      "Persistent state — use a banner or empty state.",
+    ],
+    keyboard: ["Alt+T — focus the toast region", "Tab — reach toast actions"],
+    tokens: ["popover", "border", "shadow-popover", "radius-card", "z-toast"],
+    subcomponents: ["toast"],
+    related: ["AlertDialog"],
+    controls: {
+      kind: { type: "select", options: KINDS, default: "success" },
+      message: { type: "text", default: "Project saved" },
+    },
+    playground: ({ kind, message }) => (
+      <>
+        <Toaster id={PLAYGROUND.toasterId} />
+        <Button
+          variant="outline"
+          onPress={() => {
+            if (kind === "message") toast(message, PLAYGROUND);
+            else toast[kind as Exclude<(typeof KINDS)[number], "message">](message, PLAYGROUND);
+          }}
+        >
+          Show toast
+        </Button>
+      </>
+    ),
+  },
+  [
+    {
+      name: "Kinds",
+      description: "Mount <Toaster /> once in the root layout.",
+      render: () => (
+        <div className="flex flex-wrap gap-2">
+          <Toaster id={KINDS_ID.toasterId} />
+          <Button variant="outline" onPress={() => toast("Link copied", KINDS_ID)}>
+            Message
+          </Button>
+          <Button variant="outline" onPress={() => toast.success("Proposal sent", { ...KINDS_ID, description: "Acme will get an email." })}>
+            Success
+          </Button>
+          <Button variant="outline" onPress={() => toast.error("Couldn't save", { ...KINDS_ID, description: "Check your connection." })}>
+            Error
+          </Button>
+        </div>
+      ),
+      code: `toast("Link copied");
+toast.success("Proposal sent", { description: "Acme will get an email." });
+toast.error("Couldn't save");`,
+    },
+    {
+      name: "Undo",
+      description: "Prefer undo over a confirm dialog for reversible actions.",
+      render: () => (
+        <>
+          <Toaster id={UNDO_ID.toasterId} />
+          <Button
+            variant="outline"
+            onPress={() =>
+              toast("Task archived", { ...UNDO_ID, action: { label: "Undo", onClick: () => toast("Restored", UNDO_ID) } })
+            }
+          >
+            Archive task
+          </Button>
+        </>
+      ),
+      code: `toast("Task archived", { action: { label: "Undo", onClick: restore } });`,
+    },
+  ],
+);

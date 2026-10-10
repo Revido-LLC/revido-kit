@@ -45,6 +45,11 @@ export interface ExamplesMeta<C extends Controls = Controls> {
   tokens?: string[];
   /** Other Kit components to consider. */
   related?: string[];
+  /**
+   * Exported parts documented by this file (e.g. Select → ["SelectItem", "SelectSection"]).
+   * They count as covered by the coverage test; `related` does not.
+   */
+  subcomponents?: string[];
   /** For status "deprecated": what to use instead. */
   replacement?: string;
   /** Live controls for the playground; `playground` receives their values. */

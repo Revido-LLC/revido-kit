@@ -1,0 +1,86 @@
+"use client";
+
+import { Search, X } from "lucide-react";
+import type { Ref } from "react";
+import {
+  Button as AriaButton,
+  Group,
+  Input,
+  SearchField as AriaSearchField,
+  type SearchFieldProps as AriaSearchFieldProps,
+} from "react-aria-components";
+import { cn } from "../../lib/cn";
+import {
+  FieldHelp,
+  FieldLabel,
+  fieldControlVariants,
+  fieldInputClassName,
+  fieldStyles,
+  type FieldChromeProps,
+  type FieldSize,
+} from "../field/field";
+
+export interface SearchFieldProps extends Omit<AriaSearchFieldProps, "className" | "children" | "style">, FieldChromeProps {
+  ref?: Ref<HTMLDivElement>;
+  /** Classes for the root (label + control + help). */
+  className?: string;
+  /** Classes for the bordered control. */
+  controlClassName?: string;
+  /** `md` 32px (default) or `compact` 28px for toolbars. */
+  size?: FieldSize;
+  /** @default "Search" */
+  placeholder?: string;
+}
+
+/**
+ * A search input: leading magnifier, clear (×) button once there is text,
+ * Escape clears, Enter fires `onSubmit`. 32px tall, 6px radius.
+ *
+ * Use to filter a list or table in place, or to search a module. Not for
+ * picking one record from a known set (use ComboBox) and not for the global
+ * ⌘K palette (use the command menu).
+ */
+export function SearchField({
+  ref,
+  className,
+  controlClassName,
+  size = "md",
+  placeholder = "Search",
+  label,
+  description,
+  errorMessage,
+  isDisabled,
+  isInvalid,
+  ...props
+}: SearchFieldProps) {
+  return (
+    <AriaSearchField
+      {...props}
+      ref={ref}
+      isDisabled={isDisabled}
+      isInvalid={isInvalid}
+      data-slot="search-field"
+      className={cn("group/search", fieldStyles.root, className)}
+    >
+      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      <Group
+        isDisabled={isDisabled}
+        isInvalid={isInvalid}
+        className={cn(fieldControlVariants({ size }), "pr-1", controlClassName)}
+      >
+        <Search aria-hidden className="text-foreground-tertiary" />
+        <Input placeholder={placeholder} className={fieldInputClassName} />
+        <AriaButton
+          className={cn(
+            "inline-flex size-5 shrink-0 cursor-default items-center justify-center rounded-sm text-foreground-tertiary outline-none",
+            "hover:bg-background-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35",
+            "group-data-[empty]/search:invisible [&_svg]:size-3.5",
+          )}
+        >
+          <X aria-hidden />
+        </AriaButton>
+      </Group>
+      <FieldHelp description={description} errorMessage={errorMessage} />
+    </AriaSearchField>
+  );
+}

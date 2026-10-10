@@ -1,0 +1,165 @@
+import { Archive, Copy, Ellipsis, Pencil, Trash2 } from "lucide-react";
+import { defineExamples } from "../../lib/examples";
+import { Button } from "../button/button";
+import {
+  ContextMenu,
+  Menu,
+  MenuItem,
+  MenuSection,
+  MenuSeparator,
+  MenuTrigger,
+  SubmenuTrigger,
+  useContextMenu,
+} from "./menu";
+
+export const { meta, examples } = defineExamples(
+  {
+    component: "Menu",
+    category: "overlays",
+    status: "beta",
+    description: "Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.",
+    whenToUse: [
+      "Row and record actions behind a \"more\" button.",
+      "Display options (group by, visible properties) with selection.",
+      "Right-click menus via ContextMenu — always mirrored in a visible menu.",
+    ],
+    whenNotToUse: [
+      "Choosing a form value — use Select or ComboBox.",
+      "Searching many commands — use Command.",
+      "Navigation between pages — use links.",
+    ],
+    keyboard: [
+      "Enter / Space / ArrowDown on the trigger — open",
+      "ArrowUp / ArrowDown — move",
+      "ArrowRight — open submenu",
+      "Type a letter — jump to item",
+      "Enter — run",
+      "Escape — close",
+    ],
+    tokens: ["popover", "background-hover", "destructive", "destructive-subtle", "foreground-tertiary", "z-popover"],
+    subcomponents: ["MenuTrigger", "MenuItem", "MenuSection", "MenuSeparator", "SubmenuTrigger", "ContextMenu", "useContextMenu"],
+    related: ["Button", "Command", "Popover"],
+    controls: { placement: { type: "select", options: ["bottom start", "bottom end", "top start"], default: "bottom start" } },
+    playground: ({ placement }) => (
+      <MenuTrigger>
+        <Button variant="outline">Actions</Button>
+        <Menu placement={placement as "bottom start"}>
+          <MenuItem icon={<Pencil />} shortcut="E">
+            Edit
+          </MenuItem>
+          <MenuItem icon={<Copy />} shortcut="⌘D">
+            Duplicate
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem icon={<Trash2 />} tone="destructive">
+            Delete
+          </MenuItem>
+        </Menu>
+      </MenuTrigger>
+    ),
+  },
+  [
+    {
+      name: "Row actions",
+      description: "Leading icons, trailing shortcuts, destructive last and separated.",
+      render: () => (
+        <MenuTrigger>
+          <Button variant="ghost" size="icon" aria-label="More actions">
+            <Ellipsis />
+          </Button>
+          <Menu>
+            <MenuItem icon={<Pencil />} shortcut="E">
+              Edit
+            </MenuItem>
+            <MenuItem icon={<Copy />} shortcut="⌘D">
+              Duplicate
+            </MenuItem>
+            <SubmenuTrigger>
+              <MenuItem icon={<Archive />}>Move to</MenuItem>
+              <Menu>
+                <MenuItem>Website redesign</MenuItem>
+                <MenuItem>Mobile app</MenuItem>
+              </Menu>
+            </SubmenuTrigger>
+            <MenuSeparator />
+            <MenuItem icon={<Trash2 />} tone="destructive">
+              Delete
+            </MenuItem>
+          </Menu>
+        </MenuTrigger>
+      ),
+      code: `<MenuTrigger>
+  <Button variant="ghost" size="icon" aria-label="More actions"><Ellipsis /></Button>
+  <Menu onAction={(key) => run(key)}>
+    <MenuItem id="edit" icon={<Pencil />} shortcut="E">Edit</MenuItem>
+    <SubmenuTrigger>
+      <MenuItem>Move to</MenuItem>
+      <Menu>…</Menu>
+    </SubmenuTrigger>
+    <MenuSeparator />
+    <MenuItem id="delete" icon={<Trash2 />} tone="destructive">Delete</MenuItem>
+  </Menu>
+</MenuTrigger>`,
+    },
+    {
+      name: "Selection",
+      description: "Single (dot) and multiple (check) selection per section.",
+      render: () => (
+        <MenuTrigger>
+          <Button variant="outline" size="sm">
+            Display
+          </Button>
+          <Menu aria-label="Display options">
+            <MenuSection title="Group by" selectionMode="single" defaultSelectedKeys={["status"]}>
+              <MenuItem id="status">Status</MenuItem>
+              <MenuItem id="assignee">Assignee</MenuItem>
+              <MenuItem id="priority">Priority</MenuItem>
+            </MenuSection>
+            <MenuSection title="Properties" selectionMode="multiple" defaultSelectedKeys={["id", "due"]}>
+              <MenuItem id="id">ID</MenuItem>
+              <MenuItem id="due">Due date</MenuItem>
+              <MenuItem id="labels">Labels</MenuItem>
+            </MenuSection>
+          </Menu>
+        </MenuTrigger>
+      ),
+      code: `<Menu aria-label="Display options">
+  <MenuSection title="Group by" selectionMode="single" selectedKeys={groupBy} onSelectionChange={setGroupBy}>
+    <MenuItem id="status">Status</MenuItem>
+  </MenuSection>
+</Menu>`,
+    },
+    {
+      name: "Context menu",
+      description: "Right-click the card. Mirror these actions in a visible menu.",
+      render: () => <ContextMenuExample />,
+      code: `const menu = useContextMenu();
+<div {...menu.triggerProps}>…</div>
+<ContextMenu {...menu.menuProps} onAction={run}>
+  <MenuItem id="open">Open</MenuItem>
+</ContextMenu>`,
+    },
+  ],
+);
+
+function ContextMenuExample() {
+  const menu = useContextMenu();
+  return (
+    <>
+      <div
+        {...menu.triggerProps}
+        className="flex h-24 w-64 items-center justify-center rounded-card border border-dashed border-border text-foreground-tertiary"
+      >
+        Right-click here
+      </div>
+      <ContextMenu {...menu.menuProps}>
+        <MenuItem icon={<Pencil />}>Open</MenuItem>
+        <MenuItem icon={<Copy />}>Copy link</MenuItem>
+        <MenuSeparator />
+        <MenuItem icon={<Trash2 />} tone="destructive">
+          Delete
+        </MenuItem>
+      </ContextMenu>
+    </>
+  );
+}

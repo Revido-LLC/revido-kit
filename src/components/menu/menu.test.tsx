@@ -1,0 +1,186 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import type { Key } from "react-aria-components";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { Button } from "../button/button";
+import {
+  ContextMenu,
+  Menu,
+  MenuItem,
+  MenuSection,
+  MenuSeparator,
+  MenuTrigger,
+  SubmenuTrigger,
+  useContextMenu,
+} from "./menu";
+
+afterEach(cleanup);
+
+function Actions({ onAction }: { onAction?: (key: Key) => void }) {
+  return (
+    <MenuTrigger>
+      <Button>Actions</Button>
+      <Menu onAction={onAction}>
+        <MenuItem id="edit" shortcut="E">
+          Edit
+        </MenuItem>
+        <MenuItem id="duplicate" shortcut="⌘D">
+          Duplicate
+        </MenuItem>
+        <MenuSeparator />
+        <MenuItem id="delete" tone="destructive">
+          Delete
+        </MenuItem>
+      </Menu>
+    </MenuTrigger>
+  );
+}
+
+describe("Menu", () => {
+  it("opens from its trigger with menu roles on the popover layer", () => {
+    render(<Actions />);
+    const trigger = screen.getByRole("button", { name: "Actions" });
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    expect(screen.getAllByRole("menuitem")).toHaveLength(3);
+    expect(screen.getByRole("separator")).toBeInTheDocument();
+    const popover = document.querySelector('[data-slot="menu-popover"]') as HTMLElement;
+    expect(popover.className).toContain("z-popover");
+    expect(popover.style.zIndex).toBe("");
+  });
+
+  it("renders shortcuts and the destructive tone", () => {
+    render(<Actions />);
+    fireEvent.click(screen.getByRole("button", { name: "Actions" }));
+    expect(screen.getByRole("menuitem", { name: /Duplicate/ })).toHaveTextContent("⌘D");
+    expect(screen.getByRole("menuitem", { name: /Delete/ })).toHaveAttribute("data-tone", "destructive");
+  });
+
+  it("moves focus with arrow keys and runs the action on Enter", async () => {
+    const onAction = vi.fn();
+    render(<Actions onAction={onAction} />);
+    const trigger = screen.getByRole("button", { name: "Actions" });
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    fireEvent.keyUp(trigger, { key: "ArrowDown" });
+    const items = screen.getAllByRole("menuitem");
+    await waitFor(() => expect(items[0]).toHaveFocus());
+    fireEvent.keyDown(document.activeElement!, { key: "ArrowDown" });
+    expect(items[1]).toHaveFocus();
+    fireEvent.keyDown(document.activeElement!, { key: "Enter" });
+    fireEvent.keyUp(document.activeElement!, { key: "Enter" });
+    expect(onAction.mock.calls[0]?.[0]).toBe("duplicate");
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+  });
+
+  it("closes on Escape", async () => {
+    render(<Actions />);
+    fireEvent.click(screen.getByRole("button", { name: "Actions" }));
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+  });
+
+  it("supports checkbox-style and radio-style selection", () => {
+    render(
+      <MenuTrigger defaultOpen>
+        <Button>Display</Button>
+        <Menu aria-label="Display">
+          <MenuSection title="Group by" selectionMode="single" defaultSelectedKeys={["status"]}>
+            <MenuItem id="status">Status</MenuItem>
+            <MenuItem id="owner">Owner</MenuItem>
+          </MenuSection>
+          <MenuSection title="Show" selectionMode="multiple" defaultSelectedKeys={["id"]}>
+            <MenuItem id="id">ID</MenuItem>
+            <MenuItem id="due">Due date</MenuItem>
+          </MenuSection>
+        </Menu>
+      </MenuTrigger>,
+    );
+    expect(screen.getByRole("menuitemradio", { name: "Status" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("menuitemradio", { name: "Owner" })).toHaveAttribute("aria-checked", "false");
+    expect(screen.getByRole("menuitemcheckbox", { name: "ID" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByText("Group by")).toBeInTheDocument();
+  });
+
+  it("marks submenu triggers", () => {
+    render(
+      <MenuTrigger defaultOpen>
+        <Button>More</Button>
+        <Menu aria-label="More">
+          <MenuItem>Rename</MenuItem>
+          <SubmenuTrigger>
+            <MenuItem>Move to</MenuItem>
+            <Menu aria-label="Projects">
+              <MenuItem>Alpha</MenuItem>
+            </Menu>
+          </SubmenuTrigger>
+        </Menu>
+      </MenuTrigger>,
+    );
+    expect(screen.getByRole("menuitem", { name: "Move to" })).toHaveAttribute("aria-haspopup", "menu");
+  });
+
+  it("opens submenus beside their item, not below it (root menus keep bottom start)", () => {
+    render(
+      <MenuTrigger defaultOpen>
+        <Button>More</Button>
+        <Menu aria-label="More">
+          <SubmenuTrigger>
+            <MenuItem>Move to</MenuItem>
+            <Menu aria-label="Projects">
+              <MenuItem>Alpha</MenuItem>
+            </Menu>
+          </SubmenuTrigger>
+        </Menu>
+      </MenuTrigger>,
+    );
+    fireEvent.keyDown(screen.getByRole("menuitem", { name: "Move to" }), { key: "ArrowRight" });
+    const [root, submenu] = document.querySelectorAll('[data-slot="menu-popover"]');
+    expect(root).toHaveAttribute("data-placement", "bottom");
+    expect(submenu).toHaveAttribute("data-placement", "right");
+  });
+});
+
+function Row({ onAction }: { onAction?: (key: Key) => void }) {
+  const menu = useContextMenu();
+  return (
+    <>
+      <div data-testid="row" {...menu.triggerProps}>
+        Row
+      </div>
+      <ContextMenu {...menu.menuProps} onAction={onAction}>
+        <MenuItem id="open">Open</MenuItem>
+        <MenuItem id="archive">Archive</MenuItem>
+      </ContextMenu>
+    </>
+  );
+}
+
+describe("ContextMenu", () => {
+  it("opens at the pointer on right-click and focuses the first item", async () => {
+    render(<Row />);
+    fireEvent.contextMenu(screen.getByTestId("row"), { clientX: 120, clientY: 80 });
+    expect(screen.getByRole("menu", { name: "Context menu" })).toBeInTheDocument();
+    const anchor = document.querySelector('[data-slot="context-menu-anchor"]') as HTMLElement;
+    expect(anchor.style.left).toBe("120px");
+    expect(anchor.style.top).toBe("80px");
+    expect(document.querySelector('[data-slot="context-menu"]')?.className).toContain("z-popover");
+    await waitFor(() => expect(screen.getByRole("menuitem", { name: "Open" })).toHaveFocus());
+  });
+
+  it("runs the action and closes", async () => {
+    const onAction = vi.fn();
+    render(<Row onAction={onAction} />);
+    fireEvent.contextMenu(screen.getByTestId("row"), { clientX: 10, clientY: 10 });
+    fireEvent.click(screen.getByRole("menuitem", { name: "Archive" }));
+    expect(onAction.mock.calls[0]?.[0]).toBe("archive");
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+  });
+
+  it("closes on Escape", async () => {
+    render(<Row />);
+    fireEvent.contextMenu(screen.getByTestId("row"), { clientX: 10, clientY: 10 });
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+  });
+});

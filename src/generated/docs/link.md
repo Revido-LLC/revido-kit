@@ -1,0 +1,78 @@
+# Link
+
+> Inline text link through the Kit router; external URLs open in a new tab with ↗.
+
+- Status: **beta**
+- Category: Navigation
+- Import: `import { Link } from "@revido/kit";`
+- Live docs: /design/components/link
+
+Inline text navigation. In-app hrefs go through the Kit router (client-side
+in Next via NextKitProvider); external links open in a new tab with a ↗.
+
+Use in text, tables and metadata. Not for actions (use `Button`) or
+navigation that should look like a button (use `<Button href>`).
+
+## When to use
+
+- Navigation inside text, tables and metadata.
+- Links to external docs or client sites.
+
+## When not to use
+
+- Actions — use Button.
+- Navigation that should look like a button — use <Button href>.
+
+## Keyboard
+
+- Tab — focus
+- Enter — follow
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+| `external` | `boolean` |  | Opens in a new tab with `rel="noopener noreferrer"` and a ↗ icon. Defaults to true for absolute `http(s)://` hrefs. |
+| `variant` | `"default" \| "subtle"` | `"default"` | `default` cobalt text; `subtle` secondary text for dense UI and metadata. |
+| `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
+| `download` | `string \| boolean` |  | Causes the browser to download the linked URL. A string may be provided to suggest a file name. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download). |
+| `href` | `string` |  | A URL to link to. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#href). |
+| `hrefLang` | `string` |  | Hints at the human language of the linked URL. See[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#hreflang). |
+| `isDisabled` | `boolean` |  | Whether the link is disabled. |
+| `onPress` | `((e: PressEvent) => void)` |  | Handler that is called when the press is released over the target. |
+| `ping` | `string` |  | A space-separated list of URLs to ping when the link is followed. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#ping). |
+| `referrerPolicy` | `HTMLAttributeReferrerPolicy` |  | How much of the referrer to send when following the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#referrerpolicy). |
+| `rel` | `string` |  | The relationship between the linked resource and the current page. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel). |
+| `render` | `((props: DetailedHTMLProps<HTMLAttributes<HTMLSpanElement>, HTMLSpanElement> \| DetailedHTMLProps<LinkWithRequiredHref, HTMLAnchorElement>, renderProps: LinkR…` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Note: You can check if `'href' in props` in order to tell whether to render an `<a>` element. Requirements: - You must render the expected element type (e.g. if `<a>` is expected, you cannot render a `<button>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `routerOptions` | `undefined` |  | Options for the configured client side router. |
+| `target` | `HTMLAttributeAnchorTarget` |  | The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target). |
+
+## Examples
+
+### Variants
+
+```tsx
+<Link href="/dash/team/ana">Ana</Link>
+<Link variant="subtle" href="/dash/projects/42">Website redesign</Link>
+```
+
+### External
+
+Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.
+
+```tsx
+<Link href="https://react-spectrum.adobe.com/react-aria/">React Aria docs</Link>
+```
+
+## Tokens
+
+- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+
+## Related
+
+- [Button](/design/components/button.md)
+- [Breadcrumbs](/design/components/breadcrumbs.md)

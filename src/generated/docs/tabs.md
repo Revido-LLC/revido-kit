@@ -1,0 +1,84 @@
+# Tabs
+
+> Segmented tabs: a pill track with the selected tab raised — the one tab system in the Kit.
+
+- Status: **beta**
+- Category: Navigation
+- Import: `import { Tabs, TabList, Tab, TabPanel } from "@revido/kit";`
+- Live docs: /design/components/tabs
+
+Segmented tabs — the one tab system in the Kit: a pill track with the
+selected tab raised. Switches between views of the same object (Overview /
+Activity / Files) or filters a list.
+
+Compose `TabList` + `Tab` (+ `TabPanel` when tabs swap content). Arrow keys
+move between tabs. Not for page navigation between routes — pass `href` on
+`Tab` only when each tab is a URL; not for on/off settings (use Switch).
+
+## When to use
+
+- Switching views of the same object (Overview / Activity / Files).
+- Switching list layouts or scopes (List / Board).
+
+## When not to use
+
+- Navigating between unrelated pages — use the sidebar or links.
+- On/off settings — use Switch.
+
+## Keyboard
+
+- ArrowLeft / ArrowRight — move and select
+- Home / End — first / last tab
+- Tab — into the panel
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `className` | `string` |  |  |
+| `size` | `TabsSize` | `"md"` | `md` (default) is 32px tall like a control; `sm` 28px for toolbars and panels. |
+| `children` | `ChildrenOrFunction<TabsRenderProps>` |  | The children of the component. A function may be provided to alter the children based on component state. |
+| `disabledKeys` | `Iterable<Key>` |  | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
+| `keyboardActivation` | `"automatic" \| "manual"` | `'automatic'` | Whether tabs are activated automatically on focus or manually. |
+| `render` | `DOMRenderFunction<"div", TabsRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+
+## Examples
+
+### With panels
+
+```tsx
+<Tabs defaultSelectedKey="overview">
+  <TabList aria-label="Deal">
+    <Tab id="overview">Overview</Tab>
+    <Tab id="activity">Activity</Tab>
+  </TabList>
+  <TabPanel id="overview">…</TabPanel>
+  <TabPanel id="activity">…</TabPanel>
+</Tabs>
+```
+
+### Sizes and icons
+
+md matches a 32px control; sm (28px) for toolbars.
+
+```tsx
+<Tabs size="sm" selectedKey={layout} onSelectionChange={setLayout}>
+  <TabList aria-label="Layout">
+    <Tab id="list"><List /> List</Tab>
+    <Tab id="board"><LayoutGrid /> Board</Tab>
+  </TabList>
+</Tabs>
+```
+
+## Tokens
+
+- `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--shadow-card` — Card elevation. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark none)
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+
+## Related
+
+- [Toolbar](/design/components/toolbar.md)
+- [Button](/design/components/button.md)

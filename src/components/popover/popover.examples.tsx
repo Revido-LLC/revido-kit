@@ -1,0 +1,83 @@
+import { defineExamples } from "../../lib/examples";
+import { Button } from "../button/button";
+import { DialogClose } from "../dialog/dialog";
+import { Popover, PopoverTrigger } from "./popover";
+
+const PLACEMENTS = ["bottom start", "bottom", "top", "right", "left"] as const;
+
+export const { meta, examples } = defineExamples(
+  {
+    component: "Popover",
+    category: "overlays",
+    status: "beta",
+    description: "Floating panel anchored to a trigger for quick edits, pickers and previews.",
+    whenToUse: ["Inline editing of one property (assignee, due date, estimate).", "Small forms and previews tied to a control."],
+    whenNotToUse: [
+      "A list of actions — use Menu.",
+      "A text hint — use Tooltip.",
+      "A task that must block the page — use Dialog.",
+    ],
+    keyboard: ["Enter / Space on the trigger — open", "Escape — close and return focus"],
+    tokens: ["popover", "border", "shadow-popover", "radius-control", "z-popover"],
+    subcomponents: ["PopoverTrigger"],
+    related: ["Menu", "Tooltip", "Dialog"],
+    controls: { placement: { type: "select", options: PLACEMENTS, default: "bottom start" } },
+    playground: ({ placement }) => (
+      <PopoverTrigger>
+        <Button variant="outline">Open popover</Button>
+        <Popover placement={placement as (typeof PLACEMENTS)[number]} aria-label="Example">
+          <p className="text-foreground-secondary">Anchored content.</p>
+        </Popover>
+      </PopoverTrigger>
+    ),
+  },
+  [
+    {
+      name: "Quick edit",
+      render: () => (
+        <PopoverTrigger>
+          <Button variant="outline" size="sm">
+            Estimate: 3 pts
+          </Button>
+          <Popover aria-label="Edit estimate" className="w-64">
+            <div className="flex flex-col gap-3">
+              <p className="font-medium">Estimate</p>
+              <div className="flex gap-1">
+                {[1, 2, 3, 5, 8].map((points) => (
+                  <Button key={points} variant="outline" size="sm">
+                    {points}
+                  </Button>
+                ))}
+              </div>
+              <div className="flex justify-end">
+                <DialogClose size="sm">Done</DialogClose>
+              </div>
+            </div>
+          </Popover>
+        </PopoverTrigger>
+      ),
+      code: `<PopoverTrigger>
+  <Button variant="outline" size="sm">Estimate: 3 pts</Button>
+  <Popover aria-label="Edit estimate">…<DialogClose size="sm">Done</DialogClose></Popover>
+</PopoverTrigger>`,
+    },
+    {
+      name: "Placements",
+      render: () => (
+        <div className="flex flex-wrap gap-2">
+          {PLACEMENTS.map((placement) => (
+            <PopoverTrigger key={placement}>
+              <Button variant="outline" size="sm">
+                {placement}
+              </Button>
+              <Popover placement={placement} aria-label={placement}>
+                Placed {placement}
+              </Popover>
+            </PopoverTrigger>
+          ))}
+        </div>
+      ),
+      code: `<Popover placement="top" aria-label="Details">…</Popover>`,
+    },
+  ],
+);

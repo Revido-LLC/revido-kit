@@ -115,6 +115,15 @@ createTheme({
 matrix enforced by tests) from a few inputs: `accent`, `neutral`, `radius`,
 `density` and `font`. Only override what the brand needs.
 
+## Utilities
+
+`@revido-llc/kit/css` adds two Tailwind classes:
+
+| Class | Use for |
+|---|---|
+| `scrollbar-subtle` | Thin, token-coloured scrollbar on large scroll areas (boards, columns, long panels). |
+| `scroll-fade-x` | Fades the edge of a horizontally scrolling row (tab bars, chip rows) where more content is hidden; no fade when it fits. Pair it with a hidden scrollbar. Pure CSS (scroll-driven animation); browsers without scroll timelines show no fade. |
+
 ## Developing the Kit
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md). `pnpm --filter @revido-llc/kit dev`

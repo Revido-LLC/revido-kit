@@ -64,6 +64,15 @@ export function Demo() {
         </MenuTrigger>
         <p data-testid="picked">picked: {picked}</p>
         <FilterBar fields={FIELDS} value={filters} onChange={setFilters} />
+        <div data-testid="fade-row" className="flex w-40 gap-4 overflow-x-auto scroll-fade-x">
+          {["Overview", "Issues", "Triage", "Milestones", "QA", "Team"].map((tab) => (
+            <span key={tab} className="shrink-0">{tab}</span>
+          ))}
+        </div>
+        <div data-testid="fit-row" className="flex w-80 gap-4 overflow-x-auto scroll-fade-x">
+          <span>Overview</span>
+        </div>
+        <div data-testid="subtle-scroll" className="h-8 overflow-y-auto scrollbar-subtle" />
         <div data-testid="probe-primary" style={{ width: 8, height: 8, background: "var(--primary)" }} />
         <div data-testid="probe-background" style={{ width: 8, height: 8, background: "var(--background)" }} />
       </div>

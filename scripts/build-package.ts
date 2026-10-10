@@ -61,6 +61,7 @@ function build() {
     ["generated/tokens.css", "tokens.css"],
     ["generated/theme.css", "theme.css"],
     ["styles/base.css", "base.css"],
+    ["styles/utilities.css", "utilities.css"],
     ["styles/fonts.css", "fonts.css"],
   ] as const) {
     copyFileSync(join(SRC, from), join(css, to));

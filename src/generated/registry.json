@@ -5125,7 +5125,8 @@
       ],
       "whenNotToUse": [
         "Page actions in the top bar — plain buttons.",
-        "Switching views — use Tabs."
+        "Switching views — use Tabs.",
+        "As the filter UI itself — filtering (field → values → active chips, Linear-style) is the FilterBuilder pattern; Toolbar only hosts its trigger."
       ],
       "keyboard": [
         "Tab — enter / leave the toolbar",
@@ -5148,7 +5149,7 @@
       "examples": [
         {
           "name": "Filter bar",
-          "code": "<Toolbar aria-label=\"Tasks controls\">\n  <MenuTrigger>\n    <Button variant=\"outline\" size=\"sm\"><Filter /> Filter</Button>\n    <Menu>…</Menu>\n  </MenuTrigger>\n  <ToolbarSeparator />\n  <Button variant=\"ghost\" size=\"sm\"><SlidersHorizontal /> Display</Button>\n</Toolbar>"
+          "code": "<Toolbar aria-label=\"Tasks controls\">\n  <MenuTrigger>\n    <Button variant=\"outline\" size=\"sm\"><Filter /> Filter</Button>\n    <Menu aria-label=\"Filter by\">…</Menu>\n  </MenuTrigger>\n  <MenuTrigger>\n    <Button variant=\"ghost\" size=\"sm\"><ArrowDownUp /> Sort</Button>\n    <Menu aria-label=\"Sort by\" selectionMode=\"single\" defaultSelectedKeys={[\"updated\"]}>…</Menu>\n  </MenuTrigger>\n  <ToolbarSeparator />\n  <MenuTrigger>\n    <Button variant=\"ghost\" size=\"sm\"><SlidersHorizontal /> Display</Button>\n    <Menu aria-label=\"Display properties\" selectionMode=\"multiple\">…</Menu>\n  </MenuTrigger>\n</Toolbar>"
         },
         {
           "name": "With segmented tabs",

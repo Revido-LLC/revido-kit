@@ -24,6 +24,7 @@ or switching views (use `Tabs`).
 
 - Page actions in the top bar — plain buttons.
 - Switching views — use Tabs.
+- As the filter UI itself — filtering (field → values → active chips, Linear-style) is the FilterBuilder pattern; Toolbar only hosts its trigger.
 
 ## Keyboard
 
@@ -47,10 +48,17 @@ or switching views (use `Tabs`).
 <Toolbar aria-label="Tasks controls">
   <MenuTrigger>
     <Button variant="outline" size="sm"><Filter /> Filter</Button>
-    <Menu>…</Menu>
+    <Menu aria-label="Filter by">…</Menu>
+  </MenuTrigger>
+  <MenuTrigger>
+    <Button variant="ghost" size="sm"><ArrowDownUp /> Sort</Button>
+    <Menu aria-label="Sort by" selectionMode="single" defaultSelectedKeys={["updated"]}>…</Menu>
   </MenuTrigger>
   <ToolbarSeparator />
-  <Button variant="ghost" size="sm"><SlidersHorizontal /> Display</Button>
+  <MenuTrigger>
+    <Button variant="ghost" size="sm"><SlidersHorizontal /> Display</Button>
+    <Menu aria-label="Display properties" selectionMode="multiple">…</Menu>
+  </MenuTrigger>
 </Toolbar>
 ```
 

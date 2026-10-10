@@ -1,9 +1,61 @@
-import { ArrowDownUp, Filter, SlidersHorizontal } from "lucide-react";
+import { ArrowDownUp, CircleDashed, Filter, SlidersHorizontal, Tag, User } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
-import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
+import { Menu, MenuItem, MenuSection, MenuTrigger } from "../menu/menu";
 import { Tab, TabList, Tabs } from "../tabs/tabs";
 import { Toolbar, ToolbarSeparator } from "./toolbar";
+
+/**
+ * Real menus behind the demo buttons. Filtering itself (field → values →
+ * chips) is the FilterBuilder pattern — see Usage below; Toolbar only lays
+ * the controls out and gives them arrow-key navigation.
+ */
+function FilterMenu({ variant = "ghost" }: { variant?: "ghost" | "outline" }) {
+  return (
+    <MenuTrigger>
+      <Button variant={variant} size="sm">
+        <Filter /> Filter
+      </Button>
+      <Menu aria-label="Filter by">
+        <MenuItem icon={<CircleDashed />}>Status</MenuItem>
+        <MenuItem icon={<User />}>Assignee</MenuItem>
+        <MenuItem icon={<Tag />}>Label</MenuItem>
+      </Menu>
+    </MenuTrigger>
+  );
+}
+
+function SortMenu() {
+  return (
+    <MenuTrigger>
+      <Button variant="ghost" size="sm">
+        <ArrowDownUp /> Sort
+      </Button>
+      <Menu aria-label="Sort by" selectionMode="single" defaultSelectedKeys={["updated"]}>
+        <MenuItem id="updated">Last updated</MenuItem>
+        <MenuItem id="created">Created</MenuItem>
+        <MenuItem id="priority">Priority</MenuItem>
+      </Menu>
+    </MenuTrigger>
+  );
+}
+
+function DisplayMenu() {
+  return (
+    <MenuTrigger>
+      <Button variant="ghost" size="sm">
+        <SlidersHorizontal /> Display
+      </Button>
+      <Menu aria-label="Display properties" selectionMode="multiple" defaultSelectedKeys={["status", "assignee"]}>
+        <MenuSection title="Show on rows">
+          <MenuItem id="status">Status</MenuItem>
+          <MenuItem id="assignee">Assignee</MenuItem>
+          <MenuItem id="points">Story points</MenuItem>
+        </MenuSection>
+      </Menu>
+    </MenuTrigger>
+  );
+}
 
 export const { meta, examples } = defineExamples(
   {
@@ -12,53 +64,57 @@ export const { meta, examples } = defineExamples(
     status: "beta",
     description: "A row of controls that is one tab stop with arrow-key navigation — filter and display bars.",
     whenToUse: ["Filter / sort / display bars above lists.", "Formatting rows in editors."],
-    whenNotToUse: ["Page actions in the top bar — plain buttons.", "Switching views — use Tabs."],
+    whenNotToUse: [
+      "Page actions in the top bar — plain buttons.",
+      "Switching views — use Tabs.",
+      "As the filter UI itself — filtering (field → values → active chips, Linear-style) is the FilterBuilder pattern; Toolbar only hosts its trigger.",
+    ],
     keyboard: ["Tab — enter / leave the toolbar", "ArrowLeft / ArrowRight — move between controls"],
     tokens: ["border"],
     subcomponents: ["ToolbarSeparator"],
     related: ["Button", "Menu", "Tabs"],
     playground: () => (
       <Toolbar aria-label="List controls">
-        <Button variant="ghost" size="sm">
-          <Filter /> Filter
-        </Button>
-        <Button variant="ghost" size="sm">
-          <ArrowDownUp /> Sort
-        </Button>
+        <FilterMenu />
+        <SortMenu />
       </Toolbar>
     ),
+    playgroundCode: () => `<Toolbar aria-label="List controls">
+  <MenuTrigger>
+    <Button variant="ghost" size="sm"><Filter /> Filter</Button>
+    <Menu aria-label="Filter by">…</Menu>
+  </MenuTrigger>
+  <MenuTrigger>
+    <Button variant="ghost" size="sm"><ArrowDownUp /> Sort</Button>
+    <Menu aria-label="Sort by" selectionMode="single">…</Menu>
+  </MenuTrigger>
+</Toolbar>`,
   },
   [
     {
       name: "Filter bar",
       render: () => (
         <Toolbar aria-label="Tasks controls">
-          <MenuTrigger>
-            <Button variant="outline" size="sm">
-              <Filter /> Filter
-            </Button>
-            <Menu>
-              <MenuItem>Status</MenuItem>
-              <MenuItem>Assignee</MenuItem>
-              <MenuItem>Label</MenuItem>
-            </Menu>
-          </MenuTrigger>
-          <Button variant="ghost" size="sm">
-            <ArrowDownUp /> Sort
-          </Button>
+          <FilterMenu variant="outline" />
+          <SortMenu />
           <ToolbarSeparator />
-          <Button variant="ghost" size="sm">
-            <SlidersHorizontal /> Display
-          </Button>
+          <DisplayMenu />
         </Toolbar>
       ),
       code: `<Toolbar aria-label="Tasks controls">
   <MenuTrigger>
     <Button variant="outline" size="sm"><Filter /> Filter</Button>
-    <Menu>…</Menu>
+    <Menu aria-label="Filter by">…</Menu>
+  </MenuTrigger>
+  <MenuTrigger>
+    <Button variant="ghost" size="sm"><ArrowDownUp /> Sort</Button>
+    <Menu aria-label="Sort by" selectionMode="single" defaultSelectedKeys={["updated"]}>…</Menu>
   </MenuTrigger>
   <ToolbarSeparator />
-  <Button variant="ghost" size="sm"><SlidersHorizontal /> Display</Button>
+  <MenuTrigger>
+    <Button variant="ghost" size="sm"><SlidersHorizontal /> Display</Button>
+    <Menu aria-label="Display properties" selectionMode="multiple">…</Menu>
+  </MenuTrigger>
 </Toolbar>`,
     },
     {
@@ -72,9 +128,7 @@ export const { meta, examples } = defineExamples(
             </TabList>
           </Tabs>
           <ToolbarSeparator />
-          <Button variant="ghost" size="sm">
-            <Filter /> Filter
-          </Button>
+          <FilterMenu />
         </Toolbar>
       ),
       code: `<Toolbar aria-label="View controls">

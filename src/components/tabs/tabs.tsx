@@ -12,15 +12,11 @@ import {
   type TabsProps as AriaTabsProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { segmentStyles } from "./segment-styles";
 
 type TabsSize = "sm" | "md";
 
 const SizeContext = createContext<TabsSize>("md");
-
-const TAB_SIZES = {
-  sm: "h-6 px-2.5 text-xs",
-  md: "h-control-compact px-3 text-body",
-} as const;
 
 export interface TabsProps extends Omit<AriaTabsProps, "className" | "orientation"> {
   /** `md` (default) is 32px tall like a control; `sm` 28px for toolbars and panels. */
@@ -54,7 +50,7 @@ export function TabList<T extends object>({ className, ...props }: TabListProps<
   return (
     <AriaTabList
       data-slot="tab-list"
-      className={cn("inline-flex w-fit items-center gap-0.5 rounded-pill bg-background-sunken p-0.5", className)}
+      className={cn(segmentStyles.track, className)}
       {...props}
     />
   );
@@ -71,13 +67,8 @@ export function Tab({ className, ...props }: TabProps) {
     <AriaTab
       data-slot="tab"
       className={cn(
-        "inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-pill font-medium",
-        "text-foreground-secondary outline-none select-none",
-        "transition-[background-color,color,box-shadow] duration-(--duration-fast) ease-standard",
-        "hovered:text-foreground data-[hovered]:not-data-[selected]:bg-background-hover selected:bg-background-raised selected:text-foreground selected:shadow-card",
-        "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:text-foreground-quaternary",
-        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        TAB_SIZES[size],
+        ...segmentStyles.segment,
+        segmentStyles.sizes[size],
         className,
       )}
       {...props}

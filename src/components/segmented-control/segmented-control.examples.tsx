@@ -1,0 +1,61 @@
+import { useState } from "react";
+import { CalendarDays, LayoutGrid, List } from "lucide-react";
+import { defineExamples } from "../../lib/examples";
+import { SegmentedControl } from "./segmented-control";
+
+const viewOptions = [
+  { value: "board", label: "Board", icon: <LayoutGrid /> },
+  { value: "list", label: "List", icon: <List /> },
+] as const;
+
+function ViewSwitcher({ size = "md", iconOnly = false }: { size?: "sm" | "md"; iconOnly?: boolean }) {
+  const [view, setView] = useState<"board" | "list">("board");
+  return <SegmentedControl aria-label="Project view" value={view} onChange={setView} options={viewOptions} size={size} iconOnly={iconOnly} />;
+}
+
+function IconOnlyExample() {
+  const [view, setView] = useState<"board" | "list" | "calendar">("board");
+  return (
+    <SegmentedControl
+      aria-label="Project view"
+      value={view}
+      onChange={setView}
+      iconOnly
+      options={[...viewOptions, { value: "calendar", label: "Calendar", icon: <CalendarDays /> }]}
+    />
+  );
+}
+
+function TextOnlyExample() {
+  const [view, setView] = useState<"day" | "week" | "month">("week");
+  return (
+    <SegmentedControl
+      aria-label="Calendar period"
+      value={view}
+      onChange={setView}
+      options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]}
+    />
+  );
+}
+
+export const { meta, examples } = defineExamples(
+  {
+    component: "SegmentedControl",
+    category: "navigation",
+    status: "stable",
+    description: "An exclusive pill switcher for alternate presentations of the same data.",
+    whenToUse: ["Switching Board and List views of one collection.", "Switching a calendar period or chart type."],
+    whenNotToUse: ["Navigating between pages or sections — use Tabs.", "Turning a setting on or off — use Switch.", "More than about five choices — use Select."],
+    keyboard: ["ArrowLeft / ArrowRight — move focus", "Space / Enter — select focused option"],
+    tokens: ["background-sunken", "background-raised", "shadow-card", "foreground-secondary", "radius-pill"],
+    related: ["Tabs", "Switch", "Select"],
+    controls: { size: { type: "select", options: ["sm", "md"] as const, default: "md" }, iconOnly: { type: "boolean", default: false } },
+    playground: ({ size, iconOnly }) => <ViewSwitcher size={size as "sm" | "md"} iconOnly={iconOnly} />,
+  },
+  [
+    { name: "View switcher", render: () => <ViewSwitcher />, code: `<SegmentedControl aria-label="Project view" value={view} onChange={setView} options={[{ value: "board", label: "Board", icon: <LayoutGrid /> }, { value: "list", label: "List", icon: <List /> }]} />` },
+    { name: "Sizes", render: () => <div className="flex flex-col items-start gap-3"><ViewSwitcher size="sm" /><ViewSwitcher size="md" /></div>, code: `<SegmentedControl aria-label="View" size="sm" value={view} onChange={setView} options={viewOptions} />` },
+    { name: "Icon only", render: () => <IconOnlyExample />, code: `<SegmentedControl aria-label="Project view" iconOnly value={view} onChange={setView} options={viewOptions} />` },
+    { name: "Text only", render: () => <TextOnlyExample />, code: `<SegmentedControl aria-label="Calendar period" value={period} onChange={setPeriod} options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} />` },
+  ],
+);

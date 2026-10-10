@@ -27,6 +27,7 @@ export * from "./popover";
 export * from "./radio-group";
 export * from "./resizable";
 export * from "./search-field";
+export * from "./segmented-control";
 export * from "./select";
 export * from "./separator";
 export * from "./sheet";

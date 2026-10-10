@@ -27,6 +27,7 @@ import * as popoverExamples from "../components/popover/popover.examples";
 import * as radioGroupExamples from "../components/radio-group/radio-group.examples";
 import * as resizableGroupExamples from "../components/resizable/resizable.examples";
 import * as searchFieldExamples from "../components/search-field/search-field.examples";
+import * as segmentedControlExamples from "../components/segmented-control/segmented-control.examples";
 import * as selectExamples from "../components/select/select.examples";
 import * as separatorExamples from "../components/separator/separator.examples";
 import * as sheetExamples from "../components/sheet/sheet.examples";
@@ -80,6 +81,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "radio-group": radioGroupExamples,
   "resizable-group": resizableGroupExamples,
   "search-field": searchFieldExamples,
+  "segmented-control": segmentedControlExamples,
   "select": selectExamples,
   "separator": separatorExamples,
   "sheet": sheetExamples,

@@ -3907,6 +3907,120 @@
       ]
     },
     {
+      "slug": "segmented-control",
+      "component": "SegmentedControl",
+      "category": "navigation",
+      "status": "stable",
+      "description": "An exclusive pill switcher for alternate presentations of the same data.",
+      "docs": "An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,\nor chart type. Use Tabs for page or section navigation, Switch for on/off,\nand Select when there are more than about five choices. Arrow keys move\nbetween choices; Space and Enter select the focused choice.",
+      "whenToUse": [
+        "Switching Board and List views of one collection.",
+        "Switching a calendar period or chart type."
+      ],
+      "whenNotToUse": [
+        "Navigating between pages or sections — use Tabs.",
+        "Turning a setting on or off — use Switch.",
+        "More than about five choices — use Select."
+      ],
+      "keyboard": [
+        "ArrowLeft / ArrowRight — move focus",
+        "Space / Enter — select focused option"
+      ],
+      "tokens": [
+        "background-sunken",
+        "background-raised",
+        "shadow-card",
+        "foreground-secondary",
+        "radius-pill"
+      ],
+      "related": [
+        "Tabs",
+        "Switch",
+        "Select"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "size": {
+          "type": "select",
+          "options": [
+            "sm",
+            "md"
+          ],
+          "default": "md"
+        },
+        "iconOnly": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/segmented-control/segmented-control.examples.tsx",
+      "examples": [
+        {
+          "name": "View switcher",
+          "code": "<SegmentedControl aria-label=\"Project view\" value={view} onChange={setView} options={[{ value: \"board\", label: \"Board\", icon: <LayoutGrid /> }, { value: \"list\", label: \"List\", icon: <List /> }]} />"
+        },
+        {
+          "name": "Sizes",
+          "code": "<SegmentedControl aria-label=\"View\" size=\"sm\" value={view} onChange={setView} options={viewOptions} />"
+        },
+        {
+          "name": "Icon only",
+          "code": "<SegmentedControl aria-label=\"Project view\" iconOnly value={view} onChange={setView} options={viewOptions} />"
+        },
+        {
+          "name": "Text only",
+          "code": "<SegmentedControl aria-label=\"Calendar period\" value={period} onChange={setPeriod} options={[{ value: \"day\", label: \"Day\" }, { value: \"week\", label: \"Week\" }, { value: \"month\", label: \"Month\" }]} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: T) => void",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "options",
+          "type": "readonly SegmentedControlOption<T>[]",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "required": false,
+          "default": "\"md\"",
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "select",
       "component": "Select",
       "category": "forms",

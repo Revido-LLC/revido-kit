@@ -2,7 +2,7 @@
   "name": "@revido/kit",
   "version": "0.1.0",
   "private": true,
-  "description": "Revido Kit \u2014 tokens, themes and React Aria-based components for Revido-built apps. Consumed as TypeScript source inside the monorepo.",
+  "description": "Revido Kit — tokens, themes and React Aria-based components for Revido-built apps. Consumed as TypeScript source inside the monorepo.",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -11,13 +11,17 @@
     ".": "./src/index.ts",
     "./tokens": "./src/tokens/index.ts",
     "./next": "./src/next/index.tsx",
+    "./next/font": "./src/next/font.ts",
     "./css/tokens.css": "./src/generated/tokens.css",
     "./css/theme.css": "./src/generated/theme.css",
+    "./css/base.css": "./src/styles/base.css",
+    "./css/fonts.css": "./src/styles/fonts.css",
     "./tokens.json": "./src/generated/tokens.json",
     "./email": "./src/generated/email.ts",
     "./examples": "./src/generated/examples.ts",
     "./registry.json": "./src/generated/registry.json",
-    "./docs.json": "./src/generated/docs/index.json"
+    "./docs.json": "./src/generated/docs/index.json",
+    "./fonts/*": "./fonts/*"
   },
   "scripts": {
     "build": "tsx scripts/build-tokens.ts && tsx scripts/build-docs.ts",

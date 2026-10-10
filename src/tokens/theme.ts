@@ -7,7 +7,10 @@ const MONO = 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospac
 /**
  * The Revido theme — brand cobalt #4460E6 on warm grays, Inter, pill buttons,
  * 6px controls / 8px cards / 10px dialogs, balanced density.
- * `--font-inter` is set by the app's font loader (next/font in apps/web).
+ * Inter comes from the Kit itself: `revidoFont` (@revido/kit/next/font) sets
+ * `--font-inter` in Next apps; other apps import `@revido/kit/css/fonts.css`,
+ * which registers "Inter Variable". The `var()` fallback keeps the stack
+ * valid when `--font-inter` is not defined.
  */
 export const revidoTheme: ThemeInput = {
   name: "revido",
@@ -15,7 +18,12 @@ export const revidoTheme: ThemeInput = {
   neutral: { hue: 75, chroma: 0.008 },
   radius: { control: 6, card: 8, dialog: 10 },
   density: "balanced",
-  font: { sans: `var(--font-inter), "Inter Variable", "Inter", ${SANS_FALLBACK}`, mono: MONO },
+  font: {
+    sans: `var(--font-inter, "Inter Variable"), "Inter Variable", "Inter", ${SANS_FALLBACK}`,
+    mono: MONO,
+    // Single-storey a (cv11) and open digits (ss01) — part of the Revido look.
+    features: '"cv11", "ss01"',
+  },
 };
 
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K] };
@@ -25,6 +33,7 @@ type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]>
  * brand needs — usually `accent`, sometimes `neutral` and `font`.
  *
  * @example createTheme({ name: "acme", accent: { lightness: 0.6, chroma: 0.17, hue: 150 } })
+ * @example createTheme({ name: "acme", font: { sans: '"Geist", system-ui, sans-serif', features: "normal" } })
  */
 export function createTheme(overrides: DeepPartial<ThemeInput> & { name: string }): ThemeInput {
   return {

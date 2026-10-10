@@ -18,7 +18,9 @@ export type TokenType =
   | "fontWeight"
   | "duration"
   | "cubicBezier"
-  | "number";
+  | "number"
+  /** Extension (not in DTCG): a `font-feature-settings` value. */
+  | "fontFeatures";
 
 /** One CSS custom property, possibly different per colour mode. */
 export interface TokenDef {
@@ -47,5 +49,9 @@ export interface ThemeInput {
   radius: { control: number; card: number; dialog: number };
   /** Control height and list-row height. */
   density: "compact" | "balanced" | "comfortable";
-  font: { sans: string; mono: string };
+  /**
+   * `sans` / `mono`: font-family stacks. `features`: font-feature-settings for
+   * the sans font (`"normal"` for fonts without Inter's cv11/ss01).
+   */
+  font: { sans: string; mono: string; features: string };
 }

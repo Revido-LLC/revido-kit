@@ -443,6 +443,8 @@ function renderLlms(components: RegistryComponent[]): string {
     "",
     'Import components from "@revido/kit", tokens from "@revido/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). Every component page below is Markdown with props, examples and tokens; the live hub is team-only at /design.',
     "",
+    'Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.js: `import { revidoFont } from "@revido/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: packages/kit/README.md.',
+    "",
     "## Foundations",
     "",
     ...FOUNDATIONS.map(([name, slug, desc]) => `- [${name}](${HUB}/foundations/${slug}): ${desc}`),

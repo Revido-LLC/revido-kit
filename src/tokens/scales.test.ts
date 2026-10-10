@@ -170,6 +170,9 @@ describe("scale emission and semantic refs", () => {
     const json = JSON.parse(renderTokensJson(revidoTheme, clampColors));
     expect(json.scales["brand-500"]).toBe(clampColors(scale(revidoTheme, "brand", 500)));
     expect(json.color.primary.default.$value).toBe(clampColors(scale(revidoTheme, "brand", 500)));
+    expect(json.color.primary.default.$extensions["dev.revido.kit"].ref).toBe("brand-500");
+    expect(json.color.background.default.$extensions["dev.revido.kit"].ref).toBe("gray-25");
+    expect(json.color.background.default.$extensions["dev.revido.kit"].refDark).toBe("gray-950");
     expect(renderTokensCss([revidoTheme], clampColors)).toContain("--primary: var(--brand-500);");
   });
 });

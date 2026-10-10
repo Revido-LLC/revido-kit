@@ -111,9 +111,19 @@ createTheme({
 
 ## Theming
 
-`createTheme()` derives a full light + dark token set (with the AA contrast
-matrix enforced by tests) from a few inputs: `accent`, `neutral`, `radius`,
-`density` and `font`. Only override what the brand needs.
+Each build chooses main colors for `brand`, `gray`, `error`, `warning`, `success`,
+and `info`. Override only the colors it needs:
+
+```ts
+createTheme({ name: "acme", colors: { brand: "#16A34A" } });
+```
+
+A color can be a hex string or `{ l, c, h }` OKLCH channels. The Kit generates
+a 12-step scale for each color (20 steps for gray), emitted as CSS variables
+such as `--brand-500` and Tailwind utilities such as `bg-brand-500`. Semantic
+tokens reference scale steps separately for light and dark mode. Components
+must use semantic tokens; raw scale steps are reserved for charts and
+illustrations. Tests enforce the WCAG AA contrast matrix for any brand.
 
 ## Utilities
 

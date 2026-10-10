@@ -127,6 +127,8 @@ export function renderTokensJson(theme: ThemeInput = revidoTheme, transform: Col
         "dev.revido.kit": {
           cssVar: `--${t.name}`,
           ...(t.dark !== undefined && t.dark !== t.light ? { dark: t.dark } : {}),
+          ...(t.type === "color" && t.ref?.light ? { ref: t.ref.light } : {}),
+          ...(t.type === "color" && t.ref?.dark ? { refDark: t.ref.dark } : {}),
           ...(t.deprecated ? { deprecated: `--${t.deprecated}` } : {}),
         },
       },

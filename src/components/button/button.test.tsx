@@ -1,0 +1,69 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cloneElement, type ReactElement } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { Button, buttonVariants } from "./button";
+
+afterEach(cleanup);
+
+/** Mimics a Radix trigger rendered with `asChild`: it injects handlers into its child. */
+function RadixLikeTrigger({ children, onOpen }: { children: ReactElement; onOpen: () => void }) {
+  return cloneElement(children as ReactElement<Record<string, unknown>>, {
+    onClick: onOpen,
+    onPointerDown: () => {},
+    "data-state": "closed",
+  });
+}
+
+describe("Button", () => {
+  it("is a native button that fires onClick and onPress", () => {
+    const onClick = vi.fn();
+    const onPress = vi.fn();
+    render(<Button onClick={onClick} onPress={onPress}>Save</Button>);
+    const button = screen.getByRole("button", { name: "Save" });
+    expect(button.tagName).toBe("BUTTON");
+    expect(button.getAttribute("type")).toBe("button");
+    fireEvent.click(button);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps handlers injected by a Radix asChild trigger (transition compatibility)", () => {
+    const onOpen = vi.fn();
+    render(
+      <RadixLikeTrigger onOpen={onOpen}>
+        <Button variant="outline">Menu</Button>
+      </RadixLikeTrigger>,
+    );
+    const button = screen.getByRole("button", { name: "Menu" });
+    fireEvent.click(button);
+    expect(onOpen).toHaveBeenCalledTimes(1);
+    expect(button.getAttribute("data-state")).toBe("closed");
+  });
+
+  it("renders its child with button styles when asChild", () => {
+    render(
+      <Button asChild variant="outline">
+        <a href="/x">Go</a>
+      </Button>,
+    );
+    const link = screen.getByRole("link", { name: "Go" });
+    expect(link.className).toContain("rounded-pill");
+  });
+
+  it("blocks presses and shows a spinner while loading", () => {
+    const onClick = vi.fn();
+    render(<Button loading onClick={onClick}>Save</Button>);
+    const button = screen.getByRole("button", { name: "Save" });
+    expect(button).toHaveProperty("disabled", true);
+    expect(button.getAttribute("aria-busy")).toBe("true");
+    fireEvent.click(button);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it("maps deprecated variant names to the Kit look", () => {
+    expect(buttonVariants({ variant: "default" })).toContain("bg-primary");
+    expect(buttonVariants({ variant: "destructive" })).toContain("bg-destructive-subtle");
+    expect(buttonVariants({ size: "default" })).toContain("h-control");
+  });
+});

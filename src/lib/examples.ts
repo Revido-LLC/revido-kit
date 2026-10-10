@@ -1,0 +1,67 @@
+import type { ReactNode } from "react";
+
+/**
+ * The examples contract. Every Kit component ships a co-located
+ * `<name>.examples.tsx` exporting `meta` and `examples`. The /design hub, the
+ * generated docs (.md, llms.txt) and the coverage test are built from it.
+ */
+
+export type ComponentStatus = "stable" | "beta" | "deprecated";
+
+export type ComponentCategory =
+  | "actions"
+  | "forms"
+  | "data-display"
+  | "feedback"
+  | "overlays"
+  | "navigation"
+  | "layout";
+
+/** A live control in the hub's props panel. */
+export type Control =
+  | { type: "select"; options: readonly string[]; default: string; description?: string }
+  | { type: "boolean"; default: boolean; description?: string }
+  | { type: "text"; default: string; description?: string }
+  | { type: "number"; default: number; min?: number; max?: number; step?: number; description?: string };
+
+export type Controls = Record<string, Control>;
+
+export type ControlValues<C extends Controls> = {
+  [K in keyof C]: C[K] extends { type: "boolean" } ? boolean : C[K] extends { type: "number" } ? number : string;
+};
+
+export interface ExamplesMeta<C extends Controls = Controls> {
+  /** Exported component name, e.g. "Button". */
+  component: string;
+  category: ComponentCategory;
+  status: ComponentStatus;
+  /** One sentence: what it is. */
+  description: string;
+  whenToUse: string[];
+  whenNotToUse: string[];
+  /** Keyboard interactions, e.g. ["Enter / Space — activate"]. */
+  keyboard?: string[];
+  /** Kit tokens the component consumes (shown in the hub). */
+  tokens?: string[];
+  /** Other Kit components to consider. */
+  related?: string[];
+  /** For status "deprecated": what to use instead. */
+  replacement?: string;
+  /** Live controls for the playground; `playground` receives their values. */
+  controls?: C;
+  playground?: (values: ControlValues<C>) => ReactNode;
+}
+
+export interface Example {
+  name: string;
+  description?: string;
+  /** Rendered live in the hub (real component, real tokens). */
+  render: () => ReactNode;
+  /** Copyable snippet shown under the example. Keep it minimal and idiomatic. */
+  code: string;
+}
+
+/** Identity helper that keeps control types inferred. */
+export function defineExamples<C extends Controls>(meta: ExamplesMeta<C>, examples: Example[]) {
+  return { meta, examples };
+}

@@ -1,0 +1,214 @@
+import { accent, hued, neutral, oklch } from "./ramp";
+import type { ThemeInput, TokenDef } from "./types";
+
+/**
+ * Every token Revido Kit emits, derived from a theme.
+ *
+ * Naming is shadcn-compatible on purpose (`background`, `foreground`,
+ * `primary`, `muted-foreground`, `border` …): coding agents and shadcn
+ * snippets already speak it. Kit-specific roles extend the same families
+ * (`background-canvas`, `foreground-tertiary`, `border-subtle` …).
+ *
+ * Dark-mode rule kept from v1: a card must sit ≥ 0.06 lightness above the
+ * page AND carry a visible border, or adjacent cards on a board merge.
+ */
+
+const FEEDBACK = {
+  destructive: { hue: 27, light: [0.52, 0.19], dark: [0.71, 0.16] },
+  success: { hue: 150, light: [0.5, 0.13], dark: [0.76, 0.15] },
+  warning: { hue: 70, light: [0.5, 0.12], dark: [0.82, 0.14] },
+  info: { hue: 245, light: [0.52, 0.14], dark: [0.76, 0.12] },
+} as const;
+
+const CATEGORICAL_HUES = [264, 150, 75, 300, 27, 190, 50, 350] as const;
+
+const DENSITY = {
+  compact: { control: 28, compact: 24, row: 32 },
+  balanced: { control: 32, compact: 28, row: 36 },
+  comfortable: { control: 36, compact: 32, row: 44 },
+} as const;
+
+const px = (n: number) => `${n / 16}rem`;
+
+function color(
+  name: string,
+  path: string,
+  light: string,
+  dark: string,
+  description: string,
+  deprecated?: string,
+): TokenDef {
+  return { name, path, type: "color", light, dark, description, deprecated };
+}
+
+function shadow(theme: ThemeInput, layers: Array<[number, number, number, number, number]>): string {
+  // [y, blur, spread, lightness, alpha%] — tinted with the neutral hue.
+  return layers
+    .map(([y, blur, spread, l, a]) => `0 ${y}px ${blur}px ${spread}px ${oklch(l, 0.02, theme.neutral.hue, a / 100)}`)
+    .join(", ");
+}
+
+export function defineTokens(theme: ThemeInput): TokenDef[] {
+  const n = (step: Parameters<typeof neutral>[1], alpha?: number) => neutral(theme, step, alpha);
+  const a = (step: Parameters<typeof accent>[1], alpha?: number) => accent(theme, step, alpha);
+  /** Translucent neutral layers; the argument is a percentage. */
+  const ink = (pct: number) => n(1000, pct / 100);
+  const white = (pct: number) => n(0, pct / 100);
+  const d = DENSITY[theme.density];
+
+  const tokens: TokenDef[] = [
+    // ── Surfaces ───────────────────────────────────────────────────────────
+    color("background", "color.background.default", n(25), n(950),
+      "Main content surface (the inset panel). Default page background."),
+    color("background-canvas", "color.background.canvas", n(75), n(975),
+      "App shell behind the inset panel: sidebar and outer frame."),
+    color("background-raised", "color.background.raised", n(0), n(900),
+      "Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border."),
+    color("background-sunken", "color.background.sunken", n(100), n(975),
+      "Recessed areas inside a surface: table headers, wells, code blocks."),
+    color("background-hover", "color.background.hover", ink(4.5), white(6),
+      "Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface."),
+    color("background-active", "color.background.active", ink(8), white(10),
+      "Pressed / current-page state layer (e.g. active sidebar item)."),
+    color("background-selected", "color.background.selected", a(500, 0.1), a(500, 0.2),
+      "Selected rows and items. Accent-tinted, translucent."),
+    color("card", "color.card.default", n(0), n(900), "shadcn alias of background-raised for Card."),
+    color("card-foreground", "color.card.foreground", n(950), n(100), "Text on cards."),
+    color("popover", "color.popover.default", n(0), n(850),
+      "Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates."),
+    color("popover-foreground", "color.popover.foreground", n(950), n(100), "Text in popovers."),
+    color("secondary", "color.secondary.default", n(100), n(850), "Secondary (neutral) control fill."),
+    color("secondary-foreground", "color.secondary.foreground", n(950), n(100), "Text on secondary fills."),
+    color("muted", "color.muted.default", n(100), n(900), "Muted neutral fill for chips and placeholders."),
+    color("accent", "color.accent.default", ink(4.5), white(6),
+      "shadcn 'accent' = neutral hover fill (NOT the brand colour — that is `primary`)."),
+    color("accent-foreground", "color.accent.foreground", n(950), n(100), "Text on accent hover fills."),
+    color("background-secondary", "color.background.secondary", n(100), n(975),
+      "Legacy name used by a few call sites; same as background-sunken.", "background-sunken"),
+
+    // ── Text ───────────────────────────────────────────────────────────────
+    color("foreground", "color.foreground.default", n(950), n(100), "Primary text and icons."),
+    color("foreground-secondary", "color.foreground.secondary", n(700), n(300),
+      "Secondary text: labels, metadata that still matters. AA on every surface."),
+    color("foreground-tertiary", "color.foreground.tertiary", n(600), n(450),
+      "Tertiary text: timestamps, IDs, helper text. AA on every surface."),
+    color("foreground-quaternary", "color.foreground.quaternary", n(500), n(600),
+      "Disabled text, placeholders and decorative icons. Not for information that must be read."),
+    color("foreground-on-accent", "color.foreground.on-accent", n(0), n(0), "Text on primary / destructive fills."),
+    color("muted-foreground", "color.muted.foreground", n(600), n(450),
+      "shadcn alias of foreground-tertiary — the most-used secondary text colour."),
+
+    // ── Lines ──────────────────────────────────────────────────────────────
+    color("border", "color.border.default", ink(9), white(8), "Default hairline: dividers, card and input borders."),
+    color("border-subtle", "color.border.subtle", ink(6), white(5.5), "Quiet separators inside a surface."),
+    color("border-strong", "color.border.strong", ink(15), white(14), "Emphasised borders: hovered inputs, split views."),
+    color("input", "color.input.default", ink(15), white(12), "Form control border."),
+    color("ring", "color.ring.default", a(500), a(400),
+      "Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`."),
+
+    // ── Accent (brand) ─────────────────────────────────────────────────────
+    color("primary", "color.primary.default", a(500), a(500), "Brand accent: primary buttons, focus, selection."),
+    color("primary-foreground", "color.primary.foreground", n(0), n(0), "Text on primary fills."),
+    color("primary-hover", "color.primary.hover", a(600), a(400), "Hovered primary fill."),
+    color("primary-subtle", "color.primary.subtle", a(500, 0.1), a(500, 0.2), "Tinted accent background (badges, highlights)."),
+    color("primary-text", "color.primary.text", a(600), a(300), "Accent-coloured text and links on surfaces (AA)."),
+  ];
+
+  // ── Feedback ─────────────────────────────────────────────────────────────
+  for (const [role, spec] of Object.entries(FEEDBACK)) {
+    const [ll, lc] = spec.light;
+    const [dl, dc] = spec.dark;
+    tokens.push(
+      color(role, `color.${role}.default`, hued(ll, lc, spec.hue), hued(dl, dc, spec.hue),
+        `${role} text, icons and solid fills (AA on surfaces).`),
+      color(`${role}-subtle`, `color.${role}.subtle`, hued(0.6, 0.15, spec.hue, 0.1), hued(0.65, 0.15, spec.hue, 0.18),
+        `Soft ${role} tint for badges, callouts and the soft-tint ${role === "destructive" ? "danger button" : "chip"}.`),
+      // Dark-mode feedback colours are light enough to read as text on dark
+      // surfaces, so text ON a solid fill flips to near-black there.
+      color(`${role}-foreground`, `color.${role}.foreground`, n(0), n(1000),
+        `Text on a solid ${role} fill.`),
+    );
+  }
+
+  tokens.push(
+    color("overlay", "color.overlay.default", ink(45), n(1000, 0.6), "Modal backdrop."),
+    color("overlay-heavy", "color.overlay.heavy", ink(60), n(1000, 0.72), "Backdrop for lightboxes and focus modes."),
+
+    // ── Shell (shadcn sidebar contract) ─────────────────────────────────────
+    color("sidebar", "color.sidebar.default", n(75), n(975), "Sidebar background (= background-canvas)."),
+    color("sidebar-foreground", "color.sidebar.foreground", n(700), n(300), "Sidebar item text."),
+    color("sidebar-accent", "color.sidebar.accent", ink(8), white(10), "Active sidebar item."),
+    color("sidebar-accent-foreground", "color.sidebar.accent-foreground", n(950), n(100), "Active sidebar item text."),
+    color("sidebar-border", "color.sidebar.border", ink(6), white(5.5), "Sidebar separators."),
+    color("sidebar-ring", "color.sidebar.ring", a(500), a(400), "Sidebar focus ring."),
+
+    // ── Charts: cobalt shades first, categorical only for > 4 series ────────
+    color("chart-1", "color.chart.1", a(500), a(400), "Chart series 1 (sequential cobalt)."),
+    color("chart-2", "color.chart.2", a(300), a(200), "Chart series 2 (sequential cobalt)."),
+    color("chart-3", "color.chart.3", a(700), a(600), "Chart series 3 (sequential cobalt)."),
+    color("chart-4", "color.chart.4", a(200), a(300), "Chart series 4 (sequential cobalt)."),
+    color("chart-5", "color.chart.5", a(800), a(700), "Chart series 5 (sequential cobalt)."),
+    ...CATEGORICAL_HUES.map((hue, i) =>
+      color(`chart-cat-${i + 1}`, `color.chart.categorical.${i + 1}`, hued(0.6, 0.15, hue), hued(0.7, 0.14, hue),
+        `Categorical chart colour ${i + 1} — only when more than 4 series must be told apart.`)),
+
+    // ── Back-compat (deprecated; removed in Kit PR 6) ────────────────────────
+    color("accent-primary", "color.deprecated.accent-primary", "var(--primary)", "var(--primary)",
+      "v1 interactive blue.", "primary"),
+    color("accent-primary-foreground", "color.deprecated.accent-primary-foreground",
+      "var(--primary-foreground)", "var(--primary-foreground)", "v1 text on accent-primary.", "primary-foreground"),
+    color("control", "color.deprecated.control", n(0), n(900), "v1 control fill.", "background-raised"),
+    color("control-hover", "color.deprecated.control-hover", n(50), n(850), "v1 control hover fill.", "background-hover"),
+  );
+
+  // ── Non-colour tokens (mode-independent) ──────────────────────────────────
+  const r = theme.radius;
+  tokens.push(
+    { name: "radius-control", path: "radius.control", type: "dimension", light: px(r.control),
+      description: "Inputs, selects, menus items and other non-button controls." },
+    { name: "radius-card", path: "radius.card", type: "dimension", light: px(r.card), description: "Cards and panels." },
+    { name: "radius-dialog", path: "radius.dialog", type: "dimension", light: px(r.dialog), description: "Dialogs and sheets." },
+    { name: "radius", path: "radius.base", type: "dimension", light: px(r.card),
+      description: "shadcn base radius, kept for third-party snippets and v1 CSS. Prefer the semantic radii." },
+    { name: "radius-pill", path: "radius.pill", type: "dimension", light: "9999px",
+      description: "Buttons, chips, badges and segmented tabs (always pills)." },
+
+    { name: "shadow-card", path: "shadow.card", type: "shadow",
+      light: shadow(theme, [[1, 2, 0, 0.25, 6], [1, 3, 0, 0.25, 8]]), dark: "none",
+      description: "Card elevation. Light only — dark cards separate by lightness + border." },
+    { name: "shadow-popover", path: "shadow.popover", type: "shadow",
+      light: shadow(theme, [[2, 4, 0, 0.25, 6], [8, 24, -4, 0.25, 14]]),
+      dark: "0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%)",
+      description: "Menus, popovers, tooltips." },
+    { name: "shadow-dialog", path: "shadow.dialog", type: "shadow",
+      light: shadow(theme, [[4, 8, 0, 0.25, 6], [24, 48, -8, 0.25, 20]]),
+      dark: "0 0 0 1px oklch(1 0 0 / 7%), 0 24px 48px -8px oklch(0 0 0 / 60%)",
+      description: "Dialogs, sheets and the peek panel." },
+
+    { name: "font-sans", path: "font.family.sans", type: "fontFamily", light: theme.font.sans,
+      description: "All UI text (Inter in the Revido theme), with system fallbacks." },
+    { name: "font-mono", path: "font.family.mono", type: "fontFamily", light: theme.font.mono,
+      description: "Code blocks only. IDs and amounts use tabular-nums on the sans font." },
+
+    { name: "size-control", path: "size.control.default", type: "dimension", light: px(d.control), description: "Default control height." },
+    { name: "size-control-compact", path: "size.control.compact", type: "dimension", light: px(d.compact), description: "Compact control height (toolbars, dense tables)." },
+    { name: "size-row", path: "size.row", type: "dimension", light: px(d.row), description: "List row height." },
+
+    { name: "duration-fast", path: "motion.duration.fast", type: "duration", light: "120ms", description: "Hover, press, small fades." },
+    { name: "duration-base", path: "motion.duration.base", type: "duration", light: "180ms", description: "Menus, popovers, tab indicators." },
+    { name: "duration-slow", path: "motion.duration.slow", type: "duration", light: "260ms", description: "Large surfaces when not spring-animated." },
+    { name: "ease-standard", path: "motion.easing.standard", type: "cubicBezier", light: "cubic-bezier(0.2, 0, 0, 1)", description: "Default easing." },
+    { name: "ease-emphasized", path: "motion.easing.emphasized", type: "cubicBezier", light: "cubic-bezier(0.3, 0, 0, 1)", description: "Entering surfaces." },
+    { name: "ease-exit", path: "motion.easing.exit", type: "cubicBezier", light: "cubic-bezier(0.4, 0, 1, 1)", description: "Leaving surfaces." },
+
+    { name: "sidebar-width", path: "layout.sidebar.width", type: "dimension", light: "220px", description: "Expanded sidebar width." },
+    { name: "sidebar-width-collapsed", path: "layout.sidebar.collapsed", type: "dimension", light: "56px", description: "Collapsed sidebar rail width." },
+    { name: "header-height", path: "layout.header.height", type: "dimension", light: "48px", description: "Top bar height." },
+    { name: "drawer-width-sm", path: "layout.drawer.sm", type: "dimension", light: "clamp(340px, 35vw, 500px)", description: "Small drawer." },
+    { name: "drawer-width-md", path: "layout.drawer.md", type: "dimension", light: "clamp(420px, 40vw, 680px)", description: "Medium drawer." },
+    { name: "drawer-width-lg", path: "layout.drawer.lg", type: "dimension", light: "clamp(480px, 45vw, 860px)", description: "Large drawer." },
+    { name: "drawer-width-xl", path: "layout.drawer.xl", type: "dimension", light: "720px", description: "Extra-large drawer." },
+  );
+
+  return tokens;
+}

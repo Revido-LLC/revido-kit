@@ -1,0 +1,11 @@
+/**
+ * @revido/kit — Revido Kit components and providers.
+ *
+ * Tokens/theming: "@revido/kit/tokens". Next.js adapter: "@revido/kit/next".
+ * CSS: import "@revido/kit/css/tokens.css" and "@revido/kit/css/theme.css"
+ * after `@import "tailwindcss"` in the app's global stylesheet.
+ *
+ * Components land in Kit PR 3 (React Aria Components based).
+ */
+export { KitProvider, type KitProviderProps } from "./providers/kit-provider";
+export { springs, type SpringName } from "./motion";

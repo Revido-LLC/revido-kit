@@ -1,0 +1,45 @@
+{
+  "name": "@revido/kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Revido Kit — tokens, themes and React Aria-based components for Revido-built apps. Consumed as TypeScript source inside the monorepo.",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens": "./src/tokens/index.ts",
+    "./next": "./src/next/index.tsx",
+    "./css/tokens.css": "./src/generated/tokens.css",
+    "./css/theme.css": "./src/generated/theme.css",
+    "./tokens.json": "./src/generated/tokens.json",
+    "./email": "./src/generated/email.ts"
+  },
+  "scripts": {
+    "build": "tsx scripts/build-tokens.ts",
+    "dev": "tsx watch --clear-screen=false scripts/build-tokens.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "dependencies": {
+    "react-aria-components": "^1.22.1"
+  },
+  "devDependencies": {
+    "@revido/tsconfig": "workspace:*",
+    "@types/culori": "^4.0.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.3.0",
+    "culori": "^4.0.2",
+    "next": "^16.4.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}

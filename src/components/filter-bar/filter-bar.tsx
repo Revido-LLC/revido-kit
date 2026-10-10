@@ -93,6 +93,7 @@ function OptionList({
   onBack,
   inputRef,
   autoFocus = true,
+  fill = false,
 }: {
   field: FilterField;
   clause: FilterClause | undefined;
@@ -102,12 +103,14 @@ function OptionList({
   onBack?: () => void;
   inputRef?: Ref<HTMLInputElement>;
   autoFocus?: boolean;
+  /** Stretch to the parent's height (picker pane) instead of a 288px list. */
+  fill?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const selected = clause?.values ?? [];
   const multiple = field.multiple !== false;
   return (
-    <Command shouldFilter={!field.onSearchChange} className="h-full bg-transparent">
+    <Command shouldFilter={!field.onSearchChange} className={cn("bg-transparent", fill && "h-full min-h-0")}>
       <CommandInput
         ref={inputRef}
         autoFocus={autoFocus}
@@ -124,7 +127,7 @@ function OptionList({
           }
         }}
       />
-      <CommandList className="max-h-72 flex-1">
+      <CommandList className={cn(fill ? "max-h-none min-h-0 flex-1" : "max-h-72")}>
         <CommandEmpty>{field.loading ? "Loading…" : (field.emptyMessage ?? "No matching options.")}</CommandEmpty>
         <CommandGroup heading={multiple ? `${field.label} · any of` : field.label}>
           {field.options.map((option) => {
@@ -201,6 +204,7 @@ function FieldPicker({
     return [...map.entries()];
   }, [fields]);
 
+  const activeCount = fields.filter((f) => isFilterActive(value[f.id])).length;
   const set = (field: FilterField, optionValue: string) =>
     onChange({ ...value, [field.id]: toggle(field, value[field.id], optionValue) });
   const clear = (field: FilterField) => {
@@ -210,7 +214,8 @@ function FieldPicker({
   };
 
   return (
-    <div className="flex h-96 min-w-0">
+    <div className="flex h-96 min-w-0 flex-col">
+      <div className="flex min-h-0 flex-1">
       <Command
         value={highlighted}
         onValueChange={(v) => {
@@ -296,18 +301,39 @@ function FieldPicker({
             : null}
         </CommandList>
       </Command>
-      <div data-slot="filter-values" className="min-w-0 flex-1">
+      <div data-slot="filter-values" className="flex min-w-0 flex-1 flex-col">
         {active ? (
           <OptionList
             key={active.id}
             field={active}
             clause={value[active.id]}
             autoFocus={false}
+            fill
             inputRef={valuesInput}
             onToggle={(v) => set(active, v)}
-            onClear={() => clear(active)}
             onBack={() => fieldsInput.current?.focus()}
           />
+        ) : null}
+      </div>
+      </div>
+      {/* One footer under both panes: clear everything (filters only — sort
+          and display keep their own reset) · this field's selection. */}
+      <div
+        data-slot="filter-picker-footer"
+        className="flex h-10 shrink-0 items-center gap-2 border-t border-border-subtle px-2 text-xs text-foreground-tertiary"
+      >
+        <Button variant="ghost" size="xs" disabled={activeCount === 0} onPress={() => onChange({})}>
+          Clear all filters{activeCount > 0 ? ` (${activeCount})` : ""}
+        </Button>
+        {active && isFilterActive(value[active.id]) ? (
+          <>
+            <span className="ml-auto tabular-nums">
+              {value[active.id]!.values.length} selected in {active.label}
+            </span>
+            <Button variant="ghost" size="xs" onPress={() => clear(active)}>
+              Clear
+            </Button>
+          </>
         ) : null}
       </div>
     </div>

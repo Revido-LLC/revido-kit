@@ -81,10 +81,19 @@ describe("FilterBar", () => {
     fireEvent.click(valuesPane().getByRole("option", { name: /In progress/ }));
     fireEvent.click(valuesPane().getByRole("option", { name: /Todo/ }));
     expect(onChange).toHaveBeenLastCalledWith({ status: { operator: "is", values: ["doing", "todo"] } });
-    expect(valuesPane().getByText("2 selected")).toBeInTheDocument();
+    expect(screen.getByText("2 selected in Status")).toBeInTheDocument();
     expect(fieldsPane().getByRole("option", { name: /Status/ })).toHaveTextContent("2");
-    fireEvent.click(valuesPane().getByRole("button", { name: "Clear" }));
+    press(screen.getByRole("button", { name: "Clear" }));
     expect(onChange).toHaveBeenLastCalledWith({});
+  });
+
+  it("clears every filter from the picker footer", () => {
+    const onChange = vi.fn();
+    render(<Harness initial={{ status: { values: ["doing"] }, priority: { values: ["high"] } }} onChange={onChange} />);
+    press(screen.getByRole("button", { name: "Filter, 2 active" }));
+    press(screen.getByRole("button", { name: "Clear all filters (2)" }));
+    expect(onChange).toHaveBeenLastCalledWith({});
+    expect(screen.getByRole("button", { name: "Clear all filters" })).toBeDisabled();
   });
 
   it("moves between panes with the arrow keys", () => {

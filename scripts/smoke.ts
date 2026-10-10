@@ -5,13 +5,14 @@
  *   pnpm --filter @revido-llc/kit smoke        (KEEP_SMOKE=1 keeps the temp dir)
  *
  * 1. `pnpm pack` (prepack builds dist/) into a temp dir outside the repo.
- * 2. Check the tarball: only dist/ + fonts/, exports point at dist/, the
+ * 2. Check the tarball: only dist/ + fonts/ + eslint/, exports point at shipped files, the
  *    manifest is publishable (publint) and its types resolve (attw).
  * 3. Install it into two fresh apps — Next.js 16 with pnpm (strict layout,
  *    no transpilePackages) and Vite with npm (hoisted layout) — and build them.
- * 4. Node checks: one React Aria copy, plain Node can import the ESM entries,
+ * 4. Lint a deliberately bad Next.js fixture and assert the Kit instructions.
+ * 5. Node checks: one React Aria copy, plain Node can import the ESM entries,
  *    Vite emitted the font files.
- * 5. Playwright (smoke/kit.spec.ts) against both running apps.
+ * 6. Playwright (smoke/kit.spec.ts) against both running apps.
  */
 import { execFileSync, type ExecFileSyncOptions } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -37,9 +38,9 @@ function fail(problems: string[]): never {
 
 function checkTarball(tgz: string) {
   const entries = output("tar", ["-tzf", tgz]).trim().split("\n");
-  const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|dist\/.+\.(js|d\.ts|css|json)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
+  const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|dist\/.+\.(js|d\.ts|css|json)|eslint\/index\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
   const problems = entries.filter((e) => !allowed.test(e)).map((e) => `unexpected file in tarball: ${e}`);
-  for (const must of ["package/dist/index.js", "package/dist/next/font.js", "package/dist/css/index.css", "package/fonts/InterVariable.woff2"]) {
+  for (const must of ["package/dist/index.js", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/fonts/InterVariable.woff2"]) {
     if (!entries.includes(must)) problems.push(`tarball is missing ${must}`);
   }
 
@@ -57,7 +58,27 @@ function checkTarball(tgz: string) {
   if (problems.length) fail(problems);
 
   run(join(BIN, "publint"), ["--strict"], { cwd: join(extract, "package") });
-  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./tokens", "./next", "./next/font", "./email"]);
+  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./tokens", "./next", "./next/font", "./email", "./eslint"]);
+}
+
+function checkLint(nextDir: string) {
+  let status = 0;
+  let result = "";
+  try {
+    result = output("pnpm", ["exec", "eslint", "lint-fixture"], { cwd: nextDir });
+  } catch (error) {
+    const failed = error as { status?: number; stdout?: Buffer | string; stderr?: Buffer | string };
+    if (typeof failed.status !== "number") throw error;
+    status = failed.status;
+    result = `${failed.stdout?.toString() ?? ""}\n${failed.stderr?.toString() ?? ""}`;
+  }
+  const problems: string[] = [];
+  if (status === 0) problems.push("bad Next.js lint fixture unexpectedly passed");
+  for (const expected of ["Raw Tailwind palette color", "text-primary-text", "Native form/table element"]) {
+    if (!result.includes(expected)) problems.push(`lint output is missing ${JSON.stringify(expected)}`);
+  }
+  if (problems.length) fail([...problems, `lint output:\n${result}`]);
+  console.log("[kit smoke] ✓ lint fixture fails with all three Kit instructions");
 }
 
 function stageFixture(name: "next" | "vite", tgz: string) {
@@ -98,6 +119,7 @@ function main() {
   const viteDir = stageFixture("vite", tgz);
   run("pnpm", ["install", "--ignore-workspace", "--no-frozen-lockfile"], { cwd: nextDir });
   run("pnpm", ["build"], { cwd: nextDir, env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" } });
+  checkLint(nextDir);
   run("npm", ["install", "--no-audit", "--no-fund"], { cwd: viteDir });
   run("npm", ["run", "build"], { cwd: viteDir });
 

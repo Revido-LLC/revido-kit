@@ -14,7 +14,8 @@
   ],
   "files": [
     "dist",
-    "fonts"
+    "fonts",
+    "eslint"
   ],
   "exports": {
     ".": "./src/index.ts",
@@ -31,7 +32,11 @@
     "./examples": "./src/generated/examples.ts",
     "./registry.json": "./src/generated/registry.json",
     "./docs.json": "./src/generated/docs/index.json",
-    "./fonts/*": "./fonts/*"
+    "./fonts/*": "./fonts/*",
+    "./eslint": {
+      "types": "./eslint/index.d.ts",
+      "default": "./eslint/index.js"
+    }
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
@@ -66,6 +71,10 @@
       "./css/fonts.css": "./dist/css/fonts.css",
       "./tokens.json": "./dist/tokens.json",
       "./fonts/*": "./fonts/*",
+      "./eslint": {
+        "types": "./eslint/index.d.ts",
+        "default": "./eslint/index.js"
+      },
       "./package.json": "./package.json"
     }
   },
@@ -85,10 +94,18 @@
     "react": "^19",
     "react-dom": "^19",
     "tailwindcss": "^4.1",
-    "next": "^16"
+    "next": "^16",
+    "eslint": "^9",
+    "eslint-plugin-better-tailwindcss": "^4.9.0"
   },
   "peerDependenciesMeta": {
     "next": {
+      "optional": true
+    },
+    "eslint": {
+      "optional": true
+    },
+    "eslint-plugin-better-tailwindcss": {
       "optional": true
     }
   },
@@ -116,6 +133,8 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "culori": "^4.0.2",
+    "eslint": "^9",
+    "eslint-plugin-better-tailwindcss": "^4.9.0",
     "jsdom": "^29.0.0",
     "lucide-react": "^1.54.0",
     "motion": "^14.0.0",

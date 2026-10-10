@@ -67,6 +67,24 @@ Next.js doesn't need `transpilePackages` for the published package (the smoke
 test builds without it). Server components can import pure components (Badge,
 Card, `cn`…) from the root; interactive ones are client components already.
 
+## Lint
+
+Install the optional ESLint peers in your app:
+
+```bash
+pnpm add -D eslint eslint-plugin-better-tailwindcss
+```
+
+```js
+// eslint.config.mjs
+import { kitEslint } from "@revido-llc/kit/eslint";
+export default [...kitEslint({ tailwindEntry: "src/app/globals.css", allowRawScales: ["src/charts/**"] })];
+```
+
+The rules are the same ones the Revido ERP runs. Messages are written as fix
+instructions for people and coding agents; `eslint --fix` applies the safe
+rewrites.
+
 ## Fonts
 
 | Family | Used for | Where it comes from |

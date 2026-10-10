@@ -72,8 +72,8 @@ export function SearchField({
         <Input placeholder={placeholder} className={fieldInputClassName} />
         <AriaButton
           className={cn(
-            "inline-flex size-5 shrink-0 cursor-default items-center justify-center rounded-sm text-foreground-tertiary outline-none",
-            "hover:bg-background-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35",
+            "inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
+            "hover:bg-background-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed",
             "group-data-[empty]/search:invisible [&_svg]:size-3.5",
           )}
         >

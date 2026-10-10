@@ -10,9 +10,9 @@ export const inputStyles = cn(
   "w-full min-w-0 rounded-control border border-input bg-background-raised px-2.5 text-body text-foreground",
   "placeholder:text-foreground-quaternary selection:bg-primary selection:text-primary-foreground",
   "transition-[border-color,box-shadow,background-color] duration-(--duration-fast) ease-standard",
-  "outline-none hover:border-border-strong focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/35",
-  "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/25",
-  "data-invalid:border-destructive data-invalid:focus-visible:ring-destructive/25",
+  "outline-none hover:border-border-strong focus:border-ring focus:ring-3 focus:ring-ring/35",
+  "aria-invalid:border-destructive aria-invalid:focus:ring-destructive/25",
+  "data-invalid:border-destructive data-invalid:focus:ring-destructive/25",
   "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
 );
 

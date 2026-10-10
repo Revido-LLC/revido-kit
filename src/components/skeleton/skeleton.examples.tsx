@@ -12,7 +12,7 @@ export const { meta, examples } = defineExamples(
       "Inside buttons — Button `loading` shows a spinner.",
       "Errors or empty results — show the error or empty state.",
     ],
-    tokens: ["background-sunken", "radius-control"],
+    tokens: ["background-active", "radius-control"],
     related: ["Spinner", "Card"],
     controls: { lines: { type: "number", default: 3, min: 1, max: 8 } },
     playground: ({ lines }) => (

@@ -12,7 +12,8 @@ describe("Skeleton", () => {
     expect(el.getAttribute("aria-hidden")).toBe("true");
     expect(el.className).toContain("animate-pulse");
     expect(el.className).toContain("motion-reduce:animate-none");
-    expect(el.className).toContain("bg-background-sunken");
+    expect(el.className).toContain("bg-background-active");
+    expect(el.className).not.toContain("bg-background-sunken");
     expect(el.className).toContain("h-4");
   });
 

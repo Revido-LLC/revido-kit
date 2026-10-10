@@ -43,14 +43,35 @@ Don't nest cards, and don't use one just to add a border around a list
 Header (title, description, action), content and footer. Parts own horizontal padding.
 
 ```tsx
-<Card className="gap-4 py-5">
+<Card className="w-96 gap-4 py-5">
   <CardHeader>
     <CardTitle>Open proposals</CardTitle>
     <CardDescription>Sent in the last 30 days</CardDescription>
-    <CardAction><Button variant="ghost" size="icon-sm" aria-label="More"><MoreHorizontal /></Button></CardAction>
+    <CardAction>
+      <Button variant="ghost" size="icon-sm" aria-label="More">
+        <MoreHorizontal />
+      </Button>
+    </CardAction>
   </CardHeader>
-  <CardContent>…</CardContent>
-  <CardFooter><Button size="sm">Review</Button></CardFooter>
+  <CardContent className="flex flex-col gap-3">
+    <div className="flex items-baseline gap-2">
+      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+      <Badge variant="soft" tone="success">+12% vs last month</Badge>
+    </div>
+    <div className="flex items-center justify-between">
+      <AvatarGroup max={3} size="sm">
+        <Avatar name="Ana Silva" />
+        <Avatar name="Bram de Vries" />
+        <Avatar name="Chloé Martin" />
+        <Avatar name="Daan Jansen" />
+      </AvatarGroup>
+      <span className="text-xs text-foreground-tertiary">4 awaiting a reply</span>
+    </div>
+  </CardContent>
+  <CardFooter>
+    <Button size="sm" variant="ghost">Dismiss</Button>
+    <Button size="sm">Review</Button>
+  </CardFooter>
 </Card>
 ```
 

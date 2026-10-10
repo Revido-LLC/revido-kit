@@ -21,7 +21,7 @@ import { cn } from "../../lib/cn";
  */
 export const fieldStyles = {
   /** Vertical stack: label, control, description, error. */
-  root: "group/field flex min-w-0 flex-col gap-1.5",
+  root: "group/field relative flex min-w-0 flex-col gap-1.5",
   label:
     "w-fit cursor-default text-xs font-medium text-foreground-secondary group-data-[disabled]/field:opacity-50",
   description: "text-xs text-foreground-tertiary",

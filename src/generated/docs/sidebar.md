@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { Sidebar, SidebarProvider, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarItem, SidebarSection, SidebarToggle, useSidebar } from "@revido-llc/kit";`
+- Import: `import { Sidebar, SidebarProvider, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarItem, SidebarSection, SidebarToggle, SidebarTrigger, useSidebar } from "@revido-llc/kit";`
 - Live docs: /design/components/sidebar
 
 App navigation sidebar: full width (`--sidebar-width`, 220px) or a 48px icon
@@ -12,6 +12,7 @@ rail (`--sidebar-width-collapsed`) where every item keeps its label as a
 tooltip. A collapsed sidebar can *peek* — open at full width over the
 content — from a section icon; it closes on Escape, on leaving it or after
 navigating.
+Below the md breakpoint it renders as an off-canvas sheet opened by `SidebarTrigger`; items close it after navigating.
 
 Compose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /
 `SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a
@@ -63,6 +64,23 @@ navigation — use Tabs or a list.
 ```tsx
 <SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>
   <Sidebar aria-label="Main">…</Sidebar>
+</SidebarProvider>
+```
+
+### Mobile
+
+Below 768px the sidebar is a sheet: place SidebarTrigger in your header.
+
+```tsx
+<SidebarProvider>
+  <div className="flex h-12 items-center gap-2 border-b border-border px-2">
+    <SidebarTrigger className="inline-flex" />
+    <span>Acme</span>
+  </div>
+  <Sidebar aria-label="Main">
+    <Brand />
+    <SidebarContent>…</SidebarContent>
+  </Sidebar>
 </SidebarProvider>
 ```
 

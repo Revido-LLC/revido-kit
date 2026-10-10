@@ -227,7 +227,7 @@ export function DialogBody({ className, ...props }: HTMLAttributes<HTMLDivElemen
   );
 }
 
-/** Action row (right-aligned). One primary action, rightmost. */
+/** Actions right-aligned; primary action last (rightmost). */
 export function DialogFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div

@@ -19,7 +19,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Simulated navigation",
-      description: "Watch the very top of the window. Fast work (< 120ms) shows nothing.",
+      description: "The bar runs along the top of this preview (in an app it pins to the top of the viewport). Fast work (< 120ms) shows nothing.",
       render: () => <Simulation />,
       code: `<TopProgressBar active={isNavigating} />
 // Next.js root layout:
@@ -30,19 +30,27 @@ export const { meta, examples } = defineExamples(
 
 function Simulation() {
   const [active, setActive] = useState(false);
+  const [status, setStatus] = useState<string | null>(null);
   const run = (ms: number) => {
+    setStatus(ms >= 120 ? `Loading… (${ms / 1000}s)` : null);
     setActive(true);
-    setTimeout(() => setActive(false), ms);
+    setTimeout(() => {
+      setActive(false);
+      setStatus(ms >= 120 ? `Done in ${ms / 1000}s` : `Done in ${ms}ms — no bar: it finished before the 120ms delay`);
+    }, ms);
   };
   return (
-    <div className="flex gap-2">
-      <TopProgressBar active={active} />
-      <Button variant="outline" onPress={() => run(1500)}>
-        Slow (1.5s)
-      </Button>
-      <Button variant="outline" onPress={() => run(80)}>
-        Fast (80ms)
-      </Button>
+    <div className="relative flex w-72 flex-col items-center gap-2 overflow-hidden rounded-control pt-4">
+      <TopProgressBar active={active} className="absolute" />
+      <div className="flex gap-2">
+        <Button variant="outline" onPress={() => run(1500)}>
+          Slow (1.5s)
+        </Button>
+        <Button variant="outline" onPress={() => run(80)}>
+          Fast (80ms)
+        </Button>
+      </div>
+      <p role="status" aria-live="polite" className="min-h-4 text-xs text-foreground-tertiary">{status}</p>
     </div>
   );
 }

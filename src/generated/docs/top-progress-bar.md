@@ -38,7 +38,7 @@ button work (use Button `loading`).
 
 ### Simulated navigation
 
-Watch the very top of the window. Fast work (< 120ms) shows nothing.
+The bar runs along the top of this preview (in an app it pins to the top of the viewport). Fast work (< 120ms) shows nothing.
 
 ```tsx
 <TopProgressBar active={isNavigating} />

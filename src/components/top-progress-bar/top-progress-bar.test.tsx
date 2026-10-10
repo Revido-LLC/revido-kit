@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TopProgressBar } from "./top-progress-bar";
+import { examples } from "./top-progress-bar.examples";
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => {
@@ -35,6 +36,41 @@ describe("TopProgressBar", () => {
     const later = Number(bar()!.getAttribute("aria-valuenow"));
     expect(later).toBeGreaterThan(start);
     expect(later).toBeLessThanOrEqual(90);
+  });
+
+  it("can be positioned inside a preview instead of at viewport top", () => {
+    render(<TopProgressBar active className="absolute" />);
+    act(() => vi.advanceTimersByTime(130));
+    const progress = document.querySelector('[data-slot="top-progress-bar"]')!;
+    expect(progress.className).toContain("absolute");
+    expect(progress.className).not.toContain("fixed");
+  });
+
+  it("keeps the simulated navigation bar inside its preview", () => {
+    const simulation = examples.find((example) => example.name === "Simulated navigation")!;
+    const { container } = render(simulation.render());
+    fireEvent.click(screen.getByRole("button", { name: "Slow (1.5s)" }));
+    act(() => vi.advanceTimersByTime(130));
+    const progress = container.querySelector('[data-slot="top-progress-bar"]')!;
+    expect(progress.className).toContain("absolute");
+    expect(progress.className).not.toContain("fixed");
+  });
+
+  it("explains fast navigation and reports slow navigation progress", () => {
+    const simulation = examples.find((example) => example.name === "Simulated navigation")!;
+    const { container } = render(simulation.render());
+
+    fireEvent.click(screen.getByRole("button", { name: "Fast (80ms)" }));
+    act(() => vi.advanceTimersByTime(100));
+    expect(screen.getByRole("status")).toHaveTextContent("no bar");
+    expect(container.querySelector('[data-slot="top-progress-bar"]')).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Slow (1.5s)" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Loading");
+    act(() => vi.advanceTimersByTime(200));
+    expect(container.querySelector('[data-slot="top-progress-bar"]')).not.toBeNull();
+    act(() => vi.advanceTimersByTime(1500));
+    expect(screen.getByRole("status")).toHaveTextContent("Done in 1.5s");
   });
 
   it("completes, fades and unmounts when it turns inactive", () => {

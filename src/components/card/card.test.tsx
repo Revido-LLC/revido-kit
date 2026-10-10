@@ -6,6 +6,10 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
 afterEach(cleanup);
 
 describe("Card", () => {
+  it("right-aligns footer actions", () => {
+    const { container } = render(<CardFooter>Actions</CardFooter>);
+    expect(container.querySelector('[data-slot="card-footer"]')?.className).toContain("justify-end");
+  });
   it("keeps the shadcn data-slot anatomy", () => {
     const { container } = render(
       <Card>

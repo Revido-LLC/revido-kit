@@ -7,8 +7,9 @@
 - Import: `import { DatePicker, DateRangePicker } from "@revido-llc/kit";`
 - Live docs: /design/components/date-picker
 
-A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL)
-and a calendar popover. 32px, 6px radius. Values are
+A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),
+optionally shown as "Sep 26th, 2026" or "26 Sep, 2026" when not editing
+(`displayFormat`), and a calendar popover. 32px, 6px radius. Values are
 `@internationalized/date` objects; `minValue`, `maxValue` and
 `isDateUnavailable` constrain both typing and the calendar.
 
@@ -39,6 +40,7 @@ period use DateRangePicker; for an always-visible month use Calendar.
 | `className` | `string` |  | Classes for the root (label + field + help). |
 | `controlClassName` | `string` |  | Classes for the bordered field. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
+| `displayFormat` | `DisplayFormat` | `"numeric"` | How the chosen date reads when the field isn't being edited. `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL). `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only). `day-month`: "26 Sep, 2026". Focusing the field always shows the typeable segments, so typing and screen readers work the same in every format. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `size` | `FieldSize` | `"md"` | `md` 32px (default) or `compact` 28px. |
@@ -63,6 +65,14 @@ period use DateRangePicker; for an always-visible month use Calendar.
 
 ```tsx
 <DatePicker label="Due date" value={date} onChange={setDate} />
+```
+
+### Display formats
+
+Shown when the field isn't being edited; focus it to type.
+
+```tsx
+<DatePicker label="Due" displayFormat="month-day" defaultValue={parseDate("2026-09-26")} />
 ```
 
 ### Range

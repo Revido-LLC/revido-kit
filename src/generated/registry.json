@@ -649,10 +649,11 @@
       "component": "Calendar",
       "category": "forms",
       "status": "beta",
-      "description": "Month grid for one date; locale-aware week start, cobalt today marker and selection. RangeCalendar picks a period.",
-      "docs": "A month grid for picking one date. Week start, weekday names and month\nnames follow the locale (KitProvider `locale`); today is marked in cobalt\nwith a dot; the selection is a cobalt fill. Arrow keys move by day/week,\nPage Up/Down by month, Home/End to week edges.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects (`parseDate(\"2026-10-10\")`, `today(tz)`).",
+      "description": "Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.",
+      "docs": "A month grid for picking one date. Click the month or year in the header\nto jump (12-month and 20-year pickers); week start, weekday and month names\nfollow the locale (KitProvider `locale`). Today is cobalt with a dot, the\nselection a cobalt cap; a footer shows the choice and a Today shortcut.\nArrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects (`parseDate(\"2026-10-10\")`, `today(tz)`).",
       "whenToUse": [
-        "Inline date picking where the calendar is the main input (scheduling, availability)."
+        "Inline date picking where the calendar is the main input (scheduling, availability).",
+        "Reporting periods: RangeCalendar with `presets` and `visibleMonths={2}`."
       ],
       "whenNotToUse": [
         "Dates inside forms — use DatePicker / DateRangePicker (they open this in a popover)."
@@ -661,7 +662,8 @@
         "Arrows — day / week",
         "Page Up / Page Down — month",
         "Home / End — week edges",
-        "Enter — select"
+        "Enter — select",
+        "Esc — leave the month / year picker"
       ],
       "tokens": [
         "primary",
@@ -669,7 +671,10 @@
         "primary-subtle",
         "primary-text",
         "background-hover",
+        "background-selected",
         "foreground-tertiary",
+        "foreground-quaternary",
+        "border-subtle",
         "radius-control"
       ],
       "related": [
@@ -680,6 +685,33 @@
         "RangeCalendar"
       ],
       "controls": {
+        "mode": {
+          "type": "select",
+          "options": [
+            "single",
+            "range"
+          ],
+          "default": "single"
+        },
+        "visibleMonths": {
+          "type": "select",
+          "options": [
+            "1",
+            "2"
+          ],
+          "default": "1",
+          "description": "Months side by side"
+        },
+        "presets": {
+          "type": "boolean",
+          "default": false,
+          "description": "Quick ranges (range mode)"
+        },
+        "showFooter": {
+          "type": "boolean",
+          "default": true,
+          "description": "Summary + Today"
+        },
         "locale": {
           "type": "select",
           "options": [
@@ -699,16 +731,22 @@
       "examples": [
         {
           "name": "Single date",
-          "description": "Today is cobalt with a dot; Monday starts the week in nl-NL.",
+          "description": "Today is cobalt with a dot; Monday starts the week in nl-NL; the footer shows the choice and a Today shortcut.",
           "code": "<Calendar aria-label=\"Due date\" value={date} onChange={setDate} />"
         },
         {
-          "name": "Range",
-          "code": "<RangeCalendar aria-label=\"Sprint\" value={range} onChange={setRange} />"
+          "name": "Jump to a month or year",
+          "description": "Click the month or the year in the header. Picking a year opens its months; Esc goes back to the days.",
+          "code": "<Calendar aria-label=\"Start date\" value={date} onChange={setDate} />"
+        },
+        {
+          "name": "Range with presets",
+          "description": "Two months side by side, quick ranges on the left; the band previews while you hover after the first click.",
+          "code": "<RangeCalendar aria-label=\"Reporting period\" visibleMonths={2} presets value={range} onChange={setRange} />\n// Your own (translated) presets:\n<RangeCalendar presets={[{ label: \"Deze week\", range: (t) => ({ start: startOfWeek(t, \"nl-NL\"), end: t }) }]} />"
         },
         {
           "name": "Constraints",
-          "description": "`minValue` and `isDateUnavailable` (weekends struck through).",
+          "description": "`minValue` and `isDateUnavailable` (weekends struck through); months before the minimum are disabled in the month picker.",
           "code": "<Calendar minValue={today(tz)} isDateUnavailable={(d) => isWeekend(d, locale)} />"
         }
       ],
@@ -724,6 +762,22 @@
           "type": "string",
           "required": false,
           "description": "Shown under the grid while the value is invalid.",
+          "source": "kit"
+        },
+        {
+          "name": "showFooter",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "The \"Today\" button and selection summary under the grid. Default true.",
+          "source": "kit"
+        },
+        {
+          "name": "visibleMonths",
+          "type": "3 | 1 | 2",
+          "required": false,
+          "default": "1",
+          "description": "Months shown side by side (1–3). Default 1.",
           "source": "kit"
         },
         {
@@ -759,14 +813,6 @@
           "type": "T",
           "required": false,
           "description": "The current value (controlled).",
-          "source": "react-aria"
-        },
-        {
-          "name": "visibleDuration",
-          "type": "DateDuration",
-          "required": false,
-          "default": "{ months: 1 }",
-          "description": "The amount of days that will be displayed at once. This affects how pagination works.",
           "source": "react-aria"
         }
       ]
@@ -828,7 +874,7 @@
         {
           "name": "Anatomy",
           "description": "Header (title, description, action), content and footer. Parts own horizontal padding.",
-          "code": "<Card className=\"gap-4 py-5\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction><Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\"><MoreHorizontal /></Button></CardAction>\n  </CardHeader>\n  <CardContent>…</CardContent>\n  <CardFooter><Button size=\"sm\">Review</Button></CardFooter>\n</Card>"
+          "code": "<Card className=\"w-96 gap-4 py-5\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n        <MoreHorizontal />\n      </Button>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
         },
         {
           "name": "Interactive",
@@ -1453,7 +1499,7 @@
       "category": "forms",
       "status": "beta",
       "description": "Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.",
-      "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL)\nand a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.",
+      "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),\noptionally shown as \"Sep 26th, 2026\" or \"26 Sep, 2026\" when not editing\n(`displayFormat`), and a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.",
       "whenToUse": [
         "Dates in forms and filters (due date, invoice date).",
         "Periods — DateRangePicker."
@@ -1493,6 +1539,15 @@
           ],
           "default": "md"
         },
+        "displayFormat": {
+          "type": "select",
+          "options": [
+            "numeric",
+            "month-day",
+            "day-month"
+          ],
+          "default": "numeric"
+        },
         "locale": {
           "type": "select",
           "options": [
@@ -1513,6 +1568,11 @@
         {
           "name": "Date (nl-NL)",
           "code": "<DatePicker label=\"Due date\" value={date} onChange={setDate} />"
+        },
+        {
+          "name": "Display formats",
+          "description": "Shown when the field isn't being edited; focus it to type.",
+          "code": "<DatePicker label=\"Due\" displayFormat=\"month-day\" defaultValue={parseDate(\"2026-09-26\")} />"
         },
         {
           "name": "Range",
@@ -1543,6 +1603,14 @@
           "type": "ReactNode",
           "required": false,
           "description": "One short sentence of help under the control.",
+          "source": "kit"
+        },
+        {
+          "name": "displayFormat",
+          "type": "DisplayFormat",
+          "required": false,
+          "default": "\"numeric\"",
+          "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nFocusing the field always shows the typeable segments, so typing and\nscreen readers work the same in every format.",
           "source": "kit"
         },
         {
@@ -1672,7 +1740,7 @@
       "slug": "dialog",
       "component": "Dialog",
       "category": "overlays",
-      "status": "beta",
+      "status": "stable",
       "description": "Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.",
       "docs": "Modal dialog: a focused task or decision that blocks the page until done.\n10px radius, popover surface, dimmed backdrop, zoom/fade in (reduced motion:\nnone). Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,\n`DialogBody` and `DialogFooter`; `DialogClose` closes it.\n\nPut it inside a `DialogTrigger` next to its trigger button, or control it with\n`isOpen`/`onOpenChange`. Not for confirmations (use `AlertDialog`), side panels\n(use `Sheet`) or light contextual content (use `Popover`).",
       "whenToUse": [
@@ -3079,7 +3147,8 @@
       "examples": [
         {
           "name": "Quick edit",
-          "code": "<PopoverTrigger>\n  <Button variant=\"outline\" size=\"sm\">Estimate: 3 pts</Button>\n  <Popover aria-label=\"Edit estimate\">…<DialogClose size=\"sm\">Done</DialogClose></Popover>\n</PopoverTrigger>"
+          "description": "Pick a value: it saves and closes. The current value is highlighted.",
+          "code": "const [points, setPoints] = useState(3);\nconst [open, setOpen] = useState(false);\n<PopoverTrigger isOpen={open} onOpenChange={setOpen}>\n  <Button variant=\"outline\" size=\"sm\">Estimate: {points} pts</Button>\n  <Popover aria-label=\"Edit estimate\">\n    {[1, 2, 3, 5, 8].map((v) => (\n      <Button key={v} variant={v === points ? \"primary\" : \"outline\"} aria-pressed={v === points}\n        onPress={() => { setPoints(v); setOpen(false); }}>{v}</Button>\n    ))}\n  </Popover>\n</PopoverTrigger>"
         },
         {
           "name": "Placements",
@@ -3546,7 +3615,7 @@
         {
           "name": "List + peek",
           "description": "Persist with onLayoutChanged (fires when a drag ends) → cookie → defaultLayout.",
-          "code": "<ResizableGroup\n  id=\"tasks\"\n  defaultLayout={savedLayout}\n  onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie(\"tasks-layout\", layout)}\n>\n  <ResizablePanel id=\"list\" defaultSize=\"60%\" minSize=\"240px\">…</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel id=\"peek\" minSize=\"280px\">…</ResizablePanel>\n</ResizableGroup>"
+          "code": "<ResizableGroup\n  id=\"tasks\"\n  defaultLayout={savedLayout}\n  onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie(\"tasks-layout\", layout)}\n>\n  <ResizablePanel id=\"list\" defaultSize=\"60%\" minSize=\"200px\">…</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel id=\"peek\" minSize=\"240px\">…</ResizablePanel>\n</ResizableGroup>"
         }
       ],
       "props": [
@@ -3723,7 +3792,7 @@
         },
         {
           "name": "inputMode",
-          "type": "\"search\" | \"text\" | \"none\" | \"url\" | \"tel\" | \"email\" | \"numeric\" | \"decimal\"",
+          "type": "\"search\" | \"text\" | \"none\" | \"numeric\" | \"url\" | \"tel\" | \"email\" | \"decimal\"",
           "required": false,
           "description": "Hints at the type of data that might be entered by the user while editing the element or its\ncontents. See\n[MDN](https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute).",
           "source": "react-aria"
@@ -4167,7 +4236,7 @@
       "slug": "sheet",
       "component": "Sheet",
       "category": "overlays",
-      "status": "beta",
+      "status": "stable",
       "description": "Side panel that springs in from an edge; modal by default, non-modal for the peek panel.",
       "docs": "Side panel that slides in from an edge with the `panel` spring: record\ndetails, long forms, filters. Composes with `SheetHeader`, `SheetTitle`,\n`SheetDescription`, `SheetBody`, `SheetFooter` and `SheetClose`.\n\nAnimates with `m` from motion/react — the app must provide `LazyMotion`\n(and `MotionConfig reducedMotion=\"user\"`); reduced motion is also honoured\nhere. Use inside a `DialogTrigger` or control with `isOpen`. Not for short\ndecisions (use `Dialog`/`AlertDialog`).",
       "whenToUse": [
@@ -4334,7 +4403,7 @@
       "category": "navigation",
       "status": "stable",
       "description": "App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.",
-      "docs": "App navigation sidebar: full width (`--sidebar-width`, 220px) or a 48px icon\nrail (`--sidebar-width-collapsed`) where every item keeps its label as a\ntooltip. A collapsed sidebar can *peek* — open at full width over the\ncontent — from a section icon; it closes on Escape, on leaving it or after\nnavigating.\n\nCompose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /\n`SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a\n`SidebarProvider`. Place it in a flex row (it stretches to the row's\nheight); the app positions that row (fixed full-height frame, sticky, or a\ngrid column). Not for in-page section\nnavigation — use Tabs or a list.",
+      "docs": "App navigation sidebar: full width (`--sidebar-width`, 220px) or a 48px icon\nrail (`--sidebar-width-collapsed`) where every item keeps its label as a\ntooltip. A collapsed sidebar can *peek* — open at full width over the\ncontent — from a section icon; it closes on Escape, on leaving it or after\nnavigating.\nBelow the md breakpoint it renders as an off-canvas sheet opened by `SidebarTrigger`; items close it after navigating.\n\nCompose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /\n`SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a\n`SidebarProvider`. Place it in a flex row (it stretches to the row's\nheight); the app positions that row (fixed full-height frame, sticky, or a\ngrid column). Not for in-page section\nnavigation — use Tabs or a list.",
       "whenToUse": [
         "The primary navigation of an app shell (one per app).",
         "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load."
@@ -4372,6 +4441,7 @@
         "SidebarItem",
         "SidebarSection",
         "SidebarToggle",
+        "SidebarTrigger",
         "useSidebar"
       ],
       "controls": {
@@ -4393,6 +4463,11 @@
           "name": "Icon rail",
           "description": "48px rail: icons only, labels as right-hand tooltips (and still in the accessible name). Click Admin to peek.",
           "code": "<SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>\n  <Sidebar aria-label=\"Main\">…</Sidebar>\n</SidebarProvider>"
+        },
+        {
+          "name": "Mobile",
+          "description": "Below 768px the sidebar is a sheet: place SidebarTrigger in your header.",
+          "code": "<SidebarProvider>\n  <div className=\"flex h-12 items-center gap-2 border-b border-border px-2\">\n    <SidebarTrigger className=\"inline-flex\" />\n    <span>Acme</span>\n  </div>\n  <Sidebar aria-label=\"Main\">\n    <Brand />\n    <SidebarContent>…</SidebarContent>\n  </Sidebar>\n</SidebarProvider>"
         },
         {
           "name": "Framework links",
@@ -4431,7 +4506,7 @@
       ],
       "keyboard": [],
       "tokens": [
-        "background-sunken",
+        "background-active",
         "radius-control"
       ],
       "related": [
@@ -5660,7 +5735,7 @@
       "examples": [
         {
           "name": "Simulated navigation",
-          "description": "Watch the very top of the window. Fast work (< 120ms) shows nothing.",
+          "description": "The bar runs along the top of this preview (in an app it pins to the top of the viewport). Fast work (< 120ms) shows nothing.",
           "code": "<TopProgressBar active={isNavigating} />\n// Next.js root layout:\n<NextTopProgressBar />"
         }
       ],

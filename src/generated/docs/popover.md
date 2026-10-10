@@ -65,10 +65,19 @@ Put it inside a `DialogTrigger` after the trigger button (or pass
 
 ### Quick edit
 
+Pick a value: it saves and closes. The current value is highlighted.
+
 ```tsx
-<PopoverTrigger>
-  <Button variant="outline" size="sm">Estimate: 3 pts</Button>
-  <Popover aria-label="Edit estimate">…<DialogClose size="sm">Done</DialogClose></Popover>
+const [points, setPoints] = useState(3);
+const [open, setOpen] = useState(false);
+<PopoverTrigger isOpen={open} onOpenChange={setOpen}>
+  <Button variant="outline" size="sm">Estimate: {points} pts</Button>
+  <Popover aria-label="Edit estimate">
+    {[1, 2, 3, 5, 8].map((v) => (
+      <Button key={v} variant={v === points ? "primary" : "outline"} aria-pressed={v === points}
+        onPress={() => { setPoints(v); setOpen(false); }}>{v}</Button>
+    ))}
+  </Popover>
 </PopoverTrigger>
 ```
 

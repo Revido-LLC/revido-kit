@@ -11,7 +11,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Sheet",
     category: "overlays",
-    status: "beta",
+    status: "stable",
     description: "Side panel that springs in from an edge; modal by default, non-modal for the peek panel.",
     whenToUse: [
       "Record details or edits next to the list the user came from.",

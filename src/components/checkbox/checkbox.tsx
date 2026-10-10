@@ -145,11 +145,11 @@ export function Checkbox({
         className={(state) =>
           hasLabel
             ? cn(
-                "group/checkbox inline-flex w-fit cursor-default items-center gap-2 text-body text-foreground",
+                "group/checkbox relative inline-flex w-fit cursor-pointer items-center gap-2 text-body text-foreground",
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
                 className,
               )
-            : cn(checkboxBoxClassName(state), state.isDisabled && "cursor-not-allowed", className)
+            : cn(checkboxBoxClassName(state), "relative cursor-pointer", state.isDisabled && "cursor-not-allowed", className)
         }
       >
         {(state) =>

@@ -4,6 +4,7 @@ import { defineExamples } from "../../lib/examples";
 import { DatePicker, DateRangePicker } from "./date-picker";
 
 const SIZES = ["md", "compact"] as const;
+const DISPLAY_FORMATS = ["numeric", "month-day", "day-month"] as const;
 
 export const { meta, examples } = defineExamples(
   {
@@ -19,15 +20,17 @@ export const { meta, examples } = defineExamples(
     related: ["Calendar", "RangeCalendar"],
     controls: {
       size: { type: "select", options: SIZES, default: "md" },
+      displayFormat: { type: "select", options: DISPLAY_FORMATS, default: "numeric" },
       locale: { type: "select", options: ["en-GB", "en-US", "nl-NL"], default: "nl-NL" },
       disabled: { type: "boolean", default: false },
     },
-    playground: ({ size, locale, disabled }) => (
+    playground: ({ size, displayFormat, locale, disabled }) => (
       <I18nProvider locale={locale}>
         <DatePicker
           label="Due date"
           defaultValue={parseDate("2026-10-10")}
           size={size as (typeof SIZES)[number]}
+          displayFormat={displayFormat as (typeof DISPLAY_FORMATS)[number]}
           isDisabled={disabled}
         />
       </I18nProvider>
@@ -42,6 +45,25 @@ export const { meta, examples } = defineExamples(
         </I18nProvider>
       ),
       code: `<DatePicker label="Due date" value={date} onChange={setDate} />`,
+    },
+    {
+      name: "Display formats",
+      description: "Shown when the field isn't being edited; focus it to type.",
+      render: () => (
+        <I18nProvider locale="en-US">
+          <div className="flex flex-col items-start gap-4">
+            <DatePicker label="Numeric" displayFormat="numeric" defaultValue={parseDate("2026-09-26")} />
+            <DatePicker label="Month first" displayFormat="month-day" defaultValue={parseDate("2026-09-26")} />
+            <DatePicker label="Day first" displayFormat="day-month" defaultValue={parseDate("2026-09-26")} />
+            <DateRangePicker
+              label="Range, day first"
+              displayFormat="day-month"
+              defaultValue={{ start: parseDate("2026-09-26"), end: parseDate("2026-10-03") }}
+            />
+          </div>
+        </I18nProvider>
+      ),
+      code: `<DatePicker label="Due" displayFormat="month-day" defaultValue={parseDate("2026-09-26")} />`,
     },
     {
       name: "Range",

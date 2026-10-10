@@ -1,16 +1,17 @@
 # Calendar
 
-> Month grid for one date; locale-aware week start, cobalt today marker and selection. RangeCalendar picks a period.
+> Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.
 
 - Status: **beta**
 - Category: Forms
 - Import: `import { Calendar, RangeCalendar } from "@revido-llc/kit";`
 - Live docs: /design/components/calendar
 
-A month grid for picking one date. Week start, weekday names and month
-names follow the locale (KitProvider `locale`); today is marked in cobalt
-with a dot; the selection is a cobalt fill. Arrow keys move by day/week,
-Page Up/Down by month, Home/End to week edges.
+A month grid for picking one date. Click the month or year in the header
+to jump (12-month and 20-year pickers); week start, weekday and month names
+follow the locale (KitProvider `locale`). Today is cobalt with a dot, the
+selection a cobalt cap; a footer shows the choice and a Today shortcut.
+Arrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.
 
 Use inline when the date is the main input (scheduling). In forms use
 DatePicker, which opens this in a popover. Values are
@@ -19,6 +20,7 @@ DatePicker, which opens this in a popover. Values are
 ## When to use
 
 - Inline date picking where the calendar is the main input (scheduling, availability).
+- Reporting periods: RangeCalendar with `presets` and `visibleMonths={2}`.
 
 ## When not to use
 
@@ -30,6 +32,7 @@ DatePicker, which opens this in a popover. Values are
 - Page Up / Page Down — month
 - Home / End — week edges
 - Enter — select
+- Esc — leave the month / year picker
 
 ## Props
 
@@ -37,32 +40,45 @@ DatePicker, which opens this in a popover. Values are
 |---|---|---|---|
 | `className` | `string` |  |  |
 | `errorMessage` | `string` |  | Shown under the grid while the value is invalid. |
+| `showFooter` | `boolean` | `true` | The "Today" button and selection summary under the grid. Default true. |
+| `visibleMonths` | `3 \| 1 \| 2` | `1` | Months shown side by side (1–3). Default 1. |
 | `createCalendar` | `((identifier: CalendarIdentifier) => Calendar)` |  | A function to create a new [Calendar](https://react-spectrum.adobe.com/internationalized/date/Calendar.html) object for a given calendar identifier. If not provided, the `createCalendar` function from `@internationalized/date` will be used. |
 | `defaultValue` | `T` |  | The default value (uncontrolled). |
 | `onChange` | `((value: MappedDateValue<T>) => void)` |  | Handler that is called when the value changes. |
 | `render` | `DOMRenderFunction<"div", CalendarRenderProps<"single">>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `value` | `T` |  | The current value (controlled). |
-| `visibleDuration` | `DateDuration` | `{ months: 1 }` | The amount of days that will be displayed at once. This affects how pagination works. |
 
 ## Examples
 
 ### Single date
 
-Today is cobalt with a dot; Monday starts the week in nl-NL.
+Today is cobalt with a dot; Monday starts the week in nl-NL; the footer shows the choice and a Today shortcut.
 
 ```tsx
 <Calendar aria-label="Due date" value={date} onChange={setDate} />
 ```
 
-### Range
+### Jump to a month or year
+
+Click the month or the year in the header. Picking a year opens its months; Esc goes back to the days.
 
 ```tsx
-<RangeCalendar aria-label="Sprint" value={range} onChange={setRange} />
+<Calendar aria-label="Start date" value={date} onChange={setDate} />
+```
+
+### Range with presets
+
+Two months side by side, quick ranges on the left; the band previews while you hover after the first click.
+
+```tsx
+<RangeCalendar aria-label="Reporting period" visibleMonths={2} presets value={range} onChange={setRange} />
+// Your own (translated) presets:
+<RangeCalendar presets={[{ label: "Deze week", range: (t) => ({ start: startOfWeek(t, "nl-NL"), end: t }) }]} />
 ```
 
 ### Constraints
 
-`minValue` and `isDateUnavailable` (weekends struck through).
+`minValue` and `isDateUnavailable` (weekends struck through); months before the minimum are disabled in the month picker.
 
 ```tsx
 <Calendar minValue={today(tz)} isDateUnavailable={(d) => isWeekend(d, locale)} />
@@ -75,7 +91,10 @@ Today is cobalt with a dot; Monday starts the week in nl-NL.
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
 - `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
+- `--background-selected` — Selected rows and items. Accent-tinted, translucent. (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--foreground-quaternary` — Disabled text, placeholders and decorative icons. Not for information that must be read. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
+- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related

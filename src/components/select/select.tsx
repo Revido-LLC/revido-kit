@@ -104,7 +104,7 @@ export function SelectItem({ className, children, description, icon, dot, textVa
       textValue={textValue ?? (typeof children === "string" ? children : undefined)}
       data-slot="select-item"
       className={cn(
-        "relative flex min-h-control-compact cursor-default select-none items-center gap-2 rounded-sm py-1 pr-7 pl-2 text-body text-foreground outline-none",
+        "relative flex min-h-control-compact cursor-pointer select-none items-center gap-2 rounded-sm py-1 pr-7 pl-2 text-body text-foreground outline-none",
         "focus:bg-background-hover pressed:bg-background-active disabled:cursor-not-allowed disabled:text-foreground-quaternary",
         className,
       )}
@@ -248,8 +248,8 @@ export function Select({
         data-slot="select-trigger"
         className={cn(
           fieldControlVariants({ size }),
-          "cursor-default justify-between text-left",
-          "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/35 pressed:bg-background-hover",
+          "cursor-pointer justify-between text-left",
+          "focus:border-ring focus:ring-3 focus:ring-ring/35 pressed:bg-background-hover",
           "group-data-[open]/select:border-ring group-data-[invalid]/select:border-destructive",
           triggerClassName,
         )}

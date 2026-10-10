@@ -2,7 +2,7 @@
 
 > Side panel that springs in from an edge; modal by default, non-modal for the peek panel.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Overlays
 - Import: `import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetBody, SheetFooter, SheetClose } from "@revido-llc/kit";`
 - Live docs: /design/components/sheet

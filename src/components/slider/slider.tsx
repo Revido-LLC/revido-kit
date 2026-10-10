@@ -144,11 +144,11 @@ export function Slider({
                   index={index}
                   data-slot="slider-thumb"
                   className={cn(
-                    "size-4 rounded-pill border-2 border-primary bg-background-raised",
+                    "size-4 rounded-pill border-2 border-primary bg-background-raised cursor-grab dragging:cursor-grabbing disabled:cursor-not-allowed",
                     "transition-[box-shadow] duration-(--duration-fast) ease-standard",
                     "hover:ring-3 hover:ring-ring/20 focus-visible:ring-3 focus-visible:ring-ring/35 dragging:ring-3 dragging:ring-ring/35",
                     // The track is as thick as the thumb, so the thumb sits centred at offset 0.
-                    vertical ? "left-0" : "top-0",
+                    vertical ? "left-1/2" : "top-1/2",
                   )}
                 />
               ))}

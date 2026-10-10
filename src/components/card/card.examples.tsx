@@ -1,5 +1,7 @@
 import { MoreHorizontal } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
+import { Avatar, AvatarGroup } from "../avatar/avatar";
+import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./card";
 
@@ -52,23 +54,56 @@ export const { meta, examples } = defineExamples(
               </Button>
             </CardAction>
           </CardHeader>
-          <CardContent className="text-body text-foreground-secondary">4 proposals worth € 62.000 await a reply.</CardContent>
-          <CardFooter className="gap-2">
+          <CardContent className="flex flex-col gap-3">
+            <div className="flex items-baseline gap-2">
+              <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+              <Badge variant="soft" tone="success">+12% vs last month</Badge>
+            </div>
+            <div className="flex items-center justify-between">
+              <AvatarGroup max={3} size="sm">
+                <Avatar name="Ana Silva" />
+                <Avatar name="Bram de Vries" />
+                <Avatar name="Chloé Martin" />
+                <Avatar name="Daan Jansen" />
+              </AvatarGroup>
+              <span className="text-xs text-foreground-tertiary">4 awaiting a reply</span>
+            </div>
+          </CardContent>
+          <CardFooter>
+            <Button size="sm" variant="ghost">Dismiss</Button>
             <Button size="sm">Review</Button>
-            <Button size="sm" variant="ghost">
-              Dismiss
-            </Button>
           </CardFooter>
         </Card>
       ),
-      code: `<Card className="gap-4 py-5">
+      code: `<Card className="w-96 gap-4 py-5">
   <CardHeader>
     <CardTitle>Open proposals</CardTitle>
     <CardDescription>Sent in the last 30 days</CardDescription>
-    <CardAction><Button variant="ghost" size="icon-sm" aria-label="More"><MoreHorizontal /></Button></CardAction>
+    <CardAction>
+      <Button variant="ghost" size="icon-sm" aria-label="More">
+        <MoreHorizontal />
+      </Button>
+    </CardAction>
   </CardHeader>
-  <CardContent>…</CardContent>
-  <CardFooter><Button size="sm">Review</Button></CardFooter>
+  <CardContent className="flex flex-col gap-3">
+    <div className="flex items-baseline gap-2">
+      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+      <Badge variant="soft" tone="success">+12% vs last month</Badge>
+    </div>
+    <div className="flex items-center justify-between">
+      <AvatarGroup max={3} size="sm">
+        <Avatar name="Ana Silva" />
+        <Avatar name="Bram de Vries" />
+        <Avatar name="Chloé Martin" />
+        <Avatar name="Daan Jansen" />
+      </AvatarGroup>
+      <span className="text-xs text-foreground-tertiary">4 awaiting a reply</span>
+    </div>
+  </CardContent>
+  <CardFooter>
+    <Button size="sm" variant="ghost">Dismiss</Button>
+    <Button size="sm">Review</Button>
+  </CardFooter>
 </Card>`,
     },
     {

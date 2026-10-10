@@ -8,6 +8,7 @@ export {
   SidebarProvider,
   SidebarSection,
   SidebarToggle,
+  SidebarTrigger,
   useSidebar,
   type SidebarContextValue,
   type SidebarGroupProps,

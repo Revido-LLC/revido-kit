@@ -131,10 +131,10 @@ export function MenuItem<T extends object>({
       data-tone={tone}
       textValue={textValue ?? (typeof children === "string" ? children : undefined)}
       className={cn(
-        "group flex min-h-control-compact cursor-default select-none items-center gap-2 rounded-sm px-2 py-1",
+        "group flex min-h-control-compact cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1",
         "text-body text-foreground outline-none",
         "hovered:bg-background-hover focused:bg-background-hover open:bg-background-hover",
-        "disabled:text-foreground-quaternary",
+        "disabled:cursor-not-allowed disabled:text-foreground-quaternary",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         tone === "destructive" && "text-destructive hovered:bg-destructive-subtle focused:bg-destructive-subtle",
         className,

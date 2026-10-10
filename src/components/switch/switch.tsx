@@ -15,7 +15,7 @@ export function switchTrackClassName({
   return cn(
     "inline-flex h-4.5 w-8 shrink-0 items-center rounded-pill p-0.5",
     "transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard",
-    isSelected ? (isHovered ? "bg-primary-hover" : "bg-primary") : "bg-border-strong",
+    isSelected ? (isHovered ? "bg-primary-hover" : "bg-primary") : isHovered ? "bg-foreground-quaternary" : "bg-border-strong",
     isFocusVisible && "ring-3 ring-ring/35",
     isDisabled && "opacity-50",
   );
@@ -115,11 +115,11 @@ export function Switch({
         className={(state) =>
           hasLabel
             ? cn(
-                "inline-flex w-fit cursor-default items-center gap-2 text-body text-foreground",
+                "relative inline-flex w-fit cursor-pointer items-center gap-2 text-body text-foreground",
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
                 className,
               )
-            : cn(switchTrackClassName(state), state.isDisabled && "cursor-not-allowed", className)
+            : cn(switchTrackClassName(state), "relative cursor-pointer", state.isDisabled && "cursor-not-allowed", className)
         }
       >
         {(state) =>

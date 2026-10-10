@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { forwardRef, type AnchorHTMLAttributes } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { examples } from "./sidebar.examples";
 import {
   Sidebar,
   SidebarContent,
@@ -12,6 +13,8 @@ import {
   SidebarProvider,
   SidebarSection,
   SidebarToggle,
+  SidebarTrigger,
+  useSidebar,
 } from "./sidebar";
 
 afterEach(cleanup);
@@ -56,7 +59,70 @@ function Shell({ collapsed, onCollapsedChange }: { collapsed?: boolean; onCollap
 const sidebar = () => document.querySelector<HTMLElement>('[data-slot="sidebar"]')!;
 const panel = () => document.querySelector<HTMLElement>('[data-slot="sidebar-panel"]')!;
 
+function MobileProbe() {
+  const { isMobile } = useSidebar();
+  return <span data-testid={isMobile ? "mobile-probe" : "desktop-probe"}>{String(isMobile)}</span>;
+}
+
+function MobileShell() {
+  return (
+    <SidebarProvider>
+      <SidebarTrigger className="inline-flex" />
+      <MobileProbe />
+      <Sidebar aria-label="Main">
+        <SidebarHeader><SidebarToggle /></SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup label="Workspace">
+            <SidebarItem href="/home">Home</SidebarItem>
+            <SidebarItem asChild><AppLink href="/inbox">Inbox</AppLink></SidebarItem>
+            <SidebarItem onPress={() => {}}>Action</SidebarItem>
+            <SidebarSection label="Admin"><SidebarItem href="/users">Users</SidebarItem></SidebarSection>
+            <MobileProbe />
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+
 describe("Sidebar", () => {
+  it("hides its desktop aside below md", () => {
+    render(<Shell />);
+    expect(sidebar()).toHaveClass("max-md:hidden");
+  });
+
+  it("opens a labelled mobile dialog with its items from SidebarTrigger", () => {
+    render(<MobileShell />);
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+    const dialog = screen.getByRole("dialog", { name: "Main" });
+    expect(within(dialog).getByRole("link", { name: "Home" })).toBeInTheDocument();
+    expect(within(dialog).getByRole("link", { name: "Inbox" })).toBeInTheDocument();
+  });
+
+  it.each(["Home", "Inbox", "Action"])("closes the mobile dialog after pressing %s", async (name) => {
+    render(<MobileShell />);
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+    const dialog = screen.getByRole("dialog", { name: "Main" });
+    fireEvent.click(within(dialog).getByRole(name === "Action" ? "button" : "link", { name }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Main" })).not.toBeInTheDocument());
+  });
+
+  it("renders a mobile close toggle that closes the dialog", async () => {
+    render(<MobileShell />);
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+    const dialog = screen.getByRole("dialog", { name: "Main" });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close navigation" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Main" })).not.toBeInTheDocument());
+  });
+
+  it("marks only the sheet copy as mobile in context", () => {
+    render(<MobileShell />);
+    expect(screen.getAllByTestId("desktop-probe")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+    expect(screen.getAllByTestId("desktop-probe")).toHaveLength(2);
+    expect(within(screen.getByRole("dialog", { name: "Main" })).getByTestId("mobile-probe")).toHaveTextContent("true");
+  });
+
   it("renders labelled groups and marks the current page", () => {
     render(<Shell />);
     expect(sidebar()).toHaveAttribute("data-state", "expanded");
@@ -129,5 +195,33 @@ describe("Sidebar", () => {
     fireEvent.click(admin);
     expect(admin).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByRole("link", { name: "Users" })).toBeInTheDocument();
+  });
+});
+
+describe("Sidebar examples", () => {
+  it("keeps an expand control in the rail after collapsing the expanded example", () => {
+    render(examples[0]!.render());
+
+    fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar" }));
+    expect(sidebar()).toHaveAttribute("data-state", "collapsed");
+
+    const expand = screen.getByRole("button", { name: "Expand sidebar" });
+    expect(expand).toBeInTheDocument();
+    expect(expand).not.toHaveClass("group-data-rail/sidebar:hidden");
+    expect(sidebar().querySelector('[data-slot="sidebar-header"]')?.children).toHaveLength(1);
+
+    fireEvent.click(expand);
+    expect(sidebar()).toHaveAttribute("data-state", "expanded");
+    expect(screen.getByText("Acme")).toBeVisible();
+  });
+
+  it("shows an expand control when the icon rail example starts collapsed", () => {
+    render(examples[1]!.render());
+
+    expect(sidebar()).toHaveAttribute("data-state", "collapsed");
+    const expand = screen.getByRole("button", { name: "Expand sidebar" });
+    expect(expand).toBeInTheDocument();
+    expect(expand).not.toHaveClass("group-data-rail/sidebar:hidden");
+    expect(sidebar().querySelector('[data-slot="sidebar-header"]')?.children).toHaveLength(1);
   });
 });

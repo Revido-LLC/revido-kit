@@ -71,11 +71,11 @@ export function Tab({ className, ...props }: TabProps) {
     <AriaTab
       data-slot="tab"
       className={cn(
-        "inline-flex cursor-default items-center justify-center gap-1.5 whitespace-nowrap rounded-pill font-medium",
+        "inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-pill font-medium",
         "text-foreground-secondary outline-none select-none",
         "transition-[background-color,color,box-shadow] duration-(--duration-fast) ease-standard",
-        "hovered:text-foreground selected:bg-background-raised selected:text-foreground selected:shadow-card",
-        "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:text-foreground-quaternary",
+        "hovered:text-foreground data-[hovered]:not-data-[selected]:bg-background-hover selected:bg-background-raised selected:text-foreground selected:shadow-card",
+        "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:text-foreground-quaternary",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         TAB_SIZES[size],
         className,

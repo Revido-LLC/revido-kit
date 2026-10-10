@@ -26,7 +26,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 
 ### Forms
 
-- [Calendar](/design/components/calendar.md) [beta]: Month grid for one date; locale-aware week start, cobalt today marker and selection. RangeCalendar picks a period.
+- [Calendar](/design/components/calendar.md) [beta]: Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.
 - [Checkbox](/design/components/checkbox.md): 16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values.
 - [ComboBox](/design/components/combo-box.md) [beta]: Text input with a filtered option list, same rows as Select, an empty state and an async mode.
 - [DatePicker](/design/components/date-picker.md) [beta]: Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.
@@ -58,10 +58,10 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 ### Overlays
 
 - [AlertDialog](/design/components/alert-dialog.md) [beta]: Confirmation dialog (role alertdialog) with a required title and description; `destructive` for irreversible actions.
-- [Dialog](/design/components/dialog.md) [beta]: Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.
+- [Dialog](/design/components/dialog.md): Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.
 - [Menu](/design/components/menu.md) [beta]: Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.
 - [Popover](/design/components/popover.md) [beta]: Floating panel anchored to a trigger for quick edits, pickers and previews.
-- [Sheet](/design/components/sheet.md) [beta]: Side panel that springs in from an edge; modal by default, non-modal for the peek panel.
+- [Sheet](/design/components/sheet.md): Side panel that springs in from an edge; modal by default, non-modal for the peek panel.
 - [Tooltip](/design/components/tooltip.md): Short hint for an icon-only control, optionally with its keyboard shortcut.
 
 ### Navigation

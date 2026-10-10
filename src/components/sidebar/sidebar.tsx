@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { ChevronDown, Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import {
   Children,
   cloneElement,
@@ -22,6 +22,7 @@ import {
 import { Button as AriaButton, Focusable, Link as AriaLink } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
+import { Sheet } from "../sheet/sheet";
 import { Tooltip } from "../tooltip/tooltip";
 
 /* ------------------------------------------------------------------------- */
@@ -35,6 +36,11 @@ export interface SidebarContextValue {
   peeking: boolean;
   /** Collapsed and not peeking: render icons only, labels in tooltips. */
   isRail: boolean;
+  /** True only for the copy rendered inside the mobile sheet. */
+  isMobile: boolean;
+  mobileOpen: boolean;
+  setMobileOpen: (open: boolean) => void;
+  toggleMobile: () => void;
   setCollapsed: (collapsed: boolean) => void;
   toggleCollapsed: () => void;
   setPeeking: (peeking: boolean) => void;
@@ -55,15 +61,28 @@ export interface SidebarProviderProps {
   collapsed?: boolean;
   defaultCollapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
+  mobileOpen?: boolean;
+  defaultMobileOpen?: boolean;
+  onMobileOpenChange?: (open: boolean) => void;
 }
 
 /**
  * Holds the sidebar's collapsed (icon rail) and peeking state. Wrap the app
  * shell once; `Sidebar`, `SidebarToggle` and the content offset read it.
  */
-export function SidebarProvider({ children, collapsed: controlled, defaultCollapsed = false, onCollapsedChange }: SidebarProviderProps) {
+export function SidebarProvider({
+  children,
+  collapsed: controlled,
+  defaultCollapsed = false,
+  onCollapsedChange,
+  mobileOpen: controlledMobileOpen,
+  defaultMobileOpen = false,
+  onMobileOpenChange,
+}: SidebarProviderProps) {
   const [uncontrolled, setUncontrolled] = useState(defaultCollapsed);
   const collapsed = controlled ?? uncontrolled;
+  const [uncontrolledMobileOpen, setUncontrolledMobileOpen] = useState(defaultMobileOpen);
+  const mobileOpen = controlledMobileOpen ?? uncontrolledMobileOpen;
   const [peekRequested, setPeeking] = useState(false);
   // Peeking only means something while collapsed.
   const peeking = collapsed && peekRequested;
@@ -77,16 +96,38 @@ export function SidebarProvider({ children, collapsed: controlled, defaultCollap
     [controlled, onCollapsedChange],
   );
 
+  const setMobileOpen = useCallback(
+    (next: boolean) => {
+      if (controlledMobileOpen === undefined) setUncontrolledMobileOpen(next);
+      onMobileOpenChange?.(next);
+    },
+    [controlledMobileOpen, onMobileOpenChange],
+  );
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobileOpen(false);
+    };
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, [setMobileOpen]);
+
   const value = useMemo<SidebarContextValue>(
     () => ({
       collapsed,
       peeking,
       isRail: collapsed && !peeking,
+      isMobile: false,
+      mobileOpen,
+      setMobileOpen,
+      toggleMobile: () => setMobileOpen(!mobileOpen),
       setCollapsed,
       toggleCollapsed: () => setCollapsed(!collapsed),
       setPeeking,
     }),
-    [collapsed, peeking, setCollapsed],
+    [collapsed, peeking, mobileOpen, setCollapsed, setMobileOpen],
   );
   return <SidebarContext.Provider value={value}>{children}</SidebarContext.Provider>;
 }
@@ -105,6 +146,7 @@ export interface SidebarProps extends HTMLAttributes<HTMLElement> {
  * tooltip. A collapsed sidebar can *peek* — open at full width over the
  * content — from a section icon; it closes on Escape, on leaving it or after
  * navigating.
+ * Below the md breakpoint it renders as an off-canvas sheet opened by `SidebarTrigger`; items close it after navigating.
  *
  * Compose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /
  * `SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a
@@ -114,7 +156,8 @@ export interface SidebarProps extends HTMLAttributes<HTMLElement> {
  * navigation — use Tabs or a list.
  */
 export function Sidebar({ className, children, ...props }: SidebarProps) {
-  const { collapsed, peeking, isRail, setPeeking } = useSidebar();
+  const value = useSidebar();
+  const { collapsed, peeking, isRail, setPeeking, mobileOpen, setMobileOpen } = value;
   const panelRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cancelClose = () => {
@@ -143,12 +186,13 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
   }, [peeking, setPeeking]);
 
   return (
+    <>
     <aside
       data-slot="sidebar"
       data-state={collapsed ? "collapsed" : "expanded"}
       data-peeking={peeking || undefined}
       className={cn(
-        "relative shrink-0 self-stretch transition-[width] duration-(--duration-base) ease-standard motion-reduce:transition-none",
+        "relative max-md:hidden shrink-0 self-stretch transition-[width] duration-(--duration-base) ease-standard motion-reduce:transition-none",
         collapsed ? "w-(--sidebar-width-collapsed)" : "w-(--sidebar-width)",
         className,
       )}
@@ -175,6 +219,14 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
         {children}
       </div>
     </aside>
+    <Sheet side="left" isOpen={mobileOpen} onOpenChange={setMobileOpen} aria-label={props["aria-label"]} className="w-72">
+      <SidebarContext.Provider value={{ ...value, collapsed: false, peeking: false, isRail: false, isMobile: true }}>
+        <div data-slot="sidebar-panel" data-mobile className="group/sidebar flex h-full flex-col overflow-hidden bg-sidebar text-sidebar-foreground">
+          {children}
+        </div>
+      </SidebarContext.Provider>
+    </Sheet>
+    </>
   );
 }
 
@@ -255,7 +307,7 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
 
 const itemClass = (isActive: boolean | undefined) =>
   cn(
-    "group/item flex h-control w-full min-w-0 cursor-default items-center gap-2.5 rounded-control px-2 text-left text-body font-medium",
+    "group/item flex h-control w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-control px-2 text-left text-body font-medium",
     "outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/35",
     "group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
     isActive
@@ -329,8 +381,11 @@ export interface SidebarItemProps {
  * the accessible name. Navigating closes a peeking sidebar.
  */
 export function SidebarItem({ icon, children, href, onPress, isActive, badge, tooltip, asChild, className }: SidebarItemProps) {
-  const { isRail, setPeeking } = useSidebar();
-  const closePeek = () => setPeeking(false);
+  const { isRail, isMobile, setPeeking, setMobileOpen } = useSidebar();
+  const closeAfterPress = () => {
+    setPeeking(false);
+    if (isMobile) setMobileOpen(false);
+  };
   const shared = {
     "data-slot": "sidebar-item",
     "data-active": isActive || undefined,
@@ -350,7 +405,7 @@ export function SidebarItem({ icon, children, href, onPress, isActive, badge, to
           className: cn(itemClass(isActive), className, element.props.className),
           onClick: (event: unknown) => {
             element.props.onClick?.(event);
-            closePeek();
+            closeAfterPress();
           },
           children: <ItemContent icon={icon} label={label} badge={badge} isActive={isActive} />,
         } as Record<string, unknown>) as ComponentProps<typeof Focusable>["children"];
@@ -360,7 +415,7 @@ export function SidebarItem({ icon, children, href, onPress, isActive, badge, to
 
   const content = <ItemContent icon={icon} label={children} badge={badge} isActive={isActive} />;
   trigger = href ? (
-    <AriaLink {...shared} href={href} onPress={closePeek} className={cn(itemClass(isActive), className)}>
+    <AriaLink {...shared} href={href} onPress={closeAfterPress} className={cn(itemClass(isActive), className)}>
       {content}
     </AriaLink>
   ) : (
@@ -368,7 +423,7 @@ export function SidebarItem({ icon, children, href, onPress, isActive, badge, to
       {...shared}
       onPress={() => {
         onPress?.();
-        closePeek();
+        closeAfterPress();
       }}
       className={cn(itemClass(isActive), className)}
     >
@@ -508,7 +563,14 @@ export function SidebarSection({
 
 /** Collapse to the icon rail / expand to full width. Lives in `SidebarHeader`. */
 export function SidebarToggle({ className }: { className?: string }) {
-  const { collapsed, toggleCollapsed } = useSidebar();
+  const { collapsed, toggleCollapsed, isMobile, setMobileOpen } = useSidebar();
+  if (isMobile) {
+    return (
+      <Button variant="ghost" size="icon-sm" aria-label="Close navigation" onPress={() => setMobileOpen(false)} className={className}>
+        <X />
+      </Button>
+    );
+  }
   const label = collapsed ? "Expand sidebar" : "Collapse sidebar";
   return (
     <Tooltip content={label} placement="right">
@@ -518,10 +580,20 @@ export function SidebarToggle({ className }: { className?: string }) {
         aria-label={label}
         aria-expanded={!collapsed}
         onPress={toggleCollapsed}
-        className={cn("text-foreground-tertiary", className)}
+        className={cn("cursor-pointer text-foreground-tertiary", className)}
       >
         {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
       </Button>
     </Tooltip>
+  );
+}
+
+/** Opens the sidebar's mobile sheet from an app header below the md breakpoint. */
+export function SidebarTrigger({ className, label = "Open navigation" }: { className?: string; label?: string }) {
+  const { mobileOpen, toggleMobile } = useSidebar();
+  return (
+    <Button variant="ghost" size="icon-sm" aria-label={label} aria-expanded={mobileOpen} onPress={toggleMobile} className={cn("md:hidden", className)}>
+      <Menu />
+    </Button>
   );
 }

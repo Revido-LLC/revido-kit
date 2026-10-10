@@ -53,7 +53,7 @@ export function Command({ className, ...props }: CommandProps) {
   return (
     <Cmdk
       data-slot="command"
-      className={cn("flex w-full flex-col overflow-hidden bg-popover text-body text-popover-foreground", className)}
+      className={cn("relative flex w-full flex-col overflow-hidden bg-popover text-body text-popover-foreground", className)}
       {...props}
     />
   );
@@ -142,8 +142,8 @@ export function CommandItem({ className, icon, shortcut, children, ref, ...props
       ref={confinedRef}
       data-slot="command-item"
       className={cn(
-        "flex h-row cursor-default select-none items-center gap-2 rounded-sm px-2 text-body text-foreground outline-none",
-        "data-[selected=true]:bg-background-hover data-[disabled=true]:text-foreground-quaternary",
+        "flex h-row cursor-pointer select-none items-center gap-2 rounded-sm px-2 text-body text-foreground outline-none",
+        "data-[selected=true]:bg-background-hover data-[disabled=true]:cursor-not-allowed data-[disabled=true]:text-foreground-quaternary",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}

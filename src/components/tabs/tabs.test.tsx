@@ -35,6 +35,13 @@ describe("Tabs", () => {
     expect(screen.getByRole("tabpanel")).toHaveTextContent("Overview panel");
   });
 
+  it("shows a pointer and fills an unselected tab on hover", () => {
+    render(<Example />);
+    const tab = screen.getByRole("tab", { name: "Activity" });
+    expect(tab.className).toContain("cursor-pointer");
+    expect(tab.className).toContain("data-[hovered]:not-data-[selected]:bg-background-hover");
+  });
+
   it("applies the small size", () => {
     render(<Example size="sm" />);
     expect(screen.getByRole("tab", { name: "Overview" }).className).toContain("h-6");

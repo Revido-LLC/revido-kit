@@ -2,11 +2,16 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Switch } from "./switch";
+import { Switch, switchTrackClassName } from "./switch";
 
 afterEach(cleanup);
 
 describe("Switch", () => {
+  it("fills the unchecked track on hover", () => {
+    expect(switchTrackClassName({ isSelected: false, isHovered: true, isFocusVisible: false, isDisabled: false })).toContain(
+      "bg-foreground-quaternary",
+    );
+  });
   it("is a switch that toggles and reports through onChange and onCheckedChange", () => {
     const onChange = vi.fn();
     const onCheckedChange = vi.fn();

@@ -18,7 +18,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Dialog",
     category: "overlays",
-    status: "beta",
+    status: "stable",
     description: "Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.",
     whenToUse: [
       "A short task that must finish (or be cancelled) before returning to the page: create, rename, edit a few fields.",

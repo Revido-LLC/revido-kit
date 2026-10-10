@@ -82,7 +82,7 @@ export function CardContent({ className, ...props }: ComponentProps<"div">) {
   return <div data-slot="card-content" className={cn("px-6", className)} {...props} />;
 }
 
-/** Bottom row of a Card, usually actions. */
+/** Bottom row of a Card: actions, right-aligned, primary action last (rightmost). */
 export function CardFooter({ className, ...props }: ComponentProps<"div">) {
-  return <div data-slot="card-footer" className={cn("flex items-center px-6 [.border-t]:pt-6", className)} {...props} />;
+  return <div data-slot="card-footer" className={cn("flex items-center justify-end gap-2 px-6 [.border-t]:pt-6", className)} {...props} />;
 }

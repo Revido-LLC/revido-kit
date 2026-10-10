@@ -49,9 +49,9 @@ Persist with onLayoutChanged (fires when a drag ends) → cookie → defaultLayo
   defaultLayout={savedLayout}
   onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie("tasks-layout", layout)}
 >
-  <ResizablePanel id="list" defaultSize="60%" minSize="240px">…</ResizablePanel>
+  <ResizablePanel id="list" defaultSize="60%" minSize="200px">…</ResizablePanel>
   <ResizableHandle />
-  <ResizablePanel id="peek" minSize="280px">…</ResizablePanel>
+  <ResizablePanel id="peek" minSize="240px">…</ResizablePanel>
 </ResizableGroup>
 ```
 

@@ -2,7 +2,7 @@
 
 > Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Overlays
 - Import: `import { Dialog, DialogTrigger, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose } from "@revido-llc/kit";`
 - Live docs: /design/components/dialog

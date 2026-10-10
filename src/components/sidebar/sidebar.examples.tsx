@@ -11,6 +11,8 @@ import {
   SidebarProvider,
   SidebarSection,
   SidebarToggle,
+  SidebarTrigger,
+  useSidebar,
 } from "./sidebar";
 
 /** Examples render in a fixed frame; in an app the sidebar fills the viewport height. */
@@ -18,17 +20,30 @@ function Frame({ children }: { children: ReactNode }) {
   return <div className="flex h-96 w-full min-w-120 overflow-hidden rounded-card border border-border bg-background-canvas">{children}</div>;
 }
 
-function Nav({ collapsed = false }: { collapsed?: boolean }) {
+function Brand() {
+  const { isRail } = useSidebar();
   return (
-    <SidebarProvider defaultCollapsed={collapsed}>
-      <Sidebar aria-label="Main">
-        <SidebarHeader>
+    <SidebarHeader>
+      {isRail ? (
+        <SidebarToggle />
+      ) : (
+        <>
           <span className="flex size-6 shrink-0 items-center justify-center rounded-sm bg-primary text-2xs font-semibold text-primary-foreground">
             R
           </span>
-          <span className="truncate text-body font-semibold group-data-rail/sidebar:hidden">Acme</span>
-          <SidebarToggle className="ml-auto group-data-rail/sidebar:hidden" />
-        </SidebarHeader>
+          <span className="truncate text-body font-semibold">Acme</span>
+          <SidebarToggle className="ml-auto" />
+        </>
+      )}
+    </SidebarHeader>
+  );
+}
+
+function NavContents() {
+  return (
+    <>
+      <Sidebar aria-label="Main">
+        <Brand />
         <SidebarContent>
           <SidebarGroup label="Workspace">
             <SidebarItem href="/home" icon={<Home />} isActive>
@@ -62,6 +77,14 @@ function Nav({ collapsed = false }: { collapsed?: boolean }) {
         </SidebarFooter>
       </Sidebar>
       <div className="flex-1 bg-background p-4 text-xs text-foreground-tertiary">Page content</div>
+    </>
+  );
+}
+
+function Nav({ collapsed = false }: { collapsed?: boolean }) {
+  return (
+    <SidebarProvider defaultCollapsed={collapsed}>
+      <NavContents />
     </SidebarProvider>
   );
 }
@@ -96,6 +119,7 @@ export const { meta, examples } = defineExamples(
       "SidebarItem",
       "SidebarSection",
       "SidebarToggle",
+      "SidebarTrigger",
       "useSidebar",
     ],
     controls: {
@@ -106,9 +130,10 @@ export const { meta, examples } = defineExamples(
         <Nav key={String(collapsed)} collapsed={collapsed} />
       </Frame>
     ),
-    playgroundCode: ({ collapsed }) => `<SidebarProvider${collapsed ? " defaultCollapsed" : ""}>
+    playgroundCode: ({ collapsed }) => `// In the rail, show only the toggle so it can always expand again (const { isRail } = useSidebar()).
+<SidebarProvider${collapsed ? " defaultCollapsed" : ""}>
   <Sidebar aria-label="Main">
-    <SidebarHeader>{logo}<SidebarToggle className="ml-auto" /></SidebarHeader>
+    <SidebarHeader>{isRail ? <SidebarToggle /> : <>{logo}<SidebarToggle className="ml-auto" /></>}</SidebarHeader>
     <SidebarContent>
       <SidebarGroup label="Workspace">
         <SidebarItem href="/home" icon={<Home />} isActive>Home</SidebarItem>
@@ -142,6 +167,35 @@ export const { meta, examples } = defineExamples(
       ),
       code: `<SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>
   <Sidebar aria-label="Main">…</Sidebar>
+</SidebarProvider>`,
+    },
+    {
+      name: "Mobile",
+      description: "Below 768px the sidebar is a sheet: place SidebarTrigger in your header.",
+      render: () => (
+        <Frame>
+          <SidebarProvider>
+            <div className="flex min-w-0 flex-1 flex-col">
+              <div className="flex h-12 items-center gap-2 border-b border-border px-2">
+                <SidebarTrigger className="inline-flex" />
+                <span className="text-body font-semibold">Acme</span>
+              </div>
+              <div className="flex min-h-0 flex-1">
+                <NavContents />
+              </div>
+            </div>
+          </SidebarProvider>
+        </Frame>
+      ),
+      code: `<SidebarProvider>
+  <div className="flex h-12 items-center gap-2 border-b border-border px-2">
+    <SidebarTrigger className="inline-flex" />
+    <span>Acme</span>
+  </div>
+  <Sidebar aria-label="Main">
+    <Brand />
+    <SidebarContent>…</SidebarContent>
+  </Sidebar>
 </SidebarProvider>`,
     },
     {

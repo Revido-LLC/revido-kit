@@ -3,32 +3,93 @@ import { I18nProvider } from "react-aria-components";
 import { defineExamples } from "../../lib/examples";
 import { Calendar, RangeCalendar } from "./calendar";
 
+const MODES = ["single", "range"] as const;
+const MONTHS = ["1", "2"] as const;
+
 export const { meta, examples } = defineExamples(
   {
     component: "Calendar",
     category: "forms",
     status: "beta",
-    description: "Month grid for one date; locale-aware week start, cobalt today marker and selection. RangeCalendar picks a period.",
-    whenToUse: ["Inline date picking where the calendar is the main input (scheduling, availability)."],
+    description:
+      "Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.",
+    whenToUse: [
+      "Inline date picking where the calendar is the main input (scheduling, availability).",
+      "Reporting periods: RangeCalendar with `presets` and `visibleMonths={2}`.",
+    ],
     whenNotToUse: ["Dates inside forms — use DatePicker / DateRangePicker (they open this in a popover)."],
-    keyboard: ["Arrows — day / week", "Page Up / Page Down — month", "Home / End — week edges", "Enter — select"],
-    tokens: ["primary", "primary-foreground", "primary-subtle", "primary-text", "background-hover", "foreground-tertiary", "radius-control"],
+    keyboard: [
+      "Arrows — day / week",
+      "Page Up / Page Down — month",
+      "Home / End — week edges",
+      "Enter — select",
+      "Esc — leave the month / year picker",
+    ],
+    tokens: [
+      "primary",
+      "primary-foreground",
+      "primary-subtle",
+      "primary-text",
+      "background-hover",
+      "background-selected",
+      "foreground-tertiary",
+      "foreground-quaternary",
+      "border-subtle",
+      "radius-control",
+    ],
     subcomponents: ["RangeCalendar"],
     related: ["DatePicker", "DateRangePicker"],
     controls: {
+      mode: { type: "select", options: MODES, default: "single" },
+      visibleMonths: { type: "select", options: MONTHS, default: "1", description: "Months side by side" },
+      presets: { type: "boolean", default: false, description: "Quick ranges (range mode)" },
+      showFooter: { type: "boolean", default: true, description: "Summary + Today" },
       locale: { type: "select", options: ["en-GB", "en-US", "nl-NL"], default: "nl-NL" },
       disabled: { type: "boolean", default: false },
     },
-    playground: ({ locale, disabled }) => (
-      <I18nProvider locale={locale}>
-        <Calendar aria-label="Date" defaultValue={today(getLocalTimeZone())} isDisabled={disabled} />
-      </I18nProvider>
-    ),
+    playground: ({ mode, visibleMonths, presets, showFooter, locale, disabled }) => {
+      const months = Number(visibleMonths) as 1 | 2;
+      const now = today(getLocalTimeZone());
+      return (
+        <I18nProvider locale={locale}>
+          {mode === "range" ? (
+            <RangeCalendar
+              aria-label="Period"
+              defaultValue={{ start: now.subtract({ days: 6 }), end: now }}
+              visibleMonths={months}
+              presets={presets}
+              showFooter={showFooter}
+              isDisabled={disabled}
+            />
+          ) : (
+            <Calendar
+              aria-label="Date"
+              defaultValue={now}
+              visibleMonths={months}
+              showFooter={showFooter}
+              isDisabled={disabled}
+            />
+          )}
+        </I18nProvider>
+      );
+    },
+    playgroundCode: ({ mode, visibleMonths, presets, showFooter }) => {
+      const props = [
+        visibleMonths !== "1" ? `visibleMonths={${visibleMonths}}` : null,
+        mode === "range" && presets ? "presets" : null,
+        showFooter ? null : "showFooter={false}",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return mode === "range"
+        ? `<RangeCalendar aria-label="Period" value={range} onChange={setRange}${props ? ` ${props}` : ""} />`
+        : `<Calendar aria-label="Date" value={date} onChange={setDate}${props ? ` ${props}` : ""} />`;
+    },
   },
   [
     {
       name: "Single date",
-      description: "Today is cobalt with a dot; Monday starts the week in nl-NL.",
+      description: "Today is cobalt with a dot; Monday starts the week in nl-NL; the footer shows the choice and a Today shortcut.",
       render: () => (
         <I18nProvider locale="nl-NL">
           <Calendar aria-label="Due date" defaultValue={today(getLocalTimeZone())} />
@@ -37,18 +98,29 @@ export const { meta, examples } = defineExamples(
       code: `<Calendar aria-label="Due date" value={date} onChange={setDate} />`,
     },
     {
-      name: "Range",
+      name: "Jump to a month or year",
+      description: "Click the month or the year in the header. Picking a year opens its months; Esc goes back to the days.",
+      render: () => <Calendar aria-label="Start date" defaultFocusedValue={parseDate("2026-10-10")} />,
+      code: `<Calendar aria-label="Start date" value={date} onChange={setDate} />`,
+    },
+    {
+      name: "Range with presets",
+      description: "Two months side by side, quick ranges on the left; the band previews while you hover after the first click.",
       render: () => (
         <RangeCalendar
-          aria-label="Sprint"
+          aria-label="Reporting period"
+          visibleMonths={2}
+          presets
           defaultValue={{ start: parseDate("2026-10-05"), end: parseDate("2026-10-16") }}
         />
       ),
-      code: `<RangeCalendar aria-label="Sprint" value={range} onChange={setRange} />`,
+      code: `<RangeCalendar aria-label="Reporting period" visibleMonths={2} presets value={range} onChange={setRange} />
+// Your own (translated) presets:
+<RangeCalendar presets={[{ label: "Deze week", range: (t) => ({ start: startOfWeek(t, "nl-NL"), end: t }) }]} />`,
     },
     {
       name: "Constraints",
-      description: "`minValue` and `isDateUnavailable` (weekends struck through).",
+      description: "`minValue` and `isDateUnavailable` (weekends struck through); months before the minimum are disabled in the month picker.",
       render: () => (
         <Calendar
           aria-label="Delivery"

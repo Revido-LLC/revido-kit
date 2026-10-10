@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { parseDate } from "@internationalized/date";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { I18nProvider } from "react-aria-components";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DatePicker, DateRangePicker } from "./date-picker";
@@ -11,6 +11,46 @@ const segmentText = (group: HTMLElement) =>
   Array.from(group.querySelectorAll('[data-type]'), (segment) => segment.textContent).join("");
 
 describe("DatePicker", () => {
+  it("shows the month-first display text for an unfocused value", () => {
+    render(
+      <I18nProvider locale="en-US">
+        <DatePicker label="Due" displayFormat="month-day" defaultValue={parseDate("2026-09-26")} />
+      </I18nProvider>,
+    );
+    const display = document.querySelector('[data-slot="date-display"]');
+    expect(display?.textContent).toBe("Sep 26th, 2026");
+    expect(display?.getAttribute("aria-hidden")).toBe("true");
+  });
+
+  it("reveals the typeable segments on focus", () => {
+    render(
+      <I18nProvider locale="en-US">
+        <DatePicker label="Due" displayFormat="month-day" defaultValue={parseDate("2026-09-26")} />
+      </I18nProvider>,
+    );
+    expect(document.querySelector('[data-slot="date-display"]')).not.toBeNull();
+    act(() => screen.getAllByRole("spinbutton")[0]!.focus());
+    expect(document.querySelector('[data-slot="date-display"]')).toBeNull();
+  });
+
+  it("keeps the default numeric display", () => {
+    render(
+      <I18nProvider locale="en-US">
+        <DatePicker label="Due" defaultValue={parseDate("2026-09-26")} />
+      </I18nProvider>,
+    );
+    expect(document.querySelector('[data-slot="date-display"]')).toBeNull();
+  });
+
+  it("does not show display text without a value", () => {
+    render(
+      <I18nProvider locale="en-US">
+        <DatePicker label="Due" displayFormat="day-month" />
+      </I18nProvider>,
+    );
+    expect(document.querySelector('[data-slot="date-display"]')).toBeNull();
+  });
+
   it("renders locale-ordered segments for the value", () => {
     render(
       <I18nProvider locale="nl-NL">
@@ -39,6 +79,21 @@ describe("DatePicker", () => {
 });
 
 describe("DateRangePicker", () => {
+  it("shows the day-first display text for both dates", () => {
+    render(
+      <I18nProvider locale="en-US">
+        <DateRangePicker
+          label="Period"
+          displayFormat="day-month"
+          defaultValue={{ start: parseDate("2026-09-26"), end: parseDate("2026-10-03") }}
+        />
+      </I18nProvider>,
+    );
+    const display = document.querySelector('[data-slot="date-display"]');
+    expect(display?.textContent).toBe("26 Sep, 2026 – 3 Oct, 2026");
+    expect(display?.getAttribute("aria-hidden")).toBe("true");
+  });
+
   it("shows start and end segments and picks a range", () => {
     const onChange = vi.fn();
     render(

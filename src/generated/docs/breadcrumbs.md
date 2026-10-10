@@ -45,8 +45,8 @@ Navigates through the Kit router (RouterProvider). Not for steps in a flow
 ```tsx
 <Breadcrumbs
   items={[
-    { label: "Website redesign", href: "/dash/projects/42" },
-    { label: "Tasks", href: "/dash/projects/42/tasks" },
+    { label: "Website redesign", href: "/projects/42" },
+    { label: "Tasks", href: "/projects/42/tasks" },
     { label: "REV-128" },
   ]}
 />

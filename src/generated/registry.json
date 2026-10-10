@@ -430,7 +430,7 @@
       "examples": [
         {
           "name": "Short trail",
-          "code": "<Breadcrumbs\n  items={[\n    { label: \"Website redesign\", href: \"/dash/projects/42\" },\n    { label: \"Tasks\", href: \"/dash/projects/42/tasks\" },\n    { label: \"REV-128\" },\n  ]}\n/>"
+          "code": "<Breadcrumbs\n  items={[\n    { label: \"Website redesign\", href: \"/projects/42\" },\n    { label: \"Tasks\", href: \"/projects/42/tasks\" },\n    { label: \"REV-128\" },\n  ]}\n/>"
         },
         {
           "name": "Collapsed",
@@ -1402,7 +1402,7 @@
       "examples": [
         {
           "name": "Inline",
-          "code": "<Command label=\"Commands\">\n  <CommandInput placeholder=\"Search…\" />\n  <CommandList>\n    <CommandEmpty>No results.</CommandEmpty>\n    <CommandGroup heading=\"Navigate\">\n      <CommandItem icon={<FolderKanban />} shortcut=\"G P\" onSelect={() => go(\"/dash/projects\")}>Projects</CommandItem>\n    </CommandGroup>\n  </CommandList>\n</Command>"
+          "code": "<Command label=\"Commands\">\n  <CommandInput placeholder=\"Search…\" />\n  <CommandList>\n    <CommandEmpty>No results.</CommandEmpty>\n    <CommandGroup heading=\"Navigate\">\n      <CommandItem icon={<FolderKanban />} shortcut=\"G P\" onSelect={() => go(\"/projects\")}>Projects</CommandItem>\n    </CommandGroup>\n  </CommandList>\n</Command>"
         },
         {
           "name": "Palette dialog",
@@ -2182,7 +2182,7 @@
         },
         "href": {
           "type": "text",
-          "default": "/dash/projects"
+          "default": "/projects"
         }
       },
       "hasPlayground": true,
@@ -2190,7 +2190,7 @@
       "examples": [
         {
           "name": "Variants",
-          "code": "<Link href=\"/dash/team/ana\">Ana</Link>\n<Link variant=\"subtle\" href=\"/dash/projects/42\">Website redesign</Link>"
+          "code": "<Link href=\"/team/ana\">Ana</Link>\n<Link variant=\"subtle\" href=\"/projects/42\">Website redesign</Link>"
         },
         {
           "name": "External",

@@ -54,8 +54,8 @@ navigation that should look like a button (use `<Button href>`).
 ### Variants
 
 ```tsx
-<Link href="/dash/team/ana">Ana</Link>
-<Link variant="subtle" href="/dash/projects/42">Website redesign</Link>
+<Link href="/team/ana">Ana</Link>
+<Link variant="subtle" href="/projects/42">Website redesign</Link>
 ```
 
 ### External

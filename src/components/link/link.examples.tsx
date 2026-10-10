@@ -16,7 +16,7 @@ export const { meta, examples } = defineExamples(
     related: ["Button", "Breadcrumbs"],
     controls: {
       variant: { type: "select", options: VARIANTS, default: "default" },
-      href: { type: "text", default: "/dash/projects" },
+      href: { type: "text", default: "/projects" },
     },
     playground: ({ variant, href }) => (
       <Link variant={variant as (typeof VARIANTS)[number]} href={href}>
@@ -29,15 +29,15 @@ export const { meta, examples } = defineExamples(
       name: "Variants",
       render: () => (
         <p className="text-body text-foreground">
-          Assigned to <Link href="/dash/team/ana">Ana</Link> in{" "}
-          <Link variant="subtle" href="/dash/projects/42">
+          Assigned to <Link href="/team/ana">Ana</Link> in{" "}
+          <Link variant="subtle" href="/projects/42">
             Website redesign
           </Link>
           .
         </p>
       ),
-      code: `<Link href="/dash/team/ana">Ana</Link>
-<Link variant="subtle" href="/dash/projects/42">Website redesign</Link>`,
+      code: `<Link href="/team/ana">Ana</Link>
+<Link variant="subtle" href="/projects/42">Website redesign</Link>`,
     },
     {
       name: "External",

@@ -2,11 +2,11 @@ import { defineExamples } from "../../lib/examples";
 import { Breadcrumbs } from "./breadcrumbs";
 
 const TRAIL = [
-  { label: "Clients", href: "/dash/clients" },
-  { label: "Acme", href: "/dash/clients/acme" },
-  { label: "Projects", href: "/dash/clients/acme/projects" },
-  { label: "Website redesign", href: "/dash/projects/42" },
-  { label: "Tasks", href: "/dash/projects/42/tasks" },
+  { label: "Clients", href: "/clients" },
+  { label: "Acme", href: "/clients/acme" },
+  { label: "Projects", href: "/clients/acme/projects" },
+  { label: "Website redesign", href: "/projects/42" },
+  { label: "Tasks", href: "/projects/42/tasks" },
   { label: "REV-128" },
 ];
 
@@ -30,8 +30,8 @@ export const { meta, examples } = defineExamples(
       render: () => <Breadcrumbs items={[TRAIL[3]!, TRAIL[4]!, TRAIL[5]!]} />,
       code: `<Breadcrumbs
   items={[
-    { label: "Website redesign", href: "/dash/projects/42" },
-    { label: "Tasks", href: "/dash/projects/42/tasks" },
+    { label: "Website redesign", href: "/projects/42" },
+    { label: "Tasks", href: "/projects/42/tasks" },
     { label: "REV-128" },
   ]}
 />`,

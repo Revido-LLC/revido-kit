@@ -87,7 +87,7 @@ export const { meta, examples } = defineExamples(
   <CommandList>
     <CommandEmpty>No results.</CommandEmpty>
     <CommandGroup heading="Navigate">
-      <CommandItem icon={<FolderKanban />} shortcut="G P" onSelect={() => go("/dash/projects")}>Projects</CommandItem>
+      <CommandItem icon={<FolderKanban />} shortcut="G P" onSelect={() => go("/projects")}>Projects</CommandItem>
     </CommandGroup>
   </CommandList>
 </Command>`,

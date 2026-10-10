@@ -8,7 +8,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Tabs",
     category: "navigation",
-    status: "beta",
+    status: "stable",
     description: "Segmented tabs: a pill track with the selected tab raised — the one tab system in the Kit.",
     whenToUse: ["Switching views of the same object (Overview / Activity / Files).", "Switching list layouts or scopes (List / Board)."],
     whenNotToUse: ["Navigating between unrelated pages — use the sidebar or links.", "On/off settings — use Switch."],

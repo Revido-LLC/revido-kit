@@ -2,7 +2,7 @@
 
 > Segmented tabs: a pill track with the selected tab raised — the one tab system in the Kit.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Navigation
 - Import: `import { Tabs, TabList, Tab, TabPanel } from "@revido-llc/kit";`
 - Live docs: /design/components/tabs

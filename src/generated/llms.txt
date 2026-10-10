@@ -74,7 +74,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [SegmentedControl](/design/components/segmented-control.md): An exclusive pill switcher for alternate presentations of the same data.
 - [Sidebar](/design/components/sidebar.md): App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.
 - [SortMenu](/design/components/sort-menu.md) [beta]: Order a list by a field and direction; the button shows the applied sort and offers Reset to default.
-- [Tabs](/design/components/tabs.md) [beta]: Segmented tabs: a pill track with the selected tab raised — the one tab system in the Kit.
+- [Tabs](/design/components/tabs.md): Segmented tabs: a pill track with the selected tab raised — the one tab system in the Kit.
 
 ### Layout
 

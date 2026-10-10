@@ -2,7 +2,7 @@
 
 > Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.
 
-- Status: **stable**
+- Status: **beta**
 - Category: Forms
 - Import: `import { NumberField } from "@revido/kit";`
 - Live docs: /design/components/number-field

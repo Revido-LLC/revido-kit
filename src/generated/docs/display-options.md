@@ -7,10 +7,11 @@
 - Import: `import { DisplayOptions } from "@revido/kit";`
 - Live docs: /design/components/display-options
 
-How a list looks, Linear-style: grouping, empty groups, and which
-properties rows show (pill toggles). The **Display** button turns cobalt
-with a dot once anything differs from the view's defaults; the panel ends
-with **Reset to default**.
+How a list looks, Linear-style, in the same two-pane layout as the filter
+picker: sections on the left (Grouping, Properties) with their current
+setting, the highlighted section's choices on the right. The **Display**
+button turns cobalt with a dot once anything differs from the view's
+defaults; the footer offers **Reset to default**.
 
 Controlled — persist `value` per view (cookie / user settings). Put it last
 in the view `Toolbar`. Sorting is `SortMenu`; filtering is `FilterButton`.

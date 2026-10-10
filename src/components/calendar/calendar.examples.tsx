@@ -7,7 +7,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Calendar",
     category: "forms",
-    status: "stable",
+    status: "beta",
     description: "Month grid for one date; locale-aware week start, cobalt today marker and selection. RangeCalendar picks a period.",
     whenToUse: ["Inline date picking where the calendar is the main input (scheduling, availability)."],
     whenNotToUse: ["Dates inside forms — use DatePicker / DateRangePicker (they open this in a popover)."],

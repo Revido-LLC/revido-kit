@@ -70,7 +70,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Sidebar",
     category: "navigation",
-    status: "beta",
+    status: "stable",
     description: "App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.",
     whenToUse: [
       "The primary navigation of an app shell (one per app).",

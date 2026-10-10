@@ -9,7 +9,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Tooltip",
     category: "overlays",
-    status: "beta",
+    status: "stable",
     description: "Short hint for an icon-only control, optionally with its keyboard shortcut.",
     whenToUse: ["Naming icon-only buttons.", "Teaching a keyboard shortcut next to the control."],
     whenNotToUse: [

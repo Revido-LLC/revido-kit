@@ -2,7 +2,7 @@
 
 > App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Navigation
 - Import: `import { Sidebar, SidebarProvider, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarItem, SidebarSection, SidebarToggle, useSidebar } from "@revido/kit";`
 - Live docs: /design/components/sidebar

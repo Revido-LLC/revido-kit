@@ -2,7 +2,7 @@
 
 > Text input with a filtered option list, same rows as Select, an empty state and an async mode.
 
-- Status: **stable**
+- Status: **beta**
 - Category: Forms
 - Import: `import { ComboBox } from "@revido/kit";`
 - Live docs: /design/components/combo-box

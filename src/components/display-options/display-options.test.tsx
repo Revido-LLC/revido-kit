@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DisplayOptions, type DisplayValue } from "./display-options";
@@ -23,6 +23,9 @@ function Harness({ initial = DEFAULT, onChange }: { initial?: DisplayValue; onCh
     />
   );
 }
+const section = (name: RegExp) => screen.getByRole("option", { name });
+const choice = (name: string) =>
+  within(document.querySelector<HTMLElement>('[data-slot="display-choices"]')!).getByRole("option", { name });
 const press = (el: HTMLElement) => {
   fireEvent.pointerDown(el, { pointerType: "mouse", button: 0, pointerId: 1 });
   fireEvent.pointerUp(el, { pointerType: "mouse", button: 0, pointerId: 1 });
@@ -30,33 +33,43 @@ const press = (el: HTMLElement) => {
 };
 
 describe("DisplayOptions", () => {
-  it("toggles row properties as pills and marks the view customised", () => {
+  it("lists sections on the left with their current setting, choices on the right", () => {
+    render(<Harness />);
+    press(screen.getByRole("button", { name: "Display" }));
+    expect(section(/Grouping/)).toHaveTextContent("Status");
+    expect(section(/Properties/)).toHaveTextContent("2 of 3");
+    expect(choice("Status")).toHaveAttribute("aria-checked", "true");
+    fireEvent.pointerMove(section(/Properties/));
+    expect(choice("Labels")).toHaveAttribute("aria-checked", "false");
+  });
+
+  it("toggles row properties (multi-select) and marks the view customised", () => {
     const onChange = vi.fn();
     render(<Harness onChange={onChange} />);
     expect(screen.getByRole("button", { name: "Display" })).not.toHaveAttribute("data-active");
     press(screen.getByRole("button", { name: "Display" }));
-    const labels = screen.getByRole("button", { name: "Labels" });
-    expect(labels).toHaveAttribute("aria-pressed", "false");
-    press(labels);
+    fireEvent.pointerMove(section(/Properties/));
+    fireEvent.click(choice("Labels"));
     expect(onChange).toHaveBeenLastCalledWith({ groupBy: "status", properties: ["assignee", "points", "labels"] });
     // The open panel hides the page from assistive tech, the trigger included.
     expect(screen.getByRole("button", { name: "Display, customised", hidden: true })).toHaveAttribute("data-active", "true");
   });
 
-  it("treats property order as irrelevant and resets to the default", () => {
+  it("changes grouping, offers empty groups only while grouped, and resets", () => {
     const onChange = vi.fn();
-    render(<Harness initial={{ groupBy: "status", properties: ["points", "assignee"] }} onChange={onChange} />);
-    expect(screen.getByRole("button", { name: "Display" })).toBeInTheDocument();
+    render(<Harness onChange={onChange} />);
     press(screen.getByRole("button", { name: "Display" }));
+    expect(screen.getByRole("switch", { name: "Show empty groups" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Reset to default" })).toBeDisabled();
-    press(screen.getByRole("button", { name: "Story points" }));
+    fireEvent.click(choice("No grouping"));
+    expect(onChange).toHaveBeenLastCalledWith({ groupBy: undefined, properties: ["assignee", "points"] });
+    expect(screen.queryByRole("switch", { name: "Show empty groups" })).toBeNull();
     press(screen.getByRole("button", { name: "Reset to default" }));
     expect(onChange).toHaveBeenLastCalledWith(DEFAULT);
   });
 
-  it("offers empty groups only while grouped", () => {
-    render(<Harness />);
-    press(screen.getByRole("button", { name: "Display" }));
-    expect(screen.getByRole("switch", { name: "Show empty groups" })).toBeInTheDocument();
+  it("treats property order as irrelevant", () => {
+    render(<Harness initial={{ groupBy: "status", properties: ["points", "assignee"] }} />);
+    expect(screen.getByRole("button", { name: "Display" })).not.toHaveAttribute("data-active");
   });
 });

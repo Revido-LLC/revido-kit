@@ -8,7 +8,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "NumberField",
     category: "forms",
-    status: "stable",
+    status: "beta",
     description: "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
     whenToUse: [
       "Money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",

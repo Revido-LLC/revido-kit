@@ -6,6 +6,16 @@ import type { ReactNode } from "react";
  * generated docs (.md, llms.txt) and the coverage test are built from it.
  */
 
+/**
+ * - `stable`: a product screen uses it (apps/web imports it, through a shim or
+ *   @revido/kit/next, or another in-use Kit component composes it).
+ * - `beta`: complete and tested, not adopted by any screen yet — the API may
+ *   still change from first real use.
+ * - `deprecated`: being removed; set `replacement`.
+ *
+ * Not a judgement call: apps/web/scripts/design-status.test.ts fails when the
+ * status doesn't match real usage.
+ */
 export type ComponentStatus = "stable" | "beta" | "deprecated";
 
 export type ComponentCategory =

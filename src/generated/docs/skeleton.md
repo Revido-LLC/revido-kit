@@ -2,7 +2,7 @@
 
 > Layout-shaped pulsing placeholder for loading content; still under reduced motion.
 
-- Status: **stable**
+- Status: **beta**
 - Category: Feedback
 - Import: `import { Skeleton } from "@revido/kit";`
 - Live docs: /design/components/skeleton

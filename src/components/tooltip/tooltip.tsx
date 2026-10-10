@@ -7,7 +7,7 @@ import {
   type TooltipProps as AriaTooltipProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { kitLayerStyle } from "../popover/popover";
+import { kitLayerStyle } from "../../lib/overlay";
 
 export interface TooltipProps {
   /** The trigger: a Kit `Button` (or any focusable React Aria element). */

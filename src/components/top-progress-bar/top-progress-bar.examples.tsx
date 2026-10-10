@@ -7,7 +7,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "TopProgressBar",
     category: "feedback",
-    status: "beta",
+    status: "stable",
     description: "2px primary bar at the top of the viewport for page-level loading; hidden for work under 120ms.",
     whenToUse: ["Navigations and route-level data loads (Next apps: NextTopProgressBar from @revido/kit/next)."],
     whenNotToUse: ["Loading inside a region — use Skeleton.", "Button work — use Button `loading`."],

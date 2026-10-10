@@ -13,7 +13,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Toaster",
     category: "feedback",
-    status: "beta",
+    status: "stable",
     description: "Bottom-center toasts (sonner) on the popover surface; call `toast()` from anywhere.",
     whenToUse: [
       "Brief confirmation of something the user just did (saved, sent, archived).",

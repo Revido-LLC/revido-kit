@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   Command,
   CommandDialog,
@@ -13,15 +13,6 @@ import {
   scrollWithinList,
 } from "./command";
 
-beforeAll(() => {
-  // cmdk scrolls the active item into view; jsdom has no layout.
-  Element.prototype.scrollIntoView ??= () => {};
-  globalThis.ResizeObserver ??= class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  } as unknown as typeof ResizeObserver;
-});
 afterEach(cleanup);
 
 function Palette({ onSelect = () => {} }: { onSelect?: (value: string) => void }) {

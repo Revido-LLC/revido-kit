@@ -5,7 +5,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Skeleton",
     category: "feedback",
-    status: "stable",
+    status: "beta",
     description: "Layout-shaped pulsing placeholder for loading content; still under reduced motion.",
     whenToUse: ["Page, panel and list loading — shape it like the content that will appear."],
     whenNotToUse: [

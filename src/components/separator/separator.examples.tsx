@@ -7,7 +7,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Separator",
     category: "layout",
-    status: "stable",
+    status: "beta",
     description: "A 1px subtle rule between groups of content, horizontal or vertical.",
     whenToUse: ["Between sections inside a card, panel or menu.", "Between toolbar groups (vertical)."],
     whenNotToUse: ["Page-level structure — use spacing and surfaces.", "Around every list row — rows have their own dividers."],

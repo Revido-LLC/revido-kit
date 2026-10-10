@@ -2,7 +2,7 @@
 
 > Bottom-center toasts (sonner) on the popover surface; call `toast()` from anywhere.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Feedback
 - Import: `import { Toaster, toast } from "@revido/kit";`
 - Live docs: /design/components/toaster

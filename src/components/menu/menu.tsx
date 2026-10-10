@@ -24,7 +24,7 @@ import {
   useSlottedContext,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { kitLayerStyle, popoverSurface } from "../popover/popover";
+import { kitLayerStyle, popoverSurface } from "../../lib/overlay";
 
 const menuListClass = "max-h-[inherit] min-w-45 overflow-auto p-1 outline-none";
 

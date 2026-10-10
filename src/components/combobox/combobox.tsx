@@ -14,7 +14,7 @@ import {
   type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { kitLayerStyle } from "../popover/popover";
+import { kitLayerStyle } from "../../lib/overlay";
 import {
   FieldHelp,
   FieldLabel,

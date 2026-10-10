@@ -2,7 +2,7 @@
 
 > 2px primary bar at the top of the viewport for page-level loading; hidden for work under 120ms.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Feedback
 - Import: `import { TopProgressBar } from "@revido/kit";`
 - Live docs: /design/components/top-progress-bar

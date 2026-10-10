@@ -7,7 +7,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "SearchField",
     category: "forms",
-    status: "stable",
+    status: "beta",
     description: "Search input with a leading magnifier and a clear button; Escape clears, Enter submits.",
     whenToUse: ["Filtering a list or table in place.", "Searching within a module."],
     whenNotToUse: ["Picking one record from a set — use ComboBox.", "Global search — use the ⌘K command menu."],

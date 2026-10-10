@@ -5,7 +5,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Slider",
     category: "forms",
-    status: "stable",
+    status: "beta",
     description: "Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.",
     whenToUse: ["Approximate values where position matters more than the exact number (zoom, thresholds, filter ranges)."],
     whenNotToUse: ["Exact amounts, money or hours — use NumberField."],

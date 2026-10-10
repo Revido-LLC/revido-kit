@@ -26,18 +26,18 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.
 
 ### Forms
 
-- [Calendar](/design/components/calendar.md): Month grid for one date; locale-aware week start, cobalt today marker and selection. RangeCalendar picks a period.
+- [Calendar](/design/components/calendar.md) [beta]: Month grid for one date; locale-aware week start, cobalt today marker and selection. RangeCalendar picks a period.
 - [Checkbox](/design/components/checkbox.md): 16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values.
-- [ComboBox](/design/components/combo-box.md): Text input with a filtered option list, same rows as Select, an empty state and an async mode.
-- [DatePicker](/design/components/date-picker.md): Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.
+- [ComboBox](/design/components/combo-box.md) [beta]: Text input with a filtered option list, same rows as Select, an empty state and an async mode.
+- [DatePicker](/design/components/date-picker.md) [beta]: Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.
 - [FieldLabel](/design/components/field-label.md): The label, description and error rows every Kit form control shares: 12px medium label, 12px tertiary help, 12px destructive error.
 - [Input](/design/components/input.md): Single-line native text input: 32px, 6px radius, cobalt focus halo. TextField wraps it with label and validation.
 - [Label](/design/components/label.md): Field label: 12px medium text, wired automatically inside React Aria fields.
-- [NumberField](/design/components/number-field.md): Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.
+- [NumberField](/design/components/number-field.md) [beta]: Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.
 - [RadioGroup](/design/components/radio-group.md): Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot.
-- [SearchField](/design/components/search-field.md): Search input with a leading magnifier and a clear button; Escape clears, Enter submits.
-- [Select](/design/components/select.md): Pick one option from a popover list: 32px trigger, 28px rows with a check, optional status dot/icon, descriptions and sections.
-- [Slider](/design/components/slider.md): Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.
+- [SearchField](/design/components/search-field.md) [beta]: Search input with a leading magnifier and a clear button; Escape clears, Enter submits.
+- [Select](/design/components/select.md) [beta]: Pick one option from a popover list: 32px trigger, 28px rows with a check, optional status dot/icon, descriptions and sections.
+- [Slider](/design/components/slider.md) [beta]: Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.
 - [Switch](/design/components/switch.md): 32×18 pill toggle that turns cobalt when on, for settings that apply immediately.
 - [Textarea](/design/components/textarea.md): Multi-line native text input styled like Input; grows with its content.
 
@@ -46,14 +46,14 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.
 - [Avatar](/design/components/avatar.md): Picture of a person (circle) or company (rounded square) with an initials fallback.
 - [Badge](/design/components/badge.md): Pill-shaped label: a soft tint plus text for a category, count or state.
 - [Kbd](/design/components/kbd.md): Keycap for showing keyboard shortcuts; KbdGroup renders a platform-aware shortcut.
-- [StatusIcon](/design/components/status-icon.md): Linear-style status glyph per status category, with StatusLabel for icon + text.
+- [StatusIcon](/design/components/status-icon.md) [beta]: Linear-style status glyph per status category, with StatusLabel for icon + text.
 
 ### Feedback
 
-- [Skeleton](/design/components/skeleton.md): Layout-shaped pulsing placeholder for loading content; still under reduced motion.
+- [Skeleton](/design/components/skeleton.md) [beta]: Layout-shaped pulsing placeholder for loading content; still under reduced motion.
 - [Spinner](/design/components/spinner.md): Indeterminate activity indicator for buttons and tiny inline waits.
-- [Toaster](/design/components/toaster.md) [beta]: Bottom-center toasts (sonner) on the popover surface; call `toast()` from anywhere.
-- [TopProgressBar](/design/components/top-progress-bar.md) [beta]: 2px primary bar at the top of the viewport for page-level loading; hidden for work under 120ms.
+- [Toaster](/design/components/toaster.md): Bottom-center toasts (sonner) on the popover surface; call `toast()` from anywhere.
+- [TopProgressBar](/design/components/top-progress-bar.md): 2px primary bar at the top of the viewport for page-level loading; hidden for work under 120ms.
 
 ### Overlays
 
@@ -62,7 +62,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.
 - [Menu](/design/components/menu.md) [beta]: Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.
 - [Popover](/design/components/popover.md) [beta]: Floating panel anchored to a trigger for quick edits, pickers and previews.
 - [Sheet](/design/components/sheet.md) [beta]: Side panel that springs in from an edge; modal by default, non-modal for the peek panel.
-- [Tooltip](/design/components/tooltip.md) [beta]: Short hint for an icon-only control, optionally with its keyboard shortcut.
+- [Tooltip](/design/components/tooltip.md): Short hint for an icon-only control, optionally with its keyboard shortcut.
 
 ### Navigation
 
@@ -71,7 +71,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.
 - [DisplayOptions](/design/components/display-options.md) [beta]: How a list looks: grouping, empty groups and visible row properties; a dot marks a customised view.
 - [FilterBar](/design/components/filter-bar.md) [beta]: Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters.
 - [Link](/design/components/link.md) [beta]: Inline text link through the Kit router; external URLs open in a new tab with ↗.
-- [Sidebar](/design/components/sidebar.md) [beta]: App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.
+- [Sidebar](/design/components/sidebar.md): App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.
 - [SortMenu](/design/components/sort-menu.md) [beta]: Order a list by a field and direction; the button shows the applied sort and offers Reset to default.
 - [Tabs](/design/components/tabs.md) [beta]: Segmented tabs: a pill track with the selected tab raised — the one tab system in the Kit.
 
@@ -79,4 +79,4 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.
 
 - [Card](/design/components/card.md): Surface that groups related content: 8px radius, border, soft shadow in light mode.
 - [ResizableGroup](/design/components/resizable-group.md) [beta]: Panels split by a 1px handle the user can drag or move with arrow keys; layout persisted by the app.
-- [Separator](/design/components/separator.md): A 1px subtle rule between groups of content, horizontal or vertical.
+- [Separator](/design/components/separator.md) [beta]: A 1px subtle rule between groups of content, horizontal or vertical.

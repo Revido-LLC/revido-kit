@@ -66,6 +66,11 @@ export const { meta, examples } = defineExamples(
 );
 ```
 
+- `status` follows real usage, not confidence: **stable** once a product screen
+  uses the component (directly, through a `ui/*` shim, or composed by another
+  in-use Kit component); **beta** while it's complete and tested but not yet
+  adopted — its API may still change from first real use. A test
+  (`apps/web/scripts/design-status.test.ts`) tells you when to flip it.
 - 2–5 examples: the variants matrix first, then states, then a realistic ERP use.
 - `code` is a short, idiomatic snippet an agent can paste.
 - Examples must render without app context (no data fetching, no next/*).

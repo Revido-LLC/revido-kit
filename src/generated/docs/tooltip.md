@@ -2,7 +2,7 @@
 
 > Short hint for an icon-only control, optionally with its keyboard shortcut.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Overlays
 - Import: `import { Tooltip } from "@revido/kit";`
 - Live docs: /design/components/tooltip

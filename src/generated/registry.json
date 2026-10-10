@@ -648,7 +648,7 @@
       "slug": "calendar",
       "component": "Calendar",
       "category": "forms",
-      "status": "stable",
+      "status": "beta",
       "description": "Month grid for one date; locale-aware week start, cobalt today marker and selection. RangeCalendar picks a period.",
       "docs": "A month grid for picking one date. Week start, weekday names and month\nnames follow the locale (KitProvider `locale`); today is marked in cobalt\nwith a dot; the selection is a cobalt fill. Arrow keys move by day/week,\nPage Up/Down by month, Home/End to week edges.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects (`parseDate(\"2026-10-10\")`, `today(tz)`).",
       "whenToUse": [
@@ -1111,7 +1111,7 @@
       "slug": "combo-box",
       "component": "ComboBox",
       "category": "forms",
-      "status": "stable",
+      "status": "beta",
       "description": "Text input with a filtered option list, same rows as Select, an empty state and an async mode.",
       "docs": "A text input with a filtered option list: type to narrow, arrows to move,\nEnter to pick. Same option rows as Select (check, dot/icon, description,\nsections) plus an empty state, and an async mode (`filter=\"none\"` +\n`onInputChange` + `isLoading`) for server-side search.\n\nUse to pick one record from a long or searchable list (clients, people,\nprojects). For short fixed lists use Select; for free text use TextField.",
       "whenToUse": [
@@ -1451,7 +1451,7 @@
       "slug": "date-picker",
       "component": "DatePicker",
       "category": "forms",
-      "status": "stable",
+      "status": "beta",
       "description": "Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.",
       "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL)\nand a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.",
       "whenToUse": [
@@ -1848,7 +1848,7 @@
       "category": "navigation",
       "status": "beta",
       "description": "How a list looks: grouping, empty groups and visible row properties; a dot marks a customised view.",
-      "docs": "How a list looks, Linear-style: grouping, empty groups, and which\nproperties rows show (pill toggles). The **Display** button turns cobalt\nwith a dot once anything differs from the view's defaults; the panel ends\nwith **Reset to default**.\n\nControlled — persist `value` per view (cookie / user settings). Put it last\nin the view `Toolbar`. Sorting is `SortMenu`; filtering is `FilterButton`.",
+      "docs": "How a list looks, Linear-style, in the same two-pane layout as the filter\npicker: sections on the left (Grouping, Properties) with their current\nsetting, the highlighted section's choices on the right. The **Display**\nbutton turns cobalt with a dot once anything differs from the view's\ndefaults; the footer offers **Reset to default**.\n\nControlled — persist `value` per view (cookie / user settings). Put it last\nin the view `Toolbar`. Sorting is `SortMenu`; filtering is `FilterButton`.",
       "whenToUse": [
         "The Display control at the end of a view toolbar (lists, boards)."
       ],
@@ -2756,7 +2756,7 @@
       "slug": "number-field",
       "component": "NumberField",
       "category": "forms",
-      "status": "stable",
+      "status": "beta",
       "description": "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
       "docs": "A localized number input for money, quantities, hours and percentages.\nFormats with `Intl.NumberFormat` options (`formatOptions`), parses what the\nuser types in their locale (`1.234,50` in nl-NL), clamps to `minValue` /\n`maxValue`, and steps with ↑/↓ (Shift for ×10 via `step`). Tabular numerals.\n\nUse for any numeric value a person types: `{ style: \"currency\", currency: \"EUR\" }`\nfor money, `{ style: \"percent\" }` for rates. Not for IDs, phone numbers or\ncodes (use a text input) and not for rough values (use Slider).\nReplaces the ERP's FormattedNumberInput.",
       "whenToUse": [
@@ -3570,7 +3570,7 @@
       "slug": "search-field",
       "component": "SearchField",
       "category": "forms",
-      "status": "stable",
+      "status": "beta",
       "description": "Search input with a leading magnifier and a clear button; Escape clears, Enter submits.",
       "docs": "A search input: leading magnifier, clear (×) button once there is text,\nEscape clears, Enter fires `onSubmit`. 32px tall, 6px radius.\n\nUse to filter a list or table in place, or to search a module. Not for\npicking one record from a known set (use ComboBox) and not for the global\n⌘K palette (use the command menu).",
       "whenToUse": [
@@ -3841,7 +3841,7 @@
       "slug": "select",
       "component": "Select",
       "category": "forms",
-      "status": "stable",
+      "status": "beta",
       "description": "Pick one option from a popover list: 32px trigger, 28px rows with a check, optional status dot/icon, descriptions and sections.",
       "docs": "Pick one option from a list in a popover. Trigger is 32px (28 compact),\n6px radius, raised surface; options are 28px rows with a check mark,\noptional status dot/icon and description, and can be grouped in sections.\nTypeahead, arrow keys, Home/End, Escape.\n\nUse when there are more than ~5 options or space is tight. Not for 2–5\nalways-visible choices (RadioGroup / segmented Tabs), not for long or\nsearchable lists (ComboBox), and not for actions (Menu).",
       "whenToUse": [
@@ -4089,7 +4089,7 @@
       "slug": "separator",
       "component": "Separator",
       "category": "layout",
-      "status": "stable",
+      "status": "beta",
       "description": "A 1px subtle rule between groups of content, horizontal or vertical.",
       "docs": "A 1px subtle rule between groups of content (React Aria Separator:\n`<hr>` horizontally, `role=\"separator\"` vertically).\n\nUse it inside a surface (between card sections, toolbar groups, menu\nsections). Don't use it for page structure or to box content — spacing and\nsurfaces do that.",
       "whenToUse": [
@@ -4332,7 +4332,7 @@
       "slug": "sidebar",
       "component": "Sidebar",
       "category": "navigation",
-      "status": "beta",
+      "status": "stable",
       "description": "App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.",
       "docs": "App navigation sidebar: full width (`--sidebar-width`, 220px) or a 48px icon\nrail (`--sidebar-width-collapsed`) where every item keeps its label as a\ntooltip. A collapsed sidebar can *peek* — open at full width over the\ncontent — from a section icon; it closes on Escape, on leaving it or after\nnavigating.\n\nCompose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /\n`SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a\n`SidebarProvider`. Place it in a flex row (it stretches to the row's\nheight); the app positions that row (fixed full-height frame, sticky, or a\ngrid column). Not for in-page section\nnavigation — use Tabs or a list.",
       "whenToUse": [
@@ -4419,7 +4419,7 @@
       "slug": "skeleton",
       "component": "Skeleton",
       "category": "feedback",
-      "status": "stable",
+      "status": "beta",
       "description": "Layout-shaped pulsing placeholder for loading content; still under reduced motion.",
       "docs": "A layout-shaped loading placeholder (pulsing sunken block; the pulse stops\nunder reduced motion). Size it with className to match the content it\nstands in for.\n\nUse for page and panel loading together with the top progress bar. Don't\nuse a Spinner for page loading, and don't leave skeletons for errors or\nempty results — show the empty/error state instead.",
       "whenToUse": [
@@ -4479,7 +4479,7 @@
       "slug": "slider",
       "component": "Slider",
       "category": "forms",
-      "status": "stable",
+      "status": "beta",
       "description": "Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.",
       "docs": "Pick a number (or a range with two thumbs) by dragging along a track:\n6px track, cobalt fill, 16px thumbs with the focus halo. Arrow keys step,\nPage Up/Down jump, Home/End go to the ends.\n\nUse for approximate values where the position matters more than the exact\nnumber (zoom, thresholds, budgets in a filter). For exact amounts use\nNumberField.\n\nAccepts the Radix props the ERP used (`value: number[]`, `defaultValue`,\n`onValueChange`, `onValueCommit`, `min`, `max`, `step`, `disabled`) so\n`components/ui/slider` can re-export it.",
       "whenToUse": [
@@ -4829,7 +4829,7 @@
       "slug": "status-icon",
       "component": "StatusIcon",
       "category": "data-display",
-      "status": "stable",
+      "status": "beta",
       "description": "Linear-style status glyph per status category, with StatusLabel for icon + text.",
       "docs": "Linear-style status glyph, drawn per status **category**: backlog (dashed\nring), todo (ring), in progress (half), in review (three quarters), done\n(filled check), cancelled (filled x), blocked (ring with a bar).\n\nUse it in rows, kanban cards and pickers, always next to the status name\n(or with `label`). Pass `color` to use a workflow's own status hue. For a\nlabelled status use StatusLabel; for non-status chips use Badge.",
       "whenToUse": [
@@ -5338,7 +5338,7 @@
       "slug": "toaster",
       "component": "Toaster",
       "category": "feedback",
-      "status": "beta",
+      "status": "stable",
       "description": "Bottom-center toasts (sonner) on the popover surface; call `toast()` from anywhere.",
       "docs": "Mount once near the app root; then call `toast(\"Saved\")`,\n`toast.success(…)`, `toast.error(…)` or `toast.promise(…)` from anywhere.\nBottom-center, popover surface, `z-toast`.\n\nUse for brief, non-blocking feedback about something the user just did —\nideally with an Undo action instead of a confirm dialog. Not for errors\nthat need action (inline error or `AlertDialog`) or persistent state\n(banner / empty state).",
       "whenToUse": [
@@ -5490,7 +5490,7 @@
       "slug": "tooltip",
       "component": "Tooltip",
       "category": "overlays",
-      "status": "beta",
+      "status": "stable",
       "description": "Short hint for an icon-only control, optionally with its keyboard shortcut.",
       "docs": "A short text hint for an icon-only or truncated control, optionally with its\nkeyboard shortcut. Opens after 500ms of hover or on keyboard focus.\n\nWrap a single focusable trigger (Kit `Button`). Not for essential information\nor interactive content — tooltips are invisible on touch; use a `Popover`.",
       "whenToUse": [
@@ -5628,7 +5628,7 @@
       "slug": "top-progress-bar",
       "component": "TopProgressBar",
       "category": "feedback",
-      "status": "beta",
+      "status": "stable",
       "description": "2px primary bar at the top of the viewport for page-level loading; hidden for work under 120ms.",
       "docs": "A 2px primary bar pinned to the top of the viewport for page-level loading\n(navigations, route data). Appears only after `delay`, trickles toward 90%\nwhile `active`, then completes and fades. Reduced motion: a static bar, no\ntrickle.\n\nDrive it with `active`; in Next apps mount `NextTopProgressBar` from\n`@revido/kit/next` instead. Not for in-place loading (use Skeleton) or\nbutton work (use Button `loading`).",
       "whenToUse": [

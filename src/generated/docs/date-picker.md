@@ -2,7 +2,7 @@
 
 > Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.
 
-- Status: **stable**
+- Status: **beta**
 - Category: Forms
 - Import: `import { DatePicker, DateRangePicker } from "@revido/kit";`
 - Live docs: /design/components/date-picker

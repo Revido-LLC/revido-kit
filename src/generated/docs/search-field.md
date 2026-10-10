@@ -2,7 +2,7 @@
 
 > Search input with a leading magnifier and a clear button; Escape clears, Enter submits.
 
-- Status: **stable**
+- Status: **beta**
 - Category: Forms
 - Import: `import { SearchField } from "@revido/kit";`
 - Live docs: /design/components/search-field

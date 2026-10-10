@@ -2,7 +2,7 @@
 
 > A 1px subtle rule between groups of content, horizontal or vertical.
 
-- Status: **stable**
+- Status: **beta**
 - Category: Layout
 - Import: `import { Separator } from "@revido/kit";`
 - Live docs: /design/components/separator

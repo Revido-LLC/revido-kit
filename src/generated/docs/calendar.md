@@ -2,7 +2,7 @@
 
 > Month grid for one date; locale-aware week start, cobalt today marker and selection. RangeCalendar picks a period.
 
-- Status: **stable**
+- Status: **beta**
 - Category: Forms
 - Import: `import { Calendar, RangeCalendar } from "@revido/kit";`
 - Live docs: /design/components/calendar

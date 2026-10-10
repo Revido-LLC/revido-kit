@@ -12,7 +12,7 @@ const read = (rel: string) => readFileSync(resolve(KIT, rel), "utf8");
 describe("Kit fonts", () => {
   it("ships Inter with its license and exports every font entry point", () => {
     expect(read("fonts/LICENSE.txt")).toContain("SIL Open Font License");
-    for (const entry of ["./next/font", "./css/base.css", "./css/fonts.css", "./fonts/*"]) {
+    for (const entry of ["./next/font", "./css", "./css/base.css", "./css/fonts.css", "./fonts/*"]) {
       expect(pkg.exports, entry).toHaveProperty([entry]);
     }
   });

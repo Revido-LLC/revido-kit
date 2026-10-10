@@ -1,0 +1,22 @@
+{
+  "name": "kit-smoke-next",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "next build", "start": "next start" },
+  "dependencies": {
+    "@revido-llc/kit": "file:KIT_TARBALL",
+    "lucide-react": "1.54.0",
+    "motion": "14.0.0",
+    "next": "16.4.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.2.2",
+    "@types/node": "22.15.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "tailwindcss": "4.2.2",
+    "typescript": "5.9.3"
+  }
+}

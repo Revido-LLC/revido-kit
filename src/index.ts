@@ -2,9 +2,10 @@
  * @revido-llc/kit — Revido Kit components and providers.
  *
  * Tokens/theming: "@revido-llc/kit/tokens". Next.js adapter: "@revido-llc/kit/next".
- * CSS: import "@revido-llc/kit/css/tokens.css" and "@revido-llc/kit/css/theme.css"
- * after `@import "tailwindcss"` and `@plugin "tailwindcss-react-aria-components"`
- * in the app's global stylesheet, and add the Kit to Tailwind's `@source`.
+ * CSS: `@import "tailwindcss"; @import "@revido-llc/kit/css";` in the app's
+ * global stylesheet (tokens, theme, plugins and source scanning included).
+ * Fonts: `revidoFont` from "@revido-llc/kit/next/font", or
+ * "@revido-llc/kit/css/fonts.css" outside Next.js. Full setup: README.md.
  *
  * Every component has a co-located `*.examples.tsx` — the /design hub and the
  * generated docs (llms.txt) are built from them.

@@ -1,0 +1,83 @@
+/**
+ * A client app's view of the published @revido-llc/kit: each test runs against
+ * a Next.js 16 app (pnpm, no transpilePackages) and a Vite app (npm), both
+ * installed from the packed tarball. Run via `pnpm --filter @revido-llc/kit smoke`.
+ */
+import { expect, test, type Page } from "@playwright/test";
+
+const errors: string[] = [];
+
+test.beforeEach(async ({ page }) => {
+  errors.length = 0;
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  await page.goto("/");
+  await page.getByTestId("primary-button").waitFor();
+});
+
+test.afterEach(() => {
+  expect(errors, "page and console errors").toEqual([]);
+});
+
+const bg = (page: Page, testId: string) =>
+  page.getByTestId(testId).evaluate((el) => getComputedStyle(el).backgroundColor);
+
+test("server components render from the package root (Next)", async ({ request }, info) => {
+  test.skip(info.project.name !== "next", "Next.js only");
+  const html = await (await request.get("/")).text();
+  // Server-rendered HTML, before any client JS: no client-only code leaked in.
+  expect(html).toContain('data-testid="server-card"');
+  expect(html).toContain("Server badge");
+  // next/font ran on the Kit's font inside node_modules.
+  expect(html).toMatch(/<link[^>]+rel="preload"[^>]+as="font"/);
+});
+
+test("Kit tokens and Tailwind utilities apply", async ({ page }) => {
+  expect(await bg(page, "primary-button")).toBe(await bg(page, "probe-primary"));
+  const height = await page.getByTestId("primary-button").evaluate((el) => el.getBoundingClientRect().height);
+  expect(height).toBe(32); // h-control from the Kit theme
+});
+
+test("a Kit Button opens a Kit Menu, animated by the Kit's Tailwind plugins", async ({ page }) => {
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const menu = page.getByRole("menu");
+  await expect(menu).toBeVisible();
+  // entering:animate-in needs both tailwindcss-react-aria-components and tw-animate-css.
+  const animation = await page.locator('[data-slot="menu-popover"]').evaluate((el) => getComputedStyle(el).animationName);
+  expect(animation).toContain("enter");
+  await page.getByRole("menuitem", { name: "Alpha" }).click();
+  await expect(page.getByTestId("picked")).toHaveText("picked: alpha");
+});
+
+test("the sidebar collapses to its 48px rail", async ({ page }) => {
+  await page.getByRole("button", { name: "Collapse sidebar" }).click();
+  const sidebar = page.locator('[data-slot="sidebar"]');
+  await expect(sidebar).toHaveAttribute("data-state", "collapsed");
+  await expect.poll(() => sidebar.evaluate((el) => el.getBoundingClientRect().width)).toBe(48);
+});
+
+test("the filter bar adds an active filter chip", async ({ page }) => {
+  await page.getByRole("button", { name: "Filter" }).click();
+  await page.locator('[data-slot="filter-values"]').getByRole("option", { name: /Done/ }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("group", { name: "Active filters" })).toContainText("Done");
+});
+
+test("dark mode switches the tokens", async ({ page }) => {
+  const light = await bg(page, "probe-background");
+  await page.evaluate(() => document.documentElement.classList.add("dark"));
+  expect(await bg(page, "probe-background")).not.toBe(light);
+});
+
+test("Inter loads with the Revido stylistic features", async ({ page }) => {
+  const font = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const loaded = [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family);
+    return { loaded, features: getComputedStyle(document.body).fontFeatureSettings };
+  });
+  expect(font.loaded.some((family) => /Inter|revidoFont/i.test(family))).toBe(true);
+  expect(font.features).toContain("cv11");
+  expect(font.features).toContain("ss01");
+});

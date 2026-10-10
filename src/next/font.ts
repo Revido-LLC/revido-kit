@@ -12,7 +12,8 @@ import localFont from "next/font/local";
  * Its own entry on purpose — NOT re-exported from `@revido-llc/kit/next`, which is
  * a "use client" module: there a server layout would receive a client
  * reference instead of the font object, and `.variable` would be undefined.
- * Requires `transpilePackages: ["@revido-llc/kit"]` (next/font runs at build time).
+ * Works from node_modules without `transpilePackages` (Next applies the font
+ * transform to package code; the consumer smoke test builds without it).
  */
 export const revidoFont = localFont({
   src: [

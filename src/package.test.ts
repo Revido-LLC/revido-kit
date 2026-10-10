@@ -1,0 +1,56 @@
+import { existsSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import pkg from "../package.json";
+
+const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+/** Hub-only entries: the monorepo uses them, the npm package doesn't ship them. */
+const WORKSPACE_ONLY = ["./examples", "./registry.json", "./docs.json"];
+
+type Target = string | { types: string; default: string };
+const targetsOf = (t: Target) => (typeof t === "string" ? [t] : [t.types, t.default]);
+
+/**
+ * The workspace exports point at src/ (instant HMR for apps/web); pnpm swaps in
+ * publishConfig.exports when packing. These stay in lockstep.
+ */
+describe("Kit package manifest", () => {
+  const source = pkg.exports as Record<string, string>;
+  const published = pkg.publishConfig.exports as Record<string, Target>;
+
+  it("publishes every workspace entry except the hub-only ones", () => {
+    const expected = Object.keys(source).filter((k) => !WORKSPACE_ONLY.includes(k));
+    expect(Object.keys(published).filter((k) => k !== "./package.json").sort()).toEqual(expected.sort());
+  });
+
+  it("points published entries at dist/ or fonts/, and workspace entries at files that exist", () => {
+    for (const [key, target] of Object.entries(published)) {
+      for (const path of targetsOf(target)) {
+        expect(path, key).toMatch(/^\.\/(dist|fonts)\/|^\.\/package\.json$/);
+      }
+    }
+    for (const [key, path] of Object.entries(source)) {
+      if (!path.includes("*")) expect(existsSync(resolve(KIT, path)), key).toBe(true);
+    }
+  });
+
+  it("ships only built output and fonts, to GitHub Packages, privately", () => {
+    expect(pkg.files).toEqual(["dist", "fonts"]);
+    expect(pkg.publishConfig.registry).toBe("https://npm.pkg.github.com");
+    expect(pkg.publishConfig.access).toBe("restricted");
+    expect(pkg.name.startsWith("@revido-llc/")).toBe(true);
+    expect("private" in pkg).toBe(false);
+  });
+
+  it("pins React Aria exactly, so consumers never get two copies", () => {
+    expect(pkg.dependencies["react-aria"]).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(pkg.dependencies["react-aria-components"]).toMatch(/^\d+\.\d+\.\d+$/);
+  });
+
+  it("has no workspace-only version ranges in what consumers install", () => {
+    const ranges = { ...pkg.dependencies, ...pkg.peerDependencies };
+    expect(Object.entries(ranges).filter(([, v]) => v.startsWith("workspace:"))).toEqual([]);
+  });
+});

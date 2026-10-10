@@ -1,0 +1,117 @@
+/**
+ * Consumer smoke test — proves the npm package works the way a client app
+ * uses it, without publishing anything:
+ *
+ *   pnpm --filter @revido-llc/kit smoke        (KEEP_SMOKE=1 keeps the temp dir)
+ *
+ * 1. `pnpm pack` (prepack builds dist/) into a temp dir outside the repo.
+ * 2. Check the tarball: only dist/ + fonts/, exports point at dist/, the
+ *    manifest is publishable (publint) and its types resolve (attw).
+ * 3. Install it into two fresh apps — Next.js 16 with pnpm (strict layout,
+ *    no transpilePackages) and Vite with npm (hoisted layout) — and build them.
+ * 4. Node checks: one React Aria copy, plain Node can import the ESM entries,
+ *    Vite emitted the font files.
+ * 5. Playwright (smoke/kit.spec.ts) against both running apps.
+ */
+import { execFileSync, type ExecFileSyncOptions } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const SMOKE = join(KIT, "smoke");
+const BIN = join(KIT, "node_modules/.bin");
+const TMP = mkdtempSync(join(tmpdir(), "kit-smoke-"));
+
+const run = (cmd: string, args: string[], opts: ExecFileSyncOptions = {}) => {
+  console.log(`\n$ ${cmd} ${args.join(" ")}${opts.cwd ? `   (in ${opts.cwd})` : ""}`);
+  return execFileSync(cmd, args, { stdio: "inherit", ...opts });
+};
+const output = (cmd: string, args: string[], opts: ExecFileSyncOptions = {}) =>
+  execFileSync(cmd, args, { encoding: "utf8", ...opts }) as string;
+
+function fail(problems: string[]): never {
+  throw new Error(`Kit smoke test failed:\n  - ${problems.join("\n  - ")}`);
+}
+
+function checkTarball(tgz: string) {
+  const entries = output("tar", ["-tzf", tgz]).trim().split("\n");
+  const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|dist\/.+\.(js|d\.ts|css|json)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
+  const problems = entries.filter((e) => !allowed.test(e)).map((e) => `unexpected file in tarball: ${e}`);
+  for (const must of ["package/dist/index.js", "package/dist/next/font.js", "package/dist/css/index.css", "package/fonts/InterVariable.woff2"]) {
+    if (!entries.includes(must)) problems.push(`tarball is missing ${must}`);
+  }
+
+  const extract = join(TMP, "extract");
+  mkdirSync(extract, { recursive: true });
+  run("tar", ["-xzf", tgz, "-C", extract]);
+  const manifest = JSON.parse(readFileSync(join(extract, "package/package.json"), "utf8"));
+  const targets = JSON.stringify(manifest.exports);
+  if (targets.includes("./src/")) problems.push("packed exports still point at src/ (was it packed with npm instead of pnpm?)");
+  if (manifest.private) problems.push("packed manifest is private");
+  if (targets.includes("examples") || targets.includes("registry.json")) problems.push("hub-only entries were published");
+  if (JSON.stringify({ ...manifest.dependencies, ...manifest.peerDependencies }).includes("workspace:")) {
+    problems.push("workspace: ranges leaked into the published manifest");
+  }
+  if (problems.length) fail(problems);
+
+  run(join(BIN, "publint"), ["--strict"], { cwd: join(extract, "package") });
+  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./tokens", "./next", "./next/font", "./email"]);
+}
+
+function stageFixture(name: "next" | "vite", tgz: string) {
+  const dir = join(TMP, name);
+  cpSync(join(SMOKE, name), dir, { recursive: true });
+  cpSync(join(SMOKE, "shared/demo.tsx"), join(dir, name === "next" ? "app/demo.tsx" : "src/demo.tsx"));
+  const pkgPath = join(dir, "package.json");
+  writeFileSync(pkgPath, readFileSync(pkgPath, "utf8").replace("KIT_TARBALL", tgz));
+  return dir;
+}
+
+function nodeChecks(nextDir: string, viteDir: string) {
+  const problems: string[] = [];
+  const store = readdirSync(join(nextDir, "node_modules/.pnpm"));
+  for (const pkg of ["react-aria@", "react-aria-components@"]) {
+    const copies = new Set(store.filter((d) => d.startsWith(pkg)).map((d) => d.split("_")[0]));
+    if (copies.size !== 1) problems.push(`expected one ${pkg.slice(0, -1)} version, found ${[...copies].join(", ")}`);
+  }
+  // Plain Node ESM: every relative import must be fully specified.
+  const script = `await import("@revido-llc/kit/tokens"); await import("@revido-llc/kit/email"); await import("@revido-llc/kit");`;
+  try {
+    execFileSync("node", ["--input-type=module", "-e", script], { cwd: viteDir, stdio: "pipe" });
+  } catch (error) {
+    problems.push(`Node could not import the Kit's ESM entries: ${(error as { stderr?: Buffer }).stderr?.toString().split("\n")[0]}`);
+  }
+  const assets = readdirSync(join(viteDir, "dist/assets"));
+  if (!assets.some((a) => a.endsWith(".woff2"))) problems.push("Vite did not emit the Inter woff2 files from css/fonts.css");
+  if (problems.length) fail(problems);
+}
+
+function main() {
+  console.log(`[kit smoke] working in ${TMP}`);
+  run("pnpm", ["pack", "--pack-destination", TMP], { cwd: KIT });
+  const tgz = join(TMP, readdirSync(TMP).find((f) => f.endsWith(".tgz"))!);
+  checkTarball(tgz);
+
+  const nextDir = stageFixture("next", tgz);
+  const viteDir = stageFixture("vite", tgz);
+  run("pnpm", ["install", "--ignore-workspace", "--no-frozen-lockfile"], { cwd: nextDir });
+  run("pnpm", ["build"], { cwd: nextDir, env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" } });
+  run("npm", ["install", "--no-audit", "--no-fund"], { cwd: viteDir });
+  run("npm", ["run", "build"], { cwd: viteDir });
+
+  nodeChecks(nextDir, viteDir);
+  run(join(BIN, "playwright"), ["test", "-c", join(SMOKE, "playwright.config.ts")], {
+    cwd: KIT,
+    env: { ...process.env, SMOKE_DIR: TMP },
+  });
+  console.log("\n[kit smoke] ✓ the packed Kit works in Next.js and Vite");
+}
+
+try {
+  main();
+} finally {
+  if (process.env.KEEP_SMOKE) console.log(`[kit smoke] kept ${TMP}`);
+  else rmSync(TMP, { recursive: true, force: true });
+}

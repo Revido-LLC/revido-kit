@@ -5,29 +5,53 @@ apps Revido builds: cobalt on warm grays, Inter, an 11px text floor, WCAG 2.2
 AA in light and dark. The live reference is the team-only hub at `/design`;
 agents read `src/generated/llms.txt` and `src/generated/docs/<component>.md`.
 
-> Inside this monorepo the Kit is consumed as TypeScript source. Publishing
-> to private npm is planned for Kit 1.0; the setup below is the same either way.
+> Published privately to **GitHub Packages** as `@revido-llc/kit`. Inside this
+> monorepo the ERP consumes the TypeScript source instead (instant HMR); every
+> change is also verified as a packed tarball in a fresh Next.js and Vite app
+> (`pnpm --filter @revido-llc/kit smoke`, CI job `kit-package`).
+
+## Install
+
+The package is private to the Revido-LLC GitHub org. Point the scope at
+GitHub Packages in the app's `.npmrc`:
+
+```ini
+@revido-llc:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+- **Locally:** `NODE_AUTH_TOKEN` = a GitHub **classic** personal access token
+  with `read:packages` (GitHub Packages doesn't accept fine-grained tokens).
+- **GitHub Actions in another repo:** `permissions: packages: read` and
+  `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` — and grant that repo access
+  once under the package's *Package settings → Manage Actions access*.
+- **Hosted builds (Railway, Vercel…):** a machine user's classic token in
+  `NODE_AUTH_TOKEN`.
+
+```bash
+pnpm add @revido-llc/kit lucide-react motion
+pnpm add -D tailwindcss @tailwindcss/postcss   # or @tailwindcss/vite
+```
+
+Peers: React 19, `lucide-react`, `motion`, Tailwind CSS v4 (and Next.js 16 for
+the `/next` entries). Don't install `react-aria-components` separately — the
+Kit pins it; a second copy breaks overlay triggers.
 
 ## Setup
 
-**1. Install** with its peers: `react`, `react-dom` (19), `lucide-react`, `motion`.
-Tailwind CSS v4 is assumed for utility classes.
-
-**2. CSS** — once, in your global stylesheet:
+**1. CSS** — once, in your global stylesheet:
 
 ```css
 @import "tailwindcss";
-@plugin "tailwindcss-react-aria-components";
-
-@import "@revido-llc/kit/css/fonts.css";  /* not on Next.js — see Fonts */
-@import "@revido-llc/kit/css/tokens.css"; /* every token, light + dark (.dark) */
-@import "@revido-llc/kit/css/theme.css";  /* Tailwind @theme mapping (bg-primary, rounded-card, …) */
-@import "@revido-llc/kit/css/base.css";   /* font family, Inter features, optical sizing */
-
-@source "../node_modules/@revido-llc/kit/src"; /* let Tailwind see Kit classes */
+@import "@revido-llc/kit/css";             /* tokens (light + .dark), theme, plugins, class scanning */
+@import "@revido-llc/kit/css/fonts.css";   /* only outside Next.js — see Fonts */
 ```
 
-**3. Provider** — wrap the app once so links and `href` buttons use your router:
+`@revido-llc/kit/css` brings the React Aria Tailwind variants, the animation
+utilities and `@source` for the Kit's own files — nothing else to configure.
+Dark mode: put `class="dark"` on `<html>`.
+
+**2. Provider** — wrap the app once so links and `href` buttons use your router:
 
 ```tsx
 // Next.js (App Router)
@@ -39,7 +63,9 @@ import { KitProvider } from "@revido-llc/kit";
 <KitProvider navigate={(href) => router.push(href)} locale="nl-NL">{children}</KitProvider>
 ```
 
-Next.js also needs `transpilePackages: ["@revido-llc/kit"]` in `next.config`.
+Next.js doesn't need `transpilePackages` for the published package (the smoke
+test builds without it). Server components can import pure components (Badge,
+Card, `cn`…) from the root; interactive ones are client components already.
 
 ## Fonts
 
@@ -92,4 +118,6 @@ matrix enforced by tests) from a few inputs: `accent`, `neutral`, `radius`,
 ## Developing the Kit
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md). `pnpm --filter @revido-llc/kit dev`
-regenerates token CSS on save; `build` regenerates tokens and docs.
+regenerates token CSS on save; `build` regenerates tokens and docs;
+`build:package` builds `dist/` (what `pnpm pack` ships) and `smoke` proves the
+packed tarball in fresh Next.js and Vite apps.

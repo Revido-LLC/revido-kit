@@ -27,7 +27,8 @@ export function renderAll(): Record<string, string> {
   };
 }
 
-function write() {
+/** Write the generated token files (only those whose content changed). */
+export function writeTokens() {
   mkdirSync(out, { recursive: true });
   const changed: string[] = [];
   for (const [file, content] of Object.entries(renderAll())) {
@@ -40,4 +41,4 @@ function write() {
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-if (isMain) write();
+if (isMain) writeTokens();

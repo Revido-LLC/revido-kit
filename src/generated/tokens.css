@@ -95,7 +95,7 @@
   --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --sidebar-width: 220px;
-  --sidebar-width-collapsed: 56px;
+  --sidebar-width-collapsed: 48px;
   --header-height: 44px;
   --drawer-width-sm: clamp(340px, 35vw, 500px);
   --drawer-width-md: clamp(420px, 40vw, 680px);

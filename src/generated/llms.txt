@@ -67,6 +67,7 @@ Import components from "@revido/kit", tokens from "@revido/kit/tokens". Style wi
 - [Breadcrumbs](/design/components/breadcrumbs.md) [beta]: Hierarchy trail for the page top bar; the middle of long trails collapses into a … menu.
 - [Command](/design/components/command.md) [beta]: Searchable action list (cmdk) and the ⌘K palette (CommandDialog).
 - [Link](/design/components/link.md) [beta]: Inline text link through the Kit router; external URLs open in a new tab with ↗.
+- [Sidebar](/design/components/sidebar.md) [beta]: App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.
 - [Tabs](/design/components/tabs.md) [beta]: Segmented tabs: a pill track with the selected tab raised — the one tab system in the Kit.
 
 ### Layout

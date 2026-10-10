@@ -28,6 +28,7 @@ import * as searchFieldExamples from "../components/search-field/search-field.ex
 import * as selectExamples from "../components/select/select.examples";
 import * as separatorExamples from "../components/separator/separator.examples";
 import * as sheetExamples from "../components/sheet/sheet.examples";
+import * as sidebarExamples from "../components/sidebar/sidebar.examples";
 import * as skeletonExamples from "../components/skeleton/skeleton.examples";
 import * as sliderExamples from "../components/slider/slider.examples";
 import * as spinnerExamples from "../components/spinner/spinner.examples";
@@ -77,6 +78,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "select": selectExamples,
   "separator": separatorExamples,
   "sheet": sheetExamples,
+  "sidebar": sidebarExamples,
   "skeleton": skeletonExamples,
   "slider": sliderExamples,
   "spinner": spinnerExamples,

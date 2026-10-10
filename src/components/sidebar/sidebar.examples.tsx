@@ -1,0 +1,174 @@
+import { BarChart3, FolderKanban, Home, Inbox, Settings, Shield, Users } from "lucide-react";
+import type { ReactNode } from "react";
+import { defineExamples } from "../../lib/examples";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarItem,
+  SidebarProvider,
+  SidebarSection,
+  SidebarToggle,
+} from "./sidebar";
+
+/** Examples render in a fixed frame; in an app the sidebar fills the viewport height. */
+function Frame({ children }: { children: ReactNode }) {
+  return <div className="flex h-96 w-full min-w-120 overflow-hidden rounded-card border border-border bg-background-canvas">{children}</div>;
+}
+
+function Nav({ collapsed = false }: { collapsed?: boolean }) {
+  return (
+    <SidebarProvider defaultCollapsed={collapsed}>
+      <Sidebar aria-label="Main">
+        <SidebarHeader>
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-sm bg-primary text-2xs font-semibold text-primary-foreground">
+            R
+          </span>
+          <span className="truncate text-body font-semibold group-data-rail/sidebar:hidden">Acme</span>
+          <SidebarToggle className="ml-auto group-data-rail/sidebar:hidden" />
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup label="Workspace">
+            <SidebarItem href="/home" icon={<Home />} isActive>
+              Home
+            </SidebarItem>
+            <SidebarItem href="/inbox" icon={<Inbox />} badge={4}>
+              Inbox
+            </SidebarItem>
+          </SidebarGroup>
+          <SidebarGroup label="Delivery">
+            <SidebarItem href="/projects" icon={<FolderKanban />}>
+              Projects
+            </SidebarItem>
+            <SidebarItem href="/reports" icon={<BarChart3 />}>
+              Reports
+            </SidebarItem>
+          </SidebarGroup>
+          <SidebarGroup label="Manage">
+            <SidebarSection icon={<Shield />} label="Admin">
+              <SidebarItem href="/admin/users" icon={<Users />}>
+                Users
+              </SidebarItem>
+              <SidebarItem href="/admin/roles">Roles</SidebarItem>
+            </SidebarSection>
+          </SidebarGroup>
+        </SidebarContent>
+        <SidebarFooter>
+          <SidebarItem href="/settings" icon={<Settings />}>
+            Settings
+          </SidebarItem>
+        </SidebarFooter>
+      </Sidebar>
+      <div className="flex-1 bg-background p-4 text-xs text-foreground-tertiary">Page content</div>
+    </SidebarProvider>
+  );
+}
+
+export const { meta, examples } = defineExamples(
+  {
+    component: "Sidebar",
+    category: "navigation",
+    status: "beta",
+    description: "App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.",
+    whenToUse: [
+      "The primary navigation of an app shell (one per app).",
+      "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load.",
+    ],
+    whenNotToUse: [
+      "In-page navigation between views of one record — use segmented Tabs.",
+      "A list of records — use a list or table.",
+    ],
+    keyboard: [
+      "Tab — move through items (the rail shows the label as a tooltip on focus)",
+      "Enter — open the item; Enter / Space on a section expands it (peeks from the rail)",
+      "Escape — close a peeking sidebar",
+    ],
+    tokens: ["sidebar", "sidebar-foreground", "sidebar-accent", "sidebar-border", "sidebar-width", "sidebar-width-collapsed", "size-control", "shadow-popover"],
+    related: ["Tooltip", "Breadcrumbs", "Tabs"],
+    subcomponents: [
+      "SidebarProvider",
+      "SidebarHeader",
+      "SidebarContent",
+      "SidebarFooter",
+      "SidebarGroup",
+      "SidebarItem",
+      "SidebarSection",
+      "SidebarToggle",
+      "useSidebar",
+    ],
+    controls: {
+      collapsed: { type: "boolean", default: false, description: "Start as the icon rail" },
+    },
+    playground: ({ collapsed }) => (
+      <Frame>
+        <Nav key={String(collapsed)} collapsed={collapsed} />
+      </Frame>
+    ),
+    playgroundCode: ({ collapsed }) => `<SidebarProvider${collapsed ? " defaultCollapsed" : ""}>
+  <Sidebar aria-label="Main">
+    <SidebarHeader>{logo}<SidebarToggle className="ml-auto" /></SidebarHeader>
+    <SidebarContent>
+      <SidebarGroup label="Workspace">
+        <SidebarItem href="/home" icon={<Home />} isActive>Home</SidebarItem>
+      </SidebarGroup>
+    </SidebarContent>
+    <SidebarFooter>…</SidebarFooter>
+  </Sidebar>
+</SidebarProvider>`,
+  },
+  [
+    {
+      name: "Expanded",
+      description: "32px rows 2px apart, groups 24px apart; the active row is tinted and marked aria-current.",
+      render: () => (
+        <Frame>
+          <Nav />
+        </Frame>
+      ),
+      code: `<SidebarGroup label="Workspace">
+  <SidebarItem href="/home" icon={<Home />} isActive>Home</SidebarItem>
+  <SidebarItem href="/inbox" icon={<Inbox />} badge={4}>Inbox</SidebarItem>
+</SidebarGroup>`,
+    },
+    {
+      name: "Icon rail",
+      description: "48px rail: icons only, labels as right-hand tooltips (and still in the accessible name). Click Admin to peek.",
+      render: () => (
+        <Frame>
+          <Nav collapsed />
+        </Frame>
+      ),
+      code: `<SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>
+  <Sidebar aria-label="Main">…</Sidebar>
+</SidebarProvider>`,
+    },
+    {
+      name: "Framework links",
+      description: "Use asChild to render your router's link (e.g. Next's Link for prefetching) with item styles.",
+      render: () => (
+        <Frame>
+          <SidebarProvider>
+            <Sidebar aria-label="Example">
+              <SidebarContent>
+                <SidebarGroup label="Workspace">
+                  <SidebarItem asChild icon={<Home />} isActive>
+                    <a href="#home">Home</a>
+                  </SidebarItem>
+                  <SidebarItem asChild icon={<Inbox />}>
+                    <a href="#inbox">Inbox</a>
+                  </SidebarItem>
+                </SidebarGroup>
+              </SidebarContent>
+            </Sidebar>
+          </SidebarProvider>
+        </Frame>
+      ),
+      code: `// Link = your router's link component (Next, React Router, …)
+<SidebarItem asChild icon={<FolderKanban />} isActive={pathname.startsWith("/projects")}>
+  <Link href="/projects">Projects</Link>
+</SidebarItem>`,
+    },
+  ],
+);

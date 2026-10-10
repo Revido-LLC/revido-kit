@@ -148,7 +148,7 @@
       "category": "data-display",
       "status": "stable",
       "description": "Picture of a person (circle) or company (rounded square) with an initials fallback.",
-      "docs": "A person's or company's picture with an initials fallback on a neutral\ntint. People are circles, companies rounded squares (`shape=\"company\"`).\n\nSimple form: `<Avatar name=\"Ada Lovelace\" src={url} size=\"md\" />`.\nCompound form (shadcn-compatible): `<Avatar><AvatarImage src alt />\n<AvatarFallback>AL</AvatarFallback></Avatar>`. Stack several with\nAvatarGroup. Not for icons or logos without a fallback — use an icon.",
+      "docs": "A person's or company's picture with an initials fallback on an opaque neutral\ntint. People are circles, companies rounded squares (`shape=\"company\"`).\n\nSimple form: `<Avatar name=\"Ada Lovelace\" src={url} size=\"md\" />`.\nCompound form (shadcn-compatible): `<Avatar><AvatarImage src alt />\n<AvatarFallback>AL</AvatarFallback></Avatar>`. Stack several with\nAvatarGroup. Not for icons or logos without a fallback — use an icon.",
       "whenToUse": [
         "Assignees, authors, attendees and owners — `shape=\"person\"`.",
         "Clients and organisations — `shape=\"company\"`.",
@@ -160,7 +160,7 @@
       ],
       "keyboard": [],
       "tokens": [
-        "background-active",
+        "secondary",
         "foreground-secondary",
         "radius-pill",
         "radius-control",

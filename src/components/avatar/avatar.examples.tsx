@@ -16,7 +16,7 @@ export const { meta, examples } = defineExamples(
       "Several people at once — AvatarGroup with `max`.",
     ],
     whenNotToUse: ["Generic icons or status — use an icon or StatusIcon.", "Large profile pictures in a hero — use an image."],
-    tokens: ["background-active", "foreground-secondary", "radius-pill", "radius-control", "background"],
+    tokens: ["secondary", "foreground-secondary", "radius-pill", "radius-control", "background"],
     subcomponents: ["AvatarImage", "AvatarFallback", "AvatarGroup"],
     related: ["Badge"],
     controls: {

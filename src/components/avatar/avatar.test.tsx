@@ -116,4 +116,31 @@ describe("AvatarGroup", () => {
     expect(screen.getByText("+2")).toBeTruthy();
     expect(screen.getByText("2 more")).toBeTruthy();
   });
+
+  it("shows one initial per avatar, so the overlap never clips a second letter", () => {
+    render(
+      <AvatarGroup>
+        <Avatar name="Ada Lovelace" />
+        <Avatar name="Grace Hopper" />
+      </AvatarGroup>,
+    );
+    expect(screen.getByText("A")).toBeTruthy();
+    expect(screen.getByText("G")).toBeTruthy();
+    expect(screen.getByRole("img", { name: "Ada Lovelace" })).toBeTruthy();
+  });
+
+  it("uses an opaque fill so overlapping avatars don't show through each other", () => {
+    render(
+      <AvatarGroup max={2}>
+        <Avatar name="Ada Lovelace" />
+        <Avatar name="Grace Hopper" />
+        <Avatar name="Alan Turing" />
+      </AvatarGroup>,
+    );
+    // background-active is a translucent hover overlay; stacked fallbacks need a solid neutral.
+    for (const el of [screen.getByText("A"), screen.getByText("+1").parentElement!]) {
+      expect(el.className).toContain("bg-secondary");
+      expect(el.className).not.toContain("bg-background-active");
+    }
+  });
 });

@@ -7,7 +7,7 @@
 - Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from "@revido-llc/kit";`
 - Live docs: /design/components/avatar
 
-A person's or company's picture with an initials fallback on a neutral
+A person's or company's picture with an initials fallback on an opaque neutral
 tint. People are circles, companies rounded squares (`shape="company"`).
 
 Simple form: `<Avatar name="Ada Lovelace" src={url} size="md" />`.
@@ -70,7 +70,7 @@ Overlapping stack with a +N chip past `max`.
 
 ## Tokens
 
-- `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 8%) / dark oklch(1 0 75 / 10%))
+- `--secondary` — Secondary (neutral) control fill. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)

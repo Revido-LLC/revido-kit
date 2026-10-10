@@ -70,7 +70,7 @@ export interface AvatarProps extends ComponentProps<"span"> {
 }
 
 /**
- * A person's or company's picture with an initials fallback on a neutral
+ * A person's or company's picture with an initials fallback on an opaque neutral
  * tint. People are circles, companies rounded squares (`shape="company"`).
  *
  * Simple form: `<Avatar name="Ada Lovelace" src={url} size="md" />`.
@@ -81,6 +81,8 @@ export interface AvatarProps extends ComponentProps<"span"> {
 export function Avatar({ size, shape, src, name, className, children, ...props }: AvatarProps) {
   const group = useContext(AvatarGroupContext);
   const [status, setStatus] = useState<AvatarImageStatus>("idle");
+  // AvatarGroup always provides a size. Stacked avatars overlap, so they show one initial.
+  const inGroup = group.size !== undefined;
   const resolvedSize = size ?? group.size ?? "lg";
   const resolvedShape = shape ?? group.shape ?? "person";
   const simple = children == null && (src != null || name != null);
@@ -104,7 +106,7 @@ export function Avatar({ size, shape, src, name, className, children, ...props }
         {simple ? (
           <>
             {src ? <AvatarImage src={src} alt="" /> : null}
-            <AvatarFallback aria-hidden>{getInitials(name, resolvedSize === "xs" ? 1 : 2)}</AvatarFallback>
+            <AvatarFallback aria-hidden>{getInitials(name, resolvedSize === "xs" || inGroup ? 1 : 2)}</AvatarFallback>
           </>
         ) : (
           children
@@ -187,7 +189,7 @@ export function AvatarFallback({ delayMs, className, ...props }: AvatarFallbackP
     <span
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center bg-background-active leading-none text-foreground-secondary",
+        "flex size-full items-center justify-center bg-secondary leading-none text-foreground-secondary",
         className,
       )}
       {...props}
@@ -226,7 +228,7 @@ export function AvatarGroup({ max, size = "md", shape, className, children, ...p
           <span
             data-slot="avatar-overflow"
             className={cn(
-              "relative inline-flex shrink-0 items-center justify-center bg-background-active font-medium tabular-nums text-foreground-secondary",
+              "relative inline-flex shrink-0 items-center justify-center bg-secondary font-medium tabular-nums text-foreground-secondary",
               SIZE[size],
               SHAPE[shape ?? "person"][size],
             )}

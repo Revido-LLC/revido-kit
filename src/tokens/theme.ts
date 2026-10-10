@@ -7,8 +7,8 @@ const MONO = 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospac
 /**
  * The Revido theme — brand cobalt #4460E6 on warm grays, Inter, pill buttons,
  * 6px controls / 8px cards / 10px dialogs, balanced density.
- * Inter comes from the Kit itself: `revidoFont` (@revido/kit/next/font) sets
- * `--font-inter` in Next apps; other apps import `@revido/kit/css/fonts.css`,
+ * Inter comes from the Kit itself: `revidoFont` (@revido-llc/kit/next/font) sets
+ * `--font-inter` in Next apps; other apps import `@revido-llc/kit/css/fonts.css`,
  * which registers "Inter Variable". The `var()` fallback keeps the stack
  * valid when `--font-inter` is not defined.
  */

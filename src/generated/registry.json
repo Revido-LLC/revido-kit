@@ -5630,9 +5630,9 @@
       "category": "feedback",
       "status": "stable",
       "description": "2px primary bar at the top of the viewport for page-level loading; hidden for work under 120ms.",
-      "docs": "A 2px primary bar pinned to the top of the viewport for page-level loading\n(navigations, route data). Appears only after `delay`, trickles toward 90%\nwhile `active`, then completes and fades. Reduced motion: a static bar, no\ntrickle.\n\nDrive it with `active`; in Next apps mount `NextTopProgressBar` from\n`@revido/kit/next` instead. Not for in-place loading (use Skeleton) or\nbutton work (use Button `loading`).",
+      "docs": "A 2px primary bar pinned to the top of the viewport for page-level loading\n(navigations, route data). Appears only after `delay`, trickles toward 90%\nwhile `active`, then completes and fades. Reduced motion: a static bar, no\ntrickle.\n\nDrive it with `active`; in Next apps mount `NextTopProgressBar` from\n`@revido-llc/kit/next` instead. Not for in-place loading (use Skeleton) or\nbutton work (use Button `loading`).",
       "whenToUse": [
-        "Navigations and route-level data loads (Next apps: NextTopProgressBar from @revido/kit/next)."
+        "Navigations and route-level data loads (Next apps: NextTopProgressBar from @revido-llc/kit/next)."
       ],
       "whenNotToUse": [
         "Loading inside a region — use Skeleton.",

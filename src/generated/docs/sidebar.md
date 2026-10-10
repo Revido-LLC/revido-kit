@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { Sidebar, SidebarProvider, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarItem, SidebarSection, SidebarToggle, useSidebar } from "@revido/kit";`
+- Import: `import { Sidebar, SidebarProvider, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarItem, SidebarSection, SidebarToggle, useSidebar } from "@revido-llc/kit";`
 - Live docs: /design/components/sidebar
 
 App navigation sidebar: full width (`--sidebar-width`, 220px) or a 48px icon

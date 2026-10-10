@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { Select, SelectItem, SelectSection } from "@revido/kit";`
+- Import: `import { Select, SelectItem, SelectSection } from "@revido-llc/kit";`
 - Live docs: /design/components/select
 
 Pick one option from a list in a popover. Trigger is 32px (28 compact),

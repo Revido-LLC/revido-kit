@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { Slider } from "@revido/kit";`
+- Import: `import { Slider } from "@revido-llc/kit";`
 - Live docs: /design/components/slider
 
 Pick a number (or a range with two thumbs) by dragging along a track:

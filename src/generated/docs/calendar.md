@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { Calendar, RangeCalendar } from "@revido/kit";`
+- Import: `import { Calendar, RangeCalendar } from "@revido-llc/kit";`
 - Live docs: /design/components/calendar
 
 A month grid for picking one date. Week start, weekday names and month

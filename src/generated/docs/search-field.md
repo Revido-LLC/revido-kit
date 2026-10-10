@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { SearchField } from "@revido/kit";`
+- Import: `import { SearchField } from "@revido-llc/kit";`
 - Live docs: /design/components/search-field
 
 A search input: leading magnifier, clear (×) button once there is text,

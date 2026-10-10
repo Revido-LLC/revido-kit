@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Navigation
-- Import: `import { Tabs, TabList, Tab, TabPanel } from "@revido/kit";`
+- Import: `import { Tabs, TabList, Tab, TabPanel } from "@revido-llc/kit";`
 - Live docs: /design/components/tabs
 
 Segmented tabs — the one tab system in the Kit: a pill track with the

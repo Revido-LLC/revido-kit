@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Input, TextField } from "@revido/kit";`
+- Import: `import { Input, TextField } from "@revido-llc/kit";`
 - Live docs: /design/components/input
 
 Single-line text input: a native `<input>` with every input prop and `ref`,

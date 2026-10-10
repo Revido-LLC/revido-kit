@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Navigation
-- Import: `import { Command, CommandDialog, CommandInput, CommandList, CommandGroup, CommandItem, CommandEmpty, CommandSeparator } from "@revido/kit";`
+- Import: `import { Command, CommandDialog, CommandInput, CommandList, CommandGroup, CommandItem, CommandEmpty, CommandSeparator } from "@revido-llc/kit";`
 - Live docs: /design/components/command
 
 A searchable list of actions (cmdk): type to filter, arrows to move, Enter

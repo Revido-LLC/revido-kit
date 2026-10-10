@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Label } from "@revido/kit";`
+- Import: `import { Label } from "@revido-llc/kit";`
 - Live docs: /design/components/label
 
 Field label (12px, medium, secondary text). Inside a React Aria field

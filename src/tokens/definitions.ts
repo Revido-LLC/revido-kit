@@ -190,7 +190,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "font-mono", path: "font.family.mono", type: "fontFamily", light: theme.font.mono,
       description: "Code blocks only. IDs and amounts use tabular-nums on the sans font." },
     { name: "font-features", path: "font.features.sans", type: "fontFeatures", light: theme.font.features,
-      description: "font-feature-settings for UI text (Inter: cv11 single-storey a, ss01 open digits); applied by @revido/kit/css/base.css." },
+      description: "font-feature-settings for UI text (Inter: cv11 single-storey a, ss01 open digits); applied by @revido-llc/kit/css/base.css." },
 
     { name: "size-control", path: "size.control.default", type: "dimension", light: px(d.control), description: "Default control height." },
     { name: "size-control-compact", path: "size.control.compact", type: "dimension", light: px(d.compact), description: "Compact control height (toolbars, dense tables)." },

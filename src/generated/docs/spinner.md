@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { Spinner } from "@revido/kit";`
+- Import: `import { Spinner } from "@revido-llc/kit";`
 - Live docs: /design/components/spinner
 
 Indeterminate activity indicator. Use inside buttons and tiny inline waits;

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { Tooltip } from "@revido/kit";`
+- Import: `import { Tooltip } from "@revido-llc/kit";`
 - Live docs: /design/components/tooltip
 
 A short text hint for an icon-only or truncated control, optionally with its

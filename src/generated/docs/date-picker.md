@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { DatePicker, DateRangePicker } from "@revido/kit";`
+- Import: `import { DatePicker, DateRangePicker } from "@revido-llc/kit";`
 - Live docs: /design/components/date-picker
 
 A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL)

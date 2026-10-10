@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Switch } from "@revido/kit";`
+- Import: `import { Switch } from "@revido-llc/kit";`
 - Live docs: /design/components/switch
 
 An on/off toggle for settings that take effect immediately: a 32×18 pill

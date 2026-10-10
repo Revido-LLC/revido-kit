@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Navigation
-- Import: `import { DisplayOptions } from "@revido/kit";`
+- Import: `import { DisplayOptions } from "@revido-llc/kit";`
 - Live docs: /design/components/display-options
 
 How a list looks, Linear-style, in the same two-pane layout as the filter

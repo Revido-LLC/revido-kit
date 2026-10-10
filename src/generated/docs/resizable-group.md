@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Layout
-- Import: `import { ResizableGroup, ResizablePanel, ResizableHandle } from "@revido/kit";`
+- Import: `import { ResizableGroup, ResizablePanel, ResizableHandle } from "@revido-llc/kit";`
 - Live docs: /design/components/resizable-group
 
 Splits an area into panels the user can resize by dragging or with arrow

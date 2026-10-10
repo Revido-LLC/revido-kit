@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { StatusIcon, StatusLabel } from "@revido/kit";`
+- Import: `import { StatusIcon, StatusLabel } from "@revido-llc/kit";`
 - Live docs: /design/components/status-icon
 
 Linear-style status glyph, drawn per status **category**: backlog (dashed

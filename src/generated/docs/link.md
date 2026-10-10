@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Navigation
-- Import: `import { Link } from "@revido/kit";`
+- Import: `import { Link } from "@revido-llc/kit";`
 - Live docs: /design/components/link
 
 Inline text navigation. In-app hrefs go through the Kit router (client-side

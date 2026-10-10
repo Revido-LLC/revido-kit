@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { Badge } from "@revido/kit";`
+- Import: `import { Badge } from "@revido-llc/kit";`
 - Live docs: /design/components/badge
 
 A pill-shaped label: tint + text for a category, count or state.

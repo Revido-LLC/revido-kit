@@ -1,8 +1,8 @@
 /**
- * @revido/kit — Revido Kit components and providers.
+ * @revido-llc/kit — Revido Kit components and providers.
  *
- * Tokens/theming: "@revido/kit/tokens". Next.js adapter: "@revido/kit/next".
- * CSS: import "@revido/kit/css/tokens.css" and "@revido/kit/css/theme.css"
+ * Tokens/theming: "@revido-llc/kit/tokens". Next.js adapter: "@revido-llc/kit/next".
+ * CSS: import "@revido-llc/kit/css/tokens.css" and "@revido-llc/kit/css/theme.css"
  * after `@import "tailwindcss"` and `@plugin "tailwindcss-react-aria-components"`
  * in the app's global stylesheet, and add the Kit to Tailwind's `@source`.
  *

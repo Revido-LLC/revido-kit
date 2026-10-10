@@ -1,8 +1,8 @@
 /**
  * Generates packages/kit/src/generated/* from the token source.
  *
- *   pnpm --filter @revido/kit build          # one-off
- *   pnpm --filter @revido/kit dev            # watch: re-renders on token edits,
+ *   pnpm --filter @revido-llc/kit build          # one-off
+ *   pnpm --filter @revido-llc/kit dev            # watch: re-renders on token edits,
  *                                            # Next/Tailwind then hot-reload
  *
  * Generated files are committed so apps never depend on build order; a test

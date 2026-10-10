@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Overlays
-- Import: `import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetBody, SheetFooter, SheetClose } from "@revido/kit";`
+- Import: `import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetBody, SheetFooter, SheetClose } from "@revido-llc/kit";`
 - Live docs: /design/components/sheet
 
 Side panel that slides in from an edge with the `panel` spring: record

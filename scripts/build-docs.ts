@@ -2,7 +2,7 @@
  * Generates the Kit's documentation from the co-located `*.examples.tsx` files,
  * the components' TypeScript props/JSDoc and the generated tokens.
  *
- *   pnpm --filter @revido/kit build:docs
+ *   pnpm --filter @revido-llc/kit build:docs
  *
  * Outputs (committed; a test asserts they match a fresh run):
  *   src/generated/registry.json     every component: meta + example code + props
@@ -385,7 +385,7 @@ function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, kn
   lines.push(`- Status: **${c.status}**${c.replacement ? ` — use \`${c.replacement}\` instead` : ""}`);
   lines.push(`- Category: ${CATEGORY_LABELS[c.category] ?? c.category}`);
   const imports = [c.component, ...c.subcomponents].join(", ");
-  lines.push(`- Import: \`import { ${imports} } from "@revido/kit";\``);
+  lines.push(`- Import: \`import { ${imports} } from "@revido-llc/kit";\``);
   lines.push(`- Live docs: ${HUB}/components/${c.slug}`, "");
   if (c.docs) lines.push(c.docs, "");
   const list = (title: string, items: string[]) => {
@@ -441,9 +441,9 @@ function renderLlms(components: RegistryComponent[]): string {
     "",
     "> Themable React Aria component system for the Revido ERP and the client apps Revido builds. Cobalt on warm grays, Inter, 11px text floor, WCAG 2.2 AA in light and dark.",
     "",
-    'Import components from "@revido/kit", tokens from "@revido/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). Every component page below is Markdown with props, examples and tokens; the live hub is team-only at /design.',
+    'Import components from "@revido-llc/kit", tokens from "@revido-llc/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). Every component page below is Markdown with props, examples and tokens; the live hub is team-only at /design.',
     "",
-    'Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido/kit/css/base.css). Next.js: `import { revidoFont } from "@revido/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: packages/kit/README.md.',
+    'Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). Next.js: `import { revidoFont } from "@revido-llc/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido-llc/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: packages/kit/README.md.',
     "",
     "## Foundations",
     "",

@@ -40,7 +40,7 @@ const TEXT = [
 const MODES: Mode[] = ["light", "dark"];
 
 describe("generated files", () => {
-  it("match a fresh render — run `pnpm --filter @revido/kit build` after editing tokens", () => {
+  it("match a fresh render — run `pnpm --filter @revido-llc/kit build` after editing tokens", () => {
     for (const [file, content] of Object.entries(renderAll())) {
       expect(readFileSync(resolve(generated, file), "utf8"), file).toBe(content);
     }

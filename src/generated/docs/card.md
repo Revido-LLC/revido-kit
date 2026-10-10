@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "@revido/kit";`
+- Import: `import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "@revido-llc/kit";`
 - Live docs: /design/components/card
 
 A surface that groups related content: 8px radius, card background, 1px

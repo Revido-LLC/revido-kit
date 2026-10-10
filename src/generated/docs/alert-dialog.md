@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Overlays
-- Import: `import { AlertDialog } from "@revido/kit";`
+- Import: `import { AlertDialog } from "@revido-llc/kit";`
 - Live docs: /design/components/alert-dialog
 
 Confirmation dialog (`role="alertdialog"`) for decisions that need an

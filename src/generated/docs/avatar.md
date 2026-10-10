@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from "@revido/kit";`
+- Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from "@revido-llc/kit";`
 - Live docs: /design/components/avatar
 
 A person's or company's picture with an initials fallback on a neutral

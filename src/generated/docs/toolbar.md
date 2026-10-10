@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Actions
-- Import: `import { Toolbar, ToolbarSeparator } from "@revido/kit";`
+- Import: `import { Toolbar, ToolbarSeparator } from "@revido-llc/kit";`
 - Live docs: /design/components/toolbar
 
 A row of controls that acts as one tab stop: Tab enters/leaves, arrow keys

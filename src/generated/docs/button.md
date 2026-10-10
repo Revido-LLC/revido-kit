@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Actions
-- Import: `import { Button } from "@revido/kit";`
+- Import: `import { Button } from "@revido-llc/kit";`
 - Live docs: /design/components/button
 
 The action primitive: pill-shaped, 32px by default, cobalt `primary`,

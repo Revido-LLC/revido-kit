@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Navigation
-- Import: `import { Breadcrumbs } from "@revido/kit";`
+- Import: `import { Breadcrumbs } from "@revido-llc/kit";`
 - Live docs: /design/components/breadcrumbs
 
 Where the current page sits in the hierarchy, for the 44px page top bar:

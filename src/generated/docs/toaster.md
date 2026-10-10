@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { Toaster, toast } from "@revido/kit";`
+- Import: `import { Toaster, toast } from "@revido-llc/kit";`
 - Live docs: /design/components/toaster
 
 Mount once near the app root; then call `toast("Saved")`,

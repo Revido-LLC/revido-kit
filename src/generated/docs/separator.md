@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Layout
-- Import: `import { Separator } from "@revido/kit";`
+- Import: `import { Separator } from "@revido-llc/kit";`
 - Live docs: /design/components/separator
 
 A 1px subtle rule between groups of content (React Aria Separator:

@@ -1,5 +1,5 @@
 {
-  "name": "@revido/kit",
+  "name": "@revido-llc/kit",
   "version": "0.1.0",
   "private": true,
   "description": "Revido Kit — tokens, themes and React Aria-based components for Revido-built apps. Consumed as TypeScript source inside the monorepo.",

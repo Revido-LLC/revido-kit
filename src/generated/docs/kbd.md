@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { Kbd, KbdGroup } from "@revido/kit";`
+- Import: `import { Kbd, KbdGroup } from "@revido-llc/kit";`
 - Live docs: /design/components/kbd
 
 A single keycap (`<kbd>`): 11px medium text on a sunken, bordered chip.

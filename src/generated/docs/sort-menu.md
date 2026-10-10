@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Navigation
-- Import: `import { SortMenu } from "@revido/kit";`
+- Import: `import { SortMenu } from "@revido-llc/kit";`
 - Live docs: /design/components/sort-menu
 
 Order a list: pick a field and a direction. The button stays a quiet

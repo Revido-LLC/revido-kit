@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Navigation
-- Import: `import { FilterBar, FilterButton, FilterChips, isFilterActive } from "@revido/kit";`
+- Import: `import { FilterBar, FilterButton, FilterChips, isFilterActive } from "@revido-llc/kit";`
 - Live docs: /design/components/filter-bar
 
 Linear-style filtering for lists and boards: **Filter** opens a searchable

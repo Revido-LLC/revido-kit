@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { RadioGroup, Radio, RadioGroupItem } from "@revido/kit";`
+- Import: `import { RadioGroup, Radio, RadioGroupItem } from "@revido-llc/kit";`
 - Live docs: /design/components/radio-group
 
 Pick exactly one of a few visible options (2–5). Arrow keys move and select.

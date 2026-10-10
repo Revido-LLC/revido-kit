@@ -19,33 +19,33 @@ Tailwind CSS v4 is assumed for utility classes.
 @import "tailwindcss";
 @plugin "tailwindcss-react-aria-components";
 
-@import "@revido/kit/css/fonts.css";  /* not on Next.js — see Fonts */
-@import "@revido/kit/css/tokens.css"; /* every token, light + dark (.dark) */
-@import "@revido/kit/css/theme.css";  /* Tailwind @theme mapping (bg-primary, rounded-card, …) */
-@import "@revido/kit/css/base.css";   /* font family, Inter features, optical sizing */
+@import "@revido-llc/kit/css/fonts.css";  /* not on Next.js — see Fonts */
+@import "@revido-llc/kit/css/tokens.css"; /* every token, light + dark (.dark) */
+@import "@revido-llc/kit/css/theme.css";  /* Tailwind @theme mapping (bg-primary, rounded-card, …) */
+@import "@revido-llc/kit/css/base.css";   /* font family, Inter features, optical sizing */
 
-@source "../node_modules/@revido/kit/src"; /* let Tailwind see Kit classes */
+@source "../node_modules/@revido-llc/kit/src"; /* let Tailwind see Kit classes */
 ```
 
 **3. Provider** — wrap the app once so links and `href` buttons use your router:
 
 ```tsx
 // Next.js (App Router)
-import { NextKitProvider } from "@revido/kit/next";
+import { NextKitProvider } from "@revido-llc/kit/next";
 <NextKitProvider>{children}</NextKitProvider>
 
 // Anything else
-import { KitProvider } from "@revido/kit";
+import { KitProvider } from "@revido-llc/kit";
 <KitProvider navigate={(href) => router.push(href)} locale="nl-NL">{children}</KitProvider>
 ```
 
-Next.js also needs `transpilePackages: ["@revido/kit"]` in `next.config`.
+Next.js also needs `transpilePackages: ["@revido-llc/kit"]` in `next.config`.
 
 ## Fonts
 
 | Family | Used for | Where it comes from |
 |---|---|---|
-| **Inter 4.1** (variable 100–900 + italic) | All UI text | Shipped in `@revido/kit/fonts` (upstream rsms/inter, SIL OFL 1.1) |
+| **Inter 4.1** (variable 100–900 + italic) | All UI text | Shipped in `@revido-llc/kit/fonts` (upstream rsms/inter, SIL OFL 1.1) |
 | **System monospace** | Code blocks only | SF Mono / Menlo / Consolas — nothing to load |
 
 The Revido look uses two Inter features, `cv11` (single-storey a) and `ss01`
@@ -56,7 +56,7 @@ and Fontsource builds of Inter **drop** these — use the files in the Kit.
 
 ```tsx
 // app/layout.tsx
-import { revidoFont } from "@revido/kit/next/font";
+import { revidoFont } from "@revido-llc/kit/next/font";
 
 export default function RootLayout({ children }) {
   return <html className={revidoFont.variable}>…</html>;
@@ -64,16 +64,16 @@ export default function RootLayout({ children }) {
 ```
 
 Skip `fonts.css` on Next.js. `revidoFont` lives in its own entry on purpose:
-`@revido/kit/next` is a `"use client"` module, and re-exported from there a
+`@revido-llc/kit/next` is a `"use client"` module, and re-exported from there a
 server layout would get a client reference with no `.variable`.
 
-**Vite, Remix, Astro, …** — `@import "@revido/kit/css/fonts.css"` registers
+**Vite, Remix, Astro, …** — `@import "@revido-llc/kit/css/fonts.css"` registers
 `"Inter Variable"` with `@font-face`; the bundler copies the woff2 files.
 
 **A client's own typeface** — load it your usual way, then theme the Kit:
 
 ```ts
-import { createTheme } from "@revido/kit/tokens";
+import { createTheme } from "@revido-llc/kit/tokens";
 
 createTheme({
   name: "acme",
@@ -91,5 +91,5 @@ matrix enforced by tests) from a few inputs: `accent`, `neutral`, `radius`,
 
 ## Developing the Kit
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). `pnpm --filter @revido/kit dev`
+See [CONTRIBUTING.md](./CONTRIBUTING.md). `pnpm --filter @revido-llc/kit dev`
 regenerates token CSS on save; `build` regenerates tokens and docs.

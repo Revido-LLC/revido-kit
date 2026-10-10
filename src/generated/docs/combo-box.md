@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { ComboBox } from "@revido/kit";`
+- Import: `import { ComboBox } from "@revido-llc/kit";`
 - Live docs: /design/components/combo-box
 
 A text input with a filtered option list: type to narrow, arrows to move,

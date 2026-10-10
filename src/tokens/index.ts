@@ -1,5 +1,5 @@
 /**
- * @revido/kit/tokens — token source and theming API.
+ * @revido-llc/kit/tokens — token source and theming API.
  *
  * - `revidoTheme`: the default theme input.
  * - `createTheme()`: derive a client theme (usually just a new accent).

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Textarea } from "@revido/kit";`
+- Import: `import { Textarea } from "@revido-llc/kit";`
 - Live docs: /design/components/textarea
 
 Multi-line text input: a native `<textarea>` (every textarea prop and

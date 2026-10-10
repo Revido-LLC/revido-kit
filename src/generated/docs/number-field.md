@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Forms
-- Import: `import { NumberField } from "@revido/kit";`
+- Import: `import { NumberField } from "@revido-llc/kit";`
 - Live docs: /design/components/number-field
 
 A localized number input for money, quantities, hours and percentages.

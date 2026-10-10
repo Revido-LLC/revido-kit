@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { FieldLabel, FieldDescription, FieldError } from "@revido/kit";`
+- Import: `import { FieldLabel, FieldDescription, FieldError } from "@revido-llc/kit";`
 - Live docs: /design/components/field-label
 
 The visible label of a Kit form field (12px, medium). Inside a React Aria

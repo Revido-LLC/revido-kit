@@ -78,6 +78,6 @@ export const { meta, examples } = defineExamples(
 ## Verify
 
 ```bash
-pnpm --filter @revido/kit test        # component tests + token/contrast + boundary
-pnpm --filter @revido/kit typecheck
+pnpm --filter @revido-llc/kit test        # component tests + token/contrast + boundary
+pnpm --filter @revido-llc/kit typecheck
 ```

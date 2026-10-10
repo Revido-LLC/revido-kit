@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Overlays
-- Import: `import { Popover, PopoverTrigger } from "@revido/kit";`
+- Import: `import { Popover, PopoverTrigger } from "@revido-llc/kit";`
 - Live docs: /design/components/popover
 
 Floating, non-blocking panel anchored to a trigger: quick edits, pickers,

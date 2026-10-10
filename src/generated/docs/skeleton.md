@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Feedback
-- Import: `import { Skeleton } from "@revido/kit";`
+- Import: `import { Skeleton } from "@revido-llc/kit";`
 - Live docs: /design/components/skeleton
 
 A layout-shaped loading placeholder (pulsing sunken block; the pulse stops

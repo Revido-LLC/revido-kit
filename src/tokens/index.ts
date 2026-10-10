@@ -9,5 +9,7 @@
 export { revidoTheme, createTheme } from "./theme";
 export { defineTokens } from "./definitions";
 export { renderTokensCss, renderThemeCss, renderTokensJson } from "./render";
-export { NEUTRAL_STEPS, ACCENT_STEPS, neutral, accent, oklch } from "./ramp";
-export type { ThemeInput, TokenDef, TokenType, Mode } from "./types";
+export { hexToOklch } from "./color";
+export { NEUTRAL_STEPS, ACCENT_STEPS, SCALE_STEPS, neutral, accent, scale, scaleEntries, oklch } from "./ramp";
+export type { ScaleName } from "./ramp";
+export type { ThemeInput, MainColor, TokenDef, TokenType, Mode } from "./types";

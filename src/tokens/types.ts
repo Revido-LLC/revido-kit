@@ -32,19 +32,29 @@ export interface TokenDef {
   /** Value for light mode (also used for dark when `dark` is omitted). */
   light: string;
   dark?: string;
+  /** Primitive scale names used by CSS for each opaque mode. */
+  ref?: { light?: string; dark?: string };
   /** What the token is for. Required: agents and the /design hub read it. */
   description: string;
   /** Set on back-compat aliases: the token to use instead. */
   deprecated?: string;
 }
 
+/** A main color: hex ("#4460E6") or exact OKLCH. Its full scale is generated; the color sits at step 500. */
+export type MainColor = string | { l: number; c: number; h: number };
+
 export interface ThemeInput {
   /** Theme id, used for the `[data-kit-theme]` selector of non-default themes. */
   name: string;
-  /** The brand/accent colour at its 500 step. */
-  accent: { lightness: number; chroma: number; hue: number };
-  /** Neutral (gray) ramp tint: hue and peak chroma. 0 chroma = pure gray. */
-  neutral: { hue: number; chroma: number };
+  colors: {
+    brand: MainColor;
+    /** Gray tint: hex (hue + chroma are taken from it) or { hue, chroma }. */
+    gray: string | { hue: number; chroma: number };
+    error: MainColor;
+    warning: MainColor;
+    success: MainColor;
+    info: MainColor;
+  };
   /** Corner radii in px. Buttons, chips and segmented tabs are always pills. */
   radius: { control: number; card: number; dialog: number };
   /** Control height and list-row height. */

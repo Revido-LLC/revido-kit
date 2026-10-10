@@ -1,4 +1,5 @@
 import { defineTokens } from "./definitions";
+import { scaleEntries } from "./ramp";
 import { revidoTheme } from "./theme";
 import type { ThemeInput, TokenDef } from "./types";
 
@@ -25,9 +26,9 @@ function block(selector: string, scheme: "light" | "dark", lines: string[]): str
   return `${selector} {\n  color-scheme: ${scheme};\n${lines.join("\n")}\n}\n`;
 }
 
-function declaration(t: TokenDef, value: string): string {
+function declaration(t: TokenDef, value: string, mode: "light" | "dark"): string {
   const note = t.deprecated ? ` /* deprecated → --${t.deprecated} */` : "";
-  return `  --${t.name}: ${value};${note}`;
+  return `  --${t.name}: ${t.ref?.[mode] ? `var(--${t.ref[mode]})` : value};${note}`;
 }
 
 /** CSS custom properties per theme × mode. The default theme owns :root. */
@@ -38,10 +39,11 @@ export function renderTokensCss(themes: ThemeInput[], transform: ColorTransform 
     const base = i === 0 ? ":root, .light" : `[data-kit-theme="${theme.name}"]`;
     const dark = i === 0 ? ".dark" : `.dark [data-kit-theme="${theme.name}"], [data-kit-theme="${theme.name}"].dark`;
     out += `\n/* ── ${theme.name} ── */\n`;
-    out += block(base, "light", tokens.map((t) => declaration(t, t.light)));
+    const primitives = scaleEntries(theme).map(({ name, value }) => `  --${name}: ${transform(value)};`);
+    out += block(base, "light", [...primitives, ...tokens.map((t) => declaration(t, t.light, "light"))]);
     // Every colour is restated in dark mode (explicit parity); other tokens only when they differ.
     const darkTokens = tokens.filter((t) => t.dark !== undefined && (t.type === "color" || t.dark !== t.light));
-    out += block(dark, "dark", darkTokens.map((t) => declaration(t, t.dark!)));
+    out += block(dark, "dark", darkTokens.map((t) => declaration(t, t.dark!, "dark")));
   }
   return out;
 }
@@ -50,6 +52,7 @@ export function renderTokensCss(themes: ThemeInput[], transform: ColorTransform 
 export function renderThemeCss(theme: ThemeInput = revidoTheme): string {
   const tokens = defineTokens(theme);
   const colors = tokens.filter((t) => t.type === "color").map((t) => `  --color-${t.name}: var(--${t.name});`);
+  colors.push(...scaleEntries(theme).map(({ name }) => `  --color-${name}: var(--${name});`));
   return `${HEADER("Tailwind v4 @theme mapping for the Revido Kit tokens (utilities like bg-background-canvas, text-foreground-tertiary).")}
 @theme inline {
 ${colors.join("\n")}
@@ -129,7 +132,8 @@ export function renderTokensJson(theme: ThemeInput = revidoTheme, transform: Col
       },
     };
   }
-  return `${JSON.stringify({ $description: `Revido Kit tokens — theme "${theme.name}". Generated; do not edit.`, ...root }, null, 2)}\n`;
+  const scales = Object.fromEntries(scaleEntries(theme).map(({ name, value }) => [name, transform(value)]));
+  return `${JSON.stringify({ $description: `Revido Kit tokens — theme "${theme.name}". Generated; do not edit.`, ...root, scales }, null, 2)}\n`;
 }
 
 /** Hex values for email clients (no CSS variables or OKLCH support). */

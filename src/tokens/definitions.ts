@@ -203,7 +203,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
 
     { name: "sidebar-width", path: "layout.sidebar.width", type: "dimension", light: "220px", description: "Expanded sidebar width." },
     { name: "sidebar-width-collapsed", path: "layout.sidebar.collapsed", type: "dimension", light: "56px", description: "Collapsed sidebar rail width." },
-    { name: "header-height", path: "layout.header.height", type: "dimension", light: "48px", description: "Top bar height." },
+    { name: "header-height", path: "layout.header.height", type: "dimension", light: "44px", description: "Compact top bar height (breadcrumb + actions)." },
     { name: "drawer-width-sm", path: "layout.drawer.sm", type: "dimension", light: "clamp(340px, 35vw, 500px)", description: "Small drawer." },
     { name: "drawer-width-md", path: "layout.drawer.md", type: "dimension", light: "clamp(420px, 40vw, 680px)", description: "Medium drawer." },
     { name: "drawer-width-lg", path: "layout.drawer.lg", type: "dimension", light: "clamp(480px, 45vw, 860px)", description: "Large drawer." },

@@ -47,7 +47,10 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
   const title = active?.title ?? (typeof current?.label === "string" ? current.label : current?.textValue);
 
   return (
+    // Explicit banner: app shells nest the bar inside <main>, where a <header>
+    // would otherwise lose its landmark role.
     <header
+      role="banner"
       data-slot="page-bar"
       className={cn("group/page-bar relative z-30 h-(--header-height) shrink-0 border-b border-border-subtle bg-background", className)}
     >

@@ -41,6 +41,16 @@ describe("PageBar", () => {
     expect(within(bar).getByRole("link", { name: "Settings" })).toBeInTheDocument();
   });
 
+  it("stays the page's banner landmark inside an app shell's <main>", () => {
+    // A <header> nested in <main> is not a banner by default; app shells put the bar there.
+    render(
+      <main>
+        <Shell crumbs={[{ label: "Deals" }]} />
+      </main>,
+    );
+    expect(within(screen.getByRole("banner")).getByRole("heading", { level: 1, name: "Deals" })).toBeInTheDocument();
+  });
+
   it("lets a PageHeader replace the route's ancestors with real names", () => {
     render(
       <Shell crumbs={[{ label: "Docs", href: "/docs" }, { label: "Folders", href: "/docs/folders" }, { label: "eng-runbooks" }]}>

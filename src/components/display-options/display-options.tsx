@@ -14,8 +14,21 @@ import { Tooltip } from "../tooltip/tooltip";
 export interface DisplayChoice {
   id: string;
   label: string;
-  /** Shown in the layout segment (Board / List icons). */
+  /** Shown beside the label in the dropdowns (Board / List icons). */
   icon?: ReactNode;
+  /**
+   * Orderings only: `false` when the choice already fixes the order ("Manual
+   * order", "Priority") — no direction button then. Default `true`.
+   */
+  directional?: boolean;
+}
+
+/** An extra one-of-many view setting beyond layout / grouping / ordering (e.g. timeline Zoom). */
+export interface DisplaySetting {
+  id: string;
+  label: string;
+  icon?: ReactNode;
+  options: readonly DisplayChoice[];
 }
 
 export type DisplayDirection = "asc" | "desc";
@@ -33,15 +46,23 @@ export interface DisplayValue {
   properties: string[];
   /** Ids of the view options (`toggles`) that are on, e.g. "archived". */
   options?: string[];
+  /** Values of the extra `settings`, by setting id. */
+  settings?: Record<string, string>;
 }
 
 export interface DisplayOptionsProps {
   /** Layouts of the same data (Board / List): the first setting row, with each layout's icon. */
   layouts?: readonly DisplayChoice[];
-  /** Fields a list can be grouped by ("No grouping" is always offered). */
+  /** Label of the layout row when the choices aren't layouts (e.g. "View" for report types). */
+  layoutLabel?: string;
+  /** Fields a list can be grouped by ("No grouping" is offered unless `groupingRequired`). */
   groupOptions?: readonly DisplayChoice[];
+  /** The view is always grouped: no "No grouping" choice. */
+  groupingRequired?: boolean;
   /** Fields a list can be ordered by; a button beside the select flips the direction. */
   orderings?: readonly DisplayChoice[];
+  /** Extra one-of-many settings, each a dropdown row after Ordering (e.g. Zoom). */
+  settings?: readonly DisplaySetting[];
   /** Row / card properties the user can show or hide. */
   properties?: readonly DisplayChoice[];
   /** On/off view options, e.g. "Show archived". */
@@ -114,8 +135,11 @@ const SETTING_SELECT = "w-36";
  */
 export function DisplayOptions({
   layouts,
+  layoutLabel = "Layout",
   groupOptions,
+  groupingRequired = false,
   orderings,
+  settings = [],
   properties = [],
   toggles = [],
   value,
@@ -141,7 +165,7 @@ export function DisplayOptions({
         : properties.map((p) => p.id).filter((p) => p === id || value.properties.includes(p)),
     });
   const hasLayouts = Boolean(layouts && layouts.length > 0);
-  const hasSettings = hasLayouts || hasGrouping || Boolean(orderField);
+  const hasSettings = hasLayouts || hasGrouping || Boolean(orderField) || settings.length > 0;
 
   return (
     <PopoverTrigger>
@@ -160,9 +184,9 @@ export function DisplayOptions({
           {hasSettings ? (
             <div data-slot="display-settings" className="py-1.5">
               {hasLayouts ? (
-                <SettingRow label="Layout" icon={<LayoutTemplate />}>
+                <SettingRow label={layoutLabel} icon={<LayoutTemplate />}>
                   <Select
-                    aria-label="Layout"
+                    aria-label={layoutLabel}
                     size="compact"
                     className={SETTING_SELECT}
                     selectedKey={value.layout ?? layouts![0]!.id}
@@ -181,7 +205,10 @@ export function DisplayOptions({
                     onSelectionChange={(key) =>
                       onChange({ ...value, groupBy: key === NO_GROUPING || key === null ? undefined : String(key) })
                     }
-                    items={[{ id: NO_GROUPING, label: "No grouping" }, ...groupOptions!.map((g) => ({ id: g.id, label: g.label }))]}
+                    items={[
+                      ...(groupingRequired ? [] : [{ id: NO_GROUPING, label: "No grouping" }]),
+                      ...groupOptions!.map((g) => ({ id: g.id, label: g.label, icon: g.icon })),
+                    ]}
                   />
                 </SettingRow>
               ) : null}
@@ -190,27 +217,45 @@ export function DisplayOptions({
                   <Select
                     aria-label="Ordering"
                     size="compact"
-                    className="w-28"
+                    className={orderField.directional === false ? SETTING_SELECT : "w-28"}
                     selectedKey={orderField.id}
                     onSelectionChange={(key) =>
                       key === null ? undefined : onChange({ ...value, ordering: { field: String(key), direction } })
                     }
-                    items={orderings!.map((o) => ({ id: o.id, label: o.label }))}
+                    items={orderings!.map((o) => ({ id: o.id, label: o.label, icon: o.icon }))}
                   />
-                  <Tooltip content={direction === "asc" ? "Ascending — click for descending" : "Descending — click for ascending"}>
-                    <Button
-                      variant="outline"
-                      size="icon-sm"
-                      aria-label={direction === "asc" ? "Ascending" : "Descending"}
-                      onPress={() =>
-                        onChange({ ...value, ordering: { field: orderField.id, direction: direction === "asc" ? "desc" : "asc" } })
-                      }
-                    >
-                      {direction === "asc" ? <ArrowUpNarrowWide /> : <ArrowDownWideNarrow />}
-                    </Button>
-                  </Tooltip>
+                  {orderField.directional === false ? null : (
+                    <Tooltip content={direction === "asc" ? "Ascending — click for descending" : "Descending — click for ascending"}>
+                      <Button
+                        variant="outline"
+                        size="icon-sm"
+                        aria-label={direction === "asc" ? "Ascending" : "Descending"}
+                        onPress={() =>
+                          onChange({ ...value, ordering: { field: orderField.id, direction: direction === "asc" ? "desc" : "asc" } })
+                        }
+                      >
+                        {direction === "asc" ? <ArrowUpNarrowWide /> : <ArrowDownWideNarrow />}
+                      </Button>
+                    </Tooltip>
+                  )}
                 </SettingRow>
               ) : null}
+              {settings.map((setting) => (
+                <SettingRow key={setting.id} label={setting.label} icon={setting.icon}>
+                  <Select
+                    aria-label={setting.label}
+                    size="compact"
+                    className={SETTING_SELECT}
+                    selectedKey={value.settings?.[setting.id] ?? setting.options[0]?.id ?? null}
+                    onSelectionChange={(key) =>
+                      key === null
+                        ? undefined
+                        : onChange({ ...value, settings: { ...value.settings, [setting.id]: String(key) } })
+                    }
+                    items={setting.options.map((o) => ({ id: o.id, label: o.label, icon: o.icon }))}
+                  />
+                </SettingRow>
+              ))}
               {hasGrouping && value.groupBy ? (
                 <SwitchRow
                   nested
@@ -277,5 +322,6 @@ function normalize(v: DisplayValue) {
     ordering: v.ordering ?? null,
     properties: [...v.properties].sort(),
     options: [...(v.options ?? [])].sort(),
+    settings: Object.fromEntries(Object.entries(v.settings ?? {}).sort(([a], [b]) => a.localeCompare(b))),
   };
 }

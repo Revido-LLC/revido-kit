@@ -139,4 +139,73 @@ describe("DisplayOptions", () => {
     fireEvent.click(panel().getByRole("switch", { name: "Show archived" }));
     expect(onChange).toHaveBeenLastCalledWith({ properties: [], options: ["archived"] });
   });
+
+  it("can name the layout row (e.g. View) and require a grouping", () => {
+    function NamedHarness() {
+      const [value, setValue] = useState<DisplayValue>({ layout: "feature", groupBy: "member", properties: [] });
+      return (
+        <DisplayOptions
+          layoutLabel="View"
+          layouts={[{ id: "feature", label: "Feature SP" }, { id: "qa", label: "QA SP" }]}
+          groupOptions={[{ id: "member", label: "Member" }, { id: "feature", label: "Feature" }]}
+          groupingRequired
+          value={value}
+          defaultValue={{ layout: "feature", groupBy: "member", properties: [] }}
+          onChange={setValue}
+        />
+      );
+    }
+    render(<NamedHarness />);
+    open();
+    expect(panel().getByRole("button", { name: /View/ })).toHaveTextContent("Feature SP");
+    press(panel().getByRole("button", { name: /Grouping/ }));
+    expect(screen.queryByRole("option", { name: "No grouping" })).toBeNull();
+    expect(screen.getByRole("option", { name: "Feature" })).toBeInTheDocument();
+  });
+
+  it("has no direction button for orderings that already imply one (Manual order)", () => {
+    function ManualHarness() {
+      const [value, setValue] = useState<DisplayValue>({ properties: [], ordering: { field: "manual", direction: "asc" } });
+      return (
+        <DisplayOptions
+          orderings={[
+            { id: "manual", label: "Manual order", directional: false },
+            { id: "created", label: "Created" },
+          ]}
+          value={value}
+          defaultValue={{ properties: [], ordering: { field: "manual", direction: "asc" } }}
+          onChange={setValue}
+        />
+      );
+    }
+    render(<ManualHarness />);
+    open();
+    expect(panel().queryByRole("button", { name: /^(Ascending|Descending)$/ })).toBeNull();
+    pick(/Ordering/, "Created");
+    expect(panel().getByRole("button", { name: "Ascending" })).toBeInTheDocument();
+  });
+
+  it("adds extra dropdown settings (e.g. Zoom) that count towards customised", () => {
+    const onChange = vi.fn();
+    function SettingsHarness() {
+      const [value, setValue] = useState<DisplayValue>({ properties: [], settings: { zoom: "week" } });
+      return (
+        <DisplayOptions
+          settings={[
+            { id: "zoom", label: "Zoom", options: [{ id: "week", label: "Week" }, { id: "month", label: "Month" }] },
+          ]}
+          value={value}
+          defaultValue={{ properties: [], settings: { zoom: "week" } }}
+          onChange={(next) => { setValue(next); onChange(next); }}
+        />
+      );
+    }
+    render(<SettingsHarness />);
+    open();
+    expect(panel().getByRole("button", { name: /Zoom/ })).toHaveTextContent("Week");
+    pick(/Zoom/, "Month");
+    expect(onChange).toHaveBeenLastCalledWith({ properties: [], settings: { zoom: "month" } });
+    expect(screen.getByRole("button", { name: "Display, customised", hidden: true })).toBeInTheDocument();
+  });
 });
+

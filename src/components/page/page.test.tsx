@@ -11,7 +11,7 @@ beforeEach(() => {
   desktop = true;
   vi.stubGlobal("matchMedia", (query: string) => ({
     get matches() {
-      return query.includes("1024px") ? desktop : false;
+      return query.includes("768px") ? desktop : false;
     },
     media: query,
     addEventListener: (_: string, cb: () => void) => listeners.add(cb),
@@ -86,7 +86,7 @@ describe("PageBar", () => {
     expect(within(screen.getByRole("main")).queryByRole("button", { name: "New deal" })).toBeNull();
   });
 
-  it("keeps page actions as a right-aligned row in the page below lg", () => {
+  it("keeps page actions as a right-aligned row in the page below md", () => {
     desktop = false;
     render(
       <Shell>
@@ -142,7 +142,7 @@ describe("PageHeader actions", () => {
     expect(screen.getByRole("main").querySelector('[data-slot="page-header-actions"]')).toBeNull();
   });
 
-  it("below lg: '+' after the title, the rest in a ⋯ menu, and no extra row", () => {
+  it("below md: '+' after the title, the rest in a ⋯ menu, and no extra row", () => {
     desktop = false;
     render(
       <Shell>
@@ -152,12 +152,12 @@ describe("PageHeader actions", () => {
     const titleSlot = screen.getByRole("banner").querySelector('[data-slot="page-bar-title-actions"]') as HTMLElement;
     expect(within(titleSlot).getByRole("button", { name: "New deal" })).toBeInTheDocument();
     expect(within(titleSlot).getByRole("button", { name: "More page actions" })).toBeInTheDocument();
-    expect(titleSlot.className).toContain("lg:hidden");
+    expect(titleSlot.className).toContain("md:hidden");
     expect(screen.getByRole("main").querySelector('[data-slot="page-header-actions"]')).toBeNull();
     expect(screen.queryByRole("button", { name: "Export" })).toBeNull();
   });
 
-  it("custom children still get their row below lg", () => {
+  it("custom children still get their row below md", () => {
     desktop = false;
     render(
       <Shell>

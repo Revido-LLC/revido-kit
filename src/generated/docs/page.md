@@ -36,7 +36,7 @@ rule for the whole app; pages never invent their own outer spacing or title.
 
 ### List page
 
-PageBar + Page: the title and count become the bar's h1; page actions are labelled buttons in the bar from lg and collapse to a '+' (primary) and a ⋯ menu next to the title below lg. Layout, grouping and ordering live in one Display control in the ViewToolbar; metrics in PageSummary.
+PageBar + Page: the title and count become the bar's h1; page actions are labelled buttons in the bar wherever the sidebar shows (md+) and collapse to a '+' (primary) and a ⋯ menu next to the title on phones. Layout, grouping and ordering live in one Display control in the ViewToolbar; metrics in PageSummary.
 
 ```tsx
 // app shell, once

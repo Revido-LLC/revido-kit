@@ -25,7 +25,7 @@ interface PageContextValue {
   registrations: PageRegistration[];
   actionsSlot: HTMLDivElement | null;
   setActionsSlot: (element: HTMLDivElement | null) => void;
-  /** Next to the title, below lg: the compact primary (+) and the ⋯ menu. */
+  /** Next to the title, below md (no sidebar): the compact primary (+) and the ⋯ menu. */
   titleActionsSlot: HTMLDivElement | null;
   setTitleActionsSlot: (element: HTMLDivElement | null) => void;
   register: (entry: PageRegistration) => void;
@@ -38,8 +38,8 @@ const PageContext = createContext<PageContextValue | null>(null);
 const sameTrail = (a: PageRegistration["ancestors"], b: PageRegistration["ancestors"]) =>
   a === b || (!!a && !!b && a.length === b.length && a.every((item, i) => item.label === b[i]!.label && item.href === b[i]!.href));
 
-/** Page actions move into the bar from this width (Tailwind `lg`). */
-const DESKTOP_BAR = "(min-width: 1024px)";
+/** Labelled page actions in the bar from this width (Tailwind `md` — where the sidebar shows). */
+const DESKTOP_BAR = "(min-width: 768px)";
 
 function subscribeDesktop(onChange: () => void) {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") return () => {};
@@ -51,7 +51,7 @@ const desktopSnapshot = () =>
   typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(DESKTOP_BAR).matches;
 const noopSubscribe = () => () => {};
 
-/** True from `lg` up (false on the server and before hydration). */
+/** True from `md` up (false on the server and before hydration). */
 export function useIsDesktopBar() {
   return useSyncExternalStore(subscribeDesktop, desktopSnapshot, () => false);
 }

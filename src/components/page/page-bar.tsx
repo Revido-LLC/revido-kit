@@ -25,12 +25,12 @@ export interface PageBarProps {
 /**
  * The app shell's 44px top bar: breadcrumb trail ending in the page title (the
  * page's only h1), the page's count, the page's actions (from `PageHeader`, on
- * `lg` and up) and app-wide controls on the right. Below `md` the trail
+ * `md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail
  * collapses to a back link to the parent and the title.
  *
  * Needs a `PageProvider` above both the bar and the pages. The root carries
  * `group/page-bar`, so trailing controls can compact themselves while a page
- * has bar actions: `lg:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-9`.
+ * has bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-9`.
  */
 export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) {
   const context = usePageContext();
@@ -75,8 +75,8 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
                 </h1>
                 {active?.count !== undefined ? <PageCount count={active.count} title={active.title} /> : null}
                 {active?.accessory}
-                {/* Below lg: the page's primary action as "+" and its other actions in a ⋯ menu — no extra row. */}
-                <div ref={titleSlotRef} data-slot="page-bar-title-actions" className="flex shrink-0 items-center gap-0.5 empty:hidden lg:hidden" />
+                {/* Below md (no sidebar): the primary action as "+" and the others in a ⋯ menu — no extra row. */}
+                <div ref={titleSlotRef} data-slot="page-bar-title-actions" className="flex shrink-0 items-center gap-0.5 empty:hidden md:hidden" />
               </div>
             ) : null}
           </div>
@@ -85,7 +85,7 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
           <div
             ref={slotRef}
             data-slot="page-bar-actions"
-            className="hidden min-w-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x empty:hidden lg:flex lg:border-r lg:border-border-subtle lg:pr-3 [&::-webkit-scrollbar]:hidden"
+            className="hidden min-w-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x empty:hidden md:flex md:border-r md:border-border-subtle md:pr-3 [&::-webkit-scrollbar]:hidden"
           />
           {trailing}
         </div>

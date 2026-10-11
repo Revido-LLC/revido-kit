@@ -40,7 +40,7 @@ export function PageTitle({ title, count, accessory, ancestors }: Omit<PageRegis
 /** A page action the bar can show as a button (desktop) or compactly (narrow screens). */
 export interface PageAction {
   label: string;
-  /** The primary action defaults to "+" — also its compact form below `lg`. */
+  /** The primary action defaults to "+" — also its compact form below `md`. */
   icon?: ReactNode;
   onPress?: () => void;
   /** Navigates instead of pressing (Kit router). */
@@ -68,16 +68,16 @@ export interface PageHeaderProps {
   description?: ReactNode;
   /**
    * The page's main action ("New deal"). A labelled button on the right of the
-   * bar from `lg`; below `lg` a "+" icon button right after the title (tooltip
+   * bar from `md` (where the sidebar shows); below `md` a "+" icon button right after the title (tooltip
    * and accessible name = label). Never an extra row.
    */
   primaryAction?: PageAction;
-  /** Other page actions ("Export", "Automations"): buttons from `lg`, a ⋯ menu after the title below. */
+  /** Other page actions ("Export", "Automations"): buttons from `md`, a ⋯ menu after the title below. */
   secondaryActions?: PageAction[];
   /**
    * Custom page actions that can't be a `PageAction` (a dropdown trigger).
    * Prefer `primaryAction` / `secondaryActions`: custom actions need their own
-   * row below `lg`. View switches and filters belong in the `ViewToolbar`.
+   * row below `md`. View switches and filters belong in the `ViewToolbar`.
    */
   children?: ReactNode;
   className?: string;
@@ -131,10 +131,10 @@ function CompactActions({ primary, secondary }: { primary?: PageAction; secondar
  * Declares the page: its title, count and page actions.
  *
  * Inside a `PageProvider` + `PageBar` shell it renders nothing of its own: the
- * title becomes the bar's h1; from `lg` the actions are labelled buttons on the
- * right of the bar (secondary first, primary last); below `lg` the primary
+ * title becomes the bar's h1; from `md` the actions are labelled buttons on the
+ * right of the bar (secondary first, primary last); below `md` the primary
  * action becomes a "+" right after the title and the secondary ones a ⋯ menu —
- * no extra row. Only custom `children` actions still take a row below `lg`.
+ * no extra row. Only custom `children` actions still take a row below `md`.
  * The innermost PageHeader wins (a layout's header under a page's header).
  *
  * Without a PageProvider (simple apps, client portals) it renders a classic
@@ -204,13 +204,13 @@ export function PageHeader({
   );
 }
 
-/** Below lg, custom (non-structured) page actions keep one right-aligned row with reserved height. */
+/** Below md, custom (non-structured) page actions keep one right-aligned row with reserved height. */
 function CustomRow({ children, className }: { children?: ReactNode; className?: string }) {
   return (
     <div
       data-slot="page-header-actions"
       className={cn(
-        "flex min-h-control-compact items-center justify-end gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x lg:hidden [&::-webkit-scrollbar]:hidden",
+        "flex min-h-control-compact items-center justify-end gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x md:hidden [&::-webkit-scrollbar]:hidden",
         className,
       )}
     >

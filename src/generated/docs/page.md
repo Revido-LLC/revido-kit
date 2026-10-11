@@ -53,10 +53,9 @@ PageBar + Page: the title and count become the bar's h1; page actions are labell
     secondaryActions={[{ label: "Export", icon: <Download />, onPress: exportCsv }]}
     primaryAction={{ label: "New deal", onPress: openNewDeal }}
   />
-  <ViewToolbar aria-label="Deal filters" actions={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>
+  <ViewToolbar aria-label="Deal filters" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} actions={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>
     <SearchField aria-label="Search deals" value={query} onChange={setQuery} />
     <FilterButton fields={fields} value={filters} onChange={setFilters} />
-    <FilterChips fields={fields} value={filters} onChange={setFilters} />
   </ViewToolbar>
   <PageSummary items={[{ value: "€48,000", label: "pipeline" }, { value: "€21,300", label: "forecast", tone: "primary" }]} />
   <DealList deals={deals} />

@@ -24,13 +24,13 @@ function ListToolbar({ withChips = false }: { withChips?: boolean }) {
     <ViewToolbar
       aria-label="Task filters"
       className="w-full"
+      filters={<FilterChips fields={DEMO_FIELDS} value={filters} onChange={setFilters} />}
       actions={
         <DisplayOptions layouts={LAYOUTS} orderings={ORDERINGS} value={display} defaultValue={DISPLAY_DEFAULT} onChange={setDisplay} />
       }
     >
       <SearchField aria-label="Search tasks" placeholder="Search tasks…" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
       <FilterButton fields={DEMO_FIELDS} value={filters} onChange={setFilters} />
-      <FilterChips fields={DEMO_FIELDS} value={filters} onChange={setFilters} />
     </ViewToolbar>
   );
 }
@@ -56,15 +56,15 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "List page toolbar",
-      description: "Resize the window: active filter chips wrap inside the start group; Display stays top-right (icon only below sm).",
+      description: "Resize the window: active filter chips get their own full-width line; Display stays top-right (icon only below sm).",
       render: () => <ListToolbar withChips />,
       code: `<ViewToolbar
   aria-label="Deal filters"
+  filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}
   actions={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}
 >
   <SearchField aria-label="Search deals" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
-  <FilterChips fields={fields} value={filters} onChange={setFilters} />
 </ViewToolbar>`,
     },
     {

@@ -15,8 +15,9 @@ are always in the same place.
 Page anatomy: top bar (title + count, page actions) → **ViewToolbar** →
 optional summary line (domain metrics, never the item count) → content.
 
-Only the start group wraps (active filter chips flow onto extra lines); the
-end group keeps its size beside the first line. Not for page actions such
+Line 1: search + Filter, then the Display control pushed to the right edge.
+Line 2 (only while filters apply): the active filter chips across the full
+width — never squeezed beside the Display control. Not for page actions such
 as "New deal" (they belong in the top bar) and not a keyboard `Toolbar`
 (it holds a text field, so arrow keys stay with the input).
 
@@ -37,23 +38,24 @@ as "New deal" (they belong in the top bar) and not a keyboard `Toolbar`
 |---|---|---|---|
 | `aria-label` (required) | `string` |  | Names the toolbar for assistive tech, e.g. "Deal filters". |
 | `actions` | `ReactNode` |  | End: how the list is shown — one `DisplayOptions` (layout, grouping, ordering, properties, options). Never wraps; stays top-right at every width. |
-| `children` | `ReactNode` |  | Start: search, Filter (+ its active chips). Wraps onto more lines when needed. |
+| `children` | `ReactNode` |  | Start: search and the Filter button. |
 | `className` | `string` |  |  |
+| `filters` | `ReactNode` |  | Active filters (`FilterChips`): their own line under the toolbar, across its whole width. Renders nothing when empty. |
 
 ## Examples
 
 ### List page toolbar
 
-Resize the window: active filter chips wrap inside the start group; Display stays top-right (icon only below sm).
+Resize the window: active filter chips get their own full-width line; Display stays top-right (icon only below sm).
 
 ```tsx
 <ViewToolbar
   aria-label="Deal filters"
+  filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}
   actions={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}
 >
   <SearchField aria-label="Search deals" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
-  <FilterChips fields={fields} value={filters} onChange={setFilters} />
 </ViewToolbar>
 ```
 

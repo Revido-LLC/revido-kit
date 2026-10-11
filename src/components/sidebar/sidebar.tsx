@@ -23,6 +23,7 @@ import { Button as AriaButton, Focusable, Link as AriaLink } from "react-aria-co
 import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
 import { Sheet } from "../sheet/sheet";
+import { SegmentIndicator, useSegmentIndicator } from "../tabs/segment-indicator";
 import { Tooltip } from "../tooltip/tooltip";
 
 /* ------------------------------------------------------------------------- */
@@ -246,17 +247,26 @@ export function SidebarHeader({ className, ...props }: HTMLAttributes<HTMLDivEle
 }
 
 /** Scrollable middle: groups 24px apart (12px with a hairline in the rail). */
-export function SidebarContent({ className, ...props }: HTMLAttributes<HTMLElement>) {
+export function SidebarContent({ className, children, ...props }: HTMLAttributes<HTMLElement>) {
+  const trackRef = useRef<HTMLElement>(null);
+  const { isRail } = useSidebar();
+  const { box, animated } = useSegmentIndicator(trackRef, '[data-slot="sidebar-item"]', [isRail]);
   return (
     <nav
+      ref={trackRef}
       data-slot="sidebar-content"
+      data-pill={box ? "" : undefined}
       className={cn(
-        "flex min-h-0 flex-1 flex-col gap-6 overflow-x-hidden overflow-y-auto px-2 pt-2 pb-3 [scrollbar-width:none]",
+        "group/sidebar-nav relative isolate flex min-h-0 flex-1 flex-col gap-6 overflow-x-hidden overflow-y-auto px-2 pt-2 pb-3 [scrollbar-width:none]",
         "group-data-rail/sidebar:gap-3",
         className,
       )}
       {...props}
-    />
+    >
+      {/* Anchor to the scrolling content so the surface travels with its row. */}
+      <SegmentIndicator box={box} animated={animated} slot="sidebar-indicator" className="rounded-control bg-sidebar-accent shadow-none" />
+      {children}
+    </nav>
   );
 }
 
@@ -285,7 +295,7 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
         <>
           <h2
             id={labelId}
-            className="truncate px-2 pb-1.5 text-2xs font-medium text-foreground-tertiary group-data-rail/sidebar:sr-only"
+            className="relative z-10 truncate px-2 pb-1.5 text-2xs font-medium text-foreground-tertiary group-data-rail/sidebar:sr-only"
           >
             {label}
           </h2>
@@ -307,11 +317,11 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
 
 const itemClass = (isActive: boolean | undefined) =>
   cn(
-    "group/item flex h-control w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-control px-2 text-left text-body font-medium",
-    "outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/35",
+    "group/item relative z-10 flex h-control w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-control px-2 text-left text-body font-medium",
+    "outline-none transition-[color] duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/35",
     "group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
     isActive
-      ? "bg-sidebar-accent text-sidebar-accent-foreground"
+      ? "bg-sidebar-accent text-sidebar-accent-foreground group-data-pill/sidebar-nav:bg-transparent"
       : "text-sidebar-foreground hover:bg-background-hover hover:text-foreground",
   );
 
@@ -370,6 +380,8 @@ export interface SidebarItemProps {
   onPress?: () => void;
   /** Current page: tinted row, `aria-current="page"`. */
   isActive?: boolean;
+  /** Router-provided current page; also selects the row when `isActive` is omitted. */
+  "aria-current"?: "page";
   /** Trailing count or status, hidden in the rail. */
   badge?: ReactNode;
   /** Plain-text label for the rail tooltip when `children` isn't a string. */
@@ -387,16 +399,19 @@ export interface SidebarItemProps {
  * shows the icon only, with the label as a right-hand tooltip and still in
  * the accessible name. Navigating closes a peeking sidebar.
  */
-export function SidebarItem({ icon, children, href, onPress, isActive, badge, tooltip, asChild, className }: SidebarItemProps) {
+export function SidebarItem({ icon, children, href, onPress, isActive, "aria-current": ariaCurrent, badge, tooltip, asChild, className }: SidebarItemProps) {
   const { isRail, isMobile, setPeeking, setMobileOpen } = useSidebar();
+  const child = asChild && isValidElement<{ "aria-current"?: "page" }>(children) ? children : null;
+  const active = isActive ?? (ariaCurrent === "page" || child?.props["aria-current"] === "page");
   const closeAfterPress = () => {
     setPeeking(false);
     if (isMobile) setMobileOpen(false);
   };
   const shared = {
     "data-slot": "sidebar-item",
-    "data-active": isActive || undefined,
-    "aria-current": isActive ? ("page" as const) : undefined,
+    "data-active": active || undefined,
+    "data-selected": active ? "true" : undefined,
+    "aria-current": active ? ("page" as const) : undefined,
   };
 
   let trigger: ReactElement;
@@ -409,20 +424,20 @@ export function SidebarItem({ icon, children, href, onPress, isActive, badge, to
     // renders an <a> (e.g. Next's Link) works at runtime.
     const linkElement = cloneElement(element, {
           ...shared,
-          className: cn(itemClass(isActive), className, element.props.className),
+          className: cn(itemClass(active), className, element.props.className),
           onClick: (event: unknown) => {
             element.props.onClick?.(event);
             closeAfterPress();
           },
-          children: <ItemContent icon={icon} label={label} badge={badge} isActive={isActive} />,
+          children: <ItemContent icon={icon} label={label} badge={badge} isActive={active} />,
         } as Record<string, unknown>) as ComponentProps<typeof Focusable>["children"];
     trigger = <Focusable>{linkElement}</Focusable>;
     return withRailTooltip(trigger, tooltip ?? (typeof label === "string" ? label : undefined), isRail);
   }
 
-  const content = <ItemContent icon={icon} label={children} badge={badge} isActive={isActive} />;
+  const content = <ItemContent icon={icon} label={children} badge={badge} isActive={active} />;
   trigger = href ? (
-    <AriaLink {...shared} href={href} onPress={closeAfterPress} className={cn(itemClass(isActive), className)}>
+    <AriaLink {...shared} href={href} onPress={closeAfterPress} className={cn(itemClass(active), className)}>
       {content}
     </AriaLink>
   ) : (
@@ -432,7 +447,7 @@ export function SidebarItem({ icon, children, href, onPress, isActive, badge, to
         onPress?.();
         closeAfterPress();
       }}
-      className={cn(itemClass(isActive), className)}
+      className={cn(itemClass(active), className)}
     >
       {content}
     </AriaButton>
@@ -557,7 +572,7 @@ export function SidebarSection({
           id={panelId}
           data-slot="sidebar-section-items"
           className={cn(
-            "ml-[1.625rem] flex flex-col gap-0.5",
+            "ml-6.5 flex flex-col gap-0.5",
             "[&_[data-slot=sidebar-item]]:h-control-compact [&_[data-slot=sidebar-item]]:text-xs [&_[data-slot=sidebar-item]_svg]:size-3.5",
           )}
         >

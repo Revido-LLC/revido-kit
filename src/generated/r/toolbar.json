@@ -10,7 +10,8 @@
   "registryDependencies": [
     "button",
     "menu",
-    "tabs"
+    "select",
+    "segmented-control"
   ],
   "files": [
     {
@@ -21,7 +22,7 @@
   ],
   "meta": {
     "category": "actions",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/toolbar",
     "import": "import { Toolbar } from \"@revido-llc/kit\";"
   }

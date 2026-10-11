@@ -1,15 +1,15 @@
 # CopyPageMenu
 
-> Copy documentation as Markdown, view its source, or hand its link to an AI agent.
+> A SplitButton preset for docs pages; for any other primary-action-plus-options use SplitButton.
 
 - Status: **beta**
 - Category: Actions
 - Import: `import { CopyPageMenu } from "@revido-llc/kit";`
 - Live docs: /design/components/copy-page-menu
 
-A split action for documentation: copy the page as Markdown, view it in a
-new tab, or copy a ready-to-paste AI instruction. Use in documentation page
-headers; use Button or Menu for ordinary product actions.
+A SplitButton preset for docs pages; for any other primary-action-plus-options use SplitButton.
+Copies Markdown, opens its source in a new tab, or copies an AI instruction.
+Use in documentation headers; use Button for copying a single value.
 
 ## When to use
 
@@ -17,14 +17,15 @@ headers; use Button or Menu for ordinary product actions.
 
 ## When not to use
 
-- Ordinary product actions — use Button and Menu.
+- Other primary-action-plus-options controls — use SplitButton.
 - Copying a single value — use a labelled Button.
 
 ## Keyboard
 
 - Tab — move between the copy button and menu trigger
 - Enter / Space — copy or open the menu
-- ArrowDown / ArrowUp — open the menu and move between items
+- ArrowDown / Alt+ArrowDown on either part — open the menu
+- ArrowDown / ArrowUp in the menu — move between items
 - Escape — close the menu and restore focus
 
 ## Props
@@ -41,7 +42,7 @@ headers; use Button or Menu for ordinary product actions.
 
 ### Documentation page
 
-The main action copies Markdown; the menu offers viewing and agent instructions.
+A SplitButton preset for docs pages; for any other primary-action-plus-options use SplitButton. The preset copies Markdown, opens its source, or copies an agent instruction.
 
 ```tsx
 <CopyPageMenu markdownUrl="/design/docs/button.md" />
@@ -72,5 +73,6 @@ Provide Markdown already held by the page and customize what agents should do wi
 
 ## Related
 
+- [SplitButton](/design/components/split-button.md)
 - [Button](/design/components/button.md)
 - [Menu](/design/components/menu.md)

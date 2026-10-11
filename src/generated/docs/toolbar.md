@@ -2,7 +2,7 @@
 
 > A row of controls that is one tab stop with arrow-key navigation — filter and display bars.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Actions
 - Import: `import { Toolbar, ToolbarSeparator } from "@revido-llc/kit";`
 - Live docs: /design/components/toolbar
@@ -20,17 +20,20 @@ switching views (use `SegmentedControl`) or a list page's search + filter row
 
 - Filter / sort / display bars above lists.
 - Formatting rows in editors.
+- Timeline zoom and overlay controls.
 
 ## When not to use
 
 - Page actions in the top bar — plain buttons.
-- Switching views — use Tabs.
+- Switching views alone — use SegmentedControl.
 - As the filter UI itself — filtering (field → values → active chips, Linear-style) is the FilterBuilder pattern; Toolbar only hosts its trigger.
 
 ## Keyboard
 
-- Tab — enter / leave the toolbar
-- ArrowLeft / ArrowRight — move between controls
+- Tab / Shift+Tab — enter or leave the whole toolbar; re-entry restores the last focused control.
+- Horizontal: ArrowLeft / ArrowRight move between controls; ArrowDown opens a Select or Menu trigger.
+- Vertical: ArrowUp / ArrowDown move between controls; Enter / Space open triggers.
+- Enter / Space — activate the focused button or segmented choice; Escape closes an open overlay.
 
 ## Props
 
@@ -45,7 +48,7 @@ switching views (use `SegmentedControl`) or a list page's search + filter row
 
 ### View controls
 
-The list toolbar with state: FilterButton, SortMenu and DisplayOptions show what's applied, chips list active filters, Reset view restores the defaults.
+Filter, sort and display controls with active chips and Reset view.
 
 ```tsx
 <Toolbar aria-label="View controls">
@@ -59,30 +62,45 @@ The list toolbar with state: FilterButton, SortMenu and DisplayOptions show what
 ### Filter bar
 
 ```tsx
-<Toolbar aria-label="Tasks controls">
+<Toolbar aria-label="Tasks controls" className="flex-wrap">
   <MenuTrigger>
-    <Button variant="outline" size="sm"><Filter /> Filter</Button>
+    <Button variant="outline" size="md"><Filter /> Filter</Button>
     <Menu aria-label="Filter by">…</Menu>
   </MenuTrigger>
   <MenuTrigger>
-    <Button variant="outline" size="sm"><ArrowDownUp /> Sort</Button>
-    <Menu aria-label="Sort by" selectionMode="single" defaultSelectedKeys={["updated"]}>…</Menu>
+    <Button variant="outline" size="md"><ArrowDownUp /> Sort</Button>
+    <Menu aria-label="Sort by" selectionMode="single">…</Menu>
   </MenuTrigger>
   <ToolbarSeparator />
   <MenuTrigger>
-    <Button variant="outline" size="sm"><SlidersHorizontal /> Display</Button>
+    <Button variant="outline" size="md"><SlidersHorizontal /> Display</Button>
     <Menu aria-label="Display properties" selectionMode="multiple">…</Menu>
   </MenuTrigger>
 </Toolbar>
 ```
 
-### With segmented tabs
+### Editor formatting
+
+Independent formatting toggles announce their state with aria-pressed.
 
 ```tsx
-<Toolbar aria-label="View controls">
-  <Tabs size="sm">…</Tabs>
+<Toolbar aria-label="Editor formatting">
+  <Button variant="ghost" aria-pressed={bold} onPress={() => setBold(!bold)}><Bold /> Bold</Button>
+  <Button variant="ghost" aria-pressed={italic} onPress={() => setItalic(!italic)}><Italic /> Italic</Button>
+  <Button variant="ghost" aria-pressed={link} onPress={() => setLink(!link)}><Link /> Link</Button>
+</Toolbar>
+```
+
+### Gantt zoom
+
+Arrow to a zoom choice, then Enter or Space to select it. Today restores the current week in this demo.
+
+```tsx
+<Toolbar aria-label="Timeline zoom">
+  <SegmentedControl aria-label="Zoom" size="md" value={zoom} onChange={setZoom}
+    options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} />
   <ToolbarSeparator />
-  <Button variant="outline" size="sm"><Filter /> Filter</Button>
+  <Button variant="outline" onPress={() => setZoom("week")}>Today</Button>
 </Toolbar>
 ```
 
@@ -94,4 +112,5 @@ The list toolbar with state: FilterButton, SortMenu and DisplayOptions show what
 
 - [Button](/design/components/button.md)
 - [Menu](/design/components/menu.md)
-- [Tabs](/design/components/tabs.md)
+- [Select](/design/components/select.md)
+- [SegmentedControl](/design/components/segmented-control.md)

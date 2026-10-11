@@ -47,6 +47,8 @@ export interface RegistryExample {
 export interface RegistryComponent {
   slug: string;
   component: string;
+  /** Optional feature entry; absent for components from the core package. */
+  importPath?: string;
   category: ExamplesMeta["category"];
   status: ExamplesMeta["status"];
   description: string;
@@ -85,9 +87,9 @@ interface LoadedExamples {
 // ─── Discovery ──────────────────────────────────────────────────────────
 
 /** `src/components/<dir>/<file>.examples.tsx`, absolute, sorted. */
-export function discoverExampleFiles(): string[] {
+export function discoverExampleFiles(includeEditor = false): string[] {
   if (!existsSync(COMPONENTS)) return [];
-  return readdirSync(COMPONENTS, { withFileTypes: true })
+  const components = readdirSync(COMPONENTS, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .flatMap((d) =>
       readdirSync(join(COMPONENTS, d.name))
@@ -95,12 +97,14 @@ export function discoverExampleFiles(): string[] {
         .map((f) => join(COMPONENTS, d.name, f)),
     )
     .sort();
+  const editor = resolve(SRC, "editor/editor.examples.tsx");
+  return includeEditor && existsSync(editor) ? [...components, editor].sort() : components;
 }
 
 /** Imports every examples file (tsx / vitest compile them on the fly). */
-export async function loadExamples(): Promise<LoadedExamples[]> {
+export async function loadExamples(includeEditor = false): Promise<LoadedExamples[]> {
   const loaded: LoadedExamples[] = [];
-  for (const file of discoverExampleFiles()) {
+  for (const file of discoverExampleFiles(includeEditor)) {
     const mod = (await import(pathToFileURL(file).href)) as { meta?: ExamplesMeta; examples?: Example[] };
     const rel = relative(root, file);
     if (!mod.meta || !Array.isArray(mod.examples)) {
@@ -139,7 +143,8 @@ function entryFiles(): string[] {
         .map((d) => join(COMPONENTS, d.name, "index.ts"))
         .sort()
     : [];
-  return [resolve(SRC, "index.ts"), ...folders];
+  const editor = resolve(SRC, "editor/index.ts");
+  return [resolve(SRC, "index.ts"), ...folders, ...(existsSync(editor) ? [editor] : [])];
 }
 
 function createProgram(rootNames: string[]): ts.Program {
@@ -385,7 +390,7 @@ function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, kn
   lines.push(`- Status: **${c.status}**${c.replacement ? ` — use \`${c.replacement}\` instead` : ""}`);
   lines.push(`- Category: ${CATEGORY_LABELS[c.category] ?? c.category}`);
   const imports = [c.component, ...c.subcomponents].join(", ");
-  lines.push(`- Import: \`import { ${imports} } from "@revido-llc/kit";\``);
+  lines.push(`- Import: \`import { ${imports} } from "${c.importPath ?? "@revido-llc/kit"}";\``);
   lines.push(`- Live docs: ${HUB}/components/${c.slug}`, "");
   if (c.docs) lines.push(c.docs, "");
   const list = (title: string, items: string[]) => {
@@ -499,7 +504,9 @@ function renderExamplesModule(loaded: LoadedExamples[]): string {
 
 /** Renders every generated docs file: path (relative to src/generated) → content. */
 export async function renderAllDocs(): Promise<Record<string, string>> {
-  const loaded = await loadExamples();
+  // Editor examples belong to the hub; core export coverage stays independent
+  // of the optional TipTap entry and its peers.
+  const loaded = await loadExamples(true);
   const types = extractComponentTypes(loaded.map((l) => l.meta.component));
   const tokens = flattenTokens(JSON.parse(readFileSync(resolve(GENERATED, "tokens.json"), "utf8")));
 
@@ -509,6 +516,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
       JSON.stringify({
         slug: toSlug(meta.component),
         component: meta.component,
+        ...(file === resolve(SRC, "editor/editor.examples.tsx") ? { importPath: "@revido-llc/kit/editor" } : {}),
         category: meta.category,
         status: meta.status,
         description: meta.description,
@@ -542,7 +550,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   /** shadcn-compatible private registry items (`/design/r/<slug>.json`). */
   const shadcnItems = Object.fromEntries(
     components.map((c) => {
-      const example = c.examples[0]?.code ?? `<${c.component} />`;
+      const example = (c.examples[0]?.code ?? `<${c.component} />`).replace(/^import .*;\n/gm, "");
       const item = {
         $schema: "https://ui.shadcn.com/schema/registry-item.json",
         name: c.slug,
@@ -557,7 +565,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
           {
             path: `components/${c.slug}.tsx`,
             type: "registry:ui",
-            content: `// Install: pnpm add @revido-llc/kit\n// Docs: ${HUB}/components/${c.slug}\nimport { ${c.component} } from "@revido-llc/kit";\n\nexport function Example() {\n  return (\n${example
+            content: `// Install: pnpm add @revido-llc/kit\n// Docs: ${HUB}/components/${c.slug}\nimport { ${c.component} } from "${c.importPath ?? "@revido-llc/kit"}";\n\nexport function Example() {\n  return (\n${example
               .split("\n")
               .map((line) => `    ${line}`)
               .join("\n")}\n  );\n}\n`,
@@ -567,7 +575,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
           category: c.category,
           status: c.status,
           docs: `${HUB}/components/${c.slug}`,
-          import: `import { ${c.component} } from "@revido-llc/kit";`,
+          import: `import { ${c.component} } from "${c.importPath ?? "@revido-llc/kit"}";`,
         },
       };
       return [c.slug, `${JSON.stringify(item, null, 2)}\n`] as const;

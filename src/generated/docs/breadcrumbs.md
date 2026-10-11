@@ -1,6 +1,6 @@
 # Breadcrumbs
 
-> Hierarchy trail for the page top bar; the middle of long trails collapses into a … menu.
+> Hierarchy trail with links or in-place parent actions; the middle of long trails collapses into a … menu.
 
 - Status: **stable**
 - Category: Navigation
@@ -11,12 +11,14 @@ Where the current page sits in the hierarchy, for the 44px page top bar:
 ancestors are links (tertiary, foreground on hover), the last item is the
 current page. Long trails collapse their middle into a "…" menu.
 
-Navigates through the Kit router (RouterProvider). Not for steps in a flow
+Navigates through the Kit router (RouterProvider), or acts in place through
+an item's onAction when it has no href. Not for steps in a flow
 (use a stepper) or sibling views (use `Tabs`).
 
 ## When to use
 
 - The 44px page top bar of nested pages (client → project → task).
+- Parent navigation within a record drawer using onAction.
 
 ## When not to use
 
@@ -26,7 +28,7 @@ Navigates through the Kit router (RouterProvider). Not for steps in a flow
 ## Keyboard
 
 - Tab — move between crumbs
-- Enter — follow
+- Enter — follow or act in place
 - Enter on … — open hidden crumbs
 
 ## Props
@@ -58,6 +60,18 @@ More than 4 items: first, …, and the last two.
 
 ```tsx
 <Breadcrumbs items={trail} maxItems={4} />
+```
+
+### In-place parent record
+
+Open a parent in the current drawer through onAction, without changing the route.
+
+```tsx
+<Breadcrumbs items={[
+  { label: "Acme", href: "/projects/acme" },
+  { label: "Messaging", onAction: () => openFeature(featureId) },
+  { label: "ACME-8" },
+]} />
 ```
 
 ## Tokens

@@ -20,7 +20,7 @@
   ],
   "meta": {
     "category": "forms",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/number-field",
     "import": "import { NumberField } from \"@revido-llc/kit\";"
   }

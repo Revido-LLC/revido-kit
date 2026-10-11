@@ -75,6 +75,24 @@ describe("Kit package manifest", () => {
     expect(pkg.dependencies["react-aria-components"]).toMatch(/^\d+\.\d+\.\d+$/);
   });
 
+  it("ships the editor as an optional, exactly pinned subpath", () => {
+    expect(source["./editor"]).toBe("./src/editor/index.ts");
+    expect(published["./editor"]).toEqual({ types: "./dist/editor/index.d.ts", default: "./dist/editor/index.js" });
+    const peers = pkg.peerDependencies as Record<string, string>;
+    const optional = pkg.peerDependenciesMeta as Record<string, { optional: boolean }>;
+    const dev = pkg.devDependencies as Record<string, string>;
+    const tiptap = ["core", "react", "pm", "starter-kit", "suggestion", ...[
+      "link", "mention", "placeholder", "image", "table", "table-row", "table-cell", "table-header",
+      "task-list", "task-item", "highlight", "typography", "character-count", "bubble-menu",
+    ].map((name) => `extension-${name}`)].map((name) => `@tiptap/${name}`);
+    for (const dep of tiptap) {
+      expect(peers[dep], dep).toBe("3.30.5");
+      expect(optional[dep], dep).toEqual({ optional: true });
+      expect(dev[dep], dep).toBe("3.30.5");
+      expect(Object.keys(pkg.dependencies)).not.toContain(dep);
+    }
+  });
+
   it("keeps the lint dependencies optional for apps that do not use ESLint", () => {
     for (const peer of ["eslint", "eslint-plugin-better-tailwindcss"] as const) {
       expect(pkg.peerDependencies[peer]).toMatch(/^\^/);

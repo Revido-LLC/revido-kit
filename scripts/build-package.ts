@@ -97,8 +97,14 @@ export function verify(): string[] {
     }
   }
 
-  for (const barrel of ["index.js", "components/index.js", "next/font.js"]) {
+  for (const entry of ["editor/index.js", "editor/index.d.ts", "editor/codec/from-markdown.js", "editor/codec/to-markdown.js"]) {
+    if (!files.includes(entry)) problems.push(`editor entry is missing ${entry}`);
+  }
+  for (const barrel of ["index.js", "components/index.js", "next/font.js", "editor/index.js"]) {
     if (DIRECTIVE.test(readFileSync(join(DIST, barrel), "utf8"))) problems.push(`${barrel} must not be "use client"`);
+  }
+  for (const codec of files.filter((f) => f.startsWith("editor/codec/") && f.endsWith(".js"))) {
+    if (DIRECTIVE.test(readFileSync(join(DIST, codec), "utf8"))) problems.push(`${codec} must be server-safe`);
   }
   const font = readFileSync(join(DIST, "next/font.js"), "utf8");
   if (!font.includes('import localFont from "next/font/local"')) problems.push("next/font.js lost its next/font/local default import");

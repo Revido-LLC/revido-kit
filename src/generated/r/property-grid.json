@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "property-grid",
+  "type": "registry:ui",
+  "title": "PropertyGrid",
+  "description": "One or two tightly spaced columns of record property fields with spanning rows.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "property-field",
+    "disclosure"
+  ],
+  "files": [
+    {
+      "path": "components/property-grid.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-grid\nimport { PropertyGrid } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PropertyGrid columns={2}>\n      <PropertyField label=\"Estimate\">{estimateControl}</PropertyField>\n      <PropertyField label=\"Actual\">{actualControl}</PropertyField>\n      <PropertyField label=\"Billing\" span={2}>{billingControl}</PropertyField>\n    </PropertyGrid>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "beta",
+    "docs": "/design/components/property-grid",
+    "import": "import { PropertyGrid } from \"@revido-llc/kit\";"
+  }
+}

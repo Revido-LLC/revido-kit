@@ -61,7 +61,7 @@ export interface ListRowProps extends Omit<GridListItemProps, "className" | "chi
 }
 
 /**
- * One row in a `ListView`: 36px tall, title + optional subtitle, trailing
+ * One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing
  * property slots. Interactive controls inside `trailing` / `leading` should
  * stop propagation so they don't activate the row.
  */
@@ -78,8 +78,12 @@ export function ListRow({
     <GridListItem
       data-slot="list-row"
       textValue={typeof title === "string" ? title : undefined}
+      data-lines={subtitle != null ? 2 : 1}
       className={cn(
-        "group flex h-row min-w-0 items-center gap-3 rounded-control px-2 outline-none",
+        // min-h, not h: a subtitle adds a second line, and two lines in a
+        // fixed 36px row overflow into the next one.
+        "group flex min-h-row min-w-0 items-center gap-3 rounded-control px-3 outline-none",
+        subtitle != null ? "py-2" : "py-1",
         "transition-colors duration-(--duration-fast) ease-standard",
         "hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
         "selected:bg-background-selected selected:hover:bg-background-selected",
@@ -92,7 +96,7 @@ export function ListRow({
       <div className="min-w-0 flex-1">
         <div className="truncate text-body font-medium text-foreground">{title}</div>
         {subtitle != null ? (
-          <div className="truncate text-2xs text-foreground-tertiary">{subtitle}</div>
+          <div className="mt-0.5 truncate text-xs text-foreground-tertiary tabular-nums">{subtitle}</div>
         ) : null}
         {children}
       </div>

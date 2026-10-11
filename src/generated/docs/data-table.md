@@ -39,10 +39,14 @@ inline property pickers should use `ListView` instead. Provide an
 | `data` (required) | `TData[]` |  | Row data. Each row needs a stable `id`. |
 | `className` | `string` |  |  |
 | `emptyState` | `ReactNode` |  | Empty placeholder when `data` is empty. |
+| `firstColumnWidth` | ``${number}rem` \| `var(--${string})`` |  | First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. |
+| `itemLabel` | `string` | `"rows"` | Plural noun in the range summary. |
 | `onRowSelectionChange` | `((selection: RowSelectionState) => void)` |  | Selection change. |
 | `pageSize` | `number` |  | Page size; omit to show all rows. |
+| `pageSizeOptions` | `number[]` |  | Optional page-size picker in the shared Pagination footer. |
 | `rowSelection` | `RowSelectionState` |  | Controlled selection (row id → selected). |
 | `selectable` | `boolean` | `false` | Enable multi-row checkbox selection (React Aria Table selection). |
+| `stickyFirstColumn` | `boolean` | `false` | Pin the first data column and any selection column during horizontal scroll. |
 
 ## Examples
 
@@ -65,6 +69,14 @@ const columns = helper.columns([
 <DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />
 ```
 
+### Frozen first column
+
+Scroll horizontally; names stay visible with a divider only after scrolling.
+
+```tsx
+<DataTable aria-label="Team" data={people} columns={columns} pageSize={20} pageSizeOptions={[10, 20, 50]} stickyFirstColumn firstColumnWidth="12rem" itemLabel="people" />
+```
+
 ## Tokens
 
 - `--muted` — Muted neutral fill for chips and placeholders. (oklch(0.95 0.0029 75) / dark oklch(0.225 0.0059 75))
@@ -76,6 +88,7 @@ const columns = helper.columns([
 
 ## Related
 
+- [Pagination](/design/components/pagination.md)
 - [ListView](/design/components/list-view.md)
 - [Checkbox](/design/components/checkbox.md)
 - [Badge](/design/components/badge.md)

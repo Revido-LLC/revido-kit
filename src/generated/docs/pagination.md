@@ -1,0 +1,82 @@
+# Pagination
+
+> A shared table and list footer with a range, page numbers and container-aware compact navigation.
+
+- Status: **stable**
+- Category: Navigation
+- Import: `import { Pagination } from "@revido-llc/kit";`
+- Live docs: /design/components/pagination
+
+A shared footer for paginated tables and lists: range or selection at the
+left, compact page controls at the right. Hides when there is only one
+page and no selection. Container queries collapse numbers to page / count.
+
+Use for finite result sets, rather than infinite scrolling. Pages are
+one-based; controlled owners should update page and pageSize together.
+Buttons and the size Select support Tab, Enter / Space and arrow keys.
+
+## When to use
+
+- Finite result sets in tables and lists.
+- Server pagination with a known total.
+
+## When not to use
+
+- Infinite scrolling without a known total.
+
+## Keyboard
+
+- Tab — focus page controls
+- Enter / Space — change pages
+- Arrow keys — choose rows per page in the Select
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `total` (required) | `number` |  | Total items across every page. |
+| `compact` | `boolean` | `false` | Always use ‹ page / count ›; otherwise compact at narrow container widths. |
+| `defaultPage` | `number` | `1` | Initial page when uncontrolled. |
+| `itemLabel` | `string` | `"rows"` | Plural noun used in the range summary. |
+| `onClearSelection` | `(() => void)` |  |  |
+| `onPageChange` | `((page: number) => void)` |  |  |
+| `onPageSizeChange` | `((pageSize: number) => void)` |  | Called before onPageChange(1) when the size changes. |
+| `page` | `number` |  | Current page, starting at one (controlled). |
+| `pageSize` | `number` |  | Rows per page. Omit for an internally managed size of ten. |
+| `pageSizeOptions` | `number[]` |  | Shows a Kit Select when supplied. |
+| `selectedCount` | `number` | `0` | Replaces the range with the selection count when greater than zero. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Numbered pages
+
+```tsx
+<Pagination total={120} page={page} onPageChange={setPage} pageSize={pageSize} onPageSizeChange={setPageSize} pageSizeOptions={[10, 25, 50]} itemLabel="tasks" />
+```
+
+### Compact
+
+```tsx
+<Pagination total={50} defaultPage={2} compact itemLabel="tasks" />
+```
+
+### Selection
+
+```tsx
+<Pagination total={50} selectedCount={selected.length} onClearSelection={() => setSelected([])} />
+```
+
+## Tokens
+
+- `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 8%) / dark oklch(1 0 75 / 10%))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--size-control-compact` — Compact control height (toolbars, dense tables). (1.75rem)
+
+## Related
+
+- [DataTable](/design/components/data-table.md)
+- [Select](/design/components/select.md)
+- [Button](/design/components/button.md)

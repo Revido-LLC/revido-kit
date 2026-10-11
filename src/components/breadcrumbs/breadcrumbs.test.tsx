@@ -1,9 +1,15 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Breadcrumbs } from "./breadcrumbs";
 
 afterEach(cleanup);
+
+const press = (el: HTMLElement) => {
+  fireEvent.pointerDown(el, { pointerType: "mouse", button: 0, pointerId: 1 });
+  fireEvent.pointerUp(el, { pointerType: "mouse", button: 0, pointerId: 1 });
+  fireEvent.click(el);
+};
 
 const SHORT = [
   { label: "Projects", href: "/dash/projects" },
@@ -21,6 +27,38 @@ const LONG = [
 ];
 
 describe("Breadcrumbs", () => {
+  it("breadcrumb items can act in place", () => {
+    const onAction = vi.fn();
+    render(<Breadcrumbs items={[{ label: "Acme", href: "/p" }, { label: "Messaging", onAction }, { label: "ACME-8" }]} />);
+    press(screen.getByRole("button", { name: "Messaging" }));
+    expect(onAction).toHaveBeenCalledOnce();
+  });
+
+  it.each(["Enter", " "])("activates an in-place ancestor with the %s key", (key) => {
+    const onAction = vi.fn();
+    render(<Breadcrumbs items={[{ label: "Messaging", onAction }, { label: "ACME-8" }]} />);
+    const crumb = screen.getByRole("button", { name: "Messaging" });
+    fireEvent.keyDown(crumb, { key });
+    fireEvent.keyUp(crumb, { key });
+    expect(onAction).toHaveBeenCalledOnce();
+    expect(screen.getByRole("link", { name: "ACME-8" })).toHaveAttribute("aria-current", "page");
+  });
+
+  it("keeps in-place actions working in the overflow menu", () => {
+    const onAction = vi.fn();
+    render(<Breadcrumbs items={[LONG[0]!, { label: "Acme", onAction }, ...LONG.slice(2)]} />);
+    fireEvent.click(screen.getByRole("button", { name: "Show hidden breadcrumbs" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Acme" }));
+    expect(onAction).toHaveBeenCalledOnce();
+  });
+
+  it("uses href navigation when an item has both href and onAction", () => {
+    const onAction = vi.fn();
+    render(<Breadcrumbs items={[{ label: "Messaging", href: "/project", onAction }, { label: "ACME-8" }]} />);
+    expect(screen.getByRole("link", { name: "Messaging" })).toHaveAttribute("href", "/project");
+    expect(screen.queryByRole("button", { name: "Messaging" })).toBeNull();
+  });
+
   it("renders a navigation landmark with links and a current page", () => {
     render(<Breadcrumbs items={SHORT} />);
     const nav = screen.getByRole("navigation", { name: "Breadcrumbs" });

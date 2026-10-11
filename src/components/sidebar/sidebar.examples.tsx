@@ -1,5 +1,5 @@
 import { BarChart3, FolderKanban, Home, Inbox, Settings, Shield, Users } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { defineExamples } from "../../lib/examples";
 import {
   Sidebar,
@@ -40,43 +40,44 @@ function Brand() {
 }
 
 function NavContents() {
+  const [active, setActive] = useState("Home");
   return (
     <>
       <Sidebar aria-label="Main">
         <Brand />
         <SidebarContent>
           <SidebarGroup label="Workspace">
-            <SidebarItem href="/home" icon={<Home />} isActive>
+            <SidebarItem onPress={() => setActive("Home")} icon={<Home />} isActive={active === "Home"}>
               Home
             </SidebarItem>
-            <SidebarItem href="/inbox" icon={<Inbox />} badge={4}>
+            <SidebarItem onPress={() => setActive("Inbox")} icon={<Inbox />} badge={4} isActive={active === "Inbox"}>
               Inbox
             </SidebarItem>
           </SidebarGroup>
           <SidebarGroup label="Delivery">
-            <SidebarItem href="/projects" icon={<FolderKanban />}>
+            <SidebarItem onPress={() => setActive("Projects")} icon={<FolderKanban />} isActive={active === "Projects"}>
               Projects
             </SidebarItem>
-            <SidebarItem href="/reports" icon={<BarChart3 />}>
+            <SidebarItem onPress={() => setActive("Reports")} icon={<BarChart3 />} isActive={active === "Reports"}>
               Reports
             </SidebarItem>
           </SidebarGroup>
           <SidebarGroup label="Manage">
-            <SidebarSection icon={<Shield />} label="Admin">
-              <SidebarItem href="/admin/users" icon={<Users />}>
+            <SidebarSection icon={<Shield />} label="Admin" isActive={active === "Users" || active === "Roles"}>
+              <SidebarItem onPress={() => setActive("Users")} icon={<Users />} isActive={active === "Users"}>
                 Users
               </SidebarItem>
-              <SidebarItem href="/admin/roles">Roles</SidebarItem>
+              <SidebarItem onPress={() => setActive("Roles")} isActive={active === "Roles"}>Roles</SidebarItem>
             </SidebarSection>
           </SidebarGroup>
         </SidebarContent>
         <SidebarFooter>
-          <SidebarItem href="/settings" icon={<Settings />}>
+          <SidebarItem onPress={() => setActive("Settings")} icon={<Settings />} isActive={active === "Settings"}>
             Settings
           </SidebarItem>
         </SidebarFooter>
       </Sidebar>
-      <div className="flex-1 bg-background p-4 text-xs text-foreground-tertiary">Page content</div>
+      <div className="flex-1 bg-background p-4 text-xs text-foreground-tertiary">{active} page content</div>
     </>
   );
 }
@@ -163,15 +164,16 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Expanded",
-      description: "32px rows 2px apart, groups 24px apart; the active row is tinted and marked aria-current.",
+      description: "32px rows 2px apart, groups 24px apart; select an item to slide the active background between rows.",
       render: () => (
         <Frame>
           <Nav />
         </Frame>
       ),
-      code: `<SidebarGroup label="Workspace">
-  <SidebarItem href="/home" icon={<Home />} isActive>Home</SidebarItem>
-  <SidebarItem href="/inbox" icon={<Inbox />} badge={4}>Inbox</SidebarItem>
+      code: `const [active, setActive] = useState("home");
+<SidebarGroup label="Workspace">
+  <SidebarItem onPress={() => setActive("home")} icon={<Home />} isActive={active === "home"}>Home</SidebarItem>
+  <SidebarItem onPress={() => setActive("inbox")} icon={<Inbox />} badge={4} isActive={active === "inbox"}>Inbox</SidebarItem>
 </SidebarGroup>`,
     },
     {

@@ -559,10 +559,11 @@
       "component": "Breadcrumbs",
       "category": "navigation",
       "status": "stable",
-      "description": "Hierarchy trail for the page top bar; the middle of long trails collapses into a … menu.",
-      "docs": "Where the current page sits in the hierarchy, for the 44px page top bar:\nancestors are links (tertiary, foreground on hover), the last item is the\ncurrent page. Long trails collapse their middle into a \"…\" menu.\n\nNavigates through the Kit router (RouterProvider). Not for steps in a flow\n(use a stepper) or sibling views (use `Tabs`).",
+      "description": "Hierarchy trail with links or in-place parent actions; the middle of long trails collapses into a … menu.",
+      "docs": "Where the current page sits in the hierarchy, for the 44px page top bar:\nancestors are links (tertiary, foreground on hover), the last item is the\ncurrent page. Long trails collapse their middle into a \"…\" menu.\n\nNavigates through the Kit router (RouterProvider), or acts in place through\nan item's onAction when it has no href. Not for steps in a flow\n(use a stepper) or sibling views (use `Tabs`).",
       "whenToUse": [
-        "The 44px page top bar of nested pages (client → project → task)."
+        "The 44px page top bar of nested pages (client → project → task).",
+        "Parent navigation within a record drawer using onAction."
       ],
       "whenNotToUse": [
         "Steps of a flow — use a stepper.",
@@ -570,7 +571,7 @@
       ],
       "keyboard": [
         "Tab — move between crumbs",
-        "Enter — follow",
+        "Enter — follow or act in place",
         "Enter on … — open hidden crumbs"
       ],
       "tokens": [
@@ -602,6 +603,11 @@
           "name": "Collapsed",
           "description": "More than 4 items: first, …, and the last two.",
           "code": "<Breadcrumbs items={trail} maxItems={4} />"
+        },
+        {
+          "name": "In-place parent record",
+          "description": "Open a parent in the current drawer through onAction, without changing the route.",
+          "code": "<Breadcrumbs items={[\n  { label: \"Acme\", href: \"/projects/acme\" },\n  { label: \"Messaging\", onAction: () => openFeature(featureId) },\n  { label: \"ACME-8\" },\n]} />"
         }
       ],
       "props": [
@@ -1802,19 +1808,20 @@
       "component": "CopyPageMenu",
       "category": "actions",
       "status": "beta",
-      "description": "Copy documentation as Markdown, view its source, or hand its link to an AI agent.",
-      "docs": "A split action for documentation: copy the page as Markdown, view it in a\nnew tab, or copy a ready-to-paste AI instruction. Use in documentation page\nheaders; use Button or Menu for ordinary product actions.",
+      "description": "A SplitButton preset for docs pages; for any other primary-action-plus-options use SplitButton.",
+      "docs": "A SplitButton preset for docs pages; for any other primary-action-plus-options use SplitButton.\nCopies Markdown, opens its source in a new tab, or copies an AI instruction.\nUse in documentation headers; use Button for copying a single value.",
       "whenToUse": [
         "Documentation headers with a Markdown version of the current page."
       ],
       "whenNotToUse": [
-        "Ordinary product actions — use Button and Menu.",
+        "Other primary-action-plus-options controls — use SplitButton.",
         "Copying a single value — use a labelled Button."
       ],
       "keyboard": [
         "Tab — move between the copy button and menu trigger",
         "Enter / Space — copy or open the menu",
-        "ArrowDown / ArrowUp — open the menu and move between items",
+        "ArrowDown / Alt+ArrowDown on either part — open the menu",
+        "ArrowDown / ArrowUp in the menu — move between items",
         "Escape — close the menu and restore focus"
       ],
       "tokens": [
@@ -1827,6 +1834,7 @@
         "radius-pill"
       ],
       "related": [
+        "SplitButton",
         "Button",
         "Menu"
       ],
@@ -1834,7 +1842,52 @@
       "controls": {
         "label": {
           "type": "text",
-          "default": "Copy page"
+          "default": "Save"
+        },
+        "icon": {
+          "type": "boolean",
+          "default": true,
+          "description": "Leading action icon"
+        },
+        "variant": {
+          "type": "select",
+          "options": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost"
+          ],
+          "default": "primary"
+        },
+        "size": {
+          "type": "select",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        "successLabel": {
+          "type": "text",
+          "default": "Saved"
+        },
+        "menuItems": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "description": "Number of menu options"
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "menuDisabled": {
+          "type": "boolean",
+          "default": false
         }
       },
       "hasPlayground": true,
@@ -1842,7 +1895,7 @@
       "examples": [
         {
           "name": "Documentation page",
-          "description": "The main action copies Markdown; the menu offers viewing and agent instructions.",
+          "description": "A SplitButton preset for docs pages; for any other primary-action-plus-options use SplitButton. The preset copies Markdown, opens its source, or copies an agent instruction.",
           "code": "<CopyPageMenu markdownUrl=\"/design/docs/button.md\" />"
         },
         {
@@ -1919,6 +1972,7 @@
         "h-row"
       ],
       "related": [
+        "Pagination",
         "ListView",
         "Checkbox",
         "Badge",
@@ -1927,7 +1981,16 @@
       "subcomponents": [
         "createDataTableColumnHelper"
       ],
-      "controls": {},
+      "controls": {
+        "stickyFirstColumn": {
+          "type": "boolean",
+          "default": true
+        },
+        "pageSizeOptions": {
+          "type": "boolean",
+          "default": true
+        }
+      },
       "hasPlayground": true,
       "source": "src/components/data-table/data-table.examples.tsx",
       "examples": [
@@ -1939,6 +2002,11 @@
         {
           "name": "Selectable",
           "code": "<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />"
+        },
+        {
+          "name": "Frozen first column",
+          "description": "Scroll horizontally; names stay visible with a divider only after scrolling.",
+          "code": "<DataTable aria-label=\"Team\" data={people} columns={columns} pageSize={20} pageSizeOptions={[10, 20, 50]} stickyFirstColumn firstColumnWidth=\"12rem\" itemLabel=\"people\" />"
         }
       ],
       "props": [
@@ -1977,6 +2045,21 @@
           "source": "kit"
         },
         {
+          "name": "firstColumnWidth",
+          "type": "`${number}rem` | `var(--${string})`",
+          "required": false,
+          "description": "First data-column width, in rem or a CSS token. Defaults to 14rem when pinned.",
+          "source": "kit"
+        },
+        {
+          "name": "itemLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"rows\"",
+          "description": "Plural noun in the range summary.",
+          "source": "kit"
+        },
+        {
           "name": "onRowSelectionChange",
           "type": "((selection: RowSelectionState) => void)",
           "required": false,
@@ -1988,6 +2071,13 @@
           "type": "number",
           "required": false,
           "description": "Page size; omit to show all rows.",
+          "source": "kit"
+        },
+        {
+          "name": "pageSizeOptions",
+          "type": "number[]",
+          "required": false,
+          "description": "Optional page-size picker in the shared Pagination footer.",
           "source": "kit"
         },
         {
@@ -2003,6 +2093,14 @@
           "required": false,
           "default": "false",
           "description": "Enable multi-row checkbox selection (React Aria Table selection).",
+          "source": "kit"
+        },
+        {
+          "name": "stickyFirstColumn",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Pin the first data column and any selection column during horizontal scroll.",
           "source": "kit"
         }
       ]
@@ -2421,6 +2519,142 @@
       ]
     },
     {
+      "slug": "disclosure",
+      "component": "Disclosure",
+      "category": "layout",
+      "status": "beta",
+      "description": "Collapsible record section with a count, independent actions and mounted content that preserves drafts.",
+      "docs": "A collapsible record section with a count and independent header actions.\nContent stays mounted and hidden when collapsed. Use compact density for\nproperty rails; use Tabs for switching views rather than collapsing them.\nHeight motion uses the app's LazyMotion features and respects reduced motion.",
+      "whenToUse": [
+        "Child lists in a record's main column.",
+        "Compact groups in a record's property rail."
+      ],
+      "whenNotToUse": [
+        "Switching sibling views — use Tabs.",
+        "A single field label — use PropertyField."
+      ],
+      "keyboard": [
+        "Tab — focus the section trigger or an action",
+        "Enter / Space — expand or collapse the section"
+      ],
+      "tokens": [
+        "foreground-secondary",
+        "foreground-tertiary",
+        "ring",
+        "radius-control",
+        "size-control-compact"
+      ],
+      "related": [
+        "Badge",
+        "PropertyGrid"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "density": {
+          "type": "select",
+          "options": [
+            "default",
+            "compact"
+          ],
+          "default": "default"
+        },
+        "count": {
+          "type": "number",
+          "default": 2,
+          "min": 0,
+          "max": 100
+        },
+        "withActions": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/disclosure/disclosure.examples.tsx",
+      "examples": [
+        {
+          "name": "Main section",
+          "code": "<Disclosure title=\"Tasks\" count={3} actions={<Button variant=\"ghost\" size=\"sm\">Add task</Button>}>\n  {taskList}\n</Disclosure>"
+        },
+        {
+          "name": "Rail group",
+          "code": "<Disclosure title=\"Tracking\" density=\"compact\">{trackingFields}</Disclosure>"
+        },
+        {
+          "name": "Initially collapsed",
+          "description": "The content remains mounted even before the first expansion.",
+          "code": "<Disclosure title=\"Dependencies\" count={0} defaultExpanded={false}>{dependencies}</Disclosure>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Content stays mounted while collapsed, preserving draft edits.",
+          "source": "kit"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Independent header actions; pressing them never toggles the panel.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "source": "kit"
+        },
+        {
+          "name": "density",
+          "type": "\"default\" | \"compact\"",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Main sections use default; property rail groups use compact.",
+          "source": "kit"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "isExpanded",
+          "type": "boolean",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "((expanded: boolean) => void)",
+          "required": false,
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "display-options",
       "component": "DisplayOptions",
       "category": "navigation",
@@ -2697,6 +2931,172 @@
           "type": "string",
           "required": false,
           "default": "\"Name…\"",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "editor",
+      "component": "Editor",
+      "importPath": "@revido-llc/kit/editor",
+      "category": "forms",
+      "status": "beta",
+      "description": "Selection formatting and / commands with canonical JSON and portable derived Markdown; no fixed toolbar.",
+      "docs": "Rich text with selection formatting and / commands. The resting editor has no toolbar.",
+      "whenToUse": [
+        "Record descriptions, documents, and comment composers.",
+        "Use value JSON for saved records; defaultMarkdown loads legacy records. onChange emits both; servers re-derive Markdown from validated JSON.",
+        "Import from @revido-llc/kit/editor and install its optional TipTap 3.30.5 peers."
+      ],
+      "whenNotToUse": [
+        "Single-line names (TextField or EditableTitle).",
+        "Editing the JSON and Markdown independently: JSON preserves mention identities, media, marks and anchors; Markdown serves integrations, search, email and diffs."
+      ],
+      "keyboard": [
+        "⌘B / ⌘I / ⌘U / ⌘⇧X — formatting",
+        "⌘K — inline link field",
+        "⌘E — code",
+        "⌥F10 — focus the format bar",
+        "/ — insert block; @ — mention; [[ — link a document",
+        "Arrow keys / Enter / Escape — choose or dismiss suggestions",
+        "Composer Enter — send; Shift+Enter — new line",
+        "Resize handle ↑ / ↓ — 16px; Home / End — minimum / maximum"
+      ],
+      "tokens": [
+        "foreground",
+        "foreground-tertiary",
+        "background-raised",
+        "primary-subtle",
+        "primary-text",
+        "border",
+        "warning-subtle",
+        "radius-card",
+        "shadow-popover"
+      ],
+      "related": [
+        "Popover",
+        "Toolbar",
+        "TextField",
+        "Menu"
+      ],
+      "subcomponents": [
+        "EditorComposer",
+        "EditorReadOnly"
+      ],
+      "controls": {
+        "variant": {
+          "type": "select",
+          "options": [
+            "inline",
+            "document",
+            "composer"
+          ],
+          "default": "inline"
+        },
+        "readOnly": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/editor/editor.examples.tsx",
+      "examples": [
+        {
+          "name": "Descriptions and documents",
+          "code": "import { Editor } from \"@revido-llc/kit/editor\";\n<Editor aria-label=\"Description\" defaultMarkdown={legacyMarkdown} onChange={({ json, markdown }) => save({ json, markdown })} />"
+        },
+        {
+          "name": "Comment composer",
+          "code": "import { EditorComposer } from \"@revido-llc/kit/editor\";\n<EditorComposer aria-label=\"Comment\" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey=\"comment-height\" footer={{ left: <InternalOnly />, right: <Send /> }} />"
+        },
+        {
+          "name": "Read-only with identity links and anchors",
+          "code": "import { EditorReadOnly } from \"@revido-llc/kit/editor\";\n<EditorReadOnly value={record.description_json} markdown={record.description} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "commentAnchors",
+          "type": "{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "defaultMarkdown",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "extraSlashCommands",
+          "type": "SlashCommand[]",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "mentionProvider",
+          "type": "((query: string) => Promise<MentionItem[]>)",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "((value: { json: RichDoc; markdown: string; }) => void)",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "onSubmit",
+          "type": "(() => void)",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "onUploadImage",
+          "type": "((file: File) => Promise<string>)",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "RichDoc",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "variant",
+          "type": "\"inline\" | \"document\" | \"composer\"",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "wikilinks",
+          "type": "{ search: (query: string) => Promise<{ id: string; title: string; }[]>; }",
+          "required": false,
           "source": "kit"
         }
       ]
@@ -3011,6 +3411,175 @@
           "default": "\"Filter\"",
           "description": "Trigger label. Default \"Filter\".",
           "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "icon",
+      "component": "Icon",
+      "category": "data-display",
+      "status": "beta",
+      "description": "Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels.",
+      "docs": "A Lucide glyph with optical sizing, semantic colour and accessible naming.\nUse beside labels or in a labelled Button. For a tinted entity marker use\nIconTile. A label exposes role=\"img\"; otherwise the glyph is decorative.\nThis is a display primitive with no keyboard interaction.",
+      "whenToUse": [
+        "Icon beside text, in a labelled action, or as a standalone labelled image.",
+        "IconTile for empty states, settings rows, notifications and entity markers."
+      ],
+      "whenNotToUse": [
+        "Actions without a Button — these display primitives have no keyboard interaction.",
+        "Colour alone to communicate status — keep a visible text label."
+      ],
+      "keyboard": [],
+      "tokens": [
+        "foreground",
+        "foreground-secondary",
+        "foreground-tertiary",
+        "primary-text",
+        "primary-subtle",
+        "primary-foreground",
+        "background-sunken",
+        "success",
+        "warning",
+        "destructive",
+        "info",
+        "radius-control",
+        "radius-card",
+        "radius-pill"
+      ],
+      "related": [
+        "Button",
+        "EmptyState",
+        "StatusIcon"
+      ],
+      "subcomponents": [
+        "IconTile"
+      ],
+      "controls": {
+        "kind": {
+          "type": "select",
+          "options": [
+            "plain",
+            "tile"
+          ],
+          "default": "plain"
+        },
+        "size": {
+          "type": "select",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": "md"
+        },
+        "tone": {
+          "type": "select",
+          "options": [
+            "default",
+            "secondary",
+            "tertiary",
+            "primary",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ],
+          "default": "default"
+        },
+        "tileSize": {
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        "shape": {
+          "type": "select",
+          "options": [
+            "square",
+            "circle"
+          ],
+          "default": "square"
+        },
+        "variant": {
+          "type": "select",
+          "options": [
+            "soft",
+            "outline",
+            "solid"
+          ],
+          "default": "soft"
+        },
+        "label": {
+          "type": "text",
+          "default": "",
+          "description": "Omit beside visible text; set for a standalone image."
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/icon/icon.examples.tsx",
+      "examples": [
+        {
+          "name": "Sizes × tones",
+          "description": "12 / 14 / 16 / 20 / 24px glyphs use non-scaling 1.25 / 1.5 / 1.75px strokes.",
+          "code": "<Icon as={Inbox} />\n<Icon as={Sparkles} size=\"xl\" tone=\"primary\" label=\"AI assistance\" />"
+        },
+        {
+          "name": "Tile shapes × variants",
+          "description": "Soft tints, outlined markers and solid fills, with square or circular containers.",
+          "code": "<IconTile as={Inbox} tone=\"primary\" />\n<IconTile as={Check} tone=\"success\" shape=\"circle\" variant=\"solid\" />"
+        },
+        {
+          "name": "Tile sizes",
+          "description": "24 / 32 / 40px containers use 12 / 16 / 20px glyphs by default.",
+          "code": "<IconTile as={Inbox} size=\"sm\" />\n<IconTile as={Inbox} size=\"lg\" />"
+        },
+        {
+          "name": "In context",
+          "description": "An empty inbox, a settings row and a notification keep their meaning in nearby text.",
+          "code": "<IconTile as={Settings} tone=\"primary\" />\n<span>Workspace settings</span>\n\n<IconTile as={Bell} tone=\"success\" variant=\"solid\" shape=\"circle\" />\n<span>Proposal approved</span>"
+        }
+      ],
+      "props": [
+        {
+          "name": "as",
+          "type": "LucideIcon",
+          "required": true,
+          "description": "Lucide component to render, e.g. `as={Inbox}`.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name for a standalone image. Omit beside visible text.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+          "required": false,
+          "default": "\"md\"",
+          "description": "Optical size; md (16px) by default. Strokes are 1.25 / 1.5 / 1.75px.",
+          "source": "kit"
+        },
+        {
+          "name": "tone",
+          "type": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"secondary\" | \"default\" | \"tertiary\"",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Semantic text colour; default uses foreground.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
         }
       ]
     },
@@ -3903,12 +4472,12 @@
       "slug": "number-field",
       "component": "NumberField",
       "category": "forms",
-      "status": "beta",
+      "status": "stable",
       "description": "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
       "docs": "A localized number input for money, quantities, hours and percentages.\nFormats with `Intl.NumberFormat` options (`formatOptions`), parses what the\nuser types in their locale (`1.234,50` in nl-NL), clamps to `minValue` /\n`maxValue`, and steps with ↑/↓ (Shift for ×10 via `step`). Tabular numerals.\n\nUse for any numeric value a person types: `{ style: \"currency\", currency: \"EUR\" }`\nfor money, `{ style: \"percent\" }` for rates. Not for IDs, phone numbers or\ncodes (use a text input) and not for rough values (use Slider).\nReplaces the ERP's FormattedNumberInput.",
       "whenToUse": [
         "Money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
-        "Replaces FormattedNumberInput in new code."
+        "ERP rates, capacity, estimates, billing and time entry."
       ],
       "whenNotToUse": [
         "IDs, phone numbers, postcodes — use a text input.",
@@ -3940,11 +4509,41 @@
           ],
           "default": "md"
         },
+        "format": {
+          "type": "select",
+          "options": [
+            "plain",
+            "currency EUR",
+            "percent",
+            "hours"
+          ],
+          "default": "plain"
+        },
+        "minValue": {
+          "type": "number",
+          "default": 0,
+          "step": 0.01
+        },
+        "maxValue": {
+          "type": "number",
+          "default": 100,
+          "step": 0.01
+        },
+        "step": {
+          "type": "number",
+          "default": 0.5,
+          "min": 0.01,
+          "step": 0.01
+        },
         "showStepper": {
           "type": "boolean",
           "default": false
         },
         "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "invalid": {
           "type": "boolean",
           "default": false
         }
@@ -3973,7 +4572,7 @@
       "props": [
         {
           "name": "align",
-          "type": "\"start\" | \"end\"",
+          "type": "\"end\" | \"start\"",
           "required": false,
           "default": "\"start\"",
           "description": "Right-align the number (amount columns).",
@@ -4268,6 +4867,171 @@
           "default": "\"full\"",
           "description": "`full` (default): use all available width inside the shell gutter.\n`narrow`: forms, settings, documents — centered, readable width.",
           "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "pagination",
+      "component": "Pagination",
+      "category": "navigation",
+      "status": "stable",
+      "description": "A shared table and list footer with a range, page numbers and container-aware compact navigation.",
+      "docs": "A shared footer for paginated tables and lists: range or selection at the\nleft, compact page controls at the right. Hides when there is only one\npage and no selection. Container queries collapse numbers to page / count.\n\nUse for finite result sets, rather than infinite scrolling. Pages are\none-based; controlled owners should update page and pageSize together.\nButtons and the size Select support Tab, Enter / Space and arrow keys.",
+      "whenToUse": [
+        "Finite result sets in tables and lists.",
+        "Server pagination with a known total."
+      ],
+      "whenNotToUse": [
+        "Infinite scrolling without a known total."
+      ],
+      "keyboard": [
+        "Tab — focus page controls",
+        "Enter / Space — change pages",
+        "Arrow keys — choose rows per page in the Select"
+      ],
+      "tokens": [
+        "background-active",
+        "foreground-tertiary",
+        "radius-pill",
+        "size-control-compact"
+      ],
+      "related": [
+        "DataTable",
+        "Select",
+        "Button"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "total": {
+          "type": "number",
+          "default": 120,
+          "min": 0,
+          "max": 500,
+          "step": 10
+        },
+        "pageSize": {
+          "type": "number",
+          "default": 10,
+          "min": 1,
+          "max": 50,
+          "step": 1
+        },
+        "pageSizeOptions": {
+          "type": "boolean",
+          "default": true
+        },
+        "compact": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/pagination/pagination.examples.tsx",
+      "examples": [
+        {
+          "name": "Numbered pages",
+          "code": "<Pagination total={120} page={page} onPageChange={setPage} pageSize={pageSize} onPageSizeChange={setPageSize} pageSizeOptions={[10, 25, 50]} itemLabel=\"tasks\" />"
+        },
+        {
+          "name": "Compact",
+          "code": "<Pagination total={50} defaultPage={2} compact itemLabel=\"tasks\" />"
+        },
+        {
+          "name": "Selection",
+          "code": "<Pagination total={50} selectedCount={selected.length} onClearSelection={() => setSelected([])} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "total",
+          "type": "number",
+          "required": true,
+          "description": "Total items across every page.",
+          "source": "kit"
+        },
+        {
+          "name": "compact",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Always use ‹ page / count ›; otherwise compact at narrow container widths.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultPage",
+          "type": "number",
+          "required": false,
+          "default": "1",
+          "description": "Initial page when uncontrolled.",
+          "source": "kit"
+        },
+        {
+          "name": "itemLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"rows\"",
+          "description": "Plural noun used in the range summary.",
+          "source": "kit"
+        },
+        {
+          "name": "onClearSelection",
+          "type": "(() => void)",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "onPageChange",
+          "type": "((page: number) => void)",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "onPageSizeChange",
+          "type": "((pageSize: number) => void)",
+          "required": false,
+          "description": "Called before onPageChange(1) when the size changes.",
+          "source": "kit"
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "description": "Current page, starting at one (controlled).",
+          "source": "kit"
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "required": false,
+          "description": "Rows per page. Omit for an internally managed size of ten.",
+          "source": "kit"
+        },
+        {
+          "name": "pageSizeOptions",
+          "type": "number[]",
+          "required": false,
+          "description": "Shows a Kit Select when supplied.",
+          "source": "kit"
+        },
+        {
+          "name": "selectedCount",
+          "type": "number",
+          "required": false,
+          "default": "0",
+          "description": "Replaces the range with the selection count when greater than zero.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
         }
       ]
     },
@@ -4648,6 +5412,709 @@
       ]
     },
     {
+      "slug": "progress-pill",
+      "component": "ProgressPill",
+      "category": "feedback",
+      "status": "beta",
+      "description": "Compact tabular percentage and progress track with detail available on hover or focus.",
+      "docs": "Small, tabular percentage with a progress track for a record property bar.\nOptional detail appears in a tooltip on hover or focus. Use for known\ncompletion; omit when there is no scope, and use Spinner for pending actions.",
+      "whenToUse": [
+        "Known completion at the end of a record's property bar."
+      ],
+      "whenNotToUse": [
+        "Unknown scope — show No scope yet.",
+        "Pending button actions — use Spinner."
+      ],
+      "keyboard": [
+        "Tab — focus to read detail",
+        "Escape — dismiss detail"
+      ],
+      "tokens": [
+        "background-sunken",
+        "background-active",
+        "foreground-secondary",
+        "primary",
+        "success",
+        "warning",
+        "ring",
+        "radius-pill",
+        "size-control-compact"
+      ],
+      "related": [
+        "PropertySelect",
+        "Tooltip"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "value": {
+          "type": "number",
+          "default": 42,
+          "min": 0,
+          "max": 100
+        },
+        "tone": {
+          "type": "select",
+          "options": [
+            "primary",
+            "success",
+            "warning"
+          ],
+          "default": "primary"
+        },
+        "detail": {
+          "type": "text",
+          "default": "5 of 12 features done"
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/progress-pill/progress-pill.examples.tsx",
+      "examples": [
+        {
+          "name": "Tones",
+          "code": "<ProgressPill value={42} detail=\"5 of 12 features done\" />\n<ProgressPill value={100} tone=\"success\" detail=\"All 12 features done\" />"
+        },
+        {
+          "name": "Zero and complete",
+          "code": "<ProgressPill value={0} />\n<ProgressPill value={100} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true,
+          "description": "Progress from 0 to 100; out-of-range values are clamped.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "detail",
+          "type": "ReactNode",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "\"Progress\"",
+          "description": "Accessible name.",
+          "source": "kit"
+        },
+        {
+          "name": "tone",
+          "type": "\"primary\" | \"success\" | \"warning\"",
+          "required": false,
+          "default": "\"primary\"",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "property-field",
+      "component": "PropertyField",
+      "category": "forms",
+      "status": "beta",
+      "description": "Quiet uppercase property label with a real control association, stacked or in a compact row.",
+      "docs": "Quiet uppercase label and a record property control, stacked or in a row.\nProperty controls inherit its generated id; pass htmlFor for other controls.\nUse FieldLabel for conventional form labels and headings for whole sections.",
+      "whenToUse": [
+        "Label a control in a record's property rail."
+      ],
+      "whenNotToUse": [
+        "Conventional form labels — use FieldLabel.",
+        "Section headings — use Disclosure."
+      ],
+      "keyboard": [
+        "Tab — focus the associated control"
+      ],
+      "tokens": [
+        "foreground-tertiary",
+        "font-size-2xs"
+      ],
+      "related": [
+        "PropertyGrid",
+        "PropertyNumber"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "layout": {
+          "type": "select",
+          "options": [
+            "stacked",
+            "row"
+          ],
+          "default": "stacked"
+        },
+        "adornment": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/property/property-field.examples.tsx",
+      "examples": [
+        {
+          "name": "Stacked label",
+          "code": "<PropertyField label=\"Estimate\"><PropertyNumber label=\"Estimate\" value={estimate} onChange={setEstimate} suffix=\"SP\" /></PropertyField>"
+        },
+        {
+          "name": "Compact row",
+          "code": "<PropertyField label=\"Estimate\" layout=\"row\" labelAdornment={<span>Optional</span>}>\n  <PropertyNumber label=\"Estimate\" value={estimate} onChange={setEstimate} />\n</PropertyField>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "htmlFor",
+          "type": "string",
+          "required": false,
+          "description": "Explicit id for a control outside the property family.",
+          "source": "kit"
+        },
+        {
+          "name": "labelAdornment",
+          "type": "ReactNode",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "layout",
+          "type": "\"stacked\" | \"row\"",
+          "required": false,
+          "default": "\"stacked\"",
+          "source": "kit"
+        },
+        {
+          "name": "span",
+          "type": "1 | 2",
+          "required": false,
+          "default": "1",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "property-grid",
+      "component": "PropertyGrid",
+      "category": "layout",
+      "status": "beta",
+      "description": "One or two tightly spaced columns of record property fields with spanning rows.",
+      "docs": "One or two tightly spaced columns of record properties. Use inside a\ncompact Disclosure; use a regular form layout for long data-entry forms.",
+      "whenToUse": [
+        "Tracking and metadata groups in a record property rail."
+      ],
+      "whenNotToUse": [
+        "Page layout — use Page.",
+        "Long data-entry forms — use a regular form layout."
+      ],
+      "keyboard": [
+        "Tab — move through child controls in reading order"
+      ],
+      "tokens": [
+        "spacing"
+      ],
+      "related": [
+        "PropertyField",
+        "Disclosure"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "columns": {
+          "type": "select",
+          "options": [
+            "1",
+            "2"
+          ],
+          "default": "2"
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/property/property-grid.examples.tsx",
+      "examples": [
+        {
+          "name": "Tracking grid",
+          "code": "<PropertyGrid columns={2}>\n  <PropertyField label=\"Estimate\">{estimateControl}</PropertyField>\n  <PropertyField label=\"Actual\">{actualControl}</PropertyField>\n  <PropertyField label=\"Billing\" span={2}>{billingControl}</PropertyField>\n</PropertyGrid>"
+        },
+        {
+          "name": "Single column",
+          "code": "<PropertyGrid columns={1}>{fields}</PropertyGrid>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "columns",
+          "type": "1 | 2",
+          "required": false,
+          "default": "1",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "property-number",
+      "component": "PropertyNumber",
+      "category": "forms",
+      "status": "beta",
+      "description": "Compact localized record number with a suffix, bounds, keyboard stepping and nullable clearing.",
+      "docs": "Compact localized number for a record's estimate, hours or quantity.\nSupports decimal commas, bounds and keyboard stepping through NumberField;\nclearing the input returns null. Use text input for IDs and phone numbers.",
+      "whenToUse": [
+        "Estimate, actual effort, hours and quantities in a record rail."
+      ],
+      "whenNotToUse": [
+        "IDs or phone numbers — use a text input.",
+        "Full form fields — use NumberField."
+      ],
+      "keyboard": [
+        "↑ / ↓ — step",
+        "Type a localized number; blur commits",
+        "Clear — return null"
+      ],
+      "tokens": [
+        "background-sunken",
+        "border",
+        "ring",
+        "foreground-tertiary",
+        "radius-control",
+        "size-control-compact"
+      ],
+      "related": [
+        "NumberField",
+        "PropertyField"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "suffix": {
+          "type": "text",
+          "default": "SP"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "locale": {
+          "type": "select",
+          "options": [
+            "en-US",
+            "nl-NL"
+          ],
+          "default": "en-US"
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/property/property-number.examples.tsx",
+      "examples": [
+        {
+          "name": "Estimate and decimal comma",
+          "code": "<PropertyNumber label=\"Estimate\" value={estimate} onChange={setEstimate} suffix=\"SP\" min={0} step={0.5} />"
+        },
+        {
+          "name": "Disabled",
+          "code": "<PropertyNumber label=\"Estimate\" value={estimate} onChange={setEstimate} suffix=\"SP\" isDisabled />"
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number | null) => void",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "number | null",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "description": "Defaults to the locale supplied by KitProvider.",
+          "source": "kit"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "property-select",
+      "component": "PropertySelect",
+      "category": "forms",
+      "status": "beta",
+      "description": "Borderless record property chip with icons, avatars, a selectable popover and search past seven options.",
+      "docs": "Borderless, 28px property chip for a record's status, priority or assignee.\nOpens a selectable list, searchable past seven options. Use field layout in\na property rail; use Select for a conventional labelled form field.\nDisabled chips remain focusable so their reason can be read.",
+      "whenToUse": [
+        "Status, priority and assignee in a record's property bar.",
+        "Label/value rows in a record property rail."
+      ],
+      "whenNotToUse": [
+        "Conventional forms — use Select.",
+        "Free-form text entry — use ComboBox."
+      ],
+      "keyboard": [
+        "Enter / Space — open",
+        "Arrow keys — move through options",
+        "Type in search — filter longer lists",
+        "Enter — pick",
+        "Escape — close"
+      ],
+      "tokens": [
+        "foreground-secondary",
+        "foreground-tertiary",
+        "border",
+        "ring",
+        "radius-pill",
+        "size-control-compact"
+      ],
+      "related": [
+        "PropertyField",
+        "Avatar",
+        "Select"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "layout": {
+          "type": "select",
+          "options": [
+            "chip",
+            "field"
+          ],
+          "default": "chip"
+        },
+        "allowNone": {
+          "type": "boolean",
+          "default": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/property/property.examples.tsx",
+      "examples": [
+        {
+          "name": "Status, priority and assignee",
+          "code": "<PropertySelect label=\"Status\" options={statuses} value={status} onChange={setStatus} />\n<PropertySelect label=\"Assignee\" options={people} value={assignee} onChange={setAssignee} allowNone noneLabel=\"Unassigned\" />"
+        },
+        {
+          "name": "Rail field",
+          "code": "<PropertySelect label=\"Status\" layout=\"field\" options={statuses} value={status} onChange={setStatus} />"
+        },
+        {
+          "name": "Disabled with reason",
+          "code": "<PropertySelect label=\"Status\" options={statuses} value={status} onChange={setStatus}\n  isDisabled disabledReason=\"Only the project owner can change status\" />"
+        },
+        {
+          "name": "Searchable team",
+          "code": "<PropertySelect label=\"Assignee\" options={team} value={assignee} onChange={setAssignee} allowNone noneLabel=\"Unassigned\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name and tooltip.",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "(id: string | null) => void",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "options",
+          "type": "PropertyOption[]",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "allowNone",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "disabledReason",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "source": "kit"
+        },
+        {
+          "name": "layout",
+          "type": "\"chip\" | \"field\"",
+          "required": false,
+          "default": "\"chip\"",
+          "description": "A chip for the property bar, or a full-width label/value rail row.",
+          "source": "kit"
+        },
+        {
+          "name": "noneLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"None\"",
+          "source": "kit"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "\"Select…\"",
+          "source": "kit"
+        },
+        {
+          "name": "searchThreshold",
+          "type": "number",
+          "required": false,
+          "default": "7",
+          "description": "Show search when the option count exceeds this value.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "property-toggle",
+      "component": "PropertyToggle",
+      "category": "forms",
+      "status": "beta",
+      "description": "28px pressed-pill toggle for an immediate record property, with focusable disabled reasons.",
+      "docs": "A pressed-pill toggle for an immediate record property such as Billable.\nDisabled toggles with a reason remain focusable to explain the restriction.\nUse Checkbox for form submission and Switch for standalone settings.",
+      "whenToUse": [
+        "Boolean properties such as Billable in a record rail."
+      ],
+      "whenNotToUse": [
+        "Form submission — use Checkbox.",
+        "Standalone settings — use Switch."
+      ],
+      "keyboard": [
+        "Enter / Space — toggle",
+        "Tab — focus and read a disabled reason"
+      ],
+      "tokens": [
+        "secondary",
+        "primary-subtle",
+        "primary-text",
+        "ring",
+        "size-control-compact"
+      ],
+      "related": [
+        "PropertyField",
+        "Switch"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "selected": {
+          "type": "boolean",
+          "default": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/property/property-toggle.examples.tsx",
+      "examples": [
+        {
+          "name": "Off and on",
+          "code": "<PropertyToggle label=\"Billable\" isSelected={billable} onChange={setBillable} />"
+        },
+        {
+          "name": "Disabled with reason",
+          "code": "<PropertyToggle label=\"Billable\" isSelected={billable} onChange={setBillable} isDisabled disabledReason=\"Only finance can change billing\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "isSelected",
+          "type": "boolean",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "(selected: boolean) => void",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "disabledReason",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "property-value",
+      "component": "PropertyValue",
+      "category": "data-display",
+      "status": "beta",
+      "description": "Quiet read-only property pill with tabular numerals and an optional decorative icon.",
+      "docs": "Quiet read-only record value with tabular numerals, optionally led by an icon.\nUse for computed facts in a property rail; use PropertySelect or\nPropertyNumber when the viewer can change the value.",
+      "whenToUse": [
+        "Computed values and facts in a record's property rail."
+      ],
+      "whenNotToUse": [
+        "Editable numbers — use PropertyNumber.",
+        "Editable choices — use PropertySelect."
+      ],
+      "keyboard": [
+        "Read-only; adds no tab stop"
+      ],
+      "tokens": [
+        "background-sunken",
+        "foreground-secondary",
+        "foreground-tertiary",
+        "radius-control",
+        "size-control-compact"
+      ],
+      "related": [
+        "PropertyNumber",
+        "PropertyField"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "value": {
+          "type": "text",
+          "default": "12.5 SP"
+        },
+        "withIcon": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/property/property-value.examples.tsx",
+      "examples": [
+        {
+          "name": "Facts",
+          "code": "<PropertyValue>12.5 SP</PropertyValue>\n<PropertyValue icon={<Clock />}>2h 30m</PropertyValue>"
+        },
+        {
+          "name": "No value yet",
+          "code": "<PropertyValue>{value ?? \"—\"}</PropertyValue>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "radio-group",
       "component": "RadioGroup",
       "category": "forms",
@@ -4865,6 +6332,230 @@
           "default": "'native'",
           "description": "Whether to use native HTML form validation to prevent form submission\nwhen the value is missing or invalid, or mark the field as required\nor invalid via ARIA.",
           "source": "react-aria"
+        }
+      ]
+    },
+    {
+      "slug": "record-drawer",
+      "component": "RecordDrawer",
+      "category": "overlays",
+      "status": "beta",
+      "description": "A non-modal record peek with editable title, property chips, comments, child sections and a responsive property rail.",
+      "docs": "Non-modal record layout on Peek. Use Sheet for modal forms unrelated to a record.",
+      "whenToUse": [
+        "Inspect and edit a work item while keeping the list or board usable.",
+        "Create a record with the same property and section anatomy."
+      ],
+      "whenNotToUse": [
+        "Unrelated modal forms: use Sheet.",
+        "Long documents without record properties: use a document page."
+      ],
+      "keyboard": [
+        "J / K or ↓ / ↑ — next / previous record, after saving edits.",
+        "Enter or ⌘Enter — expand; Escape — collapse, then close.",
+        "Tab — properties and actions; editing fields keep their own keys."
+      ],
+      "tokens": [
+        "record-drawer-width",
+        "record-drawer-width-md",
+        "record-drawer-width-sm",
+        "background-canvas",
+        "border-subtle",
+        "foreground-secondary"
+      ],
+      "related": [
+        "Peek",
+        "EditableTitle",
+        "PropertySelect",
+        "Disclosure",
+        "ProgressPill"
+      ],
+      "subcomponents": [
+        "RecordPropertyBarEnd",
+        "RecordSection",
+        "RecordDecisionBar",
+        "RecordFooter",
+        "RecordCommentStream",
+        "usePendingEdits",
+        "useRecordPendingEdits"
+      ],
+      "controls": {
+        "size": {
+          "type": "select",
+          "options": [
+            "record",
+            "md",
+            "sm"
+          ],
+          "default": "record"
+        },
+        "mode": {
+          "type": "select",
+          "options": [
+            "view",
+            "create"
+          ],
+          "default": "view"
+        },
+        "withRail": {
+          "type": "boolean",
+          "default": true
+        },
+        "withComments": {
+          "type": "boolean",
+          "default": true
+        },
+        "readOnly": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/record-drawer/record-drawer.examples.tsx",
+      "examples": [
+        {
+          "name": "A complete feature",
+          "description": "Comments first, editable property chips, tasks and a quiet property rail. The page stays usable behind it.",
+          "code": "<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={<EditableTitle value={title} onChange={setTitle} />} titleAccessory={<Badge tone=\"primary\">In progress</Badge>} propertyBar={properties} comments={comments} rail={rail}>\n  <RecordSection title=\"Tasks\" count={3}>{tasks}</RecordSection>\n</RecordDrawer>"
+        },
+        {
+          "name": "Create a feature",
+          "description": "The title receives focus. A clear footer explains when creation becomes available.",
+          "code": "<RecordDrawer isOpen={open} onOpenChange={setOpen} mode=\"create\" recordType=\"feature\" title={<EditableTitle mode=\"input\" value={title} onChange={setTitle} />} footer={<RecordFooter primary={{ label: \"Create feature\", onPress: create, isDisabled: !title.trim(), disabledReason: \"Give the feature a title.\" }} cancel={{ onPress: close }} />}>{description}</RecordDrawer>"
+        },
+        {
+          "name": "Compact peek",
+          "description": "Rail groups stack beneath the main column; the title keeps two lines instead of truncating early.",
+          "code": "<RecordDrawer size=\"sm\" isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={title} rail={rail}>{description}</RecordDrawer>"
+        },
+        {
+          "name": "Shared with a client",
+          "description": "Shared discussion and project context, with internal comments and team actions omitted.",
+          "code": "<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={<EditableTitle disabled value={title} onChange={setTitle} />} comments={sharedComments} propertyBar={readOnlyProperties} rail={rail}>{description}</RecordDrawer>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "recordType",
+          "type": "string",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "actions",
+          "type": "RecordAction[]",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "banner",
+          "type": "ReactNode",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "breadcrumb",
+          "type": "ReactNode",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "comments",
+          "type": "ReactNode",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "mode",
+          "type": "\"view\" | \"create\"",
+          "required": false,
+          "default": "\"view\"",
+          "source": "kit"
+        },
+        {
+          "name": "navigation",
+          "type": "RecordNavigation",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "onBack",
+          "type": "(() => void)",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "((expanded: boolean) => void)",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "propertyBar",
+          "type": "ReactNode",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "rail",
+          "type": "ReactNode",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"record\"",
+          "required": false,
+          "default": "\"record\"",
+          "source": "kit"
+        },
+        {
+          "name": "titleAccessory",
+          "type": "ReactNode",
+          "required": false,
+          "source": "kit"
         }
       ]
     },
@@ -5888,8 +7579,8 @@
       "examples": [
         {
           "name": "Expanded",
-          "description": "32px rows 2px apart, groups 24px apart; the active row is tinted and marked aria-current.",
-          "code": "<SidebarGroup label=\"Workspace\">\n  <SidebarItem href=\"/home\" icon={<Home />} isActive>Home</SidebarItem>\n  <SidebarItem href=\"/inbox\" icon={<Inbox />} badge={4}>Inbox</SidebarItem>\n</SidebarGroup>"
+          "description": "32px rows 2px apart, groups 24px apart; select an item to slide the active background between rows.",
+          "code": "const [active, setActive] = useState(\"home\");\n<SidebarGroup label=\"Workspace\">\n  <SidebarItem onPress={() => setActive(\"home\")} icon={<Home />} isActive={active === \"home\"}>Home</SidebarItem>\n  <SidebarItem onPress={() => setActive(\"inbox\")} icon={<Inbox />} badge={4} isActive={active === \"inbox\"}>Inbox</SidebarItem>\n</SidebarGroup>"
         },
         {
           "name": "Icon rail",
@@ -6324,6 +8015,258 @@
           "type": "ReactNode",
           "required": false,
           "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
+        }
+      ]
+    },
+    {
+      "slug": "split-button",
+      "component": "SplitButton",
+      "category": "actions",
+      "status": "beta",
+      "description": "One pill with a primary action and a menu of related options. Reusable for copy, save, export, create and merge.",
+      "docs": "A reusable primary-action-plus-options control: copy, save, export, create\nor merge. Both parts share Button's pill, variant and size; the chevron\nopens a Kit Menu at bottom end. Async actions get width-preserving pending\nfeedback, a transient success label and accessible error/toast feedback.\n\nUse Button for a single action, Menu for options without a primary action,\nand Select for choosing a form value. CopyPageMenu is the docs-page preset.",
+      "whenToUse": [
+        "A frequent primary action with related alternatives: Save and close, export formats, or creation from a template.",
+        "Async actions that need pending, success and error feedback without changing the control's width.",
+        "Docs headers through the CopyPageMenu preset."
+      ],
+      "whenNotToUse": [
+        "A single action with no related alternatives — use Button.",
+        "Options without a primary action — use Menu.",
+        "Choosing a form value — use Select or ComboBox."
+      ],
+      "keyboard": [
+        "Tab — reach the primary action and chevron separately",
+        "Enter / Space — run the focused action or open the menu",
+        "ArrowDown / Alt+ArrowDown on either part — open options",
+        "ArrowUp / ArrowDown in the menu — move between items",
+        "Escape — close the menu and return focus to the chevron"
+      ],
+      "tokens": [
+        "primary",
+        "primary-hover",
+        "primary-foreground",
+        "secondary",
+        "border",
+        "input",
+        "popover",
+        "ring",
+        "radius-pill",
+        "size-control"
+      ],
+      "related": [
+        "Button",
+        "Menu",
+        "CopyPageMenu",
+        "Toaster"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "label": {
+          "type": "text",
+          "default": "Save"
+        },
+        "icon": {
+          "type": "boolean",
+          "default": true,
+          "description": "Leading action icon"
+        },
+        "variant": {
+          "type": "select",
+          "options": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost"
+          ],
+          "default": "primary"
+        },
+        "size": {
+          "type": "select",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        "successLabel": {
+          "type": "text",
+          "default": "Saved"
+        },
+        "menuItems": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "description": "Number of menu options"
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "menuDisabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/split-button/split-button.examples.tsx",
+      "examples": [
+        {
+          "name": "Variants and sizes",
+          "description": "The same primary, secondary, outline and ghost intents and 24/28/32/36px heights as Button.",
+          "code": "<SplitButton label=\"Save\" onPress={save} successLabel=\"Saved\">\n  <MenuItem onAction={saveAndClose}>Save and close</MenuItem>\n</SplitButton>\n<SplitButton label=\"Export\" variant=\"outline\" size=\"sm\" onPress={exportCSV}>\n  <MenuItem onAction={exportPDF}>Export PDF</MenuItem>\n</SplitButton>"
+        },
+        {
+          "name": "Feedback and disabled states",
+          "description": "Press Save to try pending and success feedback. Errors restore the action label and show a Kit toast.",
+          "code": "<SplitButton label=\"Save\" onPress={save} successLabel=\"Saved\">\n  <MenuItem>Save and close</MenuItem>\n</SplitButton>\n<SplitButton label=\"Save\" isPending>…</SplitButton>\n<SplitButton label=\"Save\" isDisabled>…</SplitButton>\n<SplitButton label=\"Save\" menuDisabled onPress={save}>…</SplitButton>"
+        },
+        {
+          "name": "Copy page in docs",
+          "description": "A SplitButton preset for docs pages; for any other primary-action-plus-options use SplitButton.",
+          "code": "<CopyPageMenu markdownUrl=\"/design/docs/split-button.md\" />"
+        },
+        {
+          "name": "Save and create a deal",
+          "description": "Keep the frequent action on the left; put alternate save paths and creation methods in the menu.",
+          "code": "<SplitButton label=\"Save\" icon={<Save />} onPress={save} onAction={saveOption} successLabel=\"Saved\">\n  <MenuItem id=\"close\">Save and close</MenuItem>\n  <MenuItem id=\"template\">Save as template</MenuItem>\n</SplitButton>\n<SplitButton label=\"Create deal\" icon={<Plus />} onPress={createDeal} onAction={createOption} successLabel=\"Created\">\n  <MenuItem id=\"template\">From template</MenuItem>\n  <MenuItem id=\"ai\" icon={<Sparkles />}>With AI</MenuItem>\n</SplitButton>"
+        },
+        {
+          "name": "Export and merge",
+          "description": "Format choices and merge strategies use ordinary menu items, sections and separators.",
+          "code": "<SplitButton label=\"Export\" icon={<Download />} variant=\"outline\" onPress={exportCSV} onAction={exportOption}>\n  <MenuSection title=\"Download\">\n    <MenuItem id=\"csv\">CSV</MenuItem>\n    <MenuItem id=\"pdf\">PDF</MenuItem>\n  </MenuSection>\n  <MenuSeparator />\n  <MenuItem id=\"link\">Copy link</MenuItem>\n</SplitButton>\n<SplitButton label=\"Merge\" icon={<GitMerge />} variant=\"secondary\" onPress={merge} onAction={mergeOption} successLabel=\"Merged\">\n  <MenuItem id=\"squash\">Squash</MenuItem>\n  <MenuItem id=\"rebase\">Rebase</MenuItem>\n</SplitButton>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Ordinary Kit MenuItem, MenuSection and MenuSeparator children.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible and accessible name of the primary action.",
+          "source": "kit"
+        },
+        {
+          "name": "errorMessage",
+          "type": "string",
+          "required": false,
+          "default": "\"Unable to complete the action. Try again.\"",
+          "description": "Error announcement and Kit toast title. Default: \"Unable to complete the action. Try again.\"",
+          "source": "kit"
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Navigate through the Kit router instead of running an action.",
+          "source": "kit"
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Decorative leading icon.",
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Disable both segments.",
+          "source": "kit"
+        },
+        {
+          "name": "isPending",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Controlled pending state, in addition to pending promises. Keeps width and blocks presses.",
+          "source": "kit"
+        },
+        {
+          "name": "menuDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Disable only the options menu, including ArrowDown from the primary action.",
+          "source": "kit"
+        },
+        {
+          "name": "menuLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"More options\"",
+          "description": "Accessible name of the chevron trigger and its menu. Default: \"More options\".",
+          "source": "kit"
+        },
+        {
+          "name": "onAction",
+          "type": "((key: Key) => void | Promise<void>)",
+          "required": false,
+          "description": "Optional menu action handler; returned promises share the primary action's feedback.",
+          "source": "kit"
+        },
+        {
+          "name": "onPress",
+          "type": "(() => void | Promise<void>)",
+          "required": false,
+          "description": "Run the primary action. A returned promise drives pending, success and error feedback.",
+          "source": "kit"
+        },
+        {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": "Link relationship when `href` is supplied.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "default": "\"md\"",
+          "description": "Button height and typography. Default: `md` (32px).",
+          "source": "kit"
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Done\"",
+          "description": "Completion label shown with a check and announced for 1.5 seconds. Default: \"Done\".",
+          "source": "kit"
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "description": "Link target when `href` is supplied.",
+          "source": "kit"
+        },
+        {
+          "name": "variant",
+          "type": "\"outline\" | \"primary\" | \"secondary\" | \"ghost\"",
+          "required": false,
+          "default": "\"primary\"",
+          "description": "Button intent. Default: `primary`.",
+          "source": "kit"
         },
         {
           "name": "className",
@@ -7027,21 +8970,24 @@
       "slug": "toolbar",
       "component": "Toolbar",
       "category": "actions",
-      "status": "beta",
+      "status": "stable",
       "description": "A row of controls that is one tab stop with arrow-key navigation — filter and display bars.",
       "docs": "A row of controls that acts as one tab stop: Tab enters/leaves, arrow keys\nmove between controls. For filter bars, display options and editor\nformatting rows. Needs an `aria-label`.\n\nFill it with Kit `Button`s, `MenuTrigger`s and toggles; split groups with\n`ToolbarSeparator`. Not for page-level actions in the top bar (plain buttons),\nswitching views (use `SegmentedControl`) or a list page's search + filter row\n(use `ViewToolbar`).",
       "whenToUse": [
         "Filter / sort / display bars above lists.",
-        "Formatting rows in editors."
+        "Formatting rows in editors.",
+        "Timeline zoom and overlay controls."
       ],
       "whenNotToUse": [
         "Page actions in the top bar — plain buttons.",
-        "Switching views — use Tabs.",
+        "Switching views alone — use SegmentedControl.",
         "As the filter UI itself — filtering (field → values → active chips, Linear-style) is the FilterBuilder pattern; Toolbar only hosts its trigger."
       ],
       "keyboard": [
-        "Tab — enter / leave the toolbar",
-        "ArrowLeft / ArrowRight — move between controls"
+        "Tab / Shift+Tab — enter or leave the whole toolbar; re-entry restores the last focused control.",
+        "Horizontal: ArrowLeft / ArrowRight move between controls; ArrowDown opens a Select or Menu trigger.",
+        "Vertical: ArrowUp / ArrowDown move between controls; Enter / Space open triggers.",
+        "Enter / Space — activate the focused button or segmented choice; Escape closes an open overlay."
       ],
       "tokens": [
         "border"
@@ -7049,27 +8995,69 @@
       "related": [
         "Button",
         "Menu",
-        "Tabs"
+        "Select",
+        "SegmentedControl"
       ],
       "subcomponents": [
         "ToolbarSeparator"
       ],
-      "controls": {},
+      "controls": {
+        "orientation": {
+          "type": "select",
+          "options": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal"
+        },
+        "separators": {
+          "type": "boolean",
+          "default": true
+        },
+        "itemCount": {
+          "type": "number",
+          "default": 3,
+          "min": 2,
+          "max": 6,
+          "step": 1,
+          "description": "Number of action buttons; the optional menu adds one trigger."
+        },
+        "includeMenu": {
+          "type": "boolean",
+          "default": false
+        },
+        "size": {
+          "type": "select",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        }
+      },
       "hasPlayground": true,
       "source": "src/components/toolbar/toolbar.examples.tsx",
       "examples": [
         {
           "name": "View controls",
-          "description": "The list toolbar with state: FilterButton, SortMenu and DisplayOptions show what's applied, chips list active filters, Reset view restores the defaults.",
+          "description": "Filter, sort and display controls with active chips and Reset view.",
           "code": "<Toolbar aria-label=\"View controls\">\n  <FilterButton … />\n  <SortMenu … />\n  <ToolbarSeparator />\n  <DisplayOptions … />\n</Toolbar>"
         },
         {
           "name": "Filter bar",
-          "code": "<Toolbar aria-label=\"Tasks controls\">\n  <MenuTrigger>\n    <Button variant=\"outline\" size=\"sm\"><Filter /> Filter</Button>\n    <Menu aria-label=\"Filter by\">…</Menu>\n  </MenuTrigger>\n  <MenuTrigger>\n    <Button variant=\"outline\" size=\"sm\"><ArrowDownUp /> Sort</Button>\n    <Menu aria-label=\"Sort by\" selectionMode=\"single\" defaultSelectedKeys={[\"updated\"]}>…</Menu>\n  </MenuTrigger>\n  <ToolbarSeparator />\n  <MenuTrigger>\n    <Button variant=\"outline\" size=\"sm\"><SlidersHorizontal /> Display</Button>\n    <Menu aria-label=\"Display properties\" selectionMode=\"multiple\">…</Menu>\n  </MenuTrigger>\n</Toolbar>"
+          "code": "<Toolbar aria-label=\"Tasks controls\" className=\"flex-wrap\">\n  <MenuTrigger>\n    <Button variant=\"outline\" size=\"md\"><Filter /> Filter</Button>\n    <Menu aria-label=\"Filter by\">…</Menu>\n  </MenuTrigger>\n  <MenuTrigger>\n    <Button variant=\"outline\" size=\"md\"><ArrowDownUp /> Sort</Button>\n    <Menu aria-label=\"Sort by\" selectionMode=\"single\">…</Menu>\n  </MenuTrigger>\n  <ToolbarSeparator />\n  <MenuTrigger>\n    <Button variant=\"outline\" size=\"md\"><SlidersHorizontal /> Display</Button>\n    <Menu aria-label=\"Display properties\" selectionMode=\"multiple\">…</Menu>\n  </MenuTrigger>\n</Toolbar>"
         },
         {
-          "name": "With segmented tabs",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <Tabs size=\"sm\">…</Tabs>\n  <ToolbarSeparator />\n  <Button variant=\"outline\" size=\"sm\"><Filter /> Filter</Button>\n</Toolbar>"
+          "name": "Editor formatting",
+          "description": "Independent formatting toggles announce their state with aria-pressed.",
+          "code": "<Toolbar aria-label=\"Editor formatting\">\n  <Button variant=\"ghost\" aria-pressed={bold} onPress={() => setBold(!bold)}><Bold /> Bold</Button>\n  <Button variant=\"ghost\" aria-pressed={italic} onPress={() => setItalic(!italic)}><Italic /> Italic</Button>\n  <Button variant=\"ghost\" aria-pressed={link} onPress={() => setLink(!link)}><Link /> Link</Button>\n</Toolbar>"
+        },
+        {
+          "name": "Gantt zoom",
+          "description": "Arrow to a zoom choice, then Enter or Space to select it. Today restores the current week in this demo.",
+          "code": "<Toolbar aria-label=\"Timeline zoom\">\n  <SegmentedControl aria-label=\"Zoom\" size=\"md\" value={zoom} onChange={setZoom}\n    options={[{ value: \"day\", label: \"Day\" }, { value: \"week\", label: \"Week\" }, { value: \"month\", label: \"Month\" }]} />\n  <ToolbarSeparator />\n  <Button variant=\"outline\" onPress={() => setZoom(\"week\")}>Today</Button>\n</Toolbar>"
         }
       ],
       "props": [

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "record-drawer",
+  "type": "registry:ui",
+  "title": "RecordDrawer",
+  "description": "A non-modal record peek with editable title, property chips, comments, child sections and a responsive property rail.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "peek",
+    "editable-title",
+    "property-select",
+    "disclosure",
+    "progress-pill"
+  ],
+  "files": [
+    {
+      "path": "components/record-drawer.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-drawer\nimport { RecordDrawer } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={<EditableTitle value={title} onChange={setTitle} />} titleAccessory={<Badge tone=\"primary\">In progress</Badge>} propertyBar={properties} comments={comments} rail={rail}>\n      <RecordSection title=\"Tasks\" count={3}>{tasks}</RecordSection>\n    </RecordDrawer>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "beta",
+    "docs": "/design/components/record-drawer",
+    "import": "import { RecordDrawer } from \"@revido-llc/kit\";"
+  }
+}

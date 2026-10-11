@@ -33,7 +33,7 @@
         "name": "breadcrumbs",
         "type": "registry:ui",
         "title": "Breadcrumbs",
-        "description": "Hierarchy trail for the page top bar; the middle of long trails collapses into a … menu."
+        "description": "Hierarchy trail with links or in-place parent actions; the middle of long trails collapses into a … menu."
       },
       {
         "name": "button",
@@ -81,7 +81,7 @@
         "name": "copy-page-menu",
         "type": "registry:ui",
         "title": "CopyPageMenu",
-        "description": "Copy documentation as Markdown, view its source, or hand its link to an AI agent."
+        "description": "A SplitButton preset for docs pages; for any other primary-action-plus-options use SplitButton."
       },
       {
         "name": "data-table",
@@ -102,6 +102,12 @@
         "description": "Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in."
       },
       {
+        "name": "disclosure",
+        "type": "registry:ui",
+        "title": "Disclosure",
+        "description": "Collapsible record section with a count, independent actions and mounted content that preserves drafts."
+      },
+      {
         "name": "display-options",
         "type": "registry:ui",
         "title": "DisplayOptions",
@@ -112,6 +118,12 @@
         "type": "registry:ui",
         "title": "EditableTitle",
         "description": "Inline record title — always-on input or click-to-edit for peek headers."
+      },
+      {
+        "name": "editor",
+        "type": "registry:ui",
+        "title": "Editor",
+        "description": "Selection formatting and / commands with canonical JSON and portable derived Markdown; no fixed toolbar."
       },
       {
         "name": "empty-state",
@@ -130,6 +142,12 @@
         "type": "registry:ui",
         "title": "FilterBar",
         "description": "Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters."
+      },
+      {
+        "name": "icon",
+        "type": "registry:ui",
+        "title": "Icon",
+        "description": "Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels."
       },
       {
         "name": "input",
@@ -180,6 +198,12 @@
         "description": "The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content."
       },
       {
+        "name": "pagination",
+        "type": "registry:ui",
+        "title": "Pagination",
+        "description": "A shared table and list footer with a range, page numbers and container-aware compact navigation."
+      },
+      {
         "name": "peek",
         "type": "registry:ui",
         "title": "Peek",
@@ -192,10 +216,58 @@
         "description": "Floating panel anchored to a trigger for quick edits, pickers and previews."
       },
       {
+        "name": "progress-pill",
+        "type": "registry:ui",
+        "title": "ProgressPill",
+        "description": "Compact tabular percentage and progress track with detail available on hover or focus."
+      },
+      {
+        "name": "property-field",
+        "type": "registry:ui",
+        "title": "PropertyField",
+        "description": "Quiet uppercase property label with a real control association, stacked or in a compact row."
+      },
+      {
+        "name": "property-grid",
+        "type": "registry:ui",
+        "title": "PropertyGrid",
+        "description": "One or two tightly spaced columns of record property fields with spanning rows."
+      },
+      {
+        "name": "property-number",
+        "type": "registry:ui",
+        "title": "PropertyNumber",
+        "description": "Compact localized record number with a suffix, bounds, keyboard stepping and nullable clearing."
+      },
+      {
+        "name": "property-select",
+        "type": "registry:ui",
+        "title": "PropertySelect",
+        "description": "Borderless record property chip with icons, avatars, a selectable popover and search past seven options."
+      },
+      {
+        "name": "property-toggle",
+        "type": "registry:ui",
+        "title": "PropertyToggle",
+        "description": "28px pressed-pill toggle for an immediate record property, with focusable disabled reasons."
+      },
+      {
+        "name": "property-value",
+        "type": "registry:ui",
+        "title": "PropertyValue",
+        "description": "Quiet read-only property pill with tabular numerals and an optional decorative icon."
+      },
+      {
         "name": "radio-group",
         "type": "registry:ui",
         "title": "RadioGroup",
         "description": "Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot."
+      },
+      {
+        "name": "record-drawer",
+        "type": "registry:ui",
+        "title": "RecordDrawer",
+        "description": "A non-modal record peek with editable title, property chips, comments, child sections and a responsive property rail."
       },
       {
         "name": "resizable-group",
@@ -262,6 +334,12 @@
         "type": "registry:ui",
         "title": "Spinner",
         "description": "Indeterminate activity indicator for buttons and tiny inline waits."
+      },
+      {
+        "name": "split-button",
+        "type": "registry:ui",
+        "title": "SplitButton",
+        "description": "One pill with a primary action and a menu of related options. Reusable for copy, save, export, create and merge."
       },
       {
         "name": "stat-card",
@@ -439,7 +517,7 @@
       "name": "breadcrumbs",
       "type": "registry:ui",
       "title": "Breadcrumbs",
-      "description": "Hierarchy trail for the page top bar; the middle of long trails collapses into a … menu.",
+      "description": "Hierarchy trail with links or in-place parent actions; the middle of long trails collapses into a … menu.",
       "dependencies": [
         "@revido-llc/kit"
       ],
@@ -658,11 +736,12 @@
       "name": "copy-page-menu",
       "type": "registry:ui",
       "title": "CopyPageMenu",
-      "description": "Copy documentation as Markdown, view its source, or hand its link to an AI agent.",
+      "description": "A SplitButton preset for docs pages; for any other primary-action-plus-options use SplitButton.",
       "dependencies": [
         "@revido-llc/kit"
       ],
       "registryDependencies": [
+        "split-button",
         "button",
         "menu"
       ],
@@ -690,6 +769,7 @@
         "@revido-llc/kit"
       ],
       "registryDependencies": [
+        "pagination",
         "list-view",
         "checkbox",
         "badge",
@@ -763,6 +843,33 @@
         "import": "import { Dialog } from \"@revido-llc/kit\";"
       }
     },
+    "disclosure": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "disclosure",
+      "type": "registry:ui",
+      "title": "Disclosure",
+      "description": "Collapsible record section with a count, independent actions and mounted content that preserves drafts.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "badge",
+        "property-grid"
+      ],
+      "files": [
+        {
+          "path": "components/disclosure.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/disclosure\nimport { Disclosure } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Disclosure title=\"Tasks\" count={3} actions={<Button variant=\"ghost\" size=\"sm\">Add task</Button>}>\n      {taskList}\n    </Disclosure>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "/design/components/disclosure",
+        "import": "import { Disclosure } from \"@revido-llc/kit\";"
+      }
+    },
     "display-options": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "display-options",
@@ -816,6 +923,34 @@
         "status": "beta",
         "docs": "/design/components/editable-title",
         "import": "import { EditableTitle } from \"@revido-llc/kit\";"
+      }
+    },
+    "editor": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "editor",
+      "type": "registry:ui",
+      "title": "Editor",
+      "description": "Selection formatting and / commands with canonical JSON and portable derived Markdown; no fixed toolbar.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "popover",
+        "toolbar",
+        "menu"
+      ],
+      "files": [
+        {
+          "path": "components/editor.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/editor\nimport { Editor } from \"@revido-llc/kit/editor\";\n\nexport function Example() {\n  return (\n    <Editor aria-label=\"Description\" defaultMarkdown={legacyMarkdown} onChange={({ json, markdown }) => save({ json, markdown })} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/editor",
+        "import": "import { Editor } from \"@revido-llc/kit/editor\";"
       }
     },
     "empty-state": {
@@ -901,6 +1036,34 @@
         "status": "stable",
         "docs": "/design/components/filter-bar",
         "import": "import { FilterBar } from \"@revido-llc/kit\";"
+      }
+    },
+    "icon": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "icon",
+      "type": "registry:ui",
+      "title": "Icon",
+      "description": "Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "button",
+        "empty-state",
+        "status-icon"
+      ],
+      "files": [
+        {
+          "path": "components/icon.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/icon\nimport { Icon } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Icon as={Inbox} />\n    <Icon as={Sparkles} size=\"xl\" tone=\"primary\" label=\"AI assistance\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/icon",
+        "import": "import { Icon } from \"@revido-llc/kit\";"
       }
     },
     "input": {
@@ -1090,7 +1253,7 @@
       ],
       "meta": {
         "category": "forms",
-        "status": "beta",
+        "status": "stable",
         "docs": "/design/components/number-field",
         "import": "import { NumberField } from \"@revido-llc/kit\";"
       }
@@ -1122,6 +1285,34 @@
         "status": "stable",
         "docs": "/design/components/page",
         "import": "import { Page } from \"@revido-llc/kit\";"
+      }
+    },
+    "pagination": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "A shared table and list footer with a range, page numbers and container-aware compact navigation.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "data-table",
+        "select",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/pagination.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/pagination\nimport { Pagination } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Pagination total={120} page={page} onPageChange={setPage} pageSize={pageSize} onPageSizeChange={setPageSize} pageSizeOptions={[10, 25, 50]} itemLabel=\"tasks\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "navigation",
+        "status": "stable",
+        "docs": "/design/components/pagination",
+        "import": "import { Pagination } from \"@revido-llc/kit\";"
       }
     },
     "peek": {
@@ -1181,6 +1372,196 @@
         "import": "import { Popover } from \"@revido-llc/kit\";"
       }
     },
+    "progress-pill": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "progress-pill",
+      "type": "registry:ui",
+      "title": "ProgressPill",
+      "description": "Compact tabular percentage and progress track with detail available on hover or focus.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "property-select",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/progress-pill.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/progress-pill\nimport { ProgressPill } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ProgressPill value={42} detail=\"5 of 12 features done\" />\n    <ProgressPill value={100} tone=\"success\" detail=\"All 12 features done\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "feedback",
+        "status": "beta",
+        "docs": "/design/components/progress-pill",
+        "import": "import { ProgressPill } from \"@revido-llc/kit\";"
+      }
+    },
+    "property-field": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "property-field",
+      "type": "registry:ui",
+      "title": "PropertyField",
+      "description": "Quiet uppercase property label with a real control association, stacked or in a compact row.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "property-grid",
+        "property-number"
+      ],
+      "files": [
+        {
+          "path": "components/property-field.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-field\nimport { PropertyField } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PropertyField label=\"Estimate\"><PropertyNumber label=\"Estimate\" value={estimate} onChange={setEstimate} suffix=\"SP\" /></PropertyField>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/property-field",
+        "import": "import { PropertyField } from \"@revido-llc/kit\";"
+      }
+    },
+    "property-grid": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "property-grid",
+      "type": "registry:ui",
+      "title": "PropertyGrid",
+      "description": "One or two tightly spaced columns of record property fields with spanning rows.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "property-field",
+        "disclosure"
+      ],
+      "files": [
+        {
+          "path": "components/property-grid.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-grid\nimport { PropertyGrid } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PropertyGrid columns={2}>\n      <PropertyField label=\"Estimate\">{estimateControl}</PropertyField>\n      <PropertyField label=\"Actual\">{actualControl}</PropertyField>\n      <PropertyField label=\"Billing\" span={2}>{billingControl}</PropertyField>\n    </PropertyGrid>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "/design/components/property-grid",
+        "import": "import { PropertyGrid } from \"@revido-llc/kit\";"
+      }
+    },
+    "property-number": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "property-number",
+      "type": "registry:ui",
+      "title": "PropertyNumber",
+      "description": "Compact localized record number with a suffix, bounds, keyboard stepping and nullable clearing.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "number-field",
+        "property-field"
+      ],
+      "files": [
+        {
+          "path": "components/property-number.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-number\nimport { PropertyNumber } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PropertyNumber label=\"Estimate\" value={estimate} onChange={setEstimate} suffix=\"SP\" min={0} step={0.5} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/property-number",
+        "import": "import { PropertyNumber } from \"@revido-llc/kit\";"
+      }
+    },
+    "property-select": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "property-select",
+      "type": "registry:ui",
+      "title": "PropertySelect",
+      "description": "Borderless record property chip with icons, avatars, a selectable popover and search past seven options.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "property-field",
+        "avatar",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "components/property-select.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-select\nimport { PropertySelect } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PropertySelect label=\"Status\" options={statuses} value={status} onChange={setStatus} />\n    <PropertySelect label=\"Assignee\" options={people} value={assignee} onChange={setAssignee} allowNone noneLabel=\"Unassigned\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/property-select",
+        "import": "import { PropertySelect } from \"@revido-llc/kit\";"
+      }
+    },
+    "property-toggle": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "property-toggle",
+      "type": "registry:ui",
+      "title": "PropertyToggle",
+      "description": "28px pressed-pill toggle for an immediate record property, with focusable disabled reasons.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "property-field",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "components/property-toggle.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-toggle\nimport { PropertyToggle } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PropertyToggle label=\"Billable\" isSelected={billable} onChange={setBillable} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/property-toggle",
+        "import": "import { PropertyToggle } from \"@revido-llc/kit\";"
+      }
+    },
+    "property-value": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "property-value",
+      "type": "registry:ui",
+      "title": "PropertyValue",
+      "description": "Quiet read-only property pill with tabular numerals and an optional decorative icon.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "property-number",
+        "property-field"
+      ],
+      "files": [
+        {
+          "path": "components/property-value.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-value\nimport { PropertyValue } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PropertyValue>12.5 SP</PropertyValue>\n    <PropertyValue icon={<Clock />}>2h 30m</PropertyValue>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/property-value",
+        "import": "import { PropertyValue } from \"@revido-llc/kit\";"
+      }
+    },
     "radio-group": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "radio-group",
@@ -1206,6 +1587,36 @@
         "status": "stable",
         "docs": "/design/components/radio-group",
         "import": "import { RadioGroup } from \"@revido-llc/kit\";"
+      }
+    },
+    "record-drawer": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "record-drawer",
+      "type": "registry:ui",
+      "title": "RecordDrawer",
+      "description": "A non-modal record peek with editable title, property chips, comments, child sections and a responsive property rail.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "peek",
+        "editable-title",
+        "property-select",
+        "disclosure",
+        "progress-pill"
+      ],
+      "files": [
+        {
+          "path": "components/record-drawer.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-drawer\nimport { RecordDrawer } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={<EditableTitle value={title} onChange={setTitle} />} titleAccessory={<Badge tone=\"primary\">In progress</Badge>} propertyBar={properties} comments={comments} rail={rail}>\n      <RecordSection title=\"Tasks\" count={3}>{tasks}</RecordSection>\n    </RecordDrawer>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "overlays",
+        "status": "beta",
+        "docs": "/design/components/record-drawer",
+        "import": "import { RecordDrawer } from \"@revido-llc/kit\";"
       }
     },
     "resizable-group": {
@@ -1388,7 +1799,7 @@
         {
           "path": "components/sidebar.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sidebar\nimport { Sidebar } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <SidebarGroup label=\"Workspace\">\n      <SidebarItem href=\"/home\" icon={<Home />} isActive>Home</SidebarItem>\n      <SidebarItem href=\"/inbox\" icon={<Inbox />} badge={4}>Inbox</SidebarItem>\n    </SidebarGroup>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sidebar\nimport { Sidebar } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    const [active, setActive] = useState(\"home\");\n    <SidebarGroup label=\"Workspace\">\n      <SidebarItem onPress={() => setActive(\"home\")} icon={<Home />} isActive={active === \"home\"}>Home</SidebarItem>\n      <SidebarItem onPress={() => setActive(\"inbox\")} icon={<Inbox />} badge={4} isActive={active === \"inbox\"}>Inbox</SidebarItem>\n    </SidebarGroup>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -1504,6 +1915,35 @@
         "status": "stable",
         "docs": "/design/components/spinner",
         "import": "import { Spinner } from \"@revido-llc/kit\";"
+      }
+    },
+    "split-button": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "SplitButton",
+      "description": "One pill with a primary action and a menu of related options. Reusable for copy, save, export, create and merge.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "button",
+        "menu",
+        "copy-page-menu",
+        "toaster"
+      ],
+      "files": [
+        {
+          "path": "components/split-button.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/split-button\nimport { SplitButton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <SplitButton label=\"Save\" onPress={save} successLabel=\"Saved\">\n      <MenuItem onAction={saveAndClose}>Save and close</MenuItem>\n    </SplitButton>\n    <SplitButton label=\"Export\" variant=\"outline\" size=\"sm\" onPress={exportCSV}>\n      <MenuItem onAction={exportPDF}>Export PDF</MenuItem>\n    </SplitButton>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "actions",
+        "status": "beta",
+        "docs": "/design/components/split-button",
+        "import": "import { SplitButton } from \"@revido-llc/kit\";"
       }
     },
     "stat-card": {
@@ -1677,7 +2117,8 @@
       "registryDependencies": [
         "button",
         "menu",
-        "tabs"
+        "select",
+        "segmented-control"
       ],
       "files": [
         {
@@ -1688,7 +2129,7 @@
       ],
       "meta": {
         "category": "actions",
-        "status": "beta",
+        "status": "stable",
         "docs": "/design/components/toolbar",
         "import": "import { Toolbar } from \"@revido-llc/kit\";"
       }

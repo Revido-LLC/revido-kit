@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "property-toggle",
+  "type": "registry:ui",
+  "title": "PropertyToggle",
+  "description": "28px pressed-pill toggle for an immediate record property, with focusable disabled reasons.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "property-field",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "components/property-toggle.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-toggle\nimport { PropertyToggle } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PropertyToggle label=\"Billable\" isSelected={billable} onChange={setBillable} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "/design/components/property-toggle",
+    "import": "import { PropertyToggle } from \"@revido-llc/kit\";"
+  }
+}

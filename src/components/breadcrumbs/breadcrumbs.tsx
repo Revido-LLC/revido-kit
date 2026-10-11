@@ -19,6 +19,8 @@ export interface BreadcrumbItem {
   textValue?: string;
   /** Omit on the current page (the last item). */
   href?: string;
+  /** Act in place, e.g. open a parent record in the same drawer. Used only without href. */
+  onAction?: () => void;
 }
 
 export interface BreadcrumbsProps {
@@ -50,7 +52,8 @@ function textOf(item: BreadcrumbItem) {
  * ancestors are links (tertiary, foreground on hover), the last item is the
  * current page. Long trails collapse their middle into a "…" menu.
  *
- * Navigates through the Kit router (RouterProvider). Not for steps in a flow
+ * Navigates through the Kit router (RouterProvider), or acts in place through
+ * an item's onAction when it has no href. Not for steps in a flow
  * (use a stepper) or sibling views (use `Tabs`).
  */
 export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": ariaLabel = "Breadcrumbs" }: BreadcrumbsProps) {
@@ -82,7 +85,7 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
                 </AriaButton>
                 <Menu items={entry.items}>
                   {(item) => (
-                    <MenuItem id={item.id} href={item.href} textValue={textOf(item)}>
+                    <MenuItem id={item.id} href={item.href} onAction={item.href ? undefined : item.onAction} textValue={textOf(item)}>
                       {item.label}
                     </MenuItem>
                   )}
@@ -91,6 +94,10 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
             ) : (
               <AriaLink
                 href={entry.item.href}
+                onPress={entry.item.href ? undefined : entry.item.onAction}
+                // RAC Link supplies role="link" for a missing href. Its render
+                // API preserves press/focus handling while announcing an action.
+                render={!entry.item.href && entry.item.onAction ? (domProps) => <span {...domProps} role="button" /> : undefined}
                 className={cn(
                   "cursor-pointer truncate rounded-sm text-foreground-tertiary outline-none",
                   "hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35",

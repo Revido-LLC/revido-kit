@@ -48,12 +48,13 @@ navigation — use Tabs or a list.
 
 ### Expanded
 
-32px rows 2px apart, groups 24px apart; the active row is tinted and marked aria-current.
+32px rows 2px apart, groups 24px apart; select an item to slide the active background between rows.
 
 ```tsx
+const [active, setActive] = useState("home");
 <SidebarGroup label="Workspace">
-  <SidebarItem href="/home" icon={<Home />} isActive>Home</SidebarItem>
-  <SidebarItem href="/inbox" icon={<Inbox />} badge={4}>Inbox</SidebarItem>
+  <SidebarItem onPress={() => setActive("home")} icon={<Home />} isActive={active === "home"}>Home</SidebarItem>
+  <SidebarItem onPress={() => setActive("inbox")} icon={<Inbox />} badge={4} isActive={active === "inbox"}>Inbox</SidebarItem>
 </SidebarGroup>
 ```
 

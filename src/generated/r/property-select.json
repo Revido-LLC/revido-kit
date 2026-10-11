@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "property-select",
+  "type": "registry:ui",
+  "title": "PropertySelect",
+  "description": "Borderless record property chip with icons, avatars, a selectable popover and search past seven options.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "property-field",
+    "avatar",
+    "select"
+  ],
+  "files": [
+    {
+      "path": "components/property-select.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-select\nimport { PropertySelect } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PropertySelect label=\"Status\" options={statuses} value={status} onChange={setStatus} />\n    <PropertySelect label=\"Assignee\" options={people} value={assignee} onChange={setAssignee} allowNone noneLabel=\"Unassigned\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "/design/components/property-select",
+    "import": "import { PropertySelect } from \"@revido-llc/kit\";"
+  }
+}

@@ -45,7 +45,7 @@ describe("CopyPageMenu", () => {
     render(<CopyPageMenu markdownUrl="/docs.md" getMarkdown={getMarkdown} />);
     openMenu();
 
-    const item = screen.getByRole("menuitem", { name: "Copy page as Markdown" });
+    const item = screen.getByRole("menuitem", { name: "Copy as Markdown" });
     expect(item).toHaveAccessibleDescription("Copy the full page to your clipboard.");
     fireEvent.click(item);
 
@@ -85,12 +85,12 @@ describe("CopyPageMenu", () => {
     expect(instruction).toHaveBeenCalledWith("https://docs.example.com/guide.md");
   });
 
-  it("clears the Copied feedback after two seconds", async () => {
+  it("clears the generic Copied feedback after 1.5 seconds", async () => {
     render(<CopyPageMenu markdownUrl="/docs.md" getMarkdown={async () => "# Page"} />);
     vi.useFakeTimers();
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Copy page" })));
     expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
-    act(() => vi.advanceTimersByTime(1999));
+    act(() => vi.advanceTimersByTime(1499));
     expect(screen.getByRole("status")).toHaveTextContent("Copied");
     act(() => vi.advanceTimersByTime(1));
     expect(screen.getByRole("button", { name: "Copy page" })).toBeInTheDocument();
@@ -102,7 +102,7 @@ describe("CopyPageMenu", () => {
     const trigger = screen.getByRole("button", { name: "More page actions" });
     trigger.focus();
     fireEvent.keyDown(trigger, { key: "ArrowDown" });
-    await waitFor(() => expect(screen.getByRole("menuitem", { name: "Copy page as Markdown" })).toHaveFocus());
+    await waitFor(() => expect(screen.getByRole("menuitem", { name: "Copy as Markdown" })).toHaveFocus());
     fireEvent.keyDown(document.activeElement!, { key: "ArrowDown" });
     expect(screen.getByRole("menuitem", { name: "View as Markdown" })).toHaveFocus();
     fireEvent.keyDown(document.activeElement!, { key: "Escape" });

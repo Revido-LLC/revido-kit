@@ -2,7 +2,7 @@
 
 > Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Forms
 - Import: `import { NumberField } from "@revido-llc/kit";`
 - Live docs: /design/components/number-field
@@ -20,7 +20,7 @@ Replaces the ERP's FormattedNumberInput.
 ## When to use
 
 - Money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.
-- Replaces FormattedNumberInput in new code.
+- ERP rates, capacity, estimates, billing and time entry.
 
 ## When not to use
 
@@ -37,7 +37,7 @@ Replaces the ERP's FormattedNumberInput.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `align` | `"start" \| "end"` | `"start"` | Right-align the number (amount columns). |
+| `align` | `"end" \| "start"` | `"start"` | Right-align the number (amount columns). |
 | `className` | `string` |  | Classes for the root (label + control + help). |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |

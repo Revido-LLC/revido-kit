@@ -3,7 +3,7 @@
   "name": "breadcrumbs",
   "type": "registry:ui",
   "title": "Breadcrumbs",
-  "description": "Hierarchy trail for the page top bar; the middle of long trails collapses into a … menu.",
+  "description": "Hierarchy trail with links or in-place parent actions; the middle of long trails collapses into a … menu.",
   "dependencies": [
     "@revido-llc/kit"
   ],

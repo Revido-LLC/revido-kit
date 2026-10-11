@@ -26,8 +26,13 @@ import {
   type Selection,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { Button } from "../button/button";
 import { checkboxBoxClassName, CheckboxIndicator } from "../checkbox/checkbox";
+import { Pagination } from "../pagination/pagination";
+
+const selectionWidth = "2.5rem";
+// The opaque base blocks scrolled content; the overlay preserves translucent row states.
+const stickyCellClassName = "sticky isolate z-10 bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-10 group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected";
+const stickyShadowClassName = "after:pointer-events-none after:absolute after:inset-y-0 after:-right-2 after:w-2 after:bg-linear-to-r after:from-border-strong/30 after:to-transparent";
 
 const features = tableFeatures({
   rowSortingFeature,
@@ -58,6 +63,14 @@ export interface DataTableProps<TData extends { id: string }> {
   onRowSelectionChange?: (selection: RowSelectionState) => void;
   /** Page size; omit to show all rows. */
   pageSize?: number;
+  /** Optional page-size picker in the shared Pagination footer. */
+  pageSizeOptions?: number[];
+  /** Plural noun in the range summary. @default "rows" */
+  itemLabel?: string;
+  /** Pin the first data column and any selection column during horizontal scroll. */
+  stickyFirstColumn?: boolean;
+  /** First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. */
+  firstColumnWidth?: `${number}rem` | `var(--${string})`;
   /** Empty placeholder when `data` is empty. */
   emptyState?: ReactNode;
   className?: string;
@@ -89,10 +102,16 @@ export function DataTable<TData extends { id: string }>({
   rowSelection: controlledSelection,
   onRowSelectionChange,
   pageSize,
+  pageSizeOptions,
+  itemLabel,
+  stickyFirstColumn = false,
+  firstColumnWidth,
   emptyState,
   className,
 }: DataTableProps<TData>) {
   const [sorting, setSorting] = useState<SortingState>([]);
+  const [scrolled, setScrolled] = useState(false);
+  const [previousPageSize, setPreviousPageSize] = useState(pageSize);
   const [uncontrolledSelection, setUncontrolledSelection] = useState<RowSelectionState>({});
   const [pagination, setPagination] = useState({
     pageIndex: 0,
@@ -100,6 +119,35 @@ export function DataTable<TData extends { id: string }>({
   });
 
   const rowSelection = controlledSelection ?? uncontrolledSelection;
+  // Prop changes reset the page; user changes to the optional size picker stay local.
+  if (previousPageSize !== pageSize) {
+    setPreviousPageSize(pageSize);
+    setPagination({ pageIndex: 0, pageSize: pageSize ?? Math.max(data.length, 1) });
+  }
+  const effectivePageSize = pageSize === undefined && !pageSizeOptions
+    ? Math.max(data.length, 1)
+    : Math.max(1, pagination.pageSize);
+  const currentPagination = {
+    pageSize: effectivePageSize,
+    pageIndex: Math.min(pagination.pageIndex, Math.max(0, Math.ceil(data.length / effectivePageSize) - 1)),
+  };
+  const width = firstColumnWidth ?? (stickyFirstColumn ? "14rem" : undefined);
+  const firstColumnStyle = {
+    left: stickyFirstColumn ? (selectable ? selectionWidth : 0) : undefined,
+    width,
+    minWidth: width,
+    maxWidth: width,
+  };
+  const selectionStyle = stickyFirstColumn
+    ? { left: 0, width: selectionWidth, minWidth: selectionWidth, maxWidth: selectionWidth }
+    : undefined;
+  const showShadow = stickyFirstColumn && scrolled;
+  const selectedCount = selectable ? Object.values(rowSelection).filter(Boolean).length : 0;
+
+  function changeSelection(next: RowSelectionState) {
+    if (controlledSelection === undefined) setUncontrolledSelection(next);
+    onRowSelectionChange?.(next);
+  }
 
   const table = useTable(
     {
@@ -107,7 +155,7 @@ export function DataTable<TData extends { id: string }>({
       data,
       columns,
       getRowId: (row) => row.id,
-      state: { sorting, pagination },
+      state: { sorting, pagination: currentPagination },
       onSortingChange: setSorting,
       onPaginationChange: setPagination,
       autoResetPageIndex: false,
@@ -119,10 +167,7 @@ export function DataTable<TData extends { id: string }>({
   );
 
   const rows = table.getRowModel().rows;
-  const pageCount = table.getPageCount();
   const headerGroup = table.getHeaderGroups()[0];
-  const pageIndex = table.state.pagination?.pageIndex ?? pagination.pageIndex;
-  const showPager = Boolean(pageSize) && pageCount > 1;
 
   if (data.length === 0 && emptyState) {
     return <div data-slot="data-table-empty">{emptyState}</div>;
@@ -130,7 +175,11 @@ export function DataTable<TData extends { id: string }>({
 
   return (
     <div data-slot="data-table" className={cn("flex flex-col gap-3", className)}>
-      <div className="overflow-x-auto rounded-card border border-border scrollbar-subtle">
+      <div
+        data-slot="data-table-scroll"
+        onScroll={(event) => setScrolled(event.currentTarget.scrollLeft > 0)}
+        className="isolate overflow-x-auto rounded-card border border-border scrollbar-subtle"
+      >
         <Table
           aria-label={ariaLabel}
           selectionMode={selectable ? "multiple" : "none"}
@@ -142,16 +191,18 @@ export function DataTable<TData extends { id: string }>({
                     selection,
                     data.map((row) => row.id),
                   );
-                  if (controlledSelection === undefined) setUncontrolledSelection(next);
-                  onRowSelectionChange?.(next);
+                  changeSelection(next);
                 }
               : undefined
           }
-          className="w-full border-separate border-spacing-0 text-body"
+          className="w-full border-separate border-spacing-0 bg-background text-body"
         >
           <TableHeader className="bg-muted">
             {selectable ? (
-              <Column className="h-row w-10 border-b border-border px-2">
+              <Column
+                style={selectionStyle}
+                className={cn("h-row w-10 border-b border-border px-2", stickyFirstColumn && "sticky left-0 z-20 bg-muted")}
+              >
                 <AriaCheckbox slot="selection" className="flex items-center justify-center">
                   {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                     <span
@@ -179,7 +230,13 @@ export function DataTable<TData extends { id: string }>({
                   id={header.id}
                   isRowHeader={index === 0}
                   allowsSorting={canSort}
-                  className="h-row border-b border-border px-3 text-left text-xs font-medium text-foreground-secondary"
+                  style={index === 0 ? firstColumnStyle : undefined}
+                  data-sticky-shadow={(index === 0 && showShadow) || undefined}
+                  className={cn(
+                    "h-row border-b border-border px-3 text-left text-xs font-medium whitespace-nowrap text-foreground-secondary",
+                    index === 0 && stickyFirstColumn && "sticky z-20 bg-muted",
+                    index === 0 && showShadow && stickyShadowClassName,
+                  )}
                 >
                   {header.isPlaceholder ? null : canSort ? (
                     <button
@@ -209,12 +266,12 @@ export function DataTable<TData extends { id: string }>({
                 key={row.id}
                 id={row.id}
                 className={cn(
-                  "h-row outline-none transition-colors duration-(--duration-fast) ease-standard",
+                  "group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
                   "hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected",
                 )}
               >
                 {selectable ? (
-                  <Cell className="w-10 border-b border-border-subtle px-2">
+                  <Cell style={selectionStyle} className={cn("w-10 border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}>
                     <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={`Select ${row.id}`}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span
@@ -233,29 +290,46 @@ export function DataTable<TData extends { id: string }>({
                     </AriaCheckbox>
                   </Cell>
                 ) : null}
-                {row.getAllCells().map((cell) => (
-                  <Cell key={cell.id} className="border-b border-border-subtle px-3 text-foreground">
-                    <table.FlexRender cell={cell} />
-                  </Cell>
-                ))}
+                {row.getAllCells().map((cell, index) => {
+                  const value = cell.getValue();
+                  const truncate = index === 0 && Boolean(width);
+                  return (
+                    <Cell
+                      key={cell.id}
+                      style={index === 0 ? firstColumnStyle : undefined}
+                      data-sticky-shadow={(index === 0 && showShadow) || undefined}
+                      className={cn(
+                        "border-b border-border-subtle px-3 text-foreground",
+                        stickyFirstColumn && "whitespace-nowrap",
+                        index === 0 && stickyFirstColumn && stickyCellClassName,
+                        index === 0 && showShadow && stickyShadowClassName,
+                      )}
+                    >
+                      {truncate ? (
+                        <div className="truncate" style={{ maxWidth: `calc(${width} - 1.5rem)` }} title={typeof value === "string" || typeof value === "number" ? String(value) : undefined}>
+                          <table.FlexRender cell={cell} />
+                        </div>
+                      ) : <table.FlexRender cell={cell} />}
+                    </Cell>
+                  );
+                })}
               </Row>
             ))}
           </TableBody>
         </Table>
       </div>
-      {showPager ? (
-        <div className="flex items-center justify-end gap-2">
-          <span className="text-xs text-foreground-tertiary">
-            Page {pageIndex + 1} of {pageCount}
-          </span>
-          <Button size="sm" variant="outline" disabled={!table.getCanPreviousPage()} onPress={() => table.previousPage()}>
-            Previous
-          </Button>
-          <Button size="sm" variant="outline" disabled={!table.getCanNextPage()} onPress={() => table.nextPage()}>
-            Next
-          </Button>
-        </div>
-      ) : null}
+      <Pagination
+        total={data.length}
+        page={currentPagination.pageIndex + 1}
+        pageSize={effectivePageSize}
+        pageSizeOptions={pageSizeOptions}
+        itemLabel={itemLabel}
+        selectedCount={selectedCount}
+        onClearSelection={() => changeSelection({})}
+        onPageChange={(next) => table.setPageIndex(next - 1)}
+        onPageSizeChange={(next) => setPagination({ pageIndex: 0, pageSize: next })}
+        className="px-3"
+      />
     </div>
   );
 }

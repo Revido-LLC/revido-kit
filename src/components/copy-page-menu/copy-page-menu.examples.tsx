@@ -1,32 +1,35 @@
 import { defineExamples } from "../../lib/examples";
+import { meta as splitButtonMeta } from "../split-button/split-button.examples";
 import { CopyPageMenu } from "./copy-page-menu";
 
-const markdown = "# Revido Kit\n\nBuild documentation actions with CopyPageMenu.";
+const markdown = "# Revido Kit\n\nCopyPageMenu is the docs preset of SplitButton. Use SplitButton for other primary actions with options.";
 
 export const { meta, examples } = defineExamples(
   {
     component: "CopyPageMenu",
     category: "actions",
     status: "beta",
-    description: "Copy documentation as Markdown, view its source, or hand its link to an AI agent.",
+    description: "A SplitButton preset for docs pages; for any other primary-action-plus-options use SplitButton.",
     whenToUse: ["Documentation headers with a Markdown version of the current page."],
-    whenNotToUse: ["Ordinary product actions — use Button and Menu.", "Copying a single value — use a labelled Button."],
+    whenNotToUse: ["Other primary-action-plus-options controls — use SplitButton.", "Copying a single value — use a labelled Button."],
     keyboard: [
       "Tab — move between the copy button and menu trigger",
       "Enter / Space — copy or open the menu",
-      "ArrowDown / ArrowUp — open the menu and move between items",
+      "ArrowDown / Alt+ArrowDown on either part — open the menu",
+      "ArrowDown / ArrowUp in the menu — move between items",
       "Escape — close the menu and restore focus",
     ],
     tokens: ["primary", "primary-hover", "primary-foreground", "foreground-tertiary", "popover", "ring", "radius-pill"],
-    related: ["Button", "Menu"],
-    controls: { label: { type: "text", default: "Copy page" } },
-    playground: ({ label }) => <CopyPageMenu label={label} markdownUrl="/design/docs/copy-page-menu.md" getMarkdown={async () => markdown} />,
-    playgroundCode: ({ label }) => `<CopyPageMenu label=${JSON.stringify(label)} markdownUrl="/design/docs/copy-page-menu.md" />`,
+    related: ["SplitButton", "Button", "Menu"],
+    // The original hub entry also exposes the reusable control, so it isn't a label-only copy demo.
+    controls: splitButtonMeta.controls,
+    playground: splitButtonMeta.playground,
+    playgroundCode: splitButtonMeta.playgroundCode,
   },
   [
     {
       name: "Documentation page",
-      description: "The main action copies Markdown; the menu offers viewing and agent instructions.",
+      description: "A SplitButton preset for docs pages; for any other primary-action-plus-options use SplitButton. The preset copies Markdown, opens its source, or copies an agent instruction.",
       render: () => <CopyPageMenu markdownUrl="/design/docs/copy-page-menu.md" getMarkdown={async () => markdown} />,
       code: `<CopyPageMenu markdownUrl="/design/docs/button.md" />`,
     },

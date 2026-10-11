@@ -5,14 +5,14 @@ import { defineExamples } from "../../lib/examples";
 import { Badge } from "../badge/badge";
 import { createDataTableColumnHelper, DataTable } from "./data-table";
 
-type Person = { id: string; name: string; role: string; status: "active" | "invited" };
+type Person = { id: string; name: string; role: string; status: "active" | "invited"; email: string; project: string; location: string };
 
 const PEOPLE: Person[] = [
-  { id: "1", name: "Ada Lovelace", role: "Engineer", status: "active" },
-  { id: "2", name: "Grace Hopper", role: "Lead", status: "active" },
-  { id: "3", name: "Alan Turing", role: "Research", status: "invited" },
-  { id: "4", name: "Katherine Johnson", role: "Analyst", status: "active" },
-  { id: "5", name: "Claude Shannon", role: "Engineer", status: "invited" },
+  { id: "1", name: "Ada Lovelace — client portal engineering", role: "Engineer", status: "active", email: "ada@example.com", project: "Client portal", location: "London" },
+  { id: "2", name: "Grace Hopper", role: "Lead", status: "active", email: "grace@example.com", project: "Reporting", location: "New York" },
+  { id: "3", name: "Alan Turing", role: "Research", status: "invited", email: "alan@example.com", project: "Automation", location: "Manchester" },
+  { id: "4", name: "Katherine Johnson", role: "Analyst", status: "active", email: "katherine@example.com", project: "Client portal", location: "Hampton" },
+  { id: "5", name: "Claude Shannon", role: "Engineer", status: "invited", email: "claude@example.com", project: "Reporting", location: "Boston" },
 ];
 
 const helper = createDataTableColumnHelper<Person>();
@@ -27,6 +27,9 @@ const columns = helper.columns([
       </Badge>
     ),
   }),
+  helper.accessor("email", { header: "Email" }),
+  helper.accessor("project", { header: "Project" }),
+  helper.accessor("location", { header: "Location" }),
 ]);
 
 function SelectableDemo() {
@@ -41,10 +44,10 @@ function SelectableDemo() {
         rowSelection={selection}
         onRowSelectionChange={setSelection}
         pageSize={3}
+        pageSizeOptions={[2, 3, 5]}
+        stickyFirstColumn
+        itemLabel="people"
       />
-      <p className="text-xs text-foreground-tertiary">
-        Selected: {Object.keys(selection).join(", ") || "none"}
-      </p>
     </div>
   );
 }
@@ -69,13 +72,18 @@ export const { meta, examples } = defineExamples(
       "Tab — leave the grid for the next page control",
     ],
     tokens: ["muted", "background-hover", "background-selected", "border", "radius-card", "h-row"],
-    related: ["ListView", "Checkbox", "Badge", "EmptyState"],
+    related: ["Pagination", "ListView", "Checkbox", "Badge", "EmptyState"],
     subcomponents: ["createDataTableColumnHelper"],
-    playground: () => (
+    controls: {
+      stickyFirstColumn: { type: "boolean", default: true },
+      pageSizeOptions: { type: "boolean", default: true },
+    },
+    playground: ({ stickyFirstColumn, pageSizeOptions }) => (
       <div className="w-full max-w-xl">
-        <DataTable aria-label="Team members" data={PEOPLE} columns={columns} pageSize={3} />
+        <DataTable aria-label="Team members" data={PEOPLE} columns={columns} pageSize={3} pageSizeOptions={pageSizeOptions ? [2, 3, 5] : undefined} stickyFirstColumn={stickyFirstColumn} itemLabel="people" />
       </div>
     ),
+    playgroundCode: ({ stickyFirstColumn, pageSizeOptions }) => `<DataTable aria-label="Team members" data={people} columns={columns} pageSize={3} itemLabel="people"${stickyFirstColumn ? ' stickyFirstColumn' : ''}${pageSizeOptions ? ' pageSizeOptions={[2, 3, 5]}' : ''} />`,
   },
   [
     {
@@ -83,7 +91,7 @@ export const { meta, examples } = defineExamples(
       description: "Click a header to sort; page through rows.",
       render: () => (
         <div className="w-full max-w-xl">
-          <DataTable aria-label="Team members" data={PEOPLE} columns={columns} pageSize={3} />
+          <DataTable aria-label="Team members" data={PEOPLE} columns={columns} pageSize={3} itemLabel="people" />
         </div>
       ),
       code: `const helper = createDataTableColumnHelper<Person>();
@@ -97,6 +105,12 @@ const columns = helper.columns([
       name: "Selectable",
       render: () => <SelectableDemo />,
       code: `<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />`,
+    },
+    {
+      name: "Frozen first column",
+      description: "Scroll horizontally; names stay visible with a divider only after scrolling.",
+      render: () => <div className="w-full max-w-sm"><DataTable aria-label="Team members" data={PEOPLE} columns={columns} pageSize={3} stickyFirstColumn firstColumnWidth="12rem" itemLabel="people" /></div>,
+      code: '<DataTable aria-label="Team" data={people} columns={columns} pageSize={20} pageSizeOptions={[10, 20, 50]} stickyFirstColumn firstColumnWidth="12rem" itemLabel="people" />',
     },
   ],
 );

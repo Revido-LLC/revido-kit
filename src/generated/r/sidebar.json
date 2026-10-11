@@ -16,7 +16,7 @@
     {
       "path": "components/sidebar.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sidebar\nimport { Sidebar } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <SidebarGroup label=\"Workspace\">\n      <SidebarItem href=\"/home\" icon={<Home />} isActive>Home</SidebarItem>\n      <SidebarItem href=\"/inbox\" icon={<Inbox />} badge={4}>Inbox</SidebarItem>\n    </SidebarGroup>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sidebar\nimport { Sidebar } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    const [active, setActive] = useState(\"home\");\n    <SidebarGroup label=\"Workspace\">\n      <SidebarItem onPress={() => setActive(\"home\")} icon={<Home />} isActive={active === \"home\"}>Home</SidebarItem>\n      <SidebarItem onPress={() => setActive(\"inbox\")} icon={<Inbox />} badge={4} isActive={active === \"inbox\"}>Inbox</SidebarItem>\n    </SidebarGroup>\n  );\n}\n"
     }
   ],
   "meta": {

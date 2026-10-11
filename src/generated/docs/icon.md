@@ -1,0 +1,97 @@
+# Icon
+
+> Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels.
+
+- Status: **beta**
+- Category: Data display
+- Import: `import { Icon, IconTile } from "@revido-llc/kit";`
+- Live docs: /design/components/icon
+
+A Lucide glyph with optical sizing, semantic colour and accessible naming.
+Use beside labels or in a labelled Button. For a tinted entity marker use
+IconTile. A label exposes role="img"; otherwise the glyph is decorative.
+This is a display primitive with no keyboard interaction.
+
+## When to use
+
+- Icon beside text, in a labelled action, or as a standalone labelled image.
+- IconTile for empty states, settings rows, notifications and entity markers.
+
+## When not to use
+
+- Actions without a Button — these display primitives have no keyboard interaction.
+- Colour alone to communicate status — keep a visible text label.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `as` (required) | `LucideIcon` |  | Lucide component to render, e.g. `as={Inbox}`. |
+| `label` | `string` |  | Accessible name for a standalone image. Omit beside visible text. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Optical size; md (16px) by default. Strokes are 1.25 / 1.5 / 1.75px. |
+| `tone` | `"primary" \| "success" \| "warning" \| "danger" \| "info" \| "secondary" \| "default" \| "tertiary"` | `"default"` | Semantic text colour; default uses foreground. |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Sizes × tones
+
+12 / 14 / 16 / 20 / 24px glyphs use non-scaling 1.25 / 1.5 / 1.75px strokes.
+
+```tsx
+<Icon as={Inbox} />
+<Icon as={Sparkles} size="xl" tone="primary" label="AI assistance" />
+```
+
+### Tile shapes × variants
+
+Soft tints, outlined markers and solid fills, with square or circular containers.
+
+```tsx
+<IconTile as={Inbox} tone="primary" />
+<IconTile as={Check} tone="success" shape="circle" variant="solid" />
+```
+
+### Tile sizes
+
+24 / 32 / 40px containers use 12 / 16 / 20px glyphs by default.
+
+```tsx
+<IconTile as={Inbox} size="sm" />
+<IconTile as={Inbox} size="lg" />
+```
+
+### In context
+
+An empty inbox, a settings row and a notification keep their meaning in nearby text.
+
+```tsx
+<IconTile as={Settings} tone="primary" />
+<span>Workspace settings</span>
+
+<IconTile as={Bell} tone="success" variant="solid" shape="circle" />
+<span>Proposal approved</span>
+```
+
+## Tokens
+
+- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
+- `--primary-foreground` — Text on primary fills. (oklch(1 0 75))
+- `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
+- `--success` — success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
+- `--warning` — warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
+- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--info` — info text, icons and solid fills (AA on surfaces). (oklch(0.52 0.1309 245) / dark oklch(0.79 0.1141 245))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--radius-card` — Cards and panels. (0.5rem)
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+
+## Related
+
+- [Button](/design/components/button.md)
+- [EmptyState](/design/components/empty-state.md)
+- [StatusIcon](/design/components/status-icon.md)

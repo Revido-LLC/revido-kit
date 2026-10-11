@@ -58,7 +58,17 @@ export function useSegmentIndicator(
         setBox((prev) => (prev === null ? prev : null));
         return;
       }
-      const next = { x: selected.offsetLeft, y: selected.offsetTop, width: selected.offsetWidth, height: selected.offsetHeight };
+      let x = selected.offsetLeft;
+      let y = selected.offsetTop;
+      // Sidebar rows can live in positioned groups. Accumulate their offsets
+      // up to the track's indicator origin; direct tab segments stay unchanged.
+      let parent = selected.offsetParent as HTMLElement | null;
+      while (parent && parent !== track && parent !== track!.offsetParent) {
+        x += parent.offsetLeft;
+        y += parent.offsetTop;
+        parent = parent.offsetParent as HTMLElement | null;
+      }
+      const next = { x, y, width: selected.offsetWidth, height: selected.offsetHeight };
       setBox((prev) => (prev && prev.x === next.x && prev.y === next.y && prev.width === next.width && prev.height === next.height ? prev : next));
     }
     measure();
@@ -91,6 +101,8 @@ export interface SegmentIndicatorProps {
   animated: boolean;
   /** `data-slot` of the indicator element, e.g. `tabs-indicator`. */
   slot: string;
+  /** Surface/radius overrides for navigation that shares the segment motion. */
+  className?: string;
 }
 
 /**
@@ -98,7 +110,7 @@ export interface SegmentIndicatorProps {
  * positioned ancestor that is the segments' offset parent. Renders nothing
  * until the selected segment has been measured.
  */
-export function SegmentIndicator({ box, animated, slot }: SegmentIndicatorProps) {
+export function SegmentIndicator({ box, animated, slot, className }: SegmentIndicatorProps) {
   if (!box) return null;
   return (
     <span
@@ -107,6 +119,7 @@ export function SegmentIndicator({ box, animated, slot }: SegmentIndicatorProps)
       className={cn(
         "pointer-events-none absolute top-0 left-0 rounded-pill bg-background-raised shadow-card",
         animated && "transition-[transform,width,height] duration-(--duration-base) ease-emphasized motion-reduce:transition-none",
+        className,
       )}
       style={{ width: box.width, height: box.height, transform: `translate(${box.x}px, ${box.y}px)` }}
     />

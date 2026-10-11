@@ -1,5 +1,6 @@
 "use client";
 
+import { LucideProvider } from "lucide-react";
 import type { ReactNode } from "react";
 import { I18nProvider, RouterProvider } from "react-aria-components";
 
@@ -18,7 +19,8 @@ export interface KitProviderProps {
 
 /**
  * Root provider for Revido Kit. Wrap the app once.
- * Theming is pure CSS (tokens + `.dark`), so it needs no provider.
+ * Lucide defaults to 16px with a non-scaling 1.5px stroke; explicit icon
+ * props and CSS size classes still win. Theming is pure CSS (tokens + `.dark`).
  */
 export function KitProvider({ children, navigate, useHref, locale }: KitProviderProps) {
   let tree = children;
@@ -30,5 +32,6 @@ export function KitProvider({ children, navigate, useHref, locale }: KitProvider
     );
   }
   if (locale) tree = <I18nProvider locale={locale}>{tree}</I18nProvider>;
-  return <>{tree}</>;
+  // Non-scaling strokes stay crisp when existing size-* classes resize the SVG.
+  return <LucideProvider size={16} strokeWidth={1.5} nonScalingStroke>{tree}</LucideProvider>;
 }

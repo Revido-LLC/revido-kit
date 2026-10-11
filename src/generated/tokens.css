@@ -182,6 +182,9 @@
   --drawer-width-md: clamp(420px, 40vw, 680px);
   --drawer-width-lg: clamp(480px, 45vw, 860px);
   --drawer-width-xl: 720px;
+  --record-drawer-width: clamp(560px, 62vw, 880px);
+  --record-drawer-width-md: clamp(420px, 48vw, 640px);
+  --record-drawer-width-sm: clamp(320px, 38vw, 480px);
 }
 .dark {
   color-scheme: dark;

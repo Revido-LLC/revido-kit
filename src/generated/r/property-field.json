@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "property-field",
+  "type": "registry:ui",
+  "title": "PropertyField",
+  "description": "Quiet uppercase property label with a real control association, stacked or in a compact row.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "property-grid",
+    "property-number"
+  ],
+  "files": [
+    {
+      "path": "components/property-field.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-field\nimport { PropertyField } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PropertyField label=\"Estimate\"><PropertyNumber label=\"Estimate\" value={estimate} onChange={setEstimate} suffix=\"SP\" /></PropertyField>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "/design/components/property-field",
+    "import": "import { PropertyField } from \"@revido-llc/kit\";"
+  }
+}

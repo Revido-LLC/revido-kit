@@ -40,7 +40,7 @@ function checkTarball(tgz: string) {
   const entries = output("tar", ["-tzf", tgz]).trim().split("\n");
   const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|dist\/.+\.(js|d\.ts|css|json)|eslint\/(index|restrictions)\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
   const problems = entries.filter((e) => !allowed.test(e)).map((e) => `unexpected file in tarball: ${e}`);
-  for (const must of ["package/dist/index.js", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/eslint/restrictions.js", "package/eslint/restrictions.d.ts", "package/fonts/InterVariable.woff2"]) {
+  for (const must of ["package/dist/index.js", "package/dist/editor/index.js", "package/dist/editor/index.d.ts", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/eslint/restrictions.js", "package/eslint/restrictions.d.ts", "package/fonts/InterVariable.woff2"]) {
     if (!entries.includes(must)) problems.push(`tarball is missing ${must}`);
   }
 
@@ -58,7 +58,7 @@ function checkTarball(tgz: string) {
   if (problems.length) fail(problems);
 
   run(join(BIN, "publint"), ["--strict"], { cwd: join(extract, "package") });
-  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./tokens", "./next", "./next/font", "./email", "./eslint", "./eslint/restrictions"]);
+  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./editor", "./tokens", "./next", "./next/font", "./email", "./eslint", "./eslint/restrictions"]);
 }
 
 function checkLint(nextDir: string) {
@@ -98,9 +98,18 @@ function nodeChecks(nextDir: string, viteDir: string) {
     if (copies.size !== 1) problems.push(`expected one ${pkg.slice(0, -1)} version, found ${[...copies].join(", ")}`);
   }
   // Plain Node ESM: every relative import must be fully specified.
-  const script = `await import("@revido-llc/kit/tokens"); await import("@revido-llc/kit/email"); await import("@revido-llc/kit");`;
+  const script = `
+    import { createRequire } from "node:module";
+    const require = createRequire(import.meta.url);
+    try { require.resolve("@tiptap/core"); throw new Error("Core smoke must run without TipTap installed"); }
+    catch (error) { if (error.code !== "MODULE_NOT_FOUND") throw error; }
+    await import("@revido-llc/kit/tokens"); await import("@revido-llc/kit/email"); await import("@revido-llc/kit");
+  `;
   try {
-    execFileSync("node", ["--input-type=module", "-e", script], { cwd: viteDir, stdio: "pipe" });
+    // pnpm exports NODE_PATH pointing at the workspace's package store; a real
+    // consumer has none, so drop it or the workspace's TipTap leaks in.
+    const { NODE_PATH: _workspacePath, ...consumerEnv } = process.env;
+    execFileSync("node", ["--input-type=module", "-e", script], { cwd: viteDir, stdio: "pipe", env: consumerEnv });
   } catch (error) {
     problems.push(`Node could not import the Kit's ESM entries: ${(error as { stderr?: Buffer }).stderr?.toString().split("\n")[0]}`);
   }
@@ -117,7 +126,7 @@ function main() {
 
   const nextDir = stageFixture("next", tgz);
   const viteDir = stageFixture("vite", tgz);
-  run("pnpm", ["install", "--ignore-workspace", "--no-frozen-lockfile"], { cwd: nextDir });
+  run("pnpm", ["install", "--ignore-workspace", "--no-frozen-lockfile", "--config.auto-install-peers=false"], { cwd: nextDir });
   run("pnpm", ["build"], { cwd: nextDir, env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" } });
   checkLint(nextDir);
   run("npm", ["install", "--no-audit", "--no-fund"], { cwd: viteDir });

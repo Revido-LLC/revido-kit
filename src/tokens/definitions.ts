@@ -220,6 +220,9 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "drawer-width-md", path: "layout.drawer.md", type: "dimension", light: "clamp(420px, 40vw, 680px)", description: "Medium drawer." },
     { name: "drawer-width-lg", path: "layout.drawer.lg", type: "dimension", light: "clamp(480px, 45vw, 860px)", description: "Large drawer." },
     { name: "drawer-width-xl", path: "layout.drawer.xl", type: "dimension", light: "720px", description: "Extra-large drawer." },
+    { name: "record-drawer-width", path: "layout.drawer.record", type: "dimension", light: "clamp(560px, 62vw, 880px)", description: "Record peek with a main column and property rail." },
+    { name: "record-drawer-width-md", path: "layout.drawer.recordMd", type: "dimension", light: "clamp(420px, 48vw, 640px)", description: "Medium record peek with stacked properties." },
+    { name: "record-drawer-width-sm", path: "layout.drawer.recordSm", type: "dimension", light: "clamp(320px, 38vw, 480px)", description: "Compact record peek; constrained to the viewport." },
   );
 
   // A semantic token keeps its resolved value; CSS can point opaque matches

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "disclosure",
+  "type": "registry:ui",
+  "title": "Disclosure",
+  "description": "Collapsible record section with a count, independent actions and mounted content that preserves drafts.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "badge",
+    "property-grid"
+  ],
+  "files": [
+    {
+      "path": "components/disclosure.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/disclosure\nimport { Disclosure } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Disclosure title=\"Tasks\" count={3} actions={<Button variant=\"ghost\" size=\"sm\">Add task</Button>}>\n      {taskList}\n    </Disclosure>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "beta",
+    "docs": "/design/components/disclosure",
+    "import": "import { Disclosure } from \"@revido-llc/kit\";"
+  }
+}

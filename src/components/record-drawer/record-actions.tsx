@@ -1,0 +1,84 @@
+"use client";
+
+import { useContext, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { AlertDialog } from "../alert-dialog/alert-dialog";
+import { Button, type ButtonProps } from "../button/button";
+import { toast } from "../toast/toast";
+import { Tooltip } from "../tooltip/tooltip";
+import { RecordEditsContext } from "./use-pending-edits";
+
+export interface RecordCta {
+  label: string;
+  onPress: () => Promise<void> | void;
+  isDisabled?: boolean;
+  disabledReason?: string;
+  isHidden?: boolean;
+  tone?: "default" | "danger";
+  confirm?: { title: string; description: string; confirmLabel: string; hold?: boolean };
+}
+
+/** Shared record CTA states. Consumers provide record-specific confirmation copy. */
+export function RecordCtaButton({ cta, variant = "primary", reasonId: externalReasonId }: { cta: RecordCta; variant?: ButtonProps["variant"]; reasonId?: string }) {
+  const edits = useContext(RecordEditsContext);
+  const ref = useRef<HTMLButtonElement>(null);
+  const busy = useRef(false);
+  const confirmationFailed = useRef(false);
+  const generatedId = useId();
+  const reasonId = externalReasonId ?? generatedId;
+  const [pending, setPending] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [error, setError] = useState(false);
+  const [width, setWidth] = useState<number>();
+  useLayoutEffect(() => {
+    const measured = ref.current?.getBoundingClientRect().width;
+    if (measured) setWidth(measured);
+  }, [cta.label]);
+
+  async function run(): Promise<boolean> {
+    if (busy.current || cta.isDisabled) return false;
+    busy.current = true;
+    confirmationFailed.current = false;
+    const endSubmission = edits?.beginSubmission();
+    setPending(true); setError(false);
+    try {
+      await cta.onPress();
+      toast.success(`${cta.label} completed`);
+      requestAnimationFrame(() => { if (ref.current?.isConnected) ref.current.focus(); });
+      return true;
+    } catch {
+      confirmationFailed.current = true;
+      setError(true);
+      toast.error("Couldn't save.", { action: { label: "Retry", onClick: () => { if (!cta.isDisabled) { if (cta.confirm) setConfirming(true); else void run(); } } } });
+      return false;
+    } finally {
+      busy.current = false; setPending(false); endSubmission?.();
+    }
+  }
+  const press = () => {
+    if (cta.isDisabled || busy.current) return;
+    if (cta.confirm) setConfirming(true); else void run();
+  };
+
+  if (cta.isHidden) return null;
+  return <div data-slot="record-cta" className="flex min-w-0 flex-col gap-1">
+    <Tooltip content={cta.disabledReason ?? cta.label}>
+      <Button ref={ref} variant={cta.tone === "danger" ? "danger" : variant} loading={pending} aria-disabled={cta.isDisabled || undefined} aria-describedby={cta.disabledReason ? reasonId : undefined} onPress={press} className="min-w-(--record-cta-width) aria-disabled:pointer-events-auto" style={width ? { "--record-cta-width": `${width}px` } as CSSProperties : undefined}>{cta.label}</Button>
+    </Tooltip>
+    {cta.disabledReason && !externalReasonId ? <span id={reasonId} className="sr-only">{cta.disabledReason}</span> : null}
+    {error ? <div role="alert" className="flex flex-wrap items-center gap-1 text-xs text-destructive">Couldn't save. <Button variant="link" size="xs" onPress={press}>Retry</Button></div> : null}
+    {cta.confirm ? <AlertDialog isOpen={confirming} onOpenChange={(open) => { if (open || !confirmationFailed.current) setConfirming(open); }} onCancel={() => { confirmationFailed.current = false; setConfirming(false); }} title={cta.confirm.title} description={cta.confirm.description} confirmLabel={cta.confirm.confirmLabel} confirmMode={cta.confirm.hold ? "hold" : "click"} danger={cta.tone === "danger"} onConfirm={async () => { if (await run()) setConfirming(false); }}>
+      {error ? <p role="alert" className="text-xs text-destructive">Couldn't save. Try again.</p> : null}
+    </AlertDialog> : null}
+  </div>;
+}
+
+/** The current viewer's decision: one primary, one secondary and a concise reason. */
+export function RecordDecisionBar({ message, tone = "info", primary, secondary }: { message: ReactNode; tone?: "info" | "warning"; primary?: RecordCta; secondary?: RecordCta }) {
+  return <div data-slot="record-decision-bar" data-tone={tone} className={tone === "warning" ? "@container flex shrink-0 flex-wrap items-center gap-3 border-b border-warning/20 bg-warning-subtle px-6 py-3" : "@container flex shrink-0 flex-wrap items-center gap-3 border-b border-info/20 bg-info-subtle px-6 py-3"}>
+    <p className="min-w-0 flex-1 text-body text-foreground-secondary">{message}</p>
+    <div className="ml-auto flex flex-wrap justify-end gap-2">
+      {secondary ? <RecordCtaButton cta={secondary} variant="secondary" /> : null}
+      {primary ? <RecordCtaButton cta={primary} /> : null}
+    </div>
+  </div>;
+}

@@ -8,6 +8,7 @@
     "@revido-llc/kit"
   ],
   "registryDependencies": [
+    "pagination",
     "list-view",
     "checkbox",
     "badge",

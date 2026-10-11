@@ -8,9 +8,9 @@
 - Live docs: /design/components/view-toolbar
 
 The one row under a list page's title bar that controls what the list
-shows and how: search and filters on the left, the view switch and display
-options on the right. Every list page uses it, so the view switch is always
-in the same place.
+shows and how: search and filters on the left, the Display control (layout,
+grouping, ordering) on the right. Every list page uses it, so these controls
+are always in the same place.
 
 Page anatomy: top bar (title + count, page actions) → **ViewToolbar** →
 optional summary line (domain metrics, never the item count) → content.
@@ -23,7 +23,7 @@ as "New deal" (they belong in the top bar) and not a keyboard `Toolbar`
 ## When to use
 
 - Every list or board page — the view switch then sits in the same place everywhere.
-- Search + Filter (+ active chips) on the left, SegmentedControl (hideLabelsBelow="sm") and a ⋯ / display menu on the right.
+- Search + Filter (+ active chips) on the left, one DisplayOptions (layout, grouping, ordering) on the right.
 
 ## When not to use
 
@@ -36,23 +36,20 @@ as "New deal" (they belong in the top bar) and not a keyboard `Toolbar`
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` (required) | `string` |  | Names the toolbar for assistive tech, e.g. "Deal filters". |
-| `actions` | `ReactNode` |  | End: how the list is shown — view switch (`SegmentedControl` with `hideLabelsBelow="sm"`), display options, a ⋯ menu. Never wraps; stays top-right at every width. |
-| `children` | `ReactNode` |  | Start: search, Filter (+ its active chips), sort. Wraps onto more lines when needed. |
+| `actions` | `ReactNode` |  | End: how the list is shown — one `DisplayOptions` (layout, grouping, ordering, properties, options). Never wraps; stays top-right at every width. |
+| `children` | `ReactNode` |  | Start: search, Filter (+ its active chips). Wraps onto more lines when needed. |
 | `className` | `string` |  |  |
 
 ## Examples
 
 ### List page toolbar
 
-Resize the window: active filter chips wrap inside the start group; the view switch and ⋯ stay top-right and lose their labels below sm.
+Resize the window: active filter chips wrap inside the start group; Display stays top-right (icon only below sm).
 
 ```tsx
 <ViewToolbar
   aria-label="Deal filters"
-  actions={<>
-    <SegmentedControl aria-label="Deal view" size="sm" hideLabelsBelow="sm" value={view} onChange={setView} options={views} />
-    <Button variant="outline" size="icon-sm" aria-label="View options"><MoreHorizontal /></Button>
-  </>}
+  actions={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}
 >
   <SearchField aria-label="Search deals" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
@@ -63,7 +60,7 @@ Resize the window: active filter chips wrap inside the start group; the view swi
 ### Without filters applied
 
 ```tsx
-<ViewToolbar aria-label="Task filters" actions={<SegmentedControl aria-label="Task view" size="sm" hideLabelsBelow="sm" value={view} onChange={setView} options={views} />}>
+<ViewToolbar aria-label="Task filters" actions={<DisplayOptions layouts={layouts} value={display} defaultValue={defaults} onChange={setDisplay} />}>
   <SearchField aria-label="Search tasks" value={query} onChange={setQuery} />
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
 </ViewToolbar>
@@ -75,8 +72,7 @@ Resize the window: active filter chips wrap inside the start group; the view swi
 
 ## Related
 
-- [SegmentedControl](/design/components/segmented-control.md)
+- [DisplayOptions](/design/components/display-options.md)
 - [FilterBar](/design/components/filter-bar.md)
 - [SearchField](/design/components/search-field.md)
-- [DisplayOptions](/design/components/display-options.md)
 - [Toolbar](/design/components/toolbar.md)

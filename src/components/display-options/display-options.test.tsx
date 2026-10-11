@@ -72,4 +72,68 @@ describe("DisplayOptions", () => {
     render(<Harness initial={{ groupBy: "status", properties: ["points", "assignee"] }} />);
     expect(screen.getByRole("button", { name: "Display" })).not.toHaveAttribute("data-active");
   });
+  it("switches the layout from the segment at the top and counts it as customised", () => {
+    const onChange = vi.fn();
+    function LayoutHarness() {
+      const [value, setValue] = useState<DisplayValue>({ layout: "board", properties: [] });
+      return (
+        <DisplayOptions
+          layouts={[{ id: "board", label: "Board" }, { id: "list", label: "List" }]}
+          value={value}
+          defaultValue={{ layout: "board", properties: [] }}
+          onChange={(next) => { setValue(next); onChange(next); }}
+        />
+      );
+    }
+    render(<LayoutHarness />);
+    press(screen.getByRole("button", { name: "Display" }));
+    const layout = screen.getByRole("radiogroup", { name: "Layout" });
+    fireEvent.click(within(layout).getByRole("radio", { name: "List" }));
+    expect(onChange).toHaveBeenLastCalledWith({ layout: "list", properties: [] });
+    // No grouping/properties given → no such sections.
+    expect(screen.queryByRole("option", { name: /Grouping/ })).toBeNull();
+    expect(screen.queryByRole("option", { name: /Properties/ })).toBeNull();
+  });
+
+  it("orders by a field with a direction, and shows it in the section summary", () => {
+    const onChange = vi.fn();
+    function OrderHarness() {
+      const [value, setValue] = useState<DisplayValue>({ properties: [], ordering: { field: "updated", direction: "desc" } });
+      return (
+        <DisplayOptions
+          orderings={[{ id: "updated", label: "Updated" }, { id: "value", label: "Value" }]}
+          value={value}
+          defaultValue={{ properties: [], ordering: { field: "updated", direction: "desc" } }}
+          onChange={(next) => { setValue(next); onChange(next); }}
+        />
+      );
+    }
+    render(<OrderHarness />);
+    press(screen.getByRole("button", { name: "Display" }));
+    expect(section(/Ordering/)).toHaveTextContent("Updated ↓");
+    fireEvent.click(choice("Value"));
+    expect(onChange).toHaveBeenLastCalledWith({ properties: [], ordering: { field: "value", direction: "desc" } });
+    fireEvent.click(within(screen.getByRole("radiogroup", { name: "Direction" })).getByRole("radio", { name: "Ascending" }));
+    expect(onChange).toHaveBeenLastCalledWith({ properties: [], ordering: { field: "value", direction: "asc" } });
+  });
+
+  it("turns view options on and off (e.g. Show archived)", () => {
+    const onChange = vi.fn();
+    function OptionsHarness() {
+      const [value, setValue] = useState<DisplayValue>({ properties: [], options: [] });
+      return (
+        <DisplayOptions
+          toggles={[{ id: "archived", label: "Show archived" }]}
+          value={value}
+          defaultValue={{ properties: [], options: [] }}
+          onChange={(next) => { setValue(next); onChange(next); }}
+        />
+      );
+    }
+    render(<OptionsHarness />);
+    press(screen.getByRole("button", { name: "Display" }));
+    expect(section(/Options/)).toHaveTextContent("0 on");
+    fireEvent.click(choice("Show archived"));
+    expect(onChange).toHaveBeenLastCalledWith({ properties: [], options: ["archived"] });
+  });
 });

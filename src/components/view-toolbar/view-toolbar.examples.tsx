@@ -1,21 +1,22 @@
-import { LayoutGrid, List, MoreHorizontal } from "lucide-react";
+import { LayoutGrid, List } from "lucide-react";
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
-import { Button } from "../button/button";
 import { FilterButton, FilterChips, type FilterValue } from "../filter-bar/filter-bar";
 import { DEMO_FIELDS } from "../filter-bar/view-controls.demo";
 import { SearchField } from "../search-field/search-field";
-import { SegmentedControl } from "../segmented-control/segmented-control";
+import { DisplayOptions, type DisplayValue } from "../display-options/display-options";
 import { ViewToolbar } from "./view-toolbar";
 
-const VIEWS = [
-  { value: "board", label: "Board", icon: <LayoutGrid /> },
-  { value: "list", label: "List", icon: <List /> },
-] as const;
+const LAYOUTS = [
+  { id: "board", label: "Board", icon: <LayoutGrid /> },
+  { id: "list", label: "List", icon: <List /> },
+];
+const ORDERINGS = [{ id: "updated", label: "Updated" }, { id: "priority", label: "Priority" }];
+const DISPLAY_DEFAULT: DisplayValue = { layout: "board", ordering: { field: "updated", direction: "desc" }, properties: [] };
 
 function ListToolbar({ withChips = false }: { withChips?: boolean }) {
   const [query, setQuery] = useState("");
-  const [view, setView] = useState<"board" | "list">("board");
+  const [display, setDisplay] = useState<DisplayValue>(DISPLAY_DEFAULT);
   const [filters, setFilters] = useState<FilterValue>(
     withChips ? { status: { operator: "is", values: ["in-progress", "todo"] }, assignee: { operator: "is", values: ["Ana"] } } : {},
   );
@@ -24,12 +25,7 @@ function ListToolbar({ withChips = false }: { withChips?: boolean }) {
       aria-label="Task filters"
       className="w-full"
       actions={
-        <>
-          <SegmentedControl aria-label="Task view" size="sm" hideLabelsBelow="sm" value={view} onChange={setView} options={VIEWS} />
-          <Button variant="outline" size="icon-sm" aria-label="View options">
-            <MoreHorizontal />
-          </Button>
-        </>
+        <DisplayOptions layouts={LAYOUTS} orderings={ORDERINGS} value={display} defaultValue={DISPLAY_DEFAULT} onChange={setDisplay} />
       }
     >
       <SearchField aria-label="Search tasks" placeholder="Search tasks…" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
@@ -47,7 +43,7 @@ export const { meta, examples } = defineExamples(
     description: "The single row under a list page's title bar: search and filters left, view switch and display options right.",
     whenToUse: [
       "Every list or board page — the view switch then sits in the same place everywhere.",
-      "Search + Filter (+ active chips) on the left, SegmentedControl (hideLabelsBelow=\"sm\") and a ⋯ / display menu on the right.",
+      "Search + Filter (+ active chips) on the left, one DisplayOptions (layout, grouping, ordering) on the right.",
     ],
     whenNotToUse: [
       "Page actions like “New deal” — they belong in the top bar.",
@@ -55,19 +51,16 @@ export const { meta, examples } = defineExamples(
       "Repeating the item count — that's the count badge next to the title.",
     ],
     tokens: ["size-control-compact"],
-    related: ["SegmentedControl", "FilterBar", "SearchField", "DisplayOptions", "Toolbar"],
+    related: ["DisplayOptions", "FilterBar", "SearchField", "Toolbar"],
   },
   [
     {
       name: "List page toolbar",
-      description: "Resize the window: active filter chips wrap inside the start group; the view switch and ⋯ stay top-right and lose their labels below sm.",
+      description: "Resize the window: active filter chips wrap inside the start group; Display stays top-right (icon only below sm).",
       render: () => <ListToolbar withChips />,
       code: `<ViewToolbar
   aria-label="Deal filters"
-  actions={<>
-    <SegmentedControl aria-label="Deal view" size="sm" hideLabelsBelow="sm" value={view} onChange={setView} options={views} />
-    <Button variant="outline" size="icon-sm" aria-label="View options"><MoreHorizontal /></Button>
-  </>}
+  actions={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}
 >
   <SearchField aria-label="Search deals" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
@@ -77,7 +70,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Without filters applied",
       render: () => <ListToolbar />,
-      code: `<ViewToolbar aria-label="Task filters" actions={<SegmentedControl aria-label="Task view" size="sm" hideLabelsBelow="sm" value={view} onChange={setView} options={views} />}>
+      code: `<ViewToolbar aria-label="Task filters" actions={<DisplayOptions layouts={layouts} value={display} defaultValue={defaults} onChange={setDisplay} />}>
   <SearchField aria-label="Search tasks" value={query} onChange={setQuery} />
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
 </ViewToolbar>`,

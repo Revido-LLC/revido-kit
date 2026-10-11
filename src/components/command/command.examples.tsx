@@ -46,7 +46,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Command",
     category: "navigation",
-    status: "beta",
+    status: "stable",
     description: "Searchable action list (cmdk) and the ⌘K palette (CommandDialog).",
     whenToUse: ["The global ⌘K palette.", "\"Jump to\" and \"move to\" pickers over many targets."],
     whenNotToUse: ["Choosing a form value — use ComboBox.", "A handful of actions — use Menu."],

@@ -1422,7 +1422,7 @@
       "slug": "command",
       "component": "Command",
       "category": "navigation",
-      "status": "beta",
+      "status": "stable",
       "description": "Searchable action list (cmdk) and the ⌘K palette (CommandDialog).",
       "docs": "A searchable list of actions (cmdk): type to filter, arrows to move, Enter\nto run. The building block of the ⌘K palette and inline \"jump to\" pickers.\n\nCompose `CommandInput`, `CommandList`, `CommandGroup`, `CommandItem`,\n`CommandEmpty`, `CommandSeparator`; use `CommandDialog` for the modal\npalette. Not for choosing a form value (use ComboBox) or short action lists\n(use `Menu`).",
       "whenToUse": [
@@ -1914,16 +1914,16 @@
       "slug": "display-options",
       "component": "DisplayOptions",
       "category": "navigation",
-      "status": "beta",
-      "description": "How a list looks: grouping, empty groups and visible row properties; a dot marks a customised view.",
-      "docs": "How a list looks, Linear-style, in the same two-pane layout as the filter\npicker: sections on the left (Grouping, Properties) with their current\nsetting, the highlighted section's choices on the right. The **Display**\nbutton turns cobalt with a dot once anything differs from the view's\ndefaults; the footer offers **Reset to default**.\n\nControlled — persist `value` per view (cookie / user settings). Put it last\nin the view `Toolbar`. Sorting is `SortMenu`; filtering is `FilterButton`.",
+      "status": "stable",
+      "description": "Everything about how a list looks in one control: layout (Board / List), grouping, ordering, visible properties and options; a dot marks a customised view.",
+      "docs": "Everything about how a list looks, in one place (Linear's Display): the\n**layout** (Board / List) across the top, then sections on the left —\nGrouping, Ordering, Properties, Options — each with its current setting,\nand the highlighted section's choices on the right. Pass only what the view\nsupports; missing sections don't show. The **Display** button turns cobalt\nwith a dot once anything differs from the view's defaults; the footer\noffers **Reset to default**.\n\nControlled — persist `value` per view (URL / cookie / user settings). Put it\nlast in the `ViewToolbar` actions. Filtering is `FilterButton`.",
       "whenToUse": [
-        "The Display control at the end of a view toolbar (lists, boards)."
+        "The single Display control at the end of every list page's ViewToolbar — layout, grouping and ordering live here, not in separate buttons."
       ],
       "whenNotToUse": [
-        "Ordering — use SortMenu.",
         "Filtering — use FilterBar.",
-        "App-wide preferences — put them in settings."
+        "App-wide preferences — put them in settings.",
+        "A view switch that is the page's main control (calendar Day / Week) — use SegmentedControl."
       ],
       "keyboard": [
         "Enter / Space — open",
@@ -1937,9 +1937,9 @@
         "border"
       ],
       "related": [
-        "SortMenu",
+        "ViewToolbar",
         "FilterBar",
-        "Toolbar"
+        "SegmentedControl"
       ],
       "subcomponents": [],
       "controls": {
@@ -1952,6 +1952,11 @@
       "hasPlayground": true,
       "source": "src/components/display-options/display-options.examples.tsx",
       "examples": [
+        {
+          "name": "Layout, grouping, ordering and options",
+          "description": "One Display control for a list page: Board / List across the top, then Grouping, Ordering (with direction), Properties and Options.",
+          "code": "<DisplayOptions\n  layouts={[{ id: \"board\", label: \"Board\", icon: <LayoutGrid /> }, { id: \"list\", label: \"List\", icon: <List /> }]}\n  groupOptions={groups}\n  orderings={[{ id: \"updated\", label: \"Updated\" }, { id: \"value\", label: \"Value\" }]}\n  properties={properties}\n  toggles={[{ id: \"archived\", label: \"Show archived\" }]}\n  value={display}\n  defaultValue={defaults}\n  onChange={setDisplay}\n/>"
+        },
         {
           "name": "Default vs customised",
           "description": "The dot and cobalt tint say the view no longer matches its defaults.",
@@ -1978,13 +1983,6 @@
           "source": "kit"
         },
         {
-          "name": "properties",
-          "type": "readonly DisplayChoice[]",
-          "required": true,
-          "description": "Row / card properties the user can show or hide.",
-          "source": "kit"
-        },
-        {
           "name": "value",
           "type": "DisplayValue",
           "required": true,
@@ -2008,6 +2006,35 @@
           "type": "string",
           "required": false,
           "default": "\"Display\"",
+          "source": "kit"
+        },
+        {
+          "name": "layouts",
+          "type": "readonly DisplayChoice[]",
+          "required": false,
+          "description": "Layouts of the same data (Board / List): a segment across the top of the panel.",
+          "source": "kit"
+        },
+        {
+          "name": "orderings",
+          "type": "readonly DisplayChoice[]",
+          "required": false,
+          "description": "Fields a list can be ordered by; the direction is chosen under the list.",
+          "source": "kit"
+        },
+        {
+          "name": "properties",
+          "type": "readonly DisplayChoice[]",
+          "required": false,
+          "default": "[]",
+          "description": "Row / card properties the user can show or hide.",
+          "source": "kit"
+        },
+        {
+          "name": "toggles",
+          "type": "readonly DisplayChoice[]",
+          "required": false,
+          "description": "On/off view options, e.g. \"Show archived\".",
           "source": "kit"
         }
       ]
@@ -3137,12 +3164,12 @@
       "examples": [
         {
           "name": "List page",
-          "description": "PageBar + Page: the title and count become the bar's h1 and page actions move into the bar from lg (below lg they stay a right-aligned row). The view switch lives in the ViewToolbar; metrics in PageSummary.",
-          "code": "// app shell, once\n<PageProvider>\n  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n  <PageContent>{children}</PageContent>\n</PageProvider>\n\n// a page\n<Page>\n  <PageHeader title=\"Deals\" count={deals.length}>\n    <Button variant=\"secondary\" size=\"sm\"><Download /> Export</Button>\n    <Button size=\"sm\"><Plus /> New deal</Button>\n  </PageHeader>\n  <ViewToolbar aria-label=\"Deal filters\" actions={<SegmentedControl aria-label=\"Deal view\" size=\"sm\" hideLabelsBelow=\"sm\" value={view} onChange={setView} options={views} />}>\n    <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n    <FilterButton fields={fields} value={filters} onChange={setFilters} />\n    <FilterChips fields={fields} value={filters} onChange={setFilters} />\n  </ViewToolbar>\n  <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n  <DealList deals={deals} />\n</Page>"
+          "description": "PageBar + Page: the title and count become the bar's h1; page actions are labelled buttons in the bar from lg and collapse to a '+' (primary) and a ⋯ menu next to the title below lg. Layout, grouping and ordering live in one Display control in the ViewToolbar; metrics in PageSummary.",
+          "code": "// app shell, once\n<PageProvider>\n  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n  <PageContent>{children}</PageContent>\n</PageProvider>\n\n// a page\n<Page>\n  <PageHeader\n    title=\"Deals\"\n    count={deals.length}\n    secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n    primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n  />\n  <ViewToolbar aria-label=\"Deal filters\" actions={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n    <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n    <FilterButton fields={fields} value={filters} onChange={setFilters} />\n    <FilterChips fields={fields} value={filters} onChange={setFilters} />\n  </ViewToolbar>\n  <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n  <DealList deals={deals} />\n</Page>"
         },
         {
           "name": "Narrow page (settings, forms)",
-          "code": "<Page width=\"narrow\">\n  <PageHeader title=\"Profile\"><Button size=\"sm\">Save</Button></PageHeader>\n  <TextField label=\"Name\" />\n</Page>"
+          "code": "<Page width=\"narrow\">\n  <PageHeader title=\"Profile\" primaryAction={{ label: \"Save\", icon: <Check />, onPress: save }} />\n  <TextField label=\"Name\" />\n</Page>"
         }
       ],
       "props": [
@@ -3180,7 +3207,7 @@
       "slug": "popover",
       "component": "Popover",
       "category": "overlays",
-      "status": "beta",
+      "status": "stable",
       "description": "Floating panel anchored to a trigger for quick edits, pickers and previews.",
       "docs": "Floating, non-blocking panel anchored to a trigger: quick edits, pickers,\nsmall forms, previews. Contents are wrapped in a dialog, so focus moves in and\nEscape / outside click close it.\n\nPut it inside a `DialogTrigger` after the trigger button (or pass\n`triggerRef` + `isOpen`). Not for lists of actions (use `Menu`), hints (use\n`Tooltip`) or blocking tasks (use `Dialog`).",
       "whenToUse": [
@@ -4939,6 +4966,7 @@
         "Ordering lists and boards from a view toolbar, next to FilterButton."
       ],
       "whenNotToUse": [
+        "List pages with a Display control — ordering lives in DisplayOptions (one control for layout, grouping and ordering).",
         "Column-header sorting in a data table — the table owns it."
       ],
       "keyboard": [
@@ -5985,10 +6013,10 @@
       "category": "layout",
       "status": "stable",
       "description": "The single row under a list page's title bar: search and filters left, view switch and display options right.",
-      "docs": "The one row under a list page's title bar that controls what the list\nshows and how: search and filters on the left, the view switch and display\noptions on the right. Every list page uses it, so the view switch is always\nin the same place.\n\nPage anatomy: top bar (title + count, page actions) → **ViewToolbar** →\noptional summary line (domain metrics, never the item count) → content.\n\nOnly the start group wraps (active filter chips flow onto extra lines); the\nend group keeps its size beside the first line. Not for page actions such\nas \"New deal\" (they belong in the top bar) and not a keyboard `Toolbar`\n(it holds a text field, so arrow keys stay with the input).",
+      "docs": "The one row under a list page's title bar that controls what the list\nshows and how: search and filters on the left, the Display control (layout,\ngrouping, ordering) on the right. Every list page uses it, so these controls\nare always in the same place.\n\nPage anatomy: top bar (title + count, page actions) → **ViewToolbar** →\noptional summary line (domain metrics, never the item count) → content.\n\nOnly the start group wraps (active filter chips flow onto extra lines); the\nend group keeps its size beside the first line. Not for page actions such\nas \"New deal\" (they belong in the top bar) and not a keyboard `Toolbar`\n(it holds a text field, so arrow keys stay with the input).",
       "whenToUse": [
         "Every list or board page — the view switch then sits in the same place everywhere.",
-        "Search + Filter (+ active chips) on the left, SegmentedControl (hideLabelsBelow=\"sm\") and a ⋯ / display menu on the right."
+        "Search + Filter (+ active chips) on the left, one DisplayOptions (layout, grouping, ordering) on the right."
       ],
       "whenNotToUse": [
         "Page actions like “New deal” — they belong in the top bar.",
@@ -6000,10 +6028,9 @@
         "size-control-compact"
       ],
       "related": [
-        "SegmentedControl",
+        "DisplayOptions",
         "FilterBar",
         "SearchField",
-        "DisplayOptions",
         "Toolbar"
       ],
       "subcomponents": [],
@@ -6013,12 +6040,12 @@
       "examples": [
         {
           "name": "List page toolbar",
-          "description": "Resize the window: active filter chips wrap inside the start group; the view switch and ⋯ stay top-right and lose their labels below sm.",
-          "code": "<ViewToolbar\n  aria-label=\"Deal filters\"\n  actions={<>\n    <SegmentedControl aria-label=\"Deal view\" size=\"sm\" hideLabelsBelow=\"sm\" value={view} onChange={setView} options={views} />\n    <Button variant=\"outline\" size=\"icon-sm\" aria-label=\"View options\"><MoreHorizontal /></Button>\n  </>}\n>\n  <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} className=\"min-w-32 flex-1 basis-48 sm:max-w-sm\" />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <FilterChips fields={fields} value={filters} onChange={setFilters} />\n</ViewToolbar>"
+          "description": "Resize the window: active filter chips wrap inside the start group; Display stays top-right (icon only below sm).",
+          "code": "<ViewToolbar\n  aria-label=\"Deal filters\"\n  actions={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}\n>\n  <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} className=\"min-w-32 flex-1 basis-48 sm:max-w-sm\" />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <FilterChips fields={fields} value={filters} onChange={setFilters} />\n</ViewToolbar>"
         },
         {
           "name": "Without filters applied",
-          "code": "<ViewToolbar aria-label=\"Task filters\" actions={<SegmentedControl aria-label=\"Task view\" size=\"sm\" hideLabelsBelow=\"sm\" value={view} onChange={setView} options={views} />}>\n  <SearchField aria-label=\"Search tasks\" value={query} onChange={setQuery} />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n</ViewToolbar>"
+          "code": "<ViewToolbar aria-label=\"Task filters\" actions={<DisplayOptions layouts={layouts} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n  <SearchField aria-label=\"Search tasks\" value={query} onChange={setQuery} />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n</ViewToolbar>"
         }
       ],
       "props": [
@@ -6033,14 +6060,14 @@
           "name": "actions",
           "type": "ReactNode",
           "required": false,
-          "description": "End: how the list is shown — view switch (`SegmentedControl` with\n`hideLabelsBelow=\"sm\"`), display options, a ⋯ menu. Never wraps; stays\ntop-right at every width.",
+          "description": "End: how the list is shown — one `DisplayOptions` (layout, grouping,\nordering, properties, options). Never wraps; stays top-right at every width.",
           "source": "kit"
         },
         {
           "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": "Start: search, Filter (+ its active chips), sort. Wraps onto more lines when needed.",
+          "description": "Start: search, Filter (+ its active chips). Wraps onto more lines when needed.",
           "source": "kit"
         },
         {

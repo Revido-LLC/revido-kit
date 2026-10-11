@@ -1,9 +1,13 @@
 "use client";
 
+import { MoreHorizontal, Plus } from "lucide-react";
 import { Children, useId, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../../lib/cn";
 import { Badge } from "../badge/badge";
+import { Button } from "../button/button";
+import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
+import { Tooltip } from "../tooltip/tooltip";
 import {
   useActivePage,
   useIsDesktopBar,
@@ -33,6 +37,17 @@ export function PageTitle({ title, count, accessory, ancestors }: Omit<PageRegis
   return null;
 }
 
+/** A page action the bar can show as a button (desktop) or compactly (narrow screens). */
+export interface PageAction {
+  label: string;
+  /** The primary action defaults to "+" — also its compact form below `lg`. */
+  icon?: ReactNode;
+  onPress?: () => void;
+  /** Navigates instead of pressing (Kit router). */
+  href?: string;
+  disabled?: boolean;
+}
+
 export interface PageHeaderProps {
   /** The page title. Inside a `PageBar` it becomes the bar's h1 (last breadcrumb). */
   title: string;
@@ -52,49 +67,121 @@ export interface PageHeaderProps {
    */
   description?: ReactNode;
   /**
-   * Page actions — the things you *do* on this page ("Export", "New deal").
-   * Primary action last (rightmost). View switches and filters belong in the
-   * `ViewToolbar`, not here.
+   * The page's main action ("New deal"). A labelled button on the right of the
+   * bar from `lg`; below `lg` a "+" icon button right after the title (tooltip
+   * and accessible name = label). Never an extra row.
+   */
+  primaryAction?: PageAction;
+  /** Other page actions ("Export", "Automations"): buttons from `lg`, a ⋯ menu after the title below. */
+  secondaryActions?: PageAction[];
+  /**
+   * Custom page actions that can't be a `PageAction` (a dropdown trigger).
+   * Prefer `primaryAction` / `secondaryActions`: custom actions need their own
+   * row below `lg`. View switches and filters belong in the `ViewToolbar`.
    */
   children?: ReactNode;
   className?: string;
 }
 
+function ActionButton({ action, primary }: { action: PageAction; primary?: boolean }) {
+  return (
+    <Button size="sm" variant={primary ? "primary" : "secondary"} href={action.href} onPress={action.onPress} disabled={action.disabled}>
+      {action.icon ?? (primary ? <Plus /> : null)}
+      {action.label}
+    </Button>
+  );
+}
+
+function CompactActions({ primary, secondary }: { primary?: PageAction; secondary: PageAction[] }) {
+  return (
+    <>
+      {primary ? (
+        <Tooltip content={primary.label}>
+          <Button
+            size="icon-xs"
+            variant="primary"
+            aria-label={primary.label}
+            href={primary.href}
+            onPress={primary.onPress}
+            disabled={primary.disabled}
+          >
+            {primary.icon ?? <Plus />}
+          </Button>
+        </Tooltip>
+      ) : null}
+      {secondary.length > 0 ? (
+        <MenuTrigger>
+          <Button size="icon-xs" variant="ghost" aria-label="More page actions">
+            <MoreHorizontal />
+          </Button>
+          <Menu placement="bottom start">
+            {secondary.map((action) => (
+              <MenuItem key={action.label} icon={action.icon} href={action.href} onAction={action.onPress} isDisabled={action.disabled}>
+                {action.label}
+              </MenuItem>
+            ))}
+          </Menu>
+        </MenuTrigger>
+      ) : null}
+    </>
+  );
+}
+
 /**
  * Declares the page: its title, count and page actions.
  *
- * Inside a `PageProvider` + `PageBar` shell it renders nothing of its own on
- * desktop — the title becomes the bar's h1 and the actions move to the right
- * of the bar (from `lg`); below `lg` the actions stay as one right-aligned row
- * at the top of the page (height reserved, no shift after hydration). The
- * innermost PageHeader wins (a layout's header under a page's header).
+ * Inside a `PageProvider` + `PageBar` shell it renders nothing of its own: the
+ * title becomes the bar's h1; from `lg` the actions are labelled buttons on the
+ * right of the bar (secondary first, primary last); below `lg` the primary
+ * action becomes a "+" right after the title and the secondary ones a ⋯ menu —
+ * no extra row. Only custom `children` actions still take a row below `lg`.
+ * The innermost PageHeader wins (a layout's header under a page's header).
  *
  * Without a PageProvider (simple apps, client portals) it renders a classic
  * header: h1 + count on the left, actions on the right.
  */
-export function PageHeader({ title, count, accessory, ancestors, description, children, className }: PageHeaderProps) {
+export function PageHeader({
+  title,
+  count,
+  accessory,
+  ancestors,
+  description,
+  primaryAction,
+  secondaryActions = [],
+  children,
+  className,
+}: PageHeaderProps) {
   const id = useId();
   const context = usePageContext();
   usePageRegistration({ id, title, count, accessory, ancestors });
   const active = useActivePage();
   const mounted = useMounted();
   const isDesktop = useIsDesktopBar();
-  const hasActions = Children.toArray(children).length > 0;
+  const hasCustom = Children.toArray(children).length > 0;
+  const hasStructured = Boolean(primaryAction) || secondaryActions.length > 0;
+
+  const fullActions = (
+    <>
+      {children}
+      {secondaryActions.map((action) => (
+        <ActionButton key={action.label} action={action} />
+      ))}
+      {primaryAction ? <ActionButton action={primaryAction} primary /> : null}
+    </>
+  );
 
   if (context) {
-    const isTop = active?.id === id;
-    if (!hasActions || (mounted && !isTop)) return null;
-    if (mounted && isDesktop && context.actionsSlot) return createPortal(children, context.actionsSlot);
+    // Before hydration nothing moves into the bar; custom actions reserve their row (no shift).
+    if (!mounted) return hasCustom ? <CustomRow className={className} /> : null;
+    if ((!hasCustom && !hasStructured) || active?.id !== id) return null;
+    if (isDesktop) return context.actionsSlot ? createPortal(fullActions, context.actionsSlot) : null;
     return (
-      <div
-        data-slot="page-header-actions"
-        className={cn(
-          "flex min-h-control-compact items-center justify-end gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x lg:hidden [&::-webkit-scrollbar]:hidden",
-          className,
-        )}
-      >
-        {mounted && !isDesktop ? children : null}
-      </div>
+      <>
+        {hasStructured && context.titleActionsSlot
+          ? createPortal(<CompactActions primary={primaryAction} secondary={secondaryActions} />, context.titleActionsSlot)
+          : null}
+        {hasCustom ? <CustomRow className={className}>{children}</CustomRow> : null}
+      </>
     );
   }
 
@@ -108,11 +195,26 @@ export function PageHeader({ title, count, accessory, ancestors, description, ch
         </div>
         {description ? <p className="mt-1 text-body text-foreground-secondary">{description}</p> : null}
       </div>
-      {hasActions ? (
+      {hasCustom || hasStructured ? (
         <div className="flex shrink-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x sm:justify-end [&::-webkit-scrollbar]:hidden">
-          {children}
+          {fullActions}
         </div>
       ) : null}
+    </div>
+  );
+}
+
+/** Below lg, custom (non-structured) page actions keep one right-aligned row with reserved height. */
+function CustomRow({ children, className }: { children?: ReactNode; className?: string }) {
+  return (
+    <div
+      data-slot="page-header-actions"
+      className={cn(
+        "flex min-h-control-compact items-center justify-end gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x lg:hidden [&::-webkit-scrollbar]:hidden",
+        className,
+      )}
+    >
+      {children}
     </div>
   );
 }

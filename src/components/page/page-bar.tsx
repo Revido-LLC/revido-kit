@@ -36,7 +36,9 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
   const context = usePageContext();
   const active = useActivePage();
   const setActionsSlot = context?.setActionsSlot;
+  const setTitleActionsSlot = context?.setTitleActionsSlot;
   const slotRef = useCallback((element: HTMLDivElement | null) => setActionsSlot?.(element), [setActionsSlot]);
+  const titleSlotRef = useCallback((element: HTMLDivElement | null) => setTitleActionsSlot?.(element), [setTitleActionsSlot]);
 
   const current = crumbs.at(-1);
   const ancestors: BreadcrumbItem[] = active?.ancestors ?? crumbs.slice(0, -1);
@@ -73,6 +75,8 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
                 </h1>
                 {active?.count !== undefined ? <PageCount count={active.count} title={active.title} /> : null}
                 {active?.accessory}
+                {/* Below lg: the page's primary action as "+" and its other actions in a ⋯ menu — no extra row. */}
+                <div ref={titleSlotRef} data-slot="page-bar-title-actions" className="flex shrink-0 items-center gap-0.5 empty:hidden lg:hidden" />
               </div>
             ) : null}
           </div>

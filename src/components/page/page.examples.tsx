@@ -1,4 +1,4 @@
-import { Clock, Download, LayoutGrid, List, MoreHorizontal, Plus } from "lucide-react";
+import { Check, Clock, Download, LayoutGrid, List } from "lucide-react";
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { Badge } from "../badge/badge";
@@ -6,7 +6,7 @@ import { Button } from "../button/button";
 import { FilterButton, FilterChips, type FilterValue } from "../filter-bar/filter-bar";
 import { DEMO_FIELDS } from "../filter-bar/view-controls.demo";
 import { SearchField } from "../search-field/search-field";
-import { SegmentedControl } from "../segmented-control/segmented-control";
+import { DisplayOptions, type DisplayValue } from "../display-options/display-options";
 import { StatusIcon } from "../status-icon/status-icon";
 import { TextField } from "../input/text-field";
 import { ViewToolbar } from "../view-toolbar/view-toolbar";
@@ -22,12 +22,14 @@ const DEALS = [
 ] as const;
 
 const VIEWS = [
-  { value: "board", label: "Board", icon: <LayoutGrid /> },
-  { value: "list", label: "List", icon: <List /> },
-] as const;
+  { id: "board", label: "Board", icon: <LayoutGrid /> },
+  { id: "list", label: "List", icon: <List /> },
+];
+
+const DISPLAY_DEFAULT: DisplayValue = { layout: "list", ordering: { field: "updated", direction: "desc" }, properties: [] };
 
 function ListPageExample() {
-  const [view, setView] = useState<"board" | "list">("list");
+  const [display, setDisplay] = useState<DisplayValue>(DISPLAY_DEFAULT);
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState<FilterValue>({});
   return (
@@ -36,23 +38,23 @@ function ListPageExample() {
         <PageBar crumbs={[{ label: "Revenue", href: "#" }, { label: "Deals" }]} trailing={<Badge size="sm">app controls</Badge>} />
         <div className="p-4">
           <Page>
-            <PageHeader title="Deals" count={DEALS.length}>
-              <Button variant="secondary" size="sm">
-                <Download /> Export
-              </Button>
-              <Button size="sm">
-                <Plus /> New deal
-              </Button>
-            </PageHeader>
+            <PageHeader
+              title="Deals"
+              count={DEALS.length}
+              secondaryActions={[{ label: "Export", icon: <Download /> }]}
+              primaryAction={{ label: "New deal" }}
+            />
             <ViewToolbar
               aria-label="Deal filters"
               actions={
-                <>
-                  <SegmentedControl aria-label="Deal view" size="sm" hideLabelsBelow="sm" value={view} onChange={setView} options={VIEWS} />
-                  <Button variant="outline" size="icon-sm" aria-label="View options">
-                    <MoreHorizontal />
-                  </Button>
-                </>
+                <DisplayOptions
+                  layouts={VIEWS}
+                  orderings={[{ id: "updated", label: "Updated" }, { id: "value", label: "Value" }]}
+                  toggles={[{ id: "archived", label: "Show archived" }]}
+                  value={display}
+                  defaultValue={DISPLAY_DEFAULT}
+                  onChange={setDisplay}
+                />
               }
             >
               <SearchField aria-label="Search deals" placeholder="Search deals…" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
@@ -90,9 +92,7 @@ function NarrowPageExample() {
         <PageBar crumbs={[{ label: "Settings", href: "#" }, { label: "Profile" }]} />
         <div className="p-4">
           <Page width="narrow">
-            <PageHeader title="Profile">
-              <Button size="sm">Save</Button>
-            </PageHeader>
+            <PageHeader title="Profile" primaryAction={{ label: "Save", icon: <Check /> }} />
             <TextField label="Name" defaultValue="Ana Silva" />
             <TextField label="Email" defaultValue="ana@acme.com" />
           </Page>
@@ -124,7 +124,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "List page",
-      description: "PageBar + Page: the title and count become the bar's h1 and page actions move into the bar from lg (below lg they stay a right-aligned row). The view switch lives in the ViewToolbar; metrics in PageSummary.",
+      description: "PageBar + Page: the title and count become the bar's h1; page actions are labelled buttons in the bar from lg and collapse to a '+' (primary) and a ⋯ menu next to the title below lg. Layout, grouping and ordering live in one Display control in the ViewToolbar; metrics in PageSummary.",
       render: () => <ListPageExample />,
       code: `// app shell, once
 <PageProvider>
@@ -134,11 +134,13 @@ export const { meta, examples } = defineExamples(
 
 // a page
 <Page>
-  <PageHeader title="Deals" count={deals.length}>
-    <Button variant="secondary" size="sm"><Download /> Export</Button>
-    <Button size="sm"><Plus /> New deal</Button>
-  </PageHeader>
-  <ViewToolbar aria-label="Deal filters" actions={<SegmentedControl aria-label="Deal view" size="sm" hideLabelsBelow="sm" value={view} onChange={setView} options={views} />}>
+  <PageHeader
+    title="Deals"
+    count={deals.length}
+    secondaryActions={[{ label: "Export", icon: <Download />, onPress: exportCsv }]}
+    primaryAction={{ label: "New deal", onPress: openNewDeal }}
+  />
+  <ViewToolbar aria-label="Deal filters" actions={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>
     <SearchField aria-label="Search deals" value={query} onChange={setQuery} />
     <FilterButton fields={fields} value={filters} onChange={setFilters} />
     <FilterChips fields={fields} value={filters} onChange={setFilters} />
@@ -151,7 +153,7 @@ export const { meta, examples } = defineExamples(
       name: "Narrow page (settings, forms)",
       render: () => <NarrowPageExample />,
       code: `<Page width="narrow">
-  <PageHeader title="Profile"><Button size="sm">Save</Button></PageHeader>
+  <PageHeader title="Profile" primaryAction={{ label: "Save", icon: <Check />, onPress: save }} />
   <TextField label="Name" />
 </Page>`,
     },

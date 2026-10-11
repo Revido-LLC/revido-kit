@@ -125,6 +125,52 @@ describe("PageBar", () => {
   });
 });
 
+describe("PageHeader actions", () => {
+  const actions = {
+    primaryAction: { label: "New deal", onPress: () => {} },
+    secondaryActions: [{ label: "Export", onPress: () => {} }],
+  };
+
+  it("desktop: labelled buttons on the right of the bar, primary last", () => {
+    render(
+      <Shell>
+        <PageHeader title="Deals" {...actions} />
+      </Shell>,
+    );
+    const slot = screen.getByRole("banner").querySelector('[data-slot="page-bar-actions"]') as HTMLElement;
+    expect(within(slot).getAllByRole("button").map((b) => b.textContent)).toEqual(["Export", "New deal"]);
+    expect(screen.getByRole("main").querySelector('[data-slot="page-header-actions"]')).toBeNull();
+  });
+
+  it("below lg: '+' after the title, the rest in a ⋯ menu, and no extra row", () => {
+    desktop = false;
+    render(
+      <Shell>
+        <PageHeader title="Deals" {...actions} />
+      </Shell>,
+    );
+    const titleSlot = screen.getByRole("banner").querySelector('[data-slot="page-bar-title-actions"]') as HTMLElement;
+    expect(within(titleSlot).getByRole("button", { name: "New deal" })).toBeInTheDocument();
+    expect(within(titleSlot).getByRole("button", { name: "More page actions" })).toBeInTheDocument();
+    expect(titleSlot.className).toContain("lg:hidden");
+    expect(screen.getByRole("main").querySelector('[data-slot="page-header-actions"]')).toBeNull();
+    expect(screen.queryByRole("button", { name: "Export" })).toBeNull();
+  });
+
+  it("custom children still get their row below lg", () => {
+    desktop = false;
+    render(
+      <Shell>
+        <PageHeader title="Docs">
+          <Button>Add new</Button>
+        </PageHeader>
+      </Shell>,
+    );
+    const row = screen.getByRole("main").querySelector('[data-slot="page-header-actions"]') as HTMLElement;
+    expect(within(row).getByRole("button", { name: "Add new" })).toBeInTheDocument();
+  });
+});
+
 describe("PageTitle", () => {
   it("names the page in the bar and renders nothing in the body", () => {
     render(

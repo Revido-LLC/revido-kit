@@ -2,7 +2,7 @@
 
 > Floating panel anchored to a trigger for quick edits, pickers and previews.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Overlays
 - Import: `import { Popover, PopoverTrigger } from "@revido-llc/kit";`
 - Live docs: /design/components/popover

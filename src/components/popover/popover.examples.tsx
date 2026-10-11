@@ -9,7 +9,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Popover",
     category: "overlays",
-    status: "beta",
+    status: "stable",
     description: "Floating panel anchored to a trigger for quick edits, pickers and previews.",
     whenToUse: ["Inline editing of one property (assignee, due date, estimate).", "Small forms and previews tied to a control."],
     whenNotToUse: [

@@ -36,7 +36,7 @@ rule for the whole app; pages never invent their own outer spacing or title.
 
 ### List page
 
-PageBar + Page: the title and count become the bar's h1 and page actions move into the bar from lg (below lg they stay a right-aligned row). The view switch lives in the ViewToolbar; metrics in PageSummary.
+PageBar + Page: the title and count become the bar's h1; page actions are labelled buttons in the bar from lg and collapse to a '+' (primary) and a ⋯ menu next to the title below lg. Layout, grouping and ordering live in one Display control in the ViewToolbar; metrics in PageSummary.
 
 ```tsx
 // app shell, once
@@ -47,11 +47,13 @@ PageBar + Page: the title and count become the bar's h1 and page actions move in
 
 // a page
 <Page>
-  <PageHeader title="Deals" count={deals.length}>
-    <Button variant="secondary" size="sm"><Download /> Export</Button>
-    <Button size="sm"><Plus /> New deal</Button>
-  </PageHeader>
-  <ViewToolbar aria-label="Deal filters" actions={<SegmentedControl aria-label="Deal view" size="sm" hideLabelsBelow="sm" value={view} onChange={setView} options={views} />}>
+  <PageHeader
+    title="Deals"
+    count={deals.length}
+    secondaryActions={[{ label: "Export", icon: <Download />, onPress: exportCsv }]}
+    primaryAction={{ label: "New deal", onPress: openNewDeal }}
+  />
+  <ViewToolbar aria-label="Deal filters" actions={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>
     <SearchField aria-label="Search deals" value={query} onChange={setQuery} />
     <FilterButton fields={fields} value={filters} onChange={setFilters} />
     <FilterChips fields={fields} value={filters} onChange={setFilters} />
@@ -65,7 +67,7 @@ PageBar + Page: the title and count become the bar's h1 and page actions move in
 
 ```tsx
 <Page width="narrow">
-  <PageHeader title="Profile"><Button size="sm">Save</Button></PageHeader>
+  <PageHeader title="Profile" primaryAction={{ label: "Save", icon: <Check />, onPress: save }} />
   <TextField label="Name" />
 </Page>
 ```

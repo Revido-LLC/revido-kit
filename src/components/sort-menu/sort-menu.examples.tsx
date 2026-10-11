@@ -22,7 +22,7 @@ export const { meta, examples } = defineExamples(
     status: "beta",
     description: "Order a list by a field and direction; the button shows the applied sort and offers Reset to default.",
     whenToUse: ["Ordering lists and boards from a view toolbar, next to FilterButton."],
-    whenNotToUse: ["Column-header sorting in a data table — the table owns it."],
+    whenNotToUse: ["List pages with a Display control — ordering lives in DisplayOptions (one control for layout, grouping and ordering).", "Column-header sorting in a data table — the table owns it."],
     keyboard: ["Enter / Space — open", "Arrow keys + Enter — choose field or direction", "Escape — close"],
     tokens: ["primary-subtle", "primary-text"],
     related: ["FilterBar", "DisplayOptions", "Toolbar"],

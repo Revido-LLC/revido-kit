@@ -25,6 +25,9 @@ interface PageContextValue {
   registrations: PageRegistration[];
   actionsSlot: HTMLDivElement | null;
   setActionsSlot: (element: HTMLDivElement | null) => void;
+  /** Next to the title, below lg: the compact primary (+) and the ⋯ menu. */
+  titleActionsSlot: HTMLDivElement | null;
+  setTitleActionsSlot: (element: HTMLDivElement | null) => void;
   register: (entry: PageRegistration) => void;
   update: (entry: PageRegistration) => void;
   unregister: (id: string) => void;
@@ -66,6 +69,7 @@ export function useMounted() {
 export function PageProvider({ children }: { children: ReactNode }) {
   const [registrations, setRegistrations] = useState<PageRegistration[]>([]);
   const [actionsSlot, setActionsSlot] = useState<HTMLDivElement | null>(null);
+  const [titleActionsSlot, setTitleActionsSlot] = useState<HTMLDivElement | null>(null);
 
   const register = useCallback((entry: PageRegistration) => {
     setRegistrations((current) => [...current.filter(({ id }) => id !== entry.id), entry]);
@@ -90,8 +94,8 @@ export function PageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ registrations, actionsSlot, setActionsSlot, register, update, unregister }),
-    [registrations, actionsSlot, register, update, unregister],
+    () => ({ registrations, actionsSlot, setActionsSlot, titleActionsSlot, setTitleActionsSlot, register, update, unregister }),
+    [registrations, actionsSlot, titleActionsSlot, register, update, unregister],
   );
   return <PageContext.Provider value={value}>{children}</PageContext.Provider>;
 }

@@ -2,12 +2,11 @@ import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
 export interface ViewToolbarProps {
-  /** Start: search, Filter (+ its active chips), sort. Wraps onto more lines when needed. */
+  /** Start: search, Filter (+ its active chips). Wraps onto more lines when needed. */
   children?: ReactNode;
   /**
-   * End: how the list is shown — view switch (`SegmentedControl` with
-   * `hideLabelsBelow="sm"`), display options, a ⋯ menu. Never wraps; stays
-   * top-right at every width.
+   * End: how the list is shown — one `DisplayOptions` (layout, grouping,
+   * ordering, properties, options). Never wraps; stays top-right at every width.
    */
   actions?: ReactNode;
   /** Names the toolbar for assistive tech, e.g. "Deal filters". */
@@ -17,9 +16,9 @@ export interface ViewToolbarProps {
 
 /**
  * The one row under a list page's title bar that controls what the list
- * shows and how: search and filters on the left, the view switch and display
- * options on the right. Every list page uses it, so the view switch is always
- * in the same place.
+ * shows and how: search and filters on the left, the Display control (layout,
+ * grouping, ordering) on the right. Every list page uses it, so these controls
+ * are always in the same place.
  *
  * Page anatomy: top bar (title + count, page actions) → **ViewToolbar** →
  * optional summary line (domain metrics, never the item count) → content.

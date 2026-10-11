@@ -21,6 +21,7 @@ table (the table owns that).
 
 ## When not to use
 
+- List pages with a Display control — ordering lives in DisplayOptions (one control for layout, grouping and ordering).
 - Column-header sorting in a data table — the table owns it.
 
 ## Keyboard

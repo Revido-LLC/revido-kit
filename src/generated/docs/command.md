@@ -2,7 +2,7 @@
 
 > Searchable action list (cmdk) and the ⌘K palette (CommandDialog).
 
-- Status: **beta**
+- Status: **stable**
 - Category: Navigation
 - Import: `import { Command, CommandDialog, CommandInput, CommandList, CommandGroup, CommandItem, CommandEmpty, CommandSeparator } from "@revido-llc/kit";`
 - Live docs: /design/components/command

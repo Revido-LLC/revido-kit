@@ -2,7 +2,7 @@
 
 > Linear-style status glyph per status category, with StatusLabel for icon + text.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Data display
 - Import: `import { StatusIcon, StatusLabel } from "@revido-llc/kit";`
 - Live docs: /design/components/status-icon

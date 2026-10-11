@@ -15,7 +15,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "StatusIcon",
     category: "data-display",
-    status: "beta",
+    status: "stable",
     description: "Linear-style status glyph per status category, with StatusLabel for icon + text.",
     whenToUse: [
       "Work-item status in rows, kanban cards, pickers and peek headers.",

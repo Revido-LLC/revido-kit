@@ -96,6 +96,8 @@ export interface SheetProps {
  * here. Use inside a `DialogTrigger` or control with `isOpen`. Not for short
  * decisions (use `Dialog`/`AlertDialog`).
  */
+const markModal = (element: HTMLElement | null) => element?.setAttribute("aria-modal", "true");
+
 export function Sheet({
   children,
   side = "right",
@@ -129,6 +131,9 @@ export function Sheet({
       <AriaDialog
         aria-label={ariaLabel}
         aria-describedby={describedBy}
+        // A modal sheet says so to assistive tech (React Aria hides the page behind it but
+        // filters an `aria-modal` prop, so set the attribute on the element).
+        ref={modal ? markModal : undefined}
         data-slot="sheet"
         data-side={side}
         className="flex h-full min-h-0 flex-col outline-none"

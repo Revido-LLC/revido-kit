@@ -19,7 +19,7 @@
   ],
   "meta": {
     "category": "forms",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/calendar",
     "import": "import { Calendar } from \"@revido-llc/kit\";"
   }

@@ -19,7 +19,7 @@
   ],
   "meta": {
     "category": "data-display",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/status-icon",
     "import": "import { StatusIcon } from \"@revido-llc/kit\";"
   }

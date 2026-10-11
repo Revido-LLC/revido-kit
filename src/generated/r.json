@@ -465,7 +465,7 @@
       ],
       "meta": {
         "category": "forms",
-        "status": "beta",
+        "status": "stable",
         "docs": "/design/components/calendar",
         "import": "import { Calendar } from \"@revido-llc/kit\";"
       }
@@ -630,7 +630,7 @@
       ],
       "meta": {
         "category": "forms",
-        "status": "beta",
+        "status": "stable",
         "docs": "/design/components/date-picker",
         "import": "import { DatePicker } from \"@revido-llc/kit\";"
       }
@@ -1454,7 +1454,7 @@
       ],
       "meta": {
         "category": "data-display",
-        "status": "beta",
+        "status": "stable",
         "docs": "/design/components/status-icon",
         "import": "import { StatusIcon } from \"@revido-llc/kit\";"
       }

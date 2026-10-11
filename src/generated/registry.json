@@ -726,7 +726,7 @@
       "slug": "calendar",
       "component": "Calendar",
       "category": "forms",
-      "status": "beta",
+      "status": "stable",
       "description": "Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.",
       "docs": "A month grid for picking one date. Click the month or year in the header\nto jump (12-month and 20-year pickers); week start, weekday and month names\nfollow the locale (KitProvider `locale`). Today is cobalt with a dot, the\nselection a cobalt cap; a footer shows the choice and a Today shortcut.\nArrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,\n`getLocalTimeZone` and friends (`parseDate(\"2026-10-10\")`, `today(tz)`).",
       "whenToUse": [
@@ -1708,7 +1708,7 @@
       "slug": "date-picker",
       "component": "DatePicker",
       "category": "forms",
-      "status": "beta",
+      "status": "stable",
       "description": "Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.",
       "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),\noptionally shown as \"Sep 26th, 2026\" or \"26 Sep, 2026\" when not editing\n(`displayFormat`), and a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.",
       "whenToUse": [
@@ -5321,7 +5321,6 @@
       "category": "overlays",
       "status": "stable",
       "description": "Side panel that springs in from an edge; modal by default, non-modal for the peek panel.",
-      "docs": "Side panel that slides in from an edge with the `panel` spring: record\ndetails, long forms, filters. Composes with `SheetHeader`, `SheetTitle`,\n`SheetDescription`, `SheetBody`, `SheetFooter` and `SheetClose`.\n\nAnimates with `m` from motion/react — the app must provide `LazyMotion`\n(and `MotionConfig reducedMotion=\"user\"`); reduced motion is also honoured\nhere. Use inside a `DialogTrigger` or control with `isOpen`. Not for short\ndecisions (use `Dialog`/`AlertDialog`).",
       "whenToUse": [
         "Record details or edits next to the list the user came from.",
         "Create / edit forms (the default home for forms), long forms, filters and settings that need more room than a dialog."
@@ -6099,7 +6098,7 @@
       "slug": "status-icon",
       "component": "StatusIcon",
       "category": "data-display",
-      "status": "beta",
+      "status": "stable",
       "description": "Linear-style status glyph per status category, with StatusLabel for icon + text.",
       "docs": "Linear-style status glyph, drawn per status **category**: backlog (dashed\nring), todo (ring), in progress (half), in review (three quarters), done\n(filled check), cancelled (filled x), blocked (ring with a bar).\n\nUse it in rows, kanban cards and pickers, always next to the status name\n(or with `label`). Pass `color` to use a workflow's own status hue. For a\nlabelled status use StatusLabel; for non-status chips use Badge.",
       "whenToUse": [

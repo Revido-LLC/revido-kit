@@ -26,10 +26,10 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 
 ### Forms
 
-- [Calendar](/design/components/calendar.md) [beta]: Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.
+- [Calendar](/design/components/calendar.md): Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.
 - [Checkbox](/design/components/checkbox.md): 16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values.
 - [ComboBox](/design/components/combo-box.md) [beta]: Text input with a filtered option list, same rows as Select, an empty state and an async mode.
-- [DatePicker](/design/components/date-picker.md) [beta]: Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.
+- [DatePicker](/design/components/date-picker.md): Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.
 - [EditableTitle](/design/components/editable-title.md) [beta]: Inline record title — always-on input or click-to-edit for peek headers.
 - [FieldLabel](/design/components/field-label.md): The label, description and error rows every Kit form control shares: 12px medium label, 12px tertiary help, 12px destructive error.
 - [Input](/design/components/input.md): Single-line native text input: 32px, 6px radius, cobalt focus halo. TextField wraps it with label and validation.
@@ -50,7 +50,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [Kbd](/design/components/kbd.md): Keycap for showing keyboard shortcuts; KbdGroup renders a platform-aware shortcut.
 - [ListView](/design/components/list-view.md) [beta]: Work-item list (GridList) with 36px rows and trailing property slots.
 - [StatCard](/design/components/stat-card.md) [beta]: Labelled metric on a Card — pipeline totals, forecast, overdue counts.
-- [StatusIcon](/design/components/status-icon.md) [beta]: Linear-style status glyph per status category, with StatusLabel for icon + text.
+- [StatusIcon](/design/components/status-icon.md): Linear-style status glyph per status category, with StatusLabel for icon + text.
 
 ### Feedback
 

@@ -2,7 +2,7 @@
 
 > Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Forms
 - Import: `import { Calendar, RangeCalendar } from "@revido-llc/kit";`
 - Live docs: /design/components/calendar

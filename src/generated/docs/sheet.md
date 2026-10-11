@@ -7,15 +7,6 @@
 - Import: `import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetBody, SheetFooter, SheetClose } from "@revido-llc/kit";`
 - Live docs: /design/components/sheet
 
-Side panel that slides in from an edge with the `panel` spring: record
-details, long forms, filters. Composes with `SheetHeader`, `SheetTitle`,
-`SheetDescription`, `SheetBody`, `SheetFooter` and `SheetClose`.
-
-Animates with `m` from motion/react — the app must provide `LazyMotion`
-(and `MotionConfig reducedMotion="user"`); reduced motion is also honoured
-here. Use inside a `DialogTrigger` or control with `isOpen`. Not for short
-decisions (use `Dialog`/`AlertDialog`).
-
 ## When to use
 
 - Record details or edits next to the list the user came from.

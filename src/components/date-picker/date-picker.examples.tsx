@@ -10,7 +10,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "DatePicker",
     category: "forms",
-    status: "beta",
+    status: "stable",
     description: "Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.",
     whenToUse: ["Dates in forms and filters (due date, invoice date).", "Periods — DateRangePicker."],
     whenNotToUse: ["An always-visible month — use Calendar.", "Relative choices (“Next week”) — use Select."],

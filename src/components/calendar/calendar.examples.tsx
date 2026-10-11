@@ -10,7 +10,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Calendar",
     category: "forms",
-    status: "beta",
+    status: "stable",
     description:
       "Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.",
     whenToUse: [

@@ -81,6 +81,7 @@ export const { meta, examples } = defineExamples(
 pnpm --filter @revido-llc/kit test        # component tests + token/contrast + boundary
 pnpm --filter @revido-llc/kit typecheck
 pnpm --filter @revido-llc/kit smoke       # pack → fresh Next.js + Vite apps → browser checks (~3 min)
+pnpm --filter @revido/mcp-api kit:sync    # after docs/rules change: the MCP gateway's Kit snapshot (CI checks it)
 ```
 
 ## Releasing

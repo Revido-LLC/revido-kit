@@ -60,7 +60,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Nothing applied",
-      description: "Quiet ghost buttons and no chip row: the default view.",
+      description: "Plain outlined buttons and no chip row: the default view.",
       render: () => <ViewControlsDemo />,
       code: `<FilterButton fields={fields} value={{}} onChange={setFilters} />`,
     },

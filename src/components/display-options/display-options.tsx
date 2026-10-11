@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDownUp, ArrowDownWideNarrow, ArrowUpNarrowWide, Layers, LayoutTemplate, RotateCcw, SlidersHorizontal } from "lucide-react";
+import { ArrowDownUp, ArrowDownWideNarrow, ArrowUpNarrowWide, Eye, Layers, LayoutTemplate, RotateCcw, SlidersHorizontal } from "lucide-react";
 import type { ReactNode } from "react";
 import { ToggleButton } from "react-aria-components";
 import { cn } from "../../lib/cn";
@@ -92,29 +92,34 @@ function SettingRow({ label, icon, children }: { label: string; icon: ReactNode;
 
 /**
  * A switch row (label left, switch right) — same rhythm as a setting row.
- * `nested`: a sub-setting of the row above, label aligned with its label.
+ * With an `icon` the label is icon-led exactly like a `SettingRow`; without
+ * one it is flush with the section's left padding (never a phantom indent).
  */
 function SwitchRow({
   label,
+  icon,
   isSelected,
   onChange,
-  nested = false,
 }: {
   label: string;
+  icon?: ReactNode;
   isSelected: boolean;
   onChange: (on: boolean) => void;
-  nested?: boolean;
 }) {
   return (
     <Switch
       isSelected={isSelected}
       onChange={onChange}
-      className={cn(
-        "flex min-h-control w-full flex-row-reverse items-center justify-between gap-3 pr-3 text-body text-foreground-secondary",
-        nested ? "pl-9" : "pl-3",
-      )}
+      className="flex min-h-control w-full flex-row-reverse items-center justify-between gap-3 px-3 text-body text-foreground-secondary"
     >
-      {label}
+      {icon ? (
+        <span className="flex min-w-0 flex-1 items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-foreground-tertiary">
+          {icon}
+          <span className="truncate">{label}</span>
+        </span>
+      ) : (
+        label
+      )}
     </Switch>
   );
 }
@@ -130,8 +135,8 @@ const SETTING_SELECT = "w-36";
  * button turns cobalt with a dot once anything differs from the view's
  * defaults, and the panel then offers **Reset to default**.
  *
- * Controlled — persist `value` per view (URL / cookie / user settings). Put it
- * last in the `ViewToolbar` actions. Filtering is `FilterButton`.
+ * Controlled — persist `value` per view (URL / cookie / user settings). Pass it
+ * as the `ViewToolbar` `display` slot, right next to `FilterButton` (filtering).
  */
 export function DisplayOptions({
   layouts,
@@ -258,7 +263,7 @@ export function DisplayOptions({
               ))}
               {hasGrouping && value.groupBy ? (
                 <SwitchRow
-                  nested
+                  icon={<Eye />}
                   label="Show empty groups"
                   isSelected={Boolean(value.showEmptyGroups)}
                   onChange={(on) => onChange({ ...value, showEmptyGroups: on })}
@@ -271,6 +276,7 @@ export function DisplayOptions({
               {toggles.map((t) => (
                 <SwitchRow
                   key={t.id}
+                  icon={t.icon}
                   label={t.label}
                   isSelected={Boolean(value.options?.includes(t.id))}
                   onChange={() => toggleOption(t.id)}
@@ -290,7 +296,7 @@ export function DisplayOptions({
                     className={cn(
                       "inline-flex h-6 cursor-pointer items-center gap-1 rounded-pill border border-border px-2.5 text-xs text-foreground-secondary outline-none",
                       "transition-[background-color,border-color,color] duration-(--duration-fast) ease-standard",
-                      "hovered:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
+                      "hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
                       "selected:border-primary/30 selected:bg-primary-subtle selected:text-primary-text",
                     )}
                   >

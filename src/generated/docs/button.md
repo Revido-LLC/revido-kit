@@ -4,11 +4,15 @@
 
 - Status: **stable**
 - Category: Actions
-- Import: `import { Button } from "@revido-llc/kit";`
+- Import: `import { Button, HoldToConfirmButton } from "@revido-llc/kit";`
 - Live docs: /design/components/button
 
 The action primitive: pill-shaped, 32px by default, cobalt `primary`,
 soft-tint `danger`.
+
+Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
+toggle; the pressed state is styled and announced. Don't pair it with
+`aria-expanded` on the same button.
 
 Renders a native `<button>` driven by React Aria's `useButton`, with DOM
 props merged in. That keeps it usable both inside React Aria triggers
@@ -23,12 +27,12 @@ props merged in. That keeps it usable both inside React Aria triggers
 ## When not to use
 
 - Inline navigation in text — use a link.
-- Toggling a setting — use Switch or a segmented Tabs.
+- Toggling a setting — use Switch or a segmented Tabs. (A panel/surface open-close toggle is the exception: `aria-pressed`.)
 - Destructive actions without confirmation — pair danger with a confirm dialog.
 
 ## Keyboard
 
-- Enter / Space — activate
+- Enter / Space — activate (or toggle, with aria-pressed)
 - Tab — move focus (soft cobalt halo)
 
 ## Props
@@ -39,6 +43,8 @@ props merged in. That keeps it usable both inside React Aria triggers
 | `href` | `string` |  | Navigate on press through the Kit router (client-side in Next via NextKitProvider). |
 | `loading` | `boolean` | `false` | Shows a spinner, keeps the width, and blocks presses. |
 | `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too. |
+| `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
+| `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "default" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` |  |
 | `variant` | `"link" \| "outline" \| "default" \| "secondary" \| "destructive" \| "primary" \| "danger" \| "ghost"` | `"primary"` |  |
 | `children` | `ReactNode` |  |  |
@@ -97,6 +103,28 @@ Square sizes matching each text size (24/28/32/36). Always pass aria-label; add 
 <Button variant="outline" size="icon-sm" aria-label="Add"><Plus /></Button>
 ```
 
+### Hold to confirm
+
+HoldToConfirmButton fires onConfirm only after the press is held (mouse, touch, or Space/Enter); a fill shows progress and releasing early cancels. AlertDialog uses it for confirmMode="hold".
+
+```tsx
+<HoldToConfirmButton variant="danger" onConfirm={deleteProject}>
+  <Trash2 /> Hold to delete
+</HoldToConfirmButton>
+<HoldToConfirmButton holdDurationMs={2000} onConfirm={publish}>Hold to publish (2s)</HoldToConfirmButton>
+```
+
+### Toggle (pressed)
+
+`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (e.g. the ERP header's Rev button).
+
+```tsx
+const [open, setOpen] = useState(false);
+<Button variant="ghost" aria-pressed={open} onPress={() => setOpen(!open)}>
+  <Sparkles /> Rev
+</Button>
+```
+
 ### States
 
 ```tsx
@@ -121,3 +149,4 @@ Square sizes matching each text size (24/28/32/36). Always pass aria-label; add 
 - [Link](/design/components/link.md)
 - [Menu](/design/components/menu.md)
 - [Dialog](/design/components/dialog.md)
+- [AlertDialog](/design/components/alert-dialog.md)

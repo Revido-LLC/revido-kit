@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   Command,
@@ -9,6 +10,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
+  CommandLoading,
   CommandSeparator,
   scrollWithinList,
 } from "./command";
@@ -93,6 +95,42 @@ describe("Command", () => {
     list.remove();
   });
 
+  it("matches keywords, not just the visible label", () => {
+    render(
+      <Command label="Commands">
+        <CommandInput />
+        <CommandList>
+          <CommandEmpty>No results.</CommandEmpty>
+          <CommandItem keywords={["companies"]}>Clients</CommandItem>
+        </CommandList>
+      </Command>,
+    );
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "compan" } });
+    expect(screen.getByRole("option", { name: "Clients" })).toBeInTheDocument();
+  });
+
+  it("lets the app own filtering with shouldFilter={false} and shows CommandLoading as a progressbar", () => {
+    render(
+      <Command label="Commands" shouldFilter={false}>
+        <CommandInput />
+        <CommandList>
+          <CommandLoading>Searching…</CommandLoading>
+        </CommandList>
+      </Command>,
+    );
+    expect(screen.getByRole("progressbar", { name: "Loading…" })).toHaveTextContent("Searching…");
+  });
+
+  it("names the search through the label for assistive tech", () => {
+    render(
+      <Command label="Search the Kit">
+        <CommandInput />
+        <CommandList />
+      </Command>,
+    );
+    expect(screen.getByRole("combobox")).toHaveAccessibleName("Search the Kit");
+  });
+
   it("renders group headings and item shortcuts", () => {
     render(
       <Command label="Commands">
@@ -119,5 +157,46 @@ describe("CommandDialog", () => {
     fireEvent.keyDown(screen.getByRole("combobox"), { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("closes after an item runs, unless the item opts out", async () => {
+    const run = vi.fn();
+    render(
+      <CommandDialog defaultOpen>
+        <CommandInput />
+        <CommandList>
+          <CommandItem onSelect={run}>Projects</CommandItem>
+          <CommandItem closeOnSelect={false} onSelect={run}>
+            Drill in
+          </CommandItem>
+        </CommandList>
+      </CommandDialog>,
+    );
+    fireEvent.click(screen.getByRole("option", { name: "Drill in" }));
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("option", { name: "Projects" }));
+    expect(run).toHaveBeenCalledTimes(2);
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("starts with a fresh search each time it opens", async () => {
+    function Harness() {
+      const [open, setOpen] = useState(true);
+      return (
+        <>
+          <button onClick={() => setOpen(true)}>open</button>
+          <CommandDialog isOpen={open} onOpenChange={setOpen}>
+            <Palette />
+          </CommandDialog>
+        </>
+      );
+    }
+    render(<Harness />);
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "lea" } });
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    fireEvent.click(screen.getByText("open"));
+    expect(await screen.findByRole("combobox")).toHaveValue("");
   });
 });

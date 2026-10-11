@@ -57,8 +57,12 @@ md (24px) by default; sm (20px) in dense tables.
 
 ### With icon
 
+Badge has no icon prop: put a Lucide icon before the label. It is sized to 12px automatically; mark it aria-hidden so the label carries the meaning.
+
 ```tsx
-<Badge tone="success"><Check /> Approved</Badge>
+<Badge tone="success"><Check aria-hidden />Approved</Badge>
+<Badge tone="warning" variant="outline"><AlertTriangle aria-hidden />Due soon</Badge>
+<Badge size="sm" tone="info"><Info aria-hidden />Sent</Badge>
 ```
 
 ### In a row

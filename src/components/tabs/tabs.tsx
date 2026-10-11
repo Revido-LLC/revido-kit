@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext } from "react";
+import { createContext, useContext, useRef } from "react";
 import {
   Tab as AriaTab,
   TabList as AriaTabList,
@@ -12,11 +12,13 @@ import {
   type TabsProps as AriaTabsProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { SegmentIndicator, useSegmentIndicator } from "./segment-indicator";
 import { segmentStyles } from "./segment-styles";
 
 type TabsSize = "sm" | "md";
 
 const SizeContext = createContext<TabsSize>("md");
+const SEGMENT_SELECTOR = '[data-slot="tab"]';
 
 export interface TabsProps extends Omit<AriaTabsProps, "className" | "orientation"> {
   /** `md` (default) is 32px tall like a control; `sm` 28px for toolbars and panels. */
@@ -27,7 +29,8 @@ export interface TabsProps extends Omit<AriaTabsProps, "className" | "orientatio
 /**
  * Segmented tabs — the one tab system in the Kit: a pill track with the
  * selected tab raised. Switches between views of the same object (Overview /
- * Activity / Files) or filters a list.
+ * Activity / Files) or filters a list. For alternate presentations of the
+ * same data with no panels (Board / List), use SegmentedControl.
  *
  * Compose `TabList` + `Tab` (+ `TabPanel` when tabs swap content). Arrow keys
  * move between tabs. Not for page navigation between routes — pass `href` on
@@ -45,14 +48,23 @@ export interface TabListProps<T extends object = object> extends Omit<AriaTabLis
   className?: string;
 }
 
-/** The pill track holding the `Tab`s. Needs an `aria-label`. */
+/**
+ * The pill track holding the `Tab`s. Needs an `aria-label`. The selected pill
+ * slides between tabs (shared with SegmentedControl via `segment-indicator`).
+ */
 export function TabList<T extends object>({ className, ...props }: TabListProps<T>) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const size = useContext(SizeContext);
+  const { box, animated } = useSegmentIndicator(trackRef, SEGMENT_SELECTOR, [size]);
+
   return (
-    <AriaTabList
-      data-slot="tab-list"
-      className={cn(segmentStyles.track, className)}
-      {...props}
-    />
+    // The wrapper is the pill's offset parent. The pill is a sibling before the
+    // track: React Aria's TabList only renders collection items as children.
+    // `data-pill` tells the tabs (via `group-data-pill`) the pill now paints the raised surface.
+    <div data-slot="tab-list-frame" data-pill={box ? "" : undefined} className="group/segments relative isolate w-fit">
+      <SegmentIndicator box={box} animated={animated} slot="tab-indicator" />
+      <AriaTabList ref={trackRef} data-slot="tab-list" className={cn(segmentStyles.track, className)} {...props} />
+    </div>
   );
 }
 
@@ -66,11 +78,7 @@ export function Tab({ className, ...props }: TabProps) {
   return (
     <AriaTab
       data-slot="tab"
-      className={cn(
-        ...segmentStyles.segment,
-        segmentStyles.sizes[size],
-        className,
-      )}
+      className={cn(...segmentStyles.segment, segmentStyles.sizes[size], className)}
       {...props}
     />
   );

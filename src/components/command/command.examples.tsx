@@ -1,7 +1,8 @@
 import { FileText, FolderKanban, Plus, Users } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
+import { KbdGroup } from "../kbd/kbd";
 import {
   Command,
   CommandDialog,
@@ -10,32 +11,35 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
+  CommandLoading,
   CommandSeparator,
 } from "./command";
 
-function PaletteContent() {
+function PaletteContent({ onRun }: { onRun?: (label: string) => void }) {
   return (
     <>
       <CommandInput placeholder="Type a command or search…" />
       <CommandList>
         <CommandEmpty>No results.</CommandEmpty>
         <CommandGroup heading="Navigate">
-          <CommandItem icon={<FolderKanban />} shortcut="G P">
+          <CommandItem icon={<FolderKanban />} shortcut="G P" keywords={["work", "tasks"]} onSelect={() => onRun?.("Projects")}>
             Projects
           </CommandItem>
-          <CommandItem icon={<Users />} shortcut="G C">
+          <CommandItem icon={<Users />} shortcut="G C" keywords={["companies", "accounts"]} onSelect={() => onRun?.("Clients")}>
             Clients
           </CommandItem>
-          <CommandItem icon={<FileText />} shortcut="G D">
+          <CommandItem icon={<FileText />} shortcut="G D" onSelect={() => onRun?.("Docs")}>
             Docs
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Create">
-          <CommandItem icon={<Plus />} shortcut="C">
+          <CommandItem icon={<Plus />} shortcut="C" onSelect={() => onRun?.("New task")}>
             New task
           </CommandItem>
-          <CommandItem icon={<Plus />}>New proposal</CommandItem>
+          <CommandItem icon={<Plus />} onSelect={() => onRun?.("New proposal")}>
+            New proposal
+          </CommandItem>
         </CommandGroup>
       </CommandList>
     </>
@@ -48,9 +52,15 @@ export const { meta, examples } = defineExamples(
     category: "navigation",
     status: "stable",
     description: "Searchable action list (cmdk) and the ⌘K palette (CommandDialog).",
-    whenToUse: ["The global ⌘K palette.", "\"Jump to\" and \"move to\" pickers over many targets."],
+    whenToUse: ["The global ⌘K palette (open it with `useShortcut(\"mod+k\")`).", "\"Jump to\" and \"move to\" pickers over many targets."],
     whenNotToUse: ["Choosing a form value — use ComboBox.", "A handful of actions — use Menu."],
-    keyboard: ["Type — filter", "ArrowUp / ArrowDown — move", "Enter — run", "Escape — close the dialog"],
+    keyboard: [
+      "Type — filter (items also match their keywords)",
+      "ArrowUp / ArrowDown (or Ctrl+N / Ctrl+P) — move",
+      "Home / End — first / last item",
+      "Enter — run the highlighted item",
+      "Escape — close the dialog",
+    ],
     tokens: ["popover", "background-hover", "border-subtle", "foreground-tertiary"],
     subcomponents: [
       "CommandDialog",
@@ -58,10 +68,11 @@ export const { meta, examples } = defineExamples(
       "CommandList",
       "CommandGroup",
       "CommandItem",
+      "CommandLoading",
       "CommandEmpty",
       "CommandSeparator",
     ],
-    related: ["Menu", "Dialog", "Kbd"],
+    related: ["Menu", "Dialog", "ComboBox", "Kbd"],
     controls: { placeholder: { type: "text", default: "Search…" } },
     playground: ({ placeholder }) => (
       <Command label="Commands" className="w-96 rounded-card border border-border">
@@ -77,43 +88,117 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Inline",
+      description: "A \"jump to\" picker in the page. Groups, keywords, shortcut hints and the empty state; the list scrolls inside itself.",
       render: () => (
         <Command label="Commands" className="w-96 rounded-card border border-border">
           <PaletteContent />
         </Command>
       ),
       code: `<Command label="Commands">
-  <CommandInput placeholder="Search…" />
+  <CommandInput placeholder="Type a command or search…" />
   <CommandList>
     <CommandEmpty>No results.</CommandEmpty>
     <CommandGroup heading="Navigate">
-      <CommandItem icon={<FolderKanban />} shortcut="G P" onSelect={() => go("/projects")}>Projects</CommandItem>
+      <CommandItem
+        icon={<FolderKanban />}
+        shortcut="G P"
+        keywords={["work", "tasks"]}
+        onSelect={() => router.push("/projects")}
+      >
+        Projects
+      </CommandItem>
     </CommandGroup>
   </CommandList>
 </Command>`,
     },
     {
       name: "Palette dialog",
-      description: "Medium dialog, top-aligned at 15vh; the input takes focus.",
+      description:
+        "Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the /design hub search does); the live demo leaves it unbound so it doesn't fight the hub's own palette.",
       render: () => <DialogExample />,
-      code: `<CommandDialog isOpen={open} onOpenChange={setOpen}>
+      code: `const [open, setOpen] = useState(false);
+useShortcut("mod+k", () => setOpen((o) => !o));
+
+<Button variant="outline" onPress={() => setOpen(true)}>
+  Search <KbdGroup shortcut="mod+k" />
+</Button>
+<CommandDialog isOpen={open} onOpenChange={setOpen} label="Search">
   <CommandInput placeholder="Type a command or search…" />
-  <CommandList>…</CommandList>
+  <CommandList>
+    <CommandEmpty>No results.</CommandEmpty>
+    <CommandGroup heading="Navigate">
+      <CommandItem onSelect={() => router.push("/projects")}>Projects</CommandItem>
+    </CommandGroup>
+  </CommandList>
 </CommandDialog>`,
+    },
+    {
+      name: "Your own filtering",
+      description:
+        "`shouldFilter={false}` when results come from a server or a custom ranking: control the input with `value` / `onValueChange` and render only the matches. `CommandLoading` covers the wait; `CommandEmpty` still shows when nothing is rendered.",
+      render: () => <RemoteExample />,
+      code: `<Command label="Search" shouldFilter={false}>
+  <CommandInput value={query} onValueChange={setQuery} placeholder="Search projects…" />
+  <CommandList>
+    {isLoading ? <CommandLoading>Searching…</CommandLoading> : null}
+    {!isLoading && <CommandEmpty>No projects match.</CommandEmpty>}
+    {results.map((p) => (
+      <CommandItem key={p.id} value={p.id} onSelect={() => open(p)}>{p.name}</CommandItem>
+    ))}
+  </CommandList>
+</Command>`,
     },
   ],
 );
 
 function DialogExample() {
   const [open, setOpen] = useState(false);
+  const [last, setLast] = useState<string | null>(null);
   return (
-    <>
+    <div className="flex items-center gap-3">
       <Button variant="outline" onPress={() => setOpen(true)}>
         Open palette
+        <KbdGroup shortcut="mod+k" />
       </Button>
-      <CommandDialog isOpen={open} onOpenChange={setOpen}>
-        <PaletteContent />
+      {last ? <span className="text-body text-foreground-secondary">Ran: {last}</span> : null}
+      <CommandDialog isOpen={open} onOpenChange={setOpen} label="Search">
+        <PaletteContent onRun={setLast} />
       </CommandDialog>
-    </>
+    </div>
+  );
+}
+
+const PROJECTS = ["Website redesign", "Mobile app", "Billing migration", "Client portal", "Data warehouse"];
+
+function RemoteExample() {
+  const [query, setQuery] = useState("");
+  const [answer, setAnswer] = useState({ query: "", results: PROJECTS });
+  const loading = answer.query !== query;
+  const results = answer.results;
+
+  useEffect(() => {
+    // Stand-in for a server search: answer for the current query after a short delay.
+    const timer = setTimeout(() => {
+      const q = query.trim().toLowerCase();
+      setAnswer({ query, results: PROJECTS.filter((name) => name.toLowerCase().includes(q)) });
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  return (
+    <Command label="Search projects" shouldFilter={false} className="w-96 rounded-card border border-border">
+      <CommandInput value={query} onValueChange={setQuery} placeholder="Search projects…" />
+      <CommandList>
+        {loading ? <CommandLoading>Searching…</CommandLoading> : null}
+        {!loading ? <CommandEmpty>No projects match.</CommandEmpty> : null}
+        {!loading
+          ? results.map((name) => (
+              <CommandItem key={name} value={name} icon={<FolderKanban />}>
+                {name}
+              </CommandItem>
+            ))
+          : null}
+      </CommandList>
+    </Command>
   );
 }

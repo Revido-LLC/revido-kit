@@ -9,13 +9,13 @@ export const { meta, examples } = defineExamples(
     component: "Tabs",
     category: "navigation",
     status: "stable",
-    description: "Segmented tabs: a pill track with the selected tab raised — the one tab system in the Kit.",
-    whenToUse: ["Switching views of the same object (Overview / Activity / Files).", "Switching list layouts or scopes (List / Board)."],
-    whenNotToUse: ["Navigating between unrelated pages — use the sidebar or links.", "On/off settings — use Switch."],
+    description: "Segmented tabs: a pill track with a sliding raised pill — the one tab system in the Kit. Shares its look and motion with SegmentedControl.",
+    whenToUse: ["Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.", "Filtering a list by scope when the tabs are the page's primary navigation."],
+    whenNotToUse: ["Choosing how the same data is presented (Board / List, Day / Week / Month) with no panels — use SegmentedControl.", "Navigating between unrelated pages — use the sidebar or links.", "On/off settings — use Switch."],
     keyboard: ["ArrowLeft / ArrowRight — move and select", "Home / End — first / last tab", "Tab — into the panel"],
     tokens: ["background-sunken", "background-raised", "shadow-card", "foreground-secondary", "radius-pill"],
     subcomponents: ["TabList", "Tab", "TabPanel"],
-    related: ["Toolbar", "Button"],
+    related: ["SegmentedControl", "Toolbar", "Button"],
     controls: { size: { type: "select", options: SIZES, default: "md" } },
     playground: ({ size }) => (
       <Tabs size={size as (typeof SIZES)[number]} defaultSelectedKey="overview">

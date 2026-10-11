@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { forwardRef, type AnchorHTMLAttributes } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { examples } from "./sidebar.examples";
+import { examples, meta } from "./sidebar.examples";
 import {
   Sidebar,
   SidebarContent,
@@ -223,5 +223,25 @@ describe("Sidebar examples", () => {
     expect(expand).toBeInTheDocument();
     expect(expand).not.toHaveClass("group-data-rail/sidebar:hidden");
     expect(sidebar().querySelector('[data-slot="sidebar-header"]')?.children).toHaveLength(1);
+  });
+
+  it("drives the real Kit sidebar from the playground `collapsed` control, without remounting", () => {
+    const setValues = vi.fn();
+    const { rerender } = render(meta.playground!({ collapsed: false }, setValues));
+    const before = sidebar();
+    expect(before).toHaveAttribute("data-state", "expanded");
+
+    rerender(meta.playground!({ collapsed: true }, setValues));
+    // Same <aside> node: the width transitions instead of snapping on a remount.
+    expect(sidebar()).toBe(before);
+    expect(sidebar()).toHaveAttribute("data-state", "collapsed");
+  });
+
+  it("writes the sidebar's own toggle back to the playground control", () => {
+    const setValues = vi.fn();
+    render(meta.playground!({ collapsed: false }, setValues));
+
+    fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar" }));
+    expect(setValues).toHaveBeenCalledWith({ collapsed: true });
   });
 });

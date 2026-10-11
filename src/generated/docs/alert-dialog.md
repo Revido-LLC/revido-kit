@@ -28,6 +28,7 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 
 - Escape — cancel
 - Tab — move between Cancel and Confirm (Cancel is focused first)
+- Hold to confirm: hold Space or Enter on the confirm button for the full duration; release early to cancel
 
 ## Props
 
@@ -39,8 +40,10 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 | `children` | `ReactNode` |  | Optional extra content (e.g. a list of affected items). |
 | `className` | `string` |  |  |
 | `confirmLabel` | `ReactNode` |  | Confirm button label. Default "Confirm" ("Delete" when `destructive`). |
+| `confirmMode` | `"click" \| "hold"` | `"click"` | How the confirm button is activated. `click` (default) is a normal press; `hold` requires pressing and holding it for `holdDurationMs` while a fill shows progress (or holding Space/Enter) — for irreversible actions like Delete. Releasing early cancels. Screen-reader activation (no hold possible) confirms immediately. |
 | `defaultOpen` | `boolean` |  |  |
 | `destructive` | `boolean` | `false` | Irreversible action: the confirm button uses the `danger` variant. |
+| `holdDurationMs` | `number` | `1200` | Hold time in milliseconds for `confirmMode="hold"`. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
 | `onCancel` | `(() => void)` |  | Runs when the user cancels: the Cancel button, or Escape when controlled with `isOpen`. Inside a `DialogTrigger`, Escape is reported by the trigger's `onOpenChange`. |
 | `onConfirm` | `(() => void \| Promise<unknown>)` |  | Runs on confirm. Return a promise to keep the dialog open with a loading button until it settles; it closes on success and stays open on rejection (show the error yourself — the rejection is not swallowed). |
@@ -63,6 +66,22 @@ Danger confirm, Cancel focused, never closes on backdrop click.
     onConfirm={deleteProject}
   />
 </DialogTrigger>
+```
+
+### Hold to confirm
+
+confirmMode="hold": press and hold the confirm button (mouse, touch, or Space/Enter) until the fill completes. Releasing early cancels. For irreversible actions where a stray click must not be enough.
+
+```tsx
+<AlertDialog
+  destructive
+  confirmMode="hold"
+  holdDurationMs={1200} // default
+  title="Delete Website redesign?"
+  description="Its 48 tasks are removed for everyone. This can't be undone."
+  confirmLabel="Delete project"
+  onConfirm={deleteProject}
+/>
 ```
 
 ### Async confirm
@@ -89,4 +108,5 @@ Return a promise from onConfirm: the button shows a spinner and the dialog close
 
 - [Dialog](/design/components/dialog.md)
 - [Button](/design/components/button.md)
+- HoldToConfirmButton (not in the Kit yet)
 - [Toaster](/design/components/toaster.md)

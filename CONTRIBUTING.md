@@ -29,7 +29,7 @@ Register the folder once in `src/components/index.ts` (`export * from "./<name>"
   `text-body` (13), `text-xs`, `text-2xs` (11 = floor). No palette colours, no hex,
   no arbitrary px values, no `dark:` variants (tokens already switch per mode).
 - **States via React Aria render-prop data attributes** with the
-  `tailwindcss-react-aria-components` variants: `hovered:`, `pressed:`,
+  `tailwindcss-react-aria-components` variants: `hover:`, `focus:`, `pressed:`,
   `focus-visible:`, `selected:`, `disabled:`, `invalid:`, `open:`, `entering:`,
   `exiting:`, `placeholder-shown:`. (`data-[...]:` works too.)
 - **Focus**: `outline-none focus-visible:ring-3 focus-visible:ring-ring/35`.

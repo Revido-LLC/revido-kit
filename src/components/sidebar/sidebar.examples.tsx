@@ -81,9 +81,24 @@ function NavContents() {
   );
 }
 
-function Nav({ collapsed = false }: { collapsed?: boolean }) {
+function Nav({
+  collapsed,
+  onCollapsedChange,
+}: {
+  collapsed?: boolean;
+  onCollapsedChange?: (collapsed: boolean) => void;
+}) {
+  // Controlled when `collapsed` is given (the playground), else self-managed starting expanded.
   return (
-    <SidebarProvider defaultCollapsed={collapsed}>
+    <SidebarProvider collapsed={collapsed} onCollapsedChange={onCollapsedChange}>
+      <NavContents />
+    </SidebarProvider>
+  );
+}
+
+function RailNav() {
+  return (
+    <SidebarProvider defaultCollapsed>
       <NavContents />
     </SidebarProvider>
   );
@@ -125,9 +140,11 @@ export const { meta, examples } = defineExamples(
     controls: {
       collapsed: { type: "boolean", default: false, description: "Start as the icon rail" },
     },
-    playground: ({ collapsed }) => (
+    // Controlled: the control drives the real SidebarProvider (so it animates
+    // like the app shell) and the sidebar's own toggle writes back to the control.
+    playground: ({ collapsed }, setValues) => (
       <Frame>
-        <Nav key={String(collapsed)} collapsed={collapsed} />
+        <Nav collapsed={collapsed} onCollapsedChange={(next) => setValues({ collapsed: next })} />
       </Frame>
     ),
     playgroundCode: ({ collapsed }) => `// In the rail, show only the toggle so it can always expand again (const { isRail } = useSidebar()).
@@ -162,7 +179,7 @@ export const { meta, examples } = defineExamples(
       description: "48px rail: icons only, labels as right-hand tooltips (and still in the accessible name). Click Admin to peek.",
       render: () => (
         <Frame>
-          <Nav collapsed />
+          <RailNav />
         </Frame>
       ),
       code: `<SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>

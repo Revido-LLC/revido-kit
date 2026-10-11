@@ -11,7 +11,8 @@ describe("Separator", () => {
     const el = container.querySelector('[data-slot="separator"]')!;
     expect(el.tagName).toBe("HR");
     expect(el.getAttribute("data-orientation")).toBe("horizontal");
-    expect(el.className).toContain("border-border-subtle");
+    expect(el.className).toContain("border-border-strong");
+    expect(el.className).not.toContain("border-border-subtle");
     expect(el.className).toContain("border-t");
   });
 

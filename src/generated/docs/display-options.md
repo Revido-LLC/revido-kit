@@ -15,12 +15,12 @@ only what the view supports; missing settings don't show. The **Display**
 button turns cobalt with a dot once anything differs from the view's
 defaults, and the panel then offers **Reset to default**.
 
-Controlled — persist `value` per view (URL / cookie / user settings). Put it
-last in the `ViewToolbar` actions. Filtering is `FilterButton`.
+Controlled — persist `value` per view (URL / cookie / user settings). Pass it
+as the `ViewToolbar` `display` slot, right next to `FilterButton` (filtering).
 
 ## When to use
 
-- The single Display control at the end of every list page's ViewToolbar — layout, grouping and ordering live here, not in separate buttons.
+- The single Display control of every list page's ViewToolbar, right next to Filter — layout, grouping and ordering live here, not in separate buttons.
 
 ## When not to use
 

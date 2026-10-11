@@ -18,7 +18,8 @@
       ],
       "keyboard": [
         "Escape — cancel",
-        "Tab — move between Cancel and Confirm (Cancel is focused first)"
+        "Tab — move between Cancel and Confirm (Cancel is focused first)",
+        "Hold to confirm: hold Space or Enter on the confirm button for the full duration; release early to cancel"
       ],
       "tokens": [
         "popover",
@@ -29,6 +30,7 @@
       "related": [
         "Dialog",
         "Button",
+        "HoldToConfirmButton",
         "Toaster"
       ],
       "subcomponents": [],
@@ -36,6 +38,19 @@
         "destructive": {
           "type": "boolean",
           "default": true
+        },
+        "holdToConfirm": {
+          "type": "boolean",
+          "default": false,
+          "description": "Require holding the confirm button (`confirmMode=\"hold\"`)"
+        },
+        "holdDurationMs": {
+          "type": "number",
+          "default": 1200,
+          "min": 300,
+          "max": 5000,
+          "step": 100,
+          "description": "Hold time in ms (hold mode)"
         },
         "title": {
           "type": "text",
@@ -49,6 +64,11 @@
           "name": "Destructive",
           "description": "Danger confirm, Cancel focused, never closes on backdrop click.",
           "code": "<DialogTrigger>\n  <Button variant=\"danger\">Delete project</Button>\n  <AlertDialog\n    destructive\n    title=\"Delete Website redesign?\"\n    description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n    confirmLabel=\"Delete project\"\n    onConfirm={deleteProject}\n  />\n</DialogTrigger>"
+        },
+        {
+          "name": "Hold to confirm",
+          "description": "confirmMode=\"hold\": press and hold the confirm button (mouse, touch, or Space/Enter) until the fill completes. Releasing early cancels. For irreversible actions where a stray click must not be enough.",
+          "code": "<AlertDialog\n  destructive\n  confirmMode=\"hold\"\n  holdDurationMs={1200} // default\n  title=\"Delete Website redesign?\"\n  description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n  confirmLabel=\"Delete project\"\n  onConfirm={deleteProject}\n/>"
         },
         {
           "name": "Async confirm",
@@ -100,6 +120,14 @@
           "source": "kit"
         },
         {
+          "name": "confirmMode",
+          "type": "\"click\" | \"hold\"",
+          "required": false,
+          "default": "\"click\"",
+          "description": "How the confirm button is activated. `click` (default) is a normal press;\n`hold` requires pressing and holding it for `holdDurationMs` while a fill\nshows progress (or holding Space/Enter) — for irreversible actions like\nDelete. Releasing early cancels. Screen-reader activation (no hold possible)\nconfirms immediately.",
+          "source": "kit"
+        },
+        {
           "name": "defaultOpen",
           "type": "boolean",
           "required": false,
@@ -111,6 +139,14 @@
           "required": false,
           "default": "false",
           "description": "Irreversible action: the confirm button uses the `danger` variant.",
+          "source": "kit"
+        },
+        {
+          "name": "holdDurationMs",
+          "type": "number",
+          "required": false,
+          "default": "1200",
+          "description": "Hold time in milliseconds for `confirmMode=\"hold\"`.",
           "source": "kit"
         },
         {
@@ -323,6 +359,20 @@
           ],
           "default": "md"
         },
+        "icon": {
+          "type": "select",
+          "options": [
+            "none",
+            "check",
+            "clock",
+            "info",
+            "alert",
+            "error",
+            "sparkles"
+          ],
+          "default": "none",
+          "description": "Leading Lucide icon, passed as a child"
+        },
         "label": {
           "type": "text",
           "default": "Label"
@@ -343,7 +393,8 @@
         },
         {
           "name": "With icon",
-          "code": "<Badge tone=\"success\"><Check /> Approved</Badge>"
+          "description": "Badge has no icon prop: put a Lucide icon before the label. It is sized to 12px automatically; mark it aria-hidden so the label carries the meaning.",
+          "code": "<Badge tone=\"success\"><Check aria-hidden />Approved</Badge>\n<Badge tone=\"warning\" variant=\"outline\"><AlertTriangle aria-hidden />Due soon</Badge>\n<Badge size=\"sm\" tone=\"info\"><Info aria-hidden />Sent</Badge>"
         },
         {
           "name": "In a row",
@@ -474,7 +525,7 @@
       "category": "actions",
       "status": "stable",
       "description": "Triggers an action. Pill-shaped; cobalt primary, soft-tint danger.",
-      "docs": "The action primitive: pill-shaped, 32px by default, cobalt `primary`,\nsoft-tint `danger`.\n\nRenders a native `<button>` driven by React Aria's `useButton`, with DOM\nprops merged in. That keeps it usable both inside React Aria triggers\n(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.",
+      "docs": "The action primitive: pill-shaped, 32px by default, cobalt `primary`,\nsoft-tint `danger`.\n\nToggle: pass `aria-pressed` (true/false) for an on/off button such as a panel\ntoggle; the pressed state is styled and announced. Don't pair it with\n`aria-expanded` on the same button.\n\nRenders a native `<button>` driven by React Aria's `useButton`, with DOM\nprops merged in. That keeps it usable both inside React Aria triggers\n(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.",
       "whenToUse": [
         "The main action of a view or dialog (one primary per area).",
         "Secondary actions next to a primary one (secondary, outline or ghost).",
@@ -482,11 +533,11 @@
       ],
       "whenNotToUse": [
         "Inline navigation in text — use a link.",
-        "Toggling a setting — use Switch or a segmented Tabs.",
+        "Toggling a setting — use Switch or a segmented Tabs. (A panel/surface open-close toggle is the exception: `aria-pressed`.)",
         "Destructive actions without confirmation — pair danger with a confirm dialog."
       ],
       "keyboard": [
-        "Enter / Space — activate",
+        "Enter / Space — activate (or toggle, with aria-pressed)",
         "Tab — move focus (soft cobalt halo)"
       ],
       "tokens": [
@@ -502,9 +553,12 @@
       "related": [
         "Link",
         "Menu",
-        "Dialog"
+        "Dialog",
+        "AlertDialog"
       ],
-      "subcomponents": [],
+      "subcomponents": [
+        "HoldToConfirmButton"
+      ],
       "controls": {
         "variant": {
           "type": "select",
@@ -581,6 +635,16 @@
           "code": "<Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\"><MoreHorizontal /></Button>\n<Button variant=\"outline\" size=\"icon-sm\" aria-label=\"Add\"><Plus /></Button>"
         },
         {
+          "name": "Hold to confirm",
+          "description": "HoldToConfirmButton fires onConfirm only after the press is held (mouse, touch, or Space/Enter); a fill shows progress and releasing early cancels. AlertDialog uses it for confirmMode=\"hold\".",
+          "code": "<HoldToConfirmButton variant=\"danger\" onConfirm={deleteProject}>\n  <Trash2 /> Hold to delete\n</HoldToConfirmButton>\n<HoldToConfirmButton holdDurationMs={2000} onConfirm={publish}>Hold to publish (2s)</HoldToConfirmButton>"
+        },
+        {
+          "name": "Toggle (pressed)",
+          "description": "`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (e.g. the ERP header's Rev button).",
+          "code": "const [open, setOpen] = useState(false);\n<Button variant=\"ghost\" aria-pressed={open} onPress={() => setOpen(!open)}>\n  <Sparkles /> Rev\n</Button>"
+        },
+        {
           "name": "States",
           "code": "<Button loading>Saving</Button>\n<Button disabled>Disabled</Button>\n<Button href=\"/projects\">Open projects</Button>"
         }
@@ -614,6 +678,20 @@
           "type": "(() => void)",
           "required": false,
           "description": "React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too.",
+          "source": "kit"
+        },
+        {
+          "name": "onPressEnd",
+          "type": "((event: PressEvent) => void)",
+          "required": false,
+          "description": "React Aria press end (release, pointer leaving the button, or key up).",
+          "source": "kit"
+        },
+        {
+          "name": "onPressStart",
+          "type": "((event: PressEvent) => void)",
+          "required": false,
+          "description": "React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`.",
           "source": "kit"
         },
         {
@@ -823,7 +901,7 @@
       "category": "layout",
       "status": "stable",
       "description": "Surface that groups related content: 8px radius, border, soft shadow in light mode.",
-      "docs": "A surface that groups related content: 8px radius, card background, 1px\nborder, soft shadow in light mode. `variant=\"interactive\"` adds a hover\nborder for cards that open something (wrap or contain the link/button).\n\nCompose with CardHeader/CardTitle/CardDescription/CardAction/CardContent/\nCardFooter. The Card itself has no padding — the parts own their `px-6`;\nadd vertical padding (`py-6`, `gap-6`) where the layout needs it.\nDon't nest cards, and don't use one just to add a border around a list\n(use a plain bordered container).",
+      "docs": "A surface that groups related content: 8px radius, card background, 1px\nborder, soft shadow in light mode. `variant=\"interactive\"` adds a hover\nborder for cards that open something (wrap or contain the link/button).\n\nCompose with CardHeader/CardTitle/CardDescription/CardAction/CardContent/\nCardFooter. The Card itself has no padding, so raw children (tables, lists,\n`p-4` tiles) sit flush. The parts own the rhythm — 24px (`p-6`) outer edge,\n16px between header and body: CardHeader `px-6 pt-6 pb-4`, CardContent\n`px-6 pb-6`, CardFooter `px-6 pb-6`. Don't add `py-*`/`gap-*` on the Card\nwhen using the parts (it double-pads); a Card with no CardHeader should give\nits first CardContent `pt-6`.\nDon't nest cards, and don't use one just to add a border around a list\n(use a plain bordered container).",
       "whenToUse": [
         "Dashboard widgets, settings sections and summary panels.",
         "Kanban and grid items — `variant=\"interactive\"` when the card opens something."
@@ -873,13 +951,18 @@
       "examples": [
         {
           "name": "Anatomy",
-          "description": "Header (title, description, action), content and footer. Parts own horizontal padding.",
-          "code": "<Card className=\"w-96 gap-4 py-5\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n        <MoreHorizontal />\n      </Button>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
+          "description": "Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card.",
+          "code": "<Card className=\"w-96\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" icon={<Pencil />}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" icon={<Copy />}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" icon={<Trash2 />} tone=\"destructive\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
         },
         {
           "name": "Interactive",
           "description": "Hover strengthens the border; put the link or button inside.",
-          "code": "<Card variant=\"interactive\">…</Card>"
+          "code": "<Card variant=\"interactive\">\n  <CardHeader className=\"pb-6\">…</CardHeader>\n</Card>"
+        },
+        {
+          "name": "Settings section",
+          "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
+          "code": "<Card>\n  <CardHeader>\n    <CardTitle>Defaults</CardTitle>\n    <CardDescription>Applied to new projects.</CardDescription>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-4\">\n    <TextField label=\"Default hourly rate (€)\" defaultValue=\"95\" />\n    <TextField label=\"Proposal validity (days)\" defaultValue=\"30\" />\n  </CardContent>\n  <CardFooter>\n    <Button variant=\"ghost\">Cancel</Button>\n    <Button>Save changes</Button>\n  </CardFooter>\n</Card>"
         }
       ],
       "props": [
@@ -1426,7 +1509,7 @@
       "description": "Searchable action list (cmdk) and the ⌘K palette (CommandDialog).",
       "docs": "A searchable list of actions (cmdk): type to filter, arrows to move, Enter\nto run. The building block of the ⌘K palette and inline \"jump to\" pickers.\n\nCompose `CommandInput`, `CommandList`, `CommandGroup`, `CommandItem`,\n`CommandEmpty`, `CommandSeparator`; use `CommandDialog` for the modal\npalette. Not for choosing a form value (use ComboBox) or short action lists\n(use `Menu`).",
       "whenToUse": [
-        "The global ⌘K palette.",
+        "The global ⌘K palette (open it with `useShortcut(\"mod+k\")`).",
         "\"Jump to\" and \"move to\" pickers over many targets."
       ],
       "whenNotToUse": [
@@ -1434,9 +1517,10 @@
         "A handful of actions — use Menu."
       ],
       "keyboard": [
-        "Type — filter",
-        "ArrowUp / ArrowDown — move",
-        "Enter — run",
+        "Type — filter (items also match their keywords)",
+        "ArrowUp / ArrowDown (or Ctrl+N / Ctrl+P) — move",
+        "Home / End — first / last item",
+        "Enter — run the highlighted item",
         "Escape — close the dialog"
       ],
       "tokens": [
@@ -1448,6 +1532,7 @@
       "related": [
         "Menu",
         "Dialog",
+        "ComboBox",
         "Kbd"
       ],
       "subcomponents": [
@@ -1456,6 +1541,7 @@
         "CommandList",
         "CommandGroup",
         "CommandItem",
+        "CommandLoading",
         "CommandEmpty",
         "CommandSeparator"
       ],
@@ -1470,12 +1556,18 @@
       "examples": [
         {
           "name": "Inline",
-          "code": "<Command label=\"Commands\">\n  <CommandInput placeholder=\"Search…\" />\n  <CommandList>\n    <CommandEmpty>No results.</CommandEmpty>\n    <CommandGroup heading=\"Navigate\">\n      <CommandItem icon={<FolderKanban />} shortcut=\"G P\" onSelect={() => go(\"/projects\")}>Projects</CommandItem>\n    </CommandGroup>\n  </CommandList>\n</Command>"
+          "description": "A \"jump to\" picker in the page. Groups, keywords, shortcut hints and the empty state; the list scrolls inside itself.",
+          "code": "<Command label=\"Commands\">\n  <CommandInput placeholder=\"Type a command or search…\" />\n  <CommandList>\n    <CommandEmpty>No results.</CommandEmpty>\n    <CommandGroup heading=\"Navigate\">\n      <CommandItem\n        icon={<FolderKanban />}\n        shortcut=\"G P\"\n        keywords={[\"work\", \"tasks\"]}\n        onSelect={() => router.push(\"/projects\")}\n      >\n        Projects\n      </CommandItem>\n    </CommandGroup>\n  </CommandList>\n</Command>"
         },
         {
           "name": "Palette dialog",
-          "description": "Medium dialog, top-aligned at 15vh; the input takes focus.",
-          "code": "<CommandDialog isOpen={open} onOpenChange={setOpen}>\n  <CommandInput placeholder=\"Type a command or search…\" />\n  <CommandList>…</CommandList>\n</CommandDialog>"
+          "description": "Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the /design hub search does); the live demo leaves it unbound so it doesn't fight the hub's own palette.",
+          "code": "const [open, setOpen] = useState(false);\nuseShortcut(\"mod+k\", () => setOpen((o) => !o));\n\n<Button variant=\"outline\" onPress={() => setOpen(true)}>\n  Search <KbdGroup shortcut=\"mod+k\" />\n</Button>\n<CommandDialog isOpen={open} onOpenChange={setOpen} label=\"Search\">\n  <CommandInput placeholder=\"Type a command or search…\" />\n  <CommandList>\n    <CommandEmpty>No results.</CommandEmpty>\n    <CommandGroup heading=\"Navigate\">\n      <CommandItem onSelect={() => router.push(\"/projects\")}>Projects</CommandItem>\n    </CommandGroup>\n  </CommandList>\n</CommandDialog>"
+        },
+        {
+          "name": "Your own filtering",
+          "description": "`shouldFilter={false}` when results come from a server or a custom ranking: control the input with `value` / `onValueChange` and render only the matches. `CommandLoading` covers the wait; `CommandEmpty` still shows when nothing is rendered.",
+          "code": "<Command label=\"Search\" shouldFilter={false}>\n  <CommandInput value={query} onValueChange={setQuery} placeholder=\"Search projects…\" />\n  <CommandList>\n    {isLoading ? <CommandLoading>Searching…</CommandLoading> : null}\n    {!isLoading && <CommandEmpty>No projects match.</CommandEmpty>}\n    {results.map((p) => (\n      <CommandItem key={p.id} value={p.id} onSelect={() => open(p)}>{p.name}</CommandItem>\n    ))}\n  </CommandList>\n</Command>"
         }
       ],
       "props": [
@@ -1744,12 +1836,12 @@
       "description": "Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.",
       "docs": "Modal dialog: a focused task or decision that blocks the page until done.\n10px radius, popover surface, dimmed backdrop, zoom/fade in (reduced motion:\nnone). Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,\n`DialogBody` and `DialogFooter`; `DialogClose` closes it.\n\nPut it inside a `DialogTrigger` next to its trigger button, or control it with\n`isOpen`/`onOpenChange`. Not for confirmations (use `AlertDialog`), side panels\n(use `Sheet`) or light contextual content (use `Popover`).",
       "whenToUse": [
-        "A short task that must finish (or be cancelled) before returning to the page: create, rename, edit a few fields.",
+        "A short blocking decision or one-field task that must finish (or be cancelled) before returning to the page: rename, pick an option.",
         "Content that needs the user's full attention."
       ],
       "whenNotToUse": [
         "Confirming a destructive action — use AlertDialog.",
-        "Long forms or record details next to a list — use Sheet.",
+        "Create / edit forms and record details next to a list — use a right-side Sheet (see its Form drawer example).",
         "Light, contextual content anchored to a control — use Popover."
       ],
       "keyboard": [
@@ -1802,11 +1894,6 @@
           "name": "Sizes",
           "description": "sm 400 · md 520 (default) · lg 640 · xl 800.",
           "code": "<DialogTrigger>\n  <Button variant=\"outline\">Open</Button>\n  <Dialog size=\"lg\">…</Dialog>\n</DialogTrigger>"
-        },
-        {
-          "name": "Form dialog",
-          "description": "Header, body, footer with one primary action on the right.",
-          "code": "<DialogTrigger>\n  <Button>New client</Button>\n  <Dialog>\n    <DialogHeader>\n      <DialogTitle>New client</DialogTitle>\n      <DialogDescription>You can add contacts after creating it.</DialogDescription>\n    </DialogHeader>\n    <DialogBody><TextField label=\"Name\" /></DialogBody>\n    <DialogFooter>\n      <DialogClose />\n      <Button type=\"submit\">Create client</Button>\n    </DialogFooter>\n  </Dialog>\n</DialogTrigger>"
         },
         {
           "name": "Controlled",
@@ -1916,9 +2003,9 @@
       "category": "navigation",
       "status": "stable",
       "description": "Everything about how a list looks in one control: layout (Board / List), grouping, ordering, visible properties and options; a dot marks a customised view.",
-      "docs": "Everything about how a list looks, in one compact panel (Linear's Display):\none row per setting, every choice a dropdown — **Layout** (Board / List),\n**Grouping**, **Ordering** (with a direction button) — then on/off view\n**options** as switches and row **properties** as toggle chips. Pass\nonly what the view supports; missing settings don't show. The **Display**\nbutton turns cobalt with a dot once anything differs from the view's\ndefaults, and the panel then offers **Reset to default**.\n\nControlled — persist `value` per view (URL / cookie / user settings). Put it\nlast in the `ViewToolbar` actions. Filtering is `FilterButton`.",
+      "docs": "Everything about how a list looks, in one compact panel (Linear's Display):\none row per setting, every choice a dropdown — **Layout** (Board / List),\n**Grouping**, **Ordering** (with a direction button) — then on/off view\n**options** as switches and row **properties** as toggle chips. Pass\nonly what the view supports; missing settings don't show. The **Display**\nbutton turns cobalt with a dot once anything differs from the view's\ndefaults, and the panel then offers **Reset to default**.\n\nControlled — persist `value` per view (URL / cookie / user settings). Pass it\nas the `ViewToolbar` `display` slot, right next to `FilterButton` (filtering).",
       "whenToUse": [
-        "The single Display control at the end of every list page's ViewToolbar — layout, grouping and ordering live here, not in separate buttons."
+        "The single Display control of every list page's ViewToolbar, right next to Filter — layout, grouping and ordering live here, not in separate buttons."
       ],
       "whenNotToUse": [
         "Filtering — use FilterBar.",
@@ -2111,6 +2198,10 @@
         "invalid": {
           "type": "boolean",
           "default": false
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
         }
       },
       "hasPlayground": true,
@@ -2212,7 +2303,7 @@
         },
         {
           "name": "Nothing applied",
-          "description": "Quiet ghost buttons and no chip row: the default view.",
+          "description": "Plain outlined buttons and no chip row: the default view.",
           "code": "<FilterButton fields={fields} value={{}} onChange={setFilters} />"
         },
         {
@@ -2428,7 +2519,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Field label: 12px medium text, wired automatically inside React Aria fields.",
-      "docs": "Field label (12px, medium, secondary text). Inside a React Aria field\n(TextField, Select, …) it is wired automatically; on its own it is a plain\n`<label>` — pass `htmlFor`, as with the old shadcn Label.\n\nAn explicit `htmlFor` always wins: the label renders as a native `<label>`\nand ignores any surrounding React Aria label slot, so a `<Label htmlFor>`\nnext to a `RadioGroupItem` stays linked to that item, not to the group.\n\nNot for headings or section titles; use text styles for those.",
+      "docs": "Field label (12px, medium, secondary text). Inside a React Aria field\n(TextField, Select, …) it is wired automatically; on its own it is a plain\n`<label>` — pass `htmlFor`, as with the old shadcn Label.\n\nAn explicit `htmlFor` always wins: the label renders as a native `<label>`\nand ignores any surrounding React Aria label slot, so a `<Label htmlFor>`\nnext to a `RadioGroupItem` stays linked to that item, not to the group.\n\nPass `isRequired` to show the required `*` marker.\n\nNot for headings or section titles; use text styles for those.",
       "whenToUse": [
         "Naming a form control — every input needs a visible label or an aria-label.",
         "Inside TextField/Select etc. (wired automatically), or with `htmlFor` next to a bare Input."
@@ -2450,11 +2541,20 @@
         "text": {
           "type": "text",
           "default": "Email"
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
         }
       },
       "hasPlayground": true,
       "source": "src/components/label/label.examples.tsx",
       "examples": [
+        {
+          "name": "Required",
+          "description": "`isRequired` appends a destructive `*`. It is visual only: also set `isRequired` on the control for `aria-required` and validation. TextField, Select and the other Kit fields show the marker automatically.",
+          "code": "<Label htmlFor=\"email\" isRequired>Email</Label>\n<Input id=\"email\" type=\"email\" required />\n\n{/* Kit fields show the marker from their own isRequired */}\n<TextField label=\"Company\" isRequired />"
+        },
         {
           "name": "With an input",
           "description": "Bare Input + Label pair, linked with `htmlFor`/`id`.",
@@ -2462,6 +2562,20 @@
         }
       ],
       "props": [
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the field as required: appends a destructive `*`. Visual only — set\n`isRequired` on the control (TextField, Select, …) for `aria-required` and\nvalidation; TextField forwards its own `isRequired` here.",
+          "source": "kit"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": "Radix compatibility: prefer `isRequired`.",
+          "source": "kit"
+        },
         {
           "name": "elementType",
           "type": "string",
@@ -3153,7 +3267,7 @@
       "category": "layout",
       "status": "stable",
       "description": "The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.",
-      "docs": "Every page's body, in this order: `PageHeader` (title, count, page actions)\n→ `ViewToolbar` (lists: search, filters, view switch) → `PageSummary`\n(optional metrics) → content. One vertical rhythm (gap-4) and one width\nrule for the whole app; pages never invent their own outer spacing or title.",
+      "docs": "Every page's body, in this order: `PageHeader` (title, count, page actions)\n→ `ViewToolbar` (lists: search, Filter and Display together) → `PageSummary`\n(optional metrics) → content. One vertical rhythm (gap-4) and one width\nrule for the whole app; pages never invent their own outer spacing or title.",
       "whenToUse": [
         "Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
         "Lists: PageHeader count + ViewToolbar (search, filters, view switch) + optional PageSummary.",
@@ -3191,7 +3305,7 @@
         {
           "name": "List page",
           "description": "PageBar + Page: the title and count become the bar's h1; page actions are labelled buttons in the bar wherever the sidebar shows (md+) and collapse to a '+' (primary) and a ⋯ menu next to the title on phones. Layout, grouping and ordering live in one Display control in the ViewToolbar; metrics in PageSummary.",
-          "code": "// app shell, once\n<PageProvider>\n  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n  <PageContent>{children}</PageContent>\n</PageProvider>\n\n// a page\n<Page>\n  <PageHeader\n    title=\"Deals\"\n    count={deals.length}\n    secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n    primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n  />\n  <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} actions={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n    <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n    <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  </ViewToolbar>\n  <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n  <DealList deals={deals} />\n</Page>"
+          "code": "// app shell, once\n<PageProvider>\n  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n  <PageContent>{children}</PageContent>\n</PageProvider>\n\n// a page\n<Page>\n  <PageHeader\n    title=\"Deals\"\n    count={deals.length}\n    secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n    primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n  />\n  <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n    <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n    <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  </ViewToolbar>\n  <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n  <DealList deals={deals} />\n</Page>"
         },
         {
           "name": "Narrow page (settings, forms)",
@@ -4046,14 +4160,14 @@
       "component": "SegmentedControl",
       "category": "navigation",
       "status": "stable",
-      "description": "An exclusive pill switcher for alternate presentations of the same data.",
-      "docs": "An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,\nor chart type. Use Tabs for page or section navigation, Switch for on/off,\nand Select when there are more than about five choices. Arrow keys move\nbetween choices; Space and Enter select the focused choice.",
+      "description": "An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.",
+      "docs": "An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,\nor chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,\nand Select when there are more than about five choices. Arrow keys move\nbetween choices; Space and Enter select the focused choice.",
       "whenToUse": [
         "Switching Board and List views of one collection.",
         "Switching a calendar period or chart type."
       ],
       "whenNotToUse": [
-        "Navigating between pages or sections — use Tabs.",
+        "Switching sections that own their own content (tabpanels) — use Tabs.",
         "Turning a setting on or off — use Switch.",
         "More than about five choices — use Select."
       ],
@@ -4420,8 +4534,8 @@
       "component": "Separator",
       "category": "layout",
       "status": "beta",
-      "description": "A 1px subtle rule between groups of content, horizontal or vertical.",
-      "docs": "A 1px subtle rule between groups of content (React Aria Separator:\n`<hr>` horizontally, `role=\"separator\"` vertically).\n\nUse it inside a surface (between card sections, toolbar groups, menu\nsections). Don't use it for page structure or to box content — spacing and\nsurfaces do that.",
+      "description": "A 1px legible rule between groups of content, horizontal or vertical.",
+      "docs": "A 1px quiet-but-legible rule (`border-strong`) between groups of content (React Aria Separator:\n`<hr>` horizontally, `role=\"separator\"` vertically).\n\nUse it inside a surface (between card sections, toolbar groups, menu\nsections). Don't use it for page structure or to box content — spacing and\nsurfaces do that.",
       "whenToUse": [
         "Between sections inside a card, panel or menu.",
         "Between toolbar groups (vertical)."
@@ -4432,7 +4546,7 @@
       ],
       "keyboard": [],
       "tokens": [
-        "border-subtle"
+        "border-strong"
       ],
       "related": [
         "Card"
@@ -4502,10 +4616,10 @@
       "docs": "Side panel that slides in from an edge with the `panel` spring: record\ndetails, long forms, filters. Composes with `SheetHeader`, `SheetTitle`,\n`SheetDescription`, `SheetBody`, `SheetFooter` and `SheetClose`.\n\nAnimates with `m` from motion/react — the app must provide `LazyMotion`\n(and `MotionConfig reducedMotion=\"user\"`); reduced motion is also honoured\nhere. Use inside a `DialogTrigger` or control with `isOpen`. Not for short\ndecisions (use `Dialog`/`AlertDialog`).",
       "whenToUse": [
         "Record details or edits next to the list the user came from.",
-        "Long forms, filters and settings that need more room than a dialog."
+        "Create / edit forms (the default home for forms), long forms, filters and settings that need more room than a dialog."
       ],
       "whenNotToUse": [
-        "Short decisions or confirmations — use Dialog / AlertDialog.",
+        "Short blocking decisions or confirmations — use Dialog / AlertDialog.",
         "Permanent navigation — use the sidebar."
       ],
       "keyboard": [
@@ -4563,6 +4677,11 @@
       "hasPlayground": true,
       "source": "src/components/sheet/sheet.examples.tsx",
       "examples": [
+        {
+          "name": "Form drawer",
+          "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.",
+          "code": "<DialogTrigger>\n  <Button>New client</Button>\n  <Sheet>\n    <SheetHeader>\n      <SheetTitle>New client</SheetTitle>\n      <SheetDescription>You can add contacts after creating it.</SheetDescription>\n    </SheetHeader>\n    <SheetBody><TextField label=\"Name\" isRequired /></SheetBody>\n    <SheetFooter>\n      <SheetClose />\n      <Button type=\"submit\">Create client</Button>\n    </SheetFooter>\n  </Sheet>\n</DialogTrigger>"
+        },
         {
           "name": "Sides",
           "description": "Right is the default; bottom suits mobile-first flows.",
@@ -5500,13 +5619,14 @@
       "component": "Tabs",
       "category": "navigation",
       "status": "stable",
-      "description": "Segmented tabs: a pill track with the selected tab raised — the one tab system in the Kit.",
-      "docs": "Segmented tabs — the one tab system in the Kit: a pill track with the\nselected tab raised. Switches between views of the same object (Overview /\nActivity / Files) or filters a list.\n\nCompose `TabList` + `Tab` (+ `TabPanel` when tabs swap content). Arrow keys\nmove between tabs. Not for page navigation between routes — pass `href` on\n`Tab` only when each tab is a URL; not for on/off settings (use Switch).",
+      "description": "Segmented tabs: a pill track with a sliding raised pill — the one tab system in the Kit. Shares its look and motion with SegmentedControl.",
+      "docs": "Segmented tabs — the one tab system in the Kit: a pill track with the\nselected tab raised. Switches between views of the same object (Overview /\nActivity / Files) or filters a list. For alternate presentations of the\nsame data with no panels (Board / List), use SegmentedControl.\n\nCompose `TabList` + `Tab` (+ `TabPanel` when tabs swap content). Arrow keys\nmove between tabs. Not for page navigation between routes — pass `href` on\n`Tab` only when each tab is a URL; not for on/off settings (use Switch).",
       "whenToUse": [
-        "Switching views of the same object (Overview / Activity / Files).",
-        "Switching list layouts or scopes (List / Board)."
+        "Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.",
+        "Filtering a list by scope when the tabs are the page's primary navigation."
       ],
       "whenNotToUse": [
+        "Choosing how the same data is presented (Board / List, Day / Week / Month) with no panels — use SegmentedControl.",
         "Navigating between unrelated pages — use the sidebar or links.",
         "On/off settings — use Switch."
       ],
@@ -5523,6 +5643,7 @@
         "radius-pill"
       ],
       "related": [
+        "SegmentedControl",
         "Toolbar",
         "Button"
       ],
@@ -5785,11 +5906,11 @@
         },
         {
           "name": "Filter bar",
-          "code": "<Toolbar aria-label=\"Tasks controls\">\n  <MenuTrigger>\n    <Button variant=\"outline\" size=\"sm\"><Filter /> Filter</Button>\n    <Menu aria-label=\"Filter by\">…</Menu>\n  </MenuTrigger>\n  <MenuTrigger>\n    <Button variant=\"ghost\" size=\"sm\"><ArrowDownUp /> Sort</Button>\n    <Menu aria-label=\"Sort by\" selectionMode=\"single\" defaultSelectedKeys={[\"updated\"]}>…</Menu>\n  </MenuTrigger>\n  <ToolbarSeparator />\n  <MenuTrigger>\n    <Button variant=\"ghost\" size=\"sm\"><SlidersHorizontal /> Display</Button>\n    <Menu aria-label=\"Display properties\" selectionMode=\"multiple\">…</Menu>\n  </MenuTrigger>\n</Toolbar>"
+          "code": "<Toolbar aria-label=\"Tasks controls\">\n  <MenuTrigger>\n    <Button variant=\"outline\" size=\"sm\"><Filter /> Filter</Button>\n    <Menu aria-label=\"Filter by\">…</Menu>\n  </MenuTrigger>\n  <MenuTrigger>\n    <Button variant=\"outline\" size=\"sm\"><ArrowDownUp /> Sort</Button>\n    <Menu aria-label=\"Sort by\" selectionMode=\"single\" defaultSelectedKeys={[\"updated\"]}>…</Menu>\n  </MenuTrigger>\n  <ToolbarSeparator />\n  <MenuTrigger>\n    <Button variant=\"outline\" size=\"sm\"><SlidersHorizontal /> Display</Button>\n    <Menu aria-label=\"Display properties\" selectionMode=\"multiple\">…</Menu>\n  </MenuTrigger>\n</Toolbar>"
         },
         {
           "name": "With segmented tabs",
-          "code": "<Toolbar aria-label=\"View controls\">\n  <Tabs size=\"sm\">…</Tabs>\n  <ToolbarSeparator />\n  <Button variant=\"ghost\" size=\"sm\"><Filter /> Filter</Button>\n</Toolbar>"
+          "code": "<Toolbar aria-label=\"View controls\">\n  <Tabs size=\"sm\">…</Tabs>\n  <ToolbarSeparator />\n  <Button variant=\"outline\" size=\"sm\"><Filter /> Filter</Button>\n</Toolbar>"
         }
       ],
       "props": [
@@ -6038,11 +6159,12 @@
       "component": "ViewToolbar",
       "category": "layout",
       "status": "stable",
-      "description": "The single row under a list page's title bar: search and filters left, view switch and display options right.",
-      "docs": "The one row under a list page's title bar that controls what the list\nshows and how: search and filters on the left, the Display control (layout,\ngrouping, ordering) on the right. Every list page uses it, so these controls\nare always in the same place.\n\nPage anatomy: top bar (title + count, page actions) → **ViewToolbar** →\noptional summary line (domain metrics, never the item count) → content.\n\nLine 1: search + Filter, then the Display control pushed to the right edge.\nLine 2 (only while filters apply): the active filter chips across the full\nwidth — never squeezed beside the Display control. Not for page actions such\nas \"New deal\" (they belong in the top bar) and not a keyboard `Toolbar`\n(it holds a text field, so arrow keys stay with the input).",
+      "description": "The single row under a list page's title bar: search, Filter and Display together on the left; optional trailing extras on the right.",
+      "docs": "The one row under a list page's title bar that controls what the list\nshows and how: search, Filter and the Display control (layout, grouping,\nordering) together on the left. Every list page uses it, so these controls\nare always in the same place.\n\nPage anatomy: top bar (title + count, page actions) → **ViewToolbar** →\noptional summary line (domain metrics, never the item count) → content.\n\nSlots: `children` (search + Filter) → `display` (Display, right next to\nFilter) → `actions` (optional trailing extras, right edge) → `filters`\n(active chips, own full-width line while filters apply). Page actions such\nas \"New deal\" belong in the top bar, and this is not a keyboard `Toolbar`\n(it holds a text field, so arrow keys stay with the input).",
       "whenToUse": [
         "Every list or board page — the view switch then sits in the same place everywhere.",
-        "Search + Filter (+ active chips) on the left, one DisplayOptions (layout, grouping, ordering) on the right."
+        "Search, Filter and one DisplayOptions (layout, grouping, ordering) as one cluster on the left, with active chips on their own line below.",
+        "A toolbar-level extra such as Export goes in `actions` and stays on the right edge."
       ],
       "whenNotToUse": [
         "Page actions like “New deal” — they belong in the top bar.",
@@ -6066,12 +6188,17 @@
       "examples": [
         {
           "name": "List page toolbar",
-          "description": "Resize the window: active filter chips get their own full-width line; Display stays top-right (icon only below sm).",
-          "code": "<ViewToolbar\n  aria-label=\"Deal filters\"\n  filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}\n  actions={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}\n>\n  <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} className=\"min-w-32 flex-1 basis-48 sm:max-w-sm\" />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n</ViewToolbar>"
+          "description": "Resize the window: active filter chips get their own full-width line; Filter and Display stay side by side on the left (Display is icon only below sm).",
+          "code": "<ViewToolbar\n  aria-label=\"Deal filters\"\n  filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}\n  display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}\n>\n  <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} className=\"min-w-32 flex-1 basis-48 sm:max-w-sm\" />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n</ViewToolbar>"
         },
         {
           "name": "Without filters applied",
-          "code": "<ViewToolbar aria-label=\"Task filters\" actions={<DisplayOptions layouts={layouts} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n  <SearchField aria-label=\"Search tasks\" value={query} onChange={setQuery} />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n</ViewToolbar>"
+          "code": "<ViewToolbar aria-label=\"Task filters\" display={<DisplayOptions layouts={layouts} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n  <SearchField aria-label=\"Search tasks\" value={query} onChange={setQuery} />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n</ViewToolbar>"
+        },
+        {
+          "name": "With a trailing extra",
+          "description": "`actions` is for toolbar-level extras (Export, Refresh) — they stay on the right while Filter and Display stay together on the left.",
+          "code": "<ViewToolbar\n  aria-label=\"Task filters\"\n  display={<DisplayOptions layouts={layouts} value={display} defaultValue={defaults} onChange={setDisplay} />}\n  actions={<Button size=\"sm\" variant=\"ghost\"><Download /> Export</Button>}\n>\n  <SearchField aria-label=\"Search tasks\" value={query} onChange={setQuery} />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n</ViewToolbar>"
         }
       ],
       "props": [
@@ -6086,7 +6213,7 @@
           "name": "actions",
           "type": "ReactNode",
           "required": false,
-          "description": "End: how the list is shown — one `DisplayOptions` (layout, grouping,\nordering, properties, options). Never wraps; stays top-right at every width.",
+          "description": "Trailing extras on the same line, pushed to the right edge: toolbar-level\nactions that are not about the view itself (Export, Refresh, \"Log time\").\nNever wraps. Omit it on most pages — page actions belong in `PageHeader`.",
           "source": "kit"
         },
         {
@@ -6100,6 +6227,13 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "display",
+          "type": "ReactNode",
+          "required": false,
+          "description": "The view control: one `DisplayOptions` (layout, grouping, ordering,\nproperties, options). Sits right after the Filter button — Filter and\nDisplay are one cluster on the left — and never wraps apart from it.",
           "source": "kit"
         },
         {

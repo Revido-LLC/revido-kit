@@ -133,10 +133,10 @@ export function MenuItem<T extends object>({
       className={cn(
         "group flex min-h-control-compact cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1",
         "text-body text-foreground outline-none",
-        "hovered:bg-background-hover focused:bg-background-hover open:bg-background-hover",
+        "hover:bg-background-hover focus:bg-background-hover open:bg-background-hover",
         "disabled:cursor-not-allowed disabled:text-foreground-quaternary",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        tone === "destructive" && "text-destructive hovered:bg-destructive-subtle focused:bg-destructive-subtle",
+        tone === "destructive" && "text-destructive hover:bg-destructive-subtle focus:bg-destructive-subtle",
         className,
       )}
       {...props}

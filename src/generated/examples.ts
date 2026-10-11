@@ -50,7 +50,7 @@ import * as viewToolbarExamples from "../components/view-toolbar/view-toolbar.ex
 /** An examples module with its control types erased (call `playground` with the control values). */
 export interface KitExamplesModule {
   meta: Omit<ExamplesMeta, "playground" | "playgroundCode"> & {
-    playground?: (values: never) => ReactNode;
+    playground?: (values: never, setValues: (patch: Record<string, unknown>) => void) => ReactNode;
     playgroundCode?: (values: never) => string;
   };
   examples: Example[];

@@ -65,12 +65,12 @@ The list toolbar with state: FilterButton, SortMenu and DisplayOptions show what
     <Menu aria-label="Filter by">…</Menu>
   </MenuTrigger>
   <MenuTrigger>
-    <Button variant="ghost" size="sm"><ArrowDownUp /> Sort</Button>
+    <Button variant="outline" size="sm"><ArrowDownUp /> Sort</Button>
     <Menu aria-label="Sort by" selectionMode="single" defaultSelectedKeys={["updated"]}>…</Menu>
   </MenuTrigger>
   <ToolbarSeparator />
   <MenuTrigger>
-    <Button variant="ghost" size="sm"><SlidersHorizontal /> Display</Button>
+    <Button variant="outline" size="sm"><SlidersHorizontal /> Display</Button>
     <Menu aria-label="Display properties" selectionMode="multiple">…</Menu>
   </MenuTrigger>
 </Toolbar>
@@ -82,7 +82,7 @@ The list toolbar with state: FilterButton, SortMenu and DisplayOptions show what
 <Toolbar aria-label="View controls">
   <Tabs size="sm">…</Tabs>
   <ToolbarSeparator />
-  <Button variant="ghost" size="sm"><Filter /> Filter</Button>
+  <Button variant="outline" size="sm"><Filter /> Filter</Button>
 </Toolbar>
 ```
 

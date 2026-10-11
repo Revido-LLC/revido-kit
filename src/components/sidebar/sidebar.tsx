@@ -343,7 +343,14 @@ function ItemContent({
       ) : null}
       <span className="min-w-0 flex-1 truncate group-data-rail/sidebar:sr-only">{label}</span>
       {badge != null ? (
-        <span className="ml-auto shrink-0 text-xs text-foreground-tertiary tabular-nums group-data-rail/sidebar:hidden">
+        <span
+          className={cn(
+            "ml-auto shrink-0 group-data-rail/sidebar:hidden",
+            typeof badge === "string" || typeof badge === "number"
+              ? "text-xs text-foreground-tertiary tabular-nums"
+              : undefined,
+          )}
+        >
           {badge}
         </span>
       ) : null}

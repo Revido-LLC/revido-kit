@@ -1,6 +1,8 @@
-import { ArrowRight, ArrowUpRight, ChevronDown, Download, ListFilter, MoreHorizontal, Plus, Share2, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Download, ListFilter, MoreHorizontal, Plus, Share2, Sparkles, Trash2 } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "./button";
+import { HoldToConfirmButton } from "./hold-to-confirm-button";
 
 const VARIANTS = ["primary", "secondary", "outline", "ghost", "danger", "link"] as const;
 const SIZES = ["xs", "sm", "md", "lg"] as const;
@@ -8,6 +10,19 @@ const ICON_POSITIONS = ["none", "leading", "trailing", "only"] as const;
 /** Text size → the square icon-only size of the same height. */
 const ICON_SIZE = { xs: "icon-xs", sm: "icon-sm", md: "icon", lg: "icon-lg" } as const;
 const ICON_SIZES = Object.values(ICON_SIZE);
+
+function PressedToggleDemo() {
+  const [open, setOpen] = useState(true);
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {(["ghost", "outline", "secondary"] as const).map((variant) => (
+        <Button key={variant} variant={variant} aria-pressed={open} onPress={() => setOpen((v) => !v)}>
+          <Sparkles /> {variant}
+        </Button>
+      ))}
+    </div>
+  );
+}
 
 type Variant = (typeof VARIANTS)[number];
 type Size = (typeof SIZES)[number];
@@ -25,12 +40,13 @@ export const { meta, examples } = defineExamples(
     ],
     whenNotToUse: [
       "Inline navigation in text — use a link.",
-      "Toggling a setting — use Switch or a segmented Tabs.",
+      "Toggling a setting — use Switch or a segmented Tabs. (A panel/surface open-close toggle is the exception: `aria-pressed`.)",
       "Destructive actions without confirmation — pair danger with a confirm dialog.",
     ],
-    keyboard: ["Enter / Space — activate", "Tab — move focus (soft cobalt halo)"],
+    keyboard: ["Enter / Space — activate (or toggle, with aria-pressed)", "Tab — move focus (soft cobalt halo)"],
     tokens: ["primary", "primary-hover", "secondary", "background-hover", "destructive-subtle", "ring", "radius-pill", "size-control"],
-    related: ["Link", "Menu", "Dialog"],
+    related: ["Link", "Menu", "Dialog", "AlertDialog"],
+    subcomponents: ["HoldToConfirmButton"],
     controls: {
       variant: { type: "select", options: VARIANTS, default: "primary" },
       size: { type: "select", options: SIZES, default: "md" },
@@ -175,6 +191,35 @@ export const { meta, examples } = defineExamples(
       ),
       code: `<Button variant="ghost" size="icon" aria-label="More actions"><MoreHorizontal /></Button>
 <Button variant="outline" size="icon-sm" aria-label="Add"><Plus /></Button>`,
+    },
+    {
+      name: "Hold to confirm",
+      description:
+        "HoldToConfirmButton fires onConfirm only after the press is held (mouse, touch, or Space/Enter); a fill shows progress and releasing early cancels. AlertDialog uses it for confirmMode=\"hold\".",
+      render: () => (
+        <div className="flex flex-wrap items-center gap-2">
+          <HoldToConfirmButton variant="danger" onConfirm={() => {}}>
+            <Trash2 /> Hold to delete
+          </HoldToConfirmButton>
+          <HoldToConfirmButton holdDurationMs={2000} onConfirm={() => {}}>
+            Hold to publish (2s)
+          </HoldToConfirmButton>
+        </div>
+      ),
+      code: `<HoldToConfirmButton variant="danger" onConfirm={deleteProject}>
+  <Trash2 /> Hold to delete
+</HoldToConfirmButton>
+<HoldToConfirmButton holdDurationMs={2000} onConfirm={publish}>Hold to publish (2s)</HoldToConfirmButton>`,
+    },
+    {
+      name: "Toggle (pressed)",
+      description:
+        "`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (e.g. the ERP header's Rev button).",
+      render: () => <PressedToggleDemo />,
+      code: `const [open, setOpen] = useState(false);
+<Button variant="ghost" aria-pressed={open} onPress={() => setOpen(!open)}>
+  <Sparkles /> Rev
+</Button>`,
     },
     {
       name: "States",

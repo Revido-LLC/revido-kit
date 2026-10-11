@@ -66,7 +66,7 @@ The full pattern on live data. Applied filters show as chips under the bar; a ch
 
 ### Nothing applied
 
-Quiet ghost buttons and no chip row: the default view.
+Plain outlined buttons and no chip row: the default view.
 
 ```tsx
 <FilterButton fields={fields} value={{}} onChange={setFilters} />

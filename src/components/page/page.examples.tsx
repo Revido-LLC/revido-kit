@@ -47,7 +47,7 @@ function ListPageExample() {
             <ViewToolbar
               aria-label="Deal filters"
               filters={<FilterChips fields={DEMO_FIELDS} value={filters} onChange={setFilters} />}
-              actions={
+              display={
                 <DisplayOptions
                   layouts={VIEWS}
                   orderings={[{ id: "updated", label: "Updated" }, { id: "value", label: "Value" }]}
@@ -140,7 +140,7 @@ export const { meta, examples } = defineExamples(
     secondaryActions={[{ label: "Export", icon: <Download />, onPress: exportCsv }]}
     primaryAction={{ label: "New deal", onPress: openNewDeal }}
   />
-  <ViewToolbar aria-label="Deal filters" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} actions={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>
+  <ViewToolbar aria-label="Deal filters" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>
     <SearchField aria-label="Search deals" value={query} onChange={setQuery} />
     <FilterButton fields={fields} value={filters} onChange={setFilters} />
   </ViewToolbar>

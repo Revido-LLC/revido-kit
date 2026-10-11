@@ -10,6 +10,30 @@ describe("Card", () => {
     const { container } = render(<CardFooter>Actions</CardFooter>);
     expect(container.querySelector('[data-slot="card-footer"]')?.className).toContain("justify-end");
   });
+  it("gives header, body and footer real vertical padding", () => {
+    const { container } = render(
+      <Card>
+        <CardHeader>H</CardHeader>
+        <CardContent>B</CardContent>
+        <CardFooter>F</CardFooter>
+      </Card>,
+    );
+    const cls = (slot: string) => container.querySelector(`[data-slot="${slot}"]`)?.className ?? "";
+    expect(cls("card")).not.toMatch(/\bp[yt]?-\d/);
+    expect(cls("card-header")).toMatch(/\bpt-6\b/);
+    expect(cls("card-header")).toMatch(/\bpb-4\b/);
+    expect(cls("card-content")).toMatch(/\bpb-6\b/);
+    expect(cls("card-footer")).toMatch(/\bpb-6\b/);
+    for (const slot of ["card-header", "card-content", "card-footer"]) expect(cls(slot)).toMatch(/\bpx-6\b/);
+  });
+
+  it("lets a consumer override part padding without leftovers", () => {
+    const { container } = render(<CardContent className="p-4">B</CardContent>);
+    const cls = container.querySelector('[data-slot="card-content"]')?.className ?? "";
+    expect(cls).toContain("p-4");
+    expect(cls).not.toMatch(/\bpx-6\b|\bpb-6\b/);
+  });
+
   it("keeps the shadcn data-slot anatomy", () => {
     const { container } = render(
       <Card>

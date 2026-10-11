@@ -1,13 +1,13 @@
 # Separator
 
-> A 1px subtle rule between groups of content, horizontal or vertical.
+> A 1px legible rule between groups of content, horizontal or vertical.
 
 - Status: **beta**
 - Category: Layout
 - Import: `import { Separator } from "@revido-llc/kit";`
 - Live docs: /design/components/separator
 
-A 1px subtle rule between groups of content (React Aria Separator:
+A 1px quiet-but-legible rule (`border-strong`) between groups of content (React Aria Separator:
 `<hr>` horizontally, `role="separator"` vertically).
 
 Use it inside a surface (between card sections, toolbar groups, menu
@@ -49,7 +49,7 @@ surfaces do that.
 
 ## Tokens
 
-- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
 
 ## Related
 

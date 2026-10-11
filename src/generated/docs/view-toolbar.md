@@ -1,6 +1,6 @@
 # ViewToolbar
 
-> The single row under a list page's title bar: search and filters left, view switch and display options right.
+> The single row under a list page's title bar: search, Filter and Display together on the left; optional trailing extras on the right.
 
 - Status: **stable**
 - Category: Layout
@@ -8,23 +8,24 @@
 - Live docs: /design/components/view-toolbar
 
 The one row under a list page's title bar that controls what the list
-shows and how: search and filters on the left, the Display control (layout,
-grouping, ordering) on the right. Every list page uses it, so these controls
+shows and how: search, Filter and the Display control (layout, grouping,
+ordering) together on the left. Every list page uses it, so these controls
 are always in the same place.
 
 Page anatomy: top bar (title + count, page actions) → **ViewToolbar** →
 optional summary line (domain metrics, never the item count) → content.
 
-Line 1: search + Filter, then the Display control pushed to the right edge.
-Line 2 (only while filters apply): the active filter chips across the full
-width — never squeezed beside the Display control. Not for page actions such
-as "New deal" (they belong in the top bar) and not a keyboard `Toolbar`
+Slots: `children` (search + Filter) → `display` (Display, right next to
+Filter) → `actions` (optional trailing extras, right edge) → `filters`
+(active chips, own full-width line while filters apply). Page actions such
+as "New deal" belong in the top bar, and this is not a keyboard `Toolbar`
 (it holds a text field, so arrow keys stay with the input).
 
 ## When to use
 
 - Every list or board page — the view switch then sits in the same place everywhere.
-- Search + Filter (+ active chips) on the left, one DisplayOptions (layout, grouping, ordering) on the right.
+- Search, Filter and one DisplayOptions (layout, grouping, ordering) as one cluster on the left, with active chips on their own line below.
+- A toolbar-level extra such as Export goes in `actions` and stays on the right edge.
 
 ## When not to use
 
@@ -37,22 +38,23 @@ as "New deal" (they belong in the top bar) and not a keyboard `Toolbar`
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` (required) | `string` |  | Names the toolbar for assistive tech, e.g. "Deal filters". |
-| `actions` | `ReactNode` |  | End: how the list is shown — one `DisplayOptions` (layout, grouping, ordering, properties, options). Never wraps; stays top-right at every width. |
+| `actions` | `ReactNode` |  | Trailing extras on the same line, pushed to the right edge: toolbar-level actions that are not about the view itself (Export, Refresh, "Log time"). Never wraps. Omit it on most pages — page actions belong in `PageHeader`. |
 | `children` | `ReactNode` |  | Start: search and the Filter button. |
 | `className` | `string` |  |  |
+| `display` | `ReactNode` |  | The view control: one `DisplayOptions` (layout, grouping, ordering, properties, options). Sits right after the Filter button — Filter and Display are one cluster on the left — and never wraps apart from it. |
 | `filters` | `ReactNode` |  | Active filters (`FilterChips`): their own line under the toolbar, across its whole width. Renders nothing when empty. |
 
 ## Examples
 
 ### List page toolbar
 
-Resize the window: active filter chips get their own full-width line; Display stays top-right (icon only below sm).
+Resize the window: active filter chips get their own full-width line; Filter and Display stay side by side on the left (Display is icon only below sm).
 
 ```tsx
 <ViewToolbar
   aria-label="Deal filters"
   filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}
-  actions={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}
+  display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}
 >
   <SearchField aria-label="Search deals" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
@@ -62,7 +64,22 @@ Resize the window: active filter chips get their own full-width line; Display st
 ### Without filters applied
 
 ```tsx
-<ViewToolbar aria-label="Task filters" actions={<DisplayOptions layouts={layouts} value={display} defaultValue={defaults} onChange={setDisplay} />}>
+<ViewToolbar aria-label="Task filters" display={<DisplayOptions layouts={layouts} value={display} defaultValue={defaults} onChange={setDisplay} />}>
+  <SearchField aria-label="Search tasks" value={query} onChange={setQuery} />
+  <FilterButton fields={fields} value={filters} onChange={setFilters} />
+</ViewToolbar>
+```
+
+### With a trailing extra
+
+`actions` is for toolbar-level extras (Export, Refresh) — they stay on the right while Filter and Display stay together on the left.
+
+```tsx
+<ViewToolbar
+  aria-label="Task filters"
+  display={<DisplayOptions layouts={layouts} value={display} defaultValue={defaults} onChange={setDisplay} />}
+  actions={<Button size="sm" variant="ghost"><Download /> Export</Button>}
+>
   <SearchField aria-label="Search tasks" value={query} onChange={setQuery} />
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
 </ViewToolbar>

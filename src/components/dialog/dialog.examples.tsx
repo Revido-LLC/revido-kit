@@ -21,12 +21,12 @@ export const { meta, examples } = defineExamples(
     status: "stable",
     description: "Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.",
     whenToUse: [
-      "A short task that must finish (or be cancelled) before returning to the page: create, rename, edit a few fields.",
+      "A short blocking decision or one-field task that must finish (or be cancelled) before returning to the page: rename, pick an option.",
       "Content that needs the user's full attention.",
     ],
     whenNotToUse: [
       "Confirming a destructive action — use AlertDialog.",
-      "Long forms or record details next to a list — use Sheet.",
+      "Create / edit forms and record details next to a list — use a right-side Sheet (see its Form drawer example).",
       "Light, contextual content anchored to a control — use Popover.",
     ],
     keyboard: ["Escape — close", "Tab / Shift+Tab — cycle focus inside (trapped)"],
@@ -86,56 +86,6 @@ export const { meta, examples } = defineExamples(
       code: `<DialogTrigger>
   <Button variant="outline">Open</Button>
   <Dialog size="lg">…</Dialog>
-</DialogTrigger>`,
-    },
-    {
-      name: "Form dialog",
-      description: "Header, body, footer with one primary action on the right.",
-      render: () => (
-        <DialogTrigger>
-          <Button>New client</Button>
-          <Dialog>
-            {({ close }) => (
-              <form
-                className="contents"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  close();
-                }}
-              >
-                <DialogHeader>
-                  <DialogTitle>New client</DialogTitle>
-                  <DialogDescription>You can add contacts after creating it.</DialogDescription>
-                </DialogHeader>
-                <DialogBody>
-                  <input
-                    aria-label="Client name"
-                    placeholder="Client name"
-                    className="h-control w-full rounded-control border border-input bg-background-raised px-2.5 text-body outline-none focus-visible:ring-3 focus-visible:ring-ring/35"
-                  />
-                </DialogBody>
-                <DialogFooter>
-                  <DialogClose />
-                  <Button type="submit">Create client</Button>
-                </DialogFooter>
-              </form>
-            )}
-          </Dialog>
-        </DialogTrigger>
-      ),
-      code: `<DialogTrigger>
-  <Button>New client</Button>
-  <Dialog>
-    <DialogHeader>
-      <DialogTitle>New client</DialogTitle>
-      <DialogDescription>You can add contacts after creating it.</DialogDescription>
-    </DialogHeader>
-    <DialogBody><TextField label="Name" /></DialogBody>
-    <DialogFooter>
-      <DialogClose />
-      <Button type="submit">Create client</Button>
-    </DialogFooter>
-  </Dialog>
 </DialogTrigger>`,
     },
     {

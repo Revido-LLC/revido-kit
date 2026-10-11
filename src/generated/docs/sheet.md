@@ -19,11 +19,11 @@ decisions (use `Dialog`/`AlertDialog`).
 ## When to use
 
 - Record details or edits next to the list the user came from.
-- Long forms, filters and settings that need more room than a dialog.
+- Create / edit forms (the default home for forms), long forms, filters and settings that need more room than a dialog.
 
 ## When not to use
 
-- Short decisions or confirmations — use Dialog / AlertDialog.
+- Short blocking decisions or confirmations — use Dialog / AlertDialog.
 - Permanent navigation — use the sidebar.
 
 ## Keyboard
@@ -48,6 +48,27 @@ decisions (use `Dialog`/`AlertDialog`).
 | `size` | `"sm" \| "md" \| "lg" \| "xl"` | `"md"` | Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`. |
 
 ## Examples
+
+### Form drawer
+
+Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.
+
+```tsx
+<DialogTrigger>
+  <Button>New client</Button>
+  <Sheet>
+    <SheetHeader>
+      <SheetTitle>New client</SheetTitle>
+      <SheetDescription>You can add contacts after creating it.</SheetDescription>
+    </SheetHeader>
+    <SheetBody><TextField label="Name" isRequired /></SheetBody>
+    <SheetFooter>
+      <SheetClose />
+      <Button type="submit">Create client</Button>
+    </SheetFooter>
+  </Sheet>
+</DialogTrigger>
+```
 
 ### Sides
 

@@ -62,6 +62,42 @@ describe("AlertDialog", () => {
     expect(onCancel).not.toHaveBeenCalled();
   });
 
+  it("in hold mode confirms and closes only after the confirm button is held", async () => {
+    vi.useFakeTimers();
+    try {
+      const onConfirm = vi.fn();
+      render(
+        <AlertDialog defaultOpen destructive confirmMode="hold" holdDurationMs={800} title="Delete?" description="Gone." onConfirm={onConfirm} />,
+      );
+      const confirm = screen.getByRole("button", { name: "Delete" });
+      expect(confirm).toHaveAccessibleDescription("Press and hold for 0.8 seconds to confirm.");
+      expect(document.querySelector('[data-slot="alert-dialog-hold-hint"]')).toHaveTextContent("Press and hold the button for 0.8 seconds");
+
+      // A quick key tap is not enough…
+      fireEvent.keyDown(confirm, { key: "Enter" });
+      act(() => void vi.advanceTimersByTime(400));
+      fireEvent.keyUp(confirm, { key: "Enter" });
+      act(() => void vi.advanceTimersByTime(2000));
+      expect(onConfirm).not.toHaveBeenCalled();
+      expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+
+      // …holding the full duration is.
+      fireEvent.keyDown(confirm, { key: "Enter" });
+      act(() => void vi.advanceTimersByTime(800));
+      expect(onConfirm).toHaveBeenCalledTimes(1);
+      fireEvent.keyUp(confirm, { key: "Enter" });
+    } finally {
+      vi.useRealTimers();
+    }
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+  });
+
+  it("keeps the plain click confirm by default (no hold hint)", () => {
+    render(<AlertDialog isOpen title="Delete?" description="Gone." destructive />);
+    expect(document.querySelector('[data-slot="alert-dialog-hold-hint"]')).toBeNull();
+    expect(screen.getByRole("button", { name: "Delete" })).not.toHaveAccessibleDescription();
+  });
+
   it("reports Escape as a cancel when controlled", () => {
     const onCancel = vi.fn();
     render(<AlertDialog isOpen title="Delete?" description="Really." onCancel={onCancel} />);

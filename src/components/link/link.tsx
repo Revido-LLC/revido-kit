@@ -6,9 +6,25 @@ import { Link as AriaLink, type LinkProps as AriaLinkProps } from "react-aria-co
 import { cn } from "../../lib/cn";
 
 const VARIANTS = {
-  default: "text-primary-text hovered:underline",
-  subtle: "text-foreground-secondary hovered:text-foreground hovered:underline",
+  default: "text-primary-text",
+  subtle: "text-foreground-secondary hover:text-foreground",
 } as const;
+
+// `hover:` / `pressed:` come from tailwindcss-react-aria-components and map to
+// React Aria's data-hovered / data-pressed (there is no `hovered:` variant).
+//
+// The underline is a 1px `currentColor` gradient painted along the bottom of the
+// inline box whose `background-size` animates 0% → 100% from the left. Unlike an
+// `::after` bar it follows wrapped lines (`box-decoration-clone`) and never needs
+// `position: relative`. It stays full while hovered or pressed.
+const UNDERLINE = [
+  "bg-[linear-gradient(currentColor,currentColor)] bg-no-repeat box-decoration-clone",
+  "bg-position-[0_100%] bg-size-[0%_1px] pb-px",
+  "hover:bg-size-[100%_1px] pressed:bg-size-[100%_1px]",
+  "transition-[color,opacity,background-size] duration-(--duration-base) ease-standard",
+  "motion-reduce:transition-none",
+].join(" ");
+const INTERACTION = `${UNDERLINE} pressed:opacity-70`;
 
 export interface LinkProps extends Omit<AriaLinkProps, "className" | "children"> {
   children?: ReactNode;
@@ -41,9 +57,10 @@ export function Link({ variant = "default", external, href, target, rel, classNa
       data-slot="link"
       data-variant={variant}
       className={cn(
-        "cursor-pointer rounded-sm underline-offset-4 outline-none transition-colors duration-(--duration-fast)",
+        "cursor-pointer rounded-sm outline-none",
         "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-default disabled:opacity-50",
         VARIANTS[variant],
+        INTERACTION,
         className,
       )}
       {...props}

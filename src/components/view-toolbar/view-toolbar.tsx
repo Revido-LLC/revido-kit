@@ -5,8 +5,15 @@ export interface ViewToolbarProps {
   /** Start: search and the Filter button. */
   children?: ReactNode;
   /**
-   * End: how the list is shown — one `DisplayOptions` (layout, grouping,
-   * ordering, properties, options). Never wraps; stays top-right at every width.
+   * The view control: one `DisplayOptions` (layout, grouping, ordering,
+   * properties, options). Sits right after the Filter button — Filter and
+   * Display are one cluster on the left — and never wraps apart from it.
+   */
+  display?: ReactNode;
+  /**
+   * Trailing extras on the same line, pushed to the right edge: toolbar-level
+   * actions that are not about the view itself (Export, Refresh, "Log time").
+   * Never wraps. Omit it on most pages — page actions belong in `PageHeader`.
    */
   actions?: ReactNode;
   /**
@@ -21,20 +28,20 @@ export interface ViewToolbarProps {
 
 /**
  * The one row under a list page's title bar that controls what the list
- * shows and how: search and filters on the left, the Display control (layout,
- * grouping, ordering) on the right. Every list page uses it, so these controls
+ * shows and how: search, Filter and the Display control (layout, grouping,
+ * ordering) together on the left. Every list page uses it, so these controls
  * are always in the same place.
  *
  * Page anatomy: top bar (title + count, page actions) → **ViewToolbar** →
  * optional summary line (domain metrics, never the item count) → content.
  *
- * Line 1: search + Filter, then the Display control pushed to the right edge.
- * Line 2 (only while filters apply): the active filter chips across the full
- * width — never squeezed beside the Display control. Not for page actions such
- * as "New deal" (they belong in the top bar) and not a keyboard `Toolbar`
+ * Slots: `children` (search + Filter) → `display` (Display, right next to
+ * Filter) → `actions` (optional trailing extras, right edge) → `filters`
+ * (active chips, own full-width line while filters apply). Page actions such
+ * as "New deal" belong in the top bar, and this is not a keyboard `Toolbar`
  * (it holds a text field, so arrow keys stay with the input).
  */
-export function ViewToolbar({ children, actions, filters, "aria-label": ariaLabel, className }: ViewToolbarProps) {
+export function ViewToolbar({ children, display, actions, filters, "aria-label": ariaLabel, className }: ViewToolbarProps) {
   return (
     <div role="group" aria-label={ariaLabel} data-slot="view-toolbar" className={cn("flex min-w-0 flex-wrap items-center gap-2", className)}>
       {/* `contents`: search and Filter are items of the toolbar row itself, so a
@@ -42,6 +49,11 @@ export function ViewToolbar({ children, actions, filters, "aria-label": ariaLabe
       <div data-slot="view-toolbar-start" className="contents">
         {children}
       </div>
+      {display ? (
+        <div data-slot="view-toolbar-display" className="order-1 flex shrink-0 items-center gap-2">
+          {display}
+        </div>
+      ) : null}
       {actions ? (
         <div data-slot="view-toolbar-actions" className="order-1 ml-auto flex shrink-0 items-center gap-2">
           {actions}

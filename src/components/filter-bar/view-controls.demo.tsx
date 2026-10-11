@@ -8,6 +8,7 @@
  */
 import { RotateCcw } from "lucide-react";
 import { useMemo, useState } from "react";
+import { formatPriorityLabel } from "../../lib/format-priority-label";
 import { sameView } from "../../lib/view-control";
 import { Avatar } from "../avatar/avatar";
 import { Badge } from "../badge/badge";
@@ -174,7 +175,7 @@ export function ViewControlsDemo({ initialFilters = {}, initialSort = DEFAULT_SO
                 <span className="w-16 shrink-0 text-xs text-foreground-tertiary tabular-nums">{t.id}</span>
                 {display.groupBy !== "status" ? <StatusIcon category={t.status} /> : null}
                 <span className="min-w-0 flex-1 truncate text-foreground">{t.title}</span>
-                {show("priority") ? <Badge tone={PRIORITY_TONE[t.priority]}>{t.priority[0]!.toUpperCase() + t.priority.slice(1)}</Badge> : null}
+                {show("priority") ? <Badge tone={PRIORITY_TONE[t.priority]}>{formatPriorityLabel(t.priority)}</Badge> : null}
                 {show("points") ? <span className="w-10 shrink-0 text-right text-xs text-foreground-tertiary tabular-nums">{t.points} SP</span> : null}
                 {show("assignee") && display.groupBy !== "assignee" ? <Avatar name={t.assignee} size="sm" /> : null}
               </div>

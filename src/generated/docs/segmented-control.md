@@ -1,6 +1,6 @@
 # SegmentedControl
 
-> An exclusive pill switcher for alternate presentations of the same data.
+> An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.
 
 - Status: **stable**
 - Category: Navigation
@@ -8,7 +8,7 @@
 - Live docs: /design/components/segmented-control
 
 An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,
-or chart type. Use Tabs for page or section navigation, Switch for on/off,
+or chart type. Use Tabs when each choice owns a panel of content, Switch for on/off,
 and Select when there are more than about five choices. Arrow keys move
 between choices; Space and Enter select the focused choice.
 
@@ -19,7 +19,7 @@ between choices; Space and Enter select the focused choice.
 
 ## When not to use
 
-- Navigating between pages or sections — use Tabs.
+- Switching sections that own their own content (tabpanels) — use Tabs.
 - Turning a setting on or off — use Switch.
 - More than about five choices — use Select.
 

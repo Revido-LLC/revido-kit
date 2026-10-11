@@ -20,6 +20,22 @@ describe("Label", () => {
     expect(label.className).toContain("text-foreground-secondary");
   });
 
+  it("marks the label required only when asked", () => {
+    render(
+      <>
+        <Label isRequired>Email</Label>
+        <Label htmlFor="n" required>
+          Name
+        </Label>
+        <Label>Phone</Label>
+      </>,
+    );
+    expect(screen.getByText("Email").getAttribute("data-required")).toBe("true");
+    expect(screen.getByText("Email").className).toContain("after:content-['*']");
+    expect(screen.getByText("Name").getAttribute("data-required")).toBe("true");
+    expect(screen.getByText("Phone").hasAttribute("data-required")).toBe(false);
+  });
+
   it("merges className last", () => {
     render(<Label className="text-sm">Name</Label>);
     const label = screen.getByText("Name");

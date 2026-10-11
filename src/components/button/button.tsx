@@ -2,7 +2,7 @@
 
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ButtonHTMLAttributes, Ref } from "react";
-import { mergeProps, useButton, useObjectRef } from "react-aria";
+import { mergeProps, useButton, useObjectRef, type PressEvent } from "react-aria";
 import { Link as AriaLink } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { Slot } from "../../lib/slot";
@@ -48,7 +48,12 @@ export const buttonVariants = cva(
         default: "h-control px-3.5 text-body",
       },
     },
-    compoundVariants: [{ variant: "link", className: "h-auto px-0" }],
+    compoundVariants: [
+      { variant: "link", className: "h-auto px-0" },
+      // Toggle state: `aria-pressed="true"` holds the hover tint (and primary its hover fill).
+      { variant: "primary", className: "aria-pressed:bg-primary-hover" },
+      { variant: ["secondary", "outline", "ghost"], className: "aria-pressed:bg-background-active aria-pressed:text-foreground" },
+    ],
     defaultVariants: { variant: "primary", size: "md" },
   },
 );
@@ -65,11 +70,19 @@ export interface ButtonProps extends NativeButtonProps, VariantProps<typeof butt
   loading?: boolean;
   /** React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too. */
   onPress?: () => void;
+  /** React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. */
+  onPressStart?: (event: PressEvent) => void;
+  /** React Aria press end (release, pointer leaving the button, or key up). */
+  onPressEnd?: (event: PressEvent) => void;
 }
 
 /**
  * The action primitive: pill-shaped, 32px by default, cobalt `primary`,
  * soft-tint `danger`.
+ *
+ * Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
+ * toggle; the pressed state is styled and announced. Don't pair it with
+ * `aria-expanded` on the same button.
  *
  * Renders a native `<button>` driven by React Aria's `useButton`, with DOM
  * props merged in. That keeps it usable both inside React Aria triggers
@@ -84,6 +97,8 @@ export function Button({
   loading = false,
   disabled,
   onPress,
+  onPressStart,
+  onPressEnd,
   children,
   ref,
   ...props
@@ -92,7 +107,7 @@ export function Button({
   const objectRef = useObjectRef(ref);
   const isDisabled = disabled || loading;
   const { buttonProps } = useButton(
-    { elementType: "button", isDisabled, onPress, type: props.type ?? "button" },
+    { elementType: "button", isDisabled, onPress, onPressStart, onPressEnd, type: props.type ?? "button" },
     objectRef,
   );
 

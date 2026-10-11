@@ -11,10 +11,10 @@ import { Toolbar, ToolbarSeparator } from "./toolbar";
  * chips) is the FilterBuilder pattern — see Usage below; Toolbar only lays
  * the controls out and gives them arrow-key navigation.
  */
-function FilterMenu({ variant = "ghost" }: { variant?: "ghost" | "outline" }) {
+function FilterMenu() {
   return (
     <MenuTrigger>
-      <Button variant={variant} size="sm">
+      <Button variant="outline" size="sm">
         <Filter /> Filter
       </Button>
       <Menu aria-label="Filter by">
@@ -29,7 +29,7 @@ function FilterMenu({ variant = "ghost" }: { variant?: "ghost" | "outline" }) {
 function SortMenu() {
   return (
     <MenuTrigger>
-      <Button variant="ghost" size="sm">
+      <Button variant="outline" size="sm">
         <ArrowDownUp /> Sort
       </Button>
       <Menu aria-label="Sort by" selectionMode="single" defaultSelectedKeys={["updated"]}>
@@ -44,7 +44,7 @@ function SortMenu() {
 function DisplayMenu() {
   return (
     <MenuTrigger>
-      <Button variant="ghost" size="sm">
+      <Button variant="outline" size="sm">
         <SlidersHorizontal /> Display
       </Button>
       <Menu aria-label="Display properties" selectionMode="multiple" defaultSelectedKeys={["status", "assignee"]}>
@@ -82,11 +82,11 @@ export const { meta, examples } = defineExamples(
     ),
     playgroundCode: () => `<Toolbar aria-label="List controls">
   <MenuTrigger>
-    <Button variant="ghost" size="sm"><Filter /> Filter</Button>
+    <Button variant="outline" size="sm"><Filter /> Filter</Button>
     <Menu aria-label="Filter by">…</Menu>
   </MenuTrigger>
   <MenuTrigger>
-    <Button variant="ghost" size="sm"><ArrowDownUp /> Sort</Button>
+    <Button variant="outline" size="sm"><ArrowDownUp /> Sort</Button>
     <Menu aria-label="Sort by" selectionMode="single">…</Menu>
   </MenuTrigger>
 </Toolbar>`,
@@ -107,7 +107,7 @@ export const { meta, examples } = defineExamples(
       name: "Filter bar",
       render: () => (
         <Toolbar aria-label="Tasks controls">
-          <FilterMenu variant="outline" />
+          <FilterMenu />
           <SortMenu />
           <ToolbarSeparator />
           <DisplayMenu />
@@ -119,12 +119,12 @@ export const { meta, examples } = defineExamples(
     <Menu aria-label="Filter by">…</Menu>
   </MenuTrigger>
   <MenuTrigger>
-    <Button variant="ghost" size="sm"><ArrowDownUp /> Sort</Button>
+    <Button variant="outline" size="sm"><ArrowDownUp /> Sort</Button>
     <Menu aria-label="Sort by" selectionMode="single" defaultSelectedKeys={["updated"]}>…</Menu>
   </MenuTrigger>
   <ToolbarSeparator />
   <MenuTrigger>
-    <Button variant="ghost" size="sm"><SlidersHorizontal /> Display</Button>
+    <Button variant="outline" size="sm"><SlidersHorizontal /> Display</Button>
     <Menu aria-label="Display properties" selectionMode="multiple">…</Menu>
   </MenuTrigger>
 </Toolbar>`,
@@ -146,7 +146,7 @@ export const { meta, examples } = defineExamples(
       code: `<Toolbar aria-label="View controls">
   <Tabs size="sm">…</Tabs>
   <ToolbarSeparator />
-  <Button variant="ghost" size="sm"><Filter /> Filter</Button>
+  <Button variant="outline" size="sm"><Filter /> Filter</Button>
 </Toolbar>`,
     },
   ],

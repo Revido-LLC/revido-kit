@@ -26,8 +26,12 @@ export interface CardProps extends ComponentProps<"div">, VariantProps<typeof ca
  * border for cards that open something (wrap or contain the link/button).
  *
  * Compose with CardHeader/CardTitle/CardDescription/CardAction/CardContent/
- * CardFooter. The Card itself has no padding — the parts own their `px-6`;
- * add vertical padding (`py-6`, `gap-6`) where the layout needs it.
+ * CardFooter. The Card itself has no padding, so raw children (tables, lists,
+ * `p-4` tiles) sit flush. The parts own the rhythm — 24px (`p-6`) outer edge,
+ * 16px between header and body: CardHeader `px-6 pt-6 pb-4`, CardContent
+ * `px-6 pb-6`, CardFooter `px-6 pb-6`. Don't add `py-*`/`gap-*` on the Card
+ * when using the parts (it double-pads); a Card with no CardHeader should give
+ * its first CardContent `pt-6`.
  * Don't nest cards, and don't use one just to add a border around a list
  * (use a plain bordered container).
  */
@@ -48,7 +52,7 @@ export function CardHeader({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="card-header"
       className={cn(
-        "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6",
+        "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6 pt-6 pb-4 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6",
         className,
       )}
       {...props}
@@ -79,10 +83,14 @@ export function CardAction({ className, ...props }: ComponentProps<"div">) {
 
 /** Main body of a Card. */
 export function CardContent({ className, ...props }: ComponentProps<"div">) {
-  return <div data-slot="card-content" className={cn("px-6", className)} {...props} />;
+  return <div data-slot="card-content" className={cn("px-6 pb-6", className)} {...props} />;
 }
 
-/** Bottom row of a Card: actions, right-aligned, primary action last (rightmost). */
+/**
+ * Bottom row of a Card: actions, right-aligned, primary action last (rightmost).
+ * Owns its bottom edge (`pb-6`); with a top border (`border-t`) it also gets
+ * `pt-6` so the actions are centred between the rule and the card edge.
+ */
 export function CardFooter({ className, ...props }: ComponentProps<"div">) {
-  return <div data-slot="card-footer" className={cn("flex items-center justify-end gap-2 px-6 [.border-t]:pt-6", className)} {...props} />;
+  return <div data-slot="card-footer" className={cn("flex items-center justify-end gap-2 px-6 pb-6 [.border-t]:pt-6", className)} {...props} />;
 }

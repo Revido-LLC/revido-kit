@@ -75,7 +75,7 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
                   aria-label="Show hidden breadcrumbs"
                   className={cn(
                     "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
-                    "hovered:bg-background-hover hovered:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35",
+                    "hover:bg-background-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35",
                   )}
                 >
                   <Ellipsis className="size-4" />
@@ -93,7 +93,7 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
                 href={entry.item.href}
                 className={cn(
                   "cursor-pointer truncate rounded-sm text-foreground-tertiary outline-none",
-                  "hovered:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35",
+                  "hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35",
                   "current:font-medium current:text-foreground",
                 )}
               >

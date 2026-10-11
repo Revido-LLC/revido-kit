@@ -70,6 +70,27 @@ describe("DisplayOptions", () => {
     expect(onChange).toHaveBeenLastCalledWith(DEFAULT);
   });
 
+  it("never leaves a phantom indent on switch rows: icon-led or flush-left", () => {
+    render(
+      <DisplayOptions
+        groupOptions={[{ id: "status", label: "Status" }]}
+        toggles={[{ id: "archived", label: "Archived" }]}
+        value={{ groupBy: "status", properties: [] }}
+        defaultValue={{ groupBy: "status", properties: [] }}
+        onChange={() => {}}
+      />,
+    );
+    open();
+    const empty = panel().getByRole("switch", { name: "Show empty groups" }).closest("[data-slot=switch]")!;
+    const archived = panel().getByRole("switch", { name: "Archived" }).closest("[data-slot=switch]")!;
+    expect(empty.querySelector("svg")).not.toBeNull();
+    expect(archived.querySelector("svg")).toBeNull();
+    for (const row of [empty, archived]) {
+      expect(row.className).toContain("px-3");
+      expect(row.className).not.toContain("pl-9");
+    }
+  });
+
   it("treats property order as irrelevant", () => {
     render(<Harness initial={{ groupBy: "status", properties: ["points", "assignee"] }} />);
     expect(screen.getByRole("button", { name: "Display" })).not.toHaveAttribute("data-active");

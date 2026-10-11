@@ -1,8 +1,30 @@
-import { Check } from "lucide-react";
+import { AlertTriangle, Check, Clock, Info, Sparkles, XCircle, type LucideIcon } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
 import { Badge, BADGE_TONES, BADGE_VARIANTS, type BadgeTone } from "./badge";
 
 const SIZES = ["sm", "md"] as const;
+
+/** Leading icons for the playground. Badge has no icon prop: an icon is just a child. */
+const ICONS = {
+  none: null,
+  check: Check,
+  clock: Clock,
+  info: Info,
+  alert: AlertTriangle,
+  error: XCircle,
+  sparkles: Sparkles,
+} as const satisfies Record<string, LucideIcon | null>;
+const ICON_OPTIONS = Object.keys(ICONS) as (keyof typeof ICONS)[];
+
+/** Default icon per tone for the "Tones with icon" example. */
+const TONE_ICONS: Record<BadgeTone, LucideIcon> = {
+  neutral: Clock,
+  primary: Sparkles,
+  success: Check,
+  warning: AlertTriangle,
+  danger: XCircle,
+  info: Info,
+};
 
 export const { meta, examples } = defineExamples(
   {
@@ -34,17 +56,27 @@ export const { meta, examples } = defineExamples(
       tone: { type: "select", options: BADGE_TONES, default: "neutral" },
       variant: { type: "select", options: BADGE_VARIANTS, default: "soft" },
       size: { type: "select", options: SIZES, default: "md" },
+      icon: {
+        type: "select",
+        options: ICON_OPTIONS,
+        default: "none",
+        description: "Leading Lucide icon, passed as a child",
+      },
       label: { type: "text", default: "Label" },
     },
-    playground: ({ tone, variant, size, label }) => (
-      <Badge
-        tone={tone as BadgeTone}
-        variant={variant as (typeof BADGE_VARIANTS)[number]}
-        size={size as (typeof SIZES)[number]}
-      >
-        {label}
-      </Badge>
-    ),
+    playground: ({ tone, variant, size, icon, label }) => {
+      const Icon = ICONS[icon as keyof typeof ICONS];
+      return (
+        <Badge
+          tone={tone as BadgeTone}
+          variant={variant as (typeof BADGE_VARIANTS)[number]}
+          size={size as (typeof SIZES)[number]}
+        >
+          {Icon && <Icon aria-hidden />}
+          {label}
+        </Badge>
+      );
+    },
   },
   [
     {
@@ -81,12 +113,38 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "With icon",
+      description:
+        "Badge has no icon prop: put a Lucide icon before the label. It is sized to 12px automatically; mark it aria-hidden so the label carries the meaning.",
       render: () => (
-        <Badge tone="success">
-          <Check /> Approved
-        </Badge>
+        <div className="flex flex-col gap-2">
+          {(["soft", "outline"] as const).map((variant) => (
+            <div key={variant} className="flex flex-wrap items-center gap-2">
+              {BADGE_TONES.map((tone) => {
+                const Icon = TONE_ICONS[tone];
+                return (
+                  <Badge key={tone} variant={variant} tone={tone}>
+                    <Icon aria-hidden />
+                    {tone[0]!.toUpperCase() + tone.slice(1)}
+                  </Badge>
+                );
+              })}
+            </div>
+          ))}
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge size="sm" tone="success">
+              <Check aria-hidden />
+              Small
+            </Badge>
+            <Badge tone="success">
+              <Check aria-hidden />
+              Medium
+            </Badge>
+          </div>
+        </div>
       ),
-      code: `<Badge tone="success"><Check /> Approved</Badge>`,
+      code: `<Badge tone="success"><Check aria-hidden />Approved</Badge>
+<Badge tone="warning" variant="outline"><AlertTriangle aria-hidden />Due soon</Badge>
+<Badge size="sm" tone="info"><Info aria-hidden />Sent</Badge>`,
     },
     {
       name: "In a row",

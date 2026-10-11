@@ -22,8 +22,11 @@ import { cn } from "../../lib/cn";
 export const fieldStyles = {
   /** Vertical stack: label, control, description, error. */
   root: "group/field relative flex min-w-0 flex-col gap-1.5",
-  label:
+  // Required marker (last line): React Aria sets data-required on the field root when `isRequired`.
+  label: [
     "w-fit cursor-default text-xs font-medium text-foreground-secondary group-data-[disabled]/field:opacity-50",
+    "group-data-[required]/field:after:ml-0.5 group-data-[required]/field:after:text-destructive group-data-[required]/field:after:content-['*']",
+  ].join(" "),
   description: "text-xs text-foreground-tertiary",
   error: "text-xs text-destructive",
 } as const;

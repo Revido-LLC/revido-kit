@@ -21,9 +21,10 @@ export const { meta, examples } = defineExamples(
       label: { type: "text", default: "Invoice reference" },
       description: { type: "text", default: "Shown on the PDF." },
       invalid: { type: "boolean", default: false },
+      required: { type: "boolean", default: false },
     },
-    playground: ({ label, description, invalid }) => (
-      <TextField className={fieldStyles.root + " w-72"} isInvalid={invalid}>
+    playground: ({ label, description, invalid, required }) => (
+      <TextField className={fieldStyles.root + " w-72"} isInvalid={invalid} isRequired={required}>
         <FieldLabel>{label}</FieldLabel>
         <div className={fieldControlVariants()}>
           <Input className={fieldInputClassName} />

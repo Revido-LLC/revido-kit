@@ -81,7 +81,7 @@ Build every screen from the `Page` family so titles, actions, toolbars and spaci
 // a list page
 <Page>
   <PageHeader title="Deals" count={deals.length}><Button size="sm"><Plus /> New deal</Button></PageHeader>
-  <ViewToolbar aria-label="Deal filters" actions={<SegmentedControl aria-label="Deal view" size="sm" hideLabelsBelow="sm" … />}>
+  <ViewToolbar aria-label="Deal filters" display={<SegmentedControl aria-label="Deal view" size="sm" hideLabelsBelow="sm" … />}>
     <SearchField aria-label="Search deals" … /><FilterButton … /><FilterChips … />
   </ViewToolbar>
   <PageSummary items={[{ value: "€48,000", label: "pipeline" }]} />

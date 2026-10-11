@@ -3,6 +3,7 @@
 import { Command as Cmdk } from "cmdk";
 import { Search } from "lucide-react";
 import { createContext, useCallback, useContext, type ComponentProps, type ReactNode, type Ref } from "react";
+import { OverlayTriggerStateContext } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { Dialog } from "../dialog/dialog";
 
@@ -130,17 +131,29 @@ export function CommandGroup({ className, ref, ...props }: CommandGroupProps) {
 export interface CommandItemProps extends ComponentProps<typeof Cmdk.Item> {
   /** Leading icon (16px). */
   icon?: ReactNode;
-  /** Trailing shortcut hint, e.g. "G P". Display only. */
+  /** Trailing shortcut hint, e.g. "G P" or `formatShortcut("mod+n")`. Display only — bind the key yourself. */
   shortcut?: string;
+  /**
+   * Inside `CommandDialog`: close the palette after `onSelect` runs (default
+   * true, like every ⌘K palette). Pass `false` for an item that drills into
+   * more choices.
+   */
+  closeOnSelect?: boolean;
 }
 
 /** One result. `onSelect` runs on click or Enter; `keywords` widen matching. */
-export function CommandItem({ className, icon, shortcut, children, ref, ...props }: CommandItemProps) {
+export function CommandItem({ className, icon, shortcut, closeOnSelect = true, onSelect, children, ref, ...props }: CommandItemProps) {
   const confinedRef = useConfinedScrollRef(ref, self);
+  const overlay = useContext(OverlayTriggerStateContext);
+  const inDialog = useContext(InDialogContext);
   return (
     <Cmdk.Item
       ref={confinedRef}
       data-slot="command-item"
+      onSelect={(value) => {
+        onSelect?.(value);
+        if (inDialog && closeOnSelect) overlay?.close();
+      }}
       className={cn(
         "flex h-row cursor-pointer select-none items-center gap-2 rounded-sm px-2 text-body text-foreground outline-none",
         "data-[selected=true]:bg-background-hover data-[disabled=true]:cursor-not-allowed data-[disabled=true]:text-foreground-quaternary",
@@ -157,6 +170,22 @@ export function CommandItem({ className, icon, shortcut, children, ref, ...props
       <span className="min-w-0 flex-1 truncate">{children}</span>
       {shortcut ? <kbd className="ml-auto pl-3 font-sans text-xs text-foreground-tertiary">{shortcut}</kbd> : null}
     </Cmdk.Item>
+  );
+}
+
+export type CommandLoadingProps = ComponentProps<typeof Cmdk.Loading>;
+
+/** Shown while results load (async search). Renders as a progressbar; put it in the list. */
+export function CommandLoading({ className, label = "Loading…", children, ...props }: CommandLoadingProps) {
+  return (
+    <Cmdk.Loading
+      data-slot="command-loading"
+      label={label}
+      className={cn("py-6 text-center text-body text-foreground-tertiary", className)}
+      {...props}
+    >
+      {children ?? label}
+    </Cmdk.Loading>
   );
 }
 
@@ -180,8 +209,10 @@ export interface CommandDialogProps extends Omit<CommandProps, "children"> {
 
 /**
  * The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
- * Bind the shortcut in the app (e.g. `useShortcut("mod+k", open)`) and put a
- * `CommandInput` (it autofocuses) and a `CommandList` inside.
+ * Bind the shortcut in the app (`useShortcut("mod+k", () => setOpen(true))`),
+ * put a `CommandInput` (it autofocuses) and a `CommandList` inside. Items
+ * close the palette when selected (`closeOnSelect`); search resets each time
+ * it opens.
  */
 export function CommandDialog({
   isOpen,

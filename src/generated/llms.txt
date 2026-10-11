@@ -71,15 +71,15 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [DisplayOptions](/design/components/display-options.md): Everything about how a list looks in one control: layout (Board / List), grouping, ordering, visible properties and options; a dot marks a customised view.
 - [FilterBar](/design/components/filter-bar.md): Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters.
 - [Link](/design/components/link.md) [beta]: Inline text link through the Kit router; external URLs open in a new tab with ↗.
-- [SegmentedControl](/design/components/segmented-control.md): An exclusive pill switcher for alternate presentations of the same data.
+- [SegmentedControl](/design/components/segmented-control.md): An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.
 - [Sidebar](/design/components/sidebar.md): App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.
 - [SortMenu](/design/components/sort-menu.md) [beta]: Order a list by a field and direction; the button shows the applied sort and offers Reset to default.
-- [Tabs](/design/components/tabs.md): Segmented tabs: a pill track with the selected tab raised — the one tab system in the Kit.
+- [Tabs](/design/components/tabs.md): Segmented tabs: a pill track with a sliding raised pill — the one tab system in the Kit. Shares its look and motion with SegmentedControl.
 
 ### Layout
 
 - [Card](/design/components/card.md): Surface that groups related content: 8px radius, border, soft shadow in light mode.
 - [Page](/design/components/page.md): The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.
 - [ResizableGroup](/design/components/resizable-group.md) [beta]: Panels split by a 1px handle the user can drag or move with arrow keys; layout persisted by the app.
-- [Separator](/design/components/separator.md) [beta]: A 1px subtle rule between groups of content, horizontal or vertical.
-- [ViewToolbar](/design/components/view-toolbar.md): The single row under a list page's title bar: search and filters left, view switch and display options right.
+- [Separator](/design/components/separator.md) [beta]: A 1px legible rule between groups of content, horizontal or vertical.
+- [ViewToolbar](/design/components/view-toolbar.md): The single row under a list page's title bar: search, Filter and Display together on the left; optional trailing extras on the right.

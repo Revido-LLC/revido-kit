@@ -16,6 +16,21 @@ function RadixLikeTrigger({ children, onOpen }: { children: ReactElement; onOpen
 }
 
 describe("Button", () => {
+  it("is a toggle with aria-pressed: exposes the state, styles it, and toggles by click and keyboard", () => {
+    const onPress = vi.fn();
+    const { rerender } = render(
+      <Button variant="ghost" aria-pressed={false} onPress={onPress}>Panel</Button>,
+    );
+    const button = screen.getByRole("button", { name: "Panel", pressed: false });
+    expect(button.className).toContain("aria-pressed:bg-background-active");
+    fireEvent.click(button);
+    fireEvent.keyDown(button, { key: "Enter" });
+    fireEvent.keyUp(button, { key: "Enter" });
+    expect(onPress).toHaveBeenCalledTimes(2);
+    rerender(<Button variant="ghost" aria-pressed onPress={onPress}>Panel</Button>);
+    expect(screen.getByRole("button", { name: "Panel", pressed: true })).toBeTruthy();
+  });
+
   it("is a native button that fires onClick and onPress", () => {
     const onClick = vi.fn();
     const onPress = vi.fn();

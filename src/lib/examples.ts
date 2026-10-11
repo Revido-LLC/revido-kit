@@ -64,7 +64,12 @@ export interface ExamplesMeta<C extends Controls = Controls> {
   replacement?: string;
   /** Live controls for the playground; `playground` receives their values. */
   controls?: C;
-  playground?: (values: ControlValues<C>) => ReactNode;
+  /**
+   * `setValues` lets the preview write back to the controls, so a component
+   * that changes its own state (a sidebar's collapse toggle) keeps the panel
+   * in sync instead of being remounted from it.
+   */
+  playground?: (values: ControlValues<C>, setValues: (patch: Partial<ControlValues<C>>) => void) => ReactNode;
   /**
    * Snippet for the current control values, when the generic one can't say it
    * (controls that aren't props, e.g. an `icon` position). Optional — by

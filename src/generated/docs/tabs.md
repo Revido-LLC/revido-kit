@@ -1,6 +1,6 @@
 # Tabs
 
-> Segmented tabs: a pill track with the selected tab raised — the one tab system in the Kit.
+> Segmented tabs: a pill track with a sliding raised pill — the one tab system in the Kit. Shares its look and motion with SegmentedControl.
 
 - Status: **stable**
 - Category: Navigation
@@ -9,7 +9,8 @@
 
 Segmented tabs — the one tab system in the Kit: a pill track with the
 selected tab raised. Switches between views of the same object (Overview /
-Activity / Files) or filters a list.
+Activity / Files) or filters a list. For alternate presentations of the
+same data with no panels (Board / List), use SegmentedControl.
 
 Compose `TabList` + `Tab` (+ `TabPanel` when tabs swap content). Arrow keys
 move between tabs. Not for page navigation between routes — pass `href` on
@@ -17,11 +18,12 @@ move between tabs. Not for page navigation between routes — pass `href` on
 
 ## When to use
 
-- Switching views of the same object (Overview / Activity / Files).
-- Switching list layouts or scopes (List / Board).
+- Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.
+- Filtering a list by scope when the tabs are the page's primary navigation.
 
 ## When not to use
 
+- Choosing how the same data is presented (Board / List, Day / Week / Month) with no panels — use SegmentedControl.
 - Navigating between unrelated pages — use the sidebar or links.
 - On/off settings — use Switch.
 
@@ -80,5 +82,6 @@ md matches a 32px control; sm (28px) for toolbars.
 
 ## Related
 
+- [SegmentedControl](/design/components/segmented-control.md)
 - [Toolbar](/design/components/toolbar.md)
 - [Button](/design/components/button.md)

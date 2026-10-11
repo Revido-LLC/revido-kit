@@ -1,8 +1,10 @@
-import { MoreHorizontal } from "lucide-react";
+import { Copy, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
 import { Avatar, AvatarGroup } from "../avatar/avatar";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
+import { TextField } from "../input/text-field";
+import { Menu, MenuItem, MenuSeparator, MenuTrigger } from "../menu/menu";
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./card";
 
 const VARIANTS = ["default", "interactive"] as const;
@@ -30,7 +32,7 @@ export const { meta, examples } = defineExamples(
       title: { type: "text", default: "Revenue this month" },
     },
     playground: ({ variant, title }) => (
-      <Card variant={variant as (typeof VARIANTS)[number]} className="w-80 gap-4 py-5">
+      <Card variant={variant as (typeof VARIANTS)[number]} className="w-80">
         <CardHeader>
           <CardTitle>{title}</CardTitle>
           <CardDescription>Invoiced, excl. VAT</CardDescription>
@@ -42,16 +44,30 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Anatomy",
-      description: "Header (title, description, action), content and footer. Parts own horizontal padding.",
+      description: "Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card.",
       render: () => (
-        <Card className="w-96 gap-4 py-5">
+        <Card className="w-96">
           <CardHeader>
             <CardTitle>Open proposals</CardTitle>
             <CardDescription>Sent in the last 30 days</CardDescription>
             <CardAction>
-              <Button variant="ghost" size="icon-sm" aria-label="More">
-                <MoreHorizontal />
-              </Button>
+              <MenuTrigger>
+                <Button variant="ghost" size="icon-sm" aria-label="More">
+                  <MoreHorizontal />
+                </Button>
+                <Menu placement="bottom end" aria-label="Proposal actions">
+                  <MenuItem id="edit" icon={<Pencil />}>
+                    Edit
+                  </MenuItem>
+                  <MenuItem id="duplicate" icon={<Copy />}>
+                    Duplicate
+                  </MenuItem>
+                  <MenuSeparator />
+                  <MenuItem id="delete" icon={<Trash2 />} tone="destructive">
+                    Delete
+                  </MenuItem>
+                </Menu>
+              </MenuTrigger>
             </CardAction>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
@@ -75,14 +91,22 @@ export const { meta, examples } = defineExamples(
           </CardFooter>
         </Card>
       ),
-      code: `<Card className="w-96 gap-4 py-5">
+      code: `<Card className="w-96">
   <CardHeader>
     <CardTitle>Open proposals</CardTitle>
     <CardDescription>Sent in the last 30 days</CardDescription>
     <CardAction>
-      <Button variant="ghost" size="icon-sm" aria-label="More">
-        <MoreHorizontal />
-      </Button>
+      <MenuTrigger>
+        <Button variant="ghost" size="icon-sm" aria-label="More">
+          <MoreHorizontal />
+        </Button>
+        <Menu placement="bottom end" aria-label="Proposal actions">
+          <MenuItem id="edit" icon={<Pencil />}>Edit</MenuItem>
+          <MenuItem id="duplicate" icon={<Copy />}>Duplicate</MenuItem>
+          <MenuSeparator />
+          <MenuItem id="delete" icon={<Trash2 />} tone="destructive">Delete</MenuItem>
+        </Menu>
+      </MenuTrigger>
     </CardAction>
   </CardHeader>
   <CardContent className="flex flex-col gap-3">
@@ -110,14 +134,51 @@ export const { meta, examples } = defineExamples(
       name: "Interactive",
       description: "Hover strengthens the border; put the link or button inside.",
       render: () => (
-        <Card variant="interactive" className="w-72 gap-1 py-4">
-          <CardHeader>
+        <Card variant="interactive" className="w-72">
+          <CardHeader className="pb-6">
             <CardTitle>Acme B.V.</CardTitle>
             <CardDescription>3 active projects</CardDescription>
           </CardHeader>
         </Card>
       ),
-      code: `<Card variant="interactive">…</Card>`,
+      code: `<Card variant="interactive">
+  <CardHeader className="pb-6">…</CardHeader>
+</Card>`,
+    },
+    {
+      name: "Settings section",
+      description:
+        "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
+      render: () => (
+        <Card className="w-[28rem]">
+          <CardHeader>
+            <CardTitle>Defaults</CardTitle>
+            <CardDescription>Applied to new projects.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            <TextField label="Default hourly rate (€)" defaultValue="95" />
+            <TextField label="Proposal validity (days)" defaultValue="30" />
+          </CardContent>
+          <CardFooter>
+            <Button variant="ghost">Cancel</Button>
+            <Button>Save changes</Button>
+          </CardFooter>
+        </Card>
+      ),
+      code: `<Card>
+  <CardHeader>
+    <CardTitle>Defaults</CardTitle>
+    <CardDescription>Applied to new projects.</CardDescription>
+  </CardHeader>
+  <CardContent className="flex flex-col gap-4">
+    <TextField label="Default hourly rate (€)" defaultValue="95" />
+    <TextField label="Proposal validity (days)" defaultValue="30" />
+  </CardContent>
+  <CardFooter>
+    <Button variant="ghost">Cancel</Button>
+    <Button>Save changes</Button>
+  </CardFooter>
+</Card>`,
     },
   ],
 );

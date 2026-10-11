@@ -11,6 +11,7 @@
  * generated docs (llms.txt) are built from them.
  */
 export { cn } from "./lib/cn";
+export { formatPriorityLabel } from "./lib/format-priority-label";
 export { Slot } from "./lib/slot";
 export { KitProvider, type KitProviderProps } from "./providers/kit-provider";
 export { OverlayHost } from "./providers/overlay-host";

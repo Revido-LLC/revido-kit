@@ -18,7 +18,7 @@ export interface PageProps {
 
 /**
  * Every page's body, in this order: `PageHeader` (title, count, page actions)
- * → `ViewToolbar` (lists: search, filters, view switch) → `PageSummary`
+ * → `ViewToolbar` (lists: search, Filter and Display together) → `PageSummary`
  * (optional metrics) → content. One vertical rhythm (gap-4) and one width
  * rule for the whole app; pages never invent their own outer spacing or title.
  */

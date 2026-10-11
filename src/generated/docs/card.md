@@ -12,8 +12,12 @@ border, soft shadow in light mode. `variant="interactive"` adds a hover
 border for cards that open something (wrap or contain the link/button).
 
 Compose with CardHeader/CardTitle/CardDescription/CardAction/CardContent/
-CardFooter. The Card itself has no padding — the parts own their `px-6`;
-add vertical padding (`py-6`, `gap-6`) where the layout needs it.
+CardFooter. The Card itself has no padding, so raw children (tables, lists,
+`p-4` tiles) sit flush. The parts own the rhythm — 24px (`p-6`) outer edge,
+16px between header and body: CardHeader `px-6 pt-6 pb-4`, CardContent
+`px-6 pb-6`, CardFooter `px-6 pb-6`. Don't add `py-*`/`gap-*` on the Card
+when using the parts (it double-pads); a Card with no CardHeader should give
+its first CardContent `pt-6`.
 Don't nest cards, and don't use one just to add a border around a list
 (use a plain bordered container).
 
@@ -40,17 +44,25 @@ Don't nest cards, and don't use one just to add a border around a list
 
 ### Anatomy
 
-Header (title, description, action), content and footer. Parts own horizontal padding.
+Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card.
 
 ```tsx
-<Card className="w-96 gap-4 py-5">
+<Card className="w-96">
   <CardHeader>
     <CardTitle>Open proposals</CardTitle>
     <CardDescription>Sent in the last 30 days</CardDescription>
     <CardAction>
-      <Button variant="ghost" size="icon-sm" aria-label="More">
-        <MoreHorizontal />
-      </Button>
+      <MenuTrigger>
+        <Button variant="ghost" size="icon-sm" aria-label="More">
+          <MoreHorizontal />
+        </Button>
+        <Menu placement="bottom end" aria-label="Proposal actions">
+          <MenuItem id="edit" icon={<Pencil />}>Edit</MenuItem>
+          <MenuItem id="duplicate" icon={<Copy />}>Duplicate</MenuItem>
+          <MenuSeparator />
+          <MenuItem id="delete" icon={<Trash2 />} tone="destructive">Delete</MenuItem>
+        </Menu>
+      </MenuTrigger>
     </CardAction>
   </CardHeader>
   <CardContent className="flex flex-col gap-3">
@@ -80,7 +92,30 @@ Header (title, description, action), content and footer. Parts own horizontal pa
 Hover strengthens the border; put the link or button inside.
 
 ```tsx
-<Card variant="interactive">…</Card>
+<Card variant="interactive">
+  <CardHeader className="pb-6">…</CardHeader>
+</Card>
+```
+
+### Settings section
+
+Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle>Defaults</CardTitle>
+    <CardDescription>Applied to new projects.</CardDescription>
+  </CardHeader>
+  <CardContent className="flex flex-col gap-4">
+    <TextField label="Default hourly rate (€)" defaultValue="95" />
+    <TextField label="Proposal validity (days)" defaultValue="30" />
+  </CardContent>
+  <CardFooter>
+    <Button variant="ghost">Cancel</Button>
+    <Button>Save changes</Button>
+  </CardFooter>
+</Card>
 ```
 
 ## Tokens

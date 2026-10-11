@@ -6,6 +6,7 @@ export {
   CommandInput,
   CommandItem,
   CommandList,
+  CommandLoading,
   CommandSeparator,
   type CommandDialogProps,
   type CommandEmptyProps,
@@ -13,6 +14,7 @@ export {
   type CommandInputProps,
   type CommandItemProps,
   type CommandListProps,
+  type CommandLoadingProps,
   type CommandProps,
   type CommandSeparatorProps,
 } from "./command";

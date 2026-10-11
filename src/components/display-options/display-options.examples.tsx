@@ -44,7 +44,7 @@ export const { meta, examples } = defineExamples(
     status: "stable",
     description: "Everything about how a list looks in one control: layout (Board / List), grouping, ordering, visible properties and options; a dot marks a customised view.",
     whenToUse: [
-      "The single Display control at the end of every list page's ViewToolbar — layout, grouping and ordering live here, not in separate buttons.",
+      "The single Display control of every list page's ViewToolbar, right next to Filter — layout, grouping and ordering live here, not in separate buttons.",
     ],
     whenNotToUse: ["Filtering — use FilterBar.", "App-wide preferences — put them in settings.", "A view switch that is the page's main control (calendar Day / Week) — use SegmentedControl."],
     keyboard: ["Enter / Space — open", "Tab — move through the layout, the grouping and ordering selects, the direction button, switches and property pills", "Enter / Space on a select — open its options", "Escape — close"],

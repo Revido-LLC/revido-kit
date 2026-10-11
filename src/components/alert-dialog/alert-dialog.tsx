@@ -2,7 +2,9 @@
 
 import { useContext, useRef, useState, type ReactNode, type RefObject } from "react";
 import { OverlayTriggerStateContext } from "react-aria-components";
+import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
+import { DEFAULT_HOLD_DURATION_MS, formatSeconds, HoldToConfirmButton } from "../button/hold-to-confirm-button";
 import {
   Dialog,
   DialogBody,
@@ -26,6 +28,19 @@ export interface AlertDialogProps {
   cancelLabel?: ReactNode;
   /** Irreversible action: the confirm button uses the `danger` variant. */
   destructive?: boolean;
+  /**
+   * How the confirm button is activated. `click` (default) is a normal press;
+   * `hold` requires pressing and holding it for `holdDurationMs` while a fill
+   * shows progress (or holding Space/Enter) — for irreversible actions like
+   * Delete. Releasing early cancels. Screen-reader activation (no hold possible)
+   * confirms immediately.
+   */
+  confirmMode?: "click" | "hold";
+  /**
+   * Hold time in milliseconds for `confirmMode="hold"`.
+   * @default 1200
+   */
+  holdDurationMs?: number;
   /**
    * Runs on confirm. Return a promise to keep the dialog open with a loading
    * button until it settles; it closes on success and stays open on rejection
@@ -60,6 +75,8 @@ export function AlertDialog({
   confirmLabel,
   cancelLabel = "Cancel",
   destructive = false,
+  confirmMode = "click",
+  holdDurationMs = DEFAULT_HOLD_DURATION_MS,
   onConfirm,
   onCancel,
   isOpen,
@@ -68,6 +85,7 @@ export function AlertDialog({
   className,
 }: AlertDialogProps) {
   const confirmedRef = useRef(false);
+  const hold = confirmMode === "hold";
   const controlled = isOpen !== undefined || defaultOpen !== undefined;
   return (
     <Dialog
@@ -92,7 +110,17 @@ export function AlertDialog({
         <DialogTitle>{title}</DialogTitle>
         <DialogDescription>{description}</DialogDescription>
       </DialogHeader>
-      {children ? <DialogBody>{children}</DialogBody> : null}
+      {children || hold ? (
+        <DialogBody>
+          {children}
+          {hold ? (
+            // Sighted hint; screen readers get the same instruction on the button itself.
+            <p aria-hidden data-slot="alert-dialog-hold-hint" className={cn("text-xs text-foreground-tertiary", children && "mt-3")}>
+              Press and hold the button for {formatSeconds(holdDurationMs)} seconds to confirm.
+            </p>
+          ) : null}
+        </DialogBody>
+      ) : null}
       <DialogFooter>
         <DialogClose
           autoFocus
@@ -103,7 +131,12 @@ export function AlertDialog({
         >
           {cancelLabel}
         </DialogClose>
-        <ConfirmButton destructive={destructive} onConfirm={onConfirm} confirmedRef={confirmedRef}>
+        <ConfirmButton
+          destructive={destructive}
+          holdDurationMs={hold ? holdDurationMs : undefined}
+          onConfirm={onConfirm}
+          confirmedRef={confirmedRef}
+        >
           {confirmLabel ?? (destructive ? "Delete" : "Confirm")}
         </ConfirmButton>
       </DialogFooter>
@@ -113,10 +146,13 @@ export function AlertDialog({
 
 function ConfirmButton({
   destructive,
+  holdDurationMs,
   onConfirm,
   confirmedRef,
   children,
 }: Pick<AlertDialogProps, "destructive" | "onConfirm"> & {
+  /** Set in hold mode. */
+  holdDurationMs?: number;
   confirmedRef: RefObject<boolean>;
   children: ReactNode;
 }) {
@@ -140,13 +176,23 @@ function ConfirmButton({
     }
   }
 
+  const variant = destructive ? "danger" : "primary";
+  if (holdDurationMs !== undefined) {
+    return (
+      <HoldToConfirmButton
+        variant={variant}
+        loading={pending}
+        holdDurationMs={holdDurationMs}
+        data-slot="alert-dialog-confirm"
+        onConfirm={() => void confirm()}
+      >
+        {children}
+      </HoldToConfirmButton>
+    );
+  }
+
   return (
-    <Button
-      variant={destructive ? "danger" : "primary"}
-      loading={pending}
-      data-slot="alert-dialog-confirm"
-      onPress={() => void confirm()}
-    >
+    <Button variant={variant} loading={pending} data-slot="alert-dialog-confirm" onPress={() => void confirm()}>
       {children}
     </Button>
   );

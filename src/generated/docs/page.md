@@ -8,7 +8,7 @@
 - Live docs: /design/components/page
 
 Every page's body, in this order: `PageHeader` (title, count, page actions)
-→ `ViewToolbar` (lists: search, filters, view switch) → `PageSummary`
+→ `ViewToolbar` (lists: search, Filter and Display together) → `PageSummary`
 (optional metrics) → content. One vertical rhythm (gap-4) and one width
 rule for the whole app; pages never invent their own outer spacing or title.
 
@@ -53,7 +53,7 @@ PageBar + Page: the title and count become the bar's h1; page actions are labell
     secondaryActions={[{ label: "Export", icon: <Download />, onPress: exportCsv }]}
     primaryAction={{ label: "New deal", onPress: openNewDeal }}
   />
-  <ViewToolbar aria-label="Deal filters" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} actions={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>
+  <ViewToolbar aria-label="Deal filters" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>
     <SearchField aria-label="Search deals" value={query} onChange={setQuery} />
     <FilterButton fields={fields} value={filters} onChange={setFilters} />
   </ViewToolbar>

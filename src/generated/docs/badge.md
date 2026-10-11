@@ -30,7 +30,7 @@ state with colour alone — the label must carry the meaning.
 |---|---|---|---|
 | `size` | `BadgeSize` | `"md"` | `sm` 20px (dense tables), `md` 24px (default). |
 | `tone` | `"neutral" \| "primary" \| "success" \| "warning" \| "danger" \| "info"` |  | Colour role. Defaults to `neutral`. |
-| `variant` | `BadgeVariant` |  | `soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot + neutral label). Deprecated: `default` → primary soft, `secondary` → neutral soft, `destructive` → danger soft. |
+| `variant` | `"soft" \| "outline" \| "dot"` |  | `soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot + neutral label). |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
 

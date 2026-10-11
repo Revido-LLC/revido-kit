@@ -21,12 +21,12 @@ export interface AlertDialogProps {
   description: ReactNode;
   /** Optional extra content (e.g. a list of affected items). */
   children?: ReactNode;
-  /** Confirm button label. Default "Confirm" ("Delete" when `destructive`). */
+  /** Confirm button label. Default "Confirm" ("Delete" when `danger`). */
   confirmLabel?: ReactNode;
   /** Cancel button label. Default "Cancel". */
   cancelLabel?: ReactNode;
   /** Irreversible action: the confirm button uses the `danger` variant. */
-  destructive?: boolean;
+  danger?: boolean;
   /**
    * How the confirm button is activated. `click` (default) is a normal press;
    * `hold` requires pressing and holding it for `holdDurationMs` while a fill
@@ -73,7 +73,7 @@ export function AlertDialog({
   children,
   confirmLabel,
   cancelLabel = "Cancel",
-  destructive = false,
+  danger = false,
   confirmMode = "click",
   holdDurationMs = DEFAULT_HOLD_DURATION_MS,
   onConfirm,
@@ -132,12 +132,12 @@ export function AlertDialog({
           {cancelLabel}
         </DialogClose>
         <ConfirmButton
-          destructive={destructive}
+          danger={danger}
           holdDurationMs={hold ? holdDurationMs : undefined}
           onConfirm={onConfirm}
           confirmedRef={confirmedRef}
         >
-          {confirmLabel ?? (destructive ? "Delete" : "Confirm")}
+          {confirmLabel ?? (danger ? "Delete" : "Confirm")}
         </ConfirmButton>
       </DialogFooter>
     </Dialog>
@@ -145,12 +145,12 @@ export function AlertDialog({
 }
 
 function ConfirmButton({
-  destructive,
+  danger,
   holdDurationMs,
   onConfirm,
   confirmedRef,
   children,
-}: Pick<AlertDialogProps, "destructive" | "onConfirm"> & {
+}: Pick<AlertDialogProps, "danger" | "onConfirm"> & {
   /** Set in hold mode. */
   holdDurationMs?: number;
   confirmedRef: RefObject<boolean>;
@@ -176,7 +176,7 @@ function ConfirmButton({
     }
   }
 
-  const variant = destructive ? "danger" : "primary";
+  const variant = danger ? "danger" : "primary";
   if (holdDurationMs !== undefined) {
     return (
       <HoldToConfirmButton

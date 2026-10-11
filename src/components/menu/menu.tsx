@@ -68,7 +68,7 @@ export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps
 /**
  * A list of actions or options in a popover: row actions, "more" buttons,
  * display options. Items support a leading icon, a trailing shortcut,
- * destructive tone, sections, separators, submenus and single/multiple
+ * danger tone, sections, separators, submenus and single/multiple
  * selection (`selectionMode`).
  *
  * Use inside `MenuTrigger` (or `SubmenuTrigger`); for right-click menus use
@@ -105,8 +105,8 @@ export interface MenuItemProps<T extends object = object> extends Omit<AriaMenuI
   shortcut?: string;
   /** Secondary line under the label. */
   description?: ReactNode;
-  /** `destructive` tints the item red (delete, remove, archive for good). */
-  tone?: "default" | "destructive";
+  /** `danger` tints the item red (delete, remove, archive for good). */
+  tone?: "default" | "danger";
   className?: string;
 }
 
@@ -136,7 +136,7 @@ export function MenuItem<T extends object>({
         "hover:bg-background-hover focus:bg-background-hover open:bg-background-hover",
         "disabled:cursor-not-allowed disabled:text-foreground-quaternary",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        tone === "destructive" && "text-destructive hover:bg-destructive-subtle focus:bg-destructive-subtle",
+        tone === "danger" && "text-destructive hover:bg-destructive-subtle focus:bg-destructive-subtle",
         className,
       )}
       {...props}
@@ -159,7 +159,7 @@ export function MenuItem<T extends object>({
               aria-hidden
               className={cn(
                 "flex shrink-0 items-center",
-                tone === "destructive" ? "text-destructive" : "text-foreground-tertiary",
+                tone === "danger" ? "text-destructive" : "text-foreground-tertiary",
               )}
             >
               {icon}

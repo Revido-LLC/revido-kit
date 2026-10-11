@@ -9,7 +9,7 @@
 
 A list of actions or options in a popover: row actions, "more" buttons,
 display options. Items support a leading icon, a trailing shortcut,
-destructive tone, sections, separators, submenus and single/multiple
+danger tone, sections, separators, submenus and single/multiple
 selection (`selectionMode`).
 
 Use inside `MenuTrigger` (or `SubmenuTrigger`); for right-click menus use
@@ -77,7 +77,7 @@ Leading icons, trailing shortcuts, destructive last and separated.
       <Menu>…</Menu>
     </SubmenuTrigger>
     <MenuSeparator />
-    <MenuItem id="delete" icon={<Trash2 />} tone="destructive">Delete</MenuItem>
+    <MenuItem id="delete" icon={<Trash2 />} tone="danger">Delete</MenuItem>
   </Menu>
 </MenuTrigger>
 ```

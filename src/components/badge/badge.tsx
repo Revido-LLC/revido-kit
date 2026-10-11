@@ -6,17 +6,9 @@ export const BADGE_TONES = ["neutral", "primary", "success", "warning", "danger"
 export type BadgeTone = (typeof BADGE_TONES)[number];
 
 export const BADGE_VARIANTS = ["soft", "outline", "dot"] as const;
-/** Kit variants plus the deprecated shadcn names the ERP still uses. */
-export type BadgeVariant = (typeof BADGE_VARIANTS)[number] | "default" | "secondary" | "destructive";
+export type BadgeVariant = (typeof BADGE_VARIANTS)[number];
 
 export type BadgeSize = "sm" | "md";
-
-/** Deprecated shadcn variants → Kit look. An explicit `tone` still wins. */
-const LEGACY: Record<"default" | "secondary" | "destructive", { variant: "soft"; tone: BadgeTone }> = {
-  default: { variant: "soft", tone: "primary" },
-  secondary: { variant: "soft", tone: "neutral" },
-  destructive: { variant: "soft", tone: "danger" },
-};
 
 const SOFT: Record<BadgeTone, string> = {
   neutral: "bg-background-active text-foreground-secondary",
@@ -64,18 +56,14 @@ const badgeBase = cva(
   },
 );
 
-/** Resolve deprecated variants to `{ variant, tone }` in Kit terms. */
+/** Fill in the defaults: soft, neutral. */
 function resolve(variant: BadgeVariant | null | undefined, tone: BadgeTone | null | undefined) {
-  if (variant && variant in LEGACY) {
-    const legacy = LEGACY[variant as keyof typeof LEGACY];
-    return { variant: legacy.variant, tone: tone ?? legacy.tone };
-  }
-  return { variant: (variant ?? "soft") as (typeof BADGE_VARIANTS)[number], tone: tone ?? "neutral" };
+  return { variant: variant ?? "soft", tone: tone ?? "neutral" };
 }
 
 /**
  * Badge class names. Exported so a non-badge element (e.g. a link chip) can
- * look like a Badge. Accepts the deprecated shadcn variant names too.
+ * look like a Badge.
  */
 export function badgeVariants({
   variant,
@@ -95,8 +83,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   ref?: Ref<HTMLSpanElement>;
   /**
    * `soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot
-   * + neutral label). Deprecated: `default` → primary soft, `secondary` →
-   * neutral soft, `destructive` → danger soft.
+   * + neutral label).
    */
   variant?: BadgeVariant | null;
   /** Colour role. Defaults to `neutral`. */

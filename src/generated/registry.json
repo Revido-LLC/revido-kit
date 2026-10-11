@@ -6,7 +6,7 @@
       "component": "AlertDialog",
       "category": "overlays",
       "status": "beta",
-      "description": "Confirmation dialog (role alertdialog) with a required title and description; `destructive` for irreversible actions.",
+      "description": "Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions.",
       "docs": "Confirmation dialog (`role=\"alertdialog\"`) for decisions that need an\nexplicit answer — usually before something destructive. Small, never closes\non backdrop click, sits above other dialogs, and focuses the safe action.\n\nUse with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks\n(use `Dialog`) and not for undoable actions (do it, then offer Undo in a toast).",
       "whenToUse": [
         "Before an irreversible or costly action: delete, send to client, revoke access.",
@@ -35,7 +35,7 @@
       ],
       "subcomponents": [],
       "controls": {
-        "destructive": {
+        "danger": {
           "type": "boolean",
           "default": true
         },
@@ -63,12 +63,12 @@
         {
           "name": "Destructive",
           "description": "Danger confirm, Cancel focused, never closes on backdrop click.",
-          "code": "<DialogTrigger>\n  <Button variant=\"danger\">Delete project</Button>\n  <AlertDialog\n    destructive\n    title=\"Delete Website redesign?\"\n    description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n    confirmLabel=\"Delete project\"\n    onConfirm={deleteProject}\n  />\n</DialogTrigger>"
+          "code": "<DialogTrigger>\n  <Button variant=\"danger\">Delete project</Button>\n  <AlertDialog\n    danger\n    title=\"Delete Website redesign?\"\n    description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n    confirmLabel=\"Delete project\"\n    onConfirm={deleteProject}\n  />\n</DialogTrigger>"
         },
         {
           "name": "Hold to confirm",
           "description": "confirmMode=\"hold\": press and hold the confirm button (mouse, touch, or Space/Enter) until the fill completes. Releasing early cancels. For irreversible actions where a stray click must not be enough.",
-          "code": "<AlertDialog\n  destructive\n  confirmMode=\"hold\"\n  holdDurationMs={1200} // default\n  title=\"Delete Website redesign?\"\n  description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n  confirmLabel=\"Delete project\"\n  onConfirm={deleteProject}\n/>"
+          "code": "<AlertDialog\n  danger\n  confirmMode=\"hold\"\n  holdDurationMs={1200} // default\n  title=\"Delete Website redesign?\"\n  description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n  confirmLabel=\"Delete project\"\n  onConfirm={deleteProject}\n/>"
         },
         {
           "name": "Async confirm",
@@ -116,7 +116,7 @@
           "name": "confirmLabel",
           "type": "ReactNode",
           "required": false,
-          "description": "Confirm button label. Default \"Confirm\" (\"Delete\" when `destructive`).",
+          "description": "Confirm button label. Default \"Confirm\" (\"Delete\" when `danger`).",
           "source": "kit"
         },
         {
@@ -128,17 +128,17 @@
           "source": "kit"
         },
         {
-          "name": "defaultOpen",
-          "type": "boolean",
-          "required": false,
-          "source": "kit"
-        },
-        {
-          "name": "destructive",
+          "name": "danger",
           "type": "boolean",
           "required": false,
           "default": "false",
           "description": "Irreversible action: the confirm button uses the `danger` variant.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
           "source": "kit"
         },
         {
@@ -420,9 +420,9 @@
         },
         {
           "name": "variant",
-          "type": "BadgeVariant",
+          "type": "\"soft\" | \"outline\" | \"dot\"",
           "required": false,
-          "description": "`soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot\n+ neutral label). Deprecated: `default` → primary soft, `secondary` →\nneutral soft, `destructive` → danger soft.",
+          "description": "`soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot\n+ neutral label).",
           "source": "kit"
         },
         {
@@ -696,14 +696,14 @@
         },
         {
           "name": "size",
-          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"default\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
           "required": false,
           "default": "\"md\"",
           "source": "kit"
         },
         {
           "name": "variant",
-          "type": "\"link\" | \"outline\" | \"default\" | \"secondary\" | \"destructive\" | \"primary\" | \"danger\" | \"ghost\"",
+          "type": "\"link\" | \"outline\" | \"primary\" | \"danger\" | \"secondary\" | \"ghost\"",
           "required": false,
           "default": "\"primary\"",
           "source": "kit"
@@ -952,7 +952,7 @@
         {
           "name": "Anatomy",
           "description": "Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card.",
-          "code": "<Card className=\"w-96\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" icon={<Pencil />}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" icon={<Copy />}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" icon={<Trash2 />} tone=\"destructive\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
+          "code": "<Card className=\"w-96\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" icon={<Pencil />}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" icon={<Copy />}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" icon={<Trash2 />} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
         },
         {
           "name": "Interactive",
@@ -3362,7 +3362,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.",
-      "docs": "A list of actions or options in a popover: row actions, \"more\" buttons,\ndisplay options. Items support a leading icon, a trailing shortcut,\ndestructive tone, sections, separators, submenus and single/multiple\nselection (`selectionMode`).\n\nUse inside `MenuTrigger` (or `SubmenuTrigger`); for right-click menus use\n`ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for\nnavigation lists (use links).",
+      "docs": "A list of actions or options in a popover: row actions, \"more\" buttons,\ndisplay options. Items support a leading icon, a trailing shortcut,\ndanger tone, sections, separators, submenus and single/multiple\nselection (`selectionMode`).\n\nUse inside `MenuTrigger` (or `SubmenuTrigger`); for right-click menus use\n`ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for\nnavigation lists (use links).",
       "whenToUse": [
         "Row and record actions behind a \"more\" button.",
         "Display options (group by, visible properties) with selection.",
@@ -3420,7 +3420,7 @@
         {
           "name": "Row actions",
           "description": "Leading icons, trailing shortcuts, destructive last and separated.",
-          "code": "<MenuTrigger>\n  <Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\"><Ellipsis /></Button>\n  <Menu onAction={(key) => run(key)}>\n    <MenuItem id=\"edit\" icon={<Pencil />} shortcut=\"E\">Edit</MenuItem>\n    <SubmenuTrigger>\n      <MenuItem>Move to</MenuItem>\n      <Menu>…</Menu>\n    </SubmenuTrigger>\n    <MenuSeparator />\n    <MenuItem id=\"delete\" icon={<Trash2 />} tone=\"destructive\">Delete</MenuItem>\n  </Menu>\n</MenuTrigger>"
+          "code": "<MenuTrigger>\n  <Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\"><Ellipsis /></Button>\n  <Menu onAction={(key) => run(key)}>\n    <MenuItem id=\"edit\" icon={<Pencil />} shortcut=\"E\">Edit</MenuItem>\n    <SubmenuTrigger>\n      <MenuItem>Move to</MenuItem>\n      <Menu>…</Menu>\n    </SubmenuTrigger>\n    <MenuSeparator />\n    <MenuItem id=\"delete\" icon={<Trash2 />} tone=\"danger\">Delete</MenuItem>\n  </Menu>\n</MenuTrigger>"
         },
         {
           "name": "Selection",
@@ -6064,13 +6064,6 @@
           "type": "ComponentType<{ className?: string; \"aria-hidden\"?: boolean; }>",
           "required": false,
           "description": "Optional leading icon next to the label.",
-          "source": "kit"
-        },
-        {
-          "name": "sublabel",
-          "type": "ReactNode",
-          "required": false,
-          "deprecated": "Prefer `detail`.",
           "source": "kit"
         },
         {

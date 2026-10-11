@@ -10,7 +10,7 @@ export const { meta, examples } = defineExamples(
     component: "AlertDialog",
     category: "overlays",
     status: "beta",
-    description: "Confirmation dialog (role alertdialog) with a required title and description; `destructive` for irreversible actions.",
+    description: "Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions.",
     whenToUse: [
       "Before an irreversible or costly action: delete, send to client, revoke access.",
       "When the user must explicitly choose before continuing.",
@@ -27,7 +27,7 @@ export const { meta, examples } = defineExamples(
     tokens: ["popover", "overlay", "destructive-subtle", "z-confirmation"],
     related: ["Dialog", "Button", "HoldToConfirmButton", "Toaster"],
     controls: {
-      destructive: { type: "boolean", default: true },
+      danger: { type: "boolean", default: true },
       holdToConfirm: {
         type: "boolean",
         default: false,
@@ -36,21 +36,21 @@ export const { meta, examples } = defineExamples(
       holdDurationMs: { type: "number", default: 1200, min: 300, max: 5000, step: 100, description: "Hold time in ms (hold mode)" },
       title: { type: "text", default: "Delete this project?" },
     },
-    playground: ({ destructive, holdToConfirm, holdDurationMs, title }) => (
+    playground: ({ danger, holdToConfirm, holdDurationMs, title }) => (
       <DialogTrigger>
-        <Button variant={destructive ? "danger" : "primary"}>{destructive ? "Delete" : "Publish"}</Button>
+        <Button variant={danger ? "danger" : "primary"}>{danger ? "Delete" : "Publish"}</Button>
         <AlertDialog
           title={title}
           description="Its tasks, files and time entries are removed for everyone. This can't be undone."
-          destructive={destructive}
+          danger={danger}
           confirmMode={holdToConfirm ? "hold" : "click"}
           holdDurationMs={holdDurationMs}
         />
       </DialogTrigger>
     ),
-    playgroundCode: ({ destructive, holdToConfirm, holdDurationMs, title }) => {
+    playgroundCode: ({ danger, holdToConfirm, holdDurationMs, title }) => {
       const attrs = [
-        destructive && "destructive",
+        danger && "danger",
         `title=${JSON.stringify(title)}`,
         `description="Its tasks, files and time entries are removed for everyone. This can't be undone."`,
         holdToConfirm && 'confirmMode="hold"',
@@ -58,7 +58,7 @@ export const { meta, examples } = defineExamples(
         "onConfirm={deleteProject}",
       ].filter(Boolean);
       return `<DialogTrigger>
-  <Button variant="${destructive ? "danger" : "primary"}">${destructive ? "Delete" : "Publish"}</Button>
+  <Button variant="${danger ? "danger" : "primary"}">${danger ? "Delete" : "Publish"}</Button>
   <AlertDialog
 ${attrs.map((a) => `    ${a}`).join("\n")}
   />
@@ -73,7 +73,7 @@ ${attrs.map((a) => `    ${a}`).join("\n")}
         <DialogTrigger>
           <Button variant="danger">Delete project</Button>
           <AlertDialog
-            destructive
+            danger
             title="Delete Website redesign?"
             description="Its 48 tasks and all time entries are removed for everyone. This can't be undone."
             confirmLabel="Delete project"
@@ -83,7 +83,7 @@ ${attrs.map((a) => `    ${a}`).join("\n")}
       code: `<DialogTrigger>
   <Button variant="danger">Delete project</Button>
   <AlertDialog
-    destructive
+    danger
     title="Delete Website redesign?"
     description="Its 48 tasks are removed for everyone. This can't be undone."
     confirmLabel="Delete project"
@@ -99,7 +99,7 @@ ${attrs.map((a) => `    ${a}`).join("\n")}
         <DialogTrigger>
           <Button variant="danger">Delete project</Button>
           <AlertDialog
-            destructive
+            danger
             confirmMode="hold"
             title="Delete Website redesign?"
             description="Its 48 tasks and all time entries are removed for everyone. This can't be undone."
@@ -108,7 +108,7 @@ ${attrs.map((a) => `    ${a}`).join("\n")}
         </DialogTrigger>
       ),
       code: `<AlertDialog
-  destructive
+  danger
   confirmMode="hold"
   holdDurationMs={1200} // default
   title="Delete Website redesign?"

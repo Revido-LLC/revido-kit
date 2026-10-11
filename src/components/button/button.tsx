@@ -30,10 +30,6 @@ export const buttonVariants = cva(
         ghost: "text-foreground hover:bg-background-hover",
         danger: "bg-destructive-subtle text-destructive hover:bg-destructive/20",
         link: "h-auto rounded-none px-0 text-primary-text underline-offset-4 hover:underline",
-        /** @deprecated use `primary` */
-        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
-        /** @deprecated use `danger` */
-        destructive: "bg-destructive-subtle text-destructive hover:bg-destructive/20",
       },
       size: {
         xs: "h-6 px-2.5 text-xs",
@@ -44,8 +40,6 @@ export const buttonVariants = cva(
         "icon-sm": "size-control-compact",
         icon: "size-control",
         "icon-lg": "size-9",
-        /** @deprecated use `md` */
-        default: "h-control px-3.5 text-body",
       },
     },
     compoundVariants: [

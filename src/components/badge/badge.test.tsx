@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { Badge, badgeVariants } from "./badge";
+import { BADGE_VARIANTS, Badge, badgeVariants } from "./badge";
 
 afterEach(cleanup);
 
@@ -36,13 +36,12 @@ describe("Badge", () => {
     expect(badge.className).toContain("text-foreground-secondary");
   });
 
-  it("maps the deprecated shadcn variants to tones", () => {
-    expect(badgeVariants({ variant: "default" })).toContain("bg-primary-subtle");
-    expect(badgeVariants({ variant: "secondary" })).toContain("bg-background-active");
-    expect(badgeVariants({ variant: "destructive" })).toContain("bg-destructive-subtle");
+  it("has one vocabulary: soft / outline / dot variants × tones (no shadcn aliases)", () => {
+    expect(BADGE_VARIANTS).toEqual(["soft", "outline", "dot"]);
+    expect(badgeVariants({ tone: "primary" })).toContain("bg-primary-subtle");
+    expect(badgeVariants({ tone: "danger" })).toContain("bg-destructive-subtle");
     expect(badgeVariants({ variant: "outline" })).toContain("border-border");
-    // An explicit tone wins over the legacy mapping.
-    expect(badgeVariants({ variant: "default", tone: "success" })).toContain("bg-success-subtle");
+    expect(badgeVariants({})).toContain("bg-background-active");
   });
 
   it("lets className override colours (legacy call sites)", () => {

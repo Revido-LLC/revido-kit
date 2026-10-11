@@ -45,8 +45,8 @@ props merged in. That keeps it usable both inside React Aria triggers
 | `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too. |
 | `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "default" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` |  |
-| `variant` | `"link" \| "outline" \| "default" \| "secondary" \| "destructive" \| "primary" \| "danger" \| "ghost"` | `"primary"` |  |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` |  |
+| `variant` | `"link" \| "outline" \| "primary" \| "danger" \| "secondary" \| "ghost"` | `"primary"` |  |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
 

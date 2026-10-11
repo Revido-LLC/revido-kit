@@ -9,7 +9,7 @@
         "name": "alert-dialog",
         "type": "registry:ui",
         "title": "AlertDialog",
-        "description": "Confirmation dialog (role alertdialog) with a required title and description; `destructive` for irreversible actions."
+        "description": "Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions."
       },
       {
         "name": "avatar",
@@ -313,7 +313,7 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "AlertDialog",
-      "description": "Confirmation dialog (role alertdialog) with a required title and description; `destructive` for irreversible actions.",
+      "description": "Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions.",
       "dependencies": [
         "@revido-llc/kit"
       ],
@@ -326,7 +326,7 @@
         {
           "path": "components/alert-dialog.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/alert-dialog\nimport { AlertDialog } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"danger\">Delete project</Button>\n      <AlertDialog\n        destructive\n        title=\"Delete Website redesign?\"\n        description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n        confirmLabel=\"Delete project\"\n        onConfirm={deleteProject}\n      />\n    </DialogTrigger>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/alert-dialog\nimport { AlertDialog } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"danger\">Delete project</Button>\n      <AlertDialog\n        danger\n        title=\"Delete Website redesign?\"\n        description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n        confirmLabel=\"Delete project\"\n        onConfirm={deleteProject}\n      />\n    </DialogTrigger>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -487,7 +487,7 @@
         {
           "path": "components/card.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/card\nimport { Card } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-96\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" icon={<Pencil />}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" icon={<Copy />}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" icon={<Trash2 />} tone=\"destructive\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/card\nimport { Card } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Card className=\"w-96\">\n      <CardHeader>\n        <CardTitle>Open proposals</CardTitle>\n        <CardDescription>Sent in the last 30 days</CardDescription>\n        <CardAction>\n          <MenuTrigger>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontal />\n            </Button>\n            <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n              <MenuItem id=\"edit\" icon={<Pencil />}>Edit</MenuItem>\n              <MenuItem id=\"duplicate\" icon={<Copy />}>Duplicate</MenuItem>\n              <MenuSeparator />\n              <MenuItem id=\"delete\" icon={<Trash2 />} tone=\"danger\">Delete</MenuItem>\n            </Menu>\n          </MenuTrigger>\n        </CardAction>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-3\">\n        <div className=\"flex items-baseline gap-2\">\n          <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n          <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n        </div>\n        <div className=\"flex items-center justify-between\">\n          <AvatarGroup max={3} size=\"sm\">\n            <Avatar name=\"Ana Silva\" />\n            <Avatar name=\"Bram de Vries\" />\n            <Avatar name=\"Chloé Martin\" />\n            <Avatar name=\"Daan Jansen\" />\n          </AvatarGroup>\n          <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n        <Button size=\"sm\">Review</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -958,7 +958,7 @@
         {
           "path": "components/menu.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/menu\nimport { Menu } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <MenuTrigger>\n      <Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\"><Ellipsis /></Button>\n      <Menu onAction={(key) => run(key)}>\n        <MenuItem id=\"edit\" icon={<Pencil />} shortcut=\"E\">Edit</MenuItem>\n        <SubmenuTrigger>\n          <MenuItem>Move to</MenuItem>\n          <Menu>…</Menu>\n        </SubmenuTrigger>\n        <MenuSeparator />\n        <MenuItem id=\"delete\" icon={<Trash2 />} tone=\"destructive\">Delete</MenuItem>\n      </Menu>\n    </MenuTrigger>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/menu\nimport { Menu } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <MenuTrigger>\n      <Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\"><Ellipsis /></Button>\n      <Menu onAction={(key) => run(key)}>\n        <MenuItem id=\"edit\" icon={<Pencil />} shortcut=\"E\">Edit</MenuItem>\n        <SubmenuTrigger>\n          <MenuItem>Move to</MenuItem>\n          <Menu>…</Menu>\n        </SubmenuTrigger>\n        <MenuSeparator />\n        <MenuItem id=\"delete\" icon={<Trash2 />} tone=\"danger\">Delete</MenuItem>\n      </Menu>\n    </MenuTrigger>\n  );\n}\n"
         }
       ],
       "meta": {

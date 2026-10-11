@@ -10,8 +10,6 @@ export interface StatCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "tit
   value: ReactNode;
   /** Optional context under the value (period, unit, delta). */
   detail?: ReactNode;
-  /** @deprecated Prefer `detail`. */
-  sublabel?: ReactNode;
   /** Optional leading icon next to the label. */
   icon?: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
   /** Extra classes on the value (e.g. `text-success`). */
@@ -27,14 +25,12 @@ export function StatCard({
   label,
   value,
   detail,
-  sublabel,
   icon: Icon,
   valueClassName,
   className,
   ref,
   ...props
 }: StatCardProps) {
-  const context = detail ?? sublabel;
   return (
     <Card
       ref={ref}
@@ -49,7 +45,7 @@ export function StatCard({
       <p className={cn("break-words text-xl font-semibold tabular-nums text-foreground", valueClassName)}>
         {value}
       </p>
-      {context != null ? <div className="text-xs text-foreground-tertiary">{context}</div> : null}
+      {detail != null ? <div className="text-xs text-foreground-tertiary">{detail}</div> : null}
     </Card>
   );
 }

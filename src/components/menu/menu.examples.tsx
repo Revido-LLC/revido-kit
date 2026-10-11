@@ -51,7 +51,7 @@ export const { meta, examples } = defineExamples(
             Duplicate
           </MenuItem>
           <MenuSeparator />
-          <MenuItem icon={<Trash2 />} tone="destructive">
+          <MenuItem icon={<Trash2 />} tone="danger">
             Delete
           </MenuItem>
         </Menu>
@@ -82,7 +82,7 @@ export const { meta, examples } = defineExamples(
               </Menu>
             </SubmenuTrigger>
             <MenuSeparator />
-            <MenuItem icon={<Trash2 />} tone="destructive">
+            <MenuItem icon={<Trash2 />} tone="danger">
               Delete
             </MenuItem>
           </Menu>
@@ -97,7 +97,7 @@ export const { meta, examples } = defineExamples(
       <Menu>…</Menu>
     </SubmenuTrigger>
     <MenuSeparator />
-    <MenuItem id="delete" icon={<Trash2 />} tone="destructive">Delete</MenuItem>
+    <MenuItem id="delete" icon={<Trash2 />} tone="danger">Delete</MenuItem>
   </Menu>
 </MenuTrigger>`,
     },
@@ -156,7 +156,7 @@ function ContextMenuExample() {
         <MenuItem icon={<Pencil />}>Open</MenuItem>
         <MenuItem icon={<Copy />}>Copy link</MenuItem>
         <MenuSeparator />
-        <MenuItem icon={<Trash2 />} tone="destructive">
+        <MenuItem icon={<Trash2 />} tone="danger">
           Delete
         </MenuItem>
       </ContextMenu>

@@ -9,14 +9,14 @@ afterEach(cleanup);
 
 describe("AlertDialog", () => {
   it("is an alertdialog named by its title and described by its description", () => {
-    render(<AlertDialog isOpen title="Delete project?" description="This cannot be undone." destructive />);
+    render(<AlertDialog isOpen title="Delete project?" description="This cannot be undone." danger />);
     const dialog = screen.getByRole("alertdialog", { name: "Delete project?" });
     expect(dialog).toHaveAccessibleDescription("This cannot be undone.");
     expect(document.querySelector('[data-slot="dialog-overlay"]')?.className).toContain("z-confirmation");
   });
 
-  it("uses the danger variant for destructive confirms and focuses Cancel", () => {
-    render(<AlertDialog isOpen title="Delete project?" description="Gone for good." destructive />);
+  it("uses the danger variant for danger confirms and focuses Cancel", () => {
+    render(<AlertDialog isOpen title="Delete project?" description="Gone for good." danger />);
     const confirm = screen.getByRole("button", { name: "Delete" });
     expect(confirm).toHaveAttribute("data-variant", "danger");
     expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
@@ -47,7 +47,7 @@ describe("AlertDialog", () => {
         defaultOpen
         title="Delete?"
         description="Really."
-        destructive
+        danger
         onCancel={onCancel}
         onOpenChange={onOpenChange}
         onConfirm={() => new Promise<void>((r) => (resolve = r))}
@@ -67,7 +67,7 @@ describe("AlertDialog", () => {
     try {
       const onConfirm = vi.fn();
       render(
-        <AlertDialog defaultOpen destructive confirmMode="hold" holdDurationMs={800} title="Delete?" description="Gone." onConfirm={onConfirm} />,
+        <AlertDialog defaultOpen danger confirmMode="hold" holdDurationMs={800} title="Delete?" description="Gone." onConfirm={onConfirm} />,
       );
       const confirm = screen.getByRole("button", { name: "Delete" });
       expect(confirm).toHaveAccessibleDescription("Press and hold for 0.8 seconds to confirm.");
@@ -93,7 +93,7 @@ describe("AlertDialog", () => {
   });
 
   it("keeps the plain click confirm by default (no hold hint)", () => {
-    render(<AlertDialog isOpen title="Delete?" description="Gone." destructive />);
+    render(<AlertDialog isOpen title="Delete?" description="Gone." danger />);
     expect(document.querySelector('[data-slot="alert-dialog-hold-hint"]')).toBeNull();
     expect(screen.getByRole("button", { name: "Delete" })).not.toHaveAccessibleDescription();
   });

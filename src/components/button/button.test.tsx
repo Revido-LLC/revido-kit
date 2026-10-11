@@ -77,8 +77,8 @@ describe("Button", () => {
   });
 
   it("maps deprecated variant names to the Kit look", () => {
-    expect(buttonVariants({ variant: "default" })).toContain("bg-primary");
-    expect(buttonVariants({ variant: "destructive" })).toContain("bg-destructive-subtle");
-    expect(buttonVariants({ size: "default" })).toContain("h-control");
+    expect(buttonVariants({ variant: "primary" })).toContain("bg-primary");
+    expect(buttonVariants({ variant: "danger" })).toContain("bg-destructive-subtle");
+    expect(buttonVariants({ size: "md" })).toContain("h-control");
   });
 });

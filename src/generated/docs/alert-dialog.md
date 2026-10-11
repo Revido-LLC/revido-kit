@@ -1,6 +1,6 @@
 # AlertDialog
 
-> Confirmation dialog (role alertdialog) with a required title and description; `destructive` for irreversible actions.
+> Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions.
 
 - Status: **beta**
 - Category: Overlays
@@ -39,10 +39,10 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 | `cancelLabel` | `ReactNode` | `"Cancel"` | Cancel button label. Default "Cancel". |
 | `children` | `ReactNode` |  | Optional extra content (e.g. a list of affected items). |
 | `className` | `string` |  |  |
-| `confirmLabel` | `ReactNode` |  | Confirm button label. Default "Confirm" ("Delete" when `destructive`). |
+| `confirmLabel` | `ReactNode` |  | Confirm button label. Default "Confirm" ("Delete" when `danger`). |
 | `confirmMode` | `"click" \| "hold"` | `"click"` | How the confirm button is activated. `click` (default) is a normal press; `hold` requires pressing and holding it for `holdDurationMs` while a fill shows progress (or holding Space/Enter) — for irreversible actions like Delete. Releasing early cancels. Screen-reader activation (no hold possible) confirms immediately. |
+| `danger` | `boolean` | `false` | Irreversible action: the confirm button uses the `danger` variant. |
 | `defaultOpen` | `boolean` |  |  |
-| `destructive` | `boolean` | `false` | Irreversible action: the confirm button uses the `danger` variant. |
 | `holdDurationMs` | `number` | `1200` | Hold time in milliseconds for `confirmMode="hold"`. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
 | `onCancel` | `(() => void)` |  | Runs when the user cancels: the Cancel button, or Escape when controlled with `isOpen`. Inside a `DialogTrigger`, Escape is reported by the trigger's `onOpenChange`. |
@@ -59,7 +59,7 @@ Danger confirm, Cancel focused, never closes on backdrop click.
 <DialogTrigger>
   <Button variant="danger">Delete project</Button>
   <AlertDialog
-    destructive
+    danger
     title="Delete Website redesign?"
     description="Its 48 tasks are removed for everyone. This can't be undone."
     confirmLabel="Delete project"
@@ -74,7 +74,7 @@ confirmMode="hold": press and hold the confirm button (mouse, touch, or Space/En
 
 ```tsx
 <AlertDialog
-  destructive
+  danger
   confirmMode="hold"
   holdDurationMs={1200} // default
   title="Delete Website redesign?"

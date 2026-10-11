@@ -60,7 +60,7 @@ Header (title, description, action), content and footer. The parts own the paddi
           <MenuItem id="edit" icon={<Pencil />}>Edit</MenuItem>
           <MenuItem id="duplicate" icon={<Copy />}>Duplicate</MenuItem>
           <MenuSeparator />
-          <MenuItem id="delete" icon={<Trash2 />} tone="destructive">Delete</MenuItem>
+          <MenuItem id="delete" icon={<Trash2 />} tone="danger">Delete</MenuItem>
         </Menu>
       </MenuTrigger>
     </CardAction>

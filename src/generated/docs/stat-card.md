@@ -28,7 +28,6 @@ interactive cards (use `Card variant="interactive"`).
 | `value` (required) | `ReactNode` |  | The number or short value — use tabular numerals via the default styles. |
 | `detail` | `ReactNode` |  | Optional context under the value (period, unit, delta). |
 | `icon` | `ComponentType<{ className?: string; "aria-hidden"?: boolean; }>` |  | Optional leading icon next to the label. |
-| `sublabel` | `ReactNode` |  | **Deprecated:** Prefer `detail`.. |
 | `valueClassName` | `string` |  | Extra classes on the value (e.g. `text-success`). |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |

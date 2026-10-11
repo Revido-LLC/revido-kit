@@ -7,7 +7,7 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "AlertDialog",
-      "description": "Confirmation dialog (role alertdialog) with a required title and description; `destructive` for irreversible actions."
+      "description": "Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions."
     },
     {
       "name": "avatar",

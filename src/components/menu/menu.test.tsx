@@ -28,7 +28,7 @@ function Actions({ onAction }: { onAction?: (key: Key) => void }) {
           Duplicate
         </MenuItem>
         <MenuSeparator />
-        <MenuItem id="delete" tone="destructive">
+        <MenuItem id="delete" tone="danger">
           Delete
         </MenuItem>
       </Menu>
@@ -50,11 +50,11 @@ describe("Menu", () => {
     expect(popover.style.zIndex).toBe("");
   });
 
-  it("renders shortcuts and the destructive tone", () => {
+  it("renders shortcuts and the danger tone", () => {
     render(<Actions />);
     fireEvent.click(screen.getByRole("button", { name: "Actions" }));
     expect(screen.getByRole("menuitem", { name: /Duplicate/ })).toHaveTextContent("⌘D");
-    expect(screen.getByRole("menuitem", { name: /Delete/ })).toHaveAttribute("data-tone", "destructive");
+    expect(screen.getByRole("menuitem", { name: /Delete/ })).toHaveAttribute("data-tone", "danger");
   });
 
   it("moves focus with arrow keys and runs the action on Enter", async () => {

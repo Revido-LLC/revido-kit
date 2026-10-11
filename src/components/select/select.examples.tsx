@@ -28,7 +28,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Select",
     category: "forms",
-    status: "beta",
+    status: "stable",
     description: "Pick one option from a popover list: 32px trigger, 28px rows with a check, optional status dot/icon, descriptions and sections.",
     whenToUse: ["More than ~5 options, or when space is tight (status, owner, category)."],
     whenNotToUse: [

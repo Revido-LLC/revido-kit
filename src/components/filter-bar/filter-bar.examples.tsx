@@ -17,7 +17,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "FilterBar",
     category: "navigation",
-    status: "beta",
+    status: "stable",
     description: "Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters.",
     whenToUse: [
       "Narrowing a list or board by properties (status, assignee, priority…).",

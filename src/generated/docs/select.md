@@ -2,7 +2,7 @@
 
 > Pick one option from a popover list: 32px trigger, 28px rows with a check, optional status dot/icon, descriptions and sections.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Forms
 - Import: `import { Select, SelectItem, SelectSection } from "@revido-llc/kit";`
 - Live docs: /design/components/select

@@ -156,4 +156,54 @@ describe("FilterBar", () => {
     expect(isFilterActive({ values: [] })).toBe(false);
     expect(isFilterActive({ values: ["x"] })).toBe(true);
   });
+  it("edits a free-value field with its own control and labels the chip with formatValue", () => {
+    const onChange = vi.fn();
+    const fields: FilterField[] = [
+      {
+        id: "minPoints",
+        label: "Min points",
+        options: [],
+        renderValueControl: ({ value, onValueChange }) => (
+          <input aria-label="Minimum points" value={value} onChange={(e) => onValueChange(e.target.value)} />
+        ),
+        formatValue: (v) => `≥ ${v} SP`,
+      },
+    ];
+    function Free() {
+      const [value, setValue] = useState<FilterValue>({});
+      return <FilterBar fields={fields} value={value} onChange={(n) => { setValue(n); onChange(n); }} />;
+    }
+    render(<Free />);
+    press(screen.getByRole("button", { name: "Filter" }));
+    fireEvent.change(screen.getByLabelText("Minimum points"), { target: { value: "5" } });
+    expect(onChange).toHaveBeenLastCalledWith({ minPoints: { operator: "is", values: ["5"] } });
+    expect(screen.getByRole("group", { name: /Min points is ≥ 5 SP/, hidden: true })).toBeInTheDocument();
+  });
+
+  it("does not count a field at its default values as an active filter", () => {
+    const fields: FilterField[] = [{ ...FIELDS[0]!, defaultValues: ["todo", "doing"] }];
+    render(<FilterBar fields={fields} value={{ status: { values: ["doing", "todo"] } }} onChange={() => {}} />);
+    expect(screen.getByRole("button", { name: "Filter" })).not.toHaveAttribute("data-active");
+    expect(screen.queryByRole("group", { name: "Active filters" })).toBeNull();
+  });
+
+  it("pages remote search results and shows a search error", () => {
+    const onNext = vi.fn();
+    const fields: FilterField[] = [
+      {
+        id: "member",
+        label: "Member",
+        options: [{ value: "a", label: "Ana" }],
+        onSearchChange: () => {},
+        searchError: "Search is unavailable",
+        pagination: { hasNext: true, hasPrevious: false, onNext, onPrevious: () => {} },
+      },
+    ];
+    render(<FilterBar fields={fields} value={{}} onChange={() => {}} />);
+    press(screen.getByRole("button", { name: "Filter" }));
+    expect(valuesPane().getByRole("alert")).toHaveTextContent("Search is unavailable");
+    expect(valuesPane().getByRole("button", { name: "Previous results" })).toBeDisabled();
+    press(valuesPane().getByRole("button", { name: "Next results" }));
+    expect(onNext).toHaveBeenCalled();
+  });
 });

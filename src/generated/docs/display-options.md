@@ -7,13 +7,13 @@
 - Import: `import { DisplayOptions } from "@revido-llc/kit";`
 - Live docs: /design/components/display-options
 
-Everything about how a list looks, in one place (Linear's Display): the
-**layout** (Board / List) across the top, then sections on the left —
-Grouping, Ordering, Properties, Options — each with its current setting,
-and the highlighted section's choices on the right. Pass only what the view
-supports; missing sections don't show. The **Display** button turns cobalt
-with a dot once anything differs from the view's defaults; the footer
-offers **Reset to default**.
+Everything about how a list looks, in one compact panel (Linear's Display):
+one row per setting, every choice a dropdown — **Layout** (Board / List),
+**Grouping**, **Ordering** (with a direction button) — then on/off view
+**options** as switches and row **properties** as toggle chips. Pass
+only what the view supports; missing settings don't show. The **Display**
+button turns cobalt with a dot once anything differs from the view's
+defaults, and the panel then offers **Reset to default**.
 
 Controlled — persist `value` per view (URL / cookie / user settings). Put it
 last in the `ViewToolbar` actions. Filtering is `FilterButton`.
@@ -31,7 +31,8 @@ last in the `ViewToolbar` actions. Filtering is `FilterButton`.
 ## Keyboard
 
 - Enter / Space — open
-- Tab — move through grouping, switches and property pills
+- Tab — move through the layout, the grouping and ordering selects, the direction button, switches and property pills
+- Enter / Space on a select — open its options
 - Escape — close
 
 ## Props
@@ -44,10 +45,10 @@ last in the `ViewToolbar` actions. Filtering is `FilterButton`.
 | `className` | `string` |  |  |
 | `groupOptions` | `readonly DisplayChoice[]` |  | Fields a list can be grouped by ("No grouping" is always offered). |
 | `label` | `string` | `"Display"` |  |
-| `layouts` | `readonly DisplayChoice[]` |  | Layouts of the same data (Board / List): a segment across the top of the panel. |
-| `orderings` | `readonly DisplayChoice[]` |  | Fields a list can be ordered by; the direction is chosen under the list. |
+| `layouts` | `readonly DisplayChoice[]` |  | Layouts of the same data (Board / List): the first setting row, with each layout's icon. |
+| `orderings` | `readonly DisplayChoice[]` |  | Fields a list can be ordered by; a button beside the select flips the direction. |
 | `properties` | `readonly DisplayChoice[]` | `[]` | Row / card properties the user can show or hide. |
-| `toggles` | `readonly DisplayChoice[]` |  | On/off view options, e.g. "Show archived". |
+| `toggles` | `readonly DisplayChoice[]` | `[]` | On/off view options, e.g. "Show archived". |
 
 ## Examples
 

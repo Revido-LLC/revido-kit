@@ -47,7 +47,7 @@ export const { meta, examples } = defineExamples(
       "The single Display control at the end of every list page's ViewToolbar — layout, grouping and ordering live here, not in separate buttons.",
     ],
     whenNotToUse: ["Filtering — use FilterBar.", "App-wide preferences — put them in settings.", "A view switch that is the page's main control (calendar Day / Week) — use SegmentedControl."],
-    keyboard: ["Enter / Space — open", "Tab — move through grouping, switches and property pills", "Escape — close"],
+    keyboard: ["Enter / Space — open", "Tab — move through the layout, the grouping and ordering selects, the direction button, switches and property pills", "Enter / Space on a select — open its options", "Escape — close"],
     tokens: ["primary-subtle", "primary-text", "secondary", "border"],
     related: ["ViewToolbar", "FilterBar", "SegmentedControl"],
     controls: { custom: { type: "boolean", default: false, description: "Start customised" } },

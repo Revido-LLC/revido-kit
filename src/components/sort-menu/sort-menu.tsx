@@ -51,7 +51,7 @@ export function SortMenu({ options, value, onChange, defaultValue, label = "Sort
   return (
     <MenuTrigger>
       <Button
-        variant="ghost"
+        variant="outline"
         size="sm"
         data-active={isCustom || undefined}
         aria-label={isCustom ? `${label}: ${current?.label}, ${directionWord}` : `${label}: default order`}

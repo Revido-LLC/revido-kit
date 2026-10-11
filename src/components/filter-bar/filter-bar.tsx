@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronRight, ListFilter, X } from "lucide-react";
+import { ArrowLeft, Check, ChevronRight, ListFilter, X } from "lucide-react";
 import { useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
 import { viewControlClass } from "../../lib/view-control";
@@ -42,8 +42,23 @@ export interface FilterField {
    * locally and reports the query; pass the results back as `options`.
    */
   onSearchChange?: (query: string) => void;
+  /** The remote search query, when the app owns it (kept across reopening). */
+  searchValue?: string;
   /** Results for a remote search are loading. */
   loading?: boolean;
+  /** A remote search failed — shown above the results. */
+  searchError?: string;
+  /** Remote results come in pages. */
+  pagination?: { hasNext: boolean; hasPrevious: boolean; onNext: () => void; onPrevious: () => void };
+  /**
+   * A free value instead of an option list (a number, a date): renders this
+   * control in the picker and the chip. One value per field.
+   */
+  renderValueControl?: (props: { value: string; onValueChange: (value: string) => void }) => ReactNode;
+  /** Label for a value that isn't one of `options` (free values, remote ids). */
+  formatValue?: (value: string) => string;
+  /** The view's baseline: these values don't count as an active filter (no chip, no count). */
+  defaultValues?: readonly string[];
 }
 
 export type FilterOperator = "is" | "is-not";
@@ -62,8 +77,16 @@ export function isFilterActive(clause: FilterClause | undefined): clause is Filt
   return Boolean(clause && clause.values.length > 0);
 }
 
+/** True when a field's clause differs from nothing and from the field's `defaultValues`. */
+export function isFieldActive(field: FilterField, clause: FilterClause | undefined): clause is FilterClause {
+  if (!isFilterActive(clause)) return false;
+  const defaults = field.defaultValues;
+  if (!defaults || (clause.operator ?? "is") !== "is") return true;
+  return defaults.length !== clause.values.length || !clause.values.every((v) => defaults.includes(v));
+}
+
 function summary(field: FilterField, values: string[]) {
-  const labels = values.map((v) => field.options.find((o) => o.value === v)?.label ?? v);
+  const labels = values.map((v) => field.options.find((o) => o.value === v)?.label ?? field.formatValue?.(v) ?? v);
   if (labels.length <= 2) return labels.join(", ");
   return `${labels.slice(0, 2).join(", ")} +${labels.length - 2}`;
 }
@@ -89,6 +112,7 @@ function OptionList({
   field,
   clause,
   onToggle,
+  onSetValues,
   onClear,
   onBack,
   inputRef,
@@ -98,6 +122,8 @@ function OptionList({
   field: FilterField;
   clause: FilterClause | undefined;
   onToggle: (value: string) => void;
+  /** Replace the field's values (free-value controls). */
+  onSetValues: (values: string[]) => void;
   onClear?: () => void;
   /** ArrowLeft / Backspace in an empty search hands focus back (two-pane picker). */
   onBack?: () => void;
@@ -106,9 +132,21 @@ function OptionList({
   /** Stretch to the parent's height (picker pane) instead of a 288px list. */
   fill?: boolean;
 }) {
-  const [query, setQuery] = useState("");
+  const [localQuery, setQuery] = useState("");
+  const query = field.searchValue ?? localQuery;
   const selected = clause?.values ?? [];
   const multiple = field.multiple !== false;
+  if (field.renderValueControl) {
+    return (
+      <div data-slot="filter-value-control" className={cn("flex flex-col gap-2 p-3", fill && "h-full min-h-0")}>
+        <span className="text-xs font-medium text-foreground-tertiary">{field.label}</span>
+        {field.renderValueControl({
+          value: selected[0] ?? "",
+          onValueChange: (next) => onSetValues(next ? [next] : []),
+        })}
+      </div>
+    );
+  }
   return (
     <Command shouldFilter={!field.onSearchChange} className={cn("bg-transparent", fill && "h-full min-h-0")}>
       <CommandInput
@@ -127,8 +165,13 @@ function OptionList({
           }
         }}
       />
+      {field.searchError ? (
+        <p role="alert" className="border-b border-border-subtle px-3 py-2 text-xs text-destructive">
+          {field.searchError}
+        </p>
+      ) : null}
       <CommandList className={cn(fill ? "max-h-none min-h-0 flex-1" : "max-h-72")}>
-        <CommandEmpty>{field.loading ? "Loading…" : (field.emptyMessage ?? "No matching options.")}</CommandEmpty>
+        <CommandEmpty>{field.loading ? "Loading options…" : (field.emptyMessage ?? "No matching options.")}</CommandEmpty>
         <CommandGroup heading={multiple ? `${field.label} · any of` : field.label}>
           {field.options.map((option) => {
             const isSelected = selected.includes(option.value);
@@ -162,6 +205,16 @@ function OptionList({
           })}
         </CommandGroup>
       </CommandList>
+      {field.pagination ? (
+        <div className="flex h-9 shrink-0 items-center justify-end gap-1 border-t border-border-subtle px-2">
+          <Button variant="ghost" size="xs" disabled={!field.pagination.hasPrevious || field.loading} onPress={field.pagination.onPrevious} aria-label="Previous results">
+            Previous
+          </Button>
+          <Button variant="ghost" size="xs" disabled={!field.pagination.hasNext || field.loading} onPress={field.pagination.onNext} aria-label="Next results">
+            Next
+          </Button>
+        </div>
+      ) : null}
       {selected.length > 0 && onClear ? (
         <div className="flex h-9 shrink-0 items-center justify-between border-t border-border-subtle px-3 text-xs text-foreground-tertiary">
           <span className="tabular-nums">{selected.length} selected</span>
@@ -191,10 +244,12 @@ function FieldPicker({
 }) {
   // The right pane previews the field highlighted on the left (hover, arrows).
   const [activeId, setActiveId] = useState<string | undefined>(
-    () => fields.find((f) => isFilterActive(value[f.id]))?.id ?? fields[0]?.id,
+    () => fields.find((f) => isFieldActive(f, value[f.id]))?.id ?? fields[0]?.id,
   );
   const [highlighted, setHighlighted] = useState(activeId ? fieldKey(activeId) : "");
   const [query, setQuery] = useState("");
+  // Phones show one pane at a time: fields → (pick one) → its values → back.
+  const [drilled, setDrilled] = useState(false);
   const fieldsInput = useRef<HTMLInputElement>(null);
   const valuesInput = useRef<HTMLInputElement>(null);
   const active = fields.find((f) => f.id === activeId);
@@ -204,9 +259,15 @@ function FieldPicker({
     return [...map.entries()];
   }, [fields]);
 
-  const activeCount = fields.filter((f) => isFilterActive(value[f.id])).length;
+  const activeCount = fields.filter((f) => isFieldActive(f, value[f.id])).length;
   const set = (field: FilterField, optionValue: string) =>
     onChange({ ...value, [field.id]: toggle(field, value[field.id], optionValue) });
+  const setValues = (field: FilterField, values: string[]) => {
+    const next = { ...value };
+    if (values.length) next[field.id] = { operator: value[field.id]?.operator ?? "is", values };
+    else delete next[field.id];
+    onChange(next);
+  };
   const clear = (field: FilterField) => {
     const next = { ...value };
     delete next[field.id];
@@ -222,7 +283,7 @@ function FieldPicker({
           setHighlighted(v);
           if (v.startsWith("field:")) setActiveId(v.slice("field:".length));
         }}
-        className="w-56 shrink-0 border-r border-border-subtle bg-transparent"
+        className={cn("w-56 shrink-0 border-r border-border-subtle bg-transparent max-sm:w-full max-sm:border-r-0", drilled && "max-sm:hidden")}
       >
         <CommandInput
           ref={fieldsInput}
@@ -251,20 +312,21 @@ function FieldPicker({
                     icon={field.icon}
                     onSelect={() => {
                       setActiveId(field.id);
+                      setDrilled(true);
                       valuesInput.current?.focus();
                     }}
                     className={cn(field.id === activeId && "bg-background-hover")}
                   >
                     <span className="flex w-full min-w-0 items-center gap-2">
                       <span className="truncate">{field.label}</span>
-                      {isFilterActive(clause) ? (
+                      {isFieldActive(field, clause) ? (
                         <span className="ml-auto rounded-pill bg-primary-subtle px-1.5 text-2xs leading-4 text-primary-text tabular-nums">
                           {clause.values.length}
                         </span>
                       ) : null}
                       <ChevronRight
                         aria-hidden
-                        className={cn("size-3.5 shrink-0 text-foreground-tertiary", !isFilterActive(clause) && "ml-auto")}
+                        className={cn("size-3.5 shrink-0 text-foreground-tertiary", !isFieldActive(field, clause) && "ml-auto")}
                       />
                     </span>
                   </CommandItem>
@@ -275,7 +337,7 @@ function FieldPicker({
           {/* Typing also matches values across every field, like Linear. */}
           {query
             ? fields.map((field) =>
-                field.onSearchChange ? null : (
+                field.onSearchChange || field.renderValueControl ? null : (
                   <CommandGroup key={`values-${field.id}`} heading={`${field.label} values`}>
                     {field.options.map((option) => {
                       const isSelected = value[field.id]?.values.includes(option.value) ?? false;
@@ -301,7 +363,18 @@ function FieldPicker({
             : null}
         </CommandList>
       </Command>
-      <div data-slot="filter-values" className="flex min-w-0 flex-1 flex-col">
+      <div data-slot="filter-values" className={cn("flex min-w-0 flex-1 flex-col", !drilled && "max-sm:hidden")}>
+        <Button
+          variant="ghost"
+          size="xs"
+          onPress={() => {
+            setDrilled(false);
+            fieldsInput.current?.focus();
+          }}
+          className="m-1 self-start text-foreground-tertiary sm:hidden"
+        >
+          <ArrowLeft /> All filters
+        </Button>
         {active ? (
           <OptionList
             key={active.id}
@@ -311,7 +384,11 @@ function FieldPicker({
             fill
             inputRef={valuesInput}
             onToggle={(v) => set(active, v)}
-            onBack={() => fieldsInput.current?.focus()}
+            onSetValues={(values) => setValues(active, values)}
+            onBack={() => {
+              setDrilled(false);
+              fieldsInput.current?.focus();
+            }}
           />
         ) : null}
       </div>
@@ -325,7 +402,7 @@ function FieldPicker({
         <Button variant="ghost" size="xs" disabled={activeCount === 0} onPress={() => onChange({})}>
           Clear all filters{activeCount > 0 ? ` (${activeCount})` : ""}
         </Button>
-        {active && isFilterActive(value[active.id]) ? (
+        {active && isFieldActive(active, value[active.id]) ? (
           <>
             <span className="ml-auto tabular-nums">
               {value[active.id]!.values.length} selected in {active.label}
@@ -403,6 +480,7 @@ function FilterChip({
             field={field}
             clause={clause}
             onToggle={(v) => onChange(toggle(field, clause, v))}
+            onSetValues={(values) => onChange({ ...clause, values })}
             onClear={() => onChange({ ...clause, values: [] })}
           />
         </Popover>
@@ -444,24 +522,24 @@ export function FilterButton({
   label = "Filter",
   className,
 }: FilterControlProps & { label?: string }) {
-  const count = fields.filter((f) => isFilterActive(value[f.id])).length;
+  const count = fields.filter((f) => isFieldActive(f, value[f.id])).length;
   return (
     <PopoverTrigger>
       <Button
-        variant="ghost"
+        variant="outline"
         size="sm"
         data-active={count > 0 || undefined}
         aria-label={count ? `${label}, ${count} active` : label}
         className={cn(viewControlClass(count > 0), className)}
       >
-        <ListFilter /> {label}
+        <ListFilter /> <span className="max-sm:sr-only">{label}</span>
         {count > 0 ? (
           <span aria-hidden className="rounded-pill bg-primary px-1.5 text-2xs leading-4 text-primary-foreground tabular-nums">
             {count}
           </span>
         ) : null}
       </Button>
-      <Popover aria-label="Add filter" className="w-136 max-w-none p-0">
+      <Popover aria-label="Add filter" className="w-136 max-w-[95vw] p-0">
         <FieldPicker fields={fields} value={value} onChange={onChange} />
       </Popover>
     </PopoverTrigger>
@@ -473,7 +551,7 @@ export function FilterButton({
  * plus **Clear filters**. Renders nothing when no filter applies.
  */
 export function FilterChips({ fields, value, onChange, className }: FilterControlProps) {
-  const active = fields.filter((f) => isFilterActive(value[f.id]));
+  const active = fields.filter((f) => isFieldActive(f, value[f.id]));
   if (active.length === 0) return null;
   const remove = (id: string) => {
     const next = { ...value };

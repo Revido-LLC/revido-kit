@@ -13,6 +13,7 @@
 export { cn } from "./lib/cn";
 export { Slot } from "./lib/slot";
 export { KitProvider, type KitProviderProps } from "./providers/kit-provider";
+export { OverlayHost } from "./providers/overlay-host";
 export { springs, type SpringName } from "./motion";
 
 export * from "./components";

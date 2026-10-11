@@ -23,33 +23,36 @@ function Harness({ initial = DEFAULT, onChange }: { initial?: DisplayValue; onCh
     />
   );
 }
-const section = (name: RegExp) => screen.getByRole("option", { name });
-const choice = (name: string) =>
-  within(document.querySelector<HTMLElement>('[data-slot="display-choices"]')!).getByRole("option", { name });
 const press = (el: HTMLElement) => {
   fireEvent.pointerDown(el, { pointerType: "mouse", button: 0, pointerId: 1 });
   fireEvent.pointerUp(el, { pointerType: "mouse", button: 0, pointerId: 1 });
   fireEvent.click(el);
 };
+const open = () => press(screen.getByRole("button", { name: /^Display/ }));
+const panel = () => within(screen.getByRole("dialog", { name: "Display options" }));
+/** Opens a setting's Select and picks an option. */
+const pick = (setting: RegExp, option: string) => {
+  press(panel().getByRole("button", { name: setting }));
+  fireEvent.click(screen.getByRole("option", { name: option }));
+};
 
 describe("DisplayOptions", () => {
-  it("lists sections on the left with their current setting, choices on the right", () => {
+  it("shows every setting as one labelled row with its current value", () => {
     render(<Harness />);
-    press(screen.getByRole("button", { name: "Display" }));
-    expect(section(/Grouping/)).toHaveTextContent("Status");
-    expect(section(/Properties/)).toHaveTextContent("2 of 3");
-    expect(choice("Status")).toHaveAttribute("aria-checked", "true");
-    fireEvent.pointerMove(section(/Properties/));
-    expect(choice("Labels")).toHaveAttribute("aria-checked", "false");
+    open();
+    expect(panel().getByRole("button", { name: /Grouping/ })).toHaveTextContent("Status");
+    expect(panel().getByRole("button", { name: "Assignee", pressed: true })).toBeInTheDocument();
+    expect(panel().getByRole("button", { name: "Labels", pressed: false })).toBeInTheDocument();
+    // Nothing to reset while the view is at its defaults.
+    expect(panel().queryByRole("button", { name: "Reset to default" })).toBeNull();
   });
 
-  it("toggles row properties (multi-select) and marks the view customised", () => {
+  it("toggles row properties and marks the view customised", () => {
     const onChange = vi.fn();
     render(<Harness onChange={onChange} />);
     expect(screen.getByRole("button", { name: "Display" })).not.toHaveAttribute("data-active");
-    press(screen.getByRole("button", { name: "Display" }));
-    fireEvent.pointerMove(section(/Properties/));
-    fireEvent.click(choice("Labels"));
+    open();
+    fireEvent.click(panel().getByRole("button", { name: "Labels" }));
     expect(onChange).toHaveBeenLastCalledWith({ groupBy: "status", properties: ["assignee", "points", "labels"] });
     // The open panel hides the page from assistive tech, the trigger included.
     expect(screen.getByRole("button", { name: "Display, customised", hidden: true })).toHaveAttribute("data-active", "true");
@@ -58,13 +61,12 @@ describe("DisplayOptions", () => {
   it("changes grouping, offers empty groups only while grouped, and resets", () => {
     const onChange = vi.fn();
     render(<Harness onChange={onChange} />);
-    press(screen.getByRole("button", { name: "Display" }));
-    expect(screen.getByRole("switch", { name: "Show empty groups" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Reset to default" })).toBeDisabled();
-    fireEvent.click(choice("No grouping"));
+    open();
+    expect(panel().getByRole("switch", { name: "Show empty groups" })).toBeInTheDocument();
+    pick(/Grouping/, "No grouping");
     expect(onChange).toHaveBeenLastCalledWith({ groupBy: undefined, properties: ["assignee", "points"] });
-    expect(screen.queryByRole("switch", { name: "Show empty groups" })).toBeNull();
-    press(screen.getByRole("button", { name: "Reset to default" }));
+    expect(panel().queryByRole("switch", { name: "Show empty groups" })).toBeNull();
+    press(panel().getByRole("button", { name: "Reset to default" }));
     expect(onChange).toHaveBeenLastCalledWith(DEFAULT);
   });
 
@@ -72,7 +74,8 @@ describe("DisplayOptions", () => {
     render(<Harness initial={{ groupBy: "status", properties: ["points", "assignee"] }} />);
     expect(screen.getByRole("button", { name: "Display" })).not.toHaveAttribute("data-active");
   });
-  it("switches the layout from the segment at the top and counts it as customised", () => {
+
+  it("switches the layout from its dropdown (same control as every setting) and shows only the given settings", () => {
     const onChange = vi.fn();
     function LayoutHarness() {
       const [value, setValue] = useState<DisplayValue>({ layout: "board", properties: [] });
@@ -86,16 +89,16 @@ describe("DisplayOptions", () => {
       );
     }
     render(<LayoutHarness />);
-    press(screen.getByRole("button", { name: "Display" }));
-    const layout = screen.getByRole("radiogroup", { name: "Layout" });
-    fireEvent.click(within(layout).getByRole("radio", { name: "List" }));
+    open();
+    expect(panel().queryByRole("radiogroup")).toBeNull();
+    expect(panel().getByRole("button", { name: /Layout/ })).toHaveTextContent("Board");
+    pick(/Layout/, "List");
     expect(onChange).toHaveBeenLastCalledWith({ layout: "list", properties: [] });
-    // No grouping/properties given → no such sections.
-    expect(screen.queryByRole("option", { name: /Grouping/ })).toBeNull();
-    expect(screen.queryByRole("option", { name: /Properties/ })).toBeNull();
+    expect(panel().queryByRole("button", { name: /Grouping/ })).toBeNull();
+    expect(panel().queryByRole("button", { name: /Ordering/ })).toBeNull();
   });
 
-  it("orders by a field with a direction, and shows it in the section summary", () => {
+  it("orders by a field and flips the direction with one button", () => {
     const onChange = vi.fn();
     function OrderHarness() {
       const [value, setValue] = useState<DisplayValue>({ properties: [], ordering: { field: "updated", direction: "desc" } });
@@ -109,12 +112,13 @@ describe("DisplayOptions", () => {
       );
     }
     render(<OrderHarness />);
-    press(screen.getByRole("button", { name: "Display" }));
-    expect(section(/Ordering/)).toHaveTextContent("Updated ↓");
-    fireEvent.click(choice("Value"));
+    open();
+    expect(panel().getByRole("button", { name: /Ordering/ })).toHaveTextContent("Updated");
+    pick(/Ordering/, "Value");
     expect(onChange).toHaveBeenLastCalledWith({ properties: [], ordering: { field: "value", direction: "desc" } });
-    fireEvent.click(within(screen.getByRole("radiogroup", { name: "Direction" })).getByRole("radio", { name: "Ascending" }));
+    press(panel().getByRole("button", { name: "Descending" }));
     expect(onChange).toHaveBeenLastCalledWith({ properties: [], ordering: { field: "value", direction: "asc" } });
+    expect(panel().getByRole("button", { name: "Ascending" })).toBeInTheDocument();
   });
 
   it("turns view options on and off (e.g. Show archived)", () => {
@@ -131,9 +135,8 @@ describe("DisplayOptions", () => {
       );
     }
     render(<OptionsHarness />);
-    press(screen.getByRole("button", { name: "Display" }));
-    expect(section(/Options/)).toHaveTextContent("0 on");
-    fireEvent.click(choice("Show archived"));
+    open();
+    fireEvent.click(panel().getByRole("switch", { name: "Show archived" }));
     expect(onChange).toHaveBeenLastCalledWith({ properties: [], options: ["archived"] });
   });
 });

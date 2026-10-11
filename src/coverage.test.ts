@@ -11,7 +11,7 @@ import * as kit from "./index";
  */
 
 /** PascalCase exports that are not components with their own docs page. */
-const NOT_DOCUMENTED = new Set(["KitProvider", "Slot"]);
+const NOT_DOCUMENTED = new Set(["KitProvider", "OverlayHost", "Slot"]);
 
 const REACT_WRAPPERS = new Set([Symbol.for("react.forward_ref"), Symbol.for("react.memo"), Symbol.for("react.lazy")]);
 

@@ -2,7 +2,7 @@
 
 > Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Navigation
 - Import: `import { FilterBar, FilterButton, FilterChips, isFilterActive } from "@revido-llc/kit";`
 - Live docs: /design/components/filter-bar

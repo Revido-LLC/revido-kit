@@ -1916,7 +1916,7 @@
       "category": "navigation",
       "status": "stable",
       "description": "Everything about how a list looks in one control: layout (Board / List), grouping, ordering, visible properties and options; a dot marks a customised view.",
-      "docs": "Everything about how a list looks, in one place (Linear's Display): the\n**layout** (Board / List) across the top, then sections on the left —\nGrouping, Ordering, Properties, Options — each with its current setting,\nand the highlighted section's choices on the right. Pass only what the view\nsupports; missing sections don't show. The **Display** button turns cobalt\nwith a dot once anything differs from the view's defaults; the footer\noffers **Reset to default**.\n\nControlled — persist `value` per view (URL / cookie / user settings). Put it\nlast in the `ViewToolbar` actions. Filtering is `FilterButton`.",
+      "docs": "Everything about how a list looks, in one compact panel (Linear's Display):\none row per setting, every choice a dropdown — **Layout** (Board / List),\n**Grouping**, **Ordering** (with a direction button) — then on/off view\n**options** as switches and row **properties** as toggle chips. Pass\nonly what the view supports; missing settings don't show. The **Display**\nbutton turns cobalt with a dot once anything differs from the view's\ndefaults, and the panel then offers **Reset to default**.\n\nControlled — persist `value` per view (URL / cookie / user settings). Put it\nlast in the `ViewToolbar` actions. Filtering is `FilterButton`.",
       "whenToUse": [
         "The single Display control at the end of every list page's ViewToolbar — layout, grouping and ordering live here, not in separate buttons."
       ],
@@ -1927,7 +1927,8 @@
       ],
       "keyboard": [
         "Enter / Space — open",
-        "Tab — move through grouping, switches and property pills",
+        "Tab — move through the layout, the grouping and ordering selects, the direction button, switches and property pills",
+        "Enter / Space on a select — open its options",
         "Escape — close"
       ],
       "tokens": [
@@ -2012,14 +2013,14 @@
           "name": "layouts",
           "type": "readonly DisplayChoice[]",
           "required": false,
-          "description": "Layouts of the same data (Board / List): a segment across the top of the panel.",
+          "description": "Layouts of the same data (Board / List): the first setting row, with each layout's icon.",
           "source": "kit"
         },
         {
           "name": "orderings",
           "type": "readonly DisplayChoice[]",
           "required": false,
-          "description": "Fields a list can be ordered by; the direction is chosen under the list.",
+          "description": "Fields a list can be ordered by; a button beside the select flips the direction.",
           "source": "kit"
         },
         {
@@ -2034,6 +2035,7 @@
           "name": "toggles",
           "type": "readonly DisplayChoice[]",
           "required": false,
+          "default": "[]",
           "description": "On/off view options, e.g. \"Show archived\".",
           "source": "kit"
         }
@@ -2133,7 +2135,7 @@
       "slug": "filter-bar",
       "component": "FilterBar",
       "category": "navigation",
-      "status": "beta",
+      "status": "stable",
       "description": "Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters.",
       "docs": "Linear-style filtering for lists and boards: **Filter** opens a searchable\nlist of fields → pick values (with counts; several = \"is any of\"); typing\nalso matches values across fields. Each active field becomes a chip —\nfield · operator (is / is not) · values · remove — and **Clear filters**\nresets them.\n\nControlled and app-agnostic: you own `value` (store it in the URL) and\napply it to your data. `FilterBar` lays the trigger and chips out inline;\nin a view toolbar use `FilterButton` there and `FilterChips` on the row\nbelow. Not for a single on/off toggle (Switch / segmented Tabs) or free-text\nsearch (SearchField).",
       "whenToUse": [
@@ -4145,7 +4147,7 @@
       "slug": "select",
       "component": "Select",
       "category": "forms",
-      "status": "beta",
+      "status": "stable",
       "description": "Pick one option from a popover list: 32px trigger, 28px rows with a check, optional status dot/icon, descriptions and sections.",
       "docs": "Pick one option from a list in a popover. Trigger is 32px (28 compact),\n6px radius, raised surface; options are 28px rows with a check mark,\noptional status dot/icon and description, and can be grouped in sections.\nTypeahead, arrow keys, Home/End, Escape.\n\nUse when there are more than ~5 options or space is tight. Not for 2–5\nalways-visible choices (RadioGroup / segmented Tabs), not for long or\nsearchable lists (ComboBox), and not for actions (Menu).",
       "whenToUse": [

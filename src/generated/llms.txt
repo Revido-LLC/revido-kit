@@ -36,7 +36,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [NumberField](/design/components/number-field.md) [beta]: Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.
 - [RadioGroup](/design/components/radio-group.md): Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot.
 - [SearchField](/design/components/search-field.md) [beta]: Search input with a leading magnifier and a clear button; Escape clears, Enter submits.
-- [Select](/design/components/select.md) [beta]: Pick one option from a popover list: 32px trigger, 28px rows with a check, optional status dot/icon, descriptions and sections.
+- [Select](/design/components/select.md): Pick one option from a popover list: 32px trigger, 28px rows with a check, optional status dot/icon, descriptions and sections.
 - [Slider](/design/components/slider.md) [beta]: Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.
 - [Switch](/design/components/switch.md): 32×18 pill toggle that turns cobalt when on, for settings that apply immediately.
 - [Textarea](/design/components/textarea.md): Multi-line native text input styled like Input; grows with its content.
@@ -69,7 +69,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [Breadcrumbs](/design/components/breadcrumbs.md): Hierarchy trail for the page top bar; the middle of long trails collapses into a … menu.
 - [Command](/design/components/command.md): Searchable action list (cmdk) and the ⌘K palette (CommandDialog).
 - [DisplayOptions](/design/components/display-options.md): Everything about how a list looks in one control: layout (Board / List), grouping, ordering, visible properties and options; a dot marks a customised view.
-- [FilterBar](/design/components/filter-bar.md) [beta]: Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters.
+- [FilterBar](/design/components/filter-bar.md): Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters.
 - [Link](/design/components/link.md) [beta]: Inline text link through the Kit router; external URLs open in a new tab with ↗.
 - [SegmentedControl](/design/components/segmented-control.md): An exclusive pill switcher for alternate presentations of the same data.
 - [Sidebar](/design/components/sidebar.md): App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.

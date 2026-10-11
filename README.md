@@ -85,6 +85,14 @@ The rules are the same ones the Revido ERP runs. Messages are written as fix
 instructions for people and coding agents; `eslint --fix` applies the safe
 rewrites.
 
+## For coding agents
+
+Start with `src/generated/llms.txt` and the component Markdown at `/design`.
+When the Revido MCP gateway is connected, use `search_kit`,
+`get_kit_component`, `get_kit_tokens`, and `validate_kit_snippet` to look up
+components and tokens and check UI snippets. Run `validate_kit_snippet` (or the
+Kit ESLint preset) before finishing, and fix every issue.
+
 ## Fonts
 
 | Family | Used for | Where it comes from |

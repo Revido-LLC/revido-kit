@@ -12,6 +12,7 @@ import {
   designRestrictionsWithoutScales,
   kitEslint,
 } from "../eslint/index.js";
+import { SYNTAX_RULES } from "../eslint/restrictions.js";
 
 const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -50,6 +51,15 @@ describe("Kit package manifest", () => {
   it("ships the same eslint entry in workspace and published exports", () => {
     expect(source["./eslint"]).toEqual({ types: "./eslint/index.d.ts", default: "./eslint/index.js" });
     expect(published["./eslint"]).toEqual(source["./eslint"]);
+  });
+
+  it("ships the import-free restrictions entry in both exports", () => {
+    const entry = { types: "./eslint/restrictions.d.ts", default: "./eslint/restrictions.js" };
+    expect(source["./eslint/restrictions"]).toEqual(entry);
+    expect(published["./eslint/restrictions"]).toEqual(entry);
+    expect(SYNTAX_RULES.map((rule) => rule.kind)).toEqual([
+      "native-element", "radix-import", "adhoc-spinner", "inline-color-style",
+    ]);
   });
 
   it("ships only built output, fonts, and eslint, to GitHub Packages, privately", () => {

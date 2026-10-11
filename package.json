@@ -36,6 +36,10 @@
     "./eslint": {
       "types": "./eslint/index.d.ts",
       "default": "./eslint/index.js"
+    },
+    "./eslint/restrictions": {
+      "types": "./eslint/restrictions.d.ts",
+      "default": "./eslint/restrictions.js"
     }
   },
   "publishConfig": {
@@ -74,6 +78,10 @@
       "./eslint": {
         "types": "./eslint/index.d.ts",
         "default": "./eslint/index.js"
+      },
+      "./eslint/restrictions": {
+        "types": "./eslint/restrictions.d.ts",
+        "default": "./eslint/restrictions.js"
       },
       "./package.json": "./package.json"
     }

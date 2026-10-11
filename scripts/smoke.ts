@@ -38,9 +38,9 @@ function fail(problems: string[]): never {
 
 function checkTarball(tgz: string) {
   const entries = output("tar", ["-tzf", tgz]).trim().split("\n");
-  const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|dist\/.+\.(js|d\.ts|css|json)|eslint\/index\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
+  const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|dist\/.+\.(js|d\.ts|css|json)|eslint\/(index|restrictions)\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
   const problems = entries.filter((e) => !allowed.test(e)).map((e) => `unexpected file in tarball: ${e}`);
-  for (const must of ["package/dist/index.js", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/fonts/InterVariable.woff2"]) {
+  for (const must of ["package/dist/index.js", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/eslint/restrictions.js", "package/eslint/restrictions.d.ts", "package/fonts/InterVariable.woff2"]) {
     if (!entries.includes(must)) problems.push(`tarball is missing ${must}`);
   }
 
@@ -58,7 +58,7 @@ function checkTarball(tgz: string) {
   if (problems.length) fail(problems);
 
   run(join(BIN, "publint"), ["--strict"], { cwd: join(extract, "package") });
-  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./tokens", "./next", "./next/font", "./email", "./eslint"]);
+  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./tokens", "./next", "./next/font", "./email", "./eslint", "./eslint/restrictions"]);
 }
 
 function checkLint(nextDir: string) {

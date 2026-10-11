@@ -1,8 +1,5 @@
-export interface DesignRestriction {
-  pattern: string;
-  message: string;
-  fix?: string;
-}
+import type { Linter } from "eslint";
+export { VARIANT, PALETTE, COLOR_UTILS, SIZE_UTILS, DEFAULT_DOCS, restrictions, withoutScales, designRestrictions, designRestrictionsWithoutScales, SYNTAX_RULES, type DesignRestriction, type SyntaxRule, type SyntaxRuleKind } from "./restrictions.js";
 
 export interface KitEslintOptions {
   files?: string[];
@@ -20,11 +17,5 @@ export type KitEslintBlock = Linter.Config & {
   rules: NonNullable<Linter.Config["rules"]>;
 };
 
-export declare const VARIANT: string;
-export declare const PALETTE: string;
-export declare const COLOR_UTILS: string;
-export declare const SIZE_UTILS: string;
-export declare const designRestrictions: DesignRestriction[];
-export declare const designRestrictionsWithoutScales: DesignRestriction[];
 export declare function kitEslint(options?: KitEslintOptions): KitEslintBlock[];
 import type { Linter } from "eslint";

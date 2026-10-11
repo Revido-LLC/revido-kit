@@ -65,4 +65,16 @@ describe("SegmentedControl", () => {
     expect(screen.getByRole("radiogroup", { name: "View" }).className).toBe(screen.getByRole("tablist", { name: "Tabs" }).className);
     expect(screen.getByRole("radio", { name: "Board" }).className).toBe(screen.getByRole("tab", { name: "Board" }).className);
   });
+  it("hides labels visually below a breakpoint but keeps them as accessible names", () => {
+    render(<SegmentedControl aria-label="Project view" value="board" onChange={vi.fn()} options={options} hideLabelsBelow="sm" />);
+    const board = screen.getByRole("radio", { name: "Board" });
+    const label = within(board).getByText("Board");
+    expect(label.className).toContain("max-sm:sr-only");
+    expect(screen.getByRole("radio", { name: "List" })).toBeInTheDocument();
+  });
+
+  it("can hide labels up to md", () => {
+    render(<SegmentedControl aria-label="Project view" value="board" onChange={vi.fn()} options={options} hideLabelsBelow="md" />);
+    expect(within(screen.getByRole("radio", { name: "Board" })).getByText("Board").className).toContain("max-md:sr-only");
+  });
 });

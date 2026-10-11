@@ -2,7 +2,7 @@
 
 > Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Overlays
 - Import: `import { Menu, MenuTrigger, MenuItem, MenuSection, MenuSeparator, SubmenuTrigger, ContextMenu, useContextMenu } from "@revido-llc/kit";`
 - Live docs: /design/components/menu

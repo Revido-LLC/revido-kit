@@ -23,6 +23,7 @@ import * as labelExamples from "../components/label/label.examples";
 import * as linkExamples from "../components/link/link.examples";
 import * as menuExamples from "../components/menu/menu.examples";
 import * as numberFieldExamples from "../components/number-field/number-field.examples";
+import * as pageExamples from "../components/page/page.examples";
 import * as popoverExamples from "../components/popover/popover.examples";
 import * as radioGroupExamples from "../components/radio-group/radio-group.examples";
 import * as resizableGroupExamples from "../components/resizable/resizable.examples";
@@ -44,6 +45,7 @@ import * as toasterExamples from "../components/toast/toast.examples";
 import * as toolbarExamples from "../components/toolbar/toolbar.examples";
 import * as tooltipExamples from "../components/tooltip/tooltip.examples";
 import * as topProgressBarExamples from "../components/top-progress-bar/top-progress-bar.examples";
+import * as viewToolbarExamples from "../components/view-toolbar/view-toolbar.examples";
 
 /** An examples module with its control types erased (call `playground` with the control values). */
 export interface KitExamplesModule {
@@ -77,6 +79,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "link": linkExamples,
   "menu": menuExamples,
   "number-field": numberFieldExamples,
+  "page": pageExamples,
   "popover": popoverExamples,
   "radio-group": radioGroupExamples,
   "resizable-group": resizableGroupExamples,
@@ -98,4 +101,5 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "toolbar": toolbarExamples,
   "tooltip": tooltipExamples,
   "top-progress-bar": topProgressBarExamples,
+  "view-toolbar": viewToolbarExamples,
 };

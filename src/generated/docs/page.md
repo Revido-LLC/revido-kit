@@ -1,0 +1,84 @@
+# Page
+
+> The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.
+
+- Status: **stable**
+- Category: Layout
+- Import: `import { Page, PageBar, PageHeader, PageProvider, PageSummary, PageCount } from "@revido-llc/kit";`
+- Live docs: /design/components/page
+
+Every page's body, in this order: `PageHeader` (title, count, page actions)
+→ `ViewToolbar` (lists: search, filters, view switch) → `PageSummary`
+(optional metrics) → content. One vertical rhythm (gap-4) and one width
+rule for the whole app; pages never invent their own outer spacing or title.
+
+## When to use
+
+- Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.
+- Lists: PageHeader count + ViewToolbar (search, filters, view switch) + optional PageSummary.
+- Forms, settings, documents: <Page width="narrow">.
+
+## When not to use
+
+- A second h1 in the body — the bar's title is the page's only h1.
+- Repeating the item count in the body (it's the count badge) or putting view switches in PageHeader (they go in ViewToolbar).
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` (required) | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+| `fill` | `boolean` | `false` | Fill the panel height and let the content scroll inside (boards, split views). Default: the page grows and the shell scrolls. |
+| `width` | `"full" \| "narrow"` | `"full"` | `full` (default): lists, boards, tables — full-bleed. `narrow`: forms, settings, documents — centered, readable width. |
+
+## Examples
+
+### List page
+
+PageBar + Page: the title and count become the bar's h1 and page actions move into the bar from lg (below lg they stay a right-aligned row). The view switch lives in the ViewToolbar; metrics in PageSummary.
+
+```tsx
+// app shell, once
+<PageProvider>
+  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />
+  <main>{children}</main>
+</PageProvider>
+
+// a page
+<Page>
+  <PageHeader title="Deals" count={deals.length}>
+    <Button variant="secondary" size="sm"><Download /> Export</Button>
+    <Button size="sm"><Plus /> New deal</Button>
+  </PageHeader>
+  <ViewToolbar aria-label="Deal filters" actions={<SegmentedControl aria-label="Deal view" size="sm" hideLabelsBelow="sm" value={view} onChange={setView} options={views} />}>
+    <SearchField aria-label="Search deals" value={query} onChange={setQuery} />
+    <FilterButton fields={fields} value={filters} onChange={setFilters} />
+    <FilterChips fields={fields} value={filters} onChange={setFilters} />
+  </ViewToolbar>
+  <PageSummary items={[{ value: "€48,000", label: "pipeline" }, { value: "€21,300", label: "forecast", tone: "primary" }]} />
+  <DealList deals={deals} />
+</Page>
+```
+
+### Narrow page (settings, forms)
+
+```tsx
+<Page width="narrow">
+  <PageHeader title="Profile"><Button size="sm">Save</Button></PageHeader>
+  <TextField label="Name" />
+</Page>
+```
+
+## Tokens
+
+- `--header-height` — Compact top bar height (breadcrumb + actions). (44px)
+- `border-border-subtle`
+- `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+
+## Related
+
+- [ViewToolbar](/design/components/view-toolbar.md)
+- [Breadcrumbs](/design/components/breadcrumbs.md)
+- [SegmentedControl](/design/components/segmented-control.md)
+- [Sidebar](/design/components/sidebar.md)

@@ -20,8 +20,16 @@ export interface SegmentedControlProps<T extends string> {
   "aria-label": string;
   size?: "sm" | "md";
   iconOnly?: boolean;
+  /**
+   * Hide the labels visually below this breakpoint (icons stay; the label stays
+   * the accessible name). For view switches in tight toolbars on small screens.
+   * Every option needs an `icon`.
+   */
+  hideLabelsBelow?: "sm" | "md";
   className?: string;
 }
+
+const HIDDEN_LABEL = { sm: "max-sm:sr-only", md: "max-md:sr-only" } as const;
 
 /**
  * An exclusive switch for how the same data is shown: Board/List, Day/Week/Month,
@@ -36,6 +44,7 @@ export function SegmentedControl<T extends string>({
   "aria-label": ariaLabel,
   size = "md",
   iconOnly = false,
+  hideLabelsBelow,
   className,
 }: SegmentedControlProps<T>) {
   return (
@@ -62,7 +71,7 @@ export function SegmentedControl<T extends string>({
             className={cn(...segmentStyles.segment, segmentStyles.sizes[size])}
           >
             {option.icon}
-            {iconOnly ? null : option.label}
+            {iconOnly ? null : hideLabelsBelow ? <span className={HIDDEN_LABEL[hideLabelsBelow]}>{option.label}</span> : option.label}
           </ToggleButton>
         );
         return iconOnly ? <Tooltip key={option.value} content={option.label}>{button}</Tooltip> : button;

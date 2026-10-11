@@ -1,0 +1,82 @@
+"use client";
+
+import { ChevronRight } from "lucide-react";
+import { useCallback, type ReactNode } from "react";
+import { cn } from "../../lib/cn";
+import { Breadcrumbs, type BreadcrumbItem } from "../breadcrumbs/breadcrumbs";
+import { PageCount } from "./page-header";
+import { useActivePage, usePageContext } from "./page-context";
+
+export interface PageBarProps {
+  /**
+   * Where the page sits: ancestors first, the current page last. Usually built
+   * from the route. The last item is the fallback title; a `PageHeader` title
+   * replaces it (e.g. a record's name instead of "Details").
+   */
+  crumbs: BreadcrumbItem[];
+  /** Before the title, e.g. `<SidebarTrigger />` (shown below md). */
+  leading?: ReactNode;
+  /** After the page actions: app-wide controls (search, notifications, account). */
+  trailing?: ReactNode;
+  className?: string;
+}
+
+/**
+ * The app shell's 44px top bar: breadcrumb trail ending in the page title (the
+ * page's only h1), the page's count, the page's actions (from `PageHeader`, on
+ * `lg` and up) and app-wide controls on the right. Below `md` only the title
+ * shows, next to the leading slot.
+ *
+ * Needs a `PageProvider` above both the bar and the pages. The root carries
+ * `group/page-bar`, so trailing controls can compact themselves while a page
+ * has bar actions: `lg:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-9`.
+ */
+export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) {
+  const context = usePageContext();
+  const active = useActivePage();
+  const setActionsSlot = context?.setActionsSlot;
+  const slotRef = useCallback((element: HTMLDivElement | null) => setActionsSlot?.(element), [setActionsSlot]);
+
+  const current = crumbs.at(-1);
+  const ancestors = crumbs.slice(0, -1);
+  const title = active?.title ?? (typeof current?.label === "string" ? current.label : current?.textValue);
+
+  return (
+    <header
+      data-slot="page-bar"
+      className={cn("group/page-bar relative z-30 h-(--header-height) shrink-0 border-b border-border-subtle bg-background", className)}
+    >
+      <div className="flex h-full items-center justify-between gap-3 px-3 sm:px-4">
+        {/* The title keeps at least min-w-32; only the page actions shrink (they scroll). */}
+        <div className="flex min-w-32 flex-1 items-center gap-2">
+          {leading}
+          <div className="flex min-w-0 flex-1 items-center gap-1">
+            {ancestors.length > 0 ? (
+              <>
+                <Breadcrumbs items={ancestors} className="hidden md:block" aria-label="Breadcrumb" />
+                <ChevronRight aria-hidden className="hidden size-3.5 shrink-0 text-foreground-quaternary md:block" />
+              </>
+            ) : null}
+            {title ? (
+              <div className="flex min-w-0 items-center gap-2">
+                <h1 aria-current="page" className="truncate text-body font-medium text-foreground">
+                  {title}
+                </h1>
+                {active?.count !== undefined ? <PageCount count={active.count} title={active.title} /> : null}
+                {active?.accessory}
+              </div>
+            ) : null}
+          </div>
+        </div>
+        <div className="flex min-w-0 items-center gap-2">
+          <div
+            ref={slotRef}
+            data-slot="page-bar-actions"
+            className="hidden min-w-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x empty:hidden lg:flex lg:border-r lg:border-border-subtle lg:pr-3 [&::-webkit-scrollbar]:hidden"
+          />
+          {trailing}
+        </div>
+      </div>
+    </header>
+  );
+}

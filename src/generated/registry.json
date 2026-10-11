@@ -392,7 +392,7 @@
       "slug": "breadcrumbs",
       "component": "Breadcrumbs",
       "category": "navigation",
-      "status": "beta",
+      "status": "stable",
       "description": "Hierarchy trail for the page top bar; the middle of long trails collapses into a … menu.",
       "docs": "Where the current page sits in the hierarchy, for the 44px page top bar:\nancestors are links (tertiary, foreground on hover), the last item is the\ncurrent page. Long trails collapse their middle into a \"…\" menu.\n\nNavigates through the Kit router (RouterProvider). Not for steps in a flow\n(use a stepper) or sibling views (use `Tabs`).",
       "whenToUse": [
@@ -2610,7 +2610,7 @@
       "slug": "menu",
       "component": "Menu",
       "category": "overlays",
-      "status": "beta",
+      "status": "stable",
       "description": "Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.",
       "docs": "A list of actions or options in a popover: row actions, \"more\" buttons,\ndisplay options. Items support a leading icon, a trailing shortcut,\ndestructive tone, sections, separators, submenus and single/multiple\nselection (`selectionMode`).\n\nUse inside `MenuTrigger` (or `SubmenuTrigger`); for right-click menus use\n`ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for\nnavigation lists (use links).",
       "whenToUse": [
@@ -3091,6 +3091,86 @@
           "required": false,
           "description": "The current value (controlled).",
           "source": "react-aria"
+        }
+      ]
+    },
+    {
+      "slug": "page",
+      "component": "Page",
+      "category": "layout",
+      "status": "stable",
+      "description": "The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.",
+      "docs": "Every page's body, in this order: `PageHeader` (title, count, page actions)\n→ `ViewToolbar` (lists: search, filters, view switch) → `PageSummary`\n(optional metrics) → content. One vertical rhythm (gap-4) and one width\nrule for the whole app; pages never invent their own outer spacing or title.",
+      "whenToUse": [
+        "Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
+        "Lists: PageHeader count + ViewToolbar (search, filters, view switch) + optional PageSummary.",
+        "Forms, settings, documents: <Page width=\"narrow\">."
+      ],
+      "whenNotToUse": [
+        "A second h1 in the body — the bar's title is the page's only h1.",
+        "Repeating the item count in the body (it's the count badge) or putting view switches in PageHeader (they go in ViewToolbar)."
+      ],
+      "keyboard": [],
+      "tokens": [
+        "header-height",
+        "border-border-subtle",
+        "background"
+      ],
+      "related": [
+        "ViewToolbar",
+        "Breadcrumbs",
+        "SegmentedControl",
+        "Sidebar"
+      ],
+      "subcomponents": [
+        "PageBar",
+        "PageHeader",
+        "PageProvider",
+        "PageSummary",
+        "PageCount"
+      ],
+      "controls": {},
+      "hasPlayground": false,
+      "source": "src/components/page/page.examples.tsx",
+      "examples": [
+        {
+          "name": "List page",
+          "description": "PageBar + Page: the title and count become the bar's h1 and page actions move into the bar from lg (below lg they stay a right-aligned row). The view switch lives in the ViewToolbar; metrics in PageSummary.",
+          "code": "// app shell, once\n<PageProvider>\n  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n  <main>{children}</main>\n</PageProvider>\n\n// a page\n<Page>\n  <PageHeader title=\"Deals\" count={deals.length}>\n    <Button variant=\"secondary\" size=\"sm\"><Download /> Export</Button>\n    <Button size=\"sm\"><Plus /> New deal</Button>\n  </PageHeader>\n  <ViewToolbar aria-label=\"Deal filters\" actions={<SegmentedControl aria-label=\"Deal view\" size=\"sm\" hideLabelsBelow=\"sm\" value={view} onChange={setView} options={views} />}>\n    <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n    <FilterButton fields={fields} value={filters} onChange={setFilters} />\n    <FilterChips fields={fields} value={filters} onChange={setFilters} />\n  </ViewToolbar>\n  <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n  <DealList deals={deals} />\n</Page>"
+        },
+        {
+          "name": "Narrow page (settings, forms)",
+          "code": "<Page width=\"narrow\">\n  <PageHeader title=\"Profile\"><Button size=\"sm\">Save</Button></PageHeader>\n  <TextField label=\"Name\" />\n</Page>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "fill",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Fill the panel height and let the content scroll inside (boards, split\nviews). Default: the page grows and the shell scrolls.",
+          "source": "kit"
+        },
+        {
+          "name": "width",
+          "type": "\"full\" | \"narrow\"",
+          "required": false,
+          "default": "\"full\"",
+          "description": "`full` (default): lists, boards, tables — full-bleed.\n`narrow`: forms, settings, documents — centered, readable width.",
+          "source": "kit"
         }
       ]
     },
@@ -3969,6 +4049,11 @@
           "code": "<SegmentedControl aria-label=\"Project view\" iconOnly value={view} onChange={setView} options={viewOptions} />"
         },
         {
+          "name": "Compact on small screens",
+          "description": "Labels hide below sm (icons stay; the label is still the accessible name) — for view switches in a ViewToolbar.",
+          "code": "<SegmentedControl aria-label=\"Project view\" hideLabelsBelow=\"sm\" value={view} onChange={setView} options={viewOptions} />"
+        },
+        {
           "name": "Text only",
           "code": "<SegmentedControl aria-label=\"Calendar period\" value={period} onChange={setPeriod} options={[{ value: \"day\", label: \"Day\" }, { value: \"week\", label: \"Week\" }, { value: \"month\", label: \"Month\" }]} />"
         }
@@ -4002,6 +4087,13 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "hideLabelsBelow",
+          "type": "\"sm\" | \"md\"",
+          "required": false,
+          "description": "Hide the labels visually below this breakpoint (icons stay; the label stays\nthe accessible name). For view switches in tight toolbars on small screens.\nEvery option needs an `icon`.",
           "source": "kit"
         },
         {
@@ -5601,7 +5693,7 @@
       "category": "actions",
       "status": "beta",
       "description": "A row of controls that is one tab stop with arrow-key navigation — filter and display bars.",
-      "docs": "A row of controls that acts as one tab stop: Tab enters/leaves, arrow keys\nmove between controls. For filter bars, display options and editor\nformatting rows. Needs an `aria-label`.\n\nFill it with Kit `Button`s, `MenuTrigger`s and toggles; split groups with\n`ToolbarSeparator`. Not for page-level actions in the top bar (plain buttons)\nor switching views (use `Tabs`).",
+      "docs": "A row of controls that acts as one tab stop: Tab enters/leaves, arrow keys\nmove between controls. For filter bars, display options and editor\nformatting rows. Needs an `aria-label`.\n\nFill it with Kit `Button`s, `MenuTrigger`s and toggles; split groups with\n`ToolbarSeparator`. Not for page-level actions in the top bar (plain buttons),\nswitching views (use `SegmentedControl`) or a list page's search + filter row\n(use `ViewToolbar`).",
       "whenToUse": [
         "Filter / sort / display bars above lists.",
         "Formatting rows in editors."
@@ -5881,6 +5973,78 @@
           "required": false,
           "default": "\"Loading\"",
           "description": "Accessible name. Default \"Loading\".",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "view-toolbar",
+      "component": "ViewToolbar",
+      "category": "layout",
+      "status": "stable",
+      "description": "The single row under a list page's title bar: search and filters left, view switch and display options right.",
+      "docs": "The one row under a list page's title bar that controls what the list\nshows and how: search and filters on the left, the view switch and display\noptions on the right. Every list page uses it, so the view switch is always\nin the same place.\n\nPage anatomy: top bar (title + count, page actions) → **ViewToolbar** →\noptional summary line (domain metrics, never the item count) → content.\n\nOnly the start group wraps (active filter chips flow onto extra lines); the\nend group keeps its size beside the first line. Not for page actions such\nas \"New deal\" (they belong in the top bar) and not a keyboard `Toolbar`\n(it holds a text field, so arrow keys stay with the input).",
+      "whenToUse": [
+        "Every list or board page — the view switch then sits in the same place everywhere.",
+        "Search + Filter (+ active chips) on the left, SegmentedControl (hideLabelsBelow=\"sm\") and a ⋯ / display menu on the right."
+      ],
+      "whenNotToUse": [
+        "Page actions like “New deal” — they belong in the top bar.",
+        "Editor formatting rows or icon toolbars that need arrow-key navigation — use Toolbar.",
+        "Repeating the item count — that's the count badge next to the title."
+      ],
+      "keyboard": [],
+      "tokens": [
+        "size-control-compact"
+      ],
+      "related": [
+        "SegmentedControl",
+        "FilterBar",
+        "SearchField",
+        "DisplayOptions",
+        "Toolbar"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "source": "src/components/view-toolbar/view-toolbar.examples.tsx",
+      "examples": [
+        {
+          "name": "List page toolbar",
+          "description": "Resize the window: active filter chips wrap inside the start group; the view switch and ⋯ stay top-right and lose their labels below sm.",
+          "code": "<ViewToolbar\n  aria-label=\"Deal filters\"\n  actions={<>\n    <SegmentedControl aria-label=\"Deal view\" size=\"sm\" hideLabelsBelow=\"sm\" value={view} onChange={setView} options={views} />\n    <Button variant=\"outline\" size=\"icon-sm\" aria-label=\"View options\"><MoreHorizontal /></Button>\n  </>}\n>\n  <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} className=\"min-w-32 flex-1 basis-48 sm:max-w-sm\" />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  <FilterChips fields={fields} value={filters} onChange={setFilters} />\n</ViewToolbar>"
+        },
+        {
+          "name": "Without filters applied",
+          "code": "<ViewToolbar aria-label=\"Task filters\" actions={<SegmentedControl aria-label=\"Task view\" size=\"sm\" hideLabelsBelow=\"sm\" value={view} onChange={setView} options={views} />}>\n  <SearchField aria-label=\"Search tasks\" value={query} onChange={setQuery} />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n</ViewToolbar>"
+        }
+      ],
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": true,
+          "description": "Names the toolbar for assistive tech, e.g. \"Deal filters\".",
+          "source": "kit"
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "End: how the list is shown — view switch (`SegmentedControl` with\n`hideLabelsBelow=\"sm\"`), display options, a ⋯ menu. Never wraps; stays\ntop-right at every width.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Start: search, Filter (+ its active chips), sort. Wraps onto more lines when needed.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
           "source": "kit"
         }
       ]

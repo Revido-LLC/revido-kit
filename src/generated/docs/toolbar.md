@@ -12,8 +12,9 @@ move between controls. For filter bars, display options and editor
 formatting rows. Needs an `aria-label`.
 
 Fill it with Kit `Button`s, `MenuTrigger`s and toggles; split groups with
-`ToolbarSeparator`. Not for page-level actions in the top bar (plain buttons)
-or switching views (use `Tabs`).
+`ToolbarSeparator`. Not for page-level actions in the top bar (plain buttons),
+switching views (use `SegmentedControl`) or a list page's search + filter row
+(use `ViewToolbar`).
 
 ## When to use
 

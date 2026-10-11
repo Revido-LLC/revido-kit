@@ -2,7 +2,7 @@
 
 > Hierarchy trail for the page top bar; the middle of long trails collapses into a … menu.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Navigation
 - Import: `import { Breadcrumbs } from "@revido-llc/kit";`
 - Live docs: /design/components/breadcrumbs

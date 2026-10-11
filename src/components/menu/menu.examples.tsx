@@ -16,7 +16,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Menu",
     category: "overlays",
-    status: "beta",
+    status: "stable",
     description: "Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.",
     whenToUse: [
       "Row and record actions behind a \"more\" button.",

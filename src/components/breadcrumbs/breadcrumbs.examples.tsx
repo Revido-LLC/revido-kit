@@ -14,7 +14,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Breadcrumbs",
     category: "navigation",
-    status: "beta",
+    status: "stable",
     description: "Hierarchy trail for the page top bar; the middle of long trails collapses into a … menu.",
     whenToUse: ["The 44px page top bar of nested pages (client → project → task)."],
     whenNotToUse: ["Steps of a flow — use a stepper.", "Sibling views — use Tabs."],

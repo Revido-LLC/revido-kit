@@ -59,14 +59,14 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 
 - [AlertDialog](/design/components/alert-dialog.md) [beta]: Confirmation dialog (role alertdialog) with a required title and description; `destructive` for irreversible actions.
 - [Dialog](/design/components/dialog.md): Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.
-- [Menu](/design/components/menu.md) [beta]: Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.
+- [Menu](/design/components/menu.md): Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.
 - [Popover](/design/components/popover.md) [beta]: Floating panel anchored to a trigger for quick edits, pickers and previews.
 - [Sheet](/design/components/sheet.md): Side panel that springs in from an edge; modal by default, non-modal for the peek panel.
 - [Tooltip](/design/components/tooltip.md): Short hint for an icon-only control, optionally with its keyboard shortcut.
 
 ### Navigation
 
-- [Breadcrumbs](/design/components/breadcrumbs.md) [beta]: Hierarchy trail for the page top bar; the middle of long trails collapses into a … menu.
+- [Breadcrumbs](/design/components/breadcrumbs.md): Hierarchy trail for the page top bar; the middle of long trails collapses into a … menu.
 - [Command](/design/components/command.md) [beta]: Searchable action list (cmdk) and the ⌘K palette (CommandDialog).
 - [DisplayOptions](/design/components/display-options.md) [beta]: How a list looks: grouping, empty groups and visible row properties; a dot marks a customised view.
 - [FilterBar](/design/components/filter-bar.md) [beta]: Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters.
@@ -79,5 +79,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 ### Layout
 
 - [Card](/design/components/card.md): Surface that groups related content: 8px radius, border, soft shadow in light mode.
+- [Page](/design/components/page.md): The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.
 - [ResizableGroup](/design/components/resizable-group.md) [beta]: Panels split by a 1px handle the user can drag or move with arrow keys; layout persisted by the app.
 - [Separator](/design/components/separator.md) [beta]: A 1px subtle rule between groups of content, horizontal or vertical.
+- [ViewToolbar](/design/components/view-toolbar.md): The single row under a list page's title bar: search and filters left, view switch and display options right.

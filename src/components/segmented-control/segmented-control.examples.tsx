@@ -26,6 +26,11 @@ function IconOnlyExample() {
   );
 }
 
+function ResponsiveExample() {
+  const [view, setView] = useState<"board" | "list">("board");
+  return <SegmentedControl aria-label="Project view" value={view} onChange={setView} options={viewOptions} hideLabelsBelow="sm" />;
+}
+
 function TextOnlyExample() {
   const [view, setView] = useState<"day" | "week" | "month">("week");
   return (
@@ -56,6 +61,7 @@ export const { meta, examples } = defineExamples(
     { name: "View switcher", render: () => <ViewSwitcher />, code: `<SegmentedControl aria-label="Project view" value={view} onChange={setView} options={[{ value: "board", label: "Board", icon: <LayoutGrid /> }, { value: "list", label: "List", icon: <List /> }]} />` },
     { name: "Sizes", render: () => <div className="flex flex-col items-start gap-3"><ViewSwitcher size="sm" /><ViewSwitcher size="md" /></div>, code: `<SegmentedControl aria-label="View" size="sm" value={view} onChange={setView} options={viewOptions} />` },
     { name: "Icon only", render: () => <IconOnlyExample />, code: `<SegmentedControl aria-label="Project view" iconOnly value={view} onChange={setView} options={viewOptions} />` },
+    { name: "Compact on small screens", description: "Labels hide below sm (icons stay; the label is still the accessible name) — for view switches in a ViewToolbar.", render: () => <ResponsiveExample />, code: `<SegmentedControl aria-label="Project view" hideLabelsBelow="sm" value={view} onChange={setView} options={viewOptions} />` },
     { name: "Text only", render: () => <TextOnlyExample />, code: `<SegmentedControl aria-label="Calendar period" value={period} onChange={setPeriod} options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} />` },
   ],
 );

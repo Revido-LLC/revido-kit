@@ -37,6 +37,7 @@ between choices; Space and Enter select the focused choice.
 | `options` (required) | `readonly SegmentedControlOption<T>[]` |  |  |
 | `value` (required) | `T` |  |  |
 | `className` | `string` |  |  |
+| `hideLabelsBelow` | `"sm" \| "md"` |  | Hide the labels visually below this breakpoint (icons stay; the label stays the accessible name). For view switches in tight toolbars on small screens. Every option needs an `icon`. |
 | `iconOnly` | `boolean` | `false` |  |
 | `size` | `"sm" \| "md"` | `"md"` |  |
 
@@ -58,6 +59,14 @@ between choices; Space and Enter select the focused choice.
 
 ```tsx
 <SegmentedControl aria-label="Project view" iconOnly value={view} onChange={setView} options={viewOptions} />
+```
+
+### Compact on small screens
+
+Labels hide below sm (icons stay; the label is still the accessible name) — for view switches in a ViewToolbar.
+
+```tsx
+<SegmentedControl aria-label="Project view" hideLabelsBelow="sm" value={view} onChange={setView} options={viewOptions} />
 ```
 
 ### Text only

@@ -1996,10 +1996,18 @@
           "source": "kit"
         },
         {
+          "name": "groupingRequired",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The view is always grouped: no \"No grouping\" choice.",
+          "source": "kit"
+        },
+        {
           "name": "groupOptions",
           "type": "readonly DisplayChoice[]",
           "required": false,
-          "description": "Fields a list can be grouped by (\"No grouping\" is always offered).",
+          "description": "Fields a list can be grouped by (\"No grouping\" is offered unless `groupingRequired`).",
           "source": "kit"
         },
         {
@@ -2007,6 +2015,14 @@
           "type": "string",
           "required": false,
           "default": "\"Display\"",
+          "source": "kit"
+        },
+        {
+          "name": "layoutLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Layout\"",
+          "description": "Label of the layout row when the choices aren't layouts (e.g. \"View\" for report types).",
           "source": "kit"
         },
         {
@@ -2029,6 +2045,14 @@
           "required": false,
           "default": "[]",
           "description": "Row / card properties the user can show or hide.",
+          "source": "kit"
+        },
+        {
+          "name": "settings",
+          "type": "readonly DisplaySetting[]",
+          "required": false,
+          "default": "[]",
+          "description": "Extra one-of-many settings, each a dropdown row after Ordering (e.g. Zoom).",
           "source": "kit"
         },
         {

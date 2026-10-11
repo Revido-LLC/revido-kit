@@ -43,11 +43,14 @@ last in the `ViewToolbar` actions. Filtering is `FilterButton`.
 | `onChange` (required) | `(next: DisplayValue) => void` |  |  |
 | `value` (required) | `DisplayValue` |  |  |
 | `className` | `string` |  |  |
-| `groupOptions` | `readonly DisplayChoice[]` |  | Fields a list can be grouped by ("No grouping" is always offered). |
+| `groupingRequired` | `boolean` | `false` | The view is always grouped: no "No grouping" choice. |
+| `groupOptions` | `readonly DisplayChoice[]` |  | Fields a list can be grouped by ("No grouping" is offered unless `groupingRequired`). |
 | `label` | `string` | `"Display"` |  |
+| `layoutLabel` | `string` | `"Layout"` | Label of the layout row when the choices aren't layouts (e.g. "View" for report types). |
 | `layouts` | `readonly DisplayChoice[]` |  | Layouts of the same data (Board / List): the first setting row, with each layout's icon. |
 | `orderings` | `readonly DisplayChoice[]` |  | Fields a list can be ordered by; a button beside the select flips the direction. |
 | `properties` | `readonly DisplayChoice[]` | `[]` | Row / card properties the user can show or hide. |
+| `settings` | `readonly DisplaySetting[]` | `[]` | Extra one-of-many settings, each a dropdown row after Ordering (e.g. Zoom). |
 | `toggles` | `readonly DisplayChoice[]` | `[]` | On/off view options, e.g. "Show archived". |
 
 ## Examples

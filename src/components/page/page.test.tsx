@@ -3,7 +3,7 @@ import { act, cleanup, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
-import { Page, PageBar, PageHeader, PageProvider, PageSummary } from "./index";
+import { Page, PageBar, PageHeader, PageProvider, PageSummary, PageTitle } from "./index";
 
 let desktop = true;
 const listeners = new Set<() => void>();
@@ -39,6 +39,26 @@ describe("PageBar", () => {
     const bar = screen.getByRole("banner");
     expect(within(bar).getByRole("heading", { level: 1, name: "Appearance" })).toBeInTheDocument();
     expect(within(bar).getByRole("link", { name: "Settings" })).toBeInTheDocument();
+  });
+
+  it("lets a PageHeader replace the route's ancestors with real names", () => {
+    render(
+      <Shell crumbs={[{ label: "Docs", href: "/docs" }, { label: "Folders", href: "/docs/folders" }, { label: "eng-runbooks" }]}>
+        <PageHeader title="Runbooks" ancestors={[{ label: "Documentation", href: "/docs" }, { label: "Engineering", href: "/docs/eng" }]} />
+      </Shell>,
+    );
+    const nav = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(within(nav).getByRole("link", { name: "Engineering" })).toHaveAttribute("href", "/docs/eng");
+    expect(within(nav).queryByText("Folders")).toBeNull();
+    expect(screen.getByRole("heading", { level: 1, name: "Runbooks" })).toBeInTheDocument();
+  });
+
+  it("links back to the parent on phones (trail hidden below md)", () => {
+    render(<Shell crumbs={[{ label: "Proposals", href: "/proposals" }, { label: "New proposal" }]} />);
+    const back = screen.getByRole("link", { name: "Back to Proposals" });
+    expect(back).toHaveAttribute("href", "/proposals");
+    expect(back.className).toContain("md:hidden");
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveClass("hidden", "md:block");
   });
 
   it("uses the PageHeader title and count; the count badge has a spoken label", () => {
@@ -102,6 +122,24 @@ describe("PageBar", () => {
     act(() => screen.getByRole("button", { name: "Inner" }).click());
     expect(screen.getByRole("heading", { level: 1, name: "Settings" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Outer" })).toBeInTheDocument();
+  });
+});
+
+describe("PageTitle", () => {
+  it("names the page in the bar and renders nothing in the body", () => {
+    render(
+      <Shell crumbs={[{ label: "Deals", href: "/deals" }, { label: "Details" }]}>
+        <PageTitle title="Acme internal tools" />
+        <h2>Acme internal tools</h2>
+      </Shell>,
+    );
+    expect(within(screen.getByRole("banner")).getByRole("heading", { level: 1, name: "Acme internal tools" })).toBeInTheDocument();
+    expect(screen.getAllByText("Acme internal tools")).toHaveLength(2);
+  });
+
+  it("renders nothing without a PageProvider", () => {
+    const { container } = render(<PageTitle title="Acme" />);
+    expect(container).toBeEmptyDOMElement();
   });
 });
 

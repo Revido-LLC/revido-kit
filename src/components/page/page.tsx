@@ -39,6 +39,23 @@ export function Page({ children, width = "full", fill = false, className }: Page
   );
 }
 
+/**
+ * The scrolling, padded area under the `PageBar` that holds every route's
+ * `<Page>` — one inset (16px, 24px from md) for the whole app. Pages never add
+ * their own outer padding or scroll container.
+ */
+export function PageContent({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div
+      data-slot="page-content"
+      // relative: absolutely positioned descendants (visually hidden inputs) scroll with the content.
+      className={cn("relative flex min-h-0 flex-1 flex-col overflow-y-auto p-4 md:p-6", className)}
+    >
+      {children}
+    </div>
+  );
+}
+
 export interface PageSummaryItem {
   /** Stable key; defaults to the label. */
   id?: string;

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { Page, PageBar, PageHeader, PageProvider, PageSummary, PageCount } from "@revido-llc/kit";`
+- Import: `import { Page, PageBar, PageHeader, PageTitle, PageProvider, PageContent, PageSummary, PageCount } from "@revido-llc/kit";`
 - Live docs: /design/components/page
 
 Every page's body, in this order: `PageHeader` (title, count, page actions)
@@ -42,7 +42,7 @@ PageBar + Page: the title and count become the bar's h1 and page actions move in
 // app shell, once
 <PageProvider>
   <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />
-  <main>{children}</main>
+  <PageContent>{children}</PageContent>
 </PageProvider>
 
 // a page

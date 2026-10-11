@@ -4,7 +4,14 @@ import { Children, useId, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../../lib/cn";
 import { Badge } from "../badge/badge";
-import { useIsDesktopBar, useMounted, useActivePage, usePageContext, usePageRegistration } from "./page-context";
+import {
+  useActivePage,
+  useIsDesktopBar,
+  useMounted,
+  usePageContext,
+  usePageRegistration,
+  type PageRegistration,
+} from "./page-context";
 
 /** A list page's item count after its title — the same badge on every page. */
 export function PageCount({ count, title }: { count: number; title: string }) {
@@ -15,6 +22,17 @@ export function PageCount({ count, title }: { count: number; title: string }) {
   );
 }
 
+/**
+ * Names the page in the `PageBar` (title, count, accessory, ancestors) and
+ * renders nothing — for record pages whose body shows its own record heading
+ * (an editable title, a hero). Outside a PageProvider it does nothing.
+ */
+export function PageTitle({ title, count, accessory, ancestors }: Omit<PageRegistration, "id">) {
+  const id = useId();
+  usePageRegistration({ id, title, count, accessory, ancestors });
+  return null;
+}
+
 export interface PageHeaderProps {
   /** The page title. Inside a `PageBar` it becomes the bar's h1 (last breadcrumb). */
   title: string;
@@ -22,6 +40,11 @@ export interface PageHeaderProps {
   count?: number;
   /** Small extra after the title (status badge, star). Keep it short. */
   accessory?: ReactNode;
+  /**
+   * The trail before the title when the route can't name it (folders, parent
+   * records): replaces the PageBar's route-derived ancestors.
+   */
+  ancestors?: Array<{ label: string; href?: string }>;
   /**
    * One line under the title — only shown without a PageBar (standalone
    * header). Inside an app shell the bar has no description line: put
@@ -49,10 +72,10 @@ export interface PageHeaderProps {
  * Without a PageProvider (simple apps, client portals) it renders a classic
  * header: h1 + count on the left, actions on the right.
  */
-export function PageHeader({ title, count, accessory, description, children, className }: PageHeaderProps) {
+export function PageHeader({ title, count, accessory, ancestors, description, children, className }: PageHeaderProps) {
   const id = useId();
   const context = usePageContext();
-  usePageRegistration({ id, title, count, accessory });
+  usePageRegistration({ id, title, count, accessory, ancestors });
   const active = useActivePage();
   const mounted = useMounted();
   const isDesktop = useIsDesktopBar();

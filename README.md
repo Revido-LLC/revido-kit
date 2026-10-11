@@ -67,6 +67,31 @@ Next.js doesn't need `transpilePackages` for the published package (the smoke
 test builds without it). Server components can import pure components (Badge,
 Card, `cn`…) from the root; interactive ones are client components already.
 
+## Page frame
+
+Build every screen from the `Page` family so titles, actions, toolbars and spacing sit in the same place:
+
+```tsx
+// app shell, once
+<PageProvider>
+  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />
+  <PageContent><Page fill>{children}</Page></PageContent>
+</PageProvider>
+
+// a list page
+<Page>
+  <PageHeader title="Deals" count={deals.length}><Button size="sm"><Plus /> New deal</Button></PageHeader>
+  <ViewToolbar aria-label="Deal filters" actions={<SegmentedControl aria-label="Deal view" size="sm" hideLabelsBelow="sm" … />}>
+    <SearchField aria-label="Search deals" … /><FilterButton … /><FilterChips … />
+  </ViewToolbar>
+  <PageSummary items={[{ value: "€48,000", label: "pipeline" }]} />
+  …
+</Page>
+```
+
+The bar's title is the page's only `h1`; record pages pass the record name as `title` (and `ancestors`
+with real names when the route has ids). Without a `PageProvider`, `PageHeader` renders a classic header.
+
 ## Lint
 
 Install the optional ESLint peers in your app:

@@ -3125,7 +3125,9 @@
       "subcomponents": [
         "PageBar",
         "PageHeader",
+        "PageTitle",
         "PageProvider",
+        "PageContent",
         "PageSummary",
         "PageCount"
       ],
@@ -3136,7 +3138,7 @@
         {
           "name": "List page",
           "description": "PageBar + Page: the title and count become the bar's h1 and page actions move into the bar from lg (below lg they stay a right-aligned row). The view switch lives in the ViewToolbar; metrics in PageSummary.",
-          "code": "// app shell, once\n<PageProvider>\n  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n  <main>{children}</main>\n</PageProvider>\n\n// a page\n<Page>\n  <PageHeader title=\"Deals\" count={deals.length}>\n    <Button variant=\"secondary\" size=\"sm\"><Download /> Export</Button>\n    <Button size=\"sm\"><Plus /> New deal</Button>\n  </PageHeader>\n  <ViewToolbar aria-label=\"Deal filters\" actions={<SegmentedControl aria-label=\"Deal view\" size=\"sm\" hideLabelsBelow=\"sm\" value={view} onChange={setView} options={views} />}>\n    <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n    <FilterButton fields={fields} value={filters} onChange={setFilters} />\n    <FilterChips fields={fields} value={filters} onChange={setFilters} />\n  </ViewToolbar>\n  <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n  <DealList deals={deals} />\n</Page>"
+          "code": "// app shell, once\n<PageProvider>\n  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n  <PageContent>{children}</PageContent>\n</PageProvider>\n\n// a page\n<Page>\n  <PageHeader title=\"Deals\" count={deals.length}>\n    <Button variant=\"secondary\" size=\"sm\"><Download /> Export</Button>\n    <Button size=\"sm\"><Plus /> New deal</Button>\n  </PageHeader>\n  <ViewToolbar aria-label=\"Deal filters\" actions={<SegmentedControl aria-label=\"Deal view\" size=\"sm\" hideLabelsBelow=\"sm\" value={view} onChange={setView} options={views} />}>\n    <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n    <FilterButton fields={fields} value={filters} onChange={setFilters} />\n    <FilterChips fields={fields} value={filters} onChange={setFilters} />\n  </ViewToolbar>\n  <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n  <DealList deals={deals} />\n</Page>"
         },
         {
           "name": "Narrow page (settings, forms)",

@@ -17,6 +17,8 @@ export interface PageRegistration {
   title: string;
   count?: number;
   accessory?: ReactNode;
+  /** Replaces the route-derived ancestors in the bar (real names instead of ids or slugs). */
+  ancestors?: Array<{ label: string; href?: string }>;
 }
 
 interface PageContextValue {
@@ -29,6 +31,9 @@ interface PageContextValue {
 }
 
 const PageContext = createContext<PageContextValue | null>(null);
+
+const sameTrail = (a: PageRegistration["ancestors"], b: PageRegistration["ancestors"]) =>
+  a === b || (!!a && !!b && a.length === b.length && a.every((item, i) => item.label === b[i]!.label && item.href === b[i]!.href));
 
 /** Page actions move into the bar from this width (Tailwind `lg`). */
 const DESKTOP_BAR = "(min-width: 1024px)";
@@ -70,7 +75,10 @@ export function PageProvider({ children }: { children: ReactNode }) {
       const existing = current.find(({ id }) => id === entry.id);
       if (
         !existing ||
-        (existing.title === entry.title && existing.count === entry.count && existing.accessory === entry.accessory)
+        (existing.title === entry.title &&
+          existing.count === entry.count &&
+          existing.accessory === entry.accessory &&
+          sameTrail(existing.ancestors, entry.ancestors))
       ) {
         return current;
       }
@@ -98,19 +106,19 @@ export function usePageRegistration(entry: PageRegistration) {
   const register = context?.register;
   const update = context?.update;
   const unregister = context?.unregister;
-  const { id, title, count, accessory } = entry;
+  const { id, title, count, accessory, ancestors } = entry;
 
   useLayoutEffect(() => {
     if (!register || !unregister) return;
-    register({ id, title, count, accessory });
+    register({ id, title, count, accessory, ancestors });
     return () => unregister(id);
     // Registration order is mount order; later changes only update the entry.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, register, unregister]);
 
   useLayoutEffect(() => {
-    update?.({ id, title, count, accessory });
-  }, [id, title, count, accessory, update]);
+    update?.({ id, title, count, accessory, ancestors });
+  }, [id, title, count, accessory, ancestors, update]);
 }
 
 /** The registration that currently owns the bar (innermost page header). */

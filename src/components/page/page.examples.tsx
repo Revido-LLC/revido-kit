@@ -105,7 +105,7 @@ function NarrowPageExample() {
 export const { meta, examples } = defineExamples(
   {
     component: "Page",
-    subcomponents: ["PageBar", "PageHeader", "PageProvider", "PageSummary", "PageCount"],
+    subcomponents: ["PageBar", "PageHeader", "PageTitle", "PageProvider", "PageContent", "PageSummary", "PageCount"],
     category: "layout",
     status: "stable",
     description: "The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.",
@@ -129,7 +129,7 @@ export const { meta, examples } = defineExamples(
       code: `// app shell, once
 <PageProvider>
   <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />
-  <main>{children}</main>
+  <PageContent>{children}</PageContent>
 </PageProvider>
 
 // a page

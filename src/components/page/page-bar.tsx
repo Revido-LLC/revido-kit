@@ -1,9 +1,10 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Breadcrumbs, type BreadcrumbItem } from "../breadcrumbs/breadcrumbs";
+import { Button } from "../button/button";
 import { PageCount } from "./page-header";
 import { useActivePage, usePageContext } from "./page-context";
 
@@ -24,8 +25,8 @@ export interface PageBarProps {
 /**
  * The app shell's 44px top bar: breadcrumb trail ending in the page title (the
  * page's only h1), the page's count, the page's actions (from `PageHeader`, on
- * `lg` and up) and app-wide controls on the right. Below `md` only the title
- * shows, next to the leading slot.
+ * `lg` and up) and app-wide controls on the right. Below `md` the trail
+ * collapses to a back link to the parent and the title.
  *
  * Needs a `PageProvider` above both the bar and the pages. The root carries
  * `group/page-bar`, so trailing controls can compact themselves while a page
@@ -38,7 +39,9 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
   const slotRef = useCallback((element: HTMLDivElement | null) => setActionsSlot?.(element), [setActionsSlot]);
 
   const current = crumbs.at(-1);
-  const ancestors = crumbs.slice(0, -1);
+  const ancestors: BreadcrumbItem[] = active?.ancestors ?? crumbs.slice(0, -1);
+  const parent = ancestors.at(-1);
+  const parentLabel = parent ? (typeof parent.label === "string" ? parent.label : parent.textValue) : undefined;
   const title = active?.title ?? (typeof current?.label === "string" ? current.label : current?.textValue);
 
   return (
@@ -51,6 +54,12 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
         <div className="flex min-w-32 flex-1 items-center gap-2">
           {leading}
           <div className="flex min-w-0 flex-1 items-center gap-1">
+            {parent?.href ? (
+              // Phones hide the trail; one back link to the parent replaces it (no ad-hoc "← Back to …" links in pages).
+              <Button variant="ghost" size="icon-sm" href={parent.href} aria-label={`Back to ${parentLabel ?? "previous page"}`} className="-ml-1 md:hidden">
+                <ChevronLeft />
+              </Button>
+            ) : null}
             {ancestors.length > 0 ? (
               <>
                 <Breadcrumbs items={ancestors} className="hidden md:block" aria-label="Breadcrumb" />

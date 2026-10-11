@@ -2,7 +2,7 @@
 
 > Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Overlays
 - Import: `import { AlertDialog } from "@revido-llc/kit";`
 - Live docs: /design/components/alert-dialog

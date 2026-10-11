@@ -5,7 +5,7 @@
       "slug": "alert-dialog",
       "component": "AlertDialog",
       "category": "overlays",
-      "status": "beta",
+      "status": "stable",
       "description": "Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions.",
       "docs": "Confirmation dialog (`role=\"alertdialog\"`) for decisions that need an\nexplicit answer — usually before something destructive. Small, never closes\non backdrop click, sits above other dialogs, and focuses the safe action.\n\nUse with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks\n(use `Dialog`) and not for undoable actions (do it, then offer Undo in a toast).",
       "whenToUse": [

@@ -9,7 +9,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "AlertDialog",
     category: "overlays",
-    status: "beta",
+    status: "stable",
     description: "Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions.",
     whenToUse: [
       "Before an irreversible or costly action: delete, send to client, revoke access.",

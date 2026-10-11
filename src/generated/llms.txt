@@ -62,7 +62,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 
 ### Overlays
 
-- [AlertDialog](/design/components/alert-dialog.md) [beta]: Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions.
+- [AlertDialog](/design/components/alert-dialog.md): Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions.
 - [Dialog](/design/components/dialog.md): Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.
 - [Menu](/design/components/menu.md): Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.
 - [Peek](/design/components/peek.md) [beta]: Non-modal record peek — resizable, cookie-persisted width, Enter expands full width.

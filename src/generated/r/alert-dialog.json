@@ -21,7 +21,7 @@
   ],
   "meta": {
     "category": "overlays",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/alert-dialog",
     "import": "import { AlertDialog } from \"@revido-llc/kit\";"
   }

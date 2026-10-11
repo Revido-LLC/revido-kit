@@ -22,7 +22,7 @@
   ],
   "meta": {
     "category": "data-display",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/data-table",
     "import": "import { DataTable } from \"@revido-llc/kit\";"
   }

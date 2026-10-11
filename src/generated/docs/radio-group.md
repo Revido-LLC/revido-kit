@@ -46,7 +46,7 @@ children, exactly like the old Radix wrapper.
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onChange` | `((value: string) => void)` |  | Called with the newly selected value. |
 | `onValueChange` | `((value: string) => void)` |  | Radix compatibility: prefer `onChange`. |
-| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | Column (default) or row. Arrow keys follow the orientation. |
+| `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Column (default) or row. Arrow keys follow the orientation. |
 | `required` | `boolean` |  | Radix compatibility: prefer `isRequired`. |
 | `value` | `string` |  | The selected value (controlled). |
 | `form` | `string` |  | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |

@@ -22,13 +22,15 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 ### Actions
 
 - [Button](/design/components/button.md): Triggers an action. Pill-shaped; cobalt primary, soft-tint danger.
+- [CopyPageMenu](/design/components/copy-page-menu.md) [beta]: Copy documentation as Markdown, view its source, or hand its link to an AI agent.
 - [Toolbar](/design/components/toolbar.md) [beta]: A row of controls that is one tab stop with arrow-key navigation — filter and display bars.
 
 ### Forms
 
-- [Calendar](/design/components/calendar.md): Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.
+- [Calendar](/design/components/calendar.md): Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods.
 - [Checkbox](/design/components/checkbox.md): 16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values.
-- [ComboBox](/design/components/combo-box.md) [beta]: Text input with a filtered option list, same rows as Select, an empty state and an async mode.
+- [ColorPicker](/design/components/color-picker.md) [beta]: A color swatch opening an accessible area, hue slider, hex field and optional preset colors.
+- [ComboBox](/design/components/combo-box.md): Text input with a filtered option list, same rows as Select, an empty state and an async mode.
 - [DatePicker](/design/components/date-picker.md): Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.
 - [EditableTitle](/design/components/editable-title.md) [beta]: Inline record title — always-on input or click-to-edit for peek headers.
 - [FieldLabel](/design/components/field-label.md): The label, description and error rows every Kit form control shares: 12px medium label, 12px tertiary help, 12px destructive error.
@@ -46,15 +48,16 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 
 - [Avatar](/design/components/avatar.md): Picture of a person (circle) or company (rounded square) with an initials fallback.
 - [Badge](/design/components/badge.md): Pill-shaped label: a soft tint plus text for a category, count or state.
-- [DataTable](/design/components/data-table.md) [beta]: Data-heavy table — TanStack Table v9 logic with a React Aria keyboard grid.
+- [BarChart](/design/components/bar-chart.md): Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table.
+- [DataTable](/design/components/data-table.md): Data-heavy table — TanStack Table v9 logic with a React Aria keyboard grid.
 - [Kbd](/design/components/kbd.md): Keycap for showing keyboard shortcuts; KbdGroup renders a platform-aware shortcut.
 - [ListView](/design/components/list-view.md) [beta]: Work-item list (GridList) with 36px rows and trailing property slots.
-- [StatCard](/design/components/stat-card.md) [beta]: Labelled metric on a Card — pipeline totals, forecast, overdue counts.
+- [StatCard](/design/components/stat-card.md): Labelled metric on a Card — pipeline totals, forecast, overdue counts.
 - [StatusIcon](/design/components/status-icon.md): Linear-style status glyph per status category, with StatusLabel for icon + text.
 
 ### Feedback
 
-- [EmptyState](/design/components/empty-state.md) [beta]: Empty result: icon + one line + optional action for lists, boards and search.
+- [EmptyState](/design/components/empty-state.md): Empty result: icon + one line + optional action for lists, boards and search.
 - [Skeleton](/design/components/skeleton.md) [beta]: Layout-shaped pulsing placeholder for loading content; still under reduced motion.
 - [Spinner](/design/components/spinner.md): Indeterminate activity indicator for buttons and tiny inline waits.
 - [Toaster](/design/components/toaster.md): Bottom-center toasts (sonner) on the popover surface; call `toast()` from anywhere.
@@ -76,7 +79,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [Command](/design/components/command.md): Searchable action list (cmdk) and the ⌘K palette (CommandDialog).
 - [DisplayOptions](/design/components/display-options.md): Everything about how a list looks in one control: layout (Board / List), grouping, ordering, visible properties and options; a dot marks a customised view.
 - [FilterBar](/design/components/filter-bar.md): Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters.
-- [Link](/design/components/link.md) [beta]: Inline text link through the Kit router; external URLs open in a new tab with ↗.
+- [Link](/design/components/link.md): Inline text link through the Kit router; external URLs open in a new tab with ↗.
 - [SegmentedControl](/design/components/segmented-control.md): An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.
 - [Sidebar](/design/components/sidebar.md): App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.
 - [SortMenu](/design/components/sort-menu.md) [beta]: Order a list by a field and direction; the button shows the applied sort and offers Reset to default.

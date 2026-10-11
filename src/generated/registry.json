@@ -440,6 +440,121 @@
       ]
     },
     {
+      "slug": "bar-chart",
+      "component": "BarChart",
+      "category": "data-display",
+      "status": "stable",
+      "description": "Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table.",
+      "docs": "A single-series comparison with thin cobalt bars, a zero baseline, keyboard\ntooltips and a screen-reader data table. Use for distributions or sequences;\nuse StatCard for headline totals and avoid repeating the same totals here.",
+      "whenToUse": [
+        "Compare categories in workflow order or values over a short sequence."
+      ],
+      "whenNotToUse": [
+        "Repeating headline numbers already shown in StatCard.",
+        "Multiple series, stacked values or negative values."
+      ],
+      "keyboard": [
+        "Tab — focus each bar and reveal its label and value",
+        "Escape — dismiss the tooltip"
+      ],
+      "tokens": [
+        "chart-1",
+        "border-subtle",
+        "foreground-tertiary",
+        "ring",
+        "card"
+      ],
+      "related": [
+        "StatCard",
+        "Tooltip",
+        "EmptyState"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "orientation": {
+          "type": "select",
+          "options": [
+            "vertical",
+            "horizontal"
+          ],
+          "default": "vertical"
+        },
+        "highlight": {
+          "type": "select",
+          "options": [
+            "Sprint 1",
+            "Sprint 2",
+            "Sprint 3",
+            "Sprint 4"
+          ],
+          "default": "Sprint 4"
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/bar-chart/bar-chart.examples.tsx",
+      "examples": [
+        {
+          "name": "Orientations",
+          "code": "<BarChart data={[{ label: \"Sprint 1\", value: 28 }, { label: \"Sprint 2\", value: 36 }]} highlight=\"Sprint 2\" title=\"Sprint velocity\" />"
+        },
+        {
+          "name": "Projects by status",
+          "code": "<BarChart data={[{ label: \"Planning\", value: 3 }, { label: \"In progress\", value: 8 }, { label: \"Complete\", value: 2 }]} orientation=\"horizontal\" highlight=\"In progress\" title=\"Projects by status\" />"
+        },
+        {
+          "name": "Zero values and formatting",
+          "code": "<BarChart data={[{ label: \"Sprint 1\", value: 0 }, { label: \"Sprint 2\", value: 24 }]} valueFormat={(value) => `${value} SP`} title=\"Story points delivered\" />"
+        },
+        {
+          "name": "No measurements",
+          "code": "<BarChart data={[]} title=\"Projects by status\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "data",
+          "type": "readonly { label: string; value: number; }[]",
+          "required": true,
+          "description": "One non-negative quantitative series, in the intended axis order.",
+          "source": "kit"
+        },
+        {
+          "name": "highlight",
+          "type": "string",
+          "required": false,
+          "description": "Label of the one emphasized bar. Defaults to the first maximum.",
+          "source": "kit"
+        },
+        {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\"",
+          "required": false,
+          "default": "\"vertical\"",
+          "description": "Horizontal for longer category labels; vertical for short sequences.",
+          "source": "kit"
+        },
+        {
+          "name": "valueFormat",
+          "type": "((value: number) => string)",
+          "required": false,
+          "description": "Formats axis ticks, direct labels, tooltips and the accessible table.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "breadcrumbs",
       "component": "Breadcrumbs",
       "category": "navigation",
@@ -727,8 +842,8 @@
       "component": "Calendar",
       "category": "forms",
       "status": "stable",
-      "description": "Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.",
-      "docs": "A month grid for picking one date. Click the month or year in the header\nto jump (12-month and 20-year pickers); week start, weekday and month names\nfollow the locale (KitProvider `locale`). Today is cobalt with a dot, the\nselection a cobalt cap; a footer shows the choice and a Today shortcut.\nArrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,\n`getLocalTimeZone` and friends (`parseDate(\"2026-10-10\")`, `today(tz)`).",
+      "description": "Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods.",
+      "docs": "A month grid for picking one date. Click the month/year title to choose a\nmonth, then its year header to jump years; week start, weekday and month names\nfollow the locale (KitProvider `locale`). Today is cobalt with a dot, the\nselection a cobalt cap; a footer shows the choice and a Today shortcut.\nArrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.\n\nUse inline when the date is the main input (scheduling). In forms use\nDatePicker, which opens this in a popover. Values are\n`@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,\n`getLocalTimeZone` and friends (`parseDate(\"2026-10-10\")`, `today(tz)`).",
       "whenToUse": [
         "Inline date picking where the calendar is the main input (scheduling, availability).",
         "Reporting periods: RangeCalendar with `presets` and `visibleMonths={2}`."
@@ -753,7 +868,7 @@
         "foreground-tertiary",
         "foreground-quaternary",
         "border-subtle",
-        "radius-control"
+        "radius-pill"
       ],
       "related": [
         "DatePicker",
@@ -797,7 +912,7 @@
             "en-US",
             "nl-NL"
           ],
-          "default": "nl-NL"
+          "default": "en-US"
         },
         "disabled": {
           "type": "boolean",
@@ -808,13 +923,13 @@
       "source": "src/components/calendar/calendar.examples.tsx",
       "examples": [
         {
-          "name": "Single date",
-          "description": "Today is cobalt with a dot; Monday starts the week in nl-NL; the footer shows the choice and a Today shortcut.",
+          "name": "Single date (nl-NL)",
+          "description": "Today has a cobalt number and dot, or an inner ring when selected; Monday starts the week in nl-NL.",
           "code": "<Calendar aria-label=\"Due date\" value={date} onChange={setDate} />"
         },
         {
           "name": "Jump to a month or year",
-          "description": "Click the month or the year in the header. Picking a year opens its months; Esc goes back to the days.",
+          "description": "Click the month/year title, then the year in the month picker header. Picking a year opens its months; Esc goes back to the days.",
           "code": "<Calendar aria-label=\"Start date\" value={date} onChange={setDate} />"
         },
         {
@@ -1239,10 +1354,105 @@
       ]
     },
     {
+      "slug": "color-picker",
+      "component": "ColorPicker",
+      "category": "forms",
+      "status": "beta",
+      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors.",
+      "docs": "Swatch control opening a saturation/brightness area, hue slider, hex field\nand optional presets. Use for choosing an arbitrary color in a theme or\nappearance editor; use Select for named categories and Badge for status.\n\nEnter / Space opens, arrow keys adjust color channels, and Escape closes.\nThe controlled API accepts and emits hex strings; React Aria supplies the\ncolor descriptions and keyboard behavior for each channel.",
+      "whenToUse": [
+        "Choosing a brand color in a theme builder.",
+        "Editing an arbitrary color with visual and exact hex controls."
+      ],
+      "whenNotToUse": [
+        "Named categories — use Select.",
+        "Displaying a status — use Badge or StatusIcon."
+      ],
+      "keyboard": [
+        "Enter / Space — open the picker",
+        "Tab — move between channels, hex and presets",
+        "Arrow keys — adjust color channels or move between presets",
+        "Enter / blur — commit the hex field",
+        "Escape — close and return focus to the swatch"
+      ],
+      "tokens": [
+        "background-raised",
+        "input",
+        "popover",
+        "shadow-popover",
+        "ring",
+        "radius-control",
+        "size-control"
+      ],
+      "related": [
+        "Popover",
+        "TextField",
+        "Select"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "presets": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/color-picker/color-picker.examples.tsx",
+      "examples": [
+        {
+          "name": "Custom color",
+          "description": "Pick visually or enter an exact hex value; the controlled value is always a hex string.",
+          "code": "<ColorPicker aria-label=\"Brand color\" value={color} onChange={setColor} />"
+        },
+        {
+          "name": "With presets",
+          "description": "Keep a short palette available alongside arbitrary color selection.",
+          "code": "<ColorPicker aria-label=\"Brand color\" value={color} onChange={setColor} presets={brandColors} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name for the swatch trigger and its popover.",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "(hex: string) => void",
+          "required": true,
+          "description": "Called with an uppercase six-digit hex string when a color is picked.",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Current color as a hex string.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Classes for the swatch trigger.",
+          "source": "kit"
+        },
+        {
+          "name": "presets",
+          "type": "string[]",
+          "required": false,
+          "description": "Optional hex colors offered as quick picks inside the popover.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "combo-box",
       "component": "ComboBox",
       "category": "forms",
-      "status": "beta",
+      "status": "stable",
       "description": "Text input with a filtered option list, same rows as Select, an empty state and an async mode.",
       "docs": "A text input with a filtered option list: type to narrow, arrows to move,\nEnter to pick. Same option rows as Select (check, dot/icon, description,\nsections) plus an empty state, and an async mode (`filter=\"none\"` +\n`onInputChange` + `isLoading`) for server-side search.\n\nUse to pick one record from a long or searchable list (clients, people,\nprojects). For short fixed lists use Select; for free text use TextField.",
       "whenToUse": [
@@ -1588,10 +1798,103 @@
       ]
     },
     {
+      "slug": "copy-page-menu",
+      "component": "CopyPageMenu",
+      "category": "actions",
+      "status": "beta",
+      "description": "Copy documentation as Markdown, view its source, or hand its link to an AI agent.",
+      "docs": "A split action for documentation: copy the page as Markdown, view it in a\nnew tab, or copy a ready-to-paste AI instruction. Use in documentation page\nheaders; use Button or Menu for ordinary product actions.",
+      "whenToUse": [
+        "Documentation headers with a Markdown version of the current page."
+      ],
+      "whenNotToUse": [
+        "Ordinary product actions — use Button and Menu.",
+        "Copying a single value — use a labelled Button."
+      ],
+      "keyboard": [
+        "Tab — move between the copy button and menu trigger",
+        "Enter / Space — copy or open the menu",
+        "ArrowDown / ArrowUp — open the menu and move between items",
+        "Escape — close the menu and restore focus"
+      ],
+      "tokens": [
+        "primary",
+        "primary-hover",
+        "primary-foreground",
+        "foreground-tertiary",
+        "popover",
+        "ring",
+        "radius-pill"
+      ],
+      "related": [
+        "Button",
+        "Menu"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "label": {
+          "type": "text",
+          "default": "Copy page"
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/copy-page-menu/copy-page-menu.examples.tsx",
+      "examples": [
+        {
+          "name": "Documentation page",
+          "description": "The main action copies Markdown; the menu offers viewing and agent instructions.",
+          "code": "<CopyPageMenu markdownUrl=\"/design/docs/button.md\" />"
+        },
+        {
+          "name": "Custom content and instruction",
+          "description": "Provide Markdown already held by the page and customize what agents should do with the link.",
+          "code": "<CopyPageMenu\n  label=\"Copy guide\"\n  markdownUrl=\"/docs/guide.md\"\n  getMarkdown={async () => markdown}\n  agentInstruction={(url) => `Read ${url} before building the documentation header.`}\n/>"
+        }
+      ],
+      "props": [
+        {
+          "name": "markdownUrl",
+          "type": "string",
+          "required": true,
+          "description": "Markdown document to fetch, view and include in the agent instruction.",
+          "source": "kit"
+        },
+        {
+          "name": "agentInstruction",
+          "type": "((absoluteUrl: string) => string)",
+          "required": false,
+          "default": "(url) => `Read ${url} and follow it when building with Revido Kit.`",
+          "description": "Customize the instruction copied for agents. Receives an absolute Markdown URL.",
+          "source": "kit"
+        },
+        {
+          "name": "getMarkdown",
+          "type": "(() => Promise<string>)",
+          "required": false,
+          "description": "Supply Markdown directly; by default the component fetches `markdownUrl`.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "\"Copy page\"",
+          "description": "Primary button label. Default: \"Copy page\".",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "data-table",
       "component": "DataTable",
       "category": "data-display",
-      "status": "beta",
+      "status": "stable",
       "description": "Data-heavy table — TanStack Table v9 logic with a React Aria keyboard grid.",
       "docs": "Data-heavy table: TanStack Table v9 for sorting, pagination and column\ndefs; React Aria Table for keyboard grid navigation and selection.\n\nUse for admin lists, reports and dense data screens. Work-item lists with\ninline property pickers should use `ListView` instead. Provide an\n`aria-label` and prefer `createDataTableColumnHelper` for typed columns.",
       "whenToUse": [
@@ -1766,7 +2069,7 @@
             "en-US",
             "nl-NL"
           ],
-          "default": "nl-NL"
+          "default": "en-US"
         },
         "disabled": {
           "type": "boolean",
@@ -2402,7 +2705,7 @@
       "slug": "empty-state",
       "component": "EmptyState",
       "category": "feedback",
-      "status": "beta",
+      "status": "stable",
       "description": "Empty result: icon + one line + optional action for lists, boards and search.",
       "docs": "Empty result: icon + one line + optional action. Use when a list, board or\nsearch has nothing to show — never a spinner or skeleton for “no data”.\n\nKeep the title short and the description to one sentence. For loading use\nSkeleton / TopProgressBar; for errors use an AlertDialog or inline error.",
       "whenToUse": [
@@ -2970,7 +3273,7 @@
       "slug": "link",
       "component": "Link",
       "category": "navigation",
-      "status": "beta",
+      "status": "stable",
       "description": "Inline text link through the Kit router; external URLs open in a new tab with ↗.",
       "docs": "Inline text navigation. In-app hrefs go through the Kit router (client-side\nin Next via NextKitProvider); external links open in a new tab with a ↗.\n\nUse in text, tables and metadata. Not for actions (use `Button`) or\nnavigation that should look like a button (use `<Button href>`).",
       "whenToUse": [
@@ -3423,6 +3726,11 @@
           "code": "<MenuTrigger>\n  <Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\"><Ellipsis /></Button>\n  <Menu onAction={(key) => run(key)}>\n    <MenuItem id=\"edit\" icon={<Pencil />} shortcut=\"E\">Edit</MenuItem>\n    <SubmenuTrigger>\n      <MenuItem>Move to</MenuItem>\n      <Menu>…</Menu>\n    </SubmenuTrigger>\n    <MenuSeparator />\n    <MenuItem id=\"delete\" icon={<Trash2 />} tone=\"danger\">Delete</MenuItem>\n  </Menu>\n</MenuTrigger>"
         },
         {
+          "name": "Icon labels",
+          "description": "Use the icon prop for leading icons. Rich children also stay on one line and keep text truncation.",
+          "code": "<MenuItem icon={<Pencil />}>Edit</MenuItem>\n<MenuItem textValue=\"Copy link\"><Copy />Copy link</MenuItem>"
+        },
+        {
           "name": "Selection",
           "description": "Single (dot) and multiple (check) selection per section.",
           "code": "<Menu aria-label=\"Display options\">\n  <MenuSection title=\"Group by\" selectionMode=\"single\" selectedKeys={groupBy} onSelectionChange={setGroupBy}>\n    <MenuItem id=\"status\">Status</MenuItem>\n  </MenuSection>\n</Menu>"
@@ -3442,6 +3750,13 @@
           "source": "kit"
         },
         {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled visibility when using a custom trigger instead of MenuTrigger.",
+          "source": "kit"
+        },
+        {
           "name": "offset",
           "type": "number",
           "required": false,
@@ -3449,10 +3764,24 @@
           "source": "kit"
         },
         {
+          "name": "onOpenChange",
+          "type": "((isOpen: boolean) => void)",
+          "required": false,
+          "description": "Visibility changes for a custom trigger (Escape, outside press, dismissal).",
+          "source": "kit"
+        },
+        {
           "name": "placement",
           "type": "Placement",
           "required": false,
           "description": "Popover placement relative to the trigger. Default `bottom start`.",
+          "source": "kit"
+        },
+        {
+          "name": "triggerRef",
+          "type": "RefObject<Element>",
+          "required": false,
+          "description": "Anchor for a custom trigger, such as the overflow segment in a TabList.",
           "source": "kit"
         },
         {
@@ -3850,15 +4179,17 @@
       "category": "layout",
       "status": "stable",
       "description": "The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.",
-      "docs": "Every page's body, in this order: `PageHeader` (title, count, page actions)\n→ `ViewToolbar` (lists: search, Filter and Display together) → `PageSummary`\n(optional metrics) → content. One vertical rhythm (gap-4) and one width\nrule for the whole app; pages never invent their own outer spacing or title.",
+      "docs": "Every page's body, in this order: `PageHeader` (title, count, page actions)\n→ `ViewToolbar` (lists: search, Filter and Display together) → `PageSummary`\n(optional metrics) → content. One vertical rhythm (gap-4) and one width\nrule for the whole app; PageContent owns the 16px / md:24px gutter. Pages\nnever add outer padding, containers or a title. Use width=\"narrow\" for\nforms/settings/docs, and bleed for edge-to-edge boards/tables/split views.",
       "whenToUse": [
         "Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
         "Lists: PageHeader count + ViewToolbar (search, filters, view switch) + optional PageSummary.",
-        "Forms, settings, documents: <Page width=\"narrow\">."
+        "Forms, settings, documents: <Page width=\"narrow\">.",
+        "Boards, tables, split views: <Page bleed fill>. Kit headers/toolbars/summaries keep the gutter; custom chrome uses PageInset."
       ],
       "whenNotToUse": [
         "A second h1 in the body — the bar's title is the page's only h1.",
-        "Repeating the item count in the body (it's the count badge) or putting view switches in PageHeader (they go in ViewToolbar)."
+        "Repeating the item count in the body (it's the count badge) or putting view switches in PageHeader (they go in ViewToolbar).",
+        "Route-owned padding or containers: PageContent owns the single 16px / md:24px inset, and Page owns gap-4."
       ],
       "keyboard": [],
       "tokens": [
@@ -3878,6 +4209,7 @@
         "PageTitle",
         "PageProvider",
         "PageContent",
+        "PageInset",
         "PageSummary",
         "PageCount"
       ],
@@ -3893,6 +4225,11 @@
         {
           "name": "Narrow page (settings, forms)",
           "code": "<Page width=\"narrow\">\n  <PageHeader title=\"Profile\" primaryAction={{ label: \"Save\", icon: <Check />, onPress: save }} />\n  <TextField label=\"Name\" />\n</Page>"
+        },
+        {
+          "name": "Full-bleed board",
+          "description": "The board scrolls to the panel edges while the toolbar stays aligned with the PageBar. Use PageInset only for custom chrome or panes inside a bleed view; ordinary pages inherit the shell gutter.",
+          "code": "<PageContent>\n  <Page bleed fill>\n    <PageHeader title=\"Delivery\" primaryAction={{ label: \"New task\" }} />\n    <ViewToolbar aria-label=\"Delivery filters\"><SearchField aria-label=\"Search tasks\" /></ViewToolbar>\n    <Board />\n    <PageInset>Custom footer</PageInset>\n  </Page>\n</PageContent>"
         }
       ],
       "props": [
@@ -3900,6 +4237,14 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "bleed",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Boards, tables and split views may reach the horizontal panel edges.\nDirect PageHeader, ViewToolbar and PageSummary children retain the gutter;\nuse PageInset for custom chrome or a readable pane. Ignored with narrow.",
           "source": "kit"
         },
         {
@@ -3921,7 +4266,7 @@
           "type": "\"full\" | \"narrow\"",
           "required": false,
           "default": "\"full\"",
-          "description": "`full` (default): lists, boards, tables — full-bleed.\n`narrow`: forms, settings, documents — centered, readable width.",
+          "description": "`full` (default): use all available width inside the shell gutter.\n`narrow`: forms, settings, documents — centered, readable width.",
           "source": "kit"
         }
       ]
@@ -4437,7 +4782,7 @@
         },
         {
           "name": "orientation",
-          "type": "\"horizontal\" | \"vertical\"",
+          "type": "\"vertical\" | \"horizontal\"",
           "required": false,
           "default": "\"vertical\"",
           "description": "Column (default) or row. Arrow keys follow the orientation.",
@@ -5992,7 +6337,7 @@
       "slug": "stat-card",
       "component": "StatCard",
       "category": "data-display",
-      "status": "beta",
+      "status": "stable",
       "description": "Labelled metric on a Card — pipeline totals, forecast, overdue counts.",
       "docs": "A single labelled metric on a Card surface — pipeline totals, forecast,\noverdue counts. Use in a `PageSummary` row or a metrics strip; not for\ninteractive cards (use `Card variant=\"interactive\"`).",
       "whenToUse": [
@@ -6428,6 +6773,7 @@
       "description": "Segmented tabs: a pill track with a sliding raised pill — the one tab system in the Kit. Shares its look and motion with SegmentedControl.",
       "docs": "Segmented tabs — the one tab system in the Kit: a pill track with the\nselected tab raised. Switches between views of the same object (Overview /\nActivity / Files) or filters a list. For alternate presentations of the\nsame data with no panels (Board / List), use SegmentedControl.\n\nCompose `TabList` + `Tab` (+ `TabPanel` when tabs swap content). Arrow keys\nmove between tabs. Not for page navigation between routes — pass `href` on\n`Tab` only when each tab is a URL; not for on/off settings (use Switch).",
       "whenToUse": [
+        "Up to ~7 primary sections; the rest go in More.",
         "Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.",
         "Filtering a list by scope when the tabs are the page's primary navigation."
       ],
@@ -6439,6 +6785,8 @@
       "keyboard": [
         "ArrowLeft / ArrowRight — move and select",
         "Home / End — first / last tab",
+        "Enter / Space / ArrowDown on More — open the menu",
+        "Escape in More — close and return focus",
         "Tab — into the panel"
       ],
       "tokens": [
@@ -6471,6 +6819,11 @@
       "hasPlayground": true,
       "source": "src/components/tabs/tabs.examples.tsx",
       "examples": [
+        {
+          "name": "With overflow",
+          "description": "More shares the segmented track and displays the active secondary section. The narrow example automatically moves trailing sections into its menu; the selected primary tab stays visible.",
+          "code": "<Tabs defaultSelectedKey=\"overview\">\n  <TabList aria-label=\"Project sections\" overflow={{ items: [\n    { id: \"triage\", label: \"Triage\", icon: <Inbox /> },\n    { id: \"updates\", label: \"Updates\", icon: <Bell />, badge: true },\n  ] }}>\n    <Tab id=\"overview\">Overview</Tab>\n    <Tab id=\"issues\">Issues</Tab>\n    <Tab id=\"team\">Team</Tab>\n  </TabList>\n  <TabPanel id=\"triage\">…</TabPanel>\n</Tabs>"
+        },
         {
           "name": "With panels",
           "code": "<Tabs defaultSelectedKey=\"overview\">\n  <TabList aria-label=\"Deal\">\n    <Tab id=\"overview\">Overview</Tab>\n    <Tab id=\"activity\">Activity</Tab>\n  </TabList>\n  <TabPanel id=\"overview\">…</TabPanel>\n  <TabPanel id=\"activity\">…</TabPanel>\n</Tabs>"

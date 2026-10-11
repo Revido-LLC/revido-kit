@@ -21,7 +21,7 @@
   ],
   "meta": {
     "category": "feedback",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/empty-state",
     "import": "import { EmptyState } from \"@revido-llc/kit\";"
   }

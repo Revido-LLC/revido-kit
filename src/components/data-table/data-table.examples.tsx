@@ -53,7 +53,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "DataTable",
     category: "data-display",
-    status: "beta",
+    status: "stable",
     description: "Data-heavy table — TanStack Table v9 logic with a React Aria keyboard grid.",
     whenToUse: [
       "Admin lists, reports and dense tabular data.",

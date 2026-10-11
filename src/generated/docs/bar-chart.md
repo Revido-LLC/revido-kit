@@ -1,0 +1,77 @@
+# BarChart
+
+> Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table.
+
+- Status: **stable**
+- Category: Data display
+- Import: `import { BarChart } from "@revido-llc/kit";`
+- Live docs: /design/components/bar-chart
+
+A single-series comparison with thin cobalt bars, a zero baseline, keyboard
+tooltips and a screen-reader data table. Use for distributions or sequences;
+use StatCard for headline totals and avoid repeating the same totals here.
+
+## When to use
+
+- Compare categories in workflow order or values over a short sequence.
+
+## When not to use
+
+- Repeating headline numbers already shown in StatCard.
+- Multiple series, stacked values or negative values.
+
+## Keyboard
+
+- Tab — focus each bar and reveal its label and value
+- Escape — dismiss the tooltip
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `data` (required) | `readonly { label: string; value: number; }[]` |  | One non-negative quantitative series, in the intended axis order. |
+| `highlight` | `string` |  | Label of the one emphasized bar. Defaults to the first maximum. |
+| `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Horizontal for longer category labels; vertical for short sequences. |
+| `valueFormat` | `((value: number) => string)` |  | Formats axis ticks, direct labels, tooltips and the accessible table. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Orientations
+
+```tsx
+<BarChart data={[{ label: "Sprint 1", value: 28 }, { label: "Sprint 2", value: 36 }]} highlight="Sprint 2" title="Sprint velocity" />
+```
+
+### Projects by status
+
+```tsx
+<BarChart data={[{ label: "Planning", value: 3 }, { label: "In progress", value: 8 }, { label: "Complete", value: 2 }]} orientation="horizontal" highlight="In progress" title="Projects by status" />
+```
+
+### Zero values and formatting
+
+```tsx
+<BarChart data={[{ label: "Sprint 1", value: 0 }, { label: "Sprint 2", value: 24 }]} valueFormat={(value) => `${value} SP`} title="Story points delivered" />
+```
+
+### No measurements
+
+```tsx
+<BarChart data={[]} title="Projects by status" />
+```
+
+## Tokens
+
+- `--chart-1` — Chart series 1 (sequential cobalt). (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--card` — shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+
+## Related
+
+- [StatCard](/design/components/stat-card.md)
+- [Tooltip](/design/components/tooltip.md)
+- [EmptyState](/design/components/empty-state.md)

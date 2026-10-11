@@ -2,7 +2,7 @@
 
 > Labelled metric on a Card — pipeline totals, forecast, overdue counts.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Data display
 - Import: `import { StatCard } from "@revido-llc/kit";`
 - Live docs: /design/components/stat-card

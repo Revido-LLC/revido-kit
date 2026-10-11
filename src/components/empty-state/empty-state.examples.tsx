@@ -6,7 +6,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "EmptyState",
     category: "feedback",
-    status: "beta",
+    status: "stable",
     description: "Empty result: icon + one line + optional action for lists, boards and search.",
     whenToUse: [
       "A list, board, filter or search returned zero items.",

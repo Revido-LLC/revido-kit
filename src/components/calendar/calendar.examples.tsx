@@ -12,7 +12,7 @@ export const { meta, examples } = defineExamples(
     category: "forms",
     status: "stable",
     description:
-      "Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.",
+      "Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods.",
     whenToUse: [
       "Inline date picking where the calendar is the main input (scheduling, availability).",
       "Reporting periods: RangeCalendar with `presets` and `visibleMonths={2}`.",
@@ -35,7 +35,7 @@ export const { meta, examples } = defineExamples(
       "foreground-tertiary",
       "foreground-quaternary",
       "border-subtle",
-      "radius-control",
+      "radius-pill",
     ],
     subcomponents: ["RangeCalendar"],
     related: ["DatePicker", "DateRangePicker"],
@@ -44,7 +44,7 @@ export const { meta, examples } = defineExamples(
       visibleMonths: { type: "select", options: MONTHS, default: "1", description: "Months side by side" },
       presets: { type: "boolean", default: false, description: "Quick ranges (range mode)" },
       showFooter: { type: "boolean", default: true, description: "Summary + Today" },
-      locale: { type: "select", options: ["en-GB", "en-US", "nl-NL"], default: "nl-NL" },
+      locale: { type: "select", options: ["en-GB", "en-US", "nl-NL"], default: "en-US" },
       disabled: { type: "boolean", default: false },
     },
     playground: ({ mode, visibleMonths, presets, showFooter, locale, disabled }) => {
@@ -88,8 +88,8 @@ export const { meta, examples } = defineExamples(
   },
   [
     {
-      name: "Single date",
-      description: "Today is cobalt with a dot; Monday starts the week in nl-NL; the footer shows the choice and a Today shortcut.",
+      name: "Single date (nl-NL)",
+      description: "Today has a cobalt number and dot, or an inner ring when selected; Monday starts the week in nl-NL.",
       render: () => (
         <I18nProvider locale="nl-NL">
           <Calendar aria-label="Due date" defaultValue={today(getLocalTimeZone())} />
@@ -99,7 +99,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Jump to a month or year",
-      description: "Click the month or the year in the header. Picking a year opens its months; Esc goes back to the days.",
+      description: "Click the month/year title, then the year in the month picker header. Picking a year opens its months; Esc goes back to the days.",
       render: () => <Calendar aria-label="Start date" defaultFocusedValue={parseDate("2026-10-10")} />,
       code: `<Calendar aria-label="Start date" value={date} onChange={setDate} />`,
     },

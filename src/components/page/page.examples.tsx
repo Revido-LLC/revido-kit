@@ -2,7 +2,6 @@ import { Check, Clock, Download, LayoutGrid, List } from "lucide-react";
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { Badge } from "../badge/badge";
-import { Button } from "../button/button";
 import { FilterButton, FilterChips, type FilterValue } from "../filter-bar/filter-bar";
 import { DEMO_FIELDS } from "../filter-bar/view-controls.demo";
 import { SearchField } from "../search-field/search-field";
@@ -10,7 +9,7 @@ import { DisplayOptions, type DisplayValue } from "../display-options/display-op
 import { StatusIcon } from "../status-icon/status-icon";
 import { TextField } from "../input/text-field";
 import { ViewToolbar } from "../view-toolbar/view-toolbar";
-import { Page, PageSummary } from "./page";
+import { Page, PageContent, PageInset, PageSummary } from "./page";
 import { PageBar } from "./page-bar";
 import { PageHeader } from "./page-header";
 import { PageProvider } from "./page-context";
@@ -36,7 +35,7 @@ function ListPageExample() {
     <div className="w-full overflow-hidden rounded-card border border-border bg-background text-left">
       <PageProvider>
         <PageBar crumbs={[{ label: "Revenue", href: "#" }, { label: "Deals" }]} trailing={<Badge size="sm">app controls</Badge>} />
-        <div className="p-4">
+        <PageContent>
           <Page>
             <PageHeader
               title="Deals"
@@ -79,7 +78,7 @@ function ListPageExample() {
               ))}
             </ul>
           </Page>
-        </div>
+        </PageContent>
       </PageProvider>
     </div>
   );
@@ -90,13 +89,37 @@ function NarrowPageExample() {
     <div className="w-full overflow-hidden rounded-card border border-border bg-background text-left">
       <PageProvider>
         <PageBar crumbs={[{ label: "Settings", href: "#" }, { label: "Profile" }]} />
-        <div className="p-4">
+        <PageContent>
           <Page width="narrow">
             <PageHeader title="Profile" primaryAction={{ label: "Save", icon: <Check /> }} />
             <TextField label="Name" defaultValue="Ana Silva" />
             <TextField label="Email" defaultValue="ana@acme.com" />
           </Page>
-        </div>
+        </PageContent>
+      </PageProvider>
+    </div>
+  );
+}
+
+function BleedPageExample() {
+  return (
+    <div className="flex h-80 w-full flex-col overflow-hidden rounded-card border border-border bg-background text-left">
+      <PageProvider>
+        <PageBar crumbs={[{ label: "Projects", href: "#" }, { label: "Delivery" }]} />
+        <PageContent>
+          <Page bleed fill>
+            <PageHeader title="Delivery" primaryAction={{ label: "New task" }} />
+            <ViewToolbar aria-label="Delivery filters"><SearchField aria-label="Search tasks" placeholder="Search tasks…" /></ViewToolbar>
+            <div className="scrollbar-subtle flex min-h-0 flex-1 gap-4 overflow-x-auto">
+              {["Planned", "In progress", "Done"].map((status) => (
+                <section key={status} className="w-64 shrink-0 rounded-card border border-border-subtle bg-background-raised p-4">
+                  <h2 className="text-body font-medium">{status}</h2>
+                </section>
+              ))}
+            </div>
+            <PageInset className="text-xs text-foreground-tertiary">Custom footer aligned with the toolbar.</PageInset>
+          </Page>
+        </PageContent>
       </PageProvider>
     </div>
   );
@@ -105,7 +128,7 @@ function NarrowPageExample() {
 export const { meta, examples } = defineExamples(
   {
     component: "Page",
-    subcomponents: ["PageBar", "PageHeader", "PageTitle", "PageProvider", "PageContent", "PageSummary", "PageCount"],
+    subcomponents: ["PageBar", "PageHeader", "PageTitle", "PageProvider", "PageContent", "PageInset", "PageSummary", "PageCount"],
     category: "layout",
     status: "stable",
     description: "The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.",
@@ -113,10 +136,12 @@ export const { meta, examples } = defineExamples(
       "Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
       "Lists: PageHeader count + ViewToolbar (search, filters, view switch) + optional PageSummary.",
       "Forms, settings, documents: <Page width=\"narrow\">.",
+      "Boards, tables, split views: <Page bleed fill>. Kit headers/toolbars/summaries keep the gutter; custom chrome uses PageInset.",
     ],
     whenNotToUse: [
       "A second h1 in the body — the bar's title is the page's only h1.",
       "Repeating the item count in the body (it's the count badge) or putting view switches in PageHeader (they go in ViewToolbar).",
+      "Route-owned padding or containers: PageContent owns the single 16px / md:24px inset, and Page owns gap-4.",
     ],
     tokens: ["header-height", "border-border-subtle", "background"],
     related: ["ViewToolbar", "Breadcrumbs", "SegmentedControl", "Sidebar"],
@@ -155,6 +180,19 @@ export const { meta, examples } = defineExamples(
   <PageHeader title="Profile" primaryAction={{ label: "Save", icon: <Check />, onPress: save }} />
   <TextField label="Name" />
 </Page>`,
+    },
+    {
+      name: "Full-bleed board",
+      description: "The board scrolls to the panel edges while the toolbar stays aligned with the PageBar. Use PageInset only for custom chrome or panes inside a bleed view; ordinary pages inherit the shell gutter.",
+      render: () => <BleedPageExample />,
+      code: `<PageContent>
+  <Page bleed fill>
+    <PageHeader title="Delivery" primaryAction={{ label: "New task" }} />
+    <ViewToolbar aria-label="Delivery filters"><SearchField aria-label="Search tasks" /></ViewToolbar>
+    <Board />
+    <PageInset>Custom footer</PageInset>
+  </Page>
+</PageContent>`,
     },
   ],
 );

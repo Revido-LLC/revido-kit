@@ -3,7 +3,8 @@ import { act, cleanup, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
-import { Page, PageBar, PageHeader, PageProvider, PageSummary, PageTitle } from "./index";
+import { Page, PageBar, PageContent, PageHeader, PageInset, PageProvider, PageSummary, PageTitle } from "./index";
+import { ViewToolbar } from "../view-toolbar/view-toolbar";
 
 let desktop = true;
 const listeners = new Set<() => void>();
@@ -34,6 +35,10 @@ function Shell({ children, crumbs = [{ label: "Deals", href: "/deals" }] }: { ch
 }
 
 describe("PageBar", () => {
+  it("aligns its breadcrumb gutter with the shell content at both breakpoints", () => {
+    render(<Shell />);
+    expect(screen.getByRole("banner").firstElementChild).toHaveClass("px-4", "md:px-6");
+  });
   it("titles every page: the last crumb is the h1 even without a PageHeader", () => {
     render(<Shell crumbs={[{ label: "Settings", href: "/settings" }, { label: "Appearance" }]} />);
     const bar = screen.getByRole("banner");
@@ -213,13 +218,69 @@ describe("PageHeader without a PageProvider", () => {
 });
 
 describe("Page", () => {
-  it("is full-bleed by default and centers narrow pages", () => {
+  it("preserves the page body's DOM attributes and ref", () => {
+    const ref = { current: null };
+    render(<Page ref={ref} aria-label="Workspace" data-testid="workspace">Content</Page>);
+    expect(screen.getByTestId("workspace")).toHaveAttribute("aria-label", "Workspace");
+    expect(ref.current).toBe(screen.getByTestId("workspace"));
+  });
+  it("uses the shell inset by default and centers narrow pages", () => {
     const { rerender, container } = render(<Page>x</Page>);
     const page = container.querySelector('[data-slot="page"]')!;
     expect(page).toHaveAttribute("data-width", "full");
     expect(page.className).toContain("gap-4");
+    expect(page).not.toHaveAttribute("data-bleed");
+    expect(page).not.toHaveClass("p-4", "p-6", "-mx-4");
     rerender(<Page width="narrow">x</Page>);
     expect(container.querySelector('[data-slot="page"]')!.className).toContain("max-w-3xl");
+  });
+
+  it("lets a board reach both edges while its toolbar and summary keep the gutter", () => {
+    const { container } = render(
+      <PageContent>
+        <Page bleed fill>
+          <PageHeader title="Deals" />
+          <ViewToolbar aria-label="Deal filters">Filters</ViewToolbar>
+          <PageSummary items={[{ value: 2, label: "overdue" }]} />
+          <section aria-label="Board">Columns</section>
+        </Page>
+      </PageContent>,
+    );
+    const page = container.querySelector('[data-slot="page"]')!;
+    expect(page).toHaveAttribute("data-bleed", "true");
+    expect(page).toHaveClass("-mx-4", "md:-mx-6", "w-auto", "h-full", "min-h-0", "flex-1");
+    for (const slot of ["page-header", "view-toolbar", "page-summary"]) {
+      expect(page).toHaveClass(`[&>[data-slot=${slot}]]:mx-4`, `md:[&>[data-slot=${slot}]]:mx-6`);
+    }
+    expect(screen.getByRole("region", { name: "Board" })).not.toHaveClass("px-4", "md:px-6");
+  });
+
+  it("keeps narrow documents inset even if bleed is requested", () => {
+    const { container } = render(<Page width="narrow" bleed>Document</Page>);
+    const page = container.querySelector('[data-slot="page"]')!;
+    expect(page).toHaveClass("mx-auto", "max-w-3xl");
+    expect(page).not.toHaveAttribute("data-bleed");
+    expect(page).not.toHaveClass("-mx-4", "md:-mx-6");
+  });
+});
+
+describe("PageContent", () => {
+  it("owns the only scrolling inset without adding a second Page", () => {
+    const { container } = render(<PageContent><Page>Content</Page></PageContent>);
+    const content = container.querySelector('[data-slot="page-content"]')!;
+    expect(content).toHaveClass("relative", "overflow-y-auto", "p-4", "md:p-6");
+    expect(content.firstElementChild).toHaveAttribute("data-slot", "page");
+    expect(container.querySelectorAll('[data-slot="page"]')).toHaveLength(1);
+  });
+});
+
+describe("PageInset", () => {
+  it("aligns custom chrome or a pane inside a full-bleed page without adding vertical space", () => {
+    const { container } = render(<Page bleed><PageInset>Custom toolbar</PageInset></Page>);
+    const inset = container.querySelector('[data-slot="page-inset"]')!;
+    expect(inset).toHaveClass("min-w-0", "px-4", "md:px-6");
+    expect(inset).not.toHaveClass("p-4", "py-4", "md:p-6");
+    expect(inset).toHaveTextContent("Custom toolbar");
   });
 });
 

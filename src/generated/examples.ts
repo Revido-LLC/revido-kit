@@ -5,13 +5,16 @@ import type { Example, ExamplesMeta } from "../lib/examples";
 import * as alertDialogExamples from "../components/alert-dialog/alert-dialog.examples";
 import * as avatarExamples from "../components/avatar/avatar.examples";
 import * as badgeExamples from "../components/badge/badge.examples";
+import * as barChartExamples from "../components/bar-chart/bar-chart.examples";
 import * as breadcrumbsExamples from "../components/breadcrumbs/breadcrumbs.examples";
 import * as buttonExamples from "../components/button/button.examples";
 import * as calendarExamples from "../components/calendar/calendar.examples";
 import * as cardExamples from "../components/card/card.examples";
 import * as checkboxExamples from "../components/checkbox/checkbox.examples";
+import * as colorPickerExamples from "../components/color-picker/color-picker.examples";
 import * as comboBoxExamples from "../components/combobox/combobox.examples";
 import * as commandExamples from "../components/command/command.examples";
+import * as copyPageMenuExamples from "../components/copy-page-menu/copy-page-menu.examples";
 import * as dataTableExamples from "../components/data-table/data-table.examples";
 import * as datePickerExamples from "../components/date-picker/date-picker.examples";
 import * as dialogExamples from "../components/dialog/dialog.examples";
@@ -67,13 +70,16 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "alert-dialog": alertDialogExamples,
   "avatar": avatarExamples,
   "badge": badgeExamples,
+  "bar-chart": barChartExamples,
   "breadcrumbs": breadcrumbsExamples,
   "button": buttonExamples,
   "calendar": calendarExamples,
   "card": cardExamples,
   "checkbox": checkboxExamples,
+  "color-picker": colorPickerExamples,
   "combo-box": comboBoxExamples,
   "command": commandExamples,
+  "copy-page-menu": copyPageMenuExamples,
   "data-table": dataTableExamples,
   "date-picker": datePickerExamples,
   "dialog": dialogExamples,

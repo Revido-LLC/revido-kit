@@ -18,6 +18,7 @@ move between tabs. Not for page navigation between routes — pass `href` on
 
 ## When to use
 
+- Up to ~7 primary sections; the rest go in More.
 - Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.
 - Filtering a list by scope when the tabs are the page's primary navigation.
 
@@ -31,6 +32,8 @@ move between tabs. Not for page navigation between routes — pass `href` on
 
 - ArrowLeft / ArrowRight — move and select
 - Home / End — first / last tab
+- Enter / Space / ArrowDown on More — open the menu
+- Escape in More — close and return focus
 - Tab — into the panel
 
 ## Props
@@ -45,6 +48,24 @@ move between tabs. Not for page navigation between routes — pass `href` on
 | `render` | `DOMRenderFunction<"div", TabsRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 
 ## Examples
+
+### With overflow
+
+More shares the segmented track and displays the active secondary section. The narrow example automatically moves trailing sections into its menu; the selected primary tab stays visible.
+
+```tsx
+<Tabs defaultSelectedKey="overview">
+  <TabList aria-label="Project sections" overflow={{ items: [
+    { id: "triage", label: "Triage", icon: <Inbox /> },
+    { id: "updates", label: "Updates", icon: <Bell />, badge: true },
+  ] }}>
+    <Tab id="overview">Overview</Tab>
+    <Tab id="issues">Issues</Tab>
+    <Tab id="team">Team</Tab>
+  </TabList>
+  <TabPanel id="triage">…</TabPanel>
+</Tabs>
+```
 
 ### With panels
 

@@ -3,7 +3,7 @@
   "name": "calendar",
   "type": "registry:ui",
   "title": "Calendar",
-  "description": "Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.",
+  "description": "Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods.",
   "dependencies": [
     "@revido-llc/kit"
   ],

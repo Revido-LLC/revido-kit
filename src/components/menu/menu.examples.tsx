@@ -102,6 +102,21 @@ export const { meta, examples } = defineExamples(
 </MenuTrigger>`,
     },
     {
+      name: "Icon labels",
+      description: "Use the icon prop for leading icons. Rich children also stay on one line and keep text truncation.",
+      render: () => (
+        <MenuTrigger>
+          <Button variant="outline">Sections</Button>
+          <Menu aria-label="Sections">
+            <MenuItem id="edit" icon={<Pencil />}>Edit</MenuItem>
+            <MenuItem id="copy" textValue="Copy link"><Copy />Copy link</MenuItem>
+          </Menu>
+        </MenuTrigger>
+      ),
+      code: `<MenuItem icon={<Pencil />}>Edit</MenuItem>
+<MenuItem textValue="Copy link"><Copy />Copy link</MenuItem>`,
+    },
+    {
       name: "Selection",
       description: "Single (dot) and multiple (check) selection per section.",
       render: () => (

@@ -2,7 +2,7 @@
 
 > Data-heavy table — TanStack Table v9 logic with a React Aria keyboard grid.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Data display
 - Import: `import { DataTable, createDataTableColumnHelper } from "@revido-llc/kit";`
 - Live docs: /design/components/data-table

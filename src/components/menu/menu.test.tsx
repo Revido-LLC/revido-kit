@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { Key } from "react-aria-components";
+import { Inbox } from "lucide-react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
 import {
@@ -37,6 +38,41 @@ function Actions({ onAction }: { onAction?: (key: Key) => void }) {
 }
 
 describe("Menu", () => {
+  it("keeps custom rich labels accessible and ellipsizes text alongside child icons", () => {
+    function RichLabel() { return <span>Custom label</span>; }
+    render(
+      <MenuTrigger defaultOpen>
+        <Button>Sections</Button>
+        <Menu aria-label="Sections">
+          <MenuItem id="custom" textValue="Custom label"><RichLabel /></MenuItem>
+          <MenuItem id="long" textValue="A long label"><Inbox />A long label</MenuItem>
+        </Menu>
+      </MenuTrigger>,
+    );
+    expect(screen.getByRole("menuitem", { name: "Custom label" })).toBeInTheDocument();
+    expect(screen.getByText("A long label")).toHaveClass("truncate", "min-w-0");
+  });
+  it("keeps both icon props and icons in children on a single truncating label row", () => {
+    render(
+      <MenuTrigger defaultOpen>
+        <Button>Sections</Button>
+        <Menu aria-label="Sections">
+          <MenuItem id="prop" icon={<Inbox />} description="Secondary text">Icon prop</MenuItem>
+          <MenuItem id="children" textValue="Child icon"><Inbox />Child icon</MenuItem>
+        </Menu>
+      </MenuTrigger>,
+    );
+    for (const name of ["Icon prop", "Child icon"]) {
+      const item = screen.getByRole("menuitem", { name });
+      const label = screen.getByText(name);
+      const row = label.closest('[data-slot="menu-item-label"]');
+      expect(row).toHaveClass("flex", "flex-row", "items-center", "gap-2", "min-w-0");
+      expect(label).toHaveClass("truncate", "min-w-0");
+      expect(item.querySelector("svg")?.parentElement).toHaveClass("flex", "items-center");
+      expect(row).toContainElement(item.querySelector("svg"));
+    }
+    expect(screen.getByText("Secondary text")).toHaveAttribute("slot", "description");
+  });
   it("opens from its trigger with menu roles on the popover layer", () => {
     render(<Actions />);
     const trigger = screen.getByRole("button", { name: "Actions" });

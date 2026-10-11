@@ -20,7 +20,7 @@
   ],
   "meta": {
     "category": "forms",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/combo-box",
     "import": "import { ComboBox } from \"@revido-llc/kit\";"
   }

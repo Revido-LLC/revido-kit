@@ -2,7 +2,7 @@
 
 > Inline text link through the Kit router; external URLs open in a new tab with ↗.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Navigation
 - Import: `import { Link } from "@revido-llc/kit";`
 - Live docs: /design/components/link

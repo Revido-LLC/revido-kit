@@ -4,6 +4,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { I18nProvider } from "react-aria-components";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DatePicker, DateRangePicker } from "./date-picker";
+import { meta } from "./date-picker.examples";
 
 afterEach(cleanup);
 
@@ -75,6 +76,23 @@ describe("DatePicker", () => {
     const day = screen.getAllByRole("spinbutton").find((segment) => segment.getAttribute("data-type") === "day")!;
     fireEvent.keyDown(day, { key: "ArrowUp" });
     expect(onChange).toHaveBeenLastCalledWith(parseDate("2026-10-10"));
+  });
+
+  it("uses the combined calendar title to jump through year and month", () => {
+    const onChange = vi.fn();
+    render(<DatePicker label="Due date" defaultValue={parseDate("2026-10-09")} onChange={onChange} />);
+    fireEvent.click(screen.getByRole("button", { name: /Calendar/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Choose month, October" }));
+    fireEvent.click(screen.getByRole("button", { name: "Choose year, 2026" }));
+    fireEvent.click(screen.getByRole("button", { name: "2030" }));
+    fireEvent.click(screen.getByRole("button", { name: "Jan" }));
+    fireEvent.click(screen.getByRole("button", { name: /January 20, 2030/ }));
+    expect(onChange).toHaveBeenLastCalledWith(parseDate("2030-01-20"));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("defaults the playground locale to en-US with all locale options", () => {
+    expect(meta.controls?.locale).toEqual({ type: "select", options: ["en-GB", "en-US", "nl-NL"], default: "en-US" });
   });
 });
 

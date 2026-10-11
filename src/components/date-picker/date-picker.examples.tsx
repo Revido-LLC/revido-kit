@@ -21,7 +21,7 @@ export const { meta, examples } = defineExamples(
     controls: {
       size: { type: "select", options: SIZES, default: "md" },
       displayFormat: { type: "select", options: DISPLAY_FORMATS, default: "numeric" },
-      locale: { type: "select", options: ["en-GB", "en-US", "nl-NL"], default: "nl-NL" },
+      locale: { type: "select", options: ["en-GB", "en-US", "nl-NL"], default: "en-US" },
       disabled: { type: "boolean", default: false },
     },
     playground: ({ size, displayFormat, locale, disabled }) => (

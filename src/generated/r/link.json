@@ -20,7 +20,7 @@
   ],
   "meta": {
     "category": "navigation",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/link",
     "import": "import { Link } from \"@revido-llc/kit\";"
   }

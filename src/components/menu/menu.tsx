@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, ChevronRight } from "lucide-react";
-import { useCallback, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { Children, isValidElement, useCallback, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import {
   Header,
@@ -57,6 +57,12 @@ export function SubmenuTrigger(props: SubmenuTriggerProps) {
 /* ------------------------------------------------------------------------- */
 
 export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps<T>, "className"> {
+  /** Anchor for a custom trigger, such as the overflow segment in a TabList. */
+  triggerRef?: PopoverProps["triggerRef"];
+  /** Controlled visibility when using a custom trigger instead of MenuTrigger. */
+  isOpen?: boolean;
+  /** Visibility changes for a custom trigger (Escape, outside press, dismissal). */
+  onOpenChange?: PopoverProps["onOpenChange"];
   /** Popover placement relative to the trigger. Default `bottom start`. */
   placement?: PopoverProps["placement"];
   /** Distance from the trigger in px. Default 6. */
@@ -75,13 +81,16 @@ export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps
  * `ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for
  * navigation lists (use links).
  */
-export function Menu<T extends object>({ placement, offset, className, ...props }: MenuProps<T>) {
+export function Menu<T extends object>({ placement, offset, className, triggerRef, isOpen, onOpenChange, ...props }: MenuProps<T>) {
   // A SubmenuTrigger supplies its own placement ("end top") through the
   // popover context; explicit props would override it and stack the submenu
   // on top of its parent. Only root menus get the Kit defaults.
   const isSubmenu = useSlottedContext(PopoverContext)?.trigger === "SubmenuTrigger";
   return (
     <AriaPopover
+      triggerRef={triggerRef}
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
       placement={placement ?? (isSubmenu ? undefined : "bottom start")}
       offset={offset ?? (isSubmenu ? undefined : 6)}
       data-slot="menu-popover"
@@ -154,20 +163,26 @@ export function MenuItem<T extends object>({
               ) : null}
             </span>
           ) : null}
-          {icon ? (
-            <span
-              aria-hidden
-              className={cn(
-                "flex shrink-0 items-center",
-                tone === "danger" ? "text-destructive" : "text-foreground-tertiary",
-              )}
-            >
-              {icon}
-            </span>
-          ) : null}
           <span className="flex min-w-0 flex-1 flex-col">
-            <Text slot="label" className="truncate">
-              {children}
+            <Text slot="label" data-slot="menu-item-label" className="flex min-w-0 flex-row items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0">
+              {icon ? (
+                <span
+                  aria-hidden
+                  className={cn(
+                    "flex shrink-0 items-center gap-2 [&_svg]:size-4",
+                    tone === "danger" ? "text-destructive" : "text-foreground-tertiary",
+                  )}
+                >
+                  {icon}
+                </span>
+              ) : null}
+              {/* Text nodes need their own flex item to ellipsize beside icons.
+                  Rich children stay accessible; they are not all decorative icons. */}
+              {Children.toArray(children).map((child, index) => (
+                <span key={index} className={cn("min-w-0 truncate", isValidElement(child) ? "flex items-center" : "flex-1")}>
+                  {child}
+                </span>
+              ))}
             </Text>
             {description ? (
               <Text slot="description" className="truncate text-xs text-foreground-tertiary">

@@ -42,8 +42,11 @@ navigation lists (use links).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `className` | `string` |  | Classes for the popover surface. |
+| `isOpen` | `boolean` |  | Controlled visibility when using a custom trigger instead of MenuTrigger. |
 | `offset` | `number` |  | Distance from the trigger in px. Default 6. |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Visibility changes for a custom trigger (Escape, outside press, dismissal). |
 | `placement` | `Placement` |  | Popover placement relative to the trigger. Default `bottom start`. |
+| `triggerRef` | `RefObject<Element>` |  | Anchor for a custom trigger, such as the overflow segment in a TabList. |
 | `autoFocus` | `boolean \| FocusStrategy` |  | Where the focus should be set. |
 | `children` | `ReactNode \| ((item: T) => ReactNode)` |  | The contents of the collection. |
 | `defaultSelectedKeys` | `Iterable<Key> \| "all"` |  | The initial selected keys in the collection (uncontrolled). |
@@ -80,6 +83,15 @@ Leading icons, trailing shortcuts, destructive last and separated.
     <MenuItem id="delete" icon={<Trash2 />} tone="danger">Delete</MenuItem>
   </Menu>
 </MenuTrigger>
+```
+
+### Icon labels
+
+Use the icon prop for leading icons. Rich children also stay on one line and keep text truncation.
+
+```tsx
+<MenuItem icon={<Pencil />}>Edit</MenuItem>
+<MenuItem textValue="Copy link"><Copy />Copy link</MenuItem>
 ```
 
 ### Selection

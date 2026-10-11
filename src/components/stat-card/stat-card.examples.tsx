@@ -6,7 +6,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "StatCard",
     category: "data-display",
-    status: "beta",
+    status: "stable",
     description: "Labelled metric on a Card — pipeline totals, forecast, overdue counts.",
     whenToUse: ["PageSummary metrics, dashboard KPI strips, report headlines."],
     whenNotToUse: [

@@ -24,6 +24,12 @@
         "description": "Pill-shaped label: a soft tint plus text for a category, count or state."
       },
       {
+        "name": "bar-chart",
+        "type": "registry:ui",
+        "title": "BarChart",
+        "description": "Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table."
+      },
+      {
         "name": "breadcrumbs",
         "type": "registry:ui",
         "title": "Breadcrumbs",
@@ -39,7 +45,7 @@
         "name": "calendar",
         "type": "registry:ui",
         "title": "Calendar",
-        "description": "Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods."
+        "description": "Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods."
       },
       {
         "name": "card",
@@ -54,6 +60,12 @@
         "description": "16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values."
       },
       {
+        "name": "color-picker",
+        "type": "registry:ui",
+        "title": "ColorPicker",
+        "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors."
+      },
+      {
         "name": "combo-box",
         "type": "registry:ui",
         "title": "ComboBox",
@@ -64,6 +76,12 @@
         "type": "registry:ui",
         "title": "Command",
         "description": "Searchable action list (cmdk) and the ⌘K palette (CommandDialog)."
+      },
+      {
+        "name": "copy-page-menu",
+        "type": "registry:ui",
+        "title": "CopyPageMenu",
+        "description": "Copy documentation as Markdown, view its source, or hand its link to an AI agent."
       },
       {
         "name": "data-table",
@@ -388,6 +406,34 @@
         "import": "import { Badge } from \"@revido-llc/kit\";"
       }
     },
+    "bar-chart": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "BarChart",
+      "description": "Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "stat-card",
+        "tooltip",
+        "empty-state"
+      ],
+      "files": [
+        {
+          "path": "components/bar-chart.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/bar-chart\nimport { BarChart } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <BarChart data={[{ label: \"Sprint 1\", value: 28 }, { label: \"Sprint 2\", value: 36 }]} highlight=\"Sprint 2\" title=\"Sprint velocity\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "stable",
+        "docs": "/design/components/bar-chart",
+        "import": "import { BarChart } from \"@revido-llc/kit\";"
+      }
+    },
     "breadcrumbs": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "breadcrumbs",
@@ -449,7 +495,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.",
+      "description": "Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods.",
       "dependencies": [
         "@revido-llc/kit"
       ],
@@ -524,6 +570,33 @@
         "import": "import { Checkbox } from \"@revido-llc/kit\";"
       }
     },
+    "color-picker": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "ColorPicker",
+      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "popover",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "components/color-picker.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/color-picker\nimport { ColorPicker } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ColorPicker aria-label=\"Brand color\" value={color} onChange={setColor} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/color-picker",
+        "import": "import { ColorPicker } from \"@revido-llc/kit\";"
+      }
+    },
     "combo-box": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "combo-box",
@@ -546,7 +619,7 @@
       ],
       "meta": {
         "category": "forms",
-        "status": "beta",
+        "status": "stable",
         "docs": "/design/components/combo-box",
         "import": "import { ComboBox } from \"@revido-llc/kit\";"
       }
@@ -580,6 +653,33 @@
         "import": "import { Command } from \"@revido-llc/kit\";"
       }
     },
+    "copy-page-menu": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "copy-page-menu",
+      "type": "registry:ui",
+      "title": "CopyPageMenu",
+      "description": "Copy documentation as Markdown, view its source, or hand its link to an AI agent.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "button",
+        "menu"
+      ],
+      "files": [
+        {
+          "path": "components/copy-page-menu.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/copy-page-menu\nimport { CopyPageMenu } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <CopyPageMenu markdownUrl=\"/design/docs/button.md\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "actions",
+        "status": "beta",
+        "docs": "/design/components/copy-page-menu",
+        "import": "import { CopyPageMenu } from \"@revido-llc/kit\";"
+      }
+    },
     "data-table": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "data-table",
@@ -604,7 +704,7 @@
       ],
       "meta": {
         "category": "data-display",
-        "status": "beta",
+        "status": "stable",
         "docs": "/design/components/data-table",
         "import": "import { DataTable } from \"@revido-llc/kit\";"
       }
@@ -741,7 +841,7 @@
       ],
       "meta": {
         "category": "feedback",
-        "status": "beta",
+        "status": "stable",
         "docs": "/design/components/empty-state",
         "import": "import { EmptyState } from \"@revido-llc/kit\";"
       }
@@ -907,7 +1007,7 @@
       ],
       "meta": {
         "category": "navigation",
-        "status": "beta",
+        "status": "stable",
         "docs": "/design/components/link",
         "import": "import { Link } from \"@revido-llc/kit\";"
       }
@@ -1428,7 +1528,7 @@
       ],
       "meta": {
         "category": "data-display",
-        "status": "beta",
+        "status": "stable",
         "docs": "/design/components/stat-card",
         "import": "import { StatCard } from \"@revido-llc/kit\";"
       }
@@ -1503,7 +1603,7 @@
         {
           "path": "components/tabs.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/tabs\nimport { Tabs } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Tabs defaultSelectedKey=\"overview\">\n      <TabList aria-label=\"Deal\">\n        <Tab id=\"overview\">Overview</Tab>\n        <Tab id=\"activity\">Activity</Tab>\n      </TabList>\n      <TabPanel id=\"overview\">…</TabPanel>\n      <TabPanel id=\"activity\">…</TabPanel>\n    </Tabs>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/tabs\nimport { Tabs } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Tabs defaultSelectedKey=\"overview\">\n      <TabList aria-label=\"Project sections\" overflow={{ items: [\n        { id: \"triage\", label: \"Triage\", icon: <Inbox /> },\n        { id: \"updates\", label: \"Updates\", icon: <Bell />, badge: true },\n      ] }}>\n        <Tab id=\"overview\">Overview</Tab>\n        <Tab id=\"issues\">Issues</Tab>\n        <Tab id=\"team\">Team</Tab>\n      </TabList>\n      <TabPanel id=\"triage\">…</TabPanel>\n    </Tabs>\n  );\n}\n"
         }
       ],
       "meta": {

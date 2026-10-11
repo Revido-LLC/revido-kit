@@ -1,14 +1,14 @@
 # Calendar
 
-> Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods.
+> Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods.
 
 - Status: **stable**
 - Category: Forms
 - Import: `import { Calendar, RangeCalendar } from "@revido-llc/kit";`
 - Live docs: /design/components/calendar
 
-A month grid for picking one date. Click the month or year in the header
-to jump (12-month and 20-year pickers); week start, weekday and month names
+A month grid for picking one date. Click the month/year title to choose a
+month, then its year header to jump years; week start, weekday and month names
 follow the locale (KitProvider `locale`). Today is cobalt with a dot, the
 selection a cobalt cap; a footer shows the choice and a Today shortcut.
 Arrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.
@@ -51,9 +51,9 @@ DatePicker, which opens this in a popover. Values are
 
 ## Examples
 
-### Single date
+### Single date (nl-NL)
 
-Today is cobalt with a dot; Monday starts the week in nl-NL; the footer shows the choice and a Today shortcut.
+Today has a cobalt number and dot, or an inner ring when selected; Monday starts the week in nl-NL.
 
 ```tsx
 <Calendar aria-label="Due date" value={date} onChange={setDate} />
@@ -61,7 +61,7 @@ Today is cobalt with a dot; Monday starts the week in nl-NL; the footer shows th
 
 ### Jump to a month or year
 
-Click the month or the year in the header. Picking a year opens its months; Esc goes back to the days.
+Click the month/year title, then the year in the month picker header. Picking a year opens its months; Esc goes back to the days.
 
 ```tsx
 <Calendar aria-label="Start date" value={date} onChange={setDate} />
@@ -96,7 +96,7 @@ Two months side by side, quick ranges on the left; the band previews while you h
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--foreground-quaternary` — Disabled text, placeholders and decorative icons. Not for information that must be read. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
 ## Related
 

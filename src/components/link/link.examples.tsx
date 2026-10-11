@@ -7,7 +7,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "Link",
     category: "navigation",
-    status: "beta",
+    status: "stable",
     description: "Inline text link through the Kit router; external URLs open in a new tab with ↗.",
     whenToUse: ["Navigation inside text, tables and metadata.", "Links to external docs or client sites."],
     whenNotToUse: ["Actions — use Button.", "Navigation that should look like a button — use <Button href>."],

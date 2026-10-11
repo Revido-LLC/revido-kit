@@ -1,4 +1,4 @@
-export { Page, PageContent, PageSummary, type PageProps, type PageSummaryItem } from "./page";
+export { Page, PageContent, PageInset, PageSummary, type PageProps, type PageSummaryItem } from "./page";
 export { PageBar, type PageBarProps } from "./page-bar";
 export { PageCount, PageHeader, PageTitle, type PageAction, type PageHeaderProps } from "./page-header";
 export { PageProvider, useActivePage, type PageRegistration } from "./page-context";

@@ -31,7 +31,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "ComboBox",
     category: "forms",
-    status: "beta",
+    status: "stable",
     description: "Text input with a filtered option list, same rows as Select, an empty state and an async mode.",
     whenToUse: ["Picking one record from a long or searchable list (clients, people, projects)."],
     whenNotToUse: ["Short fixed lists — use Select.", "Free text — use TextField.", "Filtering a table — use SearchField."],

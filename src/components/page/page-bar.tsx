@@ -27,6 +27,7 @@ export interface PageBarProps {
  * page's only h1), the page's count, the page's actions (from `PageHeader`, on
  * `md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail
  * collapses to a back link to the parent and the title.
+ * The breadcrumb/title gutter matches PageContent: 16px, 24px from md.
  *
  * Needs a `PageProvider` above both the bar and the pages. The root carries
  * `group/page-bar`, so trailing controls can compact themselves while a page
@@ -54,7 +55,7 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
       data-slot="page-bar"
       className={cn("group/page-bar relative z-30 h-(--header-height) shrink-0 border-b border-border-subtle bg-background", className)}
     >
-      <div className="flex h-full items-center justify-between gap-3 px-3 sm:px-4">
+      <div className="flex h-full items-center justify-between gap-3 px-4 md:px-6">
         {/* The title keeps at least min-w-32; only the page actions shrink (they scroll). */}
         <div className="flex min-w-32 flex-1 items-center gap-2">
           {leading}

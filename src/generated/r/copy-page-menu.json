@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-page-menu",
+  "type": "registry:ui",
+  "title": "CopyPageMenu",
+  "description": "Copy documentation as Markdown, view its source, or hand its link to an AI agent.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "button",
+    "menu"
+  ],
+  "files": [
+    {
+      "path": "components/copy-page-menu.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/copy-page-menu\nimport { CopyPageMenu } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <CopyPageMenu markdownUrl=\"/design/docs/button.md\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "actions",
+    "status": "beta",
+    "docs": "/design/components/copy-page-menu",
+    "import": "import { CopyPageMenu } from \"@revido-llc/kit\";"
+  }
+}

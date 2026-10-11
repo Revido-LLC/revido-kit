@@ -22,6 +22,12 @@
       "description": "Pill-shaped label: a soft tint plus text for a category, count or state."
     },
     {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "BarChart",
+      "description": "Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table."
+    },
+    {
       "name": "breadcrumbs",
       "type": "registry:ui",
       "title": "Breadcrumbs",
@@ -37,7 +43,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Month grid for one date or a range; click the month or year to jump, quick-range presets and side-by-side months for periods."
+      "description": "Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods."
     },
     {
       "name": "card",
@@ -52,6 +58,12 @@
       "description": "16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values."
     },
     {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "ColorPicker",
+      "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors."
+    },
+    {
       "name": "combo-box",
       "type": "registry:ui",
       "title": "ComboBox",
@@ -62,6 +74,12 @@
       "type": "registry:ui",
       "title": "Command",
       "description": "Searchable action list (cmdk) and the ⌘K palette (CommandDialog)."
+    },
+    {
+      "name": "copy-page-menu",
+      "type": "registry:ui",
+      "title": "CopyPageMenu",
+      "description": "Copy documentation as Markdown, view its source, or hand its link to an AI agent."
     },
     {
       "name": "data-table",

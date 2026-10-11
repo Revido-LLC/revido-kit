@@ -1,0 +1,78 @@
+# ColorPicker
+
+> A color swatch opening an accessible area, hue slider, hex field and optional preset colors.
+
+- Status: **beta**
+- Category: Forms
+- Import: `import { ColorPicker } from "@revido-llc/kit";`
+- Live docs: /design/components/color-picker
+
+Swatch control opening a saturation/brightness area, hue slider, hex field
+and optional presets. Use for choosing an arbitrary color in a theme or
+appearance editor; use Select for named categories and Badge for status.
+
+Enter / Space opens, arrow keys adjust color channels, and Escape closes.
+The controlled API accepts and emits hex strings; React Aria supplies the
+color descriptions and keyboard behavior for each channel.
+
+## When to use
+
+- Choosing a brand color in a theme builder.
+- Editing an arbitrary color with visual and exact hex controls.
+
+## When not to use
+
+- Named categories — use Select.
+- Displaying a status — use Badge or StatusIcon.
+
+## Keyboard
+
+- Enter / Space — open the picker
+- Tab — move between channels, hex and presets
+- Arrow keys — adjust color channels or move between presets
+- Enter / blur — commit the hex field
+- Escape — close and return focus to the swatch
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `aria-label` (required) | `string` |  | Accessible name for the swatch trigger and its popover. |
+| `onChange` (required) | `(hex: string) => void` |  | Called with an uppercase six-digit hex string when a color is picked. |
+| `value` (required) | `string` |  | Current color as a hex string. |
+| `className` | `string` |  | Classes for the swatch trigger. |
+| `presets` | `string[]` |  | Optional hex colors offered as quick picks inside the popover. |
+
+## Examples
+
+### Custom color
+
+Pick visually or enter an exact hex value; the controlled value is always a hex string.
+
+```tsx
+<ColorPicker aria-label="Brand color" value={color} onChange={setColor} />
+```
+
+### With presets
+
+Keep a short palette available alongside arbitrary color selection.
+
+```tsx
+<ColorPicker aria-label="Brand color" value={color} onChange={setColor} presets={brandColors} />
+```
+
+## Tokens
+
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
+- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--size-control` — Default control height. (2rem)
+
+## Related
+
+- [Popover](/design/components/popover.md)
+- TextField (not in the Kit yet)
+- [Select](/design/components/select.md)

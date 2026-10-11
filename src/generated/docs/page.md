@@ -4,33 +4,38 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { Page, PageBar, PageHeader, PageTitle, PageProvider, PageContent, PageSummary, PageCount } from "@revido-llc/kit";`
+- Import: `import { Page, PageBar, PageHeader, PageTitle, PageProvider, PageContent, PageInset, PageSummary, PageCount } from "@revido-llc/kit";`
 - Live docs: /design/components/page
 
 Every page's body, in this order: `PageHeader` (title, count, page actions)
 → `ViewToolbar` (lists: search, Filter and Display together) → `PageSummary`
 (optional metrics) → content. One vertical rhythm (gap-4) and one width
-rule for the whole app; pages never invent their own outer spacing or title.
+rule for the whole app; PageContent owns the 16px / md:24px gutter. Pages
+never add outer padding, containers or a title. Use width="narrow" for
+forms/settings/docs, and bleed for edge-to-edge boards/tables/split views.
 
 ## When to use
 
 - Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.
 - Lists: PageHeader count + ViewToolbar (search, filters, view switch) + optional PageSummary.
 - Forms, settings, documents: <Page width="narrow">.
+- Boards, tables, split views: <Page bleed fill>. Kit headers/toolbars/summaries keep the gutter; custom chrome uses PageInset.
 
 ## When not to use
 
 - A second h1 in the body — the bar's title is the page's only h1.
 - Repeating the item count in the body (it's the count badge) or putting view switches in PageHeader (they go in ViewToolbar).
+- Route-owned padding or containers: PageContent owns the single 16px / md:24px inset, and Page owns gap-4.
 
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  |  |
+| `bleed` | `boolean` | `false` | Boards, tables and split views may reach the horizontal panel edges. Direct PageHeader, ViewToolbar and PageSummary children retain the gutter; use PageInset for custom chrome or a readable pane. Ignored with narrow. |
 | `className` | `string` |  |  |
 | `fill` | `boolean` | `false` | Fill the panel height and let the content scroll inside (boards, split views). Default: the page grows and the shell scrolls. |
-| `width` | `"full" \| "narrow"` | `"full"` | `full` (default): lists, boards, tables — full-bleed. `narrow`: forms, settings, documents — centered, readable width. |
+| `width` | `"full" \| "narrow"` | `"full"` | `full` (default): use all available width inside the shell gutter. `narrow`: forms, settings, documents — centered, readable width. |
 
 ## Examples
 
@@ -69,6 +74,21 @@ PageBar + Page: the title and count become the bar's h1; page actions are labell
   <PageHeader title="Profile" primaryAction={{ label: "Save", icon: <Check />, onPress: save }} />
   <TextField label="Name" />
 </Page>
+```
+
+### Full-bleed board
+
+The board scrolls to the panel edges while the toolbar stays aligned with the PageBar. Use PageInset only for custom chrome or panes inside a bleed view; ordinary pages inherit the shell gutter.
+
+```tsx
+<PageContent>
+  <Page bleed fill>
+    <PageHeader title="Delivery" primaryAction={{ label: "New task" }} />
+    <ViewToolbar aria-label="Delivery filters"><SearchField aria-label="Search tasks" /></ViewToolbar>
+    <Board />
+    <PageInset>Custom footer</PageInset>
+  </Page>
+</PageContent>
 ```
 
 ## Tokens

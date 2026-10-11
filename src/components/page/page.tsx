@@ -1,13 +1,19 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
-export interface PageProps {
+export interface PageProps extends ComponentProps<"div"> {
   children: ReactNode;
   /**
-   * `full` (default): lists, boards, tables — full-bleed.
+   * `full` (default): use all available width inside the shell gutter.
    * `narrow`: forms, settings, documents — centered, readable width.
    */
   width?: "full" | "narrow";
+  /**
+   * Boards, tables and split views may reach the horizontal panel edges.
+   * Direct PageHeader, ViewToolbar and PageSummary children retain the gutter;
+   * use PageInset for custom chrome or a readable pane. Ignored with narrow.
+   */
+  bleed?: boolean;
   /**
    * Fill the panel height and let the content scroll inside (boards, split
    * views). Default: the page grows and the shell scrolls.
@@ -20,16 +26,23 @@ export interface PageProps {
  * Every page's body, in this order: `PageHeader` (title, count, page actions)
  * → `ViewToolbar` (lists: search, Filter and Display together) → `PageSummary`
  * (optional metrics) → content. One vertical rhythm (gap-4) and one width
- * rule for the whole app; pages never invent their own outer spacing or title.
+ * rule for the whole app; PageContent owns the 16px / md:24px gutter. Pages
+ * never add outer padding, containers or a title. Use width="narrow" for
+ * forms/settings/docs, and bleed for edge-to-edge boards/tables/split views.
  */
-export function Page({ children, width = "full", fill = false, className }: PageProps) {
+export function Page({ children, width = "full", bleed = false, fill = false, className, ...props }: PageProps) {
+  const isBleeding = bleed && width === "full";
   return (
     <div
+      {...props}
       data-slot="page"
       data-width={width}
+      data-bleed={isBleeding || undefined}
       className={cn(
         "flex w-full min-w-0 flex-col gap-4",
         width === "narrow" && "mx-auto max-w-3xl",
+        // Cancel only the shell's horizontal inset; chrome keeps the same gutter.
+        isBleeding && "-mx-4 w-auto md:-mx-6 [&>[data-slot=page-header]]:mx-4 md:[&>[data-slot=page-header]]:mx-6 [&>[data-slot=page-header-actions]]:mx-4 md:[&>[data-slot=page-header-actions]]:mx-6 [&>[data-slot=view-toolbar]]:mx-4 md:[&>[data-slot=view-toolbar]]:mx-6 [&>[data-slot=page-summary]]:mx-4 md:[&>[data-slot=page-summary]]:mx-6",
         fill && "h-full min-h-0 flex-1",
         className,
       )}
@@ -37,6 +50,16 @@ export function Page({ children, width = "full", fill = false, className }: Page
       {children}
     </div>
   );
+}
+
+/**
+ * The shared horizontal gutter (16px, 24px from md) inside a bleeding Page:
+ * custom toolbars, section content, or a readable split-view pane. Adds no
+ * vertical padding; the Page's gap-4 supplies the rhythm. Ordinary pages
+ * already inherit this inset from PageContent and don't need PageInset.
+ */
+export function PageInset({ children, className }: { children: ReactNode; className?: string }) {
+  return <div data-slot="page-inset" className={cn("min-w-0 px-4 md:px-6", className)}>{children}</div>;
 }
 
 /**

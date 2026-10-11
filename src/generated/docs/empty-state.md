@@ -2,7 +2,7 @@
 
 > Empty result: icon + one line + optional action for lists, boards and search.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Feedback
 - Import: `import { EmptyState } from "@revido-llc/kit";`
 - Live docs: /design/components/empty-state

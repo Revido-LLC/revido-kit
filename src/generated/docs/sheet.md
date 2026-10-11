@@ -42,7 +42,7 @@ decisions (use `Dialog`/`AlertDialog`).
 | `isDismissable` | `boolean` |  | Close on a click outside (backdrop). Default true when modal, false when not. |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
-| `modal` | `boolean` | `true` | `true` (default): blocks the page with a backdrop and traps focus. `false`: a non-modal panel (future peek panel) — the page stays usable, focus is not trapped, Escape inside the panel still closes it. |
+| `modal` | `boolean` | `true` | `true` (default): blocks the page with a backdrop and traps focus. `false`: a non-modal panel — the page stays usable, focus is not trapped, Escape inside the panel still closes it. Prefer `Peek` for record peeks (resize + cookie width + Enter expand). |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
 | `side` | `"bottom" \| "left" \| "right"` | `"right"` | Edge it slides in from. Default `right`. |
 | `size` | `"sm" \| "md" \| "lg" \| "xl"` | `"md"` | Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`. |

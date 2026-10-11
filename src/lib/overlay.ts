@@ -23,3 +23,42 @@ export const popoverSurface = cn(
  * @internal
  */
 export const kitLayerStyle: CSSProperties = { zIndex: undefined };
+
+/**
+ * Portaled floating layers (Kit + legacy Radix) that open above a Sheet/Dialog.
+ * Used so modal dismiss does not treat nested pickers as "outside".
+ * @internal
+ */
+const FLOATING_OVERLAY_SELECTOR = [
+  '[data-slot="popover"]',
+  '[data-slot="popover-content"]',
+  '[data-radix-popper-content-wrapper]',
+  '[data-slot="dropdown-menu-content"]',
+  '[data-slot="select-content"]',
+  '[data-slot="menu"]',
+  '[data-slot="tooltip-content"]',
+  '[role="listbox"]',
+  '[role="menu"]',
+].join(",");
+
+/** True when `element` is inside a portaled popover/menu/listbox. @internal */
+export function isInFloatingOverlay(element: Element): boolean {
+  return !!element.closest(FLOATING_OVERLAY_SELECTOR);
+}
+
+/**
+ * Whether a Sheet/Dialog should dismiss on an outside interact.
+ *
+ * Nested Radix `modal` popovers set `body { pointer-events: none }` so clicks on
+ * the sheet chrome miss the panel and land on `html`/`body`. React Aria would
+ * treat that as outside and close the whole sheet — keep it open while a nested
+ * overlay owns pointer lock, and never dismiss for interacts inside the overlay.
+ * @internal
+ */
+export function shouldCloseModalOnInteractOutside(element: Element): boolean {
+  if (isInFloatingOverlay(element)) return false;
+  if (typeof document !== "undefined" && document.body.style.pointerEvents === "none") {
+    return false;
+  }
+  return true;
+}

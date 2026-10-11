@@ -529,7 +529,7 @@ export function SidebarSection({
   }
 
   return (
-    <div data-slot="sidebar-section" data-expanded={expanded || undefined} className={cn("flex flex-col", className)}>
+    <div data-slot="sidebar-section" data-expanded={expanded || undefined} className={cn("flex flex-col gap-0.5", className)}>
       <AriaButton
         ref={headerRef}
         aria-expanded={expanded}
@@ -557,7 +557,7 @@ export function SidebarSection({
           id={panelId}
           data-slot="sidebar-section-items"
           className={cn(
-            "mt-0.5 ml-[1.625rem] flex flex-col gap-0.5",
+            "ml-[1.625rem] flex flex-col gap-0.5",
             "[&_[data-slot=sidebar-item]]:h-control-compact [&_[data-slot=sidebar-item]]:text-xs [&_[data-slot=sidebar-item]_svg]:size-3.5",
           )}
         >

@@ -46,7 +46,7 @@ export const { meta, examples } = defineExamples(
     ],
     keyboard: ["Space — toggle", "Tab — move focus"],
     tokens: ["primary", "primary-foreground", "input", "border-strong", "background-raised", "ring", "radius-sm"],
-    subcomponents: ["CheckboxGroup"],
+    subcomponents: ["CheckboxGroup", "CheckboxIndicator", "checkboxBoxClassName"],
     related: ["Switch", "RadioGroup"],
     controls: {
       state: { type: "select", options: STATES, default: "checked" },

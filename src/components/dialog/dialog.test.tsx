@@ -45,6 +45,9 @@ describe("Dialog", () => {
     expect(dialog).toHaveAttribute("data-size", "lg");
     expect(dialog).toHaveAccessibleDescription("Change the name and owner.");
     expect(dialog.className).toContain("rounded-dialog");
+    const body = document.querySelector('[data-slot="dialog-body"]');
+    expect(body?.className).toContain("flex-col");
+    expect(body?.className).toContain("gap-3");
   });
 
   it("puts the backdrop on the dialog layer", () => {
@@ -79,5 +82,17 @@ describe("Dialog", () => {
     );
     expect(screen.getByRole("dialog", { name: "Search" })).toBeInTheDocument();
     expect(document.querySelector('[data-slot="dialog-overlay"]')?.className).toContain("items-start");
+  });
+
+  it("supports full size for near-fullscreen surfaces", () => {
+    render(
+      <Dialog isOpen size="full" aria-label="Expanded record">
+        <DialogBody>Record</DialogBody>
+      </Dialog>,
+    );
+    const dialog = screen.getByRole("dialog", { name: "Expanded record" });
+    expect(dialog).toHaveAttribute("data-size", "full");
+    expect(dialog.parentElement?.className).toContain("max-w-none");
+    expect(dialog.parentElement?.className).toContain("h-full");
   });
 });

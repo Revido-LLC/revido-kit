@@ -17,7 +17,7 @@ import { SYNTAX_RULES } from "../eslint/restrictions.js";
 const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** Hub-only entries: the monorepo uses them, the npm package doesn't ship them. */
-const WORKSPACE_ONLY = ["./examples", "./registry.json", "./docs.json"];
+const WORKSPACE_ONLY = ["./examples", "./registry.json", "./docs.json", "./r.json"];
 
 type Target = string | { types: string; default: string };
 const targetsOf = (t: Target) => (typeof t === "string" ? [t] : [t.types, t.default]);

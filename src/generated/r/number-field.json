@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-field",
+  "type": "registry:ui",
+  "title": "NumberField",
+  "description": "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "slider",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "components/number-field.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/number-field\nimport { NumberField } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <NumberField label=\"Amount\" value={amount} onChange={setAmount}\n      formatOptions={{ style: \"currency\", currency: \"EUR\" }} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "/design/components/number-field",
+    "import": "import { NumberField } from \"@revido-llc/kit\";"
+  }
+}

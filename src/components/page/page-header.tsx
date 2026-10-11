@@ -187,13 +187,13 @@ export function PageHeader({
 
   return (
     <div data-slot="page-header" className={cn("flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between", className)}>
-      <div className="min-w-0">
+      <div className="flex min-w-0 flex-col gap-1">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <h1 className="break-words text-xl font-semibold text-foreground">{title}</h1>
           {count !== undefined ? <PageCount count={count} title={title} /> : null}
           {accessory}
         </div>
-        {description ? <p className="mt-1 text-body text-foreground-secondary">{description}</p> : null}
+        {description ? <p className="text-body text-foreground-secondary">{description}</p> : null}
       </div>
       {hasCustom || hasStructured ? (
         <div className="flex shrink-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x sm:justify-end [&::-webkit-scrollbar]:hidden">

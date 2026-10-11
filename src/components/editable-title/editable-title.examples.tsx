@@ -1,0 +1,74 @@
+"use client";
+
+import { useState } from "react";
+import { defineExamples } from "../../lib/examples";
+import { EditableTitle } from "./editable-title";
+
+function ClickToEditDemo() {
+  const [value, setValue] = useState("Ship linear-grade peek");
+  return (
+    <div className="w-80">
+      <EditableTitle mode="clickToEdit" value={value} onChange={setValue} placeholder="Task name…" />
+    </div>
+  );
+}
+
+function AlwaysInputDemo() {
+  const [value, setValue] = useState("");
+  return (
+    <div className="w-80">
+      <EditableTitle mode="input" value={value} onChange={setValue} placeholder="New deal name…" autoFocus />
+    </div>
+  );
+}
+
+export const { meta, examples } = defineExamples(
+  {
+    component: "EditableTitle",
+    category: "forms",
+    status: "beta",
+    description: "Inline record title — always-on input or click-to-edit for peek headers.",
+    whenToUse: [
+      "Record names in peek / sheet headers.",
+      "Create forms where the name is the primary field.",
+    ],
+    whenNotToUse: [
+      "Ordinary form fields — use TextField.",
+      "Read-only titles — use a plain heading.",
+    ],
+    keyboard: [
+      "Enter — commit (blur) in click-to-edit",
+      "Escape — cancel edit mode in click-to-edit",
+    ],
+    tokens: ["ring", "radius-control", "foreground-tertiary"],
+    related: ["TextField", "Sheet", "Peek"],
+    controls: {
+      mode: { type: "select", options: ["clickToEdit", "input"], default: "clickToEdit" },
+    },
+    playground: ({ mode }) => {
+      const [value, setValue] = useState("Acme rollout");
+      return (
+        <div className="w-80">
+          <EditableTitle
+            mode={mode as "clickToEdit" | "input"}
+            value={value}
+            onChange={setValue}
+            placeholder="Name…"
+          />
+        </div>
+      );
+    },
+  },
+  [
+    {
+      name: "Click to edit",
+      render: () => <ClickToEditDemo />,
+      code: `<EditableTitle mode="clickToEdit" value={name} onChange={setName} />`,
+    },
+    {
+      name: "Always input",
+      render: () => <AlwaysInputDemo />,
+      code: `<EditableTitle mode="input" value={name} onChange={setName} autoFocus />`,
+    },
+  ],
+);

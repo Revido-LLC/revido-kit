@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toaster",
+  "type": "registry:ui",
+  "title": "Toaster",
+  "description": "Bottom-center toasts (sonner) on the popover surface; call `toast()` from anywhere.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "alert-dialog"
+  ],
+  "files": [
+    {
+      "path": "components/toaster.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/toaster\nimport { Toaster } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    toast(\"Link copied\");\n    toast.success(\"Proposal sent\", { description: \"Acme will get an email.\" });\n    toast.error(\"Couldn't save\");\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "feedback",
+    "status": "stable",
+    "docs": "/design/components/toaster",
+    "import": "import { Toaster } from \"@revido-llc/kit\";"
+  }
+}

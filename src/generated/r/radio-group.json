@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "type": "registry:ui",
+  "title": "RadioGroup",
+  "description": "Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "select",
+    "checkbox"
+  ],
+  "files": [
+    {
+      "path": "components/radio-group.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/radio-group\nimport { RadioGroup } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RadioGroup label=\"Billing\" value={billing} onChange={setBilling}>\n      <Radio value=\"hourly\">Hourly</Radio>\n      <Radio value=\"fixed\">Fixed price</Radio>\n    </RadioGroup>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/radio-group",
+    "import": "import { RadioGroup } from \"@revido-llc/kit\";"
+  }
+}

@@ -20,6 +20,7 @@ import {
   type DialogRenderProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { isInFloatingOverlay, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
 import { springs } from "../../motion";
 import {
   DialogBody,
@@ -67,8 +68,9 @@ export interface SheetProps {
   size?: SheetSize;
   /**
    * `true` (default): blocks the page with a backdrop and traps focus.
-   * `false`: a non-modal panel (future peek panel) — the page stays usable,
-   * focus is not trapped, Escape inside the panel still closes it.
+   * `false`: a non-modal panel — the page stays usable, focus is not trapped,
+   * Escape inside the panel still closes it. Prefer `Peek` for record peeks
+   * (resize + cookie width + Enter expand).
    */
   modal?: boolean;
   /** Close on a click outside (backdrop). Default true when modal, false when not. */
@@ -112,8 +114,11 @@ export function Sheet({
   const { describedBy, value } = useDescriptionWiring();
   const transition = reduceMotion ? { duration: 0 } : springs.panel;
   const fade = reduceMotion ? { duration: 0 } : { duration: 0.18 };
+  // `pointer-events-auto` keeps the panel hittable when a nested Radix modal
+  // popover sets `body { pointer-events: none }` — otherwise chrome clicks fall
+  // through and React Aria dismisses the whole sheet.
   const panelClass = cn(
-    "fixed flex flex-col border-border bg-popover text-body text-popover-foreground shadow-dialog outline-none",
+    "pointer-events-auto fixed flex flex-col border-border bg-popover text-body text-popover-foreground shadow-dialog outline-none",
     SIDES[side],
     side !== "bottom" && WIDTHS[size],
     className,
@@ -171,8 +176,9 @@ export function Sheet({
           onOpenChange={state.setOpen}
           isDismissable={isDismissable ?? true}
           isKeyboardDismissDisabled={isKeyboardDismissDisabled}
+          shouldCloseOnInteractOutside={shouldCloseModalOnInteractOutside}
           data-slot="sheet-overlay"
-          className="fixed inset-0 z-drawer bg-overlay"
+          className="pointer-events-auto fixed inset-0 z-drawer bg-overlay"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -248,7 +254,12 @@ function NonModalSheet({
       if (ref.current?.contains(event.target as Node)) close();
     }
     function onPointerDown(event: PointerEvent) {
-      if (ref.current && !ref.current.contains(event.target as Node)) close();
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      // Portaled pickers mount under <body>; don't treat them as outside.
+      if (isInFloatingOverlay(target)) return;
+      if (document.body.style.pointerEvents === "none") return;
+      if (ref.current && !ref.current.contains(target)) close();
     }
     document.addEventListener("keydown", onKeyDown);
     if (isDismissable) document.addEventListener("pointerdown", onPointerDown);

@@ -77,6 +77,28 @@ describe("Checkbox", () => {
     expect(onRow).not.toHaveBeenCalled();
   });
 
+  it("labelled checkboxes participate in parent gap (no display:contents wrapper)", () => {
+    const { container } = render(
+      <div className="flex flex-col gap-5">
+        <Checkbox>Internal project (no client)</Checkbox>
+        <span>Next field</span>
+      </div>,
+    );
+    const field = container.querySelector(".contents");
+    expect(field).toBeNull();
+    const label = screen.getByRole("checkbox", { name: "Internal project (no client)" }).closest("label");
+    const wrapper = label?.parentElement;
+    expect(wrapper?.className).toContain("flex");
+    expect(wrapper?.className).toContain("flex-col");
+    expect(wrapper?.className).not.toContain("contents");
+  });
+
+  it("bare checkboxes stay layout-transparent for table/row slots", () => {
+    const { container } = render(<Checkbox aria-label="Select row" />);
+    const field = container.querySelector(".contents");
+    expect(field).toBeTruthy();
+  });
+
   it("collects values in a CheckboxGroup", () => {
     const onChange = vi.fn();
     render(

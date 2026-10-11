@@ -1021,7 +1021,9 @@
         "RadioGroup"
       ],
       "subcomponents": [
-        "CheckboxGroup"
+        "CheckboxGroup",
+        "CheckboxIndicator",
+        "checkboxBoxClassName"
       ],
       "controls": {
         "state": {
@@ -1586,6 +1588,123 @@
       ]
     },
     {
+      "slug": "data-table",
+      "component": "DataTable",
+      "category": "data-display",
+      "status": "beta",
+      "description": "Data-heavy table — TanStack Table v9 logic with a React Aria keyboard grid.",
+      "docs": "Data-heavy table: TanStack Table v9 for sorting, pagination and column\ndefs; React Aria Table for keyboard grid navigation and selection.\n\nUse for admin lists, reports and dense data screens. Work-item lists with\ninline property pickers should use `ListView` instead. Provide an\n`aria-label` and prefer `createDataTableColumnHelper` for typed columns.",
+      "whenToUse": [
+        "Admin lists, reports and dense tabular data.",
+        "Sortable / paginated / selectable rows of records."
+      ],
+      "whenNotToUse": [
+        "Work-item lists with inline property pickers — use ListView.",
+        "Kanban boards — use the app's Kanban patterns."
+      ],
+      "keyboard": [
+        "Arrow keys — move between cells",
+        "Enter / Space — activate the focused cell control",
+        "Tab — leave the grid for the next page control"
+      ],
+      "tokens": [
+        "muted",
+        "background-hover",
+        "background-selected",
+        "border",
+        "radius-card",
+        "h-row"
+      ],
+      "related": [
+        "ListView",
+        "Checkbox",
+        "Badge",
+        "EmptyState"
+      ],
+      "subcomponents": [
+        "createDataTableColumnHelper"
+      ],
+      "controls": {},
+      "hasPlayground": true,
+      "source": "src/components/data-table/data-table.examples.tsx",
+      "examples": [
+        {
+          "name": "Sortable + paginated",
+          "description": "Click a header to sort; page through rows.",
+          "code": "const helper = createDataTableColumnHelper<Person>();\nconst columns = helper.columns([\n  helper.accessor(\"name\", { header: \"Name\", enableSorting: true }),\n  helper.accessor(\"role\", { header: \"Role\" }),\n]);\n<DataTable aria-label=\"Team\" data={people} columns={columns} pageSize={20} />"
+        },
+        {
+          "name": "Selectable",
+          "code": "<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />"
+        }
+      ],
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name for the table.",
+          "source": "kit"
+        },
+        {
+          "name": "columns",
+          "type": "ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; rowPaginationFeature: TableFeature; pagina…",
+          "required": true,
+          "description": "TanStack column defs (prefer `createDataTableColumnHelper`).",
+          "source": "kit"
+        },
+        {
+          "name": "data",
+          "type": "TData[]",
+          "required": true,
+          "description": "Row data. Each row needs a stable `id`.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "emptyState",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Empty placeholder when `data` is empty.",
+          "source": "kit"
+        },
+        {
+          "name": "onRowSelectionChange",
+          "type": "((selection: RowSelectionState) => void)",
+          "required": false,
+          "description": "Selection change.",
+          "source": "kit"
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "required": false,
+          "description": "Page size; omit to show all rows.",
+          "source": "kit"
+        },
+        {
+          "name": "rowSelection",
+          "type": "RowSelectionState",
+          "required": false,
+          "description": "Controlled selection (row id → selected).",
+          "source": "kit"
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Enable multi-row checkbox selection (React Aria Table selection).",
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "date-picker",
       "component": "DatePicker",
       "category": "forms",
@@ -1878,7 +1997,8 @@
             "sm",
             "md",
             "lg",
-            "xl"
+            "xl",
+            "full"
           ],
           "default": "md"
         },
@@ -1892,7 +2012,7 @@
       "examples": [
         {
           "name": "Sizes",
-          "description": "sm 400 · md 520 (default) · lg 640 · xl 800.",
+          "description": "sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
           "code": "<DialogTrigger>\n  <Button variant=\"outline\">Open</Button>\n  <Dialog size=\"lg\">…</Dialog>\n</DialogTrigger>"
         },
         {
@@ -1989,10 +2109,10 @@
         },
         {
           "name": "size",
-          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
           "required": false,
           "default": "\"md\"",
-          "description": "Max width: sm 400 · md 520 (default) · lg 640 · xl 800.",
+          "description": "Max width: sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
           "source": "kit"
         }
       ]
@@ -2149,6 +2269,249 @@
           "default": "[]",
           "description": "On/off view options, e.g. \"Show archived\".",
           "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "editable-title",
+      "component": "EditableTitle",
+      "category": "forms",
+      "status": "beta",
+      "description": "Inline record title — always-on input or click-to-edit for peek headers.",
+      "docs": "Inline record title editor for peek headers and create forms.\n\n`mode=\"input\"` keeps the field always editable (create / expanded).\n`mode=\"clickToEdit\"` shows the title as text until clicked (compact peek).\nEnter commits (blurs); Escape cancels edit mode in click-to-edit.",
+      "whenToUse": [
+        "Record names in peek / sheet headers.",
+        "Create forms where the name is the primary field."
+      ],
+      "whenNotToUse": [
+        "Ordinary form fields — use TextField.",
+        "Read-only titles — use a plain heading."
+      ],
+      "keyboard": [
+        "Enter — commit (blur) in click-to-edit",
+        "Escape — cancel edit mode in click-to-edit"
+      ],
+      "tokens": [
+        "ring",
+        "radius-control",
+        "foreground-tertiary"
+      ],
+      "related": [
+        "TextField",
+        "Sheet",
+        "Peek"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "mode": {
+          "type": "select",
+          "options": [
+            "clickToEdit",
+            "input"
+          ],
+          "default": "clickToEdit"
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/editable-title/editable-title.examples.tsx",
+      "examples": [
+        {
+          "name": "Click to edit",
+          "code": "<EditableTitle mode=\"clickToEdit\" value={name} onChange={setName} />"
+        },
+        {
+          "name": "Always input",
+          "code": "<EditableTitle mode=\"input\" value={name} onChange={setName} autoFocus />"
+        }
+      ],
+      "props": [
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name when the visible value is empty.",
+          "source": "kit"
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "inputRef",
+          "type": "Ref<HTMLTextAreaElement>",
+          "required": false,
+          "description": "Optional external ref to the textarea.",
+          "source": "kit"
+        },
+        {
+          "name": "mode",
+          "type": "EditableTitleMode",
+          "required": false,
+          "default": "\"clickToEdit\"",
+          "description": "Always-visible input, or click-to-edit (shows a button until activated).",
+          "source": "kit"
+        },
+        {
+          "name": "onBlur",
+          "type": "(() => void)",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "onKeyDown",
+          "type": "((event: KeyboardEvent<HTMLTextAreaElement>) => void)",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "\"Name…\"",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "empty-state",
+      "component": "EmptyState",
+      "category": "feedback",
+      "status": "beta",
+      "description": "Empty result: icon + one line + optional action for lists, boards and search.",
+      "docs": "Empty result: icon + one line + optional action. Use when a list, board or\nsearch has nothing to show — never a spinner or skeleton for “no data”.\n\nKeep the title short and the description to one sentence. For loading use\nSkeleton / TopProgressBar; for errors use an AlertDialog or inline error.",
+      "whenToUse": [
+        "A list, board, filter or search returned zero items.",
+        "A first-run surface that needs a clear next step."
+      ],
+      "whenNotToUse": [
+        "Loading — use Skeleton and the top progress bar.",
+        "Errors — use an AlertDialog or an inline error, not an empty state."
+      ],
+      "keyboard": [],
+      "tokens": [
+        "muted",
+        "foreground-tertiary",
+        "radius-pill"
+      ],
+      "related": [
+        "Skeleton",
+        "Button",
+        "Card"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "density": {
+          "type": "select",
+          "options": [
+            "default",
+            "compact"
+          ],
+          "default": "default"
+        },
+        "title": {
+          "type": "text",
+          "default": "No deals yet"
+        },
+        "description": {
+          "type": "text",
+          "default": "Create a deal to start tracking your pipeline."
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/empty-state/empty-state.examples.tsx",
+      "examples": [
+        {
+          "name": "With action",
+          "description": "Icon + title + one sentence + primary action.",
+          "code": "<EmptyState\n  icon={FolderOpen}\n  title=\"No projects\"\n  description=\"Start a project to organise modules, features and tasks.\"\n  actionLabel=\"New project\"\n  onAction={createProject}\n/>"
+        },
+        {
+          "name": "Compact (no action)",
+          "description": "Denser padding for drawers and kanban columns.",
+          "code": "<EmptyState\n  icon={Search}\n  title=\"No matches\"\n  description=\"Try a different search or clear filters.\"\n  density=\"compact\"\n/>"
+        }
+      ],
+      "props": [
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": true,
+          "description": "One supporting sentence.",
+          "source": "kit"
+        },
+        {
+          "name": "icon",
+          "type": "LucideIcon",
+          "required": true,
+          "description": "Leading Lucide icon in a muted circle.",
+          "source": "kit"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Short headline (one line).",
+          "source": "kit"
+        },
+        {
+          "name": "actionLabel",
+          "type": "string",
+          "required": false,
+          "description": "Label for the optional primary action. Requires `onAction`.",
+          "source": "kit"
+        },
+        {
+          "name": "density",
+          "type": "EmptyStateDensity",
+          "required": false,
+          "default": "\"default\"",
+          "description": "`compact` for drawers/columns; `default` for full pages.",
+          "source": "kit"
+        },
+        {
+          "name": "onAction",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when the action button is pressed.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
         }
       ]
     },
@@ -2774,6 +3137,226 @@
       ]
     },
     {
+      "slug": "list-view",
+      "component": "ListView",
+      "category": "data-display",
+      "status": "beta",
+      "description": "Work-item list (GridList) with 36px rows and trailing property slots.",
+      "docs": "Work-item list built on React Aria GridList: keyboard navigation,\nsingle/multi selection, and optional drag. Pair each row with `ListRow`\n(title + trailing property slots).\n\nUse for issues, tasks and leads. Data-heavy admin tables should use\n`DataTable`. Boards use the app kanban patterns.",
+      "whenToUse": [
+        "Issue / task / lead lists with inline status and assignee.",
+        "Keyboard-navigable selectable rows (J/K in the app layer)."
+      ],
+      "whenNotToUse": [
+        "Dense multi-column data — use DataTable.",
+        "Kanban — use the board patterns."
+      ],
+      "keyboard": [
+        "↑ / ↓ — move between rows",
+        "Enter / Space — activate the focused row",
+        "Shift+↑ / ↓ — extend selection (multi)"
+      ],
+      "tokens": [
+        "h-row",
+        "background-hover",
+        "background-selected",
+        "radius-control"
+      ],
+      "related": [
+        "ListRow",
+        "DataTable",
+        "StatusLabel",
+        "Badge",
+        "Peek"
+      ],
+      "subcomponents": [
+        "ListRow",
+        "ListRowGroup"
+      ],
+      "controls": {},
+      "hasPlayground": true,
+      "source": "src/components/list-view/list-view.examples.tsx",
+      "examples": [
+        {
+          "name": "With property slots",
+          "code": "<ListView aria-label=\"Tasks\" items={tasks} selectionMode=\"single\">\n  {(item) => (\n    <ListRow\n      id={item.id}\n      title={item.title}\n      trailing={<StatusLabel category={item.category}>{item.category}</StatusLabel>}\n    />\n  )}\n</ListView>"
+        },
+        {
+          "name": "Grouped",
+          "code": "<ListRowGroup label=\"In progress\" count={3} />\n<ListView aria-label=\"In progress\" items={inProgress}>…</ListView>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode | ((item: T) => ReactNode)",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "density",
+          "type": "\"default\" | \"compact\"",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Dense 36px rows (default) matching DESIGN.md list density.",
+          "source": "kit"
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean | FocusStrategy",
+          "required": false,
+          "description": "Whether to auto focus the gridlist or an option.",
+          "source": "react-aria"
+        },
+        {
+          "name": "defaultSelectedKeys",
+          "type": "Iterable<Key> | \"all\"",
+          "required": false,
+          "description": "The initial selected keys in the collection (uncontrolled).",
+          "source": "react-aria"
+        },
+        {
+          "name": "dependencies",
+          "type": "readonly any[]",
+          "required": false,
+          "description": "Values that should invalidate the item cache when using dynamic collections.",
+          "source": "react-aria"
+        },
+        {
+          "name": "disabledBehavior",
+          "type": "DisabledBehavior",
+          "required": false,
+          "default": "'all'",
+          "description": "Whether `disabledKeys` applies to all interactions, or only selection.",
+          "source": "react-aria"
+        },
+        {
+          "name": "disabledKeys",
+          "type": "Iterable<Key>",
+          "required": false,
+          "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise\ninteracted with.",
+          "source": "react-aria"
+        },
+        {
+          "name": "disallowEmptySelection",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the collection allows empty selection.",
+          "source": "react-aria"
+        },
+        {
+          "name": "disallowTypeAhead",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Whether typeahead navigation is disabled.",
+          "source": "react-aria"
+        },
+        {
+          "name": "dragAndDropHooks",
+          "type": "DragAndDropHooks<NoInfer<T>>",
+          "required": false,
+          "description": "The drag and drop hooks returned by `useDragAndDrop` used to enable drag and drop behavior for\nthe GridList.",
+          "source": "react-aria"
+        },
+        {
+          "name": "escapeKeyBehavior",
+          "type": "\"none\" | \"clearSelection\"",
+          "required": false,
+          "default": "'clearSelection'",
+          "description": "Whether pressing the escape key should clear selection in the grid list or not.\n\nMost experiences should not modify this option as it eliminates a keyboard user's ability to\neasily clear selection. Only use if the escape key is being handled externally or should not\ntrigger selection clearing contextually.",
+          "source": "react-aria"
+        },
+        {
+          "name": "items",
+          "type": "Iterable<T>",
+          "required": false,
+          "description": "Item objects in the collection.",
+          "source": "react-aria"
+        },
+        {
+          "name": "keyboardNavigationBehavior",
+          "type": "\"arrow\" | \"tab\"",
+          "required": false,
+          "default": "'arrow'",
+          "description": "Whether keyboard navigation to focusable elements within grid list items is\nvia the left/right arrow keys or the tab key.",
+          "source": "react-aria"
+        },
+        {
+          "name": "onAction",
+          "type": "((key: Key) => void)",
+          "required": false,
+          "description": "Handler that is called when a user performs an action on an item. The exact user event depends\non the collection's `selectionBehavior` prop and the interaction modality.",
+          "source": "react-aria"
+        },
+        {
+          "name": "orientation",
+          "type": "Orientation",
+          "required": false,
+          "default": "'vertical'",
+          "description": "The primary orientation of the items. Usually this is the direction that the collection\nscrolls.",
+          "source": "react-aria"
+        },
+        {
+          "name": "render",
+          "type": "DOMRenderFunction<\"div\", GridListRenderProps>",
+          "required": false,
+          "description": "Overrides the default DOM element with a custom render function.\nThis allows rendering existing components with built-in styles and behaviors\nsuch as router links, animation libraries, and pre-styled components.\n\nRequirements:\n\n- You must render the expected element type (e.g. if `<button>` is expected, you cannot render an\n  `<a>`).\n- Only a single root DOM element can be rendered (no fragments).\n- You must pass through props and ref to the underlying DOM element, merging with your own prop\n  as appropriate.",
+          "source": "react-aria"
+        },
+        {
+          "name": "renderEmptyState",
+          "type": "((props: GridListRenderProps) => ReactNode)",
+          "required": false,
+          "description": "Provides content to display when there are no items in the list.",
+          "source": "react-aria"
+        },
+        {
+          "name": "selectedKeys",
+          "type": "Iterable<Key> | \"all\"",
+          "required": false,
+          "description": "The currently selected keys in the collection (controlled).",
+          "source": "react-aria"
+        },
+        {
+          "name": "selectionBehavior",
+          "type": "SelectionBehavior",
+          "required": false,
+          "default": "'toggle'",
+          "description": "How multiple selection should behave in the collection.",
+          "source": "react-aria"
+        },
+        {
+          "name": "selectionMode",
+          "type": "SelectionMode",
+          "required": false,
+          "default": "\"single\"",
+          "description": "The type of selection that is allowed in the collection.",
+          "source": "react-aria"
+        },
+        {
+          "name": "shouldSelectOnPressUp",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether selection should occur on press up instead of press down.",
+          "source": "react-aria"
+        },
+        {
+          "name": "UNSTABLE_focusOnEntry",
+          "type": "\"first\" | \"last\"",
+          "required": false,
+          "description": "Which item in the collection to focus when tabbing into the collection. Overrides default\nroving tab index like behavior.",
+          "source": "react-aria"
+        }
+      ]
+    },
+    {
       "slug": "menu",
       "component": "Menu",
       "category": "overlays",
@@ -3344,6 +3927,131 @@
       ]
     },
     {
+      "slug": "peek",
+      "component": "Peek",
+      "category": "overlays",
+      "status": "beta",
+      "description": "Non-modal record peek — resizable, cookie-persisted width, Enter expands full width.",
+      "docs": "Non-modal record peek: springs in from the right, the page stays usable,\ndrag (or ←/→ on the handle) resizes it, width is remembered in a cookie,\nEnter expands to full width when focus is inside.\n\nCompose with PeekHeader / PeekTitle / PeekBody / PeekFooter. Space opens a\npeek from a list (app layer); Escape closes when focus is inside. For modal\nforms use Sheet.",
+      "whenToUse": [
+        "Space-to-peek on a list row (details beside the list).",
+        "Quick inspection of a record without leaving the page."
+      ],
+      "whenNotToUse": [
+        "Modal forms that must trap focus — use Sheet or Dialog.",
+        "Full-page records — use a route + Page frame."
+      ],
+      "keyboard": [
+        "Enter — expand / collapse to full width (focus inside)",
+        "Escape — close when focus is inside",
+        "← / → on resize handle — nudge width"
+      ],
+      "tokens": [
+        "popover",
+        "shadow-dialog",
+        "z-drawer",
+        "border"
+      ],
+      "related": [
+        "Sheet",
+        "ListView",
+        "EditableTitle",
+        "Dialog"
+      ],
+      "subcomponents": [
+        "PeekHeader",
+        "PeekTitle",
+        "PeekDescription",
+        "PeekBody",
+        "PeekFooter",
+        "PeekClose",
+        "peekWidthFromCookie"
+      ],
+      "controls": {},
+      "hasPlayground": true,
+      "source": "src/components/peek/peek.examples.tsx",
+      "examples": [
+        {
+          "name": "Resizable peek",
+          "code": "<Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n  <PeekHeader>\n    <EditableTitle value={title} onChange={setTitle} />\n    <PeekClose />\n  </PeekHeader>\n  <PeekBody>…</PeekBody>\n</Peek>"
+        }
+      ],
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name when there is no PeekTitle.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "source": "kit"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "defaultWidth",
+          "type": "number",
+          "required": false,
+          "default": "DEFAULT_WIDTH_PX",
+          "description": "Initial width in px when no cookie is set. Default 480.",
+          "source": "kit"
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled expanded (full-width) state.",
+          "source": "kit"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "((expanded: boolean) => void)",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((isOpen: boolean) => void)",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "widthCookie",
+          "type": "string",
+          "required": false,
+          "description": "Cookie name used to remember the peek width across sessions\n(e.g. `\"revido-peek-width\"`). Omit to skip persistence.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "popover",
       "component": "Popover",
       "category": "overlays",
@@ -3729,7 +4437,7 @@
         },
         {
           "name": "orientation",
-          "type": "\"vertical\" | \"horizontal\"",
+          "type": "\"horizontal\" | \"vertical\"",
           "required": false,
           "default": "\"vertical\"",
           "description": "Column (default) or row. Arrow keys follow the orientation.",
@@ -4750,7 +5458,7 @@
           "type": "boolean",
           "required": false,
           "default": "true",
-          "description": "`true` (default): blocks the page with a backdrop and traps focus.\n`false`: a non-modal panel (future peek panel) — the page stays usable,\nfocus is not trapped, Escape inside the panel still closes it.",
+          "description": "`true` (default): blocks the page with a backdrop and traps focus.\n`false`: a non-modal panel — the page stays usable, focus is not trapped,\nEscape inside the panel still closes it. Prefer `Peek` for record peeks\n(resize + cookie width + Enter expand).",
           "source": "kit"
         },
         {
@@ -5265,6 +5973,112 @@
           "required": false,
           "default": "\"md\"",
           "description": "`sm` 14px (inside buttons), `md` 16px, `lg` 24px.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
+        }
+      ]
+    },
+    {
+      "slug": "stat-card",
+      "component": "StatCard",
+      "category": "data-display",
+      "status": "beta",
+      "description": "Labelled metric on a Card — pipeline totals, forecast, overdue counts.",
+      "docs": "A single labelled metric on a Card surface — pipeline totals, forecast,\noverdue counts. Use in a `PageSummary` row or a metrics strip; not for\ninteractive cards (use `Card variant=\"interactive\"`).",
+      "whenToUse": [
+        "PageSummary metrics, dashboard KPI strips, report headlines."
+      ],
+      "whenNotToUse": [
+        "Interactive cards that open a record — use Card variant=\"interactive\".",
+        "Long prose or lists — StatCard is for one number."
+      ],
+      "keyboard": [],
+      "tokens": [
+        "card",
+        "foreground-tertiary",
+        "radius-card",
+        "shadow-card"
+      ],
+      "related": [
+        "Card",
+        "PageSummary",
+        "Badge"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "label": {
+          "type": "text",
+          "default": "Pipeline"
+        },
+        "value": {
+          "type": "text",
+          "default": "$128k"
+        },
+        "detail": {
+          "type": "text",
+          "default": "12 open deals"
+        }
+      },
+      "hasPlayground": true,
+      "source": "src/components/stat-card/stat-card.examples.tsx",
+      "examples": [
+        {
+          "name": "Metrics row",
+          "code": "<StatCard label=\"Pipeline\" value=\"$128k\" detail=\"12 open\" />\n<StatCard label=\"Won (MTD)\" value=\"$42k\" detail=\"+8%\" valueClassName=\"text-success\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Metric label (e.g. “Pipeline”).",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The number or short value — use tabular numerals via the default styles.",
+          "source": "kit"
+        },
+        {
+          "name": "detail",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional context under the value (period, unit, delta).",
+          "source": "kit"
+        },
+        {
+          "name": "icon",
+          "type": "ComponentType<{ className?: string; \"aria-hidden\"?: boolean; }>",
+          "required": false,
+          "description": "Optional leading icon next to the label.",
+          "source": "kit"
+        },
+        {
+          "name": "sublabel",
+          "type": "ReactNode",
+          "required": false,
+          "deprecated": "Prefer `detail`.",
+          "source": "kit"
+        },
+        {
+          "name": "valueClassName",
+          "type": "string",
+          "required": false,
+          "description": "Extra classes on the value (e.g. `text-success`).",
           "source": "kit"
         },
         {

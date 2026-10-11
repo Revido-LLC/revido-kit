@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Segmented tabs: a pill track with a sliding raised pill — the one tab system in the Kit. Shares its look and motion with SegmentedControl.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "segmented-control",
+    "toolbar",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/tabs.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/tabs\nimport { Tabs } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Tabs defaultSelectedKey=\"overview\">\n      <TabList aria-label=\"Deal\">\n        <Tab id=\"overview\">Overview</Tab>\n        <Tab id=\"activity\">Activity</Tab>\n      </TabList>\n      <TabPanel id=\"overview\">…</TabPanel>\n      <TabPanel id=\"activity\">…</TabPanel>\n    </Tabs>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "navigation",
+    "status": "stable",
+    "docs": "/design/components/tabs",
+    "import": "import { Tabs } from \"@revido-llc/kit\";"
+  }
+}

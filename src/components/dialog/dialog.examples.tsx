@@ -12,7 +12,7 @@ import {
   DialogTrigger,
 } from "./dialog";
 
-const SIZES = ["sm", "md", "lg", "xl"] as const;
+const SIZES = ["sm", "md", "lg", "xl", "full"] as const;
 
 export const { meta, examples } = defineExamples(
   {
@@ -64,7 +64,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Sizes",
-      description: "sm 400 · md 520 (default) · lg 640 · xl 800.",
+      description: "sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
       render: () => (
         <div className="flex flex-wrap gap-2">
           {SIZES.map((size) => (

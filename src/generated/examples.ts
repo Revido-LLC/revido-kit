@@ -12,18 +12,23 @@ import * as cardExamples from "../components/card/card.examples";
 import * as checkboxExamples from "../components/checkbox/checkbox.examples";
 import * as comboBoxExamples from "../components/combobox/combobox.examples";
 import * as commandExamples from "../components/command/command.examples";
+import * as dataTableExamples from "../components/data-table/data-table.examples";
 import * as datePickerExamples from "../components/date-picker/date-picker.examples";
 import * as dialogExamples from "../components/dialog/dialog.examples";
 import * as displayOptionsExamples from "../components/display-options/display-options.examples";
+import * as editableTitleExamples from "../components/editable-title/editable-title.examples";
+import * as emptyStateExamples from "../components/empty-state/empty-state.examples";
 import * as fieldLabelExamples from "../components/field/field.examples";
 import * as filterBarExamples from "../components/filter-bar/filter-bar.examples";
 import * as inputExamples from "../components/input/input.examples";
 import * as kbdExamples from "../components/kbd/kbd.examples";
 import * as labelExamples from "../components/label/label.examples";
 import * as linkExamples from "../components/link/link.examples";
+import * as listViewExamples from "../components/list-view/list-view.examples";
 import * as menuExamples from "../components/menu/menu.examples";
 import * as numberFieldExamples from "../components/number-field/number-field.examples";
 import * as pageExamples from "../components/page/page.examples";
+import * as peekExamples from "../components/peek/peek.examples";
 import * as popoverExamples from "../components/popover/popover.examples";
 import * as radioGroupExamples from "../components/radio-group/radio-group.examples";
 import * as resizableGroupExamples from "../components/resizable/resizable.examples";
@@ -37,6 +42,7 @@ import * as skeletonExamples from "../components/skeleton/skeleton.examples";
 import * as sliderExamples from "../components/slider/slider.examples";
 import * as sortMenuExamples from "../components/sort-menu/sort-menu.examples";
 import * as spinnerExamples from "../components/spinner/spinner.examples";
+import * as statCardExamples from "../components/stat-card/stat-card.examples";
 import * as statusIconExamples from "../components/status-icon/status-icon.examples";
 import * as switchExamples from "../components/switch/switch.examples";
 import * as tabsExamples from "../components/tabs/tabs.examples";
@@ -68,18 +74,23 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "checkbox": checkboxExamples,
   "combo-box": comboBoxExamples,
   "command": commandExamples,
+  "data-table": dataTableExamples,
   "date-picker": datePickerExamples,
   "dialog": dialogExamples,
   "display-options": displayOptionsExamples,
+  "editable-title": editableTitleExamples,
+  "empty-state": emptyStateExamples,
   "field-label": fieldLabelExamples,
   "filter-bar": filterBarExamples,
   "input": inputExamples,
   "kbd": kbdExamples,
   "label": labelExamples,
   "link": linkExamples,
+  "list-view": listViewExamples,
   "menu": menuExamples,
   "number-field": numberFieldExamples,
   "page": pageExamples,
+  "peek": peekExamples,
   "popover": popoverExamples,
   "radio-group": radioGroupExamples,
   "resizable-group": resizableGroupExamples,
@@ -93,6 +104,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "slider": sliderExamples,
   "sort-menu": sortMenuExamples,
   "spinner": spinnerExamples,
+  "stat-card": statCardExamples,
   "status-icon": statusIconExamples,
   "switch": switchExamples,
   "tabs": tabsExamples,

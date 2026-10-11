@@ -21,6 +21,7 @@ import {
   type HeadingProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { shouldCloseModalOnInteractOutside } from "../../lib/overlay";
 import { Button, type ButtonProps } from "../button/button";
 
 /* ------------------------------------------------------------------------- */
@@ -73,13 +74,15 @@ const SIZES = {
   md: "max-w-130",
   lg: "max-w-160",
   xl: "max-w-200",
+  /** Near-fullscreen (padded by the overlay). Used by ERP DetailDrawer expand. */
+  full: "max-w-none h-full",
 } as const;
 
 export type DialogSize = keyof typeof SIZES;
 
 export interface DialogProps {
   children?: ReactNode | ((opts: DialogRenderProps) => ReactNode);
-  /** Max width: sm 400 · md 520 (default) · lg 640 · xl 800. */
+  /** Max width: sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding). */
   size?: DialogSize;
   /** `center` (default) or `top` (15vh from the top — command palettes, search). */
   placement?: "center" | "top";
@@ -136,9 +139,10 @@ export function Dialog({
       onOpenChange={onOpenChange}
       isDismissable={isDismissable}
       isKeyboardDismissDisabled={isKeyboardDismissDisabled}
+      shouldCloseOnInteractOutside={shouldCloseModalOnInteractOutside}
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 flex justify-center overflow-y-auto bg-overlay p-4",
+        "pointer-events-auto fixed inset-0 flex justify-center overflow-y-auto bg-overlay p-4",
         layer === "confirmation" ? "z-confirmation" : "z-dialog",
         placement === "top" ? "items-start pt-[15vh]" : "items-center",
         "entering:animate-in entering:fade-in-0 exiting:animate-out exiting:fade-out-0",
@@ -148,7 +152,7 @@ export function Dialog({
     >
       <Modal
         className={cn(
-          "flex max-h-full w-full outline-none",
+          "pointer-events-auto flex max-h-full w-full outline-none",
           SIZES[size],
           "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
           "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",
@@ -164,7 +168,7 @@ export function Dialog({
             data-size={size}
             className={cn(
               "relative flex min-h-0 w-full flex-col overflow-hidden rounded-dialog border border-border",
-              "bg-popover text-body text-popover-foreground shadow-dialog outline-none",
+              "pointer-events-auto bg-popover text-body text-popover-foreground shadow-dialog outline-none",
               className,
             )}
           >
@@ -221,7 +225,7 @@ export function DialogBody({ className, ...props }: HTMLAttributes<HTMLDivElemen
   return (
     <div
       data-slot="dialog-body"
-      className={cn("min-h-0 flex-1 overflow-y-auto px-5 pb-3", className)}
+      className={cn("flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-5 pb-3", className)}
       {...props}
     />
   );

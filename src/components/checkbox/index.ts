@@ -1,1 +1,8 @@
-export { Checkbox, CheckboxGroup, type CheckboxGroupProps, type CheckboxProps } from "./checkbox";
+export {
+  Checkbox,
+  CheckboxGroup,
+  CheckboxIndicator,
+  checkboxBoxClassName,
+  type CheckboxGroupProps,
+  type CheckboxProps,
+} from "./checkbox";

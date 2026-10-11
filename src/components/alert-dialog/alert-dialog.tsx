@@ -2,7 +2,6 @@
 
 import { useContext, useRef, useState, type ReactNode, type RefObject } from "react";
 import { OverlayTriggerStateContext } from "react-aria-components";
-import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
 import { DEFAULT_HOLD_DURATION_MS, formatSeconds, HoldToConfirmButton } from "../button/hold-to-confirm-button";
 import {
@@ -115,7 +114,8 @@ export function AlertDialog({
           {children}
           {hold ? (
             // Sighted hint; screen readers get the same instruction on the button itself.
-            <p aria-hidden data-slot="alert-dialog-hold-hint" className={cn("text-xs text-foreground-tertiary", children && "mt-3")}>
+            // Spacing from optional body children comes from DialogBody's flex gap.
+            <p aria-hidden data-slot="alert-dialog-hold-hint" className="text-xs text-foreground-tertiary">
               Press and hold the button for {formatSeconds(holdDurationMs)} seconds to confirm.
             </p>
           ) : null}

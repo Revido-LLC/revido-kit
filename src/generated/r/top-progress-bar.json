@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "top-progress-bar",
+  "type": "registry:ui",
+  "title": "TopProgressBar",
+  "description": "2px primary bar at the top of the viewport for page-level loading; hidden for work under 120ms.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "skeleton",
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "components/top-progress-bar.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/top-progress-bar\nimport { TopProgressBar } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <TopProgressBar active={isNavigating} />\n    // Next.js root layout:\n    <NextTopProgressBar />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "feedback",
+    "status": "stable",
+    "docs": "/design/components/top-progress-bar",
+    "import": "import { TopProgressBar } from \"@revido-llc/kit\";"
+  }
+}

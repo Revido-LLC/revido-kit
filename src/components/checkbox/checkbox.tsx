@@ -44,7 +44,11 @@ export function checkboxBoxClassName({
   );
 }
 
-function CheckboxIndicator({ isSelected, isIndeterminate }: Pick<CheckboxRenderProps, "isSelected" | "isIndeterminate">) {
+/** Check / dash glyph for a checkbox box — used by DataTable selection slots. */
+export function CheckboxIndicator({
+  isSelected,
+  isIndeterminate,
+}: Pick<CheckboxRenderProps, "isSelected" | "isIndeterminate">) {
   if (isIndeterminate) return <Minus aria-hidden className="size-3" strokeWidth={3} />;
   if (isSelected) return <Check aria-hidden className="size-3" strokeWidth={3} />;
   return null;
@@ -133,9 +137,9 @@ export function Checkbox({
         onChange?.(next);
         onCheckedChange?.(next);
       }}
-      // Without help text the field wrapper is layout-transparent, so the button
-      // sits in the parent's flex/grid exactly like the old Radix root did.
-      className={description && hasLabel ? "flex flex-col gap-0.5" : "contents"}
+      // Labelled fields must generate a box so parent `gap` / sibling spacing
+      // applies. Bare boxes stay `contents` so the button is the flex/grid item.
+      className={hasLabel ? "flex flex-col gap-0.5" : "contents"}
     >
       <CheckboxButton
         {...data}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-icon",
+  "type": "registry:ui",
+  "title": "StatusIcon",
+  "description": "Linear-style status glyph per status category, with StatusLabel for icon + text.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "components/status-icon.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/status-icon\nimport { StatusIcon } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <StatusLabel category=\"in-progress\">In progress</StatusLabel>\n    <StatusLabel category=\"done\">Done</StatusLabel>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/status-icon",
+    "import": "import { StatusIcon } from \"@revido-llc/kit\";"
+  }
+}

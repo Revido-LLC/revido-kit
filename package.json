@@ -32,6 +32,7 @@
     "./examples": "./src/generated/examples.ts",
     "./registry.json": "./src/generated/registry.json",
     "./docs.json": "./src/generated/docs/index.json",
+    "./r.json": "./src/generated/r.json",
     "./fonts/*": "./fonts/*",
     "./eslint": {
       "types": "./eslint/index.d.ts",
@@ -94,17 +95,18 @@
     "build:docs": "tsx scripts/build-docs.ts",
     "build:package": "tsx scripts/build-package.ts",
     "prepack": "pnpm run build:package",
-    "smoke": "tsx scripts/smoke.ts"
+    "smoke": "tsx scripts/smoke.ts",
+    "eval": "tsx ../../evals/kit/run.ts"
   },
   "peerDependencies": {
+    "eslint": "^9",
+    "eslint-plugin-better-tailwindcss": "^4.9.0",
     "lucide-react": "^1.54.0",
     "motion": "^14.0.0",
+    "next": "^16",
     "react": "^19",
     "react-dom": "^19",
-    "tailwindcss": "^4.1",
-    "next": "^16",
-    "eslint": "^9",
-    "eslint-plugin-better-tailwindcss": "^4.9.0"
+    "tailwindcss": "^4.1"
   },
   "peerDependenciesMeta": {
     "next": {
@@ -119,6 +121,7 @@
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
+    "@tanstack/react-table": "9.2.8",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

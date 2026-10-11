@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control",
+  "type": "registry:ui",
+  "title": "SegmentedControl",
+  "description": "An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "tabs",
+    "switch",
+    "select"
+  ],
+  "files": [
+    {
+      "path": "components/segmented-control.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/segmented-control\nimport { SegmentedControl } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <SegmentedControl aria-label=\"Project view\" value={view} onChange={setView} options={[{ value: \"board\", label: \"Board\", icon: <LayoutGrid /> }, { value: \"list\", label: \"List\", icon: <List /> }]} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "navigation",
+    "status": "stable",
+    "docs": "/design/components/segmented-control",
+    "import": "import { SegmentedControl } from \"@revido-llc/kit\";"
+  }
+}

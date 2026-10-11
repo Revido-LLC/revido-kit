@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "type": "registry:ui",
+  "title": "Select",
+  "description": "Pick one option from a popover list: 32px trigger, 28px rows with a check, optional status dot/icon, descriptions and sections.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "combo-box",
+    "radio-group",
+    "menu"
+  ],
+  "files": [
+    {
+      "path": "components/select.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/select\nimport { Select } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Select label=\"Status\" items={statuses} selectedKey={status} onSelectionChange={setStatus} />\n    // items: [{ id: \"open\", title: \"Open\", items: [{ id: \"doing\", label: \"In progress\", dot: \"var(--warning)\" }] }]\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/select",
+    "import": "import { Select } from \"@revido-llc/kit\";"
+  }
+}

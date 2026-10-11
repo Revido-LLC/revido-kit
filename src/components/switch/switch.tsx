@@ -104,8 +104,9 @@ export function Switch({
         onChange?.(next);
         onCheckedChange?.(next);
       }}
-      // Layout-transparent unless there is help text (keeps the Radix-era layout).
-      className={description && hasLabel ? "flex flex-col gap-0.5" : "contents"}
+      // Labelled fields must generate a box so parent `gap` / sibling spacing
+      // applies. Bare switches stay `contents` so the track is the flex/grid item.
+      className={hasLabel ? "flex flex-col gap-0.5" : "contents"}
     >
       <SwitchButton
         {...data}

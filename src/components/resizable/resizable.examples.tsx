@@ -39,7 +39,7 @@ export const { meta, examples } = defineExamples(
       name: "List + peek",
       description: "Persist with onLayoutChanged (fires when a drag ends) → cookie → defaultLayout.",
       render: () => (
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-2">
           <div className="h-56 w-120 rounded-card border border-border">
             <ResizableGroup id="example-peek">
               <ResizablePanel id="list" defaultSize="60%" minSize="200px">
@@ -61,7 +61,7 @@ export const { meta, examples } = defineExamples(
               </ResizablePanel>
             </ResizableGroup>
           </div>
-          <p className="mt-2 text-xs text-foreground-tertiary">Drag the divider, or focus it and use ← →.</p>
+          <p className="text-xs text-foreground-tertiary">Drag the divider, or focus it and use ← →.</p>
         </div>
       ),
       code: `<ResizableGroup

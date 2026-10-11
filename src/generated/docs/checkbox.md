@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Checkbox, CheckboxGroup } from "@revido-llc/kit";`
+- Import: `import { Checkbox, CheckboxGroup, CheckboxIndicator, checkboxBoxClassName } from "@revido-llc/kit";`
 - Live docs: /design/components/checkbox
 
 A checkbox: 16px box, 4px radius, cobalt fill with a check (or a dash when

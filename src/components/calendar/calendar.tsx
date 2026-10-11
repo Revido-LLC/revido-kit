@@ -118,7 +118,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
     );
 
   return (
-    <header className="flex items-center gap-0.5 pb-2">
+    <header className="flex items-center gap-0.5">
       {/* The accessible month/year heading the grid is labelled by. */}
       <Heading className="sr-only">{title}</Heading>
       <Caption
@@ -322,9 +322,9 @@ function MonthGrid({ offset, ctx, label }: { offset: number; ctx: CellContext; l
     state.visibleRange.start.add({ months: offset }).toDate(state.timeZone),
   );
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-1">
       {label ? (
-        <div aria-hidden className="pb-1 text-center text-xs font-medium capitalize text-foreground-secondary">
+        <div aria-hidden className="text-center text-xs font-medium capitalize text-foreground-secondary">
           {monthLabel}
         </div>
       ) : null}
@@ -382,7 +382,7 @@ function CalendarFooter({ hidden }: { hidden: boolean }) {
   }
 
   return (
-    <footer className={cn("mt-2 flex items-center justify-between gap-2 border-t border-border-subtle pt-2", hidden && "invisible")}>
+    <footer className={cn("flex items-center justify-between gap-2 border-t border-border-subtle pt-2", hidden && "invisible")}>
       <span data-slot="calendar-summary" className="truncate text-xs tabular-nums text-foreground-tertiary">
         {summary}
       </span>
@@ -497,7 +497,7 @@ function CalendarBody({
   return (
     <div className="flex gap-3" onKeyDown={onKeyDown}>
       {presets?.length ? <Presets presets={presets} /> : null}
-      <div className="flex min-w-0 flex-col">
+      <div className="flex min-w-0 flex-col gap-2">
         <CalendarHeader view={view} setView={setView} />
         {/* The pickers overlay the (hidden) day grid, so the calendar keeps its size. */}
         <div className="relative">
@@ -518,7 +518,7 @@ function CalendarBody({
           ) : null}
         </div>
         {errorMessage ? (
-          <Text slot="errorMessage" className={cn(fieldStyles.error, "pt-2")}>
+          <Text slot="errorMessage" className={fieldStyles.error}>
             {errorMessage}
           </Text>
         ) : null}

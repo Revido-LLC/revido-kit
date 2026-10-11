@@ -269,7 +269,9 @@ export function Select({
         <ChevronDown aria-hidden className="text-foreground-tertiary" />
       </AriaButton>
       <FieldHelp description={description} errorMessage={errorMessage} />
-      <Popover offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+      {/* Non-modal so selects nested in Sheet/Dialog don't mount a full underlay
+          that fights the parent modal (ComboBox already sets this via context). */}
+      <Popover isNonModal offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
         {items ? (
           <ListBox items={items} className={listBoxClassName}>
             {renderSelectItems}

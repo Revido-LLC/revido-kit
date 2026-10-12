@@ -1,6 +1,17 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { isSafeMediaUrl, parseVideoUrl } from "./media-url";
+import { hasSensitiveUrlParameters, isSafeMediaUrl, parseVideoUrl } from "./media-url";
+
+describe("hasSensitiveUrlParameters", () => {
+  it.each(["assignee", "designer", "sigil", "prefix_api_key_suffix", "prefix-API-KEY-suffix", "user_password_hash"])("accepts unrelated full parameter names: %s", (key) => {
+    expect(hasSensitiveUrlParameters(`https://example.com?${key}=value`)).toBe(false);
+  });
+  it.each(["token", "api_key", "api-key", "password", "secret", "signature", "sig", "access_token", "client_secret", "X-Amz-Signature", "AUTHORIZATION_TOKEN"])("rejects complete credential keys: %s", (key) => {
+    for (const separator of ["?", "&", "#"]) {
+      expect(hasSensitiveUrlParameters(`https://example.com/path${separator}${key}=value`)).toBe(true);
+    }
+  });
+});
 
 describe("parseVideoUrl", () => {
   it.each([

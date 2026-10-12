@@ -7,7 +7,10 @@ export interface ParsedVideoUrl {
 
 /** Refuse durable URLs whose query or fragment keys can carry storage credentials. */
 export function hasSensitiveUrlParameters(value: string): boolean {
-  return /[?&#][^=?&#]*(?:token|api[_-]?key|password|secret|signature|sig)[^=?&#]*=/i.test(value);
+  // Match complete keys so ordinary assignee/designer/sigil parameters survive.
+  // Keep the explicit credential aliases used by OAuth and signed storage URLs.
+  return /[?&#](?:token|api[_-]?key|password|secret|signature|sig)=/i.test(value)
+    || /[?&#](?:access_token|client_secret|x-amz-signature|authorization_token)=/i.test(value);
 }
 
 /** Safe display URLs, including signed resolver results; persistence also checks rich URL safety. */

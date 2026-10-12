@@ -7436,7 +7436,7 @@
   },
   {
     "name": "credential parameter: /relative?prefix_api_key_suffix=secret",
-    "safe": false,
+    "safe": true,
     "doc": {
       "type": "doc",
       "content": [
@@ -7462,7 +7462,7 @@
   },
   {
     "name": "credential parameter: /relative?prefix-API-KEY-suffix=secret",
-    "safe": false,
+    "safe": true,
     "doc": {
       "type": "doc",
       "content": [
@@ -7488,7 +7488,7 @@
   },
   {
     "name": "credential parameter: /relative?user_password_hash=secret",
-    "safe": false,
+    "safe": true,
     "doc": {
       "type": "doc",
       "content": [
@@ -7774,7 +7774,7 @@
   },
   {
     "name": "credential parameter boundary: /relative?sigil=secret",
-    "safe": false,
+    "safe": true,
     "doc": {
       "type": "doc",
       "content": [
@@ -14070,6 +14070,58 @@
                   "type": "link",
                   "attrs": {
                     "href": "https://example.com:00443/path"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "complete parameter boundary: https://example.com?assignee=person",
+    "safe": true,
+    "doc": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://example.com?assignee=person"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "complete parameter boundary: https://example.com?designer=person",
+    "safe": true,
+    "doc": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://example.com?designer=person"
                   }
                 }
               ]

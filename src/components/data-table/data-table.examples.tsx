@@ -32,6 +32,19 @@ const columns = helper.columns([
   helper.accessor("location", { header: "Location" }),
 ]);
 
+type PreviewPerson = Pick<Person, "id" | "name" | "role" | "status">;
+const PREVIEW_PEOPLE: PreviewPerson[] = [
+  { id: "ada", name: "Ada", role: "Dev", status: "active" },
+  { id: "grace", name: "Grace", role: "Lead", status: "active" },
+  { id: "alan", name: "Alan", role: "QA", status: "invited" },
+];
+const previewHelper = createDataTableColumnHelper<PreviewPerson>();
+const previewColumns = previewHelper.columns([
+  previewHelper.accessor("name", { header: "Name" }),
+  previewHelper.accessor("role", { header: "Role" }),
+  previewHelper.accessor("status", { header: "Status", cell: ({ getValue }) => <Badge size="sm" tone={getValue() === "active" ? "success" : "neutral"}>{getValue() === "active" ? "Active" : "Invited"}</Badge> }),
+]);
+
 function SelectableDemo() {
   const [selection, setSelection] = useState<Record<string, true>>({});
   return (
@@ -57,14 +70,14 @@ export const { meta, examples } = defineExamples(
     component: "DataTable",
     category: "data-display",
     status: "stable",
-    description: "Data-heavy table — TanStack Table v9 logic with a React Aria keyboard grid.",
+    description: "Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.",
     whenToUse: [
       "Admin lists, reports and dense tabular data.",
       "Sortable / paginated / selectable rows of records.",
     ],
     whenNotToUse: [
       "Work-item lists with inline property pickers — use ListView.",
-      "Kanban boards — use the app's Kanban patterns.",
+      "Workflow columns — use KanbanBoard with KanbanColumn.",
     ],
     keyboard: [
       "Arrow keys — move between cells",
@@ -74,6 +87,7 @@ export const { meta, examples } = defineExamples(
     tokens: ["muted", "background-hover", "background-selected", "border", "radius-card", "h-row"],
     related: ["Pagination", "ListView", "Checkbox", "Badge", "EmptyState"],
     subcomponents: ["createDataTableColumnHelper"],
+    preview: () => <DataTable aria-label="Team preview" data={PREVIEW_PEOPLE} columns={previewColumns} className="w-full" />,
     controls: {
       stickyFirstColumn: { type: "boolean", default: true },
       pageSizeOptions: { type: "boolean", default: true },
@@ -86,6 +100,12 @@ export const { meta, examples } = defineExamples(
     playgroundCode: ({ stickyFirstColumn, pageSizeOptions }) => `<DataTable aria-label="Team members" data={people} columns={columns} pageSize={3} itemLabel="people"${stickyFirstColumn ? ' stickyFirstColumn' : ''}${pageSizeOptions ? ' pageSizeOptions={[2, 3, 5]}' : ''} />`,
   },
   [
+    {
+      name: "Literal rows and columns",
+      description: "JSON-safe accessor keys and scalar rows; use a helper for application renderers.",
+      render: () => <DataTable aria-label="People" data={[{ id: "ada", name: "Ada", role: "Engineer" }, { id: "grace", name: "Grace", role: "Lead" }]} columns={[{ accessorKey: "name", header: "Name", enableSorting: true }, { accessorKey: "role", header: "Role" }]} />,
+      code: `<DataTable aria-label="People" data={[{ id: "ada", name: "Ada", role: "Engineer" }, { id: "grace", name: "Grace", role: "Lead" }]} columns={[{ accessorKey: "name", header: "Name", enableSorting: true }, { accessorKey: "role", header: "Role" }]} />`,
+    },
     {
       name: "Sortable + paginated",
       description: "Click a header to sort; page through rows.",

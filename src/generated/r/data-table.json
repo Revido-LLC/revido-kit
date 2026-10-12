@@ -3,7 +3,7 @@
   "name": "data-table",
   "type": "registry:ui",
   "title": "DataTable",
-  "description": "Data-heavy table — TanStack Table v9 logic with a React Aria keyboard grid.",
+  "description": "Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.",
   "dependencies": [
     "@revido-llc/kit"
   ],
@@ -18,7 +18,7 @@
     {
       "path": "components/data-table.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/data-table\nimport { DataTable } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    const helper = createDataTableColumnHelper<Person>();\n    const columns = helper.columns([\n      helper.accessor(\"name\", { header: \"Name\", enableSorting: true }),\n      helper.accessor(\"role\", { header: \"Role\" }),\n    ]);\n    <DataTable aria-label=\"Team\" data={people} columns={columns} pageSize={20} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/data-table\nimport { DataTable } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DataTable aria-label=\"People\" data={[{ id: \"ada\", name: \"Ada\", role: \"Engineer\" }, { id: \"grace\", name: \"Grace\", role: \"Lead\" }]} columns={[{ accessorKey: \"name\", header: \"Name\", enableSorting: true }, { accessorKey: \"role\", header: \"Role\" }]} />\n  );\n}\n"
     }
   ],
   "meta": {

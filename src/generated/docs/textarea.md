@@ -62,3 +62,94 @@ For new forms with a label and validation, use `<TextField multiline>`.
 
 - [Input](/design/components/input.md)
 - TextField (not in the Kit yet)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "disabled": {
+      "type": "boolean"
+    },
+    "form": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "readOnly": {
+      "type": "boolean"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "defaultChecked": {
+      "type": "boolean"
+    },
+    "defaultValue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "rel": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `textarea/states#textarea` — States
+- `textarea/states#textarea-2` — States
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

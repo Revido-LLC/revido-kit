@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter",
+  "type": "registry:ui",
+  "title": "Meter",
+  "description": "Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "progress-pill",
+    "tooltip",
+    "stat-card"
+  ],
+  "files": [
+    {
+      "path": "components/meter.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/meter\nimport { Meter } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Meter label=\"Upload\" value={65} valueText=\"13 of 20 files\" />\n    <Meter label=\"Features\" value={6} max={26} segments={[\n      { id: \"deployed\", label: \"Deployed\", value: 4, tone: \"success\" },\n      { id: \"claimed\", label: \"Claimed\", value: 2, tone: \"warning\" },\n      { id: \"in-progress\", label: \"In progress\", value: 15, tone: \"info\" },\n    ]} showLegend={false} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/meter",
+    "import": "import { Meter } from \"@revido-llc/kit\";"
+  }
+}

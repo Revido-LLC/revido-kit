@@ -85,6 +85,14 @@ Resize the window: active filter chips get their own full-width line; Filter and
 </ViewToolbar>
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<ViewToolbar aria-label="Draft filters"><SearchField aria-label="Search drafts" /></ViewToolbar>
+```
+
 ## Tokens
 
 - `--size-control-compact` — Compact control height (toolbars, dense tables). (1.75rem)
@@ -95,3 +103,54 @@ Resize the window: active filter chips get their own full-width line; Filter and
 - [FilterBar](/design/components/filter-bar.md)
 - [SearchField](/design/components/search-field.md)
 - [Toolbar](/design/components/toolbar.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`, `display`, `actions`, `filters`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node",
+      "description": "Start: search and the Filter button."
+    },
+    "display": {
+      "x-kit": "node",
+      "description": "The view control: one `DisplayOptions` (layout, grouping, ordering,\nproperties, options). Sits right after the Filter button — Filter and\nDisplay are one cluster on the left — and never wraps apart from it."
+    },
+    "actions": {
+      "x-kit": "node",
+      "description": "Trailing extras on the same line, pushed to the right edge: toolbar-level\nactions that are not about the view itself (Export, Refresh, \"Log time\").\nNever wraps. Omit it on most pages — page actions belong in `PageHeader`."
+    },
+    "filters": {
+      "x-kit": "node",
+      "description": "Active filters (`FilterChips`): their own line under the toolbar, across\nits whole width. Renders nothing when empty."
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "aria-label"
+  ]
+}
+```
+
+## Candidates
+
+- `view-toolbar/literal-anatomy` — Static component anatomy; bind events in the consuming app.

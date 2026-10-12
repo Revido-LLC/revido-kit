@@ -61,6 +61,14 @@ Keep a short palette available alongside arbitrary color selection.
 <ColorPicker aria-label="Brand color" value={color} onChange={setColor} presets={brandColors} />
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<ColorPicker aria-label="Custom color" value="hsl(210, 50%, 50%)" />
+```
+
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
@@ -76,3 +84,67 @@ Keep a short palette available alongside arbitrary color selection.
 - [Popover](/design/components/popover.md)
 - TextField (not in the Kit yet)
 - [Select](/design/components/select.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "description": "Current color as a hex string."
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Optional hex colors offered as quick picks inside the popover."
+    },
+    "className": {
+      "type": "string",
+      "description": "Classes for the swatch trigger."
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "value",
+    "aria-label"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "string"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `color-picker/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

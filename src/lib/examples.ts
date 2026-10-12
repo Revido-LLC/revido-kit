@@ -47,6 +47,8 @@ export interface ExamplesMeta<C extends Controls = Controls> {
   status: ComponentStatus;
   /** One sentence: what it is. */
   description: string;
+  /** Compact canvas thumbnail: one idea, about five items, fits a 320px card. Full matrices belong in examples. */
+  preview?: () => ReactNode;
   whenToUse: string[];
   whenNotToUse: string[];
   /** Keyboard interactions, e.g. ["Enter / Space — activate"]. */
@@ -89,5 +91,8 @@ export interface Example {
 
 /** Identity helper that keeps control types inferred. */
 export function defineExamples<C extends Controls>(meta: ExamplesMeta<C>, examples: Example[]) {
+  if (meta.preview !== undefined && typeof meta.preview !== "function") {
+    throw new TypeError(`${meta.component} preview must be a render function`);
+  }
   return { meta, examples };
 }

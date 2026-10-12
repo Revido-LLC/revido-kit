@@ -5,31 +5,34 @@ import { SwitchButton, SwitchField, type SwitchFieldProps, type SwitchRenderProp
 import { cn } from "../../lib/cn";
 import { FieldDescription, splitDataAttributes } from "../field/field";
 
-/** Classes for the 32×18 pill track, computed from React Aria's render state. */
+/** Classes for a pill track computed from React Aria state; sm fits record rails. */
 export function switchTrackClassName({
   isSelected,
   isHovered,
   isFocusVisible,
   isDisabled,
-}: Pick<SwitchRenderProps, "isSelected" | "isHovered" | "isFocusVisible" | "isDisabled">) {
+  isPressed = false,
+}: Pick<SwitchRenderProps, "isSelected" | "isHovered" | "isFocusVisible" | "isDisabled"> & Partial<Pick<SwitchRenderProps, "isPressed">>, size: "sm" | "md" = "md") {
   return cn(
-    "inline-flex h-4.5 w-8 shrink-0 items-center rounded-pill p-0.5",
+    "inline-flex shrink-0 items-center rounded-pill p-0.5",
+    size === "sm" ? "h-4 w-7" : "h-4.5 w-8",
     "transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard",
-    isSelected ? (isHovered ? "bg-primary-hover" : "bg-primary") : isHovered ? "bg-foreground-quaternary" : "bg-border-strong",
+    isSelected ? (isPressed && !isDisabled ? "bg-primary-hover brightness-90" : isHovered && !isDisabled ? "bg-primary-hover" : "bg-primary") : isPressed && !isDisabled ? "bg-foreground-tertiary" : isHovered && !isDisabled ? "bg-foreground-quaternary" : "bg-border-strong",
     isFocusVisible && "ring-3 ring-ring/35",
     isDisabled && "opacity-50",
   );
 }
 
-function SwitchThumb({ isSelected }: Pick<SwitchRenderProps, "isSelected">) {
+function SwitchThumb({ isSelected, size }: Pick<SwitchRenderProps, "isSelected"> & { size: "sm" | "md" }) {
   return (
     <span
       data-slot="switch-thumb"
       data-state={isSelected ? "checked" : "unchecked"}
       className={cn(
-        "pointer-events-none block size-3.5 rounded-pill bg-primary-foreground",
+        "pointer-events-none block rounded-pill bg-primary-foreground",
+        size === "sm" ? "size-3" : "size-3.5",
         "transition-transform duration-(--duration-fast) ease-standard motion-reduce:transition-none",
-        isSelected ? "translate-x-3.5" : "translate-x-0",
+        isSelected ? (size === "sm" ? "translate-x-3" : "translate-x-3.5") : "translate-x-0",
       )}
     />
   );
@@ -38,6 +41,8 @@ function SwitchThumb({ isSelected }: Pick<SwitchRenderProps, "isSelected">) {
 export interface SwitchProps
   extends Omit<SwitchFieldProps, "className" | "children" | "style" | "isSelected" | "defaultSelected" | "onChange" | "onClick"> {
   ref?: Ref<HTMLLabelElement>;
+  /** Track size: sm = 28×16, md = 32×18. Labelled sm keeps a 28px target. */
+  size?: "sm" | "md";
   /** Help text under the label (only with `children`). */
   description?: ReactNode;
   /** Classes for the root. Without `children` the root *is* the track. */
@@ -77,6 +82,7 @@ export function Switch({
   ref,
   className,
   children,
+  size = "md",
   isSelected: isSelectedProp,
   defaultSelected,
   onChange,
@@ -100,6 +106,7 @@ export function Switch({
       isSelected={isSelected}
       isDisabled={isDisabled ?? disabled}
       onChange={(next) => {
+        if (isDisabled ?? disabled) return;
         if (controlledValue === undefined) setUncontrolled(next);
         onChange?.(next);
         onCheckedChange?.(next);
@@ -116,27 +123,29 @@ export function Switch({
         className={(state) =>
           hasLabel
             ? cn(
-                "relative inline-flex w-fit cursor-pointer items-center gap-2 text-body text-foreground",
+                "relative inline-flex w-fit cursor-pointer items-center gap-2 rounded-control px-1 text-foreground outline-none",
+                "hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
+                size === "sm" ? "min-h-control-compact text-xs" : "text-body",
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
                 className,
               )
-            : cn(switchTrackClassName(state), "relative cursor-pointer", state.isDisabled && "cursor-not-allowed", className)
+            : cn(switchTrackClassName(state, size), "relative cursor-pointer", state.isDisabled && "cursor-not-allowed", className)
         }
       >
         {(state) =>
           hasLabel ? (
             <>
-              <span data-slot="switch-track" className={switchTrackClassName(state)}>
-                <SwitchThumb isSelected={state.isSelected} />
+              <span data-slot="switch-track" className={switchTrackClassName(state, size)}>
+                <SwitchThumb isSelected={state.isSelected} size={size} />
               </span>
               {children}
             </>
           ) : (
-            <SwitchThumb isSelected={state.isSelected} />
+            <SwitchThumb isSelected={state.isSelected} size={size} />
           )
         }
       </SwitchButton>
-      {description && hasLabel ? <FieldDescription className="pl-10">{description}</FieldDescription> : null}
+      {description && hasLabel ? <FieldDescription className={size === "sm" ? "pl-8" : "pl-10"}>{description}</FieldDescription> : null}
     </SwitchField>
   );
 }

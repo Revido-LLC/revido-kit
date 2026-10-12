@@ -1,3 +1,5 @@
+"use client";
+
 import { BarChart3, FolderKanban, Home, Inbox, Settings, Shield, Users } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { defineExamples } from "../../lib/examples";
@@ -105,8 +107,27 @@ function RailNav() {
   );
 }
 
+function SidebarPreview() {
+  const [active, setActive] = useState("Home");
+  return (
+    <div className="w-full overflow-hidden rounded-card border border-border bg-background-canvas">
+      <SidebarProvider>
+        <Sidebar aria-label="Preview navigation" className="w-full max-md:block">
+          <SidebarContent>
+            <SidebarGroup label="Workspace">
+              <SidebarItem icon={<Home />} isActive={active === "Home"} onPress={() => setActive("Home")}>Home</SidebarItem>
+              <SidebarItem icon={<Inbox />} isActive={active === "Inbox"} onPress={() => setActive("Inbox")}>Inbox</SidebarItem>
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+      </SidebarProvider>
+    </div>
+  );
+}
+
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <SidebarPreview />,
     component: "Sidebar",
     category: "navigation",
     status: "stable",
@@ -243,5 +264,7 @@ export const { meta, examples } = defineExamples(
   <Link href="/projects">Projects</Link>
 </SidebarItem>`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<SidebarProvider><Sidebar><SidebarHeader>Workspace</SidebarHeader><SidebarContent><SidebarGroup label="Work"><SidebarSection label="Drafts"><SidebarItem href="/drafts">All drafts</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>), code: "<SidebarProvider><Sidebar><SidebarHeader>Workspace</SidebarHeader><SidebarContent><SidebarGroup label=\"Work\"><SidebarSection label=\"Drafts\"><SidebarItem href=\"/drafts\">All drafts</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>" },
   ],
 );

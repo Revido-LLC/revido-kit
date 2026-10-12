@@ -93,6 +93,14 @@ Bare circles paired with your own `<label htmlFor>` — the Radix-era pattern.
 </RadioGroup>
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<RadioGroup label="Visibility" defaultValue="team"><RadioGroupItem value="team">Team</RadioGroupItem><RadioGroupItem value="private">Private</RadioGroupItem></RadioGroup>
+```
+
 ## Tokens
 
 - `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
@@ -106,3 +114,140 @@ Bare circles paired with your own `<label htmlFor>` — the Radix-era pattern.
 
 - [Select](/design/components/select.md)
 - [Checkbox](/design/components/checkbox.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`, `label`, `description`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node",
+      "description": "`Radio` elements (or `RadioGroupItem` + your own `<label htmlFor>`)."
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The selected value (controlled)."
+    },
+    "defaultValue": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The initially selected value (uncontrolled)."
+    },
+    "orientation": {
+      "type": "string",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ],
+      "description": "Column (default) or row. Arrow keys follow the orientation.",
+      "default": "vertical"
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Radix compatibility: prefer `isDisabled`."
+    },
+    "required": {
+      "type": "boolean",
+      "description": "Radix compatibility: prefer `isRequired`."
+    },
+    "form": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isReadOnly": {
+      "type": "boolean"
+    },
+    "isRequired": {
+      "type": "boolean"
+    },
+    "label": {
+      "x-kit": "node",
+      "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One short sentence of help under the control."
+    },
+    "errorMessage": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ],
+      "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "onValueChange",
+    "payload": {
+      "type": "string"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `radio-group/basic` — Basic
+- `radio-group/with-descriptions` — With descriptions
+- `radio-group/horizontal` — Horizontal
+- `radio-group/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onValueChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.

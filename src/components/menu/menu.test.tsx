@@ -38,6 +38,18 @@ function Actions({ onAction }: { onAction?: (key: Key) => void }) {
 }
 
 describe("Menu", () => {
+  it.each(["mouse", "touch"])("runs a real %s action once", (pointerType) => {
+    const onAction = vi.fn();
+    render(<MenuTrigger defaultOpen><Button>Actions</Button><Menu aria-label="Actions" onAction={onAction}><MenuItem id="archive">Archive</MenuItem></Menu></MenuTrigger>);
+    const option = screen.getByRole("menuitem", { name: "Archive" });
+    const init = { pointerType, pointerId: 1, button: 0, buttons: 1, width: 1, height: 1, clientX: 1, clientY: 1 };
+    fireEvent.pointerDown(option, init);
+    fireEvent.pointerUp(option, { ...init, buttons: 0 });
+    fireEvent.click(option, { ...init, detail: 1, buttons: 0 });
+    expect(onAction).toHaveBeenCalledExactlyOnceWith("archive", undefined);
+    expect(screen.queryByRole("menu")).toBeNull();
+  });
+
   it("keeps custom rich labels accessible and ellipsizes text alongside child icons", () => {
     function RichLabel() { return <span>Custom label</span>; }
     render(
@@ -52,26 +64,29 @@ describe("Menu", () => {
     expect(screen.getByRole("menuitem", { name: "Custom label" })).toBeInTheDocument();
     expect(screen.getByText("A long label")).toHaveClass("truncate", "min-w-0");
   });
-  it("keeps both icon props and icons in children on a single truncating label row", () => {
+  it("keeps the leading icon beside a truncating label and its description below", () => {
     render(
       <MenuTrigger defaultOpen>
         <Button>Sections</Button>
         <Menu aria-label="Sections">
-          <MenuItem id="prop" icon={<Inbox />} description="Secondary text">Icon prop</MenuItem>
-          <MenuItem id="children" textValue="Child icon"><Inbox />Child icon</MenuItem>
+          <MenuItem id="prop" leading={{ kind: "icon", icon: <Inbox /> }} description="Secondary text">Leading icon</MenuItem>
+          <MenuItem id="children" leading={{ kind: "icon", icon: <Inbox /> }}>Another icon</MenuItem>
         </Menu>
       </MenuTrigger>,
     );
-    for (const name of ["Icon prop", "Child icon"]) {
+    for (const name of ["Leading icon", "Another icon"]) {
       const item = screen.getByRole("menuitem", { name });
       const label = screen.getByText(name);
-      const row = label.closest('[data-slot="menu-item-label"]');
-      expect(row).toHaveClass("flex", "flex-row", "items-center", "gap-2", "min-w-0");
+      const row = label.closest('[data-slot="option-item-content"]');
+      expect(row).toHaveClass("flex", "items-center", "gap-2", "min-w-0");
       expect(label).toHaveClass("truncate", "min-w-0");
-      expect(item.querySelector("svg")?.parentElement).toHaveClass("flex", "items-center");
+      expect(item.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+      expect(item.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "icon");
       expect(row).toContainElement(item.querySelector("svg"));
     }
-    expect(screen.getByText("Secondary text")).toHaveAttribute("slot", "description");
+    const description = screen.getByText("Secondary text").closest('[data-slot="option-description"]');
+    expect(description).toHaveAttribute("slot", "description");
+    expect(description).toHaveAttribute("data-slot", "option-description");
   });
   it("opens from its trigger with menu roles on the popover layer", () => {
     render(<Actions />);
@@ -90,7 +105,19 @@ describe("Menu", () => {
     render(<Actions />);
     fireEvent.click(screen.getByRole("button", { name: "Actions" }));
     expect(screen.getByRole("menuitem", { name: /Duplicate/ })).toHaveTextContent("⌘D");
+    expect(screen.getByRole("menuitem", { name: /Duplicate/ }).querySelector('[data-slot="option-shortcut"]')).toHaveTextContent("⌘D");
+    expect(screen.getByRole("menuitem", { name: /Duplicate/ }).querySelector('[data-slot="option-shortcut"]')?.tagName).toBe("KBD");
     expect(screen.getByRole("menuitem", { name: /Delete/ })).toHaveAttribute("data-tone", "danger");
+  });
+
+  it("explains a disabled item and blocks its action", () => {
+    const onAction = vi.fn();
+    render(<MenuTrigger defaultOpen><Button>Actions</Button><Menu aria-label="Actions"><MenuItem id="archive" isDisabled disabledReason="Only owners can archive" onAction={onAction}>Archive</MenuItem></Menu></MenuTrigger>);
+    const item = screen.getByRole("menuitem", { name: "Archive" });
+    expect(item).toHaveAttribute("aria-disabled", "true");
+    expect(item).toHaveAccessibleDescription("Only owners can archive");
+    fireEvent.click(item);
+    expect(onAction).not.toHaveBeenCalled();
   });
 
   it("moves focus with arrow keys and runs the action on Enter", async () => {
@@ -135,6 +162,16 @@ describe("Menu", () => {
     expect(screen.getByRole("menuitemradio", { name: "Status" })).toHaveAttribute("aria-checked", "true");
     expect(screen.getByRole("menuitemradio", { name: "Owner" })).toHaveAttribute("aria-checked", "false");
     expect(screen.getByRole("menuitemcheckbox", { name: "ID" })).toHaveAttribute("aria-checked", "true");
+    const radio = screen.getByRole("menuitemradio", { name: "Status" });
+    const checkbox = screen.getByRole("menuitemcheckbox", { name: "ID" });
+    const radioContent = radio.querySelector('[data-slot="option-item-content"]');
+    const checkboxContent = checkbox.querySelector('[data-slot="option-item-content"]');
+    expect(radio.querySelectorAll('[data-slot="option-selection"]')).toHaveLength(1);
+    expect(checkbox.querySelectorAll('[data-slot="option-selection"]')).toHaveLength(1);
+    expect(radioContent?.lastElementChild).toHaveAttribute("data-slot", "option-selection");
+    expect(radioContent?.lastElementChild).toHaveAttribute("data-mode", "single");
+    expect(checkboxContent?.firstElementChild).toHaveAttribute("data-slot", "option-selection");
+    expect(checkboxContent?.firstElementChild).toHaveAttribute("data-mode", "multiple");
     expect(screen.getByText("Group by")).toBeInTheDocument();
   });
 

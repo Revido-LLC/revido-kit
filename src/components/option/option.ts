@@ -1,0 +1,60 @@
+import type { ReactNode } from "react";
+import type { IconTone } from "../icon/icon";
+import type { IconName } from "../icon/icon-registry";
+import type { StatusCategory } from "../status-icon/status-icon";
+
+/** A semantic leading visual, shared by options, closed values and chips. */
+export type OptionLeading =
+  | { kind: "icon"; icon: IconName | ReactNode; tone?: IconTone }
+  | { kind: "status"; category: StatusCategory; color?: string; progress?: number }
+  | { kind: "avatar"; name: string; src?: string; shape?: "person" | "company" }
+  | { kind: "color"; color: string }
+  | { kind: "priority"; level: "none" | "low" | "medium" | "high" | "urgent" };
+
+/** One choice or action. Its visual meaning is independent of the control. */
+export interface Option {
+  id: string;
+  label: string;
+  description?: string;
+  /** Compact list-only metadata, such as a person's project or organization role. */
+  meta?: string;
+  leading?: OptionLeading;
+  shortcut?: string;
+  isDisabled?: boolean;
+  disabledReason?: string;
+  tone?: "default" | "danger";
+  keywords?: string[];
+}
+
+/** A named group of options; a label is optional for untitled sections. */
+export interface OptionSection {
+  id: string;
+  label?: string;
+  options: Option[];
+}
+
+/** A workflow status keeps its hue and category-relative fill in every control. */
+export function statusOption(id: string, label: string, category: StatusCategory, color?: string, progress?: number): Option {
+  return { id, label, leading: { kind: "status", category, ...(color ? { color } : {}), ...(progress !== undefined ? { progress } : {}) } };
+}
+
+/** Standard priority choices, from no priority through urgent. */
+export function priorityOptions(): Option[] {
+  return (["none", "low", "medium", "high", "urgent"] as const).map((level) => ({
+    id: level,
+    label: level === "none" ? "No priority" : level[0]!.toUpperCase() + level.slice(1),
+    leading: { kind: "priority", level },
+  }));
+}
+
+/** Person choice with the same avatar in the list and selected value. */
+export function personOption(user: { id: string; name: string; src?: string; email?: string; role?: string }): Option {
+  const keywords = [user.email, user.role].filter((value): value is string => Boolean(value));
+  return {
+    id: user.id,
+    label: user.name,
+    leading: { kind: "avatar", name: user.name, ...(user.src ? { src: user.src } : {}) },
+    ...(keywords.length ? { keywords } : {}),
+    ...(user.role ? { meta: user.role } : {}),
+  };
+}

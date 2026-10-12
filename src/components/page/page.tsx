@@ -1,5 +1,8 @@
+"use client";
+
 import { Fragment, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { PageGutterProvider, usePageGutter } from "./page-gutter";
 
 export interface PageProps extends ComponentProps<"div"> {
   children: ReactNode;
@@ -11,7 +14,8 @@ export interface PageProps extends ComponentProps<"div"> {
   /**
    * Boards, tables and split views may reach the horizontal panel edges.
    * Direct PageHeader, ViewToolbar and PageSummary children retain the gutter;
-   * use PageInset for custom chrome or a readable pane. Ignored with narrow.
+   * use PageInset for custom chrome or a readable pane. Ignored with narrow
+   * or after another Page / Tabs has consumed the nearest gutter.
    */
   bleed?: boolean;
   /**
@@ -29,25 +33,37 @@ export interface PageProps extends ComponentProps<"div"> {
  * rule for the whole app; PageContent owns the 16px / md:24px gutter. Pages
  * never add outer padding, containers or a title. Use width="narrow" for
  * forms/settings/docs, and bleed for edge-to-edge boards/tables/split views.
+ * Bleed consumes only the nearest PageContent/PageInset gutter. Every Page
+ * and Tabs/TabPanel is a boundary: nested bleeding pages never pull content
+ * across a potentially clipping ancestor. PageInset explicitly supplies a
+ * fresh gutter. Put bleed on the Page outside Tabs, not inside its panel.
+ * Without a gutter provider bleed contributes no negative margin.
+ * `data-bleed` reports an effective escape; `data-gutter` reports whether the
+ * body is inset or reaches the panel edge (scrolling surfaces preserve it).
  */
 export function Page({ children, width = "full", bleed = false, fill = false, className, ...props }: PageProps) {
-  const isBleeding = bleed && width === "full";
+  const gutter = usePageGutter();
+  const isBleeding = bleed && width === "full" && (gutter?.available ?? false);
+  const inset = !isBleeding && (gutter?.inset ?? false);
+  const insetChrome = bleed && width === "full" && !inset;
   return (
     <div
       {...props}
       data-slot="page"
       data-width={width}
       data-bleed={isBleeding || undefined}
+      data-gutter={inset ? "inset" : "edge"}
       className={cn(
         "flex w-full min-w-0 flex-col gap-4",
         width === "narrow" && "mx-auto max-w-3xl",
         // Cancel only the shell's horizontal inset; chrome keeps the same gutter.
-        isBleeding && "-mx-4 w-auto md:-mx-6 [&>[data-slot=page-header]]:mx-4 md:[&>[data-slot=page-header]]:mx-6 [&>[data-slot=page-header-actions]]:mx-4 md:[&>[data-slot=page-header-actions]]:mx-6 [&>[data-slot=view-toolbar]]:mx-4 md:[&>[data-slot=view-toolbar]]:mx-6 [&>[data-slot=page-summary]]:mx-4 md:[&>[data-slot=page-summary]]:mx-6",
+        isBleeding && "-mx-4 w-auto md:-mx-6",
+        insetChrome && "[&>[data-slot=page-header]]:mx-4 md:[&>[data-slot=page-header]]:mx-6 [&>[data-slot=page-header-actions]]:mx-4 md:[&>[data-slot=page-header-actions]]:mx-6 [&>[data-slot=view-toolbar]]:mx-4 md:[&>[data-slot=view-toolbar]]:mx-6 [&>[data-slot=page-summary]]:mx-4 md:[&>[data-slot=page-summary]]:mx-6",
         fill && "h-full min-h-0 flex-1",
         className,
       )}
     >
-      {children}
+      <PageGutterProvider available={false} inset={inset}>{children}</PageGutterProvider>
     </div>
   );
 }
@@ -59,7 +75,7 @@ export function Page({ children, width = "full", bleed = false, fill = false, cl
  * already inherit this inset from PageContent and don't need PageInset.
  */
 export function PageInset({ children, className }: { children: ReactNode; className?: string }) {
-  return <div data-slot="page-inset" className={cn("min-w-0 px-4 md:px-6", className)}>{children}</div>;
+  return <div data-slot="page-inset" className={cn("min-w-0 px-4 md:px-6", className)}><PageGutterProvider available inset>{children}</PageGutterProvider></div>;
 }
 
 /**
@@ -74,7 +90,7 @@ export function PageContent({ children, className }: { children: ReactNode; clas
       // relative: absolutely positioned descendants (visually hidden inputs) scroll with the content.
       className={cn("relative flex min-h-0 flex-1 flex-col overflow-y-auto p-4 md:p-6", className)}
     >
-      {children}
+      <PageGutterProvider available inset>{children}</PageGutterProvider>
     </div>
   );
 }

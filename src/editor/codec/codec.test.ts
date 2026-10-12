@@ -4,33 +4,159 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { fromMarkdown } from "./from-markdown";
 import { toMarkdown } from "./to-markdown";
-import { validateRichDoc } from "./schema";
+import { isSafeRichUrl, migrateRichDocReferences, validateRichDoc } from "./schema";
+import { isSafeMediaUrl, parseVideoUrl } from "../media-url";
 
 const fixtures = new URL("./fixtures/", import.meta.url);
 const fixtureNames = readdirSync(fixtures).filter((name) =>
-  name.endsWith(".md")
+  name.endsWith(".md"),
 );
 const normalize = (md: string) => md.replace(/\r\n/g, "\n").trim();
 
 describe("JSON Markdown codec", () => {
+  it("round-trips durable relative image and video paths without storage credentials", () => {
+    const doc = fromMarkdown("![Private](attachments/org/asset/shot.png)");
+    doc.content.push({ type: "video", attrs: { src: "attachments/org/asset/clip.mp4", provider: "file" } });
+    expect(validateRichDoc(doc).ok).toBe(true);
+    expect(fromMarkdown(toMarkdown(doc))).toEqual(doc);
+    expect(toMarkdown(doc)).toContain("![Private](attachments/org/asset/shot.png)");
+    expect(toMarkdown(doc)).not.toContain("token=");
+  });
   it.each(fixtureNames)(
     "round-trips %s markdown → json → markdown unchanged",
     (name) => {
       const md = readFileSync(fileURLToPath(new URL(name, fixtures)), "utf8");
       expect(toMarkdown(fromMarkdown(md))).toBe(normalize(md));
       expect(validateRichDoc(fromMarkdown(md)).ok).toBe(true);
-    }
+    },
   );
   it("keeps mention metadata in JSON and a stable token in Markdown", () => {
     const doc = fromMarkdown("Ping @[Ana](user:u1) about [[id:doc-7|Spec]]");
     expect(JSON.stringify(doc)).toContain('"id":"u1"');
     expect(toMarkdown(doc)).toBe(
-      "Ping @[Ana](user:u1) about [[id:doc-7|Spec]]"
+      "Ping @[Ana](user:u1) about [[id:doc-7|Spec]]",
     );
+    expect(
+      doc.content[0]?.content?.filter((n) => n.type === "reference"),
+    ).toEqual([
+      { type: "reference", attrs: { type: "user", id: "u1", label: "Ana" } },
+      { type: "reference", attrs: { type: "doc", id: "doc-7", label: "Spec" } },
+    ]);
+  });
+  it("round-trips every configured reference type without needing a provider", () => {
+    const md =
+      "@[REG-12](issue:i12) and @[Portal](project:p2) and @[API](service:s1)";
+    const doc = fromMarkdown(md);
+    expect(
+      doc.content[0]?.content
+        ?.filter((n) => n.type === "reference")
+        .map((n) => n.attrs?.type),
+    ).toEqual(["issue", "project", "service"]);
+    expect(toMarkdown(doc)).toBe(md);
+    expect(validateRichDoc(doc).ok).toBe(true);
+  });
+  it("lets consumers derive custom reference Markdown without changing canonical JSON", () => {
+    const doc = fromMarkdown("@[REG-12](issue:i12)");
+    expect(
+      toMarkdown(doc, {
+        referenceSerializers: { issue: (attrs) => `#${attrs.label}` },
+      }),
+    ).toBe("#REG-12");
+    expect(doc.content[0]?.content?.[0]?.attrs).toEqual({
+      type: "issue",
+      id: "i12",
+      label: "REG-12",
+    });
+  });
+  it("derives portable image Markdown while retaining dimensions and captions in JSON", () => {
+    const doc = {
+      type: "doc" as const,
+      content: [
+        {
+          type: "paragraph",
+          content: [
+            {
+              type: "image",
+              attrs: {
+                src: "/uploads/plan.png",
+                alt: "Plan",
+                width: 640,
+                height: 480,
+                caption: "Approved plan",
+              },
+            },
+          ],
+        },
+      ],
+    };
+    expect(validateRichDoc(doc)).toEqual({ ok: true, doc });
+    expect(toMarkdown(doc)).toBe("![Plan](/uploads/plan.png)");
+    expect(doc.content[0]?.content?.[0]?.attrs.caption).toBe("Approved plan");
+  });
+  it("round-trips video embeds and uploaded videos with their explicit intent and metadata", () => {
+    for (const attrs of [
+      {
+        src: "https://youtu.be/dQw4w9WgXcQ",
+        title: "Walkthrough",
+        provider: "youtube",
+      },
+      {
+        src: "https://www.loom.com/share/0123456789abcdef0123456789abcdef",
+        title: 'Review "one"',
+        provider: "loom",
+      },
+      {
+        src: "/uploads/review.mp4",
+        title: "Team review",
+        provider: "file",
+        width: 1280,
+        height: 720,
+      },
+    ]) {
+      const doc = { type: "doc" as const, content: [{ type: "video", attrs }] };
+      const md = toMarkdown(doc);
+      expect(md.startsWith("```video\n")).toBe(true);
+      expect(fromMarkdown(md)).toEqual(doc);
+      expect(validateRichDoc(doc).ok).toBe(true);
+    }
+  });
+  it("treats malformed or unsafe video directives as literal fenced code", () => {
+    for (const body of [
+      "not JSON",
+      '{"src":"javascript:alert(1)","provider":"file"}',
+      '{"src":"https://youtube.com.evil.test/watch?v=dQw4w9WgXcQ","provider":"youtube"}',
+    ]) {
+      const md = `\`\`\`video\n${body}\n\`\`\``;
+      expect(fromMarkdown(md).content[0]?.type).toBe("codeBlock");
+      expect(toMarkdown(fromMarkdown(md))).toBe(md);
+    }
+  });
+  it("excludes transient upload previews from derived Markdown", () => {
+    const doc = {
+      type: "doc" as const,
+      content: [
+        {
+          type: "paragraph",
+          content: [
+            { type: "text", text: "Before " },
+            {
+              type: "imageUpload",
+              attrs: { src: "blob:local-image", progress: 30 },
+            },
+            {
+              type: "videoUpload",
+              attrs: { src: "blob:local-video", progress: 70 },
+            },
+            { type: "text", text: "after" },
+          ],
+        },
+      ],
+    };
+    expect(toMarkdown(doc)).toBe("Before after");
   });
   it("accepts legacy nested labels and escapes them on save", () => {
     expect(toMarkdown(fromMarkdown("@[[FE] Login](task:t1)"))).toBe(
-      "@[[FE\\] Login](task:t1)"
+      "@[[FE\\] Login](task:t1)",
     );
   });
   it("preserves unresolvable wikilink identities instead of discarding their targets", () => {
@@ -44,7 +170,7 @@ describe("JSON Markdown codec", () => {
   });
   it("normalizes legacy tables missing their separator without touching fenced code", () => {
     expect(toMarkdown(fromMarkdown("| Name | State |\n| Ana | Ready |"))).toBe(
-      "| Name | State |\n| --- | --- |\n| Ana | Ready |"
+      "| Name | State |\n| --- | --- |\n| Ana | Ready |",
     );
   });
   it("preserves GFM cell alignment and escaped pipes", () => {
@@ -87,7 +213,7 @@ describe("JSON Markdown codec", () => {
     };
     expect(toMarkdown(doc)).toBe("**one two** three");
     expect(
-      fromMarkdown(toMarkdown(doc)).content[0]?.content?.[0]?.marks
+      fromMarkdown(toMarkdown(doc)).content[0]?.content?.[0]?.marks,
     ).toEqual([{ type: "bold" }]);
   });
   it("keeps legacy HTTP references and escapes quoted link titles", () => {
@@ -130,9 +256,125 @@ describe("JSON Markdown codec", () => {
 });
 
 describe("validateRichDoc", () => {
+  it("migrates stored mention and wikilink nodes without mutating the caller", () => {
+    const legacy = {
+      type: "doc" as const,
+      content: [
+        {
+          type: "paragraph",
+          content: [
+            {
+              type: "mention",
+              attrs: { kind: "user", id: "u1", label: "Ana" },
+            },
+            {
+              type: "wikilink",
+              attrs: {
+                target: "id:doc-7",
+                id: "doc-7",
+                label: "Spec",
+                alias: "Spec",
+              },
+            },
+            {
+              type: "wikilink",
+              attrs: {
+                target: "Legacy title",
+                id: null,
+                label: "Legacy title",
+                alias: null,
+              },
+            },
+          ],
+        },
+      ],
+    };
+    const snapshot = JSON.stringify(legacy);
+    const result = validateRichDoc(legacy);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.doc.content[0]?.content).toEqual([
+      { type: "reference", attrs: { type: "user", id: "u1", label: "Ana" } },
+      { type: "reference", attrs: { type: "doc", id: "doc-7", label: "Spec" } },
+      {
+        type: "reference",
+        attrs: {
+          type: "doc",
+          id: "Legacy title",
+          label: "Legacy title",
+          target: "Legacy title",
+          alias: null,
+        },
+      },
+    ]);
+    expect(toMarkdown(result.doc)).toBe(
+      "@[Ana](user:u1)[[id:doc-7|Spec]][[Legacy title]]",
+    );
+    expect(JSON.stringify(legacy)).toBe(snapshot);
+    expect(migrateRichDocReferences(result.doc)).toEqual(result.doc);
+  });
+  it.each([
+    "data:image/png;base64,AAAA",
+    "blob:local",
+    "mailto:user@example.com",
+  ])("rejects ephemeral or non-media image sources: %s", (src) => {
+    const doc = {
+      type: "doc",
+      content: [
+        { type: "paragraph", content: [{ type: "image", attrs: { src } }] },
+      ],
+    };
+    expect(validateRichDoc(doc).ok).toBe(false);
+  });
+  it.each(["imageUpload", "videoUpload"])(
+    "never persists transient %s nodes",
+    (type) => {
+      expect(
+        validateRichDoc({
+          type: "doc",
+          content: [
+            {
+              type: "paragraph",
+              content: [{ type, attrs: { src: "blob:preview" } }],
+            },
+          ],
+        }).ok,
+      ).toBe(false);
+    },
+  );
+  it.each([
+    { type: "reference", attrs: { type: "user", id: "", label: "Ana" } },
+    { type: "reference", attrs: { type: "issue", id: "i1" } },
+    {
+      type: "reference",
+      attrs: { type: "bad:type", id: "i1", label: "Issue" },
+    },
+    { type: "image", attrs: { src: "/valid.png", width: -1 } },
+    { type: "image", attrs: { src: "/valid.png", height: Infinity } },
+    { type: "image", attrs: { src: "/valid.png", caption: 42 } },
+  ])("rejects invalid reference and image metadata %j", (node) => {
+    expect(
+      validateRichDoc({
+        type: "doc",
+        content: [{ type: "paragraph", content: [node] }],
+      }).ok,
+    ).toBe(false);
+  });
+  it.each([
+    { src: "blob:preview", provider: "file" },
+    { src: "data:video/mp4;base64,AAAA", provider: "file" },
+    { src: "https://example.com/video", provider: "youtube" },
+    { src: "https://youtu.be/dQw4w9WgXcQ", provider: "vimeo" },
+    { src: "https://example.com/video", provider: "unknown" },
+    { src: "/video.mp4", provider: "file", title: 123 },
+  ])("rejects invalid video metadata %j", (attrs) => {
+    expect(
+      validateRichDoc({ type: "doc", content: [{ type: "video", attrs }] }).ok,
+    ).toBe(false);
+  });
   it("rejects nodes outside the schema", () => {
     expect(
-      validateRichDoc({ type: "doc", content: [{ type: "script" }] })
+      validateRichDoc({ type: "doc", content: [{ type: "script" }] }),
     ).toEqual({ ok: false, reason: expect.stringContaining("script") });
   });
   it.each([
@@ -158,7 +400,7 @@ describe("validateRichDoc", () => {
       validateRichDoc({
         type: "doc",
         content: [{ type: "image", attrs: { src: "javascript:alert(1)" } }],
-      }).ok
+      }).ok,
     ).toBe(false);
     expect(
       validateRichDoc({
@@ -169,7 +411,7 @@ describe("validateRichDoc", () => {
             content: [{ type: "heading", attrs: { level: 1 } }],
           },
         ],
-      }).ok
+      }).ok,
     ).toBe(false);
   });
   it.each([
@@ -209,5 +451,65 @@ describe("validateRichDoc", () => {
     },
   ])("rejects JSON incompatible with the configured engine: %j", (doc) => {
     expect(validateRichDoc(doc).ok).toBe(false);
+  });
+});
+
+
+describe("shared rich text SQL safety corpus", () => {
+  const corpus = JSON.parse(readFileSync(new URL("./rich-text-safety.fixtures.json", import.meta.url), "utf8")) as Array<{ name: string; safe: boolean; doc: unknown; normalized?: unknown }>;
+  it.each(corpus)("$name is safe=$safe", ({ doc, safe, normalized }) => {
+    const result = validateRichDoc(doc);
+    expect(result.ok).toBe(safe);
+    if (result.ok && normalized !== undefined)
+      expect(result.doc).toEqual(normalized);
+  });
+  it("accepts compact JSON above 500k characters within the byte budget", () => {
+    expect(validateRichDoc({ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "x".repeat(600000) }] }] }).ok).toBe(true);
+  });
+  it.each(["x", "é", "🙂"])("bounds UTF-8 compact JSON bytes for %s text", (character) => {
+    const documentWith = (text: string) => ({ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text }] }] });
+    const overhead = Buffer.byteLength(JSON.stringify(documentWith("")), "utf8");
+    const remaining = 1000000 - overhead;
+    const width = Buffer.byteLength(character, "utf8");
+    const text = character.repeat(Math.floor(remaining / width)) + "x".repeat(remaining % width);
+    const atLimit = documentWith(text);
+    expect(Buffer.byteLength(JSON.stringify(atLimit), "utf8")).toBe(1000000);
+    expect(validateRichDoc(atLimit).ok).toBe(true);
+    const overLimit = documentWith(text + "x");
+    expect(Buffer.byteLength(JSON.stringify(overLimit), "utf8")).toBe(1000001);
+    expect(validateRichDoc(overLimit).ok).toBe(false);
+  });
+  it("normalizes historical ERP mention identity for canonical Markdown reads", () => {
+    const legacy = corpus.find(({ name }) => name === "legacy ERP mention")!;
+    const result = validateRichDoc(legacy.doc);
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(toMarkdown(result.doc)).toBe("@[Jane](user:user-1)");
+  });
+});
+
+describe("isSafeMediaUrl", () => {
+  it.each([
+    "https:///example.com/media",
+    "https://@example.com/media",
+    "https://%zz/media",
+  ])("refuses malformed durable media %s", (src) => {
+    expect(isSafeMediaUrl(src)).toBe(false);
+  });
+  it.each([
+    "https://storage.example.com/media?token=secret",
+    "https://storage.example.com/media?X-Amz-Signature=secret",
+  ])("allows resolved media to display but refuses persisting credentials %s", (src) => {
+    expect(isSafeMediaUrl(src)).toBe(true);
+    expect(isSafeRichUrl(src)).toBe(false);
+  });
+});
+
+describe("parseVideoUrl", () => {
+  it.each([
+    "https://youtube.com/watch?v=abcdefghijk&access_token=secret",
+    "https://youtu.be/abcdefghijk#client_secret=secret",
+    "https://vimeo.com/123#section&X-Amz-Signature=secret",
+  ])("refuses credential-bearing provider URL %s", (src) => {
+    expect(parseVideoUrl(src)).toBeNull();
   });
 });

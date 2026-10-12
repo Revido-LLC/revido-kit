@@ -1,5 +1,8 @@
+"use client";
+
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Download, ListFilter, MoreHorizontal, Plus, Share2, Sparkles, Trash2 } from "lucide-react";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "./button";
 import { HoldToConfirmButton } from "./hold-to-confirm-button";
@@ -14,13 +17,8 @@ const ICON_SIZES = Object.values(ICON_SIZE);
 function PressedToggleDemo() {
   const [open, setOpen] = useState(true);
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      {(["ghost", "outline", "secondary"] as const).map((variant) => (
-        <Button key={variant} variant={variant} aria-pressed={open} onPress={() => setOpen((v) => !v)}>
-          <Sparkles /> {variant}
-        </Button>
-      ))}
-    </div>
+    <ExampleMatrix label="Button pressed variants" rows={["ghost", "outline", "secondary"] as const} columns={["Panel"] as const}
+      renderCell={(variant) => <Button variant={variant} aria-pressed={open} onPress={() => setOpen((v) => !v)}><Sparkles /> Rev</Button>} />
   );
 }
 
@@ -32,7 +30,7 @@ export const { meta, examples } = defineExamples(
     component: "Button",
     category: "actions",
     status: "stable",
-    description: "Triggers an action. Pill-shaped; cobalt primary, soft-tint danger.",
+    description: "Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent.",
     whenToUse: [
       "The main action of a view or dialog (one primary per area).",
       "Secondary actions next to a primary one (secondary, outline or ghost).",
@@ -40,13 +38,21 @@ export const { meta, examples } = defineExamples(
     ],
     whenNotToUse: [
       "Inline navigation in text — use a link.",
-      "Toggling a setting — use Switch or a segmented Tabs. (A panel/surface open-close toggle is the exception: `aria-pressed`.)",
+      "Toggling a setting — use Switch or SegmentedControl. (A panel/surface open-close toggle is the exception: `aria-pressed`.)",
       "Destructive actions without confirmation — pair danger with a confirm dialog.",
     ],
     keyboard: ["Enter / Space — activate (or toggle, with aria-pressed)", "Tab — move focus (soft cobalt halo)"],
     tokens: ["primary", "primary-hover", "secondary", "background-hover", "destructive-subtle", "ring", "radius-pill", "size-control"],
     related: ["Link", "Menu", "Dialog", "AlertDialog"],
     subcomponents: ["HoldToConfirmButton"],
+    preview: () => (
+      <div className="flex items-center gap-2">
+        <Button size="xs">Save</Button>
+        <Button size="xs" variant="secondary">Cancel</Button>
+        <Button size="xs" variant="outline">Edit</Button>
+        <Button size="xs" variant="ghost">More</Button>
+      </div>
+    ),
     controls: {
       variant: { type: "select", options: VARIANTS, default: "primary" },
       size: { type: "select", options: SIZES, default: "md" },
@@ -94,17 +100,15 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Variants",
-      description: "One primary per area; danger is a soft tint, never a filled red.",
+      description: "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
       render: () => (
-        <div className="flex flex-wrap items-center gap-2">
-          {VARIANTS.map((variant) => (
-            <Button key={variant} variant={variant}>
-              {variant[0]!.toUpperCase() + variant.slice(1)}
-            </Button>
-          ))}
-        </div>
+        <ExampleMatrix label="Button variants and sizes" rows={VARIANTS} columns={SIZES}
+          renderCell={(variant, size) => <Button variant={variant} size={size}>{variant[0]!.toUpperCase() + variant.slice(1)}</Button>} />
       ),
-      code: `<Button>Save</Button>
+      code: `<Button size="xs">Save</Button>
+<Button size="sm">Save</Button>
+<Button>Save</Button>
+<Button size="lg">Save</Button>
 <Button variant="secondary">Cancel</Button>
 <Button variant="outline">Export</Button>
 <Button variant="ghost">More</Button>
@@ -115,13 +119,8 @@ export const { meta, examples } = defineExamples(
       name: "Sizes",
       description: "md (32px) is the default; sm (28px) for toolbars and dense tables.",
       render: () => (
-        <div className="flex flex-wrap items-center gap-2">
-          {SIZES.map((size) => (
-            <Button key={size} size={size}>
-              Size {size}
-            </Button>
-          ))}
-        </div>
+        <ExampleMatrix label="Button sizes" rows={SIZES} columns={["Action"] as const}
+          renderCell={(size) => <Button size={size}>Save</Button>} />
       ),
       code: `<Button size="sm">Filter</Button>
 <Button>Save</Button>
@@ -176,18 +175,8 @@ export const { meta, examples } = defineExamples(
       name: "Icon only",
       description: "Square sizes matching each text size (24/28/32/36). Always pass aria-label; add a Tooltip.",
       render: () => (
-        <div className="grid gap-2">
-          {(["ghost", "outline", "secondary", "primary"] as const).map((variant) => (
-            <div key={variant} className="flex items-center gap-2">
-              {ICON_SIZES.map((size) => (
-                <Button key={size} variant={variant} size={size} aria-label={`More (${variant}, ${size})`}>
-                  <MoreHorizontal />
-                </Button>
-              ))}
-              <span className="ml-2 text-xs text-foreground-tertiary">{variant}</span>
-            </div>
-          ))}
-        </div>
+        <ExampleMatrix label="Icon button variants and sizes" rows={["ghost", "outline", "secondary", "primary"] as const} columns={ICON_SIZES}
+          renderCell={(variant, size) => <Button variant={variant} size={size} aria-label={`More (${variant}, ${size})`}><MoreHorizontal /></Button>} />
       ),
       code: `<Button variant="ghost" size="icon" aria-label="More actions"><MoreHorizontal /></Button>
 <Button variant="outline" size="icon-sm" aria-label="Add"><Plus /></Button>`,
@@ -224,15 +213,14 @@ export const { meta, examples } = defineExamples(
     {
       name: "States",
       render: () => (
-        <div className="flex flex-wrap items-center gap-2">
-          <Button loading>Saving</Button>
-          <Button disabled>Disabled</Button>
-          <Button href="/design">As link</Button>
-        </div>
+        <ExampleMatrix label="Button states" rows={["Loading", "Disabled", "Navigation"] as const} columns={["Action"] as const}
+          renderCell={(state) => state === "Loading" ? <Button loading>Saving</Button> : state === "Disabled" ? <Button disabled>Disabled</Button> : <Button href="/design">As link</Button>} />
       ),
       code: `<Button loading>Saving</Button>
 <Button disabled>Disabled</Button>
 <Button href="/projects">Open projects</Button>`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<HoldToConfirmButton variant="danger" onConfirm={() => {}}>Delete draft</HoldToConfirmButton>), code: "<HoldToConfirmButton variant=\"danger\">Delete draft</HoldToConfirmButton>" },
   ],
 );

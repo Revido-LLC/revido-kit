@@ -1,3 +1,6 @@
+"use client";
+
+import { PageCount, PageTitle } from "./page-header";
 import { Check, Clock, Download, LayoutGrid, List } from "lucide-react";
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
@@ -5,7 +8,7 @@ import { Badge } from "../badge/badge";
 import { FilterButton, FilterChips, type FilterValue } from "../filter-bar/filter-bar";
 import { DEMO_FIELDS } from "../filter-bar/view-controls.demo";
 import { SearchField } from "../search-field/search-field";
-import { DisplayOptions, type DisplayValue } from "../display-options/display-options";
+import { DisplayOptions, type DisplayChoice, type DisplayValue } from "../display-options/display-options";
 import { StatusIcon } from "../status-icon/status-icon";
 import { TextField } from "../input/text-field";
 import { ViewToolbar } from "../view-toolbar/view-toolbar";
@@ -20,9 +23,9 @@ const DEALS = [
   { id: "D-27", title: "Initech data platform", status: "todo", value: "€5,500" },
 ] as const;
 
-const VIEWS = [
-  { id: "board", label: "Board", icon: <LayoutGrid /> },
-  { id: "list", label: "List", icon: <List /> },
+const VIEWS: DisplayChoice[] = [
+  { id: "board", label: "Board", leading: { kind: "icon", icon: <LayoutGrid /> } },
+  { id: "list", label: "List", leading: { kind: "icon", icon: <List /> } },
 ];
 
 const DISPLAY_DEFAULT: DisplayValue = { layout: "list", ordering: { field: "updated", direction: "desc" }, properties: [] };
@@ -127,6 +130,19 @@ function BleedPageExample() {
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => (
+      <div className="w-full overflow-hidden rounded-card border border-border-subtle">
+        <PageProvider>
+          <PageBar crumbs={[{ label: "Deals" }]} />
+          <Page>
+            <PageHeader title="Deals" count={3} />
+            <ul>
+              <li className="flex h-row items-center gap-2 px-3 text-body"><StatusIcon category="in-progress" /><span>Acme portal</span></li>
+            </ul>
+          </Page>
+        </PageProvider>
+      </div>
+    ),
     component: "Page",
     subcomponents: ["PageBar", "PageHeader", "PageTitle", "PageProvider", "PageContent", "PageInset", "PageSummary", "PageCount"],
     category: "layout",
@@ -194,5 +210,9 @@ export const { meta, examples } = defineExamples(
   </Page>
 </PageContent>`,
     },
+
+    { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PageProvider><PageBar crumbs={[{ label: "Drafts" }]} /><PageContent><Page><PageHeader title="Drafts" count={1} /><PageSummary items={[{ label: "Ready", value: "1" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>), code: "<PageProvider><PageBar crumbs={[{ label: \"Drafts\" }]} /><PageContent><Page><PageHeader title=\"Drafts\" count={1} /><PageSummary items={[{ label: \"Ready\", value: \"1\" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>" },
+    { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PageTitle title="Drafts" count={1} />), code: "<PageTitle title=\"Drafts\" count={1} />" },
+    { name: "Literal anatomy 3", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PageCount title="Drafts" count={1} />), code: "<PageCount title=\"Drafts\" count={1} />" },
   ],
 );

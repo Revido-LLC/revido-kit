@@ -53,6 +53,30 @@ Label, control, description, error — wired with aria-labelledby/-describedby b
 <div className={fieldControlVariants({ size: "compact" })}>…</div>
 ```
 
+### Literal anatomy 1
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<FieldLabel>Name</FieldLabel>
+```
+
+### Literal anatomy 2
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<FieldDescription>Use a short descriptive name.</FieldDescription>
+```
+
+### Static anatomy
+
+A literal starting point; bind selection and validation in the consuming app.
+
+```tsx
+<FieldError>Choose a value.</FieldError>
+```
+
 ## Tokens
 
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
@@ -68,3 +92,43 @@ Label, control, description, error — wired with aria-labelledby/-describedby b
 - TextField (not in the Kit yet)
 - [Select](/design/components/select.md)
 - [NumberField](/design/components/number-field.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "form": {
+      "type": "string"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `field-label/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

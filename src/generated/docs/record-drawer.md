@@ -1,21 +1,30 @@
 # RecordDrawer
 
-> A non-modal record peek with editable title, property chips, comments, child sections and a responsive property rail.
+> Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Overlays
-- Import: `import { RecordDrawer, RecordPropertyBarEnd, RecordSection, RecordDecisionBar, RecordFooter, RecordCommentStream, usePendingEdits, useRecordPendingEdits } from "@revido-llc/kit";`
+- Import: `import { RecordDrawer, RecordPropertyBarEnd, RecordSection, RecordDecisionBar, RecordFooter, RecordCommentStream, CommentVisibilityBadge, usePendingEdits, useRecordPendingEdits } from "@revido-llc/kit";`
 - Live docs: /design/components/record-drawer
 
-Non-modal record layout on Peek. Use Sheet for modal forms unrelated to a record.
+Non-modal record layout on Peek. Header: breadcrumb + title across both columns.
+Below 44rem the main column precedes the rail. Wider containers align their
+tops and scroll independently; propertyBar belongs inside the main column.
+Never repeat the ID (breadcrumb owns it) or any property shown in the properties bar.
+Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
 
 ## When to use
 
+- Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.
+- Property chips and progress wrap inline at the main column’s top. The canvas rail starts on that same line and scrolls independently.
 - Inspect and edit a work item while keeping the list or board usable.
-- Create a record with the same property and section anatomy.
+- Use mode=create for a new record and supply its title editor and footer action; register pending edits so navigation waits for saves.
 
 ## When not to use
 
+- Full-width property bands or pushing progress to the far edge — keep summaries inline after chips.
+- Rail values without PropertyField rows, uppercase labels or bordered chips.
+- Never repeat the ID (breadcrumb owns it) or any property shown in the properties bar.
 - Unrelated modal forms: use Sheet.
 - Long documents without record properties: use a document page.
 
@@ -37,27 +46,27 @@ Non-modal record layout on Peek. Use Sheet for modal forms unrelated to a record
 | `actions` | `RecordAction[]` |  |  |
 | `aria-label` | `string` |  |  |
 | `banner` | `ReactNode` |  |  |
-| `breadcrumb` | `ReactNode` |  |  |
-| `comments` | `ReactNode` |  |  |
+| `breadcrumb` | `ReactNode` |  | Parent trail ending in the record ID. The breadcrumb owns identity. |
+| `comments` | `ReactNode` |  | Chronological activity after the content sections; the composer follows the newest entry. |
 | `expanded` | `boolean` |  |  |
 | `footer` | `ReactNode` |  |  |
 | `mode` | `"view" \| "create"` | `"view"` |  |
 | `navigation` | `RecordNavigation` |  |  |
 | `onBack` | `(() => void)` |  |  |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  |  |
-| `propertyBar` | `ReactNode` |  |  |
-| `rail` | `ReactNode` |  |  |
+| `propertyBar` | `ReactNode` |  | Compact, wrapping chips at the top of the main column; progress stays inline. |
+| `rail` | `ReactNode` |  | Independently scrolling canvas rail aligned with the main column below the header. |
+| `recordId` | `{ label: string; copyValue: string; }` |  | Current breadcrumb identity and link. Relative links resolve in the browser; feedback names the display ID. |
 | `size` | `"sm" \| "md" \| "record"` | `"record"` |  |
-| `titleAccessory` | `ReactNode` |  |  |
 
 ## Examples
 
 ### A complete feature
 
-Comments first, editable property chips, tasks and a quiet property rail. The page stays usable behind it.
+Property bar, description and content sections, then one chronological comment and event stream with its composer last. A quiet property rail scrolls alongside the main column.
 
 ```tsx
-<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={<EditableTitle value={title} onChange={setTitle} />} titleAccessory={<Badge tone="primary">In progress</Badge>} propertyBar={properties} comments={comments} rail={rail}>
+<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: "ACME-13", copyValue: "/projects/acme?feature=ACME-13" }} propertyBar={properties} comments={comments} rail={rail}>
   <RecordSection title="Tasks" count={3}>{tasks}</RecordSection>
 </RecordDrawer>
 ```
@@ -86,6 +95,39 @@ Shared discussion and project context, with internal comments and team actions o
 <RecordDrawer isOpen={open} onOpenChange={setOpen} recordType="feature" title={<EditableTitle disabled value={title} onChange={setTitle} />} comments={sharedComments} propertyBar={readOnlyProperties} rail={rail}>{description}</RecordDrawer>
 ```
 
+### Decision with checklist
+
+Callout feedback and explicit readiness share the drawer banner gutter.
+
+```tsx
+<RecordDrawer banner={<RecordDecisionBar tone="warning" message="Finish the handoff before QA review." checklist={requirements} primary={submitForQa} />} … />
+```
+
+### Comment visibility
+
+One warning-tinted lock badge. Authors pass onPress to toggle a root comment; inherited replies remain static with the same size and tone.
+
+```tsx
+<CommentVisibilityBadge isInternal />
+<CommentVisibilityBadge isInternal inherited />
+```
+
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<RecordDrawer isOpen={false} recordType="draft" title="Draft proposal"><RecordSection title="Details">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone="info" message="Ready for review" /><RecordCommentStream items={[]} composer="Write a comment" /><RecordFooter primary={{ label: "Save" }} /></RecordDrawer>
+```
+
+### Literal title
+
+A title value; bind changes in the consuming app.
+
+```tsx
+<EditableTitle value="Draft proposal" />
+```
+
 ## Tokens
 
 - `--record-drawer-width` — Record peek with a main column and property rail. (clamp(560px, 62vw, 880px))
@@ -102,3 +144,259 @@ Shared discussion and project context, with internal comments and team actions o
 - [PropertySelect](/design/components/property-select.md)
 - [Disclosure](/design/components/disclosure.md)
 - [ProgressPill](/design/components/progress-pill.md)
+
+## Agent readiness
+
+- Readiness: **agent-actionable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `breadcrumb`, `title`, `banner`, `propertyBar`, `comments`, `children`, `rail`, `footer`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "isOpen": {
+      "type": "boolean"
+    },
+    "recordType": {
+      "type": "string"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "record"
+      ],
+      "default": "record"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "view",
+        "create"
+      ],
+      "default": "view"
+    },
+    "breadcrumb": {
+      "x-kit": "node",
+      "description": "Parent trail ending in the record ID. The breadcrumb owns identity."
+    },
+    "recordId": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "copyValue": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "copyValue"
+      ],
+      "additionalProperties": false,
+      "description": "Current breadcrumb identity and link. Relative links resolve in the browser; feedback names the display ID."
+    },
+    "title": {
+      "x-kit": "node"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "icon": {
+            "x-kit": "node"
+          },
+          "shortcut": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "danger",
+              "default"
+            ]
+          },
+          "isDisabled": {
+            "type": "boolean"
+          },
+          "disabledReason": {
+            "type": "string"
+          },
+          "isHidden": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "icon"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "navigation": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "index",
+        "total"
+      ],
+      "additionalProperties": false
+    },
+    "expanded": {
+      "type": "boolean"
+    },
+    "banner": {
+      "x-kit": "node"
+    },
+    "propertyBar": {
+      "x-kit": "node",
+      "description": "Compact, wrapping chips at the top of the main column; progress stays inline."
+    },
+    "comments": {
+      "x-kit": "node",
+      "description": "Chronological activity after the content sections; the composer follows the newest entry."
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "rail": {
+      "x-kit": "node",
+      "description": "Independently scrolling canvas rail aligned with the main column below the header."
+    },
+    "footer": {
+      "x-kit": "node"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "isOpen",
+    "recordType",
+    "title",
+    "children"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
+  },
+  {
+    "name": "onBack",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onExpandedChange",
+    "payload": {
+      "type": "boolean"
+    }
+  }
+]
+```
+
+### Agent actions
+
+```json
+[
+  {
+    "name": "recordDrawer.open",
+    "args": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "kind": "view",
+    "risk": "low",
+    "reversible": true,
+    "describe": "Open the mounted record drawer. Opening a record is local navigation and does not save data."
+  },
+  {
+    "name": "recordDrawer.navigate",
+    "args": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "previous",
+            "next"
+          ]
+        }
+      },
+      "required": [
+        "direction"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "view",
+    "risk": "low",
+    "reversible": true,
+    "describe": "Navigate to the previous or next record in the mounted drawer. Its pending edit guard must finish before navigation."
+  },
+  {
+    "name": "recordDrawer.close",
+    "args": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "kind": "view",
+    "risk": "low",
+    "reversible": true,
+    "describe": "Close the mounted record drawer after its pending edit guard finishes. Unsaved drafts remain if leaving is blocked."
+  }
+]
+```
+
+Commands validate shape only. The app authorizes and persists them; destructive actions always require a person.
+
+## Candidates
+
+- `record-drawer/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `actions[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `navigation.onPrevious` — Event handlers are not settable props; use component events/actions with an app binding.
+- `navigation.onNext` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onBack` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.

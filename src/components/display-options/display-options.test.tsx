@@ -37,6 +37,29 @@ const pick = (setting: RegExp, option: string) => {
 };
 
 describe("DisplayOptions", () => {
+  it("preserves the leading kind in setting dropdowns and property chips", () => {
+    const current: DisplayValue = { layout: "board", properties: ["labels"] };
+    render(<DisplayOptions
+      layouts={[{ id: "board", label: "Board", leading: { kind: "icon", icon: <svg data-testid="board-icon" /> } }, { id: "list", label: "List" }]}
+      properties={[{ id: "labels", label: "Labels", leading: { kind: "color", color: "var(--primary)" } }]}
+      value={current}
+      defaultValue={current}
+      onChange={vi.fn()}
+    />);
+    open();
+    const layout = panel().getByRole("button", { name: /Layout/ });
+    expect(layout.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(layout.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "icon");
+    const property = panel().getByRole("button", { name: "Labels", pressed: true });
+    expect(property.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
+    expect(property.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(property.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "color");
+    press(layout);
+    const board = screen.getByRole("option", { name: "Board" });
+    expect(board.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
+    expect(board.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "icon");
+  });
+
   it("shows every setting as one labelled row with its current value", () => {
     render(<Harness />);
     open();

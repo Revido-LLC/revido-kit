@@ -1,10 +1,26 @@
+"use client";
+
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { TopProgressBar } from "./top-progress-bar";
 
+function ProgressPreview() {
+  const [active, setActive] = useState(false);
+  return (
+    <div className="relative flex w-full justify-center overflow-hidden rounded-control py-2">
+      <TopProgressBar active={active} className="absolute" />
+      <Button variant="outline" size="sm" onPress={() => {
+        setActive(true);
+        setTimeout(() => setActive(false), 1500);
+      }}>Load page</Button>
+    </div>
+  );
+}
+
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <ProgressPreview />,
     component: "TopProgressBar",
     category: "feedback",
     status: "stable",
@@ -25,6 +41,8 @@ export const { meta, examples } = defineExamples(
 // Next.js root layout:
 <NextTopProgressBar />`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<TopProgressBar active={false} />), code: "<TopProgressBar active={false} />" },
   ],
 );
 

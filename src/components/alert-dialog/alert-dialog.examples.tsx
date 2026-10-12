@@ -1,3 +1,5 @@
+"use client";
+
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { DialogTrigger } from "../dialog/dialog";
@@ -26,6 +28,12 @@ export const { meta, examples } = defineExamples(
     ],
     tokens: ["popover", "overlay", "destructive-subtle", "z-confirmation"],
     related: ["Dialog", "Button", "HoldToConfirmButton", "Toaster"],
+    preview: () => (
+      <DialogTrigger>
+        <Button variant="danger" size="sm">Delete project</Button>
+        <AlertDialog danger title="Delete project?" description="Its tasks and files will be removed. This can't be undone." confirmLabel="Delete" />
+      </DialogTrigger>
+    ),
     controls: {
       danger: { type: "boolean", default: true },
       holdToConfirm: {
@@ -138,5 +146,7 @@ ${attrs.map((a) => `    ${a}`).join("\n")}
   onConfirm={() => sendProposal(id)}
 />`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<DialogTrigger><Button variant="danger">Delete draft</Button><AlertDialog title="Delete draft?" description="This draft will be removed." danger onConfirm={() => {}} /></DialogTrigger>), code: "<AlertDialog title=\"Delete draft?\" description=\"This draft will be removed.\" danger />" },
   ],
 );

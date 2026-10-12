@@ -20,7 +20,7 @@
   ],
   "meta": {
     "category": "forms",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/search-field",
     "import": "import { SearchField } from \"@revido-llc/kit\";"
   }

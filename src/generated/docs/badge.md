@@ -88,3 +88,97 @@ A proposal row: title, client and a state badge.
 
 - StatusLabel (not in the Kit yet)
 - [Kbd](/design/components/kbd.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "variant": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "soft",
+            "outline",
+            "dot"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "`soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot\n+ neutral label)."
+    },
+    "tone": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "neutral",
+            "primary",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Colour role. Defaults to `neutral`."
+    },
+    "size": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "`sm` 20px (dense tables), `md` 24px (default).",
+      "default": "md"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `badge/tones-variants#success` — Soft is the default; outline for quieter rows; dot keeps the label neutral.
+- `badge/tones-variants#outline` — Soft is the default; outline for quieter rows; dot keeps the label neutral.
+- `badge/tones-variants#dot` — Soft is the default; outline for quieter rows; dot keeps the label neutral.
+- `badge/sizes#sm` — md (24px) by default; sm (20px) in dense tables.
+- `badge/sizes#soft` — md (24px) by default; sm (20px) in dense tables.
+- `badge/in-a-row` — A proposal row: title, client and a state badge.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

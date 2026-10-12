@@ -46,6 +46,7 @@ and exposes `data-state="checked|unchecked"` on the root.
 | `isSelected` | `boolean` |  | Whether the switch is on (controlled). |
 | `onChange` | `((isSelected: boolean) => void)` |  | Called with the new on/off state. |
 | `onCheckedChange` | `((checked: boolean) => void)` |  | Radix compatibility: prefer `onChange`. |
+| `size` | `"sm" \| "md"` | `"md"` | Track size: sm = 28×16, md = 32×18. Labelled sm keeps a 28px target. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `form` | `string` |  | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
 | `inputRef` | `Ref<HTMLInputElement>` |  | A ref for the HTML input element. |
@@ -69,6 +70,12 @@ and exposes `data-state="checked|unchecked"` on the root.
 <Switch isDisabled>Disabled</Switch>
 ```
 
+### Compact rail settings
+
+```tsx
+<Switch size="sm" isSelected={billable} onChange={setBillable}>Billable</Switch>
+```
+
 ### Settings row
 
 Label on the left, switch on the right; the switch carries an aria-label.
@@ -90,3 +97,118 @@ Label on the left, switch on the right; the switch carries an aria-label.
 ## Related
 
 - [Checkbox](/design/components/checkbox.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `description`, `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md"
+      ],
+      "description": "Track size: sm = 28×16, md = 32×18. Labelled sm keeps a 28px target.",
+      "default": "md"
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "Help text under the label (only with `children`)."
+    },
+    "className": {
+      "type": "string",
+      "description": "Classes for the root. Without `children` the root *is* the track."
+    },
+    "children": {
+      "x-kit": "node",
+      "description": "Visible label rendered to the right of the track."
+    },
+    "isSelected": {
+      "type": "boolean",
+      "description": "Whether the switch is on (controlled)."
+    },
+    "defaultSelected": {
+      "type": "boolean",
+      "description": "Whether the switch is on initially (uncontrolled)."
+    },
+    "checked": {
+      "type": "boolean",
+      "description": "Radix compatibility: prefer `isSelected`."
+    },
+    "defaultChecked": {
+      "type": "boolean",
+      "description": "Radix compatibility: prefer `defaultSelected`."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Radix compatibility: prefer `isDisabled`."
+    },
+    "form": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isReadOnly": {
+      "type": "boolean"
+    },
+    "isRequired": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "boolean"
+    }
+  },
+  {
+    "name": "onCheckedChange",
+    "payload": {
+      "type": "boolean"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `switch/states#off` — States
+- `switch/states#on` — States
+- `switch/states#disabled` — States
+- `switch/settings-row#record-external-calls` — Label on the left, switch on the right; the switch carries an aria-label.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onCheckedChange` — Event handlers are not settable props; use component events/actions with an app binding.

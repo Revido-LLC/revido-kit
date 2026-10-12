@@ -1,6 +1,6 @@
 # Button
 
-> Triggers an action. Pill-shaped; cobalt primary, soft-tint danger.
+> Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent.
 
 - Status: **stable**
 - Category: Actions
@@ -27,7 +27,7 @@ props merged in. That keeps it usable both inside React Aria triggers
 ## When not to use
 
 - Inline navigation in text — use a link.
-- Toggling a setting — use Switch or a segmented Tabs. (A panel/surface open-close toggle is the exception: `aria-pressed`.)
+- Toggling a setting — use Switch or SegmentedControl. (A panel/surface open-close toggle is the exception: `aria-pressed`.)
 - Destructive actions without confirmation — pair danger with a confirm dialog.
 
 ## Keyboard
@@ -54,10 +54,13 @@ props merged in. That keeps it usable both inside React Aria triggers
 
 ### Variants
 
-One primary per area; danger is a soft tint, never a filled red.
+Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
 
 ```tsx
+<Button size="xs">Save</Button>
+<Button size="sm">Save</Button>
 <Button>Save</Button>
+<Button size="lg">Save</Button>
 <Button variant="secondary">Cancel</Button>
 <Button variant="outline">Export</Button>
 <Button variant="ghost">More</Button>
@@ -133,6 +136,14 @@ const [open, setOpen] = useState(false);
 <Button href="/projects">Open projects</Button>
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<HoldToConfirmButton variant="danger">Delete draft</HoldToConfirmButton>
+```
+
 ## Tokens
 
 - `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
@@ -150,3 +161,174 @@ const [open, setOpen] = useState(false);
 - [Menu](/design/components/menu.md)
 - [Dialog](/design/components/dialog.md)
 - [AlertDialog](/design/components/alert-dialog.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "asChild": {
+      "type": "boolean",
+      "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`.",
+      "default": false
+    },
+    "href": {
+      "type": "string",
+      "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
+    },
+    "loading": {
+      "type": "boolean",
+      "description": "Shows a spinner, keeps the width, and blocks presses.",
+      "default": false
+    },
+    "form": {
+      "type": "string"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "button",
+        "reset",
+        "submit"
+      ]
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "variant": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "link",
+            "outline",
+            "primary",
+            "danger",
+            "secondary",
+            "ghost"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "primary"
+    },
+    "size": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "icon-xs",
+            "icon-sm",
+            "icon",
+            "icon-lg"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "md"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onPress",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onPressStart",
+    "payload": {
+      "x-kit-unsupported": "PressEvent contains browser objects; bind the event in the app."
+    }
+  },
+  {
+    "name": "onPressEnd",
+    "payload": {
+      "x-kit-unsupported": "PressEvent contains browser objects; bind the event in the app."
+    }
+  }
+]
+```
+
+## Candidates
+
+- `button/variants#xs` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#sm` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#primary` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#lg` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#secondary` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#outline` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#ghost` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#danger` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#link` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/sizes#sm` — md (32px) is the default; sm (28px) for toolbars and dense tables.
+- `button/sizes#primary` — md (32px) is the default; sm (28px) for toolbars and dense tables.
+- `button/sizes#lg` — md (32px) is the default; sm (28px) for toolbars and dense tables.
+- `button/states#primary` — States
+- `button/states#primary-2` — States
+- `button/states#primary-3` — States
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressStart.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressStart` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressEnd.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressEnd` — Event handlers are not settable props; use component events/actions with an app binding.

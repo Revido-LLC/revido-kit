@@ -1,0 +1,42 @@
+// @vitest-environment jsdom
+
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { Button } from "../components/button/button";
+import { ExampleMatrix } from "./example-matrix";
+
+afterEach(cleanup);
+
+describe("ExampleMatrix", () => {
+  it("keeps both axes and every interactive cell in row-major order", () => {
+    const onPress = vi.fn();
+    render(<ExampleMatrix label="Button variants and sizes" rows={["primary", "outline"]} columns={["sm", "md"]}
+      renderCell={(variant, size) => <Button variant={variant as "primary" | "outline"} onPress={() => onPress(variant, size)}>{`${variant} ${size}`}</Button>} />);
+    const table = screen.getByRole("table", { name: "Button variants and sizes" });
+    const rows = within(table).getAllByRole("row");
+    expect(rows).toHaveLength(3);
+    expect(within(rows[0]!).getAllByRole("columnheader").map((cell) => cell.textContent)).toEqual(["", "sm", "md"]);
+    expect(within(rows[1]!).getByRole("rowheader")).toHaveTextContent("primary");
+    expect(within(rows[2]!).getByRole("rowheader")).toHaveTextContent("outline");
+    expect(within(table).getAllByRole("cell")).toHaveLength(4);
+    fireEvent.click(screen.getByRole("button", { name: "outline md" }));
+    expect(onPress).toHaveBeenCalledWith("outline", "md");
+  });
+
+  it("uses a shared grid, scrolling container and sticky token-styled row headers", () => {
+    const { container } = render(<ExampleMatrix label="Tones" rows={["md"]} columns={["success", "info"]} renderCell={(_, tone) => tone} />);
+    expect(container.querySelector('[data-slot="example-matrix"]')).toHaveClass("max-w-full", "overflow-x-auto");
+    expect(screen.getByRole("table")).toHaveClass("grid", "w-max", "min-w-full");
+    expect(screen.getByRole("table").style.gridTemplateColumns).toBe("max-content repeat(2, minmax(max-content, 1fr))");
+    expect(screen.getByRole("rowheader")).toHaveClass("sticky", "left-0", "bg-background-raised", "text-2xs", "text-foreground-tertiary");
+    expect(screen.getAllByRole("cell")[0]).toHaveClass("px-3", "py-2");
+    expect(container.querySelector(".flex-wrap")).toBeNull();
+  });
+
+  it("supports descriptive axis labels without changing cell values", () => {
+    render(<ExampleMatrix label="Size labels" rows={["sm"]} columns={["md"]} rowLabel={() => "Small"} columnLabel={() => "Medium"} renderCell={(row, column) => `${row}/${column}`} />);
+    expect(screen.getByRole("rowheader")).toHaveTextContent("Small");
+    expect(screen.getByRole("columnheader", { name: "Medium" })).toBeInTheDocument();
+    expect(screen.getByRole("cell")).toHaveTextContent("sm/md");
+  });
+});

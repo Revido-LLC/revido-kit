@@ -1,17 +1,16 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef } from "react";
 import { ToggleButton, ToggleButtonGroup } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { OptionItemContent } from "../option/option-item-content";
+import type { Option } from "../option/option";
 import { Tooltip } from "../tooltip/tooltip";
 import { SegmentIndicator, useSegmentIndicator } from "../tabs/segment-indicator";
 import { segmentStyles } from "../tabs/segment-styles";
 
-export interface SegmentedControlOption<T extends string> {
+export interface SegmentedControlOption<T extends string> extends Omit<Option, "id"> {
   value: T;
-  label: string;
-  icon?: ReactNode;
-  isDisabled?: boolean;
 }
 
 export interface SegmentedControlProps<T extends string> {
@@ -24,7 +23,7 @@ export interface SegmentedControlProps<T extends string> {
   /**
    * Hide the labels visually below this breakpoint (icons stay; the label stays
    * the accessible name). For view switches in tight toolbars on small screens.
-   * Every option needs an `icon`.
+   * Every option needs a `leading` visual.
    */
   hideLabelsBelow?: "sm" | "md";
   className?: string;
@@ -80,8 +79,7 @@ export function SegmentedControl<T extends string>({
             data-slot="segmented-control-option"
             className={cn(...segmentStyles.segment, segmentStyles.sizes[size])}
           >
-            {option.icon}
-            {iconOnly ? null : hideLabelsBelow ? <span className={HIDDEN_LABEL[hideLabelsBelow]}>{option.label}</span> : option.label}
+            <OptionItemContent presentation="value" label={option.label} leading={option.leading} hideLabel={iconOnly} labelClassName={hideLabelsBelow ? HIDDEN_LABEL[hideLabelsBelow] : undefined} />
           </ToggleButton>
         );
         return iconOnly ? <Tooltip key={option.value} content={option.label}>{button}</Tooltip> : button;

@@ -1,0 +1,132 @@
+import type { ElementType } from "react";
+import { AlertDialog } from "../components/alert-dialog/alert-dialog";
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../components/avatar/avatar";
+import { Badge } from "../components/badge/badge";
+import { BarChart } from "../components/bar-chart/bar-chart";
+import { Breadcrumbs } from "../components/breadcrumbs/breadcrumbs";
+import { Button } from "../components/button/button";
+import { HoldToConfirmButton } from "../components/button/hold-to-confirm-button";
+import { Calendar, RangeCalendar } from "../components/calendar/calendar";
+import { Callout } from "../components/callout/callout";
+import { Checklist, ChecklistProgress } from "../components/callout/checklist";
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../components/card/card";
+import { Checkbox, CheckboxGroup, CheckboxIndicator } from "../components/checkbox/checkbox";
+import { ColorPicker } from "../components/color-picker/color-picker";
+import { ComboBox } from "../components/combobox/combobox";
+import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandLoading, CommandSeparator } from "../components/command/command";
+import { DataTable } from "../components/data-table/data-table";
+import { DatePicker, DateRangePicker } from "../components/date-picker/date-picker";
+import { Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "../components/dialog/dialog";
+import { Disclosure } from "../components/disclosure/disclosure";
+import { DisplayOptions } from "../components/display-options/display-options";
+import { EditableTitle } from "../components/editable-title/editable-title";
+import { EmptyState } from "../components/empty-state/empty-state";
+import { FieldDescription, FieldError, FieldLabel } from "../components/field/field";
+import { FilterBar, FilterButton, FilterChips } from "../components/filter-bar/filter-bar";
+import { IconTile } from "../components/icon/icon-tile";
+import { Icon } from "../components/icon/icon";
+import { InlineAddRow } from "../components/inline-add-row/inline-add-row";
+import { InlineStatus } from "../components/inline-status/inline-status";
+import { Notice } from "../components/notice/notice";
+import { StatGroup } from "../components/stat-group/stat-group";
+import { Input } from "../components/input/input";
+import { TextField } from "../components/input/text-field";
+import { KanbanCard, KanbanCardFooter, KanbanCardHeader, KanbanCardMenuButton, KanbanCardTag, KanbanCardTags, KanbanCardTitle, WorkItemKanbanCard } from "../components/kanban/kanban-card";
+import { KanbanBoard, KanbanColumn, KanbanEmptyState } from "../components/kanban/kanban";
+import { Kbd, KbdGroup } from "../components/kbd/kbd";
+import { Label } from "../components/label/label";
+import { Link } from "../components/link/link";
+import { ListRow, ListRowGroup, ListView } from "../components/list-view/list-view";
+import { ContextMenu, Menu, MenuItem, MenuSection, MenuSeparator, MenuTrigger, SubmenuTrigger } from "../components/menu/menu";
+import { Meter } from "../components/meter/meter";
+import { NumberField } from "../components/number-field/number-field";
+import { OptionItemContent, OptionLeadingContent, PriorityIcon } from "../components/option/option-item-content";
+import { PageBar } from "../components/page/page-bar";
+import { PageProvider } from "../components/page/page-context";
+import { PageCount, PageHeader, PageTitle } from "../components/page/page-header";
+import { Page, PageContent, PageInset, PageSummary } from "../components/page/page";
+import { Pagination } from "../components/pagination/pagination";
+import { Peek, PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader, PeekTitle } from "../components/peek/peek";
+import { Popover, PopoverTrigger } from "../components/popover/popover";
+import { ProgressPill } from "../components/progress-pill/progress-pill";
+import { PropertyEditor } from "../components/property/property-editor";
+import { PropertyField, PropertyGrid } from "../components/property/property-field";
+import { PropertyLink } from "../components/property/property-link";
+import { PropertyNumber } from "../components/property/property-number";
+import { PropertySelect } from "../components/property/property-select";
+import { PropertyToggle } from "../components/property/property-toggle";
+import { PropertyValue } from "../components/property/property-value";
+import { Radio, RadioGroup, RadioGroupItem } from "../components/radio-group/radio-group";
+import { RecordDecisionBar } from "../components/record-drawer/record-actions";
+import { CommentVisibilityBadge } from "../components/record-drawer/comment-visibility-badge";
+import { RecordCommentStream } from "../components/record-drawer/record-comments-layout";
+import { RecordDrawer, RecordPropertyBarEnd } from "../components/record-drawer/record-drawer";
+import { RecordFooter } from "../components/record-drawer/record-footer";
+import { RecordSection } from "../components/record-drawer/record-section";
+import { ResizableGroup, ResizableHandle, ResizablePanel } from "../components/resizable/resizable";
+import { SearchField } from "../components/search-field/search-field";
+import { SegmentedControl } from "../components/segmented-control/segmented-control";
+import { Select, SelectItem, SelectSection } from "../components/select/select";
+import { Separator } from "../components/separator/separator";
+import { Sheet, SheetBody, SheetClose, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "../components/sheet/sheet";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger } from "../components/sidebar/sidebar";
+import { Skeleton } from "../components/skeleton/skeleton";
+import { Slider } from "../components/slider/slider";
+import { SortMenu } from "../components/sort-menu/sort-menu";
+import { Spinner } from "../components/spinner/spinner";
+import { SplitButton } from "../components/split-button/split-button";
+import { StatCard } from "../components/stat-card/stat-card";
+import { StatusIcon, StatusLabel } from "../components/status-icon/status-icon";
+import { Switch } from "../components/switch/switch";
+import { Tab, TabList, TabPanel, Tabs } from "../components/tabs/tabs";
+import { Textarea } from "../components/textarea/textarea";
+import { Timeline, TimelineItem } from "../components/timeline/timeline";
+import { Toaster } from "../components/toast/toast";
+import { Toolbar, ToolbarSeparator } from "../components/toolbar/toolbar";
+import { Tooltip } from "../components/tooltip/tooltip";
+import { TopProgressBar } from "../components/top-progress-bar/top-progress-bar";
+import { ViewToolbar } from "../components/view-toolbar/view-toolbar";
+import { WorkItemList, WorkItemRow } from "../components/work-item/work-item";
+
+/** An application may register React components, never intrinsic tag names. */
+export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>>;
+
+/** Explicit Kit components; spec strings are keys in this map, never module paths. */
+export const componentMap: ComponentMap = Object.freeze({
+  AlertDialog, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
+  Badge, BarChart, Breadcrumbs, Button, Calendar,
+  Callout, Card, CardAction, CardContent, CardDescription,
+  CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,
+  CheckboxIndicator, Checklist, ChecklistProgress, ColorPicker, ComboBox,
+  Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput,
+  CommandItem, CommandList, CommandLoading, CommandSeparator, CommentVisibilityBadge, ContextMenu,
+  DataTable, DatePicker, DateRangePicker, Dialog, DialogBody,
+  DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
+  DialogTrigger, Disclosure, DisplayOptions, EditableTitle,
+  EmptyState, FieldDescription,
+  FieldError, FieldLabel, FilterBar, FilterButton, FilterChips,
+  HoldToConfirmButton, Icon, IconTile, InlineAddRow, InlineStatus, Input, KanbanBoard,
+  KanbanCard, KanbanCardFooter, KanbanCardHeader, KanbanCardMenuButton, KanbanCardTag,
+  KanbanCardTags, KanbanCardTitle, KanbanColumn, KanbanEmptyState, Kbd,
+  KbdGroup, Label, Link, ListRow, ListRowGroup,
+  ListView, Menu, MenuItem, MenuSection, MenuSeparator,
+  MenuTrigger, Meter, Notice, NumberField, OptionItemContent, OptionLeadingContent, Page,
+  PageBar, PageContent, PageCount, PageHeader, PageInset,
+  PageProvider, PageSummary, PageTitle, Pagination, Peek,
+  PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader,
+  PeekTitle, Popover, PopoverTrigger, PriorityIcon, ProgressPill,
+  PropertyEditor, PropertyField, PropertyGrid, PropertyLink, PropertyNumber,
+  PropertySelect, PropertyToggle, PropertyValue, Radio, RadioGroup,
+  RadioGroupItem, RangeCalendar, RecordCommentStream, RecordDecisionBar, RecordDrawer,
+  RecordFooter, RecordPropertyBarEnd, RecordSection, ResizableGroup, ResizableHandle,
+  ResizablePanel, SearchField, SegmentedControl, Select, SelectItem,
+  SelectSection, Separator, Sheet, SheetBody, SheetClose,
+  SheetDescription, SheetFooter, SheetHeader, SheetTitle, Sidebar,
+  SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem,
+  SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, Skeleton,
+  Slider, SortMenu, Spinner, SplitButton, StatCard, StatGroup,
+  StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
+  TabList, TabPanel, Tabs, TextField, Textarea,
+  Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
+  Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,
+});

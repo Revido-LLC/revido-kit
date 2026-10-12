@@ -32,18 +32,23 @@ export interface RecordDrawerProps {
   recordType: string;
   size?: "record" | "md" | "sm";
   mode?: "view" | "create";
+  /** Parent trail ending in the record ID. The breadcrumb owns identity. */
   breadcrumb?: ReactNode;
+  /** Current breadcrumb identity and link. Relative links resolve in the browser; feedback names the display ID. */
+  recordId?: { label: string; copyValue: string };
   title: ReactNode;
-  titleAccessory?: ReactNode;
   actions?: RecordAction[];
   navigation?: RecordNavigation;
   onBack?: () => void;
   expanded?: boolean;
   onExpandedChange?: (expanded: boolean) => void;
   banner?: ReactNode;
+  /** Compact, wrapping chips at the top of the main column; progress stays inline. */
   propertyBar?: ReactNode;
+  /** Chronological activity after the content sections; the composer follows the newest entry. */
   comments?: ReactNode;
   children: ReactNode;
+  /** Independently scrolling canvas rail aligned with the main column below the header. */
   rail?: ReactNode;
   footer?: ReactNode;
   "aria-label"?: string;
@@ -52,7 +57,8 @@ export interface RecordDrawerProps {
 const WIDTHS = { record: 880, md: 640, sm: 480 };
 const WIDTH_TOKENS = { record: "--record-drawer-width", md: "--record-drawer-width-md", sm: "--record-drawer-width-sm" };
 const INTERACTIVE_TARGETS = 'a,button,input,textarea,select,[contenteditable="true"],[role="button"],[role="link"],[role="radio"],[role="checkbox"],[role="row"],[role="option"],[role="menuitem"],[role="tab"],[role="separator"]';
-const ownsEnter = (target: HTMLElement, modified: boolean) => modified || !target.closest(INTERACTIVE_TARGETS);
+// Composer Enter shortcuts send a draft; they must reach the editor before drawer expansion.
+const ownsEnter = (target: HTMLElement, modified: boolean) => !target.closest('[data-slot="editor-composer"][data-size="compact"]') && (modified || !target.closest(INTERACTIVE_TARGETS));
 
 function RecordContent({ mode, children }: { mode: "view" | "create"; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -64,9 +70,16 @@ function RecordContent({ mode, children }: { mode: "view" | "create"; children: 
   return <div ref={ref} className="flex h-full min-h-0 flex-col">{children}</div>;
 }
 
-/** Non-modal record layout on Peek. Use Sheet for modal forms unrelated to a record. */
-export function RecordDrawer({ isOpen, onOpenChange, recordType, size = "record", mode = "view", expanded: expandedProp, onExpandedChange, breadcrumb, title, titleAccessory, actions, navigation, onBack, banner, propertyBar, comments, children, rail, footer, "aria-label": ariaLabel }: RecordDrawerProps) {
+/**
+ * Non-modal record layout on Peek. Header: breadcrumb + title across both columns.
+ * Below 44rem the main column precedes the rail. Wider containers align their
+ * tops and scroll independently; propertyBar belongs inside the main column.
+ * Never repeat the ID (breadcrumb owns it) or any property shown in the properties bar.
+ * Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
+ */
+export function RecordDrawer({ isOpen, onOpenChange, recordType, size = "record", mode = "view", expanded: expandedProp, onExpandedChange, breadcrumb, recordId, title, actions, navigation, onBack, banner, propertyBar, comments, children, rail, footer, "aria-label": ariaLabel }: RecordDrawerProps) {
   const edits = usePendingEdits();
+  const flush = edits.flush;
   const submissions = useRef(0);
   const leaving = useRef(false);
   const keepLeavePrompt = useRef(false);
@@ -79,11 +92,11 @@ export function RecordDrawer({ isOpen, onOpenChange, recordType, size = "record"
     if (leaving.current) return;
     leaving.current = true;
     if (submissions.current > 0) { setLeavePrompt({ action, submitting: true }); return; }
-    if (!await edits.flush()) { setLeavePrompt({ action, submitting: false }); return; }
+    if (!await flush()) { setLeavePrompt({ action, submitting: false }); return; }
     try { action(); } finally { leaving.current = false; }
-  }, [edits.flush]);
+  }, [flush]);
   const [localExpanded, setLocalExpanded] = useState(false);
-  useEffect(() => { if (!isOpen) setLocalExpanded(false); }, [isOpen]);
+  if (!isOpen && localExpanded) setLocalExpanded(false);
   const expanded = expandedProp ?? localExpanded;
   const [defaultWidth, setDefaultWidth] = useState(WIDTHS[size]);
   const opener = useRef<HTMLElement | null>(typeof document !== "undefined" && document.activeElement instanceof HTMLElement ? document.activeElement : null);
@@ -94,7 +107,8 @@ export function RecordDrawer({ isOpen, onOpenChange, recordType, size = "record"
   };
 
   useEffect(() => {
-    // Resolve clamp() through CSS so a client theme can change the initial width.
+    // Resolve the external CSS after layout; themes may change the initial width.
+    const frame = requestAnimationFrame(() => {
     const token = getComputedStyle(document.documentElement).getPropertyValue(WIDTH_TOKENS[size]);
     if (!token.trim()) { setDefaultWidth(WIDTHS[size]); return; }
     const probe = document.createElement("div");
@@ -103,6 +117,8 @@ export function RecordDrawer({ isOpen, onOpenChange, recordType, size = "record"
     const width = probe.getBoundingClientRect().width;
     probe.remove();
     setDefaultWidth(width > 0 ? width : WIDTHS[size]);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [size]);
 
   useLayoutEffect(() => {
@@ -147,7 +163,7 @@ export function RecordDrawer({ isOpen, onOpenChange, recordType, size = "record"
   });
 
   return <RecordEditsContext.Provider value={{ ...edits, requestLeave, beginSubmission }}><Peek isOpen={isOpen} onOpenChange={(open) => { if (open) onOpenChange(true); else close(); }} aria-label={ariaLabel ?? (typeof title === "string" ? title : "Record")} widthCookie={`kit-record-${recordType}-width`} defaultWidth={defaultWidth} expanded={expanded} onExpandedChange={setExpanded}>
-    <div ref={contentRef} data-slot="record-drawer" data-size={size} data-mode={mode} className="flex h-full min-h-0 flex-col" onKeyDown={(event) => {
+    <div ref={contentRef} data-slot="record-drawer" data-size={size} data-mode={mode} className="flex h-full min-h-0 flex-col bg-background-raised" onKeyDown={(event) => {
       if (!contentRef.current?.contains(event.target as Node) || event.nativeEvent.isComposing) return;
       if (event.defaultPrevented) { event.stopPropagation(); return; }
       if (event.key === "Escape") {
@@ -160,16 +176,16 @@ export function RecordDrawer({ isOpen, onOpenChange, recordType, size = "record"
       }
     }}>
       <RecordContent mode={mode}>
-        <RecordHeader breadcrumb={breadcrumb} title={title} titleAccessory={titleAccessory} actions={actions} navigation={navigation ? { ...navigation, onPrevious: () => { void requestLeave(navigation.onPrevious); }, onNext: () => { void requestLeave(navigation.onNext); } } : undefined} onBack={onBack ? () => { void requestLeave(onBack); } : undefined} expanded={expanded} onExpandedChange={setExpanded} onClose={close} />
-        {banner}
-        {propertyBar ? <div data-slot="record-property-bar" className="flex flex-wrap items-center gap-1.5 border-b border-border-subtle px-6 py-2">{propertyBar}</div> : null}
+        <RecordHeader hasRail={Boolean(rail)} breadcrumb={breadcrumb} recordId={recordId} title={title} actions={actions} navigation={navigation ? { ...navigation, onPrevious: () => { void requestLeave(navigation.onPrevious); }, onNext: () => { void requestLeave(navigation.onNext); } } : undefined} onBack={onBack ? () => { void requestLeave(onBack); } : undefined} expanded={expanded} onExpandedChange={setExpanded} onClose={close} />
+        {banner ? <div data-slot="record-banner" className="mx-6 mt-3 shrink-0 space-y-2 empty:hidden">{banner}</div> : null}
         <div data-slot="record-body" className="@container min-h-0 flex-1 overflow-y-auto scrollbar-subtle">
           <div className={rail ? "grid min-h-full @[44rem]:h-full @[44rem]:min-h-0 @[44rem]:grid-cols-3" : "min-h-full"}>
             <div data-slot="record-main" className="min-w-0 @[44rem]:col-span-2 @[44rem]:overflow-y-auto scrollbar-subtle">
-              {comments ? <div data-slot="record-comments" className="border-b border-border-subtle px-6 py-5">{comments}</div> : null}
-              <div data-slot="record-main-content" className="space-y-4 px-6 py-5">{children}</div>
+              {propertyBar ? <div data-slot="record-property-bar" className="flex flex-wrap items-center gap-1.5 border-b border-border-subtle px-6 py-2">{propertyBar}</div> : null}
+              <div data-slot="record-main-content" className="space-y-4 px-6 py-4">{children}</div>
+              {comments ? <div data-slot="record-comments" className="border-t border-border-subtle px-6 py-4">{comments}</div> : null}
             </div>
-            {rail ? <aside aria-label="Record properties" data-slot="record-rail" className="min-w-0 border-t border-border-subtle bg-background-canvas py-2 @[44rem]:overflow-y-auto @[44rem]:border-t-0 @[44rem]:border-l scrollbar-subtle">{rail}</aside> : null}
+            {rail ? <aside aria-label="Record properties" data-slot="record-rail" className="min-w-0 border-t border-border-subtle bg-background-canvas px-4 py-2 @[44rem]:overflow-y-auto @[44rem]:border-t-0 @[44rem]:border-l scrollbar-subtle">{rail}</aside> : null}
           </div>
         </div>
         {footer ? <div data-slot="record-footer-slot" className="shrink-0 border-t border-border-subtle">{footer}</div> : null}
@@ -197,7 +213,7 @@ export function useRecordPendingEdits() {
   return context;
 }
 
-/** Trailing property-bar slot for progress or a compact record summary. */
+/** Inline property-bar group for progress or a compact summary, immediately after the chips. */
 export function RecordPropertyBarEnd({ children }: { children: ReactNode }) {
-  return <div data-slot="record-property-bar-end" className="ml-auto flex items-center gap-2">{children}</div>;
+  return <div data-slot="record-property-bar-end" className="inline-flex items-center gap-1.5">{children}</div>;
 }

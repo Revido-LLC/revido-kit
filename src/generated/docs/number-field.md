@@ -107,3 +107,111 @@ Formats and parses in the user's locale; the value stays a plain number.
 
 - [Slider](/design/components/slider.md)
 - [Input](/design/components/input.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `label`, `description`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string",
+      "description": "Classes for the root (label + control + help)."
+    },
+    "controlClassName": {
+      "type": "string",
+      "description": "Classes for the bordered control."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "md",
+        "compact"
+      ],
+      "description": "`md` 32px (default) or `compact` 28px for tables and toolbars.",
+      "default": "md"
+    },
+    "showStepper": {
+      "type": "boolean",
+      "description": "Show − / + buttons. Off by default; arrow keys and the wheel still step.",
+      "default": false
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "Placeholder shown while empty."
+    },
+    "align": {
+      "type": "string",
+      "enum": [
+        "end",
+        "start"
+      ],
+      "description": "Right-align the number (amount columns).",
+      "default": "start"
+    },
+    "form": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "value": {
+      "type": "number"
+    },
+    "defaultValue": {
+      "type": "number"
+    },
+    "id": {
+      "type": "string"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isReadOnly": {
+      "type": "boolean"
+    },
+    "isRequired": {
+      "type": "boolean"
+    },
+    "label": {
+      "x-kit": "node",
+      "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One short sentence of help under the control."
+    },
+    "errorMessage": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ],
+      "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `number-field/compact` — Compact
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.

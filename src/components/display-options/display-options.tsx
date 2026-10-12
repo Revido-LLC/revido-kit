@@ -3,6 +3,8 @@
 import { ArrowDownUp, ArrowDownWideNarrow, ArrowUpNarrowWide, Eye, Layers, LayoutTemplate, RotateCcw, SlidersHorizontal } from "lucide-react";
 import type { ReactNode } from "react";
 import { ToggleButton } from "react-aria-components";
+import { OptionItemContent } from "../option/option-item-content";
+import type { Option, OptionLeading } from "../option/option";
 import { cn } from "../../lib/cn";
 import { sameView, viewControlClass } from "../../lib/view-control";
 import { Button } from "../button/button";
@@ -11,11 +13,7 @@ import { Select } from "../select/select";
 import { Switch } from "../switch/switch";
 import { Tooltip } from "../tooltip/tooltip";
 
-export interface DisplayChoice {
-  id: string;
-  label: string;
-  /** Shown beside the label in the dropdowns (Board / List icons). */
-  icon?: ReactNode;
+export interface DisplayChoice extends Option {
   /**
    * Orderings only: `false` when the choice already fixes the order ("Manual
    * order", "Priority") — no direction button then. Default `true`.
@@ -92,36 +90,13 @@ function SettingRow({ label, icon, children }: { label: string; icon: ReactNode;
 
 /**
  * A switch row (label left, switch right) — same rhythm as a setting row.
- * With an `icon` the label is icon-led exactly like a `SettingRow`; without
+ * With a `leading` visual the label aligns exactly like a `SettingRow`; without
  * one it is flush with the section's left padding (never a phantom indent).
  */
-function SwitchRow({
-  label,
-  icon,
-  isSelected,
-  onChange,
-}: {
-  label: string;
-  icon?: ReactNode;
-  isSelected: boolean;
-  onChange: (on: boolean) => void;
-}) {
-  return (
-    <Switch
-      isSelected={isSelected}
-      onChange={onChange}
-      className="flex min-h-control w-full flex-row-reverse items-center justify-between gap-3 px-3 text-body text-foreground-secondary"
-    >
-      {icon ? (
-        <span className="flex min-w-0 flex-1 items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-foreground-tertiary">
-          {icon}
-          <span className="truncate">{label}</span>
-        </span>
-      ) : (
-        label
-      )}
-    </Switch>
-  );
+function SwitchRow({ label, leading, isSelected, onChange }: { label: string; leading?: OptionLeading; isSelected: boolean; onChange: (on: boolean) => void }) {
+  return <Switch isSelected={isSelected} onChange={onChange} className="flex min-h-control w-full flex-row-reverse items-center justify-between gap-3 px-3 text-body text-foreground-secondary">
+    <OptionItemContent presentation="value" label={label} leading={leading} />
+  </Switch>;
 }
 
 const SETTING_SELECT = "w-36";
@@ -196,7 +171,7 @@ export function DisplayOptions({
                     className={SETTING_SELECT}
                     selectedKey={value.layout ?? layouts![0]!.id}
                     onSelectionChange={(key) => (key === null ? undefined : onChange({ ...value, layout: String(key) }))}
-                    items={layouts!.map((l) => ({ id: l.id, label: l.label, icon: l.icon }))}
+                    items={[...layouts!]}
                   />
                 </SettingRow>
               ) : null}
@@ -212,7 +187,7 @@ export function DisplayOptions({
                     }
                     items={[
                       ...(groupingRequired ? [] : [{ id: NO_GROUPING, label: "No grouping" }]),
-                      ...groupOptions!.map((g) => ({ id: g.id, label: g.label, icon: g.icon })),
+                      ...groupOptions!,
                     ]}
                   />
                 </SettingRow>
@@ -227,7 +202,7 @@ export function DisplayOptions({
                     onSelectionChange={(key) =>
                       key === null ? undefined : onChange({ ...value, ordering: { field: String(key), direction } })
                     }
-                    items={orderings!.map((o) => ({ id: o.id, label: o.label, icon: o.icon }))}
+                    items={[...orderings!]}
                   />
                   {orderField.directional === false ? null : (
                     <Tooltip content={direction === "asc" ? "Ascending — click for descending" : "Descending — click for ascending"}>
@@ -257,13 +232,13 @@ export function DisplayOptions({
                         ? undefined
                         : onChange({ ...value, settings: { ...value.settings, [setting.id]: String(key) } })
                     }
-                    items={setting.options.map((o) => ({ id: o.id, label: o.label, icon: o.icon }))}
+                    items={[...setting.options]}
                   />
                 </SettingRow>
               ))}
               {hasGrouping && value.groupBy ? (
                 <SwitchRow
-                  icon={<Eye />}
+                  leading={{ kind: "icon", icon: <Eye /> }}
                   label="Show empty groups"
                   isSelected={Boolean(value.showEmptyGroups)}
                   onChange={(on) => onChange({ ...value, showEmptyGroups: on })}
@@ -276,7 +251,7 @@ export function DisplayOptions({
               {toggles.map((t) => (
                 <SwitchRow
                   key={t.id}
-                  icon={t.icon}
+                  leading={t.leading}
                   label={t.label}
                   isSelected={Boolean(value.options?.includes(t.id))}
                   onChange={() => toggleOption(t.id)}
@@ -300,7 +275,7 @@ export function DisplayOptions({
                       "selected:border-primary/30 selected:bg-primary-subtle selected:text-primary-text",
                     )}
                   >
-                    {p.label}
+                    <OptionItemContent presentation="value" label={p.label} leading={p.leading} />
                   </ToggleButton>
                 ))}
               </div>

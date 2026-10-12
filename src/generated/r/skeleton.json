@@ -20,7 +20,7 @@
   ],
   "meta": {
     "category": "feedback",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/skeleton",
     "import": "import { Skeleton } from \"@revido-llc/kit\";"
   }

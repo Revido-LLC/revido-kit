@@ -1,3 +1,5 @@
+"use client";
+
 import { getLocalTimeZone, parseDate, today } from "@internationalized/date";
 import { I18nProvider } from "react-aria-components";
 import { defineExamples } from "../../lib/examples";
@@ -39,6 +41,11 @@ export const { meta, examples } = defineExamples(
     ],
     subcomponents: ["RangeCalendar"],
     related: ["DatePicker", "DateRangePicker"],
+    preview: () => (
+      <I18nProvider locale="en-US">
+        <Calendar aria-label="Due date" defaultValue={parseDate("2026-10-10")} showFooter={false} />
+      </I18nProvider>
+    ),
     controls: {
       mode: { type: "select", options: MODES, default: "single" },
       visibleMonths: { type: "select", options: MONTHS, default: "1", description: "Months side by side" },
@@ -134,5 +141,8 @@ export const { meta, examples } = defineExamples(
       ),
       code: `<Calendar minValue={today(tz)} isDateUnavailable={(d) => isWeekend(d, locale)} />`,
     },
+
+    { name: "Static anatomy 1", description: "A literal starting point; bind selection and validation in the consuming app.", render: () => (<Calendar aria-label="Choose a date" />), code: "<Calendar aria-label=\"Choose a date\" />" },
+    { name: "Static anatomy 2", description: "A literal starting point; bind selection and validation in the consuming app.", render: () => (<RangeCalendar aria-label="Choose a date range" />), code: "<RangeCalendar aria-label=\"Choose a date range\" />" },
   ],
 );

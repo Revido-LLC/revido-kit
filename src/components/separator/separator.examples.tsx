@@ -1,3 +1,5 @@
+"use client";
+
 import { defineExamples } from "../../lib/examples";
 import { Separator } from "./separator";
 
@@ -5,6 +7,11 @@ const ORIENTATIONS = ["horizontal", "vertical"] as const;
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => (
+      <div className="flex h-6 items-center gap-3 text-body text-foreground-secondary">
+        <span>Filter</span><Separator orientation="vertical" /><span>Display</span>
+      </div>
+    ),
     component: "Separator",
     category: "layout",
     status: "beta",

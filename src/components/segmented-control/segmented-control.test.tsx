@@ -8,8 +8,8 @@ import { SegmentedControl } from "./segmented-control";
 afterEach(cleanup);
 
 const options = [
-  { value: "board", label: "Board", icon: <LayoutGrid /> },
-  { value: "list", label: "List", icon: <List /> },
+  { value: "board", label: "Board", leading: { kind: "icon", icon: <LayoutGrid /> } },
+  { value: "list", label: "List", leading: { kind: "icon", icon: <List /> } },
 ] as const;
 
 describe("SegmentedControl", () => {
@@ -18,6 +18,11 @@ describe("SegmentedControl", () => {
     const group = screen.getByRole("radiogroup", { name: "Project view" });
     expect(within(group).getByRole("radio", { name: "Board" })).toHaveAttribute("aria-checked", "true");
     expect(within(group).getByRole("radio", { name: "List" })).toHaveAttribute("aria-checked", "false");
+    for (const radio of within(group).getAllByRole("radio")) {
+      expect(radio.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
+      expect(radio.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+      expect(radio.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "icon");
+    }
   });
 
   it("reports a clicked option's value and never clears the selected choice", () => {

@@ -37,7 +37,7 @@ between choices; Space and Enter select the focused choice.
 | `options` (required) | `readonly SegmentedControlOption<T>[]` |  |  |
 | `value` (required) | `T` |  |  |
 | `className` | `string` |  |  |
-| `hideLabelsBelow` | `"sm" \| "md"` |  | Hide the labels visually below this breakpoint (icons stay; the label stays the accessible name). For view switches in tight toolbars on small screens. Every option needs an `icon`. |
+| `hideLabelsBelow` | `"sm" \| "md"` |  | Hide the labels visually below this breakpoint (icons stay; the label stays the accessible name). For view switches in tight toolbars on small screens. Every option needs a `leading` visual. |
 | `iconOnly` | `boolean` | `false` |  |
 | `size` | `"sm" \| "md"` | `"md"` |  |
 
@@ -46,7 +46,7 @@ between choices; Space and Enter select the focused choice.
 ### View switcher
 
 ```tsx
-<SegmentedControl aria-label="Project view" value={view} onChange={setView} options={[{ value: "board", label: "Board", icon: <LayoutGrid /> }, { value: "list", label: "List", icon: <List /> }]} />
+<SegmentedControl aria-label="Project view" value={view} onChange={setView} options={[{ value: "board", label: "Board", leading: { kind: "icon", icon: <LayoutGrid /> } }, { value: "list", label: "List", leading: { kind: "icon", icon: <List /> } }]} />
 ```
 
 ### Sizes
@@ -75,6 +75,14 @@ Labels hide below sm (icons stay; the label is still the accessible name) — fo
 <SegmentedControl aria-label="Calendar period" value={period} onChange={setPeriod} options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} />
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<SegmentedControl aria-label="Layout" value="list" options={[{ value: "list", label: "List" }, { value: "board", label: "Board" }]} />
+```
+
 ## Tokens
 
 - `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
@@ -88,3 +96,289 @@ Labels hide below sm (icons stay; the label is still the accessible name) — fo
 - [Tabs](/design/components/tabs.md)
 - [Switch](/design/components/switch.md)
 - [Select](/design/components/select.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "meta": {
+            "type": "string",
+            "description": "Compact list-only metadata, such as a person's project or organization role."
+          },
+          "isDisabled": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          },
+          "leading": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "icon"
+                  },
+                  "icon": {
+                    "type": "string",
+                    "enum": [
+                      "bell",
+                      "check",
+                      "chevron-down",
+                      "chevron-left",
+                      "chevron-right",
+                      "chevron-up",
+                      "circle-help",
+                      "clipboard",
+                      "file-text",
+                      "flag",
+                      "folder-kanban",
+                      "folder-open",
+                      "inbox",
+                      "info",
+                      "mail",
+                      "message-square",
+                      "minus",
+                      "octagon-alert",
+                      "pencil",
+                      "plus",
+                      "search",
+                      "settings",
+                      "sparkles",
+                      "trash-2",
+                      "user",
+                      "users",
+                      "x"
+                    ]
+                  },
+                  "tone": {
+                    "type": "string",
+                    "enum": [
+                      "primary",
+                      "success",
+                      "warning",
+                      "danger",
+                      "info",
+                      "secondary",
+                      "default",
+                      "tertiary"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "icon"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "status"
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "done",
+                      "backlog",
+                      "todo",
+                      "in-progress",
+                      "in-review",
+                      "cancelled",
+                      "blocked"
+                    ]
+                  },
+                  "color": {
+                    "type": "string"
+                  },
+                  "progress": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "category"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "avatar"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "src": {
+                    "type": "string"
+                  },
+                  "shape": {
+                    "type": "string",
+                    "enum": [
+                      "person",
+                      "company"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "color"
+                  },
+                  "color": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "color"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "priority"
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "low",
+                      "medium",
+                      "high",
+                      "urgent"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "level"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "disabledReason": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "danger",
+              "default"
+            ]
+          },
+          "shortcut": {
+            "type": "string"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md"
+      ],
+      "default": "md"
+    },
+    "iconOnly": {
+      "type": "boolean",
+      "default": false
+    },
+    "hideLabelsBelow": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md"
+      ],
+      "description": "Hide the labels visually below this breakpoint (icons stay; the label stays\nthe accessible name). For view switches in tight toolbars on small screens.\nEvery option needs a `leading` visual."
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "value",
+    "options",
+    "aria-label"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "string"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `segmented-control/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.

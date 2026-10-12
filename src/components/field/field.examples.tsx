@@ -1,3 +1,5 @@
+"use client";
+
 import { Input, TextField } from "react-aria-components";
 import { defineExamples } from "../../lib/examples";
 import { FieldDescription, FieldError, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles } from "./field";
@@ -17,6 +19,14 @@ export const { meta, examples } = defineExamples(
     tokens: ["foreground-secondary", "foreground-tertiary", "destructive", "input", "radius-control", "size-control"],
     subcomponents: ["FieldDescription", "FieldError"],
     related: ["Label", "TextField", "Select", "NumberField"],
+    preview: () => (
+      <TextField className="flex w-full items-center gap-3" defaultValue="INV-26">
+        <FieldLabel className="shrink-0">Reference</FieldLabel>
+        <div className={fieldControlVariants() + " min-w-0 flex-1"}>
+          <Input className={fieldInputClassName} />
+        </div>
+      </TextField>
+    ),
     controls: {
       label: { type: "text", default: "Invoice reference" },
       description: { type: "text", default: "Shown on the PDF." },
@@ -67,5 +77,10 @@ export const { meta, examples } = defineExamples(
       ),
       code: `<div className={fieldControlVariants({ size: "compact" })}>…</div>`,
     },
+
+    { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<FieldLabel>Name</FieldLabel>), code: "<FieldLabel>Name</FieldLabel>" },
+    { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<FieldDescription>Use a short descriptive name.</FieldDescription>), code: "<FieldDescription>Use a short descriptive name.</FieldDescription>" },
+
+    { name: "Static anatomy", description: "A literal starting point; bind selection and validation in the consuming app.", render: () => (<FieldError>Choose a value.</FieldError>), code: "<FieldError>Choose a value.</FieldError>" },
   ],
 );

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline",
+  "type": "registry:ui",
+  "title": "Timeline",
+  "description": "Compact activity events with day groups, small semantic markers, actor sentences and exact timestamps on focus or hover.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "callout",
+    "record-drawer",
+    "status-icon",
+    "avatar"
+  ],
+  "files": [
+    {
+      "path": "components/timeline.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/timeline\nimport { Timeline } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Timeline items={events} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/timeline",
+    "import": "import { Timeline } from \"@revido-llc/kit\";"
+  }
+}

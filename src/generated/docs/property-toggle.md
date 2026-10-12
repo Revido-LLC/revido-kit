@@ -1,19 +1,21 @@
 # PropertyToggle
 
-> 28px pressed-pill toggle for an immediate record property, with focusable disabled reasons.
+> Bordered 28px pressed-pill or a Switch inside PropertyField for an immediate boolean record property, with an optional icon and focusable disabled explanation.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Forms
 - Import: `import { PropertyToggle } from "@revido-llc/kit";`
 - Live docs: /design/components/property-toggle
 
-A pressed-pill toggle for an immediate record property such as Billable.
+A bordered 28px pressed-pill toggle for an immediate record property such as Billable.
+Inside PropertyField it becomes a Switch aligned with other rail values.
 Disabled toggles with a reason remain focusable to explain the restriction.
 Use Checkbox for form submission and Switch for standalone settings.
 
 ## When to use
 
-- Boolean properties such as Billable in a record rail.
+- Boolean property-bar chips; use PropertyField to render a rail Switch.
+- icon identifies the property in both states. A boolean has no options or option leading.
 
 ## When not to use
 
@@ -33,20 +35,86 @@ Use Checkbox for form submission and Switch for standalone settings.
 | `label` (required) | `string` |  |  |
 | `onChange` (required) | `(selected: boolean) => void` |  |  |
 | `disabledReason` | `string` |  |  |
+| `icon` | `ReactNode` |  | Decorative property icon; stays visible in both pressed states. |
 | `isDisabled` | `boolean` | `false` |  |
+| `layout` | `"chip" \| "field"` |  | Bordered chip, or a Switch rail value; inferred inside PropertyField. |
 
 ## Examples
 
-### Off and on
+### Off and on with icons
 
 ```tsx
-<PropertyToggle label="Billable" isSelected={billable} onChange={setBillable} />
+"use client";
+import { useState } from "react";
+import { Receipt } from "lucide-react";
+import { Icon, PropertyToggle } from "@revido-llc/kit";
+
+export default function Example() {
+  const [billable, setBillable] = useState(false);
+  return <PropertyToggle label="Billable" icon={<Icon as={Receipt} tone="tertiary" />}
+    isSelected={billable} onChange={setBillable}
+    isDisabled={false} disabledReason="Only finance can change billing" />;
+}
+```
+
+### Text only
+
+```tsx
+"use client";
+import { useState } from "react";
+import { Receipt } from "lucide-react";
+import { Icon, PropertyToggle } from "@revido-llc/kit";
+
+export default function Example() {
+  const [billable, setBillable] = useState(false);
+  return <PropertyToggle label="Billable"
+    isSelected={billable} onChange={setBillable}
+    isDisabled={false} disabledReason="" />;
+}
 ```
 
 ### Disabled with reason
 
 ```tsx
-<PropertyToggle label="Billable" isSelected={billable} onChange={setBillable} isDisabled disabledReason="Only finance can change billing" />
+"use client";
+import { useState } from "react";
+import { Receipt } from "lucide-react";
+import { Icon, PropertyToggle } from "@revido-llc/kit";
+
+export default function Example() {
+  const [billable, setBillable] = useState(true);
+  return <PropertyToggle label="Billable" icon={<Icon as={Receipt} tone="tertiary" />}
+    isSelected={billable} onChange={setBillable}
+    isDisabled={true} disabledReason="Only finance can change billing" />;
+}
+```
+
+### Labelled property rail
+
+```tsx
+"use client";
+import { useState } from "react";
+import { Receipt } from "lucide-react";
+import { Icon, PropertyField, PropertyToggle } from "@revido-llc/kit";
+export default function Example() {
+  const [billable, setBillable] = useState(true);
+  return <PropertyField label="Billing" layout="row">
+    <PropertyToggle label="Billable" icon={<Icon as={Receipt} tone="tertiary" />} isSelected={billable} onChange={setBillable} />
+  </PropertyField>;
+}
+```
+
+### Literal anatomy
+
+Bind an immediate boolean property in the consuming app.
+
+```tsx
+import { useState } from "react";
+import { PropertyToggle } from "@revido-llc/kit";
+export default function PropertyAnatomy() {
+  const [selected, setSelected] = useState(false);
+  return <PropertyToggle label="Archived" isSelected={selected} onChange={setSelected} />;
+}
 ```
 
 ## Tokens
@@ -61,3 +129,72 @@ Use Checkbox for form submission and Switch for standalone settings.
 
 - [PropertyField](/design/components/property-field.md)
 - [Switch](/design/components/switch.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `icon`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string"
+    },
+    "icon": {
+      "x-kit": "node",
+      "description": "Decorative property icon; stays visible in both pressed states."
+    },
+    "isSelected": {
+      "type": "boolean"
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "disabledReason": {
+      "type": "string"
+    },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "chip",
+        "field"
+      ],
+      "description": "Bordered chip, or a Switch rail value; inferred inside PropertyField."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "label",
+    "isSelected"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "boolean"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `property-toggle/literal-anatomy` — Bind an immediate boolean property in the consuming app.
+
+## Unsupported props
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.

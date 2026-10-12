@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
 import { Page, PageBar, PageContent, PageHeader, PageInset, PageProvider, PageSummary, PageTitle } from "./index";
 import { ViewToolbar } from "../view-toolbar/view-toolbar";
+import { Tabs, TabList, Tab, TabPanel } from "../tabs/tabs";
 
 let desktop = true;
 const listeners = new Set<() => void>();
@@ -218,6 +219,49 @@ describe("PageHeader without a PageProvider", () => {
 });
 
 describe("Page", () => {
+  it("does not negate a gutter when no gutter provider exists", () => {
+    render(<div className="overflow-hidden"><Page bleed data-testid="standalone">Wide content</Page></div>);
+    expect(screen.getByTestId("standalone")).not.toHaveAttribute("data-bleed");
+    expect(screen.getByTestId("standalone")).toHaveAttribute("data-gutter", "edge");
+    expect(screen.getByTestId("standalone")).not.toHaveClass("-mx-4", "md:-mx-6");
+  });
+
+  it("does not let a nested bleed escape a clipping tab panel", () => {
+    const { container } = render(
+      <PageContent><Page>
+        <Tabs defaultSelectedKey="issues" className="overflow-hidden">
+          <TabList aria-label="Sections"><Tab id="issues">Issues</Tab></TabList>
+          <TabPanel id="issues" className="overflow-hidden">
+            <Page bleed data-testid="nested-board"><div className="w-96">Wide board</div></Page>
+          </TabPanel>
+        </Tabs>
+      </Page></PageContent>,
+    );
+    const board = screen.getByTestId("nested-board");
+    expect(board).not.toHaveAttribute("data-bleed");
+    expect(board).toHaveAttribute("data-gutter", "inset");
+    expect(board).not.toHaveClass("-mx-4", "md:-mx-6");
+    expect(container.querySelectorAll('[data-bleed="true"]')).toHaveLength(0);
+  });
+
+  it("consumes a gutter once and restores bleed only at an explicit PageInset", () => {
+    render(<PageContent><Page bleed>
+      <Page bleed data-testid="consumed">No second escape</Page>
+      <PageInset><Page bleed data-testid="restored">An actual new gutter</Page></PageInset>
+    </Page></PageContent>);
+    expect(screen.getByTestId("consumed")).not.toHaveAttribute("data-bleed");
+    expect(screen.getByTestId("consumed")).toHaveAttribute("data-gutter", "edge");
+    expect(screen.getByTestId("restored")).toHaveAttribute("data-bleed", "true");
+  });
+
+  it("treats Tabs as a bleed boundary even without an intermediate Page", () => {
+    render(<PageContent><Tabs defaultSelectedKey="board">
+      <TabList aria-label="Views"><Tab id="board">Board</Tab></TabList>
+      <TabPanel id="board"><Page bleed data-testid="tab-board">Board</Page></TabPanel>
+    </Tabs></PageContent>);
+    expect(screen.getByTestId("tab-board")).not.toHaveClass("-mx-4", "md:-mx-6");
+    expect(screen.getByTestId("tab-board")).toHaveAttribute("data-gutter", "inset");
+  });
   it("preserves the page body's DOM attributes and ref", () => {
     const ref = { current: null };
     render(<Page ref={ref} aria-label="Workspace" data-testid="workspace">Content</Page>);

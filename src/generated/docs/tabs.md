@@ -1,6 +1,6 @@
 # Tabs
 
-> Segmented tabs: a pill track with a sliding raised pill — the one tab system in the Kit. Shares its look and motion with SegmentedControl.
+> Section navigation with panels: nest Tab elements in a labelled TabList and matching TabPanel ids. Initialize defaultSelectedKey or control selectedKey/onSelectionChange.
 
 - Status: **stable**
 - Category: Navigation
@@ -20,7 +20,7 @@ move between tabs. Not for page navigation between routes — pass `href` on
 
 - Up to ~7 primary sections; the rest go in More.
 - Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.
-- Filtering a list by scope when the tabs are the page's primary navigation.
+- Use TabList overflow items for secondary sections when more than seven choices cannot fit.
 
 ## When not to use
 
@@ -56,8 +56,8 @@ More shares the segmented track and displays the active secondary section. The n
 ```tsx
 <Tabs defaultSelectedKey="overview">
   <TabList aria-label="Project sections" overflow={{ items: [
-    { id: "triage", label: "Triage", icon: <Inbox /> },
-    { id: "updates", label: "Updates", icon: <Bell />, badge: true },
+    { id: "triage", label: "Triage", leading: { kind: "icon", icon: <Inbox /> } },
+    { id: "updates", label: "Updates", leading: { kind: "icon", icon: <Bell /> }, badge: true },
   ] }}>
     <Tab id="overview">Overview</Tab>
     <Tab id="issues">Issues</Tab>
@@ -106,3 +106,136 @@ md matches a 32px control; sm (28px) for toolbars.
 - [SegmentedControl](/design/components/segmented-control.md)
 - [Toolbar](/design/components/toolbar.md)
 - [Button](/design/components/button.md)
+
+## Agent readiness
+
+- Readiness: **agent-actionable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md"
+      ],
+      "description": "`md` (default) is 32px tall like a control; `sm` 28px for toolbars and panels.",
+      "default": "md"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ]
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "selectedKey": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "defaultSelectedKey": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onSelectionChange",
+    "payload": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    }
+  }
+]
+```
+
+### Agent actions
+
+```json
+[
+  {
+    "name": "tabs.select",
+    "args": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "view",
+    "risk": "low",
+    "reversible": true,
+    "describe": "Select an enabled tab by its key in this mounted tab group. This changes the local view only."
+  }
+]
+```
+
+Commands validate shape only. The app authorizes and persists them; destructive actions always require a person.
+
+## Candidates
+
+- `tabs/with-panels` — With panels
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.

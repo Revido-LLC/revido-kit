@@ -86,3 +86,162 @@ Pass an array for one thumb per entry.
 ## Related
 
 - [NumberField](/design/components/number-field.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `label`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string"
+    },
+    "label": {
+      "x-kit": "node",
+      "description": "Visible label above the track."
+    },
+    "showValue": {
+      "type": "boolean",
+      "description": "Show the formatted value next to the label.",
+      "default": false
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      ],
+      "description": "A number for one thumb, an array for one thumb per entry (a range)."
+    },
+    "defaultValue": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      ]
+    },
+    "min": {
+      "type": "number",
+      "description": "Lowest value.",
+      "default": 0
+    },
+    "max": {
+      "type": "number",
+      "description": "Highest value.",
+      "default": 100
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Radix compatibility: prefer `isDisabled`."
+    },
+    "id": {
+      "type": "string"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "orientation": {
+      "type": "string",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ],
+      "description": "The orientation of the Slider.",
+      "default": "horizontal"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "onChangeEnd",
+    "payload": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "onValueChange",
+    "payload": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    }
+  },
+  {
+    "name": "onValueCommit",
+    "payload": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    }
+  }
+]
+```
+
+## Candidates
+
+- `slider/single-value` — Single value
+- `slider/disabled` — Disabled
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChangeEnd` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onValueChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onValueCommit` — Event handlers are not settable props; use component events/actions with an app binding.

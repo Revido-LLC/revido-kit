@@ -1,5 +1,8 @@
+"use client";
+
 import { FolderOpen, Inbox, Search } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
+import { RecordSection } from "../record-drawer/record-section";
 import { EmptyState } from "./empty-state";
 
 export const { meta, examples } = defineExamples(
@@ -18,8 +21,9 @@ export const { meta, examples } = defineExamples(
     ],
     tokens: ["muted", "foreground-tertiary", "radius-pill"],
     related: ["Skeleton", "Button", "Card"],
+    preview: () => <EmptyState icon={FolderOpen} title="No projects" description={null} density="compact" actionLabel="New" onAction={() => {}}  />,
     controls: {
-      density: { type: "select", options: ["default", "compact"], default: "default" },
+      density: { type: "select", options: ["default", "compact", "inline"], default: "default" },
       title: { type: "text", default: "No deals yet" },
       description: { type: "text", default: "Create a deal to start tracking your pipeline." },
     },
@@ -28,13 +32,25 @@ export const { meta, examples } = defineExamples(
         icon={Inbox}
         title={title}
         description={description}
-        density={density as "default" | "compact"}
+        density={density as "default" | "compact" | "inline"}
         actionLabel="New deal"
         onAction={() => {}}
       />
     ),
   },
   [
+    {
+      name: "Literal icon",
+      description: "A registered icon name and literal text compose without application callbacks.",
+      render: () => <EmptyState icon="folder-open" title="No projects" description="Start a project to organise modules, features and tasks." />,
+      code: `<EmptyState icon="folder-open" title="No projects" description="Start a project to organise modules, features and tasks." />`,
+    },
+    {
+      name: "Collapsed empty default",
+      description: "RecordSection owns disclosure and chooses the compact body automatically; the empty state starts hidden.",
+      render: () => <RecordSection title="Bugs" count={0} addAction={{ label: "Add bug", onPress: () => {} }}>{null}</RecordSection>,
+      code: `<RecordSection title="Bugs" count={0} addAction={{ label: "Add bug", onPress: addBug }}>{null}</RecordSection>`,
+    },
     {
       name: "With action",
       description: "Icon + title + one sentence + primary action.",
@@ -56,21 +72,27 @@ export const { meta, examples } = defineExamples(
 />`,
     },
     {
-      name: "Compact (no action)",
-      description: "Denser padding for drawers and kanban columns.",
+      name: "Record section with action",
+      description: "Main section: centered icon tile, sentence-case title and secondary sm action with tight padding.",
+      render: () => <EmptyState icon={Inbox} title="No attachments yet" density="compact" actionLabel="Add attachment" actionVariant="secondary" onAction={() => {}} />,
+      code: `<EmptyState icon={Inbox} title="No attachments yet" density="compact" actionLabel="Add attachment" actionVariant="secondary" onAction={addAttachment} />`,
+    },
+    {
+      name: "Expanded empty rail",
+      description: "Rail section: one muted line without the icon tile or a duplicate add action.",
       render: () => (
         <EmptyState
           icon={Search}
           title="No matches"
           description="Try a different search or clear filters."
-          density="compact"
+          density="inline"
         />
       ),
       code: `<EmptyState
   icon={Search}
   title="No matches"
   description="Try a different search or clear filters."
-  density="compact"
+  density="inline"
 />`,
     },
   ],

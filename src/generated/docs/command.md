@@ -53,7 +53,7 @@ A "jump to" picker in the page. Groups, keywords, shortcut hints and the empty s
     <CommandEmpty>No results.</CommandEmpty>
     <CommandGroup heading="Navigate">
       <CommandItem
-        icon={<FolderKanban />}
+        leading={{ kind: "icon", icon: <FolderKanban /> }}
         shortcut="G P"
         keywords={["work", "tasks"]}
         onSelect={() => router.push("/projects")}
@@ -104,6 +104,22 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 </Command>
 ```
 
+### Literal anatomy 1
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value="draft">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label="Loading choices" /></CommandList></Command>
+```
+
+### Literal anatomy 2
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<CommandDialog label="Find a record"><CommandInput /><CommandList><CommandItem value="draft">Open draft</CommandItem></CommandList></CommandDialog>
+```
+
 ## Tokens
 
 - `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -117,3 +133,57 @@ useShortcut("mod+k", () => setOpen((o) => !o));
 - [Dialog](/design/components/dialog.md)
 - [ComboBox](/design/components/combo-box.md)
 - [Kbd](/design/components/kbd.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onValueChange",
+    "payload": {
+      "type": "string"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `command/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `onValueChange` — Event handlers are not settable props; use component events/actions with an app binding.

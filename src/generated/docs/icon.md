@@ -2,7 +2,7 @@
 
 > Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Data display
 - Import: `import { Icon, IconTile } from "@revido-llc/kit";`
 - Live docs: /design/components/icon
@@ -26,8 +26,9 @@ This is a display primitive with no keyboard interaction.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `as` (required) | `LucideIcon` |  | Lucide component to render, e.g. `as={Inbox}`. |
+| `as` | `LucideIcon` |  | Lucide component to render, e.g. `as={Inbox}`. |
 | `label` | `string` |  | Accessible name for a standalone image. Omit beside visible text. |
+| `name` | `"search" \| "info" \| "bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-text" \| "flag" …` |  | Registered Lucide kebab name for JSON composition. Supply name or as. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Optical size; md (16px) by default. Strokes are 1.25 / 1.5 / 1.75px. |
 | `tone` | `"primary" \| "success" \| "warning" \| "danger" \| "info" \| "secondary" \| "default" \| "tertiary"` | `"default"` | Semantic text colour; default uses foreground. |
 | `className` | `string` |  |  |
@@ -59,6 +60,15 @@ Soft tints, outlined markers and solid fills, with square or circular containers
 ```tsx
 <IconTile as={Inbox} size="sm" />
 <IconTile as={Inbox} size="lg" />
+```
+
+### Named glyphs
+
+Registered Lucide kebab names compose from JSON without importing components.
+
+```tsx
+<Icon name="inbox" label="Inbox" />
+<IconTile name="folder-open" tone="primary" label="Projects" />
 ```
 
 ### In context
@@ -95,3 +105,112 @@ An empty inbox, a settings row and a notification keep their meaning in nearby t
 - [Button](/design/components/button.md)
 - [EmptyState](/design/components/empty-state.md)
 - [StatusIcon](/design/components/status-icon.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "enum": [
+        "bell",
+        "check",
+        "chevron-down",
+        "chevron-left",
+        "chevron-right",
+        "chevron-up",
+        "circle-help",
+        "clipboard",
+        "file-text",
+        "flag",
+        "folder-kanban",
+        "folder-open",
+        "inbox",
+        "info",
+        "mail",
+        "message-square",
+        "minus",
+        "octagon-alert",
+        "pencil",
+        "plus",
+        "search",
+        "settings",
+        "sparkles",
+        "trash-2",
+        "user",
+        "users",
+        "x"
+      ]
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "description": "Optical size; md (16px) by default. Strokes are 1.25 / 1.5 / 1.75px.",
+      "default": "md"
+    },
+    "tone": {
+      "type": "string",
+      "enum": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "secondary",
+        "default",
+        "tertiary"
+      ],
+      "description": "Semantic text colour; default uses foreground.",
+      "default": "default"
+    },
+    "label": {
+      "type": "string",
+      "description": "Accessible name for a standalone image. Omit beside visible text."
+    },
+    "type": {
+      "type": "string"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "target": {
+      "type": "string"
+    },
+    "href": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "name"
+  ]
+}
+```
+
+## Candidates
+
+- `icon/named-glyphs#inbox` — Registered Lucide kebab names compose from JSON without importing components.
+- `icon/named-glyphs` — Registered Lucide kebab names compose from JSON without importing components.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `as` — Function/render prop requires application code; it is not a literal or binding.

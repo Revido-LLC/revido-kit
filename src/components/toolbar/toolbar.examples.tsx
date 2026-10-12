@@ -31,9 +31,9 @@ function FilterMenu() {
         <Filter /> Filter
       </Button>
       <Menu aria-label="Filter by">
-        <MenuItem icon={<CircleDashed />}>Status</MenuItem>
-        <MenuItem icon={<User />}>Assignee</MenuItem>
-        <MenuItem icon={<Tag />}>Label</MenuItem>
+        <MenuItem leading={{ kind: "icon", icon: <CircleDashed /> }}>Status</MenuItem>
+        <MenuItem leading={{ kind: "icon", icon: <User /> }}>Assignee</MenuItem>
+        <MenuItem leading={{ kind: "icon", icon: <Tag /> }}>Label</MenuItem>
       </Menu>
     </MenuTrigger>
   );
@@ -202,6 +202,7 @@ function GanttZoom() {
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <EditorFormatting />,
     component: "Toolbar",
     category: "actions",
     status: "stable",
@@ -354,5 +355,7 @@ ${controls.join("\n")}
   <Button variant="outline" onPress={() => setZoom("week")}>Today</Button>
 </Toolbar>`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Toolbar aria-label="Actions"><Button variant="outline">Filter</Button><ToolbarSeparator /><Button variant="ghost">Refresh</Button></Toolbar>), code: "<Toolbar aria-label=\"Actions\"><Button variant=\"outline\">Filter</Button><ToolbarSeparator /><Button variant=\"ghost\">Refresh</Button></Toolbar>" },
   ]
 );

@@ -1,28 +1,47 @@
+"use client";
+
 import { Fragment, createElement, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { Link } from "../components/link/link";
 import { fromMarkdown } from "./codec/from-markdown";
 import {
-  isSafeRichUrl,
   validateRichDoc,
   type RichDoc,
   type RichMark,
   type RichNode,
 } from "./codec/schema";
 import { richTextClassName } from "./rich-text-styles";
-import type { EditorProps } from "./types";
+import type { EditorProps, MediaSrcResolver, ReferenceAttrs, ReferenceSource } from "./types";
+import { MediaPlaceholder, MediaSessionProvider, useMediaSession, useMediaSrc } from "./media-session";
+import { useReferenceSources } from "./reference-provider";
+import { ReferenceChip } from "./reference-chip";
+import { VideoMedia } from "./video-media";
+
+function ReadOnlyImage({ attrs: a }: { attrs: Record<string, unknown> }) {
+  const media = useMediaSrc(String(a.src), "image");
+  return <span className="my-2 inline-flex max-w-full flex-col gap-1 align-middle">
+    {media.src ? <img src={media.src} onError={media.onError} alt={String(a.alt ?? "")} title={a.title ? String(a.title) : undefined} width={a.width ? Number(a.width) : undefined} height={a.height ? Number(a.height) : undefined} className="h-auto max-w-full rounded-card" /> : <MediaPlaceholder kind="image" loading={media.loading} />}
+    {a.caption ? <span className="text-xs text-foreground-tertiary">{String(a.caption)}</span> : null}
+  </span>;
+}
 /** Read-only canonical JSON, with Markdown fallback for records awaiting backfill. No editor engine or DOM is needed. */
 export function EditorReadOnly({
   value,
   markdown = "",
   className,
   commentAnchors,
+  sources: configuredSources,
+  resolveMediaSrc,
 }: {
   value?: RichDoc;
   markdown?: string;
   className?: string;
   commentAnchors?: EditorProps["commentAnchors"];
+  sources?: ReferenceSource[];
+  resolveMediaSrc?: MediaSrcResolver;
 }) {
+  const media = useMediaSession(resolveMediaSrc);
+  const sources = useReferenceSources(configuredSources);
   const result = validateRichDoc(value ?? fromMarkdown(markdown));
   if (!result.ok) throw new Error(result.reason);
   const anchor = (children: ReactNode, id: string) => (
@@ -166,43 +185,22 @@ export function EditorReadOnly({
         content = <hr />;
         break;
       case "image":
+        content = <ReadOnlyImage attrs={a} />;
+        break;
+      case "reference":
         content = (
-          <img
-            src={String(a.src)}
-            alt={String(a.alt ?? "")}
-            title={a.title ? String(a.title) : undefined}
+          <ReferenceChip
+            attrs={a as unknown as ReferenceAttrs}
+            sources={sources}
           />
         );
         break;
-      case "mention":
-        content = (
-          <Link
-            href={
-              isSafeRichUrl(a.href)
-                ? a.href
-                : `#${String(a.kind)}:${encodeURIComponent(String(a.id))}`
-            }
-            data-type="mention"
-            data-id={String(a.id)}
-            className="rounded-control bg-primary-subtle px-1 text-primary-text"
-          >
-            @{String(a.label)}
-          </Link>
-        );
-        break;
-      case "wikilink":
-        content = (
-          <Link
-            href={`#doc:${encodeURIComponent(String(a.id ?? a.target))}`}
-            data-wikilink="true"
-            data-doc-id={a.id ? String(a.id) : undefined}
-          >
-            {String(a.label ?? a.target)}
-          </Link>
-        );
+      case "video":
+        content = <VideoMedia attrs={a} />;
         break;
       case "table":
         content = (
+          // eslint-disable-next-line no-restricted-syntax -- Document tables are static prose; Kit Table requires an interactive React Aria collection.
           <table>
             <tbody>{children}</tbody>
           </table>
@@ -226,6 +224,7 @@ export function EditorReadOnly({
   }
   let pos = 0;
   return (
+    <MediaSessionProvider value={media}>
     <div
       data-slot="editor-read-only"
       className={cn(richTextClassName, className)}
@@ -236,5 +235,6 @@ export function EditorReadOnly({
         return <Fragment key={i}>{renderNode(node, start)}</Fragment>;
       })}
     </div>
+    </MediaSessionProvider>
   );
 }

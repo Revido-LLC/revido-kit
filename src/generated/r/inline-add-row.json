@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inline-add-row",
+  "type": "registry:ui",
+  "title": "InlineAddRow",
+  "description": "Inline creation at the end of a related-item list, with retained drafts and an optional full form.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "work-item-row",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/inline-add-row.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/inline-add-row\nimport { InlineAddRow } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <InlineAddRow label=\"Add task\" onCreate={createTask} onOpenFullForm={openTaskForm} compact />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "actions",
+    "status": "stable",
+    "docs": "/design/components/inline-add-row",
+    "import": "import { InlineAddRow } from \"@revido-llc/kit\";"
+  }
+}

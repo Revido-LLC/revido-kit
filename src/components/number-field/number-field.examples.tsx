@@ -1,5 +1,8 @@
+"use client";
+
 import { I18nProvider } from "react-aria-components";
 import { defineExamples } from "../../lib/examples";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { NumberField } from "./number-field";
 
 const SIZES = ["md", "compact"] as const;
@@ -21,6 +24,7 @@ const FORMAT_OPTIONS: Record<
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <NumberField className="w-48" label="Seats" defaultValue={3} minValue={1} maxValue={50} showStepper />,
     component: "NumberField",
     category: "forms",
     status: "stable",
@@ -136,21 +140,10 @@ export const { meta, examples } = defineExamples(
     {
       name: "Percentage and validation",
       render: () => (
-        <div className="flex flex-wrap items-start gap-4">
-          <NumberField
-            className="w-40"
-            label="Discount"
-            defaultValue={0.15}
-            formatOptions={{ style: "percent" }}
-          />
-          <NumberField
-            className="w-40"
-            label="Rate"
-            isInvalid
-            errorMessage="Enter a rate."
-            description="Per hour"
-          />
-        </div>
+        <ExampleMatrix label="NumberField formatting and validation" rows={["Percentage", "Invalid rate"] as const} columns={["Value"] as const}
+          renderCell={(kind) => kind === "Percentage"
+            ? <NumberField className="w-40" label="Discount" defaultValue={0.15} formatOptions={{ style: "percent" }} />
+            : <NumberField className="w-40" label="Rate" isInvalid errorMessage="Enter a rate." description="Per hour" />} />
       ),
       code: `<NumberField label="Discount" formatOptions={{ style: "percent" }} />`,
     },

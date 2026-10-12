@@ -16,7 +16,7 @@
     {
       "path": "components/display-options.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/display-options\nimport { DisplayOptions } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DisplayOptions\n      layouts={[{ id: \"board\", label: \"Board\", icon: <LayoutGrid /> }, { id: \"list\", label: \"List\", icon: <List /> }]}\n      groupOptions={groups}\n      orderings={[{ id: \"updated\", label: \"Updated\" }, { id: \"value\", label: \"Value\" }]}\n      properties={properties}\n      toggles={[{ id: \"archived\", label: \"Show archived\" }]}\n      value={display}\n      defaultValue={defaults}\n      onChange={setDisplay}\n    />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/display-options\nimport { DisplayOptions } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DisplayOptions\n      layouts={[{ id: \"board\", label: \"Board\", leading: { kind: \"icon\", icon: <LayoutGrid /> } }, { id: \"list\", label: \"List\", leading: { kind: \"icon\", icon: <List /> } }]}\n      groupOptions={groups}\n      orderings={[{ id: \"updated\", label: \"Updated\" }, { id: \"value\", label: \"Value\" }]}\n      properties={properties}\n      toggles={[{ id: \"archived\", label: \"Show archived\" }]}\n      value={display}\n      defaultValue={defaults}\n      onChange={setDisplay}\n    />\n  );\n}\n"
     }
   ],
   "meta": {

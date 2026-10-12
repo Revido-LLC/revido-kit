@@ -1,3 +1,5 @@
+"use client";
+
 import { defineExamples } from "../../lib/examples";
 import { Radio, RadioGroup, RadioGroupItem } from "./radio-group";
 
@@ -5,6 +7,12 @@ const ORIENTATIONS = ["vertical", "horizontal"] as const;
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => (
+      <RadioGroup aria-label="Billing" orientation="horizontal" defaultValue="hourly" className="flex-nowrap">
+        <Radio value="hourly">Hourly</Radio>
+        <Radio value="fixed">Fixed price</Radio>
+      </RadioGroup>
+    ),
     component: "RadioGroup",
     category: "forms",
     status: "stable",
@@ -101,5 +109,7 @@ export const { meta, examples } = defineExamples(
   <label htmlFor="dest-create">Create new project</label>
 </RadioGroup>`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<RadioGroup label="Visibility" defaultValue="team"><RadioGroupItem value="team">Team</RadioGroupItem><RadioGroupItem value="private">Private</RadioGroupItem></RadioGroup>), code: "<RadioGroup label=\"Visibility\" defaultValue=\"team\"><RadioGroupItem value=\"team\">Team</RadioGroupItem><RadioGroupItem value=\"private\">Private</RadioGroupItem></RadioGroup>" },
   ],
 );

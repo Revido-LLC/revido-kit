@@ -5,6 +5,8 @@
  * a client project would use them. kit.spec.ts asserts on the data-testids.
  */
 import { useState } from "react";
+import { manifest } from "@revido-llc/kit/manifest";
+import { KitRenderer, validateSpec, type PageSpec } from "@revido-llc/kit/compose";
 import {
   Button,
   FilterBar,
@@ -32,6 +34,24 @@ const FIELDS = [
   },
 ];
 
+const COMPOSED_PAGE: PageSpec = {
+  kitVersion: manifest.kitVersion,
+  schemaVersion: 1,
+  root: "summary",
+  elements: {
+    summary: { type: "Card", props: { className: "gap-3 p-4" }, children: ["title", "status", "review"] },
+    title: { type: "CardTitle", props: { children: { $data: "title" } } },
+    status: { type: "Badge", props: { tone: "success", children: "Ready" } },
+    review: { type: "Button", props: { variant: "outline", children: "Review composition" } },
+  },
+};
+const INVALID_PAGE: PageSpec = {
+  kitVersion: manifest.kitVersion,
+  schemaVersion: 1,
+  root: "missing",
+  elements: { missing: { type: "MissingSmokeWidget", props: {} } },
+};
+
 export function Demo() {
   const [picked, setPicked] = useState("nothing");
   const [filters, setFilters] = useState<FilterValue>({});
@@ -55,6 +75,13 @@ export function Demo() {
       </div>
       <div className="flex flex-col items-start gap-4">
         <Button data-testid="primary-button">Save changes</Button>
+        <p data-testid="compose-validation">{validateSpec(manifest, COMPOSED_PAGE).ok ? "valid" : "invalid"}</p>
+        <div data-testid="composed-page">
+          <KitRenderer manifest={manifest} spec={COMPOSED_PAGE} data={{ title: "Published composition" }} />
+        </div>
+        <div data-testid="invalid-composition">
+          <KitRenderer manifest={manifest} spec={INVALID_PAGE} />
+        </div>
         <MenuTrigger>
           <Button variant="outline">Open menu</Button>
           <Menu aria-label="Smoke menu" onAction={(key) => setPicked(String(key))}>

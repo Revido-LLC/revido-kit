@@ -2,7 +2,7 @@
 
 > Work-item list (GridList) with 36px rows and trailing property slots.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Data display
 - Import: `import { ListView, ListRow, ListRowGroup } from "@revido-llc/kit";`
 - Live docs: /design/components/list-view
@@ -81,6 +81,14 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 <ListView aria-label="In progress" items={inProgress}>…</ListView>
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<ListView aria-label="Drafts"><ListRow id="draft" title="Draft proposal" /></ListView>
+```
+
 ## Tokens
 
 - `h-row`
@@ -95,3 +103,114 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 - StatusLabel (not in the Kit yet)
 - [Badge](/design/components/badge.md)
 - [Peek](/design/components/peek.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string"
+    },
+    "children": {
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ]
+    },
+    "density": {
+      "type": "string",
+      "enum": [
+        "default",
+        "compact"
+      ],
+      "description": "Dense 36px rows (default) matching DESIGN.md list density.",
+      "default": "default"
+    },
+    "id": {
+      "type": "string"
+    },
+    "selectionMode": {
+      "type": "string",
+      "enum": [
+        "single",
+        "none",
+        "multiple"
+      ],
+      "description": "The type of selection that is allowed in the collection.",
+      "default": "single"
+    },
+    "selectedKeys": {
+      "$ref": "#/definitions/shared1"
+    },
+    "defaultSelectedKeys": {
+      "$ref": "#/definitions/shared1"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "children"
+  ],
+  "definitions": {
+    "shared1": {
+      "anyOf": [
+        {
+          "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
+        },
+        {
+          "type": "string",
+          "const": "all"
+        }
+      ]
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onSelectionChange",
+    "payload": {
+      "anyOf": [
+        {
+          "type": "string",
+          "const": "all"
+        },
+        {
+          "x-kit-unsupported": "Set is a runtime collection; supply a JSON array or object binding."
+        }
+      ]
+    }
+  }
+]
+```
+
+## Candidates
+
+- `list-view/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
+- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
+- `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.

@@ -7,14 +7,6 @@
 - Import: `import { Breadcrumbs } from "@revido-llc/kit";`
 - Live docs: /design/components/breadcrumbs
 
-Where the current page sits in the hierarchy, for the 44px page top bar:
-ancestors are links (tertiary, foreground on hover), the last item is the
-current page. Long trails collapse their middle into a "…" menu.
-
-Navigates through the Kit router (RouterProvider), or acts in place through
-an item's onAction when it has no href. Not for steps in a flow
-(use a stepper) or sibling views (use `Tabs`).
-
 ## When to use
 
 - The 44px page top bar of nested pages (client → project → task).
@@ -38,6 +30,7 @@ an item's onAction when it has no href. Not for steps in a flow
 | `items` (required) | `BreadcrumbItem[]` |  |  |
 | `aria-label` | `string` |  | Accessible name of the navigation landmark. Default "Breadcrumbs". |
 | `className` | `string` |  |  |
+| `endsAtCurrent` | `boolean` | `true` | The last item is the current page (default). Pass false when the trail holds only ancestors and the page renders its own title (PageBar): every item stays a link and a chevron follows the last one. |
 | `maxItems` | `number` | `4` | Most items shown before the middle collapses into a "…" menu. Default 4: with more, it shows the first item, "…", and the last two. |
 
 ## Examples
@@ -84,3 +77,77 @@ Open a parent in the current drawer through onAction, without changing the route
 
 - [Link](/design/components/link.md)
 - [Menu](/design/components/menu.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable key; defaults to `href`, then the position."
+          },
+          "label": {
+            "x-kit": "node"
+          },
+          "textValue": {
+            "type": "string",
+            "description": "Plain-text label for the overflow menu and type-ahead when `label` isn't a string."
+          },
+          "href": {
+            "type": "string",
+            "description": "Omit on the current page (the last item)."
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "maxItems": {
+      "type": "number",
+      "description": "Most items shown before the middle collapses into a \"…\" menu. Default 4:\nwith more, it shows the first item, \"…\", and the last two.",
+      "default": 4
+    },
+    "endsAtCurrent": {
+      "type": "boolean",
+      "description": "The last item is the current page (default). Pass false when the trail\nholds only ancestors and the page renders its own title (PageBar): every\nitem stays a link and a chevron follows the last one.",
+      "default": true
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "items"
+  ]
+}
+```
+
+## Candidates
+
+- `breadcrumbs/short-trail` — Short trail
+
+## Unsupported props
+
+- `items[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.

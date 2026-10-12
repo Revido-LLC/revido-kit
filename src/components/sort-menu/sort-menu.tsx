@@ -1,18 +1,15 @@
 "use client";
 
 import { ArrowDown, ArrowDownUp, ArrowUp, RotateCcw } from "lucide-react";
-import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import type { Option } from "../option/option";
 import { sameView, viewControlClass } from "../../lib/view-control";
 import { Button } from "../button/button";
 import { Menu, MenuItem, MenuSection, MenuSeparator, MenuTrigger } from "../menu/menu";
 
 export type SortDirection = "asc" | "desc";
 
-export interface SortOption {
-  id: string;
-  label: string;
-  icon?: ReactNode;
+export interface SortOption extends Option {
   /** Direction words for this field, e.g. ["Oldest first", "Newest first"]. Default ascending / descending. */
   directionLabels?: [asc: string, desc: string];
 }
@@ -83,7 +80,7 @@ export function SortMenu({ options, value, onChange, defaultValue, label = "Sort
           }}
         >
           {options.map((option) => (
-            <MenuItem key={option.id} id={option.id} icon={option.icon}>
+            <MenuItem key={option.id} id={option.id} leading={option.leading} description={option.description} shortcut={option.shortcut} tone={option.tone} isDisabled={option.isDisabled} disabledReason={option.disabledReason}>
               {option.label}
             </MenuItem>
           ))}
@@ -98,15 +95,15 @@ export function SortMenu({ options, value, onChange, defaultValue, label = "Sort
             if (direction) onChange({ ...value, direction });
           }}
         >
-          <MenuItem id="asc" icon={<ArrowUp />}>
+          <MenuItem id="asc" leading={{ kind: "icon", icon: <ArrowUp /> }}>
             {ascLabel}
           </MenuItem>
-          <MenuItem id="desc" icon={<ArrowDown />}>
+          <MenuItem id="desc" leading={{ kind: "icon", icon: <ArrowDown /> }}>
             {descLabel}
           </MenuItem>
         </MenuSection>
         <MenuSeparator />
-        <MenuItem id="reset" icon={<RotateCcw />} isDisabled={!isCustom}>
+        <MenuItem id="reset" leading={{ kind: "icon", icon: <RotateCcw /> }} isDisabled={!isCustom}>
           Reset to default
         </MenuItem>
       </Menu>

@@ -1,3 +1,5 @@
+"use client";
+
 import { defineExamples } from "../../lib/examples";
 import { ResizableGroup, ResizableHandle, ResizablePanel } from "./resizable";
 
@@ -9,6 +11,15 @@ function Pane({ label }: { label: string }) {
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => (
+      <div className="h-24 w-full rounded-card border border-border">
+        <ResizableGroup>
+          <ResizablePanel id="preview-list" defaultSize="50%" minSize="25%"><Pane label="List" /></ResizablePanel>
+          <ResizableHandle />
+          <ResizablePanel id="preview-details" minSize="25%"><Pane label="Details" /></ResizablePanel>
+        </ResizableGroup>
+      </div>
+    ),
     component: "ResizableGroup",
     category: "layout",
     status: "beta",
@@ -74,5 +85,7 @@ export const { meta, examples } = defineExamples(
   <ResizablePanel id="peek" minSize="240px">…</ResizablePanel>
 </ResizableGroup>`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ResizableGroup><ResizablePanel>Record list</ResizablePanel><ResizableHandle /><ResizablePanel>Record details</ResizablePanel></ResizableGroup>), code: "<ResizableGroup><ResizablePanel>Record list</ResizablePanel><ResizableHandle /><ResizablePanel>Record details</ResizablePanel></ResizableGroup>" },
   ],
 );

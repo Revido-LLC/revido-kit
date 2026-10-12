@@ -1,4 +1,7 @@
+"use client";
+
 import { defineExamples } from "../../lib/examples";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { BarChart } from "./bar-chart";
 
 const velocity = [
@@ -19,6 +22,7 @@ export const { meta, examples } = defineExamples(
     keyboard: ["Tab — focus each bar and reveal its label and value", "Escape — dismiss the tooltip"],
     tokens: ["chart-1", "border-subtle", "foreground-tertiary", "ring", "card"],
     related: ["StatCard", "Tooltip", "EmptyState"],
+    preview: () => <BarChart data={[{ label: "Mon", value: 12 }, { label: "Tue", value: 18 }, { label: "Wed", value: 15 }]} title="Weekly delivery" className="w-full" />,
     controls: {
       orientation: { type: "select", options: ["vertical", "horizontal"], default: "vertical" },
       highlight: { type: "select", options: ["Sprint 1", "Sprint 2", "Sprint 3", "Sprint 4"], default: "Sprint 4" },
@@ -28,7 +32,8 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Orientations",
-      render: () => <div className="grid w-full max-w-3xl gap-6 sm:grid-cols-2"><BarChart data={velocity} highlight="Sprint 4" title="Sprint velocity" /><BarChart data={velocity} orientation="horizontal" highlight="Sprint 4" title="Sprint velocity" /></div>,
+      render: () => <ExampleMatrix label="BarChart orientations" rows={["vertical", "horizontal"] as const} columns={["Chart"] as const}
+        renderCell={(orientation) => <BarChart className="w-80" data={velocity} orientation={orientation} highlight="Sprint 4" title="Sprint velocity" />} />,
       code: `<BarChart data={[{ label: "Sprint 1", value: 28 }, { label: "Sprint 2", value: 36 }]} highlight="Sprint 2" title="Sprint velocity" />`,
     },
     {
@@ -46,5 +51,7 @@ export const { meta, examples } = defineExamples(
       render: () => <BarChart data={[{ label: "Planning", value: 0 }, { label: "Building", value: 0 }]} title="Projects by status" />,
       code: `<BarChart data={[]} title="Projects by status" />`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<BarChart aria-label="Work by stage" data={[{ label: "Planned", value: 12 }, { label: "Complete", value: 8 }]} />), code: "<BarChart aria-label=\"Work by stage\" data={[{ label: \"Planned\", value: 12 }, { label: \"Complete\", value: 8 }]} />" },
   ],
 );

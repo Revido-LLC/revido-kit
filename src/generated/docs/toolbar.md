@@ -104,6 +104,14 @@ Arrow to a zoom choice, then Enter or Space to select it. Today restores the cur
 </Toolbar>
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<Toolbar aria-label="Actions"><Button variant="outline">Filter</Button><ToolbarSeparator /><Button variant="ghost">Refresh</Button></Toolbar>
+```
+
 ## Tokens
 
 - `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
@@ -114,3 +122,54 @@ Arrow to a zoom choice, then Enter or Space to select it. Today restores the cur
 - [Menu](/design/components/menu.md)
 - [Select](/design/components/select.md)
 - [SegmentedControl](/design/components/segmented-control.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string"
+    },
+    "children": {
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ]
+    },
+    "orientation": {
+      "type": "string",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ],
+      "description": "The orientation of the entire toolbar.",
+      "default": "horizontal"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `toolbar/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `children` — Function/render prop requires application code; it is not a literal or binding.

@@ -1,0 +1,128 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { Button } from "../button/button";
+import { StatGroup } from "./stat-group";
+import { examples } from "./stat-group.examples";
+
+afterEach(cleanup);
+
+describe("StatGroup", () => {
+  it("keeps units quiet, includes them in the full-value hint, and omits them for missing values", async () => {
+    const { container } = render(<StatGroup items={[{ label: "Estimate", value: "4–7", unit: "SP" }, { label: "Recorded", value: null, unit: "SP" }]} />);
+    const unit = container.querySelector('[data-slot="stat-group-unit"]');
+    expect(unit).toHaveTextContent("SP");
+    expect(unit).toHaveClass("text-foreground-tertiary", "font-normal", "text-2xs");
+    expect(container.querySelectorAll('[data-slot="stat-group-unit"]')).toHaveLength(1);
+    const tile = screen.getByRole("group", { name: "Estimate" });
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => tile.focus());
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("Estimate: 4–7 SP");
+  });
+  it("shows a pressed state while Space is held on a metric tile", () => {
+    render(<StatGroup items={[{ label: "Completed", value: "7 SP", hint: "Completed delivery work." }]} />);
+    const tile = screen.getByRole("group", { name: "Completed" });
+    act(() => tile.focus());
+    fireEvent.keyDown(tile, { key: " " });
+    expect(tile).toHaveAttribute("data-pressed", "true");
+    fireEvent.keyUp(tile, { key: " " });
+    expect(tile).not.toHaveAttribute("data-pressed");
+  });
+  it("provides rail fixtures with editable local state and disabled settings", () => {
+    render(<>{examples.find(example => example.name === "Tracking rail states")!.render()}</>);
+    const enabled = within(screen.getByTestId("tracking-rail-enabled"));
+    const disabled = within(screen.getByTestId("tracking-rail-disabled"));
+    const billable = enabled.getByRole("switch", { name: "Billable" });
+    fireEvent.click(billable);
+    expect(billable).not.toBeChecked();
+    expect(disabled.getByRole("switch", { name: "Billable" })).toBeDisabled();
+    expect(disabled.getByRole("button", { name: "Dates" })).toBeDisabled();
+    expect(enabled.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "11");
+  });
+  it("includes long values in the whole tile tooltip", async () => {
+    render(<StatGroup items={[{ label: "Estimate", value: <span>120–180 <span>SP</span></span>, valueText: "120–180 SP", hint: "Edit task estimates." }]} />);
+    const tile = screen.getByRole("group", { name: "Estimate" });
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => tile.focus());
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("Estimate: 120–180 SP. Edit task estimates.");
+  });
+  it("pairs numbers with labels on one divided surface, preserving zero and empty values", () => {
+    const { container } = render(<StatGroup aria-label="Tracking metrics" items={[
+      { label: "Estimate", value: null }, { label: "Recorded", value: 0 }, { label: "Completed", value: "7 SP" },
+    ]} />);
+    expect(screen.getByRole("group", { name: "Tracking metrics" }).tagName).toBe("DL");
+    const tiles = container.querySelectorAll('[data-slot="stat-group-item"]');
+    expect(tiles).toHaveLength(3);
+    expect(tiles.item(0).querySelector("dd")).toHaveTextContent("—");
+    expect(tiles.item(1).querySelector("dd")).toHaveTextContent("0");
+    expect(tiles.item(2).querySelector("dd")).toHaveTextContent("7 SP");
+    for (const tile of tiles) expect(tile).toHaveClass("flex-1", "min-w-0", "border-border-subtle");
+    expect(tiles.item(0).querySelector("dt")).toHaveClass("text-2xs", "order-last");
+    expect(tiles.item(0).querySelector("dd")).toHaveClass("text-sm", "tabular-nums");
+    expect(tiles.item(0).querySelector("dd")).toHaveClass("truncate");
+    expect(tiles.item(0).querySelector("dd")).not.toHaveClass("break-words");
+  });
+
+  it("keeps every label on one line and exposes the hint from the whole tile", () => {
+    const { container } = render(<StatGroup items={[
+      { label: "Estimate", value: "4 SP", hint: "Edit the tasks to change this estimate." },
+      { label: "Recorded", value: "3 SP", hint: "Time recorded against the tasks." },
+      { label: "Completed", value: "2 SP", hint: "Confirmed completed story points." },
+    ]} />);
+    const tiles = container.querySelectorAll<HTMLElement>('[data-slot="stat-group-item"]');
+    for (const tile of tiles) {
+      expect(tile.tagName).toBe("DIV");
+      expect(tile).toHaveAttribute("tabindex", "0");
+      expect(tile).toHaveClass("flex-1", "min-w-0");
+      const label = tile.querySelector("dt")!;
+      expect(label.className).toMatch(/(?:^|\s)(?:truncate|whitespace-nowrap)(?:\s|$)/);
+      expect(label).not.toHaveClass("flex-wrap");
+      expect(tile.querySelector("dd")).toHaveClass("text-sm", "font-medium", "tabular-nums");
+      expect(tile).toHaveClass("hover:bg-background-hover", "active:bg-background-active", "focus-visible:ring-3", "focus-visible:ring-ring/35");
+    }
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(tiles.item(0)).toHaveAttribute("role", "group");
+    expect(tiles.item(0)).toHaveAttribute("aria-label", "Estimate");
+  });
+
+  it("exposes the source hint on tile keyboard focus and dismisses with Escape", async () => {
+    const { container } = render(<StatGroup items={[{ label: "Estimate", value: "4 SP", hint: "Edit the tasks to change this estimate." }]} />);
+    const tile = container.querySelector<HTMLElement>('[data-slot="stat-group-item"]')!;
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => tile.focus());
+    expect(tile).toHaveFocus();
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("Edit the tasks to change this estimate.");
+    expect(tile).toHaveClass("bg-background-selected");
+    expect(tile).toHaveAttribute("aria-describedby", screen.getByRole("tooltip").id);
+    fireEvent.keyDown(tile, { key: "Escape" });
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    expect(tile).not.toHaveClass("bg-background-selected");
+  });
+
+  it("allows an editable value without nesting controls in a clickable tile", () => {
+    const edit = vi.fn();
+    render(<StatGroup items={[{ label: "Recorded", value: <Button variant="ghost" onPress={edit}>7 SP</Button> }]} />);
+    fireEvent.click(screen.getByRole("button", { name: "7 SP" }));
+    expect(edit).toHaveBeenCalledOnce();
+  });
+
+  it("keeps an editable value independent from its focusable hint tile", async () => {
+    const edit = vi.fn();
+    const { container } = render(<StatGroup items={[{
+      label: "Recorded",
+      value: <Button variant="ghost" onPress={edit}>7 SP</Button>,
+      hint: "Record time to update the recorded measurement.",
+    }]} />);
+    const tile = container.querySelector<HTMLElement>('[data-slot="stat-group-item"]')!;
+    const value = screen.getByRole("button", { name: "7 SP" });
+    expect(tile.tagName).toBe("DIV");
+    expect(tile).not.toHaveAttribute("role", "button");
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => tile.focus());
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("Record time to update the recorded measurement.");
+    expect(edit).not.toHaveBeenCalled();
+    fireEvent.click(value);
+    expect(edit).toHaveBeenCalledOnce();
+  });
+});

@@ -11,6 +11,17 @@ const ITEMS = [
 ];
 
 describe("ListView", () => {
+  it("renders a status leading through the option renderer without duplicating its selection mark", () => {
+    render(<ListView aria-label="Tasks" selectedKeys={["1"]}><ListRow id="1" title="Alpha" subtitle="Work has started" leading={{ kind: "status", category: "in-progress" }} /></ListView>);
+    const row = screen.getByRole("row");
+    expect(row.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
+    expect(row.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(row.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "status");
+    expect(row.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
+    expect(row.querySelector('[data-slot="option-description"]')).toHaveTextContent("Work has started");
+    expect(row.querySelectorAll('[data-slot="option-selection"]')).toHaveLength(1);
+  });
+
   it("renders rows and reports selection", () => {
     const onSelectionChange = vi.fn();
     render(

@@ -87,6 +87,14 @@ const [open, setOpen] = useState(false);
 <Popover placement="top" aria-label="Details">…</Popover>
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<PopoverTrigger><Button>Details</Button><Popover>Ready for review.</Popover></PopoverTrigger>
+```
+
 ## Tokens
 
 - `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -100,3 +108,106 @@ const [open, setOpen] = useState(false);
 - [Menu](/design/components/menu.md)
 - [Tooltip](/design/components/tooltip.md)
 - [Dialog](/design/components/dialog.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ]
+    },
+    "className": {
+      "type": "string",
+      "description": "Classes for the popover surface (padding defaults to `p-3`)."
+    },
+    "isOpen": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "offset": {
+      "type": "number",
+      "description": "The additional offset applied along the main axis between the element and its\nanchor element.",
+      "default": 8
+    },
+    "placement": {
+      "type": "string",
+      "enum": [
+        "top",
+        "end",
+        "bottom",
+        "bottom left",
+        "bottom right",
+        "bottom start",
+        "bottom end",
+        "top left",
+        "top right",
+        "top start",
+        "top end",
+        "left",
+        "left top",
+        "left bottom",
+        "start",
+        "start top",
+        "start bottom",
+        "right",
+        "right top",
+        "right bottom",
+        "end top",
+        "end bottom"
+      ],
+      "description": "The placement of the element with respect to its anchor element.",
+      "default": "bottom"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `popover/placements` — Placements
+- `popover/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.

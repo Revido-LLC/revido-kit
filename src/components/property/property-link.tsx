@@ -1,0 +1,41 @@
+"use client";
+
+import { useContext, useRef, useState } from "react";
+import { cn } from "../../lib/cn";
+import { Button } from "../button/button";
+import { TextField } from "../input/text-field";
+import { Popover } from "../popover/popover";
+import { PropertyControlContext } from "./property-field";
+
+export interface PropertyLinkProps {
+  label: string;
+  /** A URL or a short reference such as a branch name. */
+  value: string;
+  onChange: (value: string) => void;
+  /** Existing auto-save consumers can commit on editor blur. */
+  onBlur?: () => void;
+  placeholder?: string;
+  emptyLabel?: string;
+  isDisabled?: boolean;
+  isRequired?: boolean;
+}
+
+/**
+ * Ghost link/reference value with a compact TextField popover. Use inside
+ * PropertyField for preview URLs, branches and evidence links; use Link for
+ * navigation without editing and TextField for conventional forms.
+ */
+export function PropertyLink({ label, value, onChange, onBlur, placeholder = "https://…", emptyLabel = "Add link", isDisabled, isRequired }: PropertyLinkProps) {
+  const controlId = useContext(PropertyControlContext);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const display = value.trim().replace(/^https?:\/\//i, "").replace(/\/$/, "");
+  return <span data-slot="property-link" className="min-w-0">
+    <Button ref={triggerRef} id={controlId} variant="ghost" size="sm" aria-label={`Edit ${label}`} title={value || emptyLabel} aria-haspopup="dialog" aria-expanded={open} disabled={isDisabled} onPress={() => setOpen(true)} className={cn("h-control-compact max-w-full min-w-0 justify-start rounded-control px-2 text-xs leading-4 font-normal", !display && "text-foreground-tertiary")}>
+      <span className="truncate">{display || emptyLabel}</span>
+    </Button>
+    <Popover triggerRef={triggerRef} isOpen={open} onOpenChange={setOpen} aria-label={`Edit ${label}`} placement="bottom start" className="w-64 p-2">
+      <TextField aria-label={label} value={value} onChange={onChange} onBlur={onBlur} autoFocus isRequired={isRequired} placeholder={placeholder} inputClassName="h-control-compact text-xs" onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); onBlur?.(); setOpen(false); } }} />
+    </Popover>
+  </span>;
+}

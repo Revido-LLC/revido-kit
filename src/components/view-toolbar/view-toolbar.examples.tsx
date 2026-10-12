@@ -1,3 +1,5 @@
+"use client";
+
 import { Download, LayoutGrid, List } from "lucide-react";
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
@@ -5,12 +7,12 @@ import { Button } from "../button/button";
 import { FilterButton, FilterChips, type FilterValue } from "../filter-bar/filter-bar";
 import { DEMO_FIELDS } from "../filter-bar/view-controls.demo";
 import { SearchField } from "../search-field/search-field";
-import { DisplayOptions, type DisplayValue } from "../display-options/display-options";
+import { DisplayOptions, type DisplayChoice, type DisplayValue } from "../display-options/display-options";
 import { ViewToolbar } from "./view-toolbar";
 
-const LAYOUTS = [
-  { id: "board", label: "Board", icon: <LayoutGrid /> },
-  { id: "list", label: "List", icon: <List /> },
+const LAYOUTS: DisplayChoice[] = [
+  { id: "board", label: "Board", leading: { kind: "icon", icon: <LayoutGrid /> } },
+  { id: "list", label: "List", leading: { kind: "icon", icon: <List /> } },
 ];
 const ORDERINGS = [{ id: "updated", label: "Updated" }, { id: "priority", label: "Priority" }];
 const DISPLAY_DEFAULT: DisplayValue = { layout: "board", ordering: { field: "updated", direction: "desc" }, properties: [] };
@@ -24,7 +26,7 @@ function ListToolbar({ withChips = false, withExport = false }: { withChips?: bo
   return (
     <ViewToolbar
       aria-label="Task filters"
-      className={withExport ? "w-full sm:min-w-[40rem]" : "w-full"}
+      className={withExport ? "w-full sm:min-w-160" : "w-full"}
       filters={<FilterChips fields={DEMO_FIELDS} value={filters} onChange={setFilters} />}
       display={
         <DisplayOptions layouts={LAYOUTS} orderings={ORDERINGS} value={display} defaultValue={DISPLAY_DEFAULT} onChange={setDisplay} />
@@ -37,8 +39,22 @@ function ListToolbar({ withChips = false, withExport = false }: { withChips?: bo
   );
 }
 
+function CompactToolbar() {
+  const [query, setQuery] = useState("");
+  const [filters, setFilters] = useState<FilterValue>({});
+  const [display, setDisplay] = useState<DisplayValue>(DISPLAY_DEFAULT);
+  return (
+    <ViewToolbar aria-label="Task filters" className="w-full flex-nowrap"
+      display={<DisplayOptions layouts={LAYOUTS} orderings={ORDERINGS} value={display} defaultValue={DISPLAY_DEFAULT} onChange={setDisplay} />}>
+      <SearchField aria-label="Search tasks" placeholder="Search" size="compact" value={query} onChange={setQuery} className="min-w-0 flex-1 basis-0" />
+      <FilterButton fields={DEMO_FIELDS} value={filters} onChange={setFilters} />
+    </ViewToolbar>
+  );
+}
+
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <CompactToolbar />,
     component: "ViewToolbar",
     category: "layout",
     status: "stable",
@@ -91,5 +107,7 @@ export const { meta, examples } = defineExamples(
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
 </ViewToolbar>`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ViewToolbar aria-label="Draft filters"><SearchField aria-label="Search drafts" /></ViewToolbar>), code: "<ViewToolbar aria-label=\"Draft filters\"><SearchField aria-label=\"Search drafts\" /></ViewToolbar>" },
   ],
 );

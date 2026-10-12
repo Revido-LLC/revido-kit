@@ -12,9 +12,9 @@ const FIELDS: FilterField[] = [
     label: "Status",
     group: "Properties",
     options: [
-      { value: "todo", label: "Todo", count: 2 },
-      { value: "doing", label: "In progress", count: 5 },
-      { value: "done", label: "Done", count: 9 },
+      { value: "todo", label: "Todo", count: 2, leading: { kind: "status", category: "todo" } },
+      { value: "doing", label: "In progress", count: 5, leading: { kind: "status", category: "in-progress" } },
+      { value: "done", label: "Done", count: 9, leading: { kind: "status", category: "done" } },
     ],
   },
   {
@@ -54,6 +54,25 @@ const fieldsPane = () => within(screen.getByPlaceholderText("Filter…").closest
 const valuesPane = () => within(document.querySelector<HTMLElement>('[data-slot="filter-values"]')!);
 
 describe("FilterBar", () => {
+  it("keeps the status leading consistent in a chip and checked value row", () => {
+    render(<Harness initial={{ status: { values: ["doing"] } }} />);
+    const chip = screen.getByRole("group", { name: /Status is In progress/ });
+    const chipLeading = within(chip).getByRole("button", { name: "In progress" }).querySelector('[data-slot="option-leading"]');
+    expect(chipLeading).toHaveClass("size-4");
+    expect(chipLeading).toHaveAttribute("data-kind", "status");
+    expect(chipLeading?.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
+    press(screen.getByRole("button", { name: "Filter, 1 active" }));
+    const row = valuesPane().getByRole("option", { name: /In progress/ });
+    expect(row).toHaveAttribute("aria-checked", "true");
+    expect(row.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
+    expect(row.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(row.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
+    expect(row.querySelectorAll('[data-slot="option-selection"]')).toHaveLength(1);
+    expect(row.querySelector('[data-slot="option-item-content"]')?.firstElementChild).toHaveAttribute("data-slot", "option-selection");
+    expect(row.querySelector('[data-slot="option-selection"]')).toHaveAttribute("data-mode", "multiple");
+    expect(row).toHaveTextContent("5");
+  });
+
   it("shows fields on the left and the highlighted field's values on the right", () => {
     render(<Harness />);
     press(screen.getByRole("button", { name: "Filter" }));

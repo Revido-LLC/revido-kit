@@ -28,10 +28,13 @@ period use DateRangePicker; for an always-visible month use Calendar.
 
 ## Keyboard
 
+- Ghost: Enter / Space / ↓ — open calendar and date fields
 - ↑ / ↓ — change segment
 - Type digits — fill segment
 - ← / → — move between segments
-- Alt + ↓ — open calendar
+- Enter in popover fields — done
+- Escape — close and return focus
+- Outline: Alt + ↓ — open calendar
 
 ## Props
 
@@ -40,10 +43,14 @@ period use DateRangePicker; for an always-visible month use Calendar.
 | `className` | `string` |  | Classes for the root (label + field + help). |
 | `controlClassName` | `string` |  | Classes for the bordered field. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
-| `displayFormat` | `DisplayFormat` | `"numeric"` | How the chosen date reads when the field isn't being edited. `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL). `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only). `day-month`: "26 Sep, 2026". Focusing the field always shows the typeable segments, so typing and screen readers work the same in every format. |
+| `displayFormat` | `DisplayFormat` | `"numeric"` | How the chosen date reads when the field isn't being edited. `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL). `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only). `day-month`: "26 Sep, 2026". Outline fields expose segments on focus; ghost controls open a popover containing the typeable segments. |
+| `emptyLabel` | `string` | `"Add date"` | Empty ghost trigger text; typing is available inside the popover. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
+| `onCommit` | `((value: DateValue) => void)` |  | Final value when ghost editing closes, including calendar selection and Clear. |
 | `size` | `FieldSize` | `"md"` | `md` 32px (default) or `compact` 28px. |
+| `suffix` | `ReactNode` |  | Quiet context inside the control, before its calendar action (for example Auto). |
+| `variant` | `"outline" \| "ghost"` | `"outline"` | Outline form field or chip-less ghost value in a property rail. |
 | `autoComplete` | `string` |  | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `defaultValue` | `T` |  | The default value (uncontrolled). |
@@ -88,6 +95,23 @@ Shown when the field isn't being edited; focus it to type.
 <DatePicker label="Deadline" minValue={start} errorMessage="Pick a date after the start." />
 ```
 
+### Static anatomy
+
+A literal starting point; bind selection and validation in the consuming app.
+
+```tsx
+<DateRangePicker label="Dates" />
+```
+
+### Ghost rail values
+
+Press the value to open date fields above the calendar. Clear or Done closes the popover; Escape returns focus.
+
+```tsx
+<DatePicker aria-label="QA due" variant="ghost" emptyLabel="Add date" size="compact" suffix={<span className="text-2xs text-foreground-tertiary">Auto</span>} />
+<DateRangePicker aria-label="Dates" variant="ghost" size="compact" />
+```
+
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
@@ -102,3 +126,178 @@ Shown when the field isn't being edited; focus it to type.
 
 - [Calendar](/design/components/calendar.md)
 - RangeCalendar (not in the Kit yet)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `suffix`, `label`, `description`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string",
+      "description": "Classes for the root (label + field + help)."
+    },
+    "controlClassName": {
+      "type": "string",
+      "description": "Classes for the bordered field."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "md",
+        "compact"
+      ],
+      "description": "`md` 32px (default) or `compact` 28px.",
+      "default": "md"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "outline",
+        "ghost"
+      ],
+      "description": "Outline form field or chip-less ghost value in a property rail.",
+      "default": "outline"
+    },
+    "emptyLabel": {
+      "type": "string",
+      "description": "Empty ghost trigger text; typing is available inside the popover.",
+      "default": "Add date"
+    },
+    "suffix": {
+      "x-kit": "node",
+      "description": "Quiet context inside the control, before its calendar action (for example Auto)."
+    },
+    "displayFormat": {
+      "type": "string",
+      "enum": [
+        "numeric",
+        "month-day",
+        "day-month"
+      ],
+      "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
+      "default": "numeric"
+    },
+    "form": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "value": {
+      "$ref": "#/definitions/shared1"
+    },
+    "defaultValue": {
+      "$ref": "#/definitions/shared1"
+    },
+    "id": {
+      "type": "string"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isReadOnly": {
+      "type": "boolean"
+    },
+    "isRequired": {
+      "type": "boolean"
+    },
+    "isOpen": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "label": {
+      "x-kit": "node",
+      "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One short sentence of help under the control."
+    },
+    "errorMessage": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ],
+      "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "definitions": {
+    "shared1": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "x-kit-unsupported": "Unresolved generic T requires an app binding."
+        }
+      ]
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onCommit",
+    "payload": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "x-kit-unsupported": "ZonedDateTime is a runtime object, not a JSON object."
+        },
+        {
+          "x-kit-unsupported": "CalendarDate is a runtime object, not a JSON object."
+        },
+        {
+          "x-kit-unsupported": "CalendarDateTime is a runtime object, not a JSON object."
+        }
+      ]
+    }
+  },
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `date-picker/compact-and-invalid#compact` — Compact and invalid
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onCommit.payload` — ZonedDateTime is a runtime object, not a JSON object.
+- `onCommit.payload` — CalendarDate is a runtime object, not a JSON object.
+- `onCommit.payload` — CalendarDateTime is a runtime object, not a JSON object.
+- `onCommit` — Event handlers are not settable props; use component events/actions with an app binding.
+- `value` — Unresolved generic T requires an app binding.
+- `defaultValue` — Unresolved generic T requires an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.

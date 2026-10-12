@@ -42,7 +42,13 @@
       "types": "./eslint/restrictions.d.ts",
       "default": "./eslint/restrictions.js"
     },
-    "./editor": "./src/editor/index.ts"
+    "./editor": "./src/editor/index.ts",
+    "./editor/codec": "./src/editor/codec/index.ts",
+    "./manifest": "./src/manifest/index.ts",
+    "./manifest.json": "./src/generated/manifest.json",
+    "./agent": "./src/agent/index.ts",
+    "./compose": "./src/compose/index.ts",
+    "./compose/editor": "./src/compose/editor-component-map.ts"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
@@ -89,6 +95,27 @@
       "./editor": {
         "types": "./dist/editor/index.d.ts",
         "default": "./dist/editor/index.js"
+      },
+      "./editor/codec": {
+        "types": "./dist/editor/codec/index.d.ts",
+        "default": "./dist/editor/codec/index.js"
+      },
+      "./manifest": {
+        "types": "./dist/manifest/index.d.ts",
+        "default": "./dist/manifest/index.js"
+      },
+      "./manifest.json": "./dist/generated/manifest.json",
+      "./agent": {
+        "types": "./dist/agent/index.d.ts",
+        "default": "./dist/agent/index.js"
+      },
+      "./compose": {
+        "types": "./dist/compose/index.d.ts",
+        "default": "./dist/compose/index.js"
+      },
+      "./compose/editor": {
+        "types": "./dist/compose/editor-component-map.d.ts",
+        "default": "./dist/compose/editor-component-map.js"
       }
     }
   },

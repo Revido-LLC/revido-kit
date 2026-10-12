@@ -72,6 +72,8 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       "Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border."),
     color("background-sunken", "color.background.sunken", n(100), n(975),
       "Recessed areas inside a surface: table headers, wells, code blocks."),
+    color("background-input-subtle", "color.background.inputSubtle", n(50), n(925),
+      "Quiet resting inputs inside raised panels; a small sunken step that lifts on focus."),
     color("background-hover", "color.background.hover", ink(4.5), white(6),
       "Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface."),
     color("background-active", "color.background.active", ink(8), white(10),

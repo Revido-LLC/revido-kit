@@ -3,14 +3,13 @@
   "name": "split-button",
   "type": "registry:ui",
   "title": "SplitButton",
-  "description": "One pill with a primary action and a menu of related options. Reusable for copy, save, export, create and merge.",
+  "description": "Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.",
   "dependencies": [
     "@revido-llc/kit"
   ],
   "registryDependencies": [
     "button",
     "menu",
-    "copy-page-menu",
     "toaster"
   ],
   "files": [

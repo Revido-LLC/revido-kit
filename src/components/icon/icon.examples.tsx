@@ -1,4 +1,7 @@
+"use client";
+
 import { Bell, Inbox, Settings, Sparkles } from "lucide-react";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { Icon, ICON_SIZES, ICON_TONES, type IconSize, type IconTone } from "./icon";
@@ -7,13 +10,20 @@ import { IconTile, type IconTileShape, type IconTileSize, type IconTileVariant }
 const TILE_SIZES = ["sm", "md", "lg"] as const;
 const SHAPES = ["square", "circle"] as const;
 const VARIANTS = ["soft", "outline", "solid"] as const;
+const TILE_ROWS = SHAPES.flatMap((shape) => VARIANTS.map((variant) => ({ shape, variant })));
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => (
+      <div className="flex items-center gap-4">
+        {(["default", "secondary", "primary", "success", "danger"] as const).map((tone) => <Icon key={tone} as={Inbox} size="md" tone={tone} label={`${tone} inbox`} />)}
+        <IconTile as={Sparkles} tone="primary" label="AI assistance" />
+      </div>
+    ),
     component: "Icon",
     subcomponents: ["IconTile"],
     category: "data-display",
-    status: "beta",
+    status: "stable",
     description: "Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels.",
     whenToUse: [
       "Icon beside text, in a labelled action, or as a standalone labelled image.",
@@ -50,18 +60,12 @@ export const { meta, examples } = defineExamples(
       name: "Sizes × tones",
       description: "12 / 14 / 16 / 20 / 24px glyphs use non-scaling 1.25 / 1.5 / 1.75px strokes.",
       render: () => (
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap gap-4 text-xs text-foreground-tertiary">
-            <span className="w-8">Size</span>
-            {ICON_TONES.map((tone) => <span key={tone} className="w-16">{tone}</span>)}
-          </div>
-          {ICON_SIZES.map((size) => (
-            <div key={size} className="flex flex-wrap items-center gap-4">
-              <span className="w-8 text-xs text-foreground-tertiary">{size}</span>
-              {ICON_TONES.map((tone) => <span key={tone} className="flex w-16 items-center"><Icon as={Inbox} size={size} tone={tone} label={`${size} ${tone}`} /></span>)}
-            </div>
-          ))}
-        </div>
+        <ExampleMatrix
+          label="Icon sizes and tones"
+          rows={ICON_SIZES}
+          columns={ICON_TONES}
+          renderCell={(size, tone) => <Icon as={Inbox} size={size} tone={tone} label={`${size} ${tone}`} />}
+        />
       ),
       code: `<Icon as={Inbox} />\n<Icon as={Sparkles} size="xl" tone="primary" label="AI assistance" />`,
     },
@@ -69,14 +73,13 @@ export const { meta, examples } = defineExamples(
       name: "Tile shapes × variants",
       description: "Soft tints, outlined markers and solid fills, with square or circular containers.",
       render: () => (
-        <div className="flex flex-col gap-4">
-          {SHAPES.flatMap((shape) => VARIANTS.map((variant) => (
-            <div key={`${shape}-${variant}`} className="flex flex-wrap items-center gap-3">
-              <span className="w-24 text-xs text-foreground-tertiary">{shape} / {variant}</span>
-              {ICON_TONES.map((tone) => <IconTile key={tone} as={Sparkles} shape={shape} variant={variant} tone={tone} label={`${tone} ${shape} ${variant}`} />)}
-            </div>
-          )))}
-        </div>
+        <ExampleMatrix
+          label="IconTile shapes, variants and tones"
+          rows={TILE_ROWS}
+          columns={ICON_TONES}
+          rowLabel={({ shape, variant }) => `${shape} / ${variant}`}
+          renderCell={({ shape, variant }, tone) => <IconTile as={Sparkles} shape={shape} variant={variant} tone={tone} label={`${tone} ${shape} ${variant}`} />}
+        />
       ),
       code: `<IconTile as={Inbox} tone="primary" />\n<IconTile as={Check} tone="success" shape="circle" variant="solid" />`,
     },
@@ -84,11 +87,16 @@ export const { meta, examples } = defineExamples(
       name: "Tile sizes",
       description: "24 / 32 / 40px containers use 12 / 16 / 20px glyphs by default.",
       render: () => (
-        <div className="flex items-center gap-4">
-          {TILE_SIZES.map((size) => <IconTile key={size} as={Inbox} size={size} tone="primary" label={`${size} tile`} />)}
-        </div>
+        <ExampleMatrix label="IconTile sizes" rows={TILE_SIZES} columns={["Marker"] as const}
+          renderCell={(size) => <IconTile as={Inbox} size={size} tone="primary" label={`${size} tile`} />} />
       ),
       code: `<IconTile as={Inbox} size="sm" />\n<IconTile as={Inbox} size="lg" />`,
+    },
+    {
+      name: "Named glyphs",
+      description: "Registered Lucide kebab names compose from JSON without importing components.",
+      render: () => <Icon name="inbox" label="Inbox" />,
+      code: `<Icon name="inbox" label="Inbox" />\n<IconTile name="folder-open" tone="primary" label="Projects" />`,
     },
     {
       name: "In context",

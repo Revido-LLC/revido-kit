@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { parseDate } from "@internationalized/date";
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { I18nProvider } from "react-aria-components";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DatePicker, DateRangePicker } from "./date-picker";
@@ -12,6 +12,41 @@ const segmentText = (group: HTMLElement) =>
   Array.from(group.querySelectorAll('[data-type]'), (segment) => segment.textContent).join("");
 
 describe("DatePicker", () => {
+  it("commits the selected calendar value once when ghost editing closes, and commits null for Clear", () => {
+    const commit = vi.fn();
+    render(<DatePicker aria-label="QA due" variant="ghost" defaultValue={parseDate("2026-10-09")} onCommit={commit} />);
+    const trigger = screen.getByRole("button", { name: "QA due" });
+    fireEvent.click(trigger);
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: /October 20, 2026/ }));
+    expect(commit).toHaveBeenCalledExactlyOnceWith(parseDate("2026-10-20"));
+    fireEvent.click(trigger);
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Clear" }));
+    expect(commit).toHaveBeenCalledTimes(2);
+    expect(commit).toHaveBeenLastCalledWith(null);
+  });
+
+  it("scrolls inside its popover so the footer stays within a height-capped card", () => {
+    render(<DatePicker aria-label="QA due" variant="ghost" />);
+    fireEvent.click(screen.getByRole("button", { name: "QA due" }));
+    const card = screen.getByRole("dialog").parentElement!;
+    expect(card).toHaveClass("overflow-y-auto", "overscroll-contain");
+  });
+
+  it("does not commit an invalid ghost value when Escape closes editing", () => {
+    const commit = vi.fn();
+    render(<DatePicker aria-label="QA due" variant="ghost" isInvalid defaultValue={parseDate("2026-10-09")} onCommit={commit} />);
+    fireEvent.click(screen.getByRole("button", { name: "QA due" }));
+    expect(within(screen.getByRole("dialog")).getByRole("button", { name: "Done" })).toBeDisabled();
+    fireEvent.keyDown(within(screen.getByRole("dialog")).getAllByRole("spinbutton")[0]!, { key: "Escape" });
+    expect(commit).not.toHaveBeenCalled();
+  });
+  it("keeps quiet suffix context inside the date control before its calendar action", () => {
+    const { container } = render(<DatePicker aria-label="QA due" variant="ghost" suffix={<span>Auto</span>} />);
+    const suffix = screen.getByText("Auto");
+    expect(suffix.closest('[data-slot="date-picker"]')).toBe(container.firstChild);
+    expect(suffix.parentElement?.querySelector('[data-slot="date-display"]')).toHaveTextContent("Add date");
+    expect(suffix.closest("button")).toBeNull();
+  });
   it("shows the month-first display text for an unfocused value", () => {
     render(
       <I18nProvider locale="en-US">
@@ -94,9 +129,103 @@ describe("DatePicker", () => {
   it("defaults the playground locale to en-US with all locale options", () => {
     expect(meta.controls?.locale).toEqual({ type: "select", options: ["en-GB", "en-US", "nl-NL"], default: "en-US" });
   });
+
+  it("keeps outline as the default and uses a compact borderless trigger for ghost", () => {
+    const { rerender } = render(<DatePicker label="QA due" defaultValue={parseDate("2026-10-09")} size="compact" />);
+    expect(screen.getByRole("group", { name: "QA due" })).toHaveClass("border", "border-input", "h-control-compact");
+    rerender(<DatePicker label="QA due" variant="ghost" defaultValue={parseDate("2026-10-09")} size="compact" />);
+    const trigger = screen.getByRole("button", { name: "QA due" });
+    expect(trigger).toHaveClass("bg-transparent", "hover:bg-background-hover", "pressed:bg-background-active", "h-control-compact");
+    expect(trigger).not.toHaveClass("border", "border-input");
+    expect(screen.queryByRole("spinbutton")).toBeNull();
+  });
+
+  it("keeps the empty ghost value pressable on focus and moves typing into its popover", () => {
+    render(<DatePicker aria-label="QA due" variant="ghost" emptyLabel="Set QA due" size="compact" />);
+    const trigger = screen.getByRole("button", { name: "QA due" });
+    act(() => trigger.focus());
+    expect(within(trigger).getByText("Set QA due")).toBeVisible();
+    expect(screen.queryByRole("spinbutton")).toBeNull();
+    fireEvent.click(trigger);
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getAllByRole("spinbutton")).toHaveLength(3);
+    expect(within(dialog).getByRole("button", { name: "Done" })).toBeVisible();
+    expect(within(dialog).getByRole("button", { name: "Clear" })).toBeDisabled();
+  });
+
+  it.each(["Enter", " ", "ArrowDown"])("opens a ghost date with %s", (key) => {
+    render(<DatePicker aria-label="QA due" variant="ghost" />);
+    const trigger = screen.getByRole("button", { name: "QA due" });
+    act(() => trigger.focus());
+    fireEvent.keyDown(trigger, { key });
+    fireEvent.keyUp(trigger, { key });
+    expect(screen.getByRole("dialog")).toBeVisible();
+  });
+
+  it("restores the ghost trigger's focus when Escape dismisses its popover", async () => {
+    render(<DatePicker aria-label="QA due" variant="ghost" defaultValue={parseDate("2026-10-09")} />);
+    const trigger = screen.getByRole("button", { name: "QA due" });
+    act(() => trigger.focus());
+    fireEvent.click(trigger);
+    const day = within(screen.getByRole("dialog")).getAllByRole("spinbutton").find((segment) => segment.dataset.type === "day")!;
+    act(() => day.focus());
+    fireEvent.keyDown(day, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(screen.queryByRole("spinbutton")).toBeNull();
+  });
+
+  it("clears a ghost date from inside its popover", () => {
+    const onChange = vi.fn();
+    render(<DatePicker aria-label="QA due" variant="ghost" defaultValue={parseDate("2026-10-09")} onChange={onChange} />);
+    fireEvent.click(screen.getByRole("button", { name: "QA due" }));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Clear" }));
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(null);
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("uses the empty label only for an empty ghost field", () => {
+    const { rerender } = render(<DatePicker label="QA due" emptyLabel="Set QA due" />);
+    expect(document.querySelector('[data-slot="date-display"]')).toBeNull();
+    rerender(<DatePicker label="QA due" variant="ghost" emptyLabel="Set QA due" displayFormat="month-day" value={parseDate("2026-10-09")} />);
+    expect(document.querySelector('[data-slot="date-display"]')).toHaveTextContent("Oct 9th, 2026");
+    expect(screen.queryByText("Set QA due")).toBeNull();
+  });
+
+  it("types a ghost date inside the popover and closes it with Enter", () => {
+    const onChange = vi.fn();
+    render(<DatePicker label="QA due" variant="ghost" defaultValue={parseDate("2026-10-09")} onChange={onChange} />);
+    fireEvent.click(screen.getByRole("button", { name: "QA due" }));
+    const day = within(screen.getByRole("dialog")).getAllByRole("spinbutton").find((segment) => segment.dataset.type === "day")!;
+    fireEvent.keyDown(day, { key: "ArrowUp" });
+    expect(onChange).toHaveBeenLastCalledWith(parseDate("2026-10-10"));
+    fireEvent.keyDown(day, { key: "Enter" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("prevents a disabled or read-only ghost date from opening", () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<DatePicker aria-label="QA due" variant="ghost" onChange={onChange} isDisabled />);
+    const trigger = screen.getByRole("button", { name: "QA due" });
+    expect(trigger).toBeDisabled();
+    fireEvent.click(trigger);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    rerender(<DatePicker aria-label="QA due" variant="ghost" onChange={onChange} isReadOnly />);
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(onChange).not.toHaveBeenCalled();
+  });
 });
 
 describe("DateRangePicker", () => {
+  it("exposes the full ghost range on keyboard focus when its value is truncated", async () => {
+    render(<DateRangePicker aria-label="Dates" variant="ghost" defaultValue={{ start: parseDate("2026-10-01"), end: parseDate("2026-10-03") }} />);
+    const trigger = screen.getByRole("button", { name: "Dates" });
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => trigger.focus());
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("1 Oct, 2026 – 3 Oct, 2026");
+    expect(screen.queryByRole("spinbutton")).toBeNull();
+  });
   it("shows the day-first display text for both dates", () => {
     render(
       <I18nProvider locale="en-US">
@@ -127,5 +256,67 @@ describe("DateRangePicker", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: /October 5, 2026/ }));
     fireEvent.click(within(dialog).getByRole("button", { name: /October 8, 2026/ }));
     expect(onChange).toHaveBeenCalledWith({ start: parseDate("2026-10-05"), end: parseDate("2026-10-08") });
+  });
+
+  it("keeps both typeable dates inside the ghost range popover", () => {
+    render(<DateRangePicker aria-label="Dates" variant="ghost" emptyLabel="Add dates" size="compact" />);
+    const trigger = screen.getByRole("button", { name: "Dates" });
+    act(() => trigger.focus());
+    expect(within(trigger).getByText("Add dates")).toBeVisible();
+    expect(screen.queryByRole("spinbutton")).toBeNull();
+    fireEvent.click(trigger);
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getAllByRole("spinbutton")).toHaveLength(6);
+    expect(within(dialog).getByRole("group", { name: "Start date" })).toBeVisible();
+    expect(within(dialog).getByRole("group", { name: "End date" })).toBeVisible();
+    expect(dialog.querySelector('[data-slot="range-calendar"]')).toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: "Done" })).toBeVisible();
+  });
+
+  it.each(["Enter", " ", "ArrowDown"])("opens a ghost range with %s", (key) => {
+    render(<DateRangePicker aria-label="Dates" variant="ghost" />);
+    const trigger = screen.getByRole("button", { name: "Dates" });
+    act(() => trigger.focus());
+    fireEvent.keyDown(trigger, { key });
+    fireEvent.keyUp(trigger, { key });
+    expect(screen.getByRole("dialog")).toBeVisible();
+  });
+
+  it("types a range in the popover and restores trigger focus on Escape", async () => {
+    const onChange = vi.fn();
+    render(<DateRangePicker aria-label="Dates" variant="ghost" defaultValue={{ start: parseDate("2026-10-01"), end: parseDate("2026-10-03") }} onChange={onChange} />);
+    const trigger = screen.getByRole("button", { name: "Dates" });
+    act(() => trigger.focus());
+    fireEvent.click(trigger);
+    const end = within(screen.getByRole("dialog")).getByRole("group", { name: "End date" });
+    const day = within(end).getAllByRole("spinbutton").find((segment) => segment.dataset.type === "day")!;
+    act(() => day.focus());
+    fireEvent.keyDown(day, { key: "ArrowUp" });
+    expect(onChange).toHaveBeenLastCalledWith({ start: parseDate("2026-10-01"), end: parseDate("2026-10-04") });
+    fireEvent.keyDown(day, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it("picks a range from the ghost calendar without changing the range contract", () => {
+    const onChange = vi.fn();
+    render(<DateRangePicker label="Dates" variant="ghost" defaultValue={{ start: parseDate("2026-10-01"), end: parseDate("2026-10-03") }} onChange={onChange} />);
+    fireEvent.click(screen.getByRole("button", { name: "Dates" }));
+    const dialog = screen.getByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: /October 5, 2026/ }));
+    fireEvent.click(within(dialog).getByRole("button", { name: /October 8, 2026/ }));
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ start: parseDate("2026-10-05"), end: parseDate("2026-10-08") });
+  });
+
+  it("prevents a disabled ghost range from opening its calendar or changing its segments", () => {
+    const onChange = vi.fn();
+    render(<DateRangePicker label="Dates" variant="ghost" isDisabled value={{ start: parseDate("2026-10-01"), end: parseDate("2026-10-03") }} onChange={onChange} />);
+    const calendar = screen.getByRole("button", { name: "Dates" });
+    expect(calendar).toBeDisabled();
+    fireEvent.click(calendar);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.keyDown(calendar, { key: "ArrowDown" });
+    expect(screen.queryByRole("spinbutton")).toBeNull();
+    expect(onChange).not.toHaveBeenCalled();
   });
 });

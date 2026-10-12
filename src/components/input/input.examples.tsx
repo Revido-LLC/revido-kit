@@ -1,11 +1,15 @@
+"use client";
+
 import { Search } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { Label } from "../label/label";
 import { Input } from "./input";
 import { TextField } from "./text-field";
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <TextField className="w-full" label="Project name" placeholder="Website redesign" />,
     component: "Input",
     category: "forms",
     status: "stable",
@@ -70,11 +74,10 @@ export const { meta, examples } = defineExamples(
     {
       name: "States",
       render: () => (
-        <div className="flex w-72 flex-col gap-2">
-          <Input placeholder="Placeholder" aria-label="Placeholder" />
-          <Input defaultValue="Invalid value" aria-invalid aria-label="Invalid" />
-          <Input defaultValue="Disabled" disabled aria-label="Disabled" />
-        </div>
+        <ExampleMatrix label="Input states" rows={["Placeholder", "Invalid", "Disabled"] as const} columns={["Input"] as const}
+          renderCell={(state) => <Input className="w-72" aria-label={state} placeholder={state === "Placeholder" ? "Placeholder" : undefined}
+            defaultValue={state === "Invalid" ? "Invalid value" : state === "Disabled" ? "Disabled" : undefined}
+            aria-invalid={state === "Invalid" || undefined} disabled={state === "Disabled"} />} />
       ),
       code: `<Input aria-invalid />
 <Input disabled />`,

@@ -22,11 +22,16 @@ function AlwaysInputDemo() {
   );
 }
 
+function PreviewTitle() {
+  const [value, setValue] = useState("Acme rollout");
+  return <EditableTitle value={value} onChange={setValue} placeholder="Project name" className="text-lg" />;
+}
+
 export const { meta, examples } = defineExamples(
   {
     component: "EditableTitle",
     category: "forms",
-    status: "beta",
+    status: "stable",
     description: "Inline record title — always-on input or click-to-edit for peek headers.",
     whenToUse: [
       "Record names in peek / sheet headers.",
@@ -42,6 +47,7 @@ export const { meta, examples } = defineExamples(
     ],
     tokens: ["ring", "radius-control", "foreground-tertiary"],
     related: ["TextField", "Sheet", "Peek"],
+    preview: () => <PreviewTitle />,
     controls: {
       mode: { type: "select", options: ["clickToEdit", "input"], default: "clickToEdit" },
     },

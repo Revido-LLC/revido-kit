@@ -18,6 +18,11 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
 import type { Control, Example, ExamplesMeta } from "../src/lib/examples";
+import { literalValue, propsToJsonSchema, type PropsSchemaResult } from "./manifest/props-schema";
+import { buildManifest, renderCatalogs } from "./manifest/build-manifest";
+import { loadActionDeclarations } from "./manifest/action-declarations";
+import type { ManifestComponent } from "../src/manifest/types";
+import { READINESS_GAPS } from "../src/manifest/readiness-gaps";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = resolve(root, "src");
@@ -42,11 +47,14 @@ export interface RegistryExample {
   name: string;
   description?: string;
   code: string;
+  layout?: "center" | "fill";
 }
 
 export interface RegistryComponent {
   slug: string;
   component: string;
+  /** Public data models have no runtime component export. */
+  isTypeOnly?: boolean;
   /** Optional feature entry; absent for components from the core package. */
   importPath?: string;
   category: ExamplesMeta["category"];
@@ -63,6 +71,8 @@ export interface RegistryComponent {
   replacement?: string;
   controls: Record<string, Control>;
   hasPlayground: boolean;
+  hasPreview?: boolean;
+  playgroundLayout?: "center" | "fill";
   /** Examples file, relative to packages/kit. */
   source: string;
   examples: RegistryExample[];
@@ -80,8 +90,8 @@ export interface Registry {
 
 interface LoadedExamples {
   file: string;
-  meta: ExamplesMeta;
-  examples: Example[];
+  meta: ExamplesMeta & { playgroundLayout?: "center" | "fill" };
+  examples: (Example & { layout?: "center" | "fill" })[];
 }
 
 // ─── Discovery ──────────────────────────────────────────────────────────
@@ -126,6 +136,13 @@ export function toSlug(component: string): string {
     .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
     .replace(/([A-Z])([A-Z][a-z])/g, "$1-$2")
     .toLowerCase();
+}
+
+/** Resolve package entries by source directory, including nested editor blocks. */
+export function componentImportPath(source: string): string {
+  return source.replace(/\\/g, "/").startsWith("src/editor/")
+    ? "@revido-llc/kit/editor"
+    : "@revido-llc/kit";
 }
 
 // ─── Props via the TypeScript compiler API ──────────────────────────────
@@ -218,8 +235,10 @@ function propsOfType(type: ts.Type, checker: ts.TypeChecker): ts.Symbol[] {
 }
 
 export interface ComponentTypeInfo {
+  isTypeOnly?: boolean;
   docs?: string;
   props: PropDoc[];
+  manifestProps?: PropsSchemaResult;
 }
 
 /** Props + JSDoc for each named export of src/index.ts (or of a component folder's index.ts). */
@@ -241,13 +260,14 @@ export function extractComponentTypes(names: string[]): Map<string, ComponentTyp
     if (symbol.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
     const decl = symbol.valueDeclaration ?? symbol.declarations?.[0];
     if (!decl) continue;
-    const type = checker.getTypeOfSymbolAtLocation(symbol, decl);
+    const isTypeOnly = !(symbol.flags & ts.SymbolFlags.Value);
+    const type = isTypeOnly ? checker.getDeclaredTypeOfSymbol(symbol) : checker.getTypeOfSymbolAtLocation(symbol, decl);
     const signature = type.getCallSignatures()[0];
     const param = signature?.getParameters()[0];
     const props: PropDoc[] = [];
-    if (param) {
+    const propsType = param ? checker.getTypeOfSymbolAtLocation(param, decl) : isTypeOnly ? type : undefined;
+    if (propsType) {
       const defaults = sourceDefaults(decl);
-      const propsType = checker.getTypeOfSymbolAtLocation(param, decl);
       for (const prop of propsOfType(propsType, checker)) {
         const propDecl = prop.valueDeclaration ?? prop.declarations?.[0];
         const file = propDecl?.getSourceFile().fileName ?? "";
@@ -282,9 +302,26 @@ export function extractComponentTypes(names: string[]): Map<string, ComponentTyp
     props.sort((a, b) => order[a.source] - order[b.source] || Number(b.required) - Number(a.required) || a.name.localeCompare(b.name));
     // JSON has no `undefined`; drop empty optional fields so output is stable.
     result.set(name, {
+      ...(isTypeOnly ? { isTypeOnly: true } : {}),
       docs: docText(symbol, checker),
       props: props.map((p) => JSON.parse(JSON.stringify(p)) as PropDoc),
     });
+  }
+  // Finish every legacy props table before resolving extra schema types:
+  // TypeScript caches union/alias display order as types are visited.
+  for (const [name, info] of result) {
+    const symbol = exportsByName.get(name)!;
+    const manifestProps = propsToJsonSchema(program, symbol);
+    for (const prop of info.props) {
+      if (!prop.default || !manifestProps.schema.properties?.[prop.name]) continue;
+      const parsed = ts.createSourceFile("default.ts", `(${prop.default})`, ts.ScriptTarget.Latest);
+      const statement = parsed.statements[0];
+      if (statement && ts.isExpressionStatement(statement)) {
+        const literal = literalValue(statement.expression);
+        if (literal.ok) manifestProps.schema.properties[prop.name]!.default = literal.value;
+      }
+    }
+    info.manifestProps = manifestProps;
   }
   return result;
 }
@@ -384,12 +421,13 @@ function cell(text: string | undefined): string {
   return (text ?? "").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
 }
 
-function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, known: Set<string>): string {
+function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, known: Set<string>, agent: ManifestComponent): string {
+  c = { ...c, component: agent.name, slug: agent.slug, description: agent.description, whenToUse: agent.whenToUse, whenNotToUse: agent.whenNotToUse };
   const lines: string[] = [];
   lines.push(`# ${c.component}`, "", `> ${c.description}`, "");
   lines.push(`- Status: **${c.status}**${c.replacement ? ` — use \`${c.replacement}\` instead` : ""}`);
   lines.push(`- Category: ${CATEGORY_LABELS[c.category] ?? c.category}`);
-  const imports = [c.component, ...c.subcomponents].join(", ");
+  const imports = [c.isTypeOnly ? `type ${c.component}` : c.component, ...c.subcomponents].join(", ");
   lines.push(`- Import: \`import { ${imports} } from "${c.importPath ?? "@revido-llc/kit"}";\``);
   lines.push(`- Live docs: ${HUB}/components/${c.slug}`, "");
   if (c.docs) lines.push(c.docs, "");
@@ -437,6 +475,13 @@ function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, kn
     }
     lines.push("");
   }
+  lines.push("## Agent readiness", "", `- Readiness: **${agent.readiness}**`, `- Manifest import: \`import { manifest, getComponent } from "@revido-llc/kit/manifest";\``, `- Component entry: \`${agent.import}\``, "");
+  if (agent.slots.length) lines.push(`- Slots: ${agent.slots.map((slot) => `\`${slot}\``).join(", ")}`, "");
+  lines.push("### Props schema", "", "```json", JSON.stringify(agent.props, null, 2), "```", "");
+  if (agent.events.length) lines.push("### Events", "", "```json", JSON.stringify(agent.events, null, 2), "```", "");
+  if (agent.actions.length) lines.push("### Agent actions", "", "```json", JSON.stringify(agent.actions, null, 2), "```", "", "Commands validate shape only. The app authorizes and persists them; destructive actions always require a person.", "");
+  list("Candidates", agent.candidates.map((candidate) => `\`${candidate.id}\` — ${candidate.description}${candidate.unsupported ? ` (documented: ${candidate.unsupported})` : ""}`));
+  list("Unsupported props", agent.unsupported.map((prop) => `\`${prop.prop}\` — ${prop.reason}`));
   return `${lines.join("\n").trimEnd()}\n`;
 }
 
@@ -466,7 +511,10 @@ function renderLlms(components: RegistryComponent[]): string {
     lines.push(`### ${label}`, "");
     for (const c of items) {
       const status = c.status === "stable" ? "" : ` [${c.status}]`;
-      lines.push(`- [${c.component}](${HUB}/components/${c.slug}.md)${status}: ${c.description}`);
+      const entry = c.importPath
+        ? ` Import: \`import { ${[c.component, ...c.subcomponents].join(", ")} } from "${c.importPath}";\``
+        : "";
+      lines.push(`- [${c.component}](${HUB}/components/${c.slug}.md)${status}: ${c.description}${entry}`);
     }
     lines.push("");
   }
@@ -488,10 +536,12 @@ function renderExamplesModule(loaded: LoadedExamples[]): string {
     "/** An examples module with its control types erased (call `playground` with the control values). */",
     "export interface KitExamplesModule {",
     '  meta: Omit<ExamplesMeta, "playground" | "playgroundCode"> & {',
+    '    playgroundLayout?: "center" | "fill";',
+    "    preview?: () => ReactNode;",
     "    playground?: (values: never, setValues: (patch: Record<string, unknown>) => void) => ReactNode;",
     "    playgroundCode?: (values: never) => string;",
     "  };",
-    "  examples: Example[];",
+    '  examples: (Example & { layout?: "center" | "fill" })[];',
     "}",
     "",
     "/** slug → examples module, sorted by component name. */",
@@ -507,20 +557,23 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   // Editor examples belong to the hub; core export coverage stays independent
   // of the optional TipTap entry and its peers.
   const loaded = await loadExamples(true);
-  const types = extractComponentTypes(loaded.map((l) => l.meta.component));
+  const types = extractComponentTypes([...loaded.map((l) => l.meta.component), ...loaded.flatMap((l) => l.meta.subcomponents ?? [])]);
   const tokens = flattenTokens(JSON.parse(readFileSync(resolve(GENERATED, "tokens.json"), "utf8")));
 
   const components: RegistryComponent[] = loaded.map(({ file, meta, examples }) => {
     const info = types.get(meta.component);
+    const source = relative(root, file).replace(/\\/g, "/");
+    const importPath = componentImportPath(source);
     return JSON.parse(
       JSON.stringify({
         slug: toSlug(meta.component),
         component: meta.component,
-        ...(file === resolve(SRC, "editor/editor.examples.tsx") ? { importPath: "@revido-llc/kit/editor" } : {}),
+        ...(importPath !== "@revido-llc/kit" ? { importPath } : {}),
         category: meta.category,
         status: meta.status,
         description: meta.description,
         docs: info?.docs,
+        ...(info?.isTypeOnly ? { isTypeOnly: true } : {}),
         whenToUse: meta.whenToUse ?? [],
         whenNotToUse: meta.whenNotToUse ?? [],
         keyboard: meta.keyboard ?? [],
@@ -530,8 +583,10 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
         replacement: meta.replacement,
         controls: meta.controls ?? {},
         hasPlayground: typeof meta.playground === "function",
-        source: relative(root, file).replace(/\\/g, "/"),
-        examples: examples.map((e) => ({ name: e.name, description: e.description, code: e.code.trim() })),
+        hasPreview: typeof meta.preview === "function",
+        playgroundLayout: meta.playgroundLayout,
+        source,
+        examples: examples.map((e) => ({ name: e.name, description: e.description, code: e.code.trim(), layout: e.layout })),
         props: info?.props ?? [],
       }),
     ) as RegistryComponent;
@@ -543,9 +598,15 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
     foundations: readFoundations(),
   };
 
+  const version = (JSON.parse(readFileSync(resolve(root, "package.json"), "utf8")) as { version: string }).version;
+  const manifest = buildManifest(components, types, version, await loadActionDeclarations(SRC));
+  const catalogs = renderCatalogs(manifest);
   const known = new Set(components.map((c) => c.component));
-  const markdown = Object.fromEntries(components.map((c) => [c.slug, renderMarkdown(c, tokens, known)]));
-  const llms = renderLlms(components);
+  const markdown = Object.fromEntries(components.map((c) => [c.slug, renderMarkdown(c, tokens, known, manifest.components.find((entry) => entry.name === c.component)!)]));
+  const llms = renderLlms(components.map((c) => {
+    const entry = manifest.components.find((item) => item.name === c.component)!;
+    return { ...c, description: entry.description, whenToUse: entry.whenToUse, whenNotToUse: entry.whenNotToUse };
+  })) + '\nManifest: `import { manifest, getComponent, extendManifest } from "@revido-llc/kit/manifest";` (also `@revido-llc/kit/manifest.json`). Readiness: documented → composable → agent-actionable. Unsupported props always include a reason.\n';
 
   /** shadcn-compatible private registry items (`/design/r/<slug>.json`). */
   const shadcnItems = Object.fromEntries(
@@ -565,7 +626,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
           {
             path: `components/${c.slug}.tsx`,
             type: "registry:ui",
-            content: `// Install: pnpm add @revido-llc/kit\n// Docs: ${HUB}/components/${c.slug}\nimport { ${c.component} } from "${c.importPath ?? "@revido-llc/kit"}";\n\nexport function Example() {\n  return (\n${example
+            content: `// Install: pnpm add @revido-llc/kit\n// Docs: ${HUB}/components/${c.slug}\nimport { ${c.isTypeOnly ? `type ${c.component}` : c.component} } from "${c.importPath ?? "@revido-llc/kit"}";\n\nexport function Example() {\n  return (\n${example
               .split("\n")
               .map((line) => `    ${line}`)
               .join("\n")}\n  );\n}\n`,
@@ -575,7 +636,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
           category: c.category,
           status: c.status,
           docs: `${HUB}/components/${c.slug}`,
-          import: `import { ${c.component} } from "${c.importPath ?? "@revido-llc/kit"}";`,
+          import: `import { ${c.isTypeOnly ? `type ${c.component}` : c.component} } from "${c.importPath ?? "@revido-llc/kit"}";`,
         },
       };
       return [c.slug, `${JSON.stringify(item, null, 2)}\n`] as const;
@@ -603,6 +664,12 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   };
 
   const files: Record<string, string> = {
+    "manifest-unsupported.md": `# Manifest extraction gaps\n\nReadiness allow-list (shrink only): ${READINESS_GAPS.join(", ")}.\n\n${manifest.components.filter((component) => component.unsupported.length).map((component) => `## ${component.name}\n\n${component.unsupported.map((prop) => `- \`${prop.prop}\` — ${prop.reason}`).join("\n")}`).join("\n\n")}\n`,
+    // Agents consume this artifact over npm/MCP; compact JSON preserves every field within the byte budget.
+    "manifest.json": `${JSON.stringify(manifest)}\n`,
+    "manifest.ts": `// GENERATED by build-docs.ts — do not edit.\nimport type { KitManifest } from "../manifest/types";\n\nexport const manifest: KitManifest = JSON.parse(${JSON.stringify(JSON.stringify(manifest))}) as KitManifest;\n`,
+    "catalog/json-render.json": `${JSON.stringify(catalogs.jsonRender, null, 2)}\n`,
+    "catalog/a2ui.json": `${JSON.stringify(catalogs.a2ui, null, 2)}\n`,
     "registry.json": `${JSON.stringify(registry, null, 2)}\n`,
     "llms.txt": llms,
     "examples.ts": renderExamplesModule(loaded),

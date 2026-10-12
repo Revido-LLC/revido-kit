@@ -1,19 +1,40 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Inbox, Plus, type LucideIcon } from "lucide-react";
 import { m, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
-import { Button, Disclosure as AriaDisclosure, DisclosurePanel, Heading } from "react-aria-components";
+import { useId, useState, type ReactNode } from "react";
+import { Button as AriaButton, Disclosure as AriaDisclosure, DisclosurePanel, Heading } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { springs } from "../../motion";
 import { Badge } from "../badge/badge";
+import { Button } from "../button/button";
+import { Icon } from "../icon/icon";
+import { EmptyState } from "../empty-state/empty-state";
+import { Tooltip } from "../tooltip/tooltip";
+
+/** One item-creation action, shared by a list section header and its empty state. */
+export interface DisclosureAddAction {
+  label: string;
+  onPress: () => void;
+  isDisabled?: boolean;
+  disabledReason?: string;
+  shortcut?: string;
+}
 
 export interface DisclosureProps {
   title: ReactNode;
   count?: number;
   /** Independent header actions; pressing them never toggles the panel. */
   actions?: ReactNode;
-  /** @default true */
+  /** Extra independent header controls, alongside the standard list add action. */
+  headerActions?: ReactNode;
+  /** Icon add action in the header; also the EmptyState button when empty. */
+  addAction?: DisclosureAddAction;
+  /** Compact count-zero message. Defaults to "No {title} yet"; null suppresses it for an inline draft. */
+  emptyState?: ReactNode;
+  /** Icon for the compact count-zero EmptyState. Defaults to Inbox. */
+  emptyIcon?: LucideIcon;
+  /** Defaults to open without a count, otherwise count > 0. Explicit values always win. */
   defaultExpanded?: boolean;
   isExpanded?: boolean;
   onExpandedChange?: (expanded: boolean) => void;
@@ -30,12 +51,22 @@ export interface DisclosureProps {
  * Content stays mounted and hidden when collapsed. Use compact density for
  * property rails; use Tabs for switching views rather than collapsing them.
  * Height motion uses the app's LazyMotion features and respects reduced motion.
+ * Count zero starts collapsed unless defaultExpanded/isExpanded is supplied.
+ * An untouched, implicitly collapsed empty section opens when its first item arrives;
+ * user toggles and controlled state always win. Adding to an empty section opens
+ * its body so inline drafts are visible. When expanded, default density renders a
+ * stacked compact EmptyState with a secondary add button; compact density renders
+ * one muted rail line. Pass emptyState=null while an inline draft owns the body.
  */
 export function Disclosure({
   title,
   count,
   actions,
-  defaultExpanded = true,
+  headerActions,
+  addAction,
+  emptyState,
+  emptyIcon = Inbox,
+  defaultExpanded,
   isExpanded,
   onExpandedChange,
   density = "default",
@@ -45,34 +76,77 @@ export function Disclosure({
 }: DisclosureProps) {
   const reduceMotion = useReducedMotion();
   const compact = density === "compact";
+  const reasonId = useId();
+  const empty = count === 0;
+  const [expansion, setExpansion] = useState(() => ({
+    expanded: defaultExpanded ?? (count === undefined ? true : count > 0),
+    expandOnFirstItem: isExpanded === undefined && defaultExpanded === undefined && empty,
+  }));
+  // Only the implicit initial empty state can auto-open; a user decision is persistent.
+  if (expansion.expandOnFirstItem) {
+    if (isExpanded !== undefined || defaultExpanded !== undefined) {
+      setExpansion({ ...expansion, expandOnFirstItem: false });
+    } else if (count === undefined || count > 0) {
+      // Adjust before committing children so arriving data (or a no-count error body)
+      // never flashes hidden for a frame. This transition can happen only once.
+      setExpansion({ expanded: true, expandOnFirstItem: false });
+    }
+  }
+  const changeExpanded = (expanded: boolean) => {
+    setExpansion({ expanded: isExpanded === undefined ? expanded : expansion.expanded, expandOnFirstItem: false });
+    onExpandedChange?.(expanded);
+  };
+  const emptyMessage = emptyState === undefined ? `No ${typeof title === "string" ? title.toLowerCase() : "items"} yet` : emptyState;
+  const renderAdd = () => addAction ? (
+    <Tooltip content={addAction.isDisabled ? (addAction.disabledReason ?? addAction.label) : addAction.label} shortcut={addAction.shortcut}>
+      <Button
+        variant="ghost"
+        size="icon-xs"
+        aria-label={addAction.label}
+        aria-disabled={addAction.isDisabled || undefined}
+        aria-describedby={addAction.isDisabled && addAction.disabledReason ? reasonId : undefined}
+        onPress={() => {
+          if (addAction.isDisabled) return;
+          if (empty && !(isExpanded ?? expansion.expanded)) changeExpanded(true);
+          addAction.onPress();
+        }}
+        className="aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed"
+      >
+        <Icon as={Plus} />
+      </Button>
+    </Tooltip>
+  ) : null;
 
   return (
     <AriaDisclosure
       id={id}
-      defaultExpanded={defaultExpanded}
-      isExpanded={isExpanded}
-      onExpandedChange={onExpandedChange}
+      isExpanded={isExpanded ?? expansion.expanded}
+      onExpandedChange={changeExpanded}
       data-slot="disclosure"
       data-density={density}
-      className={cn("group min-w-0", className)}
+      className={cn("group/disclosure min-w-0", className)}
     >
       {({ isExpanded: expanded }) => (
         <>
-          <div className={cn("flex min-w-0 items-center gap-2", compact ? "px-4 py-2.5" : "px-6 py-3")}>
+          <div className={cn("flex min-w-0 items-center gap-2", compact ? "px-4 py-2" : "px-6 py-3")}>
             <Heading level={3} className="min-w-0 flex-1">
-              <Button
+              <AriaButton
                 slot="trigger"
                 className={cn(
-                  "flex h-control-compact max-w-full cursor-pointer items-center gap-2 rounded-control text-xs font-medium text-foreground-secondary outline-none",
+                  "flex min-h-control-compact max-w-full cursor-pointer items-center gap-2 rounded-control font-medium text-foreground-secondary outline-none",
+                  compact ? "text-xs" : "text-body",
                   "hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35",
                 )}
               >
-                <ChevronDown aria-hidden className="size-3.5 shrink-0 -rotate-90 transition-transform duration-(--duration-base) ease-standard group-data-[expanded]:rotate-0 motion-reduce:transition-none" />
-                <span className="truncate">{title}</span>
+                <ChevronDown aria-hidden className={cn("shrink-0 -rotate-90 transition-transform duration-(--duration-base) ease-standard group-data-[expanded]/disclosure:rotate-0 motion-reduce:transition-none", compact ? "size-3.5" : "size-4")} />
+                <span className="text-start whitespace-normal">{title}</span>
                 {count !== undefined ? <Badge size="sm" tone="neutral" aria-label={`${count} items`} className="tabular-nums">{count}</Badge> : null}
-              </Button>
+              </AriaButton>
             </Heading>
-            {actions ? <div data-slot="disclosure-actions" className="flex shrink-0 items-center gap-1">{actions}</div> : null}
+            {actions || headerActions || addAction ? <div data-slot="disclosure-actions" className="flex shrink-0 items-center gap-1">
+              {actions}{headerActions}
+              {addAction ? <span data-slot="disclosure-add" className="inline-flex">{renderAdd()}</span> : null}
+            </div> : null}
           </div>
           <DisclosurePanel data-slot="disclosure-panel" className="outline-none">
             <m.div
@@ -81,9 +155,13 @@ export function Disclosure({
               transition={reduceMotion ? { duration: 0 } : springs.panel}
               className="overflow-hidden"
             >
-              <div className={cn(compact ? "px-4 pb-3" : "px-6 pb-4")}>{children}</div>
+              <div className={cn(compact ? "px-4 pb-3" : "px-6 pb-4")}>
+                {empty && emptyMessage != null ? <div data-slot="disclosure-empty"><EmptyState icon={emptyIcon} title={emptyMessage} density={compact ? "inline" : "compact"} actionLabel={compact ? undefined : addAction?.label} onAction={compact ? undefined : addAction?.onPress} actionVariant="secondary" isActionDisabled={addAction?.isDisabled} actionDisabledReason={addAction?.disabledReason} /></div> : null}
+                {children}
+              </div>
             </m.div>
           </DisclosurePanel>
+          {addAction?.isDisabled && addAction.disabledReason ? <span id={reasonId} className="sr-only">{addAction.disabledReason}</span> : null}
         </>
       )}
     </AriaDisclosure>

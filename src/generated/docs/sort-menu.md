@@ -62,6 +62,14 @@ Change the order and watch the list and the button follow.
 </Toolbar>
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<SortMenu options={[{ id: "name", label: "Name" }]} value={{ field: "name", direction: "asc" }} defaultValue={{ field: "name", direction: "asc" }} />
+```
+
 ## Tokens
 
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
@@ -72,3 +80,327 @@ Change the order and watch the list and the button follow.
 - [FilterBar](/design/components/filter-bar.md)
 - [DisplayOptions](/design/components/display-options.md)
 - [Toolbar](/design/components/toolbar.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "directionLabels": {
+            "x-kit-unsupported": "Tuple requires positional schemas (only fixed ReactNode tuples are composable).",
+            "description": "Direction words for this field, e.g. [\"Oldest first\", \"Newest first\"]. Default ascending / descending."
+          },
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "meta": {
+            "type": "string",
+            "description": "Compact list-only metadata, such as a person's project or organization role."
+          },
+          "leading": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "icon"
+                  },
+                  "icon": {
+                    "type": "string",
+                    "enum": [
+                      "bell",
+                      "check",
+                      "chevron-down",
+                      "chevron-left",
+                      "chevron-right",
+                      "chevron-up",
+                      "circle-help",
+                      "clipboard",
+                      "file-text",
+                      "flag",
+                      "folder-kanban",
+                      "folder-open",
+                      "inbox",
+                      "info",
+                      "mail",
+                      "message-square",
+                      "minus",
+                      "octagon-alert",
+                      "pencil",
+                      "plus",
+                      "search",
+                      "settings",
+                      "sparkles",
+                      "trash-2",
+                      "user",
+                      "users",
+                      "x"
+                    ]
+                  },
+                  "tone": {
+                    "type": "string",
+                    "enum": [
+                      "primary",
+                      "success",
+                      "warning",
+                      "danger",
+                      "info",
+                      "secondary",
+                      "default",
+                      "tertiary"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "icon"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "status"
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "done",
+                      "backlog",
+                      "todo",
+                      "in-progress",
+                      "in-review",
+                      "cancelled",
+                      "blocked"
+                    ]
+                  },
+                  "color": {
+                    "type": "string"
+                  },
+                  "progress": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "category"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "avatar"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "src": {
+                    "type": "string"
+                  },
+                  "shape": {
+                    "type": "string",
+                    "enum": [
+                      "person",
+                      "company"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "color"
+                  },
+                  "color": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "color"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "priority"
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "low",
+                      "medium",
+                      "high",
+                      "urgent"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "level"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "shortcut": {
+            "type": "string"
+          },
+          "isDisabled": {
+            "type": "boolean"
+          },
+          "disabledReason": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "danger",
+              "default"
+            ]
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "value": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "desc",
+            "asc"
+          ]
+        }
+      },
+      "required": [
+        "field",
+        "direction"
+      ],
+      "additionalProperties": false
+    },
+    "defaultValue": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "desc",
+            "asc"
+          ]
+        }
+      },
+      "required": [
+        "field",
+        "direction"
+      ],
+      "additionalProperties": false,
+      "description": "The view's default order: the button shows the sort only when it differs, and \"Reset\" returns here."
+    },
+    "label": {
+      "type": "string",
+      "default": "Sort"
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "options",
+    "value",
+    "defaultValue"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "desc",
+            "asc"
+          ]
+        }
+      },
+      "required": [
+        "field",
+        "direction"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
+```
+
+## Candidates
+
+- `sort-menu/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `options[].directionLabels` — Tuple requires positional schemas (only fixed ReactNode tuples are composable).
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.

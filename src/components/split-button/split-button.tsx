@@ -61,7 +61,7 @@ const DIVIDERS = {
  * feedback, a transient success label and accessible error/toast feedback.
  *
  * Use Button for a single action, Menu for options without a primary action,
- * and Select for choosing a form value. CopyPageMenu is the docs-page preset.
+ * and Select for choosing a form value.
  */
 export function SplitButton({
   label,

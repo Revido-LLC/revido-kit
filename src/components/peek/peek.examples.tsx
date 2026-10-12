@@ -1,10 +1,11 @@
 "use client";
 
+import { PeekDescription, PeekTitle } from "./peek";
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { EditableTitle } from "../editable-title/editable-title";
-import { Peek, PeekBody, PeekClose, PeekFooter, PeekHeader, PeekTitle } from "./peek";
+import { Peek, PeekBody, PeekClose, PeekFooter, PeekHeader } from "./peek";
 
 function PeekDemo() {
   const [open, setOpen] = useState(false);
@@ -38,9 +39,10 @@ function PeekDemo() {
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <PeekDemo />,
     component: "Peek",
     category: "overlays",
-    status: "beta",
+    status: "stable",
     description: "Non-modal record peek — resizable, cookie-persisted width, Enter expands full width.",
     whenToUse: [
       "Space-to-peek on a list row (details beside the list).",
@@ -80,5 +82,7 @@ export const { meta, examples } = defineExamples(
   <PeekBody>…</PeekBody>
 </Peek>`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>), code: "<Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>" },
   ],
 );

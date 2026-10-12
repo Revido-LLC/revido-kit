@@ -1,4 +1,7 @@
+"use client";
+
 import { defineExamples } from "../../lib/examples";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { Button } from "../button/button";
 import { toast, Toaster } from "./toast";
 
@@ -11,6 +14,12 @@ const UNDO_ID = { toasterId: "kit-toast-undo" };
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => (
+      <>
+        <Toaster id="kit-toast-preview" />
+        <Button variant="outline" size="sm" onPress={() => toast.success("Project saved", { toasterId: "kit-toast-preview" })}>Show toast</Button>
+      </>
+    ),
     component: "Toaster",
     category: "feedback",
     status: "stable",
@@ -51,18 +60,15 @@ export const { meta, examples } = defineExamples(
       name: "Kinds",
       description: "Mount <Toaster /> once in the root layout.",
       render: () => (
-        <div className="flex flex-wrap gap-2">
+        <>
           <Toaster id={KINDS_ID.toasterId} />
-          <Button variant="outline" onPress={() => toast("Link copied", KINDS_ID)}>
-            Message
-          </Button>
-          <Button variant="outline" onPress={() => toast.success("Proposal sent", { ...KINDS_ID, description: "Acme will get an email." })}>
-            Success
-          </Button>
-          <Button variant="outline" onPress={() => toast.error("Couldn't save", { ...KINDS_ID, description: "Check your connection." })}>
-            Error
-          </Button>
-        </div>
+          <ExampleMatrix label="Toaster kinds" rows={["Message", "Success", "Error"] as const} columns={["Notification"] as const}
+            renderCell={(kind) => <Button variant="outline" onPress={() => {
+              if (kind === "Message") toast("Link copied", KINDS_ID);
+              else if (kind === "Success") toast.success("Proposal sent", { ...KINDS_ID, description: "Acme will get an email." });
+              else toast.error("Couldn't save", { ...KINDS_ID, description: "Check your connection." });
+            }}>Show toast</Button>} />
+        </>
       ),
       code: `toast("Link copied");
 toast.success("Proposal sent", { description: "Acme will get an email." });
@@ -86,5 +92,7 @@ toast.error("Couldn't save");`,
       ),
       code: `toast("Task archived", { action: { label: "Undo", onClick: restore } });`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Toaster />), code: "<Toaster />" },
   ],
 );

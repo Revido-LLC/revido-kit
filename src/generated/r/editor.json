@@ -3,14 +3,17 @@
   "name": "editor",
   "type": "registry:ui",
   "title": "Editor",
-  "description": "Selection formatting and / commands with canonical JSON and portable derived Markdown; no fixed toolbar.",
+  "description": "Selection formatting, project-configured references, inline media and / commands with canonical JSON and portable derived Markdown; no fixed toolbar.",
   "dependencies": [
     "@revido-llc/kit"
   ],
   "registryDependencies": [
     "popover",
     "toolbar",
-    "menu"
+    "menu",
+    "avatar",
+    "badge",
+    "switch"
   ],
   "files": [
     {

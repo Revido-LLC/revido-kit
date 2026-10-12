@@ -1,0 +1,151 @@
+# KanbanBoard
+
+> Horizontally scrolling workflow lanes. Nest KanbanColumn with name/count and WorkItemKanbanCard with title inside KanbanBoard; use Page bleed fill when the board owns page scrolling.
+
+- Status: **stable**
+- Category: Layout
+- Import: `import { KanbanBoard, KanbanColumn, KanbanEmptyState, KanbanCard, KanbanCardHeader, KanbanCardTitle, KanbanCardTags, KanbanCardTag, KanbanCardFooter, KanbanCardMenuButton, WorkItemKanbanCard } from "@revido-llc/kit";`
+- Live docs: /design/components/kanban-board
+
+The horizontal board scroller. Use inside Page bleed fill for edge-to-edge
+lanes; first/last lanes and snap positions retain the 16px / md:24px gutter.
+In an inset Page the existing gutter is preserved without double padding.
+Arrow keys scroll one lane; Home/End reach the ends when the board itself
+is focused. Card controls keep their own keyboard events. Lanes own vertical
+scrolling; drag/drop sensors and mutations belong to the consuming app.
+
+## When to use
+
+- Workflow boards with a status lane per column, inside Page bleed fill.
+- Use KanbanEmptyState for empty lanes and isOver/isDragging/isSelected to reflect app-owned drag and selection state.
+
+## When not to use
+
+- Tables or grouped task lists.
+- Drag/drop sensors or business mutations — the consuming app owns those.
+
+## Keyboard
+
+- Tab focuses the board or its card controls.
+- ArrowLeft/ArrowRight scroll one column when the board is focused; Home/End reach the ends.
+- Card and drag controls retain their own keyboard events.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `fill` | `boolean` | `true` | Own scrolling within the available panel height. Default true. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Workflow board
+
+```tsx
+<Page bleed fill>
+  <KanbanBoard aria-label="Project delivery">
+    <KanbanColumn name="Todo" count={items.length} addAction={{ label: "Add to Todo", onPress: addItem }}>
+      {items.map(item => <WorkItemKanbanCard key={item.id} title={item.name} />)}
+    </KanbanColumn>
+  </KanbanBoard>
+</Page>
+```
+
+### Card states
+
+```tsx
+<KanbanCard isSelected={selected} isDragging={isDragging} setNodeRef={setNodeRef} tabIndex={0}>
+  <KanbanCardTitle>Client portal</KanbanCardTitle>
+</KanbanCard>
+```
+
+### Drop and empty states
+
+```tsx
+<KanbanColumn name="Doing" count={0} statusIcon="in-progress" setNodeRef={setNodeRef} isOver={isOver}>
+  <KanbanEmptyState isOver={isOver} message="No items" onAction={addItem} actionLabel="Add item" />
+</KanbanColumn>
+```
+
+### Literal anatomy 1
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<KanbanBoard aria-label="Delivery"><KanbanColumn name="Todo" count={1}><WorkItemKanbanCard title="Draft proposal" /></KanbanColumn><KanbanColumn name="Done" count={0}><KanbanEmptyState message="No completed items" /></KanbanColumn></KanbanBoard>
+```
+
+### Literal anatomy 2
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<KanbanCard><KanbanCardHeader id="TASK-1" /><KanbanCardTitle>Draft proposal</KanbanCardTitle><KanbanCardTags><KanbanCardTag>Design</KanbanCardTag></KanbanCardTags><KanbanCardFooter>3 points</KanbanCardFooter></KanbanCard>
+```
+
+### Literal anatomy 3
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<KanbanCardMenuButton label="Card actions" />
+```
+
+## Tokens
+
+- `kanban-column-width`
+- `spacing`
+- `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
+- `border-border-subtle`
+- `--radius-card` — Cards and panels. (0.5rem)
+- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+
+## Related
+
+- [Page](/design/components/page.md)
+- [StatusIcon](/design/components/status-icon.md)
+- [Tooltip](/design/components/tooltip.md)
+- [Card](/design/components/card.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "fill": {
+      "type": "boolean",
+      "description": "Own scrolling within the available panel height. Default true.",
+      "default": true
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `kanban-board/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

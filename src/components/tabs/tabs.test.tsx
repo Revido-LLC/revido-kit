@@ -11,7 +11,7 @@ function OverflowExample({ selectedKey = "overview", onAction }: { selectedKey?:
   return (
     <Tabs defaultSelectedKey={selectedKey}>
       <TabList aria-label="Sections" overflow={{ items: [
-        { id: "triage", label: "Triage", icon: <Inbox />, href: "/triage" },
+        { id: "triage", label: "Triage", leading: { kind: "icon", icon: <Inbox /> }, href: "/triage" },
         { id: "updates", label: "Updates", badge: true },
       ], onAction }}>
         <Tab id="overview">Overview</Tab>
@@ -81,10 +81,12 @@ describe("TabList overflow", () => {
     render(<OverflowExample />);
     fireEvent.click(screen.getByRole("tab", { name: "More sections" }));
     const item = screen.getByRole("menuitem", { name: "Triage" });
-    const row = item.querySelector('[data-slot="menu-item-label"]');
-    expect(row).toHaveClass("flex", "flex-row", "items-center");
+    const row = item.querySelector('[data-slot="option-item-content"]');
+    expect(row).toHaveClass("flex", "items-center");
     expect(row).toContainElement(screen.getByText("Triage"));
-    expect(item.querySelector("svg")?.parentElement).toHaveClass("flex", "items-center");
+    expect(item.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(item.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "icon");
+    expect(item.querySelector('[data-slot="option-leading"]')).toContainElement(item.querySelector("svg"));
     expect(screen.getByRole("menuitem", { name: "Updates" }).querySelector('[data-slot="tab-overflow-badge"]')).toHaveClass("bg-primary");
     expect(document.querySelector('[data-slot="menu-popover"]')).toHaveAttribute("data-placement", "bottom");
   });
@@ -139,6 +141,38 @@ describe("TabList overflow", () => {
     expect(navigate).toHaveBeenCalledExactlyOnceWith("/triage");
   });
 
+  it("preserves a status tab's leading when it moves into the overflow menu", async () => {
+    let available = 340;
+    const widths = vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (this: HTMLElement) {
+      return this.dataset.slot === "tab" || this.dataset.slot === "tab-overflow-measure" ? 80 : 0;
+    });
+    const containerWidth = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(() => available);
+    const content = () => <Tabs defaultSelectedKey="overview"><TabList aria-label="Sections">
+      <Tab id="overview">Overview</Tab>
+      <Tab id="issues">Issues</Tab>
+      <Tab id="doing" leading={{ kind: "status", category: "in-progress" }}>In progress</Tab>
+    </TabList></Tabs>;
+    try {
+      const { rerender } = render(content());
+      const tab = screen.getByRole("tab", { name: "In progress" });
+      expect(tab.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+      expect(tab.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "status");
+      expect(tab.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
+      available = 180;
+      rerender(content());
+      await waitFor(() => expect(screen.queryByRole("tab", { name: "In progress" })).toBeNull());
+      fireEvent.click(screen.getByRole("tab", { name: "More sections" }));
+      const item = screen.getByRole("menuitem", { name: "In progress" });
+      expect(item.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
+      expect(item.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+      expect(item.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "status");
+      expect(item.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
+    } finally {
+      widths.mockRestore();
+      containerWidth.mockRestore();
+    }
+  });
+
   it("collapses trailing tabs on resize, preserves the selected tab, and restores tabs when there is room", async () => {
     const observers: Array<{ callback: ResizeObserverCallback; targets: Set<Element> }> = [];
     vi.stubGlobal("ResizeObserver", class {
@@ -172,8 +206,9 @@ describe("TabList overflow", () => {
       expect(screen.queryByRole("tab", { name: "Team" })).toBeNull();
       fireEvent.click(screen.getByRole("tab", { name: "More sections" }));
       const team = screen.getByRole("menuitem", { name: "Team" });
-      expect(team.querySelector("svg")?.parentElement).toHaveClass("flex", "items-center");
-      expect(team.querySelector('[data-slot="menu-item-label"]')).toContainElement(team.querySelector("svg"));
+      expect(team.querySelector('[data-slot="option-leading"]')).toHaveClass("flex", "items-center", "size-4");
+      expect(team.querySelector('[data-slot="option-leading"]')).toContainElement(team.querySelector("svg"));
+      expect(team.querySelector('[data-slot="option-item-content"]')).toContainElement(screen.getByText("Team"));
       fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" });
       resize(500);
       await waitFor(() => expect(screen.getByRole("tab", { name: "Team" })).toBeInTheDocument());

@@ -61,6 +61,10 @@ export interface DataTableProps<TData extends { id: string }> {
   rowSelection?: RowSelectionState;
   /** Selection change. */
   onRowSelectionChange?: (selection: RowSelectionState) => void;
+  /** Controlled sorting shared with agent adapters and application toolbars. */
+  sorting?: SortingState;
+  /** Human header-sort changes, using the same literal column IDs. */
+  onSortingChange?: (sorting: SortingState) => void;
   /** Page size; omit to show all rows. */
   pageSize?: number;
   /** Optional page-size picker in the shared Pagination footer. */
@@ -101,6 +105,8 @@ export function DataTable<TData extends { id: string }>({
   selectable = false,
   rowSelection: controlledSelection,
   onRowSelectionChange,
+  sorting: controlledSorting,
+  onSortingChange,
   pageSize,
   pageSizeOptions,
   itemLabel,
@@ -109,7 +115,8 @@ export function DataTable<TData extends { id: string }>({
   emptyState,
   className,
 }: DataTableProps<TData>) {
-  const [sorting, setSorting] = useState<SortingState>([]);
+  const [uncontrolledSorting, setSorting] = useState<SortingState>([]);
+  const sorting = controlledSorting ?? uncontrolledSorting;
   const [scrolled, setScrolled] = useState(false);
   const [previousPageSize, setPreviousPageSize] = useState(pageSize);
   const [uncontrolledSelection, setUncontrolledSelection] = useState<RowSelectionState>({});
@@ -156,7 +163,11 @@ export function DataTable<TData extends { id: string }>({
       columns,
       getRowId: (row) => row.id,
       state: { sorting, pagination: currentPagination },
-      onSortingChange: setSorting,
+      onSortingChange: (update) => {
+        const next = typeof update === "function" ? update(sorting) : update;
+        if (controlledSorting === undefined) setSorting(next);
+        onSortingChange?.(next);
+      },
       onPaginationChange: setPagination,
       autoResetPageIndex: false,
     },

@@ -64,10 +64,10 @@ describe("SplitButton", () => {
     render(
       <SplitButton label="Save" menuLabel="Save options">
         <MenuSection title="Other actions">
-          <MenuItem id="template" icon={<Copy />} description="Reuse these fields." shortcut="⌘S">Save as template</MenuItem>
+          <MenuItem id="template" leading={{ kind: "icon", icon: <Copy /> }} description="Reuse these fields." shortcut="⌘S">Save as template</MenuItem>
         </MenuSection>
         <MenuSeparator />
-        <MenuItem id="delete" icon={<Trash2 />} tone="danger" onAction={remove}>Delete draft</MenuItem>
+        <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger" onAction={remove}>Delete draft</MenuItem>
       </SplitButton>,
     );
     const trigger = screen.getByRole("button", { name: "Save options" });
@@ -80,6 +80,11 @@ describe("SplitButton", () => {
     expect(template).toHaveAccessibleDescription("Reuse these fields. ⌘S");
     expect(template).toHaveTextContent("⌘S");
     expect(template.querySelector("svg")).toBeInTheDocument();
+    expect(template.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
+    expect(template.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(template.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "icon");
+    expect(template.querySelector('[data-slot="option-description"]')).toHaveTextContent("Reuse these fields.");
+    expect(template.querySelector('[data-slot="option-shortcut"]')).toHaveTextContent("⌘S");
     expect(screen.getByRole("separator")).toBeInTheDocument();
     const danger = screen.getByRole("menuitem", { name: "Delete draft" });
     expect(danger).toHaveAttribute("data-tone", "danger");

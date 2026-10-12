@@ -1,5 +1,8 @@
+"use client";
+
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { Button } from "../button/button";
 import { Popover, PopoverTrigger } from "./popover";
 
@@ -7,6 +10,7 @@ const PLACEMENTS = ["bottom start", "bottom", "top", "right", "left"] as const;
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <QuickEdit />,
     component: "Popover",
     category: "overlays",
     status: "stable",
@@ -51,21 +55,21 @@ const [open, setOpen] = useState(false);
     {
       name: "Placements",
       render: () => (
-        <div className="flex flex-wrap gap-2">
-          {PLACEMENTS.map((placement) => (
-            <PopoverTrigger key={placement}>
+        <ExampleMatrix label="Popover placements" rows={PLACEMENTS} columns={["Popover"] as const} renderCell={(placement) => (
+            <PopoverTrigger>
               <Button variant="outline" size="sm">
-                {placement}
+                Open popover
               </Button>
               <Popover placement={placement} aria-label={placement}>
                 Placed {placement}
               </Popover>
             </PopoverTrigger>
-          ))}
-        </div>
+          )} />
       ),
       code: `<Popover placement="top" aria-label="Details">…</Popover>`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PopoverTrigger><Button>Details</Button><Popover>Ready for review.</Popover></PopoverTrigger>), code: "<PopoverTrigger><Button>Details</Button><Popover>Ready for review.</Popover></PopoverTrigger>" },
   ],
 );
 

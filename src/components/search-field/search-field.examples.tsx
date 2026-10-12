@@ -1,3 +1,6 @@
+"use client";
+
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
 import { SearchField } from "./search-field";
 
@@ -5,9 +8,10 @@ const SIZES = ["md", "compact"] as const;
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <SearchField className="w-full" aria-label="Search tasks" placeholder="Search tasks" size="compact" defaultValue="invoice" />,
     component: "SearchField",
     category: "forms",
-    status: "beta",
+    status: "stable",
     description: "Search input with a leading magnifier and a clear button; Escape clears, Enter submits.",
     whenToUse: ["Filtering a list or table in place.", "Searching within a module."],
     whenNotToUse: ["Picking one record from a set — use ComboBox.", "Global search — use the ⌘K command menu."],
@@ -31,10 +35,8 @@ export const { meta, examples } = defineExamples(
     {
       name: "Sizes",
       render: () => (
-        <div className="flex flex-col gap-3">
-          <SearchField className="w-64" aria-label="Search" />
-          <SearchField className="w-64" aria-label="Search" size="compact" />
-        </div>
+        <ExampleMatrix label="SearchField sizes" rows={SIZES} columns={["Search"] as const}
+          renderCell={(size) => <SearchField className="w-64" aria-label={`Search ${size}`} size={size} />} />
       ),
       code: `<SearchField aria-label="Search" size="compact" />`,
     },

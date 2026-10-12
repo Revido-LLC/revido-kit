@@ -40,7 +40,7 @@ function checkTarball(tgz: string) {
   const entries = output("tar", ["-tzf", tgz]).trim().split("\n");
   const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|dist\/.+\.(js|d\.ts|css|json)|eslint\/(index|restrictions)\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
   const problems = entries.filter((e) => !allowed.test(e)).map((e) => `unexpected file in tarball: ${e}`);
-  for (const must of ["package/dist/index.js", "package/dist/editor/index.js", "package/dist/editor/index.d.ts", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/eslint/restrictions.js", "package/eslint/restrictions.d.ts", "package/fonts/InterVariable.woff2"]) {
+  for (const must of ["package/dist/compose/index.js", "package/dist/compose/index.d.ts", "package/dist/compose/editor-component-map.js", "package/dist/compose/editor-component-map.d.ts", "package/dist/agent/index.js", "package/dist/agent/index.d.ts", "package/dist/manifest/index.js", "package/dist/generated/manifest.json", "package/dist/index.js", "package/dist/editor/index.js", "package/dist/editor/index.d.ts", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/eslint/restrictions.js", "package/eslint/restrictions.d.ts", "package/fonts/InterVariable.woff2"]) {
     if (!entries.includes(must)) problems.push(`tarball is missing ${must}`);
   }
 
@@ -58,7 +58,7 @@ function checkTarball(tgz: string) {
   if (problems.length) fail(problems);
 
   run(join(BIN, "publint"), ["--strict"], { cwd: join(extract, "package") });
-  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./editor", "./tokens", "./next", "./next/font", "./email", "./eslint", "./eslint/restrictions"]);
+  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./compose", "./compose/editor", "./agent", "./manifest", "./editor", "./tokens", "./next", "./next/font", "./email", "./eslint", "./eslint/restrictions"]);
 }
 
 function checkLint(nextDir: string) {
@@ -97,21 +97,60 @@ function nodeChecks(nextDir: string, viteDir: string) {
     const copies = new Set(store.filter((d) => d.startsWith(pkg)).map((d) => d.split("_")[0]));
     if (copies.size !== 1) problems.push(`expected one ${pkg.slice(0, -1)} version, found ${[...copies].join(", ")}`);
   }
+  // A fresh Node process rejects every agent/TipTap module before loading
+  // compose. This checks actual transitive ESM loading in the packed consumer.
+  const composeScript = `
+    import { createRequire, register } from "node:module";
+    register("data:text/javascript," + encodeURIComponent(\`
+      export async function resolve(specifier, context, nextResolve) {
+        if (specifier.startsWith("@tiptap/")) throw new Error("Compose must not load TipTap: " + specifier);
+        const resolved = await nextResolve(specifier, context);
+        if (resolved.url.includes("/dist/agent/")) throw new Error("Compose must not load agent: " + resolved.url);
+        return resolved;
+      }
+    \`), import.meta.url);
+    const require = createRequire(import.meta.url);
+    try { require.resolve("@tiptap/core"); throw new Error("Compose smoke must run without TipTap installed"); }
+    catch (error) { if (error.code !== "MODULE_NOT_FOUND") throw error; }
+    const { manifest } = await import("@revido-llc/kit/manifest");
+    const { validateSpec, KitRenderer } = await import("@revido-llc/kit/compose");
+    const { createElement } = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const spec = { kitVersion: manifest.kitVersion, schemaVersion: 1, root: "ready", elements: { ready: { type: "Badge", props: { tone: "success", children: "Portable composition" } } } };
+    if (!validateSpec(manifest, spec).ok) throw new Error("Compose cannot validate a portable spec");
+    const html = renderToStaticMarkup(createElement(KitRenderer, { manifest, spec }));
+    if (!html.includes("Portable composition") || !html.includes('data-slot="badge"')) throw new Error("Compose cannot render a Kit component");
+    const invalid = { ...spec, elements: { ready: { type: "MissingSmokeWidget", props: {} } } };
+    const placeholder = renderToStaticMarkup(createElement(KitRenderer, { manifest, spec: invalid }));
+    if (!placeholder.includes("render MissingSmokeWidget")) throw new Error("Compose hid an invalid node");
+  `;
   // Plain Node ESM: every relative import must be fully specified.
   const script = `
     import { createRequire } from "node:module";
     const require = createRequire(import.meta.url);
     try { require.resolve("@tiptap/core"); throw new Error("Core smoke must run without TipTap installed"); }
     catch (error) { if (error.code !== "MODULE_NOT_FOUND") throw error; }
+    const { manifest, getComponent, extendManifest } = await import("@revido-llc/kit/manifest");
+    if (manifest.schemaVersion !== 1 || getComponent("Editor").import !== "@revido-llc/kit/editor") throw new Error("Manifest entry is incomplete");
+    if (extendManifest(manifest, []).components.length !== manifest.components.length) throw new Error("Manifest extension failed");
+    const { readFileSync } = await import("node:fs");
+    const json = JSON.parse(readFileSync(require.resolve("@revido-llc/kit/manifest.json"), "utf8"));
+    if (json.components.length !== manifest.components.length) throw new Error("Published manifest JSON differs");
+    const { validateCommand, resolvePolicy } = await import("@revido-llc/kit/agent");
+    const command = { id: "smoke", idempotencyKey: "smoke-once", target: { view: "tabs", instance: "smoke-tabs" }, action: "tabs.select", args: { key: "overview" }, actor: { kind: "agent", id: "rev", name: "Rev" } };
+    const validation = validateCommand(manifest, command);
+    if (!validation.ok || resolvePolicy({}, validation.action) !== "apply") throw new Error("Agent entry cannot validate a declared command without editor peers");
     await import("@revido-llc/kit/tokens"); await import("@revido-llc/kit/email"); await import("@revido-llc/kit");
   `;
   try {
     // pnpm exports NODE_PATH pointing at the workspace's package store; a real
     // consumer has none, so drop it or the workspace's TipTap leaks in.
-    const { NODE_PATH: _workspacePath, ...consumerEnv } = process.env;
+    const consumerEnv = { ...process.env };
+    delete consumerEnv.NODE_PATH;
+    execFileSync("node", ["--input-type=module", "-e", composeScript], { cwd: viteDir, stdio: "pipe", env: consumerEnv });
     execFileSync("node", ["--input-type=module", "-e", script], { cwd: viteDir, stdio: "pipe", env: consumerEnv });
   } catch (error) {
-    problems.push(`Node could not import the Kit's ESM entries: ${(error as { stderr?: Buffer }).stderr?.toString().split("\n")[0]}`);
+    problems.push(`Node could not import the Kit's ESM entries: ${(error as { stderr?: Buffer }).stderr?.toString().split("\n").filter(Boolean).slice(0, 8).join("\n")}`);
   }
   const assets = readdirSync(join(viteDir, "dist/assets"));
   if (!assets.some((a) => a.endsWith(".woff2"))) problems.push("Vite did not emit the Inter woff2 files from css/fonts.css");

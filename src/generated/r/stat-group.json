@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-group",
+  "type": "registry:ui",
+  "title": "StatGroup",
+  "description": "Equal compact metric tiles on one surface, with values above labels and source hints.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "stat-card",
+    "meter",
+    "notice"
+  ],
+  "files": [
+    {
+      "path": "components/stat-group.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/stat-group\nimport { StatGroup } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <StatGroup items={[{ label: \"Estimate\", value: \"4–7 SP\", hint: \"Sum of task estimates.\" }, { label: \"Recorded\", value: \"3 SP\" }, { label: \"Completed\", value: \"2 SP\" }]} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/stat-group",
+    "import": "import { StatGroup } from \"@revido-llc/kit\";"
+  }
+}

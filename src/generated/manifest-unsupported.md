@@ -1,0 +1,964 @@
+# Manifest extraction gaps
+
+Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
+
+## AlertDialog
+
+- `onConfirm` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onCancel` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## Avatar
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## AvatarFallback
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## AvatarGroup
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## AvatarImage
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `onLoadingStatusChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## Badge
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## BarChart
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `valueFormat` — Function/render prop requires application code; it is not a literal or binding.
+
+## Breadcrumbs
+
+- `items[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## Button
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressStart.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressStart` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressEnd.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressEnd` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## Calendar
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `value` — Unresolved generic T requires an app binding.
+- `defaultValue` — Unresolved generic T requires an app binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## Callout
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `icon` — Function/render prop requires application code; it is not a literal or binding.
+- `onDismiss` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `summary` — Function/render prop requires application code; it is not a literal or binding.
+
+## Card
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## CardAction
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## CardContent
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## CardDescription
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## CardFooter
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## CardHeader
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## CardTitle
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## Checkbox
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onCheckedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## CheckboxGroup
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+
+## Checklist
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `items[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `summary` — Function/render prop requires application code; it is not a literal or binding.
+- `onShowAll` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## ColorPicker
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## ComboBox
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+
+## Command
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `onValueChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## CommandDialog
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onValueChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## CommandEmpty
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## CommandGroup
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## CommandInput
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `onValueChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## CommandItem
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## CommandList
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## CommandLoading
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## CommandSeparator
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## CommentVisibilityBadge
+
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## ContextMenu
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `onClose` — Event handlers are not settable props; use component events/actions with an app binding.
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
+- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
+- `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
+
+## DataTable
+
+- `onRowSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onSortingChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `firstColumnWidth` — `${number}rem` is not a supported JSON type.
+- `firstColumnWidth` — `var(--${string})` is not a supported JSON type.
+
+## DatePicker
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onCommit.payload` — ZonedDateTime is a runtime object, not a JSON object.
+- `onCommit.payload` — CalendarDate is a runtime object, not a JSON object.
+- `onCommit.payload` — CalendarDateTime is a runtime object, not a JSON object.
+- `onCommit` — Event handlers are not settable props; use component events/actions with an app binding.
+- `value` — Unresolved generic T requires an app binding.
+- `defaultValue` — Unresolved generic T requires an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+
+## DateRangePicker
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `value.start` — Unresolved generic T requires an app binding.
+- `value.end` — Unresolved generic T requires an app binding.
+- `defaultValue.start` — Unresolved generic T requires an app binding.
+- `defaultValue.end` — Unresolved generic T requires an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+
+## Dialog
+
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## DialogBody
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## DialogClose
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressStart.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressStart` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressEnd.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressEnd` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## DialogDescription
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## DialogFooter
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## DialogHeader
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## DialogTitle
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## DialogTrigger
+
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## Disclosure
+
+- `addAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `emptyIcon` — Function/render prop requires application code; it is not a literal or binding.
+- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## DisplayOptions
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## EditableTitle
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onKeyDown.payload` — KeyboardEvent<HTMLTextAreaElement> contains browser objects; bind the event in the app.
+- `onKeyDown` — Event handlers are not settable props; use component events/actions with an app binding.
+- `inputRef` — React refs point to mounted objects; wire them in the app.
+
+## Editor
+
+- `onChange.payload.json.content[].attrs.*` — unknown has no JSON value contract.
+- `onChange.payload.json.content[].content` — Recursive type requires a bounded app schema.
+- `onChange.payload.json.content[].marks[].attrs.*` — unknown has no JSON value contract.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
+- `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
+- `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadImage.file` — File is a runtime object, not a JSON object.
+- `onUploadImage.ctx.onProgress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadImage.ctx` — { onProgress: (progress: number) => void; } has no expressible JSON fields.
+- `onUploadImage` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadVideo.file` — File is a runtime object, not a JSON object.
+- `onUploadVideo.ctx.onProgress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadVideo.ctx` — { onProgress: (progress: number) => void; } has no expressible JSON fields.
+- `onUploadVideo` — Event handlers are not settable props; use component events/actions with an app binding.
+- `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.
+- `extraSlashCommands[].run` — Function/render prop requires application code; it is not a literal or binding.
+- `onSubmit` — Event handlers are not settable props; use component events/actions with an app binding.
+- `agent.onComment` — Event handlers are not settable props; use component events/actions with an app binding.
+- `agent.onProposalDecision` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## EditorComposer
+
+- `onChange.payload.json.content[].attrs.*` — unknown has no JSON value contract.
+- `onChange.payload.json.content[].content` — Recursive type requires a bounded app schema.
+- `onChange.payload.json.content[].marks[].attrs.*` — unknown has no JSON value contract.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
+- `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
+- `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadImage.file` — File is a runtime object, not a JSON object.
+- `onUploadImage.ctx.onProgress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadImage.ctx` — { onProgress: (progress: number) => void; } has no expressible JSON fields.
+- `onUploadImage` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadVideo.file` — File is a runtime object, not a JSON object.
+- `onUploadVideo.ctx.onProgress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onUploadVideo.ctx` — { onProgress: (progress: number) => void; } has no expressible JSON fields.
+- `onUploadVideo` — Event handlers are not settable props; use component events/actions with an app binding.
+- `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.
+- `extraSlashCommands[].run` — Function/render prop requires application code; it is not a literal or binding.
+- `onSubmit` — Event handlers are not settable props; use component events/actions with an app binding.
+- `agent.onComment` — Event handlers are not settable props; use component events/actions with an app binding.
+- `agent.onProposalDecision` — Event handlers are not settable props; use component events/actions with an app binding.
+- `sendAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## EditorProvider
+
+- `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
+- `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.
+
+## EditorReadOnly
+
+- `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
+- `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
+- `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
+- `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.
+
+## EmptyState
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## FieldDescription
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## FieldError
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `className` — Function/render prop requires application code; it is not a literal or binding.
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+
+## FieldLabel
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## FilterBar
+
+- `fields[].onSearchChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `fields[].pagination.onNext` — Event handlers are not settable props; use component events/actions with an app binding.
+- `fields[].pagination.onPrevious` — Event handlers are not settable props; use component events/actions with an app binding.
+- `fields[].renderValueControl` — Function/render prop requires application code; it is not a literal or binding.
+- `fields[].formatValue` — Function/render prop requires application code; it is not a literal or binding.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## FilterButton
+
+- `fields[].onSearchChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `fields[].pagination.onNext` — Event handlers are not settable props; use component events/actions with an app binding.
+- `fields[].pagination.onPrevious` — Event handlers are not settable props; use component events/actions with an app binding.
+- `fields[].renderValueControl` — Function/render prop requires application code; it is not a literal or binding.
+- `fields[].formatValue` — Function/render prop requires application code; it is not a literal or binding.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## FilterChips
+
+- `fields[].onSearchChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `fields[].pagination.onNext` — Event handlers are not settable props; use component events/actions with an app binding.
+- `fields[].pagination.onPrevious` — Event handlers are not settable props; use component events/actions with an app binding.
+- `fields[].renderValueControl` — Function/render prop requires application code; it is not a literal or binding.
+- `fields[].formatValue` — Function/render prop requires application code; it is not a literal or binding.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## HoldToConfirmButton
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `onConfirm` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## Icon
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `as` — Function/render prop requires application code; it is not a literal or binding.
+
+## IconTile
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `as` — Function/render prop requires application code; it is not a literal or binding.
+
+## InlineAddRow
+
+- `onCreate` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenFullForm` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## InlineStatus
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `icon` — Function/render prop requires application code; it is not a literal or binding.
+
+## Input
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## KanbanBoard
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## KanbanCard
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `setNodeRef` — Function/render prop requires application code; it is not a literal or binding.
+
+## KanbanCardFooter
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## KanbanCardHeader
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## KanbanCardMenuButton
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressStart.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressStart` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressEnd.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressEnd` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## KanbanCardTag
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## KanbanCardTags
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## KanbanCardTitle
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## KanbanColumn
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `addAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `setNodeRef` — Function/render prop requires application code; it is not a literal or binding.
+
+## KanbanEmptyState
+
+- `onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## Kbd
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## KbdGroup
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## Label
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## Link
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## ListRow
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `value` — object is not a supported JSON type.
+
+## ListRowGroup
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## ListView
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
+- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
+- `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
+
+## Menu
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `triggerRef` — React refs point to mounted objects; wire them in the app.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
+- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
+- `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
+
+## MenuItem
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `value` — Unresolved generic T requires an app binding.
+
+## MenuSection
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `value` — Unresolved generic T requires an app binding.
+- `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
+- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
+- `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
+
+## MenuTrigger
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## Meter
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## Notice
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `action.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## NumberField
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+
+## Page
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## PageBar
+
+- `crumbs[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## PageHeader
+
+- `primaryAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `secondaryActions[].onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## Pagination
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPageChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPageSizeChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onClearSelection` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## Peek
+
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## PeekBody
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## PeekClose
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressStart.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressStart` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressEnd.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressEnd` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## PeekDescription
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## PeekFooter
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## PeekHeader
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## PeekTitle
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## Popover
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## PopoverTrigger
+
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## PropertyEditor
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## PropertyLink
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## PropertyNumber
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## PropertySelect
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## PropertyToggle
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## Radio
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## RadioGroup
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onValueChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+
+## RadioGroupItem
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## RangeCalendar
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `presets[].range` — Function/render prop requires application code; it is not a literal or binding.
+- `value.start` — Unresolved generic T requires an app binding.
+- `value.end` — Unresolved generic T requires an app binding.
+- `defaultValue.start` — Unresolved generic T requires an app binding.
+- `defaultValue.end` — Unresolved generic T requires an app binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## RecordCommentStream
+
+- `items[].replies` — Recursive type requires a bounded app schema.
+- `items[].render` — Function/render prop requires application code; it is not a literal or binding.
+- `items[].event.leading.icon` — Function/render prop requires application code; it is not a literal or binding.
+- `onFilterChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## RecordDecisionBar
+
+- `primary.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `secondary.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `checklist[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## RecordDrawer
+
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `actions[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `navigation.onPrevious` — Event handlers are not settable props; use component events/actions with an app binding.
+- `navigation.onNext` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onBack` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## RecordFooter
+
+- `primary.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `cancel.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `leading.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## RecordSection
+
+- `addAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `emptyIcon` — Function/render prop requires application code; it is not a literal or binding.
+- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## RecordSection
+
+- `addAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `emptyIcon` — Function/render prop requires application code; it is not a literal or binding.
+- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## ResizableGroup
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## ResizableHandle
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## ResizablePanel
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## SearchField
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+
+## SegmentedControl
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## Select
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+
+## SelectItem
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `value` — object is not a supported JSON type.
+
+## Separator
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## Sheet
+
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## SheetBody
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## SheetClose
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressStart.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressStart` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressEnd.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressEnd` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## SheetDescription
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## SheetFooter
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## SheetHeader
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## SheetTitle
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## Sidebar
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## SidebarContent
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## SidebarFooter
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## SidebarGroup
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## SidebarHeader
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## SidebarItem
+
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## SidebarProvider
+
+- `onCollapsedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onMobileOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## SidebarSection
+
+- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## Skeleton
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## Slider
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onChangeEnd` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onValueChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onValueCommit` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## SortMenu
+
+- `options[].directionLabels` — Tuple requires positional schemas (only fixed ReactNode tuples are composable).
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## Spinner
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## SplitButton
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## StatCard
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `icon.propTypes` — any has no JSON value contract.
+- `icon.contextType` — Function/render prop requires application code; it is not a literal or binding.
+- `icon.getDerivedStateFromProps` — Function/render prop requires application code; it is not a literal or binding.
+- `icon.getDerivedStateFromError` — Function/render prop requires application code; it is not a literal or binding.
+- `icon` — Function/render prop requires application code; it is not a literal or binding.
+
+## StatGroup
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## StatusIcon
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## StatusLabel
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## SubmenuTrigger
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## Switch
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onCheckedChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## Tab
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+
+## TabList
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `overflow.onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+
+## TabPanel
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+
+## Tabs
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## Textarea
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## TextField
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `className` — Function/render prop requires application code; it is not a literal or binding.
+
+## Timeline
+
+- `items[].leading.icon` — Function/render prop requires application code; it is not a literal or binding.
+- `now` — Date is a runtime object, not a JSON object.
+
+## TimelineItem
+
+- `event.leading.icon` — Function/render prop requires application code; it is not a literal or binding.
+- `now` — Date is a runtime object, not a JSON object.
+
+## Toaster
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
+## Toolbar
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+
+## Tooltip
+
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## WorkItemKanbanCard
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `setNodeRef` — Function/render prop requires application code; it is not a literal or binding.
+
+## WorkItemList
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## WorkItemRow
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `item` — Unresolved generic T requires an app binding.
+- `onOpen.payload` — Unresolved generic T requires an app binding.
+- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onNameChange` — Event handlers are not settable props; use component events/actions with an app binding.

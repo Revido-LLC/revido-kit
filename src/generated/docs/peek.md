@@ -2,7 +2,7 @@
 
 > Non-modal record peek — resizable, cookie-persisted width, Enter expands full width.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Overlays
 - Import: `import { Peek, PeekHeader, PeekTitle, PeekDescription, PeekBody, PeekFooter, PeekClose, peekWidthFromCookie } from "@revido-llc/kit";`
 - Live docs: /design/components/peek
@@ -61,6 +61,14 @@ forms use Sheet.
 </Peek>
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>
+```
+
 ## Tokens
 
 - `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -74,3 +82,84 @@ forms use Sheet.
 - [ListView](/design/components/list-view.md)
 - [EditableTitle](/design/components/editable-title.md)
 - [Dialog](/design/components/dialog.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node"
+    },
+    "isOpen": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "widthCookie": {
+      "type": "string",
+      "description": "Cookie name used to remember the peek width across sessions\n(e.g. `\"revido-peek-width\"`). Omit to skip persistence."
+    },
+    "defaultWidth": {
+      "type": "number",
+      "description": "Initial width in px when no cookie is set. Default 480."
+    },
+    "expanded": {
+      "type": "boolean",
+      "description": "Controlled expanded (full-width) state."
+    },
+    "defaultExpanded": {
+      "type": "boolean",
+      "default": false
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
+  },
+  {
+    "name": "onExpandedChange",
+    "payload": {
+      "type": "boolean"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `peek/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.

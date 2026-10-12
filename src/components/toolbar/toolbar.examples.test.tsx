@@ -158,3 +158,13 @@ describe("Toolbar examples", () => {
     expect(within(toolbar).getByRole("separator")).toBeInTheDocument();
   });
 });
+
+describe("toolbar overview preview", () => {
+  it("shows one compact interaction", () => {
+    render(toolbarMeta.preview!());
+    expect(screen.getAllByRole("button")).toHaveLength(3);
+    const bold = screen.getByRole("button", { name: "Bold" });
+    fireEvent.click(bold);
+    expect(bold).toHaveAttribute("aria-pressed", "true");
+  });
+});

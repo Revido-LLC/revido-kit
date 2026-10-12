@@ -3,11 +3,12 @@
   "name": "select",
   "type": "registry:ui",
   "title": "Select",
-  "description": "Pick one option from a popover list: 32px trigger, 28px rows with a check, optional status dot/icon, descriptions and sections.",
+  "description": "Single-choice popover. Pass items with id/label or nest SelectItem in SelectSection; control selectedKey with onSelectionChange, or initialize defaultSelectedKey.",
   "dependencies": [
     "@revido-llc/kit"
   ],
   "registryDependencies": [
+    "option",
     "combo-box",
     "radio-group",
     "menu"
@@ -16,7 +17,7 @@
     {
       "path": "components/select.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/select\nimport { Select } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Select label=\"Status\" items={statuses} selectedKey={status} onSelectionChange={setStatus} />\n    // items: [{ id: \"open\", title: \"Open\", items: [{ id: \"doing\", label: \"In progress\", dot: \"var(--warning)\" }] }]\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/select\nimport { Select } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    const statuses = [{ id: \"open\", title: \"Open\", items: [\n      statusOption(\"todo\", \"Not started\", \"todo\"),\n      statusOption(\"doing\", \"In progress\", \"in-progress\"),\n    ] }, { id: \"closed\", title: \"Closed\", items: [statusOption(\"done\", \"Done\", \"done\")] }];\n    <Select label=\"Status\" items={statuses} selectedKey={status} onSelectionChange={setStatus} />\n  );\n}\n"
     }
   ],
   "meta": {

@@ -1,8 +1,8 @@
 # PropertyValue
 
-> Quiet read-only property pill with tabular numerals and an optional decorative icon.
+> Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Data display
 - Import: `import { PropertyValue } from "@revido-llc/kit";`
 - Live docs: /design/components/property-value
@@ -13,7 +13,8 @@ PropertyNumber when the viewer can change the value.
 
 ## When to use
 
-- Computed values and facts in a record's property rail.
+- Computed values and facts in a record rail.
+- leading takes precedence over icon. Use status, priority, avatar, company, color or custom icon without making the value interactive.
 
 ## When not to use
 
@@ -30,20 +31,68 @@ PropertyNumber when the viewer can change the value.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  |  |
 | `icon` | `ReactNode` |  |  |
+| `leading` | `OptionLeading` |  | Semantic value visual (status, avatar, priority, color or custom icon); takes precedence over icon. |
+| `unit` | `ReactNode` |  | Inline unit for a computed fact, e.g. 7 SP. |
 
 ## Examples
 
-### Facts
+### Plain facts and property icon
 
 ```tsx
-<PropertyValue>12.5 SP</PropertyValue>
-<PropertyValue icon={<Clock />}>2h 30m</PropertyValue>
+import { Clock } from "lucide-react";
+import { Icon, PropertyValue } from "@revido-llc/kit";
+export default function Example() {
+  return <>
+    <PropertyValue>12.5 SP</PropertyValue>
+    <PropertyValue icon={<Icon as={Clock} tone="tertiary" />}>2h 30m</PropertyValue>
+  </>;
+}
+```
+
+### Every value visual
+
+```tsx
+import { Clock } from "lucide-react";
+import { Icon, PropertyValue } from "@revido-llc/kit";
+export default function Example() {
+  return <>
+    <PropertyValue leading={{ kind: "status", category: "in-progress" }}>In progress</PropertyValue>
+    <PropertyValue leading={{ kind: "priority", level: "high" }}>High</PropertyValue>
+    <PropertyValue leading={{ kind: "avatar", name: "Ana Costa" }}>Ana Costa</PropertyValue>
+    <PropertyValue leading={{ kind: "avatar", name: "Revido", shape: "company" }}>Revido</PropertyValue>
+    <PropertyValue leading={{ kind: "color", color: "var(--primary)" }}>Design</PropertyValue>
+    <PropertyValue leading={{ kind: "icon", icon: <Icon as={Clock} tone="tertiary" /> }}>2h 30m</PropertyValue>
+  </>;
+}
+```
+
+### Leading precedence
+
+```tsx
+import { Clock } from "lucide-react";
+import { Icon, PropertyValue } from "@revido-llc/kit";
+export default function Example() {
+  return <PropertyValue icon={<Icon as={Clock} />} leading={{ kind: "status", category: "done" }}>Done</PropertyValue>;
+}
 ```
 
 ### No value yet
 
 ```tsx
-<PropertyValue>{value ?? "—"}</PropertyValue>
+import { PropertyValue } from "@revido-llc/kit";
+const actual: number | null = null;
+export default function Example() {
+  return <PropertyValue>{actual ?? "—"}</PropertyValue>;
+}
+```
+
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+import { PropertyValue } from "@revido-llc/kit";
+export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyValue>; }
 ```
 
 ## Tokens
@@ -56,5 +105,207 @@ PropertyNumber when the viewer can change the value.
 
 ## Related
 
+- [Option](/design/components/option.md)
 - [PropertyNumber](/design/components/property-number.md)
 - [PropertyField](/design/components/property-field.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`, `unit`, `icon`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node"
+    },
+    "unit": {
+      "x-kit": "node",
+      "description": "Inline unit for a computed fact, e.g. 7 SP."
+    },
+    "icon": {
+      "x-kit": "node"
+    },
+    "leading": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "icon"
+            },
+            "icon": {
+              "type": "string",
+              "enum": [
+                "bell",
+                "check",
+                "chevron-down",
+                "chevron-left",
+                "chevron-right",
+                "chevron-up",
+                "circle-help",
+                "clipboard",
+                "file-text",
+                "flag",
+                "folder-kanban",
+                "folder-open",
+                "inbox",
+                "info",
+                "mail",
+                "message-square",
+                "minus",
+                "octagon-alert",
+                "pencil",
+                "plus",
+                "search",
+                "settings",
+                "sparkles",
+                "trash-2",
+                "user",
+                "users",
+                "x"
+              ]
+            },
+            "tone": {
+              "type": "string",
+              "enum": [
+                "primary",
+                "success",
+                "warning",
+                "danger",
+                "info",
+                "secondary",
+                "default",
+                "tertiary"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "icon"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "status"
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "done",
+                "backlog",
+                "todo",
+                "in-progress",
+                "in-review",
+                "cancelled",
+                "blocked"
+              ]
+            },
+            "color": {
+              "type": "string"
+            },
+            "progress": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "category"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "avatar"
+            },
+            "name": {
+              "type": "string"
+            },
+            "src": {
+              "type": "string"
+            },
+            "shape": {
+              "type": "string",
+              "enum": [
+                "person",
+                "company"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "color"
+            },
+            "color": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "priority"
+            },
+            "level": {
+              "type": "string",
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "urgent"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "level"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "Semantic value visual (status, avatar, priority, color or custom icon); takes precedence over icon."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "children"
+  ]
+}
+```
+
+## Candidates
+
+- `property-value/no-value-yet` — No value yet
+- `property-value/literal-anatomy` — Static component anatomy; bind events in the consuming app.

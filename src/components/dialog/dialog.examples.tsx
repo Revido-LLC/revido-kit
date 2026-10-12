@@ -1,5 +1,8 @@
+"use client";
+
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { Button } from "../button/button";
 import {
   Dialog,
@@ -41,6 +44,16 @@ export const { meta, examples } = defineExamples(
       "DialogClose",
     ],
     related: ["AlertDialog", "Sheet", "Popover", "CommandDialog"],
+    preview: () => (
+      <DialogTrigger>
+        <Button size="sm" variant="outline">Rename project</Button>
+        <Dialog size="sm">
+          <DialogHeader><DialogTitle>Rename project</DialogTitle></DialogHeader>
+          <DialogBody>The new name shows everywhere.</DialogBody>
+          <DialogFooter><DialogClose /><Button size="sm">Save</Button></DialogFooter>
+        </Dialog>
+      </DialogTrigger>
+    ),
     controls: {
       size: { type: "select", options: SIZES, default: "md" },
       title: { type: "text", default: "Rename project" },
@@ -66,10 +79,9 @@ export const { meta, examples } = defineExamples(
       name: "Sizes",
       description: "sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
       render: () => (
-        <div className="flex flex-wrap gap-2">
-          {SIZES.map((size) => (
-            <DialogTrigger key={size}>
-              <Button variant="outline">{size}</Button>
+        <ExampleMatrix label="Dialog sizes" rows={SIZES} columns={["Dialog"] as const} renderCell={(size) => (
+            <DialogTrigger>
+              <Button variant="outline">Open dialog</Button>
               <Dialog size={size}>
                 <DialogHeader>
                   <DialogTitle>Size {size}</DialogTitle>
@@ -80,8 +92,7 @@ export const { meta, examples } = defineExamples(
                 </DialogFooter>
               </Dialog>
             </DialogTrigger>
-          ))}
-        </div>
+          )} />
       ),
       code: `<DialogTrigger>
   <Button variant="outline">Open</Button>
@@ -95,6 +106,8 @@ export const { meta, examples } = defineExamples(
       code: `const [open, setOpen] = useState(false);
 <Dialog isOpen={open} onOpenChange={setOpen} aria-label="Keyboard shortcuts">…</Dialog>`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>), code: "<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>" },
   ],
 );
 

@@ -1,10 +1,12 @@
 "use client";
 
-import { ArrowLeft, ChevronDown, ChevronUp, Maximize2, Minimize2, MoreHorizontal, X } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { ArrowLeft, ChevronDown, ChevronUp, Copy, Maximize2, Minimize2, MoreHorizontal, X } from "lucide-react";
+import { useContext, useEffect, useId, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
+import { BreadcrumbCurrentActionContext } from "../breadcrumbs/breadcrumbs";
 import { Button } from "../button/button";
 import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
+import { toast } from "../toast/toast";
 import { Tooltip } from "../tooltip/tooltip";
 import type { RecordAction, RecordDrawerProps } from "./record-drawer";
 
@@ -20,10 +22,15 @@ function HeaderAction({ action }: { action: RecordAction }) {
   </>;
 }
 
-/** Record chrome: breadcrumbs, bounded actions and fixed navigation controls. */
-export function RecordHeader({ breadcrumb, title, titleAccessory, actions = [], navigation, onBack, expanded, onExpandedChange, onClose }: Pick<RecordDrawerProps, "breadcrumb" | "title" | "titleAccessory" | "actions" | "navigation" | "onBack"> & { expanded: boolean; onExpandedChange: (expanded: boolean) => void; onClose: () => void }) {
+/**
+ * Breadcrumb + title chrome with bounded actions and fixed navigation controls.
+ * Never repeat the ID (breadcrumb owns it) or any property shown in the properties bar.
+ */
+export function RecordHeader({ breadcrumb, recordId, title, actions = [], navigation, onBack, expanded, onExpandedChange, onClose, hasRail = false }: Pick<RecordDrawerProps, "breadcrumb" | "recordId" | "title" | "actions" | "navigation" | "onBack"> & { expanded: boolean; onExpandedChange: (expanded: boolean) => void; onClose: () => void; hasRail?: boolean }) {
   const headerRef = useRef<HTMLDivElement>(null);
   const [narrow, setNarrow] = useState(false);
+  const copyBusy = useRef(false);
+  const [copying, setCopying] = useState(false);
   useEffect(() => {
     if (!headerRef.current || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(([entry]) => {
@@ -37,16 +44,34 @@ export function RecordHeader({ breadcrumb, title, titleAccessory, actions = [], 
   const visible = narrow ? [] : normal.slice(0, 2);
   const overflow = [...normal.slice(visible.length), ...available.filter((action) => action.tone === "danger")];
 
-  return <div ref={headerRef} data-slot="record-header" className="shrink-0 border-b border-border-subtle">
-    <div className="flex min-w-0 flex-wrap items-center gap-1 px-4 py-2">
+  return <div ref={headerRef} data-slot="record-header" className="@container shrink-0 border-b border-border-subtle">
+    <div className="flex min-w-0 flex-wrap items-center gap-1 px-6 py-2">
       {onBack ? <Tooltip content="Back"><Button variant="ghost" size="icon-sm" aria-label="Back" onPress={onBack}><ArrowLeft /></Button></Tooltip> : null}
-      {breadcrumb ? <div className={cn("min-w-0 flex-1 text-xs", narrow && "basis-full pb-1")}>{breadcrumb}</div> : <div className="flex-1" />}
+      {breadcrumb || recordId ? <div data-slot="record-identity" className={cn("group/record-id flex min-w-0 flex-1 items-center gap-0.5 text-xs", narrow && "basis-full pb-1")}>
+        <BreadcrumbCurrentActionContext.Provider value={recordId ? <Tooltip content="Copy link"><Button data-slot="record-copy-link" variant="ghost" size="icon-xs" aria-label="Copy link" aria-disabled={copying || undefined} aria-description={copying ? "Copying link…" : undefined} className="shrink-0 opacity-100 group-hover/record-id:opacity-100 group-focus-within/record-id:opacity-100 [@media(hover:hover)]:opacity-0" onPress={async () => {
+          if (copyBusy.current) return;
+          copyBusy.current = true;
+          setCopying(true);
+          try {
+            // Resolve only on interaction: server-rendered callers can supply a pathname.
+            await navigator.clipboard.writeText(new URL(recordId.copyValue, window.location.href).href);
+            toast.success(`Link to ${recordId.label} copied`);
+          } catch {
+            toast.error("Couldn't copy link");
+          } finally {
+            copyBusy.current = false;
+            setCopying(false);
+          }
+        }}><Copy /></Button></Tooltip> : null}>
+          {breadcrumb ?? <RecordIdentity label={recordId?.label ?? ""} />}
+        </BreadcrumbCurrentActionContext.Provider>
+      </div> : <div className="flex-1" />}
       <div className="ml-auto flex shrink-0 items-center gap-0.5">
         {visible.map((action) => <HeaderAction key={action.id} action={action} />)}
         {overflow.length ? <MenuTrigger>
           <Button variant="ghost" size="icon-sm" aria-label="More actions"><MoreHorizontal /></Button>
           <Menu aria-label="Record actions" placement="bottom end">
-            {overflow.map((action) => <MenuItem key={action.id} id={action.id} icon={action.icon} shortcut={action.shortcut} tone={action.tone} aria-disabled={action.isDisabled || undefined} description={action.disabledReason} onAction={() => { if (!action.isDisabled) action.onAction(); }}>{action.label}</MenuItem>)}
+            {overflow.map((action) => <MenuItem key={action.id} id={action.id} leading={{ kind: "icon", icon: action.icon }} shortcut={action.shortcut} tone={action.tone} aria-disabled={action.isDisabled || undefined} description={action.disabledReason} onAction={() => { if (!action.isDisabled) action.onAction(); }}>{action.label}</MenuItem>)}
           </Menu>
         </MenuTrigger> : null}
         {navigation ? <div className="flex items-center gap-0.5 border-l border-border-subtle pl-1">
@@ -58,9 +83,13 @@ export function RecordHeader({ breadcrumb, title, titleAccessory, actions = [], 
         <Tooltip content="Close" shortcut="Esc"><Button variant="ghost" size="icon-sm" aria-label="Close" onPress={onClose}><X /></Button></Tooltip>
       </div>
     </div>
-    <div className="min-w-0 space-y-2 px-6 pt-3 pb-5">
+    <div data-slot="record-header-title" className={cn("min-w-0 px-6 pt-3 pb-5", hasRail && "@[44rem]:w-2/3")}>
       {typeof title === "string" ? <h2 className="text-2xl leading-tight font-semibold break-words text-foreground">{title}</h2> : title}
-      {titleAccessory ? <div data-slot="record-title-accessory" className="flex flex-wrap items-center gap-2 text-xs text-foreground-tertiary">{titleAccessory}</div> : null}
     </div>
   </div>;
+}
+
+function RecordIdentity({ label }: { label: string }) {
+  const action = useContext(BreadcrumbCurrentActionContext);
+  return <><span title={label} className="truncate font-medium text-foreground">{label}</span>{action}</>;
 }

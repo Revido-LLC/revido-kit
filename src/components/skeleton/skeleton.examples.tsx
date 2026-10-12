@@ -1,11 +1,20 @@
+"use client";
+
 import { defineExamples } from "../../lib/examples";
 import { Skeleton } from "./skeleton";
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => (
+      <div role="status" aria-label="Loading task" className="flex h-row w-full items-center gap-3">
+        <Skeleton className="size-5 rounded-pill" />
+        <Skeleton className="h-3.5 flex-1" />
+        <Skeleton className="h-3.5 w-12" />
+      </div>
+    ),
     component: "Skeleton",
     category: "feedback",
-    status: "beta",
+    status: "stable",
     description: "Layout-shaped pulsing placeholder for loading content; still under reduced motion.",
     whenToUse: ["Page, panel and list loading — shape it like the content that will appear."],
     whenNotToUse: [

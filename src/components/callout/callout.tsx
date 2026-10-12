@@ -1,0 +1,107 @@
+"use client";
+
+import { ChevronDown, CircleCheck, Info, OctagonAlert, TriangleAlert, X, type LucideIcon } from "lucide-react";
+import { useId, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { cn } from "../../lib/cn";
+import { Button } from "../button/button";
+import { Icon } from "../icon/icon";
+
+/** Semantic intent for an inline regional message. */
+export type CalloutTone = "neutral" | "info" | "success" | "warning" | "danger";
+
+const TONES = {
+  neutral: { classes: "border-border-subtle bg-background-canvas", icon: Info, iconTone: "tertiary" },
+  info: { classes: "border-info/20 bg-info-subtle", icon: Info, iconTone: "info" },
+  success: { classes: "border-success/20 bg-success-subtle", icon: CircleCheck, iconTone: "success" },
+  warning: { classes: "border-warning/20 bg-warning-subtle", icon: TriangleAlert, iconTone: "warning" },
+  danger: { classes: "border-destructive/20 bg-destructive-subtle", icon: OctagonAlert, iconTone: "danger" },
+} as const;
+
+/** Props for a regional message; tone owns its announcement urgency. */
+export interface CalloutProps extends Omit<HTMLAttributes<HTMLDivElement>, "title" | "role"> {
+  ref?: Ref<HTMLDivElement>;
+  tone?: CalloutTone;
+  /** Override the tone's glyph, or pass null for a quiet message. */
+  icon?: LucideIcon | null;
+  title?: ReactNode;
+  description?: ReactNode;
+  /** Kit Buttons, ordered secondary first and primary last. */
+  actions?: ReactNode;
+  onDismiss?: () => void;
+  /** Collapse long supporting content into a single header. */
+  collapsible?: boolean;
+  defaultExpanded?: boolean;
+  isExpanded?: boolean;
+  onExpandedChange?: (expanded: boolean) => void;
+  /** Viewer-scoped key supplied by the app; storage denial never blocks disclosure. */
+  persistenceKey?: string;
+  /** Header content beside the title: progress, compact chips, or other concise context. */
+  summary?: ReactNode | ((state: { isExpanded: boolean; setExpanded: (expanded: boolean) => void }) => ReactNode);
+  density?: "default" | "compact";
+}
+
+/**
+ * Inline context, feedback or a recoverable problem within a region.
+ * Use Checklist for readiness, Toaster for transient feedback and AlertDialog
+ * when an explicit decision must interrupt the flow.
+ */
+export function Callout(props: CalloutProps) {
+  // A changed viewer/set starts its own disclosure state; field readiness changes
+  // within a set keep the viewer's current preference.
+  return <CalloutRegion key={props.persistenceKey} {...props} />;
+}
+
+function CalloutRegion({ tone = "neutral", icon, title, description, children, actions, onDismiss, density = "default", collapsible = false, defaultExpanded = false, isExpanded, onExpandedChange, persistenceKey, summary, className, ref, ...props }: CalloutProps) {
+  const titleId = useId();
+  const panelId = useId();
+  const [localExpanded, setLocalExpanded] = useState(() => {
+    try {
+      if (persistenceKey && typeof window !== "undefined") {
+        const stored = window.localStorage.getItem(`kit:callout:${persistenceKey}`);
+        if (stored !== null) return stored === "true";
+      }
+    } catch { /* Private browsing may deny storage; disclosure still works. */ }
+    return defaultExpanded;
+  });
+  const expanded = isExpanded ?? localExpanded;
+  function setExpanded(next: boolean) {
+    setLocalExpanded(next);
+    onExpandedChange?.(next);
+    try {
+      if (persistenceKey && typeof window !== "undefined") window.localStorage.setItem(`kit:callout:${persistenceKey}`, String(next));
+    } catch { /* Persistence is a convenience, never a requirement. */ }
+  }
+  const treatment = TONES[tone];
+  const glyph = icon === undefined ? treatment.icon : icon;
+  const inlineDescription = !title && !children && !collapsible;
+  const headerSummary = typeof summary === "function" ? summary({ isExpanded: expanded, setExpanded }) : summary;
+  return (
+    <div
+      ref={ref}
+      role={tone === "danger" ? "alert" : "status"}
+      aria-labelledby={title ? titleId : undefined}
+      data-slot="callout"
+      data-tone={tone}
+      data-density={density}
+      {...props}
+      className={cn("@container/callout min-w-0 rounded-card border text-body text-foreground-secondary", treatment.classes, density === "compact" ? "px-3 py-1.5" : "p-4", className)}
+    >
+      <div data-slot="callout-header" className="flex min-h-7 min-w-0 items-center gap-2">
+        {glyph ? <Icon as={glyph} tone={treatment.iconTone} /> : null}
+        {title ? <div id={titleId} title={typeof title === "string" ? title : undefined} className="min-w-0 flex-1 truncate font-medium text-foreground">{title}</div> : null}
+        {inlineDescription && description ? <div className="min-w-0 flex-1">{description}</div> : null}
+        {headerSummary}
+        {actions ? <div data-slot="callout-actions" className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2">{actions}</div> : null}
+        {collapsible ? <Button variant="ghost" size="icon-xs" aria-label={expanded ? "Hide details" : "Show details"} aria-expanded={expanded} aria-controls={panelId} onPress={() => setExpanded(!expanded)}><Icon as={ChevronDown} size="sm" className={cn("transition-transform", expanded && "rotate-180")} /></Button> : null}
+        {onDismiss ? <Button variant="ghost" size="icon-xs" aria-label="Dismiss message" onPress={onDismiss}><Icon as={X} size="sm" tone="tertiary" /></Button> : null}
+      </div>
+      <div id={panelId}>
+        {!collapsible || expanded ? <div className="min-w-0 space-y-2">
+          {description && !inlineDescription ? <div>{description}</div> : null}
+          {children ? <div className={cn(collapsible && "mt-2 border-t border-border-subtle pt-2")}>{children}</div> : null}
+
+        </div> : null}
+      </div>
+    </div>
+  );
+}

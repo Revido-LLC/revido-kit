@@ -2,7 +2,7 @@
 
 > Inline record title — always-on input or click-to-edit for peek headers.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Forms
 - Import: `import { EditableTitle } from "@revido-llc/kit";`
 - Live docs: /design/components/editable-title
@@ -69,3 +69,97 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
 - TextField (not in the Kit yet)
 - [Sheet](/design/components/sheet.md)
 - [Peek](/design/components/peek.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "input",
+        "clickToEdit"
+      ],
+      "description": "Always-visible input, or click-to-edit (shows a button until activated).",
+      "default": "clickToEdit"
+    },
+    "value": {
+      "type": "string"
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "Name…"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "autoFocus": {
+      "type": "boolean"
+    },
+    "inputRef": {
+      "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+      "description": "Optional external ref to the textarea."
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "value"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "onBlur",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onKeyDown",
+    "payload": {
+      "x-kit-unsupported": "KeyboardEvent<HTMLTextAreaElement> contains browser objects; bind the event in the app."
+    }
+  }
+]
+```
+
+## Candidates
+
+- `editable-title/record-drawer/literal-title` — A title value; bind changes in the consuming app.
+
+## Unsupported props
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onKeyDown.payload` — KeyboardEvent<HTMLTextAreaElement> contains browser objects; bind the event in the app.
+- `onKeyDown` — Event handlers are not settable props; use component events/actions with an app binding.
+- `inputRef` — React refs point to mounted objects; wire them in the app.

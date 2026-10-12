@@ -1,41 +1,210 @@
 "use client";
 
-import { useState } from "react";
-import { Send, Paperclip, Lock } from "lucide-react";
+import { useRef, useState } from "react";
+import { Send, Lock, Users, FileText, CircleDot, FolderKanban } from "lucide-react";
+import { Avatar } from "../components/avatar/avatar";
+import { Badge } from "../components/badge/badge";
 import { Button } from "../components/button/button";
+import { Switch } from "../components/switch/switch";
 import { defineExamples } from "../lib/examples";
-import { Editor } from "./editor";
-import { EditorComposer } from "./composer";
-import { EditorReadOnly } from "./read-only";
-import { fromMarkdown } from "./codec/from-markdown";
+import {
+  Editor,
+  EditorComposer,
+  EditorProvider,
+  EditorReadOnly,
+  fromMarkdown,
+  type EditorProps,
+  type ReferenceItem,
+  type ReferenceSource,
+} from "./index";
 
-const mentions = [
-  { id: "ana", label: "Ana Torres", kind: "user" },
-  { id: "issue-17", label: "Issue 17", kind: "issue" },
+const people: ReferenceItem[] = [
+  { id: "ana", label: "Ana Torres", description: "Design lead" },
+  { id: "marco", label: "Marco Silva", description: "Engineer" },
 ];
-function CommentExample() {
-  const [value, setValue] = useState(fromMarkdown(""));
+const docs: ReferenceItem[] = [
+  { id: "spec", label: "Delivery spec", description: "Website launch" },
+  { id: "design", label: "Design review", description: "Review checklist" },
+];
+const issues: ReferenceItem[] = [
+  { id: "issue-17", label: "Issue 17", description: "In review · Improve checkout" },
+  { id: "issue-23", label: "Issue 23", description: "Todo · Mobile navigation" },
+];
+const projects: ReferenceItem[] = [
+  { id: "launch", label: "Website launch", description: "Client delivery" },
+  { id: "portal", label: "Client portal", description: "Internal product" },
+];
+
+function searchFixture(items: ReferenceItem[]): ReferenceSource["search"] {
+  return async (query, { signal }) => {
+    signal.throwIfAborted();
+    return items.filter((item) =>
+      `${item.label} ${item.description ?? ""}`
+        .toLowerCase()
+        .includes(query.toLowerCase())
+    );
+  };
+}
+const usersSource: ReferenceSource = {
+  id: "user",
+  label: "People",
+  icon: <Users aria-hidden />,
+  search: searchFixture(people),
+  renderItem: (item) => (
+    <span className="flex items-center gap-2">
+      <Avatar size="sm" name={item.label} />
+      <span className="flex min-w-0 flex-col">
+        <span>{item.label}</span>
+        <span className="text-xs text-foreground-tertiary">{item.description}</span>
+      </span>
+    </span>
+  ),
+  renderChip: (item) => (
+    <span className="inline-flex items-center gap-1">
+      <Avatar size="xs" name={item.label} />
+      {item.label}
+    </span>
+  ),
+  href: (item) => `/people/${item.id}`,
+};
+const docsSource: ReferenceSource = {
+  id: "doc",
+  label: "Docs",
+  icon: <FileText aria-hidden />,
+  search: searchFixture(docs),
+  renderChip: (item) => <><FileText aria-hidden className="size-3" />{item.label}</>,
+  href: (item) => `/docs/${item.id}`,
+};
+const issuesSource: ReferenceSource = {
+  id: "issue",
+  label: "Issues",
+  icon: <CircleDot aria-hidden />,
+  search: searchFixture(issues),
+  renderItem: (item) => (
+    <span className="flex min-w-0 flex-col">
+      <span className="flex items-center gap-2"><CircleDot aria-hidden className="size-4" />{item.label}</span>
+      <span className="text-xs text-foreground-tertiary">{item.description}</span>
+    </span>
+  ),
+  renderChip: (item) => <Badge size="sm" tone="warning"><CircleDot aria-hidden />{item.label}</Badge>,
+  href: (item) => `/issues/${item.id}`,
+};
+const projectsSource: ReferenceSource = {
+  id: "project",
+  label: "Projects",
+  icon: <FolderKanban aria-hidden />,
+  search: searchFixture(projects),
+  renderChip: (item) => <><FolderKanban aria-hidden className="size-3" />{item.label}</>,
+  href: (item) => `/projects/${item.id}`,
+};
+const allSources = [usersSource, docsSource, issuesSource, projectsSource];
+const projectSources = [
+  usersSource,
+  { ...docsSource, trigger: "[[" },
+  { ...issuesSource, trigger: "#" },
+  projectsSource,
+];
+const referenceMarkdown =
+  "@[Ana Torres](user:ana) is reviewing [[id:spec|Delivery spec]] for @[Issue 17](issue:issue-17) in @[Website launch](project:launch).";
+const imageUrl = "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=960&q=80";
+const videoUrl = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+
+async function demoProgress(onProgress: (progress: number) => void) {
+  onProgress(0);
+  for (const progress of [25, 50, 75, 100]) {
+    await new Promise<void>((resolve) => setTimeout(resolve, 200));
+    onProgress(progress);
+  }
+}
+const uploadDemoImage: NonNullable<EditorProps["onUploadImage"]> = async (file, { onProgress }) => {
+  await demoProgress(onProgress);
+  return { src: imageUrl, alt: file.name, width: 640, height: 427 };
+};
+const uploadDemoVideo: NonNullable<EditorProps["onUploadVideo"]> = async (file, { onProgress }) => {
+  await demoProgress(onProgress);
+  return { src: videoUrl, alt: file.name };
+};
+
+function PlaygroundExample({ variant, readOnly }: {
+  variant: "inline" | "document" | "composer";
+  readOnly: boolean;
+}) {
+  const [enabled, setEnabled] = useState<Record<string, boolean>>({
+    user: true, doc: true, issue: true, project: true,
+  });
+  return (
+    <div className="flex flex-col gap-4">
+      <div role="group" aria-label="Sources" className="flex flex-wrap items-center gap-4">
+        <span className="text-xs font-medium text-foreground-secondary">Sources</span>
+        {allSources.map((source) => (
+          <Switch
+            key={source.id}
+            isSelected={enabled[source.id]}
+            onChange={(isSelected) => setEnabled((current) => ({ ...current, [source.id]: isSelected }))}
+          >
+            {source.label}
+          </Switch>
+        ))}
+      </div>
+      <Editor
+        aria-label="Editor playground"
+        variant={variant}
+        readOnly={readOnly}
+        sources={allSources.filter((source) => enabled[source.id])}
+        onUploadImage={uploadDemoImage}
+        onUploadVideo={uploadDemoVideo}
+        defaultMarkdown="Select this text to format it, or start a new line with /. Try @ for People, Docs, Issues and Projects."
+      />
+    </div>
+  );
+}
+
+function ImageRetryExample() {
+  const [upload] = useState<NonNullable<EditorProps["onUploadImage"]>>(() => {
+    const attempted = new WeakSet<File>();
+    const uploader: NonNullable<EditorProps["onUploadImage"]> = async (file, context) => {
+      await demoProgress(context.onProgress);
+      // Fail once per file so the editor's Retry action can recover the same upload.
+      if (!attempted.has(file)) {
+        attempted.add(file);
+        throw new Error("Demo upload failed. Retry to finish uploading.");
+      }
+      return { src: imageUrl, alt: file.name, width: 640, height: 427 };
+    };
+    return uploader;
+  });
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-body text-foreground-tertiary">Paste, drop or choose an image with /image. The first upload fails; Retry succeeds.</p>
+      <Editor aria-label="Retry image upload example" onUploadImage={upload} />
+    </div>
+  );
+}
+
+function CommentExample({ compact = false, label = "Comment", initialDraft = "", focusControl = false }: { compact?: boolean; label?: string; initialDraft?: string; focusControl?: boolean }) {
+  const [value, setValue] = useState(fromMarkdown(initialDraft));
+  const surface = useRef<HTMLDivElement>(null);
   const [sent, setSent] = useState(false);
   const submit = () => {
     setSent(true);
     setValue(fromMarkdown(""));
   };
   return (
-    <div className="flex flex-col gap-2">
+    <div ref={surface} className="flex flex-col gap-2">
+      {focusControl ? <Button variant="outline" size="sm" onPress={() => surface.current?.querySelector<HTMLElement>('[role="textbox"]')?.focus()}>Focus comment</Button> : null}
       <EditorComposer
-        aria-label="Comment"
+        size={compact ? "compact" : "default"}
+        aria-label={label}
         value={value}
         onChange={({ json }) => {
           setValue(json);
           setSent(false);
         }}
         onSubmit={submit}
-        mentionProvider={async (query) =>
-          mentions.filter((m) =>
-            m.label.toLowerCase().includes(query.toLowerCase())
-          )
-        }
+        sources={allSources}
+        onUploadImage={uploadDemoImage}
         storageKey="kit-editor-example-height"
+        sendAction={compact ? { onPress: submit } : undefined}
         footer={{
           left: (
             <span className="flex items-center gap-1 text-xs text-foreground-tertiary">
@@ -43,66 +212,68 @@ function CommentExample() {
               Internal only
             </span>
           ),
-          right: (
-            <>
-              <Button aria-label="Attach image" variant="ghost" size="icon-sm">
-                <Paperclip aria-hidden />
-              </Button>
-              <Button size="sm" onPress={submit}>
-                <Send aria-hidden />
-                Send
-              </Button>
-            </>
-          ),
+          right: !compact ? (
+            <Button size={compact ? "icon-sm" : "sm"} aria-label="Send comment" onPress={submit}>
+              <Send aria-hidden />
+              {!compact ? "Send" : null}
+            </Button>
+          ) : undefined,
         }}
       />
       {sent ? (
-        <p role="status" className="text-xs text-foreground-tertiary">
-          Comment sent
-        </p>
+        <p role="status" className="text-xs text-foreground-tertiary">Comment sent</p>
       ) : null}
     </div>
   );
 }
-export const { meta, examples } = defineExamples(
+
+function CompactCommentStates() {
+  return <div className="grid gap-6">
+    <div className="space-y-2"><p className="text-xs text-foreground-tertiary">Rest · one line</p><CommentExample compact label="Resting comment" /></div>
+    <div className="space-y-2"><p className="text-xs text-foreground-tertiary">Focus · reveal tools</p><CommentExample compact label="Focus comment" focusControl /></div>
+    <div className="space-y-2"><p className="text-xs text-foreground-tertiary">Draft · stays expanded after blur</p><CommentExample compact label="Draft comment" initialDraft="Ready for review" /></div>
+    <div className="dark space-y-2 rounded-card bg-popover p-4 text-foreground"><p className="text-xs text-foreground-tertiary">Dark · same semantic surfaces</p><CommentExample compact label="Dark comment" /></div>
+  </div>;
+}
+const editorExamples = defineExamples(
   {
     component: "Editor",
     category: "forms",
     status: "beta",
     description:
-      "Selection formatting and / commands with canonical JSON and portable derived Markdown; no fixed toolbar.",
-    subcomponents: ["EditorComposer", "EditorReadOnly"],
+      "Selection formatting, project-configured references, inline media and / commands with canonical JSON and portable derived Markdown; no fixed toolbar.",
+    subcomponents: ["EditorComposer", "EditorReadOnly", "EditorProvider"],
     whenToUse: [
       "Record descriptions, documents, and comment composers.",
+      "Configure reference sources once with EditorProvider; editor sources extend the provider and replace sources with the same id for a project.",
       "Use value JSON for saved records; defaultMarkdown loads legacy records. onChange emits both; servers re-derive Markdown from validated JSON.",
+      "Paste, drop or pick inline images with onUploadImage; paste YouTube, Vimeo or Loom URLs on their own line, or use /video and onUploadVideo.",
+      "Upload callbacks receive file and { onProgress } and return { src, displaySrc?, alt?, width?, height? } or null. src is a durable token-free path; displaySrc is a session-only preview.",
+      "Private media uses resolveMediaSrc on EditorProvider, Editor or EditorReadOnly; JSON and Markdown keep the storage path. MCP consumers resolve paths through their own storage.",
       "Import from @revido-llc/kit/editor and install its optional TipTap 3.30.5 peers.",
     ],
     whenNotToUse: [
       "Single-line names (TextField or EditableTitle).",
-      "Editing the JSON and Markdown independently: JSON preserves mention identities, media, marks and anchors; Markdown serves integrations, search, email and diffs.",
+      "Editing the JSON and Markdown independently: JSON preserves reference identities, media dimensions, marks and anchors; Markdown serves integrations, search, email and diffs.",
+      "Persisting private signed URLs or local previews: upload callbacks return a durable src, with an optional signed displaySrc for immediate preview.",
     ],
     keyboard: [
       "⌘B / ⌘I / ⌘U / ⌘⇧X — formatting",
       "⌘K — inline link field",
       "⌘E — code",
       "⌥F10 — focus the format bar",
-      "/ — insert block; @ — mention; [[ — link a document",
-      "Arrow keys / Enter / Escape — choose or dismiss suggestions",
+      "/ after whitespace or at a block start — insert a block; unmatched commands close the menu",
+      "@ — search configured sources; # / [[ — dedicated triggers when configured",
+      "Arrow keys / Tab / Enter / Escape — navigate reference groups, choose or dismiss suggestions",
       "Composer Enter — send; Shift+Enter — new line",
       "Resize handle ↑ / ↓ — 16px; Home / End — minimum / maximum",
     ],
     tokens: [
-      "foreground",
-      "foreground-tertiary",
-      "background-raised",
-      "primary-subtle",
-      "primary-text",
-      "border",
-      "warning-subtle",
-      "radius-card",
-      "shadow-popover",
+      "foreground", "foreground-secondary", "foreground-tertiary",
+      "background-raised", "background-sunken", "primary-subtle", "primary-text", "border", "border-subtle", "radius-control",
+      "warning-subtle", "radius-card", "shadow-popover",
     ],
-    related: ["Popover", "Toolbar", "TextField", "Menu"],
+    related: ["Popover", "Toolbar", "TextField", "Menu", "Avatar", "Badge", "Switch"],
     controls: {
       variant: {
         type: "select",
@@ -112,62 +283,134 @@ export const { meta, examples } = defineExamples(
       readOnly: { type: "boolean", default: false },
     },
     playground: ({ variant, readOnly }) => (
-      <Editor
-        aria-label="Editor playground"
-        variant={variant as "inline" | "document" | "composer"}
-        readOnly={readOnly}
-        defaultMarkdown="Select this text to format it, or start a new line with /."
-      />
+      <PlaygroundExample variant={variant as "inline" | "document" | "composer"} readOnly={readOnly} />
     ),
     playgroundCode: ({ variant, readOnly }) =>
-      `import { Editor } from "@revido-llc/kit/editor";\n<Editor aria-label="Description" variant="${variant}"${
-        readOnly ? " readOnly" : ""
-      } />`,
+      `import { Editor, type ReferenceSource } from "@revido-llc/kit/editor";\nconst sources: ReferenceSource[] = [usersSource, docsSource, issuesSource, projectsSource];\n<Editor aria-label="Description" sources={sources} variant="${variant}"${readOnly ? " readOnly" : ""} onUploadImage={uploadImage} onUploadVideo={uploadVideo} />`,
   },
   [
     {
       name: "Descriptions and documents",
       render: () => (
         <div className="flex flex-col gap-6">
-          <Editor
-            aria-label="Description"
-            defaultMarkdown="Select a few words to format them. Type / for blocks."
-          />
+          <Editor aria-label="Description" defaultMarkdown="Select a few words to format them. Type / for blocks." />
           <Editor
             aria-label="Document"
             variant="document"
-            defaultMarkdown={
-              "# Delivery plan\n\n- [x] Agree on scope\n- [ ] Review the first draft\n\n| Stage | Owner |\n| --- | --- |\n| Review | Ana |"
-            }
-            mentionProvider={async (q) =>
-              mentions.filter((m) =>
-                m.label.toLowerCase().includes(q.toLowerCase())
-              )
-            }
-            wikilinks={{
-              search: async () => [{ id: "spec", title: "Delivery spec" }],
-            }}
+            defaultMarkdown={"# Delivery plan\n\n- [x] Agree on scope\n- [ ] Review the first draft\n\n| Stage | Owner |\n| --- | --- |\n| Review | Ana |"}
+            sources={allSources}
           />
         </div>
       ),
       code: 'import { Editor } from "@revido-llc/kit/editor";\n<Editor aria-label="Description" defaultMarkdown={legacyMarkdown} onChange={({ json, markdown }) => save({ json, markdown })} />',
     },
     {
+      name: "References",
+      description: "One @ search groups People, Docs, Issues and Projects. Each source controls its search row, inline chip and link target.",
+      render: () => (
+        <div className="flex flex-col gap-4">
+          <EditorReadOnly markdown={referenceMarkdown} sources={allSources} />
+          <Editor aria-label="Reference example" sources={allSources} placeholder="Type @ to search People, Docs, Issues and Projects" />
+        </div>
+      ),
+      code: 'import { Editor, type ReferenceSource } from "@revido-llc/kit/editor";\nconst usersSource: ReferenceSource = {\n  id: "user", label: "People",\n  search: (query, { signal }) => api.searchPeople(query, { signal }),\n  renderItem: (item) => <PersonRow person={item} />,\n  renderChip: (item) => <PersonChip name={item.label} />,\n  href: (item) => `/people/${item.id}`,\n};\n<Editor aria-label="Description" sources={[usersSource, docsSource, issuesSource, projectsSource]} />',
+    },
+    {
+      name: "Per-project setup",
+      description: "Share one registry across a project's document and comment editors. Dedicated # and [[ triggers search Issues and Docs; @ searches People and Projects.",
+      render: () => (
+        <EditorProvider sources={projectSources}>
+          <div className="flex flex-col gap-4">
+            <Editor aria-label="Project document" defaultMarkdown={"# Website launch\n\nType @ for people or projects, # for issues, and [[ for docs."} />
+            <EditorComposer aria-label="Project comment" placeholder="Mention a person, issue, doc or project" />
+          </div>
+        </EditorProvider>
+      ),
+      code: 'import { Editor, EditorComposer, EditorProvider } from "@revido-llc/kit/editor";\nconst projectSources = [\n  usersSource,\n  { ...docsSource, trigger: "[[" },\n  { ...issuesSource, trigger: "#" },\n  projectsSource,\n];\n<EditorProvider sources={projectSources}>\n  <Editor aria-label="Project document" value={document} />\n  <EditorComposer aria-label="Comment" value={draft} onSubmit={send} />\n</EditorProvider>',
+    },
+    {
+      name: "Inline images",
+      description: "Paste, drop or choose images with /image. This fixture uploader reports progress and resolves after 800ms; selection, alt text, caption and resize remain in the editor.",
+      render: () => (
+        <Editor
+          aria-label="Image upload example"
+          onUploadImage={uploadDemoImage}
+          defaultMarkdown={`Paste or drop an image here, or type /image to choose one.\n\n![Workspace inspiration](${imageUrl})`}
+        />
+      ),
+      code: 'import { Editor } from "@revido-llc/kit/editor";\n<Editor aria-label="Description" onUploadImage={async (file, { onProgress }) => {\n  const image = await storage.uploadImage(file, { onProgress });\n  return { src: image.url, alt: file.name, width: image.width, height: image.height };\n}} />',
+    },
+    {
+      name: "Private media",
+      description: "The document keeps a durable storage path. This demo denies access and shows the neutral placeholder; your app resolves authorized paths to signed display URLs.",
+      render: () => <EditorProvider resolveMediaSrc={() => null}><EditorReadOnly markdown="![Private screenshot](attachments/org/asset/shot.png)" /></EditorProvider>,
+      code: 'import { Editor, EditorProvider } from "@revido-llc/kit/editor";\n<EditorProvider resolveMediaSrc={(src, { kind, signal }) => storage.signAuthorizedMedia(src, { kind, signal })}>\n  <Editor aria-label="Description" onUploadImage={async (file, { onProgress }) => {\n    const media = await storage.uploadImage(file, { onProgress });\n    return { src: media.path, displaySrc: media.signedUrl, alt: file.name };\n  }} />\n</EditorProvider>\n// Signed display URLs stay in the session; JSON and Markdown retain media.path.',
+    },
+    {
+      name: "Image upload failure and retry",
+      description: "The demo fails each file's first attempt. Its inline Retry reuses the file; Remove discards the placeholder.",
+      render: () => <ImageRetryExample />,
+      code: 'import { Editor } from "@revido-llc/kit/editor";\n<Editor aria-label="Description" onUploadImage={async (file, { onProgress }) => {\n  // Throw on failure; the editor keeps the file for Retry and Remove.\n  return storage.uploadImage(file, { onProgress });\n}} />',
+    },
+    {
+      name: "Video embeds and upload",
+      description: "Paste a YouTube, Vimeo or Loom URL on its own line for a privacy-friendly embed. /video accepts a URL or a file when onUploadVideo is configured.",
+      render: () => (
+        <div className="flex flex-col gap-4">
+          <EditorReadOnly value={{ type: "doc", content: [
+            { type: "video", attrs: { src: "https://youtu.be/aqz-KE-bpKQ", title: "YouTube overview", provider: "youtube" } },
+            { type: "video", attrs: { src: "https://www.loom.com/share/0123456789abcdef0123456789abcdef", title: "Loom walkthrough", provider: "loom" } },
+            { type: "video", attrs: { src: videoUrl, title: "Uploaded video", provider: "file" } },
+          ] }} />
+          <Editor aria-label="Video upload example" onUploadVideo={uploadDemoVideo} placeholder="Paste a video URL on a new line, or type /video" />
+        </div>
+      ),
+      code: 'import { Editor } from "@revido-llc/kit/editor";\n<Editor aria-label="Description" onUploadVideo={async (file, { onProgress }) => {\n  const video = await storage.uploadVideo(file, { onProgress });\n  return { src: video.url, alt: file.name };\n}} />\n// JSON stores video nodes; derived Markdown uses a fenced video directive\n// containing JSON attributes so agent edits round-trip hosted and uploaded videos.',
+    },
+    {
       name: "Comment composer",
       render: () => <CommentExample />,
-      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Comment" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly />, right: <Send /> }} />',
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Comment" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly />, right: <Send /> }} />',
+    },
+    {
+      name: "Compact record comment",
+      description: "Rest, focus, retained draft and dark states. One centred 20px line on a subtle sunken surface; the ghost send becomes primary for content, and focus reveals tools beneath it.",
+      render: () => <CompactCommentStates />,
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer size="compact" aria-label="Comment" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} sendAction={{ onPress: send, loading: sending }} storageKey="record-comment-height" footer={{ left: <InternalOnly /> }} />',
     },
     {
       name: "Read-only with identity links and anchors",
       render: () => (
         <EditorReadOnly
-          markdown={
-            "## Decision\n\n@[Ana](user:ana) approved [[id:spec|Delivery spec]]."
-          }
+          markdown={"## Decision\n\n@[Ana Torres](user:ana) approved [[id:spec|Delivery spec]]."}
+          sources={allSources}
           commentAnchors={{ anchors: [{ id: "comment-1", from: 12, to: 13 }] }}
         />
       ),
-      code: 'import { EditorReadOnly } from "@revido-llc/kit/editor";\n<EditorReadOnly value={record.description_json} markdown={record.description} />',
+      code: 'import { EditorProvider, EditorReadOnly } from "@revido-llc/kit/editor";\n<EditorProvider sources={projectSources}>\n  <EditorReadOnly value={record.description_json} markdown={record.description} />\n</EditorProvider>',
+    },
+    {
+      name: "Portable description",
+      description: "A literal Markdown seed composes without application callbacks or reference sources.",
+      render: () => <Editor aria-label="Portable description" defaultMarkdown="Write the delivery plan here." />,
+      code: 'import { Editor } from "@revido-llc/kit/editor";\n<Editor aria-label="Portable description" defaultMarkdown="Write the delivery plan here." />',
+    },
+    {
+      name: "Portable composer",
+      render: () => <EditorComposer aria-label="Portable comment" defaultMarkdown="Please review the plan." />,
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Portable comment" defaultMarkdown="Please review the plan." />',
+    },
+    {
+      name: "Portable read-only document",
+      render: () => <EditorReadOnly value={{ type: "doc", content: [{ type: "paragraph", attrs: { blockId: "summary" }, content: [{ type: "text", text: "Delivery is ready for review." }] }] }} />,
+      code: 'import { EditorReadOnly } from "@revido-llc/kit/editor";\n<EditorReadOnly value={{ type: "doc", content: [{ type: "paragraph", attrs: { blockId: "summary" }, content: [{ type: "text", text: "Delivery is ready for review." }] }] }} />',
     },
   ]
 );
+
+// Editors are document surfaces: each preview needs the available line width.
+export const meta = { ...editorExamples.meta, playgroundLayout: "fill" as const };
+export const examples = editorExamples.examples.map((example) => ({
+  ...example,
+  layout: "fill" as const,
+}));

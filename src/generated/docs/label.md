@@ -63,6 +63,14 @@ Bare Input + Label pair, linked with `htmlFor`/`id`.
 <Input id="email" type="email" />
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<Label>Name</Label>
+```
+
 ## Tokens
 
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
@@ -71,3 +79,52 @@ Bare Input + Label pair, linked with `htmlFor`/`id`.
 
 - TextField (not in the Kit yet)
 - [Input](/design/components/input.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "isRequired": {
+      "type": "boolean",
+      "description": "Marks the field as required: appends a destructive `*`. Visual only — set\n`isRequired` on the control (TextField, Select, …) for `aria-required` and\nvalidation; TextField forwards its own `isRequired` here."
+    },
+    "required": {
+      "type": "boolean",
+      "description": "Radix compatibility: prefer `isRequired`."
+    },
+    "form": {
+      "type": "string"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `label/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

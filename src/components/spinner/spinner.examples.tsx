@@ -1,3 +1,6 @@
+"use client";
+
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { Spinner } from "./spinner";
@@ -6,6 +9,11 @@ const SIZES = ["sm", "md", "lg"] as const;
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => (
+      <span role="status" aria-label="Syncing" className="inline-flex items-center gap-1.5 text-body text-foreground-tertiary">
+        <Spinner size="sm" label="" /> Syncing…
+      </span>
+    ),
     component: "Spinner",
     category: "feedback",
     status: "stable",
@@ -31,11 +39,8 @@ export const { meta, examples } = defineExamples(
       name: "Sizes",
       description: "sm (14px) sits inside buttons; md (16px) inline; lg (24px) only in empty panels that wait on a single fetch.",
       render: () => (
-        <div className="flex items-center gap-4 text-foreground-tertiary">
-          {SIZES.map((size) => (
-            <Spinner key={size} size={size} />
-          ))}
-        </div>
+        <ExampleMatrix label="Spinner sizes" rows={SIZES} columns={["Indicator"] as const}
+          renderCell={(size) => <Spinner size={size} label={`Loading ${size}`} className="text-foreground-tertiary" />} />
       ),
       code: `<Spinner size="sm" />
 <Spinner />

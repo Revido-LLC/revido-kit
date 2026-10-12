@@ -46,9 +46,14 @@ function BasicDemo() {
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => (
+      <ListView aria-label="Tasks" className="w-full">
+        <ListRow id="portal" title="Client portal" leading={{ kind: "status", category: "in-progress" }} />
+      </ListView>
+    ),
     component: "ListView",
     category: "data-display",
-    status: "beta",
+    status: "stable",
     description: "Work-item list (GridList) with 36px rows and trailing property slots.",
     whenToUse: [
       "Issue / task / lead lists with inline status and assignee.",
@@ -111,5 +116,7 @@ export const { meta, examples } = defineExamples(
       code: `<ListRowGroup label="In progress" count={3} />
 <ListView aria-label="In progress" items={inProgress}>…</ListView>`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ListView aria-label="Drafts"><ListRow id="draft" title="Draft proposal" /></ListView>), code: "<ListView aria-label=\"Drafts\"><ListRow id=\"draft\" title=\"Draft proposal\" /></ListView>" },
   ],
 );

@@ -9,12 +9,12 @@ import * as barChartExamples from "../components/bar-chart/bar-chart.examples";
 import * as breadcrumbsExamples from "../components/breadcrumbs/breadcrumbs.examples";
 import * as buttonExamples from "../components/button/button.examples";
 import * as calendarExamples from "../components/calendar/calendar.examples";
+import * as calloutExamples from "../components/callout/callout.examples";
 import * as cardExamples from "../components/card/card.examples";
 import * as checkboxExamples from "../components/checkbox/checkbox.examples";
 import * as colorPickerExamples from "../components/color-picker/color-picker.examples";
 import * as comboBoxExamples from "../components/combobox/combobox.examples";
 import * as commandExamples from "../components/command/command.examples";
-import * as copyPageMenuExamples from "../components/copy-page-menu/copy-page-menu.examples";
 import * as dataTableExamples from "../components/data-table/data-table.examples";
 import * as datePickerExamples from "../components/date-picker/date-picker.examples";
 import * as dialogExamples from "../components/dialog/dialog.examples";
@@ -26,26 +26,35 @@ import * as emptyStateExamples from "../components/empty-state/empty-state.examp
 import * as fieldLabelExamples from "../components/field/field.examples";
 import * as filterBarExamples from "../components/filter-bar/filter-bar.examples";
 import * as iconExamples from "../components/icon/icon.examples";
+import * as inlineAddRowExamples from "../components/inline-add-row/inline-add-row.examples";
+import * as inlineStatusExamples from "../components/inline-status/inline-status.examples";
 import * as inputExamples from "../components/input/input.examples";
+import * as kanbanBoardExamples from "../components/kanban/kanban.examples";
 import * as kbdExamples from "../components/kbd/kbd.examples";
 import * as labelExamples from "../components/label/label.examples";
 import * as linkExamples from "../components/link/link.examples";
 import * as listViewExamples from "../components/list-view/list-view.examples";
 import * as menuExamples from "../components/menu/menu.examples";
+import * as meterExamples from "../components/meter/meter.examples";
+import * as noticeExamples from "../components/notice/notice.examples";
 import * as numberFieldExamples from "../components/number-field/number-field.examples";
+import * as optionExamples from "../components/option/option.examples";
 import * as pageExamples from "../components/page/page.examples";
 import * as paginationExamples from "../components/pagination/pagination.examples";
 import * as peekExamples from "../components/peek/peek.examples";
 import * as popoverExamples from "../components/popover/popover.examples";
 import * as progressPillExamples from "../components/progress-pill/progress-pill.examples";
+import * as propertyEditorExamples from "../components/property/property-editor.examples";
 import * as propertyFieldExamples from "../components/property/property-field.examples";
 import * as propertyGridExamples from "../components/property/property-grid.examples";
+import * as propertyLinkExamples from "../components/property/property-link.examples";
 import * as propertyNumberExamples from "../components/property/property-number.examples";
 import * as propertySelectExamples from "../components/property/property.examples";
 import * as propertyToggleExamples from "../components/property/property-toggle.examples";
 import * as propertyValueExamples from "../components/property/property-value.examples";
 import * as radioGroupExamples from "../components/radio-group/radio-group.examples";
 import * as recordDrawerExamples from "../components/record-drawer/record-drawer.examples";
+import * as recordSectionExamples from "../components/record-drawer/record-section.examples";
 import * as resizableGroupExamples from "../components/resizable/resizable.examples";
 import * as searchFieldExamples from "../components/search-field/search-field.examples";
 import * as segmentedControlExamples from "../components/segmented-control/segmented-control.examples";
@@ -59,23 +68,28 @@ import * as sortMenuExamples from "../components/sort-menu/sort-menu.examples";
 import * as spinnerExamples from "../components/spinner/spinner.examples";
 import * as splitButtonExamples from "../components/split-button/split-button.examples";
 import * as statCardExamples from "../components/stat-card/stat-card.examples";
+import * as statGroupExamples from "../components/stat-group/stat-group.examples";
 import * as statusIconExamples from "../components/status-icon/status-icon.examples";
 import * as switchExamples from "../components/switch/switch.examples";
 import * as tabsExamples from "../components/tabs/tabs.examples";
 import * as textareaExamples from "../components/textarea/textarea.examples";
+import * as timelineExamples from "../components/timeline/timeline.examples";
 import * as toasterExamples from "../components/toast/toast.examples";
 import * as toolbarExamples from "../components/toolbar/toolbar.examples";
 import * as tooltipExamples from "../components/tooltip/tooltip.examples";
 import * as topProgressBarExamples from "../components/top-progress-bar/top-progress-bar.examples";
 import * as viewToolbarExamples from "../components/view-toolbar/view-toolbar.examples";
+import * as workItemRowExamples from "../components/work-item/work-item.examples";
 
 /** An examples module with its control types erased (call `playground` with the control values). */
 export interface KitExamplesModule {
   meta: Omit<ExamplesMeta, "playground" | "playgroundCode"> & {
+    playgroundLayout?: "center" | "fill";
+    preview?: () => ReactNode;
     playground?: (values: never, setValues: (patch: Record<string, unknown>) => void) => ReactNode;
     playgroundCode?: (values: never) => string;
   };
-  examples: Example[];
+  examples: (Example & { layout?: "center" | "fill" })[];
 }
 
 /** slug → examples module, sorted by component name. */
@@ -87,12 +101,12 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "breadcrumbs": breadcrumbsExamples,
   "button": buttonExamples,
   "calendar": calendarExamples,
+  "callout": calloutExamples,
   "card": cardExamples,
   "checkbox": checkboxExamples,
   "color-picker": colorPickerExamples,
   "combo-box": comboBoxExamples,
   "command": commandExamples,
-  "copy-page-menu": copyPageMenuExamples,
   "data-table": dataTableExamples,
   "date-picker": datePickerExamples,
   "dialog": dialogExamples,
@@ -104,26 +118,35 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "field-label": fieldLabelExamples,
   "filter-bar": filterBarExamples,
   "icon": iconExamples,
+  "inline-add-row": inlineAddRowExamples,
+  "inline-status": inlineStatusExamples,
   "input": inputExamples,
+  "kanban-board": kanbanBoardExamples,
   "kbd": kbdExamples,
   "label": labelExamples,
   "link": linkExamples,
   "list-view": listViewExamples,
   "menu": menuExamples,
+  "meter": meterExamples,
+  "notice": noticeExamples,
   "number-field": numberFieldExamples,
+  "option": optionExamples,
   "page": pageExamples,
   "pagination": paginationExamples,
   "peek": peekExamples,
   "popover": popoverExamples,
   "progress-pill": progressPillExamples,
+  "property-editor": propertyEditorExamples,
   "property-field": propertyFieldExamples,
   "property-grid": propertyGridExamples,
+  "property-link": propertyLinkExamples,
   "property-number": propertyNumberExamples,
   "property-select": propertySelectExamples,
   "property-toggle": propertyToggleExamples,
   "property-value": propertyValueExamples,
   "radio-group": radioGroupExamples,
   "record-drawer": recordDrawerExamples,
+  "record-section": recordSectionExamples,
   "resizable-group": resizableGroupExamples,
   "search-field": searchFieldExamples,
   "segmented-control": segmentedControlExamples,
@@ -137,13 +160,16 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "spinner": spinnerExamples,
   "split-button": splitButtonExamples,
   "stat-card": statCardExamples,
+  "stat-group": statGroupExamples,
   "status-icon": statusIconExamples,
   "switch": switchExamples,
   "tabs": tabsExamples,
   "textarea": textareaExamples,
+  "timeline": timelineExamples,
   "toaster": toasterExamples,
   "toolbar": toolbarExamples,
   "tooltip": tooltipExamples,
   "top-progress-bar": topProgressBarExamples,
   "view-toolbar": viewToolbarExamples,
+  "work-item-row": workItemRowExamples,
 };

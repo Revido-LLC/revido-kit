@@ -9,13 +9,208 @@ import {
 } from "@testing-library/react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
+import type { Editor as TiptapEditor } from "@tiptap/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { Button } from "../components/button/button";
+import { fromMarkdown } from "./codec/from-markdown";
 import { EditorComposer } from "./composer";
 afterEach(() => {
   cleanup();
   localStorage.clear();
 });
 describe("EditorComposer", () => {
+  it("keeps an empty reply or anchor context expanded without a filled send action", () => {
+    const onPress = vi.fn();
+    const { container } = render(<EditorComposer size="compact" aria-label="Reply" hasDraft sendAction={{ onPress, isDisabled: true }} />);
+    expect(container.querySelector('[data-slot="editor-composer"]')).toHaveAttribute("data-expanded", "true");
+    const send = screen.getByRole("button", { name: "Send comment" });
+    expect(send).toHaveAttribute("aria-disabled", "true");
+    expect(send).toHaveClass("bg-transparent", "text-foreground-tertiary", "aria-disabled:opacity-100");
+    expect(send).not.toHaveClass("bg-primary");
+    fireEvent.click(send);
+    expect(onPress).not.toHaveBeenCalled();
+  });
+  it("keeps a compact empty composer to the editor and inline send action", () => {
+    const { container } = render(
+      <EditorComposer
+        size="compact"
+        aria-label="Comment"
+        placeholder="Write a comment…"
+        footer={{ left: <button>Attach</button>, right: <Button size="icon-sm" aria-label="Send comment">Send</Button> }}
+      />
+    );
+    const composer = container.querySelector('[data-slot="editor-composer"]')!;
+    expect(screen.getByRole("textbox", { name: "Comment" })).toHaveAttribute("data-placeholder", "Write a comment…");
+    expect(screen.getByRole("button", { name: "Send comment" })).toBeInTheDocument();
+    const inlineRow = screen.getByRole("button", { name: "Send comment" }).closest('[data-slot="editor-composer-send"]')!.parentElement!;
+    expect(inlineRow).toHaveClass("flex");
+    expect(inlineRow).toContainElement(screen.getByRole("textbox", { name: "Comment" }));
+    expect(composer).toHaveAttribute("data-expanded", "false");
+    expect(screen.queryByRole("button", { name: "Attach" })).toBeNull();
+    expect(screen.queryByRole("separator", { name: "Resize composer" })).toBeNull();
+    expect(composer).toHaveClass("bg-background-input-subtle", "border-border-subtle", "rounded-control", "hover:border-border");
+    expect(inlineRow).toHaveClass("items-start");
+    const editorSurface = container.querySelector('[data-slot="editor"]')!;
+    expect(editorSurface).toHaveClass("[&_.tiptap]:leading-5", "[&_.tiptap_p]:m-0!", "[&_.tiptap_p]:leading-5!");
+    expect(editorSurface.parentElement).toHaveClass("px-3", "py-2.25");
+    expect(container.querySelector('[data-slot="editor-composer-send"]')).toHaveClass("h-9.5", "items-center");
+    expect(screen.queryByRole("toolbar")).toBeNull();
+  });
+
+  it("expands on focus and keeps tools available while focus moves within the composer", async () => {
+    const { container } = render(<>
+      <EditorComposer size="compact" aria-label="Comment" footer={{ left: <button>Attach</button>, right: <button>Send</button> }} />
+      <button>Outside</button>
+    </>);
+    const composer = container.querySelector('[data-slot="editor-composer"]')!;
+    act(() => screen.getByRole("textbox", { name: "Comment" }).focus());
+    expect(screen.getByRole("separator", { name: "Resize composer" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Attach" })).toBeInTheDocument();
+    expect(composer).toHaveClass("bg-background-raised", "focus-within:border-ring", "focus-within:ring-3");
+    act(() => screen.getByRole("button", { name: "Attach" }).focus());
+    expect(screen.getByRole("button", { name: "Attach" })).toHaveFocus();
+    expect(screen.getByRole("separator", { name: "Resize composer" })).toBeInTheDocument();
+    act(() => screen.getByRole("button", { name: "Outside" }).focus());
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Attach" })).toBeNull());
+    expect(screen.queryByRole("separator", { name: "Resize composer" })).toBeNull();
+    expect(composer).toHaveClass("bg-background-input-subtle");
+  });
+
+  it("keeps an empty send action focusable, ghost and disabled, then turns primary only for content", () => {
+    const onPress = vi.fn();
+    const { rerender } = render(<EditorComposer size="compact" aria-label="Comment" sendAction={{ onPress }} />);
+    const send = screen.getByRole("button", { name: "Send comment" });
+    expect(send).toHaveAttribute("aria-disabled", "true");
+    expect(send).not.toBeDisabled();
+    expect(send).toHaveClass("bg-transparent", "text-foreground-tertiary", "aria-disabled:opacity-100");
+    expect(send).not.toHaveClass("bg-primary");
+    fireEvent.click(send);
+    expect(onPress).not.toHaveBeenCalled();
+    rerender(<EditorComposer size="compact" aria-label="Comment" value={fromMarkdown("Ready for review")} sendAction={{ onPress }} />);
+    expect(send).not.toHaveAttribute("aria-disabled", "true");
+    expect(send).toHaveClass("bg-primary");
+    fireEvent.click(send);
+    expect(onPress).toHaveBeenCalledOnce();
+  });
+
+  it("keeps blank lines and whitespace ghost and disabled", () => {
+    render(<EditorComposer size="compact" aria-label="Comment" value={{ type: "doc", content: [{ type: "paragraph", content: [{ type: "hardBreak" }] }] }} sendAction={{ onPress: vi.fn() }} />);
+    expect(screen.getByRole("button", { name: "Send comment" })).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("button", { name: "Send comment" })).toHaveAttribute("data-variant", "ghost");
+  });
+
+  it("reveals the toolbar below the editing line with reduced-motion-safe motion", () => {
+    const { container } = render(<EditorComposer size="compact" aria-label="Comment" footer={{ left: <button>Internal-only</button> }} sendAction={{ onPress: vi.fn() }} />);
+    expect(container.querySelector('[data-slot="editor-composer-footer"]')).toBeNull();
+    act(() => screen.getByRole("textbox", { name: "Comment" }).focus());
+    const toolbar = container.querySelector('[data-slot="editor-composer-footer"]')!;
+    expect(toolbar).toContainElement(screen.getByRole("button", { name: "Internal-only" }));
+    expect(toolbar).toHaveClass("motion-safe:animate-in", "motion-safe:fade-in-0", "motion-reduce:animate-none");
+    expect(container.querySelector('[data-slot="editor-composer-send"]')!.compareDocumentPosition(toolbar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("keeps a controlled nonempty draft expanded after blur and collapses when cleared", async () => {
+    const footer = { left: <button>Attach</button>, right: <button>Send</button> };
+    const { rerender } = render(<>
+      <EditorComposer size="compact" aria-label="Comment" value={fromMarkdown("Keep this draft")} footer={footer} />
+      <button>Outside</button>
+    </>);
+    expect(screen.getByRole("textbox", { name: "Comment" })).toHaveTextContent("Keep this draft");
+    act(() => screen.getByRole("textbox", { name: "Comment" }).focus());
+    act(() => screen.getByRole("button", { name: "Outside" }).focus());
+    expect(screen.getByRole("button", { name: "Attach" })).toBeInTheDocument();
+    expect(screen.getByRole("separator", { name: "Resize composer" })).toBeInTheDocument();
+    rerender(<>
+      <EditorComposer size="compact" aria-label="Comment" value={fromMarkdown("")} footer={footer} />
+      <button>Outside</button>
+    </>);
+    await waitFor(() => expect(screen.queryByRole("separator", { name: "Resize composer" })).toBeNull());
+    expect(screen.queryByRole("button", { name: "Attach" })).toBeNull();
+  });
+
+  it("expands a markdown draft without requiring focus", () => {
+    render(<EditorComposer size="compact" aria-label="Comment" defaultMarkdown="A saved draft" footer={{ left: <button>Attach</button> }} />);
+    expect(screen.getByRole("textbox", { name: "Comment" })).toHaveTextContent("A saved draft");
+    expect(screen.getByRole("button", { name: "Attach" })).toBeInTheDocument();
+    expect(screen.getByRole("separator", { name: "Resize composer" })).toBeInTheDocument();
+  });
+
+  it("keeps a newly typed uncontrolled draft expanded after blur and forwards changes", async () => {
+    const onChange = vi.fn();
+    render(<>
+      <EditorComposer size="compact" aria-label="Comment" onChange={onChange} footer={{ left: <button>Attach</button> }} />
+      <button>Outside</button>
+    </>);
+    const textbox = screen.getByRole("textbox", { name: "Comment" });
+    const editor = (textbox as HTMLElement & { editor: TiptapEditor }).editor;
+    act(() => textbox.focus());
+    act(() => editor.commands.insertContent("An unsent comment"));
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ markdown: "An unsent comment" }));
+    act(() => screen.getByRole("button", { name: "Outside" }).focus());
+    expect(screen.getByRole("button", { name: "Attach" })).toBeInTheDocument();
+    expect(screen.getByRole("separator", { name: "Resize composer" })).toBeInTheDocument();
+    act(() => editor.commands.clearContent());
+    await waitFor(() => expect(screen.queryByRole("separator", { name: "Resize composer" })).toBeNull());
+    expect(screen.queryByRole("button", { name: "Attach" })).toBeNull();
+  });
+
+  it("retains keyboard focus when the inline send action expands the composer", () => {
+    render(<EditorComposer size="compact" aria-label="Comment" footer={{ left: <button>Attach</button>, right: <button>Send</button> }} />);
+    const send = screen.getByRole("button", { name: "Send" });
+    act(() => send.focus());
+    expect(send).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Attach" })).toBeInTheDocument();
+    expect(screen.getByRole("separator", { name: "Resize composer" })).toBeInTheDocument();
+  });
+
+  it("keeps compact tools visible for a queued attachment outside the document", () => {
+    const { rerender } = render(<EditorComposer size="compact" hasDraft aria-label="Comment" footer={{ left: <button>Attach</button> }} />);
+    expect(screen.getByRole("button", { name: "Attach" })).toBeInTheDocument();
+    expect(screen.getByRole("separator", { name: "Resize composer" })).toBeInTheDocument();
+    rerender(<EditorComposer size="compact" hasDraft={false} aria-label="Comment" footer={{ left: <button>Attach</button> }} />);
+    expect(screen.queryByRole("button", { name: "Attach" })).toBeNull();
+    expect(screen.queryByRole("separator", { name: "Resize composer" })).toBeNull();
+  });
+
+  it("treats an image-only draft as nonempty", () => {
+    render(<EditorComposer size="compact" aria-label="Comment" value={fromMarkdown("![Screenshot](/draft.png)")} footer={{ left: <button>Attach</button> }} />);
+    expect(screen.getByRole("button", { name: "Attach" })).toBeInTheDocument();
+    expect(screen.getByRole("separator", { name: "Resize composer" })).toBeInTheDocument();
+  });
+
+  it("restores persisted resize only while compact is expanded", async () => {
+    localStorage.setItem("compact-height", "112");
+    render(<>
+      <EditorComposer size="compact" aria-label="Comment" storageKey="compact-height" />
+      <button>Outside</button>
+    </>);
+    expect(screen.queryByRole("separator", { name: "Resize composer" })).toBeNull();
+    act(() => screen.getByRole("textbox", { name: "Comment" }).focus());
+    const handle = screen.getByRole("separator", { name: "Resize composer" });
+    expect(handle).toHaveAttribute("aria-valuenow", "112");
+    fireEvent.keyDown(handle, { key: "ArrowDown" });
+    expect(handle).toHaveAttribute("aria-valuenow", "128");
+    expect(localStorage.getItem("compact-height")).toBe("128");
+    act(() => screen.getByRole("button", { name: "Outside" }).focus());
+    await waitFor(() => expect(screen.queryByRole("separator", { name: "Resize composer" })).toBeNull());
+    act(() => screen.getByRole("textbox", { name: "Comment" }).focus());
+    expect(screen.getByRole("separator", { name: "Resize composer" })).toHaveAttribute("aria-valuenow", "128");
+  });
+
+  it("submits plain or Cmd/Ctrl Enter and keeps Shift+Enter for draft editing", () => {
+    const onSubmit = vi.fn();
+    render(<EditorComposer size="compact" aria-label="Comment" onSubmit={onSubmit} />);
+    const editor = screen.getByRole("textbox", { name: "Comment" });
+    fireEvent.keyDown(editor, { key: "Enter" });
+    expect(onSubmit).toHaveBeenCalledOnce();
+    fireEvent.keyDown(editor, { key: "Enter", shiftKey: true });
+    expect(onSubmit).toHaveBeenCalledOnce();
+    fireEvent.keyDown(editor, { key: "Enter", metaKey: true });
+    expect(onSubmit).toHaveBeenCalledTimes(2);
+    fireEvent.keyDown(editor, { key: "Enter", ctrlKey: true });
+    expect(onSubmit).toHaveBeenCalledTimes(3);
+  });
+
   it("renders footer slots without a fixed format row", () => {
     render(
       <EditorComposer

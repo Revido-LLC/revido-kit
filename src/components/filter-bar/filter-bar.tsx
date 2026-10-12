@@ -1,8 +1,10 @@
 "use client";
 
-import { ArrowLeft, Check, ChevronRight, ListFilter, X } from "lucide-react";
+import { ArrowLeft, ChevronRight, ListFilter, X } from "lucide-react";
 import { useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
+import { OptionLeadingContent } from "../option/option-item-content";
+import type { Option } from "../option/option";
 import { viewControlClass } from "../../lib/view-control";
 import { Button } from "../button/button";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "../command/command";
@@ -13,11 +15,8 @@ import { Popover, PopoverTrigger } from "../popover/popover";
 /* Model                                                                      */
 /* ------------------------------------------------------------------------- */
 
-export interface FilterOption {
+export interface FilterOption extends Omit<Option, "id"> {
   value: string;
-  label: string;
-  /** 16px icon or status glyph shown before the label (and in the chip). */
-  icon?: ReactNode;
   /** How many records match — shown right-aligned. */
   count?: number;
   /** Extra search terms. */
@@ -181,25 +180,17 @@ function OptionList({
                 value={`${option.label} ${(option.keywords ?? []).join(" ")}`}
                 onSelect={() => onToggle(option.value)}
                 aria-checked={isSelected}
-                icon={
-                  <span
-                    className={cn(
-                      "flex size-4 items-center justify-center border",
-                      multiple ? "rounded-sm" : "rounded-pill",
-                      isSelected ? "border-primary bg-primary text-primary-foreground" : "border-input",
-                    )}
-                  >
-                    {isSelected ? <Check className="size-3" strokeWidth={3} /> : null}
-                  </span>
-                }
+                leading={option.leading}
+                description={option.description}
+                shortcut={option.shortcut}
+                disabled={option.isDisabled}
+                disabledReason={option.disabledReason}
+                tone={option.tone}
+                selectionMode={multiple ? "multiple" : "single"}
+                isSelected={isSelected}
+                trailing={option.count !== undefined ? <span className="ml-auto text-xs text-foreground-tertiary tabular-nums">{option.count}</span> : undefined}
               >
-                <span className="flex w-full min-w-0 items-center gap-2">
-                  {option.icon ? <span className="flex shrink-0 [&_svg]:size-4">{option.icon}</span> : null}
-                  <span className="truncate">{option.label}</span>
-                  {option.count !== undefined ? (
-                    <span className="ml-auto pl-3 text-xs text-foreground-tertiary tabular-nums">{option.count}</span>
-                  ) : null}
-                </span>
+                {option.label}
               </CommandItem>
             );
           })}
@@ -309,7 +300,7 @@ function FieldPicker({
                     key={field.id}
                     value={fieldKey(field.id)}
                     keywords={[field.label]}
-                    icon={field.icon}
+                    leading={field.icon ? { kind: "icon", icon: field.icon } : undefined}
                     onSelect={() => {
                       setActiveId(field.id);
                       setDrilled(true);
@@ -346,14 +337,17 @@ function FieldPicker({
                           key={option.value}
                           value={`value:${field.id}:${option.value}`}
                           keywords={[field.label, option.label, ...(option.keywords ?? [])]}
-                          icon={option.icon ?? field.icon}
+                          leading={option.leading ?? (field.icon ? { kind: "icon", icon: field.icon } : undefined)}
                           onSelect={() => set(field, option.value)}
                           aria-checked={isSelected}
+                          selectionMode={field.multiple === false ? "single" : "multiple"}
+                          isSelected={isSelected}
+                          description={option.description}
+                          shortcut={option.shortcut}
+                          disabled={option.isDisabled}
+                          disabledReason={option.disabledReason}
                         >
-                          <span className="flex w-full min-w-0 items-center gap-2">
-                            <span className="truncate">{option.label}</span>
-                            {isSelected ? <Check aria-hidden className="ml-auto size-3.5 shrink-0 text-primary" /> : null}
-                          </span>
+                          {option.label}
                         </CommandItem>
                       );
                     })}
@@ -437,7 +431,7 @@ function FilterChip({
 }) {
   const operator = clause.operator ?? "is";
   const opText = operatorLabel(operator, clause.values.length);
-  const firstIcon = field.options.find((o) => o.value === clause.values[0])?.icon;
+  const firstLeading = field.options.find((o) => o.value === clause.values[0])?.leading;
   return (
     <div
       role="group"
@@ -472,7 +466,7 @@ function FilterChip({
       )}
       <PopoverTrigger>
         <Button variant="ghost" size="xs" className={cn(segment, "min-w-0 shrink rounded-none font-normal")}>
-          {firstIcon ? <span className="flex shrink-0 [&_svg]:size-3.5">{firstIcon}</span> : null}
+          <OptionLeadingContent leading={firstLeading} />
           <span className="truncate">{summary(field, clause.values)}</span>
         </Button>
         <Popover aria-label={`${field.label} values`} className="w-72 p-0">

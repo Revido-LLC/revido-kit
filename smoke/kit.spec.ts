@@ -40,6 +40,16 @@ test("Kit tokens and Tailwind utilities apply", async ({ page }) => {
   expect(height).toBe(32); // h-control from the Kit theme
 });
 
+test("manifest and compose validate and render a portable page with an invalid-node placeholder", async ({ page }) => {
+  await expect(page.getByTestId("compose-validation")).toHaveText("valid");
+  const composed = page.getByTestId("composed-page");
+  await expect(composed.locator('[data-slot="card"]')).toBeVisible();
+  await expect(composed.getByText("Published composition")).toBeVisible();
+  await expect(composed.getByText("Ready", { exact: true })).toBeVisible();
+  await expect(composed.getByRole("button", { name: "Review composition" })).toBeVisible();
+  await expect(page.getByTestId("invalid-composition")).toContainText("Can't render MissingSmokeWidget");
+});
+
 test("a Kit Button opens a Kit Menu, animated by the Kit's Tailwind plugins", async ({ page }) => {
   await page.getByRole("button", { name: "Open menu" }).click();
   const menu = page.getByRole("menu");

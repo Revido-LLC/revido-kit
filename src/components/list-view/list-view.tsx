@@ -9,6 +9,8 @@ import {
   type Selection,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { OptionItemContent } from "../option/option-item-content";
+import type { OptionLeading } from "../option/option";
 
 export interface ListViewProps<T extends object>
   extends Omit<GridListProps<T>, "className" | "layout" | "children"> {
@@ -55,8 +57,8 @@ export interface ListRowProps extends Omit<GridListItemProps, "className" | "chi
   subtitle?: ReactNode;
   /** Trailing property pickers / badges (status, assignee, priority). */
   trailing?: ReactNode;
-  /** Leading affordance (checkbox, drag handle, status icon). */
-  leading?: ReactNode;
+  /** Semantic leading visual (status, priority, avatar, icon). */
+  leading?: OptionLeading;
   children?: ReactNode;
 }
 
@@ -92,14 +94,9 @@ export function ListRow({
       )}
       {...props}
     >
-      {leading ? <div className="flex shrink-0 items-center">{leading}</div> : null}
-      <div className="min-w-0 flex-1">
-        <div className="truncate text-body font-medium text-foreground">{title}</div>
-        {subtitle != null ? (
-          <div className="mt-0.5 truncate text-xs text-foreground-tertiary tabular-nums">{subtitle}</div>
-        ) : null}
+      {({ selectionMode, isSelected }) => <>
+        <OptionItemContent label={title} description={subtitle} leading={leading} selectionMode={selectionMode} isSelected={isSelected} labelClassName="font-medium" />
         {children}
-      </div>
       {trailing ? (
         <div
           className="flex shrink-0 items-center gap-1.5"
@@ -110,6 +107,7 @@ export function ListRow({
           {trailing}
         </div>
       ) : null}
+      </>}
     </GridListItem>
   );
 }

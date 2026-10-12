@@ -2,7 +2,7 @@
 
 > Layout-shaped pulsing placeholder for loading content; still under reduced motion.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Feedback
 - Import: `import { Skeleton } from "@revido-llc/kit";`
 - Live docs: /design/components/skeleton
@@ -60,3 +60,41 @@ Match the row height (36px) and the avatar/title layout of the real list.
 
 - [Spinner](/design/components/spinner.md)
 - [Card](/design/components/card.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `skeleton/card#skeleton` — Card
+- `skeleton/card#skeleton-2` — Card
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

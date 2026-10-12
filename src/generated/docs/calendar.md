@@ -85,6 +85,22 @@ Two months side by side, quick ranges on the left; the band previews while you h
 <Calendar minValue={today(tz)} isDateUnavailable={(d) => isWeekend(d, locale)} />
 ```
 
+### Static anatomy 1
+
+A literal starting point; bind selection and validation in the consuming app.
+
+```tsx
+<Calendar aria-label="Choose a date" />
+```
+
+### Static anatomy 2
+
+A literal starting point; bind selection and validation in the consuming app.
+
+```tsx
+<RangeCalendar aria-label="Choose a date range" />
+```
+
 ## Tokens
 
 - `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
@@ -102,3 +118,88 @@ Two months side by side, quick ranges on the left; the band previews while you h
 
 - [DatePicker](/design/components/date-picker.md)
 - DateRangePicker (not in the Kit yet)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "value": {
+      "$ref": "#/definitions/shared1"
+    },
+    "defaultValue": {
+      "$ref": "#/definitions/shared1"
+    },
+    "id": {
+      "type": "string"
+    },
+    "selectionMode": {
+      "type": "string",
+      "const": "single",
+      "default": "single"
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "isReadOnly": {
+      "type": "boolean",
+      "default": false
+    },
+    "className": {
+      "type": "string"
+    },
+    "errorMessage": {
+      "type": "string",
+      "description": "Shown under the grid while the value is invalid."
+    },
+    "visibleMonths": {
+      "type": "number",
+      "enum": [
+        3,
+        1,
+        2
+      ],
+      "description": "Months shown side by side (1–3). Default 1.",
+      "default": 1
+    },
+    "showFooter": {
+      "type": "boolean",
+      "description": "The \"Today\" button and selection summary under the grid. Default true.",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "definitions": {
+    "shared1": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "x-kit-unsupported": "Unresolved generic T requires an app binding."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Candidates
+
+- `calendar/static-anatomy-1` — A literal starting point; bind selection and validation in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `value` — Unresolved generic T requires an app binding.
+- `defaultValue` — Unresolved generic T requires an app binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

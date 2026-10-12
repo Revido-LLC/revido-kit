@@ -1,8 +1,8 @@
 # PropertyNumber
 
-> Compact localized record number with a suffix, bounds, keyboard stepping and nullable clearing.
+> 28px localized record number with suffix, bounds, stepping and nullable clearing; add property icons through PropertyField.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Forms
 - Import: `import { PropertyNumber } from "@revido-llc/kit";`
 - Live docs: /design/components/property-number
@@ -14,6 +14,7 @@ clearing the input returns null. Use text input for IDs and phone numbers.
 ## When to use
 
 - Estimate, actual effort, hours and quantities in a record rail.
+- Numbers have no option leading or icon prop. Wrap in PropertyField with icon for a labelled visual. Clearing returns null; zero remains zero; locale defaults to KitProvider.
 
 ## When not to use
 
@@ -42,16 +43,111 @@ clearing the input returns null. Use text input for IDs and phone numbers.
 
 ## Examples
 
-### Estimate and decimal comma
+### Suffix and bounds
 
 ```tsx
-<PropertyNumber label="Estimate" value={estimate} onChange={setEstimate} suffix="SP" min={0} step={0.5} />
+"use client";
+import { useState } from "react";
+import { Clock } from "lucide-react";
+import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+
+export default function Example() {
+  const [estimate, setEstimate] = useState<number | null>(3.5);
+  return (
+    <PropertyNumber label="Estimate" value={estimate} onChange={setEstimate}
+      suffix="SP" min={0} max={40} step={0.5}
+      locale="en-US" isDisabled={false} />
+  );
+}
+```
+
+### Decimal comma
+
+```tsx
+"use client";
+import { useState } from "react";
+import { Clock } from "lucide-react";
+import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+
+export default function Example() {
+  const [estimate, setEstimate] = useState<number | null>(3.5);
+  return (
+    <PropertyNumber label="Estimate" value={estimate} onChange={setEstimate}
+      suffix="h" min={0} max={8} step={0.5}
+      locale="nl-NL" isDisabled={false} />
+  );
+}
+```
+
+### Empty and zero
+
+Clear the input to return null. A zero estimate stays visible.
+
+```tsx
+"use client";
+import { useState } from "react";
+import { Clock } from "lucide-react";
+import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+
+export default function Example() {
+  const [estimate, setEstimate] = useState<number | null>(null);
+  return (
+    <PropertyNumber label="Estimate" value={estimate} onChange={setEstimate}
+      suffix="SP" min={0} max={40} step={0.5}
+      locale="en-US" isDisabled={false} />
+  );
+}
+```
+
+### Property icon in the label
+
+```tsx
+"use client";
+import { useState } from "react";
+import { Clock } from "lucide-react";
+import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+
+export default function Example() {
+  const [estimate, setEstimate] = useState<number | null>(3.5);
+  return (
+    <PropertyField label="Estimate" icon={<Icon as={Clock} tone="tertiary" />}>
+      <PropertyNumber label="Estimate" value={estimate} onChange={setEstimate}
+      suffix="SP" min={0} max={40} step={0.5}
+      locale="en-US" isDisabled={false} />
+    </PropertyField>
+  );
+}
 ```
 
 ### Disabled
 
 ```tsx
-<PropertyNumber label="Estimate" value={estimate} onChange={setEstimate} suffix="SP" isDisabled />
+"use client";
+import { useState } from "react";
+import { Clock } from "lucide-react";
+import { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";
+
+export default function Example() {
+  const [estimate, setEstimate] = useState<number | null>(3.5);
+  return (
+    <PropertyNumber label="Estimate" value={estimate} onChange={setEstimate}
+      suffix="SP" min={0} max={40} step={0.5}
+      locale="en-US" isDisabled={true} />
+  );
+}
+```
+
+### Literal anatomy
+
+Bind a localized number property in the consuming app.
+
+```tsx
+import { useState } from "react";
+import { PropertyNumber } from "@revido-llc/kit";
+export default function PropertyAnatomy() {
+  const [value, setValue] = useState<number | null>(3);
+  return <PropertyNumber label="Estimate" value={value} suffix="points" onChange={setValue} />;
+}
 ```
 
 ## Tokens
@@ -67,3 +163,119 @@ clearing the input returns null. Use text input for IDs and phone numbers.
 
 - [NumberField](/design/components/number-field.md)
 - [PropertyField](/design/components/property-field.md)
+
+## Agent readiness
+
+- Readiness: **agent-actionable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "suffix": {
+      "type": "string"
+    },
+    "min": {
+      "type": "number"
+    },
+    "max": {
+      "type": "number"
+    },
+    "step": {
+      "type": "number"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "locale": {
+      "type": "string",
+      "description": "Defaults to the locale supplied by KitProvider."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "label",
+    "value"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    }
+  }
+]
+```
+
+### Agent actions
+
+```json
+[
+  {
+    "name": "propertyNumber.set",
+    "args": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "kind": "data",
+    "risk": "medium",
+    "reversible": true,
+    "describe": "Set the record's numeric property or clear it with null. The mounted control checks its bounds; the application saves the value."
+  }
+]
+```
+
+Commands validate shape only. The app authorizes and persists them; destructive actions always require a person.
+
+## Candidates
+
+- `property-number/literal-anatomy` — Bind a localized number property in the consuming app.
+
+## Unsupported props
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.

@@ -15,6 +15,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Editor } from "./editor";
 import { Sheet } from "../components/sheet/sheet";
 import { fromMarkdown } from "./codec/from-markdown";
+import { Calendar } from "lucide-react";
 
 beforeAll(() => {
   const rect = () =>
@@ -106,6 +107,167 @@ describe("Editor", () => {
       )
     );
   });
+  it("shows grouped block commands with decorative icons, hints and Markdown keycaps", async () => {
+    render(<Editor aria-label="Doc" />);
+    typeInEditor("/");
+    const menu = await screen.findByRole("listbox", { name: "Insert block" });
+    for (const section of ["Basic blocks", "Lists", "Other"])
+      expect(
+        within(menu).getByRole("group", { name: section })
+      ).toBeInTheDocument();
+    const rows = [
+      ["Text", "Plain text paragraph", "", "type"],
+      ["Heading 1", "Large section heading", "#", "heading-1"],
+      ["Heading 2", "Medium section heading", "##", "heading-2"],
+      ["Heading 3", "Small section heading", "###", "heading-3"],
+      ["Bullet list", "Unordered list of items", "-", "list"],
+      ["Numbered list", "Ordered list of items", "1.", "list-ordered"],
+      ["Task list", "Track items with checkboxes", "[]", "list-checks"],
+      ["Quote", "Highlight a quotation", ">", "quote"],
+      ["Code block", "Write a block of code", "```", "code"],
+      ["Divider", "Separate sections with a line", "---", "minus"],
+    ];
+    for (const [label, hint, shortcut, iconName] of rows) {
+      const row = within(menu).getByRole("option", { name: label });
+      const icon = row.querySelector(`svg.lucide-${iconName}`);
+      expect(icon).toHaveAttribute("aria-hidden", "true");
+      expect(icon).toHaveAttribute("width", "16");
+      expect(within(row).getByText(hint!)).toHaveClass(
+        "truncate",
+        "text-foreground-tertiary"
+      );
+      await waitFor(() => expect(row).toHaveAccessibleDescription(hint));
+      if (shortcut) {
+        expect(row.querySelector("kbd")).toHaveTextContent(shortcut);
+        expect(row.querySelector("kbd")).toHaveClass("ml-auto");
+      } else expect(row.querySelector("kbd")).toBeNull();
+    }
+  });
+  it("filters block labels and keywords while retaining rich rows and keyboard selection", async () => {
+    const onChange = vi.fn();
+    render(<Editor aria-label="Doc" onChange={onChange} />);
+    typeInEditor("/ChEcKlIsT");
+    const task = await screen.findByRole("option", { name: "Task list" });
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+    expect(
+      within(task).getByText("Track items with checkboxes")
+    ).toBeInTheDocument();
+    expect(task.querySelector("kbd")).toHaveTextContent("[]");
+    expect(screen.queryByRole("group", { name: "Basic blocks" })).toBeNull();
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Doc" }), {
+      key: "Enter",
+    });
+    typeInEditor("Review");
+    await waitFor(() =>
+      expect(onChange).toHaveBeenLastCalledWith(
+        expect.objectContaining({ markdown: "- [ ] Review" })
+      )
+    );
+  });
+  it("renders and filters consumer slash commands with their icon, hint and shortcut", async () => {
+    const run = vi.fn();
+    render(
+      <Editor
+        aria-label="Doc"
+        extraSlashCommands={[
+          {
+            id: "meeting",
+            label: "Meeting notes",
+            keywords: ["agenda"],
+            icon: <Calendar aria-hidden />,
+            hint: "Insert the meeting template",
+            shortcut: "mn",
+            run,
+          },
+        ]}
+      />
+    );
+    typeInEditor("/AGENDA");
+    const row = await screen.findByRole("option", { name: "Meeting notes" });
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+    expect(row.querySelector("svg.lucide-calendar")).toBeInTheDocument();
+    await waitFor(() =>
+      expect(row).toHaveAccessibleDescription("Insert the meeting template")
+    );
+    expect(row.querySelector("kbd")).toHaveTextContent("mn");
+    expect(
+      within(screen.getByRole("group", { name: "Other" })).getByRole("option", {
+        name: "Meeting notes",
+      })
+    ).toBe(row);
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Doc" }), {
+      key: "Enter",
+    });
+    expect(run).toHaveBeenCalledOnce();
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+  });
+  it("closes the menu for an unmatched slash query", async () => {
+    render(<Editor aria-label="Doc" />);
+    typeInEditor("/");
+    await screen.findByRole("listbox");
+    typeInEditor("no-such-block");
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    expect(screen.queryByText("No results")).toBeNull();
+    expect(screen.getByRole("textbox", { name: "Doc" })).toHaveTextContent(
+      "/no-such-block"
+    );
+  });
+  it("wraps arrow selection across slash sections while keeping focus in the editor", async () => {
+    render(<Editor aria-label="Doc" />);
+    typeInEditor("/");
+    await screen.findByRole("option", { name: "Text" });
+    const textbox = screen.getByRole("textbox", { name: "Doc" });
+    fireEvent.keyDown(textbox, { key: "ArrowUp" });
+    expect(screen.getByRole("option", { name: "Video" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    );
+    expect(
+      document.getElementById(textbox.getAttribute("aria-activedescendant")!)
+    ).toBe(screen.getByRole("option", { name: "Video" }));
+    fireEvent.keyDown(textbox, { key: "ArrowDown" });
+    expect(screen.getByRole("option", { name: "Text" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    );
+    expect(textbox).toHaveFocus();
+  });
+  it("gives consumer commands default chrome and keeps section ordering in sync with arrow keys", async () => {
+    const run = vi.fn();
+    render(
+      <Editor
+        aria-label="Doc"
+        extraSlashCommands={[
+          {
+            id: "custom",
+            label: "Custom block",
+            section: "Basic blocks",
+            run,
+          },
+        ]}
+      />
+    );
+    typeInEditor("/");
+    const row = await screen.findByRole("option", { name: "Custom block" });
+    expect(row.querySelector("svg.lucide-square-plus")).toHaveAttribute(
+      "width",
+      "16"
+    );
+    expect(row).toHaveAccessibleDescription("Insert custom block");
+    expect(
+      within(screen.getByRole("group", { name: "Basic blocks" })).getByRole(
+        "option",
+        { name: "Custom block" }
+      )
+    ).toBe(row);
+    expect(row.querySelector("kbd")).toBeNull();
+    const textbox = screen.getByRole("textbox", { name: "Doc" });
+    for (let index = 0; index < 4; index++)
+      fireEvent.keyDown(textbox, { key: "ArrowDown" });
+    expect(row).toHaveAttribute("aria-selected", "true");
+    fireEvent.keyDown(textbox, { key: "Enter" });
+    expect(run).toHaveBeenCalledOnce();
+  });
   it("composer: Enter submits unless the mention menu is open", async () => {
     const onSubmit = vi.fn();
     const onChange = vi.fn();
@@ -115,7 +277,13 @@ describe("Editor", () => {
         variant="composer"
         onSubmit={onSubmit}
         onChange={onChange}
-        mentionProvider={async () => [{ id: "u1", label: "Ana", kind: "user" }]}
+        sources={[
+          {
+            id: "user",
+            label: "People",
+            search: async () => [{ id: "u1", label: "Ana" }],
+          },
+        ]}
       />
     );
     typeInEditor("hi @an", "Comment");
@@ -279,7 +447,14 @@ describe("Editor", () => {
       <Editor
         aria-label="Doc"
         onChange={onChange}
-        wikilinks={{ search: async () => [{ id: "d1", title: "Spec" }] }}
+        sources={[
+          {
+            id: "doc",
+            label: "Docs",
+            trigger: "[[",
+            search: async () => [{ id: "d1", label: "Spec" }],
+          },
+        ]}
       />
     );
     typeInEditor("[[sp");
@@ -327,7 +502,7 @@ describe("Editor", () => {
         aria-label="Doc"
         variant="composer"
         onSubmit={onSubmit}
-        mentionProvider={() => pending}
+        sources={[{ id: "user", label: "People", search: () => pending }]}
       />
     );
     typeInEditor("@a");

@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight, Ellipsis } from "lucide-react";
-import type { ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import {
   Breadcrumb as AriaBreadcrumb,
   Breadcrumbs as AriaBreadcrumbs,
@@ -10,6 +10,9 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
+
+/** Internal current-crumb affordance supplied by record headers without repeating identity. */
+export const BreadcrumbCurrentActionContext = createContext<ReactNode>(null);
 
 export interface BreadcrumbItem {
   /** Stable key; defaults to `href`, then the position. */
@@ -32,6 +35,12 @@ export interface BreadcrumbsProps {
   maxItems?: number;
   /** Accessible name of the navigation landmark. Default "Breadcrumbs". */
   "aria-label"?: string;
+  /**
+   * The last item is the current page (default). Pass false when the trail
+   * holds only ancestors and the page renders its own title (PageBar): every
+   * item stays a link and a chevron follows the last one.
+   */
+  endsAtCurrent?: boolean;
   className?: string;
 }
 
@@ -49,14 +58,26 @@ function textOf(item: BreadcrumbItem) {
 
 /**
  * Where the current page sits in the hierarchy, for the 44px page top bar:
- * ancestors are links (tertiary, foreground on hover), the last item is the
+ * ancestors are ghost-pill links (hover and press backgrounds), the last item is the
  * current page. Long trails collapse their middle into a "…" menu.
  *
  * Navigates through the Kit router (RouterProvider), or acts in place through
  * an item's onAction when it has no href. Not for steps in a flow
  * (use a stepper) or sibling views (use `Tabs`).
  */
-export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": ariaLabel = "Breadcrumbs" }: BreadcrumbsProps) {
+/** Ghost-pill crumb: hover and press backgrounds like a ghost button; the current page stays plain. */
+const CRUMB = cn(
+  "inline-flex h-6 min-w-0 cursor-pointer items-center truncate rounded-pill px-1.5 text-foreground-tertiary outline-none",
+  "transition-[background-color,color] duration-(--duration-fast) ease-standard",
+  "hover:bg-background-hover hover:text-foreground pressed:bg-background-active pressed:text-foreground",
+  "focus-visible:ring-3 focus-visible:ring-ring/35",
+  "current:pointer-events-none current:font-medium current:text-foreground",
+);
+
+const SEPARATOR = "size-3.5 shrink-0 text-foreground-quaternary";
+
+export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": ariaLabel = "Breadcrumbs", endsAtCurrent = true }: BreadcrumbsProps) {
+  const currentAction = useContext(BreadcrumbCurrentActionContext);
   const keyed = items.map((item, index) => ({ ...item, id: keyOf(item, index) }));
   const entries: Entry[] =
     keyed.length > maxItems && keyed.length > 3
@@ -67,50 +88,59 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
         ]
       : keyed.map((item): Entry => ({ kind: "item", id: item.id, item }));
 
+  const renderEntry = (entry: Entry) =>
+    entry.kind === "overflow" ? (
+      <MenuTrigger>
+        <AriaButton aria-label="Show hidden breadcrumbs" className={cn(CRUMB, "size-6 shrink-0 justify-center px-0")}>
+          <Ellipsis className="size-4" />
+        </AriaButton>
+        <Menu items={entry.items}>
+          {(item) => (
+            <MenuItem id={item.id} href={item.href} onAction={item.href ? undefined : item.onAction} textValue={textOf(item)}>
+              {item.label}
+            </MenuItem>
+          )}
+        </Menu>
+      </MenuTrigger>
+    ) : (
+      <AriaLink
+        href={entry.item.href}
+        onPress={entry.item.href ? undefined : entry.item.onAction}
+        // RAC Link supplies role="link" for a missing href. Its render
+        // API preserves press/focus handling while announcing an action.
+        render={!entry.item.href && entry.item.onAction ? (domProps) => <span {...domProps} role="button" /> : undefined}
+        className={CRUMB}
+      >
+        {entry.item.label}
+      </AriaLink>
+    );
+
   return (
     <nav aria-label={ariaLabel} data-slot="breadcrumbs" className={cn("min-w-0", className)}>
-      <AriaBreadcrumbs items={entries} className="flex min-w-0 items-center gap-1 text-body">
-        {(entry) => (
-          <AriaBreadcrumb id={entry.id} className="group flex min-w-0 items-center gap-1">
-            {entry.kind === "overflow" ? (
-              <MenuTrigger>
-                <AriaButton
-                  aria-label="Show hidden breadcrumbs"
-                  className={cn(
-                    "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
-                    "hover:bg-background-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35",
-                  )}
-                >
-                  <Ellipsis className="size-4" />
-                </AriaButton>
-                <Menu items={entry.items}>
-                  {(item) => (
-                    <MenuItem id={item.id} href={item.href} onAction={item.href ? undefined : item.onAction} textValue={textOf(item)}>
-                      {item.label}
-                    </MenuItem>
-                  )}
-                </Menu>
-              </MenuTrigger>
-            ) : (
-              <AriaLink
-                href={entry.item.href}
-                onPress={entry.item.href ? undefined : entry.item.onAction}
-                // RAC Link supplies role="link" for a missing href. Its render
-                // API preserves press/focus handling while announcing an action.
-                render={!entry.item.href && entry.item.onAction ? (domProps) => <span {...domProps} role="button" /> : undefined}
-                className={cn(
-                  "cursor-pointer truncate rounded-sm text-foreground-tertiary outline-none",
-                  "hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35",
-                  "current:font-medium current:text-foreground",
-                )}
-              >
-                {entry.item.label}
-              </AriaLink>
-            )}
-            <ChevronRight aria-hidden className="size-3.5 shrink-0 text-foreground-quaternary group-last:hidden" />
-          </AriaBreadcrumb>
-        )}
-      </AriaBreadcrumbs>
+      {endsAtCurrent ? (
+        <AriaBreadcrumbs items={entries} className="flex min-w-0 items-center gap-0.5 text-body">
+          {(entry) => (
+            <AriaBreadcrumb id={entry.id} className="group flex min-w-0 items-center gap-0.5">
+              <span title={entry.kind === "item" ? textOf(entry.item) || undefined : undefined} className="inline-flex min-w-0 items-center gap-0.5">
+                {renderEntry(entry)}
+                {entry === entries.at(-1) ? currentAction : null}
+              </span>
+              <ChevronRight aria-hidden className={cn(SEPARATOR, "group-last:hidden")} />
+            </AriaBreadcrumb>
+          )}
+        </AriaBreadcrumbs>
+      ) : (
+        // Ancestors only: no item is the current page, so RAC's last-is-current rule doesn't apply.
+        <ol className="flex min-w-0 items-center gap-0.5 text-body">
+          {entries.map((entry) => (
+            <li key={entry.id} className="flex min-w-0 items-center gap-0.5">
+              {renderEntry(entry)}
+              {entry === entries.at(-1) ? currentAction : null}
+              <ChevronRight aria-hidden className={SEPARATOR} />
+            </li>
+          ))}
+        </ol>
+      )}
     </nav>
   );
 }

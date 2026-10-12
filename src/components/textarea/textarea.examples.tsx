@@ -1,9 +1,13 @@
+"use client";
+
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
 import { Label } from "../label/label";
 import { Textarea } from "./textarea";
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <Textarea className="w-full" aria-label="Note" rows={2} placeholder="Add a note…" />,
     component: "Textarea",
     category: "forms",
     status: "stable",
@@ -40,10 +44,8 @@ export const { meta, examples } = defineExamples(
     {
       name: "States",
       render: () => (
-        <div className="flex w-80 flex-col gap-2">
-          <Textarea aria-invalid placeholder="Invalid" />
-          <Textarea disabled placeholder="Disabled" />
-        </div>
+        <ExampleMatrix label="Textarea states" rows={["Invalid", "Disabled"] as const} columns={["Note"] as const}
+          renderCell={(state) => <Textarea className="w-64" aria-label={state} aria-invalid={state === "Invalid" || undefined} disabled={state === "Disabled"} placeholder={state} />} />
       ),
       code: `<Textarea aria-invalid />
 <Textarea disabled />`,

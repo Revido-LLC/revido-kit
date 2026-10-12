@@ -47,6 +47,20 @@ describe("RecordFooter", () => {
 });
 
 describe("RecordDecisionBar", () => {
+  it("composes a warning Callout with live checklist actions", () => {
+    const add = vi.fn();
+    render(<RecordDecisionBar message="Ready for QA review" tone="warning" checklist={[
+      { id: "loom", label: "Video walkthrough", state: "done" },
+      { id: "preview", label: "Preview link", state: "missing", onAction: add, actionLabel: "Add" },
+    ]} />);
+    const message = screen.getByRole("status");
+    expect(message).toHaveAttribute("data-slot", "record-decision-bar");
+    expect(message).toHaveClass("bg-warning-subtle", "rounded-card");
+    expect(message.querySelector(".lucide-triangle-alert")).not.toBeNull();
+    expect(message).toHaveTextContent("1/2");
+    press(screen.getByRole("button", { name: "Add Preview link" }));
+    expect(add).toHaveBeenCalledOnce();
+  });
   it("keeps a destructive confirmation open after failure and retries without losing the consequence", async () => {
     const onPress = vi.fn().mockRejectedValueOnce(new Error("Network")).mockResolvedValueOnce(undefined);
     render(<RecordDecisionBar message="x" primary={{ label: "Delete", tone: "danger", onPress, confirm: { title: "Delete ACME-8?", description: "Its 3 tasks are deleted too.", confirmLabel: "Delete" } }} />);
@@ -163,5 +177,16 @@ describe("useRecordPendingEdits", () => {
     expect(await screen.findByRole("alertdialog", { name: "Discard changes?" })).toBeInTheDocument();
     expect(leave).not.toHaveBeenCalled();
     await act(async () => resolve());
+  });
+});
+
+
+describe("RecordDecisionBar completed requirements", () => {
+  it("keeps completed requirements in a success header alongside the transition action", () => {
+    render(<RecordDecisionBar message="Ready for QA — all set" checklist={[{ id: "video", label: "Video walkthrough", state: "done" }]} primary={{ label: "Move to QA", onPress: vi.fn() }} />);
+    expect(screen.getByRole("status")).toHaveAttribute("data-tone", "success");
+    expect(screen.queryByRole("list")).toBeNull();
+    expect(screen.getByRole("button", { name: "Move to QA" })).toBeVisible();
+    expect(screen.getByText("1/1").closest('[data-slot="callout-header"]')).not.toBeNull();
   });
 });

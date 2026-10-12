@@ -1,4 +1,7 @@
+"use client";
+
 import { AlertTriangle, Check, Clock, Info, Sparkles, XCircle, type LucideIcon } from "lucide-react";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
 import { Badge, BADGE_TONES, BADGE_VARIANTS, type BadgeTone } from "./badge";
 
@@ -52,6 +55,14 @@ export const { meta, examples } = defineExamples(
       "radius-pill",
     ],
     related: ["StatusLabel", "Kbd"],
+    preview: () => (
+      <div className="flex items-center gap-2">
+        <Badge size="sm">Draft</Badge>
+        <Badge size="sm" tone="info">Sent</Badge>
+        <Badge size="sm" tone="success">Paid</Badge>
+        <Badge size="sm" tone="warning">Due</Badge>
+      </div>
+    ),
     controls: {
       tone: { type: "select", options: BADGE_TONES, default: "neutral" },
       variant: { type: "select", options: BADGE_VARIANTS, default: "soft" },
@@ -83,17 +94,8 @@ export const { meta, examples } = defineExamples(
       name: "Tones × variants",
       description: "Soft is the default; outline for quieter rows; dot keeps the label neutral.",
       render: () => (
-        <div className="flex flex-col gap-2">
-          {BADGE_VARIANTS.map((variant) => (
-            <div key={variant} className="flex flex-wrap items-center gap-2">
-              {BADGE_TONES.map((tone) => (
-                <Badge key={tone} variant={variant} tone={tone}>
-                  {tone[0]!.toUpperCase() + tone.slice(1)}
-                </Badge>
-              ))}
-            </div>
-          ))}
-        </div>
+        <ExampleMatrix label="Badge tones and variants" rows={BADGE_VARIANTS} columns={BADGE_TONES}
+          renderCell={(variant, tone) => <Badge variant={variant} tone={tone}>{tone[0]!.toUpperCase() + tone.slice(1)}</Badge>} />
       ),
       code: `<Badge tone="success">Paid</Badge>
 <Badge tone="warning" variant="outline">Due soon</Badge>
@@ -103,10 +105,8 @@ export const { meta, examples } = defineExamples(
       name: "Sizes",
       description: "md (24px) by default; sm (20px) in dense tables.",
       render: () => (
-        <div className="flex items-center gap-2">
-          <Badge size="sm" tone="primary">Small</Badge>
-          <Badge tone="primary">Medium</Badge>
-        </div>
+        <ExampleMatrix label="Badge sizes" rows={SIZES} columns={["Label"] as const}
+          renderCell={(size) => <Badge size={size} tone="primary">{size === "sm" ? "Small" : "Medium"}</Badge>} />
       ),
       code: `<Badge size="sm">Beta</Badge>
 <Badge>Beta</Badge>`,
@@ -117,29 +117,13 @@ export const { meta, examples } = defineExamples(
         "Badge has no icon prop: put a Lucide icon before the label. It is sized to 12px automatically; mark it aria-hidden so the label carries the meaning.",
       render: () => (
         <div className="flex flex-col gap-2">
-          {(["soft", "outline"] as const).map((variant) => (
-            <div key={variant} className="flex flex-wrap items-center gap-2">
-              {BADGE_TONES.map((tone) => {
-                const Icon = TONE_ICONS[tone];
-                return (
-                  <Badge key={tone} variant={variant} tone={tone}>
-                    <Icon aria-hidden />
-                    {tone[0]!.toUpperCase() + tone.slice(1)}
-                  </Badge>
-                );
-              })}
-            </div>
-          ))}
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge size="sm" tone="success">
-              <Check aria-hidden />
-              Small
-            </Badge>
-            <Badge tone="success">
-              <Check aria-hidden />
-              Medium
-            </Badge>
-          </div>
+          <ExampleMatrix label="Badge tones with icons" rows={["soft", "outline"] as const} columns={BADGE_TONES}
+            renderCell={(variant, tone) => {
+              const Icon = TONE_ICONS[tone];
+              return <Badge variant={variant} tone={tone}><Icon aria-hidden />{tone[0]!.toUpperCase() + tone.slice(1)}</Badge>;
+            }} />
+          <ExampleMatrix label="Badge icon sizes" rows={SIZES} columns={["Label"] as const}
+            renderCell={(size) => <Badge size={size} tone="success"><Check aria-hidden />{size === "sm" ? "Small" : "Medium"}</Badge>} />
         </div>
       ),
       code: `<Badge tone="success"><Check aria-hidden />Approved</Badge>

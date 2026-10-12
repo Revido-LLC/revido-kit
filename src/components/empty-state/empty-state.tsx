@@ -1,23 +1,29 @@
 import type { LucideIcon } from "lucide-react";
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 import { cn } from "../../lib/cn";
-import { Button } from "../button/button";
+import { iconRegistry, type IconName } from "../icon/icon-registry";
+import { Button, type ButtonProps } from "../button/button";
 
-export type EmptyStateDensity = "default" | "compact";
+export type EmptyStateDensity = "default" | "compact" | "inline";
 
 export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   ref?: Ref<HTMLDivElement>;
   /** Leading Lucide icon in a muted circle. */
-  icon: LucideIcon;
+  icon: LucideIcon | IconName;
   /** Short headline (one line). */
   title: ReactNode;
   /** One supporting sentence. */
-  description: ReactNode;
+  description?: ReactNode;
   /** Label for the optional primary action. Requires `onAction`. */
   actionLabel?: string;
   /** Called when the action button is pressed. */
   onAction?: () => void;
-  /** `compact` for drawers/columns; `default` for full pages. */
+  /** Quiet secondary actions suit record sections; pages default to primary. */
+  actionVariant?: ButtonProps["variant"];
+  /** Disabled actions remain focusable so their explanation can be read. */
+  isActionDisabled?: boolean;
+  actionDisabledReason?: string;
+  /** `inline` is a muted rail line without an icon; `compact` stacks a size-9 tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement. */
   density?: EmptyStateDensity;
 }
 
@@ -25,21 +31,29 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, "t
  * Empty result: icon + one line + optional action. Use when a list, board or
  * search has nothing to show — never a spinner or skeleton for “no data”.
  *
- * Keep the title short and the description to one sentence. For loading use
+ * Keep the title short; compact record sections center the icon, title, optional
+ * sentence and secondary sm action vertically. RecordSection chooses compact
+ * for main placement and inline for rails, which stay a single muted line.
+ * For loading use
  * Skeleton / TopProgressBar; for errors use an AlertDialog or inline error.
  */
 export function EmptyState({
-  icon: Icon,
+  icon,
   title,
   description,
   actionLabel,
   onAction,
+  actionVariant = "primary",
+  isActionDisabled = false,
+  actionDisabledReason,
   density = "default",
   className,
   ref,
   ...props
 }: EmptyStateProps) {
+  const Icon = typeof icon === "string" ? Object.hasOwn(iconRegistry, icon) ? iconRegistry[icon] : undefined : icon;
   const compact = density === "compact";
+  const inline = density === "inline";
   const showAction = Boolean(actionLabel && onAction);
 
   return (
@@ -48,30 +62,30 @@ export function EmptyState({
       data-slot="empty-state"
       data-density={density}
       className={cn(
-        "flex flex-col items-center justify-center px-4 text-center",
-        compact ? "gap-3 py-8" : "gap-4 py-16",
+        "flex",
+        inline ? "min-h-control-compact items-center gap-2 text-xs text-foreground-tertiary" : compact ? "flex-col items-center justify-center gap-2 py-4 text-center" : "flex-col items-center justify-center gap-4 px-4 py-16 text-center",
         className,
       )}
       {...props}
     >
-      <div
+      {!inline ? <div
         className={cn(
           "flex items-center justify-center rounded-pill bg-muted",
-          compact ? "size-9" : "size-12",
+          compact ? "size-9 shrink-0" : "size-12",
         )}
       >
-        <Icon
+        {Icon ? <Icon
           aria-hidden
           className={cn("text-foreground-tertiary", compact ? "size-4" : "size-6")}
           strokeWidth={1.5}
-        />
-      </div>
-      <div className="flex flex-col items-center gap-1">
-        <h3 className="text-sm font-medium text-foreground">{title}</h3>
-        <p className="max-w-sm text-body text-foreground-tertiary">{description}</p>
+        /> : null}
+      </div> : null}
+      <div className={cn("flex min-w-0 flex-col gap-1", !inline && "items-center")}>
+        {inline ? <span className="text-xs text-foreground-tertiary">{title}</span> : <h3 className={compact ? "text-body font-medium text-foreground-secondary" : "text-sm font-medium text-foreground"}>{title}</h3>}
+        {description != null ? <p className="max-w-sm text-body text-foreground-tertiary">{description}</p> : null}
       </div>
       {showAction ? (
-        <Button size="sm" onPress={onAction}>
+        <Button size="sm" variant={inline ? "ghost" : actionVariant} aria-disabled={isActionDisabled || undefined} aria-description={isActionDisabled ? actionDisabledReason : undefined} className="aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed" onPress={() => { if (!isActionDisabled) onAction?.(); }}>
           {actionLabel}
         </Button>
       ) : null}

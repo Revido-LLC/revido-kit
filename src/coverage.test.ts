@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { loadExamples, renderAllDocs } from "../scripts/build-docs";
 import * as kit from "./index";
@@ -22,7 +23,26 @@ function isComponent(value: unknown): boolean {
 
 const generated = resolve(__dirname, "generated");
 
+function publicExportNames(): Set<string> {
+  const entry = resolve(__dirname, "index.ts");
+  const configPath = resolve(__dirname, "../tsconfig.json");
+  const config = ts.readConfigFile(configPath, ts.sys.readFile);
+  const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, resolve(__dirname, ".."));
+  const program = ts.createProgram([entry], parsed.options);
+  const checker = program.getTypeChecker();
+  const file = program.getSourceFile(entry)!;
+  const symbol = checker.getSymbolAtLocation(file)!;
+  return new Set(checker.getExportsOfModule(symbol).map((exported) => exported.name));
+}
+
 describe("Kit export coverage", () => {
+  it("recognizes public type exports without accepting an unknown API", () => {
+    const names = publicExportNames();
+    expect(names.has("Option")).toBe(true);
+    expect(names.has("OptionLeading")).toBe(true);
+    expect(names.has("OptionSection")).toBe(true);
+    expect(names.has("MissingOption")).toBe(false);
+  });
   it("every exported component has examples — add <name>.examples.tsx or list it in a parent's `subcomponents`", async () => {
     const loaded = await loadExamples();
     const covered = new Set(loaded.flatMap(({ meta }) => [meta.component, ...(meta.subcomponents ?? [])]));
@@ -36,9 +56,12 @@ describe("Kit export coverage", () => {
 
   it("examples document real exports — register the folder in src/components/index.ts", async () => {
     const loaded = await loadExamples();
+    // Type-only models are documented APIs too; verify their actual public
+    // exports rather than adding a runtime alias just to satisfy docs coverage.
+    const publicNames = publicExportNames();
     const unknown = loaded
       .flatMap(({ meta }) => [meta.component, ...(meta.subcomponents ?? [])])
-      .filter((name) => !(name in kit))
+      .filter((name) => !publicNames.has(name))
       .sort();
     expect(unknown).toEqual([]);
   });

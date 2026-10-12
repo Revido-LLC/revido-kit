@@ -1,20 +1,27 @@
 "use client";
 
 import { createPortal } from "react-dom";
-import { useEffect, useId, useLayoutEffect, useRef } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from "react";
 import { ListBox } from "react-aria-components";
 import { EditorPopover } from "./editor-popover";
 import { SelectItem, listBoxClassName } from "../components/select/select";
 import type { SuggestionMenuState } from "./extensions/suggestions";
+import { cn } from "../lib/cn";
 
 export function SuggestionMenu({
   state,
   label,
   optionPrefix,
+  children,
+  className,
+  footer,
 }: {
   state: SuggestionMenuState;
   label: string;
   optionPrefix: string;
+  children?: ReactNode;
+  className?: string;
+  footer?: ReactNode;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const id = useId();
@@ -61,7 +68,7 @@ export function SuggestionMenu({
         isNonModal
         aria-label={label}
         placement="bottom start"
-        className="w-64 p-1"
+        className={cn("w-64 p-1", className)}
         onOpenChange={(open) => {
           if (!open) state.dismiss();
         }}
@@ -81,6 +88,7 @@ export function SuggestionMenu({
           <ListBox
             id={id}
             aria-label={label}
+            render={(props) => <div {...props} aria-busy={state.loading || undefined} />}
             selectionMode="single"
             selectionBehavior="replace"
             selectedKeys={
@@ -90,18 +98,18 @@ export function SuggestionMenu({
               state.choose(state.items.findIndex((i) => i.id === key))
             }
             className={listBoxClassName}
-            renderEmptyState={() => (
+            renderEmptyState={() => state.kind === "reference" && !state.loading ? (
               <span className="block px-2 py-3 text-body text-foreground-tertiary">
                 No results
               </span>
-            )}
+            ) : null}
           >
-            {state.items.map((item, index) => (
+            {children ?? state.items.map((item, index) => (
               <SelectItem
                 key={item.id}
                 id={item.id}
                 textValue={item.label}
-                icon={item.icon}
+                leading={item.icon ? { kind: "icon", icon: item.icon } : undefined}
                 description={item.description}
                 className={
                   index === state.index ? "bg-background-hover" : undefined
@@ -111,6 +119,7 @@ export function SuggestionMenu({
               </SelectItem>
             ))}
           </ListBox>
+          {footer}
         </div>
       </EditorPopover>
     </>

@@ -1,11 +1,9 @@
 "use client";
 
-import { Check, ChevronRight } from "lucide-react";
-import { Children, isValidElement, useCallback, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import {
   Header,
-  Keyboard,
   Menu as AriaMenu,
   MenuItem as AriaMenuItem,
   MenuSection as AriaMenuSection,
@@ -14,7 +12,6 @@ import {
   PopoverContext,
   Separator,
   SubmenuTrigger as AriaSubmenuTrigger,
-  Text,
   type MenuItemProps as AriaMenuItemProps,
   type MenuProps as AriaMenuProps,
   type MenuSectionProps as AriaMenuSectionProps,
@@ -24,6 +21,8 @@ import {
   useSlottedContext,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { OptionItemContent } from "../option/option-item-content";
+import type { OptionLeading } from "../option/option";
 import { kitLayerStyle, popoverSurface } from "../../lib/overlay";
 
 const menuListClass = "max-h-[inherit] min-w-45 overflow-auto p-1 outline-none";
@@ -108,8 +107,10 @@ export function Menu<T extends object>({ placement, offset, className, triggerRe
 
 export interface MenuItemProps<T extends object = object> extends Omit<AriaMenuItemProps<T>, "children" | "className"> {
   children?: ReactNode;
-  /** Leading icon (16px lucide icon). */
-  icon?: ReactNode;
+  /** Semantic leading visual, also used in selected controls. */
+  leading?: OptionLeading;
+  /** Explains why this item cannot be selected. */
+  disabledReason?: string;
   /** Trailing shortcut hint, e.g. "⌘D". Display only — bind the key elsewhere. */
   shortcut?: string;
   /** Secondary line under the label. */
@@ -122,11 +123,12 @@ export interface MenuItemProps<T extends object = object> extends Omit<AriaMenuI
 /**
  * One action or option in a `Menu`. Plain-string children set `textValue` for
  * type-ahead; pass `textValue` yourself for rich content. Shows a check (multiple)
- * or dot (single) when the menu has a `selectionMode`.
+ * or trailing check (single) when the menu has a `selectionMode`.
  */
 export function MenuItem<T extends object>({
   children,
-  icon,
+  leading,
+  disabledReason,
   shortcut,
   description,
   tone = "default",
@@ -150,51 +152,8 @@ export function MenuItem<T extends object>({
       )}
       {...props}
     >
-      {({ selectionMode, isSelected, hasSubmenu }) => (
-        <>
-          {selectionMode !== "none" ? (
-            <span aria-hidden className="flex size-4 shrink-0 items-center justify-center">
-              {isSelected ? (
-                selectionMode === "multiple" ? (
-                  <Check />
-                ) : (
-                  <span className="size-1.5 rounded-pill bg-current" />
-                )
-              ) : null}
-            </span>
-          ) : null}
-          <span className="flex min-w-0 flex-1 flex-col">
-            <Text slot="label" data-slot="menu-item-label" className="flex min-w-0 flex-row items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0">
-              {icon ? (
-                <span
-                  aria-hidden
-                  className={cn(
-                    "flex shrink-0 items-center gap-2 [&_svg]:size-4",
-                    tone === "danger" ? "text-destructive" : "text-foreground-tertiary",
-                  )}
-                >
-                  {icon}
-                </span>
-              ) : null}
-              {/* Text nodes need their own flex item to ellipsize beside icons.
-                  Rich children stay accessible; they are not all decorative icons. */}
-              {Children.toArray(children).map((child, index) => (
-                <span key={index} className={cn("min-w-0 truncate", isValidElement(child) ? "flex items-center" : "flex-1")}>
-                  {child}
-                </span>
-              ))}
-            </Text>
-            {description ? (
-              <Text slot="description" className="truncate text-xs text-foreground-tertiary">
-                {description}
-              </Text>
-            ) : null}
-          </span>
-          {shortcut ? (
-            <Keyboard className="ml-auto pl-3 font-sans text-xs text-foreground-tertiary">{shortcut}</Keyboard>
-          ) : null}
-          {hasSubmenu ? <ChevronRight aria-hidden className="ml-auto text-foreground-tertiary" /> : null}
-        </>
+      {({ selectionMode, isSelected, hasSubmenu, isDisabled }) => (
+        <OptionItemContent label={children} leading={leading} description={description} shortcut={shortcut} tone={tone} selectionMode={selectionMode} isSelected={isSelected} hasSubmenu={hasSubmenu} disabledReason={isDisabled ? disabledReason : undefined} textSlots />
       )}
     </AriaMenuItem>
   );

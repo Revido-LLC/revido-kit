@@ -22,7 +22,7 @@
   ],
   "meta": {
     "category": "overlays",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/peek",
     "import": "import { Peek } from \"@revido-llc/kit\";"
   }

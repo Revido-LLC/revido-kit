@@ -62,6 +62,14 @@ use StatCard for headline totals and avoid repeating the same totals here.
 <BarChart data={[]} title="Projects by status" />
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<BarChart aria-label="Work by stage" data={[{ label: "Planned", value: 12 }, { label: "Complete", value: 8 }]} />
+```
+
 ## Tokens
 
 - `--chart-1` — Chart series 1 (sequential cobalt). (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
@@ -75,3 +83,82 @@ use StatCard for headline totals and avoid repeating the same totals here.
 - [StatCard](/design/components/stat-card.md)
 - [Tooltip](/design/components/tooltip.md)
 - [EmptyState](/design/components/empty-state.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "description": "One non-negative quantitative series, in the intended axis order."
+    },
+    "orientation": {
+      "type": "string",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ],
+      "description": "Horizontal for longer category labels; vertical for short sequences.",
+      "default": "vertical"
+    },
+    "valueFormat": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Formats axis ticks, direct labels, tooltips and the accessible table."
+    },
+    "highlight": {
+      "type": "string",
+      "description": "Label of the one emphasized bar. Defaults to the first maximum."
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "data"
+  ]
+}
+```
+
+## Candidates
+
+- `bar-chart/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `valueFormat` — Function/render prop requires application code; it is not a literal or binding.

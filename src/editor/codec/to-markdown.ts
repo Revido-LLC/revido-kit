@@ -1,4 +1,8 @@
-import type { RichDoc, RichNode } from "./schema";
+import type { ReferenceAttrs, RichDoc, RichNode } from "./schema";
+/** Pure consumer-defined export rules keyed by the reference source identity. */
+export interface ToMarkdownOptions {
+  referenceSerializers?: Record<string, (attrs: ReferenceAttrs) => string>;
+}
 const escaped = (text: string) => text.replace(/([\\`*_\[\]<>~|=])/g, "\\$1");
 const label = (text: string) =>
   text.replace(/\\/g, "\\\\").replace(/\]/g, "\\]");
@@ -6,13 +10,16 @@ const title = (text: string) =>
   text.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
 const attr = (node: RichNode, key: string, fallback = "") =>
   String(node.attrs?.[key] ?? fallback);
-function inline(node: RichNode): string {
+function inline(node: RichNode, options: ToMarkdownOptions): string {
   let text = "";
   if (node.type === "text") {
     const code = node.marks?.some((m) => m.type === "code");
     if (code) {
       const ticks = "`".repeat(
-        Math.max(1, ...(node.text?.match(/`+/g) ?? []).map((s) => s.length + 1))
+        Math.max(
+          1,
+          ...(node.text?.match(/`+/g) ?? []).map((s) => s.length + 1),
+        ),
       );
       const padding =
         /^`|`$|^ .* $/.test(node.text ?? "") && !/^ +$/.test(node.text ?? "")
@@ -21,17 +28,26 @@ function inline(node: RichNode): string {
       text = `${ticks}${padding}${node.text ?? ""}${padding}${ticks}`;
     } else text = escaped(node.text ?? "");
   } else if (node.type === "hardBreak") return "  \n";
-  else if (node.type === "mention")
+  else if (node.type === "reference") {
+    const attrs = node.attrs as ReferenceAttrs;
+    const custom = options.referenceSerializers?.[attrs.type];
+    if (custom) text = custom(attrs);
+    else if (attrs.type === "doc") {
+      const target = attrs.target ?? `id:${attrs.id}`;
+      const alias = attrs.target != null ? attrs.alias : attrs.label;
+      text = `[[${target}${alias ? `|${String(alias)}` : ""}]]`;
+    } else text = `@[${label(attrs.label)}](${attrs.type}:${attrs.id})`;
+  } else if (node.type === "mention")
     text = `@[${label(attr(node, "label"))}](${attr(
       node,
       "kind",
-      "user"
+      "user",
     )}:${attr(node, "id")})`;
   else if (node.type === "wikilink") {
     const target = attr(
       node,
       "target",
-      node.attrs?.id ? `id:${attr(node, "id")}` : attr(node, "label")
+      node.attrs?.id ? `id:${attr(node, "id")}` : attr(node, "label"),
     );
     const alias =
       node.attrs?.alias ?? (node.attrs?.target ? null : node.attrs?.label);
@@ -74,7 +90,7 @@ function inline(node: RichNode): string {
   }
   return text;
 }
-function inlineContent(node: RichNode): string {
+function inlineContent(node: RichNode, options: ToMarkdownOptions): string {
   // PM merges equal adjacent text runs; imported JSON may not yet be normalized.
   const runs: RichNode[] = [];
   for (const child of node.content ?? []) {
@@ -87,21 +103,22 @@ function inlineContent(node: RichNode): string {
       previous.text = (previous.text ?? "") + (child.text ?? "");
     else runs.push({ ...child });
   }
-  return runs.map(inline).join("");
+  return runs.map((run) => inline(run, options)).join("");
 }
-function block(node: RichNode): string {
+function block(node: RichNode, options: ToMarkdownOptions): string {
   switch (node.type) {
     case "paragraph":
-      return inlineContent(node)
+      return inlineContent(node, options)
         .replace(/^([ \t]*)(#{1,6}|[-+])(?=\s)/gm, "$1\\$2")
         .replace(/^([ \t]*\d+)([.)])(?=\s)/gm, "$1\\$2");
     case "heading":
       return `${"#".repeat(Number(node.attrs?.level ?? 1))} ${inlineContent(
-        node
+        node,
+        options,
       )}`;
     case "blockquote":
       return (node.content ?? [])
-        .map(block)
+        .map((child) => block(child, options))
         .join("\n\n")
         .split("\n")
         .map((line) => `>${line ? ` ${line}` : ""}`)
@@ -109,12 +126,23 @@ function block(node: RichNode): string {
     case "codeBlock": {
       const text = (node.content ?? []).map((c) => c.text ?? "").join("");
       const fence = "`".repeat(
-        Math.max(3, ...(text.match(/`+/g) ?? []).map((s) => s.length + 1))
+        Math.max(3, ...(text.match(/`+/g) ?? []).map((s) => s.length + 1)),
       );
       return `${fence}${attr(node, "language")}\n${text}\n${fence}`;
     }
     case "horizontalRule":
       return "---";
+    case "video": {
+      // §3.6: JSON is canonical. A fenced directive preserves explicit embed intent,
+      // unlike an ordinary video link, and keeps URL/title/provider readable to agents.
+      const attrs = node.attrs ?? {};
+      const portable = Object.fromEntries(
+        ["src", "title", "provider", "width", "height"]
+          .filter((key) => attrs[key] !== undefined)
+          .map((key) => [key, attrs[key]]),
+      );
+      return `\`\`\`video\n${JSON.stringify(portable)}\n\`\`\``;
+    }
     case "bulletList":
     case "orderedList":
     case "taskList":
@@ -124,30 +152,35 @@ function block(node: RichNode): string {
             node.type === "taskList"
               ? `- [${item.attrs?.checked ? "x" : " "}] `
               : node.type === "orderedList"
-              ? `${Number(node.attrs?.start ?? 1) + i}. `
-              : "- ";
+                ? `${Number(node.attrs?.start ?? 1) + i}. `
+                : "- ";
           const parts = item.content ?? [];
-          const first = parts[0] ? block(parts[0]) : "";
+          const first = parts[0] ? block(parts[0], options) : "";
           const indent = " ".repeat(
-            node.type === "orderedList" ? prefix.length : 2
+            node.type === "orderedList" ? prefix.length : 2,
           );
           return `${prefix}${first.replace(/\n/g, `\n${indent}`)}${parts
             .slice(1)
             .map(
               (child) =>
-                `${child.type.endsWith("List") ? "\n" : "\n\n"}${block(child)
+                `${child.type.endsWith("List") ? "\n" : "\n\n"}${block(
+                  child,
+                  options,
+                )
                   .split("\n")
                   .map((line) => (line ? indent + line : ""))
-                  .join("\n")}`
+                  .join("\n")}`,
             )
             .join("")}`;
         })
         .join(
           (node.content ?? []).some((item) =>
-            item.content?.slice(1).some((child) => !child.type.endsWith("List"))
+            item.content
+              ?.slice(1)
+              .some((child) => !child.type.endsWith("List")),
           )
             ? "\n\n"
-            : "\n"
+            : "\n",
         );
     case "table": {
       const rows = node.content ?? [];
@@ -156,32 +189,42 @@ function block(node: RichNode): string {
         `| ${(r.content ?? [])
           .map((c) =>
             (c.content ?? [])
-              .map(block)
+              .map((child) => block(child, options))
               .join(" ")
               .replace(/\n/g, " ")
-              .replace(/(?<!\\)\|/g, "\\|")
+              .replace(/(?<!\\)\|/g, "\\|"),
           )
           .join(" | ")} |`;
       const separator = `| ${(rows[0]!.content ?? [])
         .map(
           (c) =>
-            ((
-              { left: ":---", center: ":---:", right: "---:" } as Record<
+            (
+              ({ left: ":---", center: ":---:", right: "---:" }) as Record<
                 string,
                 string
               >
-            )[attr(c, "textAlign")] ?? "---")
+            )[attr(c, "textAlign")] ?? "---",
         )
         .join(" | ")} |`;
       return [row(rows[0]!), separator, ...rows.slice(1).map(row)].join("\n");
     }
     case "image":
-      return inline(node);
+      // The existing image dialect has no size/caption attrs; lossless JSON keeps them.
+      return inline(node, options);
+    case "imageUpload":
+    case "videoUpload":
+      return "";
     default:
-      return inlineContent(node);
+      return inlineContent(node, options);
   }
 }
 /** Derive portable Markdown from canonical JSON; no browser globals are used. */
-export function toMarkdown(doc: RichDoc): string {
-  return doc.content.map(block).join("\n\n").trim();
+export function toMarkdown(
+  doc: RichDoc,
+  options: ToMarkdownOptions = {},
+): string {
+  return doc.content
+    .map((node) => block(node, options))
+    .join("\n\n")
+    .trim();
 }

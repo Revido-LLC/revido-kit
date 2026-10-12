@@ -53,3 +53,115 @@ interactive cards (use `Card variant="interactive"`).
 - [Card](/design/components/card.md)
 - PageSummary (not in the Kit yet)
 - [Badge](/design/components/badge.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `label`, `value`, `detail`, `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "label": {
+      "x-kit": "node",
+      "description": "Metric label (e.g. “Pipeline”)."
+    },
+    "value": {
+      "x-kit": "node",
+      "description": "The number or short value — use tabular numerals via the default styles."
+    },
+    "detail": {
+      "x-kit": "node",
+      "description": "Optional context under the value (period, unit, delta)."
+    },
+    "icon": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "propTypes": {
+              "x-kit-unsupported": "any has no JSON value contract.",
+              "description": "Ignored by React."
+            },
+            "contextType": {
+              "$ref": "#/definitions/shared1"
+            },
+            "defaultProps": {
+              "type": "object",
+              "properties": {
+                "className": {
+                  "type": "string"
+                },
+                "aria-hidden": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            },
+            "displayName": {
+              "type": "string",
+              "description": "Used in debugging messages. You might want to set it\nexplicitly if you want to display a different name for\ndebugging purposes."
+            },
+            "getDerivedStateFromProps": {
+              "$ref": "#/definitions/shared1"
+            },
+            "getDerivedStateFromError": {
+              "$ref": "#/definitions/shared1"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "$ref": "#/definitions/shared1"
+        }
+      ],
+      "description": "Optional leading icon next to the label."
+    },
+    "valueClassName": {
+      "type": "string",
+      "description": "Extra classes on the value (e.g. `text-success`)."
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "label",
+    "value"
+  ],
+  "definitions": {
+    "shared1": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+    }
+  }
+}
+```
+
+## Candidates
+
+- `stat-card/metrics-row#pipeline` — Metrics row
+- `stat-card/metrics-row#won-mtd` — Metrics row
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `icon.propTypes` — any has no JSON value contract.
+- `icon.contextType` — Function/render prop requires application code; it is not a literal or binding.
+- `icon.getDerivedStateFromProps` — Function/render prop requires application code; it is not a literal or binding.
+- `icon.getDerivedStateFromError` — Function/render prop requires application code; it is not a literal or binding.
+- `icon` — Function/render prop requires application code; it is not a literal or binding.

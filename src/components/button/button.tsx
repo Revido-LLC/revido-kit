@@ -24,10 +24,10 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
+        primary: "bg-primary text-primary-foreground hover:bg-primary-hover pressed:bg-primary-hover pressed:brightness-90",
         secondary: "bg-secondary text-secondary-foreground hover:bg-background-active",
-        outline: "border border-input bg-background-raised text-foreground hover:bg-background-hover",
-        ghost: "text-foreground hover:bg-background-hover",
+        outline: "border border-input bg-background-raised text-foreground hover:bg-background-hover pressed:bg-background-active",
+        ghost: "text-foreground hover:bg-background-hover pressed:bg-background-active",
         danger: "bg-destructive-subtle text-destructive hover:bg-destructive/20",
         link: "h-auto rounded-none px-0 text-primary-text underline-offset-4 hover:underline",
       },
@@ -100,7 +100,7 @@ export function Button({
   const classes = cn(buttonVariants({ variant, size }), className);
   const objectRef = useObjectRef(ref);
   const isDisabled = disabled || loading;
-  const { buttonProps } = useButton(
+  const { buttonProps, isPressed } = useButton(
     { elementType: "button", isDisabled, onPress, onPressStart, onPressEnd, type: props.type ?? "button" },
     objectRef,
   );
@@ -135,6 +135,7 @@ export function Button({
       data-slot="button"
       data-variant={variant ?? "primary"}
       data-size={size ?? "md"}
+      data-pressed={isPressed || undefined}
       aria-busy={loading || undefined}
       className={classes}
     >

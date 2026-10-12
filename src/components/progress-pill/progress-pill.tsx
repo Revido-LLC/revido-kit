@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { Focusable, ProgressBar } from "react-aria-components";
+import { useFocusRing } from "react-aria";
 import { cn } from "../../lib/cn";
 import { Tooltip } from "../tooltip/tooltip";
 
@@ -11,7 +12,13 @@ export interface ProgressPillProps {
   /** Accessible name. @default "Progress" */
   label?: string;
   detail?: ReactNode;
+  /** Visible and accessible completion text, e.g. "11% of items". */
+  valueText?: string;
+  /** Reveal detail or descriptive valueText on hover/focus. Defaults on for detail or text longer than the percentage. */
+  tooltip?: boolean;
   tone?: "primary" | "success" | "warning";
+  /** Bordered bar chip, or a chip-less ghost track inside a rail value. @default "outline" */
+  variant?: "outline" | "ghost";
   className?: string;
 }
 
@@ -22,18 +29,21 @@ const FILLS = { primary: "bg-primary", success: "bg-success", warning: "bg-warni
  * Optional detail appears in a tooltip on hover or focus. Use for known
  * completion; omit when there is no scope, and use Spinner for pending actions.
  */
-export function ProgressPill({ value, label = "Progress", detail, tone = "primary", className }: ProgressPillProps) {
+export function ProgressPill({ value, label = "Progress", detail, valueText: customValueText, tooltip, tone = "primary", variant = "outline", className }: ProgressPillProps) {
+  const { focusProps, isFocusVisible } = useFocusRing();
   const [isOpen, setOpen] = useState(false);
   const focused = useRef(false);
   const hovered = useRef(false);
   const progress = Number.isNaN(value) ? 0 : Math.min(100, Math.max(0, value));
-  const hasDetail = detail !== undefined && detail !== null;
+  const tooltipContent = detail ?? customValueText ?? `${Math.round(progress)}%`;
+  const hasDetail = tooltip !== false && tooltipContent != null && (tooltip === true || detail != null || (customValueText?.length ?? 0) > `${Math.round(progress)}%`.length);
   const bar = (
     <ProgressBar
       value={progress}
       minValue={0}
       maxValue={100}
       aria-label={label}
+      valueLabel={customValueText}
       data-slot="progress-pill"
       data-tone={tone}
       // ProgressBar filters focus props because progress is normally passive.
@@ -42,29 +52,31 @@ export function ProgressPill({ value, label = "Progress", detail, tone = "primar
         <div
           {...domProps}
           tabIndex={0}
-          onFocus={() => { focused.current = true; setOpen(true); }}
-          onBlur={() => { focused.current = false; if (!hovered.current) setOpen(false); }}
+          data-focus-visible={isFocusVisible || undefined}
+          onFocus={(event) => { focusProps.onFocus?.(event); focused.current = true; setOpen(true); }}
+          onBlur={(event) => { focusProps.onBlur?.(event); focused.current = false; if (!hovered.current) setOpen(false); }}
           onMouseEnter={() => { hovered.current = true; setOpen(true); }}
           onMouseLeave={() => { hovered.current = false; if (!focused.current) setOpen(false); }}
           onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}
         />
       ) : undefined}
       className={cn(
-        "inline-flex h-control-compact shrink-0 items-center gap-2 rounded-pill bg-background-sunken px-2 text-xs tabular-nums text-foreground-secondary outline-none",
-        "focus-visible:ring-3 focus-visible:ring-ring/35",
+        "inline-flex h-control-compact shrink-0 items-center gap-2 rounded-pill px-2 text-xs leading-4 tabular-nums text-foreground-secondary outline-none",
+        "hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
+        variant === "outline" ? "border border-input hover:border-border-strong" : "bg-transparent",
         className,
       )}
     >
       {({ percentage, valueText }) => (
         <>
-          <span aria-hidden className="h-1 w-16 overflow-hidden rounded-pill bg-background-active">
+          <span aria-hidden data-slot="progress-pill-track" className={cn("h-1 overflow-hidden rounded-pill bg-background-active", variant === "ghost" ? "w-8" : "w-16")}>
             <span data-slot="progress-pill-fill" className={cn("block h-full rounded-pill", FILLS[tone])} style={{ width: `${percentage ?? 0}%` }} />
           </span>
-          <span aria-hidden>{valueText}</span>
+          <span aria-hidden data-slot="progress-pill-value">{customValueText ?? valueText}</span>
         </>
       )}
     </ProgressBar>
   );
 
-  return hasDetail ? <Tooltip content={detail} isOpen={isOpen} onOpenChange={setOpen}><Focusable>{bar}</Focusable></Tooltip> : bar;
+  return hasDetail ? <Tooltip content={tooltipContent} isOpen={isOpen} onOpenChange={setOpen}><Focusable>{bar}</Focusable></Tooltip> : bar;
 }

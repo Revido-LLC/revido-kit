@@ -74,29 +74,29 @@ Leading icons, trailing shortcuts, destructive last and separated.
 <MenuTrigger>
   <Button variant="ghost" size="icon" aria-label="More actions"><Ellipsis /></Button>
   <Menu onAction={(key) => run(key)}>
-    <MenuItem id="edit" icon={<Pencil />} shortcut="E">Edit</MenuItem>
+    <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }} shortcut="E">Edit</MenuItem>
     <SubmenuTrigger>
       <MenuItem>Move to</MenuItem>
       <Menu>…</Menu>
     </SubmenuTrigger>
     <MenuSeparator />
-    <MenuItem id="delete" icon={<Trash2 />} tone="danger">Delete</MenuItem>
+    <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
   </Menu>
 </MenuTrigger>
 ```
 
 ### Icon labels
 
-Use the icon prop for leading icons. Rich children also stay on one line and keep text truncation.
+Use `leading` for shared option icons. Rich children also stay on one line and keep text truncation.
 
 ```tsx
-<MenuItem icon={<Pencil />}>Edit</MenuItem>
-<MenuItem textValue="Copy link"><Copy />Copy link</MenuItem>
+<MenuItem leading={{ kind: "icon", icon: <Pencil /> }}>Edit</MenuItem>
+<MenuItem leading={{ kind: "icon", icon: <Copy /> }}>Copy link</MenuItem>
 ```
 
 ### Selection
 
-Single (dot) and multiple (check) selection per section.
+Single selection uses a trailing check; multiple selection uses a leading checkbox, per section.
 
 ```tsx
 <Menu aria-label="Display options">
@@ -118,6 +118,22 @@ const menu = useContextMenu();
 </ContextMenu>
 ```
 
+### Literal anatomy 1
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<MenuTrigger><Button variant="outline">Actions</Button><Menu aria-label="Draft actions"><MenuSection title="Draft"><MenuItem id="open">Open</MenuItem></MenuSection><MenuSeparator /><SubmenuTrigger><MenuItem id="more">More</MenuItem><Menu aria-label="More actions"><MenuItem id="archive">Archive</MenuItem></Menu></SubmenuTrigger></Menu></MenuTrigger>
+```
+
+### Literal anatomy 2
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<ContextMenu position={{ x: 0, y: 0 }}><MenuItem id="open">Open</MenuItem></ContextMenu>
+```
+
 ## Tokens
 
 - `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -132,3 +148,149 @@ const menu = useContextMenu();
 - [Button](/design/components/button.md)
 - [Command](/design/components/command.md)
 - [Popover](/design/components/popover.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "triggerRef": {
+      "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+      "description": "Anchor for a custom trigger, such as the overflow segment in a TabList."
+    },
+    "isOpen": {
+      "type": "boolean",
+      "description": "Controlled visibility when using a custom trigger instead of MenuTrigger."
+    },
+    "placement": {
+      "type": "string",
+      "enum": [
+        "top",
+        "end",
+        "bottom",
+        "bottom left",
+        "bottom right",
+        "bottom start",
+        "bottom end",
+        "top left",
+        "top right",
+        "top start",
+        "top end",
+        "left",
+        "left top",
+        "left bottom",
+        "start",
+        "start top",
+        "start bottom",
+        "right",
+        "right top",
+        "right bottom",
+        "end top",
+        "end bottom"
+      ],
+      "description": "Popover placement relative to the trigger. Default `bottom start`."
+    },
+    "offset": {
+      "type": "number",
+      "description": "Distance from the trigger in px. Default 6."
+    },
+    "className": {
+      "type": "string",
+      "description": "Classes for the popover surface."
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ]
+    },
+    "selectionMode": {
+      "type": "string",
+      "enum": [
+        "single",
+        "none",
+        "multiple"
+      ]
+    },
+    "selectedKeys": {
+      "$ref": "#/definitions/shared1"
+    },
+    "defaultSelectedKeys": {
+      "$ref": "#/definitions/shared1"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "definitions": {
+    "shared1": {
+      "anyOf": [
+        {
+          "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
+        },
+        {
+          "type": "string",
+          "const": "all"
+        }
+      ]
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
+  },
+  {
+    "name": "onSelectionChange",
+    "payload": {
+      "anyOf": [
+        {
+          "type": "string",
+          "const": "all"
+        },
+        {
+          "x-kit-unsupported": "Set is a runtime collection; supply a JSON array or object binding."
+        }
+      ]
+    }
+  }
+]
+```
+
+## Candidates
+
+- `menu/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `triggerRef` — React refs point to mounted objects; wire them in the app.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
+- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
+- `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.

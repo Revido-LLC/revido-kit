@@ -1,10 +1,11 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import type { ReactNode, Ref } from "react";
+import { useContext, useState, type ReactNode, type Ref } from "react";
 import {
   Button as AriaButton,
   ComboBox as AriaComboBox,
+  ComboBoxStateContext,
   Group,
   Input,
   ListBox,
@@ -14,6 +15,9 @@ import {
   type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { optionMatches } from "../option/option-filter";
+import { OptionLeadingContent } from "../option/option-item-content";
+import type { OptionSection } from "../option/option";
 import { kitLayerStyle } from "../../lib/overlay";
 import {
   FieldHelp,
@@ -33,8 +37,16 @@ import {
   type SelectOptionSection,
 } from "../select/select";
 
-type Entry = SelectOption | SelectOptionSection;
+type Entry = SelectOption | SelectOptionSection | OptionSection;
 import { Spinner } from "../spinner/spinner";
+
+function SelectedLeading() {
+  const state = useContext(ComboBoxStateContext);
+  const item = state?.selectedItems[0];
+  const option = item?.value as SelectOption | undefined;
+  // A typed query is not the selected value; hide its adornment until it matches.
+  return option && state?.inputValue === option.label ? <OptionLeadingContent leading={option.leading} /> : null;
+}
 
 export interface ComboBoxProps
   extends Omit<
@@ -81,7 +93,7 @@ export interface ComboBoxProps
 
 /**
  * A text input with a filtered option list: type to narrow, arrows to move,
- * Enter to pick. Same option rows as Select (check, dot/icon, description,
+ * Enter to pick. Same option rows as Select (check, semantic leading, description,
  * sections) plus an empty state, and an async mode (`filter="none"` +
  * `onInputChange` + `isLoading`) for server-side search.
  *
@@ -106,16 +118,48 @@ export function ComboBox({
   errorMessage,
   isDisabled,
   isInvalid,
+  inputValue,
+  defaultInputValue,
+  onInputChange,
+  onOpenChange,
   ...props
 }: ComboBoxProps) {
   const { contains, startsWith } = useFilter({ sensitivity: "base" });
   const filtering = filter !== "none";
+  const options = items.flatMap((entry) => "items" in entry ? entry.items : "options" in entry ? entry.options : [entry]);
+  const match = filter === "startsWith" ? startsWith : contains;
+  const [query, setQuery] = useState(defaultInputValue ?? "");
+  const [showAll, setShowAll] = useState(false);
+  const hasKeywords = options.some((option) => option.keywords?.length || option.meta);
+  // React Aria's defaultFilter only receives text, so aliases on two records
+  // with the same label need filtering by the data object's identity instead.
+  const filteredItems = showAll ? items : items.reduce<SelectItems>((result, entry) => {
+    const matches = (option: SelectOption) => optionMatches(option, inputValue ?? query, match);
+    if ("items" in entry) {
+      const children = entry.items.filter(matches);
+      if (children.length) result.push({ ...entry, items: children });
+    } else if ("options" in entry) {
+      const children = entry.options.filter(matches);
+      if (children.length) result.push({ ...entry, options: children });
+    } else if (matches(entry)) result.push(entry);
+    return result;
+  }, []);
   return (
     <AriaComboBox<Entry, "single">
       {...props}
       ref={ref}
-      {...(filtering ? { defaultItems: items } : { items })}
-      {...(filtering ? { defaultFilter: filter === "startsWith" ? startsWith : contains } : {})}
+      {...(filtering && !hasKeywords ? { defaultItems: items, defaultFilter: match } : { items: filtering ? filteredItems : items })}
+      inputValue={inputValue}
+      defaultInputValue={defaultInputValue}
+      onInputChange={(value) => {
+        setQuery(value);
+        setShowAll(false);
+        onInputChange?.(value);
+      }}
+      onOpenChange={(open, trigger) => {
+        setShowAll(open && (trigger === "manual" || (trigger === "focus" && props.menuTrigger === "focus")));
+        onOpenChange?.(open, trigger);
+      }}
       {...(selectedKey !== undefined ? { value: selectedKey } : {})}
       {...(defaultSelectedKey !== undefined ? { defaultValue: defaultSelectedKey } : {})}
       onChange={(key) => onSelectionChange?.(key)}
@@ -131,6 +175,7 @@ export function ComboBox({
         isInvalid={isInvalid}
         className={cn(fieldControlVariants({ size }), "pr-1", controlClassName)}
       >
+        <SelectedLeading />
         <Input placeholder={placeholder} className={fieldInputClassName} />
         {isLoading ? <Spinner size="sm" label="Loading" className="text-foreground-tertiary" /> : null}
         <AriaButton

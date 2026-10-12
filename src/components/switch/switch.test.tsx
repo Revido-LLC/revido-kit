@@ -1,16 +1,76 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, createEvent, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Switch, switchTrackClassName } from "./switch";
 
 afterEach(cleanup);
 
+function pressLabel(label: HTMLElement) {
+  // A click without pointer events is virtual; React Aria ignores virtual label presses.
+  for (const phase of ["Down", "Up"] as const) {
+    if (typeof PointerEvent !== "undefined") {
+      fireEvent(label, createEvent[`pointer${phase}`](label, {
+        pointerId: 1, pointerType: "mouse", button: 0, width: 1, height: 1, isPrimary: true,
+      }));
+    }
+    fireEvent[`mouse${phase}`](label, { button: 0 });
+  }
+  fireEvent.click(label, { detail: 1 });
+}
+
 describe("Switch", () => {
+  it("offers a small labelled switch with a compact track and a usable focus target", () => {
+    const onChange = vi.fn();
+    const { container, rerender } = render(<Switch size="sm" onChange={onChange}>Billable</Switch>);
+    expect(container.querySelector('[data-slot="switch-track"]')).toHaveClass("h-4", "w-7");
+    expect(container.querySelector('[data-slot="switch-thumb"]')).toHaveClass("size-3");
+    expect(container.querySelector('[data-slot="switch"]')).toHaveClass("min-h-control-compact", "text-xs");
+    fireEvent.click(screen.getByRole("switch", { name: "Billable" }));
+    expect(onChange).toHaveBeenCalledWith(true);
+    expect(container.querySelector('[data-slot="switch-thumb"]')).toHaveClass("translate-x-3");
+    rerender(<Switch size="sm" isDisabled onChange={onChange}>Billable</Switch>);
+    const disabled = screen.getByRole("switch", { name: "Billable" });
+    disabled.click();
+    expect(disabled).toBeChecked();
+    expect(onChange).toHaveBeenCalledOnce();
+  });
   it("fills the unchecked track on hover", () => {
     expect(switchTrackClassName({ isSelected: false, isHovered: true, isFocusVisible: false, isDisabled: false })).toContain(
       "bg-foreground-quaternary",
     );
+  });
+  it.each([
+    [true, "brightness-90"],
+    [false, "bg-foreground-tertiary"],
+  ])("uses a visibly distinct pressed fill when selected is %s", (isSelected, fill) => {
+    const state = { isSelected, isHovered: true, isPressed: true, isFocusVisible: false, isDisabled: false };
+    const pressed = switchTrackClassName(state, "sm");
+    const hoverState = { ...state, isPressed: false };
+    const hovered = switchTrackClassName(hoverState, "sm");
+    expect(pressed).toContain(fill);
+    expect(pressed).not.toBe(hovered);
+  });
+
+  it("lets the visible label toggle the switch and gives keyboard focus a ring", () => {
+    const onChange = vi.fn();
+    const { container } = render(<Switch size="sm" onChange={onChange}>Visible to client</Switch>);
+    const toggle = screen.getByRole("switch", { name: "Visible to client" });
+    pressLabel(screen.getByText("Visible to client"));
+    expect(toggle).toBeChecked();
+    expect(onChange).toHaveBeenCalledWith(true);
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => toggle.focus());
+    expect(toggle).toHaveFocus();
+    expect(container.querySelector('[data-slot="switch-track"]')).toHaveClass("ring-3", "ring-ring/35");
+  });
+
+  it("keeps a disabled label from changing the checked state", () => {
+    const onChange = vi.fn();
+    render(<Switch size="sm" isDisabled onChange={onChange}>Billable</Switch>);
+    pressLabel(screen.getByText("Billable"));
+    expect(screen.getByRole("switch", { name: "Billable" })).not.toBeChecked();
+    expect(onChange).not.toHaveBeenCalled();
   });
   it("is a switch that toggles and reports through onChange and onCheckedChange", () => {
     const onChange = vi.fn();

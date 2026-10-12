@@ -118,6 +118,82 @@ When the Revido MCP gateway is connected, use `search_kit`,
 components and tokens and check UI snippets. Run `validate_kit_snippet` (or the
 Kit ESLint preset) before finishing, and fix every issue.
 
+## Compose pages from a manifest
+
+`@revido-llc/kit/compose` is optional. The core entry never imports it; ordinary
+specs load neither the agent runtime nor TipTap. To render editor specs, install
+the Kit's optional editor peers and register `editorComponentMap` from
+`@revido-llc/kit/compose/editor`. Its fixed lazy entries load the editor engine
+only when an editor node renders; ordinary `/compose` consumers do not need those peers.
+Apps can extend the manifest
+and pass an explicit `components` map to register their own React components.
+The map replaces the defaults; import `componentMap` from `/compose` and pass
+`components={{ ...componentMap, MyComponent }}` to explicitly extend them.
+For editor specs, use `components={{ ...componentMap, ...editorComponentMap }}`.
+
+```tsx
+import { manifest } from "@revido-llc/kit/manifest";
+import { KitRenderer, validateSpec } from "@revido-llc/kit/compose";
+
+const spec = {
+  kitVersion: manifest.kitVersion, schemaVersion: 1 as const, root: "badge",
+  elements: { badge: { type: "Badge", props: { tone: "success", children: { $data: "record.label" } } } },
+};
+const validation = validateSpec(manifest, spec);
+// Unresolved bindings are checked again against the prop schema when rendered.
+<KitRenderer spec={spec} data={{ record: { label: "Ready" } }} />;
+```
+
+Specs are flat graphs of registered components. `children` contains element ids;
+`slots` maps declared names to an id or list of ids. Literal values and read-only
+`{ $data: "record.name" }` / `{ $state: "drawer.open" }` bindings are portable.
+Paths allow dot notation and numeric array indices, with no expressions or
+prototype traversal. Missing data and invalid nodes show a visible placeholder;
+valid siblings can render while a partial spec arrives. Invalid versions return
+an upgrade error. `validateSpec(manifest, spec, { limits })` bounds elements, depth
+and serialized bytes; `{ resolved: true }` validates already-resolved data strictly.
+
+An element's `on` maps a declared event to `{ action, args, target, actor?,
+baseVersion? }`. `onAction(command)` receives a Step 2 command, including unique
+id/idempotency key and Kit/schema versions. The app authorizes and persists it.
+When using `AgentBridge`, wire `onAction={kit.agent.run}` (or the nearest bridge's
+`run`) and register the target with the optional agent adapters. The policy then
+applies, including proposal defaults and the destructive-action approval floor.
+The renderer alone performs no writes and installs no agent runtime.
+
+```ts
+import { composePage } from "@revido-llc/kit/compose";
+
+const result = await composePage({
+  manifest, candidates: manifest.components.flatMap((component) => component.candidates),
+  prompt: "A summary of these records",
+  decide: (question) => question.options[0]!.id, // rules, a person or an app-owned model adapter
+  limits: { maxElements: 100, maxDepth: 16, maxDecisions: 12, timeoutMs: 5_000 },
+  signal: abortController.signal,
+});
+```
+
+`decide` receives `stage`, `prompt`, a detached valid `spec`, an abort `signal`, and
+`options` with exact ids/labels/candidate trees. Return one offered id. The stages
+are root → sections → elements → props → layout; `$finish` ends additions, `$keep`
+keeps props/layout, and `$reverse` is offered only for a valid alternate order.
+Candidates supply all copy and data; the prompt is decision context, never a
+source of invented values. Candidate trees can also contain named slots and event
+envelopes. The returned `stopReason` is `complete`, `invalid_id`, `timeout`, `error`,
+`aborted`, `limit`, `no_candidates` or `invalid_candidate`; failures retain the
+last valid partial spec, including an empty graph before a root was selected.
+
+To use Jev through json-render, implement **the adapter in the consuming app**:
+convert `question.options` into its evaluator/composer's choices, pass the prompt
+and signal to that app-owned integration, and return the selected option id.
+Map an evaluator's returned choice back to the original id rather than returning
+generated JSX or copy. The Kit does not depend on Jev, json-render or A2UI, makes
+no model calls and makes no network requests. `fromJsonRenderSpec`,
+`toJsonRenderSpec` and `fromA2UI` only convert JSON shapes, retaining versions,
+bindings, slots and events; use `validateSpec` after converting external input.
+The Revido hub's Spec playground and Compose demos use scripted decisions;
+ERP product screens do not use composition.
+
 ## Fonts
 
 | Family | Used for | Where it comes from |

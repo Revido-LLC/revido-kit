@@ -69,6 +69,7 @@ function build() {
   // In dist/css everything sits side by side.
   writeFileSync(join(css, "index.css"), readFileSync(join(SRC, "styles/index.css"), "utf8").replaceAll("../generated/", "./"));
   copyFileSync(join(SRC, "generated/tokens.json"), join(DIST, "tokens.json"));
+  copyFileSync(join(SRC, "generated/manifest.json"), join(DIST, "generated/manifest.json"));
 }
 
 /** Every rule a consumer relies on; returns human-readable problems. */
@@ -97,10 +98,10 @@ export function verify(): string[] {
     }
   }
 
-  for (const entry of ["editor/index.js", "editor/index.d.ts", "editor/codec/from-markdown.js", "editor/codec/to-markdown.js"]) {
-    if (!files.includes(entry)) problems.push(`editor entry is missing ${entry}`);
+  for (const entry of ["compose/index.js", "compose/index.d.ts", "compose/editor-component-map.js", "compose/editor-component-map.d.ts", "agent/index.js", "agent/index.d.ts", "editor/index.js", "editor/index.d.ts", "editor/codec/from-markdown.js", "editor/codec/to-markdown.js"]) {
+    if (!files.includes(entry)) problems.push(`optional entry is missing ${entry}`);
   }
-  for (const barrel of ["index.js", "components/index.js", "next/font.js", "editor/index.js"]) {
+  for (const barrel of ["index.js", "components/index.js", "next/font.js", "editor/index.js", "agent/index.js", "compose/index.js"]) {
     if (DIRECTIVE.test(readFileSync(join(DIST, barrel), "utf8"))) problems.push(`${barrel} must not be "use client"`);
   }
   for (const codec of files.filter((f) => f.startsWith("editor/codec/") && f.endsWith(".js"))) {

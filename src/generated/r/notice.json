@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notice",
+  "type": "registry:ui",
+  "title": "Notice",
+  "description": "Compact regional icon-and-text notice with an optional action for record rails.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "callout",
+    "inline-status"
+  ],
+  "files": [
+    {
+      "path": "components/notice.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/notice\nimport { Notice } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Notice tone=\"warning\">Review discrepancy</Notice>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "feedback",
+    "status": "stable",
+    "docs": "/design/components/notice",
+    "import": "import { Notice } from \"@revido-llc/kit\";"
+  }
+}

@@ -1,3 +1,5 @@
+"use client";
+
 import { FileText, FolderKanban, Plus, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { defineExamples } from "../../lib/examples";
@@ -22,26 +24,38 @@ function PaletteContent({ onRun }: { onRun?: (label: string) => void }) {
       <CommandList>
         <CommandEmpty>No results.</CommandEmpty>
         <CommandGroup heading="Navigate">
-          <CommandItem icon={<FolderKanban />} shortcut="G P" keywords={["work", "tasks"]} onSelect={() => onRun?.("Projects")}>
+          <CommandItem leading={{ kind: "icon", icon: <FolderKanban /> }} shortcut="G P" keywords={["work", "tasks"]} onSelect={() => onRun?.("Projects")}>
             Projects
           </CommandItem>
-          <CommandItem icon={<Users />} shortcut="G C" keywords={["companies", "accounts"]} onSelect={() => onRun?.("Clients")}>
+          <CommandItem leading={{ kind: "icon", icon: <Users /> }} shortcut="G C" keywords={["companies", "accounts"]} onSelect={() => onRun?.("Clients")}>
             Clients
           </CommandItem>
-          <CommandItem icon={<FileText />} shortcut="G D" onSelect={() => onRun?.("Docs")}>
+          <CommandItem leading={{ kind: "icon", icon: <FileText /> }} shortcut="G D" onSelect={() => onRun?.("Docs")}>
             Docs
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Create">
-          <CommandItem icon={<Plus />} shortcut="C" onSelect={() => onRun?.("New task")}>
+          <CommandItem leading={{ kind: "icon", icon: <Plus /> }} shortcut="C" onSelect={() => onRun?.("New task")}>
             New task
           </CommandItem>
-          <CommandItem icon={<Plus />} onSelect={() => onRun?.("New proposal")}>
+          <CommandItem leading={{ kind: "icon", icon: <Plus /> }} onSelect={() => onRun?.("New proposal")}>
             New proposal
           </CommandItem>
         </CommandGroup>
       </CommandList>
+    </>
+  );
+}
+
+function PreviewPalette() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="outline" size="sm" onPress={() => setOpen(true)}>Search commands</Button>
+      <CommandDialog isOpen={open} onOpenChange={setOpen} label="Search commands">
+        <PaletteContent onRun={() => setOpen(false)} />
+      </CommandDialog>
     </>
   );
 }
@@ -73,6 +87,7 @@ export const { meta, examples } = defineExamples(
       "CommandSeparator",
     ],
     related: ["Menu", "Dialog", "ComboBox", "Kbd"],
+    preview: () => <PreviewPalette />,
     controls: { placeholder: { type: "text", default: "Search…" } },
     playground: ({ placeholder }) => (
       <Command label="Commands" className="w-96 rounded-card border border-border">
@@ -100,7 +115,7 @@ export const { meta, examples } = defineExamples(
     <CommandEmpty>No results.</CommandEmpty>
     <CommandGroup heading="Navigate">
       <CommandItem
-        icon={<FolderKanban />}
+        leading={{ kind: "icon", icon: <FolderKanban /> }}
         shortcut="G P"
         keywords={["work", "tasks"]}
         onSelect={() => router.push("/projects")}
@@ -148,6 +163,9 @@ useShortcut("mod+k", () => setOpen((o) => !o));
   </CommandList>
 </Command>`,
     },
+
+    { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value="draft">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label="Loading choices" /></CommandList></Command>), code: "<Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value=\"draft\">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label=\"Loading choices\" /></CommandList></Command>" },
+    { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<CommandDialog label="Find a record"><CommandInput /><CommandList><CommandItem value="draft">Open draft</CommandItem></CommandList></CommandDialog>), code: "<CommandDialog label=\"Find a record\"><CommandInput /><CommandList><CommandItem value=\"draft\">Open draft</CommandItem></CommandList></CommandDialog>" },
   ],
 );
 
@@ -193,7 +211,7 @@ function RemoteExample() {
         {!loading ? <CommandEmpty>No projects match.</CommandEmpty> : null}
         {!loading
           ? results.map((name) => (
-              <CommandItem key={name} value={name} icon={<FolderKanban />}>
+              <CommandItem key={name} value={name} leading={{ kind: "icon", icon: <FolderKanban /> }}>
                 {name}
               </CommandItem>
             ))

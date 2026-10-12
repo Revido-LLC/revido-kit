@@ -1,3 +1,5 @@
+"use client";
+
 import { defineExamples } from "../../lib/examples";
 import { Link } from "./link";
 
@@ -5,6 +7,7 @@ const VARIANTS = ["default", "subtle"] as const;
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <Link href="/projects">Open projects</Link>,
     component: "Link",
     category: "navigation",
     status: "stable",

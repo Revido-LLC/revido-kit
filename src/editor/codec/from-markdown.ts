@@ -1,6 +1,9 @@
 import { Marked, type TokenizerExtension } from "marked";
+import { isSafeMediaUrl } from "../media-url";
 import {
   isSafeRichUrl,
+  isValidVideoAttrs,
+  migrateRichDocReferences,
   type RichDoc,
   type RichMark,
   type RichNode,
@@ -80,7 +83,7 @@ const extensions: TokenizerExtension[] = [
             tokens: this.lexer.inlineTokens(m[1]!),
           };
       },
-    })
+    }),
   ),
 ];
 // An isolated lexer keeps our GFM and break settings out of other consumers.
@@ -108,7 +111,7 @@ const decode = (text: string) =>
           } as Record<string, string>
         )[entity.toLowerCase()] ?? raw
       );
-    }
+    },
   );
 function inlineNodes(tokens: MdToken[], marks: RichMark[] = []): RichNode[] {
   return tokens.flatMap((t): RichNode[] => {
@@ -130,13 +133,13 @@ function inlineNodes(tokens: MdToken[], marks: RichMark[] = []): RichNode[] {
               ...marks,
               { type: "link", attrs: { href: t.href, title: t.title ?? null } },
             ]
-          : marks
+          : marks,
       );
     if (t.type === "mention" || t.type === "wikilink")
       return [
         { type: t.type, attrs: t.attrs, ...(marks.length ? { marks } : {}) },
       ];
-    if (t.type === "image" && isSafeRichUrl(t.href))
+    if (t.type === "image" && isSafeMediaUrl(t.href))
       return [
         {
           type: "image",
@@ -145,7 +148,8 @@ function inlineNodes(tokens: MdToken[], marks: RichMark[] = []): RichNode[] {
       ];
     if (t.type === "br") return [{ type: "hardBreak" }];
     if (t.tokens) return inlineNodes(t.tokens, marks);
-    const text = t.type === "codespan" ? t.text ?? "" : decode(t.text ?? t.raw);
+    const text =
+      t.type === "codespan" ? (t.text ?? "") : decode(t.text ?? t.raw);
     return text
       ? [
           {
@@ -154,8 +158,8 @@ function inlineNodes(tokens: MdToken[], marks: RichMark[] = []): RichNode[] {
             ...(t.type === "codespan"
               ? { marks: [...marks, { type: "code" }] }
               : marks.length
-              ? { marks }
-              : {}),
+                ? { marks }
+                : {}),
           },
         ]
       : [];
@@ -186,7 +190,15 @@ function blocks(tokens: MdToken[]): RichNode[] {
         ];
       case "blockquote":
         return [{ type: "blockquote", content: blocks(t.tokens ?? []) }];
-      case "code":
+      case "code": {
+        if (t.lang === "video") {
+          try {
+            const attrs: unknown = JSON.parse(t.text ?? "");
+            if (isValidVideoAttrs(attrs)) return [{ type: "video", attrs }];
+          } catch {
+            // Invalid directives stay literal code instead of becoming executable embeds.
+          }
+        }
         return [
           {
             type: "codeBlock",
@@ -194,6 +206,7 @@ function blocks(tokens: MdToken[]): RichNode[] {
             content: t.text ? [{ type: "text", text: t.text }] : [],
           },
         ];
+      }
       case "hr":
         return [{ type: "horizontalRule" }];
       case "list": {
@@ -203,8 +216,8 @@ function blocks(tokens: MdToken[]): RichNode[] {
           const type = item.task
             ? "taskList"
             : t.ordered
-            ? "orderedList"
-            : "bulletList";
+              ? "orderedList"
+              : "bulletList";
           let list = lists.at(-1);
           if (list?.type !== type) {
             list = {
@@ -290,8 +303,8 @@ function normalizeTables(md: string): string {
           line
             .trim()
             .slice(1, -1)
-            .split(/(?<!\\)\|/).length
-        )}`
+            .split(/(?<!\\)\|/).length,
+        )}`,
       );
       while (row(lines[i + 1])) out.push(lines[++i]!);
     } else if (
@@ -309,8 +322,11 @@ function normalizeTables(md: string): string {
 export function fromMarkdown(md: string): RichDoc {
   const content = blocks(
     lexer.lexer(
-      normalizeTables(md.replace(/\r\n/g, "\n"))
-    ) as unknown as MdToken[]
+      normalizeTables(md.replace(/\r\n/g, "\n")),
+    ) as unknown as MdToken[],
   );
-  return { type: "doc", content: content.length ? content : [paragraph([])] };
+  return migrateRichDocReferences({
+    type: "doc",
+    content: content.length ? content : [paragraph([])],
+  });
 }

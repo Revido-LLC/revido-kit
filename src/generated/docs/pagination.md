@@ -80,3 +80,113 @@ Buttons and the size Select support Tab, Enter / Space and arrow keys.
 - [DataTable](/design/components/data-table.md)
 - [Select](/design/components/select.md)
 - [Button](/design/components/button.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "total": {
+      "type": "number",
+      "description": "Total items across every page."
+    },
+    "page": {
+      "type": "number",
+      "description": "Current page, starting at one (controlled)."
+    },
+    "defaultPage": {
+      "type": "number",
+      "description": "Initial page when uncontrolled.",
+      "default": 1
+    },
+    "pageSize": {
+      "type": "number",
+      "description": "Rows per page. Omit for an internally managed size of ten."
+    },
+    "pageSizeOptions": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "Shows a Kit Select when supplied."
+    },
+    "itemLabel": {
+      "type": "string",
+      "description": "Plural noun used in the range summary.",
+      "default": "rows"
+    },
+    "selectedCount": {
+      "type": "number",
+      "description": "Replaces the range with the selection count when greater than zero.",
+      "default": 0
+    },
+    "compact": {
+      "type": "boolean",
+      "description": "Always use ‹ page / count ›; otherwise compact at narrow container widths.",
+      "default": false
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "total"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onPageChange",
+    "payload": {
+      "type": "number"
+    }
+  },
+  {
+    "name": "onPageSizeChange",
+    "payload": {
+      "type": "number"
+    }
+  },
+  {
+    "name": "onClearSelection",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  }
+]
+```
+
+## Candidates
+
+- `pagination/compact` — Compact
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPageChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPageSizeChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onClearSelection` — Event handlers are not settable props; use component events/actions with an app binding.

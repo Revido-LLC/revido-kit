@@ -116,7 +116,7 @@ function CompactActions({ primary, secondary }: { primary?: PageAction; secondar
           </Button>
           <Menu placement="bottom start">
             {secondary.map((action) => (
-              <MenuItem key={action.label} icon={action.icon} href={action.href} onAction={action.onPress} isDisabled={action.disabled}>
+              <MenuItem key={action.label} leading={{ kind: "icon", icon: action.icon }} href={action.href} onAction={action.onPress} isDisabled={action.disabled}>
                 {action.label}
               </MenuItem>
             ))}

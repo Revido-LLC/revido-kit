@@ -72,6 +72,14 @@ const [open, setOpen] = useState(false);
 <Dialog isOpen={open} onOpenChange={setOpen} aria-label="Keyboard shortcuts">…</Dialog>
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>
+```
+
 ## Tokens
 
 - `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -87,3 +95,124 @@ const [open, setOpen] = useState(false);
 - [Sheet](/design/components/sheet.md)
 - [Popover](/design/components/popover.md)
 - CommandDialog (not in the Kit yet)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ]
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "description": "Max width: sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
+      "default": "md"
+    },
+    "placement": {
+      "type": "string",
+      "enum": [
+        "center",
+        "top"
+      ],
+      "description": "`center` (default) or `top` (15vh from the top — command palettes, search).",
+      "default": "center"
+    },
+    "layer": {
+      "type": "string",
+      "enum": [
+        "dialog",
+        "confirmation"
+      ],
+      "description": "Layer tier. `confirmation` sits above other dialogs (AlertDialog uses it).",
+      "default": "dialog"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "dialog",
+        "alertdialog"
+      ],
+      "description": "ARIA role. AlertDialog passes `alertdialog`.",
+      "default": "dialog"
+    },
+    "isDismissable": {
+      "type": "boolean",
+      "description": "Close when the backdrop is clicked. Default true.",
+      "default": true
+    },
+    "isKeyboardDismissDisabled": {
+      "type": "boolean",
+      "description": "Disable closing with Escape."
+    },
+    "isOpen": {
+      "type": "boolean",
+      "description": "Controlled open state (only when not inside a `DialogTrigger`)."
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "className": {
+      "type": "string",
+      "description": "Classes for the dialog surface."
+    },
+    "overlayClassName": {
+      "type": "string",
+      "description": "Classes for the backdrop."
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `dialog/sizes` — sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
+- `dialog/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.

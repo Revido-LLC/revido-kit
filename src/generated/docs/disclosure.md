@@ -1,8 +1,8 @@
 # Disclosure
 
-> Collapsible record section with a count, independent actions and mounted content that preserves drafts.
+> Collapsible record section with a count chip, independent add and header actions, and placement-based emptiness; empty lists start collapsed.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Layout
 - Import: `import { Disclosure } from "@revido-llc/kit";`
 - Live docs: /design/components/disclosure
@@ -11,11 +11,17 @@ A collapsible record section with a count and independent header actions.
 Content stays mounted and hidden when collapsed. Use compact density for
 property rails; use Tabs for switching views rather than collapsing them.
 Height motion uses the app's LazyMotion features and respects reduced motion.
+Count zero starts collapsed unless defaultExpanded/isExpanded is supplied.
+An untouched, implicitly collapsed empty section opens when its first item arrives;
+user toggles and controlled state always win. Adding to an empty section opens
+its body so inline drafts are visible. When expanded, default density renders a
+stacked compact EmptyState with a secondary add button; compact density renders
+one muted rail line. Pass emptyState=null while an inline draft owns the body.
 
 ## When to use
 
-- Child lists in a record's main column.
-- Compact groups in a record's property rail.
+- Child lists: pass count including zero and addAction for creation.
+- Compact groups in a record's property rail; omit count for groups of fields.
 
 ## When not to use
 
@@ -24,8 +30,8 @@ Height motion uses the app's LazyMotion features and respects reduced motion.
 
 ## Keyboard
 
-- Tab — focus the section trigger or an action
-- Enter / Space — expand or collapse the section
+- Tab — focus the section trigger or an independent action
+- Enter / Space — expand or collapse the section; adding to an empty section opens its body
 
 ## Props
 
@@ -34,36 +40,62 @@ Height motion uses the app's LazyMotion features and respects reduced motion.
 | `children` (required) | `ReactNode` |  | Content stays mounted while collapsed, preserving draft edits. |
 | `title` (required) | `ReactNode` |  |  |
 | `actions` | `ReactNode` |  | Independent header actions; pressing them never toggles the panel. |
+| `addAction` | `DisclosureAddAction` |  | Icon add action in the header; also the EmptyState button when empty. |
 | `className` | `string` |  |  |
 | `count` | `number` |  |  |
-| `defaultExpanded` | `boolean` | `true` |  |
+| `defaultExpanded` | `boolean` |  | Defaults to open without a count, otherwise count > 0. Explicit values always win. |
 | `density` | `"default" \| "compact"` | `"default"` | Main sections use default; property rail groups use compact. |
+| `emptyIcon` | `LucideIcon` | `Inbox` | Icon for the compact count-zero EmptyState. Defaults to Inbox. |
+| `emptyState` | `ReactNode` |  | Compact count-zero message. Defaults to "No {title} yet"; null suppresses it for an inline draft. |
+| `headerActions` | `ReactNode` |  | Extra independent header controls, alongside the standard list add action. |
 | `id` | `string` |  |  |
 | `isExpanded` | `boolean` |  |  |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  |  |
 
 ## Examples
 
-### Main section
+### Literal content
+
+A portable section with a literal count; bind creation actions in the consuming app.
 
 ```tsx
-<Disclosure title="Tasks" count={3} actions={<Button variant="ghost" size="sm">Add task</Button>}>
+<Disclosure title="Tasks" count={3}>Three tasks ready for review.</Disclosure>
+```
+
+### List with count and add
+
+```tsx
+<Disclosure title="Tasks" count={tasks.length} addAction={{ label: "Add task", onPress: addTask, shortcut: "T" }}>
   {taskList}
 </Disclosure>
 ```
 
-### Rail group
+### Collapsed empty default
 
 ```tsx
-<Disclosure title="Tracking" density="compact">{trackingFields}</Disclosure>
+<Disclosure title="Dependencies" count={0} emptyIcon={Link2} emptyState="No dependencies yet" addAction={{ label: "Add dependency", onPress: openDependencyPicker }}>{null}</Disclosure>
 ```
 
-### Initially collapsed
-
-The content remains mounted even before the first expansion.
+### Disabled add with reason
 
 ```tsx
-<Disclosure title="Dependencies" count={0} defaultExpanded={false}>{dependencies}</Disclosure>
+<Disclosure title="Evidence" count={evidence.length} addAction={{ label: "Add evidence", onPress: addEvidence, isDisabled: !canAdd, disabledReason: "Only QA can add evidence." }}>{evidenceList}</Disclosure>
+```
+
+### Expanded empty main
+
+Default density stacks the compact icon, title and secondary action.
+
+```tsx
+<Disclosure title="Bugs" count={0} defaultExpanded addAction={{ label: "Add bug", onPress: addBug }}>{null}</Disclosure>
+```
+
+### Expanded empty rail
+
+Compact density keeps the rail's muted inline message.
+
+```tsx
+<Disclosure title="Links" count={0} defaultExpanded density="compact" addAction={{ label: "Add link", onPress: addLink }}>{null}</Disclosure>
 ```
 
 ## Tokens
@@ -78,3 +110,145 @@ The content remains mounted even before the first expansion.
 
 - [Badge](/design/components/badge.md)
 - [PropertyGrid](/design/components/property-grid.md)
+- [RecordSection](/design/components/record-section.md)
+
+## Agent readiness
+
+- Readiness: **agent-actionable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `title`, `actions`, `headerActions`, `emptyState`, `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "x-kit": "node"
+    },
+    "count": {
+      "type": "number"
+    },
+    "actions": {
+      "x-kit": "node",
+      "description": "Independent header actions; pressing them never toggles the panel."
+    },
+    "headerActions": {
+      "x-kit": "node",
+      "description": "Extra independent header controls, alongside the standard list add action."
+    },
+    "addAction": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        },
+        "disabledReason": {
+          "type": "string"
+        },
+        "shortcut": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "Icon add action in the header; also the EmptyState button when empty."
+    },
+    "emptyState": {
+      "x-kit": "node",
+      "description": "Compact count-zero message. Defaults to \"No {title} yet\"; null suppresses it for an inline draft."
+    },
+    "emptyIcon": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Icon for the compact count-zero EmptyState. Defaults to Inbox."
+    },
+    "defaultExpanded": {
+      "type": "boolean",
+      "description": "Defaults to open without a count, otherwise count > 0. Explicit values always win."
+    },
+    "isExpanded": {
+      "type": "boolean"
+    },
+    "density": {
+      "type": "string",
+      "enum": [
+        "default",
+        "compact"
+      ],
+      "description": "Main sections use default; property rail groups use compact.",
+      "default": "default"
+    },
+    "children": {
+      "x-kit": "node",
+      "description": "Content stays mounted while collapsed, preserving draft edits."
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "children"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onExpandedChange",
+    "payload": {
+      "type": "boolean"
+    }
+  }
+]
+```
+
+### Agent actions
+
+```json
+[
+  {
+    "name": "disclosure.toggle",
+    "args": {
+      "type": "object",
+      "properties": {
+        "expanded": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "kind": "view",
+    "risk": "low",
+    "reversible": true,
+    "describe": "Expand or collapse this record section. Supply expanded for an explicit state, or omit it to toggle the current state."
+  }
+]
+```
+
+Commands validate shape only. The app authorizes and persists them; destructive actions always require a person.
+
+## Candidates
+
+- `disclosure/literal-content` — A portable section with a literal count; bind creation actions in the consuming app.
+
+## Unsupported props
+
+- `addAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `emptyIcon` — Function/render prop requires application code; it is not a literal or binding.
+- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.

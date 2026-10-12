@@ -1,3 +1,5 @@
+"use client";
+
 import { Archive, Search, Star } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
@@ -7,6 +9,11 @@ const PLACEMENTS = ["top", "bottom", "left", "right"] as const;
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => (
+      <Tooltip content="Archive" shortcut="E">
+        <Button variant="ghost" size="icon" aria-label="Archive"><Archive /></Button>
+      </Tooltip>
+    ),
     component: "Tooltip",
     category: "overlays",
     status: "stable",
@@ -59,5 +66,7 @@ export const { meta, examples } = defineExamples(
   <Button variant="ghost" size="icon" aria-label="Search"><Search /></Button>
 </Tooltip>`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Tooltip content="Open draft"><Button>Open</Button></Tooltip>), code: "<Tooltip content=\"Open draft\"><Button>Open</Button></Tooltip>" },
   ],
 );

@@ -20,7 +20,7 @@
   ],
   "meta": {
     "category": "forms",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/editable-title",
     "import": "import { EditableTitle } from \"@revido-llc/kit\";"
   }

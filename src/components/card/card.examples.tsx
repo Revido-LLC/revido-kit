@@ -1,3 +1,5 @@
+"use client";
+
 import { Copy, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
 import { Avatar, AvatarGroup } from "../avatar/avatar";
@@ -27,6 +29,15 @@ export const { meta, examples } = defineExamples(
     tokens: ["card", "card-foreground", "border", "border-strong", "shadow-card", "radius-card"],
     subcomponents: ["CardHeader", "CardTitle", "CardDescription", "CardAction", "CardContent", "CardFooter"],
     related: ["Separator", "Skeleton"],
+    preview: () => (
+      <Card className="w-full">
+        <CardHeader>
+          <CardTitle>Pipeline</CardTitle>
+          <CardDescription>Open deals</CardDescription>
+        </CardHeader>
+        <CardContent className="text-2xl font-semibold tabular-nums">€48,000</CardContent>
+      </Card>
+    ),
     controls: {
       variant: { type: "select", options: VARIANTS, default: "default" },
       title: { type: "text", default: "Revenue this month" },
@@ -56,14 +67,14 @@ export const { meta, examples } = defineExamples(
                   <MoreHorizontal />
                 </Button>
                 <Menu placement="bottom end" aria-label="Proposal actions">
-                  <MenuItem id="edit" icon={<Pencil />}>
+                  <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }}>
                     Edit
                   </MenuItem>
-                  <MenuItem id="duplicate" icon={<Copy />}>
+                  <MenuItem id="duplicate" leading={{ kind: "icon", icon: <Copy /> }}>
                     Duplicate
                   </MenuItem>
                   <MenuSeparator />
-                  <MenuItem id="delete" icon={<Trash2 />} tone="danger">
+                  <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">
                     Delete
                   </MenuItem>
                 </Menu>
@@ -101,10 +112,10 @@ export const { meta, examples } = defineExamples(
           <MoreHorizontal />
         </Button>
         <Menu placement="bottom end" aria-label="Proposal actions">
-          <MenuItem id="edit" icon={<Pencil />}>Edit</MenuItem>
-          <MenuItem id="duplicate" icon={<Copy />}>Duplicate</MenuItem>
+          <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }}>Edit</MenuItem>
+          <MenuItem id="duplicate" leading={{ kind: "icon", icon: <Copy /> }}>Duplicate</MenuItem>
           <MenuSeparator />
-          <MenuItem id="delete" icon={<Trash2 />} tone="danger">Delete</MenuItem>
+          <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
         </Menu>
       </MenuTrigger>
     </CardAction>
@@ -150,7 +161,7 @@ export const { meta, examples } = defineExamples(
       description:
         "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
       render: () => (
-        <Card className="w-[28rem]">
+        <Card className="w-full max-w-md">
           <CardHeader>
             <CardTitle>Defaults</CardTitle>
             <CardDescription>Applied to new projects.</CardDescription>
@@ -180,5 +191,7 @@ export const { meta, examples } = defineExamples(
   </CardFooter>
 </Card>`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant="ghost">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>), code: "<Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant=\"ghost\">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>" },
   ],
 );

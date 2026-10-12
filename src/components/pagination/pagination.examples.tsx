@@ -12,6 +12,7 @@ function PaginationDemo({ total, pageSize: initialSize, pageSizeOptions, compact
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <Pagination total={30} compact itemLabel="tasks" />,
     component: "Pagination",
     category: "navigation",
     status: "stable",

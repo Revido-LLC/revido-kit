@@ -3,6 +3,9 @@
 import { useContext, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { AlertDialog } from "../alert-dialog/alert-dialog";
 import { Button, type ButtonProps } from "../button/button";
+import { Callout } from "../callout/callout";
+import { Checklist, ChecklistProgress, type ChecklistItem } from "../callout/checklist";
+import { getChecklistSummary } from "../callout/checklist-summary";
 import { toast } from "../toast/toast";
 import { Tooltip } from "../tooltip/tooltip";
 import { RecordEditsContext } from "./use-pending-edits";
@@ -65,20 +68,20 @@ export function RecordCtaButton({ cta, variant = "primary", reasonId: externalRe
       <Button ref={ref} variant={cta.tone === "danger" ? "danger" : variant} loading={pending} aria-disabled={cta.isDisabled || undefined} aria-describedby={cta.disabledReason ? reasonId : undefined} onPress={press} className="min-w-(--record-cta-width) aria-disabled:pointer-events-auto" style={width ? { "--record-cta-width": `${width}px` } as CSSProperties : undefined}>{cta.label}</Button>
     </Tooltip>
     {cta.disabledReason && !externalReasonId ? <span id={reasonId} className="sr-only">{cta.disabledReason}</span> : null}
-    {error ? <div role="alert" className="flex flex-wrap items-center gap-1 text-xs text-destructive">Couldn't save. <Button variant="link" size="xs" onPress={press}>Retry</Button></div> : null}
+    {error ? <div role="alert" className="flex flex-wrap items-center gap-1 text-xs text-destructive">Couldn&apos;t save. <Button variant="link" size="xs" onPress={press}>Retry</Button></div> : null}
     {cta.confirm ? <AlertDialog isOpen={confirming} onOpenChange={(open) => { if (open || !confirmationFailed.current) setConfirming(open); }} onCancel={() => { confirmationFailed.current = false; setConfirming(false); }} title={cta.confirm.title} description={cta.confirm.description} confirmLabel={cta.confirm.confirmLabel} confirmMode={cta.confirm.hold ? "hold" : "click"} danger={cta.tone === "danger"} onConfirm={async () => { if (await run()) setConfirming(false); }}>
-      {error ? <p role="alert" className="text-xs text-destructive">Couldn't save. Try again.</p> : null}
+      {error ? <p role="alert" className="text-xs text-destructive">Couldn&apos;t save. Try again.</p> : null}
     </AlertDialog> : null}
   </div>;
 }
 
 /** The current viewer's decision: one primary, one secondary and a concise reason. */
-export function RecordDecisionBar({ message, tone = "info", primary, secondary }: { message: ReactNode; tone?: "info" | "warning"; primary?: RecordCta; secondary?: RecordCta }) {
-  return <div data-slot="record-decision-bar" data-tone={tone} className={tone === "warning" ? "@container flex shrink-0 flex-wrap items-center gap-3 border-b border-warning/20 bg-warning-subtle px-6 py-3" : "@container flex shrink-0 flex-wrap items-center gap-3 border-b border-info/20 bg-info-subtle px-6 py-3"}>
-    <p className="min-w-0 flex-1 text-body text-foreground-secondary">{message}</p>
-    <div className="ml-auto flex flex-wrap justify-end gap-2">
+export function RecordDecisionBar({ message, tone = "info", primary, secondary, checklist }: { message: ReactNode; tone?: "info" | "warning"; primary?: RecordCta; secondary?: RecordCta; checklist?: readonly ChecklistItem[] }) {
+  const ready = checklist && getChecklistSummary(checklist).done === getChecklistSummary(checklist).total;
+  return <Callout data-slot="record-decision-bar" tone={ready ? "success" : tone} density="compact" className="shrink-0" title={message} collapsible={Boolean(checklist?.some((item) => item.state !== "done"))} summary={checklist ? ({ isExpanded, setExpanded }) => <><ChecklistProgress {...getChecklistSummary(checklist)} />{!ready && !isExpanded ? <Checklist variant="compact" items={checklist} onShowAll={() => setExpanded(true)} /> : null}</> : undefined} actions={primary || secondary ? <>
       {secondary ? <RecordCtaButton cta={secondary} variant="secondary" /> : null}
       {primary ? <RecordCtaButton cta={primary} /> : null}
-    </div>
-  </div>;
+    </> : undefined}>
+    {checklist && !ready ? <Checklist items={checklist} grouped /> : null}
+  </Callout>;
 }

@@ -1,9 +1,12 @@
+"use client";
+
 import { TrendingUp } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
 import { StatCard } from "./stat-card";
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <StatCard label="Pipeline" value="$128k" detail="12 open deals" className="w-full" />,
     component: "StatCard",
     category: "data-display",
     status: "stable",

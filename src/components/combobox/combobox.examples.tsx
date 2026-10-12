@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import type { SelectOption } from "../select/select";
@@ -38,6 +40,7 @@ export const { meta, examples } = defineExamples(
     keyboard: ["Type — filter", "↓ / ↑ — move", "Enter — select", "Escape — close / revert"],
     tokens: ["background-raised", "input", "popover", "shadow-popover", "background-hover", "radius-control", "size-control"],
     related: ["Select", "SearchField"],
+    preview: () => <ComboBox className="w-full" aria-label="Client" items={CLIENTS} placeholder="Search clients" />,
     controls: {
       label: { type: "text", default: "Client" },
       loading: { type: "boolean", default: false },
@@ -65,5 +68,7 @@ export const { meta, examples } = defineExamples(
       render: () => <ComboBox className="w-64" label="Owner" items={CLIENTS} isInvalid errorMessage="Pick an owner." />,
       code: `<ComboBox label="Owner" items={people} isRequired errorMessage="Pick an owner." />`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ComboBox label="Owner" items={[{ id: "ada", label: "Ada" }, { id: "grace", label: "Grace" }]} />), code: "<ComboBox label=\"Owner\" items={[{ id: \"ada\", label: \"Ada\" }, { id: \"grace\", label: \"Grace\" }]} />" },
   ],
 );

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "property-editor",
+  "type": "registry:ui",
+  "title": "PropertyEditor",
+  "description": "A compact rich-text rail value that expands on focus while keeping the editor and draft mounted.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "property-field",
+    "editor",
+    "dialog"
+  ],
+  "files": [
+    {
+      "path": "components/property-editor.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-editor\nimport { PropertyEditor } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PropertyField label=\"Steps\"><PropertyEditor><Editor aria-label=\"Steps to replicate\" defaultMarkdown={steps} onChange={onChange} /></PropertyEditor></PropertyField>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/property-editor",
+    "import": "import { PropertyEditor } from \"@revido-llc/kit\";"
+  }
+}

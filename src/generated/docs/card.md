@@ -57,10 +57,10 @@ Header (title, description, action), content and footer. The parts own the paddi
           <MoreHorizontal />
         </Button>
         <Menu placement="bottom end" aria-label="Proposal actions">
-          <MenuItem id="edit" icon={<Pencil />}>Edit</MenuItem>
-          <MenuItem id="duplicate" icon={<Copy />}>Duplicate</MenuItem>
+          <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }}>Edit</MenuItem>
+          <MenuItem id="duplicate" leading={{ kind: "icon", icon: <Copy /> }}>Duplicate</MenuItem>
           <MenuSeparator />
-          <MenuItem id="delete" icon={<Trash2 />} tone="danger">Delete</MenuItem>
+          <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
         </Menu>
       </MenuTrigger>
     </CardAction>
@@ -118,6 +118,14 @@ Header, form body and a footer action row. Footer actions sit 24px below the bod
 </Card>
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant="ghost">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>
+```
+
 ## Tokens
 
 - `--card` — shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
@@ -131,3 +139,57 @@ Header, form body and a footer action row. Footer actions sit 24px below the bod
 
 - [Separator](/design/components/separator.md)
 - [Skeleton](/design/components/skeleton.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "variant": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "default",
+            "interactive"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "default"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `card/interactive` — Hover strengthens the border; put the link or button inside.
+- `card/settings-section` — Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
+- `card/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

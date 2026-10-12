@@ -20,7 +20,7 @@
   ],
   "meta": {
     "category": "feedback",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/progress-pill",
     "import": "import { ProgressPill } from \"@revido-llc/kit\";"
   }

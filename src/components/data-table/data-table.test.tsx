@@ -21,6 +21,21 @@ const DATA: Row[] = [
 ];
 
 describe("DataTable", () => {
+  it("renders JSON literal columns and rows without a column helper", () => {
+    render(<DataTable aria-label="Literal people" data={[{ id: "ada", name: "Ada" }]} columns={[{ accessorKey: "name", header: "Name" }]} />);
+    expect(screen.getByRole("grid", { name: "Literal people" })).toBeInTheDocument();
+    expect(screen.getByRole("rowheader", { name: "Ada" })).toBeInTheDocument();
+  });
+
+  it("reflects controlled sorting and reports a human sorting change", () => {
+    const onSortingChange = vi.fn();
+    const view = render(<DataTable aria-label="People" data={DATA} columns={columns} sorting={[{ id: "name", desc: false }]} onSortingChange={onSortingChange} />);
+    expect(screen.getAllByRole("rowheader").map((cell) => cell.textContent)).toEqual(["Ada", "Alan", "Grace"]);
+    fireEvent.click(screen.getByRole("button", { name: "Name" }));
+    expect(onSortingChange).toHaveBeenCalledWith([{ id: "name", desc: true }]);
+    view.rerender(<DataTable aria-label="People" data={DATA} columns={columns} sorting={[{ id: "name", desc: true }]} onSortingChange={onSortingChange} />);
+    expect(screen.getAllByRole("rowheader").map((cell) => cell.textContent)).toEqual(["Grace", "Alan", "Ada"]);
+  });
   it("renders headers and rows", () => {
     render(<DataTable aria-label="People" data={DATA} columns={columns} />);
     expect(screen.getByRole("grid", { name: "People" })).toBeTruthy();

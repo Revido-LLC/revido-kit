@@ -1,5 +1,6 @@
 import type { LucideIcon, LucideProps } from "lucide-react";
 import { cn } from "../../lib/cn";
+import { iconRegistry, type IconName } from "./icon-registry";
 
 /** Available optical sizes: 12, 14, 16, 20 and 24px. */
 export const ICON_SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
@@ -30,7 +31,9 @@ const TONES: Record<IconTone, string> = {
 
 export interface IconProps extends Omit<LucideProps, "size" | "strokeWidth" | "color" | "absoluteStrokeWidth" | "nonScalingStroke" | "children" | "role" | "aria-label" | "aria-hidden"> {
   /** Lucide component to render, e.g. `as={Inbox}`. */
-  as: LucideIcon;
+  as?: LucideIcon;
+  /** Registered Lucide kebab name for JSON composition. Supply name or as. */
+  name?: IconName;
   /** Optical size; md (16px) by default. Strokes are 1.25 / 1.5 / 1.75px. */
   size?: IconSize;
   /** Semantic text colour; default uses foreground. */
@@ -45,7 +48,9 @@ export interface IconProps extends Omit<LucideProps, "size" | "strokeWidth" | "c
  * IconTile. A label exposes role="img"; otherwise the glyph is decorative.
  * This is a display primitive with no keyboard interaction.
  */
-export function Icon({ as: Glyph, size = "md", tone = "default", label, className, ref, ...props }: IconProps) {
+export function Icon({ as, name, size = "md", tone = "default", label, className, ref, ...props }: IconProps) {
+  const Glyph = name === undefined ? as : Object.hasOwn(iconRegistry, name) ? iconRegistry[name] : undefined;
+  if (!Glyph) return null;
   const optical = SIZES[size];
   return (
     <Glyph

@@ -39,6 +39,29 @@ function Palette({ onSelect = () => {} }: { onSelect?: (value: string) => void }
 }
 
 describe("Command", () => {
+  it("renders its status leading and shortcut with the shared item content", () => {
+    render(<Command label="Statuses"><CommandInput /><CommandList><CommandItem leading={{ kind: "status", category: "in-progress" }} shortcut="G S">In progress</CommandItem></CommandList></Command>);
+    const item = screen.getByRole("option", { name: /In progress/ });
+    expect(item.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
+    expect(item.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(item.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "status");
+    expect(item.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
+    expect(item.querySelector('[data-slot="option-label"]')).toHaveClass("truncate");
+    expect(item.querySelector('[data-slot="option-shortcut"]')).toHaveTextContent("G S");
+    expect(item.querySelector('[data-slot="option-shortcut"]')?.tagName).toBe("KBD");
+  });
+
+  it("keeps a disabled result's reason accessible and never runs its action", () => {
+    const onSelect = vi.fn();
+    render(<Command label="Commands"><CommandInput /><CommandList><CommandItem disabled disabledReason="Only owners can archive" onSelect={onSelect}>Archive</CommandItem><CommandItem>Open</CommandItem></CommandList></Command>);
+    const archive = screen.getByRole("option", { name: /Archive/ });
+    expect(archive).toHaveAttribute("aria-disabled", "true");
+    expect(archive).toHaveAccessibleDescription("Only owners can archive");
+    fireEvent.click(archive);
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
   it("filters items as you type and shows the empty state", () => {
     render(
       <Command label="Commands">

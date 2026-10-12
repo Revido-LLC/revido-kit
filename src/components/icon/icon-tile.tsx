@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import type { HTMLAttributes, Ref } from "react";
 import { cn } from "../../lib/cn";
 import { Icon, type IconSize, type IconTone } from "./icon";
+import { resolveIcon, type IconName } from "./icon-registry";
 
 export type IconTileSize = "sm" | "md" | "lg";
 export type IconTileShape = "square" | "circle";
@@ -49,7 +50,9 @@ const SOLID: Record<IconTone, { background: string; foreground: string }> = {
 export interface IconTileProps extends Omit<HTMLAttributes<HTMLSpanElement>, "children" | "role" | "aria-label" | "aria-hidden"> {
   ref?: Ref<HTMLSpanElement>;
   /** Lucide component to render, e.g. `as={Inbox}`. */
-  as: LucideIcon;
+  as?: LucideIcon;
+  /** Registered Lucide kebab name for JSON composition. Supply name or as. */
+  name?: IconName;
   /** Container: sm 24px, md 32px (default), lg 40px. */
   size?: IconTileSize;
   /** Optional glyph size; otherwise sm/md/lg tiles use xs/md/lg icons. */
@@ -71,7 +74,8 @@ export interface IconTileProps extends Omit<HTMLAttributes<HTMLSpanElement>, "ch
  * Semantic fill/foreground pairs work in both light and dark themes.
  */
 export function IconTile({
-  as: Glyph,
+  as,
+  name,
   size = "md",
   iconSize,
   shape = "square",
@@ -82,6 +86,8 @@ export function IconTile({
   ref,
   ...props
 }: IconTileProps) {
+  const Glyph = name === undefined ? as : resolveIcon(name);
+  if (!Glyph) return null;
   const dimensions = SIZES[size];
   return (
     <span

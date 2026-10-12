@@ -1,6 +1,6 @@
 # SplitButton
 
-> One pill with a primary action and a menu of related options. Reusable for copy, save, export, create and merge.
+> Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.
 
 - Status: **beta**
 - Category: Actions
@@ -13,13 +13,13 @@ opens a Kit Menu at bottom end. Async actions get width-preserving pending
 feedback, a transient success label and accessible error/toast feedback.
 
 Use Button for a single action, Menu for options without a primary action,
-and Select for choosing a form value. CopyPageMenu is the docs-page preset.
+and Select for choosing a form value.
 
 ## When to use
 
 - A frequent primary action with related alternatives: Save and close, export formats, or creation from a template.
 - Async actions that need pending, success and error feedback without changing the control's width.
-- Docs headers through the CopyPageMenu preset.
+- Set successLabel for async completion; isPending/isDisabled affect the primary action, while menuDisabled controls the alternatives.
 
 ## When not to use
 
@@ -87,10 +87,14 @@ Press Save to try pending and success feedback. Errors restore the action label 
 
 ### Copy page in docs
 
-A SplitButton preset for docs pages; for any other primary-action-plus-options use SplitButton.
+The docs-page pattern: copy the page as Markdown, with viewing it and handing it to an AI agent as options.
 
 ```tsx
-<CopyPageMenu markdownUrl="/design/docs/split-button.md" />
+<SplitButton label="Copy page" icon={<Copy />} successLabel="Copied" menuLabel="More page actions" onPress={copyMarkdown}>
+  <MenuItem id="copy-markdown" leading={{ kind: "icon", icon: <Copy /> }} description="Copy the full page to your clipboard.">Copy as Markdown</MenuItem>
+  <MenuItem id="view-markdown" leading={{ kind: "icon", icon: <ExternalLink /> }} href={markdownUrl} target="_blank">View as Markdown</MenuItem>
+  <MenuItem id="copy-agent-link" leading={{ kind: "icon", icon: <Link /> }} description="Copy an instruction with this page's Markdown URL.">Copy link for AI agents</MenuItem>
+</SplitButton>
 ```
 
 ### Save and create a deal
@@ -104,7 +108,7 @@ Keep the frequent action on the left; put alternate save paths and creation meth
 </SplitButton>
 <SplitButton label="Create deal" icon={<Plus />} onPress={createDeal} onAction={createOption} successLabel="Created">
   <MenuItem id="template">From template</MenuItem>
-  <MenuItem id="ai" icon={<Sparkles />}>With AI</MenuItem>
+  <MenuItem id="ai" leading={{ kind: "icon", icon: <Sparkles /> }}>With AI</MenuItem>
 </SplitButton>
 ```
 
@@ -127,6 +131,14 @@ Format choices and merge strategies use ordinary menu items, sections and separa
 </SplitButton>
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<SplitButton label="Save" href="/drafts"><MenuItem id="view">View drafts</MenuItem></SplitButton>
+```
+
 ## Tokens
 
 - `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
@@ -144,5 +156,151 @@ Format choices and merge strategies use ordinary menu items, sections and separa
 
 - [Button](/design/components/button.md)
 - [Menu](/design/components/menu.md)
-- [CopyPageMenu](/design/components/copy-page-menu.md)
 - [Toaster](/design/components/toaster.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `icon`, `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "description": "Visible and accessible name of the primary action."
+    },
+    "icon": {
+      "x-kit": "node",
+      "description": "Decorative leading icon."
+    },
+    "href": {
+      "type": "string",
+      "description": "Navigate through the Kit router instead of running an action."
+    },
+    "target": {
+      "type": "string",
+      "description": "Link target when `href` is supplied."
+    },
+    "rel": {
+      "type": "string",
+      "description": "Link relationship when `href` is supplied."
+    },
+    "children": {
+      "x-kit": "node",
+      "description": "Ordinary Kit MenuItem, MenuSection and MenuSeparator children."
+    },
+    "menuLabel": {
+      "type": "string",
+      "description": "Accessible name of the chevron trigger and its menu. Default: \"More options\".",
+      "default": "More options"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "outline",
+        "primary",
+        "secondary",
+        "ghost"
+      ],
+      "description": "Button intent. Default: `primary`.",
+      "default": "primary"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "description": "Button height and typography. Default: `md` (32px).",
+      "default": "md"
+    },
+    "isPending": {
+      "type": "boolean",
+      "description": "Controlled pending state, in addition to pending promises. Keeps width and blocks presses.",
+      "default": false
+    },
+    "successLabel": {
+      "type": "string",
+      "description": "Completion label shown with a check and announced for 1.5 seconds. Default: \"Done\".",
+      "default": "Done"
+    },
+    "errorMessage": {
+      "type": "string",
+      "description": "Error announcement and Kit toast title. Default: \"Unable to complete the action. Try again.\"",
+      "default": "Unable to complete the action. Try again."
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "description": "Disable both segments.",
+      "default": false
+    },
+    "menuDisabled": {
+      "type": "boolean",
+      "description": "Disable only the options menu, including ArrowDown from the primary action.",
+      "default": false
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "label",
+    "children"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onPress",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onAction",
+    "payload": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    }
+  }
+]
+```
+
+## Candidates
+
+- `split-button/feedback-and-disabled-states#save-2` — Press Save to try pending and success feedback. Errors restore the action label and show a Kit toast.
+- `split-button/feedback-and-disabled-states#save-3` — Press Save to try pending and success feedback. Errors restore the action label and show a Kit toast.
+- `split-button/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onAction` — Event handlers are not settable props; use component events/actions with an app binding.

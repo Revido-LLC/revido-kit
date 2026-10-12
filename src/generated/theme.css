@@ -7,6 +7,7 @@
   --color-background-canvas: var(--background-canvas);
   --color-background-raised: var(--background-raised);
   --color-background-sunken: var(--background-sunken);
+  --color-background-input-subtle: var(--background-input-subtle);
   --color-background-hover: var(--background-hover);
   --color-background-active: var(--background-active);
   --color-background-selected: var(--background-selected);

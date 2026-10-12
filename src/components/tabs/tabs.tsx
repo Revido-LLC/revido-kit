@@ -17,10 +17,13 @@ import {
   type TabProps as AriaTabProps,
   type TabsProps as AriaTabsProps,
 } from "react-aria-components";
+import { OptionItemContent } from "../option/option-item-content";
+import type { OptionLeading } from "../option/option";
 import { cn } from "../../lib/cn";
 import { Menu, MenuItem } from "../menu/menu";
 import { SegmentIndicator, useSegmentIndicator } from "./segment-indicator";
 import { segmentStyles } from "./segment-styles";
+import { PageGutterBoundary } from "../page/page-gutter";
 
 type TabsSize = "sm" | "md";
 
@@ -73,7 +76,9 @@ export function Tabs({ size = "md", className, selectedKey, defaultSelectedKey, 
   return (
     <SizeContext.Provider value={size}>
       <OverflowContext.Provider value={overflow}>
-        <AriaTabs data-slot="tabs" data-size={size} className={cn("flex min-w-0 flex-col gap-3", className)} selectedKey={key} onSelectionChange={select} {...props} />
+        <PageGutterBoundary>
+          <AriaTabs data-slot="tabs" data-size={size} className={cn("flex min-w-0 flex-col gap-3", className)} selectedKey={key} onSelectionChange={select} {...props} />
+        </PageGutterBoundary>
       </OverflowContext.Provider>
     </SizeContext.Provider>
   );
@@ -83,7 +88,7 @@ export function Tabs({ size = "md", className, selectedKey, defaultSelectedKey, 
 export interface TabOverflowItem {
   id: Key;
   label: ReactNode;
-  icon?: ReactNode;
+  leading?: OptionLeading;
   href?: string;
   target?: string;
   textValue?: string;
@@ -118,6 +123,17 @@ function tabElements(children: ReactNode): ReactElement<TabProps>[] {
   });
 }
 
+function collapsedContent(tab: TabProps): { label: ReactNode; leading?: OptionLeading } {
+  if (tab.leading) return { label: tab.children as ReactNode, leading: tab.leading };
+  const parts = Children.toArray(tab.children as ReactNode);
+  // Existing tabs compose a glyph followed by text. Lift that decorative glyph
+  // into the shared slot when the tab moves into More, preserving rich labels.
+  if (isValidElement(parts[0]) && parts.slice(1).some((part) => typeof part === "string" || typeof part === "number")) {
+    return { label: parts.slice(1), leading: { kind: "icon", icon: parts[0] } };
+  }
+  return { label: tab.children as ReactNode };
+}
+
 function OverflowDot() {
   return <span aria-hidden="true" data-slot="tab-overflow-badge" className="size-1.5 shrink-0 rounded-pill bg-primary" />;
 }
@@ -145,18 +161,18 @@ export function TabList<T extends object>({ className, children, items, overflow
   const menuId = useId();
   const size = useContext(SizeContext);
   const context = useContext(OverflowContext)!;
-  const { triggerRef, isOpen, setOpen } = context;
+  const { triggerRef, isOpen, setOpen, setCollapsed } = context;
   const state = useContext(TabListStateContext);
   const selectedKey = context.selectedKey ?? state?.selectedKey;
   const tabs = useMemo(() => tabElements(typeof children === "function" ? Array.from(items ?? [], children) : children), [children, items]);
-  const explicit = overflow?.items ?? [];
+  const explicit = useMemo(() => overflow?.items ?? [], [overflow?.items]);
   // React Aria builds collections in a hidden tree before rendering the DOM.
   // Collapse state lives above both trees so they register the same tab keys.
   const collapsed = tabs.filter((tab) => context.collapsed.includes(tab.props.id!) && tab.props.id !== selectedKey);
   const menuItems: Array<TabOverflowItem & { tab?: TabProps }> = [
     ...collapsed.map((tab) => ({
       ...Object.fromEntries(Object.entries(tab.props).filter(([name]) => name.startsWith("data-"))),
-      id: tab.props.id!, label: tab.props.children as ReactNode,
+      id: tab.props.id!, ...collapsedContent(tab.props),
       href: tab.props.href, target: tab.props.target,
       isDisabled: tab.props.isDisabled, tab: tab.props,
     })),
@@ -199,7 +215,7 @@ export function TabList<T extends object>({ className, children, items, overflow
           total -= widths.current.get(tab.props.id!)! + gap;
         }
       }
-      context.setCollapsed(next);
+      setCollapsed(next);
     }
     measure();
     if (typeof ResizeObserver === "undefined") return;
@@ -214,7 +230,7 @@ export function TabList<T extends object>({ className, children, items, overflow
     if (parent) observer.observe(parent);
     for (const segment of list.querySelectorAll(SEGMENT_SELECTOR)) observer.observe(segment);
     return () => observer.disconnect();
-  }, [tabs, explicit, selectedKey, context.setCollapsed, state, size, showMore]);
+  }, [tabs, explicit, selectedKey, setCollapsed, state, size, showMore, triggerRef]);
 
   const close = () => {
     setOpen(false);
@@ -276,11 +292,11 @@ export function TabList<T extends object>({ className, children, items, overflow
       ) : null}
       {state && showMore ? (
         <Menu id={menuId} aria-label={accessibleName} placement="bottom end" triggerRef={triggerRef} isOpen={isOpen} onOpenChange={(open) => open ? setOpen(true) : close()} onClose={close} autoFocus="first">
-          {menuItems.map(({ label, icon, badge, tab, ...item }) => (
+          {menuItems.map(({ label, leading, badge, tab, ...item }) => (
             <MenuItem
               key={item.id}
               {...item}
-              icon={icon}
+              leading={leading}
               isDisabled={item.isDisabled || state.disabledKeys.has(item.id)}
               textValue={item.textValue ?? (typeof label === "string" ? label : undefined)}
               onClickCapture={(event) => {
@@ -307,19 +323,23 @@ export function TabList<T extends object>({ className, children, items, overflow
 }
 
 export interface TabProps extends Omit<AriaTabProps, "className"> {
+  /** Semantic leading visual, preserved when the tab moves into More. */
+  leading?: OptionLeading;
   className?: string;
   ref?: Ref<HTMLDivElement>;
 }
 
 /** One segment. `id` links it to the `TabPanel` with the same id. */
-export function Tab({ className, ...props }: TabProps) {
+export function Tab({ className, leading, children, ...props }: TabProps) {
   const size = useContext(SizeContext);
   return (
     <AriaTab
       data-slot="tab"
       className={cn(...segmentStyles.segment, segmentStyles.sizes[size], className)}
       {...props}
-    />
+    >
+      {leading ? <OptionItemContent presentation="value" label={children as ReactNode} leading={leading} /> : children}
+    </AriaTab>
   );
 }
 
@@ -328,12 +348,16 @@ export interface TabPanelProps extends Omit<AriaTabPanelProps, "className"> {
 }
 
 /** Content for the `Tab` with the same `id`. Only the selected panel renders. */
-export function TabPanel({ className, ...props }: TabPanelProps) {
+export function TabPanel({ className, children, ...props }: TabPanelProps) {
   return (
     <AriaTabPanel
       data-slot="tab-panel"
-      className={cn("rounded-card outline-none focus-visible:ring-3 focus-visible:ring-ring/35", className)}
+      className={cn("min-w-0 rounded-card outline-none focus-visible:ring-3 focus-visible:ring-ring/35", className)}
       {...props}
-    />
+    >
+      {typeof children === "function"
+        ? (values) => <PageGutterBoundary>{children(values)}</PageGutterBoundary>
+        : <PageGutterBoundary>{children}</PageGutterBoundary>}
+    </AriaTabPanel>
   );
 }

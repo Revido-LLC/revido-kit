@@ -57,6 +57,14 @@ Prefer undo over a confirm dialog for reversible actions.
 toast("Task archived", { action: { label: "Undo", onClick: restore } });
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<Toaster />
+```
+
 ## Tokens
 
 - `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -68,3 +76,46 @@ toast("Task archived", { action: { label: "Undo", onClick: restore } });
 ## Related
 
 - [AlertDialog](/design/components/alert-dialog.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "top-left",
+        "top-right",
+        "bottom-left",
+        "bottom-right",
+        "top-center",
+        "bottom-center"
+      ],
+      "default": "bottom-center"
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
+```
+
+## Candidates
+
+- `toaster/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

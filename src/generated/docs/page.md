@@ -13,6 +13,13 @@ Every page's body, in this order: `PageHeader` (title, count, page actions)
 rule for the whole app; PageContent owns the 16px / md:24px gutter. Pages
 never add outer padding, containers or a title. Use width="narrow" for
 forms/settings/docs, and bleed for edge-to-edge boards/tables/split views.
+Bleed consumes only the nearest PageContent/PageInset gutter. Every Page
+and Tabs/TabPanel is a boundary: nested bleeding pages never pull content
+across a potentially clipping ancestor. PageInset explicitly supplies a
+fresh gutter. Put bleed on the Page outside Tabs, not inside its panel.
+Without a gutter provider bleed contributes no negative margin.
+`data-bleed` reports an effective escape; `data-gutter` reports whether the
+body is inset or reaches the panel edge (scrolling surfaces preserve it).
 
 ## When to use
 
@@ -32,7 +39,7 @@ forms/settings/docs, and bleed for edge-to-edge boards/tables/split views.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  |  |
-| `bleed` | `boolean` | `false` | Boards, tables and split views may reach the horizontal panel edges. Direct PageHeader, ViewToolbar and PageSummary children retain the gutter; use PageInset for custom chrome or a readable pane. Ignored with narrow. |
+| `bleed` | `boolean` | `false` | Boards, tables and split views may reach the horizontal panel edges. Direct PageHeader, ViewToolbar and PageSummary children retain the gutter; use PageInset for custom chrome or a readable pane. Ignored with narrow or after another Page / Tabs has consumed the nearest gutter. |
 | `className` | `string` |  |  |
 | `fill` | `boolean` | `false` | Fill the panel height and let the content scroll inside (boards, split views). Default: the page grows and the shell scrolls. |
 | `width` | `"full" \| "narrow"` | `"full"` | `full` (default): use all available width inside the shell gutter. `narrow`: forms, settings, documents — centered, readable width. |
@@ -91,6 +98,30 @@ The board scrolls to the panel edges while the toolbar stays aligned with the Pa
 </PageContent>
 ```
 
+### Literal anatomy 1
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<PageProvider><PageBar crumbs={[{ label: "Drafts" }]} /><PageContent><Page><PageHeader title="Drafts" count={1} /><PageSummary items={[{ label: "Ready", value: "1" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>
+```
+
+### Literal anatomy 2
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<PageTitle title="Drafts" count={1} />
+```
+
+### Literal anatomy 3
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<PageCount title="Drafts" count={1} />
+```
+
 ## Tokens
 
 - `--header-height` — Compact top bar height (breadcrumb + actions). (44px)
@@ -103,3 +134,62 @@ The board scrolls to the panel edges while the toolbar stays aligned with the Pa
 - [Breadcrumbs](/design/components/breadcrumbs.md)
 - [SegmentedControl](/design/components/segmented-control.md)
 - [Sidebar](/design/components/sidebar.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node"
+    },
+    "width": {
+      "type": "string",
+      "enum": [
+        "full",
+        "narrow"
+      ],
+      "description": "`full` (default): use all available width inside the shell gutter.\n`narrow`: forms, settings, documents — centered, readable width.",
+      "default": "full"
+    },
+    "bleed": {
+      "type": "boolean",
+      "description": "Boards, tables and split views may reach the horizontal panel edges.\nDirect PageHeader, ViewToolbar and PageSummary children retain the gutter;\nuse PageInset for custom chrome or a readable pane. Ignored with narrow\nor after another Page / Tabs has consumed the nearest gutter.",
+      "default": false
+    },
+    "fill": {
+      "type": "boolean",
+      "description": "Fill the panel height and let the content scroll inside (boards, split\nviews). Default: the page grows and the shell scrolls.",
+      "default": false
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "children"
+  ]
+}
+```
+
+## Candidates
+
+- `page/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

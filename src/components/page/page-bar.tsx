@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { useCallback, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Breadcrumbs, type BreadcrumbItem } from "../breadcrumbs/breadcrumbs";
@@ -68,8 +68,7 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
             ) : null}
             {ancestors.length > 0 ? (
               <>
-                <Breadcrumbs items={ancestors} className="hidden md:block" aria-label="Breadcrumb" />
-                <ChevronRight aria-hidden className="hidden size-3.5 shrink-0 text-foreground-quaternary md:block" />
+                <Breadcrumbs items={ancestors} endsAtCurrent={false} className="hidden md:block" aria-label="Breadcrumb" />
               </>
             ) : null}
             {title ? (

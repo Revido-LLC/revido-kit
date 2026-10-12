@@ -13,7 +13,6 @@ import { Extension, type Editor as TiptapEditor } from "@tiptap/core";
 import { EditorStarterKit } from "./extensions/starter-kit";
 import Link from "@tiptap/extension-link";
 import Placeholder from "@tiptap/extension-placeholder";
-import Image from "@tiptap/extension-image";
 import { Table } from "@tiptap/extension-table";
 import TableRow from "@tiptap/extension-table-row";
 import TableCell from "@tiptap/extension-table-cell";
@@ -30,7 +29,7 @@ import { toMarkdown } from "./codec/to-markdown";
 import { isSafeRichUrl, validateRichDoc, type RichDoc } from "./codec/schema";
 import { FormatBar } from "./format-bar";
 import { SlashMenu } from "./slash-menu";
-import { MentionMenu } from "./mention-menu";
+import { ReferenceMenu } from "./reference-menu";
 import { ContextFormatMenu } from "./context-format-menu";
 import { EditorReadOnly } from "./read-only";
 import {
@@ -40,17 +39,34 @@ import {
   type SuggestionMenuState,
 } from "./extensions/suggestions";
 import { slashCommands } from "./extensions/slash-commands";
-import { Mentions } from "./extensions/mentions";
-import { Wikilinks } from "./extensions/wikilinks";
+import {
+  createReferences,
+  createReferenceSuggestions,
+} from "./extensions/references";
+import { useReferenceSources } from "./reference-provider";
+import { InlineImage } from "./extensions/inline-image";
+import { uploadPlaceholder } from "./extensions/upload-placeholder";
+import { Video, VideoPaste } from "./extensions/video";
+import { VideoField } from "./video-field";
+import { Popover } from "../components/popover/popover";
+import { Input } from "../components/input/input";
 import {
   CommentAnchor,
   commentAnchorExtension,
   commentAnchorKey,
 } from "./extensions/comment-anchors";
-import { uploadImage, uploadImageExtension } from "./extensions/upload-image";
+import {
+  persistedDocument,
+  uploadMediaFiles,
+  uploadImageExtension,
+} from "./extensions/upload-image";
 import { EditorBindings } from "./extensions/editor-bindings";
+import { MediaSessionProvider, useMediaSession } from "./media-session";
 import { richTextClassName } from "./rich-text-styles";
-import type { EditorProps, SlashCommand } from "./types";
+import type { EditorProps, ReferenceAttrs, SlashCommand } from "./types";
+import { BlockIds, withBlockIds } from "./extensions/block-ids";
+import { EditorAgentTarget } from "./agent-target";
+import { editorAgentDecorations } from "./agent-controller";
 
 /** Rich text with selection formatting and / commands. The resting editor has no toolbar. */
 export function Editor(props: EditorProps) {
@@ -59,11 +75,19 @@ export function Editor(props: EditorProps) {
     readOnly = false,
     placeholder = "Write, or type / for commands",
   } = props;
-  const [latest] = useState(() => new EditorBindings(props));
+  const sources = useReferenceSources(props.sources);
+  const media = useMediaSession(props.resolveMediaSrc);
+  const mediaBindingRef = useRef(media);
+  const [latest] = useState(() => new EditorBindings({ ...props, sources }));
   useLayoutEffect(() => {
-    latest.update(props);
-  }, [latest, props]);
+    latest.update({ ...props, sources });
+    mediaBindingRef.current = media;
+  }, [latest, props, sources, media]);
   const input = useRef<HTMLInputElement>(null);
+  const videoInput = useRef<HTMLInputElement>(null);
+  const surface = useRef<HTMLDivElement>(null);
+  const [videoField, setVideoField] = useState(false);
+  const lastEmitted = useRef<string | null>(null);
   const [menu, setMenu] = useState<SuggestionMenuState | null>(null);
   const [format, setFormat] = useState<{
     focus: boolean;
@@ -88,14 +112,18 @@ export function Editor(props: EditorProps) {
     if (!result.ok) throw new Error(result.reason);
     return result.doc;
   }, [props.value, props.defaultMarkdown]);
+  const initialContent = useMemo(() => withBlockIds(content), [content]);
   const extensions = useMemo(
     () => [
+      Extension.create({ name: "kitMedia", addStorage: () => ({ get session() { return mediaBindingRef.current; } }) }),
       // Commands offer H1–H3; older stored documents may contain H4–H6.
       EditorStarterKit.configure({
         link: false,
         heading: { levels: [1, 2, 3, 4, 5, 6] },
         trailingNode: false,
       }),
+      BlockIds,
+      editorAgentDecorations,
       Link.configure({
         openOnClick: false,
         defaultProtocol: "https",
@@ -105,7 +133,11 @@ export function Editor(props: EditorProps) {
         placeholder: () =>
           latest.current.placeholder ?? "Write, or type / for commands",
       }),
-      Image.configure({ inline: true, allowBase64: false }),
+      InlineImage,
+      uploadPlaceholder("image"),
+      uploadPlaceholder("video"),
+      Video,
+      VideoPaste,
       Table,
       TableRow,
       TableCell.extend({
@@ -128,8 +160,11 @@ export function Editor(props: EditorProps) {
       Highlight,
       Typography,
       CharacterCount,
-      Mentions,
-      Wikilinks,
+      createReferences(() => latest.current.sources ?? []),
+      createReferenceSuggestions({
+        bridge,
+        sources: () => latest.current.sources ?? [],
+      }),
       CommentAnchor,
       commentAnchorExtension(() => latest.current.commentAnchors),
       uploadImageExtension(() => latest.current.onUploadImage),
@@ -154,6 +189,10 @@ export function Editor(props: EditorProps) {
             latest.current.extraSlashCommands,
             latest.current.onUploadImage
               ? () => input.current?.click()
+              : undefined,
+            () => setVideoField(true),
+            latest.current.onUploadVideo
+              ? () => videoInput.current?.click()
               : undefined
           ).filter((c) =>
             `${c.label} ${c.keywords?.join(" ") ?? ""}`
@@ -165,55 +204,12 @@ export function Editor(props: EditorProps) {
           item.run(editor);
         },
       }),
-      createSuggestion({
-        kind: "mention",
-        char: "@",
-        bridge,
-        enabled: () => Boolean(latest.current.mentionProvider),
-        items: (q) => latest.current.mentionProvider?.(q) ?? [],
-        select: (editor, range, item) => {
-          editor
-            .chain()
-            .focus()
-            .insertContentAt(range, [
-              { type: "mention", attrs: item },
-              { type: "text", text: " " },
-            ])
-            .run();
-        },
-      }),
-      createSuggestion({
-        kind: "wikilink",
-        char: "[[",
-        bridge,
-        enabled: () => Boolean(latest.current.wikilinks),
-        items: async (q) =>
-          ((await latest.current.wikilinks?.search(q)) ?? []).map((d) => ({
-            id: d.id,
-            label: d.title,
-          })),
-        select: (editor, range, item) => {
-          editor
-            .chain()
-            .focus()
-            .insertContentAt(range, {
-              type: "wikilink",
-              attrs: {
-                id: item.id,
-                target: `id:${item.id}`,
-                label: item.label,
-                alias: item.label,
-              },
-            })
-            .run();
-        },
-      }),
     ],
     [bridge, latest, setFormat]
   );
   const editor = useEditor({
     extensions,
-    content,
+    content: initialContent,
     immediatelyRender: false,
     shouldRerenderOnTransaction: true,
     editable: !readOnly,
@@ -237,8 +233,7 @@ export function Editor(props: EditorProps) {
           event.key === "Enter" &&
           !event.shiftKey &&
           !event.altKey &&
-          !event.ctrlKey &&
-          !event.metaKey &&
+          ((!event.ctrlKey && !event.metaKey) || latest.current.submitOnModEnter) &&
           latest.current.onSubmit
         ) {
           latest.current.onSubmit();
@@ -248,8 +243,24 @@ export function Editor(props: EditorProps) {
       },
     },
     onUpdate: ({ editor: instance }) => {
-      const json = instance.getJSON() as RichDoc;
-      latest.current.onChange?.({ json, markdown: toMarkdown(json) });
+      const json = persistedDocument(instance.getJSON() as RichDoc);
+      const serialized = JSON.stringify(json);
+      // Progress-only transactions must not echo a controlled value and erase previews.
+      if (serialized === lastEmitted.current) return;
+      lastEmitted.current = serialized;
+      const referenceSerializers = Object.fromEntries(
+        (latest.current.sources ?? [])
+          .filter((source) => source.toMarkdown)
+          .map((source) => [
+            source.id,
+            (attrs: Record<string, unknown>) =>
+              source.toMarkdown!(attrs as unknown as ReferenceAttrs),
+          ])
+      );
+      latest.current.onChange?.({
+        json,
+        markdown: toMarkdown(json, { referenceSerializers }),
+      });
     },
     onSelectionUpdate: ({ editor: instance }) => {
       setFormat(
@@ -261,8 +272,17 @@ export function Editor(props: EditorProps) {
   });
   useEffect(() => {
     if (!editor) return;
-    if (JSON.stringify(editor.getJSON()) !== JSON.stringify(content))
-      editor.commands.setContent(content, { emitUpdate: false });
+    const current = persistedDocument(editor.getJSON() as RichDoc);
+    const canonical = JSON.stringify(current);
+    // Compare the schema-normalized value: optional attrs and empty child
+    // arrays have a different JSON shape after passing through ProseMirror.
+    // Records saved before block IDs were introduced still echo equivalent JSON.
+    // Reuse their mounted identities so that an echo cannot reset the selection.
+    const anchoredContent = withBlockIds(content, current);
+    const incoming = JSON.stringify(editor.schema.nodeFromJSON(anchoredContent).toJSON());
+    if (canonical !== incoming)
+      editor.commands.setContent(anchoredContent, { emitUpdate: false });
+    lastEmitted.current = incoming;
   }, [editor, content]);
   useEffect(() => {
     editor?.setEditable(!readOnly, false);
@@ -275,6 +295,12 @@ export function Editor(props: EditorProps) {
     if (editor)
       editor.view.dispatch(editor.state.tr.setMeta(commentAnchorKey, true));
   }, [editor, props.commentAnchors]);
+  useEffect(() => {
+    if (editor)
+      editor.view.dispatch(
+        editor.state.tr.setMeta("kit-reference-sources", true)
+      );
+  }, [editor, sources]);
   useEffect(() => {
     if (!editor) return;
     const dom = editor.view.dom;
@@ -290,7 +316,9 @@ export function Editor(props: EditorProps) {
     });
   };
   return (
+    <MediaSessionProvider value={media}>
     <div
+      ref={surface}
       data-slot="editor"
       data-variant={variant}
       className={cn(
@@ -303,7 +331,11 @@ export function Editor(props: EditorProps) {
       {...(!readOnly ? context.triggerProps : {})}
     >
       {readOnly ? (
-        <EditorReadOnly value={content} commentAnchors={props.commentAnchors} />
+        <EditorReadOnly
+          value={content}
+          sources={sources}
+          commentAnchors={props.commentAnchors}
+        />
       ) : (
         <EditorContent editor={editor} />
       )}
@@ -321,7 +353,7 @@ export function Editor(props: EditorProps) {
         menu.kind === "slash" ? (
           <SlashMenu state={menu} optionPrefix={optionPrefix} />
         ) : (
-          <MentionMenu state={menu} optionPrefix={optionPrefix} />
+          <ReferenceMenu state={menu} optionPrefix={optionPrefix} />
         )
       ) : null}
       {!readOnly && editor ? (
@@ -337,16 +369,50 @@ export function Editor(props: EditorProps) {
         />
       ) : null}
       {props.onUploadImage && !readOnly ? (
-        <input
+        <Input
           ref={input}
           type="file"
+          multiple
           accept="image/*"
           aria-label="Upload image"
           className="hidden"
           onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file && editor && props.onUploadImage)
-              void uploadImage(editor, file, props.onUploadImage);
+            if (editor)
+              void uploadMediaFiles(
+                editor,
+                Array.from(event.target.files ?? []),
+                props.onUploadImage
+              );
+            event.target.value = "";
+          }}
+        />
+      ) : null}
+      {!readOnly && editor && videoField ? (
+        <Popover
+          isOpen
+          onOpenChange={setVideoField}
+          triggerRef={surface}
+          aria-label="Embed video"
+        >
+          <VideoField editor={editor} onClose={() => setVideoField(false)} />
+        </Popover>
+      ) : null}
+      {props.onUploadVideo && !readOnly ? (
+        <Input
+          ref={videoInput}
+          type="file"
+          accept="video/*"
+          multiple
+          aria-label="Upload video"
+          className="hidden"
+          onChange={(event) => {
+            if (editor)
+              void uploadMediaFiles(
+                editor,
+                Array.from(event.target.files ?? []),
+                props.onUploadVideo,
+                "video"
+              );
             event.target.value = "";
           }}
         />
@@ -356,6 +422,8 @@ export function Editor(props: EditorProps) {
           {editor.storage.characterCount.words()} words
         </p>
       ) : null}
+      {editor && !readOnly && props.agent ? <EditorAgentTarget key={props.agent.instanceId} editor={editor} {...props.agent} /> : null}
     </div>
+    </MediaSessionProvider>
   );
 }

@@ -1,9 +1,8 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { meta, examples } from "./split-button.examples";
-import { meta as copyMeta } from "../copy-page-menu/copy-page-menu.examples";
 
 afterEach(cleanup);
 
@@ -52,11 +51,46 @@ describe("SplitButton examples", () => {
     expect(examples.some((example) => example.code.includes("Squash") && example.code.includes("Rebase"))).toBe(true);
   });
 
-  it("presents CopyPageMenu as the docs preset and gives its hub a reusable SplitButton playground", () => {
-    expect(copyMeta.description).toContain("A SplitButton preset for docs pages; for any other primary-action-plus-options use SplitButton.");
-    expect(copyMeta.related).toContain("SplitButton");
-    expect(copyMeta.controls).toBe(meta.controls);
-    expect(copyMeta.playground).toBe(meta.playground);
-    expect(copyMeta.playgroundCode).toBe(meta.playgroundCode);
+  it("shows the docs Copy page pattern as a plain SplitButton example, not a separate component", () => {
+    const copyPage = examples.find((example) => example.name === "Copy page in docs");
+    expect(copyPage?.code).toContain('<SplitButton label="Copy page"');
+    expect(copyPage?.code).toContain("Copy link for AI agents");
+    expect(meta.related).not.toContain("CopyPageMenu");
+  });
+});
+
+describe("split-button overview preview", () => {
+  it("shows one compact interaction", () => {
+    render(meta.preview!());
+    expect(screen.getAllByRole("group")).toHaveLength(2);
+    const save = screen.getByRole("button", { name: "Save" });
+    const exportButton = screen.getByRole("button", { name: "Export" });
+    expect(save.closest('[data-slot="split-button"]')).toHaveClass("bg-primary");
+    expect(exportButton.closest('[data-slot="split-button"]')).toHaveClass("bg-background-raised");
+    expect(screen.getAllByRole("button", { name: "More options" })).toHaveLength(2);
+    fireEvent.click(screen.getAllByRole("button", { name: "More options" })[1]!);
+    expect(screen.getByRole("menuitem", { name: "Export PDF" })).toBeInTheDocument();
+  });
+});
+
+describe("SplitButton example matrices", () => {
+  it("keeps every variant and size in the full comparison", () => {
+    render(examples.find((example) => example.name === "Variants and sizes")!.render());
+    const matrix = screen.getByRole("table", { name: "SplitButton variants and sizes" });
+    expect(within(matrix).getAllByRole("rowheader").map((header) => header.textContent)).toEqual(["primary", "secondary", "outline", "ghost"]);
+    expect(within(matrix).getAllByRole("columnheader").map((header) => header.textContent)).toEqual(["", "xs", "sm", "md", "lg"]);
+    expect(within(matrix).getAllByRole("cell")).toHaveLength(16);
+    expect(within(matrix).getAllByRole("button", { name: "Save" })).toHaveLength(16);
+    fireEvent.click(within(matrix).getAllByRole("button", { name: "More options" })[0]!);
+    expect(screen.getByRole("menuitem", { name: "Save and close" })).toBeInTheDocument();
+  });
+
+  it("keeps pending, disabled and error controls in a state matrix", () => {
+    render(examples.find((example) => example.name === "Feedback and disabled states")!.render());
+    const matrix = screen.getByRole("table", { name: "SplitButton feedback states" });
+    expect(within(matrix).getAllByRole("cell")).toHaveLength(5);
+    expect(within(matrix).getByRole("button", { name: "Retry save" })).toBeInTheDocument();
+    const disabled = within(matrix).getByRole("rowheader", { name: "Disabled" }).parentElement!;
+    expect(within(disabled).getByRole("button", { name: "Save" })).toBeDisabled();
   });
 });

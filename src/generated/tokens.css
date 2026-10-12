@@ -89,6 +89,7 @@
   --background-canvas: var(--gray-75);
   --background-raised: var(--gray-0);
   --background-sunken: var(--gray-100);
+  --background-input-subtle: var(--gray-50);
   --background-hover: oklch(0.13 0.0044 75 / 4.5%);
   --background-active: oklch(0.13 0.0044 75 / 8%);
   --background-selected: oklch(0.548 0.205 269.41 / 10%);
@@ -192,6 +193,7 @@
   --background-canvas: var(--gray-975);
   --background-raised: var(--gray-900);
   --background-sunken: var(--gray-975);
+  --background-input-subtle: var(--gray-925);
   --background-hover: oklch(1 0 75 / 6%);
   --background-active: oklch(1 0 75 / 10%);
   --background-selected: oklch(0.548 0.205 269.41 / 20%);

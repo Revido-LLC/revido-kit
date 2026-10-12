@@ -21,7 +21,7 @@
   ],
   "meta": {
     "category": "data-display",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/list-view",
     "import": "import { ListView } from \"@revido-llc/kit\";"
   }

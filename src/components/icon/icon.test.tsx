@@ -12,11 +12,11 @@ import { examples, meta } from "./icon.examples";
 afterEach(cleanup);
 
 describe("Icon examples", () => {
-  it("registers both beta data-display primitives and renders their usage examples", () => {
+  it("registers the adopted data-display primitives and renders their usage examples", () => {
     expect(meta.component).toBe("Icon");
     expect(meta.subcomponents).toContain("IconTile");
     expect(meta.category).toBe("data-display");
-    expect(meta.status).toBe("beta");
+    expect(meta.status).toBe("stable");
     for (const example of examples) {
       const view = render(example.render());
       expect(view.container.querySelector('[data-slot="icon"]')).not.toBeNull();
@@ -38,6 +38,17 @@ const tones = [
 ] as const;
 
 describe("Icon", () => {
+  it("renders a registered kebab name with the same optical and accessible contract", () => {
+    render(<Icon name="folder-open" label="Projects" tone="primary" />);
+    const icon = screen.getByRole("img", { name: "Projects" });
+    expect(icon).toHaveClass("lucide-folder-open", "size-4", "text-primary-text");
+    expect(icon).toHaveAttribute("stroke-width", "1.5");
+  });
+
+  it("fails closed for an unknown runtime icon name", () => {
+    const { container } = render(<Icon name={"__proto__" as import("./icon-registry").IconName} />);
+    expect(container.querySelector("svg")).toBeNull();
+  });
   it("defaults to a decorative 16px icon with a 1.5px stroke", () => {
     const { container } = render(<Icon as={Inbox} />);
     const icon = container.querySelector("svg")!;
@@ -81,6 +92,13 @@ describe("Icon", () => {
 });
 
 describe("IconTile", () => {
+  it("resolves registered names while labeling the tile only once", () => {
+    render(<IconTile name="inbox" label="Inbox" tone="info" />);
+    const tile = screen.getByRole("img", { name: "Inbox" });
+    expect(tile).toHaveClass("bg-info-subtle");
+    expect(tile.querySelector("svg")).toHaveClass("lucide-inbox", "text-info");
+    expect(tile.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+  });
   it("defaults to a decorative neutral soft square", () => {
     const { container } = render(<IconTile as={Inbox} />);
     const tile = container.querySelector('[data-slot="icon-tile"]')!;

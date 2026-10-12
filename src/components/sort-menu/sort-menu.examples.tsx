@@ -1,4 +1,7 @@
+"use client";
+
 import { useState } from "react";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
 import { ViewControlsDemo } from "../filter-bar/view-controls.demo";
 import { SortMenu, type SortValue } from "./sort-menu";
@@ -17,6 +20,7 @@ function Demo({ initial = DEFAULT }: { initial?: SortValue }) {
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <Demo />,
     component: "SortMenu",
     category: "navigation",
     status: "beta",
@@ -40,10 +44,8 @@ export const { meta, examples } = defineExamples(
       name: "Default vs applied",
       description: "A quiet “Sort” on the default order; “Priority ↓” in cobalt once changed.",
       render: () => (
-        <div className="flex items-center gap-3">
-          <Demo />
-          <Demo initial={{ field: "priority", direction: "desc" }} />
-        </div>
+        <ExampleMatrix label="SortMenu states" rows={["Default", "Applied"] as const} columns={["Sort"] as const}
+          renderCell={(state) => <Demo initial={state === "Applied" ? { field: "priority", direction: "desc" } : DEFAULT} />} />
       ),
       code: `<SortMenu options={options} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />`,
     },
@@ -56,5 +58,7 @@ export const { meta, examples } = defineExamples(
   <SortMenu … />
 </Toolbar>`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<SortMenu options={[{ id: "name", label: "Name" }]} value={{ field: "name", direction: "asc" }} defaultValue={{ field: "name", direction: "asc" }} onChange={() => {}} />), code: "<SortMenu options={[{ id: \"name\", label: \"Name\" }]} value={{ field: \"name\", direction: \"asc\" }} defaultValue={{ field: \"name\", direction: \"asc\" }} />" },
   ],
 );

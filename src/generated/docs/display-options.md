@@ -61,7 +61,7 @@ One Display control for a list page: Board / List across the top, then Grouping,
 
 ```tsx
 <DisplayOptions
-  layouts={[{ id: "board", label: "Board", icon: <LayoutGrid /> }, { id: "list", label: "List", icon: <List /> }]}
+  layouts={[{ id: "board", label: "Board", leading: { kind: "icon", icon: <LayoutGrid /> } }, { id: "list", label: "List", leading: { kind: "icon", icon: <List /> } }]}
   groupOptions={groups}
   orderings={[{ id: "updated", label: "Updated" }, { id: "value", label: "Value" }]}
   properties={properties}
@@ -88,6 +88,14 @@ Group by assignee, hide properties, show empty groups — the list follows.
 <DisplayOptions groupOptions={groups} properties={properties} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<DisplayOptions value={{ properties: ["owner"] }} defaultValue={{ properties: ["owner"] }} properties={[{ id: "owner", label: "Owner" }]} />
+```
+
 ## Tokens
 
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
@@ -100,3 +108,551 @@ Group by assignee, hide properties, show empty groups — the list follows.
 - [ViewToolbar](/design/components/view-toolbar.md)
 - [FilterBar](/design/components/filter-bar.md)
 - [SegmentedControl](/design/components/segmented-control.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "layouts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/shared1"
+      },
+      "description": "Layouts of the same data (Board / List): the first setting row, with each layout's icon."
+    },
+    "layoutLabel": {
+      "type": "string",
+      "description": "Label of the layout row when the choices aren't layouts (e.g. \"View\" for report types).",
+      "default": "Layout"
+    },
+    "groupOptions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/shared1"
+      },
+      "description": "Fields a list can be grouped by (\"No grouping\" is offered unless `groupingRequired`)."
+    },
+    "groupingRequired": {
+      "type": "boolean",
+      "description": "The view is always grouped: no \"No grouping\" choice.",
+      "default": false
+    },
+    "orderings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/shared1"
+      },
+      "description": "Fields a list can be ordered by; a button beside the select flips the direction."
+    },
+    "settings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "icon": {
+            "x-kit": "node"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/shared1"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "options"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Extra one-of-many settings, each a dropdown row after Ordering (e.g. Zoom).",
+      "default": []
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/shared1"
+      },
+      "description": "Row / card properties the user can show or hide.",
+      "default": []
+    },
+    "toggles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/shared1"
+      },
+      "description": "On/off view options, e.g. \"Show archived\".",
+      "default": []
+    },
+    "value": {
+      "type": "object",
+      "properties": {
+        "layout": {
+          "type": "string",
+          "description": "Current layout id (from `layouts`)."
+        },
+        "groupBy": {
+          "type": "string",
+          "description": "Group rows by this field; omit for no grouping."
+        },
+        "showEmptyGroups": {
+          "type": "boolean",
+          "description": "Show groups that have no rows."
+        },
+        "ordering": {
+          "$ref": "#/definitions/shared14"
+        },
+        "properties": {
+          "$ref": "#/definitions/shared15"
+        },
+        "options": {
+          "$ref": "#/definitions/shared16"
+        },
+        "settings": {
+          "$ref": "#/definitions/shared17"
+        }
+      },
+      "required": [
+        "properties"
+      ],
+      "additionalProperties": false
+    },
+    "defaultValue": {
+      "type": "object",
+      "properties": {
+        "layout": {
+          "type": "string",
+          "description": "Current layout id (from `layouts`)."
+        },
+        "groupBy": {
+          "type": "string",
+          "description": "Group rows by this field; omit for no grouping."
+        },
+        "showEmptyGroups": {
+          "type": "boolean",
+          "description": "Show groups that have no rows."
+        },
+        "ordering": {
+          "$ref": "#/definitions/shared14"
+        },
+        "properties": {
+          "$ref": "#/definitions/shared15"
+        },
+        "options": {
+          "$ref": "#/definitions/shared16"
+        },
+        "settings": {
+          "$ref": "#/definitions/shared17"
+        }
+      },
+      "required": [
+        "properties"
+      ],
+      "additionalProperties": false,
+      "description": "The view's defaults: the button shows a dot when customised, and \"Reset\" returns here."
+    },
+    "label": {
+      "type": "string",
+      "default": "Display"
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "value",
+    "defaultValue"
+  ],
+  "definitions": {
+    "shared2": {
+      "type": "boolean",
+      "description": "Orderings only: `false` when the choice already fixes the order (\"Manual\norder\", \"Priority\") — no direction button then. Default `true`."
+    },
+    "shared3": {
+      "type": "string",
+      "description": "Compact list-only metadata, such as a person's project or organization role."
+    },
+    "shared6": {
+      "type": "string",
+      "enum": [
+        "bell",
+        "check",
+        "chevron-down",
+        "chevron-left",
+        "chevron-right",
+        "chevron-up",
+        "circle-help",
+        "clipboard",
+        "file-text",
+        "flag",
+        "folder-kanban",
+        "folder-open",
+        "inbox",
+        "info",
+        "mail",
+        "message-square",
+        "minus",
+        "octagon-alert",
+        "pencil",
+        "plus",
+        "search",
+        "settings",
+        "sparkles",
+        "trash-2",
+        "user",
+        "users",
+        "x"
+      ]
+    },
+    "shared7": {
+      "type": "string",
+      "enum": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "secondary",
+        "default",
+        "tertiary"
+      ]
+    },
+    "shared5": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "icon"
+        },
+        "icon": {
+          "$ref": "#/definitions/shared6"
+        },
+        "tone": {
+          "$ref": "#/definitions/shared7"
+        }
+      },
+      "required": [
+        "kind",
+        "icon"
+      ],
+      "additionalProperties": false
+    },
+    "shared9": {
+      "type": "string",
+      "enum": [
+        "done",
+        "backlog",
+        "todo",
+        "in-progress",
+        "in-review",
+        "cancelled",
+        "blocked"
+      ]
+    },
+    "shared8": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "status"
+        },
+        "category": {
+          "$ref": "#/definitions/shared9"
+        },
+        "color": {
+          "type": "string"
+        },
+        "progress": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "category"
+      ],
+      "additionalProperties": false
+    },
+    "shared10": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "avatar"
+        },
+        "name": {
+          "type": "string"
+        },
+        "src": {
+          "type": "string"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "person",
+            "company"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "shared11": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "color"
+        },
+        "color": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "shared13": {
+      "type": "string",
+      "enum": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "urgent"
+      ]
+    },
+    "shared12": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "priority"
+        },
+        "level": {
+          "$ref": "#/definitions/shared13"
+        }
+      },
+      "required": [
+        "kind",
+        "level"
+      ],
+      "additionalProperties": false
+    },
+    "shared4": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/shared5"
+        },
+        {
+          "$ref": "#/definitions/shared8"
+        },
+        {
+          "$ref": "#/definitions/shared10"
+        },
+        {
+          "$ref": "#/definitions/shared11"
+        },
+        {
+          "$ref": "#/definitions/shared12"
+        }
+      ]
+    },
+    "shared1": {
+      "type": "object",
+      "properties": {
+        "directional": {
+          "$ref": "#/definitions/shared2"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "meta": {
+          "$ref": "#/definitions/shared3"
+        },
+        "leading": {
+          "$ref": "#/definitions/shared4"
+        },
+        "shortcut": {
+          "type": "string"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        },
+        "disabledReason": {
+          "type": "string"
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "danger",
+            "default"
+          ]
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "shared14": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "desc",
+            "asc"
+          ]
+        }
+      },
+      "required": [
+        "field",
+        "direction"
+      ],
+      "additionalProperties": false,
+      "description": "Sort field (from `orderings`) and direction."
+    },
+    "shared15": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Property ids shown on each row / card, in display order."
+    },
+    "shared16": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ids of the view options (`toggles`) that are on, e.g. \"archived\"."
+    },
+    "shared17": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Values of the extra `settings`, by setting id."
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "layout": {
+          "type": "string",
+          "description": "Current layout id (from `layouts`)."
+        },
+        "groupBy": {
+          "type": "string",
+          "description": "Group rows by this field; omit for no grouping."
+        },
+        "showEmptyGroups": {
+          "type": "boolean",
+          "description": "Show groups that have no rows."
+        },
+        "ordering": {
+          "type": "object",
+          "properties": {
+            "field": {
+              "type": "string"
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "desc",
+                "asc"
+              ]
+            }
+          },
+          "required": [
+            "field",
+            "direction"
+          ],
+          "additionalProperties": false,
+          "description": "Sort field (from `orderings`) and direction."
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Property ids shown on each row / card, in display order."
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ids of the view options (`toggles`) that are on, e.g. \"archived\"."
+        },
+        "settings": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Values of the extra `settings`, by setting id."
+        }
+      },
+      "required": [
+        "properties"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
+```
+
+## Candidates
+
+- `display-options/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.

@@ -115,3 +115,107 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
 - [Dialog](/design/components/dialog.md)
 - DialogTrigger (not in the Kit yet)
 - [ResizableGroup](/design/components/resizable-group.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ]
+    },
+    "side": {
+      "type": "string",
+      "enum": [
+        "bottom",
+        "left",
+        "right"
+      ],
+      "description": "Edge it slides in from. Default `right`.",
+      "default": "right"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "description": "Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`.",
+      "default": "md"
+    },
+    "modal": {
+      "type": "boolean",
+      "description": "`true` (default): blocks the page with a backdrop and traps focus.\n`false`: a non-modal panel — the page stays usable, focus is not trapped,\nEscape inside the panel still closes it. Prefer `Peek` for record peeks\n(resize + cookie width + Enter expand).",
+      "default": true
+    },
+    "isDismissable": {
+      "type": "boolean",
+      "description": "Close on a click outside (backdrop). Default true when modal, false when not."
+    },
+    "isKeyboardDismissDisabled": {
+      "type": "boolean",
+      "description": "Disable closing with Escape.",
+      "default": false
+    },
+    "isOpen": {
+      "type": "boolean",
+      "description": "Controlled open state (only when not inside a `DialogTrigger`)."
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `sheet/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.
+- `sheet/sides` — Right is the default; bottom suits mobile-first flows.
+- `sheet/edit-record` — Edit record
+
+## Unsupported props
+
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.

@@ -1,3 +1,5 @@
+"use client";
+
 import { defineExamples } from "../../lib/examples";
 import { Input } from "../input/input";
 import { TextField } from "../input/text-field";
@@ -5,6 +7,7 @@ import { Label } from "./label";
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <Label isRequired>Email</Label>,
     component: "Label",
     category: "forms",
     status: "stable",
@@ -56,5 +59,7 @@ export const { meta, examples } = defineExamples(
       code: `<Label htmlFor="email">Email</Label>
 <Input id="email" type="email" />`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Label>Name</Label>), code: "<Label>Name</Label>" },
   ],
 );

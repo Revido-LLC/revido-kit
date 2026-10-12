@@ -1,6 +1,9 @@
+"use client";
+
 import { useState } from "react";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
-import { Checkbox, CheckboxGroup } from "./checkbox";
+import { Checkbox, CheckboxGroup, CheckboxIndicator } from "./checkbox";
 
 const STATES = ["unchecked", "checked", "indeterminate"] as const;
 
@@ -48,6 +51,13 @@ export const { meta, examples } = defineExamples(
     tokens: ["primary", "primary-foreground", "input", "border-strong", "background-raised", "ring", "radius-sm"],
     subcomponents: ["CheckboxGroup", "CheckboxIndicator", "checkboxBoxClassName"],
     related: ["Switch", "RadioGroup"],
+    preview: () => (
+      <div className="flex items-center gap-4">
+        <Checkbox defaultSelected>Email</Checkbox>
+        <Checkbox>Slack</Checkbox>
+        <Checkbox isDisabled>Push</Checkbox>
+      </div>
+    ),
     controls: {
       state: { type: "select", options: STATES, default: "checked" },
       label: { type: "text", default: "Billable" },
@@ -67,15 +77,9 @@ export const { meta, examples } = defineExamples(
     {
       name: "States",
       render: () => (
-        <div className="flex flex-wrap items-center gap-6">
-          <Checkbox>Unchecked</Checkbox>
-          <Checkbox defaultSelected>Checked</Checkbox>
-          <Checkbox isIndeterminate>Indeterminate</Checkbox>
-          <Checkbox isDisabled defaultSelected>
-            Disabled
-          </Checkbox>
-          <Checkbox isInvalid>Invalid</Checkbox>
-        </div>
+        <ExampleMatrix label="Checkbox states" rows={["Unchecked", "Checked", "Indeterminate", "Disabled", "Invalid"] as const} columns={["Selection"] as const}
+          renderCell={(state) => <Checkbox aria-label={state} defaultSelected={state === "Checked" || state === "Disabled"}
+            isIndeterminate={state === "Indeterminate"} isDisabled={state === "Disabled"} isInvalid={state === "Invalid"} />} />
       ),
       code: `<Checkbox>Unchecked</Checkbox>
 <Checkbox defaultSelected>Checked</Checkbox>
@@ -112,5 +116,9 @@ export const { meta, examples } = defineExamples(
       render: () => <SelectAll />,
       code: `<Checkbox isSelected={all} isIndeterminate={some && !all} onChange={selectAll}>All tasks</Checkbox>`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<CheckboxGroup label="Notifications" defaultValue={["updates"]}><Checkbox value="updates">Updates</Checkbox><Checkbox value="comments">Comments</Checkbox></CheckboxGroup>), code: "<CheckboxGroup label=\"Notifications\" defaultValue={[\"updates\"]}><Checkbox value=\"updates\">Updates</Checkbox><Checkbox value=\"comments\">Comments</Checkbox></CheckboxGroup>" },
+
+    { name: "Static anatomy", description: "A literal starting point; bind selection and validation in the consuming app.", render: () => (<CheckboxIndicator isSelected isIndeterminate={false} />), code: "<CheckboxIndicator isSelected isIndeterminate={false} />" },
   ],
 );

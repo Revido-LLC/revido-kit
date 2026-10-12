@@ -2,7 +2,7 @@
 
 > Compact tabular percentage and progress track with detail available on hover or focus.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Feedback
 - Import: `import { ProgressPill } from "@revido-llc/kit";`
 - Live docs: /design/components/progress-pill
@@ -34,6 +34,9 @@ completion; omit when there is no scope, and use Spinner for pending actions.
 | `detail` | `ReactNode` |  |  |
 | `label` | `string` | `"Progress"` | Accessible name. |
 | `tone` | `"primary" \| "success" \| "warning"` | `"primary"` |  |
+| `tooltip` | `boolean` |  | Reveal detail or descriptive valueText on hover/focus. Defaults on for detail or text longer than the percentage. |
+| `valueText` | `string` |  | Visible and accessible completion text, e.g. "11% of items". |
+| `variant` | `"outline" \| "ghost"` | `"outline"` | Bordered bar chip, or a chip-less ghost track inside a rail value. |
 
 ## Examples
 
@@ -49,6 +52,13 @@ completion; omit when there is no scope, and use Spinner for pending actions.
 ```tsx
 <ProgressPill value={0} />
 <ProgressPill value={100} />
+```
+
+### Descriptive value tooltip
+
+```tsx
+<ProgressPill value={42} valueText="42% of planned SP" />
+<ProgressPill value={42} valueText="42% of planned SP" tooltip={false} />
 ```
 
 ## Tokens
@@ -67,3 +77,75 @@ completion; omit when there is no scope, and use Spinner for pending actions.
 
 - [PropertySelect](/design/components/property-select.md)
 - [Tooltip](/design/components/tooltip.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `detail`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "number",
+      "description": "Progress from 0 to 100; out-of-range values are clamped."
+    },
+    "label": {
+      "type": "string",
+      "description": "Accessible name.",
+      "default": "Progress"
+    },
+    "detail": {
+      "x-kit": "node"
+    },
+    "valueText": {
+      "type": "string",
+      "description": "Visible and accessible completion text, e.g. \"11% of items\"."
+    },
+    "tooltip": {
+      "type": "boolean",
+      "description": "Reveal detail or descriptive valueText on hover/focus. Defaults on for detail or text longer than the percentage."
+    },
+    "tone": {
+      "type": "string",
+      "enum": [
+        "primary",
+        "success",
+        "warning"
+      ],
+      "default": "primary"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "outline",
+        "ghost"
+      ],
+      "description": "Bordered bar chip, or a chip-less ghost track inside a rail value.",
+      "default": "outline"
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "value"
+  ]
+}
+```
+
+## Candidates
+
+- `progress-pill/tones#progress-pill` — Tones
+- `progress-pill/tones#success` — Tones
+- `progress-pill/zero-and-complete#progress-pill` — Zero and complete
+- `progress-pill/zero-and-complete#progress-pill-2` — Zero and complete
+- `progress-pill/descriptive-value-tooltip#progress-pill` — Descriptive value tooltip
+- `progress-pill/descriptive-value-tooltip#progress-pill-2` — Descriptive value tooltip

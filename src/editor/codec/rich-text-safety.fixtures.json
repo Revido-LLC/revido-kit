@@ -4,11 +4,53 @@
     "safe": true,
     "doc": {
       "type": "doc",
-      "content": [{ "type": "blockquote", "attrs": { "blockId": "quote-1" }, "content": [{ "type": "paragraph", "attrs": { "blockId": "paragraph-1" }, "content": [{ "type": "text", "text": "Anchored content" }] }] }]
+      "content": [
+        {
+          "type": "blockquote",
+          "attrs": {
+            "blockId": "quote-1"
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "blockId": "paragraph-1"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Anchored content"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "normalized": {
       "type": "doc",
-      "content": [{ "type": "blockquote", "attrs": { "blockId": "quote-1" }, "content": [{ "type": "paragraph", "attrs": { "blockId": "paragraph-1" }, "content": [{ "type": "text", "text": "Anchored content" }] }] }]
+      "content": [
+        {
+          "type": "blockquote",
+          "attrs": {
+            "blockId": "quote-1"
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "blockId": "paragraph-1"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Anchored content"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   },
   {
@@ -14122,6 +14164,318 @@
                   "type": "link",
                   "attrs": {
                     "href": "https://example.com?designer=person"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "credential parameter: https://example.com?refresh_token=secret",
+    "safe": false,
+    "doc": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://example.com?refresh_token=secret"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "credential parameter: https://example.com?id_token=secret",
+    "safe": false,
+    "doc": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://example.com?id_token=secret"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "credential parameter: https://example.com/v1?X-Amz-Credential=AKIA%2F20261013",
+    "safe": false,
+    "doc": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://example.com/v1?X-Amz-Credential=AKIA%2F20261013"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "credential parameter: https://storage.example.com/o?X-Goog-Signature=abc",
+    "safe": false,
+    "doc": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://storage.example.com/o?X-Goog-Signature=abc"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "credential parameter: https://maps.example.com/api?key=AIzaSecret",
+    "safe": false,
+    "doc": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://maps.example.com/api?key=AIzaSecret"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "credential parameter: https://example.com?apiKey=secret",
+    "safe": false,
+    "doc": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://example.com?apiKey=secret"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "credential parameter: https://example.com?accessToken=secret",
+    "safe": false,
+    "doc": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://example.com?accessToken=secret"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "credential parameter: https://example.com?client_key=secret",
+    "safe": false,
+    "doc": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://example.com?client_key=secret"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "complete parameter boundary: https://example.com?author=person",
+    "safe": true,
+    "doc": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://example.com?author=person"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "complete parameter boundary: https://example.com?monkey=banana",
+    "safe": true,
+    "doc": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://example.com?monkey=banana"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "complete parameter boundary: https://example.com?keyword=design",
+    "safe": true,
+    "doc": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://example.com?keyword=design"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "complete parameter boundary: https://example.com?designer=ana",
+    "safe": true,
+    "doc": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://example.com?designer=ana"
                   }
                 }
               ]

@@ -5,12 +5,16 @@ export interface ParsedVideoUrl {
   embedUrl: string;
 }
 
+const SENSITIVE_PARAMETER = /[?&#]([^=&#?]*(token|secret|password|passwd|signature|credential|credentials|apikey|api[_-]key)|([^=&#?]*[._-])?(sig|key|auth|authorization|pwd))=/i;
+
 /** Refuse durable URLs whose query or fragment keys can carry storage credentials. */
 export function hasSensitiveUrlParameters(value: string): boolean {
-  // Match complete keys so ordinary assignee/designer/sigil parameters survive.
-  // Keep the explicit credential aliases used by OAuth and signed storage URLs.
-  return /[?&#](?:token|api[_-]?key|password|secret|signature|sig)=/i.test(value)
-    || /[?&#](?:access_token|client_secret|x-amz-signature|authorization_token)=/i.test(value);
+  // A parameter name is sensitive when it ENDS in a credential word (access_token,
+  // refresh_token, client_secret, X-Amz-Signature, X-Amz-Credential, apiKey) or is a
+  // short credential word on a [._-] boundary (sig, key, auth). Ordinary names that
+  // merely contain those letters (assignee, designer, sigil, author, monkey) survive.
+  // Keep in sync with rich_text_url_is_safe / rich_text_markdown_is_safe in SQL.
+  return SENSITIVE_PARAMETER.test(value);
 }
 
 /** Safe display URLs, including signed resolver results; persistence also checks rich URL safety. */

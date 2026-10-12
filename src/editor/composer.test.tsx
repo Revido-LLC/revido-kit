@@ -211,6 +211,24 @@ describe("EditorComposer", () => {
     expect(onSubmit).toHaveBeenCalledTimes(3);
   });
 
+  it("starts a new block on Shift+Enter so block shortcuts keep working", async () => {
+    render(<EditorComposer aria-label="Comment" defaultMarkdown={"## Plan"} />);
+    const editor = screen.getByRole("textbox", { name: "Comment" });
+    await waitFor(() => expect(editor.querySelector("h2")).not.toBeNull());
+    fireEvent.keyDown(editor, { key: "Enter", shiftKey: true });
+    await waitFor(() => expect(editor.children.length).toBe(2));
+    expect(editor.querySelector("h2 br:not(.ProseMirror-trailingBreak)")).toBeNull();
+  });
+
+  it("adds a list item on Shift+Enter inside a list", async () => {
+    render(<EditorComposer aria-label="Comment" defaultMarkdown={"- First"} />);
+    const editor = screen.getByRole("textbox", { name: "Comment" });
+    await waitFor(() => expect(editor.querySelectorAll("li")).toHaveLength(1));
+    fireEvent.keyDown(editor, { key: "Enter", shiftKey: true });
+    await waitFor(() => expect(editor.querySelectorAll("li")).toHaveLength(2));
+    expect(editor.querySelector("li br:not(.ProseMirror-trailingBreak)")).toBeNull();
+  });
+
   it("renders footer slots without a fixed format row", () => {
     render(
       <EditorComposer

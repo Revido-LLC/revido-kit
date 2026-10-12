@@ -1,7 +1,7 @@
 "use client";
 
 import { Pencil } from "lucide-react";
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
@@ -151,7 +151,9 @@ export function WorkItemRow<T extends WorkItem>({ item, onOpen, onNameChange, id
     if (!editing) setDraft(item.name);
   }
 
-  useEffect(() => {
+  // Layout effect: move focus in the same commit that swaps the title and the
+  // rename field, so focus never falls to <body> between them.
+  useLayoutEffect(() => {
     if (editing) {
       const input = inputRoot.current?.querySelector("input");
       input?.focus();

@@ -64,6 +64,8 @@ import { EditorBindings } from "./extensions/editor-bindings";
 import { MediaSessionProvider, useMediaSession } from "./media-session";
 import { richTextClassName } from "./rich-text-styles";
 import type { EditorProps, ReferenceAttrs, SlashCommand } from "./types";
+import { splitBlock } from "@tiptap/pm/commands";
+import { splitListItem } from "@tiptap/pm/schema-list";
 import { BlockIds, withBlockIds } from "./extensions/block-ids";
 import { EditorAgentTarget } from "./agent-target";
 import { editorAgentDecorations } from "./agent-controller";
@@ -221,7 +223,7 @@ export function Editor(props: EditorProps) {
         "data-placeholder": placeholder,
         class: cn(richTextClassName, "min-h-16"),
       },
-      handleKeyDown: (_, event) => {
+      handleKeyDown: (view, event) => {
         if (event.isComposing || event.keyCode === 229) return false;
         if (suggestionKeyDown(bridge, event)) return true;
         if (event.altKey && event.key === "F10") {
@@ -238,6 +240,24 @@ export function Editor(props: EditorProps) {
         ) {
           latest.current.onSubmit();
           return true;
+        }
+        // Composer Shift+Enter starts a new block (a new list item inside lists),
+        // like Slack/Linear, so block shortcuts such as "- " and "## " keep working.
+        // Code blocks keep TipTap's own newline handling.
+        if (
+          latest.current.variant === "composer" &&
+          event.key === "Enter" &&
+          event.shiftKey &&
+          !event.altKey &&
+          !event.ctrlKey &&
+          !event.metaKey &&
+          view.state.selection.$from.parent.type.name !== "codeBlock"
+        ) {
+          const { listItem, taskItem } = view.state.schema.nodes;
+          for (const item of [listItem, taskItem]) {
+            if (item && splitListItem(item)(view.state, view.dispatch)) return true;
+          }
+          return splitBlock(view.state, view.dispatch);
         }
         return false;
       },

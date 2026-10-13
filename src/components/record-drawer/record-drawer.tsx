@@ -28,6 +28,8 @@ export interface RecordAction {
 
 export interface RecordDrawerProps {
   isOpen: boolean;
+  /** Render inside an existing overlay; the host owns focus, scrolling and keyboard events. */
+  embedded?: boolean;
   onOpenChange: (open: boolean) => void;
   recordType: string;
   size?: "record" | "md" | "sm";
@@ -60,13 +62,14 @@ const INTERACTIVE_TARGETS = 'a,button,input,textarea,select,[contenteditable="tr
 // Composer Enter shortcuts send a draft; they must reach the editor before drawer expansion.
 const ownsEnter = (target: HTMLElement, modified: boolean) => !target.closest('[data-slot="editor-composer"][data-size="compact"]') && (modified || !target.closest(INTERACTIVE_TARGETS));
 
-function RecordContent({ mode, children }: { mode: "view" | "create"; children: ReactNode }) {
+function RecordContent({ mode, embedded, children }: { mode: "view" | "create"; embedded: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
+    if (embedded) return;
     const dialog = ref.current?.closest<HTMLElement>('[role="dialog"]');
     const title = mode === "create" ? ref.current?.querySelector<HTMLElement>('[data-slot="editable-title"]') : null;
     (title ?? dialog)?.focus();
-  }, [mode]);
+  }, [mode, embedded]);
   return <div ref={ref} className="flex h-full min-h-0 flex-col">{children}</div>;
 }
 
@@ -77,7 +80,7 @@ function RecordContent({ mode, children }: { mode: "view" | "create"; children: 
  * Never repeat the ID (breadcrumb owns it) or any property shown in the properties bar.
  * Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
  */
-export function RecordDrawer({ isOpen, onOpenChange, recordType, size = "record", mode = "view", expanded: expandedProp, onExpandedChange, breadcrumb, recordId, title, actions, navigation, onBack, banner, propertyBar, comments, children, rail, footer, "aria-label": ariaLabel }: RecordDrawerProps) {
+export function RecordDrawer({ isOpen, embedded = false, onOpenChange, recordType, size = "record", mode = "view", expanded: expandedProp, onExpandedChange, breadcrumb, recordId, title, actions, navigation, onBack, banner, propertyBar, comments, children, rail, footer, "aria-label": ariaLabel }: RecordDrawerProps) {
   const edits = usePendingEdits();
   const flush = edits.flush;
   const submissions = useRef(0);
@@ -107,6 +110,7 @@ export function RecordDrawer({ isOpen, onOpenChange, recordType, size = "record"
   };
 
   useEffect(() => {
+    if (embedded) return;
     // Resolve the external CSS after layout; themes may change the initial width.
     const frame = requestAnimationFrame(() => {
     const token = getComputedStyle(document.documentElement).getPropertyValue(WIDTH_TOKENS[size]);
@@ -119,9 +123,10 @@ export function RecordDrawer({ isOpen, onOpenChange, recordType, size = "record"
     setDefaultWidth(width > 0 ? width : WIDTHS[size]);
     });
     return () => cancelAnimationFrame(frame);
-  }, [size]);
+  }, [size, embedded]);
 
   useLayoutEffect(() => {
+    if (embedded) return;
     if (!isOpen) {
       const remember = (event: FocusEvent) => { if (event.target instanceof HTMLElement && !event.target.closest('[data-slot="peek"]')) opener.current = event.target; };
       document.addEventListener("focusin", remember);
@@ -132,17 +137,17 @@ export function RecordDrawer({ isOpen, onOpenChange, recordType, size = "record"
       const target = opener.current;
       requestAnimationFrame(() => { if (target?.isConnected) target.focus(); });
     };
-  }, [isOpen]);
+  }, [isOpen, embedded]);
 
   const close = () => { void requestLeave(() => onOpenChange(false)); };
   const inScope = (event: KeyboardEvent) => !leavePrompt && (event.target === document.body || contentRef.current?.closest('[role="dialog"]')?.contains(event.target as Node));
-  useShortcut("j", (event) => { if (inScope(event) && navigation && navigation.index < navigation.total - 1) void requestLeave(navigation.onNext); }, { enabled: isOpen, preventDefault: false });
-  useShortcut("ArrowDown", (event) => { if (inScope(event) && navigation && navigation.index < navigation.total - 1) { event.preventDefault(); void requestLeave(navigation.onNext); } }, { enabled: isOpen, preventDefault: false });
-  useShortcut("k", (event) => { if (inScope(event) && navigation && navigation.index > 0) void requestLeave(navigation.onPrevious); }, { enabled: isOpen, preventDefault: false });
-  useShortcut("ArrowUp", (event) => { if (inScope(event) && navigation && navigation.index > 0) { event.preventDefault(); void requestLeave(navigation.onPrevious); } }, { enabled: isOpen, preventDefault: false });
+  useShortcut("j", (event) => { if (inScope(event) && navigation && navigation.index < navigation.total - 1) void requestLeave(navigation.onNext); }, { enabled: isOpen && !embedded, preventDefault: false });
+  useShortcut("ArrowDown", (event) => { if (inScope(event) && navigation && navigation.index < navigation.total - 1) { event.preventDefault(); void requestLeave(navigation.onNext); } }, { enabled: isOpen && !embedded, preventDefault: false });
+  useShortcut("k", (event) => { if (inScope(event) && navigation && navigation.index > 0) void requestLeave(navigation.onPrevious); }, { enabled: isOpen && !embedded, preventDefault: false });
+  useShortcut("ArrowUp", (event) => { if (inScope(event) && navigation && navigation.index > 0) { event.preventDefault(); void requestLeave(navigation.onPrevious); } }, { enabled: isOpen && !embedded, preventDefault: false });
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || embedded) return;
     // Peek owns the outer dialog; capture its keys before its document handlers.
     const handle = (event: KeyboardEvent) => {
       const dialog = contentRef.current?.closest('[role="dialog"]');
@@ -162,9 +167,9 @@ export function RecordDrawer({ isOpen, onOpenChange, recordType, size = "record"
     return () => document.removeEventListener("keydown", handle, true);
   });
 
-  return <RecordEditsContext.Provider value={{ ...edits, requestLeave, beginSubmission }}><Peek isOpen={isOpen} onOpenChange={(open) => { if (open) onOpenChange(true); else close(); }} aria-label={ariaLabel ?? (typeof title === "string" ? title : "Record")} widthCookie={`kit-record-${recordType}-width`} defaultWidth={defaultWidth} expanded={expanded} onExpandedChange={setExpanded}>
+  const content = (
     <div ref={contentRef} data-slot="record-drawer" data-size={size} data-mode={mode} className="flex h-full min-h-0 flex-col bg-background-raised" onKeyDown={(event) => {
-      if (!contentRef.current?.contains(event.target as Node) || event.nativeEvent.isComposing) return;
+      if (embedded || !contentRef.current?.contains(event.target as Node) || event.nativeEvent.isComposing) return;
       if (event.defaultPrevented) { event.stopPropagation(); return; }
       if (event.key === "Escape") {
         event.preventDefault(); event.stopPropagation();
@@ -175,7 +180,7 @@ export function RecordDrawer({ isOpen, onOpenChange, recordType, size = "record"
         event.preventDefault(); event.stopPropagation(); setExpanded(true);
       }
     }}>
-      <RecordContent mode={mode}>
+      <RecordContent mode={mode} embedded={embedded}>
         <RecordHeader hasRail={Boolean(rail)} breadcrumb={breadcrumb} recordId={recordId} title={title} actions={actions} navigation={navigation ? { ...navigation, onPrevious: () => { void requestLeave(navigation.onPrevious); }, onNext: () => { void requestLeave(navigation.onNext); } } : undefined} onBack={onBack ? () => { void requestLeave(onBack); } : undefined} expanded={expanded} onExpandedChange={setExpanded} onClose={close} />
         {banner ? <div data-slot="record-banner" className="mx-6 mt-3 shrink-0 space-y-2 empty:hidden">{banner}</div> : null}
         <div data-slot="record-body" className="@container min-h-0 flex-1 overflow-y-auto scrollbar-subtle">
@@ -191,7 +196,9 @@ export function RecordDrawer({ isOpen, onOpenChange, recordType, size = "record"
         {footer ? <div data-slot="record-footer-slot" className="shrink-0 border-t border-border-subtle">{footer}</div> : null}
       </RecordContent>
     </div>
-  </Peek>
+  );
+  return <RecordEditsContext.Provider value={{ ...edits, requestLeave, beginSubmission }}>
+    {embedded ? (isOpen ? content : null) : <Peek isOpen={isOpen} onOpenChange={(open) => { if (open) onOpenChange(true); else close(); }} aria-label={ariaLabel ?? (typeof title === "string" ? title : "Record")} widthCookie={`kit-record-${recordType}-width`} defaultWidth={defaultWidth} expanded={expanded} onExpandedChange={setExpanded}>{content}</Peek>}
     <AlertDialog isOpen={leavePrompt !== null} onOpenChange={(open) => { if (!open && !keepLeavePrompt.current) { setLeavePrompt(null); leaving.current = false; } }} onCancel={() => { keepLeavePrompt.current = false; setLeavePrompt(null); leaving.current = false; }} title={leavePrompt?.submitting ? "Action in progress" : "Discard changes?"} description={leavePrompt?.submitting ? "The action is still running. Leaving this record will not cancel it." : "Your changes couldn't be saved. Discard them to leave this record, or keep editing and try again."} danger={!leavePrompt?.submitting} confirmLabel={leavePrompt?.submitting ? "Leave anyway" : "Discard"} cancelLabel="Keep editing" onConfirm={async () => {
       if (!leavePrompt) return;
       keepLeavePrompt.current = false;

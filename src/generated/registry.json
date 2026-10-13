@@ -3455,6 +3455,13 @@
           "source": "kit"
         },
         {
+          "name": "templateHeadings",
+          "type": "readonly TemplateHeading[]",
+          "required": false,
+          "description": "Create-only template headings: protect their text and show a guidance line under each. Read at mount.",
+          "source": "kit"
+        },
+        {
           "name": "value",
           "type": "RichDoc",
           "required": false,
@@ -8267,6 +8274,14 @@
           "type": "ReactNode",
           "required": false,
           "description": "Chronological activity after the content sections; the composer follows the newest entry.",
+          "source": "kit"
+        },
+        {
+          "name": "embedded",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Render inside an existing overlay; the host owns focus, scrolling and keyboard events.",
           "source": "kit"
         },
         {

@@ -3755,6 +3755,39 @@
           "placeholder": {
             "type": "string"
           },
+          "templateHeadings": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "heading": {
+                      "type": "string"
+                    },
+                    "prompt": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "heading"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            ],
+            "description": "Create-only template headings: protect their text and show a guidance line under each. Read at mount."
+          },
           "sources": {
             "type": "array",
             "items": {
@@ -4661,6 +4694,39 @@
           },
           "placeholder": {
             "type": "string"
+          },
+          "templateHeadings": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "heading": {
+                      "type": "string"
+                    },
+                    "prompt": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "heading"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            ],
+            "description": "Create-only template headings: protect their text and show a guidance line under each. Read at mount."
           },
           "sources": {
             "type": "array",
@@ -12856,6 +12922,11 @@
         "properties": {
           "isOpen": {
             "type": "boolean"
+          },
+          "embedded": {
+            "type": "boolean",
+            "description": "Render inside an existing overlay; the host owns focus, scrolling and keyboard events.",
+            "default": false
           },
           "recordType": {
             "type": "string"

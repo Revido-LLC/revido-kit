@@ -22,3 +22,5 @@ export { RICH_SCHEMA, richDocSchema, validateRichDoc } from "./codec/schema";
 export type { RichDoc, RichNode, RichMark } from "./codec/schema";
 export { toMarkdown } from "./codec/to-markdown";
 export { fromMarkdown } from "./codec/from-markdown";
+
+export type { TemplateHeading } from "./extensions/template-headings";

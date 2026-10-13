@@ -10,6 +10,7 @@ import {
 } from "react";
 import { EditorContent, useEditor } from "@tiptap/react";
 import { Extension, type Editor as TiptapEditor } from "@tiptap/core";
+import { createTemplateHeadingsExtension } from "./extensions/template-headings";
 import { EditorStarterKit } from "./extensions/starter-kit";
 import Link from "@tiptap/extension-link";
 import Placeholder from "@tiptap/extension-placeholder";
@@ -124,6 +125,7 @@ export function Editor(props: EditorProps) {
         heading: { levels: [1, 2, 3, 4, 5, 6] },
         trailingNode: false,
       }),
+      ...(props.templateHeadings?.length ? [createTemplateHeadingsExtension(props.templateHeadings)] : []),
       BlockIds,
       editorAgentDecorations,
       Link.configure({
@@ -207,7 +209,7 @@ export function Editor(props: EditorProps) {
         },
       }),
     ],
-    [bridge, latest, setFormat]
+    [bridge, latest, setFormat, props.templateHeadings]
   );
   const editor = useEditor({
     extensions,

@@ -1,6 +1,7 @@
 import type { Editor as TiptapEditor } from "@tiptap/core";
 import type { ReactNode } from "react";
 import type { RichDoc } from "./codec/schema";
+import type { TemplateHeading } from "./extensions/template-headings";
 import type { EditorAgentConfig } from "./agent-target";
 /** The portable identity stored in a reference node. Application data stays in its source. */
 export interface ReferenceAttrs {
@@ -64,6 +65,8 @@ export interface EditorProps {
   variant?: "inline" | "document" | "composer";
   readOnly?: boolean;
   placeholder?: string;
+  /** Create-only template headings: protect their text and show a guidance line under each. Read at mount. */
+  templateHeadings?: readonly TemplateHeading[] | null;
   /** Extends EditorProvider sources, overriding an existing source with the same id. */
   sources?: ReferenceSource[];
   commentAnchors?: {

@@ -70,6 +70,23 @@ const press = (el: HTMLElement) => {
 };
 
 describe("Editor", () => {
+  it("preserves create-template headings, spaces their prompts, and emits only authored edits", async () => {
+    const onChange = vi.fn();
+    render(<Editor aria-label="Template" defaultMarkdown={"## Problem\n\n## Context"}
+      templateHeadings={[{ heading: "Problem", prompt: "Explain the problem" }, { heading: "Context" }]}
+      onChange={onChange} />);
+    const textbox = screen.getByRole("textbox", { name: "Template" });
+    await waitFor(() => expect(textbox.querySelectorAll("p")).toHaveLength(2));
+    expect(textbox.querySelector("p")).toHaveAttribute("data-placeholder", "Explain the problem");
+    expect(onChange).not.toHaveBeenCalled();
+    const instance = (textbox as HTMLElement & { editor: TiptapEditor }).editor;
+    act(() => { instance.commands.selectAll(); instance.commands.deleteSelection(); });
+    expect(textbox.querySelectorAll("h2")).toHaveLength(2);
+    act(() => { instance.commands.insertContentAt(10, "Checkout times out"); });
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ markdown: expect.stringContaining("Checkout times out") }));
+    expect(textbox.querySelectorAll("h2")).toHaveLength(2);
+  });
+
   it("has no fixed toolbar", () => {
     render(<Editor aria-label="Description" variant="inline" />);
     expect(screen.queryByRole("toolbar")).toBeNull();

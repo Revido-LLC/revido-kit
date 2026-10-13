@@ -388,3 +388,64 @@ describe("RecordSection", () => {
     expect(screen.getByLabelText("Link draft")).toBeInTheDocument();
   });
 });
+
+describe("RecordDrawer embedded", () => {
+  afterEach(() => { document.body.style.overflow = ""; });
+
+  it.each([false, true])("keeps content and navigation inside its host without another overlay (expanded=%s)", async (expanded) => {
+    const onBack = vi.fn();
+    const onOpenChange = vi.fn();
+    const { container } = render(
+      <RecordDrawer isOpen embedded expanded={expanded} onOpenChange={onOpenChange}
+        recordType="feature" onBack={onBack} title="Feature details" footer={<span>Footer detail</span>}>
+        <p>Feature description</p>
+      </RecordDrawer>,
+    );
+    expect(container).toContainElement(screen.getByRole("heading", { name: "Feature details" }));
+    expect(container).toContainElement(screen.getByText("Feature description"));
+    expect(container).toContainElement(screen.getByText("Footer detail"));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(container.querySelector(".fixed")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    await waitFor(() => expect(onBack).toHaveBeenCalledOnce());
+    expect(onOpenChange).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
+  });
+
+  it.each(["view", "create"] as const)("leaves focus, scroll locking and keyboard events to the host in %s mode", (mode) => {
+    const onOpenChange = vi.fn();
+    const onExpandedChange = vi.fn();
+    const navigation = { index: 1, total: 3, onPrevious: vi.fn(), onNext: vi.fn() };
+    document.body.style.overflow = "scroll";
+    const { rerender, unmount } = render(<button>Host control</button>);
+    screen.getByRole("button", { name: "Host control" }).focus();
+    rerender(<>
+      <button>Host control</button>
+      <RecordDrawer isOpen embedded expanded mode={mode} recordType="task" onOpenChange={onOpenChange}
+        onExpandedChange={onExpandedChange} navigation={navigation} title={<EditableTitle mode="input" value="Task" onChange={vi.fn()} />}>
+        <button>Task control</button>
+      </RecordDrawer>
+    </>);
+    expect(screen.getByRole("button", { name: "Host control" })).toHaveFocus();
+    expect(document.body.style.overflow).toBe("scroll");
+    for (const key of ["Escape", "ArrowUp", "ArrowDown", "Tab", "Enter", "j", "k"]) {
+      expect(fireEvent.keyDown(window, { key })).toBe(true);
+      expect(fireEvent.keyDown(screen.getByRole("button", { name: "Task control" }), { key })).toBe(true);
+    }
+    expect(screen.getByRole("button", { name: "Host control" })).toHaveFocus();
+    expect(onOpenChange).not.toHaveBeenCalled();
+    expect(onExpandedChange).not.toHaveBeenCalled();
+    expect(navigation.onNext).not.toHaveBeenCalled();
+    expect(navigation.onPrevious).not.toHaveBeenCalled();
+    unmount();
+    expect(document.body.style.overflow).toBe("scroll");
+  });
+
+  it("renders nothing when the embedded drawer is closed", () => {
+    const { container } = render(
+      <RecordDrawer isOpen={false} embedded onOpenChange={vi.fn()} recordType="task" title="Task"><p>Task detail</p></RecordDrawer>,
+    );
+    expect(container).toBeEmptyDOMElement();
+  });
+});

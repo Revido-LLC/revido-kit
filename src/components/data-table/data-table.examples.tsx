@@ -68,6 +68,22 @@ function SelectableDemo() {
   );
 }
 
+function PressLedgerDemo() {
+  const [pressed, setPressed] = useState("Activate a row; try holding Shift or Command/Ctrl.");
+  const ledger = [
+    { id: "planning", name: "Planning", amount: 5 },
+    { id: "delivery", name: "Delivery", amount: 8 },
+    { id: "total", name: "All entries", amount: 13 },
+  ];
+  return <div className="flex flex-col gap-2">
+    <DataTable aria-label="Sticky ledger" data={ledger} columns={[{ accessorKey: "name", header: "Entry" }, { accessorKey: "amount", header: "SP" }]}
+      stickyHeader stickyFirstColumn stickyBottomRowId="total" scrollClassName="max-h-32" hidePagination
+      isRowDisabled={row => row.id === "total"}
+      onRowPress={(row, event) => setPressed(`${row.name} · ${event.pointerType}${event.shiftKey ? " · Shift" : ""}${event.metaKey || event.ctrlKey ? " · Command/Ctrl" : ""}`)} />
+    <p role="status" className="text-xs text-foreground-tertiary">{pressed}</p>
+  </div>;
+}
+
 function UrlStateDemo() {
   // Fixture-only URL state: a consuming app supplies searchParams and its router.
   const [query, setQuery] = useState("sort=name&order=asc&page=1&pageSize=2&filter=active");
@@ -167,14 +183,14 @@ const columns = helper.columns([
       code: `<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />`,
     },
     {
-      name: "Sticky headers and loading",
-      description: "Names and headers stay visible while scrolling. Loading retains columns; an empty result retains headers.",
+      name: "Sticky ledger, row presses and loading",
+      description: "Names, headers and totals stay visible while scrolling. Row presses retain modifier keys and the row element; totals are disabled. Loading and empty results retain headers.",
       render: () => <div className="flex w-full max-w-sm flex-col gap-4">
-        <DataTable aria-label="Sticky people" data={PEOPLE} columns={columns} stickyHeader scrollClassName="max-h-32" stickyFirstColumn firstColumnWidth="12rem" itemLabel="people" />
+        <PressLedgerDemo />
         <DataTable aria-label="Loading people" data={[]} columns={previewColumns} loading loadingRows={3} />
         <DataTable aria-label="Empty people" data={[]} columns={previewColumns} emptyState={<EmptyState icon={Users} title="No people found" />} />
       </div>,
-      code: '<DataTable aria-label="Team" data={people} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn firstColumnWidth="12rem" />\n<DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />',
+      code: '<DataTable aria-label="Ledger" data={entriesWithTotals} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn stickyBottomRowId="total" hidePagination\n  isRowDisabled={(row) => row.id === "total"}\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />',
     },
     {
       name: "URL-controlled rows",

@@ -2208,9 +2208,9 @@
           "code": "<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />"
         },
         {
-          "name": "Sticky headers and loading",
-          "description": "Names and headers stay visible while scrolling. Loading retains columns; an empty result retains headers.",
-          "code": "<DataTable aria-label=\"Team\" data={people} columns={columns} stickyHeader scrollClassName=\"max-h-80\" stickyFirstColumn firstColumnWidth=\"12rem\" />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title=\"No people found\" />} />"
+          "name": "Sticky ledger, row presses and loading",
+          "description": "Names, headers and totals stay visible while scrolling. Row presses retain modifier keys and the row element; totals are disabled. Loading and empty results retain headers.",
+          "code": "<DataTable aria-label=\"Ledger\" data={entriesWithTotals} columns={columns} stickyHeader scrollClassName=\"max-h-80\" stickyFirstColumn stickyBottomRowId=\"total\" hidePagination\n  isRowDisabled={(row) => row.id === \"total\"}\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title=\"No people found\" />} />"
         },
         {
           "name": "URL-controlled rows",
@@ -2283,6 +2283,13 @@
           "source": "kit"
         },
         {
+          "name": "isRowDisabled",
+          "type": "((row: TData) => boolean)",
+          "required": false,
+          "description": "Disable interactions on auxiliary data rows such as totals and empty placeholders.",
+          "source": "kit"
+        },
+        {
           "name": "itemLabel",
           "type": "string",
           "required": false,
@@ -2334,6 +2341,13 @@
           "type": "((row: TData) => void)",
           "required": false,
           "description": "Activate a record through React Aria pointer/keyboard row actions.",
+          "source": "kit"
+        },
+        {
+          "name": "onRowPress",
+          "type": "((row: TData, event: DataTableRowPressEvent) => void)",
+          "required": false,
+          "description": "Row press with modifier keys and its DOM row. Prefer onRowAction when no event is needed.",
           "source": "kit"
         },
         {
@@ -2419,6 +2433,13 @@
           "type": "SortingState",
           "required": false,
           "description": "Controlled sorting shared with agent adapters and application toolbars.",
+          "source": "kit"
+        },
+        {
+          "name": "stickyBottomRowId",
+          "type": "string",
+          "required": false,
+          "description": "Pin a designated data row's cells at the bottom of the scroll area (for ledger totals).",
           "source": "kit"
         },
         {
@@ -3633,6 +3654,13 @@
           "type": "boolean",
           "required": false,
           "description": "Composer integration: reserve Cmd/Ctrl+Enter for submission instead of a hard break. Default false.",
+          "source": "kit"
+        },
+        {
+          "name": "templateHeadings",
+          "type": "readonly TemplateHeading[]",
+          "required": false,
+          "description": "Create-only template headings: protect their text and show a guidance line under each. Read at mount.",
           "source": "kit"
         },
         {
@@ -8492,6 +8520,14 @@
           "type": "ReactNode",
           "required": false,
           "description": "Chronological activity after the content sections; the composer follows the newest entry.",
+          "source": "kit"
+        },
+        {
+          "name": "embedded",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Render inside an existing overlay; the host owns focus, scrolling and keyboard events.",
           "source": "kit"
         },
         {

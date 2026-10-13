@@ -36,6 +36,7 @@
 | `footer` | `readonly DataTableFooterCell[]` |  | A totals row in the same grid, aligned to columns. Cell spans must sum to the column count. |
 | `footerDataAttributes` | `DataTableDataAttributes` |  | Domain metadata on the totals row. |
 | `hidePagination` | `boolean` | `false` | Omit the built-in footer when the application owns a separate Pagination. |
+| `isRowDisabled` | `((row: TData) => boolean)` |  | Disable interactions on auxiliary data rows such as totals and empty placeholders. |
 | `itemLabel` | `string` | `"rows"` | Plural noun in the range summary. |
 | `loading` | `boolean` | `false` | Replace data with matching placeholder rows while content loads. |
 | `loadingRows` | `number` | `5` | Placeholder row count while loading. |
@@ -43,6 +44,7 @@
 | `manualSorting` | `boolean` | `false` | Preserve application/server row order while reporting header sort changes. |
 | `onPaginationChange` | `((pagination: PaginationState) => void)` |  | Atomic page/size change; adapt pageIndex + 1 to a one-based URL page. |
 | `onRowAction` | `((row: TData) => void)` |  | Activate a record through React Aria pointer/keyboard row actions. |
+| `onRowPress` | `((row: TData, event: DataTableRowPressEvent) => void)` |  | Row press with modifier keys and its DOM row. Prefer onRowAction when no event is needed. |
 | `onRowSelectionChange` | `((selection: RowSelectionState) => void)` |  | Selection change. |
 | `onSortingChange` | `((sorting: SortingState) => void)` |  | Human header-sort changes, using the same literal column IDs. |
 | `pageSize` | `number` |  | Page size; omit to show all rows. |
@@ -55,6 +57,7 @@
 | `scrollClassName` | `string` |  | Layout classes for the table scroll area, for example max-h-80. |
 | `selectable` | `boolean` | `false` | Enable multi-row checkbox selection (React Aria Table selection). |
 | `sorting` | `SortingState` |  | Controlled sorting shared with agent adapters and application toolbars. |
+| `stickyBottomRowId` | `string` |  | Pin a designated data row's cells at the bottom of the scroll area (for ledger totals). |
 | `stickyFirstColumn` | `boolean` | `false` | Pin the first data column and any selection column during horizontal scroll. |
 | `stickyHeader` | `boolean` | `false` | Pin headers inside the scroll area. Set a max height with scrollClassName. |
 | `total` | `number` |  | Total rows across all pages when manualPagination is enabled. |
@@ -88,12 +91,14 @@ const columns = helper.columns([
 <DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />
 ```
 
-### Sticky headers and loading
+### Sticky ledger, row presses and loading
 
-Names and headers stay visible while scrolling. Loading retains columns; an empty result retains headers.
+Names, headers and totals stay visible while scrolling. Row presses retain modifier keys and the row element; totals are disabled. Loading and empty results retain headers.
 
 ```tsx
-<DataTable aria-label="Team" data={people} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn firstColumnWidth="12rem" />
+<DataTable aria-label="Ledger" data={entriesWithTotals} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn stickyBottomRowId="total" hidePagination
+  isRowDisabled={(row) => row.id === "total"}
+  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />
 <DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />
 <DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />
 ```
@@ -310,6 +315,10 @@ function updateUrl(patch) {
       "description": "Pin headers inside the scroll area. Set a max height with scrollClassName.",
       "default": false
     },
+    "stickyBottomRowId": {
+      "type": "string",
+      "description": "Pin a designated data row's cells at the bottom of the scroll area (for ledger totals)."
+    },
     "scrollClassName": {
       "type": "string",
       "description": "Layout classes for the table scroll area, for example max-h-80."
@@ -338,6 +347,10 @@ function updateUrl(patch) {
       "type": "number",
       "description": "Placeholder row count while loading.",
       "default": 5
+    },
+    "isRowDisabled": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Disable interactions on auxiliary data rows such as totals and empty placeholders."
     },
     "renderGroupHeader": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -458,6 +471,97 @@ function updateUrl(patch) {
     "payload": {
       "x-kit-unsupported": "Unresolved generic TData requires an app binding."
     }
+  },
+  {
+    "name": "onRowPress",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "row": {
+          "x-kit-unsupported": "Unresolved generic TData requires an app binding."
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "pressstart",
+                "pressend",
+                "pressup",
+                "press"
+              ],
+              "description": "The type of press event being fired."
+            },
+            "pointerType": {
+              "type": "string",
+              "enum": [
+                "mouse",
+                "pen",
+                "touch",
+                "keyboard",
+                "virtual"
+              ],
+              "description": "The pointer type that triggered the press event."
+            },
+            "target": {
+              "x-kit-unsupported": "Element is a runtime object, not a JSON object.",
+              "description": "The target element of the press event."
+            },
+            "shiftKey": {
+              "type": "boolean",
+              "description": "Whether the shift keyboard modifier was held during the press event."
+            },
+            "ctrlKey": {
+              "type": "boolean",
+              "description": "Whether the ctrl keyboard modifier was held during the press event."
+            },
+            "metaKey": {
+              "type": "boolean",
+              "description": "Whether the meta keyboard modifier was held during the press event."
+            },
+            "altKey": {
+              "type": "boolean",
+              "description": "Whether the alt keyboard modifier was held during the press event."
+            },
+            "x": {
+              "type": "number",
+              "description": "X position relative to the target."
+            },
+            "y": {
+              "type": "number",
+              "description": "Y position relative to the target."
+            },
+            "continuePropagation": {
+              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+              "description": "By default, press events stop propagation to parent elements.\nIn cases where a handler decides not to handle a specific event,\nit can call `continuePropagation()` to allow a parent to handle it."
+            },
+            "currentTarget": {
+              "x-kit-unsupported": "HTMLTableRowElement is a runtime object, not a JSON object."
+            }
+          },
+          "required": [
+            "type",
+            "pointerType",
+            "target",
+            "shiftKey",
+            "ctrlKey",
+            "metaKey",
+            "altKey",
+            "x",
+            "y",
+            "continuePropagation",
+            "currentTarget"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "row",
+        "event"
+      ],
+      "additionalProperties": false
+    }
   }
 ]
 ```
@@ -556,6 +660,13 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - `firstColumnWidth` — `var(--${string})` is not a supported JSON type.
 - `onRowAction.payload` — Unresolved generic TData requires an app binding.
 - `onRowAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onRowPress.row` — Unresolved generic TData requires an app binding.
+- `onRowPress.event.target` — Element is a runtime object, not a JSON object.
+- `onRowPress.event.key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onRowPress.event.continuePropagation` — Function/render prop requires application code; it is not a literal or binding.
+- `onRowPress.event.currentTarget` — HTMLTableRowElement is a runtime object, not a JSON object.
+- `onRowPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `isRowDisabled` — Function/render prop requires application code; it is not a literal or binding.
 - `renderGroupHeader` — Function/render prop requires application code; it is not a literal or binding.
 - `renderRowDetails` — Function/render prop requires application code; it is not a literal or binding.
 - `rowDataAttributes` — Function/render prop requires application code; it is not a literal or binding.

@@ -56,6 +56,7 @@ Rich text with selection formatting and / commands. The resting editor has no to
 | `resolveMediaSrc` | `MediaSrcResolver` |  | Overrides the provider's display resolver without changing saved media identities. |
 | `sources` | `ReferenceSource<unknown>[]` |  | Extends EditorProvider sources, overriding an existing source with the same id. |
 | `submitOnModEnter` | `boolean` |  | Composer integration: reserve Cmd/Ctrl+Enter for submission instead of a hard break. Default false. |
+| `templateHeadings` | `readonly TemplateHeading[]` |  | Create-only template headings: protect their text and show a guidance line under each. Read at mount. |
 | `value` | `RichDoc` |  |  |
 | `variant` | `"inline" \| "document" \| "composer"` |  |  |
 
@@ -286,6 +287,39 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
     },
     "placeholder": {
       "type": "string"
+    },
+    "templateHeadings": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "heading": {
+                "type": "string"
+              },
+              "prompt": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "heading"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "description": "Create-only template headings: protect their text and show a guidance line under each. Read at mount."
     },
     "sources": {
       "type": "array",

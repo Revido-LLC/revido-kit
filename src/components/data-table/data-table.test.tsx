@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
 import { createDataTableColumnHelper, DataTable } from "./data-table";
@@ -22,6 +22,53 @@ const DATA: Row[] = [
 ];
 
 describe("DataTable", () => {
+  it("forwards row press modifiers and the row element without changing row-only actions", () => {
+    const onRowPress = vi.fn();
+    render(<DataTable aria-label="People" data={DATA} columns={columns} onRowPress={onRowPress} />);
+    const row = screen.getByRole("rowheader", { name: "Ada" }).closest("tr")!;
+    fireEvent.click(row, { metaKey: true, shiftKey: true, altKey: true, ctrlKey: true });
+    expect(onRowPress).toHaveBeenCalledExactlyOnceWith(DATA[0], expect.objectContaining({
+      currentTarget: row, target: row, metaKey: true, shiftKey: true, altKey: true, ctrlKey: true,
+    }));
+  });
+
+  it("supports keyboard row presses while disabled rows and cell controls stay independent", () => {
+    const onRowPress = vi.fn();
+    const inspect = vi.fn();
+    const actionColumns = helper.columns([
+      helper.accessor("name", { header: "Name" }),
+      helper.display({ id: "inspect", header: "Inspect", cell: () => <Button onPress={inspect}>Inspect</Button> }),
+    ]);
+    render(<DataTable aria-label="People" data={DATA} columns={actionColumns} onRowPress={onRowPress} isRowDisabled={row => row.id === "2"} />);
+    const row = screen.getByRole("rowheader", { name: "Ada" }).closest("tr")!;
+    row.focus();
+    fireEvent.keyDown(row, { key: "Enter", shiftKey: true });
+    fireEvent.keyUp(row, { key: "Enter", shiftKey: true });
+    expect(onRowPress).toHaveBeenCalledExactlyOnceWith(DATA[0], expect.objectContaining({ currentTarget: row, pointerType: "keyboard", shiftKey: true }));
+    onRowPress.mockClear();
+    fireEvent.click(within(row).getByRole("button", { name: "Inspect" }));
+    expect(inspect).toHaveBeenCalledOnce();
+    fireEvent.click(screen.getByRole("rowheader", { name: "Grace" }).closest("tr")!);
+    expect(onRowPress).not.toHaveBeenCalled();
+  });
+
+  it("forwards a press on a data cell with the containing row as the trigger", () => {
+    const onRowPress = vi.fn();
+    render(<DataTable aria-label="People" data={DATA} columns={columns} onRowPress={onRowPress} />);
+    const cell = screen.getByRole("gridcell", { name: "Engineer" });
+    fireEvent.click(cell, { ctrlKey: true });
+    expect(onRowPress).toHaveBeenCalledExactlyOnceWith(DATA[0], expect.objectContaining({ currentTarget: cell.closest("tr"), ctrlKey: true }));
+  });
+
+  it("pins a designated data row at the bottom and keeps its first cell aligned", () => {
+    render(<DataTable aria-label="People" data={DATA} columns={columns} stickyHeader stickyFirstColumn stickyBottomRowId="3" />);
+    const total = screen.getByRole("rowheader", { name: "Alan" });
+    expect(total).toHaveClass("sticky", "bottom-0", "z-30", "bg-background");
+    expect(total).toHaveStyle({ left: "0px" });
+    expect(screen.getByRole("gridcell", { name: "Research" })).toHaveClass("sticky", "bottom-0", "z-20", "bg-background");
+    expect(screen.getByRole("rowheader", { name: "Ada" })).not.toHaveClass("bottom-0");
+  });
+
   it("separates row and column collection keys while callbacks retain domain IDs", () => {
     const onRowAction = vi.fn(), onRowSelectionChange = vi.fn();
     const view = render(<DataTable aria-label="Collision" data={[{ id: "name", name: "Name row", role: "Lead" }]} columns={columns} selectable rowSelection={{ name: true }} onRowSelectionChange={onRowSelectionChange} onRowAction={onRowAction} />);

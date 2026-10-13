@@ -48,6 +48,7 @@ Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
 | `banner` | `ReactNode` |  |  |
 | `breadcrumb` | `ReactNode` |  | Parent trail ending in the record ID. The breadcrumb owns identity. |
 | `comments` | `ReactNode` |  | Chronological activity after the content sections; the composer follows the newest entry. |
+| `embedded` | `boolean` | `false` | Render inside an existing overlay; the host owns focus, scrolling and keyboard events. |
 | `expanded` | `boolean` |  |  |
 | `footer` | `ReactNode` |  |  |
 | `mode` | `"view" \| "create"` | `"view"` |  |
@@ -161,6 +162,11 @@ A title value; bind changes in the consuming app.
   "properties": {
     "isOpen": {
       "type": "boolean"
+    },
+    "embedded": {
+      "type": "boolean",
+      "description": "Render inside an existing overlay; the host owns focus, scrolling and keyboard events.",
+      "default": false
     },
     "recordType": {
       "type": "string"

@@ -26,6 +26,7 @@ import {
   TableBody,
   TableFooter,
   TableHeader,
+  type PressEvent,
   type Selection,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
@@ -49,6 +50,9 @@ export type DataTableFeatures = typeof features;
 
 /** Domain row metadata carried unchanged to the accessible grid row. */
 export type DataTableDataAttributes = Record<`data-${string}`, string | number | boolean | undefined>;
+
+/** React Aria pointer/keyboard press, with the activated row available to trigger-dependent callers. */
+export type DataTableRowPressEvent = PressEvent & { currentTarget: HTMLTableRowElement };
 
 /** One totals cell; spans allow a leading label to cover multiple columns. */
 export interface DataTableFooterCell {
@@ -100,6 +104,8 @@ export interface DataTableProps<TData extends { id: string }> {
   stickyFirstColumn?: boolean;
   /** Pin headers inside the scroll area. Set a max height with scrollClassName. */
   stickyHeader?: boolean;
+  /** Pin a designated data row's cells at the bottom of the scroll area (for ledger totals). */
+  stickyBottomRowId?: string;
   /** Layout classes for the table scroll area, for example max-h-80. */
   scrollClassName?: string;
   /** First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. */
@@ -112,6 +118,10 @@ export interface DataTableProps<TData extends { id: string }> {
   loadingRows?: number;
   /** Activate a record through React Aria pointer/keyboard row actions. */
   onRowAction?: (row: TData) => void;
+  /** Row press with modifier keys and its DOM row. Prefer onRowAction when no event is needed. */
+  onRowPress?: (row: TData, event: DataTableRowPressEvent) => void;
+  /** Disable interactions on auxiliary data rows such as totals and empty placeholders. */
+  isRowDisabled?: (row: TData) => boolean;
   /** Content before a visible row; return null when it continues the previous group. Spans every column. */
   renderGroupHeader?: (row: TData, previousRow: TData | undefined) => ReactNode;
   /** Full-width content after a row; return null while collapsed. Expansion state stays with the owner. */
@@ -180,12 +190,15 @@ export function DataTable<TData extends { id: string }>({
   itemLabel,
   stickyFirstColumn = false,
   stickyHeader = false,
+  stickyBottomRowId,
   scrollClassName,
   firstColumnWidth,
   emptyState,
   loading = false,
   loadingRows = 5,
   onRowAction,
+  onRowPress,
+  isRowDisabled,
   renderGroupHeader,
   renderRowDetails,
   rowDataAttributes,
@@ -377,6 +390,8 @@ export function DataTable<TData extends { id: string }>({
               const groupHeader = renderGroupHeader?.(row.original, rows[rowIndex - 1]?.original);
               const details = renderRowDetails?.(row.original);
               const columnCount = (headerGroup?.headers.length ?? 0) + (selectable ? 1 : 0);
+              const disabled = isRowDisabled?.(row.original) ?? false;
+              const stickyBottom = row.original.id === stickyBottomRowId;
               return [
               groupHeader != null && groupHeader !== false ? <Row key={`${auxiliaryRowPrefix}-group-${row.id}`} id={`${auxiliaryRowPrefix}-group-${row.id}`} data-slot="data-table-group" isDisabled>
                 <Cell colSpan={columnCount} className="border-b border-border bg-muted px-3 py-2 text-xs font-medium text-foreground-secondary">{groupHeader}</Cell>
@@ -385,14 +400,17 @@ export function DataTable<TData extends { id: string }>({
                 {...rowDataAttributes?.(row.original)}
                 key={row.id}
                 id={rowKey(row.id)}
+                isDisabled={disabled}
+                onAction={onRowPress && !disabled ? () => undefined : undefined}
+                onPress={onRowPress && !disabled ? (event) => onRowPress(row.original, Object.assign(event, { currentTarget: event.target as HTMLTableRowElement })) : undefined}
                 className={cn(
                   "group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
                   "hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected",
-                  onRowAction && "cursor-pointer pressed:bg-background-active",
+                  !disabled && (onRowAction || onRowPress) && "cursor-pointer pressed:bg-background-active",
                 )}
               >
                 {selectable ? (
-                  <Cell style={selectionStyle} className={cn("w-10 border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}>
+                  <Cell style={selectionStyle} className={cn("w-10 border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyBottom && "sticky bottom-0 z-20 bg-background", stickyFirstColumn && stickyBottom && "z-30")}>
                     <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={`Select ${row.id}`}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span
@@ -424,6 +442,8 @@ export function DataTable<TData extends { id: string }>({
                         stickyFirstColumn && "whitespace-nowrap",
                         index === 0 && stickyFirstColumn && stickyCellClassName,
                         index === 0 && showShadow && stickyShadowClassName,
+                        stickyBottom && "sticky bottom-0 z-20 bg-background",
+                        index === 0 && stickyFirstColumn && stickyBottom && "z-30",
                       )}
                     >
                       {truncate ? (

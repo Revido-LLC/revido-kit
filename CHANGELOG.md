@@ -1,5 +1,11 @@
 # @revido-llc/kit
 
+## 0.1.1
+
+### Patch Changes
+
+- Editor `templateHeadings` (create mode): description-template section headings are protected and show a guidance line, so required sections stay in place while the body is written. `RecordDrawer` `embedded` renders the record inline (inside another surface) instead of in its own peek, and renders nothing when closed. `DataTable` gains `onRowPress` (row press with modifier keys and the row element, for open-in-new-tab style callers), `isRowDisabled` for auxiliary rows such as totals, and `stickyBottomRowId` to pin a totals row while the table scrolls. Brings staging's description templates and ledger row actions onto the Kit.
+
 ## 0.1.0
 
 First published release on GitHub Packages (`@revido-llc/kit`, restricted). Everything the ERP and client apps need: tokens and themes, React Aria components, record drawer and editor, the `/manifest`, `/agent` and `/compose` entries, and the `/design` hub data.

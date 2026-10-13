@@ -5,6 +5,10 @@
  * a client project would use them. kit.spec.ts asserts on the data-testids.
  */
 import { useState } from "react";
+import { kitExamples } from "@revido-llc/kit/examples";
+import registry from "@revido-llc/kit/registry.json";
+import docs from "@revido-llc/kit/docs.json";
+import recipe from "@revido-llc/kit/r.json";
 import { manifest } from "@revido-llc/kit/manifest";
 import { KitRenderer, validateSpec, type PageSpec } from "@revido-llc/kit/compose";
 import {
@@ -55,6 +59,7 @@ const INVALID_PAGE: PageSpec = {
 export function Demo() {
   const [picked, setPicked] = useState("nothing");
   const [filters, setFilters] = useState<FilterValue>({});
+  if (!kitExamples.button || !registry.components.length || !docs.components.button || !recipe) throw new Error("Missing published hub subpaths");
   return (
     <div className="flex gap-6 p-6">
       <div className="flex h-72 overflow-hidden rounded-card border border-border">

@@ -6,8 +6,8 @@ AA in light and dark. The live reference is the team-only hub at `/design`;
 agents read `src/generated/llms.txt` and `src/generated/docs/<component>.md`.
 
 > Published privately to **GitHub Packages** as `@revido-llc/kit`. Inside this
-> monorepo the ERP consumes the TypeScript source instead (instant HMR); every
-> change is also verified as a packed tarball in a fresh Next.js and Vite app
+> monorepo `apps/web` and `apps/mcp-api` consume the same **exact pinned registry
+> version**, just like client apps. Every change is verified as a packed tarball in a fresh Next.js and Vite app
 > (`pnpm --filter @revido-llc/kit smoke`, CI job `kit-package`).
 
 ## Install
@@ -29,13 +29,50 @@ GitHub Packages in the app's `.npmrc`:
   `NODE_AUTH_TOKEN`.
 
 ```bash
-pnpm add @revido-llc/kit lucide-react motion
+pnpm add -E @revido-llc/kit@0.1.0
+pnpm add lucide-react motion
 pnpm add -D tailwindcss @tailwindcss/postcss   # or @tailwindcss/vite
 ```
 
 Peers: React 19, `lucide-react`, `motion`, Tailwind CSS v4 (and Next.js 16 for
 the `/next` entries). Don't install `react-aria-components` separately — the
 Kit pins it; a second copy breaks overlay triggers.
+
+## Registry pins and local development
+
+After a version is published, run `pnpm kit:pin <x.y.z>` at the repository root.
+It updates both consumers, installs, and verifies the GitHub Packages tarball
+and matching lockfile pins. `pnpm kit:pin <x.y.z> --dry-run` previews without
+changing files or installing. Do not run a real pin before that version exists.
+The production guard rejects ranges, workspace links and mismatched pins.
+
+For live Kit edits, run `pnpm kit:dev`; this temporarily switches both consumers
+to `workspace:*`. Next.js enables source transpilation only in this mode.
+`pnpm kit:dev --off` restores the exact saved registry pins and lockfile, then
+installs with `--frozen-lockfile`. It preserves unrelated manifest edits and
+refuses to overwrite a lockfile changed by another dependency operation.
+Do not commit development mode. Both commands support `--dry-run`.
+
+Before local installs, source `. ./scripts/kit-install-auth.sh`. It preserves
+an injected `NODE_AUTH_TOKEN`, otherwise silently exports the owner's
+`gh auth token`. Devbox, setup and `/doctor` use this helper. If neither works,
+it reports the required `read:packages` access without printing credentials.
+Railway's portal service needs `NODE_AUTH_TOKEN` in its build variables;
+mcp-api passes the variable as an install-stage Docker ARG (or BuildKit secret),
+writes a temporary `.npmrc`, and removes it in the same RUN. The final image
+contains no auth ARG, ENV or `.npmrc`.
+
+Staging publishes unpublished Kit versions with tag `next` after Changesets
+has prepared the version. Pending changesets and already-published versions
+skip publication. Main promotes `latest` to the exact version the ERP pins;
+it never rebuilds the package.
+
+The `/design` hub and MCP resolve their data from the installed package:
+`/examples`, `/registry.json`, `/docs.json`, `/r.json`, `/manifest.json`,
+`/tokens.json`, `/llms.txt`, and `/docs/<component>.md`. The ERP drawer fixture
+uses `/examples/record-drawer`. Server tools use
+`/editor/codec`, `/compose/validate-spec`, `/compose/adapters` and
+`/agent/validate-command` without loading React UI.
 
 ## Setup
 
@@ -112,7 +149,8 @@ rewrites.
 
 ## For coding agents
 
-Start with `src/generated/llms.txt` and the component Markdown at `/design`.
+Start with `@revido-llc/kit/llms.txt` and `@revido-llc/kit/docs/<component>.md`
+(resolved through the installed package), or the matching component Markdown at `/design`.
 When the Revido MCP gateway is connected, use `search_kit`,
 `get_kit_component`, `get_kit_tokens`, and `validate_kit_snippet` to look up
 components and tokens and check UI snippets. Run `validate_kit_snippet` (or the

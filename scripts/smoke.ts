@@ -38,9 +38,9 @@ function fail(problems: string[]): never {
 
 function checkTarball(tgz: string) {
   const entries = output("tar", ["-tzf", tgz]).trim().split("\n");
-  const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|dist\/.+\.(js|d\.ts|css|json)|eslint\/(index|restrictions)\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
+  const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|dist\/.+\.(js|d\.ts|css|json|md|txt)|eslint\/(index|restrictions)\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
   const problems = entries.filter((e) => !allowed.test(e)).map((e) => `unexpected file in tarball: ${e}`);
-  for (const must of ["package/dist/compose/index.js", "package/dist/compose/index.d.ts", "package/dist/compose/editor-component-map.js", "package/dist/compose/editor-component-map.d.ts", "package/dist/agent/index.js", "package/dist/agent/index.d.ts", "package/dist/manifest/index.js", "package/dist/generated/manifest.json", "package/dist/index.js", "package/dist/editor/index.js", "package/dist/editor/index.d.ts", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/eslint/restrictions.js", "package/eslint/restrictions.d.ts", "package/fonts/InterVariable.woff2"]) {
+  for (const must of ["package/dist/generated/examples.js", "package/dist/generated/examples.d.ts", "package/dist/generated/registry.json", "package/dist/generated/docs/index.json", "package/dist/generated/docs/button.md", "package/dist/generated/r.json", "package/dist/generated/llms.txt", "package/dist/compose/index.js", "package/dist/compose/index.d.ts", "package/dist/compose/editor-component-map.js", "package/dist/compose/editor-component-map.d.ts", "package/dist/agent/index.js", "package/dist/agent/index.d.ts", "package/dist/manifest/index.js", "package/dist/generated/manifest.json", "package/dist/index.js", "package/dist/editor/index.js", "package/dist/editor/index.d.ts", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/eslint/restrictions.js", "package/eslint/restrictions.d.ts", "package/fonts/InterVariable.woff2"]) {
     if (!entries.includes(must)) problems.push(`tarball is missing ${must}`);
   }
 
@@ -51,14 +51,16 @@ function checkTarball(tgz: string) {
   const targets = JSON.stringify(manifest.exports);
   if (targets.includes("./src/")) problems.push("packed exports still point at src/ (was it packed with npm instead of pnpm?)");
   if (manifest.private) problems.push("packed manifest is private");
-  if (targets.includes("examples") || targets.includes("registry.json")) problems.push("hub-only entries were published");
+  for (const subpath of ["./examples", "./registry.json", "./docs.json", "./r.json", "./llms.txt", "./docs/*"]) {
+    if (!manifest.exports[subpath]) problems.push(`published hub entry missing: ${subpath}`);
+  }
   if (JSON.stringify({ ...manifest.dependencies, ...manifest.peerDependencies }).includes("workspace:")) {
     problems.push("workspace: ranges leaked into the published manifest");
   }
   if (problems.length) fail(problems);
 
   run(join(BIN, "publint"), ["--strict"], { cwd: join(extract, "package") });
-  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./compose", "./compose/editor", "./agent", "./manifest", "./editor", "./tokens", "./next", "./next/font", "./email", "./eslint", "./eslint/restrictions"]);
+  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./examples", "./examples/record-drawer", "./compose", "./compose/validate-spec", "./compose/adapters", "./compose/editor", "./agent", "./agent/validate-command", "./manifest", "./editor", "./editor/codec", "./tokens", "./next", "./next/font", "./email", "./eslint", "./eslint/restrictions"]);
 }
 
 function checkLint(nextDir: string) {
@@ -87,6 +89,14 @@ function stageFixture(name: "next" | "vite", tgz: string) {
   cpSync(join(SMOKE, "shared/demo.tsx"), join(dir, name === "next" ? "app/demo.tsx" : "src/demo.tsx"));
   const pkgPath = join(dir, "package.json");
   writeFileSync(pkgPath, readFileSync(pkgPath, "utf8").replace("KIT_TARBALL", tgz));
+  // The hub entry includes editor examples, so install its optional peers only
+  // in these hub fixtures. Core isolation is checked separately below.
+  const fixture = JSON.parse(readFileSync(pkgPath, "utf8"));
+  const kit = JSON.parse(readFileSync(join(KIT, "package.json"), "utf8"));
+  for (const [name, version] of Object.entries(kit.peerDependencies)) {
+    if (name.startsWith("@tiptap/")) fixture.dependencies[name] = version;
+  }
+  writeFileSync(pkgPath, JSON.stringify(fixture, null, 2) + "\n");
   return dir;
 }
 
@@ -110,8 +120,6 @@ function nodeChecks(nextDir: string, viteDir: string) {
       }
     \`), import.meta.url);
     const require = createRequire(import.meta.url);
-    try { require.resolve("@tiptap/core"); throw new Error("Compose smoke must run without TipTap installed"); }
-    catch (error) { if (error.code !== "MODULE_NOT_FOUND") throw error; }
     const { manifest } = await import("@revido-llc/kit/manifest");
     const { validateSpec, KitRenderer } = await import("@revido-llc/kit/compose");
     const { createElement } = await import("react");
@@ -126,11 +134,19 @@ function nodeChecks(nextDir: string, viteDir: string) {
   `;
   // Plain Node ESM: every relative import must be fully specified.
   const script = `
-    import { createRequire } from "node:module";
+    import { createRequire, register } from "node:module";
+    register("data:text/javascript," + encodeURIComponent(\`
+      export async function resolve(specifier, context, nextResolve) {
+        if (specifier.startsWith("@tiptap/")) throw new Error("Core must not load TipTap: " + specifier);
+        return nextResolve(specifier, context);
+      }
+    \`), import.meta.url);
     const require = createRequire(import.meta.url);
-    try { require.resolve("@tiptap/core"); throw new Error("Core smoke must run without TipTap installed"); }
-    catch (error) { if (error.code !== "MODULE_NOT_FOUND") throw error; }
     const { manifest, getComponent, extendManifest } = await import("@revido-llc/kit/manifest");
+    await import("@revido-llc/kit/editor/codec");
+    await import("@revido-llc/kit/compose/validate-spec");
+    await import("@revido-llc/kit/compose/adapters");
+    await import("@revido-llc/kit/agent/validate-command");
     if (manifest.schemaVersion !== 1 || getComponent("Editor").import !== "@revido-llc/kit/editor") throw new Error("Manifest entry is incomplete");
     if (extendManifest(manifest, []).components.length !== manifest.components.length) throw new Error("Manifest extension failed");
     const { readFileSync } = await import("node:fs");
@@ -152,6 +168,21 @@ function nodeChecks(nextDir: string, viteDir: string) {
   } catch (error) {
     problems.push(`Node could not import the Kit's ESM entries: ${(error as { stderr?: Buffer }).stderr?.toString().split("\n").filter(Boolean).slice(0, 8).join("\n")}`);
   }
+  const hubScript = `
+    import { createRequire } from "node:module";
+    import { readFileSync } from "node:fs";
+    const require = createRequire(import.meta.url);
+    const { kitExamples } = await import("@revido-llc/kit/examples");
+    const { RecordDrawerShowcase } = await import("@revido-llc/kit/examples/record-drawer");
+    if (typeof RecordDrawerShowcase !== "function") throw new Error("Missing published record drawer showcase");
+    const registry = JSON.parse(readFileSync(require.resolve("@revido-llc/kit/registry.json"), "utf8"));
+    const docs = JSON.parse(readFileSync(require.resolve("@revido-llc/kit/docs.json"), "utf8"));
+    JSON.parse(readFileSync(require.resolve("@revido-llc/kit/r.json"), "utf8"));
+    if (!kitExamples || registry.components.length < 1 || !docs.components.button) throw new Error("Installed hub data is incomplete");
+    if (!readFileSync(require.resolve("@revido-llc/kit/llms.txt"), "utf8").includes("Revido Kit")) throw new Error("Missing llms.txt");
+    if (!readFileSync(require.resolve("@revido-llc/kit/docs/button.md"), "utf8").includes("Button")) throw new Error("Missing Markdown");
+  `;
+  execFileSync("node", ["--input-type=module", "-e", hubScript], { cwd: viteDir, stdio: "inherit" });
   const assets = readdirSync(join(viteDir, "dist/assets"));
   if (!assets.some((a) => a.endsWith(".woff2"))) problems.push("Vite did not emit the Inter woff2 files from css/fonts.css");
   if (problems.length) fail(problems);
@@ -172,10 +203,11 @@ function main() {
   run("npm", ["run", "build"], { cwd: viteDir });
 
   nodeChecks(nextDir, viteDir);
-  run(join(BIN, "playwright"), ["test", "-c", join(SMOKE, "playwright.config.ts")], {
-    cwd: KIT,
-    env: { ...process.env, SMOKE_DIR: TMP },
-  });
+  if (!process.argv.includes("--no-browser")) {
+    run(join(BIN, "playwright"), ["test", "-c", join(SMOKE, "playwright.config.ts")], {
+      cwd: KIT, env: { ...process.env, SMOKE_DIR: TMP },
+    });
+  } else console.log("[kit smoke] browser/server stage skipped (--no-browser)");
   console.log("\n[kit smoke] ✓ the packed Kit works in Next.js and Vite");
 }
 

@@ -29,7 +29,7 @@ GitHub Packages in the app's `.npmrc`:
   `NODE_AUTH_TOKEN`.
 
 ```bash
-pnpm add -E @revido-llc/kit@0.1.0
+pnpm add -E @revido-llc/kit@0.1.1
 pnpm add lucide-react motion
 pnpm add -D tailwindcss @tailwindcss/postcss   # or @tailwindcss/vite
 ```

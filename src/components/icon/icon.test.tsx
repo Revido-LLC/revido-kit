@@ -92,6 +92,25 @@ describe("Icon", () => {
 });
 
 describe("IconTile", () => {
+  it("preserves stored entity colors through scoped variables without changing semantic defaults", () => {
+    const { rerender } = render(<IconTile as={Inbox} label="Module" colors={{ background: "#4460e620", foreground: "#4460e6" }} />);
+    const tile = screen.getByRole("img", { name: "Module" });
+    expect((tile as HTMLElement).style.getPropertyValue("--icon-tile-background")).toBe("#4460e620");
+    expect((tile as HTMLElement).style.getPropertyValue("--icon-tile-foreground")).toBe("#4460e6");
+    expect(tile).toHaveClass("bg-(--icon-tile-background)");
+    expect(tile.querySelector("svg")).toHaveClass("text-(--icon-tile-foreground)");
+    rerender(<IconTile as={Inbox} label="Module" tone="primary" />);
+    expect(tile).toHaveClass("bg-primary-subtle");
+    expect((tile as HTMLElement).style.getPropertyValue("--icon-tile-background")).toBe("");
+  });
+
+  it("renders an 8px stored-color dot without a glyph and labels it once", () => {
+    render(<IconTile label="Client portal module" variant="dot" colors={{ background: "#4460e6" }} />);
+    const dot = screen.getByRole("img", { name: "Client portal module" });
+    expect(dot).toHaveClass("size-2", "rounded-pill", "bg-(--icon-tile-background)");
+    expect(dot.querySelector("svg")).toBeNull();
+    expect(screen.getAllByRole("img")).toHaveLength(1);
+  });
   it("resolves registered names while labeling the tile only once", () => {
     render(<IconTile name="inbox" label="Inbox" tone="info" />);
     const tile = screen.getByRole("img", { name: "Inbox" });

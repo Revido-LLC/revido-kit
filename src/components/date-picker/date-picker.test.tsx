@@ -5,6 +5,7 @@ import { I18nProvider } from "react-aria-components";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DatePicker, DateRangePicker } from "./date-picker";
 import { meta } from "./date-picker.examples";
+import { parseDateTime, type CalendarDateTime } from "./index";
 
 afterEach(cleanup);
 
@@ -12,6 +13,20 @@ const segmentText = (group: HTMLElement) =>
   Array.from(group.querySelectorAll('[data-type]'), (segment) => segment.textContent).join("");
 
 describe("DatePicker", () => {
+  it("accepts the public local date-time parser and edits minutes without dropping the date/hour", () => {
+    const value: CalendarDateTime = parseDateTime("2026-10-10T14:30");
+    const onChange = vi.fn();
+    render(<I18nProvider locale="en-US"><DatePicker label="Introduction at" value={value} granularity="minute" hourCycle={24} onChange={onChange} /></I18nProvider>);
+    expect(screen.getByRole("spinbutton", { name: /hour/i })).toHaveTextContent("14");
+    const minute = screen.getByRole("spinbutton", { name: /minute/i });
+    expect(minute).toHaveTextContent("30");
+    fireEvent.keyDown(minute, { key: "ArrowUp" });
+    expect(onChange).toHaveBeenCalledWith(parseDateTime("2026-10-10T14:31"));
+  });
+
+  it("rejects timezone-suffixed input to the local date-time parser", () => {
+    expect(() => parseDateTime("2026-10-10T14:30Z")).toThrow();
+  });
   it("commits the selected calendar value once when ghost editing closes, and commits null for Clear", () => {
     const commit = vi.fn();
     render(<DatePicker aria-label="QA due" variant="ghost" defaultValue={parseDate("2026-10-09")} onCommit={commit} />);
@@ -218,6 +233,18 @@ describe("DatePicker", () => {
 });
 
 describe("DateRangePicker", () => {
+  it("uses one month on phones while preserving the complete selected range and callback", () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    try {
+      const onChange = vi.fn();
+      const range = { start: parseDate("2026-10-01"), end: parseDate("2026-10-31") };
+      render(<DateRangePicker label="Period" value={range} onChange={onChange} />);
+      fireEvent.click(screen.getByRole("button"));
+      expect(within(screen.getByRole("dialog")).getAllByRole("grid")).toHaveLength(1);
+      expect(screen.getByRole("group", { name: "Quick ranges" })).toHaveClass("grid-cols-2", "sm:flex-col");
+      expect(onChange).not.toHaveBeenCalled();
+    } finally { vi.unstubAllGlobals(); }
+  });
   it("exposes the full ghost range on keyboard focus when its value is truncated", async () => {
     render(<DateRangePicker aria-label="Dates" variant="ghost" defaultValue={{ start: parseDate("2026-10-01"), end: parseDate("2026-10-03") }} />);
     const trigger = screen.getByRole("button", { name: "Dates" });

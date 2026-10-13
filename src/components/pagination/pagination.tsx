@@ -20,6 +20,8 @@ export interface PaginationProps extends HTMLAttributes<HTMLDivElement> {
   pageSize?: number;
   /** Called before onPageChange(1) when the size changes. */
   onPageSizeChange?: (pageSize: number) => void;
+  /** Atomic page/size update for URL state. Use instead of separate callbacks. */
+  onPaginationChange?: (pagination: { page: number; pageSize: number }) => void;
   /** Shows a Kit Select when supplied. */
   pageSizeOptions?: number[];
   /** Plural noun used in the range summary. @default "rows" */
@@ -41,7 +43,7 @@ function pageWindow(page: number, count: number): Array<number | "ellipsis"> {
 /**
  * A shared footer for paginated tables and lists: range or selection at the
  * left, compact page controls at the right. Hides when there is only one
- * page and no selection. Container queries collapse numbers to page / count.
+ * page, no selection and no size picker. Container queries collapse numbers to page / count.
  *
  * Use for finite result sets, rather than infinite scrolling. Pages are
  * one-based; controlled owners should update page and pageSize together.
@@ -54,6 +56,7 @@ export function Pagination({
   onPageChange,
   pageSize,
   onPageSizeChange,
+  onPaginationChange,
   pageSizeOptions,
   itemLabel = "rows",
   selectedCount = 0,
@@ -74,10 +77,12 @@ export function Pagination({
   function changePage(next: number) {
     if (next < 1 || next > count || next === current) return;
     if (page === undefined) setInternalPage(next);
+    onPaginationChange?.({ page: next, pageSize: size });
     onPageChange?.(next);
   }
 
-  if (count === 1 && selectedCount === 0) return null;
+  const hasSizePicker = !compact && pageSizeOptions?.some((option) => option > 0);
+  if (count === 1 && selectedCount === 0 && !hasSizePicker) return null;
 
   return (
     <div {...props} ref={ref} data-slot="pagination" className={cn("@container/pagination w-full min-w-0", className)}>
@@ -85,7 +90,7 @@ export function Pagination({
         <div data-slot="pagination-summary" className="flex min-w-0 items-center gap-1 text-foreground-tertiary">
           {selectedCount > 0 ? (
             <>
-              <span className="truncate">{selectedCount} selected</span>
+              <span className="truncate" title={`${selectedCount} selected`}>{selectedCount} selected</span>
               {onClearSelection ? (
                 <>
                   <span aria-hidden>·</span>
@@ -94,7 +99,7 @@ export function Pagination({
               ) : null}
             </>
           ) : (
-            <span className="truncate whitespace-nowrap">{start}–{end} of {total} {itemLabel}</span>
+            <span className="truncate whitespace-nowrap" title={`${start}–${end} of ${total} ${itemLabel}`}>{start}–{end} of {total} {itemLabel}</span>
           )}
         </div>
         <div className="flex shrink-0 items-center gap-1">
@@ -111,6 +116,7 @@ export function Pagination({
                 if (key === null || next <= 0 || next === size) return;
                 if (pageSize === undefined) setInternalPageSize(next);
                 if (page === undefined) setInternalPage(1);
+                onPaginationChange?.({ page: 1, pageSize: next });
                 onPageSizeChange?.(next);
                 onPageChange?.(1);
               }}

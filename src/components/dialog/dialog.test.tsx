@@ -37,6 +37,14 @@ function Example({ onOpenChange }: { onOpenChange?: (open: boolean) => void }) {
 }
 
 describe("Dialog", () => {
+  it("puts lightbox previews above ordinary dialogs while retaining dismissal", async () => {
+    const onOpenChange = vi.fn();
+    render(<Dialog isOpen layer="lightbox" aria-label="Image preview" onOpenChange={onOpenChange}><DialogBody>Preview</DialogBody></Dialog>);
+    expect(document.querySelector('[data-slot="dialog-overlay"]')).toHaveClass("z-lightbox");
+    expect(document.querySelector('[data-slot="dialog-overlay"]')).not.toHaveClass("z-dialog", "z-confirmation");
+    fireEvent.keyDown(screen.getByRole("dialog", { name: "Image preview" }), { key: "Escape" });
+    await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
+  });
   it("opens from its trigger with dialog semantics, title and description", () => {
     render(<Example />);
     expect(screen.queryByRole("dialog")).toBeNull();

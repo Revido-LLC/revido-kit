@@ -111,6 +111,11 @@ export const { meta, examples } = defineExamples(
           </div>
           <div className="flex flex-col gap-4 rounded-card border border-border p-4">
             <div className="flex items-center gap-3">
+              <IconTile as={Inbox} colors={{ background: "var(--primary-subtle)", foreground: "var(--primary-text)" }} />
+              <span className="text-body text-foreground">Client portal module</span>
+              <IconTile variant="dot" colors={{ background: "var(--primary)" }} label="Client portal module marker" />
+            </div>
+            <div className="flex items-center gap-3">
               <IconTile as={Settings} tone="primary" />
               <div><h3 className="text-body font-medium text-foreground">Workspace settings</h3><p className="text-xs text-foreground-tertiary">Manage members and preferences</p></div>
             </div>
@@ -121,7 +126,7 @@ export const { meta, examples } = defineExamples(
           </div>
         </div>
       ),
-      code: `<IconTile as={Settings} tone="primary" />\n<span>Workspace settings</span>\n\n<IconTile as={Bell} tone="success" variant="solid" shape="circle" />\n<span>Proposal approved</span>`,
+      code: `<IconTile as={Settings} tone="primary" />\n<span>Workspace settings</span>\n\n// Preserve stored identification colors; ordinary UI uses semantic tone.\n<IconTile as={Layers} colors={{ background: moduleBackground, foreground: moduleForeground }} />\n<IconTile variant="dot" colors={{ background: moduleColor }} />`,
     },
   ],
 );

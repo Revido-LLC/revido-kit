@@ -8,4 +8,5 @@ export {
   CardTitle,
   cardVariants,
   type CardProps,
+  type CardHeaderProps,
 } from "./card";

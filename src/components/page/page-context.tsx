@@ -10,6 +10,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { useMediaQuery } from "../../lib/use-media-query";
 
 /** What a page tells the bar: its title, item count and an optional accessory. */
 export interface PageRegistration {
@@ -41,19 +42,11 @@ const sameTrail = (a: PageRegistration["ancestors"], b: PageRegistration["ancest
 /** Labelled page actions in the bar from this width (Tailwind `md` — where the sidebar shows). */
 const DESKTOP_BAR = "(min-width: 768px)";
 
-function subscribeDesktop(onChange: () => void) {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return () => {};
-  const query = window.matchMedia(DESKTOP_BAR);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-const desktopSnapshot = () =>
-  typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(DESKTOP_BAR).matches;
 const noopSubscribe = () => () => {};
 
 /** True from `md` up (false on the server and before hydration). */
 export function useIsDesktopBar() {
-  return useSyncExternalStore(subscribeDesktop, desktopSnapshot, () => false);
+  return useMediaQuery(DESKTOP_BAR);
 }
 
 /** False on the server and during hydration, true afterwards. */

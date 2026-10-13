@@ -86,8 +86,8 @@ export interface DialogProps {
   size?: DialogSize;
   /** `center` (default) or `top` (15vh from the top — command palettes, search). */
   placement?: "center" | "top";
-  /** Layer tier. `confirmation` sits above other dialogs (AlertDialog uses it). */
-  layer?: "dialog" | "confirmation";
+  /** Layer tier. lightbox sits above dialogs/drawers; confirmation remains above it. */
+  layer?: "dialog" | "lightbox" | "confirmation";
   /** ARIA role. AlertDialog passes `alertdialog`. */
   role?: "dialog" | "alertdialog";
   /** Close when the backdrop is clicked. Default true. */
@@ -109,7 +109,8 @@ export interface DialogProps {
 /**
  * Modal dialog: a focused task or decision that blocks the page until done.
  * 10px radius, popover surface, dimmed backdrop, zoom/fade in (reduced motion:
- * none). Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
+ * none). CSS, not a motion spring: React Aria unmounts it the moment it closes,
+ * so the page is never left inert behind an exiting dialog. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
  * `DialogBody` and `DialogFooter`; `DialogClose` closes it.
  *
  * Put it inside a `DialogTrigger` next to its trigger button, or control it with
@@ -143,7 +144,7 @@ export function Dialog({
       data-slot="dialog-overlay"
       className={cn(
         "pointer-events-auto fixed inset-0 flex justify-center overflow-y-auto bg-overlay p-4",
-        layer === "confirmation" ? "z-confirmation" : "z-dialog",
+        layer === "confirmation" ? "z-confirmation" : layer === "lightbox" ? "z-lightbox" : "z-dialog",
         placement === "top" ? "items-start pt-[15vh]" : "items-center",
         "entering:animate-in entering:fade-in-0 exiting:animate-out exiting:fade-out-0",
         "duration-(--duration-base) ease-standard motion-reduce:animate-none",

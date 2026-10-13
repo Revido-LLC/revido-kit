@@ -80,6 +80,26 @@ describe("Pagination", () => {
     expect(onClearSelection).toHaveBeenCalledOnce();
   });
 
+  it("emits an atomic URL-state change for navigation and resizing", () => {
+    const onPaginationChange = vi.fn();
+    render(<Pagination total={100} page={3} pageSize={10} pageSizeOptions={[10, 25]} onPaginationChange={onPaginationChange} />);
+    fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+    expect(onPaginationChange).toHaveBeenCalledWith({ page: 4, pageSize: 10 });
+    onPaginationChange.mockClear();
+    const trigger = screen.getByRole("button", { name: /Rows per page/ });
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    fireEvent.keyUp(trigger, { key: "ArrowDown" });
+    fireEvent.click(screen.getByRole("option", { name: "Rows 25" }));
+    expect(onPaginationChange).toHaveBeenCalledOnce();
+    expect(onPaginationChange).toHaveBeenCalledWith({ page: 1, pageSize: 25 });
+  });
+
+  it("keeps the size picker available on one page and labels truncated summaries", () => {
+    render(<Pagination total={4} pageSize={25} pageSizeOptions={[2, 25]} />);
+    expect(screen.getByRole("button", { name: /Rows per page/ })).toBeInTheDocument();
+    expect(screen.getByText("1–4 of 4 rows")).toHaveAttribute("title", "1–4 of 4 rows");
+  });
+
   it("hides one-page and empty pagination when nothing is selected", () => {
     const view = render(<Pagination total={4} />);
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();

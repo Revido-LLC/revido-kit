@@ -15,6 +15,8 @@ optionally shown as "Sep 26th, 2026" or "26 Sep, 2026" when not editing
 
 Use for single dates in forms and filters (due date, invoice date). For a
 period use DateRangePicker; for an always-visible month use Calendar.
+For local timestamps use parseDateTime with granularity="minute" and the
+numeric display format; timestamp/timezone conversion stays in the app.
 
 ## When to use
 
@@ -68,10 +70,16 @@ period use DateRangePicker; for an always-visible month use Calendar.
 
 ## Examples
 
-### Date (nl-NL)
+### Dates and local timestamps
+
+CalendarDateTime supplies time segments with minute granularity. Keep existing timestamp-to-local conversion in the app; use numeric display to retain the visible time.
 
 ```tsx
-<DatePicker label="Due date" value={date} onChange={setDate} />
+import { DatePicker, parseDateTime, type CalendarDateTime } from "@revido-llc/kit";
+// Preserve the app's timestamp ↔ local conversion; parseDateTime accepts no timezone suffix.
+const value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : null;
+<DatePicker label="Introduction at" value={value} granularity="minute" hourCycle={24}
+  onChange={(next) => persistLocalDateTime(next?.toString() ?? null)} />
 ```
 
 ### Display formats

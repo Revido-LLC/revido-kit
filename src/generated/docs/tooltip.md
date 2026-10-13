@@ -10,7 +10,9 @@
 A short text hint for an icon-only or truncated control, optionally with its
 keyboard shortcut. Opens after 500ms of hover or on keyboard focus.
 
-Wrap a single focusable trigger (Kit `Button`). Not for essential information
+Wrap one trigger. React Aria focus hooks wire native text and links (including router
+links that forward DOM props/ref), without adding a button or DOM wrapper.
+Not for essential information
 or interactive content — tooltips are invisible on touch; use a `Popover`.
 
 ## When to use
@@ -32,7 +34,7 @@ or interactive content — tooltips are invisible on touch; use a `Popover`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  | The trigger: a Kit `Button` (or any focusable React Aria element). |
+| `children` (required) | `ReactNode` |  | One trigger: Kit control, clipped text, native link, or a link component forwarding DOM props/ref. |
 | `content` (required) | `ReactNode` |  | Short label shown in the tooltip. |
 | `className` | `string` |  |  |
 | `closeDelay` | `number` | `0` | Delay before closing, ms. Default 0. |
@@ -64,6 +66,15 @@ Static component anatomy; bind events in the consuming app.
 <Tooltip content="Open draft"><Button>Open</Button></Tooltip>
 ```
 
+### Clipped text and links
+
+Text becomes focusable without an action role. Native or router links must forward DOM props and their ref.
+
+```tsx
+<Tooltip content={document.title}><span className="max-w-48 truncate">{document.title}</span></Tooltip>
+<Tooltip content="Open document"><Link href={href}>{document.title}</Link></Tooltip>
+```
+
 ## Tokens
 
 - `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
@@ -93,7 +104,7 @@ Static component anatomy; bind events in the consuming app.
   "properties": {
     "children": {
       "x-kit": "node",
-      "description": "The trigger: a Kit `Button` (or any focusable React Aria element)."
+      "description": "One trigger: Kit control, clipped text, native link, or a link component forwarding DOM props/ref."
     },
     "content": {
       "x-kit": "node",

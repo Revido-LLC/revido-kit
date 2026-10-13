@@ -8,6 +8,37 @@ import { AlertDialog } from "./alert-dialog";
 afterEach(cleanup);
 
 describe("AlertDialog", () => {
+  it("disables confirmation independently while Cancel and re-preview remain usable", () => {
+    const onConfirm = vi.fn(), onPreview = vi.fn();
+    const view = render(<AlertDialog isOpen isConfirmDisabled closeOnConfirm={false} title="Confirm preview?" description="Review the newest fingerprint." onConfirm={onConfirm}><Button onPress={onPreview}>Preview again</Button></AlertDialog>);
+    expect(screen.getByRole("button", { name: "Confirm" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Cancel" })).not.toBeDisabled();
+    expect(screen.getByRole("button", { name: "Preview again" })).not.toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+    expect(onConfirm).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Preview again" }));
+    expect(onPreview).toHaveBeenCalledOnce();
+    view.rerender(<AlertDialog isOpen closeOnConfirm={false} title="Confirm preview?" description="Preview is current." onConfirm={onConfirm} />);
+    fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+    expect(onConfirm).toHaveBeenCalledOnce();
+  });
+  it("disables both actions and Escape during app-owned pending work", () => {
+    const onConfirm = vi.fn(), onCancel = vi.fn();
+    render(<AlertDialog isOpen isPending title="Save?" description="Wait for persistence." onConfirm={onConfirm} onCancel={onCancel} />);
+    for (const button of screen.getAllByRole("button")) { expect(button).toBeDisabled(); fireEvent.click(button); }
+    fireEvent.keyDown(screen.getByRole("alertdialog"), { key: "Escape" });
+    expect(onConfirm).not.toHaveBeenCalled();
+    expect(onCancel).not.toHaveBeenCalled();
+  });
+  it("leaves a handled save failure open when the app owns successful dismissal", async () => {
+    const onOpenChange = vi.fn(), onConfirm = vi.fn(async () => {});
+    render(<AlertDialog defaultOpen closeOnConfirm={false} title="Save?" description="Retry if the save fails." onConfirm={onConfirm} onOpenChange={onOpenChange} />);
+    fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Confirm" })).not.toHaveAttribute("aria-busy", "true"));
+    expect(onConfirm).toHaveBeenCalledOnce();
+    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
   it("is an alertdialog named by its title and described by its description", () => {
     render(<AlertDialog isOpen title="Delete project?" description="This cannot be undone." danger />);
     const dialog = screen.getByRole("alertdialog", { name: "Delete project?" });

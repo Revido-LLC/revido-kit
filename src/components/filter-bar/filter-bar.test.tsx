@@ -54,6 +54,30 @@ const fieldsPane = () => within(screen.getByPlaceholderText("Filter…").closest
 const valuesPane = () => within(document.querySelector<HTMLElement>('[data-slot="filter-values"]')!);
 
 describe("FilterBar", () => {
+  it("disables triggers, chips and clear actions without emitting changes", () => {
+    const onChange = vi.fn();
+    render(<FilterBar fields={FIELDS} value={{ status: { values: ["doing"] } }} onChange={onChange} isDisabled />);
+    for (const button of screen.getAllByRole("button")) {
+      expect(button).toBeDisabled();
+      fireEvent.click(button);
+    }
+    expect(onChange).not.toHaveBeenCalled();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("disables an already-open picker when a request starts and blocks value changes", () => {
+    const onChange = vi.fn();
+    const value = { status: { values: ["doing"] } };
+    const view = render(<FilterBar fields={FIELDS} value={value} onChange={onChange} />);
+    press(screen.getByRole("button", { name: "Filter, 1 active" }));
+    view.rerender(<FilterBar fields={FIELDS} value={value} onChange={onChange} isDisabled />);
+    expect(screen.getByPlaceholderText("Filter…")).toBeDisabled();
+    expect(screen.getByPlaceholderText("Search status…")).toBeDisabled();
+    const todo = valuesPane().getByRole("option", { name: /Todo/ });
+    expect(todo).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(todo);
+    expect(onChange).not.toHaveBeenCalled();
+  });
   it("keeps the status leading consistent in a chip and checked value row", () => {
     render(<Harness initial={{ status: { values: ["doing"] } }} />);
     const chip = screen.getByRole("group", { name: /Status is In progress/ });

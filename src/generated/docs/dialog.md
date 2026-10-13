@@ -9,7 +9,8 @@
 
 Modal dialog: a focused task or decision that blocks the page until done.
 10px radius, popover surface, dimmed backdrop, zoom/fade in (reduced motion:
-none). Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
+none). CSS, not a motion spring: React Aria unmounts it the moment it closes,
+so the page is never left inert behind an exiting dialog. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
 `DialogBody` and `DialogFooter`; `DialogClose` closes it.
 
 Put it inside a `DialogTrigger` next to its trigger button, or control it with
@@ -43,7 +44,7 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 | `isDismissable` | `boolean` | `true` | Close when the backdrop is clicked. Default true. |
 | `isKeyboardDismissDisabled` | `boolean` |  | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
-| `layer` | `"dialog" \| "confirmation"` | `"dialog"` | Layer tier. `confirmation` sits above other dialogs (AlertDialog uses it). |
+| `layer` | `"dialog" \| "lightbox" \| "confirmation"` | `"dialog"` | Layer tier. lightbox sits above dialogs/drawers; confirmation remains above it. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
 | `overlayClassName` | `string` |  | Classes for the backdrop. |
 | `placement` | `"center" \| "top"` | `"center"` | `center` (default) or `top` (15vh from the top — command palettes, search). |
@@ -70,6 +71,16 @@ Open from code (e.g. a shortcut) with isOpen / onOpenChange — no trigger neede
 ```tsx
 const [open, setOpen] = useState(false);
 <Dialog isOpen={open} onOpenChange={setOpen} aria-label="Keyboard shortcuts">…</Dialog>
+```
+
+### Layered preview
+
+A lightbox stays above the record dialog; closing the preview returns focus to its trigger.
+
+```tsx
+<Dialog layer="lightbox" isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label="Attachment preview">
+  <DialogBody>{image}</DialogBody>
+</Dialog>
 ```
 
 ### Literal anatomy
@@ -145,9 +156,10 @@ Static component anatomy; bind events in the consuming app.
       "type": "string",
       "enum": [
         "dialog",
+        "lightbox",
         "confirmation"
       ],
-      "description": "Layer tier. `confirmation` sits above other dialogs (AlertDialog uses it).",
+      "description": "Layer tier. lightbox sits above dialogs/drawers; confirmation remains above it.",
       "default": "dialog"
     },
     "role": {

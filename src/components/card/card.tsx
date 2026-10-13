@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import type { ComponentProps } from "react";
+import type { ComponentProps, CSSProperties } from "react";
 import { cn } from "../../lib/cn";
 
 /** Card surface classes, exported for elements that must look like a Card. */
@@ -18,7 +18,23 @@ export const cardVariants = cva(
   },
 );
 
-export interface CardProps extends ComponentProps<"div">, VariantProps<typeof cardVariants> {}
+export interface CardProps extends ComponentProps<"div">, VariantProps<typeof cardVariants> {
+  /** Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens. */
+  colors?: { background: string; foreground: string };
+  /** Stored entity-identification edge. Width 2 or 3 uses the existing border scale. */
+  accent?: { color: string; width?: 2 | 3 };
+}
+
+export interface CardHeaderProps extends ComponentProps<"div"> {
+  /** Stored brand pair for a preview banner; the rest of the Card retains its semantic surface. */
+  colors?: { background: string; foreground: string };
+}
+
+function brandStyle(colors: CardProps["colors"], style: CSSProperties | undefined): CSSProperties | undefined {
+  return colors ? { ...style, "--card-brand-background": colors.background, "--card-brand-foreground": colors.foreground } as CSSProperties : style;
+}
+
+const brandClasses = "bg-(--card-brand-background) text-(--card-brand-foreground) [&_[data-slot=card-title]]:text-inherit [&_[data-slot=card-description]]:text-inherit";
 
 /**
  * A surface that groups related content: 8px radius, card background, 1px
@@ -35,26 +51,29 @@ export interface CardProps extends ComponentProps<"div">, VariantProps<typeof ca
  * Don't nest cards, and don't use one just to add a border around a list
  * (use a plain bordered container).
  */
-export function Card({ className, variant, ...props }: CardProps) {
+export function Card({ className, variant, colors, accent, style, ...props }: CardProps) {
   return (
     <div
       data-slot="card"
       data-variant={variant ?? "default"}
-      className={cn(cardVariants({ variant }), className)}
+      className={cn(cardVariants({ variant }), colors && brandClasses, accent && ["border-l-(--card-accent)", accent.width === 3 ? "border-l-3" : "border-l-2"], className)}
+      style={{ ...brandStyle(colors, style), ...(accent ? { "--card-accent": accent.color } : {}) } as CSSProperties}
       {...props}
     />
   );
 }
 
 /** Title row of a Card; puts a CardAction in a right-hand column automatically. */
-export function CardHeader({ className, ...props }: ComponentProps<"div">) {
+export function CardHeader({ className, colors, style, ...props }: CardHeaderProps) {
   return (
     <div
       data-slot="card-header"
       className={cn(
         "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6 pt-6 pb-4 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6",
+        colors && brandClasses,
         className,
       )}
+      style={brandStyle(colors, style)}
       {...props}
     />
   );

@@ -19,6 +19,7 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { kitLayerStyle } from "../../lib/overlay";
+import { useMediaQuery } from "../../lib/use-media-query";
 import { Calendar, RangeCalendar } from "../calendar/calendar";
 import { Button } from "../button/button";
 import { Tooltip } from "../tooltip/tooltip";
@@ -154,6 +155,8 @@ export interface DatePickerProps<T extends DateValue>
  *
  * Use for single dates in forms and filters (due date, invoice date). For a
  * period use DateRangePicker; for an always-visible month use Calendar.
+ * For local timestamps use parseDateTime with granularity="minute" and the
+ * numeric display format; timestamp/timezone conversion stays in the app.
  */
 export function DatePicker<T extends DateValue>({
   ref,
@@ -233,6 +236,7 @@ export interface DateRangePickerProps<T extends DateValue>
 /**
  * Start and end date segments in one field with a range-calendar popover.
  * Use for periods (reporting ranges, leave, sprint dates).
+ * Phones show one month with quick ranges above; larger forms show two months.
  */
 export function DateRangePicker<T extends DateValue>({
   ref,
@@ -248,6 +252,7 @@ export function DateRangePicker<T extends DateValue>({
   ...props
 }: DateRangePickerProps<T>) {
   const { locale } = useLocale();
+  const narrow = useMediaQuery("(max-width: 639px)");
   return (
     <AriaDateRangePicker<T>
       {...props}
@@ -289,7 +294,7 @@ export function DateRangePicker<T extends DateValue>({
                   <div role="group" aria-label="End date"><DateField slot="end"><FieldLabel>End</FieldLabel><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div>
                 </div> : null}
                 {/* One month keeps rail popovers within phone viewports; forms retain their two-month layout. */}
-                {variant === "ghost" ? <RangeCalendar /> : <RangeCalendar visibleMonths={2} presets />}
+                {variant === "ghost" ? <RangeCalendar /> : <RangeCalendar visibleMonths={narrow ? 1 : 2} presets />}
                 {variant === "ghost" ? <DatePopoverActions empty={state.value == null} invalid={state.isInvalid} onClear={() => { state.setValue(null); state.setOpen(false); }} onDone={() => state.setOpen(false)} /> : null}
               </Dialog>
             </Popover>

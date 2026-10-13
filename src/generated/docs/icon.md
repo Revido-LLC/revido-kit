@@ -79,8 +79,9 @@ An empty inbox, a settings row and a notification keep their meaning in nearby t
 <IconTile as={Settings} tone="primary" />
 <span>Workspace settings</span>
 
-<IconTile as={Bell} tone="success" variant="solid" shape="circle" />
-<span>Proposal approved</span>
+// Preserve stored identification colors; ordinary UI uses semantic tone.
+<IconTile as={Layers} colors={{ background: moduleBackground, foreground: moduleForeground }} />
+<IconTile variant="dot" colors={{ background: moduleColor }} />
 ```
 
 ## Tokens

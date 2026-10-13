@@ -1,13 +1,14 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import type { Ref } from "react";
+import { useMemo, type HTMLAttributes, type Ref } from "react";
 import {
   Button as AriaButton,
   Group,
   Input,
   NumberField as AriaNumberField,
   type NumberFieldProps as AriaNumberFieldProps,
+  useLocale,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import {
@@ -27,6 +28,13 @@ const stepButtonClassName = cn(
 );
 
 export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className" | "children" | "style">, FieldChromeProps {
+  /**
+   * Software keyboard on touch devices. Default: `decimal` when the format allows
+   * fractions, else `numeric` — chosen from the format, never the device, so the
+   * server and the browser render the same attribute (React Aria's device-based
+   * choice breaks hydration on phones and then sticks).
+   */
+  inputMode?: HTMLAttributes<HTMLInputElement>["inputMode"];
   ref?: Ref<HTMLDivElement>;
   /** Classes for the root (label + control + help). */
   className?: string;
@@ -64,14 +72,18 @@ export function NumberField({
   label,
   description,
   errorMessage,
+  inputMode,
   ...props
 }: NumberFieldProps) {
+  const { locale } = useLocale();
+  const keyboard = useMemo(() => inputMode ?? defaultInputMode(locale, props.formatOptions), [inputMode, locale, props.formatOptions]);
   return (
     <AriaNumberField {...props} ref={ref} data-slot="number-field" className={cn(fieldStyles.root, className)}>
       {label ? <FieldLabel>{label}</FieldLabel> : null}
       <Group className={cn(fieldControlVariants({ size }), showStepper && "pr-1", controlClassName)}>
         <Input
           placeholder={placeholder}
+          inputMode={keyboard}
           className={cn(fieldInputClassName, "tabular-nums", align === "end" && "text-right")}
         />
         {showStepper ? (
@@ -88,4 +100,10 @@ export function NumberField({
       <FieldHelp description={description} errorMessage={errorMessage} />
     </AriaNumberField>
   );
+}
+
+/** `decimal` when the number format allows fractions, else `numeric`. */
+function defaultInputMode(locale: string, formatOptions?: Intl.NumberFormatOptions): "decimal" | "numeric" {
+  const fractions = new Intl.NumberFormat(locale, formatOptions).resolvedOptions().maximumFractionDigits ?? 0;
+  return fractions > 0 ? "decimal" : "numeric";
 }

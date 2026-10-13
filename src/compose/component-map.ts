@@ -46,6 +46,7 @@ import { PageProvider } from "../components/page/page-context";
 import { PageCount, PageHeader, PageTitle } from "../components/page/page-header";
 import { Page, PageContent, PageInset, PageSummary } from "../components/page/page";
 import { Pagination } from "../components/pagination/pagination";
+import { CursorPagination } from "../components/pagination/cursor-pagination";
 import { Peek, PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader, PeekTitle } from "../components/peek/peek";
 import { Popover, PopoverTrigger } from "../components/popover/popover";
 import { ProgressPill } from "../components/progress-pill/progress-pill";
@@ -112,7 +113,7 @@ export const componentMap: ComponentMap = Object.freeze({
   ListView, Menu, MenuItem, MenuSection, MenuSeparator,
   MenuTrigger, Meter, Notice, NumberField, OptionItemContent, OptionLeadingContent, Page,
   PageBar, PageContent, PageCount, PageHeader, PageInset,
-  PageProvider, PageSummary, PageTitle, Pagination, Peek,
+  PageProvider, PageSummary, PageTitle, Pagination, CursorPagination, Peek,
   PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader,
   PeekTitle, Popover, PopoverTrigger, PriorityIcon, ProgressPill,
   PropertyEditor, PropertyField, PropertyGrid, PropertyLink, PropertyNumber,

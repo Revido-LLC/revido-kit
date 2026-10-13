@@ -455,7 +455,7 @@ function Presets({ presets }: { presets: RangePreset[] }) {
   const now = today(state.timeZone);
   const value = range.value;
   return (
-    <div role="group" aria-label="Quick ranges" data-slot="calendar-presets" className="flex w-36 shrink-0 flex-col gap-0.5 border-r border-border-subtle pr-2">
+    <div role="group" aria-label="Quick ranges" data-slot="calendar-presets" className="grid w-full shrink-0 grid-cols-2 gap-0.5 border-b border-border-subtle pb-2 sm:flex sm:w-36 sm:flex-col sm:border-r sm:border-b-0 sm:pr-2 sm:pb-0">
       {presets.map((preset) => {
         const { start, end } = preset.range(now);
         const active = !!value?.start && !!value.end && value.start.compare(start) === 0 && value.end.compare(end) === 0;
@@ -536,7 +536,7 @@ function CalendarBody({
   };
 
   return (
-    <div className="flex gap-3" onKeyDown={onKeyDown}>
+    <div className="flex flex-col gap-3 sm:flex-row" onKeyDown={onKeyDown}>
       {presets?.length ? <Presets presets={presets} /> : null}
       <div className="flex min-w-0 flex-col gap-3">
         <CalendarHeader view={view} setView={setView} />
@@ -623,7 +623,7 @@ export interface RangeCalendarProps<T extends DateValue>
   extends Omit<AriaRangeCalendarProps<T>, "className" | "children" | "style" | "visibleDuration">,
     CalendarExtras {
   /**
-   * Quick ranges in a column on the left. `true` uses `defaultRangePresets`
+   * Quick ranges on the left (two columns above the month on phones). `true` uses `defaultRangePresets`
    * (Today, Last 7/30 days, This/Last month, This quarter, Year to date);
    * pass your own list to translate or change them.
    */

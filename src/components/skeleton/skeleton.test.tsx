@@ -23,4 +23,29 @@ describe("Skeleton", () => {
     expect(el.className).toContain("rounded-pill");
     expect(el.className).not.toContain("rounded-control");
   });
+
+  it("matches list row height and exposes only the enclosing loading announcement", () => {
+    const { container } = render(<Skeleton variant="list" rows={2} />);
+    expect(container.firstChild).toHaveAttribute("aria-hidden", "true");
+    const rows = container.querySelectorAll('[data-slot="skeleton-row"]');
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveClass("h-row");
+    expect(container.querySelectorAll('[data-variant="block"]')).toHaveLength(6);
+  });
+
+  it("matches table header/cell counts and clamps invalid row/column counts", () => {
+    const view = render(<Skeleton variant="table" rows={2} columns={3} />);
+    expect(view.container.querySelectorAll('[data-slot="skeleton-header"]')).toHaveLength(1);
+    expect(view.container.querySelectorAll('[data-slot="skeleton-row"]')).toHaveLength(2);
+    expect(view.container.querySelectorAll('[data-variant="block"]')).toHaveLength(9);
+    view.rerender(<Skeleton variant="table" rows={0} columns={-1} />);
+    expect(view.container.querySelectorAll('[data-slot="skeleton-row"]')).toHaveLength(1);
+    expect(view.container.querySelectorAll('[data-variant="block"]')).toHaveLength(2);
+  });
+
+  it.each(["card", "stat"] as const)("uses semantic surface and card radius for the %s preset", (variant) => {
+    const { container } = render(<Skeleton variant={variant} />);
+    expect(container.firstChild).toHaveClass("rounded-card", "bg-background-raised", "border-border");
+    expect(container.querySelectorAll('[data-variant="block"]')).toHaveLength(3);
+  });
 });

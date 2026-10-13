@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { DialogTrigger } from "../dialog/dialog";
@@ -43,11 +44,13 @@ export const { meta, examples } = defineExamples(
       },
       holdDurationMs: { type: "number", default: 1200, min: 300, max: 5000, step: 100, description: "Hold time in ms (hold mode)" },
       title: { type: "text", default: "Delete this project?" },
+      isConfirmDisabled: { type: "boolean", default: false, description: "Block confirmation until the caller validates the preview" },
     },
-    playground: ({ danger, holdToConfirm, holdDurationMs, title }) => (
+    playground: ({ danger, holdToConfirm, holdDurationMs, title, isConfirmDisabled }) => (
       <DialogTrigger>
         <Button variant={danger ? "danger" : "primary"}>{danger ? "Delete" : "Publish"}</Button>
         <AlertDialog
+          isConfirmDisabled={isConfirmDisabled}
           title={title}
           description="Its tasks, files and time entries are removed for everyone. This can't be undone."
           danger={danger}
@@ -56,9 +59,10 @@ export const { meta, examples } = defineExamples(
         />
       </DialogTrigger>
     ),
-    playgroundCode: ({ danger, holdToConfirm, holdDurationMs, title }) => {
+    playgroundCode: ({ danger, holdToConfirm, holdDurationMs, title, isConfirmDisabled }) => {
       const attrs = [
         danger && "danger",
+        isConfirmDisabled && "isConfirmDisabled",
         `title=${JSON.stringify(title)}`,
         `description="Its tasks, files and time entries are removed for everyone. This can't be undone."`,
         holdToConfirm && 'confirmMode="hold"',
@@ -148,5 +152,20 @@ ${attrs.map((a) => `    ${a}`).join("\n")}
     },
 
     { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<DialogTrigger><Button variant="danger">Delete draft</Button><AlertDialog title="Delete draft?" description="This draft will be removed." danger onConfirm={() => {}} /></DialogTrigger>), code: "<AlertDialog title=\"Delete draft?\" description=\"This draft will be removed.\" danger />" },
+    {
+      name: "App-owned persistence",
+      description: "Both actions and Escape are disabled while saving. A handled failure stays open; the app closes only after persistence succeeds.",
+      render: () => <PersistenceExample />,
+      code: '<AlertDialog isOpen={open} onOpenChange={setOpen} isPending={pending} closeOnConfirm={false}\n  title="Delete file?" description="The file will be removed." onConfirm={async () => {\n    setPending(true);\n    try { await deleteFile(); setOpen(false); } catch (error) { showError(error); }\n    finally { setPending(false); }\n  }} />',
+    },
   ],
 );
+
+function PersistenceExample() {
+  const [open, setOpen] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState(false);
+  return <><Button variant="outline" onPress={() => { setError(false); setOpen(true); }}>Try a failed save</Button><AlertDialog isOpen={open} onOpenChange={setOpen} isPending={pending} closeOnConfirm={false} title="Save draft?" description="This fixture simulates a handled save failure." confirmLabel="Save" onConfirm={async () => { setPending(true); await wait(600); setError(true); setPending(false); }}>
+    {error ? <p role="alert" className="text-xs text-destructive">Could not save the sample. Retry or cancel.</p> : null}
+  </AlertDialog></>;
+}

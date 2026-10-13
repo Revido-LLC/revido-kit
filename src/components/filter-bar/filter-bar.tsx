@@ -53,7 +53,7 @@ export interface FilterField {
    * A free value instead of an option list (a number, a date): renders this
    * control in the picker and the chip. One value per field.
    */
-  renderValueControl?: (props: { value: string; onValueChange: (value: string) => void }) => ReactNode;
+  renderValueControl?: (props: { value: string; onValueChange: (value: string) => void; isDisabled: boolean }) => ReactNode;
   /** Label for a value that isn't one of `options` (free values, remote ids). */
   formatValue?: (value: string) => string;
   /** The view's baseline: these values don't count as an active filter (no chip, no count). */
@@ -117,6 +117,7 @@ function OptionList({
   inputRef,
   autoFocus = true,
   fill = false,
+  isDisabled = false,
 }: {
   field: FilterField;
   clause: FilterClause | undefined;
@@ -130,6 +131,7 @@ function OptionList({
   autoFocus?: boolean;
   /** Stretch to the parent's height (picker pane) instead of a 288px list. */
   fill?: boolean;
+  isDisabled?: boolean;
 }) {
   const [localQuery, setQuery] = useState("");
   const query = field.searchValue ?? localQuery;
@@ -137,23 +139,26 @@ function OptionList({
   const multiple = field.multiple !== false;
   if (field.renderValueControl) {
     return (
-      <div data-slot="filter-value-control" className={cn("flex flex-col gap-2 p-3", fill && "h-full min-h-0")}>
+      <fieldset disabled={isDisabled} data-slot="filter-value-control" className={cn("flex flex-col gap-2 p-3", fill && "h-full min-h-0")}>
         <span className="text-xs font-medium text-foreground-tertiary">{field.label}</span>
         {field.renderValueControl({
           value: selected[0] ?? "",
-          onValueChange: (next) => onSetValues(next ? [next] : []),
+          onValueChange: (next) => { if (!isDisabled) onSetValues(next ? [next] : []); },
+          isDisabled,
         })}
-      </div>
+      </fieldset>
     );
   }
   return (
     <Command shouldFilter={!field.onSearchChange} className={cn("bg-transparent", fill && "h-full min-h-0")}>
       <CommandInput
+        disabled={isDisabled}
         ref={inputRef}
         autoFocus={autoFocus}
         placeholder={`Search ${field.label.toLowerCase()}…`}
         value={query}
         onValueChange={(next) => {
+          if (isDisabled) return;
           setQuery(next);
           field.onSearchChange?.(next);
         }}
@@ -183,7 +188,7 @@ function OptionList({
                 leading={option.leading}
                 description={option.description}
                 shortcut={option.shortcut}
-                disabled={option.isDisabled}
+                disabled={isDisabled || option.isDisabled}
                 disabledReason={option.disabledReason}
                 tone={option.tone}
                 selectionMode={multiple ? "multiple" : "single"}
@@ -198,10 +203,10 @@ function OptionList({
       </CommandList>
       {field.pagination ? (
         <div className="flex h-9 shrink-0 items-center justify-end gap-1 border-t border-border-subtle px-2">
-          <Button variant="ghost" size="xs" disabled={!field.pagination.hasPrevious || field.loading} onPress={field.pagination.onPrevious} aria-label="Previous results">
+          <Button variant="ghost" size="xs" disabled={isDisabled || !field.pagination.hasPrevious || field.loading} onPress={field.pagination.onPrevious} aria-label="Previous results">
             Previous
           </Button>
-          <Button variant="ghost" size="xs" disabled={!field.pagination.hasNext || field.loading} onPress={field.pagination.onNext} aria-label="Next results">
+          <Button variant="ghost" size="xs" disabled={isDisabled || !field.pagination.hasNext || field.loading} onPress={field.pagination.onNext} aria-label="Next results">
             Next
           </Button>
         </div>
@@ -209,7 +214,7 @@ function OptionList({
       {selected.length > 0 && onClear ? (
         <div className="flex h-9 shrink-0 items-center justify-between border-t border-border-subtle px-3 text-xs text-foreground-tertiary">
           <span className="tabular-nums">{selected.length} selected</span>
-          <Button variant="ghost" size="xs" onPress={onClear}>
+          <Button variant="ghost" size="xs" disabled={isDisabled} onPress={onClear}>
             Clear
           </Button>
         </div>
@@ -228,10 +233,12 @@ function FieldPicker({
   fields,
   value,
   onChange,
+  isDisabled = false,
 }: {
   fields: readonly FilterField[];
   value: FilterValue;
   onChange: (next: FilterValue) => void;
+  isDisabled?: boolean;
 }) {
   // The right pane previews the field highlighted on the left (hover, arrows).
   const [activeId, setActiveId] = useState<string | undefined>(
@@ -277,6 +284,7 @@ function FieldPicker({
         className={cn("w-56 shrink-0 border-r border-border-subtle bg-transparent max-sm:w-full max-sm:border-r-0", drilled && "max-sm:hidden")}
       >
         <CommandInput
+          disabled={isDisabled}
           ref={fieldsInput}
           autoFocus
           placeholder="Filter…"
@@ -297,6 +305,7 @@ function FieldPicker({
                 const clause = value[field.id];
                 return (
                   <CommandItem
+                    disabled={isDisabled}
                     key={field.id}
                     value={fieldKey(field.id)}
                     keywords={[field.label]}
@@ -309,7 +318,7 @@ function FieldPicker({
                     className={cn(field.id === activeId && "bg-background-hover")}
                   >
                     <span className="flex w-full min-w-0 items-center gap-2">
-                      <span className="truncate">{field.label}</span>
+                      <span className="truncate" title={field.label}>{field.label}</span>
                       {isFieldActive(field, clause) ? (
                         <span className="ml-auto rounded-pill bg-primary-subtle px-1.5 text-2xs leading-4 text-primary-text tabular-nums">
                           {clause.values.length}
@@ -344,7 +353,7 @@ function FieldPicker({
                           isSelected={isSelected}
                           description={option.description}
                           shortcut={option.shortcut}
-                          disabled={option.isDisabled}
+                          disabled={isDisabled || option.isDisabled}
                           disabledReason={option.disabledReason}
                         >
                           {option.label}
@@ -359,6 +368,7 @@ function FieldPicker({
       </Command>
       <div data-slot="filter-values" className={cn("flex min-w-0 flex-1 flex-col", !drilled && "max-sm:hidden")}>
         <Button
+          disabled={isDisabled}
           variant="ghost"
           size="xs"
           onPress={() => {
@@ -371,6 +381,7 @@ function FieldPicker({
         </Button>
         {active ? (
           <OptionList
+            isDisabled={isDisabled}
             key={active.id}
             field={active}
             clause={value[active.id]}
@@ -393,7 +404,7 @@ function FieldPicker({
         data-slot="filter-picker-footer"
         className="flex h-10 shrink-0 items-center gap-2 border-t border-border-subtle px-2 text-xs text-foreground-tertiary"
       >
-        <Button variant="ghost" size="xs" disabled={activeCount === 0} onPress={() => onChange({})}>
+        <Button variant="ghost" size="xs" disabled={isDisabled || activeCount === 0} onPress={() => onChange({})}>
           Clear all filters{activeCount > 0 ? ` (${activeCount})` : ""}
         </Button>
         {active && isFieldActive(active, value[active.id]) ? (
@@ -401,7 +412,7 @@ function FieldPicker({
             <span className="ml-auto tabular-nums">
               {value[active.id]!.values.length} selected in {active.label}
             </span>
-            <Button variant="ghost" size="xs" onPress={() => clear(active)}>
+            <Button variant="ghost" size="xs" disabled={isDisabled} onPress={() => clear(active)}>
               Clear
             </Button>
           </>
@@ -423,11 +434,13 @@ function FilterChip({
   clause,
   onChange,
   onRemove,
+  isDisabled = false,
 }: {
   field: FilterField;
   clause: FilterClause;
   onChange: (next: FilterClause) => void;
   onRemove: () => void;
+  isDisabled?: boolean;
 }) {
   const operator = clause.operator ?? "is";
   const opText = operatorLabel(operator, clause.values.length);
@@ -447,7 +460,7 @@ function FilterChip({
         <span className={cn(segment, "text-foreground-tertiary")}>{opText}</span>
       ) : (
         <MenuTrigger>
-          <Button variant="ghost" size="xs" className={cn(segment, "rounded-none text-foreground-tertiary")}>
+          <Button variant="ghost" size="xs" disabled={isDisabled} className={cn(segment, "rounded-none text-foreground-tertiary")}>
             {opText}
           </Button>
           <Menu
@@ -459,18 +472,19 @@ function FilterChip({
               if (next) onChange({ ...clause, operator: next });
             }}
           >
-            <MenuItem id="is">{clause.values.length > 1 ? "is any of" : "is"}</MenuItem>
-            <MenuItem id="is-not">{clause.values.length > 1 ? "is none of" : "is not"}</MenuItem>
+            <MenuItem id="is" isDisabled={isDisabled}>{clause.values.length > 1 ? "is any of" : "is"}</MenuItem>
+            <MenuItem id="is-not" isDisabled={isDisabled}>{clause.values.length > 1 ? "is none of" : "is not"}</MenuItem>
           </Menu>
         </MenuTrigger>
       )}
       <PopoverTrigger>
-        <Button variant="ghost" size="xs" className={cn(segment, "min-w-0 shrink rounded-none font-normal")}>
+        <Button variant="ghost" size="xs" disabled={isDisabled} className={cn(segment, "min-w-0 shrink rounded-none font-normal")}>
           <OptionLeadingContent leading={firstLeading} />
-          <span className="truncate">{summary(field, clause.values)}</span>
+          <span className="truncate" title={summary(field, clause.values)}>{summary(field, clause.values)}</span>
         </Button>
         <Popover aria-label={`${field.label} values`} className="w-72 p-0">
           <OptionList
+            isDisabled={isDisabled}
             field={field}
             clause={clause}
             onToggle={(v) => onChange(toggle(field, clause, v))}
@@ -480,6 +494,7 @@ function FilterChip({
         </Popover>
       </PopoverTrigger>
       <Button
+        disabled={isDisabled}
         variant="ghost"
         size="xs"
         aria-label={`Remove ${field.label} filter`}
@@ -501,6 +516,8 @@ export interface FilterControlProps {
   /** Active filters (controlled). Keep it in the URL so views are shareable. */
   value: FilterValue;
   onChange: (next: FilterValue) => void;
+  /** Disable every trigger, chip and open picker while a query/mutation is pending. */
+  isDisabled?: boolean;
   className?: string;
 }
 
@@ -513,13 +530,16 @@ export function FilterButton({
   fields,
   value,
   onChange,
+  isDisabled = false,
   label = "Filter",
   className,
 }: FilterControlProps & { label?: string }) {
   const count = fields.filter((f) => isFieldActive(f, value[f.id])).length;
+  const change = (next: FilterValue) => { if (!isDisabled) onChange(next); };
   return (
     <PopoverTrigger>
       <Button
+        disabled={isDisabled}
         variant="outline"
         size="sm"
         data-active={count > 0 || undefined}
@@ -534,7 +554,7 @@ export function FilterButton({
         ) : null}
       </Button>
       <Popover aria-label="Add filter" className="w-136 max-w-[95vw] p-0">
-        <FieldPicker fields={fields} value={value} onChange={onChange} />
+        <FieldPicker fields={fields} value={value} onChange={change} isDisabled={isDisabled} />
       </Popover>
     </PopoverTrigger>
   );
@@ -544,7 +564,8 @@ export function FilterButton({
  * The active filters as editable chips — field · operator · values · remove —
  * plus **Clear filters**. Renders nothing when no filter applies.
  */
-export function FilterChips({ fields, value, onChange, className }: FilterControlProps) {
+export function FilterChips({ fields, value, onChange: onChangeProp, isDisabled = false, className }: FilterControlProps) {
+  const onChange = (next: FilterValue) => { if (!isDisabled) onChangeProp(next); };
   const active = fields.filter((f) => isFieldActive(f, value[f.id]));
   if (active.length === 0) return null;
   const remove = (id: string) => {
@@ -561,6 +582,7 @@ export function FilterChips({ fields, value, onChange, className }: FilterContro
     >
       {active.map((field) => (
         <FilterChip
+          isDisabled={isDisabled}
           key={field.id}
           field={field}
           clause={value[field.id]!}
@@ -568,7 +590,7 @@ export function FilterChips({ fields, value, onChange, className }: FilterContro
           onRemove={() => remove(field.id)}
         />
       ))}
-      <Button variant="ghost" size="xs" onPress={() => onChange({})} className="text-foreground-tertiary">
+      <Button variant="ghost" size="xs" disabled={isDisabled} onPress={() => onChange({})} className="text-foreground-tertiary">
         Clear filters
       </Button>
     </div>
@@ -593,11 +615,11 @@ export interface FilterBarProps extends FilterControlProps {
  * below. Not for a single on/off toggle (Switch / segmented Tabs) or free-text
  * search (SearchField).
  */
-export function FilterBar({ fields, value, onChange, label = "Filter", className }: FilterBarProps) {
+export function FilterBar({ fields, value, onChange, label = "Filter", isDisabled = false, className }: FilterBarProps) {
   return (
     <div data-slot="filter-bar" className={cn("flex min-w-0 flex-wrap items-center gap-1.5", className)}>
-      <FilterButton fields={fields} value={value} onChange={onChange} label={label} />
-      <FilterChips fields={fields} value={value} onChange={onChange} className="contents" />
+      <FilterButton fields={fields} value={value} onChange={onChange} label={label} isDisabled={isDisabled} />
+      <FilterChips fields={fields} value={value} onChange={onChange} className="contents" isDisabled={isDisabled} />
     </div>
   );
 }

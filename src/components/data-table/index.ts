@@ -4,6 +4,9 @@ export {
   type ColumnDef,
   type DataTableFeatures,
   type DataTableProps,
+  type DataTableDataAttributes,
+  type DataTableFooterCell,
+  type PaginationState,
   type RowSelectionState,
   type SortingState,
 } from "./data-table";

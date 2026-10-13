@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { Users } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
 import { Badge } from "../badge/badge";
+import { Button } from "../button/button";
+import { EmptyState } from "../empty-state/empty-state";
 import { createDataTableColumnHelper, DataTable } from "./data-table";
 
 type Person = { id: string; name: string; role: string; status: "active" | "invited"; email: string; project: string; location: string };
@@ -63,6 +66,43 @@ function SelectableDemo() {
       />
     </div>
   );
+}
+
+function UrlStateDemo() {
+  // Fixture-only URL state: a consuming app supplies searchParams and its router.
+  const [query, setQuery] = useState("sort=name&order=asc&page=1&pageSize=2&filter=active");
+  const [opened, setOpened] = useState<string | null>(null);
+  const params = new URLSearchParams(query);
+  const sort = params.get("sort") ?? "name";
+  const desc = params.get("order") === "desc";
+  const pageIndex = Number(params.get("page") ?? 1) - 1;
+  const pageSize = Number(params.get("pageSize") ?? 2);
+  function updateQuery(patch: Record<string, string>) {
+    setQuery((previous) => {
+      const next = new URLSearchParams(previous);
+      for (const [key, value] of Object.entries(patch)) next.set(key, value);
+      return next.toString();
+    });
+  }
+  const records = [...PEOPLE].sort((a, b) => String(a[sort as keyof Person]).localeCompare(String(b[sort as keyof Person])) * (desc ? -1 : 1));
+  const actionColumns = helper.columns([
+    helper.accessor("name", { header: "Name", enableSorting: true }),
+    helper.accessor("role", { header: "Role", enableSorting: true }),
+    helper.display({ id: "actions", header: "Actions", cell: ({ row }) => <Button variant="ghost" size="sm" aria-label={`Inspect ${row.original.name}`} onPress={() => setOpened(row.original.name)}>Inspect</Button> }),
+  ]);
+  return <div className="flex w-full flex-col gap-3">
+    <DataTable aria-label="URL-controlled people" data={records.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize)} columns={actionColumns}
+      manualSorting manualPagination total={records.length} sorting={[{ id: sort, desc }]} pagination={{ pageIndex, pageSize }}
+      onSortingChange={(next) => updateQuery({ sort: next[0]?.id ?? "name", order: next[0]?.desc ? "desc" : "asc", page: "1" })}
+      onPaginationChange={(next) => updateQuery({ page: String(next.pageIndex + 1), pageSize: String(next.pageSize) })}
+      pageSizeOptions={[2, 3, 5]} stickyFirstColumn firstColumnWidth="12rem" itemLabel="people" onRowAction={(row) => setOpened(row.name)}
+      rowDataAttributes={(row) => ({ "data-person": row.id })}
+      footer={[{ content: "All people", colSpan: 2 }, { content: records.length }]} footerDataAttributes={{ "data-testid": "people-total" }}
+      renderGroupHeader={(row, previous) => row.role !== previous?.role ? row.role : null}
+      renderRowDetails={(row) => opened === row.name ? <div className="flex flex-wrap items-center justify-between gap-2"><span className="break-all">{row.email} · {row.project}</span><Button variant="ghost" size="sm" onPress={() => setOpened(null)}>Close details</Button></div> : null} />
+    <p data-slot="url-state" className="break-all font-mono text-xs text-foreground-secondary">{query}</p>
+    <p role="status" className="break-words text-xs text-foreground-tertiary">{opened ? `Opened ${opened}` : "Activate a row or its Inspect action."}</p>
+  </div>;
 }
 
 export const { meta, examples } = defineExamples(
@@ -127,10 +167,38 @@ const columns = helper.columns([
       code: `<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />`,
     },
     {
-      name: "Frozen first column",
-      description: "Scroll horizontally; names stay visible with a divider only after scrolling.",
-      render: () => <div className="w-full max-w-sm"><DataTable aria-label="Team members" data={PEOPLE} columns={columns} pageSize={3} stickyFirstColumn firstColumnWidth="12rem" itemLabel="people" /></div>,
-      code: '<DataTable aria-label="Team" data={people} columns={columns} pageSize={20} pageSizeOptions={[10, 20, 50]} stickyFirstColumn firstColumnWidth="12rem" itemLabel="people" />',
+      name: "Sticky headers and loading",
+      description: "Names and headers stay visible while scrolling. Loading retains columns; an empty result retains headers.",
+      render: () => <div className="flex w-full max-w-sm flex-col gap-4">
+        <DataTable aria-label="Sticky people" data={PEOPLE} columns={columns} stickyHeader scrollClassName="max-h-32" stickyFirstColumn firstColumnWidth="12rem" itemLabel="people" />
+        <DataTable aria-label="Loading people" data={[]} columns={previewColumns} loading loadingRows={3} />
+        <DataTable aria-label="Empty people" data={[]} columns={previewColumns} emptyState={<EmptyState icon={Users} title="No people found" />} />
+      </div>,
+      code: '<DataTable aria-label="Team" data={people} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn firstColumnWidth="12rem" />\n<DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />',
+    },
+    {
+      name: "URL-controlled rows",
+      description: "Manual transforms preserve server results. Update sort/order/page/pageSize in one URL replacement, retaining unrelated parameters. Inspect opens full-width details; group labels and expansion state belong to the app.",
+      render: () => <UrlStateDemo />,
+      code: `// searchParams and replaceUrl come from the consuming app's router.
+const sorting = [{ id: searchParams.get("sort") ?? "name", desc: searchParams.get("order") === "desc" }];
+const pagination = { pageIndex: Number(searchParams.get("page") ?? 1) - 1, pageSize: Number(searchParams.get("pageSize") ?? 25) };
+function updateUrl(patch) {
+  const next = new URLSearchParams(searchParams);
+  for (const [key, value] of Object.entries(patch)) next.set(key, String(value));
+  replaceUrl(next.toString());
+}
+<DataTable aria-label="People" data={serverRows} columns={columns} manualSorting manualPagination total={total}
+  sorting={sorting} onSortingChange={(next) => updateUrl({ sort: next[0]?.id ?? "name", order: next[0]?.desc ? "desc" : "asc", page: 1 })}
+  pagination={pagination} onPaginationChange={(next) => updateUrl({ page: next.pageIndex + 1, pageSize: next.pageSize })}
+  pageSizeOptions={[10, 25, 50]} onRowAction={(row) => openRecord(row.id)}
+  renderGroupHeader={(row, previous) => row.group !== previous?.group ? row.groupLabel : null}
+  renderRowDetails={(row) => expandedIds.has(row.id) ? <Details record={row} /> : null} />
+// Domain metadata and totals: spans match the column count.
+// rowDataAttributes={(row) => ({ "data-person": row.personId })}
+// footer={[{ content: "All entries", colSpan: 2 }, { content: totals.amount }]}
+// footerDataAttributes={{ "data-testid": "reconciliation-total" }}
+// Independent row controls: helper.display({ id: "actions", header: "Actions", cell: ({ row }) => <Button onPress={() => inspect(row.original)}>Inspect</Button> })`,
     },
   ],
 );

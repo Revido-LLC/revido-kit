@@ -55,6 +55,11 @@
         "title": {
           "type": "text",
           "default": "Delete this project?"
+        },
+        "isConfirmDisabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Block confirmation until the caller validates the preview"
         }
       },
       "hasPlayground": true,
@@ -80,6 +85,11 @@
           "name": "Literal anatomy",
           "description": "Static component anatomy; bind events in the consuming app.",
           "code": "<AlertDialog title=\"Delete draft?\" description=\"This draft will be removed.\" danger />"
+        },
+        {
+          "name": "App-owned persistence",
+          "description": "Both actions and Escape are disabled while saving. A handled failure stays open; the app closes only after persistence succeeds.",
+          "code": "<AlertDialog isOpen={open} onOpenChange={setOpen} isPending={pending} closeOnConfirm={false}\n  title=\"Delete file?\" description=\"The file will be removed.\" onConfirm={async () => {\n    setPending(true);\n    try { await deleteFile(); setOpen(false); } catch (error) { showError(error); }\n    finally { setPending(false); }\n  }} />"
         }
       ],
       "props": [
@@ -116,6 +126,14 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "closeOnConfirm",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Close after onConfirm resolves. Set false when the app closes only after a successful save.",
           "source": "kit"
         },
         {
@@ -156,10 +174,26 @@
           "source": "kit"
         },
         {
+          "name": "isConfirmDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Block confirmation for validation/stale previews while Cancel and body controls remain usable.",
+          "source": "kit"
+        },
+        {
           "name": "isOpen",
           "type": "boolean",
           "required": false,
           "description": "Controlled open state (only when not inside a `DialogTrigger`).",
+          "source": "kit"
+        },
+        {
+          "name": "isPending",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "App-owned pending work. Disables Cancel/Confirm and Escape while a save runs.",
           "source": "kit"
         },
         {
@@ -1320,7 +1354,7 @@
         {
           "name": "Anatomy",
           "description": "Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card.",
-          "code": "<Card className=\"w-96\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
+          "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
         },
         {
           "name": "Interactive",
@@ -1336,9 +1370,28 @@
           "name": "Literal anatomy",
           "description": "Static component anatomy; bind events in the consuming app.",
           "code": "<Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant=\"ghost\">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>"
+        },
+        {
+          "name": "Stored brand preview",
+          "description": "Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.",
+          "code": "<Card accent={{ color: moduleColor, width: 3 }}>\n  <CardHeader colors={{ background: brandFill, foreground: contrastingText }}>\n    <CardTitle>Proposal</CardTitle>\n  </CardHeader>\n  <CardContent>Proposal details</CardContent>\n</Card>"
         }
       ],
       "props": [
+        {
+          "name": "accent",
+          "type": "{ color: string; width?: 3 | 2; }",
+          "required": false,
+          "description": "Stored entity-identification edge. Width 2 or 3 uses the existing border scale.",
+          "source": "kit"
+        },
+        {
+          "name": "colors",
+          "type": "{ background: string; foreground: string; }",
+          "required": false,
+          "description": "Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens.",
+          "source": "kit"
+        },
         {
           "name": "variant",
           "type": "\"default\" | \"interactive\"",
@@ -2095,7 +2148,6 @@
       "category": "data-display",
       "status": "stable",
       "description": "Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.",
-      "docs": "Data-heavy table: TanStack Table v9 for sorting, pagination and column\ndefs; React Aria Table for keyboard grid navigation and selection.\n\nUse for admin lists, reports and dense data screens. Work-item lists with\ninline property pickers should use `ListView` instead. Provide an\n`aria-label` and prefer `createDataTableColumnHelper` for typed columns.",
       "whenToUse": [
         "Admin lists, reports and dense tabular data.",
         "Sortable / paginated / selectable rows of records."
@@ -2156,9 +2208,14 @@
           "code": "<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />"
         },
         {
-          "name": "Frozen first column",
-          "description": "Scroll horizontally; names stay visible with a divider only after scrolling.",
-          "code": "<DataTable aria-label=\"Team\" data={people} columns={columns} pageSize={20} pageSizeOptions={[10, 20, 50]} stickyFirstColumn firstColumnWidth=\"12rem\" itemLabel=\"people\" />"
+          "name": "Sticky headers and loading",
+          "description": "Names and headers stay visible while scrolling. Loading retains columns; an empty result retains headers.",
+          "code": "<DataTable aria-label=\"Team\" data={people} columns={columns} stickyHeader scrollClassName=\"max-h-80\" stickyFirstColumn firstColumnWidth=\"12rem\" />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title=\"No people found\" />} />"
+        },
+        {
+          "name": "URL-controlled rows",
+          "description": "Manual transforms preserve server results. Update sort/order/page/pageSize in one URL replacement, retaining unrelated parameters. Inspect opens full-width details; group labels and expansion state belong to the app.",
+          "code": "// searchParams and replaceUrl come from the consuming app's router.\nconst sorting = [{ id: searchParams.get(\"sort\") ?? \"name\", desc: searchParams.get(\"order\") === \"desc\" }];\nconst pagination = { pageIndex: Number(searchParams.get(\"page\") ?? 1) - 1, pageSize: Number(searchParams.get(\"pageSize\") ?? 25) };\nfunction updateUrl(patch) {\n  const next = new URLSearchParams(searchParams);\n  for (const [key, value] of Object.entries(patch)) next.set(key, String(value));\n  replaceUrl(next.toString());\n}\n<DataTable aria-label=\"People\" data={serverRows} columns={columns} manualSorting manualPagination total={total}\n  sorting={sorting} onSortingChange={(next) => updateUrl({ sort: next[0]?.id ?? \"name\", order: next[0]?.desc ? \"desc\" : \"asc\", page: 1 })}\n  pagination={pagination} onPaginationChange={(next) => updateUrl({ page: next.pageIndex + 1, pageSize: next.pageSize })}\n  pageSizeOptions={[10, 25, 50]} onRowAction={(row) => openRecord(row.id)}\n  renderGroupHeader={(row, previous) => row.group !== previous?.group ? row.groupLabel : null}\n  renderRowDetails={(row) => expandedIds.has(row.id) ? <Details record={row} /> : null} />\n// Domain metadata and totals: spans match the column count.\n// rowDataAttributes={(row) => ({ \"data-person\": row.personId })}\n// footer={[{ content: \"All entries\", colSpan: 2 }, { content: totals.amount }]}\n// footerDataAttributes={{ \"data-testid\": \"reconciliation-total\" }}\n// Independent row controls: helper.display({ id: \"actions\", header: \"Actions\", cell: ({ row }) => <Button onPress={() => inspect(row.original)}>Inspect</Button> })"
         }
       ],
       "props": [
@@ -2204,11 +2261,79 @@
           "source": "kit"
         },
         {
+          "name": "footer",
+          "type": "readonly DataTableFooterCell[]",
+          "required": false,
+          "description": "A totals row in the same grid, aligned to columns. Cell spans must sum to the column count.",
+          "source": "kit"
+        },
+        {
+          "name": "footerDataAttributes",
+          "type": "DataTableDataAttributes",
+          "required": false,
+          "description": "Domain metadata on the totals row.",
+          "source": "kit"
+        },
+        {
+          "name": "hidePagination",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Omit the built-in footer when the application owns a separate Pagination.",
+          "source": "kit"
+        },
+        {
           "name": "itemLabel",
           "type": "string",
           "required": false,
           "default": "\"rows\"",
           "description": "Plural noun in the range summary.",
+          "source": "kit"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Replace data with matching placeholder rows while content loads.",
+          "source": "kit"
+        },
+        {
+          "name": "loadingRows",
+          "type": "number",
+          "required": false,
+          "default": "5",
+          "description": "Placeholder row count while loading.",
+          "source": "kit"
+        },
+        {
+          "name": "manualPagination",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Data already contains the current page; do not slice it again.",
+          "source": "kit"
+        },
+        {
+          "name": "manualSorting",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Preserve application/server row order while reporting header sort changes.",
+          "source": "kit"
+        },
+        {
+          "name": "onPaginationChange",
+          "type": "((pagination: PaginationState) => void)",
+          "required": false,
+          "description": "Atomic page/size change; adapt pageIndex + 1 to a one-based URL page.",
+          "source": "kit"
+        },
+        {
+          "name": "onRowAction",
+          "type": "((row: TData) => void)",
+          "required": false,
+          "description": "Activate a record through React Aria pointer/keyboard row actions.",
           "source": "kit"
         },
         {
@@ -2240,10 +2365,45 @@
           "source": "kit"
         },
         {
+          "name": "pagination",
+          "type": "PaginationState",
+          "required": false,
+          "description": "Controlled TanStack pagination (zero-based pageIndex). Takes precedence over pageSize.",
+          "source": "kit"
+        },
+        {
+          "name": "renderGroupHeader",
+          "type": "((row: TData, previousRow: TData) => ReactNode)",
+          "required": false,
+          "description": "Content before a visible row; return null when it continues the previous group. Spans every column.",
+          "source": "kit"
+        },
+        {
+          "name": "renderRowDetails",
+          "type": "((row: TData) => ReactNode)",
+          "required": false,
+          "description": "Full-width content after a row; return null while collapsed. Expansion state stays with the owner.",
+          "source": "kit"
+        },
+        {
+          "name": "rowDataAttributes",
+          "type": "((row: TData) => DataTableDataAttributes)",
+          "required": false,
+          "description": "Domain metadata (data-testid, data-person, etc.) for real data rows only.",
+          "source": "kit"
+        },
+        {
           "name": "rowSelection",
           "type": "RowSelectionState",
           "required": false,
           "description": "Controlled selection (row id → selected).",
+          "source": "kit"
+        },
+        {
+          "name": "scrollClassName",
+          "type": "string",
+          "required": false,
+          "description": "Layout classes for the table scroll area, for example max-h-80.",
           "source": "kit"
         },
         {
@@ -2268,6 +2428,21 @@
           "default": "false",
           "description": "Pin the first data column and any selection column during horizontal scroll.",
           "source": "kit"
+        },
+        {
+          "name": "stickyHeader",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Pin headers inside the scroll area. Set a max height with scrollClassName.",
+          "source": "kit"
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "required": false,
+          "description": "Total rows across all pages when manualPagination is enabled.",
+          "source": "kit"
         }
       ]
     },
@@ -2277,7 +2452,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.",
-      "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),\noptionally shown as \"Sep 26th, 2026\" or \"26 Sep, 2026\" when not editing\n(`displayFormat`), and a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.",
+      "docs": "A date field with typeable, locale-ordered segments (dd-mm-jjjj in nl-NL),\noptionally shown as \"Sep 26th, 2026\" or \"26 Sep, 2026\" when not editing\n(`displayFormat`), and a calendar popover. 32px, 6px radius. Values are\n`@internationalized/date` objects; `minValue`, `maxValue` and\n`isDateUnavailable` constrain both typing and the calendar.\n\nUse for single dates in forms and filters (due date, invoice date). For a\nperiod use DateRangePicker; for an always-visible month use Calendar.\nFor local timestamps use parseDateTime with granularity=\"minute\" and the\nnumeric display format; timestamp/timezone conversion stays in the app.",
       "whenToUse": [
         "Dates in forms and filters (due date, invoice date).",
         "Periods — DateRangePicker."
@@ -2348,8 +2523,9 @@
       "source": "src/components/date-picker/date-picker.examples.tsx",
       "examples": [
         {
-          "name": "Date (nl-NL)",
-          "code": "<DatePicker label=\"Due date\" value={date} onChange={setDate} />"
+          "name": "Dates and local timestamps",
+          "description": "CalendarDateTime supplies time segments with minute granularity. Keep existing timestamp-to-local conversion in the app; use numeric display to retain the visible time.",
+          "code": "import { DatePicker, parseDateTime, type CalendarDateTime } from \"@revido-llc/kit\";\n// Preserve the app's timestamp ↔ local conversion; parseDateTime accepts no timezone suffix.\nconst value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : null;\n<DatePicker label=\"Introduction at\" value={value} granularity=\"minute\" hourCycle={24}\n  onChange={(next) => persistLocalDateTime(next?.toString() ?? null)} />"
         },
         {
           "name": "Display formats",
@@ -2564,7 +2740,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.",
-      "docs": "Modal dialog: a focused task or decision that blocks the page until done.\n10px radius, popover surface, dimmed backdrop, zoom/fade in (reduced motion:\nnone). Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,\n`DialogBody` and `DialogFooter`; `DialogClose` closes it.\n\nPut it inside a `DialogTrigger` next to its trigger button, or control it with\n`isOpen`/`onOpenChange`. Not for confirmations (use `AlertDialog`), side panels\n(use `Sheet`) or light contextual content (use `Popover`).",
+      "docs": "Modal dialog: a focused task or decision that blocks the page until done.\n10px radius, popover surface, dimmed backdrop, zoom/fade in (reduced motion:\nnone). CSS, not a motion spring: React Aria unmounts it the moment it closes,\nso the page is never left inert behind an exiting dialog. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,\n`DialogBody` and `DialogFooter`; `DialogClose` closes it.\n\nPut it inside a `DialogTrigger` next to its trigger button, or control it with\n`isOpen`/`onOpenChange`. Not for confirmations (use `AlertDialog`), side panels\n(use `Sheet`) or light contextual content (use `Popover`).",
       "whenToUse": [
         "A short blocking decision or one-field task that must finish (or be cancelled) before returning to the page: rename, pick an option.",
         "Content that needs the user's full attention."
@@ -2633,6 +2809,11 @@
           "code": "const [open, setOpen] = useState(false);\n<Dialog isOpen={open} onOpenChange={setOpen} aria-label=\"Keyboard shortcuts\">…</Dialog>"
         },
         {
+          "name": "Layered preview",
+          "description": "A lightbox stays above the record dialog; closing the preview returns focus to its trigger.",
+          "code": "<Dialog layer=\"lightbox\" isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label=\"Attachment preview\">\n  <DialogBody>{image}</DialogBody>\n</Dialog>"
+        },
+        {
           "name": "Literal anatomy",
           "description": "Static component anatomy; bind events in the consuming app.",
           "code": "<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>"
@@ -2689,10 +2870,10 @@
         },
         {
           "name": "layer",
-          "type": "\"dialog\" | \"confirmation\"",
+          "type": "\"dialog\" | \"lightbox\" | \"confirmation\"",
           "required": false,
           "default": "\"dialog\"",
-          "description": "Layer tier. `confirmation` sits above other dialogs (AlertDialog uses it).",
+          "description": "Layer tier. lightbox sits above dialogs/drawers; confirmation remains above it.",
           "source": "kit"
         },
         {
@@ -3779,6 +3960,11 @@
           "type": "boolean",
           "default": true,
           "description": "Start with active filters"
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "A request is pending; all controls are disabled"
         }
       },
       "hasPlayground": true,
@@ -3797,8 +3983,8 @@
         },
         {
           "name": "Inline bar",
-          "description": "FilterBar = trigger + chips on one wrapping row, for compact headers.",
-          "code": "<FilterBar fields={fields} value={filters} onChange={setFilters} />"
+          "description": "Trigger + chips on one wrapping row. The second bar is disabled while a request is pending; open pickers and free-value controls receive the same disabled state.",
+          "code": "<FilterBar fields={fields} value={filters} onChange={setFilters} isDisabled={query.isPending} />\n// Custom field: renderValueControl: ({ value, onValueChange, isDisabled }) => <DatePicker ... isDisabled={isDisabled} />"
         },
         {
           "name": "Literal anatomy 1",
@@ -3840,6 +4026,14 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Disable every trigger, chip and open picker while a query/mutation is pending.",
           "source": "kit"
         },
         {
@@ -3985,7 +4179,7 @@
         {
           "name": "In context",
           "description": "An empty inbox, a settings row and a notification keep their meaning in nearby text.",
-          "code": "<IconTile as={Settings} tone=\"primary\" />\n<span>Workspace settings</span>\n\n<IconTile as={Bell} tone=\"success\" variant=\"solid\" shape=\"circle\" />\n<span>Proposal approved</span>"
+          "code": "<IconTile as={Settings} tone=\"primary\" />\n<span>Workspace settings</span>\n\n// Preserve stored identification colors; ordinary UI uses semantic tone.\n<IconTile as={Layers} colors={{ background: moduleBackground, foreground: moduleForeground }} />\n<IconTile variant=\"dot\" colors={{ background: moduleColor }} />"
         }
       ],
       "props": [
@@ -5633,6 +5827,13 @@
           "source": "kit"
         },
         {
+          "name": "inputMode",
+          "type": "\"search\" | \"text\" | \"none\" | \"numeric\" | \"tel\" | \"url\" | \"email\" | \"decimal\"",
+          "required": false,
+          "description": "Software keyboard on touch devices. Default: `decimal` when the format allows\nfractions, else `numeric` — chosen from the format, never the device, so the\nserver and the browser render the same attribute (React Aria's device-based\nchoice breaks hydration on phones and then sticks).",
+          "source": "kit"
+        },
+        {
           "name": "label",
           "type": "ReactNode",
           "required": false,
@@ -6046,6 +6247,11 @@
           "name": "Literal anatomy 3",
           "description": "Static component anatomy; bind events in the consuming app.",
           "code": "<PageCount title=\"Drafts\" count={1} />"
+        },
+        {
+          "name": "Long record title",
+          "description": "A narrow record frame preserves the full title on pointer hover and keyboard focus.",
+          "code": "<PageProvider>\n  <PageBar crumbs={[{ label: \"Projects\", href: \"/projects\" }, { label: record.name }]} />\n  <PageContent><Page><PageHeader title={record.name} /></Page></PageContent>\n</PageProvider>"
         }
       ],
       "props": [
@@ -6093,7 +6299,7 @@
       "category": "navigation",
       "status": "stable",
       "description": "A shared table and list footer with a range, page numbers and container-aware compact navigation.",
-      "docs": "A shared footer for paginated tables and lists: range or selection at the\nleft, compact page controls at the right. Hides when there is only one\npage and no selection. Container queries collapse numbers to page / count.\n\nUse for finite result sets, rather than infinite scrolling. Pages are\none-based; controlled owners should update page and pageSize together.\nButtons and the size Select support Tab, Enter / Space and arrow keys.",
+      "docs": "A shared footer for paginated tables and lists: range or selection at the\nleft, compact page controls at the right. Hides when there is only one\npage, no selection and no size picker. Container queries collapse numbers to page / count.\n\nUse for finite result sets, rather than infinite scrolling. Pages are\none-based; controlled owners should update page and pageSize together.\nButtons and the size Select support Tab, Enter / Space and arrow keys.",
       "whenToUse": [
         "Finite result sets in tables and lists.",
         "Server pagination with a known total."
@@ -6117,7 +6323,9 @@
         "Select",
         "Button"
       ],
-      "subcomponents": [],
+      "subcomponents": [
+        "CursorPagination"
+      ],
       "controls": {
         "total": {
           "type": "number",
@@ -6157,6 +6365,16 @@
         {
           "name": "Selection",
           "code": "<Pagination total={50} selectedCount={selected.length} onClearSelection={() => setSelected([])} />"
+        },
+        {
+          "name": "One URL update",
+          "description": "Use the atomic callback when page and pageSize share URL state; preserve other query parameters.",
+          "code": "<Pagination total={total} page={page} pageSize={pageSize} pageSizeOptions={[10, 25, 50]}\n  onPaginationChange={(next) => {\n    const params = new URLSearchParams(searchParams);\n    params.set(\"page\", String(next.page));\n    params.set(\"pageSize\", String(next.pageSize));\n    replaceUrl(params.toString());\n  }} />"
+        },
+        {
+          "name": "Cursor windows",
+          "description": "Only the application knows cursor availability; no page count is inferred. Pending disables both controls.",
+          "code": "<CursorPagination hasPrevious={history.length > 0} hasNext={result.hasMore} onPrevious={loadPrevious} onNext={loadNext} isPending={pending} summary={`${rows.length} gaps in this window`} previousLabel=\"Previous gaps\" nextLabel=\"Next gaps\" />"
         }
       ],
       "props": [
@@ -6208,6 +6426,13 @@
           "type": "((pageSize: number) => void)",
           "required": false,
           "description": "Called before onPageChange(1) when the size changes.",
+          "source": "kit"
+        },
+        {
+          "name": "onPaginationChange",
+          "type": "((pagination: { page: number; pageSize: number; }) => void)",
+          "required": false,
+          "description": "Atomic page/size update for URL state. Use instead of separate callbacks.",
           "source": "kit"
         },
         {
@@ -8722,7 +8947,7 @@
         },
         {
           "name": "inputMode",
-          "type": "\"search\" | \"text\" | \"none\" | \"numeric\" | \"url\" | \"tel\" | \"email\" | \"decimal\"",
+          "type": "\"search\" | \"text\" | \"none\" | \"numeric\" | \"tel\" | \"url\" | \"email\" | \"decimal\"",
           "required": false,
           "description": "Hints at the type of data that might be entered by the user while editing the element or its\ncontents. See\n[MDN](https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute).",
           "source": "react-aria"
@@ -8806,7 +9031,7 @@
         },
         {
           "name": "type",
-          "type": "\"search\" | \"text\" | (string & {}) | \"url\" | \"tel\" | \"email\" | \"password\"",
+          "type": "\"search\" | \"text\" | (string & {}) | \"tel\" | \"url\" | \"email\" | \"password\"",
           "required": false,
           "default": "'search'",
           "description": "The type of input to render. See\n[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdeftype).",
@@ -9577,7 +9802,7 @@
       "category": "feedback",
       "status": "stable",
       "description": "Layout-shaped pulsing placeholder for loading content; still under reduced motion.",
-      "docs": "A layout-shaped loading placeholder (pulsing sunken block; the pulse stops\nunder reduced motion). Size it with className to match the content it\nstands in for.\n\nUse for page and panel loading together with the top progress bar. Don't\nuse a Spinner for page loading, and don't leave skeletons for errors or\nempty results — show the empty/error state instead.",
+      "docs": "A layout-shaped loading placeholder (pulsing sunken block; the pulse stops\nunder reduced motion). Size it with className to match the content it\nstands in for, or use a list, table, card or stat preset. Presets are hidden\nfrom assistive technology: label the enclosing loading region once.\n\nUse for page and panel loading together with the top progress bar. Don't\nuse a Spinner for page loading, and don't leave skeletons for errors or\nempty results — show the empty/error state instead.",
       "whenToUse": [
         "Page, panel and list loading — shape it like the content that will appear."
       ],
@@ -9596,7 +9821,17 @@
       ],
       "subcomponents": [],
       "controls": {
-        "lines": {
+        "variant": {
+          "type": "select",
+          "options": [
+            "list",
+            "table",
+            "card",
+            "stat"
+          ],
+          "default": "list"
+        },
+        "rows": {
           "type": "number",
           "default": 3,
           "min": 1,
@@ -9610,14 +9845,47 @@
         {
           "name": "List rows",
           "description": "Match the row height (36px) and the avatar/title layout of the real list.",
-          "code": "<div className=\"flex h-row items-center gap-3\">\n  <Skeleton className=\"size-5 rounded-pill\" />\n  <Skeleton className=\"h-3.5 flex-1\" />\n</div>"
+          "code": "<div role=\"status\" aria-label=\"Loading tasks\">\n  <Skeleton variant=\"list\" rows={3} />\n</div>"
         },
         {
           "name": "Card",
-          "code": "<Skeleton className=\"h-4 w-1/2\" />\n<Skeleton className=\"h-8 w-2/3\" />"
+          "code": "<Skeleton variant=\"card\" />"
+        },
+        {
+          "name": "Table rows",
+          "description": "A shared header and four cells per row. DataTable loading retains the real column geometry.",
+          "code": "<Skeleton variant=\"table\" rows={3} columns={4} />"
+        },
+        {
+          "name": "Stat",
+          "code": "<Skeleton variant=\"stat\" />"
         }
       ],
       "props": [
+        {
+          "name": "columns",
+          "type": "number",
+          "required": false,
+          "default": "4",
+          "description": "Number of equally sized cells for the table preset.",
+          "source": "kit"
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false,
+          "default": "3",
+          "description": "Number of placeholder rows for list/table presets.",
+          "source": "kit"
+        },
+        {
+          "name": "variant",
+          "type": "\"table\" | \"block\" | \"list\" | \"card\" | \"stat\"",
+          "required": false,
+          "default": "\"block\"",
+          "description": "Shape matching the loaded content.",
+          "source": "kit"
+        },
         {
           "name": "children",
           "type": "ReactNode",
@@ -9636,7 +9904,7 @@
       "slug": "slider",
       "component": "Slider",
       "category": "forms",
-      "status": "beta",
+      "status": "stable",
       "description": "Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.",
       "docs": "Pick a number (or a range with two thumbs) by dragging along a track:\n6px track, cobalt fill, 16px thumbs with the focus halo. Arrow keys step,\nPage Up/Down jump, Home/End go to the ends.\n\nUse for approximate values where the position matters more than the exact\nnumber (zoom, thresholds, budgets in a filter). For exact amounts use\nNumberField.\n\nAccepts the Radix props the ERP used (`value: number[]`, `defaultValue`,\n`onValueChange`, `onValueCommit`, `min`, `max`, `step`, `disabled`) so\n`components/ui/slider` can re-export it.",
       "whenToUse": [
@@ -11297,7 +11565,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "Short hint for an icon-only control, optionally with its keyboard shortcut.",
-      "docs": "A short text hint for an icon-only or truncated control, optionally with its\nkeyboard shortcut. Opens after 500ms of hover or on keyboard focus.\n\nWrap a single focusable trigger (Kit `Button`). Not for essential information\nor interactive content — tooltips are invisible on touch; use a `Popover`.",
+      "docs": "A short text hint for an icon-only or truncated control, optionally with its\nkeyboard shortcut. Opens after 500ms of hover or on keyboard focus.\n\nWrap one trigger. React Aria focus hooks wire native text and links (including router\nlinks that forward DOM props/ref), without adding a button or DOM wrapper.\nNot for essential information\nor interactive content — tooltips are invisible on touch; use a `Popover`.",
       "whenToUse": [
         "Naming icon-only buttons.",
         "Teaching a keyboard shortcut next to the control."
@@ -11355,6 +11623,11 @@
           "name": "Literal anatomy",
           "description": "Static component anatomy; bind events in the consuming app.",
           "code": "<Tooltip content=\"Open draft\"><Button>Open</Button></Tooltip>"
+        },
+        {
+          "name": "Clipped text and links",
+          "description": "Text becomes focusable without an action role. Native or router links must forward DOM props and their ref.",
+          "code": "<Tooltip content={document.title}><span className=\"max-w-48 truncate\">{document.title}</span></Tooltip>\n<Tooltip content=\"Open document\"><Link href={href}>{document.title}</Link></Tooltip>"
         }
       ],
       "props": [
@@ -11362,7 +11635,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": "The trigger: a Kit `Button` (or any focusable React Aria element).",
+          "description": "One trigger: Kit control, clipped text, native link, or a link component forwarding DOM props/ref.",
           "source": "kit"
         },
         {

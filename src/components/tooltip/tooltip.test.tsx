@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
+import NextLink from "next/link";
 import { Tooltip } from "./tooltip";
 
 afterEach(() => {
@@ -59,4 +60,24 @@ describe("Tooltip", () => {
     fireEvent.keyDown(button, { key: "Escape" });
     expect(screen.queryByRole("tooltip")).toBeNull();
   });
+  it("makes clipped text keyboard-focusable without turning it into an action", () => {
+    render(<Tooltip content="Complete document title"><span>Clipped title</span></Tooltip>);
+    const trigger = screen.getByText("Clipped title");
+    expect(trigger).toHaveAttribute("tabindex", "0");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => trigger.focus());
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Complete document title");
+    expect(trigger).toHaveAttribute("aria-describedby", screen.getByRole("tooltip").id);
+  });
+
+  it("wires native/router-style link triggers while preserving href and navigation semantics", () => {
+    render(<Tooltip content="Open the draft"><NextLink href="/draft" prefetch={false}>Draft</NextLink></Tooltip>);
+    const link = screen.getByRole("link", { name: "Draft" });
+    expect(link).toHaveAttribute("href", "/draft");
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => link.focus());
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Open the draft");
+  });
+
 });

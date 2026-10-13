@@ -8,7 +8,7 @@ export const { meta, examples } = defineExamples(
     preview: () => <Slider className="w-full" aria-label="Zoom" defaultValue={60} />,
     component: "Slider",
     category: "forms",
-    status: "beta",
+    status: "stable",
     description: "Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.",
     whenToUse: ["Approximate values where position matters more than the exact number (zoom, thresholds, filter ranges)."],
     whenNotToUse: ["Exact amounts, money or hours — use NumberField."],

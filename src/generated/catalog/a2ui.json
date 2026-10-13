@@ -44,6 +44,21 @@
           "description": "Hold time in milliseconds for `confirmMode=\"hold\"`.",
           "default": 1200
         },
+        "isPending": {
+          "type": "boolean",
+          "description": "App-owned pending work. Disables Cancel/Confirm and Escape while a save runs.",
+          "default": false
+        },
+        "isConfirmDisabled": {
+          "type": "boolean",
+          "description": "Block confirmation for validation/stale previews while Cancel and body controls remain usable.",
+          "default": false
+        },
+        "closeOnConfirm": {
+          "type": "boolean",
+          "description": "Close after onConfirm resolves. Set false when the app closes only after a successful save.",
+          "default": true
+        },
         "isOpen": {
           "type": "boolean",
           "description": "Controlled open state (only when not inside a `DialogTrigger`)."
@@ -642,6 +657,43 @@
     "Card": {
       "type": "object",
       "properties": {
+        "colors": {
+          "type": "object",
+          "properties": {
+            "background": {
+              "type": "string"
+            },
+            "foreground": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "background",
+            "foreground"
+          ],
+          "additionalProperties": false,
+          "description": "Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens."
+        },
+        "accent": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "string"
+            },
+            "width": {
+              "type": "number",
+              "enum": [
+                3,
+                2
+              ]
+            }
+          },
+          "required": [
+            "color"
+          ],
+          "additionalProperties": false,
+          "description": "Stored entity-identification edge. Width 2 or 3 uses the existing border scale."
+        },
         "className": {
           "type": "string"
         },
@@ -742,6 +794,23 @@
     "CardHeader": {
       "type": "object",
       "properties": {
+        "colors": {
+          "type": "object",
+          "properties": {
+            "background": {
+              "type": "string"
+            },
+            "foreground": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "background",
+            "foreground"
+          ],
+          "additionalProperties": false,
+          "description": "Stored brand pair for a preview banner; the rest of the Card retains its semantic surface."
+        },
         "className": {
           "type": "string"
         },
@@ -2070,6 +2139,50 @@
       },
       "description": "A `Menu` opened at the pointer by right-click. Pair with `useContextMenu()`:\nspread `triggerProps` on the target and `menuProps` here.\n\nAlways mirror its actions in a visible \"more\" `Menu` — context menus are\nundiscoverable and absent on touch."
     },
+    "CursorPagination": {
+      "type": "object",
+      "properties": {
+        "hasPrevious": {
+          "type": "boolean"
+        },
+        "hasNext": {
+          "type": "boolean"
+        },
+        "isPending": {
+          "type": "boolean",
+          "description": "Disable navigation while the next result window is loading.",
+          "default": false
+        },
+        "summary": {
+          "x-kit": "node",
+          "description": "App-owned window summary; no total or page count is inferred."
+        },
+        "previousLabel": {
+          "type": "string",
+          "default": "Previous results"
+        },
+        "nextLabel": {
+          "type": "string",
+          "default": "Next results"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "children": {
+          "x-kit": "node"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "hasPrevious",
+        "hasNext"
+      ],
+      "description": "Previous/next navigation for opaque cursor windows without a known total.\nThe app owns cursors, history and the summary. Use Pagination for counted\npages; this footer intentionally shows no page numbers or size picker."
+    },
     "DataTable": {
       "type": "object",
       "properties": {
@@ -2165,6 +2278,38 @@
           },
           "description": "Controlled sorting shared with agent adapters and application toolbars."
         },
+        "manualSorting": {
+          "type": "boolean",
+          "description": "Preserve application/server row order while reporting header sort changes.",
+          "default": false
+        },
+        "pagination": {
+          "type": "object",
+          "properties": {
+            "pageIndex": {
+              "type": "number"
+            },
+            "pageSize": {
+              "type": "number",
+              "description": "The number of rows per page. Set to `Infinity` to place all rows on a\nsingle page."
+            }
+          },
+          "required": [
+            "pageIndex",
+            "pageSize"
+          ],
+          "additionalProperties": false,
+          "description": "Controlled TanStack pagination (zero-based pageIndex). Takes precedence over pageSize."
+        },
+        "manualPagination": {
+          "type": "boolean",
+          "description": "Data already contains the current page; do not slice it again.",
+          "default": false
+        },
+        "total": {
+          "type": "number",
+          "description": "Total rows across all pages when manualPagination is enabled."
+        },
         "pageSize": {
           "type": "number",
           "description": "Page size; omit to show all rows."
@@ -2176,6 +2321,11 @@
           },
           "description": "Optional page-size picker in the shared Pagination footer."
         },
+        "hidePagination": {
+          "type": "boolean",
+          "description": "Omit the built-in footer when the application owns a separate Pagination.",
+          "default": false
+        },
         "itemLabel": {
           "type": "string",
           "description": "Plural noun in the range summary.",
@@ -2185,6 +2335,15 @@
           "type": "boolean",
           "description": "Pin the first data column and any selection column during horizontal scroll.",
           "default": false
+        },
+        "stickyHeader": {
+          "type": "boolean",
+          "description": "Pin headers inside the scroll area. Set a max height with scrollClassName.",
+          "default": false
+        },
+        "scrollClassName": {
+          "type": "string",
+          "description": "Layout classes for the table scroll area, for example max-h-80."
         },
         "firstColumnWidth": {
           "anyOf": [
@@ -2200,6 +2359,51 @@
         "emptyState": {
           "x-kit": "node",
           "description": "Empty placeholder when `data` is empty."
+        },
+        "loading": {
+          "type": "boolean",
+          "description": "Replace data with matching placeholder rows while content loads.",
+          "default": false
+        },
+        "loadingRows": {
+          "type": "number",
+          "description": "Placeholder row count while loading.",
+          "default": 5
+        },
+        "renderGroupHeader": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Content before a visible row; return null when it continues the previous group. Spans every column."
+        },
+        "renderRowDetails": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Full-width content after a row; return null while collapsed. Expansion state stays with the owner."
+        },
+        "rowDataAttributes": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Domain metadata (data-testid, data-person, etc.) for real data rows only."
+        },
+        "footer": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "content": {
+                "x-kit": "node"
+              },
+              "colSpan": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "content"
+            ],
+            "additionalProperties": false
+          },
+          "description": "A totals row in the same grid, aligned to columns. Cell spans must sum to the column count."
+        },
+        "footerDataAttributes": {
+          "x-kit-unsupported": "DataTableDataAttributes has no expressible JSON fields.",
+          "description": "Domain metadata on the totals row."
         },
         "className": {
           "type": "string"
@@ -2462,7 +2666,7 @@
           ]
         }
       },
-      "description": "Start and end date segments in one field with a range-calendar popover.\nUse for periods (reporting ranges, leave, sprint dates)."
+      "description": "Start and end date segments in one field with a range-calendar popover.\nUse for periods (reporting ranges, leave, sprint dates).\nPhones show one month with quick ranges above; larger forms show two months."
     },
     "Dialog": {
       "type": "object",
@@ -2502,9 +2706,10 @@
           "type": "string",
           "enum": [
             "dialog",
+            "lightbox",
             "confirmation"
           ],
-          "description": "Layer tier. `confirmation` sits above other dialogs (AlertDialog uses it).",
+          "description": "Layer tier. lightbox sits above dialogs/drawers; confirmation remains above it.",
           "default": "dialog"
         },
         "role": {
@@ -6514,6 +6719,11 @@
           },
           "description": "Active filters (controlled). Keep it in the URL so views are shareable."
         },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Disable every trigger, chip and open picker while a query/mutation is pending.",
+          "default": false
+        },
         "className": {
           "type": "string"
         }
@@ -6854,6 +7064,11 @@
             "additionalProperties": false
           },
           "description": "Active filters (controlled). Keep it in the URL so views are shareable."
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Disable every trigger, chip and open picker while a query/mutation is pending.",
+          "default": false
         },
         "className": {
           "type": "string"
@@ -7200,6 +7415,11 @@
           },
           "description": "Active filters (controlled). Keep it in the URL so views are shareable."
         },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Disable every trigger, chip and open picker while a query/mutation is pending.",
+          "default": false
+        },
         "className": {
           "type": "string"
         }
@@ -7472,9 +7692,10 @@
           "enum": [
             "soft",
             "outline",
+            "dot",
             "solid"
           ],
-          "description": "soft tint (default), outline, or solid with on-colour glyph.",
+          "description": "soft tint (default), outline, solid with on-colour glyph, or an 8px dot without a glyph.",
           "default": "soft"
         },
         "tone": {
@@ -7496,6 +7717,22 @@
           "type": "string",
           "description": "Accessible name. Omit when nearby text already names the marker."
         },
+        "colors": {
+          "type": "object",
+          "properties": {
+            "background": {
+              "type": "string"
+            },
+            "foreground": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "background"
+          ],
+          "additionalProperties": false,
+          "description": "Stored entity-identification colors, preserved through scoped CSS variables. Standard UI uses tone."
+        },
         "className": {
           "type": "string"
         },
@@ -7508,7 +7745,7 @@
       "required": [
         "name"
       ],
-      "description": "A tinted Lucide marker for empty states, settings, notifications and entities.\nUse Icon for plain inline glyphs and Button for actions; the tile itself is\nnon-interactive. A labelled tile is one image with a decorative child SVG.\nSemantic fill/foreground pairs work in both light and dark themes."
+      "description": "A tinted Lucide marker for empty states, settings, notifications and entities.\nUse Icon for plain inline glyphs and Button for actions; the tile itself is\nnon-interactive. A labelled tile is one image with a decorative child SVG.\nSemantic fill/foreground pairs work in both light and dark themes.\nUse colors only for stored entity colors (not feedback intent); the app\nsupplies the existing background/foreground pair. Dot markers need no glyph."
     },
     "InlineAddRow": {
       "type": "object",
@@ -7698,6 +7935,43 @@
         "isOverlay": {
           "type": "boolean",
           "description": "Card is the floating drag preview."
+        },
+        "colors": {
+          "type": "object",
+          "properties": {
+            "background": {
+              "type": "string"
+            },
+            "foreground": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "background",
+            "foreground"
+          ],
+          "additionalProperties": false,
+          "description": "Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens."
+        },
+        "accent": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "string"
+            },
+            "width": {
+              "type": "number",
+              "enum": [
+                3,
+                2
+              ]
+            }
+          },
+          "required": [
+            "color"
+          ],
+          "additionalProperties": false,
+          "description": "Stored entity-identification edge. Width 2 or 3 uses the existing border scale."
         },
         "className": {
           "type": "string"
@@ -9007,6 +9281,20 @@
     "NumberField": {
       "type": "object",
       "properties": {
+        "inputMode": {
+          "type": "string",
+          "enum": [
+            "search",
+            "text",
+            "none",
+            "numeric",
+            "tel",
+            "url",
+            "email",
+            "decimal"
+          ],
+          "description": "Software keyboard on touch devices. Default: `decimal` when the format allows\nfractions, else `numeric` — chosen from the format, never the device, so the\nserver and the browser render the same attribute (React Aria's device-based\nchoice breaks hydration on phones and then sticks)."
+        },
         "className": {
           "type": "string",
           "description": "Classes for the root (label + control + help)."
@@ -9795,7 +10083,7 @@
       "required": [
         "crumbs"
       ],
-      "description": "The app shell's 44px top bar: breadcrumb trail ending in the page title (the\npage's only h1), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar`, so trailing controls can compact themselves while a page\nhas bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-9`."
+      "description": "The app shell's 44px top bar: breadcrumb trail ending in the page title (the\npage's only h1), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar`, so trailing controls can compact themselves while a page\nhas bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-9`."
     },
     "PageContent": {
       "type": "object",
@@ -11515,7 +11803,7 @@
               }
             }
           ],
-          "description": "Quick ranges in a column on the left. `true` uses `defaultRangePresets`\n(Today, Last 7/30 days, This/Last month, This quarter, Year to date);\npass your own list to translate or change them."
+          "description": "Quick ranges on the left (two columns above the month on phones). `true` uses `defaultRangePresets`\n(Today, Last 7/30 days, This/Last month, This quarter, Year to date);\npass your own list to translate or change them."
         },
         "value": {
           "$ref": "#/definitions/shared1"
@@ -13877,6 +14165,28 @@
     "Skeleton": {
       "type": "object",
       "properties": {
+        "variant": {
+          "type": "string",
+          "enum": [
+            "table",
+            "block",
+            "list",
+            "card",
+            "stat"
+          ],
+          "description": "Shape matching the loaded content.",
+          "default": "block"
+        },
+        "rows": {
+          "type": "number",
+          "description": "Number of placeholder rows for list/table presets.",
+          "default": 3
+        },
+        "columns": {
+          "type": "number",
+          "description": "Number of equally sized cells for the table preset.",
+          "default": 4
+        },
         "className": {
           "type": "string"
         },
@@ -15807,7 +16117,7 @@
       "properties": {
         "children": {
           "x-kit": "node",
-          "description": "The trigger: a Kit `Button` (or any focusable React Aria element)."
+          "description": "One trigger: Kit control, clipped text, native link, or a link component forwarding DOM props/ref."
         },
         "content": {
           "x-kit": "node",
@@ -16020,6 +16330,43 @@
         "isOverlay": {
           "type": "boolean",
           "description": "Card is the floating drag preview."
+        },
+        "colors": {
+          "type": "object",
+          "properties": {
+            "background": {
+              "type": "string"
+            },
+            "foreground": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "background",
+            "foreground"
+          ],
+          "additionalProperties": false,
+          "description": "Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens."
+        },
+        "accent": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "string"
+            },
+            "width": {
+              "type": "number",
+              "enum": [
+                3,
+                2
+              ]
+            }
+          },
+          "required": [
+            "color"
+          ],
+          "additionalProperties": false,
+          "description": "Stored entity-identification edge. Width 2 or 3 uses the existing border scale."
         }
       },
       "additionalProperties": false,

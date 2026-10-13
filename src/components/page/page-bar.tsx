@@ -5,6 +5,7 @@ import { useCallback, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Breadcrumbs, type BreadcrumbItem } from "../breadcrumbs/breadcrumbs";
 import { Button } from "../button/button";
+import { Tooltip } from "../tooltip/tooltip";
 import { PageCount } from "./page-header";
 import { useActivePage, usePageContext } from "./page-context";
 
@@ -27,6 +28,7 @@ export interface PageBarProps {
  * page's only h1), the page's count, the page's actions (from `PageHeader`, on
  * `md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail
  * collapses to a back link to the parent and the title.
+ * The title keeps its full text on hover and keyboard focus when truncated.
  * The breadcrumb/title gutter matches PageContent: 16px, 24px from md.
  *
  * Needs a `PageProvider` above both the bar and the pages. The root carries
@@ -73,9 +75,9 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
             ) : null}
             {title ? (
               <div className="flex min-w-0 items-center gap-2">
-                <h1 aria-current="page" className="truncate text-body font-medium text-foreground">
+                <Tooltip content={title}><h1 aria-current="page" title={title} className="truncate text-body font-medium text-foreground">
                   {title}
-                </h1>
+                </h1></Tooltip>
                 {active?.count !== undefined ? <PageCount count={active.count} title={active.title} /> : null}
                 {active?.accessory}
                 {/* Below md (no sidebar): the primary action as "+" and the others in a ⋯ menu — no extra row. */}

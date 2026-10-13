@@ -36,6 +36,8 @@ Don't nest cards, and don't use one just to add a border around a list
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `accent` | `{ color: string; width?: 3 \| 2; }` |  | Stored entity-identification edge. Width 2 or 3 uses the existing border scale. |
+| `colors` | `{ background: string; foreground: string; }` |  | Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens. |
 | `variant` | `"default" \| "interactive"` | `"default"` |  |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
@@ -47,7 +49,7 @@ Don't nest cards, and don't use one just to add a border around a list
 Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card.
 
 ```tsx
-<Card className="w-96">
+<Card className="w-full max-w-sm">
   <CardHeader>
     <CardTitle>Open proposals</CardTitle>
     <CardDescription>Sent in the last 30 days</CardDescription>
@@ -126,6 +128,19 @@ Static component anatomy; bind events in the consuming app.
 <Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant="ghost">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>
 ```
 
+### Stored brand preview
+
+Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.
+
+```tsx
+<Card accent={{ color: moduleColor, width: 3 }}>
+  <CardHeader colors={{ background: brandFill, foreground: contrastingText }}>
+    <CardTitle>Proposal</CardTitle>
+  </CardHeader>
+  <CardContent>Proposal details</CardContent>
+</Card>
+```
+
 ## Tokens
 
 - `--card` — shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
@@ -154,6 +169,43 @@ Static component anatomy; bind events in the consuming app.
 {
   "type": "object",
   "properties": {
+    "colors": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string"
+        },
+        "foreground": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "background",
+        "foreground"
+      ],
+      "additionalProperties": false,
+      "description": "Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens."
+    },
+    "accent": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "width": {
+          "type": "number",
+          "enum": [
+            3,
+            2
+          ]
+        }
+      },
+      "required": [
+        "color"
+      ],
+      "additionalProperties": false,
+      "description": "Stored entity-identification edge. Width 2 or 3 uses the existing border scale."
+    },
     "className": {
       "type": "string"
     },
@@ -189,6 +241,7 @@ Static component anatomy; bind events in the consuming app.
 - `card/interactive` — Hover strengthens the border; put the link or button inside.
 - `card/settings-section` — Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
 - `card/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `card/stored-brand-preview` — Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.
 
 ## Unsupported props
 

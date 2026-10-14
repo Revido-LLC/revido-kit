@@ -165,12 +165,13 @@ describe("Calendar", () => {
   });
 
   it("uses size-9 pills, secondary weekends and sentence-case weekdays", () => {
-    render(<Calendar aria-label="Date" defaultValue={parseDate("2026-10-10")} />);
-    const selected = screen.getByRole("button", { name: /October 10, 2026/ }).firstElementChild;
+    // A month that can never contain today, so no cell picks up the today styling.
+    render(<Calendar aria-label="Date" defaultValue={parseDate("2001-10-10")} />);
+    const selected = screen.getByRole("button", { name: /October 10, 2001/ }).firstElementChild;
     expect(selected).toHaveClass("size-9", "rounded-pill", "bg-primary", "text-primary-foreground");
     expect(selected).not.toHaveClass("shadow-card");
-    expect(screen.getByRole("button", { name: /October 17, 2026/ }).firstElementChild).toHaveClass("text-foreground-secondary");
-    expect(screen.getByRole("button", { name: /October 14, 2026/ }).firstElementChild).toHaveClass("text-foreground");
+    expect(screen.getByRole("button", { name: /October 13, 2001/ }).firstElementChild).toHaveClass("text-foreground-secondary");
+    expect(screen.getByRole("button", { name: /October 11, 2001/ }).firstElementChild).toHaveClass("text-foreground");
     const headers = document.querySelectorAll("th");
     expect(headers).toHaveLength(7);
     for (const header of headers) {

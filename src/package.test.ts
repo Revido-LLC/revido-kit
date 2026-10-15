@@ -64,8 +64,9 @@ describe("Kit package manifest", () => {
     ]);
   });
 
-  it("ships only built output, fonts, and eslint, to GitHub Packages, privately", () => {
-    expect(pkg.files).toEqual(["dist", "fonts", "eslint"]);
+  it("ships only built output, fonts, eslint and the changelog, to GitHub Packages, privately", () => {
+    // CHANGELOG.md feeds the /design changelog page from the installed package.
+    expect(pkg.files).toEqual(["dist", "fonts", "eslint", "CHANGELOG.md"]);
     expect(pkg.publishConfig.registry).toBe("https://npm.pkg.github.com");
     expect(pkg.publishConfig.access).toBe("restricted");
     expect(pkg.name.startsWith("@revido-llc/")).toBe(true);

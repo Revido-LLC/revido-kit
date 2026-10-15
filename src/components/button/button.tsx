@@ -2,7 +2,7 @@
 
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ButtonHTMLAttributes, Ref } from "react";
-import { mergeProps, useButton, useObjectRef, type PressEvent } from "react-aria";
+import { mergeProps, useButton, useObjectRef, type AriaButtonOptions, type PressEvent } from "react-aria";
 import { Link as AriaLink } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { Slot } from "../../lib/slot";
@@ -62,7 +62,7 @@ export interface ButtonProps extends NativeButtonProps, VariantProps<typeof butt
   href?: string;
   /** Shows a spinner, keeps the width, and blocks presses. */
   loading?: boolean;
-  /** React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too. */
+  /** React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. */
   onPress?: () => void;
   /** React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. */
   onPressStart?: (event: PressEvent) => void;
@@ -93,6 +93,7 @@ export function Button({
   onPress,
   onPressStart,
   onPressEnd,
+  onClick,
   children,
   ref,
   ...props
@@ -101,13 +102,25 @@ export function Button({
   const objectRef = useObjectRef(ref);
   const isDisabled = disabled || loading;
   const { buttonProps, isPressed } = useButton(
-    { elementType: "button", isDisabled, onPress, onPressStart, onPressEnd, type: props.type ?? "button" },
+    // onClick goes through React Aria as well: it cancels the browser's own
+    // Enter/Space activation and re-fires only the onClick it was given, so a
+    // click handler merged straight onto the element never sees keyboard presses.
+    {
+      elementType: "button",
+      isDisabled,
+      onPress,
+      onPressStart,
+      onPressEnd,
+      // React Aria types the target as any focusable element; here it is always this <button>.
+      onClick: onClick as AriaButtonOptions<"button">["onClick"],
+      type: props.type ?? "button",
+    },
     objectRef,
   );
 
   if (asChild) {
     return (
-      <Slot data-slot="button" data-variant={variant ?? "primary"} className={classes} {...props}>
+      <Slot data-slot="button" data-variant={variant ?? "primary"} className={classes} {...props} onClick={onClick}>
         {children}
       </Slot>
     );

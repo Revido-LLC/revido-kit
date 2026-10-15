@@ -52,6 +52,30 @@ describe("Button", () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
+  it("runs onClick for Enter and Space too (React Aria cancels the browser's own key activation)", () => {
+    const onClick = vi.fn();
+    render(<Button onClick={onClick}>Save</Button>);
+    const button = screen.getByRole("button", { name: "Save" });
+    fireEvent.keyDown(button, { key: "Enter" });
+    fireEvent.keyUp(button, { key: "Enter" });
+    fireEvent.keyDown(button, { key: " " });
+    fireEvent.keyUp(button, { key: " " });
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
+  it("opens a Radix asChild trigger from the keyboard", () => {
+    const onOpen = vi.fn();
+    render(
+      <RadixLikeTrigger onOpen={onOpen}>
+        <Button variant="outline">Add member</Button>
+      </RadixLikeTrigger>,
+    );
+    const button = screen.getByRole("button", { name: "Add member" });
+    fireEvent.keyDown(button, { key: "Enter" });
+    fireEvent.keyUp(button, { key: "Enter" });
+    expect(onOpen).toHaveBeenCalledTimes(1);
+  });
+
   it("keeps handlers injected by a Radix asChild trigger (transition compatibility)", () => {
     const onOpen = vi.fn();
     render(

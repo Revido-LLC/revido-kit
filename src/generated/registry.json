@@ -870,7 +870,7 @@
           "name": "onPress",
           "type": "(() => void)",
           "required": false,
-          "description": "React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too.",
+          "description": "React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included.",
           "source": "kit"
         },
         {

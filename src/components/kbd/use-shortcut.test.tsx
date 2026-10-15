@@ -25,6 +25,13 @@ describe("parseShortcut / matchesShortcut", () => {
     expect(matchesShortcut(meta, "mod+k", false)).toBe(false);
     expect(matchesShortcut(new KeyboardEvent("keydown", { key: "K", ctrlKey: true, shiftKey: true }), "mod+k", false)).toBe(false);
   });
+
+  it("matches symbol keys typed with Shift (\"?\" is Shift+/) but keeps Shift exact for letters", () => {
+    expect(matchesShortcut(new KeyboardEvent("keydown", { key: "?", shiftKey: true }), "?")).toBe(true);
+    expect(matchesShortcut(new KeyboardEvent("keydown", { key: "?" }), "?")).toBe(true);
+    expect(matchesShortcut(new KeyboardEvent("keydown", { key: "C", shiftKey: true }), "c")).toBe(false);
+    expect(matchesShortcut(new KeyboardEvent("keydown", { key: "C", shiftKey: true }), "shift+c")).toBe(true);
+  });
 });
 
 describe("useShortcut", () => {

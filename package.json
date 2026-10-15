@@ -15,7 +15,8 @@
   "files": [
     "dist",
     "fonts",
-    "eslint"
+    "eslint",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": "./src/index.ts",

@@ -26,6 +26,10 @@ export function restrictions(docs) {
       message: `Raw scale step '$2-…'. Components use semantic tokens (bg-primary, text-destructive, bg-success-subtle, …) — scale steps don't flip in dark mode. Raw steps are allowed only in chart code. See ${docs}.`,
     },
     {
+      pattern: `${VARIANT}(${COLOR_UTILS})-\\[[^\\]]*(#[0-9a-fA-F]{3,8}|(?<![a-zA-Z])(rgba?|hsla?|hwb|oklab|oklch|lab|lch|color)\\()[^\\]]*\\](\\/\\d{1,3})?$`,
+      message: `Arbitrary colour '$2-[…]'. Use a semantic token class (bg-primary, text-foreground, border-border, …): hex and colour functions don't follow the theme or dark mode, and a project's brand colours belong in its theme. See ${docs}.`,
+    },
+    {
       pattern: `${VARIANT}(${COLOR_UTILS})-(black|white)(\\/\\d{1,3})?$`,
       message: `Hard-coded black/white breaks light/dark themes. Use a semantic token (text-foreground, bg-background, bg-card, text-primary-foreground). See ${docs}.`,
     },

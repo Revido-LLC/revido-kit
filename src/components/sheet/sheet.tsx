@@ -88,9 +88,9 @@ export interface SheetProps {
  * details, long forms, filters. Composes with `SheetHeader`, `SheetTitle`,
  * `SheetDescription`, `SheetBody`, `SheetFooter` and `SheetClose`.
  *
- * Animates with `m` from motion/react — the app must provide `LazyMotion`
- * (and `MotionConfig reducedMotion="user"`); reduced motion is also honoured
- * here. Use inside a `DialogTrigger` or control with `isOpen`. Not for short
+ * Animates with `m` from motion/react under the `LazyMotion` that `KitProvider`
+ * sets up (or the app's own); reduced motion is also honoured here. Use inside
+ * a `DialogTrigger` or control with `isOpen`. Not for short
  * decisions (use `Dialog`/`AlertDialog`).
  */
 const markModal = (element: HTMLElement | null) => element?.setAttribute("aria-modal", "true");

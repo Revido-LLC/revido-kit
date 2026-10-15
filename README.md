@@ -100,6 +100,13 @@ import { KitProvider } from "@revido-llc/kit";
 <KitProvider navigate={(href) => router.push(href)} locale="nl-NL">{children}</KitProvider>
 ```
 
+The provider also sets up motion: `LazyMotion` (features load after the first
+paint) and `MotionConfig reducedMotion="user"`. Sheet, Peek, Calendar and
+Disclosure animate with motion's `m` components, which don't move without
+`LazyMotion`. If your app already wraps the tree in its own `LazyMotion` (the
+ERP does), pass `motion={false}`. Animate your own elements with `m.div` so they
+share the lazily loaded features.
+
 Next.js doesn't need `transpilePackages` for the published package (the smoke
 test builds without it). Server components can import pure components (Badge,
 Card, `cn`…) from the root; interactive ones are client components already.

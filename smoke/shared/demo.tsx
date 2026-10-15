@@ -13,10 +13,15 @@ import { manifest } from "@revido-llc/kit/manifest";
 import { KitRenderer, validateSpec, type PageSpec } from "@revido-llc/kit/compose";
 import {
   Button,
+  DialogTrigger,
   FilterBar,
   Menu,
   MenuItem,
   MenuTrigger,
+  Sheet,
+  SheetBody,
+  SheetHeader,
+  SheetTitle,
   Sidebar,
   SidebarContent,
   SidebarGroup,
@@ -95,6 +100,15 @@ export function Demo() {
           </Menu>
         </MenuTrigger>
         <p data-testid="picked">picked: {picked}</p>
+        <DialogTrigger>
+          <Button variant="outline">Open sheet</Button>
+          <Sheet>
+            <SheetHeader>
+              <SheetTitle>Smoke sheet</SheetTitle>
+            </SheetHeader>
+            <SheetBody>Animated by the LazyMotion that KitProvider sets up.</SheetBody>
+          </Sheet>
+        </DialogTrigger>
         <FilterBar fields={FIELDS} value={filters} onChange={setFilters} />
         <div data-testid="fade-row" className="flex w-40 gap-4 overflow-x-auto scroll-fade-x">
           {["Overview", "Issues", "Triage", "Milestones", "QA", "Team"].map((tab) => (

@@ -14,6 +14,9 @@ Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
 toggle; the pressed state is styled and announced. Don't pair it with
 `aria-expanded` on the same button.
 
+Disabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and
+touch users can learn why an action is unavailable, instead of a dead native `disabled` button.
+
 Renders a native `<button>` driven by React Aria's `useButton`, with DOM
 props merged in. That keeps it usable both inside React Aria triggers
 (MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.
@@ -40,6 +43,7 @@ props merged in. That keeps it usable both inside React Aria triggers
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `asChild` | `boolean` | `false` | Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. |
+| `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not followed. Has no effect while `loading` or with `asChild`. |
 | `href` | `string` |  | Navigate on press through the Kit router (client-side in Next via NextKitProvider). |
 | `loading` | `boolean` | `false` | Shows a spinner, keeps the width, and blocks presses. |
 | `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. |
@@ -136,6 +140,16 @@ const [open, setOpen] = useState(false);
 <Button href="/projects">Open projects</Button>
 ```
 
+### Disabled with a reason
+
+`disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.
+
+```tsx
+<Button disabled disabledReason="You can send another reminder in 5 hours.">
+  Send reminder
+</Button>
+```
+
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
@@ -230,6 +244,10 @@ Static component anatomy; bind events in the consuming app.
       "description": "Shows a spinner, keeps the width, and blocks presses.",
       "default": false
     },
+    "disabledReason": {
+      "type": "string",
+      "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not\nfollowed. Has no effect while `loading` or with `asChild`."
+    },
     "children": {
       "x-kit": "node"
     },
@@ -322,6 +340,7 @@ Static component anatomy; bind events in the consuming app.
 - `button/states#primary` — States
 - `button/states#primary-2` — States
 - `button/states#primary-3` — States
+- `button/disabled-with-a-reason` — `disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.
 
 ## Unsupported props
 

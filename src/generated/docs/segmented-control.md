@@ -133,6 +133,9 @@ Static component anatomy; bind events in the consuming app.
           "description": {
             "type": "string"
           },
+          "disabledReason": {
+            "type": "string"
+          },
           "leading": {
             "oneOf": [
               {
@@ -295,9 +298,6 @@ Static component anatomy; bind events in the consuming app.
                 "additionalProperties": false
               }
             ]
-          },
-          "disabledReason": {
-            "type": "string"
           },
           "tone": {
             "type": "string",

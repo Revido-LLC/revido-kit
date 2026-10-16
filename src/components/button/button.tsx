@@ -1,12 +1,13 @@
 "use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import type { ButtonHTMLAttributes, Ref } from "react";
+import { useId, type ButtonHTMLAttributes, type Ref } from "react";
 import { mergeProps, useButton, useObjectRef, type AriaButtonOptions, type PressEvent } from "react-aria";
 import { Link as AriaLink } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { Slot } from "../../lib/slot";
 import { Spinner } from "../spinner/spinner";
+import { Tooltip } from "../tooltip/tooltip";
 
 /**
  * Button styles. Exported so non-button elements (e.g. a Next `<Link>`) can
@@ -62,6 +63,12 @@ export interface ButtonProps extends NativeButtonProps, VariantProps<typeof butt
   href?: string;
   /** Shows a spinner, keeps the width, and blocks presses. */
   loading?: boolean;
+  /**
+   * With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this
+   * reason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not
+   * followed. Has no effect while `loading` or with `asChild`.
+   */
+  disabledReason?: string;
   /** React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. */
   onPress?: () => void;
   /** React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. */
@@ -78,6 +85,9 @@ export interface ButtonProps extends NativeButtonProps, VariantProps<typeof butt
  * toggle; the pressed state is styled and announced. Don't pair it with
  * `aria-expanded` on the same button.
  *
+ * Disabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and
+ * touch users can learn why an action is unavailable, instead of a dead native `disabled` button.
+ *
  * Renders a native `<button>` driven by React Aria's `useButton`, with DOM
  * props merged in. That keeps it usable both inside React Aria triggers
  * (MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.
@@ -90,6 +100,7 @@ export function Button({
   href,
   loading = false,
   disabled,
+  disabledReason,
   onPress,
   onPressStart,
   onPressEnd,
@@ -98,9 +109,17 @@ export function Button({
   ref,
   ...props
 }: ButtonProps) {
-  const classes = cn(buttonVariants({ variant, size }), className);
   const objectRef = useObjectRef(ref);
   const isDisabled = disabled || loading;
+  const reasonId = useId();
+  // Loading wins: a pending button is natively disabled and never explains itself.
+  const explainsDisabled = Boolean(disabled && disabledReason && !loading && !asChild);
+  const classes = cn(
+    buttonVariants({ variant, size }),
+    // Hover must reach the tooltip, so the reasoned button re-enables pointer events.
+    explainsDisabled && "aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed",
+    className,
+  );
   const { buttonProps, isPressed } = useButton(
     // onClick goes through React Aria as well: it cancels the browser's own
     // Enter/Space activation and re-fires only the onClick it was given, so a
@@ -108,12 +127,14 @@ export function Button({
     {
       elementType: "button",
       isDisabled,
-      onPress,
-      onPressStart,
-      onPressEnd,
+      // A reasoned button is blocked by React Aria (no presses, no pressed state) but not natively disabled.
+      onPress: explainsDisabled ? undefined : onPress,
+      onPressStart: explainsDisabled ? undefined : onPressStart,
+      onPressEnd: explainsDisabled ? undefined : onPressEnd,
       // React Aria types the target as any focusable element; here it is always this <button>.
-      onClick: onClick as AriaButtonOptions<"button">["onClick"],
-      type: props.type ?? "button",
+      onClick: explainsDisabled ? undefined : (onClick as AriaButtonOptions<"button">["onClick"]),
+      // Never submits a form while explaining why it can't.
+      type: explainsDisabled ? "button" : (props.type ?? "button"),
     },
     objectRef,
   );
@@ -126,7 +147,7 @@ export function Button({
     );
   }
 
-  if (href) {
+  if (href && !explainsDisabled) {
     return (
       <AriaLink
         href={href}
@@ -141,7 +162,7 @@ export function Button({
     );
   }
 
-  return (
+  const button = (
     <button
       {...mergeProps(props, buttonProps)}
       ref={objectRef}
@@ -150,6 +171,13 @@ export function Button({
       data-size={size ?? "md"}
       data-pressed={isPressed || undefined}
       aria-busy={loading || undefined}
+      {...(explainsDisabled
+        ? {
+            disabled: undefined,
+            "aria-disabled": true,
+            "aria-describedby": [props["aria-describedby"], reasonId].filter(Boolean).join(" "),
+          }
+        : null)}
       className={classes}
     >
       {loading ? (
@@ -162,5 +190,14 @@ export function Button({
         children
       )}
     </button>
+  );
+
+  if (!explainsDisabled) return button;
+  return (
+    <>
+      <Tooltip content={disabledReason}>{button}</Tooltip>
+      {/* A sibling, not a child: inside the button it would become part of the accessible name. */}
+      <span id={reasonId} className="sr-only">{disabledReason}</span>
+    </>
   );
 }

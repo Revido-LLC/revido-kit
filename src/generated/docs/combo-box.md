@@ -559,11 +559,11 @@ Static component anatomy; bind events in the consuming app.
         "description": {
           "type": "string"
         },
-        "leading": {
-          "$ref": "#/definitions/shared3"
-        },
         "disabledReason": {
           "type": "string"
+        },
+        "leading": {
+          "$ref": "#/definitions/shared3"
         },
         "tone": {
           "type": "string",

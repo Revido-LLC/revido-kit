@@ -969,7 +969,7 @@
       "category": "actions",
       "status": "stable",
       "description": "Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent.",
-      "docs": "The action primitive: pill-shaped, 32px by default, cobalt `primary`,\nsoft-tint `danger`.\n\nToggle: pass `aria-pressed` (true/false) for an on/off button such as a panel\ntoggle; the pressed state is styled and announced. Don't pair it with\n`aria-expanded` on the same button.\n\nRenders a native `<button>` driven by React Aria's `useButton`, with DOM\nprops merged in. That keeps it usable both inside React Aria triggers\n(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.",
+      "docs": "The action primitive: pill-shaped, 32px by default, cobalt `primary`,\nsoft-tint `danger`.\n\nToggle: pass `aria-pressed` (true/false) for an on/off button such as a panel\ntoggle; the pressed state is styled and announced. Don't pair it with\n`aria-expanded` on the same button.\n\nDisabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and\ntouch users can learn why an action is unavailable, instead of a dead native `disabled` button.\n\nRenders a native `<button>` driven by React Aria's `useButton`, with DOM\nprops merged in. That keeps it usable both inside React Aria triggers\n(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.",
       "whenToUse": [
         "The main action of a view or dialog (one primary per area).",
         "Secondary actions next to a primary one (secondary, outline or ghost).",
@@ -1094,6 +1094,11 @@
           "code": "<Button loading>Saving</Button>\n<Button disabled>Disabled</Button>\n<Button href=\"/projects\">Open projects</Button>"
         },
         {
+          "name": "Disabled with a reason",
+          "description": "`disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.",
+          "code": "<Button disabled disabledReason=\"You can send another reminder in 5 hours.\">\n  Send reminder\n</Button>"
+        },
+        {
           "name": "Literal anatomy",
           "description": "Static component anatomy; bind events in the consuming app.",
           "code": "<HoldToConfirmButton variant=\"danger\">Delete draft</HoldToConfirmButton>"
@@ -1106,6 +1111,13 @@
           "required": false,
           "default": "false",
           "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`.",
+          "source": "kit"
+        },
+        {
+          "name": "disabledReason",
+          "type": "string",
+          "required": false,
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not\nfollowed. Has no effect while `loading` or with `asChild`.",
           "source": "kit"
         },
         {

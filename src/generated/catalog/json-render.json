@@ -788,6 +788,10 @@
             "description": "Shows a spinner, keeps the width, and blocks presses.",
             "default": false
           },
+          "disabledReason": {
+            "type": "string",
+            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not\nfollowed. Has no effect while `loading` or with `asChild`."
+          },
           "children": {
             "x-kit": "node"
           },
@@ -2021,11 +2025,11 @@
               "description": {
                 "type": "string"
               },
-              "leading": {
-                "$ref": "#/definitions/shared3"
-              },
               "disabledReason": {
                 "type": "string"
+              },
+              "leading": {
+                "$ref": "#/definitions/shared3"
               },
               "tone": {
                 "type": "string",
@@ -3442,6 +3446,10 @@
           "loading": {
             "type": "boolean",
             "description": "Shows a spinner, keeps the width, and blocks presses."
+          },
+          "disabledReason": {
+            "type": "string",
+            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not\nfollowed. Has no effect while `loading` or with `asChild`."
           },
           "children": {
             "x-kit": "node",
@@ -7244,6 +7252,9 @@
                       "description": {
                         "type": "string"
                       },
+                      "disabledReason": {
+                        "type": "string"
+                      },
                       "leading": {
                         "oneOf": [
                           {
@@ -7406,9 +7417,6 @@
                             "additionalProperties": false
                           }
                         ]
-                      },
-                      "disabledReason": {
-                        "type": "string"
                       },
                       "tone": {
                         "type": "string",
@@ -7601,6 +7609,9 @@
                       "description": {
                         "type": "string"
                       },
+                      "disabledReason": {
+                        "type": "string"
+                      },
                       "leading": {
                         "oneOf": [
                           {
@@ -7763,9 +7774,6 @@
                             "additionalProperties": false
                           }
                         ]
-                      },
-                      "disabledReason": {
-                        "type": "string"
                       },
                       "tone": {
                         "type": "string",
@@ -7957,6 +7965,9 @@
                       "description": {
                         "type": "string"
                       },
+                      "disabledReason": {
+                        "type": "string"
+                      },
                       "leading": {
                         "oneOf": [
                           {
@@ -8119,9 +8130,6 @@
                             "additionalProperties": false
                           }
                         ]
-                      },
-                      "disabledReason": {
-                        "type": "string"
                       },
                       "tone": {
                         "type": "string",
@@ -8301,6 +8309,10 @@
             "type": "boolean",
             "description": "Shows a spinner, keeps the width, and blocks presses.",
             "default": false
+          },
+          "disabledReason": {
+            "type": "string",
+            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not\nfollowed. Has no effect while `loading` or with `asChild`."
           },
           "holdDurationMs": {
             "type": "number",
@@ -8942,6 +8954,10 @@
           "loading": {
             "type": "boolean",
             "description": "Shows a spinner, keeps the width, and blocks presses."
+          },
+          "disabledReason": {
+            "type": "string",
+            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not\nfollowed. Has no effect while `loading` or with `asChild`."
           },
           "label": {
             "type": "string",
@@ -11715,6 +11731,10 @@
             "type": "boolean",
             "description": "Shows a spinner, keeps the width, and blocks presses."
           },
+          "disabledReason": {
+            "type": "string",
+            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not\nfollowed. Has no effect while `loading` or with `asChild`."
+          },
           "children": {
             "x-kit": "node",
             "default": "Cancel"
@@ -14162,6 +14182,9 @@
                 "description": {
                   "type": "string"
                 },
+                "disabledReason": {
+                  "type": "string"
+                },
                 "leading": {
                   "oneOf": [
                     {
@@ -14324,9 +14347,6 @@
                       "additionalProperties": false
                     }
                   ]
-                },
-                "disabledReason": {
-                  "type": "string"
                 },
                 "tone": {
                   "type": "string",
@@ -14820,11 +14840,11 @@
               "description": {
                 "type": "string"
               },
-              "leading": {
-                "$ref": "#/definitions/shared3"
-              },
               "disabledReason": {
                 "type": "string"
+              },
+              "leading": {
+                "$ref": "#/definitions/shared3"
               },
               "tone": {
                 "type": "string",
@@ -15309,6 +15329,10 @@
           "loading": {
             "type": "boolean",
             "description": "Shows a spinner, keeps the width, and blocks presses."
+          },
+          "disabledReason": {
+            "type": "string",
+            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not\nfollowed. Has no effect while `loading` or with `asChild`."
           },
           "children": {
             "x-kit": "node",
@@ -21670,6 +21694,25 @@
             "props": {
               "href": "/projects",
               "children": "Open projects"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "button/disabled-with-a-reason",
+      "description": "`disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.",
+      "spec": {
+        "kitVersion": "0.1.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Button",
+            "props": {
+              "disabled": true,
+              "disabledReason": "You can send another reminder in 5 hours.",
+              "children": "Send reminder"
             }
           }
         }

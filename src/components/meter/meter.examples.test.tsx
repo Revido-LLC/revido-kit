@@ -7,11 +7,21 @@ afterEach(cleanup);
 describe("Meter examples", () => {
   it("documents the adopted component and required states", () => {
     expect(meta.status).toBe("stable");
-    expect(examples.map((example) => example.name)).toEqual(["Single and stacked", "With legend", "Sizes", "Empty", "Overflow guard"]);
+    expect(examples.map((example) => example.name)).toEqual(["Single and stacked", "With legend", "Target and markers", "Over target", "Sizes", "Empty", "Overflow guard"]);
     render(meta.preview!());
     expect(screen.getByRole("progressbar", { name: "Features" })).toHaveAttribute("aria-valuemax", "26");
   });
-  it.each(["Single and stacked", "With legend", "Sizes", "Empty", "Overflow guard"])("renders %s", (name) => {
+  it("marks the goal and ticks in the target examples", () => {
+    const { container } = render(examples.find((example) => example.name === "Target and markers")!.render());
+    expect(screen.getByRole("progressbar", { name: "Monthly goal" })).toHaveAttribute("aria-valuemax", "150");
+    expect(container.querySelector("[data-meter-target]")).toBeTruthy();
+    expect(container.querySelector('[data-variant="projected"]')).toBeTruthy();
+    cleanup();
+    const over = render(examples.find((example) => example.name === "Over target")!.render());
+    expect(over.container.querySelector('[data-slot="meter"]')).toHaveAttribute("data-over-target");
+    expect(screen.getByText("Milestone 2")).toBeInTheDocument();
+  });
+  it.each(["Single and stacked", "With legend", "Target and markers", "Over target", "Sizes", "Empty", "Overflow guard"])("renders %s", (name) => {
     render(examples.find((example) => example.name === name)!.render());
     expect(screen.getAllByRole("progressbar").length).toBeGreaterThan(0);
     if (name === "Overflow guard") expect(screen.getByText(/rejected/i)).toBeInTheDocument();

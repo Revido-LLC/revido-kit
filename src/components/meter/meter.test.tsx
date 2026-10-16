@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { createRef } from "react";
+import { KitProvider } from "../../providers/kit-provider";
 import { Meter, type MeterSegment } from "./meter";
 
 const segments: MeterSegment[] = [
@@ -185,5 +186,170 @@ describe("Meter", () => {
     { value: 1, segments: [segments[0]!, segments[0]!] },
   ])("rejects invalid or overflowing data: %j", (props) => {
     expect(() => render(<Meter label="Invalid" {...props} />)).toThrow(RangeError);
+  });
+});
+
+const goal = { value: 110, label: "Target" };
+const milestones = [{ id: "m1", value: 130, label: "Milestone 1" }, { id: "m2", value: 150, label: "Milestone 2" }];
+const progress: MeterSegment[] = [
+  { id: "done", label: "Done", value: 92, tone: "primary" },
+  { id: "planned", label: "Planned", value: 24, tone: "primary", variant: "projected" },
+];
+
+describe("Meter target, markers and projected segments", () => {
+  it("extends the scale past the target instead of throwing", () => {
+    render(<Meter label="Goal" value={138} target={goal} markers={milestones} />);
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuemax")).toBe("150");
+  });
+  it("extends the scale to the target, value or segment total when they are the furthest", () => {
+    const { rerender } = render(<Meter label="Goal" value={50} target={goal} />);
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuemax", "110");
+    rerender(<Meter label="Goal" value={50} target={goal} segments={progress} />);
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuemax", "116");
+    rerender(<Meter label="Goal" value={138} target={goal} />);
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuemax", "138");
+  });
+  it("keeps the overflow guard with an explicit max", () => {
+    expect(() => render(<Meter label="Goal" value={120} max={110} target={{ value: 100, label: "T" }} />)).toThrow(RangeError);
+    expect(() => render(<Meter label="Goal" value={50} max={100} target={{ value: 100, label: "T" }} segments={[...progress, { id: "x", label: "X", value: 40, tone: "info" }]} />)).toThrow(RangeError);
+  });
+  it("keeps the default scale of 100 without a target", () => {
+    render(<Meter label="Goal" value={40} />);
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuemax", "100");
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toContain("Not started: 60 of 100 (60%)");
+  });
+  it("measures percentages against the target", () => {
+    render(<Meter label="Goal" value={138} target={goal} />);
+    const text = screen.getByRole("progressbar").getAttribute("aria-valuetext")!;
+    expect(text.startsWith("125%")).toBe(true);
+    expect(text).toContain("Goal: 138 of 110 (125%)");
+    expect(screen.getByText("125%")).toBeInTheDocument();
+  });
+  it("renders target at zero progress", () => {
+    const { container } = render(<Meter label="Goal" value={0} target={goal} markers={milestones} />);
+    expect(container.querySelector("[data-meter-target]")).toBeTruthy();
+    expect(container.querySelectorAll("[data-meter-marker]")).toHaveLength(2);
+    const text = screen.getByRole("progressbar").getAttribute("aria-valuetext")!;
+    expect(text).toContain("Remaining: 110 of 110");
+    fireEvent.mouseEnter(container.querySelector("[data-meter-remainder]")!);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Remaining · 110 of 110 · 100%");
+  });
+  it("announces projected segments and excludes them from remaining", () => {
+    const { container } = render(<Meter label="Goal" value={92} target={goal} segments={progress} />);
+    const text = screen.getByRole("progressbar").getAttribute("aria-valuetext")!;
+    expect(text).toBe("84%; Done: 92 of 110 (84%); Planned (projected): 24 (22%); Remaining: 18 of 110 (16%); Target: 110");
+    const fill = container.querySelector('[data-variant="projected"]')!;
+    expect(fill).toHaveAttribute("data-slot", "meter-fill");
+    expect(fill).toHaveClass("bg-primary/25", "ring-1", "ring-inset", "ring-primary");
+    expect(container.querySelector('[data-tone="primary"]:not([data-variant])')).toHaveClass("bg-primary");
+    fireEvent.mouseEnter(container.querySelector('[data-meter-segment="planned"]')!);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Planned (projected) · 24 · 22%");
+  });
+  it("draws projected segments after solid ones whatever the input order", () => {
+    const { container } = render(<Meter label="Goal" value={92} target={goal} segments={[progress[1]!, progress[0]!]} />);
+    expect([...container.querySelectorAll("[data-meter-segment]:not([data-meter-remainder])")].map((node) => node.getAttribute("data-meter-segment"))).toEqual(["done", "planned"]);
+  });
+  it("lists marks in the value text and places them on the scale", () => {
+    const { container } = render(<Meter label="Goal" value={92} target={goal} markers={milestones} />);
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toContain("Target: 110; Milestone 1: 130; Milestone 2: 150");
+    const line = container.querySelector<HTMLElement>("[data-meter-target]")!;
+    expect(parseFloat(line.style.left)).toBeCloseTo(110 / 150 * 100);
+    expect(line).toHaveAttribute("aria-hidden", "true");
+    const ticks = [...container.querySelectorAll<HTMLElement>("[data-meter-marker]")];
+    expect(ticks.map((tick) => tick.getAttribute("data-meter-marker"))).toEqual(["m1", "m2"]);
+    expect(ticks.map((tick) => parseFloat(tick.style.left))).toEqual([130 / 150 * 100, 100]);
+    for (const tick of ticks) expect(tick).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelector("[data-meter-target]")!.closest('[role="progressbar"]')).toBeTruthy();
+  });
+  it("defaults a marker id to its label and sizes marks with the meter", () => {
+    const { container, rerender } = render(<Meter label="Goal" value={10} target={goal} markers={[{ value: 120, label: "Stretch" }]} />);
+    expect(container.querySelector('[data-meter-marker="Stretch"]')).toHaveClass("h-3");
+    expect(container.querySelector("[data-meter-target]")).toHaveClass("h-4");
+    rerender(<Meter label="Goal" value={10} size="sm" target={goal} markers={[{ value: 120, label: "Stretch" }]} />);
+    expect(container.querySelector('[data-meter-marker="Stretch"]')).toHaveClass("h-2");
+    expect(container.querySelector("[data-meter-target]")).toHaveClass("h-3");
+  });
+  it("keeps marks without a tooltip", () => {
+    const { container } = render(<Meter label="Goal" value={10} tooltip={false} target={goal} markers={milestones} />);
+    expect(container.querySelector("[data-meter-target]")).toBeTruthy();
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toContain("Milestone 2: 150");
+  });
+  it("toggles data-over-target only past the target", () => {
+    const { container, rerender } = render(<Meter label="Goal" value={110} target={goal} />);
+    expect(container.querySelector('[data-slot="meter"]')).not.toHaveAttribute("data-over-target");
+    rerender(<Meter label="Goal" value={111} target={goal} />);
+    expect(container.querySelector('[data-slot="meter"]')).toHaveAttribute("data-over-target");
+    rerender(<Meter label="Goal" value={40} />);
+    expect(container.querySelector('[data-slot="meter"]')).not.toHaveAttribute("data-over-target");
+  });
+  it("shows the remainder below the target, omits it at or over it, and honours remainderLabel", () => {
+    const { rerender } = render(<Meter label="Goal" value={92} target={goal} />);
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toContain("Remaining: 18 of 110 (16%)");
+    rerender(<Meter label="Goal" value={92} target={goal} remainderLabel="To go" />);
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toContain("To go: 18 of 110 (16%)");
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).not.toContain("Remaining");
+    rerender(<Meter label="Goal" value={110} target={goal} />);
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).not.toMatch(/Remaining|To go/);
+    rerender(<Meter label="Goal" value={130} target={goal} />);
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).not.toMatch(/Remaining|To go/);
+    rerender(<Meter label="Work" value={40} remainderLabel="Left" />);
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toContain("Left: 60 of 100 (60%)");
+  });
+  it("shows the full summary on the unfilled track once the target is met", () => {
+    const { container } = render(<Meter label="Goal" value={120} target={goal} markers={milestones} />);
+    fireEvent.mouseEnter(container.querySelector("[data-meter-remainder]")!);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Goal: 120 of 110 (109%)");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Milestone 2: 150");
+  });
+  it.each([
+    ["non-finite target", { target: { value: NaN, label: "T" } }],
+    ["zero target", { target: { value: 0, label: "T" } }],
+    ["non-finite marker", { markers: [{ value: Infinity, label: "M" }] }],
+    ["non-positive marker", { markers: [{ value: -1, label: "M" }] }],
+    ["marker above an explicit max", { max: 100, markers: [{ value: 101, label: "M" }] }],
+    ["target above an explicit max", { max: 100, target: { value: 101, label: "T" } }],
+    ["duplicate marker ids", { markers: [{ id: "a", value: 10, label: "A" }, { id: "a", value: 20, label: "B" }] }],
+    ["duplicate marker labels", { markers: [{ value: 10, label: "A" }, { value: 20, label: "A" }] }],
+    ["marker sharing the target label", { target: goal, markers: [{ value: 20, label: "Target" }] }],
+  ])("rejects invalid marks: %s", (_name, props) => {
+    expect(() => render(<Meter label="Goal" value={1} {...props} />)).toThrow(RangeError);
+  });
+  it("formats every number with valueFormat", () => {
+    const money = (amount: number) => `€${amount}`;
+    const { container } = render(<Meter label="Budget" value={92} target={goal} valueFormat={money} segments={progress} markers={milestones} />);
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toBe("84%; Done: €92 of €110 (84%); Planned (projected): €24 (22%); Remaining: €18 of €110 (16%); Target: €110; Milestone 1: €130; Milestone 2: €150");
+    expect(screen.getByText("Done: €92 of €110")).toBeInTheDocument();
+    expect(screen.getByText("Planned (projected): €24")).toBeInTheDocument();
+    fireEvent.mouseEnter(container.querySelector('[data-meter-segment="done"]')!);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Done · €92 of €110 · 84%");
+  });
+  it("uses the provider locale when no valueFormat is given", () => {
+    render(<KitProvider locale="nl-NL" motion={false}><Meter label="Balance" value={1234.5} max={2000} /></KitProvider>);
+    const text = screen.getByRole("progressbar").getAttribute("aria-valuetext")!;
+    expect(text).toContain("1.234,5 of 2.000");
+    expect(text).not.toContain("1,234.5");
+  });
+  it("shows mark labels only when asked", () => {
+    const { rerender } = render(<Meter label="Goal" value={92} target={goal} markers={milestones} />);
+    for (const label of ["Target", "Milestone 1", "Milestone 2"]) expect(screen.queryByText(label)).toBeNull();
+    rerender(<Meter label="Goal" value={92} target={goal} markers={milestones} showMarkLabels />);
+    for (const label of ["Target", "Milestone 1", "Milestone 2"]) expect(screen.getByText(label)).toBeInTheDocument();
+    expect(screen.getByText("Target").closest("[aria-hidden]")).toHaveAttribute("aria-hidden", "true");
+  });
+  it("lists marks and projected swatches in the legend", () => {
+    render(<Meter label="Goal" value={92} target={goal} markers={milestones} segments={progress} />);
+    expect(screen.getByText("Target: 110")).toBeInTheDocument();
+    expect(screen.getByText("Milestone 2: 150")).toBeInTheDocument();
+    expect(screen.getByText("Planned (projected): 24")).toBeInTheDocument();
+    expect(screen.getByRole("list").querySelector(".ring-inset")).toBeTruthy();
+  });
+  it("opens a keyboard summary that lists the marks and closes it with Escape", () => {
+    render(<Meter label="Goal" value={92} target={goal} markers={milestones} segments={progress} />);
+    const bar = screen.getByRole("progressbar");
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => bar.focus());
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Target: 110; Milestone 1: 130; Milestone 2: 150");
+    fireEvent.keyDown(bar, { key: "Escape" });
+    expect(screen.queryByRole("tooltip")).toBeNull();
   });
 });

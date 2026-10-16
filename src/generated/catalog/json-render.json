@@ -10131,8 +10131,69 @@
           },
           "max": {
             "type": "number",
-            "description": "Positive upper bound.",
+            "description": "Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to\nthe largest of target, value, segment total and markers, so progress past the target never throws.\nAn explicit max still throws on overflow.",
             "default": 100
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable key; defaults to the label."
+              },
+              "value": {
+                "type": "number",
+                "description": "Finite, greater than 0 and at most the scale maximum."
+              },
+              "label": {
+                "$ref": "#/definitions/shared1"
+              }
+            },
+            "required": [
+              "value",
+              "label"
+            ],
+            "additionalProperties": false,
+            "description": "Goal line. Percentages in the summary, tooltip and breakdown are measured against it, so they can exceed 100%."
+          },
+          "markers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Stable key; defaults to the label."
+                },
+                "value": {
+                  "type": "number",
+                  "description": "Finite, greater than 0 and at most the scale maximum."
+                },
+                "label": {
+                  "$ref": "#/definitions/shared1"
+                }
+              },
+              "required": [
+                "value",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Ticks on the scale, for example milestones beyond the target. Ids (or labels) must be unique."
+          },
+          "showMarkLabels": {
+            "type": "boolean",
+            "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.",
+            "default": false
+          },
+          "valueFormat": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Formats every number in the tooltip, legend and accessible text."
+          },
+          "remainderLabel": {
+            "type": "string",
+            "description": "Name of the unfilled part; \"Remaining\" when `target` is set.",
+            "default": "Not started"
           },
           "valueText": {
             "type": "string",
@@ -10167,6 +10228,14 @@
                     "chart-4",
                     "chart-5"
                   ]
+                },
+                "variant": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "projected"
+                  ],
+                  "description": "\"projected\" draws a lighter, outlined fill for planned or forecast amounts and is announced\nas \"(projected)\". It never counts toward `value` or the remainder."
                 }
               },
               "required": [
@@ -10220,7 +10289,13 @@
         "required": [
           "label",
           "value"
-        ]
+        ],
+        "definitions": {
+          "shared1": {
+            "type": "string",
+            "description": "Name announced in the value text, for example \"Target\" or \"Milestone 1\"."
+          }
+        }
       },
       "slots": [
         "details",
@@ -26296,7 +26371,7 @@
       }
     },
     {
-      "id": "meter/with-legend",
+      "id": "meter/with-legend#delivery",
       "description": "With legend",
       "spec": {
         "kitVersion": "0.1.1",
@@ -26319,6 +26394,87 @@
               ],
               "showLegend": true,
               "details": "Verified delivery"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "meter/target-and-markers",
+      "description": "Progress toward a goal line with ticks beyond it. Without max, the scale extends to the furthest mark; percentages are measured against the target.",
+      "spec": {
+        "kitVersion": "0.1.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Meter",
+            "props": {
+              "label": "Monthly goal",
+              "value": 92,
+              "target": {
+                "value": 110,
+                "label": "Target"
+              },
+              "markers": [
+                {
+                  "value": 130,
+                  "label": "Milestone 1"
+                },
+                {
+                  "value": 150,
+                  "label": "Milestone 2"
+                }
+              ],
+              "segments": [
+                {
+                  "id": "done",
+                  "label": "Done",
+                  "value": 92,
+                  "tone": "primary"
+                },
+                {
+                  "id": "planned",
+                  "label": "Planned",
+                  "value": 24,
+                  "tone": "primary",
+                  "variant": "projected"
+                }
+              ],
+              "valueText": "92 of 110 · 18 to go"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "meter/over-target",
+      "description": "Values may pass the target; the summary can exceed 100%. An explicit max still rejects overflow.",
+      "spec": {
+        "kitVersion": "0.1.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Meter",
+            "props": {
+              "label": "Monthly goal",
+              "value": 138,
+              "target": {
+                "value": 110,
+                "label": "Target"
+              },
+              "markers": [
+                {
+                  "value": 130,
+                  "label": "Milestone 1"
+                },
+                {
+                  "value": 150,
+                  "label": "Milestone 2"
+                }
+              ],
+              "showMarkLabels": true
             }
           }
         }

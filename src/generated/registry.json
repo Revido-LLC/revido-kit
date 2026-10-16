@@ -5733,10 +5733,11 @@
       "category": "data-display",
       "status": "stable",
       "description": "Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns.",
-      "docs": "Thin single or stacked progress with named segment tooltips and an accessible\nfull breakdown. Hover a segment, Tab to the meter, or tap a segment for detail.\nUse for a known scale; show unavailable text when scope is unknown, and use\nSpinner for indeterminate work. Invalid or overflowing values throw RangeError.",
+      "docs": "Thin single or stacked progress with named segment tooltips and an accessible\nfull breakdown. Hover a segment, Tab to the meter, or tap a segment for detail.\nUse for a known scale, or for progress toward a goal that values may pass (set `target`,\noptionally with `markers` and projected segments). Show unavailable text when scope is\nunknown, and use Spinner for indeterminate work. Invalid or overflowing values throw RangeError.",
       "whenToUse": [
         "Known progress against a positive maximum.",
-        "Delivery states with fixed colors assigned by meaning."
+        "Delivery states with fixed colors assigned by meaning.",
+        "Progress toward a goal that can be exceeded, with reference ticks."
       ],
       "whenNotToUse": [
         "Unknown scope — show No scope yet.",
@@ -5756,6 +5757,7 @@
         "destructive",
         "foreground-quaternary",
         "foreground-tertiary",
+        "foreground",
         "background-active",
         "background",
         "ring",
@@ -5801,7 +5803,17 @@
         },
         {
           "name": "With legend",
-          "code": "<Meter label=\"Delivery\" value={4} max={10} segments={[{ id: \"done\", label: \"Deployed\", value: 4, tone: \"success\" }]} showLegend details=\"Verified delivery\" />"
+          "code": "<Meter label=\"Delivery\" value={4} max={10} segments={[{ id: \"done\", label: \"Deployed\", value: 4, tone: \"success\" }]} showLegend details=\"Verified delivery\" />\n<Meter label=\"Balance\" value={1200} max={2000} valueFormat={(amount) => new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"EUR\", maximumFractionDigits: 0 }).format(amount)}\n  segments={[{ id: \"paid\", label: \"Paid\", value: 1200, tone: \"success\" }, { id: \"due\", label: \"Due\", value: 450, tone: \"warning\" }]} />"
+        },
+        {
+          "name": "Target and markers",
+          "description": "Progress toward a goal line with ticks beyond it. Without max, the scale extends to the furthest mark; percentages are measured against the target.",
+          "code": "<Meter label=\"Monthly goal\" value={92} target={{ value: 110, label: \"Target\" }}\n  markers={[{ value: 130, label: \"Milestone 1\" }, { value: 150, label: \"Milestone 2\" }]}\n  segments={[{ id: \"done\", label: \"Done\", value: 92, tone: \"primary\" },\n             { id: \"planned\", label: \"Planned\", value: 24, tone: \"primary\", variant: \"projected\" }]}\n  valueText=\"92 of 110 · 18 to go\" />"
+        },
+        {
+          "name": "Over target",
+          "description": "Values may pass the target; the summary can exceed 100%. An explicit max still rejects overflow.",
+          "code": "<Meter label=\"Monthly goal\" value={138} target={{ value: 110, label: \"Target\" }}\n  markers={[{ value: 130, label: \"Milestone 1\" }, { value: 150, label: \"Milestone 2\" }]} showMarkLabels />"
         },
         {
           "name": "Sizes",
@@ -5843,11 +5855,26 @@
           "source": "kit"
         },
         {
+          "name": "markers",
+          "type": "readonly MeterMark[]",
+          "required": false,
+          "description": "Ticks on the scale, for example milestones beyond the target. Ids (or labels) must be unique.",
+          "source": "kit"
+        },
+        {
           "name": "max",
           "type": "number",
           "required": false,
           "default": "100",
-          "description": "Positive upper bound.",
+          "description": "Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to\nthe largest of target, value, segment total and markers, so progress past the target never throws.\nAn explicit max still throws on overflow.",
+          "source": "kit"
+        },
+        {
+          "name": "remainderLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Not started\"",
+          "description": "Name of the unfilled part; \"Remaining\" when `target` is set.",
           "source": "kit"
         },
         {
@@ -5873,11 +5900,26 @@
           "source": "kit"
         },
         {
+          "name": "showMarkLabels",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "\"sm\" | \"md\"",
           "required": false,
           "default": "\"md\"",
           "description": "Fill thickness: sm = 4px, md = 8px. Hover targets remain 16px tall.",
+          "source": "kit"
+        },
+        {
+          "name": "target",
+          "type": "MeterMark",
+          "required": false,
+          "description": "Goal line. Percentages in the summary, tooltip and breakdown are measured against it, so they can exceed 100%.",
           "source": "kit"
         },
         {
@@ -5892,6 +5934,14 @@
           "name": "trailing",
           "type": "ReactNode",
           "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "valueFormat",
+          "type": "((value: number) => string)",
+          "required": false,
+          "default": "KitProvider locale number format, up to 6 fraction digits",
+          "description": "Formats every number in the tooltip, legend and accessible text.",
           "source": "kit"
         },
         {

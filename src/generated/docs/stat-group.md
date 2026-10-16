@@ -123,14 +123,14 @@ Long values and labels stay on one line; focus a tile to read the full value.
         "additionalProperties": false
       }
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

@@ -135,14 +135,14 @@ Static component anatomy; bind events in the consuming app.
       "type": "string",
       "description": "Label of the one emphasized bar. Defaults to the first maximum."
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

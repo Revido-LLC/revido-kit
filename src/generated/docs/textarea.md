@@ -77,6 +77,37 @@ For new forms with a label and validation, use `<TextField multiline>`.
 {
   "type": "object",
   "properties": {
+    "children": {
+      "x-kit": "node"
+    },
+    "defaultChecked": {
+      "type": "boolean"
+    },
+    "defaultValue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "rel": {
+      "type": "string"
+    },
     "disabled": {
       "type": "boolean"
     },
@@ -107,37 +138,6 @@ For new forms with a label and validation, use `<TextField multiline>`.
           }
         }
       ]
-    },
-    "defaultChecked": {
-      "type": "boolean"
-    },
-    "defaultValue": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "number"
-        },
-        {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "className": {
-      "type": "string"
-    },
-    "id": {
-      "type": "string"
-    },
-    "rel": {
-      "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

@@ -133,11 +133,6 @@ Static component anatomy; bind events in the consuming app.
 {
   "type": "object",
   "properties": {
-    "label": {
-      "type": "string",
-      "description": "Trigger label. Default \"Filter\".",
-      "default": "Filter"
-    },
     "fields": {
       "type": "array",
       "items": {
@@ -232,14 +227,14 @@ Static component anatomy; bind events in the consuming app.
                         "tone": {
                           "type": "string",
                           "enum": [
-                            "default",
-                            "secondary",
-                            "primary",
-                            "success",
-                            "warning",
                             "danger",
+                            "default",
                             "info",
-                            "tertiary"
+                            "primary",
+                            "secondary",
+                            "success",
+                            "tertiary",
+                            "warning"
                           ]
                         }
                       },
@@ -259,13 +254,13 @@ Static component anatomy; bind events in the consuming app.
                         "category": {
                           "type": "string",
                           "enum": [
-                            "done",
                             "backlog",
-                            "todo",
+                            "blocked",
+                            "cancelled",
+                            "done",
                             "in-progress",
                             "in-review",
-                            "cancelled",
-                            "blocked"
+                            "todo"
                           ]
                         },
                         "color": {
@@ -472,6 +467,11 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string"
+    },
+    "label": {
+      "type": "string",
+      "description": "Trigger label. Default \"Filter\".",
+      "default": "Filter"
     }
   },
   "additionalProperties": false,

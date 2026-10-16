@@ -182,14 +182,14 @@ Static row, registered icon name, leading and property primitives; bind events i
             "tone": {
               "type": "string",
               "enum": [
-                "default",
-                "secondary",
-                "primary",
-                "success",
-                "warning",
                 "danger",
+                "default",
                 "info",
-                "tertiary"
+                "primary",
+                "secondary",
+                "success",
+                "tertiary",
+                "warning"
               ]
             }
           },
@@ -209,13 +209,13 @@ Static row, registered icon name, leading and property primitives; bind events i
             "category": {
               "type": "string",
               "enum": [
-                "done",
                 "backlog",
-                "todo",
+                "blocked",
+                "cancelled",
+                "done",
                 "in-progress",
                 "in-review",
-                "cancelled",
-                "blocked"
+                "todo"
               ]
             },
             "color": {

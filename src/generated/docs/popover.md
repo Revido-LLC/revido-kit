@@ -137,12 +137,6 @@ Static component anatomy; bind events in the consuming app.
       "type": "string",
       "description": "Classes for the popover surface (padding defaults to `p-3`)."
     },
-    "isOpen": {
-      "type": "boolean"
-    },
-    "defaultOpen": {
-      "type": "boolean"
-    },
     "offset": {
       "type": "number",
       "description": "The additional offset applied along the main axis between the element and its\nanchor element.",
@@ -151,13 +145,12 @@ Static component anatomy; bind events in the consuming app.
     "placement": {
       "type": "string",
       "enum": [
-        "top",
-        "end",
         "bottom",
         "bottom left",
         "bottom right",
         "bottom start",
         "bottom end",
+        "top",
         "top left",
         "top right",
         "top start",
@@ -171,11 +164,18 @@ Static component anatomy; bind events in the consuming app.
         "right",
         "right top",
         "right bottom",
+        "end",
         "end top",
         "end bottom"
       ],
       "description": "The placement of the element with respect to its anchor element.",
       "default": "bottom"
+    },
+    "isOpen": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
     }
   },
   "additionalProperties": false,

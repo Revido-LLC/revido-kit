@@ -75,11 +75,11 @@ Use Badge for a standalone category, Notice for a problem requiring attention.
     "tone": {
       "type": "string",
       "enum": [
+        "neutral",
         "primary",
         "success",
         "warning",
         "danger",
-        "neutral",
         "info"
       ],
       "default": "neutral"
@@ -90,14 +90,14 @@ Use Badge for a standalone category, Notice for a problem requiring attention.
     "tooltip": {
       "type": "string"
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

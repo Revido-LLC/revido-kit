@@ -156,14 +156,14 @@ Label on the left, switch on the right; the switch carries an aria-label.
     "id": {
       "type": "string"
     },
+    "name": {
+      "type": "string"
+    },
     "form": {
       "type": "string"
     },
-    "value": {
-      "type": "string"
-    },
-    "name": {
-      "type": "string"
+    "isRequired": {
+      "type": "boolean"
     },
     "isDisabled": {
       "type": "boolean"
@@ -171,8 +171,8 @@ Label on the left, switch on the right; the switch carries an aria-label.
     "isReadOnly": {
       "type": "boolean"
     },
-    "isRequired": {
-      "type": "boolean"
+    "value": {
+      "type": "string"
     }
   },
   "additionalProperties": false,

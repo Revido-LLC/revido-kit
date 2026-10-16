@@ -73,11 +73,11 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
     "tone": {
       "type": "string",
       "enum": [
+        "neutral",
+        "info",
         "success",
         "warning",
-        "danger",
-        "neutral",
-        "info"
+        "danger"
       ],
       "default": "neutral"
     },

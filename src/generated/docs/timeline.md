@@ -125,13 +125,13 @@ Use as=div when embedding an event outside a list.
                   "category": {
                     "type": "string",
                     "enum": [
-                      "done",
                       "backlog",
-                      "todo",
+                      "blocked",
+                      "cancelled",
+                      "done",
                       "in-progress",
                       "in-review",
-                      "cancelled",
-                      "blocked"
+                      "todo"
                     ]
                   }
                 },

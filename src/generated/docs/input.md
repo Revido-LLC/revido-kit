@@ -108,6 +108,37 @@ Position an icon over the padding; prefer SearchField for real search.
 {
   "type": "object",
   "properties": {
+    "children": {
+      "x-kit": "node"
+    },
+    "defaultChecked": {
+      "type": "boolean"
+    },
+    "defaultValue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "rel": {
+      "type": "string"
+    },
     "checked": {
       "type": "boolean"
     },
@@ -144,37 +175,6 @@ Position an icon over the padding; prefer SearchField for real search.
           }
         }
       ]
-    },
-    "defaultChecked": {
-      "type": "boolean"
-    },
-    "defaultValue": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "number"
-        },
-        {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "className": {
-      "type": "string"
-    },
-    "id": {
-      "type": "string"
-    },
-    "rel": {
-      "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

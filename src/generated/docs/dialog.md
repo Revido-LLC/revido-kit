@@ -49,7 +49,7 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 | `overlayClassName` | `string` |  | Classes for the backdrop. |
 | `placement` | `"center" \| "top"` | `"center"` | `center` (default) or `top` (15vh from the top — command palettes, search). |
 | `role` | `"dialog" \| "alertdialog"` | `"dialog"` | ARIA role. AlertDialog passes `alertdialog`. |
-| `size` | `"sm" \| "md" \| "lg" \| "xl" \| "full"` | `"md"` | Max width: sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding). |
+| `size` | `"full" \| "lg" \| "md" \| "sm" \| "xl"` | `"md"` | Max width: sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding). |
 
 ## Examples
 
@@ -134,11 +134,11 @@ Static component anatomy; bind events in the consuming app.
     "size": {
       "type": "string",
       "enum": [
-        "sm",
-        "md",
+        "full",
         "lg",
-        "xl",
-        "full"
+        "md",
+        "sm",
+        "xl"
       ],
       "description": "Max width: sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
       "default": "md"

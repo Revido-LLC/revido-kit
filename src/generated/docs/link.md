@@ -113,17 +113,17 @@ Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.
     "id": {
       "type": "string"
     },
+    "href": {
+      "type": "string"
+    },
+    "target": {
+      "type": "string"
+    },
     "rel": {
       "type": "string"
     },
     "isDisabled": {
       "type": "boolean"
-    },
-    "target": {
-      "type": "string"
-    },
-    "href": {
-      "type": "string"
     }
   },
   "additionalProperties": false,

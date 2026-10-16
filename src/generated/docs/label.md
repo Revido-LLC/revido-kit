@@ -102,8 +102,8 @@ Static component anatomy; bind events in the consuming app.
       "type": "boolean",
       "description": "Radix compatibility: prefer `isRequired`."
     },
-    "form": {
-      "type": "string"
+    "children": {
+      "x-kit": "node"
     },
     "className": {
       "type": "string"
@@ -111,8 +111,8 @@ Static component anatomy; bind events in the consuming app.
     "id": {
       "type": "string"
     },
-    "children": {
-      "x-kit": "node"
+    "form": {
+      "type": "string"
     }
   },
   "additionalProperties": false,

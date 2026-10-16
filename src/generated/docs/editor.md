@@ -492,8 +492,8 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
             "kind": {
               "type": "string",
               "enum": [
-                "user",
-                "agent"
+                "agent",
+                "user"
               ]
             },
             "id": {

@@ -107,8 +107,8 @@ properties and StatGroup for unrelated metrics.
           "operator": {
             "type": "string",
             "enum": [
-              "minus",
               "plus",
+              "minus",
               "times",
               "divide"
             ],

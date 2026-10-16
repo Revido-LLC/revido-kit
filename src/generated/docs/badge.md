@@ -29,8 +29,8 @@ state with colour alone — the label must carry the meaning.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `size` | `BadgeSize` | `"md"` | `sm` 20px (dense tables), `md` 24px (default). |
-| `tone` | `"primary" \| "success" \| "warning" \| "danger" \| "neutral" \| "info"` |  | Colour role. Defaults to `neutral`. |
-| `variant` | `"soft" \| "outline" \| "dot"` |  | `soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot + neutral label). |
+| `tone` | `"danger" \| "info" \| "neutral" \| "primary" \| "success" \| "warning"` |  | Colour role. Defaults to `neutral`. |
+| `variant` | `"dot" \| "outline" \| "soft"` |  | `soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot + neutral label). |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
 
@@ -108,9 +108,9 @@ A proposal row: title, client and a state badge.
         {
           "type": "string",
           "enum": [
-            "soft",
+            "dot",
             "outline",
-            "dot"
+            "soft"
           ]
         },
         {
@@ -124,12 +124,12 @@ A proposal row: title, client and a state badge.
         {
           "type": "string",
           "enum": [
+            "danger",
+            "info",
+            "neutral",
             "primary",
             "success",
-            "warning",
-            "danger",
-            "neutral",
-            "info"
+            "warning"
           ]
         },
         {
@@ -154,14 +154,14 @@ A proposal row: title, client and a state badge.
       "description": "`sm` 20px (dense tables), `md` 24px (default).",
       "default": "md"
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

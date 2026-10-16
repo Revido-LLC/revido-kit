@@ -626,14 +626,14 @@
         },
         {
           "name": "tone",
-          "type": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"neutral\" | \"info\"",
+          "type": "\"danger\" | \"info\" | \"neutral\" | \"primary\" | \"success\" | \"warning\"",
           "required": false,
           "description": "Colour role. Defaults to `neutral`.",
           "source": "kit"
         },
         {
           "name": "variant",
-          "type": "\"soft\" | \"outline\" | \"dot\"",
+          "type": "\"dot\" | \"outline\" | \"soft\"",
           "required": false,
           "description": "`soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot\n+ neutral label).",
           "source": "kit"
@@ -1146,14 +1146,14 @@
         },
         {
           "name": "size",
-          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
+          "type": "\"icon\" | \"icon-lg\" | \"icon-sm\" | \"icon-xs\" | \"lg\" | \"md\" | \"sm\" | \"xs\"",
           "required": false,
           "default": "\"md\"",
           "source": "kit"
         },
         {
           "name": "variant",
-          "type": "\"secondary\" | \"primary\" | \"danger\" | \"link\" | \"outline\" | \"ghost\"",
+          "type": "\"danger\" | \"ghost\" | \"link\" | \"outline\" | \"primary\" | \"secondary\"",
           "required": false,
           "default": "\"primary\"",
           "source": "kit"
@@ -3185,7 +3185,7 @@
         },
         {
           "name": "size",
-          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
+          "type": "\"full\" | \"lg\" | \"md\" | \"sm\" | \"xl\"",
           "required": false,
           "default": "\"md\"",
           "description": "Max width: sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
@@ -4013,7 +4013,7 @@
       "props": [
         {
           "name": "icon",
-          "type": "\"search\" | \"info\" | LucideIcon | \"bell\" | \"check\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"circle-help\" | \"clipboard\" | \"file-te…",
+          "type": "\"info\" | \"search\" | LucideIcon | \"bell\" | \"check\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"circle-help\" | \"clipboard\" | \"file-te…",
           "required": true,
           "description": "Leading Lucide icon in a muted circle.",
           "source": "kit"
@@ -4040,7 +4040,7 @@
         },
         {
           "name": "actionVariant",
-          "type": "\"secondary\" | \"primary\" | \"danger\" | \"link\" | \"outline\" | \"ghost\"",
+          "type": "\"danger\" | \"ghost\" | \"link\" | \"outline\" | \"primary\" | \"secondary\"",
           "required": false,
           "default": "\"primary\"",
           "description": "Quiet secondary actions suit record sections; pages default to primary.",
@@ -4484,14 +4484,14 @@
         },
         {
           "name": "name",
-          "type": "\"search\" | \"info\" | \"bell\" | \"check\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"circle-help\" | \"clipboard\" | \"file-text\" | \"flag\" …",
+          "type": "\"bell\" | \"check\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"circle-help\" | \"clipboard\" | \"file-text\" | \"flag\" | \"folder-kanban\" | …",
           "required": false,
           "description": "Registered Lucide kebab name for JSON composition. Supply name or as.",
           "source": "kit"
         },
         {
           "name": "size",
-          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+          "type": "\"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\"",
           "required": false,
           "default": "\"md\"",
           "description": "Optical size; md (16px) by default. Strokes are 1.25 / 1.5 / 1.75px.",
@@ -4499,7 +4499,7 @@
         },
         {
           "name": "tone",
-          "type": "\"default\" | \"secondary\" | \"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"tertiary\"",
+          "type": "\"danger\" | \"default\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\"",
           "required": false,
           "default": "\"default\"",
           "description": "Semantic text colour; default uses foreground.",
@@ -5387,7 +5387,7 @@
         },
         {
           "name": "escapeKeyBehavior",
-          "type": "\"none\" | \"clearSelection\"",
+          "type": "\"clearSelection\" | \"none\"",
           "required": false,
           "default": "'clearSelection'",
           "description": "Whether pressing the escape key should clear selection in the grid list or not.\n\nMost experiences should not modify this option as it eliminates a keyboard user's ability to\neasily clear selection. Only use if the escape key is being handled externally or should not\ntrigger selection clearing contextually.",
@@ -5656,7 +5656,7 @@
         },
         {
           "name": "escapeKeyBehavior",
-          "type": "\"none\" | \"clearSelection\"",
+          "type": "\"clearSelection\" | \"none\"",
           "required": false,
           "default": "'clearSelection'",
           "description": "Whether pressing the escape key should clear selection in the menu or not.\n\nMost experiences should not modify this option as it eliminates a keyboard user's ability to\neasily clear selection. Only use if the escape key is being handled externally or should not\ntrigger selection clearing contextually.",
@@ -6077,7 +6077,7 @@
       "props": [
         {
           "name": "align",
-          "type": "\"end\" | \"start\"",
+          "type": "\"start\" | \"end\"",
           "required": false,
           "default": "\"start\"",
           "description": "Right-align the number (amount columns).",
@@ -6113,7 +6113,7 @@
         },
         {
           "name": "inputMode",
-          "type": "\"search\" | \"text\" | \"none\" | \"numeric\" | \"tel\" | \"url\" | \"email\" | \"decimal\"",
+          "type": "\"decimal\" | \"email\" | \"none\" | \"numeric\" | \"search\" | \"tel\" | \"text\" | \"url\"",
           "required": false,
           "description": "Software keyboard on touch devices. Default: `decimal` when the format allows\nfractions, else `numeric` — chosen from the format, never the device, so the\nserver and the browser render the same attribute (React Aria's device-based\nchoice breaks hydration on phones and then sticks).",
           "source": "kit"
@@ -8847,7 +8847,7 @@
         },
         {
           "name": "size",
-          "type": "\"sm\" | \"md\" | \"record\"",
+          "type": "\"record\" | \"md\" | \"sm\"",
           "required": false,
           "default": "\"record\"",
           "source": "kit"
@@ -9226,7 +9226,7 @@
         },
         {
           "name": "enterKeyHint",
-          "type": "\"search\" | \"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"send\"",
+          "type": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\"",
           "required": false,
           "description": "An enumerated attribute that defines what action label or icon to preset for the enter key on\nvirtual keyboards. See\n[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint).",
           "source": "react-aria"
@@ -9240,7 +9240,7 @@
         },
         {
           "name": "inputMode",
-          "type": "\"search\" | \"text\" | \"none\" | \"numeric\" | \"tel\" | \"url\" | \"email\" | \"decimal\"",
+          "type": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\"",
           "required": false,
           "description": "Hints at the type of data that might be entered by the user while editing the element or its\ncontents. See\n[MDN](https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute).",
           "source": "react-aria"
@@ -9324,7 +9324,7 @@
         },
         {
           "name": "type",
-          "type": "\"search\" | \"text\" | (string & {}) | \"tel\" | \"url\" | \"email\" | \"password\"",
+          "type": "\"text\" | \"search\" | (string & {}) | \"url\" | \"tel\" | \"email\" | \"password\"",
           "required": false,
           "default": "'search'",
           "description": "The type of input to render. See\n[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdeftype).",
@@ -9982,7 +9982,7 @@
         },
         {
           "name": "size",
-          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+          "type": "\"lg\" | \"md\" | \"sm\" | \"xl\"",
           "required": false,
           "default": "\"md\"",
           "description": "Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`.",
@@ -10173,7 +10173,7 @@
         },
         {
           "name": "variant",
-          "type": "\"table\" | \"block\" | \"list\" | \"card\" | \"stat\"",
+          "type": "\"block\" | \"list\" | \"table\" | \"card\" | \"stat\"",
           "required": false,
           "default": "\"block\"",
           "description": "Shape matching the loaded content.",
@@ -10795,7 +10795,7 @@
         },
         {
           "name": "variant",
-          "type": "\"secondary\" | \"primary\" | \"outline\" | \"ghost\"",
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\"",
           "required": false,
           "default": "\"primary\"",
           "description": "Button intent. Default: `primary`.",
@@ -11078,7 +11078,7 @@
       "props": [
         {
           "name": "category",
-          "type": "\"done\" | \"backlog\" | \"todo\" | \"in-progress\" | \"in-review\" | \"cancelled\" | \"blocked\"",
+          "type": "\"backlog\" | \"blocked\" | \"cancelled\" | \"done\" | \"in-progress\" | \"in-review\" | \"todo\"",
           "required": true,
           "source": "kit"
         },

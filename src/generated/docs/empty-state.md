@@ -30,11 +30,11 @@ Skeleton / TopProgressBar; for errors use an AlertDialog or inline error.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `icon` (required) | `"search" \| "info" \| LucideIcon \| "bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-te…` |  | Leading Lucide icon in a muted circle. |
+| `icon` (required) | `"info" \| "search" \| LucideIcon \| "bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-te…` |  | Leading Lucide icon in a muted circle. |
 | `title` (required) | `ReactNode` |  | Short headline (one line). |
 | `actionDisabledReason` | `string` |  |  |
 | `actionLabel` | `string` |  | Label for the optional primary action. Requires `onAction`. |
-| `actionVariant` | `"secondary" \| "primary" \| "danger" \| "link" \| "outline" \| "ghost"` | `"primary"` | Quiet secondary actions suit record sections; pages default to primary. |
+| `actionVariant` | `"danger" \| "ghost" \| "link" \| "outline" \| "primary" \| "secondary"` | `"primary"` | Quiet secondary actions suit record sections; pages default to primary. |
 | `density` | `EmptyStateDensity` | `"default"` | `inline` is a muted rail line without an icon; `compact` stacks a size-9 tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement. |
 | `description` | `ReactNode` |  | One supporting sentence. |
 | `isActionDisabled` | `boolean` | `false` | Disabled actions remain focusable so their explanation can be read. |
@@ -170,12 +170,12 @@ Rail section: one muted line without the icon tile or a duplicate add action.
         {
           "type": "string",
           "enum": [
-            "secondary",
-            "primary",
             "danger",
+            "ghost",
             "link",
             "outline",
-            "ghost"
+            "primary",
+            "secondary"
           ]
         },
         {

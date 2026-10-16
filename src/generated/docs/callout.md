@@ -133,11 +133,11 @@ Pass done and total counts from getChecklistSummary(items) to show readiness pro
     "tone": {
       "type": "string",
       "enum": [
+        "neutral",
+        "info",
         "success",
         "warning",
-        "danger",
-        "neutral",
-        "info"
+        "danger"
       ]
     },
     "icon": {

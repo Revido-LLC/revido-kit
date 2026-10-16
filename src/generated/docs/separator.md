@@ -67,6 +67,9 @@ surfaces do that.
 {
   "type": "object",
   "properties": {
+    "id": {
+      "type": "string"
+    },
     "className": {
       "type": "string",
       "default": "react-aria-Separator"
@@ -74,14 +77,11 @@ surfaces do that.
     "orientation": {
       "type": "string",
       "enum": [
-        "vertical",
-        "horizontal"
+        "horizontal",
+        "vertical"
       ],
       "description": "The orientation of the separator.",
       "default": "horizontal"
-    },
-    "id": {
-      "type": "string"
     }
   },
   "additionalProperties": false,

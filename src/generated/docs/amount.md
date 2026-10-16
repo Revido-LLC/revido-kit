@@ -112,9 +112,9 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
           "type": "string",
           "enum": [
             "currency",
-            "unit",
             "decimal",
-            "percent"
+            "percent",
+            "unit"
           ]
         },
         "currency": {
@@ -123,10 +123,10 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
         "currencyDisplay": {
           "type": "string",
           "enum": [
-            "symbol",
             "code",
             "name",
-            "narrowSymbol"
+            "narrowSymbol",
+            "symbol"
           ]
         },
         "unit": {
@@ -135,9 +135,9 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
         "unitDisplay": {
           "type": "string",
           "enum": [
-            "narrow",
             "short",
-            "long"
+            "long",
+            "narrow"
           ]
         },
         "minimumFractionDigits": {
@@ -149,10 +149,10 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
         "notation": {
           "type": "string",
           "enum": [
-            "compact",
             "standard",
             "scientific",
-            "engineering"
+            "engineering",
+            "compact"
           ]
         },
         "compactDisplay": {

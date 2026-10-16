@@ -118,7 +118,7 @@ Rail placement keeps one muted line and only the header add action.
 - Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
 - Component entry: `@revido-llc/kit`
 
-- Slots: `children`, `title`, `actions`, `headerActions`, `emptyState`
+- Slots: `title`, `actions`, `headerActions`, `emptyState`, `children`
 
 ### Props schema
 
@@ -126,24 +126,6 @@ Rail placement keeps one muted line and only the header add action.
 {
   "type": "object",
   "properties": {
-    "placement": {
-      "type": "string",
-      "enum": [
-        "main",
-        "rail"
-      ],
-      "default": "main"
-    },
-    "children": {
-      "x-kit": "node",
-      "description": "Content stays mounted while collapsed, preserving draft edits."
-    },
-    "className": {
-      "type": "string"
-    },
-    "id": {
-      "type": "string"
-    },
     "title": {
       "x-kit": "node"
     },
@@ -194,12 +176,30 @@ Rail placement keeps one muted line and only the header add action.
     },
     "isExpanded": {
       "type": "boolean"
+    },
+    "children": {
+      "x-kit": "node",
+      "description": "Content stays mounted while collapsed, preserving draft edits."
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "placement": {
+      "type": "string",
+      "enum": [
+        "main",
+        "rail"
+      ],
+      "default": "main"
     }
   },
   "additionalProperties": false,
   "required": [
-    "children",
-    "title"
+    "title",
+    "children"
   ]
 }
 ```

@@ -121,7 +121,7 @@ Static component anatomy; bind events in the consuming app.
 - Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
 - Component entry: `@revido-llc/kit`
 
-- Slots: `children`, `label`, `description`
+- Slots: `label`, `description`, `children`
 
 ### Props schema
 
@@ -129,6 +129,25 @@ Static component anatomy; bind events in the consuming app.
 {
   "type": "object",
   "properties": {
+    "label": {
+      "x-kit": "node",
+      "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One short sentence of help under the control."
+    },
+    "errorMessage": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ],
+      "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    },
     "className": {
       "type": "string"
     },
@@ -178,39 +197,20 @@ Static component anatomy; bind events in the consuming app.
     "id": {
       "type": "string"
     },
+    "name": {
+      "type": "string"
+    },
     "form": {
       "type": "string"
     },
-    "name": {
-      "type": "string"
+    "isRequired": {
+      "type": "boolean"
     },
     "isDisabled": {
       "type": "boolean"
     },
     "isReadOnly": {
       "type": "boolean"
-    },
-    "isRequired": {
-      "type": "boolean"
-    },
-    "label": {
-      "x-kit": "node",
-      "description": "Visible label. Omit only when an `aria-label` names the field."
-    },
-    "description": {
-      "x-kit": "node",
-      "description": "One short sentence of help under the control."
-    },
-    "errorMessage": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-        }
-      ],
-      "description": "Error text shown while the field is invalid (or a function of the validation result)."
     }
   },
   "additionalProperties": false,
@@ -247,7 +247,7 @@ Static component anatomy; bind events in the consuming app.
 ## Unsupported props
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onValueChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.

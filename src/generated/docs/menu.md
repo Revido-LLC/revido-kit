@@ -53,7 +53,7 @@ navigation lists (use links).
 | `dependencies` | `readonly any[]` |  | Values that should invalidate the item cache when using dynamic collections. |
 | `disabledKeys` | `Iterable<Key>` |  | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
 | `disallowEmptySelection` | `boolean` |  | Whether the collection allows empty selection. |
-| `escapeKeyBehavior` | `"none" \| "clearSelection"` | `'clearSelection'` | Whether pressing the escape key should clear selection in the menu or not. Most experiences should not modify this option as it eliminates a keyboard user's ability to easily clear selection. Only use if the escape key is being handled externally or should not trigger selection clearing contextually. |
+| `escapeKeyBehavior` | `"clearSelection" \| "none"` | `'clearSelection'` | Whether pressing the escape key should clear selection in the menu or not. Most experiences should not modify this option as it eliminates a keyboard user's ability to easily clear selection. Only use if the escape key is being handled externally or should not trigger selection clearing contextually. |
 | `items` | `Iterable<T>` |  | Item objects in the collection. |
 | `onAction` | `((key: Key, value: T) => void)` |  | Handler that is called when an item is selected. |
 | `onClose` | `(() => void)` |  | Handler that is called when the menu should close after selecting an item. |
@@ -174,28 +174,28 @@ Static component anatomy; bind events in the consuming app.
     "placement": {
       "type": "string",
       "enum": [
-        "top",
-        "end",
         "bottom",
+        "bottom end",
         "bottom left",
         "bottom right",
         "bottom start",
-        "bottom end",
+        "end",
+        "end bottom",
+        "end top",
+        "left",
+        "left bottom",
+        "left top",
+        "right",
+        "right bottom",
+        "right top",
+        "start",
+        "start bottom",
+        "start top",
+        "top",
+        "top end",
         "top left",
         "top right",
-        "top start",
-        "top end",
-        "left",
-        "left top",
-        "left bottom",
-        "start",
-        "start top",
-        "start bottom",
-        "right",
-        "right top",
-        "right bottom",
-        "end top",
-        "end bottom"
+        "top start"
       ],
       "description": "Popover placement relative to the trigger. Default `bottom start`."
     },
@@ -207,6 +207,23 @@ Static component anatomy; bind events in the consuming app.
       "type": "string",
       "description": "Classes for the popover surface."
     },
+    "id": {
+      "type": "string"
+    },
+    "selectionMode": {
+      "type": "string",
+      "enum": [
+        "none",
+        "single",
+        "multiple"
+      ]
+    },
+    "selectedKeys": {
+      "$ref": "#/definitions/shared1"
+    },
+    "defaultSelectedKeys": {
+      "$ref": "#/definitions/shared1"
+    },
     "children": {
       "anyOf": [
         {
@@ -216,23 +233,6 @@ Static component anatomy; bind events in the consuming app.
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
       ]
-    },
-    "id": {
-      "type": "string"
-    },
-    "selectionMode": {
-      "type": "string",
-      "enum": [
-        "single",
-        "none",
-        "multiple"
-      ]
-    },
-    "selectedKeys": {
-      "$ref": "#/definitions/shared1"
-    },
-    "defaultSelectedKeys": {
-      "$ref": "#/definitions/shared1"
     }
   },
   "additionalProperties": false,
@@ -289,8 +289,8 @@ Static component anatomy; bind events in the consuming app.
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `triggerRef` — React refs point to mounted objects; wire them in the app.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `children` — Function/render prop requires application code; it is not a literal or binding.
-- `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
-- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
+- `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
+- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `children` — Function/render prop requires application code; it is not a literal or binding.

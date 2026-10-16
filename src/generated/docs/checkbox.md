@@ -197,14 +197,14 @@ A literal starting point; bind selection and validation in the consuming app.
     "id": {
       "type": "string"
     },
+    "name": {
+      "type": "string"
+    },
     "form": {
       "type": "string"
     },
-    "value": {
-      "type": "string"
-    },
-    "name": {
-      "type": "string"
+    "isRequired": {
+      "type": "boolean"
     },
     "isDisabled": {
       "type": "boolean"
@@ -215,8 +215,8 @@ A literal starting point; bind selection and validation in the consuming app.
     "isIndeterminate": {
       "type": "boolean"
     },
-    "isRequired": {
-      "type": "boolean"
+    "value": {
+      "type": "string"
     }
   },
   "additionalProperties": false,

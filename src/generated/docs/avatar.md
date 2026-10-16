@@ -151,14 +151,14 @@ Static component anatomy; bind events in the consuming app.
       ],
       "description": "Person or company name: initials fallback, image alt and accessible name."
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

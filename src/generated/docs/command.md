@@ -148,14 +148,14 @@ Static component anatomy; bind events in the consuming app.
 {
   "type": "object",
   "properties": {
-    "children": {
-      "x-kit": "node"
-    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
     },
     "value": {
       "type": "string"

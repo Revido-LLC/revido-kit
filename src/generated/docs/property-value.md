@@ -177,14 +177,14 @@ export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyV
             "tone": {
               "type": "string",
               "enum": [
-                "default",
-                "secondary",
-                "primary",
-                "success",
-                "warning",
                 "danger",
+                "default",
                 "info",
-                "tertiary"
+                "primary",
+                "secondary",
+                "success",
+                "tertiary",
+                "warning"
               ]
             }
           },
@@ -204,13 +204,13 @@ export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyV
             "category": {
               "type": "string",
               "enum": [
-                "done",
                 "backlog",
-                "todo",
+                "blocked",
+                "cancelled",
+                "done",
                 "in-progress",
                 "in-review",
-                "cancelled",
-                "blocked"
+                "todo"
               ]
             },
             "color": {

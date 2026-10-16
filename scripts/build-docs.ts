@@ -18,6 +18,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
 import type { Control, Example, ExamplesMeta } from "../src/lib/examples";
+import { literalComparator, sortLiteralRuns, sortPropsBySource } from "./manifest/source-order";
 import { literalValue, propsToJsonSchema, type PropsSchemaResult } from "./manifest/props-schema";
 import { buildManifest, renderCatalogs } from "./manifest/build-manifest";
 import { loadActionDeclarations } from "./manifest/action-declarations";
@@ -231,7 +232,7 @@ function propsOfType(type: ts.Type, checker: ts.TypeChecker): ts.Symbol[] {
       if (!byName.has(prop.name)) byName.set(prop.name, prop);
     }
   }
-  return [...byName.values()];
+  return sortPropsBySource(byName.values());
 }
 
 export interface ComponentTypeInfo {
@@ -281,11 +282,11 @@ export function extractComponentTypes(names: string[]): Map<string, ComponentTyp
         if (source === "react-aria" && ARIA_NOISE.test(prop.name)) continue;
         const optional = (prop.flags & ts.SymbolFlags.Optional) !== 0;
         const propType = propDecl ? checker.getTypeOfSymbolAtLocation(prop, propDecl) : checker.getTypeOfSymbol(prop);
-        const typeText = checker.typeToString(
+        const typeText = sortLiteralRuns(checker.typeToString(
           propType,
           undefined,
           ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope,
-        );
+        ), literalComparator(checker, propDecl));
         const deprecated = tagText(prop, checker, "deprecated");
         props.push({
           name: prop.name,

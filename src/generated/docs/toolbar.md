@@ -153,8 +153,8 @@ Static component anatomy; bind events in the consuming app.
     "orientation": {
       "type": "string",
       "enum": [
-        "vertical",
-        "horizontal"
+        "horizontal",
+        "vertical"
       ],
       "description": "The orientation of the entire toolbar.",
       "default": "horizontal"

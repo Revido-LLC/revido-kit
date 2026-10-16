@@ -299,24 +299,6 @@ Static component anatomy; bind events in the consuming app.
       "description": "`md` 32px (default) or `compact` 28px.",
       "default": "md"
     },
-    "id": {
-      "type": "string"
-    },
-    "form": {
-      "type": "string"
-    },
-    "name": {
-      "type": "string"
-    },
-    "isDisabled": {
-      "type": "boolean"
-    },
-    "isReadOnly": {
-      "type": "boolean"
-    },
-    "isRequired": {
-      "type": "boolean"
-    },
     "label": {
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
@@ -335,6 +317,24 @@ Static component anatomy; bind events in the consuming app.
         }
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "form": {
+      "type": "string"
+    },
+    "isRequired": {
+      "type": "boolean"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isReadOnly": {
+      "type": "boolean"
     }
   },
   "additionalProperties": false,
@@ -382,14 +382,14 @@ Static component anatomy; bind events in the consuming app.
     "shared6": {
       "type": "string",
       "enum": [
-        "default",
-        "secondary",
-        "primary",
-        "success",
-        "warning",
         "danger",
+        "default",
         "info",
-        "tertiary"
+        "primary",
+        "secondary",
+        "success",
+        "tertiary",
+        "warning"
       ]
     },
     "shared4": {
@@ -415,13 +415,13 @@ Static component anatomy; bind events in the consuming app.
     "shared8": {
       "type": "string",
       "enum": [
-        "done",
         "backlog",
-        "todo",
+        "blocked",
+        "cancelled",
+        "done",
         "in-progress",
         "in-review",
-        "cancelled",
-        "blocked"
+        "todo"
       ]
     },
     "shared7": {
@@ -623,9 +623,9 @@ Static component anatomy; bind events in the consuming app.
         "menuTrigger": {
           "type": "string",
           "enum": [
+            "focus",
             "input",
-            "manual",
-            "focus"
+            "manual"
           ]
         }
       },
@@ -648,5 +648,5 @@ Static component anatomy; bind events in the consuming app.
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.

@@ -194,36 +194,6 @@ Press the value to open date fields above the calendar. Clear or Done closes the
       "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
       "default": "numeric"
     },
-    "defaultValue": {
-      "$ref": "#/definitions/shared1"
-    },
-    "id": {
-      "type": "string"
-    },
-    "form": {
-      "type": "string"
-    },
-    "value": {
-      "$ref": "#/definitions/shared1"
-    },
-    "name": {
-      "type": "string"
-    },
-    "isDisabled": {
-      "type": "boolean"
-    },
-    "isReadOnly": {
-      "type": "boolean"
-    },
-    "isRequired": {
-      "type": "boolean"
-    },
-    "isOpen": {
-      "type": "boolean"
-    },
-    "defaultOpen": {
-      "type": "boolean"
-    },
     "label": {
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
@@ -242,6 +212,36 @@ Press the value to open date fields above the calendar. Clear or Done closes the
         }
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "form": {
+      "type": "string"
+    },
+    "isRequired": {
+      "type": "boolean"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isReadOnly": {
+      "type": "boolean"
+    },
+    "value": {
+      "$ref": "#/definitions/shared1"
+    },
+    "defaultValue": {
+      "$ref": "#/definitions/shared1"
+    },
+    "isOpen": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
     }
   },
   "additionalProperties": false,
@@ -305,7 +305,7 @@ Press the value to open date fields above the calendar. Clear or Done closes the
 - `onCommit.payload` — CalendarDate is a runtime object, not a JSON object.
 - `onCommit.payload` — CalendarDateTime is a runtime object, not a JSON object.
 - `onCommit` — Event handlers are not settable props; use component events/actions with an app binding.
-- `defaultValue` — Unresolved generic T requires an app binding.
-- `value` — Unresolved generic T requires an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `value` — Unresolved generic T requires an app binding.
+- `defaultValue` — Unresolved generic T requires an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.

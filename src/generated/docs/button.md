@@ -45,8 +45,8 @@ props merged in. That keeps it usable both inside React Aria triggers
 | `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. |
 | `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` |  |
-| `variant` | `"secondary" \| "primary" \| "danger" \| "link" \| "outline" \| "ghost"` | `"primary"` |  |
+| `size` | `"icon" \| "icon-lg" \| "icon-sm" \| "icon-xs" \| "lg" \| "md" \| "sm" \| "xs"` | `"md"` |  |
+| `variant` | `"danger" \| "ghost" \| "link" \| "outline" \| "primary" \| "secondary"` | `"primary"` |  |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
 
@@ -176,6 +176,46 @@ Static component anatomy; bind events in the consuming app.
 {
   "type": "object",
   "properties": {
+    "variant": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "danger",
+            "ghost",
+            "link",
+            "outline",
+            "primary",
+            "secondary"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "primary"
+    },
+    "size": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "icon",
+            "icon-lg",
+            "icon-sm",
+            "icon-xs",
+            "lg",
+            "md",
+            "sm",
+            "xs"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "md"
+    },
     "asChild": {
       "type": "boolean",
       "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`.",
@@ -199,8 +239,22 @@ Static component anatomy; bind events in the consuming app.
     "id": {
       "type": "string"
     },
+    "disabled": {
+      "type": "boolean"
+    },
     "form": {
       "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "submit",
+        "reset",
+        "button"
+      ]
     },
     "value": {
       "anyOf": [
@@ -217,60 +271,6 @@ Static component anatomy; bind events in the consuming app.
           }
         }
       ]
-    },
-    "disabled": {
-      "type": "boolean"
-    },
-    "name": {
-      "type": "string"
-    },
-    "type": {
-      "type": "string",
-      "enum": [
-        "button",
-        "reset",
-        "submit"
-      ]
-    },
-    "variant": {
-      "anyOf": [
-        {
-          "type": "string",
-          "enum": [
-            "secondary",
-            "primary",
-            "danger",
-            "link",
-            "outline",
-            "ghost"
-          ]
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": "primary"
-    },
-    "size": {
-      "anyOf": [
-        {
-          "type": "string",
-          "enum": [
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "icon-xs",
-            "icon-sm",
-            "icon",
-            "icon-lg"
-          ]
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": "md"
     }
   },
   "additionalProperties": false,

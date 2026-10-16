@@ -54,6 +54,7 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
 
 ```tsx
 <StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "USD" }} />} />
+<DataTable aria-label="Payments" data={rows} columns={columns} columnAlign={{ value: "end" }} />
 ```
 
 ### Missing value

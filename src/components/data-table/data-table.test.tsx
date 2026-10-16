@@ -352,4 +352,89 @@ describe("DataTable", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: "Select All" }));
     expect(onRowSelectionChange).toHaveBeenLastCalledWith({ "1": true, "2": true, "3": true });
   });
+  describe("column alignment and sticky footer", () => {
+    type Money = { id: string; name: string; amount: number };
+    const MONEY: Money[] = [{ id: "1", name: "A", amount: 5 }];
+    const moneyColumns = [{ accessorKey: "name", header: "Name" }, { accessorKey: "amount", header: "Amount", enableSorting: true }];
+
+    it("right-aligns header, cells and skeletons for end columns", () => {
+      const view = render(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} columnAlign={{ amount: "end" }} />);
+      expect(screen.getByRole("columnheader", { name: /Amount/ })).toHaveClass("text-right");
+      expect(screen.getByRole("columnheader", { name: /Amount/ })).not.toHaveClass("text-left");
+      expect(screen.getByRole("columnheader", { name: /Name/ })).toHaveClass("text-left");
+      expect(screen.getByRole("gridcell", { name: "5" })).toHaveClass("text-right", "tabular-nums");
+      expect(screen.getByRole("rowheader", { name: "A" })).not.toHaveClass("text-right");
+      view.rerender(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} columnAlign={{ amount: "end" }} loading loadingRows={1} />);
+      const [nameCell, amountCell] = view.container.querySelectorAll('[data-slot="data-table-loading-row"] td');
+      expect(amountCell).toHaveClass("text-right");
+      expect(amountCell!.firstElementChild).toHaveClass("ml-auto");
+      expect(nameCell).not.toHaveClass("text-right");
+      expect(nameCell!.firstElementChild).not.toHaveClass("ml-auto");
+    });
+
+    it("keeps sorting working and puts the chevron on the inner side of an end header", () => {
+      const onSortingChange = vi.fn();
+      render(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} columnAlign={{ amount: "end" }} onSortingChange={onSortingChange} />);
+      const button = screen.getByRole("button", { name: "Amount" });
+      expect(button).toHaveClass("flex-row-reverse");
+      expect(button.lastElementChild?.tagName.toLowerCase()).toBe("svg");
+      fireEvent.click(button);
+      expect(onSortingChange).toHaveBeenCalledWith([{ id: "amount", desc: true }]);
+    });
+
+    it("leaves start-aligned sort buttons in reading order", () => {
+      render(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} />);
+      expect(screen.getByRole("button", { name: "Amount" })).not.toHaveClass("flex-row-reverse");
+    });
+
+    it("defaults footer cell alignment to the first covered column and lets an explicit value win", () => {
+      const view = render(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} columnAlign={{ amount: "end" }} footer={[{ content: "Total" }, { content: "5" }]} />);
+      const [label, total] = view.container.querySelectorAll('[data-slot="data-table-footer"] td');
+      expect(label).not.toHaveClass("text-right");
+      expect(total).toHaveClass("text-right");
+      view.rerender(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} columnAlign={{ amount: "end" }} footer={[{ content: "Total", align: "end" }, { content: "5", align: "start" }]} />);
+      const [explicitEnd, explicitStart] = view.container.querySelectorAll('[data-slot="data-table-footer"] td');
+      expect(explicitEnd).toHaveClass("text-right");
+      expect(explicitStart).not.toHaveClass("text-right");
+    });
+
+    it("uses the first covered column for spanning footer cells, selection column included", () => {
+      const view = render(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} selectable columnAlign={{ name: "end" }} footer={[{ content: "Select", colSpan: 1 }, { content: "Name", colSpan: 1 }, { content: "5" }]} />);
+      const cells = view.container.querySelectorAll('[data-slot="data-table-footer"] td');
+      expect([...cells].map((cell) => cell.classList.contains("text-right"))).toEqual([false, true, false]);
+    });
+
+    it("pins the footer and raises the corner above it with the first column", () => {
+      const view = render(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} stickyFirstColumn stickyFooter footer={[{ content: "Total" }, { content: "5" }]} />);
+      const [first, second] = view.container.querySelectorAll('[data-slot="data-table-footer"] td');
+      expect(first).toHaveClass("sticky", "bottom-0", "z-30");
+      expect(first).toHaveStyle({ left: "0px" });
+      expect(second).toHaveClass("sticky", "bottom-0", "z-20");
+      expect(second).not.toHaveClass("z-30");
+      view.rerender(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} stickyFooter footer={[{ content: "Total" }, { content: "5" }]} />);
+      expect(view.container.querySelector('[data-slot="data-table-footer"] td')).toHaveClass("sticky", "bottom-0", "z-20");
+      view.rerender(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} footer={[{ content: "Total" }, { content: "5" }]} />);
+      expect(view.container.querySelector('[data-slot="data-table-footer"] td')).not.toHaveClass("sticky");
+    });
+
+    it("leaves the rendered classes unchanged without the new props", () => {
+      const view = render(<DataTable aria-label="People" data={[{ id: "ada", name: "Ada", role: "Engineer" }, { id: "grace", name: "Grace", role: "Lead" }]} columns={[{ accessorKey: "name", header: "Name", enableSorting: true }, { accessorKey: "role", header: "Role" }]} footer={[{ content: "All", colSpan: 2 }]} />);
+      const classes = [...view.container.querySelectorAll("[class]")].map((element) => `${element.tagName.toLowerCase()}: ${element.getAttribute("class")}`);
+      expect(classes).toEqual([
+        // Captured before columnAlign/stickyFooter existed.
+        "div: flex min-w-0 flex-col gap-3",
+        "div: isolate overflow-auto rounded-card border border-border scrollbar-subtle",
+        "table: w-full border-separate border-spacing-0 bg-background text-body",
+        "thead: bg-muted",
+        "th: h-row border-b border-border bg-muted px-3 text-left text-xs font-medium whitespace-nowrap text-foreground-secondary", "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35", "svg: lucide lucide-chevrons-up-down size-3.5 text-foreground-quaternary",
+        "th: h-row border-b border-border bg-muted px-3 text-left text-xs font-medium whitespace-nowrap text-foreground-secondary", "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35", "svg: lucide lucide-chevrons-up-down size-3.5 text-foreground-quaternary",
+        "tbody: react-aria-TableBody",
+        "tr: group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected", "td: border-b border-border-subtle px-3 text-foreground", "td: border-b border-border-subtle px-3 text-foreground",
+        "tr: group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected", "td: border-b border-border-subtle px-3 text-foreground", "td: border-b border-border-subtle px-3 text-foreground",
+        "tfoot: react-aria-TableFooter",
+        "tr: react-aria-Row",
+        "td: border-t border-border bg-muted px-3 py-2 text-xs font-medium text-foreground",
+      ]);
+    });
+  });
 });

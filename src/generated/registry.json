@@ -296,7 +296,7 @@
         },
         {
           "name": "In a stat and a table cell",
-          "code": "<StatCard label=\"Balance\" value={<Amount value={1234.5} format={{ style: \"currency\", currency: \"USD\" }} />} />"
+          "code": "<StatCard label=\"Balance\" value={<Amount value={1234.5} format={{ style: \"currency\", currency: \"USD\" }} />} />\n<DataTable aria-label=\"Payments\" data={rows} columns={columns} columnAlign={{ value: \"end\" }} />"
         },
         {
           "name": "Missing value",
@@ -2407,7 +2407,8 @@
       "description": "Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.",
       "whenToUse": [
         "Admin lists, reports and dense tabular data.",
-        "Sortable / paginated / selectable rows of records."
+        "Sortable / paginated / selectable rows of records.",
+        "Numeric reports: right-align amount columns with columnAlign and pin the totals row with footer + stickyFooter."
       ],
       "whenNotToUse": [
         "Work-item lists with inline property pickers — use ListView.",
@@ -2465,9 +2466,9 @@
           "code": "<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />"
         },
         {
-          "name": "Sticky ledger, row presses and loading",
-          "description": "Names, headers and totals stay visible while scrolling. Row presses retain modifier keys and the row element; totals are disabled. Loading and empty results retain headers.",
-          "code": "<DataTable aria-label=\"Ledger\" data={entriesWithTotals} columns={columns} stickyHeader scrollClassName=\"max-h-80\" stickyFirstColumn stickyBottomRowId=\"total\" hidePagination\n  isRowDisabled={(row) => row.id === \"total\"}\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title=\"No people found\" />} />"
+          "name": "Sticky totals, row presses and loading",
+          "description": "Names, headers and the totals row stay visible while scrolling; the amount column is right-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.",
+          "code": "<DataTable aria-label=\"Entries\" data={entries} columns={columns} stickyHeader scrollClassName=\"max-h-80\" stickyFirstColumn hidePagination\n  columnAlign={{ amount: \"end\" }} footer={[{ content: \"All entries\" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title=\"No people found\" />} />"
         },
         {
           "name": "URL-controlled rows",
@@ -2501,6 +2502,14 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "columnAlign",
+          "type": "Readonly<Partial<Record<string, DataTableAlign>>>",
+          "required": false,
+          "default": "\"start\"",
+          "description": "Alignment per column id. \"end\" right-aligns the header (the sort icon leads),\ncells, loading skeletons and footer cells — use it for numbers and amounts.",
           "source": "kit"
         },
         {
@@ -2696,7 +2705,7 @@
           "name": "stickyBottomRowId",
           "type": "string",
           "required": false,
-          "description": "Pin a designated data row's cells at the bottom of the scroll area (for ledger totals).",
+          "description": "Pin a designated data row's cells at the bottom of the scroll area (for a total kept as a data row).",
           "source": "kit"
         },
         {
@@ -2705,6 +2714,14 @@
           "required": false,
           "default": "false",
           "description": "Pin the first data column and any selection column during horizontal scroll.",
+          "source": "kit"
+        },
+        {
+          "name": "stickyFooter",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName.",
           "source": "kit"
         },
         {

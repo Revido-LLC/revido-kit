@@ -2881,7 +2881,25 @@
           },
           "stickyBottomRowId": {
             "type": "string",
-            "description": "Pin a designated data row's cells at the bottom of the scroll area (for ledger totals)."
+            "description": "Pin a designated data row's cells at the bottom of the scroll area (for a total kept as a data row)."
+          },
+          "stickyFooter": {
+            "type": "boolean",
+            "description": "Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName.",
+            "default": false
+          },
+          "columnAlign": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "start",
+                "end"
+              ]
+            },
+            "description": "Alignment per column id. \"end\" right-aligns the header (the sort icon leads),\ncells, loading skeletons and footer cells — use it for numbers and amounts.",
+            "default": "start"
           },
           "scrollClassName": {
             "type": "string",
@@ -2938,6 +2956,13 @@
                 },
                 "colSpan": {
                   "type": "number"
+                },
+                "align": {
+                  "type": "string",
+                  "enum": [
+                    "start",
+                    "end"
+                  ]
                 }
               },
               "required": [

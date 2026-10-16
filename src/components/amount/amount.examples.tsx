@@ -48,8 +48,9 @@ export const { meta, examples } = defineExamples({
   },
   {
     name: "In a stat and a table cell",
-    render: () => <div className="grid gap-3"><StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "USD" }} />} /><DataTable data={rows} columns={columns} aria-label="Payments" /></div>,
-    code: `<StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "USD" }} />} />`,
+    render: () => <div className="grid gap-3"><StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "USD" }} />} /><DataTable data={rows} columns={columns} columnAlign={{ value: "end" }} aria-label="Payments" /></div>,
+    code: `<StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "USD" }} />} />
+<DataTable aria-label="Payments" data={rows} columns={columns} columnAlign={{ value: "end" }} />`,
   },
   {
     name: "Missing value",

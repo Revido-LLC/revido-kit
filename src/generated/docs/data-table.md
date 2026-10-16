@@ -11,6 +11,7 @@
 
 - Admin lists, reports and dense tabular data.
 - Sortable / paginated / selectable rows of records.
+- Numeric reports: right-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.
 
 ## When not to use
 
@@ -31,6 +32,7 @@
 | `columns` (required) | `ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; rowPaginationFeature: TableFeature; pagina…` |  | TanStack column defs (prefer `createDataTableColumnHelper`). |
 | `data` (required) | `TData[]` |  | Row data. Each row needs a stable `id`. |
 | `className` | `string` |  |  |
+| `columnAlign` | `Readonly<Partial<Record<string, DataTableAlign>>>` | `"start"` | Alignment per column id. "end" right-aligns the header (the sort icon leads), cells, loading skeletons and footer cells — use it for numbers and amounts. |
 | `emptyState` | `ReactNode` |  | Empty placeholder when `data` is empty. |
 | `firstColumnWidth` | ``${number}rem` \| `var(--${string})`` |  | First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. |
 | `footer` | `readonly DataTableFooterCell[]` |  | A totals row in the same grid, aligned to columns. Cell spans must sum to the column count. |
@@ -57,8 +59,9 @@
 | `scrollClassName` | `string` |  | Layout classes for the table scroll area, for example max-h-80. |
 | `selectable` | `boolean` | `false` | Enable multi-row checkbox selection (React Aria Table selection). |
 | `sorting` | `SortingState` |  | Controlled sorting shared with agent adapters and application toolbars. |
-| `stickyBottomRowId` | `string` |  | Pin a designated data row's cells at the bottom of the scroll area (for ledger totals). |
+| `stickyBottomRowId` | `string` |  | Pin a designated data row's cells at the bottom of the scroll area (for a total kept as a data row). |
 | `stickyFirstColumn` | `boolean` | `false` | Pin the first data column and any selection column during horizontal scroll. |
+| `stickyFooter` | `boolean` | `false` | Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName. |
 | `stickyHeader` | `boolean` | `false` | Pin headers inside the scroll area. Set a max height with scrollClassName. |
 | `total` | `number` |  | Total rows across all pages when manualPagination is enabled. |
 
@@ -91,13 +94,13 @@ const columns = helper.columns([
 <DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />
 ```
 
-### Sticky ledger, row presses and loading
+### Sticky totals, row presses and loading
 
-Names, headers and totals stay visible while scrolling. Row presses retain modifier keys and the row element; totals are disabled. Loading and empty results retain headers.
+Names, headers and the totals row stay visible while scrolling; the amount column is right-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.
 
 ```tsx
-<DataTable aria-label="Ledger" data={entriesWithTotals} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn stickyBottomRowId="total" hidePagination
-  isRowDisabled={(row) => row.id === "total"}
+<DataTable aria-label="Entries" data={entries} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn hidePagination
+  columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: total }]} stickyFooter
   onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />
 <DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />
 <DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />
@@ -317,7 +320,25 @@ function updateUrl(patch) {
     },
     "stickyBottomRowId": {
       "type": "string",
-      "description": "Pin a designated data row's cells at the bottom of the scroll area (for ledger totals)."
+      "description": "Pin a designated data row's cells at the bottom of the scroll area (for a total kept as a data row)."
+    },
+    "stickyFooter": {
+      "type": "boolean",
+      "description": "Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName.",
+      "default": false
+    },
+    "columnAlign": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "start",
+          "end"
+        ]
+      },
+      "description": "Alignment per column id. \"end\" right-aligns the header (the sort icon leads),\ncells, loading skeletons and footer cells — use it for numbers and amounts.",
+      "default": "start"
     },
     "scrollClassName": {
       "type": "string",
@@ -374,6 +395,13 @@ function updateUrl(patch) {
           },
           "colSpan": {
             "type": "number"
+          },
+          "align": {
+            "type": "string",
+            "enum": [
+              "start",
+              "end"
+            ]
           }
         },
         "required": [

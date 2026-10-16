@@ -58,7 +58,12 @@ export type DataTableRowPressEvent = PressEvent & { currentTarget: HTMLTableRowE
 export interface DataTableFooterCell {
   content: ReactNode;
   colSpan?: number;
+  /** @default the alignment of the first column it covers (from `columnAlign`), else "start" */
+  align?: DataTableAlign;
 }
+
+/** Horizontal alignment of a column's header, cells and footer cells. "end" is for numbers and amounts. */
+export type DataTableAlign = "start" | "end";
 
 /** Column helper typed to Kit DataTable features — use for `columns` defs. */
 export function createDataTableColumnHelper<TData extends RowData>() {
@@ -104,8 +109,16 @@ export interface DataTableProps<TData extends { id: string }> {
   stickyFirstColumn?: boolean;
   /** Pin headers inside the scroll area. Set a max height with scrollClassName. */
   stickyHeader?: boolean;
-  /** Pin a designated data row's cells at the bottom of the scroll area (for ledger totals). */
+  /** Pin a designated data row's cells at the bottom of the scroll area (for a total kept as a data row). */
   stickyBottomRowId?: string;
+  /** Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName. @default false */
+  stickyFooter?: boolean;
+  /**
+   * Alignment per column id. "end" right-aligns the header (the sort icon leads),
+   * cells, loading skeletons and footer cells — use it for numbers and amounts.
+   * @default "start"
+   */
+  columnAlign?: Readonly<Partial<Record<string, DataTableAlign>>>;
   /** Layout classes for the table scroll area, for example max-h-80. */
   scrollClassName?: string;
   /** First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. */
@@ -170,6 +183,18 @@ function footerCells(cells: readonly DataTableFooterCell[], columnCount: number)
   return [...cells.slice(0, -1), { ...last, colSpan: (last.colSpan ?? 1) + columnCount - covered }];
 }
 
+/** Resolves each footer cell's alignment: an explicit `align` wins, else the first column it covers. */
+function footerAlignments(cells: readonly DataTableFooterCell[], columnIds: readonly (string | undefined)[], columnAlign: DataTableProps<{ id: string }>["columnAlign"]): DataTableAlign[] {
+  let start = 0;
+  return cells.map((cell) => {
+    const columnId = columnIds[start];
+    start += cell.colSpan ?? 1;
+    return cell.align ?? (columnId === undefined ? undefined : columnAlign?.[columnId]) ?? "start";
+  });
+}
+
+const endAlignClassName = "text-right tabular-nums";
+
 export function DataTable<TData extends { id: string }>({
   data,
   columns,
@@ -191,6 +216,8 @@ export function DataTable<TData extends { id: string }>({
   stickyFirstColumn = false,
   stickyHeader = false,
   stickyBottomRowId,
+  stickyFooter = false,
+  columnAlign,
   scrollClassName,
   firstColumnWidth,
   emptyState,
@@ -283,6 +310,9 @@ export function DataTable<TData extends { id: string }>({
 
   const rows = table.getRowModel().rows;
   const headerGroup = table.getHeaderGroups()[0];
+  const columnIds = [...(selectable ? [undefined] : []), ...(headerGroup?.headers.map((header) => header.column.id) ?? [])];
+  const footerRow = footer ? footerCells(footer, columnIds.length) : [];
+  const footerAligns = footerAlignments(footerRow, columnIds, columnAlign);
 
   return (
     <div data-slot="data-table" aria-busy={loading || undefined} className={cn("flex min-w-0 flex-col gap-3", className)}>
@@ -343,6 +373,7 @@ export function DataTable<TData extends { id: string }>({
             {headerGroup?.headers.map((header, index) => {
               const canSort = !loading && header.column.getCanSort();
               const sorted = header.column.getIsSorted();
+              const end = columnAlign?.[header.column.id] === "end";
               return (
                 <Column
                   key={header.id}
@@ -353,6 +384,7 @@ export function DataTable<TData extends { id: string }>({
                   data-sticky-shadow={(index === 0 && showShadow) || undefined}
                   className={cn(
                     "h-row border-b border-border bg-muted px-3 text-left text-xs font-medium whitespace-nowrap text-foreground-secondary",
+                    end && "text-right",
                     index === 0 && stickyFirstColumn && "sticky z-20",
                     stickyHeader && "sticky top-0 z-20",
                     index === 0 && stickyFirstColumn && stickyHeader && "z-30",
@@ -363,7 +395,7 @@ export function DataTable<TData extends { id: string }>({
                     <AriaButton
                       type="button"
                       slot={null}
-                      className="inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35"
+                      className={cn("inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35", end && "flex-row-reverse")}
                       onPress={(event) => header.column.toggleSorting(undefined, event.shiftKey)}
                     >
                       <table.FlexRender header={header} />
@@ -385,7 +417,10 @@ export function DataTable<TData extends { id: string }>({
           <TableBody renderEmptyState={() => <div data-slot="data-table-empty" className="p-6">{emptyState ?? "No rows"}</div>}>
             {loading ? Array.from({ length: Math.max(1, Math.floor(loadingRows)) }, (_, index) => <Row key={`loading-${index}`} id={`loading-${index}`} data-slot="data-table-loading-row" className="h-row" textValue="Loading" isDisabled>
               {selectable ? <Cell style={selectionStyle} className={cn("border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-4" /></Cell> : null}
-              {headerGroup?.headers.map((header, cellIndex) => <Cell key={header.id} style={cellIndex === 0 ? firstColumnStyle : undefined} className={cn("border-b border-border-subtle px-3", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className="h-3.5 w-full min-w-16" /></Cell>)}
+              {headerGroup?.headers.map((header, cellIndex) => {
+                const end = columnAlign?.[header.column.id] === "end";
+                return <Cell key={header.id} style={cellIndex === 0 ? firstColumnStyle : undefined} className={cn("border-b border-border-subtle px-3", end && "text-right", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-3.5 w-full min-w-16", end && "ml-auto w-2/3")} /></Cell>;
+              })}
             </Row>) : rows.flatMap((row, rowIndex) => {
               const groupHeader = renderGroupHeader?.(row.original, rows[rowIndex - 1]?.original);
               const details = renderRowDetails?.(row.original);
@@ -439,6 +474,7 @@ export function DataTable<TData extends { id: string }>({
                       data-sticky-shadow={(index === 0 && showShadow) || undefined}
                       className={cn(
                         "border-b border-border-subtle px-3 text-foreground",
+                        columnAlign?.[cell.column.id] === "end" && endAlignClassName,
                         stickyFirstColumn && "whitespace-nowrap",
                         index === 0 && stickyFirstColumn && stickyCellClassName,
                         index === 0 && showShadow && stickyShadowClassName,
@@ -463,7 +499,17 @@ export function DataTable<TData extends { id: string }>({
           </TableBody>
           {footer && !loading ? <TableFooter data-slot="data-table-footer">
             <Row {...footerDataAttributes} id={`${auxiliaryRowPrefix}-footer`} isDisabled>
-              {footerCells(footer, (headerGroup?.headers.length ?? 0) + (selectable ? 1 : 0)).map((cell, index) => <Cell key={`footer-${index}`} colSpan={cell.colSpan} className="border-t border-border bg-muted px-3 py-2 text-xs font-medium text-foreground">{cell.content}</Cell>)}
+              {footerRow.map((cell, index) => <Cell
+                key={`footer-${index}`}
+                colSpan={cell.colSpan}
+                style={index === 0 && stickyFooter && stickyFirstColumn ? { left: 0 } : undefined}
+                className={cn(
+                  "border-t border-border bg-muted px-3 py-2 text-xs font-medium text-foreground",
+                  footerAligns[index] === "end" && endAlignClassName,
+                  stickyFooter && "sticky bottom-0 z-20",
+                  index === 0 && stickyFooter && stickyFirstColumn && "z-30",
+                )}
+              >{cell.content}</Cell>)}
             </Row>
           </TableFooter> : null}
         </Table>

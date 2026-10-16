@@ -175,13 +175,13 @@ Static component anatomy; bind events in the consuming app.
       "type": "boolean",
       "description": "Radix compatibility: prefer `isRequired`."
     },
+    "id": {
+      "type": "string"
+    },
     "form": {
       "type": "string"
     },
     "name": {
-      "type": "string"
-    },
-    "id": {
       "type": "string"
     },
     "isDisabled": {

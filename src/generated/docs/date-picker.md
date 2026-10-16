@@ -194,6 +194,12 @@ Press the value to open date fields above the calendar. Clear or Done closes the
       "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
       "default": "numeric"
     },
+    "defaultValue": {
+      "$ref": "#/definitions/shared1"
+    },
+    "id": {
+      "type": "string"
+    },
     "form": {
       "type": "string"
     },
@@ -202,12 +208,6 @@ Press the value to open date fields above the calendar. Clear or Done closes the
     },
     "value": {
       "$ref": "#/definitions/shared1"
-    },
-    "defaultValue": {
-      "$ref": "#/definitions/shared1"
-    },
-    "id": {
-      "type": "string"
     },
     "isDisabled": {
       "type": "boolean"
@@ -305,7 +305,7 @@ Press the value to open date fields above the calendar. Clear or Done closes the
 - `onCommit.payload` — CalendarDate is a runtime object, not a JSON object.
 - `onCommit.payload` — CalendarDateTime is a runtime object, not a JSON object.
 - `onCommit` — Event handlers are not settable props; use component events/actions with an app binding.
-- `value` — Unresolved generic T requires an app binding.
 - `defaultValue` — Unresolved generic T requires an app binding.
+- `value` — Unresolved generic T requires an app binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `errorMessage` — Function/render prop requires application code; it is not a literal or binding.

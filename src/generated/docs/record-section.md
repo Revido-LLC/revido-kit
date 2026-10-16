@@ -118,7 +118,7 @@ Rail placement keeps one muted line and only the header add action.
 - Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
 - Component entry: `@revido-llc/kit`
 
-- Slots: `title`, `children`, `actions`, `headerActions`, `emptyState`
+- Slots: `children`, `title`, `actions`, `headerActions`, `emptyState`
 
 ### Props schema
 
@@ -134,8 +134,9 @@ Rail placement keeps one muted line and only the header add action.
       ],
       "default": "main"
     },
-    "title": {
-      "x-kit": "node"
+    "children": {
+      "x-kit": "node",
+      "description": "Content stays mounted while collapsed, preserving draft edits."
     },
     "className": {
       "type": "string"
@@ -143,9 +144,8 @@ Rail placement keeps one muted line and only the header add action.
     "id": {
       "type": "string"
     },
-    "children": {
-      "x-kit": "node",
-      "description": "Content stays mounted while collapsed, preserving draft edits."
+    "title": {
+      "x-kit": "node"
     },
     "count": {
       "type": "number"
@@ -198,8 +198,8 @@ Rail placement keeps one muted line and only the header add action.
   },
   "additionalProperties": false,
   "required": [
-    "title",
-    "children"
+    "children",
+    "title"
   ]
 }
 ```

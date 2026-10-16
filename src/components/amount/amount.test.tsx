@@ -1,0 +1,114 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { KitProvider } from "../../providers/kit-provider";
+import { Amount, formatAmount, useAmountFormatter } from "./amount";
+
+// This hook harness verifies that the formatter follows React Aria's provider locale.
+function FormatterProbe() {
+  const format = useAmountFormatter({ format: { style: "currency", currency: "EUR" } });
+  return <output>{format(1234.5)}</output>;
+}
+
+afterEach(cleanup);
+
+describe("Amount", () => {
+  it("formats the signDisplay matrix with U+2212 for negatives", () => {
+    const cases = [
+      ["auto", -5, "−5"], ["auto", 0, "0"], ["auto", 5, "5"],
+      ["exceptZero", -5, "−5"], ["exceptZero", 0, "0"], ["exceptZero", 5, "+5"],
+      ["always", -5, "−5"], ["always", 0, "+0"], ["always", 5, "+5"],
+      ["never", -5, "5"], ["never", 0, "0"], ["never", 5, "5"],
+    ] as const;
+    for (const [signDisplay, value, text] of cases) {
+      const { container, unmount } = render(<Amount value={value} signDisplay={signDisplay} />);
+      expect(container.textContent).toBe(text);
+      unmount();
+    }
+  });
+
+  it("normalises negative zero and values that round to zero", () => {
+    const { rerender } = render(<Amount value={-0} />);
+    const el = document.querySelector('[data-slot="amount"]')!;
+    expect(el.textContent).toBe("0");
+    expect(el).toHaveAttribute("data-sign", "zero");
+    rerender(<Amount value={-0.004} />);
+    expect(el.textContent).toBe("0");
+    expect(el).toHaveAttribute("data-sign", "zero");
+  });
+
+  it("places the typographic minus before a currency symbol", () => {
+    render(<KitProvider locale="en-US"><Amount value={-5} format={{ style: "currency", currency: "USD" }} /></KitProvider>);
+    expect(screen.getByText("−$5.00")).toBeTruthy();
+  });
+
+  it("uses the provider locale unless the locale prop overrides it", () => {
+    const { rerender } = render(<KitProvider locale="nl-NL"><Amount value={1234.5} format={{ style: "currency", currency: "EUR" }} /></KitProvider>);
+    expect(screen.getByText("€ 1.234,50")).toBeTruthy();
+    rerender(<KitProvider locale="nl-NL"><Amount value={1234.5} locale="en-US" format={{ style: "currency", currency: "EUR" }} /></KitProvider>);
+    expect(screen.getByText("€1,234.50")).toBeTruthy();
+  });
+
+  it("formats minor units using the currency's fraction digits and rejects non-integers", () => {
+    const { rerender } = render(<Amount value={48250} minorUnits format={{ style: "currency", currency: "USD" }} locale="en-US" />);
+    expect(screen.getByText("$482.50")).toBeTruthy();
+    rerender(<Amount value={4825} minorUnits format={{ style: "currency", currency: "JPY" }} locale="en-US" />);
+    expect(screen.getByText("¥4,825")).toBeTruthy();
+    rerender(<Amount value={1234} minorUnits format={{ style: "currency", currency: "KWD" }} locale="en-US" />);
+    expect(document.querySelector('[data-slot="amount"]')?.textContent).toBe("KWD 1.234");
+    expect(() => render(<Amount value={1.5} minorUnits format={{ style: "currency", currency: "USD" }} />)).toThrow(RangeError);
+    expect(() => render(<Amount value={10} minorUnits format={{ style: "decimal" }} />)).toThrow(RangeError);
+  });
+
+  it("applies sign and explicit tone classes", () => {
+    const { rerender } = render(<Amount value={6} tone="sign" />);
+    const el = document.querySelector('[data-slot="amount"]')!;
+    expect(el).toHaveClass("text-success");
+    rerender(<Amount value={-1.5} tone="sign" />);
+    expect(el).toHaveClass("text-destructive");
+    rerender(<Amount value={0} tone="sign" />);
+    expect(el).toHaveClass("text-foreground-secondary");
+    const toneClasses = [
+      ["default", "text-foreground"], ["secondary", "text-foreground-secondary"],
+      ["primary", "text-primary-text"], ["success", "text-success"],
+      ["warning", "text-warning"], ["danger", "text-destructive"],
+    ] as const;
+    for (const [tone, className] of toneClasses) {
+      rerender(<Amount value={1} tone={tone} />);
+      expect(el).toHaveClass(className);
+    }
+  });
+
+  it("throws for non-finite values and renders an accessible fallback for null", () => {
+    expect(() => render(<Amount value={Number.NaN} />)).toThrow(RangeError);
+    expect(() => render(<Amount value={Infinity} />)).toThrow(RangeError);
+    render(<Amount value={null} />);
+    expect(screen.getByText("—")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByText("Not available")).toHaveClass("sr-only");
+  });
+
+  it("renders a unit suffix and omits it for missing values", () => {
+    const { rerender } = render(<Amount value={92} unit="pts" />);
+    expect(document.querySelector('[data-slot="amount-unit"]')?.textContent).toBe("pts");
+    rerender(<Amount value={null} unit="pts" />);
+    expect(document.querySelector('[data-slot="amount-unit"]')).toBeNull();
+  });
+
+  it("uses an accessible label while hiding the visible amount", () => {
+    render(<Amount value={-5} accessibleLabel="five units below zero" />);
+    const visible = screen.getByText("−5");
+    expect(visible).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByText("five units below zero")).toHaveClass("sr-only");
+  });
+
+  it("formats consistently through formatAmount outside React", () => {
+    expect(formatAmount(-1.5, { locale: "en-US", signDisplay: "exceptZero" })).toBe("−1.5");
+    const { container } = render(<Amount value={-1.5} locale="en-US" signDisplay="exceptZero" />);
+    expect(container.textContent).toBe(formatAmount(-1.5, { locale: "en-US", signDisplay: "exceptZero" }));
+  });
+
+  it("useAmountFormatter reads the provider locale", () => {
+    render(<KitProvider locale="nl-NL"><FormatterProbe /></KitProvider>);
+    expect(screen.getByText("€ 1.234,50")).toBeTruthy();
+  });
+});

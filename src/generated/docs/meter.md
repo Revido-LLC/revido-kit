@@ -152,11 +152,11 @@ Values above max and overflowing segment totals are rejected with RangeError; va
           "tone": {
             "type": "string",
             "enum": [
-              "neutral",
               "primary",
               "success",
               "warning",
               "danger",
+              "neutral",
               "info",
               "chart-1",
               "chart-2",

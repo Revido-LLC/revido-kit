@@ -30,7 +30,7 @@ This is a display primitive with no keyboard interaction.
 | `label` | `string` |  | Accessible name for a standalone image. Omit beside visible text. |
 | `name` | `"search" \| "info" \| "bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-text" \| "flag" …` |  | Registered Lucide kebab name for JSON composition. Supply name or as. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Optical size; md (16px) by default. Strokes are 1.25 / 1.5 / 1.75px. |
-| `tone` | `"primary" \| "success" \| "warning" \| "danger" \| "info" \| "secondary" \| "default" \| "tertiary"` | `"default"` | Semantic text colour; default uses foreground. |
+| `tone` | `"default" \| "secondary" \| "primary" \| "success" \| "warning" \| "danger" \| "info" \| "tertiary"` | `"default"` | Semantic text colour; default uses foreground. |
 | `className` | `string` |  |  |
 
 ## Examples
@@ -166,13 +166,13 @@ An empty inbox, a settings row and a notification keep their meaning in nearby t
     "tone": {
       "type": "string",
       "enum": [
+        "default",
+        "secondary",
         "primary",
         "success",
         "warning",
         "danger",
         "info",
-        "secondary",
-        "default",
         "tertiary"
       ],
       "description": "Semantic text colour; default uses foreground.",
@@ -182,13 +182,13 @@ An empty inbox, a settings row and a notification keep their meaning in nearby t
       "type": "string",
       "description": "Accessible name for a standalone image. Omit beside visible text."
     },
-    "type": {
-      "type": "string"
-    },
     "className": {
       "type": "string"
     },
     "id": {
+      "type": "string"
+    },
+    "type": {
       "type": "string"
     },
     "target": {

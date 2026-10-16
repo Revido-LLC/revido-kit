@@ -54,6 +54,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 
 ### Data display
 
+- [Amount](/design/components/amount.md) [beta]: A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale.
 - [Avatar](/design/components/avatar.md): Picture of a person (circle) or company (rounded square) with an initials fallback.
 - [Badge](/design/components/badge.md): Pill-shaped label: a soft tint plus text for a category, count or state.
 - [BarChart](/design/components/bar-chart.md): Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table.

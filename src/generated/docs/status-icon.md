@@ -130,11 +130,8 @@ In tight spots (a kanban card corner), give the icon a `label` so it is announce
       "type": "string",
       "description": "Accessible name. Omit when visible text names the status (decorative)."
     },
-    "name": {
-      "type": "string"
-    },
-    "type": {
-      "type": "string"
+    "children": {
+      "x-kit": "node"
     },
     "className": {
       "type": "string"
@@ -142,8 +139,11 @@ In tight spots (a kanban card corner), give the icon a `label` so it is announce
     "id": {
       "type": "string"
     },
-    "children": {
-      "x-kit": "node"
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
     },
     "target": {
       "type": "string"

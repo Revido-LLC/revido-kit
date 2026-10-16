@@ -131,14 +131,14 @@ A literal starting point; bind selection and validation in the consuming app.
 {
   "type": "object",
   "properties": {
-    "value": {
-      "$ref": "#/definitions/shared1"
-    },
     "defaultValue": {
       "$ref": "#/definitions/shared1"
     },
     "id": {
       "type": "string"
+    },
+    "value": {
+      "$ref": "#/definitions/shared1"
     },
     "selectionMode": {
       "type": "string",
@@ -200,6 +200,6 @@ A literal starting point; bind selection and validation in the consuming app.
 ## Unsupported props
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `value` — Unresolved generic T requires an app binding.
 - `defaultValue` — Unresolved generic T requires an app binding.
+- `value` — Unresolved generic T requires an app binding.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.

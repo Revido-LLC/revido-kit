@@ -133,10 +133,10 @@ Pass done and total counts from getChecklistSummary(items) to show readiness pro
     "tone": {
       "type": "string",
       "enum": [
-        "neutral",
         "success",
         "warning",
         "danger",
+        "neutral",
         "info"
       ]
     },
@@ -193,14 +193,14 @@ Pass done and total counts from getChecklistSummary(items) to show readiness pro
         "compact"
       ]
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

@@ -132,6 +132,12 @@ picking one record from a known set (use ComboBox) and not for the global
       "type": "string",
       "default": "Search"
     },
+    "defaultValue": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
     "form": {
       "type": "string"
     },
@@ -143,12 +149,6 @@ picking one record from a known set (use ComboBox) and not for the global
       "default": "search"
     },
     "value": {
-      "type": "string"
-    },
-    "defaultValue": {
-      "type": "string"
-    },
-    "id": {
       "type": "string"
     },
     "isDisabled": {

@@ -34,7 +34,7 @@ One choice or action. Its visual meaning is independent of the control.
 | `leading` | `OptionLeading` |  |  |
 | `meta` | `string` |  | Compact list-only metadata, such as a person's project or organization role. |
 | `shortcut` | `string` |  |  |
-| `tone` | `"danger" \| "default"` |  |  |
+| `tone` | `"default" \| "danger"` |  |  |
 
 ## Examples
 
@@ -182,13 +182,13 @@ Static row, registered icon name, leading and property primitives; bind events i
             "tone": {
               "type": "string",
               "enum": [
+                "default",
+                "secondary",
                 "primary",
                 "success",
                 "warning",
                 "danger",
                 "info",
-                "secondary",
-                "default",
                 "tertiary"
               ]
             }
@@ -313,8 +313,8 @@ Static row, registered icon name, leading and property primitives; bind events i
     "tone": {
       "type": "string",
       "enum": [
-        "danger",
-        "default"
+        "default",
+        "danger"
       ]
     },
     "keywords": {

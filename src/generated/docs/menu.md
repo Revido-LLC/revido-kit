@@ -207,9 +207,6 @@ Static component anatomy; bind events in the consuming app.
       "type": "string",
       "description": "Classes for the popover surface."
     },
-    "id": {
-      "type": "string"
-    },
     "children": {
       "anyOf": [
         {
@@ -219,6 +216,9 @@ Static component anatomy; bind events in the consuming app.
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
       ]
+    },
+    "id": {
+      "type": "string"
     },
     "selectionMode": {
       "type": "string",

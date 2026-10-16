@@ -77,6 +77,142 @@
       ],
       "description": "Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions."
     },
+    "Amount": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "description": "Major units by default. Null and undefined render fallback. Must be finite."
+        },
+        "format": {
+          "type": "object",
+          "properties": {
+            "style": {
+              "type": "string",
+              "enum": [
+                "currency",
+                "unit",
+                "decimal",
+                "percent"
+              ]
+            },
+            "currency": {
+              "type": "string"
+            },
+            "currencyDisplay": {
+              "type": "string",
+              "enum": [
+                "symbol",
+                "code",
+                "name",
+                "narrowSymbol"
+              ]
+            },
+            "unit": {
+              "type": "string"
+            },
+            "unitDisplay": {
+              "type": "string",
+              "enum": [
+                "narrow",
+                "short",
+                "long"
+              ]
+            },
+            "minimumFractionDigits": {
+              "type": "number"
+            },
+            "maximumFractionDigits": {
+              "type": "number"
+            },
+            "notation": {
+              "type": "string",
+              "enum": [
+                "compact",
+                "standard",
+                "scientific",
+                "engineering"
+              ]
+            },
+            "compactDisplay": {
+              "type": "string",
+              "enum": [
+                "short",
+                "long"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "description": "Intl formatting options. Decimal values default to two fraction digits."
+        },
+        "minorUnits": {
+          "type": "boolean",
+          "description": "Treat value as an integer in currency minor units; requires currency style.",
+          "default": false
+        },
+        "signDisplay": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "exceptZero",
+            "always",
+            "never"
+          ],
+          "description": "Controls whether plus and minus signs are shown.",
+          "default": "auto"
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "default",
+            "secondary",
+            "primary",
+            "success",
+            "warning",
+            "danger",
+            "sign"
+          ],
+          "description": "Text colour; sign derives success, danger or secondary from the displayed sign.",
+          "default": "default"
+        },
+        "unit": {
+          "type": "string",
+          "description": "Quiet suffix for units Intl cannot name, such as \"pts\"."
+        },
+        "fallback": {
+          "x-kit": "node",
+          "description": "Visible fallback for null or undefined values.",
+          "default": "—"
+        },
+        "accessibleLabel": {
+          "type": "string",
+          "description": "Spoken replacement for the visible amount."
+        },
+        "locale": {
+          "type": "string",
+          "description": "BCP 47 locale override; defaults to KitProvider locale."
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "value"
+      ],
+      "description": "A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale."
+    },
     "Avatar": {
       "type": "object",
       "properties": {
@@ -244,11 +380,11 @@
             {
               "type": "string",
               "enum": [
-                "neutral",
                 "primary",
                 "success",
                 "warning",
                 "danger",
+                "neutral",
                 "info"
               ]
             },
@@ -418,6 +554,15 @@
           "description": "Shows a spinner, keeps the width, and blocks presses.",
           "default": false
         },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
         "form": {
           "type": "string"
         },
@@ -451,25 +596,16 @@
             }
           ]
         },
-        "className": {
-          "type": "string"
-        },
-        "id": {
-          "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
-        },
         "variant": {
           "anyOf": [
             {
               "type": "string",
               "enum": [
-                "link",
-                "outline",
+                "secondary",
                 "primary",
                 "danger",
-                "secondary",
+                "link",
+                "outline",
                 "ghost"
               ]
             },
@@ -508,14 +644,14 @@
     "Calendar": {
       "type": "object",
       "properties": {
-        "value": {
-          "$ref": "#/definitions/shared1"
-        },
         "defaultValue": {
           "$ref": "#/definitions/shared1"
         },
         "id": {
           "type": "string"
+        },
+        "value": {
+          "$ref": "#/definitions/shared1"
         },
         "selectionMode": {
           "type": "string",
@@ -575,10 +711,10 @@
         "tone": {
           "type": "string",
           "enum": [
-            "neutral",
             "success",
             "warning",
             "danger",
+            "neutral",
             "info"
           ]
         },
@@ -635,14 +771,14 @@
             "compact"
           ]
         },
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         }
       },
       "additionalProperties": false,
@@ -894,6 +1030,9 @@
           "type": "boolean",
           "description": "Radix compatibility: prefer `isRequired`."
         },
+        "id": {
+          "type": "string"
+        },
         "form": {
           "type": "string"
         },
@@ -901,9 +1040,6 @@
           "type": "string"
         },
         "value": {
-          "type": "string"
-        },
-        "id": {
           "type": "string"
         },
         "isDisabled": {
@@ -942,6 +1078,15 @@
           "description": "Lay the boxes out in a column (default) or a wrapping row.",
           "default": "vertical"
         },
+        "defaultValue": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "id": {
+          "type": "string"
+        },
         "form": {
           "type": "string"
         },
@@ -953,15 +1098,6 @@
           "items": {
             "type": "string"
           }
-        },
-        "defaultValue": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "id": {
-          "type": "string"
         },
         "isDisabled": {
           "type": "boolean"
@@ -1233,8 +1369,8 @@
                         "tone": {
                           "type": "string",
                           "enum": [
-                            "danger",
-                            "default"
+                            "default",
+                            "danger"
                           ]
                         },
                         "keywords": {
@@ -1322,13 +1458,13 @@
           "description": "`md` 32px (default) or `compact` 28px.",
           "default": "md"
         },
+        "id": {
+          "type": "string"
+        },
         "form": {
           "type": "string"
         },
         "name": {
-          "type": "string"
-        },
-        "id": {
           "type": "string"
         },
         "isDisabled": {
@@ -1405,13 +1541,13 @@
         "shared6": {
           "type": "string",
           "enum": [
+            "default",
+            "secondary",
             "primary",
             "success",
             "warning",
             "danger",
             "info",
-            "secondary",
-            "default",
             "tertiary"
           ]
         },
@@ -1591,8 +1727,8 @@
             "tone": {
               "type": "string",
               "enum": [
-                "danger",
-                "default"
+                "default",
+                "danger"
               ]
             },
             "shortcut": {
@@ -1651,13 +1787,13 @@
           "description": "Accessible name of the dialog and the search. Default \"Command palette\".",
           "default": "Command palette"
         },
-        "value": {
-          "type": "string"
-        },
         "className": {
           "type": "string"
         },
         "id": {
+          "type": "string"
+        },
+        "value": {
           "type": "string"
         }
       },
@@ -1705,14 +1841,8 @@
     "CommandInput": {
       "type": "object",
       "properties": {
-        "form": {
-          "type": "string"
-        },
-        "disabled": {
-          "type": "boolean"
-        },
-        "name": {
-          "type": "string"
+        "children": {
+          "x-kit": "node"
         },
         "defaultChecked": {
           "type": "boolean"
@@ -1742,8 +1872,14 @@
         "rel": {
           "type": "string"
         },
-        "children": {
-          "x-kit": "node"
+        "form": {
+          "type": "string"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
         },
         "checked": {
           "type": "boolean"
@@ -1847,13 +1983,13 @@
                 "tone": {
                   "type": "string",
                   "enum": [
+                    "default",
+                    "secondary",
                     "primary",
                     "success",
                     "warning",
                     "danger",
                     "info",
-                    "secondary",
-                    "default",
                     "tertiary"
                   ]
                 }
@@ -1972,8 +2108,8 @@
         "tone": {
           "type": "string",
           "enum": [
-            "danger",
-            "default"
+            "default",
+            "danger"
           ]
         },
         "trailing": {
@@ -2026,14 +2162,14 @@
     "CommandSeparator": {
       "type": "object",
       "properties": {
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         }
       },
       "additionalProperties": false,
@@ -2091,9 +2227,6 @@
         "className": {
           "type": "string"
         },
-        "id": {
-          "type": "string"
-        },
         "children": {
           "anyOf": [
             {
@@ -2103,6 +2236,9 @@
               "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
             }
           ]
+        },
+        "id": {
+          "type": "string"
         },
         "selectionMode": {
           "type": "string",
@@ -2482,6 +2618,12 @@
           "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
           "default": "numeric"
         },
+        "defaultValue": {
+          "$ref": "#/definitions/shared1"
+        },
+        "id": {
+          "type": "string"
+        },
         "form": {
           "type": "string"
         },
@@ -2490,12 +2632,6 @@
         },
         "value": {
           "$ref": "#/definitions/shared1"
-        },
-        "defaultValue": {
-          "$ref": "#/definitions/shared1"
-        },
-        "id": {
-          "type": "string"
         },
         "isDisabled": {
           "type": "boolean"
@@ -2589,17 +2725,17 @@
           "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
           "default": "numeric"
         },
-        "form": {
-          "type": "string"
-        },
-        "value": {
-          "$ref": "#/definitions/shared1"
-        },
         "defaultValue": {
           "$ref": "#/definitions/shared1"
         },
         "id": {
           "type": "string"
+        },
+        "form": {
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/definitions/shared1"
         },
         "isDisabled": {
           "type": "boolean"
@@ -2795,6 +2931,16 @@
           "type": "boolean",
           "description": "Shows a spinner, keeps the width, and blocks presses."
         },
+        "children": {
+          "x-kit": "node",
+          "default": "Cancel"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
         "form": {
           "type": "string"
         },
@@ -2828,26 +2974,16 @@
             }
           ]
         },
-        "className": {
-          "type": "string"
-        },
-        "id": {
-          "type": "string"
-        },
-        "children": {
-          "x-kit": "node",
-          "default": "Cancel"
-        },
         "variant": {
           "anyOf": [
             {
               "type": "string",
               "enum": [
-                "link",
-                "outline",
+                "secondary",
                 "primary",
                 "danger",
-                "secondary",
+                "link",
+                "outline",
                 "ghost"
               ]
             },
@@ -3256,13 +3392,13 @@
         "shared7": {
           "type": "string",
           "enum": [
+            "default",
+            "secondary",
             "primary",
             "success",
             "warning",
             "danger",
             "info",
-            "secondary",
-            "default",
             "tertiary"
           ]
         },
@@ -3444,8 +3580,8 @@
             "tone": {
               "type": "string",
               "enum": [
-                "danger",
-                "default"
+                "default",
+                "danger"
               ]
             },
             "keywords": {
@@ -6334,11 +6470,11 @@
             {
               "type": "string",
               "enum": [
-                "link",
-                "outline",
+                "secondary",
                 "primary",
                 "danger",
-                "secondary",
+                "link",
+                "outline",
                 "ghost"
               ]
             },
@@ -6367,14 +6503,14 @@
           "description": "`inline` is a muted rail line without an icon; `compact` stacks a size-9 tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement.",
           "default": "default"
         },
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         }
       },
       "additionalProperties": false,
@@ -6388,14 +6524,14 @@
     "FieldDescription": {
       "type": "object",
       "properties": {
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         }
       },
       "additionalProperties": false,
@@ -6560,13 +6696,13 @@
                             "tone": {
                               "type": "string",
                               "enum": [
+                                "default",
+                                "secondary",
                                 "primary",
                                 "success",
                                 "warning",
                                 "danger",
                                 "info",
-                                "secondary",
-                                "default",
                                 "tertiary"
                               ]
                             }
@@ -6685,8 +6821,8 @@
                     "tone": {
                       "type": "string",
                       "enum": [
-                        "danger",
-                        "default"
+                        "default",
+                        "danger"
                       ]
                     },
                     "shortcut": {
@@ -6906,13 +7042,13 @@
                             "tone": {
                               "type": "string",
                               "enum": [
+                                "default",
+                                "secondary",
                                 "primary",
                                 "success",
                                 "warning",
                                 "danger",
                                 "info",
-                                "secondary",
-                                "default",
                                 "tertiary"
                               ]
                             }
@@ -7031,8 +7167,8 @@
                     "tone": {
                       "type": "string",
                       "enum": [
-                        "danger",
-                        "default"
+                        "default",
+                        "danger"
                       ]
                     },
                     "shortcut": {
@@ -7256,13 +7392,13 @@
                             "tone": {
                               "type": "string",
                               "enum": [
+                                "default",
+                                "secondary",
                                 "primary",
                                 "success",
                                 "warning",
                                 "danger",
                                 "info",
-                                "secondary",
-                                "default",
                                 "tertiary"
                               ]
                             }
@@ -7381,8 +7517,8 @@
                     "tone": {
                       "type": "string",
                       "enum": [
-                        "danger",
-                        "default"
+                        "default",
+                        "danger"
                       ]
                     },
                     "shortcut": {
@@ -7520,6 +7656,12 @@
         "children": {
           "x-kit": "node"
         },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
         "form": {
           "type": "string"
         },
@@ -7553,22 +7695,16 @@
             }
           ]
         },
-        "className": {
-          "type": "string"
-        },
-        "id": {
-          "type": "string"
-        },
         "variant": {
           "anyOf": [
             {
               "type": "string",
               "enum": [
-                "link",
-                "outline",
+                "secondary",
                 "primary",
                 "danger",
-                "secondary",
+                "link",
+                "outline",
                 "ghost"
               ]
             },
@@ -7657,13 +7793,13 @@
         "tone": {
           "type": "string",
           "enum": [
+            "default",
+            "secondary",
             "primary",
             "success",
             "warning",
             "danger",
             "info",
-            "secondary",
-            "default",
             "tertiary"
           ],
           "description": "Semantic text colour; default uses foreground.",
@@ -7673,13 +7809,13 @@
           "type": "string",
           "description": "Accessible name for a standalone image. Omit beside visible text."
         },
-        "type": {
-          "type": "string"
-        },
         "className": {
           "type": "string"
         },
         "id": {
+          "type": "string"
+        },
+        "type": {
           "type": "string"
         },
         "target": {
@@ -7775,13 +7911,13 @@
         "tone": {
           "type": "string",
           "enum": [
+            "default",
+            "secondary",
             "primary",
             "success",
             "warning",
             "danger",
             "info",
-            "secondary",
-            "default",
             "tertiary"
           ],
           "description": "Semantic role; default/secondary/tertiary use neutral surfaces.",
@@ -7864,11 +8000,11 @@
         "tone": {
           "type": "string",
           "enum": [
-            "neutral",
             "primary",
             "success",
             "warning",
             "danger",
+            "neutral",
             "info"
           ],
           "default": "neutral"
@@ -8118,6 +8254,15 @@
     "KanbanCardMenuButton": {
       "type": "object",
       "properties": {
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
         "form": {
           "type": "string"
         },
@@ -8151,15 +8296,6 @@
             }
           ]
         },
-        "className": {
-          "type": "string"
-        },
-        "id": {
-          "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
-        },
         "asChild": {
           "type": "boolean",
           "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."
@@ -8184,25 +8320,25 @@
     "KanbanCardTag": {
       "type": "object",
       "properties": {
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
         },
-        "children": {
-          "x-kit": "node"
-        },
         "tone": {
           "anyOf": [
             {
               "type": "string",
               "enum": [
-                "neutral",
                 "primary",
                 "success",
                 "warning",
                 "danger",
+                "neutral",
                 "info"
               ]
             },
@@ -8546,13 +8682,13 @@
                 "tone": {
                   "type": "string",
                   "enum": [
+                    "default",
+                    "secondary",
                     "primary",
                     "success",
                     "warning",
                     "danger",
                     "info",
-                    "secondary",
-                    "default",
                     "tertiary"
                   ]
                 }
@@ -8669,9 +8805,6 @@
         "children": {
           "x-kit": "node"
         },
-        "value": {
-          "x-kit-unsupported": "object is not a supported JSON type."
-        },
         "id": {
           "anyOf": [
             {
@@ -8684,6 +8817,9 @@
         },
         "rel": {
           "type": "string"
+        },
+        "value": {
+          "x-kit-unsupported": "object is not a supported JSON type."
         },
         "isDisabled": {
           "type": "boolean"
@@ -8848,9 +8984,6 @@
           "type": "string",
           "description": "Classes for the popover surface."
         },
-        "id": {
-          "type": "string"
-        },
         "children": {
           "anyOf": [
             {
@@ -8860,6 +8993,9 @@
               "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
             }
           ]
+        },
+        "id": {
+          "type": "string"
         },
         "selectionMode": {
           "type": "string",
@@ -8943,13 +9079,13 @@
                 "tone": {
                   "type": "string",
                   "enum": [
+                    "default",
+                    "secondary",
                     "primary",
                     "success",
                     "warning",
                     "danger",
                     "info",
-                    "secondary",
-                    "default",
                     "tertiary"
                   ]
                 }
@@ -9078,17 +9214,14 @@
         "tone": {
           "type": "string",
           "enum": [
-            "danger",
-            "default"
+            "default",
+            "danger"
           ],
           "description": "`danger` tints the item red (delete, remove, archive for good).",
           "default": "default"
         },
         "className": {
           "type": "string"
-        },
-        "value": {
-          "x-kit-unsupported": "Unresolved generic T requires an app binding."
         },
         "id": {
           "anyOf": [
@@ -9102,6 +9235,9 @@
         },
         "rel": {
           "type": "string"
+        },
+        "value": {
+          "x-kit-unsupported": "Unresolved generic T requires an app binding."
         },
         "isDisabled": {
           "type": "boolean"
@@ -9128,9 +9264,6 @@
           "x-kit": "node",
           "description": "Small uppercase heading for the group."
         },
-        "value": {
-          "x-kit-unsupported": "Unresolved generic T requires an app binding."
-        },
         "className": {
           "type": "string",
           "default": "react-aria-MenuSection"
@@ -9144,6 +9277,9 @@
               "type": "number"
             }
           ]
+        },
+        "value": {
+          "x-kit-unsupported": "Unresolved generic T requires an app binding."
         },
         "selectionMode": {
           "type": "string",
@@ -9241,11 +9377,11 @@
               "tone": {
                 "type": "string",
                 "enum": [
-                  "neutral",
                   "primary",
                   "success",
                   "warning",
                   "danger",
+                  "neutral",
                   "info",
                   "chart-1",
                   "chart-2",
@@ -9315,10 +9451,10 @@
         "tone": {
           "type": "string",
           "enum": [
-            "neutral",
             "success",
             "warning",
             "danger",
+            "neutral",
             "info"
           ],
           "default": "neutral"
@@ -9338,14 +9474,14 @@
           ],
           "additionalProperties": false
         },
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         }
       },
       "additionalProperties": false,
@@ -9404,6 +9540,12 @@
           "description": "Right-align the number (amount columns).",
           "default": "start"
         },
+        "defaultValue": {
+          "type": "number"
+        },
+        "id": {
+          "type": "string"
+        },
         "form": {
           "type": "string"
         },
@@ -9412,12 +9554,6 @@
         },
         "value": {
           "type": "number"
-        },
-        "defaultValue": {
-          "type": "number"
-        },
-        "id": {
-          "type": "string"
         },
         "isDisabled": {
           "type": "boolean"
@@ -9512,13 +9648,13 @@
                 "tone": {
                   "type": "string",
                   "enum": [
+                    "default",
+                    "secondary",
                     "primary",
                     "success",
                     "warning",
                     "danger",
                     "info",
-                    "secondary",
-                    "default",
                     "tertiary"
                   ]
                 }
@@ -9643,8 +9779,8 @@
         "tone": {
           "type": "string",
           "enum": [
-            "danger",
-            "default"
+            "default",
+            "danger"
           ]
         },
         "keywords": {
@@ -9718,13 +9854,13 @@
                 "tone": {
                   "type": "string",
                   "enum": [
+                    "default",
+                    "secondary",
                     "primary",
                     "success",
                     "warning",
                     "danger",
                     "info",
-                    "secondary",
-                    "default",
                     "tertiary"
                   ]
                 }
@@ -9846,8 +9982,8 @@
         "tone": {
           "type": "string",
           "enum": [
-            "danger",
-            "default"
+            "default",
+            "danger"
           ],
           "default": "default"
         },
@@ -9948,13 +10084,13 @@
                 "tone": {
                   "type": "string",
                   "enum": [
+                    "default",
+                    "secondary",
                     "primary",
                     "success",
                     "warning",
                     "danger",
                     "info",
-                    "secondary",
-                    "default",
                     "tertiary"
                   ]
                 }
@@ -10350,9 +10486,9 @@
               "tone": {
                 "type": "string",
                 "enum": [
+                  "default",
                   "primary",
-                  "danger",
-                  "default"
+                  "danger"
                 ],
                 "description": "`primary` for the headline metric, `danger` for something needing attention."
               },
@@ -10547,6 +10683,16 @@
           "type": "boolean",
           "description": "Shows a spinner, keeps the width, and blocks presses."
         },
+        "children": {
+          "x-kit": "node",
+          "default": "Cancel"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
         "form": {
           "type": "string"
         },
@@ -10580,26 +10726,16 @@
             }
           ]
         },
-        "className": {
-          "type": "string"
-        },
-        "id": {
-          "type": "string"
-        },
-        "children": {
-          "x-kit": "node",
-          "default": "Cancel"
-        },
         "variant": {
           "anyOf": [
             {
               "type": "string",
               "enum": [
-                "link",
-                "outline",
+                "secondary",
                 "primary",
                 "danger",
-                "secondary",
+                "link",
+                "outline",
                 "ghost"
               ]
             },
@@ -11234,13 +11370,13 @@
         "shared6": {
           "type": "string",
           "enum": [
+            "default",
+            "secondary",
             "primary",
             "success",
             "warning",
             "danger",
             "info",
-            "secondary",
-            "default",
             "tertiary"
           ]
         },
@@ -11416,8 +11552,8 @@
             "tone": {
               "type": "string",
               "enum": [
-                "danger",
-                "default"
+                "default",
+                "danger"
               ]
             },
             "keywords": {
@@ -11553,13 +11689,13 @@
                 "tone": {
                   "type": "string",
                   "enum": [
+                    "default",
+                    "secondary",
                     "primary",
                     "success",
                     "warning",
                     "danger",
                     "info",
-                    "secondary",
-                    "default",
                     "tertiary"
                   ]
                 }
@@ -11699,10 +11835,10 @@
           "type": "boolean",
           "description": "Radix compatibility: prefer `isDisabled`."
         },
-        "value": {
+        "id": {
           "type": "string"
         },
-        "id": {
+        "value": {
           "type": "string"
         },
         "isDisabled": {
@@ -11765,13 +11901,13 @@
           "type": "boolean",
           "description": "Radix compatibility: prefer `isRequired`."
         },
+        "id": {
+          "type": "string"
+        },
         "form": {
           "type": "string"
         },
         "name": {
-          "type": "string"
-        },
-        "id": {
           "type": "string"
         },
         "isDisabled": {
@@ -11826,10 +11962,10 @@
           "type": "boolean",
           "description": "Radix compatibility: prefer `isDisabled`."
         },
-        "value": {
+        "id": {
           "type": "string"
         },
-        "id": {
+        "value": {
           "type": "string"
         },
         "isDisabled": {
@@ -11879,14 +12015,14 @@
           ],
           "description": "Quick ranges on the left (two columns above the month on phones). `true` uses `defaultRangePresets`\n(Today, Last 7/30 days, This/Last month, This quarter, Year to date);\npass your own list to translate or change them."
         },
-        "value": {
-          "$ref": "#/definitions/shared1"
-        },
         "defaultValue": {
           "$ref": "#/definitions/shared1"
         },
         "id": {
           "type": "string"
+        },
+        "value": {
+          "$ref": "#/definitions/shared1"
         },
         "isDisabled": {
           "type": "boolean",
@@ -12107,9 +12243,9 @@
                   "tone": {
                     "type": "string",
                     "enum": [
+                      "default",
                       "warning",
-                      "danger",
-                      "default"
+                      "danger"
                     ]
                   },
                   "actor": {
@@ -12294,8 +12430,8 @@
             "tone": {
               "type": "string",
               "enum": [
-                "danger",
-                "default"
+                "default",
+                "danger"
               ]
             },
             "confirm": {
@@ -12385,8 +12521,8 @@
               "tone": {
                 "type": "string",
                 "enum": [
-                  "danger",
-                  "default"
+                  "default",
+                  "danger"
                 ]
               },
               "isDisabled": {
@@ -12531,8 +12667,8 @@
             "tone": {
               "type": "string",
               "enum": [
-                "danger",
-                "default"
+                "default",
+                "danger"
               ]
             },
             "confirm": {
@@ -12571,8 +12707,9 @@
           ],
           "default": "main"
         },
-        "title": {
-          "x-kit": "node"
+        "children": {
+          "x-kit": "node",
+          "description": "Content stays mounted while collapsed, preserving draft edits."
         },
         "className": {
           "type": "string"
@@ -12580,9 +12717,8 @@
         "id": {
           "type": "string"
         },
-        "children": {
-          "x-kit": "node",
-          "description": "Content stays mounted while collapsed, preserving draft edits."
+        "title": {
+          "x-kit": "node"
         },
         "count": {
           "type": "number"
@@ -12635,8 +12771,8 @@
       },
       "additionalProperties": false,
       "required": [
-        "title",
-        "children"
+        "children",
+        "title"
       ],
       "description": "Collapsible RecordDrawer list or rail group with count, independent add action, and placement-based emptiness; empty lists start collapsed."
     },
@@ -12663,14 +12799,14 @@
     "ResizableHandle": {
       "type": "object",
       "properties": {
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         },
         "disabled": {
           "type": "boolean"
@@ -12683,14 +12819,14 @@
     "ResizablePanel": {
       "type": "object",
       "properties": {
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         },
         "disabled": {
           "type": "boolean"
@@ -12724,6 +12860,12 @@
           "type": "string",
           "default": "Search"
         },
+        "defaultValue": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
         "form": {
           "type": "string"
         },
@@ -12735,12 +12877,6 @@
           "default": "search"
         },
         "value": {
-          "type": "string"
-        },
-        "defaultValue": {
-          "type": "string"
-        },
-        "id": {
           "type": "string"
         },
         "isDisabled": {
@@ -12847,13 +12983,13 @@
                       "tone": {
                         "type": "string",
                         "enum": [
+                          "default",
+                          "secondary",
                           "primary",
                           "success",
                           "warning",
                           "danger",
                           "info",
-                          "secondary",
-                          "default",
                           "tertiary"
                         ]
                       }
@@ -12972,8 +13108,8 @@
               "tone": {
                 "type": "string",
                 "enum": [
-                  "danger",
-                  "default"
+                  "default",
+                  "danger"
                 ]
               },
               "shortcut": {
@@ -13120,8 +13256,8 @@
                         "tone": {
                           "type": "string",
                           "enum": [
-                            "danger",
-                            "default"
+                            "default",
+                            "danger"
                           ]
                         },
                         "keywords": {
@@ -13195,13 +13331,13 @@
           "description": "`md` 32px (default) or `compact` 28px for tables, filters and toolbars.",
           "default": "md"
         },
+        "id": {
+          "type": "string"
+        },
         "form": {
           "type": "string"
         },
         "name": {
-          "type": "string"
-        },
-        "id": {
           "type": "string"
         },
         "isDisabled": {
@@ -13278,13 +13414,13 @@
         "shared6": {
           "type": "string",
           "enum": [
+            "default",
+            "secondary",
             "primary",
             "success",
             "warning",
             "danger",
             "info",
-            "secondary",
-            "default",
             "tertiary"
           ]
         },
@@ -13464,8 +13600,8 @@
             "tone": {
               "type": "string",
               "enum": [
-                "danger",
-                "default"
+                "default",
+                "danger"
               ]
             },
             "shortcut": {
@@ -13547,13 +13683,13 @@
                 "tone": {
                   "type": "string",
                   "enum": [
+                    "default",
+                    "secondary",
                     "primary",
                     "success",
                     "warning",
                     "danger",
                     "info",
-                    "secondary",
-                    "default",
                     "tertiary"
                   ]
                 }
@@ -13675,12 +13811,9 @@
         "tone": {
           "type": "string",
           "enum": [
-            "danger",
-            "default"
+            "default",
+            "danger"
           ]
-        },
-        "value": {
-          "x-kit-unsupported": "object is not a supported JSON type."
         },
         "id": {
           "anyOf": [
@@ -13694,6 +13827,9 @@
         },
         "rel": {
           "type": "string"
+        },
+        "value": {
+          "x-kit-unsupported": "object is not a supported JSON type."
         },
         "isDisabled": {
           "type": "boolean"
@@ -13863,6 +13999,16 @@
           "type": "boolean",
           "description": "Shows a spinner, keeps the width, and blocks presses."
         },
+        "children": {
+          "x-kit": "node",
+          "default": "Cancel"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
         "form": {
           "type": "string"
         },
@@ -13896,26 +14042,16 @@
             }
           ]
         },
-        "className": {
-          "type": "string"
-        },
-        "id": {
-          "type": "string"
-        },
-        "children": {
-          "x-kit": "node",
-          "default": "Cancel"
-        },
         "variant": {
           "anyOf": [
             {
               "type": "string",
               "enum": [
-                "link",
-                "outline",
+                "secondary",
                 "primary",
                 "danger",
-                "secondary",
+                "link",
+                "outline",
                 "ghost"
               ]
             },
@@ -14077,14 +14213,14 @@
           "x-kit": "node",
           "description": "Small group heading; becomes a hairline in the rail (still named for screen readers)."
         },
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         }
       },
       "additionalProperties": false,
@@ -14425,13 +14561,13 @@
                       "tone": {
                         "type": "string",
                         "enum": [
+                          "default",
+                          "secondary",
                           "primary",
                           "success",
                           "warning",
                           "danger",
                           "info",
-                          "secondary",
-                          "default",
                           "tertiary"
                         ]
                       }
@@ -14556,8 +14692,8 @@
               "tone": {
                 "type": "string",
                 "enum": [
-                  "danger",
-                  "default"
+                  "default",
+                  "danger"
                 ]
               },
               "keywords": {
@@ -14698,9 +14834,9 @@
         "variant": {
           "type": "string",
           "enum": [
-            "outline",
-            "primary",
             "secondary",
+            "primary",
+            "outline",
             "ghost"
           ],
           "description": "Button intent. Default: `primary`.",
@@ -14819,14 +14955,14 @@
           "type": "string",
           "description": "Extra classes on the value (e.g. `text-success`)."
         },
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         }
       },
       "additionalProperties": false,
@@ -14925,11 +15061,8 @@
           "type": "string",
           "description": "Accessible name. Omit when visible text names the status (decorative)."
         },
-        "name": {
-          "type": "string"
-        },
-        "type": {
-          "type": "string"
+        "children": {
+          "x-kit": "node"
         },
         "className": {
           "type": "string"
@@ -14937,8 +15070,11 @@
         "id": {
           "type": "string"
         },
-        "children": {
-          "x-kit": "node"
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
         },
         "target": {
           "type": "string"
@@ -15056,6 +15192,9 @@
           "type": "boolean",
           "description": "Radix compatibility: prefer `isDisabled`."
         },
+        "id": {
+          "type": "string"
+        },
         "form": {
           "type": "string"
         },
@@ -15063,9 +15202,6 @@
           "type": "string"
         },
         "value": {
-          "type": "string"
-        },
-        "id": {
           "type": "string"
         },
         "isDisabled": {
@@ -15129,13 +15265,13 @@
                 "tone": {
                   "type": "string",
                   "enum": [
+                    "default",
+                    "secondary",
                     "primary",
                     "success",
                     "warning",
                     "danger",
                     "info",
-                    "secondary",
-                    "default",
                     "tertiary"
                   ]
                 }
@@ -15252,6 +15388,16 @@
         "className": {
           "type": "string"
         },
+        "children": {
+          "anyOf": [
+            {
+              "x-kit": "node"
+            },
+            {
+              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+            }
+          ]
+        },
         "id": {
           "anyOf": [
             {
@@ -15264,16 +15410,6 @@
         },
         "rel": {
           "type": "string"
-        },
-        "children": {
-          "anyOf": [
-            {
-              "x-kit": "node"
-            },
-            {
-              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-            }
-          ]
         },
         "isDisabled": {
           "type": "boolean"
@@ -15368,13 +15504,13 @@
                           "tone": {
                             "type": "string",
                             "enum": [
+                              "default",
+                              "secondary",
                               "primary",
                               "success",
                               "warning",
                               "danger",
                               "info",
-                              "secondary",
-                              "default",
                               "tertiary"
                             ]
                           }
@@ -15540,16 +15676,6 @@
         "className": {
           "type": "string"
         },
-        "id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "number"
-            }
-          ]
-        },
         "children": {
           "anyOf": [
             {
@@ -15557,6 +15683,16 @@
             },
             {
               "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+            }
+          ]
+        },
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
             }
           ]
         }
@@ -15580,9 +15716,6 @@
         "className": {
           "type": "string"
         },
-        "id": {
-          "type": "string"
-        },
         "children": {
           "anyOf": [
             {
@@ -15592,6 +15725,9 @@
               "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
             }
           ]
+        },
+        "id": {
+          "type": "string"
         },
         "isDisabled": {
           "type": "boolean"
@@ -15725,19 +15861,6 @@
           "type": "string",
           "description": "Classes for the input/textarea element (className styles the wrapper)."
         },
-        "form": {
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        },
-        "type": {
-          "type": "string",
-          "default": "text"
-        },
-        "value": {
-          "type": "string"
-        },
         "defaultValue": {
           "type": "string"
         },
@@ -15753,6 +15876,19 @@
           "default": "react-aria-TextField"
         },
         "id": {
+          "type": "string"
+        },
+        "form": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "default": "text"
+        },
+        "value": {
           "type": "string"
         },
         "isDisabled": {
@@ -15909,9 +16045,9 @@
               "tone": {
                 "type": "string",
                 "enum": [
+                  "default",
                   "warning",
-                  "danger",
-                  "default"
+                  "danger"
                 ]
               }
             },
@@ -16087,9 +16223,9 @@
             "tone": {
               "type": "string",
               "enum": [
+                "default",
                 "warning",
-                "danger",
-                "default"
+                "danger"
               ]
             }
           },
@@ -16534,13 +16670,13 @@
                 "tone": {
                   "type": "string",
                   "enum": [
+                    "default",
+                    "secondary",
                     "primary",
                     "success",
                     "warning",
                     "danger",
                     "info",
-                    "secondary",
-                    "default",
                     "tertiary"
                   ]
                 }
@@ -16673,14 +16809,14 @@
         "compact": {
           "type": "boolean"
         },
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         }
       },
       "additionalProperties": false,

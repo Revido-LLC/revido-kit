@@ -232,8 +232,8 @@ A title value; bind changes in the consuming app.
           "tone": {
             "type": "string",
             "enum": [
-              "danger",
-              "default"
+              "default",
+              "danger"
             ]
           },
           "isDisabled": {

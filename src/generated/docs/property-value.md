@@ -177,13 +177,13 @@ export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyV
             "tone": {
               "type": "string",
               "enum": [
+                "default",
+                "secondary",
                 "primary",
                 "success",
                 "warning",
                 "danger",
                 "info",
-                "secondary",
-                "default",
                 "tertiary"
               ]
             }

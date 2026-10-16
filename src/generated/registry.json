@@ -219,6 +219,167 @@
       ]
     },
     {
+      "slug": "amount",
+      "component": "Amount",
+      "category": "data-display",
+      "status": "beta",
+      "description": "A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale.",
+      "docs": "A tabular, locale-aware number display for quantities, money and signed changes.\nUse in table cells, stats and summaries; use NumberField to edit a value.",
+      "whenToUse": [
+        "Money and quantities in tables, stats, timelines and summaries.",
+        "Signed changes: pass signDisplay=\"exceptZero\" and tone=\"sign\"."
+      ],
+      "whenNotToUse": [
+        "Editing a number — use NumberField.",
+        "A rail property pill — use PropertyValue.",
+        "Status words — use Badge or InlineStatus."
+      ],
+      "keyboard": [],
+      "tokens": [
+        "foreground",
+        "foreground-secondary",
+        "foreground-tertiary",
+        "primary-text",
+        "success",
+        "warning",
+        "destructive"
+      ],
+      "related": [
+        "StatCard",
+        "StatGroup",
+        "Breakdown",
+        "NumberField",
+        "Timeline"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "value": {
+          "type": "number",
+          "default": -1.5,
+          "step": 0.5
+        },
+        "signDisplay": {
+          "type": "select",
+          "options": [
+            "auto",
+            "exceptZero",
+            "always",
+            "never"
+          ],
+          "default": "exceptZero"
+        },
+        "tone": {
+          "type": "select",
+          "options": [
+            "default",
+            "secondary",
+            "primary",
+            "success",
+            "warning",
+            "danger",
+            "sign"
+          ],
+          "default": "sign"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/amount/amount.examples.tsx",
+      "examples": [
+        {
+          "name": "Signs and tones",
+          "code": "<Amount value={-1.5} signDisplay=\"exceptZero\" tone=\"sign\" />"
+        },
+        {
+          "name": "Money, percent and units",
+          "code": "<Amount value={48250} minorUnits format={{ style: \"currency\", currency: \"USD\" }} />  // $482.50"
+        },
+        {
+          "name": "In a stat and a table cell",
+          "code": "<StatCard label=\"Balance\" value={<Amount value={1234.5} format={{ style: \"currency\", currency: \"USD\" }} />} />"
+        },
+        {
+          "name": "Missing value",
+          "code": "<Amount value={null} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "number | null | undefined",
+          "required": true,
+          "description": "Major units by default. Null and undefined render fallback. Must be finite.",
+          "source": "kit"
+        },
+        {
+          "name": "accessibleLabel",
+          "type": "string",
+          "required": false,
+          "description": "Spoken replacement for the visible amount.",
+          "source": "kit"
+        },
+        {
+          "name": "fallback",
+          "type": "ReactNode",
+          "required": false,
+          "default": "\"—\"",
+          "description": "Visible fallback for null or undefined values.",
+          "source": "kit"
+        },
+        {
+          "name": "format",
+          "type": "AmountFormat",
+          "required": false,
+          "description": "Intl formatting options. Decimal values default to two fraction digits.",
+          "source": "kit"
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "description": "BCP 47 locale override; defaults to KitProvider locale.",
+          "source": "kit"
+        },
+        {
+          "name": "minorUnits",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Treat value as an integer in currency minor units; requires currency style.",
+          "source": "kit"
+        },
+        {
+          "name": "signDisplay",
+          "type": "\"auto\" | \"exceptZero\" | \"always\" | \"never\"",
+          "required": false,
+          "default": "\"auto\"",
+          "description": "Controls whether plus and minus signs are shown.",
+          "source": "kit"
+        },
+        {
+          "name": "tone",
+          "type": "AmountTone",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Text colour; sign derives success, danger or secondary from the displayed sign.",
+          "source": "kit"
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "description": "Quiet suffix for units Intl cannot name, such as \"pts\".",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "avatar",
       "component": "Avatar",
       "category": "data-display",
@@ -465,7 +626,7 @@
         },
         {
           "name": "tone",
-          "type": "\"neutral\" | \"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+          "type": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"neutral\" | \"info\"",
           "required": false,
           "description": "Colour role. Defaults to `neutral`.",
           "source": "kit"
@@ -896,7 +1057,7 @@
         },
         {
           "name": "variant",
-          "type": "\"link\" | \"outline\" | \"primary\" | \"danger\" | \"secondary\" | \"ghost\"",
+          "type": "\"secondary\" | \"primary\" | \"danger\" | \"link\" | \"outline\" | \"ghost\"",
           "required": false,
           "default": "\"primary\"",
           "source": "kit"
@@ -3783,7 +3944,7 @@
         },
         {
           "name": "actionVariant",
-          "type": "\"link\" | \"outline\" | \"primary\" | \"danger\" | \"secondary\" | \"ghost\"",
+          "type": "\"secondary\" | \"primary\" | \"danger\" | \"link\" | \"outline\" | \"ghost\"",
           "required": false,
           "default": "\"primary\"",
           "description": "Quiet secondary actions suit record sections; pages default to primary.",
@@ -4242,7 +4403,7 @@
         },
         {
           "name": "tone",
-          "type": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"secondary\" | \"default\" | \"tertiary\"",
+          "type": "\"default\" | \"secondary\" | \"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"tertiary\"",
           "required": false,
           "default": "\"default\"",
           "description": "Semantic text colour; default uses foreground.",
@@ -6196,7 +6357,7 @@
         },
         {
           "name": "tone",
-          "type": "\"danger\" | \"default\"",
+          "type": "\"default\" | \"danger\"",
           "required": false,
           "source": "kit"
         }
@@ -10538,7 +10699,7 @@
         },
         {
           "name": "variant",
-          "type": "\"outline\" | \"primary\" | \"secondary\" | \"ghost\"",
+          "type": "\"secondary\" | \"primary\" | \"outline\" | \"ghost\"",
           "required": false,
           "default": "\"primary\"",
           "description": "Button intent. Default: `primary`.",

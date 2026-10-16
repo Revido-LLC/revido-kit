@@ -323,13 +323,13 @@ Static component anatomy; bind events in the consuming app.
     "shared7": {
       "type": "string",
       "enum": [
+        "default",
+        "secondary",
         "primary",
         "success",
         "warning",
         "danger",
         "info",
-        "secondary",
-        "default",
         "tertiary"
       ]
     },
@@ -511,8 +511,8 @@ Static component anatomy; bind events in the consuming app.
         "tone": {
           "type": "string",
           "enum": [
-            "danger",
-            "default"
+            "default",
+            "danger"
           ]
         },
         "keywords": {

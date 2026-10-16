@@ -12,6 +12,12 @@
         "description": "Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions."
       },
       {
+        "name": "amount",
+        "type": "registry:ui",
+        "title": "Amount",
+        "description": "A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale."
+      },
+      {
         "name": "avatar",
         "type": "registry:ui",
         "title": "Avatar",
@@ -502,6 +508,35 @@
         "status": "stable",
         "docs": "/design/components/alert-dialog",
         "import": "import { AlertDialog } from \"@revido-llc/kit\";"
+      }
+    },
+    "amount": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "amount",
+      "type": "registry:ui",
+      "title": "Amount",
+      "description": "A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "stat-card",
+        "stat-group",
+        "number-field",
+        "timeline"
+      ],
+      "files": [
+        {
+          "path": "components/amount.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/amount\nimport { Amount } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Amount value={-1.5} signDisplay=\"exceptZero\" tone=\"sign\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/amount",
+        "import": "import { Amount } from \"@revido-llc/kit\";"
       }
     },
     "avatar": {

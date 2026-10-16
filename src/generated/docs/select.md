@@ -219,8 +219,8 @@ Static component anatomy; bind events in the consuming app.
                     "tone": {
                       "type": "string",
                       "enum": [
-                        "danger",
-                        "default"
+                        "default",
+                        "danger"
                       ]
                     },
                     "keywords": {
@@ -294,13 +294,13 @@ Static component anatomy; bind events in the consuming app.
       "description": "`md` 32px (default) or `compact` 28px for tables, filters and toolbars.",
       "default": "md"
     },
+    "id": {
+      "type": "string"
+    },
     "form": {
       "type": "string"
     },
     "name": {
-      "type": "string"
-    },
-    "id": {
       "type": "string"
     },
     "isDisabled": {
@@ -377,13 +377,13 @@ Static component anatomy; bind events in the consuming app.
     "shared6": {
       "type": "string",
       "enum": [
+        "default",
+        "secondary",
         "primary",
         "success",
         "warning",
         "danger",
         "info",
-        "secondary",
-        "default",
         "tertiary"
       ]
     },
@@ -563,8 +563,8 @@ Static component anatomy; bind events in the consuming app.
         "tone": {
           "type": "string",
           "enum": [
-            "danger",
-            "default"
+            "default",
+            "danger"
           ]
         },
         "shortcut": {

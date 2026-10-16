@@ -127,14 +127,14 @@ interactive cards (use `Card variant="interactive"`).
       "type": "string",
       "description": "Extra classes on the value (e.g. `text-success`)."
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

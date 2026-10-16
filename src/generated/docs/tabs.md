@@ -133,9 +133,6 @@ md matches a 32px control; sm (28px) for toolbars.
     "className": {
       "type": "string"
     },
-    "id": {
-      "type": "string"
-    },
     "children": {
       "anyOf": [
         {
@@ -145,6 +142,9 @@ md matches a 32px control; sm (28px) for toolbars.
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
       ]
+    },
+    "id": {
+      "type": "string"
     },
     "isDisabled": {
       "type": "boolean"

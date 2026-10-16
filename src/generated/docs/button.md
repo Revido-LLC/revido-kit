@@ -46,7 +46,7 @@ props merged in. That keeps it usable both inside React Aria triggers
 | `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` |  |
-| `variant` | `"link" \| "outline" \| "primary" \| "danger" \| "secondary" \| "ghost"` | `"primary"` |  |
+| `variant` | `"secondary" \| "primary" \| "danger" \| "link" \| "outline" \| "ghost"` | `"primary"` |  |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
 
@@ -190,6 +190,15 @@ Static component anatomy; bind events in the consuming app.
       "description": "Shows a spinner, keeps the width, and blocks presses.",
       "default": false
     },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
     "form": {
       "type": "string"
     },
@@ -223,25 +232,16 @@ Static component anatomy; bind events in the consuming app.
         }
       ]
     },
-    "className": {
-      "type": "string"
-    },
-    "id": {
-      "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
-    },
     "variant": {
       "anyOf": [
         {
           "type": "string",
           "enum": [
-            "link",
-            "outline",
+            "secondary",
             "primary",
             "danger",
-            "secondary",
+            "link",
+            "outline",
             "ghost"
           ]
         },

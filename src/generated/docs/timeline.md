@@ -225,9 +225,9 @@ Use as=div when embedding an event outside a list.
           "tone": {
             "type": "string",
             "enum": [
+              "default",
               "warning",
-              "danger",
-              "default"
+              "danger"
             ]
           }
         },

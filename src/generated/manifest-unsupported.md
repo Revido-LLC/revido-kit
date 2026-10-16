@@ -8,6 +8,11 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `onCancel` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 
+## Amount
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
 ## Avatar
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
@@ -53,8 +58,8 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 ## Calendar
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `value` — Unresolved generic T requires an app binding.
 - `defaultValue` — Unresolved generic T requires an app binding.
+- `value` — Unresolved generic T requires an app binding.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 
 ## Callout
@@ -218,8 +223,8 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `onCommit.payload` — CalendarDate is a runtime object, not a JSON object.
 - `onCommit.payload` — CalendarDateTime is a runtime object, not a JSON object.
 - `onCommit` — Event handlers are not settable props; use component events/actions with an app binding.
-- `value` — Unresolved generic T requires an app binding.
 - `defaultValue` — Unresolved generic T requires an app binding.
+- `value` — Unresolved generic T requires an app binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
 
@@ -227,10 +232,10 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `value.start` — Unresolved generic T requires an app binding.
-- `value.end` — Unresolved generic T requires an app binding.
 - `defaultValue.start` — Unresolved generic T requires an app binding.
 - `defaultValue.end` — Unresolved generic T requires an app binding.
+- `value.start` — Unresolved generic T requires an app binding.
+- `value.end` — Unresolved generic T requires an app binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
 
@@ -690,10 +695,10 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `presets[].range` — Function/render prop requires application code; it is not a literal or binding.
-- `value.start` — Unresolved generic T requires an app binding.
-- `value.end` — Unresolved generic T requires an app binding.
 - `defaultValue.start` — Unresolved generic T requires an app binding.
 - `defaultValue.end` — Unresolved generic T requires an app binding.
+- `value.start` — Unresolved generic T requires an app binding.
+- `value.end` — Unresolved generic T requires an app binding.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 
 ## RecordCommentStream

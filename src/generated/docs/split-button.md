@@ -54,7 +54,7 @@ and Select for choosing a form value.
 | `size` | `"xs" \| "sm" \| "md" \| "lg"` | `"md"` | Button height and typography. Default: `md` (32px). |
 | `successLabel` | `string` | `"Done"` | Completion label shown with a check and announced for 1.5 seconds. Default: "Done". |
 | `target` | `string` |  | Link target when `href` is supplied. |
-| `variant` | `"outline" \| "primary" \| "secondary" \| "ghost"` | `"primary"` | Button intent. Default: `primary`. |
+| `variant` | `"secondary" \| "primary" \| "outline" \| "ghost"` | `"primary"` | Button intent. Default: `primary`. |
 | `className` | `string` |  |  |
 
 ## Examples
@@ -204,9 +204,9 @@ Static component anatomy; bind events in the consuming app.
     "variant": {
       "type": "string",
       "enum": [
-        "outline",
-        "primary",
         "secondary",
+        "primary",
+        "outline",
         "ghost"
       ],
       "description": "Button intent. Default: `primary`.",

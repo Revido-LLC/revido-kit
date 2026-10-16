@@ -194,6 +194,9 @@ A literal starting point; bind selection and validation in the consuming app.
       "type": "boolean",
       "description": "Radix compatibility: prefer `isRequired`."
     },
+    "id": {
+      "type": "string"
+    },
     "form": {
       "type": "string"
     },
@@ -201,9 +204,6 @@ A literal starting point; bind selection and validation in the consuming app.
       "type": "string"
     },
     "value": {
-      "type": "string"
-    },
-    "id": {
       "type": "string"
     },
     "isDisabled": {

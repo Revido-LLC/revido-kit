@@ -153,6 +153,9 @@ Label on the left, switch on the right; the switch carries an aria-label.
       "type": "boolean",
       "description": "Radix compatibility: prefer `isDisabled`."
     },
+    "id": {
+      "type": "string"
+    },
     "form": {
       "type": "string"
     },
@@ -160,9 +163,6 @@ Label on the left, switch on the right; the switch carries an aria-label.
       "type": "string"
     },
     "value": {
-      "type": "string"
-    },
-    "id": {
       "type": "string"
     },
     "isDisabled": {

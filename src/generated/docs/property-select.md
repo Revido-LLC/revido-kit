@@ -968,13 +968,13 @@ export default function CompactControls() {
     "shared6": {
       "type": "string",
       "enum": [
+        "default",
+        "secondary",
         "primary",
         "success",
         "warning",
         "danger",
         "info",
-        "secondary",
-        "default",
         "tertiary"
       ]
     },
@@ -1150,8 +1150,8 @@ export default function CompactControls() {
         "tone": {
           "type": "string",
           "enum": [
-            "danger",
-            "default"
+            "default",
+            "danger"
           ]
         },
         "keywords": {

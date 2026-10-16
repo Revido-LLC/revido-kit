@@ -172,6 +172,12 @@ Formats and parses in the user's locale; the value stays a plain number.
       "description": "Right-align the number (amount columns).",
       "default": "start"
     },
+    "defaultValue": {
+      "type": "number"
+    },
+    "id": {
+      "type": "string"
+    },
     "form": {
       "type": "string"
     },
@@ -180,12 +186,6 @@ Formats and parses in the user's locale; the value stays a plain number.
     },
     "value": {
       "type": "number"
-    },
-    "defaultValue": {
-      "type": "number"
-    },
-    "id": {
-      "type": "string"
     },
     "isDisabled": {
       "type": "boolean"

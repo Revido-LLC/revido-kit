@@ -1,0 +1,240 @@
+# Amount
+
+> A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale.
+
+- Status: **beta**
+- Category: Data display
+- Import: `import { Amount } from "@revido-llc/kit";`
+- Live docs: /design/components/amount
+
+A tabular, locale-aware number display for quantities, money and signed changes.
+Use in table cells, stats and summaries; use NumberField to edit a value.
+
+## When to use
+
+- Money and quantities in tables, stats, timelines and summaries.
+- Signed changes: pass signDisplay="exceptZero" and tone="sign".
+
+## When not to use
+
+- Editing a number — use NumberField.
+- A rail property pill — use PropertyValue.
+- Status words — use Badge or InlineStatus.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` (required) | `number \| null \| undefined` |  | Major units by default. Null and undefined render fallback. Must be finite. |
+| `accessibleLabel` | `string` |  | Spoken replacement for the visible amount. |
+| `fallback` | `ReactNode` | `"—"` | Visible fallback for null or undefined values. |
+| `format` | `AmountFormat` |  | Intl formatting options. Decimal values default to two fraction digits. |
+| `locale` | `string` |  | BCP 47 locale override; defaults to KitProvider locale. |
+| `minorUnits` | `boolean` | `false` | Treat value as an integer in currency minor units; requires currency style. |
+| `signDisplay` | `"auto" \| "exceptZero" \| "always" \| "never"` | `"auto"` | Controls whether plus and minus signs are shown. |
+| `tone` | `AmountTone` | `"default"` | Text colour; sign derives success, danger or secondary from the displayed sign. |
+| `unit` | `string` |  | Quiet suffix for units Intl cannot name, such as "pts". |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Signs and tones
+
+```tsx
+<Amount value={-1.5} signDisplay="exceptZero" tone="sign" />
+```
+
+### Money, percent and units
+
+```tsx
+<Amount value={48250} minorUnits format={{ style: "currency", currency: "USD" }} />  // $482.50
+```
+
+### In a stat and a table cell
+
+```tsx
+<StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "USD" }} />} />
+```
+
+### Missing value
+
+```tsx
+<Amount value={null} />
+```
+
+## Tokens
+
+- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--success` — success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
+- `--warning` — warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
+- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+
+## Related
+
+- [StatCard](/design/components/stat-card.md)
+- [StatGroup](/design/components/stat-group.md)
+- Breakdown (not in the Kit yet)
+- [NumberField](/design/components/number-field.md)
+- [Timeline](/design/components/timeline.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `fallback`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "value": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "description": "Major units by default. Null and undefined render fallback. Must be finite."
+    },
+    "format": {
+      "type": "object",
+      "properties": {
+        "style": {
+          "type": "string",
+          "enum": [
+            "currency",
+            "unit",
+            "decimal",
+            "percent"
+          ]
+        },
+        "currency": {
+          "type": "string"
+        },
+        "currencyDisplay": {
+          "type": "string",
+          "enum": [
+            "symbol",
+            "code",
+            "name",
+            "narrowSymbol"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "unitDisplay": {
+          "type": "string",
+          "enum": [
+            "narrow",
+            "short",
+            "long"
+          ]
+        },
+        "minimumFractionDigits": {
+          "type": "number"
+        },
+        "maximumFractionDigits": {
+          "type": "number"
+        },
+        "notation": {
+          "type": "string",
+          "enum": [
+            "compact",
+            "standard",
+            "scientific",
+            "engineering"
+          ]
+        },
+        "compactDisplay": {
+          "type": "string",
+          "enum": [
+            "short",
+            "long"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Intl formatting options. Decimal values default to two fraction digits."
+    },
+    "minorUnits": {
+      "type": "boolean",
+      "description": "Treat value as an integer in currency minor units; requires currency style.",
+      "default": false
+    },
+    "signDisplay": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "exceptZero",
+        "always",
+        "never"
+      ],
+      "description": "Controls whether plus and minus signs are shown.",
+      "default": "auto"
+    },
+    "tone": {
+      "type": "string",
+      "enum": [
+        "default",
+        "secondary",
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "sign"
+      ],
+      "description": "Text colour; sign derives success, danger or secondary from the displayed sign.",
+      "default": "default"
+    },
+    "unit": {
+      "type": "string",
+      "description": "Quiet suffix for units Intl cannot name, such as \"pts\"."
+    },
+    "fallback": {
+      "x-kit": "node",
+      "description": "Visible fallback for null or undefined values.",
+      "default": "—"
+    },
+    "accessibleLabel": {
+      "type": "string",
+      "description": "Spoken replacement for the visible amount."
+    },
+    "locale": {
+      "type": "string",
+      "description": "BCP 47 locale override; defaults to KitProvider locale."
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "value"
+  ]
+}
+```
+
+## Candidates
+
+- `amount/signs-and-tones` — Signs and tones
+- `amount/money-percent-and-units` — Money, percent and units
+- `amount/missing-value` — Missing value
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

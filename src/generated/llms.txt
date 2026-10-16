@@ -58,6 +58,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [Avatar](/design/components/avatar.md): Picture of a person (circle) or company (rounded square) with an initials fallback.
 - [Badge](/design/components/badge.md): Pill-shaped label: a soft tint plus text for a category, count or state.
 - [BarChart](/design/components/bar-chart.md): Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table.
+- [Breakdown](/design/components/breakdown.md) [beta]: How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.
 - [DataTable](/design/components/data-table.md): Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.
 - [Icon](/design/components/icon.md): Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels.
 - [InlineStatus](/design/components/inline-status.md): Small tone-and-icon text inside captions, with optional source detail on focus or hover.

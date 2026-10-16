@@ -45,6 +45,11 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 
 - `items[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
 
+## Breakdown
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
 ## Button
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

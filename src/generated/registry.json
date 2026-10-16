@@ -868,6 +868,102 @@
       ]
     },
     {
+      "slug": "breakdown",
+      "component": "Breakdown",
+      "category": "data-display",
+      "status": "beta",
+      "description": "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.",
+      "docs": "How a number is produced: labelled calculation lines with optional + − × ÷\noperators, quiet source details, subtotal rules and a result under a rule.\nOperators are spoken as words (\"minus 110\", \"equals −18\").\nUse DataTable with a footer for many comparable rows, PropertyGrid for record\nproperties and StatGroup for unrelated metrics.",
+      "whenToUse": [
+        "Totals that people must be able to check: invoices, proposals, statements.",
+        "Explaining a computed figure step by step."
+      ],
+      "whenNotToUse": [
+        "Many comparable rows — use DataTable with a footer.",
+        "Record properties — use PropertyGrid.",
+        "Unrelated headline metrics — use StatGroup."
+      ],
+      "keyboard": [],
+      "tokens": [
+        "foreground",
+        "foreground-secondary",
+        "foreground-tertiary",
+        "border",
+        "border-subtle"
+      ],
+      "related": [
+        "Amount",
+        "DataTable",
+        "PropertyGrid",
+        "StatGroup"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/components/breakdown/breakdown.examples.tsx",
+      "examples": [
+        {
+          "name": "Operators and result",
+          "code": "<Breakdown aria-label=\"Calculation\" lines={[{ id: \"a\", label: \"Delivered\", value: <Amount value={92} /> }, { id: \"b\", label: \"Goal\", operator: \"minus\", value: <Amount value={110} /> }]} result={{ id: \"r\", label: \"Balance\", value: <Amount value={-18} signDisplay=\"exceptZero\" tone=\"sign\" /> }} />"
+        },
+        {
+          "name": "Multiplication chain with subtotals",
+          "code": "<Breakdown aria-label=\"Payment\" subtotalAfter={[\"rate\"]} lines={lines} result={result} />"
+        },
+        {
+          "name": "Nested and muted lines",
+          "code": "<Breakdown aria-label=\"Working days\" lines={[{ id: \"off\", label: \"Days off\", operator: \"minus\", level: 1, value: <Amount value={2} /> }, { id: \"room\", label: \"Cap room\", muted: true, value: <Amount value={60} unit=\"pts\" /> }]} />"
+        },
+        {
+          "name": "Compact",
+          "code": "<Breakdown aria-label=\"Order total\" density=\"compact\" lines={lines} result={result} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": true,
+          "description": "Names the calculation for assistive technology.",
+          "source": "kit"
+        },
+        {
+          "name": "lines",
+          "type": "readonly BreakdownLine[]",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "density",
+          "type": "\"default\" | \"compact\"",
+          "required": false,
+          "default": "\"default\"",
+          "source": "kit"
+        },
+        {
+          "name": "result",
+          "type": "Omit<BreakdownLine, \"operator\" | \"level\">",
+          "required": false,
+          "description": "The result, under a rule, in semibold; spoken with \"equals\".",
+          "source": "kit"
+        },
+        {
+          "name": "subtotalAfter",
+          "type": "readonly string[]",
+          "required": false,
+          "description": "Intermediate results: line ids after which a hairline subtotal rule is drawn.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "button",
       "component": "Button",
       "category": "actions",

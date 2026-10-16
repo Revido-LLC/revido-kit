@@ -141,15 +141,15 @@ picking one record from a known set (use ComboBox) and not for the global
     "form": {
       "type": "string"
     },
+    "value": {
+      "type": "string"
+    },
     "name": {
       "type": "string"
     },
     "type": {
       "type": "string",
       "default": "search"
-    },
-    "value": {
-      "type": "string"
     },
     "isDisabled": {
       "type": "boolean"

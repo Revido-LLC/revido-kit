@@ -537,6 +537,132 @@
       ],
       "description": "Hierarchy trail with links or in-place parent actions; the middle of long trails collapses into a … menu."
     },
+    "Breakdown": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable key; must be unique across lines and the result."
+              },
+              "label": {
+                "x-kit": "node"
+              },
+              "value": {
+                "x-kit": "node",
+                "description": "Usually an <Amount />; right-aligned with tabular numerals."
+              },
+              "operator": {
+                "type": "string",
+                "enum": [
+                  "minus",
+                  "plus",
+                  "times",
+                  "divide"
+                ],
+                "description": "Shown before the value as + − × ÷ and spoken as a word. Omit for a starting value."
+              },
+              "detail": {
+                "$ref": "#/definitions/shared1"
+              },
+              "level": {
+                "type": "number",
+                "enum": [
+                  0,
+                  1
+                ],
+                "description": "One level of nesting for sub-steps (e.g. days off under working days)."
+              },
+              "muted": {
+                "$ref": "#/definitions/shared2"
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "result": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Stable key; must be unique across lines and the result."
+            },
+            "label": {
+              "x-kit": "node"
+            },
+            "value": {
+              "x-kit": "node",
+              "description": "Usually an <Amount />; right-aligned with tabular numerals."
+            },
+            "detail": {
+              "$ref": "#/definitions/shared1"
+            },
+            "muted": {
+              "$ref": "#/definitions/shared2"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "value"
+          ],
+          "additionalProperties": false,
+          "description": "The result, under a rule, in semibold; spoken with \"equals\"."
+        },
+        "subtotalAfter": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Intermediate results: line ids after which a hairline subtotal rule is drawn."
+        },
+        "density": {
+          "type": "string",
+          "enum": [
+            "default",
+            "compact"
+          ],
+          "default": "default"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "lines",
+        "aria-label"
+      ],
+      "definitions": {
+        "shared1": {
+          "x-kit": "node",
+          "description": "Quiet second line: formula, source or explanation; may contain links."
+        },
+        "shared2": {
+          "type": "boolean",
+          "description": "Muted line that does not change the result (context such as \"Cap room: 60\")."
+        }
+      },
+      "description": "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule."
+    },
     "Button": {
       "type": "object",
       "properties": {
@@ -566,20 +692,6 @@
         "form": {
           "type": "string"
         },
-        "disabled": {
-          "type": "boolean"
-        },
-        "name": {
-          "type": "string"
-        },
-        "type": {
-          "type": "string",
-          "enum": [
-            "button",
-            "reset",
-            "submit"
-          ]
-        },
         "value": {
           "anyOf": [
             {
@@ -594,6 +706,20 @@
                 "type": "string"
               }
             }
+          ]
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "button",
+            "reset",
+            "submit"
           ]
         },
         "variant": {
@@ -1036,10 +1162,10 @@
         "form": {
           "type": "string"
         },
-        "name": {
+        "value": {
           "type": "string"
         },
-        "value": {
+        "name": {
           "type": "string"
         },
         "isDisabled": {
@@ -1090,14 +1216,14 @@
         "form": {
           "type": "string"
         },
-        "name": {
-          "type": "string"
-        },
         "value": {
           "type": "array",
           "items": {
             "type": "string"
           }
+        },
+        "name": {
+          "type": "string"
         },
         "isDisabled": {
           "type": "boolean"
@@ -2627,11 +2753,11 @@
         "form": {
           "type": "string"
         },
-        "name": {
-          "type": "string"
-        },
         "value": {
           "$ref": "#/definitions/shared1"
+        },
+        "name": {
+          "type": "string"
         },
         "isDisabled": {
           "type": "boolean"
@@ -2944,20 +3070,6 @@
         "form": {
           "type": "string"
         },
-        "disabled": {
-          "type": "boolean"
-        },
-        "name": {
-          "type": "string"
-        },
-        "type": {
-          "type": "string",
-          "enum": [
-            "button",
-            "reset",
-            "submit"
-          ]
-        },
         "value": {
           "anyOf": [
             {
@@ -2972,6 +3084,20 @@
                 "type": "string"
               }
             }
+          ]
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "button",
+            "reset",
+            "submit"
           ]
         },
         "variant": {
@@ -7665,20 +7791,6 @@
         "form": {
           "type": "string"
         },
-        "disabled": {
-          "type": "boolean"
-        },
-        "name": {
-          "type": "string"
-        },
-        "type": {
-          "type": "string",
-          "enum": [
-            "button",
-            "reset",
-            "submit"
-          ]
-        },
         "value": {
           "anyOf": [
             {
@@ -7693,6 +7805,20 @@
                 "type": "string"
               }
             }
+          ]
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "button",
+            "reset",
+            "submit"
           ]
         },
         "variant": {
@@ -8266,20 +8392,6 @@
         "form": {
           "type": "string"
         },
-        "disabled": {
-          "type": "boolean"
-        },
-        "name": {
-          "type": "string"
-        },
-        "type": {
-          "type": "string",
-          "enum": [
-            "button",
-            "reset",
-            "submit"
-          ]
-        },
         "value": {
           "anyOf": [
             {
@@ -8294,6 +8406,20 @@
                 "type": "string"
               }
             }
+          ]
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "button",
+            "reset",
+            "submit"
           ]
         },
         "asChild": {
@@ -9549,11 +9675,11 @@
         "form": {
           "type": "string"
         },
-        "name": {
-          "type": "string"
-        },
         "value": {
           "type": "number"
+        },
+        "name": {
+          "type": "string"
         },
         "isDisabled": {
           "type": "boolean"
@@ -10696,20 +10822,6 @@
         "form": {
           "type": "string"
         },
-        "disabled": {
-          "type": "boolean"
-        },
-        "name": {
-          "type": "string"
-        },
-        "type": {
-          "type": "string",
-          "enum": [
-            "button",
-            "reset",
-            "submit"
-          ]
-        },
         "value": {
           "anyOf": [
             {
@@ -10724,6 +10836,20 @@
                 "type": "string"
               }
             }
+          ]
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "button",
+            "reset",
+            "submit"
           ]
         },
         "variant": {
@@ -12869,15 +12995,15 @@
         "form": {
           "type": "string"
         },
+        "value": {
+          "type": "string"
+        },
         "name": {
           "type": "string"
         },
         "type": {
           "type": "string",
           "default": "search"
-        },
-        "value": {
-          "type": "string"
         },
         "isDisabled": {
           "type": "boolean"
@@ -14012,20 +14138,6 @@
         "form": {
           "type": "string"
         },
-        "disabled": {
-          "type": "boolean"
-        },
-        "name": {
-          "type": "string"
-        },
-        "type": {
-          "type": "string",
-          "enum": [
-            "button",
-            "reset",
-            "submit"
-          ]
-        },
         "value": {
           "anyOf": [
             {
@@ -14040,6 +14152,20 @@
                 "type": "string"
               }
             }
+          ]
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "button",
+            "reset",
+            "submit"
           ]
         },
         "variant": {
@@ -15198,10 +15324,10 @@
         "form": {
           "type": "string"
         },
-        "name": {
+        "value": {
           "type": "string"
         },
-        "value": {
+        "name": {
           "type": "string"
         },
         "isDisabled": {
@@ -15881,15 +16007,15 @@
         "form": {
           "type": "string"
         },
+        "value": {
+          "type": "string"
+        },
         "name": {
           "type": "string"
         },
         "type": {
           "type": "string",
           "default": "text"
-        },
-        "value": {
-          "type": "string"
         },
         "isDisabled": {
           "type": "boolean"

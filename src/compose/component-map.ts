@@ -5,6 +5,7 @@ import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../components/
 import { Badge } from "../components/badge/badge";
 import { BarChart } from "../components/bar-chart/bar-chart";
 import { Breadcrumbs } from "../components/breadcrumbs/breadcrumbs";
+import { Breakdown } from "../components/breakdown/breakdown";
 import { Button } from "../components/button/button";
 import { HoldToConfirmButton } from "../components/button/hold-to-confirm-button";
 import { Calendar, RangeCalendar } from "../components/calendar/calendar";
@@ -96,7 +97,7 @@ export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>
 /** Explicit Kit components; spec strings are keys in this map, never module paths. */
 export const componentMap: ComponentMap = Object.freeze({
   AlertDialog, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
-  Badge, BarChart, Breadcrumbs, Button, Calendar,
+  Badge, BarChart, Breadcrumbs, Breakdown, Button, Calendar,
   Callout, Card, CardAction, CardContent, CardDescription,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,
   CheckboxIndicator, Checklist, ChecklistProgress, ColorPicker, ComboBox,

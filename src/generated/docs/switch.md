@@ -159,10 +159,10 @@ Label on the left, switch on the right; the switch carries an aria-label.
     "form": {
       "type": "string"
     },
-    "name": {
+    "value": {
       "type": "string"
     },
-    "value": {
+    "name": {
       "type": "string"
     },
     "isDisabled": {

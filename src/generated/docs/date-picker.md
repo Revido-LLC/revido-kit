@@ -203,11 +203,11 @@ Press the value to open date fields above the calendar. Clear or Done closes the
     "form": {
       "type": "string"
     },
-    "name": {
-      "type": "string"
-    },
     "value": {
       "$ref": "#/definitions/shared1"
+    },
+    "name": {
+      "type": "string"
     },
     "isDisabled": {
       "type": "boolean"

@@ -181,11 +181,11 @@ Formats and parses in the user's locale; the value stays a plain number.
     "form": {
       "type": "string"
     },
-    "name": {
-      "type": "string"
-    },
     "value": {
       "type": "number"
+    },
+    "name": {
+      "type": "string"
     },
     "isDisabled": {
       "type": "boolean"

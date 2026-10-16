@@ -200,10 +200,10 @@ A literal starting point; bind selection and validation in the consuming app.
     "form": {
       "type": "string"
     },
-    "name": {
+    "value": {
       "type": "string"
     },
-    "value": {
+    "name": {
       "type": "string"
     },
     "isDisabled": {

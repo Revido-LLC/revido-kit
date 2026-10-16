@@ -40,6 +40,12 @@
       "description": "Hierarchy trail with links or in-place parent actions; the middle of long trails collapses into a … menu."
     },
     {
+      "name": "breakdown",
+      "type": "registry:ui",
+      "title": "Breakdown",
+      "description": "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule."
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",

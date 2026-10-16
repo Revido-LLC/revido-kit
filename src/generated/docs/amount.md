@@ -76,7 +76,7 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
 
 - [StatCard](/design/components/stat-card.md)
 - [StatGroup](/design/components/stat-group.md)
-- Breakdown (not in the Kit yet)
+- [Breakdown](/design/components/breakdown.md)
 - [NumberField](/design/components/number-field.md)
 - [Timeline](/design/components/timeline.md)
 

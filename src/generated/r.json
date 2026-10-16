@@ -42,6 +42,12 @@
         "description": "Hierarchy trail with links or in-place parent actions; the middle of long trails collapses into a … menu."
       },
       {
+        "name": "breakdown",
+        "type": "registry:ui",
+        "title": "Breakdown",
+        "description": "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule."
+      },
+      {
         "name": "button",
         "type": "registry:ui",
         "title": "Button",
@@ -522,6 +528,7 @@
       "registryDependencies": [
         "stat-card",
         "stat-group",
+        "breakdown",
         "number-field",
         "timeline"
       ],
@@ -644,6 +651,35 @@
         "status": "stable",
         "docs": "/design/components/breadcrumbs",
         "import": "import { Breadcrumbs } from \"@revido-llc/kit\";"
+      }
+    },
+    "breakdown": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "breakdown",
+      "type": "registry:ui",
+      "title": "Breakdown",
+      "description": "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "amount",
+        "data-table",
+        "property-grid",
+        "stat-group"
+      ],
+      "files": [
+        {
+          "path": "components/breakdown.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/breakdown\nimport { Breakdown } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Breakdown aria-label=\"Calculation\" lines={[{ id: \"a\", label: \"Delivered\", value: <Amount value={92} /> }, { id: \"b\", label: \"Goal\", operator: \"minus\", value: <Amount value={110} /> }]} result={{ id: \"r\", label: \"Balance\", value: <Amount value={-18} signDisplay=\"exceptZero\" tone=\"sign\" /> }} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/breakdown",
+        "import": "import { Breakdown } from \"@revido-llc/kit\";"
       }
     },
     "button": {

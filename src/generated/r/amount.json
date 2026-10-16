@@ -10,6 +10,7 @@
   "registryDependencies": [
     "stat-card",
     "stat-group",
+    "breakdown",
     "number-field",
     "timeline"
   ],

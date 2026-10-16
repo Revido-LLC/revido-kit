@@ -202,20 +202,6 @@ Static component anatomy; bind events in the consuming app.
     "form": {
       "type": "string"
     },
-    "disabled": {
-      "type": "boolean"
-    },
-    "name": {
-      "type": "string"
-    },
-    "type": {
-      "type": "string",
-      "enum": [
-        "button",
-        "reset",
-        "submit"
-      ]
-    },
     "value": {
       "anyOf": [
         {
@@ -230,6 +216,20 @@ Static component anatomy; bind events in the consuming app.
             "type": "string"
           }
         }
+      ]
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "button",
+        "reset",
+        "submit"
       ]
     },
     "variant": {

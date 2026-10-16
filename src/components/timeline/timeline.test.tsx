@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { KitProvider } from "../../providers/kit-provider";
 import { Timeline, TimelineItem, type TimelineEvent } from "./timeline";
 
@@ -29,6 +29,19 @@ describe("Timeline", () => {
     render(<Timeline items={[{ id: "a", createdAt: "2026-10-24T22:30:00Z", action: "x" }]} now={new Date("2026-10-30T12:00:00Z")} timeZone="Europe/Amsterdam" />);
     expect(screen.getByRole("heading", { name: "Oct 25" })).toBeVisible();
     expect(screen.queryByRole("heading", { name: "Oct 24" })).toBeNull();
+  });
+  it("groups the same instant under Oct 24 in UTC (control for the DST case)", () => {
+    render(<Timeline items={[{ id: "a", createdAt: "2026-10-24T22:30:00Z", action: "x" }]} now={new Date("2026-10-30T12:00:00Z")} timeZone="UTC" />);
+    expect(screen.getByRole("heading", { name: "Oct 24" })).toBeVisible();
+  });
+  it("computes Yesterday across a month boundary in the given zone", () => {
+    render(<Timeline items={[{ id: "a", createdAt: "2026-10-31T12:00:00Z", action: "x" }]} now={new Date("2026-11-01T09:00:00Z")} timeZone="Europe/Amsterdam" />);
+    expect(screen.getByRole("heading", { name: "Yesterday" })).toBeVisible();
+  });
+  it("throws a RangeError for an unknown time zone instead of falling back silently", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(() => render(<Timeline items={[make("1")]} now={now} timeZone="Mars/Base" />)).toThrow(RangeError);
+    error.mockRestore();
   });
   it("groups by the zone at month boundaries", () => {
     const items = [{ id: "a", createdAt: "2026-10-31T23:30:00Z", action: "x" }];

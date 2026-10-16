@@ -52,7 +52,7 @@ A compact activity list grouped by day. Use for event history; editable conversa
 <Timeline items={events} limit={1} />
 ```
 
-### Ledger with trailing values
+### Dated values per row
 
 One right-aligned value per row; day groups and times in an explicit zone.
 

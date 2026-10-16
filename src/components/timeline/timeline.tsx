@@ -1,7 +1,7 @@
 "use client";
 
 import { Bot, Circle, type LucideIcon } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
 import { Avatar } from "../avatar/avatar";
@@ -33,12 +33,29 @@ export interface TimelineEvent {
   tone?: "default" | "warning" | "danger";
 }
 
+const dateFormatters = new Map<string, Intl.DateTimeFormat>();
+const relativeFormatters = new Map<string, Intl.RelativeTimeFormat>();
+
+/** Cached `Intl.DateTimeFormat`: building one per event is slow on long histories. Throws (uncached) for an invalid zone. */
+function dateFormatter(locale: string, options: Intl.DateTimeFormatOptions) {
+  const key = `${locale}|${JSON.stringify(options)}`;
+  let formatter = dateFormatters.get(key);
+  if (!formatter) { formatter = new Intl.DateTimeFormat(locale, options); dateFormatters.set(key, formatter); }
+  return formatter;
+}
+
+function relativeFormatter(locale: string) {
+  let formatter = relativeFormatters.get(locale);
+  if (!formatter) { formatter = new Intl.RelativeTimeFormat(locale, { numeric: "auto" }); relativeFormatters.set(locale, formatter); }
+  return formatter;
+}
+
 function relativeTime(date: Date, now: Date, locale: string) {
   const seconds = (date.getTime() - now.getTime()) / 1000;
   const magnitude = Math.abs(seconds);
   const unit = magnitude < 60 ? "second" : magnitude < 3600 ? "minute" : magnitude < 86400 ? "hour" : magnitude < 604800 ? "day" : magnitude < 2592000 ? "week" : magnitude < 31536000 ? "month" : "year";
   const divisor = { second: 1, minute: 60, hour: 3600, day: 86400, week: 604800, month: 2592000, year: 31536000 }[unit];
-  return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(Math.round(seconds / divisor), unit);
+  return relativeFormatter(locale).format(Math.round(seconds / divisor), unit);
 }
 
 // Day keys only need to be stable and comparable; they are never shown, so they use a fixed
@@ -47,7 +64,7 @@ const KEY_LOCALE = "en-US";
 
 /** Calendar day of `date` in `timeZone` as `YYYY-MM-DD`. */
 function dayKey(date: Date, timeZone: string | undefined) {
-  const parts = new Intl.DateTimeFormat(KEY_LOCALE, { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+  const parts = dateFormatter(KEY_LOCALE, { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
   const part = (type: string) => parts.find((entry) => entry.type === type)?.value ?? "";
   return `${part("year")}-${part("month")}-${part("day")}`;
 }
@@ -64,7 +81,7 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
   as?: "li" | "div";
   now?: Date;
   density?: "default" | "compact";
-  /** IANA zone for the absolute and time-of-day text. @default the browser zone */
+  /** IANA zone for the absolute and time-of-day text. @default the browser zone @throws RangeError for an unknown zone: there is no silent fallback. */
   timeZone?: string;
   /** "relative" ("3 hours ago") or "time" (time of day; the day heading carries the date). @default "relative" */
   timeFormat?: "relative" | "time";
@@ -74,8 +91,8 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
   const leading = event.leading;
   const date = new Date(event.createdAt);
   const validDate = !Number.isNaN(date.getTime());
-  const absolute = validDate ? new Intl.DateTimeFormat(locale, { timeZone, dateStyle: "medium", timeStyle: "short" }).format(date) : "Time unavailable";
-  const shownTime = validDate ? (timeFormat === "time" ? new Intl.DateTimeFormat(locale, { timeZone, timeStyle: "short" }).format(date) : relativeTime(date, now, locale)) : absolute;
+  const absolute = validDate ? dateFormatter(locale, { timeZone, dateStyle: "medium", timeStyle: "short" }).format(date) : "Time unavailable";
+  const shownTime = validDate ? (timeFormat === "time" ? dateFormatter(locale, { timeZone, timeStyle: "short" }).format(date) : relativeTime(date, now, locale)) : absolute;
   return <Element role={Element === "li" ? "listitem" : undefined} data-slot="timeline-item" data-tone={tone} className={cn("relative flex min-w-0 gap-2 border-l pl-3 text-body", density === "compact" ? "py-2" : "py-3", tone === "warning" ? "border-warning/25" : tone === "danger" ? "border-destructive/25" : "border-border-subtle")}>
     <span data-slot="timeline-marker" className={cn("mt-0.5 inline-flex size-4 shrink-0 items-center justify-center", tone === "warning" ? "text-warning" : tone === "danger" ? "text-destructive" : "text-foreground-tertiary")}>
       {leading?.kind === "avatar" ? <Avatar name={leading.name} src={leading.src} size="xs" className="size-4" /> : leading?.kind === "status" ? <StatusIcon category={leading.category} className="size-4 text-current" /> : <Icon as={leading?.kind === "bot" ? Bot : leading?.kind === "icon" ? leading.icon : Circle} className="text-current" />}
@@ -97,7 +114,7 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
   now?: Date;
   limit?: number;
   density?: "default" | "compact";
-  /** IANA zone for day groups, "Today"/"Yesterday" and absolute times. @default the browser zone */
+  /** IANA zone for day groups, "Today"/"Yesterday" and absolute times. @default the browser zone @throws RangeError for an unknown zone: there is no silent fallback. */
   timeZone?: string;
   /** "relative" ("3 hours ago") or "time" (time of day; the day heading already carries the date, for histories reviewed after the fact). @default "relative" */
   timeFormat?: "relative" | "time";
@@ -109,13 +126,10 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
   const shown = expanded ? items : items.slice(0, limit);
   const hidden = Math.max(0, items.length - limit);
   const groups: { key: string; title: string; events: TimelineEvent[] }[] = [];
-  const titles = useMemo(() => ({
-    sameYear: new Intl.DateTimeFormat(locale, { timeZone, month: "short", day: "numeric" }),
-    otherYear: new Intl.DateTimeFormat(locale, { timeZone, month: "short", day: "numeric", year: "numeric" }),
-  }), [locale, timeZone]);
+  const titles = { sameYear: dateFormatter(locale, { timeZone, month: "short", day: "numeric" }), otherYear: dateFormatter(locale, { timeZone, month: "short", day: "numeric", year: "numeric" }) };
   const today = dayKey(now, timeZone);
   const yesterday = previousDayKey(today);
-  // Keep the caller's order: ledger sequence is more authoritative than a timestamp.
+  // Keep the caller's order: the recorded sequence is more authoritative than a timestamp.
   for (const event of shown) {
     const date = new Date(event.createdAt);
     const key = Number.isNaN(date.getTime()) ? "unknown" : dayKey(date, timeZone);

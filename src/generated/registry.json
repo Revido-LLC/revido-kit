@@ -11643,7 +11643,7 @@
           "code": "<Timeline items={events} limit={1} />"
         },
         {
-          "name": "Ledger with trailing values",
+          "name": "Dated values per row",
           "description": "One right-aligned value per row; day groups and times in an explicit zone.",
           "code": "<Timeline items={entries} limit={entries.length} timeZone=\"Europe/Amsterdam\" timeFormat=\"time\" />"
         },

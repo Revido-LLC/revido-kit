@@ -19,10 +19,10 @@ describe("Timeline examples", () => {
     fireEvent.click(screen.getByRole("button", { name: "Show 2 more" }));
     expect(container.querySelectorAll('[data-slot="timeline-item"]')).toHaveLength(3);
   });
-  it("lists the ledger example by name", () => {
-    expect(examples.map((example) => example.name)).toEqual(["Markers and tones", "Collapsed history", "Ledger with trailing values", "Literal history", "Literal event"]);
+  it("lists the dated-values example by name", () => {
+    expect(examples.map((example) => example.name)).toEqual(["Markers and tones", "Collapsed history", "Dated values per row", "Literal history", "Literal event"]);
   });
-  it("shows a signed trailing value per ledger row, grouped by day in the given zone", () => {
+  it("shows a signed trailing value per row, grouped by day in the given zone", () => {
     const { container } = render(<>{examples[2]!.render()}</>);
     const trailing = [...container.querySelectorAll('[data-slot="timeline-trailing"]')].map((node) => node.textContent);
     expect(trailing).toHaveLength(3);

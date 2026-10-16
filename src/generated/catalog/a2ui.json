@@ -12449,6 +12449,10 @@
                       "danger"
                     ]
                   },
+                  "trailing": {
+                    "x-kit": "node",
+                    "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps."
+                  },
                   "actor": {
                     "x-kit": "node"
                   },
@@ -16134,6 +16138,10 @@
               "details": {
                 "x-kit": "node"
               },
+              "trailing": {
+                "x-kit": "node",
+                "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps."
+              },
               "leading": {
                 "oneOf": [
                   {
@@ -16275,6 +16283,19 @@
           ],
           "default": "compact"
         },
+        "timeZone": {
+          "type": "string",
+          "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" and absolute times."
+        },
+        "timeFormat": {
+          "type": "string",
+          "enum": [
+            "relative",
+            "time"
+          ],
+          "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact).",
+          "default": "relative"
+        },
         "className": {
           "type": "string"
         }
@@ -16289,7 +16310,7 @@
       "required": [
         "items"
       ],
-      "description": "Compact activity events with day groups, small semantic markers, actor sentences and exact timestamps on focus or hover."
+      "description": "Compact activity events with day groups, small semantic markers, actor sentences, an optional right-aligned value per row and exact timestamps on focus or hover."
     },
     "TimelineItem": {
       "type": "object",
@@ -16311,6 +16332,10 @@
             },
             "details": {
               "x-kit": "node"
+            },
+            "trailing": {
+              "x-kit": "node",
+              "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps."
             },
             "leading": {
               "oneOf": [
@@ -16455,6 +16480,19 @@
             "compact"
           ],
           "default": "compact"
+        },
+        "timeZone": {
+          "type": "string",
+          "description": "IANA zone for the absolute and time-of-day text."
+        },
+        "timeFormat": {
+          "type": "string",
+          "enum": [
+            "relative",
+            "time"
+          ],
+          "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading carries the date).",
+          "default": "relative"
         }
       },
       "additionalProperties": false,

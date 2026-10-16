@@ -447,7 +447,7 @@
         "name": "timeline",
         "type": "registry:ui",
         "title": "Timeline",
-        "description": "Compact activity events with day groups, small semantic markers, actor sentences and exact timestamps on focus or hover."
+        "description": "Compact activity events with day groups, small semantic markers, actor sentences, an optional right-aligned value per row and exact timestamps on focus or hover."
       },
       {
         "name": "toaster",
@@ -2520,7 +2520,7 @@
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
-      "description": "Compact activity events with day groups, small semantic markers, actor sentences and exact timestamps on focus or hover.",
+      "description": "Compact activity events with day groups, small semantic markers, actor sentences, an optional right-aligned value per row and exact timestamps on focus or hover.",
       "dependencies": [
         "@revido-llc/kit"
       ],
@@ -2528,7 +2528,8 @@
         "callout",
         "record-drawer",
         "status-icon",
-        "avatar"
+        "avatar",
+        "amount"
       ],
       "files": [
         {

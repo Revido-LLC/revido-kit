@@ -11596,10 +11596,11 @@
       "component": "Timeline",
       "category": "data-display",
       "status": "stable",
-      "description": "Compact activity events with day groups, small semantic markers, actor sentences and exact timestamps on focus or hover.",
+      "description": "Compact activity events with day groups, small semantic markers, actor sentences, an optional right-aligned value per row and exact timestamps on focus or hover.",
       "docs": "A compact activity list grouped by day. Use for event history; editable conversations belong in RecordCommentStream.",
       "whenToUse": [
         "Status changes, audit logs and activity dialogs.",
+        "A history where each row carries one signed value: pass trailing, plus timeZone and timeFormat=\"time\" for after-the-fact review.",
         "Use TimelineItem for events interleaved with comments."
       ],
       "whenNotToUse": [
@@ -11622,7 +11623,8 @@
         "Callout",
         "RecordDrawer",
         "StatusIcon",
-        "Avatar"
+        "Avatar",
+        "Amount"
       ],
       "subcomponents": [
         "TimelineItem"
@@ -11639,6 +11641,11 @@
         {
           "name": "Collapsed history",
           "code": "<Timeline items={events} limit={1} />"
+        },
+        {
+          "name": "Ledger with trailing values",
+          "description": "One right-aligned value per row; day groups and times in an explicit zone.",
+          "code": "<Timeline items={entries} limit={entries.length} timeZone=\"Europe/Amsterdam\" timeFormat=\"time\" />"
         },
         {
           "name": "Literal history",
@@ -11689,6 +11696,22 @@
           "type": "Date",
           "required": false,
           "default": "new Date()",
+          "source": "kit"
+        },
+        {
+          "name": "timeFormat",
+          "type": "\"relative\" | \"time\"",
+          "required": false,
+          "default": "\"relative\"",
+          "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact).",
+          "source": "kit"
+        },
+        {
+          "name": "timeZone",
+          "type": "string",
+          "required": false,
+          "default": "the browser zone",
+          "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" and absolute times.",
           "source": "kit"
         }
       ]

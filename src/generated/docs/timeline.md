@@ -1,6 +1,6 @@
 # Timeline
 
-> Compact activity events with day groups, small semantic markers, actor sentences and exact timestamps on focus or hover.
+> Compact activity events with day groups, small semantic markers, actor sentences, an optional right-aligned value per row and exact timestamps on focus or hover.
 
 - Status: **stable**
 - Category: Data display
@@ -12,6 +12,7 @@ A compact activity list grouped by day. Use for event history; editable conversa
 ## When to use
 
 - Status changes, audit logs and activity dialogs.
+- A history where each row carries one signed value: pass trailing, plus timeZone and timeFormat="time" for after-the-fact review.
 - Use TimelineItem for events interleaved with comments.
 
 ## When not to use
@@ -34,6 +35,8 @@ A compact activity list grouped by day. Use for event history; editable conversa
 | `density` | `"default" \| "compact"` | `"compact"` |  |
 | `limit` | `number` | `5` |  |
 | `now` | `Date` | `new Date()` |  |
+| `timeFormat` | `"relative" \| "time"` | `"relative"` | "relative" ("3 hours ago") or "time" (time of day; the day heading already carries the date, for histories reviewed after the fact). |
+| `timeZone` | `string` | `the browser zone` | IANA zone for day groups, "Today"/"Yesterday" and absolute times. |
 
 ## Examples
 
@@ -47,6 +50,14 @@ A compact activity list grouped by day. Use for event history; editable conversa
 
 ```tsx
 <Timeline items={events} limit={1} />
+```
+
+### Ledger with trailing values
+
+One right-aligned value per row; day groups and times in an explicit zone.
+
+```tsx
+<Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="time" />
 ```
 
 ### Literal history
@@ -80,6 +91,7 @@ Use as=div when embedding an event outside a list.
 - [RecordDrawer](/design/components/record-drawer.md)
 - [StatusIcon](/design/components/status-icon.md)
 - [Avatar](/design/components/avatar.md)
+- [Amount](/design/components/amount.md)
 
 ## Agent readiness
 
@@ -112,6 +124,10 @@ Use as=div when embedding an event outside a list.
           },
           "details": {
             "x-kit": "node"
+          },
+          "trailing": {
+            "x-kit": "node",
+            "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps."
           },
           "leading": {
             "oneOf": [
@@ -253,6 +269,19 @@ Use as=div when embedding an event outside a list.
         "compact"
       ],
       "default": "compact"
+    },
+    "timeZone": {
+      "type": "string",
+      "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" and absolute times."
+    },
+    "timeFormat": {
+      "type": "string",
+      "enum": [
+        "relative",
+        "time"
+      ],
+      "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact).",
+      "default": "relative"
     },
     "className": {
       "type": "string"

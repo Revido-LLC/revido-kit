@@ -70,7 +70,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [StatCard](/design/components/stat-card.md): Labelled metric on a Card — pipeline totals, forecast, overdue counts.
 - [StatGroup](/design/components/stat-group.md): Equal compact metric tiles on one surface, with values above labels and source hints.
 - [StatusIcon](/design/components/status-icon.md): Workflow status glyph with per-status hue and position fill; StatusLabel adds its name.
-- [Timeline](/design/components/timeline.md): Compact activity events with day groups, small semantic markers, actor sentences and exact timestamps on focus or hover.
+- [Timeline](/design/components/timeline.md): Compact activity events with day groups, small semantic markers, actor sentences, an optional right-aligned value per row and exact timestamps on focus or hover.
 - [WorkItemRow](/design/components/work-item-row.md): Related work items with fixed estimate, progress, status, assignee and priority columns, inline rename and independent controls.
 
 ### Feedback

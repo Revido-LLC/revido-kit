@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
+import { createRef } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { KitProvider } from "../../providers/kit-provider";
 import { Amount, formatAmount, useAmountFormatter } from "./amount";
@@ -110,5 +111,42 @@ describe("Amount", () => {
   it("useAmountFormatter reads the provider locale", () => {
     render(<KitProvider locale="nl-NL"><FormatterProbe /></KitProvider>);
     expect(screen.getByText("€ 1.234,50")).toBeTruthy();
+  });
+
+  it("accepts minimumFractionDigits above the default maximum", () => {
+    expect(formatAmount(1.5, { locale: "en-US", format: { style: "currency", currency: "USD", minimumFractionDigits: 3 } })).toBe("$1.500");
+    expect(formatAmount(1.5, { locale: "en-US", format: { minimumFractionDigits: 3 } })).toBe("1.500");
+    expect(formatAmount(0.12345, { locale: "en-US", format: { style: "percent", minimumFractionDigits: 3 } })).toBe("12.345%");
+    expect(formatAmount(0.5, { locale: "en-US", format: { style: "percent", minimumFractionDigits: 3 } })).toBe("50.000%");
+    // The default maximum of 2 still applies when the minimum is within it.
+    expect(formatAmount(1.23456, { locale: "en-US", format: { minimumFractionDigits: 1 } })).toBe("1.23");
+  });
+
+  it("formats minorUnits without a locale using the runtime default", () => {
+    expect(formatAmount(1234, { minorUnits: true, format: { style: "currency", currency: "JPY" } })).toBe(
+      new Intl.NumberFormat(undefined, { style: "currency", currency: "JPY" }).format(1234),
+    );
+    expect(formatAmount(1234, { locale: "en-US", minorUnits: true, format: { style: "currency", currency: "USD" } })).toBe("$12.34");
+  });
+
+  it("forwards ref, DOM props and className onto the root span", () => {
+    const ref = createRef<HTMLSpanElement>();
+    render(<Amount ref={ref} value={5} tone="success" data-testid="amt" aria-label="five" className="text-xl" />);
+    const el = document.querySelector('[data-slot="amount"]')!;
+    expect(ref.current).toBe(el);
+    expect(el).toHaveAttribute("data-testid", "amt");
+    expect(el).toHaveAttribute("aria-label", "five");
+    const classes = el.className.split(" ");
+    expect(classes.indexOf("text-xl")).toBeGreaterThan(classes.indexOf("text-success"));
+  });
+
+  it("forwards ref, DOM props and className in the null-value branch", () => {
+    const ref = createRef<HTMLSpanElement>();
+    render(<Amount ref={ref} value={null} data-testid="amt" aria-label="none" className="text-xl" />);
+    const el = document.querySelector('[data-slot="amount"]')!;
+    expect(ref.current).toBe(el);
+    expect(el).toHaveAttribute("data-testid", "amt");
+    expect(el).toHaveAttribute("aria-label", "none");
+    expect(el).toHaveClass("tabular-nums", "text-xl");
   });
 });

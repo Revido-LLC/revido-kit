@@ -55,12 +55,13 @@ function numberFormatOptions(format: AmountFormat | undefined, signDisplay: Amou
   const options: Intl.NumberFormatOptions = { ...format, signDisplay: signDisplay ?? "auto" };
   // Preserve Intl's currency-specific fraction defaults (e.g. JPY=0, KWD=3).
   if (!format || (format.style !== "currency" && format.maximumFractionDigits === undefined)) {
-    options.maximumFractionDigits = format?.maximumFractionDigits ?? 2;
+    // Never default the maximum below a caller-supplied minimum (Intl throws RangeError).
+    options.maximumFractionDigits = format?.maximumFractionDigits ?? Math.max(2, format?.minimumFractionDigits ?? 0);
   }
   return options;
 }
 
-function prepareValue(value: number, locale: string, format: AmountFormat | undefined, minorUnits: boolean): number {
+function prepareValue(value: number, locale: string | undefined, format: AmountFormat | undefined, minorUnits: boolean): number {
   if (!Number.isFinite(value)) throw new RangeError("Amount value must be finite");
   if (!minorUnits) return Object.is(value, -0) ? 0 : value;
   if (format?.style !== "currency" || !format.currency) {
@@ -89,7 +90,7 @@ function isRoundedZero(parts: Intl.NumberFormatPart[], locale: string): boolean 
 
 function formatParts(value: number, options: FormatOptions = {}): { text: string; sign: "positive" | "negative" | "zero" } {
   const locale = options.locale;
-  const prepared = prepareValue(value, locale ?? "en-US", options.format, options.minorUnits ?? false);
+  const prepared = prepareValue(value, locale, options.format, options.minorUnits ?? false);
   const normalized = Object.is(prepared, -0) ? 0 : prepared;
   const formatter = new Intl.NumberFormat(locale, numberFormatOptions(options.format, options.signDisplay));
   let parts = formatter.formatToParts(normalized);

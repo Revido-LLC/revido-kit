@@ -429,6 +429,11 @@ function cell(text: string | undefined): string {
   return (text ?? "").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
 }
 
+/** One inline code span; text with backticks (template literals) gets a double-backtick fence. */
+function codeCell(text: string): string {
+  return text.includes("`") ? `\`\` ${cell(text)} \`\`` : `\`${cell(text)}\``;
+}
+
 function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, known: Set<string>, agent: ManifestComponent): string {
   c = { ...c, component: agent.name, slug: agent.slug, description: agent.description, whenToUse: agent.whenToUse, whenNotToUse: agent.whenNotToUse };
   const lines: string[] = [];
@@ -451,7 +456,7 @@ function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, kn
     for (const p of c.props) {
       const name = `\`${p.name}\`${p.required ? " (required)" : ""}`;
       const desc = [p.deprecated ? `**Deprecated:** ${p.deprecated}.` : "", p.description ?? "", p.throws ? `**Throws:** ${p.throws}` : ""].join(" ").trim();
-      lines.push(`| ${name} | \`${cell(p.type)}\` | ${p.default ? `\`${cell(p.default)}\`` : ""} | ${cell(desc)} |`);
+      lines.push(`| ${name} | ${codeCell(p.type)} | ${p.default ? codeCell(p.default) : ""} | ${cell(desc)} |`);
     }
     lines.push("");
   }

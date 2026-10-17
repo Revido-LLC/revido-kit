@@ -37,7 +37,7 @@ A compact activity list grouped by day. Use for event history; editable conversa
 | `limit` | `number` | `5` |  |
 | `now` | `Date` | `new Date()` |  |
 | `showLessLabel` | `string` | `"Show less"` | Text of the button that collapses the list back to `limit` events. Pass a translation for non-English UIs. |
-| `showMoreLabel` | `((hidden: number) => string)` | `(hidden) => `Show ${hidden} more`` | Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs. |
+| `showMoreLabel` | `((hidden: number) => string)` | `` (hidden) => `Show ${hidden} more` `` | Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs. |
 | `timeFormat` | `"relative" \| "time"` | `"relative"` | "relative" ("3 hours ago") or "time" (time of day; the day heading already carries the date, for histories reviewed after the fact). |
 | `timeUnavailableLabel` | `string` | `"Time unavailable"` | Shown instead of the time for an event whose `createdAt` is not a valid date. Passed to every item. |
 | `timeZone` | `string` | `the browser zone` | IANA zone for day groups, "Today"/"Yesterday" (named in the Kit locale) and absolute times. **Throws:** RangeError for an unknown zone: there is no silent fallback. |

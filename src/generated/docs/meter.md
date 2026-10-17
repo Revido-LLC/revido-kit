@@ -46,7 +46,7 @@
 | `tooltip` | `boolean` | `true` | Hover, keyboard and tap breakdown. |
 | `trailing` | `ReactNode` |  |  |
 | `valueFormat` | `((value: number) => string)` | `KitProvider locale number format, up to 6 fraction digits` | Formats every number in the tooltip, legend and accessible text. |
-| `valueOfLabel` | `((value: string, total: string) => string)` | `(value, total) => `${value} of ${total}`` | Joins an amount and the total it is measured against, both already formatted. Pass a translation for non-English UIs. |
+| `valueOfLabel` | `((value: string, total: string) => string)` | `` (value, total) => `${value} of ${total}` `` | Joins an amount and the total it is measured against, both already formatted. Pass a translation for non-English UIs. |
 | `valueText` | `string` |  | Summary shared by the visible header and assistive technology. |
 
 ## Examples

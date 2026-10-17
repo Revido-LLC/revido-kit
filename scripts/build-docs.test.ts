@@ -116,3 +116,10 @@ describe("thrown errors", () => {
     for (const catalog of ["catalog/json-render.json", "catalog/a2ui.json"]) expect(files[catalog], catalog).toContain(note);
   });
 });
+
+describe("props tables", () => {
+  it("fences a default that contains backticks so the table cell stays one code span", () => {
+    expect(files["docs/meter.md"]).toContain("| `` (value, total) => `${value} of ${total}` `` |");
+    expect(files["docs/timeline.md"]).toContain("| `` (hidden) => `Show ${hidden} more` `` |");
+  });
+});

@@ -34,6 +34,13 @@ describe("Callout examples", () => {
     expect(screen.getAllByRole("status")).toHaveLength(2);
     expect(screen.getAllByRole("button", { name: "Review" })).toHaveLength(2);
   });
+  it("shows dismiss, collapse and actions as one control group in a narrow container", () => {
+    const { container } = render(<>{examples.find(({ name }) => name === "Narrow container with every control")!.render()}</>);
+    const callout = within(container).getByRole("status");
+    const controls = callout.querySelector('[data-slot="callout-controls"]')!;
+    expect(controls).toHaveClass("@max-sm/callout:basis-full");
+    expect(within(controls as HTMLElement).getAllByRole("button").map((b) => b.getAttribute("aria-label") ?? b.textContent)).toEqual(["Not now", "Review", "Show details", "Dismiss message"]);
+  });
   it("reveals the real checklist states from the collapsed transition summary", () => {
     render(<>{examples.find(({ name }) => name === "Transition requirements · collapsed")!.render()}</>);
     expect(screen.getAllByText("3/5")).toHaveLength(1);

@@ -75,6 +75,14 @@ Titles wrap rather than truncate. Below the sm container width the actions move 
 <Callout tone="warning" density="compact" title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>} />
 ```
 
+### Narrow container with every control
+
+Actions, details toggle and dismiss stay in one group in reading order; below the sm container width the group takes its own line under the title.
+
+```tsx
+<Callout tone="warning" density="compact" collapsible onDismiss={dismiss} title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>}>Bugs go to the repair queue.</Callout>
+```
+
 ### Transition requirements · collapsed
 
 ```tsx

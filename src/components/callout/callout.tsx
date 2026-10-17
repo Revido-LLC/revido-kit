@@ -86,14 +86,18 @@ function CalloutRegion({ tone = "neutral", icon, title, description, children, a
       {...props}
       className={cn("@container/callout min-w-0 rounded-card border text-body text-foreground-secondary", treatment.classes, density === "compact" ? "px-3 py-1.5" : "p-4", className)}
     >
-      <div data-slot="callout-header" className="flex min-h-7 min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-        {glyph ? <Icon as={glyph} tone={treatment.iconTone} /> : null}
-        {title ? <div id={titleId} className="min-w-0 flex-1 break-words font-medium text-foreground">{title}</div> : null}
-        {inlineDescription && description ? <div className="min-w-0 flex-1">{description}</div> : null}
-        {headerSummary}
-        {actions ? <div data-slot="callout-actions" className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2 @max-sm/callout:order-last @max-sm/callout:basis-full">{actions}</div> : null}
-        {collapsible ? <Button variant="ghost" size="icon-xs" aria-label={expanded ? "Hide details" : "Show details"} aria-expanded={expanded} aria-controls={panelId} onPress={() => setExpanded(!expanded)}><Icon as={ChevronDown} size="sm" className={cn("transition-transform", expanded && "rotate-180")} /></Button> : null}
-        {onDismiss ? <Button variant="ghost" size="icon-xs" aria-label="Dismiss message" onPress={onDismiss}><Icon as={X} size="sm" tone="tertiary" /></Button> : null}
+      <div data-slot="callout-header" className="flex min-h-7 min-w-0 flex-wrap items-start gap-x-2 gap-y-1">
+        {glyph ? <span className="flex h-7 shrink-0 items-center"><Icon as={glyph} tone={treatment.iconTone} /></span> : null}
+        {title ? <div id={titleId} className="min-w-0 flex-1 break-words py-1 font-medium text-foreground @sm/callout:min-w-40">{title}</div> : null}
+        {inlineDescription && description ? <div className="min-w-0 flex-1 break-words py-1 @sm/callout:min-w-40">{description}</div> : null}
+        {headerSummary ? <div data-slot="callout-summary" className="flex min-h-7 min-w-0 flex-wrap items-center gap-x-2 gap-y-1">{headerSummary}</div> : null}
+        {actions || collapsible || onDismiss ? (
+          <div data-slot="callout-controls" className={cn("ml-auto flex max-w-full shrink-0 flex-wrap items-start justify-end gap-x-2 gap-y-1", actions && "@max-sm/callout:basis-full")}>
+            {actions ? <div data-slot="callout-actions" className="flex min-h-7 max-w-full min-w-0 flex-wrap items-center justify-end gap-2">{actions}</div> : null}
+            {collapsible ? <Button variant="ghost" size="icon-xs" className="mt-0.5" aria-label={expanded ? "Hide details" : "Show details"} aria-expanded={expanded} aria-controls={panelId} onPress={() => setExpanded(!expanded)}><Icon as={ChevronDown} size="sm" className={cn("transition-transform", expanded && "rotate-180")} /></Button> : null}
+            {onDismiss ? <Button variant="ghost" size="icon-xs" className="mt-0.5" aria-label="Dismiss message" onPress={onDismiss}><Icon as={X} size="sm" tone="tertiary" /></Button> : null}
+          </div>
+        ) : null}
       </div>
       <div id={panelId}>
         {!collapsible || expanded ? <div className="min-w-0 space-y-2">

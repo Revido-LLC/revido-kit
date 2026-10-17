@@ -1454,6 +1454,11 @@
           "code": "<Callout tone=\"warning\" density=\"compact\" title=\"Classify this report as a bug or new scope before it is assigned to the team\" actions={<><Button variant=\"secondary\" size=\"sm\">Not now</Button><Button size=\"sm\">Review</Button></>} />"
         },
         {
+          "name": "Narrow container with every control",
+          "description": "Actions, details toggle and dismiss stay in one group in reading order; below the sm container width the group takes its own line under the title.",
+          "code": "<Callout tone=\"warning\" density=\"compact\" collapsible onDismiss={dismiss} title=\"Classify this report as a bug or new scope before it is assigned to the team\" actions={<><Button variant=\"secondary\" size=\"sm\">Not now</Button><Button size=\"sm\">Review</Button></>}>Bugs go to the repair queue.</Callout>"
+        },
+        {
           "name": "Transition requirements · collapsed",
           "code": "<Callout tone=\"warning\" collapsible defaultExpanded={false} title=\"Ready for QA Review — 2 to go\" summary={<ChecklistProgress {...getChecklistSummary(requirements)} />}>\n  <Checklist items={requirements} grouped />\n</Callout>"
         },

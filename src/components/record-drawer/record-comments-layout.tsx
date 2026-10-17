@@ -118,7 +118,7 @@ export function RecordCommentStream({ items, composer, filter: controlledFilter,
   }, [latestElement, virtualized]);
 
   const history = virtualized ? <Virtualizer layout={ListLayout} layoutOptions={VIRTUAL_LAYOUT_OPTIONS} shouldObserveItemSize>
-    <ListView aria-label="Comments" selectionMode="none" items={rows} dependencies={[unreadId, lastId]} className="h-96 overflow-auto scrollbar-subtle">
+    <ListView aria-label="Comments" selectionMode="none" items={rows} dependencies={[unreadId, lastId, time]} className="h-96 overflow-auto scrollbar-subtle">
       {(row) => <GridListItem id={row.id} textValue={`${row.group[0]!.kind} ${row.group[0]!.createdAt}`} className="min-w-0 outline-none focus-visible:ring-3 focus-visible:ring-ring/35"><Text slot="description" elementType="div">{row.id === unreadId ? <NewDivider /> : null}<div ref={row.id === lastId ? trackLatest : undefined}>{row.group[0]!.kind === "event" ? <EventGroup items={row.group} time={time} /> : <StreamComment item={row.group[0]!} time={time} />}</div></Text></GridListItem>}
     </ListView>
   </Virtualizer> : grouped.map((group, index) => <div key={group[0]!.id}>

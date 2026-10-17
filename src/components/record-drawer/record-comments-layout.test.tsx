@@ -83,6 +83,28 @@ describe("RecordCommentStream", () => {
     expect(screen.getAllByText(/^Comment \d+$/).length).toBeLessThan(120);
   });
 
+  it("refreshes virtualized rows when timeZone or timeFormat change and the items do not", () => {
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockImplementation(function (this: HTMLElement) { return this.dataset.slot === "list-row" ? 96 : 384; });
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(600);
+    vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(96);
+    vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(600);
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) { return new DOMRect(0, 0, 600, this.dataset.slot === "list-row" ? 96 : 384); });
+    // 22:30 UTC on Oct 24 is 00:30 on Oct 25 in Amsterdam (CEST, UTC+2).
+    const items: StreamItem[] = [
+      { id: "e1", kind: "event", createdAt: "2026-10-24T22:30:00Z", render: () => "First import" },
+      { id: "e2", kind: "event", createdAt: "2026-10-24T23:30:00Z", render: () => "Second import" },
+    ];
+    const stream = (props: { timeZone: string; timeFormat?: "time" }) => <KitProvider locale="en-US"><RecordCommentStream items={items} composer={null} virtualizeAfter={1} {...props} /></KitProvider>;
+    const { container, rerender } = render(stream({ timeZone: "Europe/Amsterdam", timeFormat: "time" }));
+    expect(container.querySelector('[data-slot="list-view"]')).not.toBeNull();
+    const firstTime = () => container.querySelector('[data-id="e1"] time')!;
+    expect(firstTime()).toHaveTextContent(/^12:30\sAM$/);
+    rerender(stream({ timeZone: "UTC", timeFormat: "time" }));
+    expect(firstTime()).toHaveTextContent(/^10:30\sPM$/);
+    rerender(stream({ timeZone: "UTC" }));
+    expect(firstTime().textContent).not.toMatch(/^10:30\sPM$/);
+  });
+
   it("jumps inside the virtual history viewport when the latest comment is not mounted", () => {
     vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(384);
     vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(600);

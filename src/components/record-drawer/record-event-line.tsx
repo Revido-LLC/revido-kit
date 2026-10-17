@@ -8,17 +8,27 @@ import { cachedDateTimeFormat, cachedRelativeTimeFormat } from "../../lib/intl-f
 import { Icon } from "../icon/icon";
 import type { StreamItem } from "./record-comments-layout";
 
+/** How event lines show time; the RecordCommentStream props of the same names, threaded through. */
+export interface EventTimeOptions {
+  timeZone?: string;
+  timeFormat?: "relative" | "time";
+  timeUnavailableLabel?: string;
+}
+
 /** Internal activity line shared by single events and grouped changes. A trailing value sits before the time and never wraps. */
-export function EventLine({ item, children, timeUnavailableLabel = "Time unavailable" }: { item: StreamItem; children?: ReactNode; timeUnavailableLabel?: string }) {
+export function EventLine({ item, children, time = {} }: { item: StreamItem; children?: ReactNode; time?: EventTimeOptions }) {
   const { locale } = useLocale();
+  const { timeZone, timeFormat = "relative", timeUnavailableLabel = "Time unavailable" } = time;
   const event = item.event;
   const date = new Date(item.createdAt);
   const valid = !Number.isNaN(date.getTime());
-  const absolute = valid ? cachedDateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(date) : timeUnavailableLabel;
+  const absolute = valid ? cachedDateTimeFormat(locale, { timeZone, dateStyle: "medium", timeStyle: "short" }).format(date) : timeUnavailableLabel;
   const minutes = valid ? Math.round((date.getTime() - Date.now()) / 60000) : 0;
   const magnitude = Math.abs(minutes);
   const unit = magnitude < 60 ? "minute" : magnitude < 1440 ? "hour" : "day";
-  const relative = valid ? cachedRelativeTimeFormat(locale).format(Math.round(minutes / (unit === "minute" ? 1 : unit === "hour" ? 60 : 1440)), unit) : absolute;
+  const relative = !valid ? absolute
+    : timeFormat === "time" ? cachedDateTimeFormat(locale, { timeZone, timeStyle: "short" }).format(date)
+    : cachedRelativeTimeFormat(locale).format(Math.round(minutes / (unit === "minute" ? 1 : unit === "hour" ? 60 : 1440)), unit);
   return <div data-slot="timeline-item" data-tone={event?.tone ?? "default"} className="flex min-w-0 items-start gap-2 py-1 text-xs text-foreground-secondary">
     <span data-slot="timeline-marker" className="inline-flex size-5 shrink-0 items-center justify-center text-foreground-tertiary">
       {event?.leading?.kind === "avatar" ? <Avatar name={event.leading.name} src={event.leading.src} size="xs" className="size-5" /> : <Icon as={event?.leading?.kind === "bot" ? Bot : event?.leading?.kind === "icon" ? event.leading.icon : Circle} size="sm" />}

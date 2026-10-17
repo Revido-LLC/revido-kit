@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { KitProvider } from "../../providers/kit-provider";
 import { RecordCommentStream, type StreamItem } from "./record-comments-layout";
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
@@ -233,5 +234,17 @@ describe("RecordCommentStream activity presentation", () => {
     rerender(<RecordCommentStream items={[item]} composer={null} timeUnavailableLabel="Tijd onbekend" />);
     expect(screen.getByText("Tijd onbekend")).toBeInTheDocument();
     expect(screen.queryByText("Time unavailable")).toBeNull();
+  });
+
+  it("formats event times in timeZone and shows the time of day with timeFormat=\"time\", like Timeline", () => {
+    // 22:30 UTC on Oct 24 is 00:30 on Oct 25 in Amsterdam (CEST, UTC+2).
+    const item: StreamItem = { id: "late", kind: "event", createdAt: "2026-10-24T22:30:00Z", render: () => "Imported record" };
+    const { container, rerender } = render(<KitProvider locale="en-US"><RecordCommentStream items={[item]} composer={null} timeZone="Europe/Amsterdam" timeFormat="time" /></KitProvider>);
+    const time = () => container.querySelector("time")!;
+    expect(time()).toHaveTextContent(/^12:30\sAM$/);
+    expect(time().getAttribute("title")).toMatch(/^Oct 25, 2026, 12:30\sAM$/);
+    rerender(<KitProvider locale="en-US"><RecordCommentStream items={[item]} composer={null} timeZone="UTC" timeFormat="time" /></KitProvider>);
+    expect(time()).toHaveTextContent(/^10:30\sPM$/);
+    expect(time().getAttribute("title")).toMatch(/^Oct 24, 2026, 10:30\sPM$/);
   });
 });

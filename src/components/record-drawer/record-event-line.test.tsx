@@ -62,7 +62,7 @@ describe("EventLine", () => {
   });
 
   it("uses the given label when the time is unavailable", () => {
-    render(<EventLine item={event({ createdAt: "invalid" })} timeUnavailableLabel="Tijd onbekend" />);
+    render(<EventLine item={event({ createdAt: "invalid" })} time={{ timeUnavailableLabel: "Tijd onbekend" }} />);
     expect(screen.getByText("Tijd onbekend").tagName).toBe("TIME");
     expect(screen.queryByText("Time unavailable")).toBeNull();
   });

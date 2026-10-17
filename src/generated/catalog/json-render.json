@@ -13538,6 +13538,19 @@
             "type": "string",
             "description": "Shown instead of the time when an item has no valid date. Pass a translation for non-English UIs.",
             "default": "Time unavailable"
+          },
+          "timeZone": {
+            "type": "string",
+            "description": "IANA zone for event times, as in Timeline. Throws: RangeError for an unknown zone: there is no silent fallback."
+          },
+          "timeFormat": {
+            "type": "string",
+            "enum": [
+              "relative",
+              "time"
+            ],
+            "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day) for event lines, as in Timeline.",
+            "default": "relative"
           }
         },
         "additionalProperties": false,

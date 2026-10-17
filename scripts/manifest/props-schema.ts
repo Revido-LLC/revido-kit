@@ -100,14 +100,18 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
   };
   const byLiteral = (a: string | number, b: string | number) => compareMembers(literalKey(a), literalKey(b));
   const cache = new Map<ts.Type, JSONSchema7>();
+  // Counts unions whose schema lists members in order. A conversion that emitted one anywhere inside (the
+  // union itself, an array of one, an object with one) took that order from the declaring prop, so the
+  // interned type is not cached: another prop may spell the same union in another order.
+  let unionsSorted = 0;
   const convert = (value: ts.Type, path: string, ancestors: ts.Type[] = []): JSONSchema7 => {
-    // Unions are never cached: their member order depends on the declaring prop.
-    const cached = value.isUnion() ? undefined : cache.get(value);
+    const cached = cache.get(value);
     if (cached && !ancestors.includes(value)) return structuredClone(cached);
     const diagnosticCount = result.unsupported.length;
+    const sortedBefore = unionsSorted;
     const schema = convertType(value, path, ancestors);
     // Cache only complete shapes: unsupported paths must retain their own diagnostic locations.
-    if (!value.isUnion() && result.unsupported.length === diagnosticCount && !JSON.stringify(schema).includes('"x-kit-unsupported"')) cache.set(value, structuredClone(schema));
+    if (unionsSorted === sortedBefore && result.unsupported.length === diagnosticCount && !JSON.stringify(schema).includes('"x-kit-unsupported"')) cache.set(value, structuredClone(schema));
     return schema;
   };
   const convertType = (value: ts.Type, path: string, ancestors: ts.Type[]): JSONSchema7 => {
@@ -144,12 +148,14 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
         if (broad && parts.every((part) => part === broad || !!(part.flags & flag))) return { type: primitive };
       }
       if (parts.some((part) => ["RefObject", "RefCallback"].includes(part.symbol?.name ?? ""))) return fail(path, "React refs point to mounted objects; wire them in the app.");
+      if (parts.every((part) => part.flags & ts.TypeFlags.BooleanLiteral)) return { type: "boolean" };
+      // Every schema below lists the members in the declaring prop's order.
+      unionsSorted++;
       if (parts.some(isNode)) {
         const node = nodeType();
         const others = parts.filter((part) => node ? !checker.isTypeAssignableTo(part, node) : !isNode(part) && !(part.flags & (ts.TypeFlags.StringLike | ts.TypeFlags.NumberLike | ts.TypeFlags.BooleanLike | ts.TypeFlags.Null | ts.TypeFlags.Undefined)));
         return others.length ? { anyOf: [{ "x-kit": "node" }, ...others.map((part) => convert(part, path, next))] } : { "x-kit": "node" };
       }
-      if (parts.every((part) => part.flags & ts.TypeFlags.BooleanLiteral)) return { type: "boolean" };
       if (parts.every((part) => part.flags & ts.TypeFlags.StringLiteral)) return { type: "string", enum: parts.map((part) => (part as ts.StringLiteralType).value).sort(byLiteral) };
       if (parts.every((part) => part.flags & ts.TypeFlags.NumberLiteral)) return { type: "number", enum: parts.map((part) => (part as ts.NumberLiteralType).value).sort(byLiteral) };
       const strings = parts.filter((part) => part.flags & ts.TypeFlags.StringLiteral);

@@ -74,3 +74,5 @@ const fixtureVariants = cva("", { variants: { tone: { warm: "", cold: "", neutra
 export function CvaVariants(_props: VariantProps<typeof fixtureVariants>) { return null; }
 /** A mixed union whose non-literal members the checker orders by type id. */
 export function MixedOrder(_props: { value?: number[] | { label: string } | string; size?: 3 | 1 | 2 }) { return null; }
+/** Like SharedUnion, but the shared union sits inside an array type, which is itself interned and cacheable. */
+export function SharedArrayUnion(_props: { forward?: ("arrX" | "arrY")[]; backward?: ("arrY" | "arrX")[] }) { return null; }

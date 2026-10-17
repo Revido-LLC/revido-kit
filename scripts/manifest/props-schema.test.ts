@@ -54,6 +54,12 @@ describe("propsToJsonSchema", () => {
     expect(properties?.backward).toEqual({ type: "string", enum: ["cacheY", "cacheX"] });
   });
 
+  it("does not reuse a converted array of a union across props that spell the union in different orders", () => {
+    const { properties } = fixture("SharedArrayUnion").schema;
+    expect(properties?.forward).toEqual({ type: "array", items: { type: "string", enum: ["arrX", "arrY"] } });
+    expect(properties?.backward).toEqual({ type: "array", items: { type: "string", enum: ["arrY", "arrX"] } });
+  });
+
   it("lists cva variants in config order", () => {
     expect(fixture("CvaVariants").schema.properties?.tone).toEqual({ anyOf: [{ type: "string", enum: ["warm", "cold", "neutral"] }, { type: "null" }] });
   });

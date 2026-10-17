@@ -429,6 +429,23 @@ function cell(text: string | undefined): string {
   return (text ?? "").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
 }
 
+/**
+ * Import lines for a registry example: the item's own component first, then every other Kit component the
+ * example renders (JSX tags and `={Name}` references), grouped by entry point in order of first use.
+ */
+export function exampleImports(c: Pick<RegistryComponent, "component" | "isTypeOnly" | "importPath">, code: string, kitImportPaths: ReadonlyMap<string, string>): string {
+  const own = c.importPath ?? "@revido-llc/kit";
+  const byPath = new Map<string, string[]>([[own, [c.isTypeOnly ? `type ${c.component}` : c.component]]]);
+  for (const [, name] of code.matchAll(/(?:<|=\{)([A-Z]\w*)\b/g)) {
+    const path = kitImportPaths.get(name!);
+    if (!path || name === c.component) continue;
+    const names = byPath.get(path) ?? [];
+    if (!names.includes(name!)) names.push(name!);
+    byPath.set(path, names);
+  }
+  return [...byPath].map(([path, names]) => `import { ${names.join(", ")} } from "${path}";\n`).join("");
+}
+
 /** One inline code span; text with backticks (template literals) gets a double-backtick fence. */
 function codeCell(text: string): string {
   return text.includes("`") ? `\`\` ${cell(text)} \`\`` : `\`${cell(text)}\``;
@@ -622,6 +639,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   })) + '\nManifest: `import { manifest, getComponent, extendManifest } from "@revido-llc/kit/manifest";` (also `@revido-llc/kit/manifest.json`). Readiness: documented → composable → agent-actionable. Unsupported props always include a reason.\n';
 
   /** shadcn-compatible private registry items (`/design/r/<slug>.json`). */
+  const kitImportPaths = new Map(components.flatMap((c) => [...(c.isTypeOnly ? [] : [c.component]), ...c.subcomponents].map((name) => [name, c.importPath ?? "@revido-llc/kit"] as const)));
   const shadcnItems = Object.fromEntries(
     components.map((c) => {
       const example = (c.examples[0]?.code ?? `<${c.component} />`).replace(/^import .*;\n/gm, "");
@@ -639,7 +657,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
           {
             path: `components/${c.slug}.tsx`,
             type: "registry:ui",
-            content: `// Install: pnpm add @revido-llc/kit\n// Docs: ${HUB}/components/${c.slug}\nimport { ${c.isTypeOnly ? `type ${c.component}` : c.component} } from "${c.importPath ?? "@revido-llc/kit"}";\n\nexport function Example() {\n  return (\n${example
+            content: `// Install: pnpm add @revido-llc/kit\n// Docs: ${HUB}/components/${c.slug}\n${exampleImports(c, example, kitImportPaths)}\nexport function Example() {\n  return (\n${example
               .split("\n")
               .map((line) => `    ${line}`)
               .join("\n")}\n  );\n}\n`,

@@ -123,3 +123,21 @@ describe("props tables", () => {
     expect(files["docs/timeline.md"]).toContain("| `` (hidden) => `Show ${hidden} more` `` |");
   });
 });
+
+describe("registry items", () => {
+  const exampleOf = (slug: string) => (JSON.parse(files[`r/${slug}.json`]!) as { files: { content: string }[] }).files[0]!.content;
+
+  it("imports every Kit component an example uses, not only the item's own", () => {
+    expect(exampleOf("breakdown")).toContain('import { Breakdown, Amount } from "@revido-llc/kit";\n');
+    const registry = JSON.parse(files["registry.json"]!) as { components: { component: string; subcomponents: string[]; isTypeOnly?: boolean }[] };
+    const kitNames = new Set(registry.components.flatMap((c) => c.isTypeOnly ? c.subcomponents : [c.component, ...c.subcomponents]));
+    const missing: string[] = [];
+    for (const key of Object.keys(files).filter((name) => /^r\/(?!index\.json)/.test(name))) {
+      const content = (JSON.parse(files[key]!) as { files: { content: string }[] }).files[0]!.content;
+      const imported = new Set([...content.matchAll(/^import \{ ([^}]+) \} from/gm)].flatMap(([, names]) => names!.split(", ").map((name) => name.replace(/^type /, ""))));
+      const body = content.slice(content.indexOf("export function Example"));
+      for (const [, tag] of body.matchAll(/<([A-Z]\w*)/g)) if (kitNames.has(tag!) && !imported.has(tag!)) missing.push(`${key}: ${tag}`);
+    }
+    expect([...new Set(missing)]).toEqual([]);
+  });
+});

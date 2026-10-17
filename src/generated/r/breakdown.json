@@ -17,7 +17,7 @@
     {
       "path": "components/breakdown.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/breakdown\nimport { Breakdown } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Breakdown aria-label=\"Calculation\" lines={[{ id: \"a\", label: \"Delivered\", value: <Amount value={92} /> }, { id: \"b\", label: \"Goal\", operator: \"minus\", value: <Amount value={110} /> }]} result={{ id: \"r\", label: \"Balance\", value: <Amount value={-18} signDisplay=\"exceptZero\" tone=\"sign\" /> }} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/breakdown\nimport { Breakdown, Amount } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Breakdown aria-label=\"Calculation\" lines={[{ id: \"a\", label: \"Delivered\", value: <Amount value={92} /> }, { id: \"b\", label: \"Goal\", operator: \"minus\", value: <Amount value={110} /> }]} result={{ id: \"r\", label: \"Balance\", value: <Amount value={-18} signDisplay=\"exceptZero\" tone=\"sign\" /> }} />\n  );\n}\n"
     }
   ],
   "meta": {

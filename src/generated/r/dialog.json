@@ -16,7 +16,7 @@
     {
       "path": "components/dialog.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/dialog\nimport { Dialog } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">Open</Button>\n      <Dialog size=\"lg\">…</Dialog>\n    </DialogTrigger>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/dialog\nimport { Dialog, DialogTrigger, Button } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">Open</Button>\n      <Dialog size=\"lg\">…</Dialog>\n    </DialogTrigger>\n  );\n}\n"
     }
   ],
   "meta": {

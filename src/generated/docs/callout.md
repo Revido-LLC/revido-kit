@@ -159,10 +159,10 @@ Pass done and total counts from getChecklistSummary(items) to show readiness pro
     "icon": {
       "anyOf": [
         {
-          "type": "null"
+          "$ref": "#/definitions/shared1"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "type": "null"
         }
       ],
       "description": "Override the tone's glyph, or pass null for a quiet message."

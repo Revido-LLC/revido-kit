@@ -42,7 +42,7 @@ Replaces the ERP's FormattedNumberInput.
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
-| `inputMode` | `"decimal" \| "email" \| "none" \| "numeric" \| "search" \| "tel" \| "text" \| "url"` |  | Software keyboard on touch devices. Default: `decimal` when the format allows fractions, else `numeric` — chosen from the format, never the device, so the server and the browser render the same attribute (React Aria's device-based choice breaks hydration on phones and then sticks). |
+| `inputMode` | `"none" \| "text" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" \| "search"` |  | Software keyboard on touch devices. Default: `decimal` when the format allows fractions, else `numeric` — chosen from the format, never the device, so the server and the browser render the same attribute (React Aria's device-based choice breaks hydration on phones and then sticks). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `placeholder` | `string` |  | Placeholder shown while empty. |
 | `showStepper` | `boolean` | `false` | Show − / + buttons. Off by default; arrow keys and the wheel still step. |
@@ -63,7 +63,7 @@ Replaces the ERP's FormattedNumberInput.
 | `onChange` | `((value: number) => void)` |  | Handler that is called when the value changes. |
 | `render` | `DOMRenderFunction<"div", NumberFieldRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `step` | `number` |  | The amount that the input value changes with each increment or decrement "tick". |
-| `validate` | `((value: number) => true \| ValidationError)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
+| `validate` | `((value: number) => ValidationError \| true)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
 | `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
 | `value` | `number` |  | The current value (controlled). |
 
@@ -145,14 +145,14 @@ Formats and parses in the user's locale; the value stays a plain number.
     "inputMode": {
       "type": "string",
       "enum": [
-        "decimal",
-        "email",
         "none",
-        "numeric",
-        "search",
-        "tel",
         "text",
-        "url"
+        "tel",
+        "url",
+        "email",
+        "numeric",
+        "decimal",
+        "search"
       ],
       "description": "Software keyboard on touch devices. Default: `decimal` when the format allows\nfractions, else `numeric` — chosen from the format, never the device, so the\nserver and the browser render the same attribute (React Aria's device-based\nchoice breaks hydration on phones and then sticks)."
     },

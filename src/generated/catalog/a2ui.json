@@ -83,10 +83,10 @@
         "value": {
           "anyOf": [
             {
-              "type": "null"
+              "type": "number"
             },
             {
-              "type": "number"
+              "type": "null"
             }
           ],
           "description": "Major units by default. Null and undefined render fallback. Must be finite."
@@ -238,10 +238,10 @@
         "src": {
           "anyOf": [
             {
-              "type": "null"
+              "type": "string"
             },
             {
-              "type": "string"
+              "type": "null"
             }
           ],
           "description": "Image URL. With `src`/`name` and no children, the Avatar renders image + initials itself."
@@ -249,10 +249,10 @@
         "name": {
           "anyOf": [
             {
-              "type": "null"
+              "type": "string"
             },
             {
-              "type": "string"
+              "type": "null"
             }
           ],
           "description": "Person or company name: initials fallback, image alt and accessible name."
@@ -671,12 +671,12 @@
             {
               "type": "string",
               "enum": [
-                "danger",
-                "ghost",
-                "link",
-                "outline",
                 "primary",
-                "secondary"
+                "secondary",
+                "outline",
+                "ghost",
+                "danger",
+                "link"
               ]
             },
             {
@@ -690,14 +690,14 @@
             {
               "type": "string",
               "enum": [
-                "icon",
-                "icon-lg",
-                "icon-sm",
-                "icon-xs",
-                "lg",
-                "md",
+                "xs",
                 "sm",
-                "xs"
+                "md",
+                "lg",
+                "icon-xs",
+                "icon-sm",
+                "icon",
+                "icon-lg"
               ]
             },
             {
@@ -756,13 +756,13 @@
               "type": "string"
             },
             {
-              "type": "number"
-            },
-            {
               "type": "array",
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "number"
             }
           ]
         }
@@ -825,10 +825,10 @@
         "shared1": {
           "anyOf": [
             {
-              "type": "null"
+              "x-kit-unsupported": "Unresolved generic T requires an app binding."
             },
             {
-              "x-kit-unsupported": "Unresolved generic T requires an app binding."
+              "type": "null"
             }
           ]
         }
@@ -851,10 +851,10 @@
         "icon": {
           "anyOf": [
             {
-              "type": "null"
+              "$ref": "#/definitions/shared1"
             },
             {
-              "$ref": "#/definitions/shared1"
+              "type": "null"
             }
           ],
           "description": "Override the tone's glyph, or pass null for a quiet message."
@@ -1541,13 +1541,13 @@
         "selectedKey": {
           "anyOf": [
             {
-              "type": "null"
-            },
-            {
               "type": "string"
             },
             {
               "type": "number"
+            },
+            {
+              "type": "null"
             }
           ],
           "description": "The selected option id (controlled)."
@@ -1555,13 +1555,13 @@
         "defaultSelectedKey": {
           "anyOf": [
             {
-              "type": "null"
-            },
-            {
               "type": "string"
             },
             {
               "type": "number"
+            },
+            {
+              "type": "null"
             }
           ],
           "description": "The initially selected option id (uncontrolled)."
@@ -1883,14 +1883,14 @@
     "Command": {
       "type": "object",
       "properties": {
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         },
         "value": {
           "type": "string"
@@ -1934,14 +1934,14 @@
     "CommandEmpty": {
       "type": "object",
       "properties": {
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         }
       },
       "additionalProperties": false,
@@ -1951,14 +1951,14 @@
     "CommandGroup": {
       "type": "object",
       "properties": {
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         },
         "value": {
           "type": "string"
@@ -2230,14 +2230,14 @@
         "trailing": {
           "x-kit": "node"
         },
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         },
         "disabled": {
           "type": "boolean"
@@ -2253,14 +2253,14 @@
     "CommandList": {
       "type": "object",
       "properties": {
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         }
       },
       "additionalProperties": false,
@@ -2270,14 +2270,14 @@
     "CommandLoading": {
       "type": "object",
       "properties": {
+        "children": {
+          "x-kit": "node"
+        },
         "className": {
           "type": "string"
         },
         "id": {
           "type": "string"
-        },
-        "children": {
-          "x-kit": "node"
         },
         "label": {
           "type": "string",
@@ -2333,9 +2333,6 @@
         "position": {
           "anyOf": [
             {
-              "type": "null"
-            },
-            {
               "type": "object",
               "properties": {
                 "x": {
@@ -2350,6 +2347,9 @@
                 "y"
               ],
               "additionalProperties": false
+            },
+            {
+              "type": "null"
             }
           ],
           "description": "Where to open (from `useContextMenu().menuProps`); `null` = closed."
@@ -2394,11 +2394,11 @@
         "shared1": {
           "anyOf": [
             {
-              "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
-            },
-            {
               "type": "string",
               "const": "all"
+            },
+            {
+              "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
             }
           ]
         }
@@ -2829,10 +2829,10 @@
         "shared1": {
           "anyOf": [
             {
-              "type": "null"
+              "x-kit-unsupported": "Unresolved generic T requires an app binding."
             },
             {
-              "x-kit-unsupported": "Unresolved generic T requires an app binding."
+              "type": "null"
             }
           ]
         }
@@ -2957,10 +2957,10 @@
         "shared1": {
           "anyOf": [
             {
-              "type": "null"
+              "$ref": "#/definitions/shared2"
             },
             {
-              "$ref": "#/definitions/shared2"
+              "type": "null"
             }
           ]
         }
@@ -3079,12 +3079,12 @@
             {
               "type": "string",
               "enum": [
-                "danger",
-                "ghost",
-                "link",
-                "outline",
                 "primary",
-                "secondary"
+                "secondary",
+                "outline",
+                "ghost",
+                "danger",
+                "link"
               ]
             },
             {
@@ -3098,14 +3098,14 @@
             {
               "type": "string",
               "enum": [
-                "icon",
-                "icon-lg",
-                "icon-sm",
-                "icon-xs",
-                "lg",
-                "md",
+                "xs",
                 "sm",
-                "xs"
+                "md",
+                "lg",
+                "icon-xs",
+                "icon-sm",
+                "icon",
+                "icon-lg"
               ]
             },
             {
@@ -3162,13 +3162,13 @@
               "type": "string"
             },
             {
-              "type": "number"
-            },
-            {
               "type": "array",
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "number"
             }
           ]
         }
@@ -3899,9 +3899,6 @@
         "templateHeadings": {
           "anyOf": [
             {
-              "type": "null"
-            },
-            {
               "type": "array",
               "items": {
                 "type": "object",
@@ -3912,10 +3909,10 @@
                   "prompt": {
                     "anyOf": [
                       {
-                        "type": "null"
+                        "type": "string"
                       },
                       {
-                        "type": "string"
+                        "type": "null"
                       }
                     ]
                   }
@@ -3925,6 +3922,9 @@
                 ],
                 "additionalProperties": false
               }
+            },
+            {
+              "type": "null"
             }
           ],
           "description": "Create-only template headings: protect their text and show a guidance line under each. Read at mount."
@@ -4883,9 +4883,6 @@
         "templateHeadings": {
           "anyOf": [
             {
-              "type": "null"
-            },
-            {
               "type": "array",
               "items": {
                 "type": "object",
@@ -4896,10 +4893,10 @@
                   "prompt": {
                     "anyOf": [
                       {
-                        "type": "null"
+                        "type": "string"
                       },
                       {
-                        "type": "string"
+                        "type": "null"
                       }
                     ]
                   }
@@ -4909,6 +4906,9 @@
                 ],
                 "additionalProperties": false
               }
+            },
+            {
+              "type": "null"
             }
           ],
           "description": "Create-only template headings: protect their text and show a guidance line under each. Read at mount."
@@ -6629,12 +6629,12 @@
             {
               "type": "string",
               "enum": [
-                "danger",
-                "ghost",
-                "link",
-                "outline",
                 "primary",
-                "secondary"
+                "secondary",
+                "outline",
+                "ghost",
+                "danger",
+                "link"
               ]
             },
             {
@@ -7808,12 +7808,12 @@
             {
               "type": "string",
               "enum": [
-                "danger",
-                "ghost",
-                "link",
-                "outline",
                 "primary",
-                "secondary"
+                "secondary",
+                "outline",
+                "ghost",
+                "danger",
+                "link"
               ]
             },
             {
@@ -7826,14 +7826,14 @@
             {
               "type": "string",
               "enum": [
-                "icon",
-                "icon-lg",
-                "icon-sm",
-                "icon-xs",
-                "lg",
-                "md",
+                "xs",
                 "sm",
-                "xs"
+                "md",
+                "lg",
+                "icon-xs",
+                "icon-sm",
+                "icon",
+                "icon-lg"
               ]
             },
             {
@@ -7891,13 +7891,13 @@
               "type": "string"
             },
             {
-              "type": "number"
-            },
-            {
               "type": "array",
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "number"
             }
           ]
         }
@@ -8253,13 +8253,13 @@
               "type": "string"
             },
             {
-              "type": "number"
-            },
-            {
               "type": "array",
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "number"
             }
           ]
         }
@@ -8469,13 +8469,13 @@
               "type": "string"
             },
             {
-              "type": "number"
-            },
-            {
               "type": "array",
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "number"
             }
           ]
         }
@@ -8563,10 +8563,10 @@
         "count": {
           "anyOf": [
             {
-              "type": "string"
+              "type": "number"
             },
             {
-              "type": "number"
+              "type": "string"
             }
           ]
         },
@@ -8593,10 +8593,10 @@
             "value": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "number"
                 },
                 {
-                  "type": "number"
+                  "type": "string"
                 }
               ]
             },
@@ -9014,10 +9014,10 @@
         "count": {
           "anyOf": [
             {
-              "type": "string"
+              "type": "number"
             },
             {
-              "type": "number"
+              "type": "string"
             }
           ],
           "description": "Optional count badge text."
@@ -9093,11 +9093,11 @@
         "shared1": {
           "anyOf": [
             {
-              "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
-            },
-            {
               "type": "string",
               "const": "all"
+            },
+            {
+              "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
             }
           ]
         }
@@ -9119,27 +9119,27 @@
           "type": "string",
           "enum": [
             "bottom",
-            "bottom end",
             "bottom left",
             "bottom right",
             "bottom start",
-            "end",
-            "end bottom",
-            "end top",
-            "left",
-            "left bottom",
-            "left top",
-            "right",
-            "right bottom",
-            "right top",
-            "start",
-            "start bottom",
-            "start top",
+            "bottom end",
             "top",
-            "top end",
             "top left",
             "top right",
-            "top start"
+            "top start",
+            "top end",
+            "left",
+            "left top",
+            "left bottom",
+            "start",
+            "start top",
+            "start bottom",
+            "right",
+            "right top",
+            "right bottom",
+            "end",
+            "end top",
+            "end bottom"
           ],
           "description": "Popover placement relative to the trigger. Default `bottom start`."
         },
@@ -9185,11 +9185,11 @@
         "shared1": {
           "anyOf": [
             {
-              "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
-            },
-            {
               "type": "string",
               "const": "all"
+            },
+            {
+              "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
             }
           ]
         }
@@ -9469,11 +9469,11 @@
         "shared1": {
           "anyOf": [
             {
-              "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
-            },
-            {
               "type": "string",
               "const": "all"
+            },
+            {
+              "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
             }
           ]
         }
@@ -9755,14 +9755,14 @@
         "inputMode": {
           "type": "string",
           "enum": [
-            "decimal",
-            "email",
             "none",
-            "numeric",
-            "search",
-            "tel",
             "text",
-            "url"
+            "tel",
+            "url",
+            "email",
+            "numeric",
+            "decimal",
+            "search"
           ],
           "description": "Software keyboard on touch devices. Default: `decimal` when the format allows\nfractions, else `numeric` — chosen from the format, never the device, so the\nserver and the browser render the same attribute (React Aria's device-based\nchoice breaks hydration on phones and then sticks)."
         },
@@ -10918,12 +10918,12 @@
             {
               "type": "string",
               "enum": [
-                "danger",
-                "ghost",
-                "link",
-                "outline",
                 "primary",
-                "secondary"
+                "secondary",
+                "outline",
+                "ghost",
+                "danger",
+                "link"
               ]
             },
             {
@@ -10937,14 +10937,14 @@
             {
               "type": "string",
               "enum": [
-                "icon",
-                "icon-lg",
-                "icon-sm",
-                "icon-xs",
-                "lg",
-                "md",
+                "xs",
                 "sm",
-                "xs"
+                "md",
+                "lg",
+                "icon-xs",
+                "icon-sm",
+                "icon",
+                "icon-lg"
               ]
             },
             {
@@ -11001,13 +11001,13 @@
               "type": "string"
             },
             {
-              "type": "number"
-            },
-            {
               "type": "array",
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "number"
             }
           ]
         }
@@ -11370,10 +11370,10 @@
         "value": {
           "anyOf": [
             {
-              "type": "null"
+              "type": "number"
             },
             {
-              "type": "number"
+              "type": "null"
             }
           ]
         },
@@ -11420,6 +11420,9 @@
           "items": {
             "anyOf": [
               {
+                "$ref": "#/definitions/shared1"
+              },
+              {
                 "type": "object",
                 "properties": {
                   "id": {
@@ -11440,9 +11443,6 @@
                   "options"
                 ],
                 "additionalProperties": false
-              },
-              {
-                "$ref": "#/definitions/shared1"
               }
             ]
           },
@@ -11824,10 +11824,10 @@
         "shared13": {
           "anyOf": [
             {
-              "type": "null"
+              "type": "string"
             },
             {
-              "type": "string"
+              "type": "null"
             }
           ],
           "description": "Selected id or null in single mode; string[] in multiple mode."
@@ -12130,10 +12130,10 @@
         "value": {
           "anyOf": [
             {
-              "type": "null"
+              "type": "string"
             },
             {
-              "type": "string"
+              "type": "null"
             }
           ],
           "description": "The selected value (controlled)."
@@ -12141,10 +12141,10 @@
         "defaultValue": {
           "anyOf": [
             {
-              "type": "null"
+              "type": "string"
             },
             {
-              "type": "string"
+              "type": "null"
             }
           ],
           "description": "The initially selected value (uncontrolled)."
@@ -12331,10 +12331,10 @@
         "shared1": {
           "anyOf": [
             {
-              "type": "null"
+              "$ref": "#/definitions/shared2"
             },
             {
-              "$ref": "#/definitions/shared2"
+              "type": "null"
             }
           ]
         }
@@ -13055,11 +13055,11 @@
         "className": {
           "type": "string"
         },
-        "disabled": {
-          "type": "boolean"
-        },
         "id": {
           "type": "string"
+        },
+        "disabled": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false,
@@ -13075,11 +13075,11 @@
         "className": {
           "type": "string"
         },
-        "disabled": {
-          "type": "boolean"
-        },
         "id": {
           "type": "string"
+        },
+        "disabled": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false,
@@ -13561,13 +13561,13 @@
         "selectedKey": {
           "anyOf": [
             {
-              "type": "null"
-            },
-            {
               "type": "string"
             },
             {
               "type": "number"
+            },
+            {
+              "type": "null"
             }
           ],
           "description": "The selected option id (controlled). `null` = nothing selected."
@@ -13575,13 +13575,13 @@
         "defaultSelectedKey": {
           "anyOf": [
             {
-              "type": "null"
-            },
-            {
               "type": "string"
             },
             {
               "type": "number"
+            },
+            {
+              "type": "null"
             }
           ],
           "description": "The initially selected option id (uncontrolled)."
@@ -14242,12 +14242,12 @@
             {
               "type": "string",
               "enum": [
-                "danger",
-                "ghost",
-                "link",
-                "outline",
                 "primary",
-                "secondary"
+                "secondary",
+                "outline",
+                "ghost",
+                "danger",
+                "link"
               ]
             },
             {
@@ -14261,14 +14261,14 @@
             {
               "type": "string",
               "enum": [
-                "icon",
-                "icon-lg",
-                "icon-sm",
-                "icon-xs",
-                "lg",
-                "md",
+                "xs",
                 "sm",
-                "xs"
+                "md",
+                "lg",
+                "icon-xs",
+                "icon-sm",
+                "icon",
+                "icon-lg"
               ]
             },
             {
@@ -14325,13 +14325,13 @@
               "type": "string"
             },
             {
-              "type": "number"
-            },
-            {
               "type": "array",
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "number"
             }
           ]
         }
@@ -15165,6 +15165,9 @@
         "icon": {
           "anyOf": [
             {
+              "$ref": "#/definitions/shared1"
+            },
+            {
               "type": "object",
               "properties": {
                 "propTypes": {
@@ -15198,9 +15201,6 @@
                 }
               },
               "additionalProperties": false
-            },
-            {
-              "$ref": "#/definitions/shared1"
             }
           ],
           "description": "Optional leading icon next to the label."
@@ -16066,13 +16066,13 @@
               "type": "string"
             },
             {
-              "type": "number"
-            },
-            {
               "type": "array",
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "number"
             }
           ]
         }
@@ -16644,27 +16644,27 @@
           "type": "string",
           "enum": [
             "bottom",
-            "bottom end",
             "bottom left",
             "bottom right",
             "bottom start",
-            "end",
-            "end bottom",
-            "end top",
-            "left",
-            "left bottom",
-            "left top",
-            "right",
-            "right bottom",
-            "right top",
-            "start",
-            "start bottom",
-            "start top",
+            "bottom end",
             "top",
-            "top end",
             "top left",
             "top right",
-            "top start"
+            "top start",
+            "top end",
+            "left",
+            "left top",
+            "left bottom",
+            "start",
+            "start top",
+            "start bottom",
+            "right",
+            "right top",
+            "right bottom",
+            "end",
+            "end top",
+            "end bottom"
           ],
           "description": "Default `top`.",
           "default": "top"

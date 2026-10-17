@@ -42,7 +42,7 @@ DatePicker, which opens this in a popover. Values are
 | `className` | `string` |  |  |
 | `errorMessage` | `string` |  | Shown under the grid while the value is invalid. |
 | `showFooter` | `boolean` | `true` | The "Today" button and selection summary under the grid. Default true. |
-| `visibleMonths` | `3 \| 1 \| 2` | `1` | Months shown side by side (1–3). Default 1. |
+| `visibleMonths` | `1 \| 2 \| 3` | `1` | Months shown side by side (1–3). Default 1. |
 | `createCalendar` | `((identifier: CalendarIdentifier) => Calendar)` |  | A function to create a new [Calendar](https://react-spectrum.adobe.com/internationalized/date/Calendar.html) object for a given calendar identifier. If not provided, the `createCalendar` function from `@internationalized/date` will be used. |
 | `defaultValue` | `T` |  | The default value (uncontrolled). |
 | `onChange` | `((value: MappedDateValue<T>) => void)` |  | Handler that is called when the value changes. |
@@ -182,10 +182,10 @@ A literal starting point; bind selection and validation in the consuming app.
     "shared1": {
       "anyOf": [
         {
-          "type": "null"
+          "x-kit-unsupported": "Unresolved generic T requires an app binding."
         },
         {
-          "x-kit-unsupported": "Unresolved generic T requires an app binding."
+          "type": "null"
         }
       ]
     }

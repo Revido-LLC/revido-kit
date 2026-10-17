@@ -49,7 +49,7 @@ navigation lists (use links).
 | `triggerRef` | `RefObject<Element>` |  | Anchor for a custom trigger, such as the overflow segment in a TabList. |
 | `autoFocus` | `boolean \| FocusStrategy` |  | Where the focus should be set. |
 | `children` | `ReactNode \| ((item: T) => ReactNode)` |  | The contents of the collection. |
-| `defaultSelectedKeys` | `Iterable<Key> \| "all"` |  | The initial selected keys in the collection (uncontrolled). |
+| `defaultSelectedKeys` | `"all" \| Iterable<Key>` |  | The initial selected keys in the collection (uncontrolled). |
 | `dependencies` | `readonly any[]` |  | Values that should invalidate the item cache when using dynamic collections. |
 | `disabledKeys` | `Iterable<Key>` |  | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
 | `disallowEmptySelection` | `boolean` |  | Whether the collection allows empty selection. |
@@ -59,7 +59,7 @@ navigation lists (use links).
 | `onClose` | `(() => void)` |  | Handler that is called when the menu should close after selecting an item. |
 | `render` | `DOMRenderFunction<"div", MenuRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `renderEmptyState` | `(() => ReactNode)` |  | Provides content to display when there are no items in the menu. |
-| `selectedKeys` | `Iterable<Key> \| "all"` |  | The currently selected keys in the collection (controlled). |
+| `selectedKeys` | `"all" \| Iterable<Key>` |  | The currently selected keys in the collection (controlled). |
 | `selectionMode` | `SelectionMode` |  | The type of selection that is allowed in the collection. |
 | `shouldCloseOnSelect` | `boolean` |  | Whether the menu should close when the menu item is selected. |
 | `shouldFocusWrap` | `boolean` |  | Whether keyboard navigation is circular. |
@@ -175,27 +175,27 @@ Static component anatomy; bind events in the consuming app.
       "type": "string",
       "enum": [
         "bottom",
-        "bottom end",
         "bottom left",
         "bottom right",
         "bottom start",
-        "end",
-        "end bottom",
-        "end top",
-        "left",
-        "left bottom",
-        "left top",
-        "right",
-        "right bottom",
-        "right top",
-        "start",
-        "start bottom",
-        "start top",
+        "bottom end",
         "top",
-        "top end",
         "top left",
         "top right",
-        "top start"
+        "top start",
+        "top end",
+        "left",
+        "left top",
+        "left bottom",
+        "start",
+        "start top",
+        "start bottom",
+        "right",
+        "right top",
+        "right bottom",
+        "end",
+        "end top",
+        "end bottom"
       ],
       "description": "Popover placement relative to the trigger. Default `bottom start`."
     },
@@ -241,11 +241,11 @@ Static component anatomy; bind events in the consuming app.
     "shared1": {
       "anyOf": [
         {
-          "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
-        },
-        {
           "type": "string",
           "const": "all"
+        },
+        {
+          "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
         }
       ]
     }

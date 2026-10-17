@@ -56,7 +56,7 @@ children, exactly like the old Radix wrapper.
 | `isRequired` | `boolean` |  | Whether user input is required on the input before form submission. |
 | `name` | `string` |  | The name of the input element, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname). |
 | `render` | `DOMRenderFunction<"div", RadioGroupRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
-| `validate` | `((value: string) => true \| ValidationError)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
+| `validate` | `((value: string) => ValidationError \| true)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
 | `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
 
 ## Examples
@@ -158,10 +158,10 @@ Static component anatomy; bind events in the consuming app.
     "value": {
       "anyOf": [
         {
-          "type": "null"
+          "type": "string"
         },
         {
-          "type": "string"
+          "type": "null"
         }
       ],
       "description": "The selected value (controlled)."
@@ -169,10 +169,10 @@ Static component anatomy; bind events in the consuming app.
     "defaultValue": {
       "anyOf": [
         {
-          "type": "null"
+          "type": "string"
         },
         {
-          "type": "string"
+          "type": "null"
         }
       ],
       "description": "The initially selected value (uncontrolled)."

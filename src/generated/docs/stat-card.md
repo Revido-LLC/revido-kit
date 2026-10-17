@@ -83,6 +83,9 @@ interactive cards (use `Card variant="interactive"`).
     "icon": {
       "anyOf": [
         {
+          "$ref": "#/definitions/shared1"
+        },
+        {
           "type": "object",
           "properties": {
             "propTypes": {
@@ -116,9 +119,6 @@ interactive cards (use `Card variant="interactive"`).
             }
           },
           "additionalProperties": false
-        },
-        {
-          "$ref": "#/definitions/shared1"
         }
       ],
       "description": "Optional leading icon next to the label."
@@ -160,8 +160,8 @@ interactive cards (use `Card variant="interactive"`).
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `icon` — Function/render prop requires application code; it is not a literal or binding.
 - `icon.propTypes` — any has no JSON value contract.
 - `icon.contextType` — Function/render prop requires application code; it is not a literal or binding.
 - `icon.getDerivedStateFromProps` — Function/render prop requires application code; it is not a literal or binding.
 - `icon.getDerivedStateFromError` — Function/render prop requires application code; it is not a literal or binding.
-- `icon` — Function/render prop requires application code; it is not a literal or binding.

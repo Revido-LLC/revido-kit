@@ -166,13 +166,13 @@ Position an icon over the padding; prefer SearchField for real search.
           "type": "string"
         },
         {
-          "type": "number"
-        },
-        {
           "type": "array",
           "items": {
             "type": "string"
           }
+        },
+        {
+          "type": "number"
         }
       ]
     }

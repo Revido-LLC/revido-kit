@@ -54,6 +54,16 @@ describe("propsToJsonSchema", () => {
     expect(properties?.backward).toEqual({ type: "string", enum: ["cacheY", "cacheX"] });
   });
 
+  it("lists cva variants in config order", () => {
+    expect(fixture("CvaVariants").schema.properties?.tone).toEqual({ anyOf: [{ type: "string", enum: ["warm", "cold", "neutral"] }, { type: "null" }] });
+  });
+
+  it("orders non-literal union members and number literals as the declaration spells them", () => {
+    const { properties } = fixture("MixedOrder").schema;
+    expect(properties?.value?.anyOf?.map((entry) => entry.type)).toEqual(["array", "object", "string"]);
+    expect(properties?.size).toEqual({ type: "number", enum: [3, 1, 2] });
+  });
+
   it("extracts a concrete generic constraint without inventing a schema for unconstrained generics", () => {
     expect(fixture("ConstrainedProps").schema).toMatchObject({ properties: { value: { type: "string" }, label: { type: "string" } }, required: ["value"] });
     expect(fixture("GenericProps").schema["x-kit-unsupported"]).toMatch(/generic/i);

@@ -1,7 +1,7 @@
 import ts from "typescript";
 import type { JSONSchema7, ManifestComponent } from "../../src/manifest/types";
 import { blockedPropReason } from "../../src/manifest/prop-policy";
-import { literalComparator, sortPropsBySource, type LiteralComparator } from "./source-order";
+import { literalKey, memberComparator, sortPropsBySource, sourceDeclarations, typeComparator, type MemberComparator } from "./source-order";
 
 export interface PropsSchemaResult {
   schema: JSONSchema7;
@@ -91,13 +91,14 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
     return reactNode;
   };
   let visited = 0;
-  // Literal order follows the declaration of the prop being converted, never the checker's type ids.
-  let compareLiterals: LiteralComparator = literalComparator(checker, undefined);
+  // Union order follows the declaration of the prop being converted, never the checker's type ids.
+  let compareMembers: MemberComparator = memberComparator(checker, undefined);
   const underProp = <T,>(prop: ts.Symbol, run: () => T): T => {
-    const saved = compareLiterals;
-    compareLiterals = literalComparator(checker, prop.valueDeclaration ?? prop.declarations?.[0]);
-    try { return run(); } finally { compareLiterals = saved; }
+    const saved = compareMembers;
+    compareMembers = memberComparator(checker, sourceDeclarations(prop));
+    try { return run(); } finally { compareMembers = saved; }
   };
+  const byLiteral = (a: string | number, b: string | number) => compareMembers(literalKey(a), literalKey(b));
   const cache = new Map<ts.Type, JSONSchema7>();
   const convert = (value: ts.Type, path: string, ancestors: ts.Type[] = []): JSONSchema7 => {
     // Unions are never cached: their member order depends on the declaring prop.
@@ -135,7 +136,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
     if (value.flags & ts.TypeFlags.Boolean) return { type: "boolean" };
     if (value.flags & ts.TypeFlags.Null) return { type: "null" };
     if (value.isUnion()) {
-      const parts = withoutUndefined(value);
+      const parts = withoutUndefined(value).sort(typeComparator(checker, compareMembers));
       if (parts.length === 1) return convert(parts[0]!, path, ancestors);
       for (const primitive of ["string", "number"] as const) {
         const broad = parts.find((part) => openPrimitive(part) === primitive);
@@ -149,11 +150,11 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
         return others.length ? { anyOf: [{ "x-kit": "node" }, ...others.map((part) => convert(part, path, next))] } : { "x-kit": "node" };
       }
       if (parts.every((part) => part.flags & ts.TypeFlags.BooleanLiteral)) return { type: "boolean" };
-      if (parts.every((part) => part.flags & ts.TypeFlags.StringLiteral)) return { type: "string", enum: parts.map((part) => (part as ts.StringLiteralType).value).sort(compareLiterals) };
-      if (parts.every((part) => part.flags & ts.TypeFlags.NumberLiteral)) return { type: "number", enum: parts.map((part) => (part as ts.NumberLiteralType).value).sort(compareLiterals) };
+      if (parts.every((part) => part.flags & ts.TypeFlags.StringLiteral)) return { type: "string", enum: parts.map((part) => (part as ts.StringLiteralType).value).sort(byLiteral) };
+      if (parts.every((part) => part.flags & ts.TypeFlags.NumberLiteral)) return { type: "number", enum: parts.map((part) => (part as ts.NumberLiteralType).value).sort(byLiteral) };
       const strings = parts.filter((part) => part.flags & ts.TypeFlags.StringLiteral);
       const schemas = strings.length > 1
-        ? [{ type: "string" as const, enum: strings.map((part) => (part as ts.StringLiteralType).value).sort(compareLiterals) }, ...parts.filter((part) => !(part.flags & ts.TypeFlags.StringLiteral)).map((part) => convert(part, path, next))]
+        ? [{ type: "string" as const, enum: strings.map((part) => (part as ts.StringLiteralType).value).sort(byLiteral) }, ...parts.filter((part) => !(part.flags & ts.TypeFlags.StringLiteral)).map((part) => convert(part, path, next))]
         : parts.map((part) => convert(part, path, next));
       const keys = Object.keys(schemas[0]?.properties ?? {});
       const discriminated = keys.some((key) => schemas.every((entry) => entry.properties?.[key]?.const !== undefined) && new Set(schemas.map((entry) => entry.properties?.[key]?.const)).size === schemas.length);
@@ -210,8 +211,10 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
     }
   }
   const required: string[] = [];
+  // Branches of a props union follow the parameter's declaration, like any other union.
+  const propsParts = props.isUnion() ? [...props.types].sort(typeComparator(checker, memberComparator(checker, parameter?.valueDeclaration))) : [props];
   const allProps = new Map<string, ts.Symbol>();
-  for (const part of props.isUnion() ? props.types : [props]) {
+  for (const part of propsParts) {
     for (const prop of checker.getPropertiesOfType(part)) if (!allProps.has(prop.name)) allProps.set(prop.name, prop);
   }
   // Re-key in declaration order: checker order follows type ids and shifts when other components change.
@@ -309,7 +312,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
   }
   if (props.isUnion()) {
     for (const event of result.events) {
-      const payloads = props.types.flatMap((part) => {
+      const payloads = propsParts.flatMap((part) => {
         const prop = checker.getPropertyOfType(part, event.name);
         const signature = prop && withoutUndefined(propType(prop))[0]?.getCallSignatures()[0];
         if (!signature) return [];
@@ -320,7 +323,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
       const unique = [...new Map(payloads.map((schema) => [JSON.stringify(schema), schema])).values()];
       if (unique.length > 1) event.payload = { anyOf: unique };
     }
-    const branches = props.types.map((part) => {
+    const branches = propsParts.map((part) => {
       const properties: Record<string, JSONSchema7> = {};
       const branchRequired: string[] = [];
       for (const prop of sortPropsBySource(checker.getPropertiesOfType(part))) {

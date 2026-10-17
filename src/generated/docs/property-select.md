@@ -52,7 +52,7 @@ and tooltip; open options keep their usual labels and selection behavior.
 |---|---|---|---|
 | `label` (required) | `string` |  | Accessible name and tooltip. |
 | `onChange` (required) | `((id: string \| null) => void) \| ((ids: string[]) => void)` |  | Receives an id or null in single mode; selected ids as string[] in multiple mode. |
-| `options` (required) | `(OptionSection \| Option)[]` |  | Each option's leading is its value visual, shared by the closed chip and list. |
+| `options` (required) | `(Option \| OptionSection)[]` |  | Each option's leading is its value visual, shared by the closed chip and list. |
 | `value` (required) | `string \| string[] \| null` |  | Selected id or null in single mode; string[] in multiple mode. Selected ids in display order; the chip shows the first value and +N overflow. |
 | `allowNone` | `boolean` | `false` | Offer a neutral None choice. Clearing returns null (single) or [] (multiple). |
 | `className` | `string` |  |  |
@@ -772,6 +772,9 @@ export default function CompactControls() {
       "items": {
         "anyOf": [
           {
+            "$ref": "#/definitions/shared1"
+          },
+          {
             "type": "object",
             "properties": {
               "id": {
@@ -792,9 +795,6 @@ export default function CompactControls() {
               "options"
             ],
             "additionalProperties": false
-          },
-          {
-            "$ref": "#/definitions/shared1"
           }
         ]
       },
@@ -1176,10 +1176,10 @@ export default function CompactControls() {
     "shared13": {
       "anyOf": [
         {
-          "type": "null"
+          "type": "string"
         },
         {
-          "type": "string"
+          "type": "null"
         }
       ],
       "description": "Selected id or null in single mode; string[] in multiple mode."
@@ -1206,10 +1206,10 @@ export default function CompactControls() {
         {
           "anyOf": [
             {
-              "type": "null"
+              "type": "string"
             },
             {
-              "type": "string"
+              "type": "null"
             }
           ]
         },

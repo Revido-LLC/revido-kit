@@ -132,10 +132,10 @@ Static component anatomy; bind events in the consuming app.
     "src": {
       "anyOf": [
         {
-          "type": "null"
+          "type": "string"
         },
         {
-          "type": "string"
+          "type": "null"
         }
       ],
       "description": "Image URL. With `src`/`name` and no children, the Avatar renders image + initials itself."
@@ -143,10 +143,10 @@ Static component anatomy; bind events in the consuming app.
     "name": {
       "anyOf": [
         {
-          "type": "null"
+          "type": "string"
         },
         {
-          "type": "string"
+          "type": "null"
         }
       ],
       "description": "Person or company name: initials fallback, image alt and accessible name."

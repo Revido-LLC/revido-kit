@@ -36,7 +36,7 @@ Don't nest cards, and don't use one just to add a border around a list
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `accent` | `{ color: string; width?: 3 \| 2; }` |  | Stored entity-identification edge. Width 2 or 3 uses the existing border scale. |
+| `accent` | `{ color: string; width?: 2 \| 3; }` |  | Stored entity-identification edge. Width 2 or 3 uses the existing border scale. |
 | `colors` | `{ background: string; foreground: string; }` |  | Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens. |
 | `variant` | `"default" \| "interactive"` | `"default"` |  |
 | `children` | `ReactNode` |  |  |

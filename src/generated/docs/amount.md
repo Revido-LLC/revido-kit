@@ -98,10 +98,10 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
     "value": {
       "anyOf": [
         {
-          "type": "null"
+          "type": "number"
         },
         {
-          "type": "number"
+          "type": "null"
         }
       ],
       "description": "Major units by default. Null and undefined render fallback. Must be finite."

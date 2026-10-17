@@ -291,9 +291,6 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
     "templateHeadings": {
       "anyOf": [
         {
-          "type": "null"
-        },
-        {
           "type": "array",
           "items": {
             "type": "object",
@@ -304,10 +301,10 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
               "prompt": {
                 "anyOf": [
                   {
-                    "type": "null"
+                    "type": "string"
                   },
                   {
-                    "type": "string"
+                    "type": "null"
                   }
                 ]
               }
@@ -317,6 +314,9 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
             ],
             "additionalProperties": false
           }
+        },
+        {
+          "type": "null"
         }
       ],
       "description": "Create-only template headings: protect their text and show a guidance line under each. Read at mount."

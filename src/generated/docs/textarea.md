@@ -129,13 +129,13 @@ For new forms with a label and validation, use `<TextField multiline>`.
           "type": "string"
         },
         {
-          "type": "number"
-        },
-        {
           "type": "array",
           "items": {
             "type": "string"
           }
+        },
+        {
+          "type": "number"
         }
       ]
     }

@@ -49,8 +49,8 @@ props merged in. That keeps it usable both inside React Aria triggers
 | `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. |
 | `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
-| `size` | `"icon" \| "icon-lg" \| "icon-sm" \| "icon-xs" \| "lg" \| "md" \| "sm" \| "xs"` | `"md"` |  |
-| `variant` | `"danger" \| "ghost" \| "link" \| "outline" \| "primary" \| "secondary"` | `"primary"` |  |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` |  |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "danger" \| "link"` | `"primary"` |  |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
 
@@ -195,12 +195,12 @@ Static component anatomy; bind events in the consuming app.
         {
           "type": "string",
           "enum": [
-            "danger",
-            "ghost",
-            "link",
-            "outline",
             "primary",
-            "secondary"
+            "secondary",
+            "outline",
+            "ghost",
+            "danger",
+            "link"
           ]
         },
         {
@@ -214,14 +214,14 @@ Static component anatomy; bind events in the consuming app.
         {
           "type": "string",
           "enum": [
-            "icon",
-            "icon-lg",
-            "icon-sm",
-            "icon-xs",
-            "lg",
-            "md",
+            "xs",
             "sm",
-            "xs"
+            "md",
+            "lg",
+            "icon-xs",
+            "icon-sm",
+            "icon",
+            "icon-lg"
           ]
         },
         {
@@ -280,13 +280,13 @@ Static component anatomy; bind events in the consuming app.
           "type": "string"
         },
         {
-          "type": "number"
-        },
-        {
           "type": "array",
           "items": {
             "type": "string"
           }
+        },
+        {
+          "type": "number"
         }
       ]
     }

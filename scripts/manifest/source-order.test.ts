@@ -1,6 +1,6 @@
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { literalComparator, sortLiteralRuns, sortPropsBySource } from "./source-order";
+import { literalComparator, literalKey, memberComparator, sortPropsBySource, sortUnionText, sourceDeclarations } from "./source-order";
 
 function declarationOf(source: string, name: string) {
   const file = ts.createSourceFile("props.ts", source, ts.ScriptTarget.Latest, true);
@@ -9,7 +9,7 @@ function declarationOf(source: string, name: string) {
   host.getSourceFile = (fileName, ...rest) => (fileName === "props.ts" ? file : original(fileName, ...rest));
   const checker = ts.createProgram(["props.ts"], { noLib: true }, host).getTypeChecker();
   let found: ts.Declaration | undefined;
-  const visit = (node: ts.Node) => { if (ts.isPropertySignature(node) && node.name.getText() === name) found = node; ts.forEachChild(node, visit); };
+  const visit = (node: ts.Node) => { if ((ts.isPropertySignature(node) || ts.isPropertyAssignment(node)) && node.name.getText() === name) found = node; ts.forEachChild(node, visit); };
   visit(file);
   return { checker, declaration: found };
 }
@@ -21,10 +21,50 @@ describe("literal ordering", () => {
     expect(["neutral", "cold", "extra", "warm", "alpha"].sort(compare)).toEqual(["warm", "cold", "neutral", "alpha", "extra"]);
   });
 
-  it("sorts printed literal runs without touching other text", () => {
-    const compare = literalComparator(ts.createProgram([], {}).getTypeChecker(), undefined);
-    expect(sortLiteralRuns(`"b" | "a" | undefined`, compare)).toBe(`"a" | "b" | undefined`);
-    expect(sortLiteralRuns(`Array<"y" | "x"> | string`, compare)).toBe(`Array<"x" | "y"> | string`);
+  it("follows a cva config's key order for variants it declares", () => {
+    const { checker, declaration } = declarationOf(`const config = { variants: { tone: { warm: "", cold: "", "very-cold": "" } } };`, "tone");
+    expect(["very-cold", "cold", "warm"].sort(literalComparator(checker, declaration))).toEqual(["warm", "cold", "very-cold"]);
+  });
+
+  it("joins the single members that several union branches declare, in source order", () => {
+    const { checker, declaration } = declarationOf(`interface P { props: { mode?: "single"; value: string } | { mode: "multiple"; value: string[] } }`, "props");
+    const union = checker.getTypeAtLocation((declaration as ts.PropertySignature).type!);
+    const mode = checker.getPropertyOfType(union, "mode")!;
+    expect(["multiple", "single"].sort(literalComparator(checker, sourceDeclarations(mode)))).toEqual(["single", "multiple"]);
+  });
+
+  it("follows an indexed access to the property that spells the union", () => {
+    const { checker, declaration } = declarationOf(`interface Base { children: "z" | "a" } interface P { children: Base["children"] }`, "children");
+    // declarationOf finds the last "children" signature: the one in P.
+    expect(["a", "z"].sort(literalComparator(checker, declaration))).toEqual(["z", "a"]);
+  });
+
+  it("puts null and undefined last, after unspelled members", () => {
+    const { checker, declaration } = declarationOf(`interface P { value?: null | "b" | "a" }`, "value");
+    expect(["undefined", "null", literalKey("a"), literalKey("b"), "string"].sort(memberComparator(checker, declaration))).toEqual(['"b"', '"a"', "string", "null", "undefined"]);
+  });
+});
+
+describe("printed union order", () => {
+  const unspelled = memberComparator(ts.createProgram([], {}).getTypeChecker(), undefined);
+
+  it("orders every member, literal or not, as the declaration spells it", () => {
+    const { checker, declaration } = declarationOf(`interface Icon { x: 1 } type Name = "info" | "bell"; interface P { icon: Name | Icon | "search"; size: 1 | 2 | 3; width: { value: 3 | 2 }[] }`, "icon");
+    const compare = memberComparator(checker, declaration);
+    expect(sortUnionText(`"bell" | "search" | Icon | "info" | undefined`, compare)).toBe(`"info" | "bell" | Icon | "search" | undefined`);
+  });
+
+  it("reorders unions nested in arrays, objects and function types", () => {
+    const { checker, declaration } = declarationOf(`interface E { e: 1 } interface P { size: { width?: 1 | 2 | 3; check: (value: string) => E | true }[] }`, "size");
+    const compare = memberComparator(checker, declaration);
+    expect(sortUnionText(`{ width?: 3 | 1 | 2; check: (value: string) => true | E; }[]`, compare)).toBe(`{ width?: 1 | 2 | 3; check: (value: string) => E | true; }[]`);
+  });
+
+  it("falls back to alphabetical (numbers numerically) and leaves unparsable text alone", () => {
+    expect(sortUnionText(`"b" | "a" | undefined`, unspelled)).toBe(`"a" | "b" | undefined`);
+    expect(sortUnionText(`Array<"y" | "x"> | string`, unspelled)).toBe(`Array<"x" | "y"> | string`);
+    expect(sortUnionText(`10 | 9 | null | string | Date`, unspelled)).toBe(`9 | 10 | Date | string | null`);
+    expect(sortUnionText(`"b" | "a…`, unspelled)).toBe(`"b" | "a…`);
   });
 });
 

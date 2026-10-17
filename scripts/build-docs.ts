@@ -18,7 +18,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
 import type { Control, Example, ExamplesMeta } from "../src/lib/examples";
-import { literalComparator, sortLiteralRuns, sortPropsBySource } from "./manifest/source-order";
+import { memberComparator, sortPropsBySource, sortUnionText, sourceDeclarations } from "./manifest/source-order";
 import { literalValue, propsToJsonSchema, type PropsSchemaResult } from "./manifest/props-schema";
 import { buildManifest, renderCatalogs } from "./manifest/build-manifest";
 import { loadActionDeclarations } from "./manifest/action-declarations";
@@ -270,7 +270,7 @@ export function extractComponentTypes(names: string[]): Map<string, ComponentTyp
     if (propsType) {
       const defaults = sourceDefaults(decl);
       for (const prop of propsOfType(propsType, checker)) {
-        const propDecl = prop.valueDeclaration ?? prop.declarations?.[0];
+        const propDecl = sourceDeclarations(prop)[0];
         const file = propDecl?.getSourceFile().fileName ?? "";
         const source: PropDoc["source"] = file.includes("/node_modules/")
           ? ARIA_SOURCE.test(file)
@@ -282,11 +282,11 @@ export function extractComponentTypes(names: string[]): Map<string, ComponentTyp
         if (source === "react-aria" && ARIA_NOISE.test(prop.name)) continue;
         const optional = (prop.flags & ts.SymbolFlags.Optional) !== 0;
         const propType = propDecl ? checker.getTypeOfSymbolAtLocation(prop, propDecl) : checker.getTypeOfSymbol(prop);
-        const typeText = sortLiteralRuns(checker.typeToString(
+        const typeText = sortUnionText(checker.typeToString(
           propType,
           undefined,
           ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope,
-        ), literalComparator(checker, propDecl));
+        ), memberComparator(checker, sourceDeclarations(prop)));
         const deprecated = tagText(prop, checker, "deprecated");
         props.push({
           name: prop.name,

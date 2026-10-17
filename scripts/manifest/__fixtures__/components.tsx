@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 
 interface InheritedButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Kit intent. */
@@ -67,3 +68,9 @@ interface BranchSource { "aria-first": string; "aria-second": string; "aria-thir
 export function BranchOrder(_props: ({ mode: "picked" } & Pick<BranchSource, "aria-third" | "aria-second" | "aria-first" | "branchThird" | "branchSecond" | "branchFirst">) | { mode: "plain" }) { return null; }
 /** Two props share one interned union type but spell its members in opposite orders. */
 export function SharedUnion(_props: { forward?: "cacheX" | "cacheY"; backward?: "cacheY" | "cacheX" }) { return null; }
+
+const fixtureVariants = cva("", { variants: { tone: { warm: "", cold: "", neutral: "" } } });
+/** Variant literals come from the cva config, which spells them as object keys. */
+export function CvaVariants(_props: VariantProps<typeof fixtureVariants>) { return null; }
+/** A mixed union whose non-literal members the checker orders by type id. */
+export function MixedOrder(_props: { value?: number[] | { label: string } | string; size?: 3 | 1 | 2 }) { return null; }

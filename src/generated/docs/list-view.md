@@ -38,7 +38,7 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 | `className` | `string` |  |  |
 | `density` | `"default" \| "compact"` | `"default"` | Dense 36px rows (default) matching DESIGN.md list density. |
 | `autoFocus` | `boolean \| FocusStrategy` |  | Whether to auto focus the gridlist or an option. |
-| `defaultSelectedKeys` | `Iterable<Key> \| "all"` |  | The initial selected keys in the collection (uncontrolled). |
+| `defaultSelectedKeys` | `"all" \| Iterable<Key>` |  | The initial selected keys in the collection (uncontrolled). |
 | `dependencies` | `readonly any[]` |  | Values that should invalidate the item cache when using dynamic collections. |
 | `disabledBehavior` | `DisabledBehavior` | `'all'` | Whether `disabledKeys` applies to all interactions, or only selection. |
 | `disabledKeys` | `Iterable<Key>` |  | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
@@ -52,7 +52,7 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 | `orientation` | `Orientation` | `'vertical'` | The primary orientation of the items. Usually this is the direction that the collection scrolls. |
 | `render` | `DOMRenderFunction<"div", GridListRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `renderEmptyState` | `((props: GridListRenderProps) => ReactNode)` |  | Provides content to display when there are no items in the list. |
-| `selectedKeys` | `Iterable<Key> \| "all"` |  | The currently selected keys in the collection (controlled). |
+| `selectedKeys` | `"all" \| Iterable<Key>` |  | The currently selected keys in the collection (controlled). |
 | `selectionBehavior` | `SelectionBehavior` | `'toggle'` | How multiple selection should behave in the collection. |
 | `selectionMode` | `SelectionMode` | `"single"` | The type of selection that is allowed in the collection. |
 | `shouldSelectOnPressUp` | `boolean` |  | Whether selection should occur on press up instead of press down. |
@@ -169,11 +169,11 @@ Static component anatomy; bind events in the consuming app.
     "shared1": {
       "anyOf": [
         {
-          "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
-        },
-        {
           "type": "string",
           "const": "all"
+        },
+        {
+          "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
         }
       ]
     }

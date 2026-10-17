@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { componentImportPath, extractComponentTypes, loadExamples, renderAllDocs } from "./build-docs";
 
 describe("componentImportPath", () => {
@@ -19,35 +19,46 @@ describe("componentImportPath", () => {
   });
 });
 
+// One render serves every test below. It compiles the whole Kit with TypeScript and imports every
+// examples module, which took 15 s under the full parallel suite; the first test to pay for it (or for
+// the examples import alone, 5 s) used to time out. The tests themselves only read its output; the
+// hook gets the same 120 s headroom as the other full renders (coverage.test.ts, build-manifest).
+let files: Record<string, string>;
+let coreExamples: Awaited<ReturnType<typeof loadExamples>>;
+beforeAll(async () => {
+  files = await renderAllDocs();
+  // Same modules the render just imported, so this is a module-cache lookup.
+  coreExamples = await loadExamples();
+}, 120_000);
+
 describe("canvas preview coverage", () => {
-  it("every core component supplies an explicit compact preview", async () => {
-    for (const { meta } of await loadExamples()) {
+  it("every core component supplies an explicit compact preview", () => {
+    for (const { meta } of coreExamples) {
       expect(typeof meta.preview, meta.component).toBe("function");
     }
   });
 
-  it("publishes preview availability without serializing render functions", async () => {
-    const files = await renderAllDocs();
+  it("publishes preview availability without serializing render functions", () => {
     const registry = JSON.parse(files["registry.json"]!);
     for (const component of registry.components.filter((entry: { source: string }) => entry.source.startsWith("src/components/"))) {
       expect(component.hasPreview, component.component).toBe(true);
       expect(component.preview).toBeUndefined();
     }
     expect(files["examples.ts"]).toContain('preview?: () => ReactNode');
-  }, 120_000);
+  });
 });
 
 
 describe("option model documentation", () => {
+  // Builds its own TypeScript program over the Kit: under 1 s alone, 4.6 s under the full parallel suite.
   it("extracts the exported DTO fields separately from component props", () => {
     const types = extractComponentTypes(["Option", "OptionItemContent"]);
     const option = types.get("Option")!;
     expect(option.isTypeOnly).toBe(true);
     expect(option.props.map((prop) => prop.name)).toEqual(expect.arrayContaining(["id", "label", "leading", "keywords", "disabledReason"]));
     expect(types.get("OptionItemContent")?.isTypeOnly).not.toBe(true);
-  });
-  it("generates a type-only model import and publishes its fields", async () => {
-    const files = await renderAllDocs();
+  }, 60_000);
+  it("generates a type-only model import and publishes its fields", () => {
     expect(files["docs/option.md"]).toContain('import { type Option, OptionItemContent');
     expect(files["docs/option.md"]).toContain("`leading`");
     const registry = JSON.parse(files["registry.json"]!);

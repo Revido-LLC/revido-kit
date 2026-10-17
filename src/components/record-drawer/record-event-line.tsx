@@ -9,12 +9,12 @@ import { Icon } from "../icon/icon";
 import type { StreamItem } from "./record-comments-layout";
 
 /** Internal activity line shared by single events and grouped changes. A trailing value sits before the time and never wraps. */
-export function EventLine({ item, children }: { item: StreamItem; children?: ReactNode }) {
+export function EventLine({ item, children, timeUnavailableLabel = "Time unavailable" }: { item: StreamItem; children?: ReactNode; timeUnavailableLabel?: string }) {
   const { locale } = useLocale();
   const event = item.event;
   const date = new Date(item.createdAt);
   const valid = !Number.isNaN(date.getTime());
-  const absolute = valid ? cachedDateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(date) : "Time unavailable";
+  const absolute = valid ? cachedDateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(date) : timeUnavailableLabel;
   const minutes = valid ? Math.round((date.getTime() - Date.now()) / 60000) : 0;
   const magnitude = Math.abs(minutes);
   const unit = magnitude < 60 ? "minute" : magnitude < 1440 ? "hour" : "day";

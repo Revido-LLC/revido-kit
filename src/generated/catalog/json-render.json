@@ -13475,6 +13475,11 @@
           "virtualizeAfter": {
             "type": "number",
             "default": 100
+          },
+          "timeUnavailableLabel": {
+            "type": "string",
+            "description": "Shown instead of the time when an item has no valid date. Pass a translation for non-English UIs.",
+            "default": "Time unavailable"
           }
         },
         "additionalProperties": false,
@@ -17610,6 +17615,25 @@
             "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact).",
             "default": "relative"
           },
+          "earlierLabel": {
+            "type": "string",
+            "description": "Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs.",
+            "default": "Earlier"
+          },
+          "showMoreLabel": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs."
+          },
+          "showLessLabel": {
+            "type": "string",
+            "description": "Text of the button that collapses the list back to `limit` events. Pass a translation for non-English UIs.",
+            "default": "Show less"
+          },
+          "timeUnavailableLabel": {
+            "type": "string",
+            "description": "Shown instead of the time for an event whose `createdAt` is not a valid date. Passed to every item.",
+            "default": "Time unavailable"
+          },
           "className": {
             "type": "string"
           }
@@ -17811,6 +17835,11 @@
             ],
             "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading carries the date).",
             "default": "relative"
+          },
+          "timeUnavailableLabel": {
+            "type": "string",
+            "description": "Shown instead of the time when `createdAt` is not a valid date. Pass a translation for non-English UIs.",
+            "default": "Time unavailable"
           }
         },
         "additionalProperties": false,

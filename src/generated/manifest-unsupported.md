@@ -958,6 +958,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 
 - `items[].leading.icon` — Function/render prop requires application code; it is not a literal or binding.
 - `now` — Date is a runtime object, not a JSON object.
+- `showMoreLabel` — Function/render prop requires application code; it is not a literal or binding.
 
 ## TimelineItem
 

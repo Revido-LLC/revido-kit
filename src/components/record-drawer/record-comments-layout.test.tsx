@@ -225,4 +225,13 @@ describe("RecordCommentStream activity presentation", () => {
     expect(screen.queryByRole("button", { name: /more changes?/ })).toBeNull();
     expect(screen.getByRole("separator", { name: "New" }).nextElementSibling).toHaveTextContent("Change three");
   });
+
+  it("labels an event without a valid date with the given text, and keeps the English default", () => {
+    const item: StreamItem = { id: "bad", kind: "event", createdAt: "invalid", render: () => "Imported record" };
+    const { rerender } = render(<RecordCommentStream items={[item]} composer={null} />);
+    expect(screen.getByText("Time unavailable")).toBeInTheDocument();
+    rerender(<RecordCommentStream items={[item]} composer={null} timeUnavailableLabel="Tijd onbekend" />);
+    expect(screen.getByText("Tijd onbekend")).toBeInTheDocument();
+    expect(screen.queryByText("Time unavailable")).toBeNull();
+  });
 });

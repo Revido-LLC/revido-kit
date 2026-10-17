@@ -154,3 +154,30 @@ describe("Timeline polish", () => {
     expect(screen.getByRole("heading", { name: "Yesterday" })).toBeVisible();
   });
 });
+
+describe("Timeline labels", () => {
+  const many = Array.from({ length: 8 }, (_, i) => make(String(i)));
+  it("keeps the English defaults", () => {
+    render(<Timeline now={now} items={[...many, make("bad", "invalid")]} />);
+    expect(screen.getByRole("button", { name: "Show 4 more" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Show 4 more" }));
+    expect(screen.getByRole("heading", { name: "Earlier" })).toBeVisible();
+    expect(screen.getByText("Time unavailable")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Show less" })).toBeVisible();
+  });
+  it("renders the overridden labels", () => {
+    const showMoreLabel = vi.fn((hidden: number) => `Toon nog ${hidden}`);
+    render(<Timeline now={now} items={[...many, make("bad", "invalid")]} earlierLabel="Eerder" showMoreLabel={showMoreLabel} showLessLabel="Toon minder" timeUnavailableLabel="Tijd onbekend" />);
+    expect(showMoreLabel).toHaveBeenCalledWith(4);
+    fireEvent.click(screen.getByRole("button", { name: "Toon nog 4" }));
+    expect(screen.getByRole("heading", { name: "Eerder" })).toBeVisible();
+    expect(screen.getByText("Tijd onbekend")).toBeVisible();
+    expect(screen.queryByText("Time unavailable")).toBeNull();
+    expect(screen.getByRole("button", { name: "Toon minder" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Show less" })).toBeNull();
+  });
+  it("labels a lone TimelineItem without a valid date", () => {
+    render(<TimelineItem as="div" event={make("bad", "invalid")} timeUnavailableLabel="Tijd onbekend" />);
+    expect(screen.getByText("Tijd onbekend")).toBeVisible();
+  });
+});

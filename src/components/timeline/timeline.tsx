@@ -67,7 +67,7 @@ function previousDayKey(key: string) {
 }
 
 /** Shared activity row for Timeline and interleaved RecordCommentStream events; use as="div" outside a list. */
-export function TimelineItem({ event, as: Element = "li", now = new Date(), density = "compact", timeZone, timeFormat = "relative" }: {
+export function TimelineItem({ event, as: Element = "li", now = new Date(), density = "compact", timeZone, timeFormat = "relative", timeUnavailableLabel = "Time unavailable" }: {
   event: TimelineEvent;
   as?: "li" | "div";
   now?: Date;
@@ -76,13 +76,15 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
   timeZone?: string;
   /** "relative" ("3 hours ago") or "time" (time of day; the day heading carries the date). @default "relative" */
   timeFormat?: "relative" | "time";
+  /** Shown instead of the time when `createdAt` is not a valid date. Pass a translation for non-English UIs. @default "Time unavailable" */
+  timeUnavailableLabel?: string;
 }) {
   const { locale } = useLocale();
   const tone = event.tone ?? "default";
   const leading = event.leading;
   const date = new Date(event.createdAt);
   const validDate = !Number.isNaN(date.getTime());
-  const absolute = validDate ? cachedDateTimeFormat(locale, { timeZone, dateStyle: "medium", timeStyle: "short" }).format(date) : "Time unavailable";
+  const absolute = validDate ? cachedDateTimeFormat(locale, { timeZone, dateStyle: "medium", timeStyle: "short" }).format(date) : timeUnavailableLabel;
   const shownTime = validDate ? (timeFormat === "time" ? cachedDateTimeFormat(locale, { timeZone, timeStyle: "short" }).format(date) : relativeTime(date, now, locale)) : absolute;
   return <Element role={Element === "li" ? "listitem" : undefined} data-slot="timeline-item" data-tone={tone} className={cn("relative flex min-w-0 gap-2 border-l pl-3 text-body", density === "compact" ? "py-2" : "py-3", tone === "warning" ? "border-warning/25" : tone === "danger" ? "border-destructive/25" : "border-border-subtle")}>
     <span data-slot="timeline-marker" className={cn("mt-0.5 inline-flex size-4 shrink-0 items-center justify-center", tone === "warning" ? "text-warning" : tone === "danger" ? "text-destructive" : "text-foreground-tertiary")}>
@@ -100,7 +102,7 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
 }
 
 /** A compact activity list grouped by day. Use for event history; editable conversations belong in RecordCommentStream. */
-export function Timeline({ items, now = new Date(), limit = 5, density = "compact", timeZone, timeFormat = "relative", "aria-label": label = "Activity", className }: {
+export function Timeline({ items, now = new Date(), limit = 5, density = "compact", timeZone, timeFormat = "relative", "aria-label": label = "Activity", earlierLabel = "Earlier", showMoreLabel = (hidden) => `Show ${hidden} more`, showLessLabel = "Show less", timeUnavailableLabel, className }: {
   items: readonly TimelineEvent[];
   now?: Date;
   limit?: number;
@@ -110,6 +112,14 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
   /** "relative" ("3 hours ago") or "time" (time of day; the day heading already carries the date, for histories reviewed after the fact). @default "relative" */
   timeFormat?: "relative" | "time";
   "aria-label"?: string;
+  /** Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs. @default "Earlier" */
+  earlierLabel?: string;
+  /** Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs. @default (hidden) => `Show ${hidden} more` */
+  showMoreLabel?: (hidden: number) => string;
+  /** Text of the button that collapses the list back to `limit` events. Pass a translation for non-English UIs. @default "Show less" */
+  showLessLabel?: string;
+  /** Shown instead of the time for an event whose `createdAt` is not a valid date. Passed to every item. @default "Time unavailable" */
+  timeUnavailableLabel?: string;
   className?: string;
 }) {
   const { locale } = useLocale();
@@ -124,15 +134,15 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
   for (const event of shown) {
     const date = new Date(event.createdAt);
     const key = Number.isNaN(date.getTime()) ? "unknown" : dayKey(date, timeZone);
-    const title = key === today ? relativeDayTitle(locale, 0) : key === yesterday ? relativeDayTitle(locale, -1) : key === "unknown" ? "Earlier" : (key.slice(0, 4) === today.slice(0, 4) ? titles.sameYear : titles.otherYear).format(date);
+    const title = key === today ? relativeDayTitle(locale, 0) : key === yesterday ? relativeDayTitle(locale, -1) : key === "unknown" ? earlierLabel : (key.slice(0, 4) === today.slice(0, 4) ? titles.sameYear : titles.otherYear).format(date);
     const last = groups.at(-1);
     if (last?.key === key) last.events.push(event); else groups.push({ key, title, events: [event] });
   }
   return <div role="list" data-slot="timeline" aria-label={label} className={cn("min-w-0 space-y-3", className)}>
     {groups.map((group, index) => <section role="group" key={`${group.key}:${index}`} aria-label={group.title}>
       <h4 className="mb-1 text-xs font-medium text-foreground-tertiary">{group.title}</h4>
-      <ol role="presentation">{group.events.map((event) => <TimelineItem key={event.id} event={event} now={now} density={density} timeZone={timeZone} timeFormat={timeFormat} />)}</ol>
+      <ol role="presentation">{group.events.map((event) => <TimelineItem key={event.id} event={event} now={now} density={density} timeZone={timeZone} timeFormat={timeFormat} timeUnavailableLabel={timeUnavailableLabel} />)}</ol>
     </section>)}
-    {hidden > 0 ? <Button variant="ghost" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)}>{expanded ? "Show less" : `Show ${hidden} more`}</Button> : null}
+    {hidden > 0 ? <Button variant="ghost" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)}>{expanded ? showLessLabel : showMoreLabel(hidden)}</Button> : null}
   </div>;
 }

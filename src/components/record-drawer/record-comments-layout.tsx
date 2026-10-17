@@ -33,6 +33,8 @@ export interface RecordCommentStreamProps {
   onFilterChange?: (filter: StreamFilter) => void;
   pinned?: { first?: boolean; latest?: number };
   virtualizeAfter?: number;
+  /** Shown instead of the time when an item has no valid date. Pass a translation for non-English UIs. @default "Time unavailable" */
+  timeUnavailableLabel?: string;
 }
 const VIRTUAL_LAYOUT_OPTIONS = { estimatedRowHeight: 96 };
 
@@ -41,24 +43,24 @@ function NewDivider() {
 }
 
 
-function StreamComment({ item }: { item: StreamItem }) {
+function StreamComment({ item, timeUnavailableLabel }: { item: StreamItem; timeUnavailableLabel?: string }) {
   const [expanded, setExpanded] = useState(false);
   const replies = item.replies ?? [];
   const hidden = Math.max(0, replies.length - 2);
   return <div data-slot="record-stream-item" data-id={item.id} className="min-w-0 space-y-3 py-2">
-    {item.kind === "event" ? <EventLine item={item} /> : item.render()}
+    {item.kind === "event" ? <EventLine item={item} timeUnavailableLabel={timeUnavailableLabel} /> : item.render()}
     {replies.length ? <div className="ml-3 space-y-2 border-l border-border-subtle pl-3">
       {!expanded && hidden > 0 ? <Button variant="ghost" size="xs" onPress={() => setExpanded(true)}>{hidden} more replies</Button> : null}
-      {(expanded ? replies : replies.slice(-2)).map((reply) => <StreamComment key={reply.id} item={reply} />)}
+      {(expanded ? replies : replies.slice(-2)).map((reply) => <StreamComment key={reply.id} item={reply} timeUnavailableLabel={timeUnavailableLabel} />)}
     </div> : null}
   </div>;
 }
 
-function EventGroup({ items }: { items: StreamItem[] }) {
+function EventGroup({ items, timeUnavailableLabel }: { items: StreamItem[]; timeUnavailableLabel?: string }) {
   const [expanded, setExpanded] = useState(false);
   return <div data-slot="record-stream-item" data-id={items[0]!.id} className="min-w-0 py-1">
-    <EventLine item={items[0]!}>{items.length > 1 ? <Button variant="link" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)} className="ml-1 h-auto p-0 font-normal text-foreground-tertiary">{expanded ? "Hide changes" : `and ${items.length - 1} more ${items.length === 2 ? "change" : "changes"}`}</Button> : null}</EventLine>
-    {expanded ? <div className="ml-7">{items.slice(1).map((item) => <EventLine key={item.id} item={item} />)}</div> : null}
+    <EventLine item={items[0]!} timeUnavailableLabel={timeUnavailableLabel}>{items.length > 1 ? <Button variant="link" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)} className="ml-1 h-auto p-0 font-normal text-foreground-tertiary">{expanded ? "Hide changes" : `and ${items.length - 1} more ${items.length === 2 ? "change" : "changes"}`}</Button> : null}</EventLine>
+    {expanded ? <div className="ml-7">{items.slice(1).map((item) => <EventLine key={item.id} item={item} timeUnavailableLabel={timeUnavailableLabel} />)}</div> : null}
   </div>;
 }
 
@@ -76,7 +78,7 @@ function eventGroups(items: StreamItem[]): StreamItem[][] {
 }
 
 /** One chronological conversation after the record body: quiet interleaved events, expandable history, composer last. */
-export function RecordCommentStream({ items, composer, filter: controlledFilter, onFilterChange, pinned, virtualizeAfter = 100 }: RecordCommentStreamProps) {
+export function RecordCommentStream({ items, composer, filter: controlledFilter, onFilterChange, pinned, virtualizeAfter = 100, timeUnavailableLabel }: RecordCommentStreamProps) {
   const [localFilter, setFilter] = useState<StreamFilter>("all");
   const filter = controlledFilter ?? localFilter;
   const [expanded, setExpanded] = useState(false);
@@ -112,11 +114,11 @@ export function RecordCommentStream({ items, composer, filter: controlledFilter,
 
   const history = virtualized ? <Virtualizer layout={ListLayout} layoutOptions={VIRTUAL_LAYOUT_OPTIONS} shouldObserveItemSize>
     <ListView aria-label="Comments" selectionMode="none" items={rows} dependencies={[unreadId, lastId]} className="h-96 overflow-auto scrollbar-subtle">
-      {(row) => <GridListItem id={row.id} textValue={`${row.group[0]!.kind} ${row.group[0]!.createdAt}`} className="min-w-0 outline-none focus-visible:ring-3 focus-visible:ring-ring/35"><Text slot="description" elementType="div">{row.id === unreadId ? <NewDivider /> : null}<div ref={row.id === lastId ? trackLatest : undefined}>{row.group[0]!.kind === "event" ? <EventGroup items={row.group} /> : <StreamComment item={row.group[0]!} />}</div></Text></GridListItem>}
+      {(row) => <GridListItem id={row.id} textValue={`${row.group[0]!.kind} ${row.group[0]!.createdAt}`} className="min-w-0 outline-none focus-visible:ring-3 focus-visible:ring-ring/35"><Text slot="description" elementType="div">{row.id === unreadId ? <NewDivider /> : null}<div ref={row.id === lastId ? trackLatest : undefined}>{row.group[0]!.kind === "event" ? <EventGroup items={row.group} timeUnavailableLabel={timeUnavailableLabel} /> : <StreamComment item={row.group[0]!} timeUnavailableLabel={timeUnavailableLabel} />}</div></Text></GridListItem>}
     </ListView>
   </Virtualizer> : grouped.map((group, index) => <div key={group[0]!.id}>
     {group[0]!.id === unreadId ? <NewDivider /> : null}
-    {group[0]!.kind === "event" ? <EventGroup items={group} /> : <StreamComment item={group[0]!} />}
+    {group[0]!.kind === "event" ? <EventGroup items={group} timeUnavailableLabel={timeUnavailableLabel} /> : <StreamComment item={group[0]!} timeUnavailableLabel={timeUnavailableLabel} />}
     {!expanded && hiddenCount > 0 && keepFirst && index === 0 ? <>
       {unreadHidden ? <NewDivider /> : null}
       <Button variant="ghost" size="sm" onPress={() => setExpanded(true)}>Show {hiddenCount} earlier {hiddenCount === 1 ? "update" : "updates"}</Button>

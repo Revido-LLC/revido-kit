@@ -11696,6 +11696,11 @@
           "name": "Literal event",
           "description": "Use as=div when embedding an event outside a list.",
           "code": "<TimelineItem as=\"div\" event={{ id: \"created\", actor: \"Ada\", action: \"created this item\", createdAt: \"2026-10-12T10:00:00Z\" }} />"
+        },
+        {
+          "name": "Dutch labels (nl-NL)",
+          "description": "Day titles and times follow the Kit locale (KitProvider locale). The strings the Kit cannot translate for you are props: pass each in your language.",
+          "code": "<Timeline items={events} limit={1}\n  earlierLabel=\"Eerder\"\n  showMoreLabel={(hidden) => `Toon nog ${hidden}`}\n  showLessLabel=\"Toon minder\"\n  timeUnavailableLabel=\"Tijd onbekend\" />"
         }
       ],
       "props": [
@@ -11725,6 +11730,14 @@
           "source": "kit"
         },
         {
+          "name": "earlierLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Earlier\"",
+          "description": "Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
           "name": "limit",
           "type": "number",
           "required": false,
@@ -11739,11 +11752,35 @@
           "source": "kit"
         },
         {
+          "name": "showLessLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Show less\"",
+          "description": "Text of the button that collapses the list back to `limit` events. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "showMoreLabel",
+          "type": "((hidden: number) => string)",
+          "required": false,
+          "default": "(hidden) => `Show ${hidden} more`",
+          "description": "Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
           "name": "timeFormat",
           "type": "\"relative\" | \"time\"",
           "required": false,
           "default": "\"relative\"",
           "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact).",
+          "source": "kit"
+        },
+        {
+          "name": "timeUnavailableLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Time unavailable\"",
+          "description": "Shown instead of the time for an event whose `createdAt` is not a valid date. Passed to every item.",
           "source": "kit"
         },
         {

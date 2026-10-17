@@ -60,4 +60,10 @@ describe("EventLine", () => {
     const { container } = render(<EventLine item={event({ event: { action: "moved to QA" } })} />);
     expect(container.querySelector('[data-slot="timeline-trailing"]')).toBeNull();
   });
+
+  it("uses the given label when the time is unavailable", () => {
+    render(<EventLine item={event({ createdAt: "invalid" })} timeUnavailableLabel="Tijd onbekend" />);
+    expect(screen.getByText("Tijd onbekend").tagName).toBe("TIME");
+    expect(screen.queryByText("Time unavailable")).toBeNull();
+  });
 });

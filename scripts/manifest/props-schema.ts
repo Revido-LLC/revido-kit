@@ -141,7 +141,9 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
     return schema;
   };
   const convertType = (value: ts.Type, path: string, ancestors: ts.Type[]): JSONSchema7 => {
-    onExpansion?.(path.split(/[.[]/)[0]!, ++visited);
+    // Count first: arguments of an optional call are skipped when there is no listener.
+    visited += 1;
+    onExpansion?.(path.split(/[.[]/)[0]!, visited);
     if (visited > PROP_EXPANSION_LIMIT) throw new Error(EXPANSION_LIMIT_REASON);
     if (isNode(value) || value.symbol?.name === "ReactPortal") return { "x-kit": "node" };
     if (["Ref", "RefObject", "RefCallback"].includes(value.aliasSymbol?.name ?? value.symbol?.name ?? "")) return fail(path, "React refs point to mounted objects; wire them in the app.");

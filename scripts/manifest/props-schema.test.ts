@@ -13,6 +13,12 @@ function fixture(name: string) {
 }
 
 describe("propsToJsonSchema", () => {
+  it("enforces the expansion limit without an onExpansion listener", () => {
+    // A normal build passes no listener; the step counter must still advance.
+    const result = fixture("ExpansionLimit");
+    expect(result.unsupported).toEqual([{ prop: "wide", reason: expect.stringMatching(/exceeds the per-prop extraction limit/) }]);
+    expect(result.schema.properties!.wide).toMatchObject({ "x-kit-unsupported": expect.stringMatching(/extraction limit/) });
+  });
   it("keeps inherited React Aria value events and tuple node children composable", () => {
     const tabs = fixture("InheritedAriaTabs");
     expect(tabs.events.map((event) => event.name)).toContain("onSelectionChange");

@@ -67,6 +67,14 @@ when an explicit decision must interrupt the flow.
 <Callout tone="info" title="Preview available" onDismiss={dismiss} actions={<Button href={previewUrl}>Open preview</Button>}>Review the latest changes.</Callout>
 ```
 
+### Long title in a narrow container
+
+Titles wrap rather than truncate. Below the sm container width the actions move to their own line under the title, primary last.
+
+```tsx
+<Callout tone="warning" density="compact" title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>} />
+```
+
 ### Transition requirements · collapsed
 
 ```tsx

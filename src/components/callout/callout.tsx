@@ -86,12 +86,12 @@ function CalloutRegion({ tone = "neutral", icon, title, description, children, a
       {...props}
       className={cn("@container/callout min-w-0 rounded-card border text-body text-foreground-secondary", treatment.classes, density === "compact" ? "px-3 py-1.5" : "p-4", className)}
     >
-      <div data-slot="callout-header" className="flex min-h-7 min-w-0 items-center gap-2">
+      <div data-slot="callout-header" className="flex min-h-7 min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
         {glyph ? <Icon as={glyph} tone={treatment.iconTone} /> : null}
-        {title ? <div id={titleId} title={typeof title === "string" ? title : undefined} className="min-w-0 flex-1 truncate font-medium text-foreground">{title}</div> : null}
+        {title ? <div id={titleId} className="min-w-0 flex-1 break-words font-medium text-foreground">{title}</div> : null}
         {inlineDescription && description ? <div className="min-w-0 flex-1">{description}</div> : null}
         {headerSummary}
-        {actions ? <div data-slot="callout-actions" className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2">{actions}</div> : null}
+        {actions ? <div data-slot="callout-actions" className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2 @max-sm/callout:order-last @max-sm/callout:basis-full">{actions}</div> : null}
         {collapsible ? <Button variant="ghost" size="icon-xs" aria-label={expanded ? "Hide details" : "Show details"} aria-expanded={expanded} aria-controls={panelId} onPress={() => setExpanded(!expanded)}><Icon as={ChevronDown} size="sm" className={cn("transition-transform", expanded && "rotate-180")} /></Button> : null}
         {onDismiss ? <Button variant="ghost" size="icon-xs" aria-label="Dismiss message" onPress={onDismiss}><Icon as={X} size="sm" tone="tertiary" /></Button> : null}
       </div>

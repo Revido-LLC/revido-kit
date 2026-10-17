@@ -1449,6 +1449,11 @@
           "code": "<Callout tone=\"info\" title=\"Preview available\" onDismiss={dismiss} actions={<Button href={previewUrl}>Open preview</Button>}>Review the latest changes.</Callout>"
         },
         {
+          "name": "Long title in a narrow container",
+          "description": "Titles wrap rather than truncate. Below the sm container width the actions move to their own line under the title, primary last.",
+          "code": "<Callout tone=\"warning\" density=\"compact\" title=\"Classify this report as a bug or new scope before it is assigned to the team\" actions={<><Button variant=\"secondary\" size=\"sm\">Not now</Button><Button size=\"sm\">Review</Button></>} />"
+        },
+        {
           "name": "Transition requirements · collapsed",
           "code": "<Callout tone=\"warning\" collapsible defaultExpanded={false} title=\"Ready for QA Review — 2 to go\" summary={<ChecklistProgress {...getChecklistSummary(requirements)} />}>\n  <Checklist items={requirements} grouped />\n</Callout>"
         },

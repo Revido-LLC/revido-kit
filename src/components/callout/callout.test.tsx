@@ -44,6 +44,19 @@ describe("Callout", () => {
     expect(message.querySelector(".lucide-bell")).not.toBeNull();
   });
 
+  it("wraps long titles instead of truncating", () => {
+    render(<Callout tone="info" density="compact" title={"Classify this report. ".repeat(8)} actions={<Button>Act</Button>} />);
+    const title = document.querySelector('[data-slot="callout-header"] [id]')!;
+    expect(title.className).not.toMatch(/\btruncate\b/);
+    expect(title.hasAttribute("title")).toBe(false);
+    expect(title).toHaveClass("min-w-0", "flex-1", "break-words");
+  });
+  it("lets actions drop below the title in narrow containers", () => {
+    render(<Callout tone="info" title="Bug or new scope?" actions={<Button>Act</Button>} />);
+    expect(document.querySelector('[data-slot="callout-header"]')!.className).toMatch(/flex-wrap/);
+    expect(screen.getByRole("button", { name: "Act" }).parentElement).toHaveClass("@max-sm/callout:order-last", "@max-sm/callout:basis-full");
+  });
+
   it("renders wrapping actions and an optional dismiss button with keyboard support", () => {
     const onDismiss = vi.fn();
     const onAction = vi.fn();

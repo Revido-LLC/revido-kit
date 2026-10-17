@@ -3,6 +3,10 @@
 import { useEffect, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
 
+// The package builds without Node types. Consumer bundlers replace `process.env.NODE_ENV`, so the
+// development warning below disappears from production bundles.
+declare const process: { env: { NODE_ENV?: string } };
+
 /** Arithmetic operator shown before a line's value and spoken as a word. */
 export type BreakdownOperator = "plus" | "minus" | "times" | "divide";
 

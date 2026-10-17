@@ -32,10 +32,13 @@ when an explicit decision must interrupt the flow.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `actions` | `ReactNode` |  | Kit Buttons, ordered secondary first and primary last. |
+| `collapseLabel` | `string` | `"Hide details"` | Accessible name of the disclosure button while the details are shown (it collapses them). Pass a translation for non-English UIs. |
 | `collapsible` | `boolean` |  | Collapse long supporting content into a single header. |
 | `defaultExpanded` | `boolean` |  |  |
 | `density` | `"default" \| "compact"` |  |  |
 | `description` | `ReactNode` |  |  |
+| `dismissLabel` | `string` | `"Dismiss message"` | Accessible name of the dismiss button. Pass a translation for non-English UIs. |
+| `expandLabel` | `string` | `"Show details"` | Accessible name of the disclosure button while the details are hidden (it expands them). Pass a translation for non-English UIs. |
 | `icon` | `LucideIcon` |  | Override the tone's glyph, or pass null for a quiet message. |
 | `isExpanded` | `boolean` |  |  |
 | `onDismiss` | `(() => void)` |  |  |
@@ -177,9 +180,24 @@ Pass done and total counts from getChecklistSummary(items) to show readiness pro
       "x-kit": "node",
       "description": "Kit Buttons, ordered secondary first and primary last."
     },
+    "dismissLabel": {
+      "type": "string",
+      "description": "Accessible name of the dismiss button. Pass a translation for non-English UIs.",
+      "default": "Dismiss message"
+    },
     "collapsible": {
       "type": "boolean",
       "description": "Collapse long supporting content into a single header."
+    },
+    "expandLabel": {
+      "type": "string",
+      "description": "Accessible name of the disclosure button while the details are hidden (it expands them). Pass a translation for non-English UIs.",
+      "default": "Show details"
+    },
+    "collapseLabel": {
+      "type": "string",
+      "description": "Accessible name of the disclosure button while the details are shown (it collapses them). Pass a translation for non-English UIs.",
+      "default": "Hide details"
     },
     "defaultExpanded": {
       "type": "boolean"

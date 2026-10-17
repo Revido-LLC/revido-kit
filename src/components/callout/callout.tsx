@@ -28,8 +28,14 @@ export interface CalloutProps extends Omit<HTMLAttributes<HTMLDivElement>, "titl
   /** Kit Buttons, ordered secondary first and primary last. */
   actions?: ReactNode;
   onDismiss?: () => void;
+  /** Accessible name of the dismiss button. Pass a translation for non-English UIs. @default "Dismiss message" */
+  dismissLabel?: string;
   /** Collapse long supporting content into a single header. */
   collapsible?: boolean;
+  /** Accessible name of the disclosure button while the details are hidden (it expands them). Pass a translation for non-English UIs. @default "Show details" */
+  expandLabel?: string;
+  /** Accessible name of the disclosure button while the details are shown (it collapses them). Pass a translation for non-English UIs. @default "Hide details" */
+  collapseLabel?: string;
   defaultExpanded?: boolean;
   isExpanded?: boolean;
   onExpandedChange?: (expanded: boolean) => void;
@@ -59,7 +65,7 @@ export function Callout(props: CalloutProps) {
   return <CalloutRegion key={props.persistenceKey} {...props} />;
 }
 
-function CalloutRegion({ tone = "neutral", icon, title, description, children, actions, onDismiss, density = "default", collapsible = false, defaultExpanded = false, isExpanded, onExpandedChange, persistenceKey, summary, className, ref, ...props }: CalloutProps) {
+function CalloutRegion({ tone = "neutral", icon, title, description, children, actions, onDismiss, dismissLabel = "Dismiss message", expandLabel = "Show details", collapseLabel = "Hide details", density = "default", collapsible = false, defaultExpanded = false, isExpanded, onExpandedChange, persistenceKey, summary, className, ref, ...props }: CalloutProps) {
   const titleId = useId();
   const panelId = useId();
   const [localExpanded, setLocalExpanded] = useState(() => {
@@ -105,8 +111,8 @@ function CalloutRegion({ tone = "neutral", icon, title, description, children, a
         {actions || collapsible || onDismiss ? (
           <div data-slot="callout-controls" className={cn("ml-auto flex min-h-7 max-w-full shrink-0 flex-wrap items-start justify-end gap-x-2 gap-y-1", actions && "@max-sm/callout:basis-full")}>
             {actions ? <div data-slot="callout-actions" className="flex min-h-7 max-w-full min-w-0 flex-wrap items-center justify-end gap-2">{actions}</div> : null}
-            {collapsible ? <Button variant="ghost" size="icon-xs" className="mt-0.5" aria-label={expanded ? "Hide details" : "Show details"} aria-expanded={expanded} aria-controls={panelId} onPress={() => setExpanded(!expanded)}><Icon as={ChevronDown} size="sm" className={cn("transition-transform", expanded && "rotate-180")} /></Button> : null}
-            {onDismiss ? <Button variant="ghost" size="icon-xs" className="mt-0.5" aria-label="Dismiss message" onPress={onDismiss}><Icon as={X} size="sm" tone="tertiary" /></Button> : null}
+            {collapsible ? <Button variant="ghost" size="icon-xs" className="mt-0.5" aria-label={expanded ? collapseLabel : expandLabel} aria-expanded={expanded} aria-controls={panelId} onPress={() => setExpanded(!expanded)}><Icon as={ChevronDown} size="sm" className={cn("transition-transform", expanded && "rotate-180")} /></Button> : null}
+            {onDismiss ? <Button variant="ghost" size="icon-xs" className="mt-0.5" aria-label={dismissLabel} onPress={onDismiss}><Icon as={X} size="sm" tone="tertiary" /></Button> : null}
           </div>
         ) : null}
       </div>

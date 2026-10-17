@@ -869,9 +869,24 @@
           "x-kit": "node",
           "description": "Kit Buttons, ordered secondary first and primary last."
         },
+        "dismissLabel": {
+          "type": "string",
+          "description": "Accessible name of the dismiss button. Pass a translation for non-English UIs.",
+          "default": "Dismiss message"
+        },
         "collapsible": {
           "type": "boolean",
           "description": "Collapse long supporting content into a single header."
+        },
+        "expandLabel": {
+          "type": "string",
+          "description": "Accessible name of the disclosure button while the details are hidden (it expands them). Pass a translation for non-English UIs.",
+          "default": "Show details"
+        },
+        "collapseLabel": {
+          "type": "string",
+          "description": "Accessible name of the disclosure button while the details are shown (it collapses them). Pass a translation for non-English UIs.",
+          "default": "Hide details"
         },
         "defaultExpanded": {
           "type": "boolean"

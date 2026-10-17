@@ -1486,6 +1486,14 @@
           "source": "kit"
         },
         {
+          "name": "collapseLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Hide details\"",
+          "description": "Accessible name of the disclosure button while the details are shown (it collapses them). Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
           "name": "collapsible",
           "type": "boolean",
           "required": false,
@@ -1508,6 +1516,22 @@
           "name": "description",
           "type": "ReactNode",
           "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "dismissLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Dismiss message\"",
+          "description": "Accessible name of the dismiss button. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "expandLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Show details\"",
+          "description": "Accessible name of the disclosure button while the details are hidden (it expands them). Pass a translation for non-English UIs.",
           "source": "kit"
         },
         {

@@ -257,3 +257,22 @@ describe("Callout polish", () => {
     expect(summary).toHaveClass("empty:hidden");
   });
 });
+
+describe("Callout labels", () => {
+  it("keeps the English defaults", () => {
+    render(<Callout title="Heads up" collapsible onDismiss={() => {}}>Body</Callout>);
+    fireEvent.click(screen.getByRole("button", { name: "Show details" }));
+    expect(screen.getByRole("button", { name: "Hide details" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Dismiss message" })).toBeVisible();
+  });
+  it("renders the overridden labels", () => {
+    render(<Callout title="Let op" collapsible onDismiss={() => {}} expandLabel="Toon details" collapseLabel="Verberg details" dismissLabel="Bericht sluiten">Inhoud</Callout>);
+    expect(screen.getByRole("button", { name: "Bericht sluiten" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Dismiss message" })).toBeNull();
+    const disclosure = screen.getByRole("button", { name: "Toon details" });
+    expect(disclosure).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(disclosure);
+    expect(screen.getByRole("button", { name: "Verberg details" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.queryByRole("button", { name: "Hide details" })).toBeNull();
+  });
+});

@@ -41,16 +41,29 @@ export function literalValue(node: ts.Expression): { ok: true; value: unknown } 
 }
 
 /**
- * A prop's `@throws` notes joined with "; ": what it rejects instead of silently falling back. A bare
- * tag reads "yes", like the docs' other tags. Shared by the docs props table and the manifest.
+ * A prop's `@throws` notes, joined: what it rejects instead of silently falling back. A note that ends a
+ * sentence is followed by a space, a bare clause by "; " (never ".;"). A bare tag reads "yes", like the
+ * docs' other tags. Shared by the docs props table and the manifest.
  */
 export function throwsText(symbol: ts.Symbol, checker: ts.TypeChecker): string | undefined {
   const notes = symbol.getJsDocTags(checker).filter((tag) => tag.name === "throws").map((tag) => ts.displayPartsToString(tag.text).trim() || "yes");
-  return notes.length ? notes.join("; ") : undefined;
+  return notes.length ? notes.reduce((joined, note) => `${joined}${/[.!?]$/.test(joined) ? " " : "; "}${note}`) : undefined;
 }
 
-/** Optional propNames uses the docs pipeline's existing public-prop selection. */
-export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbol, propNames?: Set<string>): PropsSchemaResult {
+/**
+ * Type-expansion steps one prop may take before it is reported unsupported. It bounds the cost of a
+ * deep or self-similar type; a prop past it gets an "x-kit-unsupported" schema (or its authored
+ * contract in `checkpoint-schemas.ts`). A guard test in `build-docs.test.ts` keeps every real prop
+ * well under it, so growth fails a test before a prop silently loses its schema.
+ */
+export const PROP_EXPANSION_LIMIT = 128;
+const EXPANSION_LIMIT_REASON = `Type expansion exceeds the per-prop extraction limit (${PROP_EXPANSION_LIMIT}); supply a narrower app schema.`;
+
+/**
+ * Optional propNames uses the docs pipeline's existing public-prop selection. Optional onExpansion
+ * hears each expansion step as (top-level prop, steps so far); only the limit guard test uses it.
+ */
+export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbol, propNames?: Set<string>, onExpansion?: (prop: string, steps: number) => void): PropsSchemaResult {
   const checker = program.getTypeChecker();
   const symbol = componentExport.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(componentExport) : componentExport;
   const declaration = symbol.valueDeclaration ?? symbol.declarations?.[0];
@@ -128,7 +141,8 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
     return schema;
   };
   const convertType = (value: ts.Type, path: string, ancestors: ts.Type[]): JSONSchema7 => {
-    if (++visited > 128) throw new Error("Type expansion exceeds the per-prop extraction limit (128); supply a narrower app schema.");
+    onExpansion?.(path.split(/[.[]/)[0]!, ++visited);
+    if (visited > PROP_EXPANSION_LIMIT) throw new Error(EXPANSION_LIMIT_REASON);
     if (isNode(value) || value.symbol?.name === "ReactPortal") return { "x-kit": "node" };
     if (["Ref", "RefObject", "RefCallback"].includes(value.aliasSymbol?.name ?? value.symbol?.name ?? "")) return fail(path, "React refs point to mounted objects; wire them in the app.");
     if (["Set", "Map", "ReadonlySet", "ReadonlyMap", "Iterable", "IterableIterator", "Iterator", "IteratorObject"].includes(value.symbol?.name ?? "")) return fail(path, `${value.symbol!.name} is a runtime collection; supply a JSON array or object binding.`);
@@ -337,7 +351,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
         if (!signature) return [];
         visited = 0;
         try { return [eventPayload(signature, event.name)]; }
-        catch { return [fail(`${event.name}.payload`, "Type expansion exceeds the per-prop extraction limit (128); supply a narrower app schema.")]; }
+        catch { return [fail(`${event.name}.payload`, EXPANSION_LIMIT_REASON)]; }
       });
       const unique = [...new Map(payloads.map((schema) => [JSON.stringify(schema), schema])).values()];
       if (unique.length > 1) event.payload = { anyOf: unique };
@@ -352,7 +366,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
         else {
           visited = 0;
           try { properties[prop.name] = underProp(prop, () => convert(propType(prop), prop.name)); }
-          catch { properties[prop.name] = fail(prop.name, "Type expansion exceeds the per-prop extraction limit (128); supply a narrower app schema."); }
+          catch { properties[prop.name] = fail(prop.name, EXPANSION_LIMIT_REASON); }
           const description = own(prop) || defaults.has(prop.name) ? doc(prop) : "";
           if (description) properties[prop.name]!.description = description;
           if (defaults.has(prop.name)) properties[prop.name]!.default = defaults.get(prop.name);

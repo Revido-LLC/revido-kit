@@ -87,4 +87,6 @@ export function ThrowsNotes(_props: {
   zone?: string;
   /** Rejects bad input. @throws */
   strict?: boolean;
+  /** Parses a range. @throws RangeError when start is after end @throws TypeError for a string */
+  range?: [number, number];
 }) { return null; }

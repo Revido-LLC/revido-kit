@@ -67,17 +67,19 @@ describe("propsToJsonSchema", () => {
 
   it("appends @throws notes to the prop description, a bare tag as yes", () => {
     const { properties } = fixture("ThrowsNotes").schema;
-    expect(properties?.zone?.description).toBe("IANA zone. Throws: RangeError for an unknown zone.; TypeError for a number.");
+    expect(properties?.zone?.description).toBe("IANA zone. Throws: RangeError for an unknown zone. TypeError for a number.");
     expect(properties?.strict?.description).toBe("Rejects bad input. Throws: yes");
   });
 
-  it("reads @throws notes like other tags: joined, and yes when a tag has no text", () => {
+  it("reads @throws notes like other tags: joined without a stray \".;\", and yes when a tag has no text", () => {
     const checker = program.getTypeChecker();
     const source = program.getSourceFile(path)!;
     const component = checker.getExportsOfModule(checker.getSymbolAtLocation(source)!).find((entry) => entry.name === "ThrowsNotes")!;
     const props = checker.getTypeOfSymbol(component).getCallSignatures()[0]!.getParameters()[0]!;
     const prop = (name: string) => checker.getPropertyOfType(checker.getTypeOfSymbol(props), name)!;
-    expect(throwsText(prop("zone"), checker)).toBe("RangeError for an unknown zone.; TypeError for a number.");
+    // A note that ends a sentence is followed by a space; a bare clause by "; ".
+    expect(throwsText(prop("zone"), checker)).toBe("RangeError for an unknown zone. TypeError for a number.");
+    expect(throwsText(prop("range"), checker)).toBe("RangeError when start is after end; TypeError for a string");
     expect(throwsText(prop("strict"), checker)).toBe("yes");
   });
 

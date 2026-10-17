@@ -1,5 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { componentImportPath, extractComponentTypes, loadExamples, renderAllDocs } from "./build-docs";
+import { checkpointSchema } from "./manifest/checkpoint-schemas";
+import { PROP_EXPANSION_LIMIT } from "./manifest/props-schema";
 
 describe("componentImportPath", () => {
   it.each([
@@ -25,10 +27,12 @@ describe("componentImportPath", () => {
 // hook gets the same 120 s headroom as the other full renders (coverage.test.ts, build-manifest).
 let files: Record<string, string>;
 let coreExamples: Awaited<ReturnType<typeof loadExamples>>;
+let coreAndEditor: Awaited<ReturnType<typeof loadExamples>>;
 beforeAll(async () => {
   files = await renderAllDocs();
-  // Same modules the render just imported, so this is a module-cache lookup.
+  // Same modules the render just imported, so these are module-cache lookups.
   coreExamples = await loadExamples();
+  coreAndEditor = await loadExamples(true);
 }, 120_000);
 
 describe("canvas preview coverage", () => {
@@ -64,6 +68,35 @@ describe("option model documentation", () => {
     const registry = JSON.parse(files["registry.json"]!);
     expect(registry.components.find((component: { component: string }) => component.component === "Option").isTypeOnly).toBe(true);
   });
+});
+
+describe("prop expansion limit", () => {
+  // Each prop's manifest schema may take PROP_EXPANSION_LIMIT (128) type-expansion steps; past it the
+  // prop is reported unsupported instead of described. Nothing fails loudly when that happens, so this
+  // guard fails first: every real prop must stay under MARGIN steps, leaving room for a type to grow.
+  const MARGIN = 120;
+  // DataTable.columns expands TanStack's ColumnDef (125 steps today). Its extracted schema is never
+  // published: checkpoint-schemas.ts replaces it with an authored contract and drops its diagnostics.
+  // It only has to stay under the hard limit, so the extraction itself keeps succeeding.
+  const AUTHORED = new Set(["DataTable.columns"]);
+
+  // Builds its own TypeScript program over the Kit, like the option model test above.
+  it("keeps every real prop well under the limit", () => {
+    const peaks = new Map<string, number>();
+    const names = [...coreAndEditor.map((l) => l.meta.component), ...coreAndEditor.flatMap((l) => l.meta.subcomponents ?? [])];
+    extractComponentTypes(names, (component, prop, steps) => {
+      const key = `${component}.${prop}`;
+      peaks.set(key, Math.max(peaks.get(key) ?? 0, steps));
+    });
+    expect(peaks.get("DataTable.columns")).toBeGreaterThan(0);
+    for (const key of AUTHORED) {
+      const [component, prop] = key.split(".") as [string, string];
+      expect(checkpointSchema(component).schema.properties?.[prop], `${key} has an authored contract`).toBeDefined();
+      expect(peaks.get(key), key).toBeLessThanOrEqual(PROP_EXPANSION_LIMIT);
+    }
+    const over = [...peaks].filter(([key, steps]) => !AUTHORED.has(key) && steps > MARGIN);
+    expect(over, "props within 8 steps of the expansion limit").toEqual([]);
+  }, 60_000);
 });
 
 describe("thrown errors", () => {

@@ -40,7 +40,7 @@ export interface PropDoc {
   default?: string;
   description?: string;
   deprecated?: string;
-  /** The prop's `@throws` notes (joined with "; "): what it rejects instead of silently falling back. */
+  /** The prop's `@throws` notes, joined (see `throwsText`): what it rejects instead of silently falling back. */
   throws?: string;
   /** Where the prop is declared: the Kit itself, React Aria, or the DOM/React types. */
   source: "kit" | "react-aria" | "dom";
@@ -244,8 +244,11 @@ export interface ComponentTypeInfo {
   manifestProps?: PropsSchemaResult;
 }
 
-/** Props + JSDoc for each named export of src/index.ts (or of a component folder's index.ts). */
-export function extractComponentTypes(names: string[]): Map<string, ComponentTypeInfo> {
+/**
+ * Props + JSDoc for each named export of src/index.ts (or of a component folder's index.ts). Optional
+ * onExpansion hears the manifest schema's type-expansion steps per component prop (limit guard test).
+ */
+export function extractComponentTypes(names: string[], onExpansion?: (component: string, prop: string, steps: number) => void): Map<string, ComponentTypeInfo> {
   const entries = entryFiles();
   const program = createProgram(entries);
   const checker = program.getTypeChecker();
@@ -316,7 +319,7 @@ export function extractComponentTypes(names: string[]): Map<string, ComponentTyp
   // TypeScript caches union/alias display order as types are visited.
   for (const [name, info] of result) {
     const symbol = exportsByName.get(name)!;
-    const manifestProps = propsToJsonSchema(program, symbol);
+    const manifestProps = propsToJsonSchema(program, symbol, undefined, onExpansion && ((prop, steps) => onExpansion(name, prop, steps)));
     for (const prop of info.props) {
       if (!prop.default || !manifestProps.schema.properties?.[prop.name]) continue;
       const parsed = ts.createSourceFile("default.ts", `(${prop.default})`, ts.ScriptTarget.Latest);

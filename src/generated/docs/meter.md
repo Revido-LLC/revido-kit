@@ -45,7 +45,7 @@ unknown, and use Spinner for indeterminate work. Invalid or overflowing values t
 | `segments` | `readonly MeterSegment[]` |  |  |
 | `showHeader` | `boolean` | `true` | Show the label and summary above the track. |
 | `showLegend` | `boolean` | `true` | Show a neutral-text legend with token swatches. |
-| `showMarkLabels` | `boolean` | `false` | Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend. A label that would overlap another at the current width is hidden (target first, then scale order); its tick stays, and every mark is still named in the tooltip, legend and accessible text. |
+| `showMarkLabels` | `boolean` | `false` | Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend. A label that would overlap another at the current width is hidden (target first, then scale order); its tick stays, and every mark is still named in the tooltip, the legend (when shown) and accessible text. |
 | `size` | `"sm" \| "md"` | `"md"` | Fill thickness: sm = 4px, md = 8px. Hover targets remain 16px tall. |
 | `target` | `MeterMark` |  | Goal line. Percentages in the summary, tooltip and breakdown are measured against it, so they can exceed 100%. |
 | `tooltip` | `boolean` | `true` | Hover, keyboard and tap breakdown. |
@@ -72,6 +72,8 @@ A legend with token swatches under the track. valueFormat (here euros) formats e
 
 ```tsx
 <Meter label="Delivery" value={4} max={10} segments={[{ id: "done", label: "Deployed", value: 4, tone: "success" }]} showLegend details="Verified delivery" />
+// euros is a formatter in the Kit locale; create it inside your component:
+// const euros = useAmountFormatter({ format: { style: "currency", currency: "EUR", maximumFractionDigits: 0 } });
 <Meter label="Balance" value={1200} max={2000} valueFormat={euros} valueText={`${euros(1200)} of ${euros(2000)}`}
   segments={[{ id: "paid", label: "Paid", value: 1200, tone: "success" }, { id: "due", label: "Due", value: 450, tone: "warning" }]} />
 ```
@@ -213,7 +215,7 @@ Values above max and overflowing segment totals are rejected with RangeError; va
     },
     "showMarkLabels": {
       "type": "boolean",
-      "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, legend and accessible text.",
+      "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, the legend (when shown) and accessible text.",
       "default": false
     },
     "valueFormat": {

@@ -9572,7 +9572,7 @@
         },
         "showMarkLabels": {
           "type": "boolean",
-          "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, legend and accessible text.",
+          "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, the legend (when shown) and accessible text.",
           "default": false
         },
         "valueFormat": {

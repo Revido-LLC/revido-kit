@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref } from "react";
+import { useMemo, useRef, useState, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref } from "react";
 import { Focusable, ProgressBar } from "react-aria-components";
 import { mergeProps, useFocusRing, useLocale, usePress } from "react-aria";
 import { cn } from "../../lib/cn";
+import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 import { Tooltip } from "../tooltip/tooltip";
 
 /** Fixed semantic or chart token for a segment; assign by meaning, never by index. */
@@ -53,7 +54,7 @@ export interface MeterProps extends Omit<HTMLAttributes<HTMLDivElement>, "childr
   /**
    * Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.
    * A label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,
-   * and every mark is still named in the tooltip, legend and accessible text. @default false
+   * and every mark is still named in the tooltip, the legend (when shown) and accessible text. @default false
    */
   showMarkLabels?: boolean;
   /** Formats every number in the tooltip, legend and accessible text. @default KitProvider locale number format, up to 6 fraction digits */
@@ -110,7 +111,6 @@ const markKey = (mark: MeterMark) => mark.id ?? mark.label;
 // Minimum horizontal room between two printed mark labels, in CSS pixels (the spacing-1 step).
 const MARK_LABEL_GAP = 4;
 const NO_COLLISIONS: ReadonlySet<string> = new Set();
-const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /**
  * Keys of mark labels that overlap a label kept before them: the target is kept first, then labels in
@@ -212,6 +212,8 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(measure);
     observer.observe(container);
+    // A label can change width without the container changing (a web font loads, the text changes).
+    for (const labelElement of container.querySelectorAll("[data-meter-mark-label]")) observer.observe(labelElement);
     return () => observer.disconnect();
   }, [showMarkLabels, markLayout, scaleMax]);
   const bar = <ProgressBar

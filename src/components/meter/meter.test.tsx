@@ -393,6 +393,37 @@ describe("Meter polish", () => {
     }
   });
 
+  it("re-measures when a label changes width, for example after a font loads", () => {
+    const observed: Element[] = [];
+    let notify: () => void = () => {};
+    class FakeResizeObserver {
+      constructor(callback: () => void) { notify = callback; }
+      observe(element: Element) { observed.push(element); }
+      unobserve() {}
+      disconnect() {}
+    }
+    vi.stubGlobal("ResizeObserver", FakeResizeObserver);
+    const boxes: Record<string, [number, number]> = { Target: [100, 140], "Milestone 1": [160, 220] };
+    const spy = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const box = boxes[this.textContent ?? ""] ?? [0, 0];
+      return { left: box[0], right: box[1], width: box[1] - box[0], top: 0, bottom: 16, height: 16, x: box[0], y: 0 } as DOMRect;
+    });
+    try {
+      render(<Meter label="Goal" value={92} target={goal} markers={[milestones[0]!]} showMarkLabels />);
+      const early = screen.getByText("Milestone 1");
+      expect(observed).toContain(screen.getByText("Target"));
+      expect(observed).toContain(early);
+      expect(early).not.toHaveAttribute("data-collides");
+      // The label grows wider (its font loaded) without the container resizing.
+      boxes["Target"] = [100, 170];
+      act(() => notify());
+      expect(early).toHaveAttribute("data-collides", "true");
+    } finally {
+      spy.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("shows every mark label when the layout cannot be measured", () => {
     render(<Meter label="Goal" value={92} target={goal} markers={milestones} showMarkLabels />);
     for (const text of ["Target", "Milestone 1", "Milestone 2"]) expect(screen.getByText(text)).not.toHaveAttribute("data-collides");

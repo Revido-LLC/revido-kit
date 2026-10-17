@@ -5843,7 +5843,7 @@
         {
           "name": "With legend",
           "description": "A legend with token swatches under the track. valueFormat (here euros) formats every number; build it from the Kit locale inside a component, e.g. `const euros = useAmountFormatter({ format: { style: \"currency\", currency: \"EUR\", maximumFractionDigits: 0 } })`.",
-          "code": "<Meter label=\"Delivery\" value={4} max={10} segments={[{ id: \"done\", label: \"Deployed\", value: 4, tone: \"success\" }]} showLegend details=\"Verified delivery\" />\n<Meter label=\"Balance\" value={1200} max={2000} valueFormat={euros} valueText={`${euros(1200)} of ${euros(2000)}`}\n  segments={[{ id: \"paid\", label: \"Paid\", value: 1200, tone: \"success\" }, { id: \"due\", label: \"Due\", value: 450, tone: \"warning\" }]} />"
+          "code": "<Meter label=\"Delivery\" value={4} max={10} segments={[{ id: \"done\", label: \"Deployed\", value: 4, tone: \"success\" }]} showLegend details=\"Verified delivery\" />\n// euros is a formatter in the Kit locale; create it inside your component:\n// const euros = useAmountFormatter({ format: { style: \"currency\", currency: \"EUR\", maximumFractionDigits: 0 } });\n<Meter label=\"Balance\" value={1200} max={2000} valueFormat={euros} valueText={`${euros(1200)} of ${euros(2000)}`}\n  segments={[{ id: \"paid\", label: \"Paid\", value: 1200, tone: \"success\" }, { id: \"due\", label: \"Due\", value: 450, tone: \"warning\" }]} />"
         },
         {
           "name": "Target and markers",
@@ -5944,7 +5944,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, legend and accessible text.",
+          "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, the legend (when shown) and accessible text.",
           "source": "kit"
         },
         {

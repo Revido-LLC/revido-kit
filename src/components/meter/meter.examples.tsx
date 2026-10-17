@@ -63,6 +63,8 @@ export const { meta, examples } = defineExamples(
         <BalanceMeter />
       </div>,
       code: `<Meter label="Delivery" value={4} max={10} segments={[{ id: "done", label: "Deployed", value: 4, tone: "success" }]} showLegend details="Verified delivery" />
+// euros is a formatter in the Kit locale; create it inside your component:
+// const euros = useAmountFormatter({ format: { style: "currency", currency: "EUR", maximumFractionDigits: 0 } });
 <Meter label="Balance" value={1200} max={2000} valueFormat={euros} valueText={\`\${euros(1200)} of \${euros(2000)}\`}
   segments={[{ id: "paid", label: "Paid", value: 1200, tone: "success" }, { id: "due", label: "Due", value: 450, tone: "warning" }]} />`,
     },

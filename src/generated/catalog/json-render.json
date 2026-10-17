@@ -2974,7 +2974,7 @@
               ],
               "additionalProperties": false
             },
-            "description": "A totals row in the same grid, aligned to columns. Cell spans must sum to the column count."
+            "description": "A totals row in the same grid, aligned to columns. Cell spans must sum to the column count.\nWith `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first\ndata column) stay in place while scrolling horizontally. One cell may span both pinned columns;\na cell that spans past them is not pinned and scrolls with the rest of the row."
           },
           "footerDataAttributes": {
             "x-kit-unsupported": "DataTableDataAttributes has no expressible JSON fields.",

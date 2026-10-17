@@ -141,7 +141,12 @@ export interface DataTableProps<TData extends { id: string }> {
   renderRowDetails?: (row: TData) => ReactNode;
   /** Domain metadata (data-testid, data-person, etc.) for real data rows only. */
   rowDataAttributes?: (row: TData) => DataTableDataAttributes;
-  /** A totals row in the same grid, aligned to columns. Cell spans must sum to the column count. */
+  /**
+   * A totals row in the same grid, aligned to columns. Cell spans must sum to the column count.
+   * With `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first
+   * data column) stay in place while scrolling horizontally. One cell may span both pinned columns;
+   * a cell that spans past them is not pinned and scrolls with the rest of the row.
+   */
   footer?: readonly DataTableFooterCell[];
   /** Domain metadata on the totals row. */
   footerDataAttributes?: DataTableDataAttributes;
@@ -196,7 +201,8 @@ interface FooterCellLayout {
 /**
  * Lays out the footer row: an explicit `align` wins, else the first covered column's. With
  * `pinFirstColumns`, cells starting in the selection or first data column stay pinned like the body
- * cells (left 0, or the selection width), and one spanning cell may cover both.
+ * cells (left 0, or the selection width), and one spanning cell may cover both. A cell that spans past
+ * the pinned columns is not pinned.
  */
 function footerLayout(cells: readonly DataTableFooterCell[], columnIds: readonly (string | undefined)[], columnAlign: DataTableProps<{ id: string }>["columnAlign"], pinFirstColumns: boolean, selectable: boolean): FooterCellLayout[] {
   const firstDataColumn = selectable ? 1 : 0;
@@ -205,7 +211,8 @@ function footerLayout(cells: readonly DataTableFooterCell[], columnIds: readonly
     const columnId = columnIds[start];
     const span = cell.colSpan ?? 1;
     const align = cell.align ?? (columnId === undefined ? undefined : columnAlign?.[columnId]) ?? "start";
-    const pinned = pinFirstColumns && start <= firstDataColumn;
+    // A cell that reaches past the pinned columns would drag unpinned columns over the scroll area: leave it unpinned.
+    const pinned = pinFirstColumns && start <= firstDataColumn && start + span <= firstDataColumn + 1;
     const layout = { cell, align, left: pinned ? (start === 0 ? 0 : selectionWidth) : undefined, edgeOfPinnedColumns: pinned && start + span > firstDataColumn };
     start += span;
     return layout;

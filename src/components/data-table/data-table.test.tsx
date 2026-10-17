@@ -528,6 +528,31 @@ describe("DataTable", () => {
       expect(rest!.style.left).toBe("");
     });
 
+    it("pins a footer cell only when it fits within the pinned columns", () => {
+      // Selectable: the pinned columns are the selection and the first data column (2 columns).
+      const wide = render(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} selectable stickyFirstColumn stickyFooter footer={[{ content: "Total", colSpan: 3 }]} />);
+      const wideCell = wide.container.querySelector<HTMLElement>('[data-slot="data-table-footer"] td')!;
+      expect(wideCell).toHaveClass("sticky", "bottom-0");
+      expect(wideCell).not.toHaveClass("z-30");
+      expect(wideCell.style.left).toBe("");
+      fireEvent.scroll(wide.container.querySelector('[data-slot="data-table-scroll"]')!, { target: { scrollLeft: 80 } });
+      expect(wideCell).not.toHaveAttribute("data-sticky-shadow");
+      wide.unmount();
+
+      // Not selectable: only the first data column is pinned, so a cell spanning two columns is not.
+      const threeColumns = [...moneyColumns, { accessorKey: "id", header: "Id" }];
+      const spanning = render(<DataTable aria-label="T" data={MONEY} columns={threeColumns} stickyFirstColumn stickyFooter footer={[{ content: "Total", colSpan: 2 }, { content: "5" }]} />);
+      const [spanningCell] = spanning.container.querySelectorAll<HTMLElement>('[data-slot="data-table-footer"] td');
+      expect(spanningCell).not.toHaveClass("z-30");
+      expect(spanningCell!.style.left).toBe("");
+      spanning.unmount();
+
+      const single = render(<DataTable aria-label="T" data={MONEY} columns={threeColumns} stickyFirstColumn stickyFooter footer={[{ content: "Total" }, { content: "5" }, { content: "6" }]} />);
+      const [singleCell] = single.container.querySelectorAll<HTMLElement>('[data-slot="data-table-footer"] td');
+      expect(singleCell).toHaveClass("z-30");
+      expect(singleCell).toHaveStyle({ left: "0px" });
+    });
+
     it("shows the trailing divider on the pinned footer cell while horizontally scrolled", () => {
       const view = render(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} selectable stickyFirstColumn stickyFooter footer={[{ content: "" }, { content: "Total" }, { content: "5" }]} />);
       const [selection, first, rest] = view.container.querySelectorAll<HTMLElement>('[data-slot="data-table-footer"] td');

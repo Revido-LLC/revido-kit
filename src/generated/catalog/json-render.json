@@ -10224,7 +10224,7 @@
           },
           "showMarkLabels": {
             "type": "boolean",
-            "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.",
+            "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, legend and accessible text.",
             "default": false
           },
           "valueFormat": {
@@ -10276,7 +10276,7 @@
                     "solid",
                     "projected"
                   ],
-                  "description": "\"projected\" draws a lighter, outlined fill for planned or forecast amounts and is announced\nas \"(projected)\". It never counts toward `value` or the remainder."
+                  "description": "\"projected\" draws a lighter, outlined fill for planned or forecast amounts and is announced\nas \"(projected)\". It never counts toward `value` or toward the amount remaining to `target`;\nwithout a target, the unfilled (\"Not started\") part is what is left after solid and projected segments."
                 }
               },
               "required": [
@@ -26478,7 +26478,7 @@
     },
     {
       "id": "meter/with-legend#delivery",
-      "description": "With legend",
+      "description": "A legend with token swatches under the track. valueFormat (here euros) formats every number; build it from the Kit locale inside a component, e.g. `const euros = useAmountFormatter({ format: { style: \"currency\", currency: \"EUR\", maximumFractionDigits: 0 } })`.",
       "spec": {
         "kitVersion": "0.1.1",
         "schemaVersion": 1,

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { KitProvider } from "../../providers/kit-provider";
 import { examples, meta } from "./meter.examples";
 
 afterEach(cleanup);
@@ -25,5 +26,11 @@ describe("Meter examples", () => {
     render(examples.find((example) => example.name === name)!.render());
     expect(screen.getAllByRole("progressbar").length).toBeGreaterThan(0);
     if (name === "Overflow guard") expect(screen.getByText(/rejected/i)).toBeInTheDocument();
+  });
+  it("formats the Balance meter in the Kit locale", () => {
+    render(<KitProvider locale="nl-NL" motion={false}>{examples.find((example) => example.name === "With legend")!.render()}</KitProvider>);
+    const balance = screen.getByRole("progressbar", { name: "Balance" });
+    expect(balance.getAttribute("aria-valuetext")).toMatch(/Paid: €\s1\.200 of €\s2\.000/);
+    expect(screen.getByText(/^€\s1\.200 of €\s2\.000$/)).toBeInTheDocument();
   });
 });

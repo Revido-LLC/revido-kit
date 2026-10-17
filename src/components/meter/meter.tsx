@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref } from "react";
 import { Focusable, ProgressBar } from "react-aria-components";
 import { mergeProps, useFocusRing, useLocale, usePress } from "react-aria";
 import { cn } from "../../lib/cn";
@@ -17,7 +17,8 @@ export interface MeterSegment {
   tone: MeterTone;
   /**
    * "projected" draws a lighter, outlined fill for planned or forecast amounts and is announced
-   * as "(projected)". It never counts toward `value` or the remainder.
+   * as "(projected)". It never counts toward `value` or toward the amount remaining to `target`;
+   * without a target, the unfilled ("Not started") part is what is left after solid and projected segments.
    * @default "solid"
    */
   variant?: "solid" | "projected";
@@ -49,7 +50,11 @@ export interface MeterProps extends Omit<HTMLAttributes<HTMLDivElement>, "childr
   target?: MeterMark;
   /** Ticks on the scale, for example milestones beyond the target. Ids (or labels) must be unique. */
   markers?: readonly MeterMark[];
-  /** Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend. @default false */
+  /**
+   * Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.
+   * A label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,
+   * and every mark is still named in the tooltip, legend and accessible text. @default false
+   */
   showMarkLabels?: boolean;
   /** Formats every number in the tooltip, legend and accessible text. @default KitProvider locale number format, up to 6 fraction digits */
   valueFormat?: (value: number) => string;
@@ -102,6 +107,32 @@ const PROJECTED_FILLS: Record<MeterTone, string> = {
 
 const markKey = (mark: MeterMark) => mark.id ?? mark.label;
 
+// Minimum horizontal room between two printed mark labels, in CSS pixels (the spacing-1 step).
+const MARK_LABEL_GAP = 4;
+const NO_COLLISIONS: ReadonlySet<string> = new Set();
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/**
+ * Keys of mark labels that overlap a label kept before them: the target is kept first, then labels in
+ * scale order. Returns none when the layout cannot be measured (zero-width boxes), so nothing is hidden blindly.
+ */
+function collidingMarkLabels(container: HTMLElement): ReadonlySet<string> {
+  const labels = [...container.querySelectorAll<HTMLElement>("[data-meter-mark-label]")].map((element) => ({
+    key: element.dataset.meterMarkLabel!, isTarget: element.dataset.meterMarkTarget !== undefined, box: element.getBoundingClientRect(),
+  }));
+  if (labels.some((label) => label.box.width <= 0)) return NO_COLLISIONS;
+  labels.sort((a, b) => Number(b.isTarget) - Number(a.isTarget) || a.box.left - b.box.left);
+  const kept: DOMRect[] = [];
+  const hidden = new Set<string>();
+  for (const label of labels) {
+    if (kept.some((box) => label.box.left < box.right + MARK_LABEL_GAP && box.left < label.box.right + MARK_LABEL_GAP)) hidden.add(label.key);
+    else kept.push(label.box);
+  }
+  return hidden.size ? hidden : NO_COLLISIONS;
+}
+
+const sameKeys = (a: ReadonlySet<string>, b: ReadonlySet<string>) => a.size === b.size && [...a].every((key) => b.has(key));
+
 /**
  * Thin single or stacked progress with named segment tooltips and an accessible
  * full breakdown. Hover a segment, Tab to the meter, or tap a segment for detail.
@@ -123,6 +154,9 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
   const localeFormat = useMemo(() => new Intl.NumberFormat(locale, { maximumFractionDigits: 6 }).format, [locale]);
   const number = valueFormat ?? localeFormat;
   const marks = [...(target ? [target] : []), ...(markers ?? [])];
+  const markLabels = useRef<HTMLDivElement>(null);
+  const [collidingLabels, setCollidingLabels] = useState(NO_COLLISIONS);
+  const markLayout = marks.map((mark) => `${markKey(mark)}:${mark.value}:${mark.label}`).join("|");
   if (marks.some((mark) => !Number.isFinite(mark.value) || mark.value <= 0) || new Set(marks.map(markKey)).size !== marks.length) throw new RangeError("Invalid meter mark");
   if (!Number.isFinite(value) || value < 0) throw new RangeError("Invalid meter value");
   if (segments?.some((segment) => !Number.isFinite(segment.value) || segment.value < 0) || (segments && new Set(segments.map((segment) => segment.id)).size !== segments.length)) throw new RangeError("Invalid meter segment");
@@ -140,8 +174,12 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
   // Progress is measured against the target when there is one, so it may pass 100%.
   const basis = target ? target.value : scaleMax;
   const share = (amount: number) => Math.round(amount / basis * 100);
-  const remainder = Math.max(0, (target ? target.value : scaleMax) - solidTotal);
-  const emptyWidth = Math.max(0, scaleMax - total);
+  // Amounts within floating-point error of zero (e.g. 0.3 + 0.3 + 0.3 + 0.1 of 1) are zero: no sliver, no "0" remainder.
+  const tolerance = Number.EPSILON * scaleMax * Math.max(1, parts.length);
+  const unlessRoundingError = (amount: number) => amount > tolerance ? amount : 0;
+  const emptyWidth = unlessRoundingError(scaleMax - total);
+  // With a target, what is left to reach it (projected amounts are not achieved yet); without one, the unfilled track.
+  const remainder = target ? unlessRoundingError(target.value - solidTotal) : emptyWidth;
   const remainderName = remainderLabel ?? (target ? "Remaining" : "Not started");
   const summary = valueText ?? `${share(value)}%`;
   const isProjected = (segment: MeterSegment) => segment.variant === "projected";
@@ -163,6 +201,19 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
   const content = active ? active.tip : accessibleText;
   const cancelTouch = () => { tapped.current = null; tapOpen.current = undefined; touchInteraction.current = false; setActiveId(null); setOpen(tooltip && focused.current); };
   const thickness = size === "sm" ? "h-1" : "h-2";
+  useIsomorphicLayoutEffect(() => {
+    const container = markLabels.current;
+    if (!container) { setCollidingLabels(NO_COLLISIONS); return; }
+    const measure = () => {
+      const next = collidingMarkLabels(container);
+      setCollidingLabels((previous) => sameKeys(previous, next) ? previous : next);
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [showMarkLabels, markLayout, scaleMax]);
   const bar = <ProgressBar
     value={value} minValue={0} maxValue={scaleMax} valueLabel={accessibleText} aria-label={label}
     data-slot="meter-bar"
@@ -233,11 +284,14 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
       <span className="min-w-0 wrap-anywhere whitespace-normal tabular-nums text-foreground">{summary}</span>
     </div>}
     {tooltip ? <Tooltip content={content} className="pointer-events-none wrap-anywhere" isOpen={isOpen} onOpenChange={(open) => { if (!open || !touchInteraction.current) setOpen(open); }}><Focusable>{bar}</Focusable></Tooltip> : bar}
-    {showMarkLabels && marks.length > 0 && <div aria-hidden data-slot="meter-mark-labels" className="relative h-4 text-2xs">
+    {showMarkLabels && marks.length > 0 && <div ref={markLabels} aria-hidden data-slot="meter-mark-labels" className="relative h-4 text-2xs">
       {marks.map((mark) => {
         const at = mark.value / scaleMax * 100;
-        // Keep labels near either end of the track inside the meter.
-        return <span key={markKey(mark)} className={cn("absolute top-0 whitespace-nowrap tabular-nums", mark === target ? "text-foreground" : "text-foreground-tertiary", at >= 90 ? "-translate-x-full" : at > 10 && "-translate-x-1/2")} style={{ left: `${at}%` }}>{mark.label}</span>;
+        const collides = collidingLabels.has(markKey(mark));
+        // Keep labels near either end of the track inside the meter. A colliding label keeps its box
+        // (invisible, not removed) so the next measurement sees the same layout.
+        return <span key={markKey(mark)} data-meter-mark-label={markKey(mark)} data-meter-mark-target={mark === target || undefined} data-collides={collides || undefined}
+          className={cn("absolute top-0 whitespace-nowrap tabular-nums", mark === target ? "text-foreground" : "text-foreground-tertiary", at >= 90 ? "-translate-x-full" : at > 10 && "-translate-x-1/2", collides && "invisible")} style={{ left: `${at}%` }}>{mark.label}</span>;
       })}
     </div>}
     {segments && showLegend && <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-foreground-tertiary">

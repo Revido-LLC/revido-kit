@@ -45,7 +45,7 @@ unknown, and use Spinner for indeterminate work. Invalid or overflowing values t
 | `segments` | `readonly MeterSegment[]` |  |  |
 | `showHeader` | `boolean` | `true` | Show the label and summary above the track. |
 | `showLegend` | `boolean` | `true` | Show a neutral-text legend with token swatches. |
-| `showMarkLabels` | `boolean` | `false` | Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend. |
+| `showMarkLabels` | `boolean` | `false` | Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend. A label that would overlap another at the current width is hidden (target first, then scale order); its tick stays, and every mark is still named in the tooltip, legend and accessible text. |
 | `size` | `"sm" \| "md"` | `"md"` | Fill thickness: sm = 4px, md = 8px. Hover targets remain 16px tall. |
 | `target` | `MeterMark` |  | Goal line. Percentages in the summary, tooltip and breakdown are measured against it, so they can exceed 100%. |
 | `tooltip` | `boolean` | `true` | Hover, keyboard and tap breakdown. |
@@ -68,9 +68,11 @@ unknown, and use Spinner for indeterminate work. Invalid or overflowing values t
 
 ### With legend
 
+A legend with token swatches under the track. valueFormat (here euros) formats every number; build it from the Kit locale inside a component, e.g. `const euros = useAmountFormatter({ format: { style: "currency", currency: "EUR", maximumFractionDigits: 0 } })`.
+
 ```tsx
 <Meter label="Delivery" value={4} max={10} segments={[{ id: "done", label: "Deployed", value: 4, tone: "success" }]} showLegend details="Verified delivery" />
-<Meter label="Balance" value={1200} max={2000} valueFormat={(amount) => new Intl.NumberFormat("en-US", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(amount)}
+<Meter label="Balance" value={1200} max={2000} valueFormat={euros} valueText={`${euros(1200)} of ${euros(2000)}`}
   segments={[{ id: "paid", label: "Paid", value: 1200, tone: "success" }, { id: "due", label: "Due", value: 450, tone: "warning" }]} />
 ```
 
@@ -211,7 +213,7 @@ Values above max and overflowing segment totals are rejected with RangeError; va
     },
     "showMarkLabels": {
       "type": "boolean",
-      "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.",
+      "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, legend and accessible text.",
       "default": false
     },
     "valueFormat": {
@@ -263,7 +265,7 @@ Values above max and overflowing segment totals are rejected with RangeError; va
               "solid",
               "projected"
             ],
-            "description": "\"projected\" draws a lighter, outlined fill for planned or forecast amounts and is announced\nas \"(projected)\". It never counts toward `value` or the remainder."
+            "description": "\"projected\" draws a lighter, outlined fill for planned or forecast amounts and is announced\nas \"(projected)\". It never counts toward `value` or toward the amount remaining to `target`;\nwithout a target, the unfilled (\"Not started\") part is what is left after solid and projected segments."
           }
         },
         "required": [
@@ -331,7 +333,7 @@ Values above max and overflowing segment totals are rejected with RangeError; va
 
 - `meter/single-and-stacked#upload` — Single and stacked
 - `meter/single-and-stacked#features` — Single and stacked
-- `meter/with-legend#delivery` — With legend
+- `meter/with-legend#delivery` — A legend with token swatches under the track. valueFormat (here euros) formats every number; build it from the Kit locale inside a component, e.g. `const euros = useAmountFormatter({ format: { style: "currency", currency: "EUR", maximumFractionDigits: 0 } })`.
 - `meter/target-and-markers` — Progress toward a goal line with ticks beyond it. Without max, the scale extends to the furthest mark; percentages are measured against the target.
 - `meter/over-target` — Values may pass the target; the summary can exceed 100%. An explicit max still rejects overflow.
 - `meter/sizes#sm` — Sizes

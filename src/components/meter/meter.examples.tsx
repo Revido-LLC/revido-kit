@@ -1,6 +1,7 @@
 "use client";
 
 import { defineExamples } from "../../lib/examples";
+import { useAmountFormatter } from "../amount/amount";
 import { Meter, type MeterSegment } from "./meter";
 
 const delivery: MeterSegment[] = [
@@ -14,11 +15,16 @@ const progress: MeterSegment[] = [
   { id: "planned", label: "Planned", value: 24, tone: "primary", variant: "projected" },
 ];
 const milestones = [{ id: "m1", value: 130, label: "Milestone 1" }, { id: "m2", value: 150, label: "Milestone 2" }];
-const euros = (amount: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(amount);
 const balance: MeterSegment[] = [
   { id: "paid", label: "Paid", value: 1200, tone: "success" },
   { id: "due", label: "Due", value: 450, tone: "warning" },
 ];
+
+/** Money in the Kit locale (KitProvider `locale`), like every other Kit number. */
+function BalanceMeter() {
+  const euros = useAmountFormatter({ format: { style: "currency", currency: "EUR", maximumFractionDigits: 0 } });
+  return <Meter label="Balance" value={1200} max={2000} segments={balance} valueFormat={euros} valueText={`${euros(1200)} of ${euros(2000)}`} />;
+}
 
 export const { meta, examples } = defineExamples(
   {
@@ -51,12 +57,13 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "With legend",
+      description: "A legend with token swatches under the track. valueFormat (here euros) formats every number; build it from the Kit locale inside a component, e.g. `const euros = useAmountFormatter({ format: { style: \"currency\", currency: \"EUR\", maximumFractionDigits: 0 } })`.",
       render: () => <div className="w-full space-y-4">
         <Meter label="Features" value={6} max={26} segments={delivery} details="Colors keep their delivery meaning in every row." trailing="26 total" />
-        <Meter label="Balance" value={1200} max={2000} segments={balance} valueFormat={euros} valueText="€1,200 of €2,000" />
+        <BalanceMeter />
       </div>,
       code: `<Meter label="Delivery" value={4} max={10} segments={[{ id: "done", label: "Deployed", value: 4, tone: "success" }]} showLegend details="Verified delivery" />
-<Meter label="Balance" value={1200} max={2000} valueFormat={(amount) => new Intl.NumberFormat("en-US", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(amount)}
+<Meter label="Balance" value={1200} max={2000} valueFormat={euros} valueText={\`\${euros(1200)} of \${euros(2000)}\`}
   segments={[{ id: "paid", label: "Paid", value: 1200, tone: "success" }, { id: "due", label: "Due", value: 450, tone: "warning" }]} />`,
     },
     {

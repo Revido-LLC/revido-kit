@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { createRef } from "react";
 import { KitProvider } from "../../providers/kit-provider";
 import { Meter, type MeterSegment } from "./meter";
@@ -351,5 +351,67 @@ describe("Meter target, markers and projected segments", () => {
     expect(screen.getByRole("tooltip")).toHaveTextContent("Target: 110; Milestone 1: 130; Milestone 2: 150");
     fireEvent.keyDown(bar, { key: "Escape" });
     expect(screen.queryByRole("tooltip")).toBeNull();
+  });
+});
+
+describe("Meter polish", () => {
+  it("hides mark labels that would collide, keeping their ticks and accessible names", () => {
+    // jsdom has no layout: give each label a measured box, Milestone 1 overlapping Target.
+    const boxes: Record<string, [number, number]> = { Target: [100, 140], "Milestone 1": [130, 190], "Milestone 2": [200, 260] };
+    const spy = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const box = boxes[this.textContent ?? ""];
+      return (box ? { left: box[0], right: box[1], width: box[1] - box[0], top: 0, bottom: 16, height: 16, x: box[0], y: 0 } : { left: 0, right: 0, width: 0, top: 0, bottom: 0, height: 0, x: 0, y: 0 }) as DOMRect;
+    });
+    try {
+      const { container } = render(<Meter label="Goal" value={92} target={goal} markers={milestones} showMarkLabels />);
+      const label = (text: string) => screen.getByText(text);
+      expect(label("Target")).not.toHaveAttribute("data-collides");
+      expect(label("Milestone 1")).toHaveAttribute("data-collides", "true");
+      expect(label("Milestone 1")).toHaveClass("invisible");
+      expect(label("Milestone 2")).not.toHaveAttribute("data-collides");
+      expect(label("Milestone 2")).not.toHaveClass("invisible");
+      expect(container.querySelector("[data-meter-target]")).toBeTruthy();
+      expect(container.querySelectorAll("[data-meter-marker]")).toHaveLength(2);
+      expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toContain("Milestone 1: 130");
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it("keeps the target label when a marker label overlaps it from the left", () => {
+    const boxes: Record<string, [number, number]> = { Early: [90, 130], Target: [110, 150] };
+    const spy = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const box = boxes[this.textContent ?? ""] ?? [0, 0];
+      return { left: box[0], right: box[1], width: box[1] - box[0], top: 0, bottom: 16, height: 16, x: box[0], y: 0 } as DOMRect;
+    });
+    try {
+      render(<Meter label="Goal" value={50} target={goal} markers={[{ value: 100, label: "Early" }]} showMarkLabels />);
+      expect(screen.getByText("Target")).not.toHaveAttribute("data-collides");
+      expect(screen.getByText("Early")).toHaveAttribute("data-collides", "true");
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it("shows every mark label when the layout cannot be measured", () => {
+    render(<Meter label="Goal" value={92} target={goal} markers={milestones} showMarkLabels />);
+    for (const text of ["Target", "Milestone 1", "Milestone 2"]) expect(screen.getByText(text)).not.toHaveAttribute("data-collides");
+  });
+
+  it("states the unfilled amount for projected segments without a target", () => {
+    const { container } = render(<Meter label="Plan" value={40} segments={[{ id: "done", label: "Done", value: 40, tone: "primary" }, { id: "planned", label: "Planned", value: 30, tone: "primary", variant: "projected" }]} />);
+    const remainder = container.querySelector<HTMLElement>("[data-meter-remainder]")!;
+    expect(remainder.style.width).toBe("30%");
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toBe("40%; Done: 40 of 100 (40%); Planned (projected): 30 (30%); Not started: 30 of 100 (30%)");
+    fireEvent.mouseEnter(remainder);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Not started · 30 of 100 · 30%");
+  });
+
+  it("renders no zero-width remainder target when segments fill the scale up to rounding error", () => {
+    // 0.3 + 0.3 + 0.3 + 0.1 sums to 0.9999999999999999, not 1.
+    const { container } = render(<Meter label="Split" value={0.6} max={1} segments={[{ id: "a", label: "A", value: 0.3, tone: "success" }, { id: "b", label: "B", value: 0.3, tone: "warning" }, { id: "c", label: "C", value: 0.3, tone: "info" }, { id: "d", label: "D", value: 0.1, tone: "chart-1" }]} />);
+    expect(container.querySelector("[data-meter-remainder]")).toBeNull();
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).not.toContain("Not started");
+    for (const segment of container.querySelectorAll<HTMLElement>("[data-meter-segment]")) expect(parseFloat(segment.style.width)).toBeGreaterThan(0);
   });
 });

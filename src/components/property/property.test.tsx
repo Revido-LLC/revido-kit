@@ -353,6 +353,17 @@ describe("PropertyToggle", () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  it("shares Button's disabled-reason contract: no pressed state, never natively disabled, one reason node", () => {
+    render(<PropertyToggle label="Billable" isSelected={false} isDisabled disabledReason="Only finance can change billing" onChange={() => {}} />);
+    const toggle = screen.getByRole("button", { name: "Billable" });
+    fireEvent.pointerDown(toggle, { pointerType: "mouse", button: 0 });
+    expect(toggle).not.toHaveAttribute("data-pressed");
+    fireEvent.pointerUp(toggle, { pointerType: "mouse", button: 0 });
+    expect(toggle).not.toBeDisabled();
+    expect(toggle).toHaveAttribute("type", "button");
+    expect(screen.getAllByText("Only finance can change billing")).toHaveLength(1);
+  });
+
   it("neutralises hover visuals while a reason explains the disabled toggle", () => {
     const { rerender } = render(<PropertyToggle label="Billable" isSelected={false} isDisabled disabledReason="Only finance can change billing" onChange={() => {}} />);
     const toggle = () => screen.getByRole("button", { name: "Billable" });

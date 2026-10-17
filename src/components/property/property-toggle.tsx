@@ -4,7 +4,6 @@ import { useContext, useId, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
 import { Switch } from "../switch/switch";
-import { Tooltip } from "../tooltip/tooltip";
 import { PropertyControlContext } from "./property-field";
 
 export interface PropertyToggleProps {
@@ -33,32 +32,29 @@ export function PropertyToggle({ label, icon, isSelected, onChange, isDisabled =
     <Switch id={controlId} aria-label={label} isSelected={isSelected} isDisabled={isDisabled && !disabledReason} isReadOnly={isDisabled && !!disabledReason} className={isDisabled ? "opacity-50 cursor-not-allowed" : undefined} aria-describedby={isDisabled && disabledReason ? reasonId : undefined} onChange={(next) => { if (!isDisabled) onChange(next); }} />
     {isDisabled && disabledReason ? <span id={reasonId} className="sr-only">{disabledReason}</span> : null}
   </span>;
-  const toggle = (
-    <Button
-      id={controlId}
-      variant="secondary"
-      size="sm"
-      aria-pressed={isSelected}
-      aria-disabled={isDisabled || undefined}
-      aria-describedby={isDisabled && disabledReason ? reasonId : undefined}
-      disabled={isDisabled && !disabledReason}
-      onPress={() => { if (!isDisabled) onChange(!isSelected); }}
-      className={cn(
-        "h-control-compact border border-input px-2 text-xs leading-4 font-normal hover:border-border-strong hover:bg-background-hover pressed:bg-background-active aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed",
-        isSelected && "bg-background-active",
-        isDisabled && "opacity-50",
-        // Hover reaches the reason tooltip, but the toggle keeps its resting border and fill.
-        isDisabled && disabledReason && cn("aria-disabled:hover:border-input", isSelected ? "aria-disabled:hover:bg-background-active" : "aria-disabled:hover:bg-secondary"),
-      )}
-    >
-      {icon ? <span aria-hidden className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-4">{icon}</span> : null}{label}
-    </Button>
-  );
-
+  // The chip is a Button: `disabled` + `disabledReason` give it Button's contract (focusable, aria-disabled,
+  // no presses or pressed state, the reason in a tooltip and in aria-describedby).
+  const explained = isDisabled && Boolean(disabledReason);
   return (
     <span data-slot="property-toggle" data-layout="chip" className="inline-flex min-w-0">
-      {isDisabled && disabledReason ? <Tooltip content={disabledReason}>{toggle}</Tooltip> : toggle}
-      {isDisabled && disabledReason ? <span id={reasonId} className="sr-only">{disabledReason}</span> : null}
+      <Button
+        id={controlId}
+        variant="secondary"
+        size="sm"
+        aria-pressed={isSelected}
+        disabled={isDisabled}
+        disabledReason={disabledReason}
+        onPress={() => { if (!isDisabled) onChange(!isSelected); }}
+        className={cn(
+          "h-control-compact border border-input px-2 text-xs leading-4 font-normal hover:border-border-strong hover:bg-background-hover pressed:bg-background-active",
+          isSelected && "bg-background-active",
+          isDisabled && "opacity-50",
+          // Button keeps the resting fill on hover; the chip's border rests too.
+          explained && "aria-disabled:hover:border-input",
+        )}
+      >
+        {icon ? <span aria-hidden className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-4">{icon}</span> : null}{label}
+      </Button>
     </span>
   );
 }

@@ -16,6 +16,9 @@ toggle; the pressed state is styled and announced. Don't pair it with
 
 Disabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and
 touch users can learn why an action is unavailable, instead of a dead native `disabled` button.
+It then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:
+wrap it (for example in a `<span className="inline-flex">`) where a parent styles or counts its direct
+children (`:last-child`, `divide-*`, `space-x-*`) or expects a single child element.
 
 Renders a native `<button>` driven by React Aria's `useButton`, with DOM
 props merged in. That keeps it usable both inside React Aria triggers

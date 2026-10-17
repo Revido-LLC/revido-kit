@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { propsToJsonSchema } from "./props-schema";
+import { propsToJsonSchema, throwsText } from "./props-schema";
 
 const path = resolve(__dirname, "__fixtures__/components.tsx");
 const program = ts.createProgram([path], { strict: true, jsx: ts.JsxEmit.ReactJSX, skipLibCheck: true });
@@ -63,6 +63,22 @@ describe("propsToJsonSchema", () => {
   it("orders the instantiated members of a generic alias as the alias spells them", () => {
     const icon = fixture("GenericAliasOrder").schema.properties?.icon;
     expect(icon?.anyOf?.map((entry) => entry.type ?? entry["x-kit-unsupported"])).toEqual(["object", "Function/render prop requires application code; it is not a literal or binding."]);
+  });
+
+  it("appends @throws notes to the prop description, a bare tag as yes", () => {
+    const { properties } = fixture("ThrowsNotes").schema;
+    expect(properties?.zone?.description).toBe("IANA zone. Throws: RangeError for an unknown zone.; TypeError for a number.");
+    expect(properties?.strict?.description).toBe("Rejects bad input. Throws: yes");
+  });
+
+  it("reads @throws notes like other tags: joined, and yes when a tag has no text", () => {
+    const checker = program.getTypeChecker();
+    const source = program.getSourceFile(path)!;
+    const component = checker.getExportsOfModule(checker.getSymbolAtLocation(source)!).find((entry) => entry.name === "ThrowsNotes")!;
+    const props = checker.getTypeOfSymbol(component).getCallSignatures()[0]!.getParameters()[0]!;
+    const prop = (name: string) => checker.getPropertyOfType(checker.getTypeOfSymbol(props), name)!;
+    expect(throwsText(prop("zone"), checker)).toBe("RangeError for an unknown zone.; TypeError for a number.");
+    expect(throwsText(prop("strict"), checker)).toBe("yes");
   });
 
   it("lists cva variants in config order", () => {

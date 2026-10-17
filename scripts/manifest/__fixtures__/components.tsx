@@ -82,3 +82,9 @@ interface ClassLike<P> { new (props: P): unknown; displayName?: string }
 /** A generic alias whose members only appear instantiated (`ClassLike<{ a?: string }>`) in the union. */
 type IconLike<P> = ClassLike<P> | FnLike<P>;
 export function GenericAliasOrder(_props: { icon?: IconLike<{ a?: string }> }) { return null; }
+export function ThrowsNotes(_props: {
+  /** IANA zone. @throws RangeError for an unknown zone. @throws TypeError for a number. */
+  zone?: string;
+  /** Rejects bad input. @throws */
+  strict?: boolean;
+}) { return null; }

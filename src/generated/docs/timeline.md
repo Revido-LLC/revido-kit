@@ -288,7 +288,7 @@ Day titles and times follow the Kit locale (KitProvider locale). The strings the
     },
     "timeZone": {
       "type": "string",
-      "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" (named in the Kit locale) and absolute times."
+      "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" (named in the Kit locale) and absolute times. Throws: RangeError for an unknown zone: there is no silent fallback."
     },
     "timeFormat": {
       "type": "string",

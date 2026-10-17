@@ -40,6 +40,15 @@ export function literalValue(node: ts.Expression): { ok: true; value: unknown } 
   return { ok: false };
 }
 
+/**
+ * A prop's `@throws` notes joined with "; ": what it rejects instead of silently falling back. A bare
+ * tag reads "yes", like the docs' other tags. Shared by the docs props table and the manifest.
+ */
+export function throwsText(symbol: ts.Symbol, checker: ts.TypeChecker): string | undefined {
+  const notes = symbol.getJsDocTags(checker).filter((tag) => tag.name === "throws").map((tag) => ts.displayPartsToString(tag.text).trim() || "yes");
+  return notes.length ? notes.join("; ") : undefined;
+}
+
 /** Optional propNames uses the docs pipeline's existing public-prop selection. */
 export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbol, propNames?: Set<string>): PropsSchemaResult {
   const checker = program.getTypeChecker();
@@ -68,7 +77,11 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
     if (!result.unsupported.some((entry) => entry.prop === path && entry.reason === reason)) result.unsupported.push({ prop: path, reason });
     return { "x-kit-unsupported": reason };
   };
-  const doc = (prop: ts.Symbol) => ts.displayPartsToString(prop.getDocumentationComment(checker)).trim();
+  // Agents compose from the manifest alone, so a prop's thrown errors belong in its description.
+  const doc = (prop: ts.Symbol) => {
+    const throws = throwsText(prop, checker);
+    return [ts.displayPartsToString(prop.getDocumentationComment(checker)).trim(), throws ? `Throws: ${throws}` : ""].join(" ").trim();
+  };
   const propType = (prop: ts.Symbol) => checker.getTypeOfSymbolAtLocation(prop, prop.valueDeclaration ?? prop.declarations?.[0] ?? declaration);
   const withoutUndefined = (value: ts.Type) => value.isUnion() ? value.types.filter((part) => !(part.flags & ts.TypeFlags.Undefined)) : [value];
   const isNode = (value: ts.Type) => value.aliasSymbol?.name === "ReactNode" || value.aliasSymbol?.name === "ReactElement" || value.symbol?.name === "ReactElement";

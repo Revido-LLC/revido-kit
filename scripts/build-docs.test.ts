@@ -74,4 +74,12 @@ describe("thrown errors", () => {
     expect(zone.throws).toBe("RangeError for an unknown zone: there is no silent fallback.");
     expect(files["docs/timeline.md"]).toContain("(named in the Kit locale) and absolute times. **Throws:** RangeError for an unknown zone: there is no silent fallback. |");
   });
+
+  it("carries the @throws note into the manifest and catalog descriptions agents compose from", () => {
+    const note = "Throws: RangeError for an unknown zone: there is no silent fallback.";
+    const manifest = JSON.parse(files["manifest.json"]!);
+    const timeline = manifest.components.find((component: { name: string }) => component.name === "Timeline");
+    expect(timeline.props.properties.timeZone.description).toBe(`IANA zone for day groups, "Today"/"Yesterday" (named in the Kit locale) and absolute times. ${note}`);
+    for (const catalog of ["catalog/json-render.json", "catalog/a2ui.json"]) expect(files[catalog], catalog).toContain(note);
+  });
 });

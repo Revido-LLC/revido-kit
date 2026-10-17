@@ -16354,7 +16354,7 @@
         },
         "timeZone": {
           "type": "string",
-          "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" (named in the Kit locale) and absolute times."
+          "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" (named in the Kit locale) and absolute times. Throws: RangeError for an unknown zone: there is no silent fallback."
         },
         "timeFormat": {
           "type": "string",
@@ -16571,7 +16571,7 @@
         },
         "timeZone": {
           "type": "string",
-          "description": "IANA zone for the absolute and time-of-day text."
+          "description": "IANA zone for the absolute and time-of-day text. Throws: RangeError for an unknown zone: there is no silent fallback."
         },
         "timeFormat": {
           "type": "string",

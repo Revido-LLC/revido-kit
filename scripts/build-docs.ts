@@ -19,7 +19,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
 import type { Control, Example, ExamplesMeta } from "../src/lib/examples";
 import { memberComparator, sortPropsBySource, sortUnionText, sourceDeclarations } from "./manifest/source-order";
-import { literalValue, propsToJsonSchema, type PropsSchemaResult } from "./manifest/props-schema";
+import { literalValue, propsToJsonSchema, throwsText, type PropsSchemaResult } from "./manifest/props-schema";
 import { buildManifest, renderCatalogs } from "./manifest/build-manifest";
 import { loadActionDeclarations } from "./manifest/action-declarations";
 import type { ManifestComponent } from "../src/manifest/types";
@@ -183,11 +183,6 @@ function tagText(symbol: ts.Symbol, checker: ts.TypeChecker, tag: string): strin
   const found = symbol.getJsDocTags(checker).find((t) => t.name === tag);
   if (!found) return undefined;
   return ts.displayPartsToString(found.text).trim() || "yes";
-}
-
-function throwsText(symbol: ts.Symbol, checker: ts.TypeChecker): string | undefined {
-  const notes = symbol.getJsDocTags(checker).filter((t) => t.name === "throws").map((t) => ts.displayPartsToString(t.text).trim()).filter(Boolean);
-  return notes.length ? notes.join("; ") : undefined;
 }
 
 function cleanType(text: string, optional: boolean): string {

@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown, CircleCheck, Info, OctagonAlert, TriangleAlert, X, type LucideIcon } from "lucide-react";
-import { useId, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { Children, Fragment, isValidElement, useId, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
@@ -38,6 +38,14 @@ export interface CalloutProps extends Omit<HTMLAttributes<HTMLDivElement>, "titl
   /** Header content beside the title: progress, compact chips, or other concise context. */
   summary?: ReactNode | ((state: { isExpanded: boolean; setExpanded: (expanded: boolean) => void }) => ReactNode);
   density?: "default" | "compact";
+}
+
+/** True for content that renders no DOM: nothing, booleans, "", or (nested) fragments and arrays of those. */
+function rendersNothing(node: ReactNode): boolean {
+  if (node == null || typeof node === "boolean" || node === "") return true;
+  if (Array.isArray(node)) return node.every(rendersNothing);
+  if (isValidElement<{ children?: ReactNode }>(node) && node.type === Fragment) return Children.toArray(node.props.children).every(rendersNothing);
+  return false;
 }
 
 /**
@@ -86,13 +94,16 @@ function CalloutRegion({ tone = "neutral", icon, title, description, children, a
       {...props}
       className={cn("@container/callout min-w-0 rounded-card border text-body text-foreground-secondary", treatment.classes, density === "compact" ? "px-3 py-1.5" : "p-4", className)}
     >
-      <div data-slot="callout-header" className="flex min-h-7 min-w-0 flex-wrap items-start gap-x-2 gap-y-1">
+      <div data-slot="callout-header" className="flex min-w-0 flex-wrap items-start gap-x-2 gap-y-1">
         {glyph ? <span className="flex h-7 shrink-0 items-center"><Icon as={glyph} tone={treatment.iconTone} /></span> : null}
-        {title ? <div id={titleId} className="min-w-0 flex-1 break-words py-1 font-medium text-foreground @sm/callout:min-w-40">{title}</div> : null}
-        {inlineDescription && description ? <div className="min-w-0 flex-1 break-words py-1 @sm/callout:min-w-40">{description}</div> : null}
-        {headerSummary ? <div data-slot="callout-summary" className="flex min-h-7 min-w-0 flex-wrap items-center gap-x-2 gap-y-1">{headerSummary}</div> : null}
+        {/* The title claims basis-32 before a summary or controls share its line, so in a narrow callout they
+            wrap below instead of squeezing it to a few characters; min-w-0 still lets it shrink when alone. */}
+        {title ? <div id={titleId} className="min-w-0 grow basis-32 break-words py-1 font-medium text-foreground @sm/callout:min-w-40">{title}</div> : null}
+        {inlineDescription && description ? <div className="min-w-0 grow basis-32 break-words py-1 @sm/callout:min-w-40">{description}</div> : null}
+        {/* empty:hidden covers a summary component that renders null at runtime. */}
+        {!rendersNothing(headerSummary) ? <div data-slot="callout-summary" className="flex min-h-7 min-w-0 flex-wrap items-center gap-x-2 gap-y-1 empty:hidden">{headerSummary}</div> : null}
         {actions || collapsible || onDismiss ? (
-          <div data-slot="callout-controls" className={cn("ml-auto flex max-w-full shrink-0 flex-wrap items-start justify-end gap-x-2 gap-y-1", actions && "@max-sm/callout:basis-full")}>
+          <div data-slot="callout-controls" className={cn("ml-auto flex min-h-7 max-w-full shrink-0 flex-wrap items-start justify-end gap-x-2 gap-y-1", actions && "@max-sm/callout:basis-full")}>
             {actions ? <div data-slot="callout-actions" className="flex min-h-7 max-w-full min-w-0 flex-wrap items-center justify-end gap-2">{actions}</div> : null}
             {collapsible ? <Button variant="ghost" size="icon-xs" className="mt-0.5" aria-label={expanded ? "Hide details" : "Show details"} aria-expanded={expanded} aria-controls={panelId} onPress={() => setExpanded(!expanded)}><Icon as={ChevronDown} size="sm" className={cn("transition-transform", expanded && "rotate-180")} /></Button> : null}
             {onDismiss ? <Button variant="ghost" size="icon-xs" className="mt-0.5" aria-label="Dismiss message" onPress={onDismiss}><Icon as={X} size="sm" tone="tertiary" /></Button> : null}

@@ -11,6 +11,10 @@ import { revidoTheme } from "../../tokens/theme";
 
 afterEach(() => { cleanup(); localStorage.clear(); vi.restoreAllMocks(); });
 
+
+/** An order utility, bare or behind variants (`order-last`, `@max-sm/callout:order-last`); never `border-*`. */
+const hasOrderClass = (className: string) => /(^|[\s:])order-/.test(className);
+
 describe("Callout", () => {
   it.each(["light", "dark"] as const)("keeps title, body and checklist descriptions at AA in %s mode", (mode) => {
     const { solid } = resolver(revidoTheme, mode);
@@ -49,7 +53,7 @@ describe("Callout", () => {
     const title = document.querySelector('[data-slot="callout-header"] [id]')!;
     expect(title.className).not.toMatch(/\btruncate\b/);
     expect(title.hasAttribute("title")).toBe(false);
-    expect(title).toHaveClass("min-w-0", "flex-1", "break-words");
+    expect(title).toHaveClass("min-w-0", "grow", "break-words");
   });
   it("keeps DOM order equal to visual order: title, actions, collapse, dismiss", () => {
     render(<Callout tone="info" collapsible onDismiss={() => {}} title="Bug or new scope?" actions={<><Button variant="secondary">Not now</Button><Button>Review</Button></>} />);
@@ -60,7 +64,7 @@ describe("Callout", () => {
     expect(title.compareDocumentPosition(controls) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(within(controls as HTMLElement).getAllByRole("button").map((b) => b.getAttribute("aria-label") ?? b.textContent)).toEqual(["Not now", "Review", "Show details", "Dismiss message"]);
     expect(controls.firstElementChild).toHaveAttribute("data-slot", "callout-actions");
-    expect(header.className + controls.className).not.toMatch(/order-/);
+    expect(hasOrderClass(`${header.className} ${controls.className}`)).toBe(false);
   });
   it("sends the whole controls wrapper to its own row only when actions exist", () => {
     const { rerender } = render(<Callout tone="info" collapsible onDismiss={() => {}} title="Bug or new scope?" actions={<Button>Act</Button>} />);
@@ -85,7 +89,7 @@ describe("Callout", () => {
   });
   it("lets an unbroken inline description break instead of overflowing", () => {
     render(<Callout tone="info" density="compact" description={"x".repeat(80)} />);
-    expect(screen.getByText("x".repeat(80))).toHaveClass("min-w-0", "flex-1", "break-words");
+    expect(screen.getByText("x".repeat(80))).toHaveClass("min-w-0", "grow", "break-words");
   });
 
   it("renders wrapping actions and an optional dismiss button with keyboard support", () => {
@@ -214,5 +218,42 @@ describe("Checklist compact and grouped", () => {
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "4");
     expect(screen.getByRole("progressbar").children).toHaveLength(9);
     expect(screen.getByRole("progressbar").querySelectorAll('[data-filled="true"]')).toHaveLength(4);
+  });
+});
+
+describe("Callout polish", () => {
+  it("wraps a summary below the title before squeezing the title in a narrow callout", () => {
+    // basis-32 is the width the title claims before siblings wrap; min-w-0 still lets it shrink when alone.
+    render(<Callout tone="warning" collapsible title="Ready for QA Review — 2 to go" summary={<span>2/4</span>} />);
+    const title = document.querySelector('[data-slot="callout-header"] [id]')!;
+    expect(title).toHaveClass("grow", "basis-32", "min-w-0", "@sm/callout:min-w-40");
+    expect(title).not.toHaveClass("flex-1");
+    cleanup();
+    render(<Callout tone="info" description="Saved a minute ago" />);
+    expect(screen.getByText("Saved a minute ago")).toHaveClass("grow", "basis-32", "min-w-0");
+  });
+  it("detects order utilities without matching border utilities", () => {
+    expect(hasOrderClass("border-t border-border-subtle")).toBe(false);
+    expect(hasOrderClass("flex order-last")).toBe(true);
+    expect(hasOrderClass("@max-sm/callout:order-last")).toBe(true);
+  });
+  it("lets the first-line cells size the header instead of a header minimum height", () => {
+    render(<Callout tone="info" title="Bug or new scope?" />);
+    expect(document.querySelector('[data-slot="callout-header"]')).not.toHaveClass("min-h-7");
+  });
+  it("renders no summary box for a summary that renders nothing", () => {
+    const { rerender } = render(<Callout tone="info" title="Ready" summary={() => <></>} />);
+    expect(document.querySelector('[data-slot="callout-summary"]')).toBeNull();
+    rerender(<Callout tone="info" title="Ready" summary={<>{null}{false}</>} />);
+    expect(document.querySelector('[data-slot="callout-summary"]')).toBeNull();
+    rerender(<Callout tone="info" title="Ready" summary={() => ""} />);
+    expect(document.querySelector('[data-slot="callout-summary"]')).toBeNull();
+  });
+  it("collapses the summary box when a summary component renders nothing", () => {
+    function Nothing() { return null; }
+    render(<Callout tone="info" title="Ready" summary={<Nothing />} />);
+    const summary = document.querySelector('[data-slot="callout-summary"]')!;
+    expect(summary).toBeEmptyDOMElement();
+    expect(summary).toHaveClass("empty:hidden");
   });
 });

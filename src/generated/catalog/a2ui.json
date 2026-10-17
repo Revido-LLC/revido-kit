@@ -15185,9 +15185,6 @@
         "icon": {
           "anyOf": [
             {
-              "$ref": "#/definitions/shared1"
-            },
-            {
               "type": "object",
               "properties": {
                 "propTypes": {
@@ -15221,6 +15218,9 @@
                 }
               },
               "additionalProperties": false
+            },
+            {
+              "$ref": "#/definitions/shared1"
             }
           ],
           "description": "Optional leading icon next to the label."

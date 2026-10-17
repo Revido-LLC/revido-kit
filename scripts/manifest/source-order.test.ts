@@ -60,6 +60,17 @@ describe("printed union order", () => {
     expect(sortUnionText(`{ width?: 3 | 1 | 2; check: (value: string) => true | E; }[]`, compare)).toBe(`{ width?: 1 | 2 | 3; check: (value: string) => E | true; }[]`);
   });
 
+  it("orders the instantiated members of a generic alias by the names it spells", () => {
+    const { checker, declaration } = declarationOf(`interface FnLike<P> { (props: P): unknown } interface ClassLike<P> { new (props: P): unknown } type IconLike<P> = ClassLike<P> | FnLike<P>; interface Q { icon: IconLike<{ a?: string }> }`, "icon");
+    const compare = memberComparator(checker, declaration);
+    expect(sortUnionText(`FnLike<{ a?: string; }> | React.ClassLike<{ a?: string; }>`, compare)).toBe(`React.ClassLike<{ a?: string; }> | FnLike<{ a?: string; }>`);
+  });
+
+  it("places a union alias by its printed name, and an unnamed union's members by name", () => {
+    const { checker, declaration } = declarationOf(`type Node = string | number; const icons = { search: 1, info: 2 }; interface P { icon: "bell" | keyof typeof icons | Node | (() => Node) }`, "icon");
+    expect(sortUnionText(`(() => Node) | Node | "search" | "info" | "bell"`, memberComparator(checker, declaration))).toBe(`"bell" | Node | (() => Node) | "info" | "search"`);
+  });
+
   it("falls back to alphabetical (numbers numerically) and leaves unparsable text alone", () => {
     expect(sortUnionText(`"b" | "a" | undefined`, unspelled)).toBe(`"a" | "b" | undefined`);
     expect(sortUnionText(`Array<"y" | "x"> | string`, unspelled)).toBe(`Array<"x" | "y"> | string`);

@@ -889,11 +889,11 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `icon` — Function/render prop requires application code; it is not a literal or binding.
 - `icon.propTypes` — any has no JSON value contract.
 - `icon.contextType` — Function/render prop requires application code; it is not a literal or binding.
 - `icon.getDerivedStateFromProps` — Function/render prop requires application code; it is not a literal or binding.
 - `icon.getDerivedStateFromError` — Function/render prop requires application code; it is not a literal or binding.
+- `icon` — Function/render prop requires application code; it is not a literal or binding.
 
 ## StatGroup
 

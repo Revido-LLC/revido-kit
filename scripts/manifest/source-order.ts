@@ -16,12 +16,18 @@ import ts from "typescript";
  *    (numbers numerically).
  * 3. `null` and then `undefined` always come last, as TypeScript prints them.
  *
- * Members are identified by a key: literals by their JSON value, every other
- * type by its printed text.
+ * Members are identified by keys, most specific first: literals by their JSON
+ * value, every other type by its printed text. A generic instantiation prints
+ * differently from its spelling (`ComponentClass<{ a?: string }>` vs
+ * `ComponentClass<P>`), so a named type also has the declaration it
+ * instantiates as a key (`decl:`, symbol identity), and printed text, which
+ * has no symbols, the referenced name (`ref:`).
  */
 export type MemberKey = string;
+/** A member's keys, most specific first; a lone key is a one-element list. */
+export type MemberKeys = MemberKey | readonly MemberKey[];
 /** `byPosition` orders two members the declaration does not spell, before the alphabetical fallback. */
-export type MemberComparator = (a: MemberKey, b: MemberKey, byPosition?: () => number) => number;
+export type MemberComparator = (a: MemberKeys, b: MemberKeys, byPosition?: () => number) => number;
 export type LiteralComparator = (a: string | number, b: string | number) => number;
 
 const PRINT_FLAGS = ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope;
@@ -30,10 +36,23 @@ const TRAILING: MemberKey[] = ["null", "undefined"];
 /** Key of a string or number literal member. */
 export const literalKey = (value: string | number): MemberKey => JSON.stringify(value);
 
-/** Key of a union member type: its literal value, or its printed text. */
-export function typeKey(checker: ts.TypeChecker, type: ts.Type): MemberKey {
-  if (type.isStringLiteral() || type.isNumberLiteral()) return literalKey(type.value);
-  return checker.typeToString(type, undefined, PRINT_FLAGS);
+/** Identity key of the declaration a named type (alias, interface, class, type literal) instantiates. */
+function declarationIdentity(type: ts.Type): MemberKey | undefined {
+  const declaration = (type.aliasSymbol ?? type.symbol)?.declarations?.[0];
+  return declaration && `decl:${declaration.getSourceFile().fileName}:${declaration.getStart()}`;
+}
+
+/** Name key of a type reference as printed text spells it (`React.ComponentClass<P>` → `ref:ComponentClass`). */
+function referenceName(node: ts.TypeNode): MemberKey | undefined {
+  if (!ts.isTypeReferenceNode(node)) return undefined;
+  return `ref:${ts.isQualifiedName(node.typeName) ? node.typeName.right.text : node.typeName.text}`;
+}
+
+/** Keys of a union member type: its literal value, or its printed text and its declaration's identity. */
+export function typeKeys(checker: ts.TypeChecker, type: ts.Type): MemberKey[] {
+  if (type.isStringLiteral() || type.isNumberLiteral()) return [literalKey(type.value)];
+  const identity = declarationIdentity(type);
+  return [checker.typeToString(type, undefined, PRINT_FLAGS), ...(identity ? [identity] : [])];
 }
 
 /** Keys of a literal or keyword type node; undefined for a type that needs printing. */
@@ -58,7 +77,13 @@ function unwrap(node: ts.TypeNode): ts.TypeNode {
 }
 
 function rankMember(node: ts.TypeNode, checker: ts.TypeChecker, rank: (key: MemberKey) => void): void {
-  for (const key of syntaxKeys(node) ?? [typeKey(checker, checker.getTypeFromTypeNode(node))]) rank(key);
+  const syntax = syntaxKeys(node);
+  if (syntax) { syntax.forEach(rank); return; }
+  // A node that resolves to a union is ranked too: printed text keeps alias names (`ReactNode | ((…) =>
+  // ReactNode)`, `ValidationError | true`), so the alias's key places it. A union with no name, such as
+  // `keyof typeof icons`, prints as `"info" | "search"`, a key no member has; ranking it is harmless and
+  // its members fall back to position and name.
+  for (const key of [...typeKeys(checker, checker.getTypeFromTypeNode(node)), referenceName(node)]) if (key) rank(key);
 }
 
 function collectMembers(node: ts.Node | undefined, checker: ts.TypeChecker, rank: (key: MemberKey) => void, seen: Set<ts.Node>): void {
@@ -125,15 +150,22 @@ export function memberComparator(checker: ts.TypeChecker, declarations: ts.Decla
   const rank = (key: MemberKey) => { if (!ranks.has(key)) ranks.set(key, ranks.size); };
   const seen = new Set<ts.Node>();
   for (const declaration of declarations === undefined ? [] : "kind" in declarations ? [declarations] : declarations) collectDeclaration(declaration, checker, rank, seen);
-  return (a, b, byPosition) => {
+  // A member ranks by its most specific key the declarations spell.
+  const rankOf = (keys: readonly MemberKey[]) => keys.map((key) => ranks.get(key)).find((found) => found !== undefined);
+  return (keysA, keysB, byPosition) => {
+    const listA = typeof keysA === "string" ? [keysA] : keysA;
+    const listB = typeof keysB === "string" ? [keysB] : keysB;
+    const a = listA[0]!;
+    const b = listB[0]!;
     const trailA = TRAILING.indexOf(a);
     const trailB = TRAILING.indexOf(b);
     if (trailA !== -1 || trailB !== -1) return trailA === -1 ? -1 : trailB === -1 ? 1 : trailA - trailB;
-    const rankA = ranks.get(a);
-    const rankB = ranks.get(b);
-    if (rankA !== undefined && rankB !== undefined) return rankA - rankB;
-    if (rankA !== undefined) return -1;
-    if (rankB !== undefined) return 1;
+    const rankA = rankOf(listA);
+    const rankB = rankOf(listB);
+    // Equal ranks: two instantiations of one spelled declaration; the fallbacks below order them.
+    if (rankA !== undefined && rankB !== undefined && rankA !== rankB) return rankA - rankB;
+    if (rankA !== undefined && rankB === undefined) return -1;
+    if (rankB !== undefined && rankA === undefined) return 1;
     const positioned = byPosition?.() ?? 0;
     if (positioned) return positioned;
     const labelA = label(a);
@@ -174,7 +206,7 @@ function sourcePositions(type: ts.Type): SourcePosition[] {
  * where they are declared (intersections part by part, so `Base & A` precedes `Base & B` when A does).
  */
 export function typeComparator(checker: ts.TypeChecker, compare: MemberComparator): (a: ts.Type, b: ts.Type) => number {
-  return (a, b) => compare(typeKey(checker, a), typeKey(checker, b), () => {
+  return (a, b) => compare(typeKeys(checker, a), typeKeys(checker, b), () => {
     const positionsA = sourcePositions(a);
     const positionsB = sourcePositions(b);
     if (!positionsA.length || !positionsB.length) return 0;
@@ -207,9 +239,12 @@ export function sortUnionText(text: string, compare: MemberComparator): string {
   const diagnostics = (file as unknown as { parseDiagnostics?: readonly ts.Diagnostic[] }).parseDiagnostics ?? [];
   if (diagnostics.length || file.statements.length !== 1 || !statement || !ts.isTypeAliasDeclaration(statement) || statement.type.end !== prefix.length + text.length) return text;
   const textOf = (node: ts.Node) => source.slice(node.getStart(file), node.end);
-  const keyOf = (member: ts.TypeNode): MemberKey => {
+  const keyOf = (member: ts.TypeNode): MemberKey[] => {
     const inner = unwrap(member);
-    return syntaxKeys(inner)?.[0] ?? textOf(inner).replace(/\s+/g, " ");
+    const syntax = syntaxKeys(inner)?.[0];
+    if (syntax) return [syntax];
+    const name = referenceName(inner);
+    return [textOf(inner).replace(/\s+/g, " "), ...(name ? [name] : [])];
   };
   const rewrite = (node: ts.Node): string => {
     if (ts.isUnionTypeNode(node)) {

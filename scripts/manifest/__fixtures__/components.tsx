@@ -76,3 +76,9 @@ export function CvaVariants(_props: VariantProps<typeof fixtureVariants>) { retu
 export function MixedOrder(_props: { value?: number[] | { label: string } | string; size?: 3 | 1 | 2 }) { return null; }
 /** Like SharedUnion, but the shared union sits inside an array type, which is itself interned and cacheable. */
 export function SharedArrayUnion(_props: { forward?: ("arrX" | "arrY")[]; backward?: ("arrY" | "arrX")[] }) { return null; }
+/** Declared before ClassLike, so declaration position alone would list it first. */
+interface FnLike<P> { (props: P): unknown }
+interface ClassLike<P> { new (props: P): unknown; displayName?: string }
+/** A generic alias whose members only appear instantiated (`ClassLike<{ a?: string }>`) in the union. */
+type IconLike<P> = ClassLike<P> | FnLike<P>;
+export function GenericAliasOrder(_props: { icon?: IconLike<{ a?: string }> }) { return null; }

@@ -60,6 +60,11 @@ describe("propsToJsonSchema", () => {
     expect(properties?.backward).toEqual({ type: "array", items: { type: "string", enum: ["arrY", "arrX"] } });
   });
 
+  it("orders the instantiated members of a generic alias as the alias spells them", () => {
+    const icon = fixture("GenericAliasOrder").schema.properties?.icon;
+    expect(icon?.anyOf?.map((entry) => entry.type ?? entry["x-kit-unsupported"])).toEqual(["object", "Function/render prop requires application code; it is not a literal or binding."]);
+  });
+
   it("lists cva variants in config order", () => {
     expect(fixture("CvaVariants").schema.properties?.tone).toEqual({ anyOf: [{ type: "string", enum: ["warm", "cold", "neutral"] }, { type: "null" }] });
   });

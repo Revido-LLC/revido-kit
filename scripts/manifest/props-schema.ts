@@ -337,7 +337,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
         }
         if (!(prop.flags & ts.SymbolFlags.Optional)) branchRequired.push(prop.name);
       }
-      for (const prop of checker.getPropertiesOfType(part)) if (prop.name.startsWith("aria-") && !(prop.flags & ts.SymbolFlags.Optional)) branchRequired.push(prop.name);
+      for (const prop of sortPropsBySource(checker.getPropertiesOfType(part))) if (prop.name.startsWith("aria-") && !(prop.flags & ts.SymbolFlags.Optional)) branchRequired.push(prop.name);
       return { type: "object" as const, properties, ...(result.aria ? { "x-kit-aria": true as const } : {}), ...(result.schema.patternProperties ? { patternProperties: result.schema.patternProperties } : {}), ...(branchRequired.length ? { required: branchRequired } : {}), additionalProperties: false };
     });
     const commonRequired = required.filter((key) => branches.every((branch) => branch.required?.includes(key)));

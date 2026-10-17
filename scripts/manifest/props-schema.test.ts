@@ -43,6 +43,17 @@ describe("propsToJsonSchema", () => {
     expect(Object.keys(payload.properties)).toEqual(["first", "second", "third"]);
   });
 
+  it("lists each union branch's props and required aria props in source declaration order", () => {
+    const picked = fixture("BranchOrder").schema.anyOf!.find((branch) => branch.properties?.mode?.const === "picked")!;
+    expect(picked.required).toEqual(["branchFirst", "branchSecond", "branchThird", "mode", "aria-first", "aria-second", "aria-third"]);
+  });
+
+  it("does not reuse a converted union across props that spell it in different orders", () => {
+    const { properties } = fixture("SharedUnion").schema;
+    expect(properties?.forward).toEqual({ type: "string", enum: ["cacheX", "cacheY"] });
+    expect(properties?.backward).toEqual({ type: "string", enum: ["cacheY", "cacheX"] });
+  });
+
   it("extracts a concrete generic constraint without inventing a schema for unconstrained generics", () => {
     expect(fixture("ConstrainedProps").schema).toMatchObject({ properties: { value: { type: "string" }, label: { type: "string" } }, required: ["value"] });
     expect(fixture("GenericProps").schema["x-kit-unsupported"]).toMatch(/generic/i);

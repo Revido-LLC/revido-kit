@@ -61,3 +61,9 @@ export type SeededKey = "second";
 interface NestedSource { first: string; second: string; third: number }
 /** Nested object whose Pick keys are spelled out of source order. */
 export function NestedOrder(_props: { item: Pick<NestedSource, "third" | "second" | "first">; onPick?: (value: Pick<NestedSource, "third" | "second" | "first">) => void }) { return null; }
+
+interface BranchSource { "aria-first": string; "aria-second": string; "aria-third": string; branchFirst: string; branchSecond: string; branchThird: string }
+/** Union branches whose Pick keys (and required aria props) are spelled out of declaration order. */
+export function BranchOrder(_props: ({ mode: "picked" } & Pick<BranchSource, "aria-third" | "aria-second" | "aria-first" | "branchThird" | "branchSecond" | "branchFirst">) | { mode: "plain" }) { return null; }
+/** Two props share one interned union type but spell its members in opposite orders. */
+export function SharedUnion(_props: { forward?: "cacheX" | "cacheY"; backward?: "cacheY" | "cacheX" }) { return null; }

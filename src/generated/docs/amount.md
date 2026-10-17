@@ -26,13 +26,14 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `value` (required) | `number \| null \| undefined` |  | Major units by default. Null and undefined render fallback. Must be finite. |
-| `accessibleLabel` | `string` |  | Spoken replacement for the visible amount. |
-| `fallback` | `ReactNode` | `"—"` | Visible fallback for null or undefined values. |
+| `accessibleLabel` | `string` |  | Spoken replacement for the visible amount, or for the fallback when the value is empty. |
+| `fallback` | `ReactNode` | `"—"` | Visible fallback for null or undefined values. A string fallback is also what screen readers hear. |
+| `fallbackLabel` | `string` | `"Not available"` | Spoken text for the default or a non-string fallback. Pass a translation for non-English UIs. |
 | `format` | `AmountFormat` |  | Intl formatting options. Decimal values default to two fraction digits. |
 | `locale` | `string` |  | BCP 47 locale override; defaults to KitProvider locale. |
-| `minorUnits` | `boolean` | `false` | Treat value as an integer in currency minor units; requires currency style. |
+| `minorUnits` | `boolean` | `false` | Treat value as an integer in currency minor units (integer cents input); requires currency style. |
 | `signDisplay` | `"auto" \| "exceptZero" \| "always" \| "never"` | `"auto"` | Controls whether plus and minus signs are shown. |
-| `tone` | `AmountTone` | `"default"` | Text colour; sign derives success, danger or secondary from the displayed sign. |
+| `tone` | `AmountTone` | `"default"` | Text colour. "sign" follows the value's sign after rounding: success above zero, danger below, secondary for a value that rounds to zero. It does not follow `signDisplay`, so `signDisplay="never"` with `tone="sign"` shows the magnitude and lets colour carry the direction (pair it with `accessibleLabel` for screen readers). |
 | `unit` | `string` |  | Quiet suffix for units Intl cannot name, such as "pts". |
 | `className` | `string` |  |  |
 
@@ -169,7 +170,7 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
     },
     "minorUnits": {
       "type": "boolean",
-      "description": "Treat value as an integer in currency minor units; requires currency style.",
+      "description": "Treat value as an integer in currency minor units (integer cents input); requires currency style.",
       "default": false
     },
     "signDisplay": {
@@ -194,7 +195,7 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
         "danger",
         "sign"
       ],
-      "description": "Text colour; sign derives success, danger or secondary from the displayed sign.",
+      "description": "Text colour. \"sign\" follows the value's sign after rounding: success above zero, danger below, secondary for\na value that rounds to zero. It does not follow `signDisplay`, so `signDisplay=\"never\"` with `tone=\"sign\"`\nshows the magnitude and lets colour carry the direction (pair it with `accessibleLabel` for screen readers).",
       "default": "default"
     },
     "unit": {
@@ -203,12 +204,17 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
     },
     "fallback": {
       "x-kit": "node",
-      "description": "Visible fallback for null or undefined values.",
+      "description": "Visible fallback for null or undefined values. A string fallback is also what screen readers hear.",
       "default": "—"
+    },
+    "fallbackLabel": {
+      "type": "string",
+      "description": "Spoken text for the default or a non-string fallback. Pass a translation for non-English UIs.",
+      "default": "Not available"
     },
     "accessibleLabel": {
       "type": "string",
-      "description": "Spoken replacement for the visible amount."
+      "description": "Spoken replacement for the visible amount, or for the fallback when the value is empty."
     },
     "locale": {
       "type": "string",

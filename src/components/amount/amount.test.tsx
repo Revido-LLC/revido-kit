@@ -5,7 +5,8 @@ import { afterEach, describe, expect, expectTypeOf, it, vi } from "vitest";
 import type { ReactNode } from "react";
 import type { AmountFormatOptions } from "../../index";
 import { KitProvider } from "../../providers/kit-provider";
-import { Amount, formatAmount, useAmountFormatter } from "./amount";
+import { Amount, useAmountFormatter } from "./amount";
+import { formatAmount } from "./format-amount";
 
 // This hook harness verifies that the formatter follows React Aria's provider locale.
 function FormatterProbe() {
@@ -223,5 +224,32 @@ describe("Amount polish", () => {
     const el = container.querySelector('[data-slot="amount"]')!;
     expect(el.textContent).toBe("+0");
     expect(el).toHaveAttribute("data-sign", "zero");
+  });
+
+  it("announces a string fallback as written", () => {
+    render(<button type="button"><Amount value={null} fallback="Pending" /></button>);
+    expect(screen.getByRole("button", { name: "Pending" })).toBeInTheDocument();
+    expect(screen.queryByText("Not available")).toBeNull();
+  });
+
+  it("announces accessibleLabel for an empty value too", () => {
+    render(<button type="button"><Amount value={undefined} fallback="—" accessibleLabel="No payment yet" /></button>);
+    expect(screen.getByRole("button", { name: "No payment yet" })).toBeInTheDocument();
+  });
+
+  it("announces fallbackLabel for the default or a non-string fallback", () => {
+    const { rerender } = render(<button type="button"><Amount value={null} /></button>);
+    expect(screen.getByRole("button", { name: "Not available" })).toBeInTheDocument();
+    rerender(<button type="button"><Amount value={null} fallback={<em>n/a</em>} fallbackLabel="Niet beschikbaar" /></button>);
+    expect(screen.getByRole("button", { name: "Niet beschikbaar" })).toBeInTheDocument();
+    expect(screen.getByText("n/a").closest("[aria-hidden]")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("colours tone sign by the value's sign, even when signDisplay hides the sign", () => {
+    const { container } = render(<Amount value={-5} tone="sign" signDisplay="never" />);
+    const el = container.querySelector('[data-slot="amount"]')!;
+    expect(el.textContent).toBe("5");
+    expect(el).toHaveAttribute("data-sign", "negative");
+    expect(el).toHaveClass("text-destructive");
   });
 });

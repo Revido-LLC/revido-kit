@@ -104,7 +104,7 @@ export function verify(): string[] {
   for (const entry of ["generated/examples.js", "generated/examples.d.ts", "generated/registry.json", "generated/docs/index.json", "generated/docs/button.md", "generated/r.json", "generated/llms.txt", "compose/index.js", "compose/index.d.ts", "compose/editor-component-map.js", "compose/editor-component-map.d.ts", "agent/index.js", "agent/index.d.ts", "editor/index.js", "editor/index.d.ts", "editor/codec/from-markdown.js", "editor/codec/to-markdown.js"]) {
     if (!files.includes(entry)) problems.push(`optional entry is missing ${entry}`);
   }
-  for (const barrel of ["index.js", "components/index.js", "next/font.js", "editor/index.js", "agent/index.js", "compose/index.js"]) {
+  for (const barrel of ["index.js", "components/index.js", "components/amount/index.js", "components/amount/format-amount.js", "next/font.js", "editor/index.js", "agent/index.js", "compose/index.js"]) {
     if (DIRECTIVE.test(readFileSync(join(DIST, barrel), "utf8"))) problems.push(`${barrel} must not be "use client"`);
   }
   for (const codec of files.filter((f) => f.startsWith("editor/codec/") && f.endsWith(".js"))) {

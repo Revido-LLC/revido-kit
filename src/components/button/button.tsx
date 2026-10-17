@@ -53,6 +53,25 @@ export const buttonVariants = cva(
   },
 );
 
+type ButtonVariant = NonNullable<VariantProps<typeof buttonVariants>["variant"]>;
+
+// A reasoned disabled button still receives hover (for its tooltip) but must not look actionable:
+// on hover it keeps its resting fill. Pressed toggles rest on their pressed fill.
+const EXPLAINED_DISABLED_HOVER: Record<ButtonVariant, string> = {
+  primary: "aria-disabled:hover:bg-primary",
+  secondary: "aria-disabled:hover:bg-secondary",
+  outline: "aria-disabled:hover:bg-background-raised",
+  ghost: "aria-disabled:hover:bg-transparent",
+  danger: "aria-disabled:hover:bg-destructive-subtle",
+  link: "aria-disabled:hover:no-underline",
+};
+const EXPLAINED_DISABLED_PRESSED_HOVER: Partial<Record<ButtonVariant, string>> = {
+  primary: "aria-disabled:hover:bg-primary-hover",
+  secondary: "aria-disabled:hover:bg-background-active",
+  outline: "aria-disabled:hover:bg-background-active",
+  ghost: "aria-disabled:hover:bg-background-active",
+};
+
 type NativeButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onCopy">;
 
 export interface ButtonProps extends NativeButtonProps, VariantProps<typeof buttonVariants> {
@@ -114,10 +133,12 @@ export function Button({
   const reasonId = useId();
   // Loading wins: a pending button is natively disabled and never explains itself.
   const explainsDisabled = Boolean(disabled && disabledReason && !loading && !asChild);
+  const isPressedToggle = props["aria-pressed"] === true || props["aria-pressed"] === "true";
   const classes = cn(
     buttonVariants({ variant, size }),
-    // Hover must reach the tooltip, so the reasoned button re-enables pointer events.
+    // Hover must reach the tooltip, so the reasoned button re-enables pointer events, but keeps its resting look.
     explainsDisabled && "aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed",
+    explainsDisabled && ((isPressedToggle && EXPLAINED_DISABLED_PRESSED_HOVER[variant ?? "primary"]) || EXPLAINED_DISABLED_HOVER[variant ?? "primary"]),
     className,
   );
   const { buttonProps, isPressed } = useButton(

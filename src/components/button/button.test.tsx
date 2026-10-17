@@ -243,4 +243,31 @@ describe("Button disabledReason", () => {
     );
     expect(screen.getByRole("button", { name: "Send reminder" })).not.toHaveClass("aria-disabled:pointer-events-none");
   });
+
+  it("keeps the reason as the only description while the tooltip is open", () => {
+    render(<Button disabled disabledReason={REASON}>Send reminder</Button>);
+    const button = screen.getByRole("button", { name: "Send reminder" });
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => button.focus());
+    expect(screen.getByRole("tooltip")).toHaveTextContent(REASON);
+    expect(button).toHaveAccessibleDescription(REASON);
+  });
+
+  it("neutralises hover visuals while explaining why it is disabled", () => {
+    const rest = { primary: "aria-disabled:hover:bg-primary", secondary: "aria-disabled:hover:bg-secondary", outline: "aria-disabled:hover:bg-background-raised", ghost: "aria-disabled:hover:bg-transparent", danger: "aria-disabled:hover:bg-destructive-subtle", link: "aria-disabled:hover:no-underline" } as const;
+    for (const [variant, className] of Object.entries(rest)) {
+      const { unmount } = render(<Button variant={variant as keyof typeof rest} disabled disabledReason={REASON}>Send reminder</Button>);
+      expect(screen.getByRole("button", { name: "Send reminder" })).toHaveClass(className);
+      unmount();
+    }
+    const plain = render(<><Button>Enabled</Button><Button disabled>Native</Button></>);
+    for (const button of plain.getAllByRole("button")) expect(button.className).not.toMatch(/aria-disabled:hover:/);
+  });
+
+  it("keeps a pressed toggle's look on hover while explaining why it is disabled", () => {
+    render(<Button variant="ghost" aria-pressed disabled disabledReason={REASON}>Panel</Button>);
+    const button = screen.getByRole("button", { name: "Panel" });
+    expect(button).toHaveClass("aria-disabled:hover:bg-background-active");
+    expect(button).not.toHaveClass("aria-disabled:hover:bg-transparent");
+  });
 });

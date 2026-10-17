@@ -47,6 +47,8 @@ export function PropertyToggle({ label, icon, isSelected, onChange, isDisabled =
         "h-control-compact border border-input px-2 text-xs leading-4 font-normal hover:border-border-strong hover:bg-background-hover pressed:bg-background-active aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed",
         isSelected && "bg-background-active",
         isDisabled && "opacity-50",
+        // Hover reaches the reason tooltip, but the toggle keeps its resting border and fill.
+        isDisabled && disabledReason && cn("aria-disabled:hover:border-input", isSelected ? "aria-disabled:hover:bg-background-active" : "aria-disabled:hover:bg-secondary"),
       )}
     >
       {icon ? <span aria-hidden className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-4">{icon}</span> : null}{label}

@@ -40,6 +40,8 @@ export interface PropDoc {
   default?: string;
   description?: string;
   deprecated?: string;
+  /** The prop's `@throws` notes (joined with "; "): what it rejects instead of silently falling back. */
+  throws?: string;
   /** Where the prop is declared: the Kit itself, React Aria, or the DOM/React types. */
   source: "kit" | "react-aria" | "dom";
 }
@@ -183,6 +185,11 @@ function tagText(symbol: ts.Symbol, checker: ts.TypeChecker, tag: string): strin
   return ts.displayPartsToString(found.text).trim() || "yes";
 }
 
+function throwsText(symbol: ts.Symbol, checker: ts.TypeChecker): string | undefined {
+  const notes = symbol.getJsDocTags(checker).filter((t) => t.name === "throws").map((t) => ts.displayPartsToString(t.text).trim()).filter(Boolean);
+  return notes.length ? notes.join("; ") : undefined;
+}
+
 function cleanType(text: string, optional: boolean): string {
   let out = text.replace(/\s+/g, " ");
   if (optional) out = out.replace(/ \| undefined\b/g, "").replace(/ \| null\b/g, "");
@@ -288,6 +295,7 @@ export function extractComponentTypes(names: string[]): Map<string, ComponentTyp
           ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope,
         ), memberComparator(checker, sourceDeclarations(prop)));
         const deprecated = tagText(prop, checker, "deprecated");
+        const throws = throwsText(prop, checker);
         props.push({
           name: prop.name,
           type: cleanType(typeText, optional),
@@ -295,6 +303,7 @@ export function extractComponentTypes(names: string[]): Map<string, ComponentTyp
           default: tagText(prop, checker, "default") ?? defaults.get(prop.name),
           description: docText(prop, checker),
           ...(deprecated ? { deprecated } : {}),
+          ...(throws ? { throws } : {}),
           source,
         });
       }
@@ -443,7 +452,7 @@ function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, kn
     lines.push("## Props", "", "| Prop | Type | Default | Description |", "|---|---|---|---|");
     for (const p of c.props) {
       const name = `\`${p.name}\`${p.required ? " (required)" : ""}`;
-      const desc = [p.deprecated ? `**Deprecated:** ${p.deprecated}.` : "", p.description ?? ""].join(" ").trim();
+      const desc = [p.deprecated ? `**Deprecated:** ${p.deprecated}.` : "", p.description ?? "", p.throws ? `**Throws:** ${p.throws}` : ""].join(" ").trim();
       lines.push(`| ${name} | \`${cell(p.type)}\` | ${p.default ? `\`${cell(p.default)}\`` : ""} | ${cell(desc)} |`);
     }
     lines.push("");

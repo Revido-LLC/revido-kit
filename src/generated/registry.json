@@ -11752,6 +11752,7 @@
           "required": false,
           "default": "the browser zone",
           "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" (named in the Kit locale) and absolute times.",
+          "throws": "RangeError for an unknown zone: there is no silent fallback.",
           "source": "kit"
         }
       ]

@@ -36,7 +36,7 @@ A compact activity list grouped by day. Use for event history; editable conversa
 | `limit` | `number` | `5` |  |
 | `now` | `Date` | `new Date()` |  |
 | `timeFormat` | `"relative" \| "time"` | `"relative"` | "relative" ("3 hours ago") or "time" (time of day; the day heading already carries the date, for histories reviewed after the fact). |
-| `timeZone` | `string` | `the browser zone` | IANA zone for day groups, "Today"/"Yesterday" (named in the Kit locale) and absolute times. |
+| `timeZone` | `string` | `the browser zone` | IANA zone for day groups, "Today"/"Yesterday" (named in the Kit locale) and absolute times. **Throws:** RangeError for an unknown zone: there is no silent fallback. |
 
 ## Examples
 

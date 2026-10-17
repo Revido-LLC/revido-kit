@@ -65,3 +65,13 @@ describe("option model documentation", () => {
     expect(registry.components.find((component: { component: string }) => component.component === "Option").isTypeOnly).toBe(true);
   });
 });
+
+describe("thrown errors", () => {
+  it("documents a prop's @throws note next to its description", () => {
+    const registry = JSON.parse(files["registry.json"]!);
+    const timeline = registry.components.find((component: { component: string }) => component.component === "Timeline");
+    const zone = timeline.props.find((prop: { name: string }) => prop.name === "timeZone");
+    expect(zone.throws).toBe("RangeError for an unknown zone: there is no silent fallback.");
+    expect(files["docs/timeline.md"]).toContain("(named in the Kit locale) and absolute times. **Throws:** RangeError for an unknown zone: there is no silent fallback. |");
+  });
+});

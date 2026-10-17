@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, renderHook, screen } from "@testing-library/react";
 import { createRef } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, expectTypeOf, it, vi } from "vitest";
+import type { ReactNode } from "react";
+import type { AmountFormatOptions } from "../../index";
 import { KitProvider } from "../../providers/kit-provider";
 import { Amount, formatAmount, useAmountFormatter } from "./amount";
 
@@ -148,5 +150,78 @@ describe("Amount", () => {
     expect(el).toHaveAttribute("data-testid", "amt");
     expect(el).toHaveAttribute("aria-label", "none");
     expect(el).toHaveClass("tabular-nums", "text-xl");
+  });
+});
+
+describe("Amount polish", () => {
+  it("keeps a space between the value and the unit in the accessible text", () => {
+    render(<button type="button"><Amount value={92} unit="pts" /></button>);
+    expect(screen.getByRole("button", { name: "92 pts" })).toBeInTheDocument();
+  });
+
+  it("exports the formatter options type as AmountFormatOptions", () => {
+    expectTypeOf(formatAmount).parameter(1).toEqualTypeOf<AmountFormatOptions | undefined>();
+    const options: AmountFormatOptions = { locale: "en-US", format: { style: "currency", currency: "USD" }, signDisplay: "always" };
+    expect(formatAmount(5, options)).toBe("+$5.00");
+  });
+
+  it("returns the same formatter while its inputs are unchanged", () => {
+    const wrapper = ({ children, locale }: { children: ReactNode; locale: string }) => <KitProvider locale={locale} motion={false}>{children}</KitProvider>;
+    const { result, rerender } = renderHook(
+      ({ currency }: { currency: string; locale: string }) => useAmountFormatter({ format: { style: "currency", currency }, signDisplay: "exceptZero" }),
+      { initialProps: { currency: "EUR", locale: "en-US" }, wrapper: ({ children }) => wrapper({ children, locale: "en-US" }) },
+    );
+    const first = result.current;
+    rerender({ currency: "EUR", locale: "en-US" });
+    expect(result.current).toBe(first);
+    rerender({ currency: "USD", locale: "en-US" });
+    expect(result.current).not.toBe(first);
+    expect(result.current(5)).toBe("+$5.00");
+  });
+
+  it("returns a new formatter when the provider locale changes", () => {
+    let locale = "en-US";
+    const { result, rerender } = renderHook(() => useAmountFormatter({ format: { style: "currency", currency: "EUR" } }), {
+      wrapper: ({ children }) => <KitProvider locale={locale} motion={false}>{children}</KitProvider>,
+    });
+    const first = result.current;
+    expect(first(1234.5)).toBe("€1,234.50");
+    locale = "nl-NL";
+    rerender();
+    expect(result.current).not.toBe(first);
+    expect(result.current(1234.5)).toMatch(/^€\s1\.234,50$/);
+  });
+
+  it("builds the digit map once per locale", () => {
+    formatAmount(1, { locale: "ar-EG" });
+    // The digit map is the only formatter built without grouping; count its formatToParts calls.
+    const spy = vi.spyOn(Intl.NumberFormat.prototype, "formatToParts");
+    try {
+      formatAmount(2, { locale: "ar-EG" });
+      formatAmount(-0.001, { locale: "ar-EG" });
+      const digitMapCalls = spy.mock.contexts.filter((formatter) => (formatter as Intl.NumberFormat).resolvedOptions().useGrouping === false);
+      expect(digitMapCalls).toHaveLength(0);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it("shows a neutral zero for tone sign when a value rounds to zero", () => {
+    const { container, rerender } = render(<Amount value={-0.004} tone="sign" signDisplay="exceptZero" />);
+    const el = container.querySelector('[data-slot="amount"]')!;
+    expect(el.textContent).toBe("0");
+    expect(el).toHaveAttribute("data-sign", "zero");
+    expect(el).toHaveClass("text-foreground-secondary");
+    expect(el).not.toHaveClass("text-destructive");
+    rerender(<Amount value={0.004} tone="sign" signDisplay="exceptZero" />);
+    expect(el.textContent).toBe("0");
+    expect(el).not.toHaveClass("text-success");
+  });
+
+  it("shows +0, never a minus, for signDisplay always with a rounded-zero negative", () => {
+    const { container } = render(<Amount value={-0.004} signDisplay="always" />);
+    const el = container.querySelector('[data-slot="amount"]')!;
+    expect(el.textContent).toBe("+0");
+    expect(el).toHaveAttribute("data-sign", "zero");
   });
 });

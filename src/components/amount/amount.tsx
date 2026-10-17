@@ -1,7 +1,8 @@
 "use client";
 
-import type { HTMLAttributes, ReactNode, Ref } from "react";
+import { useMemo, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { useLocale } from "react-aria";
+import { createBoundedCache } from "../../lib/bounded-cache";
 import { cn } from "../../lib/cn";
 
 /** Semantic text treatments for a formatted number. */
@@ -44,10 +45,15 @@ const toneClasses: Record<Exclude<AmountTone, "sign">, string> = {
   danger: "text-destructive",
 };
 
-interface FormatOptions {
+/** Options for `formatAmount` and `useAmountFormatter`; the same rules Amount renders with. */
+export interface AmountFormatOptions {
+  /** BCP 47 locale; `formatAmount` falls back to the runtime default, `useAmountFormatter` always uses the KitProvider locale. */
   locale?: string;
+  /** Intl formatting options. Decimal values default to two fraction digits. */
   format?: AmountFormat;
+  /** Treat values as integers in currency minor units; requires currency style. */
   minorUnits?: boolean;
+  /** Controls whether plus and minus signs are shown. @default "auto" */
   signDisplay?: AmountProps["signDisplay"];
 }
 
@@ -72,7 +78,14 @@ function prepareValue(value: number, locale: string | undefined, format: AmountF
   return value / 10 ** digits;
 }
 
+// One digit map per resolved locale; the cap only matters for pages cycling through many locales.
+const digitMaps = createBoundedCache<Map<string, string>>(16);
+
 function digitValueMap(locale: string): Map<string, string> {
+  return digitMaps.get(locale, () => buildDigitValueMap(locale));
+}
+
+function buildDigitValueMap(locale: string): Map<string, string> {
   const formatter = new Intl.NumberFormat(locale, { useGrouping: false, maximumFractionDigits: 0 });
   const digits = new Map<string, string>();
   for (let value = 0; value <= 9; value += 1) {
@@ -88,7 +101,7 @@ function isRoundedZero(parts: Intl.NumberFormatPart[], locale: string): boolean 
   return digits.length === 0 || digits.every((part) => [...part.value].every((digit) => (digitMap.get(digit) ?? digit) === "0"));
 }
 
-function formatParts(value: number, options: FormatOptions = {}): { text: string; sign: "positive" | "negative" | "zero" } {
+function formatParts(value: number, options: AmountFormatOptions = {}): { text: string; sign: "positive" | "negative" | "zero" } {
   const locale = options.locale;
   const prepared = prepareValue(value, locale, options.format, options.minorUnits ?? false);
   const normalized = Object.is(prepared, -0) ? 0 : prepared;
@@ -104,14 +117,25 @@ function formatParts(value: number, options: FormatOptions = {}): { text: string
 }
 
 /** Format a finite number outside React with the same rules as Amount. */
-export function formatAmount(value: number, options: FormatOptions = {}): string {
+export function formatAmount(value: number, options: AmountFormatOptions = {}): string {
   return formatParts(value, options).text;
 }
 
-/** Create a formatter that follows the locale provided by KitProvider. */
-export function useAmountFormatter(options: Omit<FormatOptions, "locale"> = {}): (value: number) => string {
+/**
+ * Create a formatter that follows the locale provided by KitProvider. The returned function keeps its
+ * identity while the locale and option values are unchanged, so it is safe in effect and memo dependencies
+ * even when the options object is written inline.
+ */
+export function useAmountFormatter(options: Omit<AmountFormatOptions, "locale"> = {}): (value: number) => string {
   const { locale } = useLocale();
-  return (value) => formatAmount(value, { ...options, locale });
+  const { format, minorUnits, signDisplay } = options;
+  // Compare the format by value: callers usually pass a fresh object literal each render.
+  const formatKey = JSON.stringify(format ?? null);
+  return useMemo(
+    () => (value: number) => formatAmount(value, { format, minorUnits, signDisplay, locale }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `format` is compared by value through formatKey.
+    [locale, formatKey, minorUnits, signDisplay],
+  );
 }
 
 /**
@@ -158,7 +182,8 @@ export function Amount({
     >
       <span aria-hidden={accessibleLabel ? "true" : undefined}>
         {text}
-        {unit ? <><span aria-hidden="true"> </span><span data-slot="amount-unit" className="text-foreground-tertiary">{unit}</span></> : null}
+        {/* A plain text space, so assistive technology reads "92 pts", not "92pts". */}
+        {unit ? <>{" "}<span data-slot="amount-unit" className="text-foreground-tertiary">{unit}</span></> : null}
       </span>
       {accessibleLabel ? <span className="sr-only">{accessibleLabel}</span> : null}
     </span>

@@ -1,6 +1,6 @@
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { literalComparator, literalKey, memberComparator, sortPropsBySource, sortUnionText, sourceDeclarations } from "./source-order";
+import { literalKey, memberComparator, sortPropsBySource, sortUnionText, sourceDeclarations } from "./source-order";
 
 function declarationOf(source: string, name: string) {
   const file = ts.createSourceFile("props.ts", source, ts.ScriptTarget.Latest, true);
@@ -12,6 +12,12 @@ function declarationOf(source: string, name: string) {
   const visit = (node: ts.Node) => { if ((ts.isPropertySignature(node) || ts.isPropertyAssignment(node)) && node.name.getText() === name) found = node; ts.forEachChild(node, visit); };
   visit(file);
   return { checker, declaration: found };
+}
+
+/** Orders literal values with the member comparator, as props-schema's `byLiteral` does for enums. */
+function literalComparator(checker: ts.TypeChecker, declarations: Parameters<typeof memberComparator>[1]) {
+  const compare = memberComparator(checker, declarations);
+  return (a: string | number, b: string | number) => compare(literalKey(a), literalKey(b));
 }
 
 describe("literal ordering", () => {

@@ -28,7 +28,6 @@ export type MemberKey = string;
 export type MemberKeys = MemberKey | readonly MemberKey[];
 /** `byPosition` orders two members the declaration does not spell, before the alphabetical fallback. */
 export type MemberComparator = (a: MemberKeys, b: MemberKeys, byPosition?: () => number) => number;
-export type LiteralComparator = (a: string | number, b: string | number) => number;
 
 const PRINT_FLAGS = ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope;
 const TRAILING: MemberKey[] = ["null", "undefined"];
@@ -216,12 +215,6 @@ export function typeComparator(checker: ts.TypeChecker, compare: MemberComparato
     }
     return positionsA.length - positionsB.length;
   });
-}
-
-/** The member comparator applied to literal values (for JSON-schema enums). */
-export function literalComparator(checker: ts.TypeChecker, declarations: ts.Declaration | readonly ts.Declaration[] | undefined): LiteralComparator {
-  const compare = memberComparator(checker, declarations);
-  return (a, b) => compare(literalKey(a), literalKey(b));
 }
 
 /**

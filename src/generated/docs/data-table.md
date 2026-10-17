@@ -511,6 +511,9 @@ function updateUrl(patch) {
         "event": {
           "type": "object",
           "properties": {
+            "currentTarget": {
+              "x-kit-unsupported": "HTMLTableRowElement is a runtime object, not a JSON object."
+            },
             "type": {
               "type": "string",
               "enum": [
@@ -563,12 +566,10 @@ function updateUrl(patch) {
             "continuePropagation": {
               "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
               "description": "By default, press events stop propagation to parent elements.\nIn cases where a handler decides not to handle a specific event,\nit can call `continuePropagation()` to allow a parent to handle it."
-            },
-            "currentTarget": {
-              "x-kit-unsupported": "HTMLTableRowElement is a runtime object, not a JSON object."
             }
           },
           "required": [
+            "currentTarget",
             "type",
             "pointerType",
             "target",
@@ -578,8 +579,7 @@ function updateUrl(patch) {
             "altKey",
             "x",
             "y",
-            "continuePropagation",
-            "currentTarget"
+            "continuePropagation"
           ],
           "additionalProperties": false
         }
@@ -689,10 +689,10 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - `onRowAction.payload` — Unresolved generic TData requires an app binding.
 - `onRowAction` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onRowPress.row` — Unresolved generic TData requires an app binding.
+- `onRowPress.event.currentTarget` — HTMLTableRowElement is a runtime object, not a JSON object.
 - `onRowPress.event.target` — Element is a runtime object, not a JSON object.
 - `onRowPress.event.key` — DOM escape hatches and mounted references are not settable manifest props.
 - `onRowPress.event.continuePropagation` — Function/render prop requires application code; it is not a literal or binding.
-- `onRowPress.event.currentTarget` — HTMLTableRowElement is a runtime object, not a JSON object.
 - `onRowPress` — Event handlers are not settable props; use component events/actions with an app binding.
 - `isRowDisabled` — Function/render prop requires application code; it is not a literal or binding.
 - `renderGroupHeader` — Function/render prop requires application code; it is not a literal or binding.

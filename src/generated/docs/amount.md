@@ -109,6 +109,33 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
     "format": {
       "type": "object",
       "properties": {
+        "compactDisplay": {
+          "type": "string",
+          "enum": [
+            "short",
+            "long"
+          ]
+        },
+        "notation": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "scientific",
+            "engineering",
+            "compact"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "unitDisplay": {
+          "type": "string",
+          "enum": [
+            "short",
+            "long",
+            "narrow"
+          ]
+        },
         "style": {
           "type": "string",
           "enum": [
@@ -130,38 +157,11 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
             "symbol"
           ]
         },
-        "unit": {
-          "type": "string"
-        },
-        "unitDisplay": {
-          "type": "string",
-          "enum": [
-            "short",
-            "long",
-            "narrow"
-          ]
-        },
         "minimumFractionDigits": {
           "type": "number"
         },
         "maximumFractionDigits": {
           "type": "number"
-        },
-        "notation": {
-          "type": "string",
-          "enum": [
-            "standard",
-            "scientific",
-            "engineering",
-            "compact"
-          ]
-        },
-        "compactDisplay": {
-          "type": "string",
-          "enum": [
-            "short",
-            "long"
-          ]
         }
       },
       "additionalProperties": false,

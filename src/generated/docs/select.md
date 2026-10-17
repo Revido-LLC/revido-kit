@@ -532,6 +532,40 @@ Static component anatomy; bind events in the consuming app.
     "shared1": {
       "type": "object",
       "properties": {
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "meta": {
+          "$ref": "#/definitions/shared2"
+        },
+        "leading": {
+          "$ref": "#/definitions/shared3"
+        },
+        "shortcut": {
+          "type": "string"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        },
+        "disabledReason": {
+          "type": "string"
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "default",
+            "danger"
+          ]
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "id": {
           "anyOf": [
             {
@@ -541,45 +575,11 @@ Static component anatomy; bind events in the consuming app.
               "type": "number"
             }
           ]
-        },
-        "label": {
-          "type": "string"
-        },
-        "meta": {
-          "$ref": "#/definitions/shared2"
-        },
-        "isDisabled": {
-          "type": "boolean"
-        },
-        "description": {
-          "type": "string"
-        },
-        "disabledReason": {
-          "type": "string"
-        },
-        "leading": {
-          "$ref": "#/definitions/shared3"
-        },
-        "tone": {
-          "type": "string",
-          "enum": [
-            "default",
-            "danger"
-          ]
-        },
-        "shortcut": {
-          "type": "string"
-        },
-        "keywords": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
         }
       },
       "required": [
-        "id",
-        "label"
+        "label",
+        "id"
       ],
       "additionalProperties": false
     }

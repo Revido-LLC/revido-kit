@@ -98,10 +98,6 @@ Static component anatomy; bind events in the consuming app.
       "items": {
         "type": "object",
         "properties": {
-          "directionLabels": {
-            "x-kit-unsupported": "Tuple requires positional schemas (only fixed ReactNode tuples are composable).",
-            "description": "Direction words for this field, e.g. [\"Oldest first\", \"Newest first\"]. Default ascending / descending."
-          },
           "id": {
             "type": "string"
           },
@@ -299,6 +295,10 @@ Static component anatomy; bind events in the consuming app.
             "items": {
               "type": "string"
             }
+          },
+          "directionLabels": {
+            "x-kit-unsupported": "Tuple requires positional schemas (only fixed ReactNode tuples are composable).",
+            "description": "Direction words for this field, e.g. [\"Oldest first\", \"Newest first\"]. Default ascending / descending."
           }
         },
         "required": [

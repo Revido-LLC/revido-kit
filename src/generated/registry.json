@@ -1117,7 +1117,7 @@
           "name": "disabledReason",
           "type": "string",
           "required": false,
-          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not\nfollowed. Has no effect while `loading` or with `asChild`.",
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`.",
           "source": "kit"
         },
         {

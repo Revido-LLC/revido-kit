@@ -209,10 +209,10 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `onRowAction.payload` — Unresolved generic TData requires an app binding.
 - `onRowAction` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onRowPress.row` — Unresolved generic TData requires an app binding.
+- `onRowPress.event.currentTarget` — HTMLTableRowElement is a runtime object, not a JSON object.
 - `onRowPress.event.target` — Element is a runtime object, not a JSON object.
 - `onRowPress.event.key` — DOM escape hatches and mounted references are not settable manifest props.
 - `onRowPress.event.continuePropagation` — Function/render prop requires application code; it is not a literal or binding.
-- `onRowPress.event.currentTarget` — HTMLTableRowElement is a runtime object, not a JSON object.
 - `onRowPress` — Event handlers are not settable props; use component events/actions with an app binding.
 - `isRowDisabled` — Function/render prop requires application code; it is not a literal or binding.
 - `renderGroupHeader` — Function/render prop requires application code; it is not a literal or binding.

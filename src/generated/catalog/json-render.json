@@ -110,6 +110,33 @@
           "format": {
             "type": "object",
             "properties": {
+              "compactDisplay": {
+                "type": "string",
+                "enum": [
+                  "short",
+                  "long"
+                ]
+              },
+              "notation": {
+                "type": "string",
+                "enum": [
+                  "standard",
+                  "scientific",
+                  "engineering",
+                  "compact"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "unitDisplay": {
+                "type": "string",
+                "enum": [
+                  "short",
+                  "long",
+                  "narrow"
+                ]
+              },
               "style": {
                 "type": "string",
                 "enum": [
@@ -131,38 +158,11 @@
                   "symbol"
                 ]
               },
-              "unit": {
-                "type": "string"
-              },
-              "unitDisplay": {
-                "type": "string",
-                "enum": [
-                  "short",
-                  "long",
-                  "narrow"
-                ]
-              },
               "minimumFractionDigits": {
                 "type": "number"
               },
               "maximumFractionDigits": {
                 "type": "number"
-              },
-              "notation": {
-                "type": "string",
-                "enum": [
-                  "standard",
-                  "scientific",
-                  "engineering",
-                  "compact"
-                ]
-              },
-              "compactDisplay": {
-                "type": "string",
-                "enum": [
-                  "short",
-                  "long"
-                ]
               }
             },
             "additionalProperties": false,
@@ -790,7 +790,7 @@
           },
           "disabledReason": {
             "type": "string",
-            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not\nfollowed. Has no effect while `loading` or with `asChild`."
+            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
           },
           "children": {
             "x-kit": "node"
@@ -2003,6 +2003,40 @@
           "shared1": {
             "type": "object",
             "properties": {
+              "label": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "meta": {
+                "$ref": "#/definitions/shared2"
+              },
+              "leading": {
+                "$ref": "#/definitions/shared3"
+              },
+              "shortcut": {
+                "type": "string"
+              },
+              "isDisabled": {
+                "type": "boolean"
+              },
+              "disabledReason": {
+                "type": "string"
+              },
+              "tone": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "danger"
+                ]
+              },
+              "keywords": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
               "id": {
                 "anyOf": [
                   {
@@ -2012,45 +2046,11 @@
                     "type": "number"
                   }
                 ]
-              },
-              "label": {
-                "type": "string"
-              },
-              "meta": {
-                "$ref": "#/definitions/shared2"
-              },
-              "isDisabled": {
-                "type": "boolean"
-              },
-              "description": {
-                "type": "string"
-              },
-              "disabledReason": {
-                "type": "string"
-              },
-              "leading": {
-                "$ref": "#/definitions/shared3"
-              },
-              "tone": {
-                "type": "string",
-                "enum": [
-                  "default",
-                  "danger"
-                ]
-              },
-              "shortcut": {
-                "type": "string"
-              },
-              "keywords": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
               }
             },
             "required": [
-              "id",
-              "label"
+              "label",
+              "id"
             ],
             "additionalProperties": false
           }
@@ -3449,7 +3449,7 @@
           },
           "disabledReason": {
             "type": "string",
-            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not\nfollowed. Has no effect while `loading` or with `asChild`."
+            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
           },
           "children": {
             "x-kit": "node",
@@ -7242,18 +7242,12 @@
                       "label": {
                         "type": "string"
                       },
-                      "meta": {
-                        "type": "string",
-                        "description": "Compact list-only metadata, such as a person's project or organization role."
-                      },
-                      "isDisabled": {
-                        "type": "boolean"
-                      },
                       "description": {
                         "type": "string"
                       },
-                      "disabledReason": {
-                        "type": "string"
+                      "meta": {
+                        "type": "string",
+                        "description": "Compact list-only metadata, such as a person's project or organization role."
                       },
                       "leading": {
                         "oneOf": [
@@ -7418,15 +7412,21 @@
                           }
                         ]
                       },
+                      "shortcut": {
+                        "type": "string"
+                      },
+                      "isDisabled": {
+                        "type": "boolean"
+                      },
+                      "disabledReason": {
+                        "type": "string"
+                      },
                       "tone": {
                         "type": "string",
                         "enum": [
                           "default",
                           "danger"
                         ]
-                      },
-                      "shortcut": {
-                        "type": "string"
                       }
                     },
                     "required": [
@@ -7599,18 +7599,12 @@
                       "label": {
                         "type": "string"
                       },
-                      "meta": {
-                        "type": "string",
-                        "description": "Compact list-only metadata, such as a person's project or organization role."
-                      },
-                      "isDisabled": {
-                        "type": "boolean"
-                      },
                       "description": {
                         "type": "string"
                       },
-                      "disabledReason": {
-                        "type": "string"
+                      "meta": {
+                        "type": "string",
+                        "description": "Compact list-only metadata, such as a person's project or organization role."
                       },
                       "leading": {
                         "oneOf": [
@@ -7775,15 +7769,21 @@
                           }
                         ]
                       },
+                      "shortcut": {
+                        "type": "string"
+                      },
+                      "isDisabled": {
+                        "type": "boolean"
+                      },
+                      "disabledReason": {
+                        "type": "string"
+                      },
                       "tone": {
                         "type": "string",
                         "enum": [
                           "default",
                           "danger"
                         ]
-                      },
-                      "shortcut": {
-                        "type": "string"
                       }
                     },
                     "required": [
@@ -7955,18 +7955,12 @@
                       "label": {
                         "type": "string"
                       },
-                      "meta": {
-                        "type": "string",
-                        "description": "Compact list-only metadata, such as a person's project or organization role."
-                      },
-                      "isDisabled": {
-                        "type": "boolean"
-                      },
                       "description": {
                         "type": "string"
                       },
-                      "disabledReason": {
-                        "type": "string"
+                      "meta": {
+                        "type": "string",
+                        "description": "Compact list-only metadata, such as a person's project or organization role."
                       },
                       "leading": {
                         "oneOf": [
@@ -8131,15 +8125,21 @@
                           }
                         ]
                       },
+                      "shortcut": {
+                        "type": "string"
+                      },
+                      "isDisabled": {
+                        "type": "boolean"
+                      },
+                      "disabledReason": {
+                        "type": "string"
+                      },
                       "tone": {
                         "type": "string",
                         "enum": [
                           "default",
                           "danger"
                         ]
-                      },
-                      "shortcut": {
-                        "type": "string"
                       }
                     },
                     "required": [
@@ -8312,7 +8312,7 @@
           },
           "disabledReason": {
             "type": "string",
-            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not\nfollowed. Has no effect while `loading` or with `asChild`."
+            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
           },
           "holdDurationMs": {
             "type": "number",
@@ -8957,7 +8957,7 @@
           },
           "disabledReason": {
             "type": "string",
-            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not\nfollowed. Has no effect while `loading` or with `asChild`."
+            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
           },
           "label": {
             "type": "string",
@@ -11733,7 +11733,7 @@
           },
           "disabledReason": {
             "type": "string",
-            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not\nfollowed. Has no effect while `loading` or with `asChild`."
+            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
           },
           "children": {
             "x-kit": "node",
@@ -13287,8 +13287,18 @@
                 "event": {
                   "type": "object",
                   "properties": {
+                    "actor": {
+                      "x-kit": "node"
+                    },
+                    "action": {
+                      "x-kit": "node"
+                    },
                     "details": {
                       "x-kit": "node"
+                    },
+                    "trailing": {
+                      "x-kit": "node",
+                      "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps."
                     },
                     "leading": {
                       "oneOf": [
@@ -13406,16 +13416,6 @@
                         "warning",
                         "danger"
                       ]
-                    },
-                    "trailing": {
-                      "x-kit": "node",
-                      "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps."
-                    },
-                    "actor": {
-                      "x-kit": "node"
-                    },
-                    "action": {
-                      "x-kit": "node"
                     }
                   },
                   "required": [
@@ -14166,24 +14166,15 @@
             "items": {
               "type": "object",
               "properties": {
-                "value": {
+                "label": {
                   "type": "string"
                 },
-                "label": {
+                "description": {
                   "type": "string"
                 },
                 "meta": {
                   "type": "string",
                   "description": "Compact list-only metadata, such as a person's project or organization role."
-                },
-                "isDisabled": {
-                  "type": "boolean"
-                },
-                "description": {
-                  "type": "string"
-                },
-                "disabledReason": {
-                  "type": "string"
                 },
                 "leading": {
                   "oneOf": [
@@ -14348,6 +14339,15 @@
                     }
                   ]
                 },
+                "shortcut": {
+                  "type": "string"
+                },
+                "isDisabled": {
+                  "type": "boolean"
+                },
+                "disabledReason": {
+                  "type": "string"
+                },
                 "tone": {
                   "type": "string",
                   "enum": [
@@ -14355,19 +14355,19 @@
                     "danger"
                   ]
                 },
-                "shortcut": {
-                  "type": "string"
-                },
                 "keywords": {
                   "type": "array",
                   "items": {
                     "type": "string"
                   }
+                },
+                "value": {
+                  "type": "string"
                 }
               },
               "required": [
-                "value",
-                "label"
+                "label",
+                "value"
               ],
               "additionalProperties": false
             }
@@ -14818,6 +14818,40 @@
           "shared1": {
             "type": "object",
             "properties": {
+              "label": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "meta": {
+                "$ref": "#/definitions/shared2"
+              },
+              "leading": {
+                "$ref": "#/definitions/shared3"
+              },
+              "shortcut": {
+                "type": "string"
+              },
+              "isDisabled": {
+                "type": "boolean"
+              },
+              "disabledReason": {
+                "type": "string"
+              },
+              "tone": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "danger"
+                ]
+              },
+              "keywords": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
               "id": {
                 "anyOf": [
                   {
@@ -14827,45 +14861,11 @@
                     "type": "number"
                   }
                 ]
-              },
-              "label": {
-                "type": "string"
-              },
-              "meta": {
-                "$ref": "#/definitions/shared2"
-              },
-              "isDisabled": {
-                "type": "boolean"
-              },
-              "description": {
-                "type": "string"
-              },
-              "disabledReason": {
-                "type": "string"
-              },
-              "leading": {
-                "$ref": "#/definitions/shared3"
-              },
-              "tone": {
-                "type": "string",
-                "enum": [
-                  "default",
-                  "danger"
-                ]
-              },
-              "shortcut": {
-                "type": "string"
-              },
-              "keywords": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
               }
             },
             "required": [
-              "id",
-              "label"
+              "label",
+              "id"
             ],
             "additionalProperties": false
           }
@@ -15332,7 +15332,7 @@
           },
           "disabledReason": {
             "type": "string",
-            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not\nfollowed. Has no effect while `loading` or with `asChild`."
+            "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
           },
           "children": {
             "x-kit": "node",
@@ -15914,10 +15914,6 @@
             "items": {
               "type": "object",
               "properties": {
-                "directionLabels": {
-                  "x-kit-unsupported": "Tuple requires positional schemas (only fixed ReactNode tuples are composable).",
-                  "description": "Direction words for this field, e.g. [\"Oldest first\", \"Newest first\"]. Default ascending / descending."
-                },
                 "id": {
                   "type": "string"
                 },
@@ -16115,6 +16111,10 @@
                   "items": {
                     "type": "string"
                   }
+                },
+                "directionLabels": {
+                  "x-kit-unsupported": "Tuple requires positional schemas (only fixed ReactNode tuples are composable).",
+                  "description": "Direction words for this field, e.g. [\"Oldest first\", \"Newest first\"]. Default ascending / descending."
                 }
               },
               "required": [

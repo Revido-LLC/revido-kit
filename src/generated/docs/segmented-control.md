@@ -117,24 +117,15 @@ Static component anatomy; bind events in the consuming app.
       "items": {
         "type": "object",
         "properties": {
-          "value": {
+          "label": {
             "type": "string"
           },
-          "label": {
+          "description": {
             "type": "string"
           },
           "meta": {
             "type": "string",
             "description": "Compact list-only metadata, such as a person's project or organization role."
-          },
-          "isDisabled": {
-            "type": "boolean"
-          },
-          "description": {
-            "type": "string"
-          },
-          "disabledReason": {
-            "type": "string"
           },
           "leading": {
             "oneOf": [
@@ -299,6 +290,15 @@ Static component anatomy; bind events in the consuming app.
               }
             ]
           },
+          "shortcut": {
+            "type": "string"
+          },
+          "isDisabled": {
+            "type": "boolean"
+          },
+          "disabledReason": {
+            "type": "string"
+          },
           "tone": {
             "type": "string",
             "enum": [
@@ -306,19 +306,19 @@ Static component anatomy; bind events in the consuming app.
               "danger"
             ]
           },
-          "shortcut": {
-            "type": "string"
-          },
           "keywords": {
             "type": "array",
             "items": {
               "type": "string"
             }
+          },
+          "value": {
+            "type": "string"
           }
         },
         "required": [
-          "value",
-          "label"
+          "label",
+          "value"
         ],
         "additionalProperties": false
       }

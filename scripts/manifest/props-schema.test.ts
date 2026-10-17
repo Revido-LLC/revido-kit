@@ -34,6 +34,15 @@ describe("propsToJsonSchema", () => {
     expect(result.unsupported.map((entry) => entry.prop)).toEqual(["$inherits", "onPress"]);
   });
 
+  it("emits nested object properties and event payloads in source declaration order", () => {
+    const result = fixture("NestedOrder");
+    const item = result.schema.properties!.item as { properties: Record<string, unknown>; required: string[] };
+    expect(Object.keys(item.properties)).toEqual(["first", "second", "third"]);
+    expect(item.required).toEqual(["first", "second", "third"]);
+    const payload = result.events[0]!.payload as { properties: Record<string, unknown> };
+    expect(Object.keys(payload.properties)).toEqual(["first", "second", "third"]);
+  });
+
   it("extracts a concrete generic constraint without inventing a schema for unconstrained generics", () => {
     expect(fixture("ConstrainedProps").schema).toMatchObject({ properties: { value: { type: "string" }, label: { type: "string" } }, required: ["value"] });
     expect(fixture("GenericProps").schema["x-kit-unsupported"]).toMatch(/generic/i);

@@ -55,3 +55,9 @@ export function Union(props: ({ href: string } | { disabled?: boolean }) & { var
 export function InheritedAriaTabs(props: import("react-aria-components").TabsProps) { return <div>{String(props.selectedKey)}</div>; }
 /** Trigger anatomy can require a tuple of node slots. */
 export function TupleChildren(props: { children: [ReactNode, ReactNode] }) { return <div>{props.children}</div>; }
+
+/** Interned before NestedOrder is declared, so the checker sees "second" first and a Pick over it lists keys in type-id order. */
+export type SeededKey = "second";
+interface NestedSource { first: string; second: string; third: number }
+/** Nested object whose Pick keys are spelled out of source order. */
+export function NestedOrder(_props: { item: Pick<NestedSource, "third" | "second" | "first">; onPick?: (value: Pick<NestedSource, "third" | "second" | "first">) => void }) { return null; }

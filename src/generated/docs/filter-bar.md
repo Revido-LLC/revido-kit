@@ -173,18 +173,12 @@ Static component anatomy; bind events in the consuming app.
                 "label": {
                   "type": "string"
                 },
-                "meta": {
-                  "type": "string",
-                  "description": "Compact list-only metadata, such as a person's project or organization role."
-                },
-                "isDisabled": {
-                  "type": "boolean"
-                },
                 "description": {
                   "type": "string"
                 },
-                "disabledReason": {
-                  "type": "string"
+                "meta": {
+                  "type": "string",
+                  "description": "Compact list-only metadata, such as a person's project or organization role."
                 },
                 "leading": {
                   "oneOf": [
@@ -349,15 +343,21 @@ Static component anatomy; bind events in the consuming app.
                     }
                   ]
                 },
+                "shortcut": {
+                  "type": "string"
+                },
+                "isDisabled": {
+                  "type": "boolean"
+                },
+                "disabledReason": {
+                  "type": "string"
+                },
                 "tone": {
                   "type": "string",
                   "enum": [
                     "default",
                     "danger"
                   ]
-                },
-                "shortcut": {
-                  "type": "string"
                 }
               },
               "required": [

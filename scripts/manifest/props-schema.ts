@@ -176,7 +176,8 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
       if (checker.getPropertiesOfType(value).some((prop) => prop.name.startsWith("__@"))) return fail(path, "Symbol-keyed members cannot be expressed as JSON.");
       const properties: Record<string, JSONSchema7> = {};
       const required: string[] = [];
-      for (const prop of checker.getPropertiesOfType(value)) {
+      // Declaration order, not checker order: type ids shift when unrelated components change.
+      for (const prop of sortPropsBySource(checker.getPropertiesOfType(value))) {
         const blocked = blockedPropReason(prop.name);
         if (blocked) { fail(`${path}.${prop.name}`, blocked); continue; }
         properties[prop.name] = underProp(prop, () => convert(propType(prop), `${path}.${prop.name}`, next));
@@ -322,7 +323,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
     const branches = props.types.map((part) => {
       const properties: Record<string, JSONSchema7> = {};
       const branchRequired: string[] = [];
-      for (const prop of checker.getPropertiesOfType(part)) {
+      for (const prop of sortPropsBySource(checker.getPropertiesOfType(part))) {
         if (!selected.has(prop.name) || (propNames && !propNames.has(prop.name)) || blockedPropReason(prop.name)) continue;
         const first = allProps.get(prop.name)!;
         if (prop === first || /^on[A-Z]/.test(prop.name)) properties[prop.name] = result.schema.properties![prop.name]!;

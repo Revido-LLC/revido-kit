@@ -65,8 +65,8 @@ export interface ButtonProps extends NativeButtonProps, VariantProps<typeof butt
   loading?: boolean;
   /**
    * With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this
-   * reason in a tooltip on hover and focus, announced through `aria-describedby`. An `href` is not
-   * followed. Has no effect while `loading` or with `asChild`.
+   * reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a
+   * non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`.
    */
   disabledReason?: string;
   /** React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. */

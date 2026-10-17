@@ -183,13 +183,32 @@ function footerCells(cells: readonly DataTableFooterCell[], columnCount: number)
   return [...cells.slice(0, -1), { ...last, colSpan: (last.colSpan ?? 1) + columnCount - covered }];
 }
 
-/** Resolves each footer cell's alignment: an explicit `align` wins, else the first column it covers. */
-function footerAlignments(cells: readonly DataTableFooterCell[], columnIds: readonly (string | undefined)[], columnAlign: DataTableProps<{ id: string }>["columnAlign"]): DataTableAlign[] {
+/** A footer cell with its resolved alignment and, when pinned, its sticky left offset. */
+interface FooterCellLayout {
+  cell: DataTableFooterCell;
+  align: DataTableAlign;
+  /** Set when the cell starts in a pinned column (selection or first data column). */
+  left?: number | string;
+  /** The cell's right edge is the pinned column's edge, where the scroll divider belongs. */
+  edgeOfPinnedColumns: boolean;
+}
+
+/**
+ * Lays out the footer row: an explicit `align` wins, else the first covered column's. With
+ * `pinFirstColumns`, cells starting in the selection or first data column stay pinned like the body
+ * cells (left 0, or the selection width), and one spanning cell may cover both.
+ */
+function footerLayout(cells: readonly DataTableFooterCell[], columnIds: readonly (string | undefined)[], columnAlign: DataTableProps<{ id: string }>["columnAlign"], pinFirstColumns: boolean, selectable: boolean): FooterCellLayout[] {
+  const firstDataColumn = selectable ? 1 : 0;
   let start = 0;
-  return cells.map((cell) => {
+  return footerCells(cells, columnIds.length).map((cell) => {
     const columnId = columnIds[start];
-    start += cell.colSpan ?? 1;
-    return cell.align ?? (columnId === undefined ? undefined : columnAlign?.[columnId]) ?? "start";
+    const span = cell.colSpan ?? 1;
+    const align = cell.align ?? (columnId === undefined ? undefined : columnAlign?.[columnId]) ?? "start";
+    const pinned = pinFirstColumns && start <= firstDataColumn;
+    const layout = { cell, align, left: pinned ? (start === 0 ? 0 : selectionWidth) : undefined, edgeOfPinnedColumns: pinned && start + span > firstDataColumn };
+    start += span;
+    return layout;
   });
 }
 
@@ -311,8 +330,7 @@ export function DataTable<TData extends { id: string }>({
   const rows = table.getRowModel().rows;
   const headerGroup = table.getHeaderGroups()[0];
   const columnIds = [...(selectable ? [undefined] : []), ...(headerGroup?.headers.map((header) => header.column.id) ?? [])];
-  const footerRow = footer ? footerCells(footer, columnIds.length) : [];
-  const footerAligns = footerAlignments(footerRow, columnIds, columnAlign);
+  const footerRow = footer && !loading ? footerLayout(footer, columnIds, columnAlign, stickyFooter && stickyFirstColumn, selectable) : null;
 
   return (
     <div data-slot="data-table" aria-busy={loading || undefined} className={cn("flex min-w-0 flex-col gap-3", className)}>
@@ -497,17 +515,19 @@ export function DataTable<TData extends { id: string }>({
               ];
             })}
           </TableBody>
-          {footer && !loading ? <TableFooter data-slot="data-table-footer">
+          {footerRow ? <TableFooter data-slot="data-table-footer">
             <Row {...footerDataAttributes} id={`${auxiliaryRowPrefix}-footer`} isDisabled>
-              {footerRow.map((cell, index) => <Cell
+              {footerRow.map(({ cell, align, left, edgeOfPinnedColumns }, index) => <Cell
                 key={`footer-${index}`}
                 colSpan={cell.colSpan}
-                style={index === 0 && stickyFooter && stickyFirstColumn ? { left: 0 } : undefined}
+                style={left === undefined ? undefined : { left }}
+                data-sticky-shadow={(edgeOfPinnedColumns && showShadow) || undefined}
                 className={cn(
                   "border-t border-border bg-muted px-3 py-2 text-xs font-medium text-foreground",
-                  footerAligns[index] === "end" && endAlignClassName,
+                  align === "end" && endAlignClassName,
                   stickyFooter && "sticky bottom-0 z-20",
-                  index === 0 && stickyFooter && stickyFirstColumn && "z-30",
+                  left !== undefined && "z-30",
+                  edgeOfPinnedColumns && showShadow && stickyShadowClassName,
                 )}
               >{cell.content}</Cell>)}
             </Row>

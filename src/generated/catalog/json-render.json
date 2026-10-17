@@ -702,6 +702,35 @@
             ],
             "default": "default"
           },
+          "operatorLabels": {
+            "type": "object",
+            "properties": {
+              "divide": {
+                "type": "string"
+              },
+              "minus": {
+                "type": "string"
+              },
+              "plus": {
+                "type": "string"
+              },
+              "result": {
+                "type": "string"
+              },
+              "times": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Spoken operator words.",
+            "default": {
+              "plus": "plus",
+              "minus": "minus",
+              "times": "times",
+              "divide": "divided by",
+              "result": "equals"
+            }
+          },
           "className": {
             "type": "string"
           },
@@ -2922,7 +2951,7 @@
                 "end"
               ]
             },
-            "description": "Alignment per column id. \"end\" right-aligns the header (the sort icon leads),\ncells, loading skeletons and footer cells — use it for numbers and amounts.",
+            "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
             "default": "start"
           },
           "scrollClassName": {
@@ -10256,6 +10285,15 @@
             "description": "Name of the unfilled part; \"Remaining\" when `target` is set.",
             "default": "Not started"
           },
+          "projectedLabel": {
+            "type": "string",
+            "description": "Word after a projected segment's label, shown in parentheses. Pass a translation for non-English UIs.",
+            "default": "projected"
+          },
+          "valueOfLabel": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Joins an amount and the total it is measured against, both already formatted. Pass a translation for\nnon-English UIs."
+          },
           "valueText": {
             "type": "string",
             "description": "Summary shared by the visible header and assistive technology."
@@ -10296,7 +10334,7 @@
                     "solid",
                     "projected"
                   ],
-                  "description": "\"projected\" draws a lighter, outlined fill for planned or forecast amounts and is announced\nas \"(projected)\". It never counts toward `value` or toward the amount remaining to `target`;\nwithout a target, the unfilled (\"Not started\") part is what is left after solid and projected segments."
+                  "description": "\"projected\" draws a lighter, outlined fill for planned or forecast amounts and is announced\nwith `projectedLabel` (\"(projected)\" by default). It never counts toward `value` or toward the amount remaining to `target`;\nwithout a target, the unfilled (\"Not started\") part is what is left after solid and projected segments."
                 }
               },
               "required": [

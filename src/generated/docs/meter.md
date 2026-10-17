@@ -7,12 +7,6 @@
 - Import: `import { Meter } from "@revido-llc/kit";`
 - Live docs: /design/components/meter
 
-Thin single or stacked progress with named segment tooltips and an accessible
-full breakdown. Hover a segment, Tab to the meter, or tap a segment for detail.
-Use for a known scale, or for progress toward a goal that values may pass (set `target`,
-optionally with `markers` and projected segments). Show unavailable text when scope is
-unknown, and use Spinner for indeterminate work. Invalid or overflowing values throw RangeError.
-
 ## When to use
 
 - Known progress against a positive maximum.
@@ -41,6 +35,7 @@ unknown, and use Spinner for indeterminate work. Invalid or overflowing values t
 | `details` | `ReactNode` |  |  |
 | `markers` | `readonly MeterMark[]` |  | Ticks on the scale, for example milestones beyond the target. Ids (or labels) must be unique. |
 | `max` | `number` | `100` | Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to the largest of target, value, segment total and markers, so progress past the target never throws. An explicit max still throws on overflow. |
+| `projectedLabel` | `string` | `"projected"` | Word after a projected segment's label, shown in parentheses. Pass a translation for non-English UIs. |
 | `remainderLabel` | `string` | `"Not started"` | Name of the unfilled part; "Remaining" when `target` is set. |
 | `segments` | `readonly MeterSegment[]` |  |  |
 | `showHeader` | `boolean` | `true` | Show the label and summary above the track. |
@@ -51,6 +46,7 @@ unknown, and use Spinner for indeterminate work. Invalid or overflowing values t
 | `tooltip` | `boolean` | `true` | Hover, keyboard and tap breakdown. |
 | `trailing` | `ReactNode` |  |  |
 | `valueFormat` | `((value: number) => string)` | `KitProvider locale number format, up to 6 fraction digits` | Formats every number in the tooltip, legend and accessible text. |
+| `valueOfLabel` | `((value: string, total: string) => string)` | `(value, total) => `${value} of ${total}`` | Joins an amount and the total it is measured against, both already formatted. Pass a translation for non-English UIs. |
 | `valueText` | `string` |  | Summary shared by the visible header and assistive technology. |
 
 ## Examples
@@ -227,6 +223,15 @@ Values above max and overflowing segment totals are rejected with RangeError; va
       "description": "Name of the unfilled part; \"Remaining\" when `target` is set.",
       "default": "Not started"
     },
+    "projectedLabel": {
+      "type": "string",
+      "description": "Word after a projected segment's label, shown in parentheses. Pass a translation for non-English UIs.",
+      "default": "projected"
+    },
+    "valueOfLabel": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Joins an amount and the total it is measured against, both already formatted. Pass a translation for\nnon-English UIs."
+    },
     "valueText": {
       "type": "string",
       "description": "Summary shared by the visible header and assistive technology."
@@ -267,7 +272,7 @@ Values above max and overflowing segment totals are rejected with RangeError; va
               "solid",
               "projected"
             ],
-            "description": "\"projected\" draws a lighter, outlined fill for planned or forecast amounts and is announced\nas \"(projected)\". It never counts toward `value` or toward the amount remaining to `target`;\nwithout a target, the unfilled (\"Not started\") part is what is left after solid and projected segments."
+            "description": "\"projected\" draws a lighter, outlined fill for planned or forecast amounts and is announced\nwith `projectedLabel` (\"(projected)\" by default). It never counts toward `value` or toward the amount remaining to `target`;\nwithout a target, the unfilled (\"Not started\") part is what is left after solid and projected segments."
           }
         },
         "required": [
@@ -348,3 +353,4 @@ Values above max and overflowing segment totals are rejected with RangeError; va
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `valueFormat` — Function/render prop requires application code; it is not a literal or binding.
+- `valueOfLabel` — Function/render prop requires application code; it is not a literal or binding.

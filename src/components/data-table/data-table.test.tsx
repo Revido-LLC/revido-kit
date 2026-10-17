@@ -357,19 +357,21 @@ describe("DataTable", () => {
     const MONEY: Money[] = [{ id: "1", name: "A", amount: 5 }];
     const moneyColumns = [{ accessorKey: "name", header: "Name" }, { accessorKey: "amount", header: "Amount", enableSorting: true }];
 
-    it("right-aligns header, cells and skeletons for end columns", () => {
+    it("end-aligns header, cells and skeletons for end columns with logical classes (RTL-safe)", () => {
       const view = render(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} columnAlign={{ amount: "end" }} />);
-      expect(screen.getByRole("columnheader", { name: /Amount/ })).toHaveClass("text-right");
-      expect(screen.getByRole("columnheader", { name: /Amount/ })).not.toHaveClass("text-left");
-      expect(screen.getByRole("columnheader", { name: /Name/ })).toHaveClass("text-left");
-      expect(screen.getByRole("gridcell", { name: "5" })).toHaveClass("text-right", "tabular-nums");
-      expect(screen.getByRole("rowheader", { name: "A" })).not.toHaveClass("text-right");
+      expect(screen.getByRole("columnheader", { name: /Amount/ })).toHaveClass("text-end");
+      expect(screen.getByRole("columnheader", { name: /Amount/ })).not.toHaveClass("text-start");
+      expect(screen.getByRole("columnheader", { name: /Name/ })).toHaveClass("text-start");
+      expect(screen.getByRole("gridcell", { name: "5" })).toHaveClass("text-end", "tabular-nums");
+      expect(screen.getByRole("rowheader", { name: "A" })).not.toHaveClass("text-end");
       view.rerender(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} columnAlign={{ amount: "end" }} loading loadingRows={1} />);
       const [nameCell, amountCell] = view.container.querySelectorAll('[data-slot="data-table-loading-row"] td');
-      expect(amountCell).toHaveClass("text-right");
-      expect(amountCell!.firstElementChild).toHaveClass("ml-auto");
-      expect(nameCell).not.toHaveClass("text-right");
-      expect(nameCell!.firstElementChild).not.toHaveClass("ml-auto");
+      expect(amountCell).toHaveClass("text-end");
+      expect(amountCell!.firstElementChild).toHaveClass("ms-auto");
+      expect(nameCell).not.toHaveClass("text-end");
+      expect(nameCell!.firstElementChild).not.toHaveClass("ms-auto");
+      // No physical left/right alignment anywhere, so right-to-left pages mirror correctly.
+      expect(view.container.innerHTML).not.toMatch(/\b(text-left|text-right|ml-auto|mr-auto)\b/);
     });
 
     it("keeps sorting working and puts the chevron on the inner side of an end header", () => {
@@ -390,18 +392,18 @@ describe("DataTable", () => {
     it("defaults footer cell alignment to the first covered column and lets an explicit value win", () => {
       const view = render(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} columnAlign={{ amount: "end" }} footer={[{ content: "Total" }, { content: "5" }]} />);
       const [label, total] = view.container.querySelectorAll('[data-slot="data-table-footer"] td');
-      expect(label).not.toHaveClass("text-right");
-      expect(total).toHaveClass("text-right");
+      expect(label).not.toHaveClass("text-end");
+      expect(total).toHaveClass("text-end");
       view.rerender(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} columnAlign={{ amount: "end" }} footer={[{ content: "Total", align: "end" }, { content: "5", align: "start" }]} />);
       const [explicitEnd, explicitStart] = view.container.querySelectorAll('[data-slot="data-table-footer"] td');
-      expect(explicitEnd).toHaveClass("text-right");
-      expect(explicitStart).not.toHaveClass("text-right");
+      expect(explicitEnd).toHaveClass("text-end");
+      expect(explicitStart).not.toHaveClass("text-end");
     });
 
     it("uses the first covered column for spanning footer cells, selection column included", () => {
       const view = render(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} selectable columnAlign={{ name: "end" }} footer={[{ content: "Select", colSpan: 1 }, { content: "Name", colSpan: 1 }, { content: "5" }]} />);
       const cells = view.container.querySelectorAll('[data-slot="data-table-footer"] td');
-      expect([...cells].map((cell) => cell.classList.contains("text-right"))).toEqual([false, true, false]);
+      expect([...cells].map((cell) => cell.classList.contains("text-end"))).toEqual([false, true, false]);
     });
 
     it("pins the footer and raises the corner above it with the first column", () => {
@@ -426,8 +428,8 @@ describe("DataTable", () => {
         "div: isolate overflow-auto rounded-card border border-border scrollbar-subtle",
         "table: w-full border-separate border-spacing-0 bg-background text-body",
         "thead: bg-muted",
-        "th: h-row border-b border-border bg-muted px-3 text-left text-xs font-medium whitespace-nowrap text-foreground-secondary", "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35", "svg: lucide lucide-chevrons-up-down size-3.5 text-foreground-quaternary",
-        "th: h-row border-b border-border bg-muted px-3 text-left text-xs font-medium whitespace-nowrap text-foreground-secondary", "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35", "svg: lucide lucide-chevrons-up-down size-3.5 text-foreground-quaternary",
+        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary", "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35", "svg: lucide lucide-chevrons-up-down size-3.5 text-foreground-quaternary",
+        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary", "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35", "svg: lucide lucide-chevrons-up-down size-3.5 text-foreground-quaternary",
         "tbody: react-aria-TableBody",
         "tr: group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected", "td: border-b border-border-subtle px-3 text-foreground", "td: border-b border-border-subtle px-3 text-foreground",
         "tr: group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected", "td: border-b border-border-subtle px-3 text-foreground", "td: border-b border-border-subtle px-3 text-foreground",
@@ -451,10 +453,10 @@ describe("DataTable", () => {
         "th: h-row w-10 border-b border-border px-2 bg-muted left-0 sticky top-0 z-30",
         "label: flex items-center justify-center",
         "span: inline-flex size-4 shrink-0 items-center justify-center rounded-sm border transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-input bg-background-raised",
-        "th: h-row border-b border-border bg-muted px-3 text-left text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-30",
+        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-30",
         "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
         "svg: lucide lucide-chevrons-up-down size-3.5 text-foreground-quaternary",
-        "th: h-row border-b border-border bg-muted px-3 text-left text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-20",
+        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-20",
         "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
         "svg: lucide lucide-chevrons-up-down size-3.5 text-foreground-quaternary",
         "tbody: react-aria-TableBody",
@@ -487,8 +489,8 @@ describe("DataTable", () => {
         "th: h-row w-10 border-b border-border px-2 bg-muted left-0 sticky top-0 z-30",
         "label: flex items-center justify-center",
         "span: inline-flex size-4 shrink-0 items-center justify-center rounded-sm border transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-input bg-background-raised opacity-50",
-        "th: h-row border-b border-border bg-muted px-3 text-left text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-30",
-        "th: h-row border-b border-border bg-muted px-3 text-left text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-20",
+        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-30",
+        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-20",
         "tbody: react-aria-TableBody",
         "tr: h-row",
         "td: border-b border-border-subtle px-2 sticky isolate z-10 bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-10 group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",

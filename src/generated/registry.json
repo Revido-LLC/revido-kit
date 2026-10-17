@@ -933,7 +933,7 @@
           "name": "aria-label",
           "type": "string",
           "required": true,
-          "description": "Names the calculation for assistive technology.",
+          "description": "Names the calculation for assistive technology (on the group that wraps the list).",
           "source": "kit"
         },
         {
@@ -947,6 +947,14 @@
           "type": "\"default\" | \"compact\"",
           "required": false,
           "default": "\"default\"",
+          "source": "kit"
+        },
+        {
+          "name": "operatorLabels",
+          "type": "Partial<Record<BreakdownOperator | \"result\", string>>",
+          "required": false,
+          "default": "{ plus: \"plus\", minus: \"minus\", times: \"times\", divide: \"divided by\", result: \"equals\" }",
+          "description": "Spoken operator words.",
           "source": "kit"
         },
         {
@@ -2563,7 +2571,7 @@
           "type": "Readonly<Partial<Record<string, DataTableAlign>>>",
           "required": false,
           "default": "\"start\"",
-          "description": "Alignment per column id. \"end\" right-aligns the header (the sort icon leads),\ncells, loading skeletons and footer cells — use it for numbers and amounts.",
+          "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
           "source": "kit"
         },
         {
@@ -5804,7 +5812,6 @@
       "category": "data-display",
       "status": "stable",
       "description": "Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns.",
-      "docs": "Thin single or stacked progress with named segment tooltips and an accessible\nfull breakdown. Hover a segment, Tab to the meter, or tap a segment for detail.\nUse for a known scale, or for progress toward a goal that values may pass (set `target`,\noptionally with `markers` and projected segments). Show unavailable text when scope is\nunknown, and use Spinner for indeterminate work. Invalid or overflowing values throw RangeError.",
       "whenToUse": [
         "Known progress against a positive maximum.",
         "Delivery states with fixed colors assigned by meaning.",
@@ -5942,6 +5949,14 @@
           "source": "kit"
         },
         {
+          "name": "projectedLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"projected\"",
+          "description": "Word after a projected segment's label, shown in parentheses. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
           "name": "remainderLabel",
           "type": "string",
           "required": false,
@@ -6014,6 +6029,14 @@
           "required": false,
           "default": "KitProvider locale number format, up to 6 fraction digits",
           "description": "Formats every number in the tooltip, legend and accessible text.",
+          "source": "kit"
+        },
+        {
+          "name": "valueOfLabel",
+          "type": "((value: string, total: string) => string)",
+          "required": false,
+          "default": "(value, total) => `${value} of ${total}`",
+          "description": "Joins an amount and the total it is measured against, both already formatted. Pass a translation for\nnon-English UIs.",
           "source": "kit"
         },
         {

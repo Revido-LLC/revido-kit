@@ -18,7 +18,7 @@ export interface MeterSegment {
   tone: MeterTone;
   /**
    * "projected" draws a lighter, outlined fill for planned or forecast amounts and is announced
-   * as "(projected)". It never counts toward `value` or toward the amount remaining to `target`;
+   * with `projectedLabel` ("(projected)" by default). It never counts toward `value` or toward the amount remaining to `target`;
    * without a target, the unfilled ("Not started") part is what is left after solid and projected segments.
    * @default "solid"
    */
@@ -61,6 +61,13 @@ export interface MeterProps extends Omit<HTMLAttributes<HTMLDivElement>, "childr
   valueFormat?: (value: number) => string;
   /** Name of the unfilled part; "Remaining" when `target` is set. @default "Not started" */
   remainderLabel?: string;
+  /** Word after a projected segment's label, shown in parentheses. Pass a translation for non-English UIs. @default "projected" */
+  projectedLabel?: string;
+  /**
+   * Joins an amount and the total it is measured against, both already formatted. Pass a translation for
+   * non-English UIs. @default (value, total) => `${value} of ${total}`
+   */
+  valueOfLabel?: (value: string, total: string) => string;
   /** Summary shared by the visible header and assistive technology. */
   valueText?: string;
   segments?: readonly MeterSegment[];
@@ -140,7 +147,9 @@ const sameKeys = (a: ReadonlySet<string>, b: ReadonlySet<string>) => a.size === 
  * optionally with `markers` and projected segments). Show unavailable text when scope is
  * unknown, and use Spinner for indeterminate work. Invalid or overflowing values throw RangeError.
  */
-export function Meter({ label, value, max, target, markers, showMarkLabels = false, valueFormat, remainderLabel, valueText, segments, showLegend = true, details, trailing, size = "md", showHeader = true, tooltip = true, className, ref, ...domProps }: MeterProps) {
+const defaultValueOfLabel = (value: string, total: string) => `${value} of ${total}`;
+
+export function Meter({ label, value, max, target, markers, showMarkLabels = false, valueFormat, remainderLabel, projectedLabel = "projected", valueOfLabel = defaultValueOfLabel, valueText, segments, showLegend = true, details, trailing, size = "md", showHeader = true, tooltip = true, className, ref, ...domProps }: MeterProps) {
   const { focusProps, isFocusVisible } = useFocusRing();
   const { pressProps, isPressed } = usePress({ isDisabled: !tooltip, preventFocusOnPress: true });
   const [isOpen, setOpen] = useState(false);
@@ -183,19 +192,21 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
   const remainderName = remainderLabel ?? (target ? "Remaining" : "Not started");
   const summary = valueText ?? `${share(value)}%`;
   const isProjected = (segment: MeterSegment) => segment.variant === "projected";
+  const projectedName = (segment: MeterSegment) => `${segment.label} (${projectedLabel})`;
+  const ofBasis = (amount: number) => valueOfLabel(number(amount), number(basis));
   const breakdown = [
-    ...parts.map((segment) => isProjected(segment) ? `${segment.label} (projected): ${number(segment.value)} (${share(segment.value)}%)` : `${segment.label}: ${number(segment.value)} of ${number(basis)} (${share(segment.value)}%)`),
-    ...(remainder > 0 ? [`${remainderName}: ${number(remainder)} of ${number(basis)} (${share(remainder)}%)`] : []),
+    ...parts.map((segment) => isProjected(segment) ? `${projectedName(segment)}: ${number(segment.value)} (${share(segment.value)}%)` : `${segment.label}: ${ofBasis(segment.value)} (${share(segment.value)}%)`),
+    ...(remainder > 0 ? [`${remainderName}: ${ofBasis(remainder)} (${share(remainder)}%)`] : []),
     ...marks.map((mark) => `${mark.label}: ${number(mark.value)}`),
   ];
   const accessibleText = [summary, ...breakdown].join("; ");
   const targets = [
     ...parts.filter((segment) => segment.value > 0).map((segment) => ({
       ...segment, key: `segment:${segment.id}`, isRemainder: false, width: segment.value,
-      tip: isProjected(segment) ? `${segment.label} (projected) · ${number(segment.value)} · ${share(segment.value)}%` : `${segment.label} · ${number(segment.value)} of ${number(basis)} · ${share(segment.value)}%`,
+      tip: isProjected(segment) ? `${projectedName(segment)} · ${number(segment.value)} · ${share(segment.value)}%` : `${segment.label} · ${ofBasis(segment.value)} · ${share(segment.value)}%`,
     })),
     // The unfilled track spans to the scale end; its tip falls back to the summary once the target is met.
-    ...(emptyWidth > 0 ? [{ id: "remainder", key: "remainder", isRemainder: true, tone: "neutral" as const, variant: undefined, width: emptyWidth, tip: remainder > 0 ? `${remainderName} · ${number(remainder)} of ${number(basis)} · ${share(remainder)}%` : accessibleText }] : []),
+    ...(emptyWidth > 0 ? [{ id: "remainder", key: "remainder", isRemainder: true, tone: "neutral" as const, variant: undefined, width: emptyWidth, tip: remainder > 0 ? `${remainderName} · ${ofBasis(remainder)} · ${share(remainder)}%` : accessibleText }] : []),
   ];
   const active = targets.find((segment) => segment.key === activeId);
   const content = active ? active.tip : accessibleText;
@@ -299,7 +310,7 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
     {segments && showLegend && <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-foreground-tertiary">
       {parts.map((segment) => <li key={segment.id} className="inline-flex min-w-0 items-center gap-1.5">
         <span aria-hidden className={cn("size-2 shrink-0 rounded-pill", isProjected(segment) ? PROJECTED_FILLS[segment.tone] : FILLS[segment.tone])} />
-        <span className="min-w-0 wrap-anywhere">{isProjected(segment) ? `${segment.label} (projected): ${number(segment.value)}` : `${segment.label}: ${number(segment.value)} of ${number(basis)}`}</span>
+        <span className="min-w-0 wrap-anywhere">{isProjected(segment) ? `${projectedName(segment)}: ${number(segment.value)}` : `${segment.label}: ${ofBasis(segment.value)}`}</span>
       </li>)}
       {marks.map((mark) => <li key={markKey(mark)} className="inline-flex min-w-0 items-center gap-1.5">
         <span aria-hidden className={cn("h-3 shrink-0", mark === target ? "w-0.5 bg-foreground" : "w-px bg-foreground-tertiary")} />

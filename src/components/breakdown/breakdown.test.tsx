@@ -13,26 +13,61 @@ const lines: BreakdownLine[] = [
   { id: "a", label: "Delivered", value: "92" },
   { id: "b", label: "Goal", operator: "minus", value: "110", detail: "22 working days × 5" },
 ];
+function lineRows(): HTMLElement[] {
+  return [...document.querySelectorAll<HTMLElement>('[data-slot="breakdown-line"]')];
+}
 function groupAt(index: number): HTMLElement {
-  const group = screen.getAllByRole("group")[index];
-  if (!group) throw new Error(`No group at ${index}`);
-  return group;
+  const row = lineRows()[index];
+  if (!row) throw new Error(`No line at ${index}`);
+  return row;
 }
 
 const result = { id: "r", label: "Balance", value: "−18" };
 
 describe("Breakdown", () => {
-  it("renders a labelled dl with one group per line and the result last", () => {
+  it("names a group around a plain dl whose line wrappers carry no role", () => {
     const { container } = render(<Breakdown aria-label="Calc" lines={lines} result={result} />);
-    const root = container.querySelector("dl")!;
+    // ARIA in HTML: a div grouping dt/dd inside dl may only be role none/presentation, and a dl has no
+    // role that takes a name, so the name sits on a wrapping group.
+    const root = container.firstElementChild as HTMLElement;
     expect(root).toHaveAttribute("data-slot", "breakdown");
-    expect(screen.getByLabelText("Calc")).toBe(root);
-    const groups = screen.getAllByRole("group");
-    expect(groups).toHaveLength(3);
-    expect(groups.map((group) => group.querySelector('[data-slot="breakdown-label"]')!.textContent)).toEqual([
+    expect(screen.getByRole("group", { name: "Calc" })).toBe(root);
+    expect(screen.getAllByRole("group")).toHaveLength(1);
+    const list = root.querySelector("dl")!;
+    expect(list.parentElement).toBe(root);
+    expect(list).not.toHaveAttribute("aria-label");
+    expect(list).not.toHaveAttribute("role");
+    const rows = lineRows();
+    expect(rows).toHaveLength(3);
+    for (const row of rows) {
+      expect(row.parentElement).toBe(list);
+      expect(row).not.toHaveAttribute("role");
+    }
+    expect(rows.map((row) => row.querySelector('[data-slot="breakdown-label"]')!.textContent)).toEqual([
       "Delivered", "Goal22 working days × 5", "Balance",
     ]);
-    expect(groups[2]).toBe(root.lastElementChild);
+    expect(rows[2]).toBe(list.lastElementChild);
+  });
+
+  it("speaks operators with operatorLabels when given", () => {
+    render(<Breakdown aria-label="Berekening" operatorLabels={{ minus: "min", result: "is" }} lines={[
+      { id: "a", label: "Geleverd", value: "92" },
+      { id: "b", label: "Doel", operator: "minus", value: "110" },
+      { id: "c", label: "Over", operator: "plus", value: "30" },
+    ]} result={result} />);
+    const words = lineRows().map((row) => row.querySelector("dd")!.textContent);
+    expect(words).toEqual(["92", "min 110", "plus 30", "is −18"]);
+  });
+
+  it("skips the unknown-id warning where process is not defined", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.stubGlobal("process", undefined);
+    try {
+      expect(() => render(<Breakdown aria-label="Calc" subtotalAfter={["zzz"]} lines={lines} />)).not.toThrow();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+    expect(warn).not.toHaveBeenCalled();
   });
 
   it("speaks operators as words and the result as equals", () => {
@@ -43,7 +78,7 @@ describe("Breakdown", () => {
       { id: "d", label: "Rate", operator: "times", value: "2" },
       { id: "e", label: "Split", operator: "divide", value: "4" },
     ]} result={result} />);
-    const words = screen.getAllByRole("group").map((group) => group.querySelector("dd")!.textContent);
+    const words = lineRows().map((row) => row.querySelector("dd")!.textContent);
     expect(words[0]).toBe("92");
     expect(words[1]).toMatch(/^minus/);
     expect(words[2]).toMatch(/^plus/);
@@ -59,10 +94,11 @@ describe("Breakdown", () => {
     for (const glyph of glyphs) expect(glyph).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("right-aligns tabular values and keeps label before detail", () => {
+  it("end-aligns tabular values with logical classes and keeps label before detail", () => {
     const { container } = render(<Breakdown aria-label="Calc" lines={lines} />);
     const second = groupAt(1);
-    expect(second.querySelector("dd")).toHaveClass("justify-end", "tabular-nums", "text-right");
+    expect(second.querySelector("dd")).toHaveClass("justify-end", "tabular-nums", "text-end");
+    expect(second.querySelector("dd")).not.toHaveClass("text-right");
     const dt = second.querySelector("dt")!;
     expect(dt.textContent).toBe("−Goal22 working days × 5");
     expect(container.querySelector('[data-slot="breakdown-detail"]')!.previousElementSibling!.textContent).toBe("Goal");
@@ -75,8 +111,10 @@ describe("Breakdown", () => {
       { id: "c", label: "Cap room", value: "60", muted: true },
     ]} />);
     const [top, nested, muted] = [groupAt(0), groupAt(1), groupAt(2)];
-    expect(top.querySelector('[data-slot="breakdown-label"]')).not.toHaveClass("pl-4");
-    expect(nested.querySelector('[data-slot="breakdown-label"]')).toHaveClass("pl-4");
+    expect(top.querySelector('[data-slot="breakdown-label"]')).not.toHaveClass("ps-4");
+    // Logical padding: the indent sits on the reading-start side in right-to-left layouts too.
+    expect(nested.querySelector('[data-slot="breakdown-label"]')).toHaveClass("ps-4");
+    expect(nested.querySelector('[data-slot="breakdown-label"]')).not.toHaveClass("pl-4");
     expect(muted).toHaveAttribute("data-muted", "true");
     expect(muted.querySelector("dd")).toHaveClass("text-foreground-tertiary");
     expect(top).not.toHaveAttribute("data-muted");
@@ -124,10 +162,12 @@ describe("Breakdown", () => {
     expect(group.querySelector('[data-slot="breakdown-detail"]')).toHaveClass("break-words");
   });
 
-  it("forwards ref and DOM props and merges className last", () => {
-    const ref = createRef<HTMLDListElement>();
+  it("forwards ref and DOM props to the named root and merges className last", () => {
+    const ref = createRef<HTMLDivElement>();
     render(<Breakdown ref={ref} aria-label="Calc" data-testid="bd" className="custom" lines={lines} />);
     expect(ref.current).toBe(screen.getByTestId("bd"));
-    expect(ref.current).toHaveClass("grid", "custom");
+    expect(ref.current).toBe(screen.getByRole("group", { name: "Calc" }));
+    expect(ref.current).toHaveClass("min-w-0", "custom");
+    expect(ref.current!.querySelector("dl")).toHaveClass("grid");
   });
 });

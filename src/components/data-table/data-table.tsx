@@ -114,8 +114,9 @@ export interface DataTableProps<TData extends { id: string }> {
   /** Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName. @default false */
   stickyFooter?: boolean;
   /**
-   * Alignment per column id. "end" right-aligns the header (the sort icon leads),
-   * cells, loading skeletons and footer cells — use it for numbers and amounts.
+   * Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons
+   * and footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —
+   * use it for numbers and amounts.
    * @default "start"
    */
   columnAlign?: Readonly<Partial<Record<string, DataTableAlign>>>;
@@ -219,7 +220,7 @@ function footerLayout(cells: readonly DataTableFooterCell[], columnIds: readonly
   });
 }
 
-const endAlignClassName = "text-right tabular-nums";
+const endAlignClassName = "text-end tabular-nums";
 
 export function DataTable<TData extends { id: string }>({
   data,
@@ -408,8 +409,8 @@ export function DataTable<TData extends { id: string }>({
                   style={index === 0 ? firstColumnStyle : undefined}
                   data-sticky-shadow={(index === 0 && showShadow) || undefined}
                   className={cn(
-                    "h-row border-b border-border bg-muted px-3 text-left text-xs font-medium whitespace-nowrap text-foreground-secondary",
-                    end && "text-right",
+                    "h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary",
+                    end && "text-end",
                     index === 0 && stickyFirstColumn && "sticky z-20",
                     stickyHeader && "sticky top-0 z-20",
                     index === 0 && stickyFirstColumn && stickyHeader && "z-30",
@@ -444,7 +445,7 @@ export function DataTable<TData extends { id: string }>({
               {selectable ? <Cell style={selectionStyle} className={cn("border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-4" /></Cell> : null}
               {headerGroup?.headers.map((header, cellIndex) => {
                 const end = columnAlign?.[header.column.id] === "end";
-                return <Cell key={header.id} style={cellIndex === 0 ? firstColumnStyle : undefined} className={cn("border-b border-border-subtle px-3", end && "text-right", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-3.5 w-full min-w-16", end && "ml-auto w-2/3")} /></Cell>;
+                return <Cell key={header.id} style={cellIndex === 0 ? firstColumnStyle : undefined} className={cn("border-b border-border-subtle px-3", end && "text-end", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-3.5 w-full min-w-16", end && "ms-auto w-2/3")} /></Cell>;
               })}
             </Row>) : rows.flatMap((row, rowIndex) => {
               const groupHeader = renderGroupHeader?.(row.original, rows[rowIndex - 1]?.original);

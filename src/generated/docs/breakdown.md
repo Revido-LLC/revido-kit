@@ -28,9 +28,10 @@ properties and StatGroup for unrelated metrics.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `aria-label` (required) | `string` |  | Names the calculation for assistive technology. |
+| `aria-label` (required) | `string` |  | Names the calculation for assistive technology (on the group that wraps the list). |
 | `lines` (required) | `readonly BreakdownLine[]` |  |  |
 | `density` | `"default" \| "compact"` | `"default"` |  |
+| `operatorLabels` | `Partial<Record<BreakdownOperator \| "result", string>>` | `{ plus: "plus", minus: "minus", times: "times", divide: "divided by", result: "equals" }` | Spoken operator words. |
 | `result` | `Omit<BreakdownLine, "operator" \| "level">` |  | The result, under a rule, in semibold; spoken with "equals". |
 | `subtotalAfter` | `readonly string[]` |  | Intermediate results: line ids after which a hairline subtotal rule is drawn. |
 | `className` | `string` |  |  |
@@ -180,6 +181,35 @@ properties and StatGroup for unrelated metrics.
         "compact"
       ],
       "default": "default"
+    },
+    "operatorLabels": {
+      "type": "object",
+      "properties": {
+        "divide": {
+          "type": "string"
+        },
+        "minus": {
+          "type": "string"
+        },
+        "plus": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        },
+        "times": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Spoken operator words.",
+      "default": {
+        "plus": "plus",
+        "minus": "minus",
+        "times": "times",
+        "divide": "divided by",
+        "result": "equals"
+      }
     },
     "className": {
       "type": "string"

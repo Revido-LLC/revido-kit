@@ -6,6 +6,7 @@ export {
   type DataTableProps,
   type DataTableDataAttributes,
   type DataTableRowPressEvent,
+  type DataTableAlign,
   type DataTableFooterCell,
   type PaginationState,
   type RowSelectionState,

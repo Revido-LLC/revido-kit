@@ -234,6 +234,22 @@ describe("Meter target, markers and projected segments", () => {
     fireEvent.mouseEnter(container.querySelector("[data-meter-remainder]")!);
     expect(screen.getByRole("tooltip")).toHaveTextContent("Remaining · 110 of 110 · 100%");
   });
+  it("takes the projected and value-of wording from label props", () => {
+    const { container } = render(<Meter label="Doel" value={92} target={goal} segments={progress} remainderLabel="Resterend"
+      projectedLabel="gepland" valueOfLabel={(value, total) => `${value} van ${total}`} />);
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuetext", "84%; Done: 92 van 110 (84%); Planned (gepland): 24 (22%); Resterend: 18 van 110 (16%); Target: 110");
+    expect(screen.getByText("Done: 92 van 110")).toBeInTheDocument();
+    expect(screen.getByText("Planned (gepland): 24")).toBeInTheDocument();
+    fireEvent.mouseEnter(container.querySelector('[data-meter-segment="planned"]')!);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Planned (gepland) · 24 · 22%");
+    fireEvent.mouseEnter(container.querySelector('[data-meter-segment="done"]')!);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Done · 92 van 110 · 84%");
+    expect(container.textContent).not.toMatch(/projected| of /);
+    cleanup();
+    const view = render(<Meter label="Doel" value={50} target={goal} remainderLabel="Resterend" valueOfLabel={(value, total) => `${value} van ${total}`} />);
+    fireEvent.mouseEnter(view.container.querySelector("[data-meter-remainder]")!);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Resterend · 60 van 110 · 55%");
+  });
   it("announces projected segments and excludes them from remaining", () => {
     const { container } = render(<Meter label="Goal" value={92} target={goal} segments={progress} />);
     const text = screen.getByRole("progressbar").getAttribute("aria-valuetext")!;

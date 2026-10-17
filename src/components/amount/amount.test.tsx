@@ -245,6 +245,13 @@ describe("Amount polish", () => {
     expect(screen.getByText("n/a").closest("[aria-hidden]")).toHaveAttribute("aria-hidden", "true");
   });
 
+  it("announces fallbackLabel when the string fallback is empty or blank", () => {
+    const { rerender } = render(<button type="button"><Amount value={null} fallback="" /></button>);
+    expect(screen.getByRole("button", { name: "Not available" })).toBeInTheDocument();
+    rerender(<button type="button"><Amount value={null} fallback="  " fallbackLabel="Niet beschikbaar" /></button>);
+    expect(screen.getByRole("button", { name: "Niet beschikbaar" })).toBeInTheDocument();
+  });
+
   it("colours tone sign by the value's sign, even when signDisplay hides the sign", () => {
     const { container } = render(<Amount value={-5} tone="sign" signDisplay="never" />);
     const el = container.querySelector('[data-slot="amount"]')!;

@@ -188,12 +188,12 @@
         },
         "fallback": {
           "x-kit": "node",
-          "description": "Visible fallback for null or undefined values. A string fallback is also what screen readers hear.",
+          "description": "Visible fallback for null or undefined values. A non-empty string fallback is also what screen readers hear.",
           "default": "—"
         },
         "fallbackLabel": {
           "type": "string",
-          "description": "Spoken text for the default or a non-string fallback. Pass a translation for non-English UIs.",
+          "description": "Spoken text for the default, an empty string or a non-string fallback. Pass a translation for non-English UIs.",
           "default": "Not available"
         },
         "accessibleLabel": {

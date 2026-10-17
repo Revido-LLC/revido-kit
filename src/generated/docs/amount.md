@@ -27,8 +27,8 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
 |---|---|---|---|
 | `value` (required) | `number \| null \| undefined` |  | Major units by default. Null and undefined render fallback. Must be finite. |
 | `accessibleLabel` | `string` |  | Spoken replacement for the visible amount, or for the fallback when the value is empty. |
-| `fallback` | `ReactNode` | `"—"` | Visible fallback for null or undefined values. A string fallback is also what screen readers hear. |
-| `fallbackLabel` | `string` | `"Not available"` | Spoken text for the default or a non-string fallback. Pass a translation for non-English UIs. |
+| `fallback` | `ReactNode` | `"—"` | Visible fallback for null or undefined values. A non-empty string fallback is also what screen readers hear. |
+| `fallbackLabel` | `string` | `"Not available"` | Spoken text for the default, an empty string or a non-string fallback. Pass a translation for non-English UIs. |
 | `format` | `AmountFormat` |  | Intl formatting options. Decimal values default to two fraction digits. |
 | `locale` | `string` |  | BCP 47 locale override; defaults to KitProvider locale. |
 | `minorUnits` | `boolean` | `false` | Treat value as an integer in currency minor units (integer cents input); requires currency style. |
@@ -204,12 +204,12 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
     },
     "fallback": {
       "x-kit": "node",
-      "description": "Visible fallback for null or undefined values. A string fallback is also what screen readers hear.",
+      "description": "Visible fallback for null or undefined values. A non-empty string fallback is also what screen readers hear.",
       "default": "—"
     },
     "fallbackLabel": {
       "type": "string",
-      "description": "Spoken text for the default or a non-string fallback. Pass a translation for non-English UIs.",
+      "description": "Spoken text for the default, an empty string or a non-string fallback. Pass a translation for non-English UIs.",
       "default": "Not available"
     },
     "accessibleLabel": {

@@ -28,9 +28,9 @@ export interface AmountProps extends Omit<HTMLAttributes<HTMLSpanElement>, "chil
   tone?: AmountTone;
   /** Quiet suffix for units Intl cannot name, such as "pts". */
   unit?: string;
-  /** Visible fallback for null or undefined values. A string fallback is also what screen readers hear. @default "—" */
+  /** Visible fallback for null or undefined values. A non-empty string fallback is also what screen readers hear. @default "—" */
   fallback?: ReactNode;
-  /** Spoken text for the default or a non-string fallback. Pass a translation for non-English UIs. @default "Not available" */
+  /** Spoken text for the default, an empty string or a non-string fallback. Pass a translation for non-English UIs. @default "Not available" */
   fallbackLabel?: string;
   /** Spoken replacement for the visible amount, or for the fallback when the value is empty. */
   accessibleLabel?: string;
@@ -86,8 +86,9 @@ export function Amount({
   const { locale: providerLocale } = useLocale();
   const locale = localeOverride ?? providerLocale;
   if (value == null) {
-    // A caller's string is read as written; the default dash and rich fallbacks are announced by label.
-    const spoken = accessibleLabel ?? (typeof fallback === "string" ? undefined : fallbackLabel);
+    // A caller's non-empty string is read as written; the default dash, blank strings and rich fallbacks are announced by label.
+    const readsAsWritten = typeof fallback === "string" && fallback.trim() !== "";
+    const spoken = accessibleLabel ?? (readsAsWritten ? undefined : fallbackLabel);
     return (
       <span ref={ref} data-slot="amount" data-sign="none" data-tone={tone} className={cn("tabular-nums whitespace-nowrap", className)} {...props}>
         <span aria-hidden={spoken ? "true" : undefined}>{fallback ?? "—"}</span>

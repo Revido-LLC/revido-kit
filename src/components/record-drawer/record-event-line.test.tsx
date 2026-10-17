@@ -46,4 +46,18 @@ describe("EventLine", () => {
     expect(time.title).toMatch(/\d{2}:\d{2}/);
     expect(time.title).not.toMatch(/AM|PM/);
   });
+
+  it("renders the trailing value on the first line, before the time", () => {
+    const { container } = render(<EventLine item={event({ event: { actor: "Ada", action: "logged a change that is long enough to wrap on a phone", trailing: "+5 pts" } })} />);
+    const trailing = container.querySelector('[data-slot="timeline-trailing"]')!;
+    expect(trailing).toHaveTextContent("+5 pts");
+    expect(trailing).toHaveClass("shrink-0", "whitespace-nowrap", "tabular-nums");
+    expect(trailing.nextElementSibling?.tagName).toBe("TIME");
+    expect(container.querySelector('[data-slot="timeline-item"]')!.textContent).toMatch(/phone\+5 pts/);
+  });
+
+  it("renders no trailing slot without a trailing value", () => {
+    const { container } = render(<EventLine item={event({ event: { action: "moved to QA" } })} />);
+    expect(container.querySelector('[data-slot="timeline-trailing"]')).toBeNull();
+  });
 });

@@ -36,7 +36,7 @@ A compact activity list grouped by day. Use for event history; editable conversa
 | `limit` | `number` | `5` |  |
 | `now` | `Date` | `new Date()` |  |
 | `timeFormat` | `"relative" \| "time"` | `"relative"` | "relative" ("3 hours ago") or "time" (time of day; the day heading already carries the date, for histories reviewed after the fact). |
-| `timeZone` | `string` | `the browser zone` | IANA zone for day groups, "Today"/"Yesterday" and absolute times. |
+| `timeZone` | `string` | `the browser zone` | IANA zone for day groups, "Today"/"Yesterday" (named in the Kit locale) and absolute times. |
 
 ## Examples
 
@@ -127,7 +127,7 @@ Use as=div when embedding an event outside a list.
           },
           "trailing": {
             "x-kit": "node",
-            "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps."
+            "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps.\nRecordCommentStream event lines show it too, before the time."
           },
           "leading": {
             "oneOf": [
@@ -272,7 +272,7 @@ Use as=div when embedding an event outside a list.
     },
     "timeZone": {
       "type": "string",
-      "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" and absolute times."
+      "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" (named in the Kit locale) and absolute times."
     },
     "timeFormat": {
       "type": "string",

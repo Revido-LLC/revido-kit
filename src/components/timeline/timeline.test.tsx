@@ -140,3 +140,17 @@ describe("TimelineItem", () => {
     expect(container.querySelector("time")).toHaveTextContent("11:00 AM");
   });
 });
+
+describe("Timeline polish", () => {
+  it("localises Today and Yesterday through the Kit locale", () => {
+    render(<KitProvider locale="nl-NL" motion={false}><Timeline items={[make("1"), make("2", "2026-10-11T11:00:00")]} now={now} /></KitProvider>);
+    expect(screen.getByRole("heading", { name: "Vandaag" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Gisteren" })).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "Today" })).toBeNull();
+  });
+  it("keeps English day titles capitalised in en-US", () => {
+    render(<KitProvider locale="en-US" motion={false}><Timeline items={[make("1"), make("2", "2026-10-11T11:00:00")]} now={now} /></KitProvider>);
+    expect(screen.getByRole("heading", { name: "Today" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Yesterday" })).toBeVisible();
+  });
+});

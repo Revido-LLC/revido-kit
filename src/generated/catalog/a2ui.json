@@ -12385,7 +12385,7 @@
                   },
                   "trailing": {
                     "x-kit": "node",
-                    "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps."
+                    "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps.\nRecordCommentStream event lines show it too, before the time."
                   },
                   "leading": {
                     "oneOf": [
@@ -16189,7 +16189,7 @@
               },
               "trailing": {
                 "x-kit": "node",
-                "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps."
+                "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps.\nRecordCommentStream event lines show it too, before the time."
               },
               "leading": {
                 "oneOf": [
@@ -16334,7 +16334,7 @@
         },
         "timeZone": {
           "type": "string",
-          "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" and absolute times."
+          "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" (named in the Kit locale) and absolute times."
         },
         "timeFormat": {
           "type": "string",
@@ -16384,7 +16384,7 @@
             },
             "trailing": {
               "x-kit": "node",
-              "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps."
+              "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps.\nRecordCommentStream event lines show it too, before the time."
             },
             "leading": {
               "oneOf": [

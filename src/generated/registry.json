@@ -11751,7 +11751,7 @@
           "type": "string",
           "required": false,
           "default": "the browser zone",
-          "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" and absolute times.",
+          "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" (named in the Kit locale) and absolute times.",
           "source": "kit"
         }
       ]

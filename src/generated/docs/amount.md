@@ -2,7 +2,7 @@
 
 > A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale.
 
-- Status: **stable**
+- Status: **beta**
 - Category: Data display
 - Import: `import { Amount } from "@revido-llc/kit";`
 - Live docs: /design/components/amount

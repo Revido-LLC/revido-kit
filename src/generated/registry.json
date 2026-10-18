@@ -222,7 +222,7 @@
       "slug": "amount",
       "component": "Amount",
       "category": "data-display",
-      "status": "stable",
+      "status": "beta",
       "description": "A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale.",
       "docs": "A tabular, locale-aware number display for quantities, money and signed changes.\nUse in table cells, stats and summaries; use NumberField to edit a value.",
       "whenToUse": [
@@ -879,7 +879,7 @@
       "slug": "breakdown",
       "component": "Breakdown",
       "category": "data-display",
-      "status": "stable",
+      "status": "beta",
       "description": "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.",
       "docs": "How a number is produced: labelled calculation lines with optional + − × ÷\noperators, quiet source details, subtotal rules and a result under a rule.\nOperators are spoken as words (\"minus 110\", \"equals −18\").\nUse DataTable with a footer for many comparable rows, PropertyGrid for record\nproperties and StatGroup for unrelated metrics.",
       "whenToUse": [

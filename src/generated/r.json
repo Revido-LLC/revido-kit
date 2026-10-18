@@ -541,7 +541,7 @@
       ],
       "meta": {
         "category": "data-display",
-        "status": "stable",
+        "status": "beta",
         "docs": "/design/components/amount",
         "import": "import { Amount } from \"@revido-llc/kit\";"
       }
@@ -677,7 +677,7 @@
       ],
       "meta": {
         "category": "data-display",
-        "status": "stable",
+        "status": "beta",
         "docs": "/design/components/breakdown",
         "import": "import { Breakdown } from \"@revido-llc/kit\";"
       }

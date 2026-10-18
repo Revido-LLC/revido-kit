@@ -22,7 +22,7 @@ const rows: ExampleRow[] = [{ id: "one", label: "Payment", value: 125.5 }];
 export const { meta, examples } = defineExamples({
   component: "Amount",
   category: "data-display",
-  status: "stable",
+  status: "beta",
   description: "A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale.",
   whenToUse: ["Money and quantities in tables, stats, timelines and summaries.", "Signed changes: pass signDisplay=\"exceptZero\" and tone=\"sign\"."],
   whenNotToUse: ["Editing a number — use NumberField.", "A rail property pill — use PropertyValue.", "Status words — use Badge or InlineStatus."],

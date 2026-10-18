@@ -10,7 +10,7 @@ const usd = { style: "currency", currency: "USD" } as const;
 export const { meta, examples } = defineExamples({
   component: "Breakdown",
   category: "data-display",
-  status: "beta",
+  status: "stable",
   description: "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.",
   whenToUse: ["Totals that people must be able to check: invoices, proposals, statements.", "Explaining a computed figure step by step."],
   whenNotToUse: ["Many comparable rows — use DataTable with a footer.", "Record properties — use PropertyGrid.", "Unrelated headline metrics — use StatGroup."],

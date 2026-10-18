@@ -2,7 +2,7 @@
 
 > How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Data display
 - Import: `import { Breakdown } from "@revido-llc/kit";`
 - Live docs: /design/components/breakdown

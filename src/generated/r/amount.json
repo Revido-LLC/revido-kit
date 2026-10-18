@@ -23,7 +23,7 @@
   ],
   "meta": {
     "category": "data-display",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/amount",
     "import": "import { Amount } from \"@revido-llc/kit\";"
   }

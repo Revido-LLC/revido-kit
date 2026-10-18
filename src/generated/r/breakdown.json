@@ -22,7 +22,7 @@
   ],
   "meta": {
     "category": "data-display",
-    "status": "beta",
+    "status": "stable",
     "docs": "/design/components/breakdown",
     "import": "import { Breakdown } from \"@revido-llc/kit\";"
   }

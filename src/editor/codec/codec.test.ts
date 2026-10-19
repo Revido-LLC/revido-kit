@@ -255,6 +255,62 @@ describe("JSON Markdown codec", () => {
   });
 });
 
+describe("legacy video embeds", () => {
+  // The previous ERP editor stored a video as this HTML block in Markdown.
+  const embed = (src: string) =>
+    `<div data-video-embed="true" class="video-embed"><iframe src="${src}" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;"></iframe></div>`;
+
+  it.each([
+    ["https://www.youtube.com/embed/dQw4w9WgXcQ", "youtube"],
+    ["https://player.vimeo.com/video/76979871", "vimeo"],
+    ["https://www.loom.com/embed/0123456789abcdef0123456789abcdef", "loom"],
+  ])("reads %s back as a %s video", (src, provider) => {
+    const doc = fromMarkdown(`Intro\n\n${embed(src)}\n\nAfter`);
+    expect(doc.content).toEqual([
+      { type: "paragraph", content: [{ type: "text", text: "Intro" }] },
+      { type: "video", attrs: { src, provider } },
+      { type: "paragraph", content: [{ type: "text", text: "After" }] },
+    ]);
+    expect(validateRichDoc(doc).ok).toBe(true);
+    // A save writes the portable directive, never the iframe again.
+    expect(toMarkdown(doc)).not.toContain("<iframe");
+  });
+
+  it("keeps an embed from another host as a link, not markup", () => {
+    const src = "https://cap.so/embed/abc123";
+    expect(fromMarkdown(embed(src)).content).toEqual([
+      {
+        type: "paragraph",
+        content: [
+          { type: "text", text: src, marks: [{ type: "link", attrs: { href: src, title: null } }] },
+        ],
+      },
+    ]);
+  });
+
+  it("leaves an embed with an unsafe source as literal text", () => {
+    const md = embed("javascript:alert(1)");
+    expect(fromMarkdown(md).content).toEqual([
+      { type: "paragraph", content: [{ type: "text", text: md }] },
+    ]);
+  });
+
+  it("reads Markdown that follows the embed without a blank line", () => {
+    const src = "https://www.youtube.com/embed/dQw4w9WgXcQ";
+    const doc = fromMarkdown(`${embed(src)}\n**Next** step`);
+    expect(doc.content[0]).toEqual({ type: "video", attrs: { src, provider: "youtube" } });
+    expect(doc.content[1]).toMatchObject({ type: "paragraph" });
+    expect(doc.content).toHaveLength(2);
+  });
+
+  it("still keeps any other HTML as literal text", () => {
+    const md = '<div class="note">Hi</div>';
+    expect(fromMarkdown(md).content).toEqual([
+      { type: "paragraph", content: [{ type: "text", text: md }] },
+    ]);
+  });
+});
+
 describe("validateRichDoc", () => {
   it("migrates stored mention and wikilink nodes without mutating the caller", () => {
     const legacy = {

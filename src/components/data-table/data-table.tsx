@@ -9,6 +9,7 @@ import {
   tableFeatures,
   useTable,
   type ColumnDef,
+  type PaginationState,
   type RowData,
   type RowSelectionState,
   type SortingState,
@@ -16,18 +17,22 @@ import {
 import { ChevronDown, ChevronUp, ChevronsUpDown } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import {
+  Button as AriaButton,
   Cell,
   Checkbox as AriaCheckbox,
   Column,
   Row,
   Table,
   TableBody,
+  TableFooter,
   TableHeader,
+  type PressEvent,
   type Selection,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { checkboxBoxClassName, CheckboxIndicator } from "../checkbox/checkbox";
 import { Pagination } from "../pagination/pagination";
+import { Skeleton } from "../skeleton/skeleton";
 
 const selectionWidth = "2.5rem";
 // The opaque base blocks scrolled content; the overlay preserves translucent row states.
@@ -42,6 +47,18 @@ const features = tableFeatures({
 });
 
 export type DataTableFeatures = typeof features;
+
+/** Domain row metadata carried unchanged to the accessible grid row. */
+export type DataTableDataAttributes = Record<`data-${string}`, string | number | boolean | undefined>;
+
+/** React Aria pointer/keyboard press, with the activated row available to trigger-dependent callers. */
+export type DataTableRowPressEvent = PressEvent & { currentTarget: HTMLTableRowElement };
+
+/** One totals cell; spans allow a leading label to cover multiple columns. */
+export interface DataTableFooterCell {
+  content: ReactNode;
+  colSpan?: number;
+}
 
 /** Column helper typed to Kit DataTable features — use for `columns` defs. */
 export function createDataTableColumnHelper<TData extends RowData>() {
@@ -65,29 +82,69 @@ export interface DataTableProps<TData extends { id: string }> {
   sorting?: SortingState;
   /** Human header-sort changes, using the same literal column IDs. */
   onSortingChange?: (sorting: SortingState) => void;
+  /** Preserve application/server row order while reporting header sort changes. */
+  manualSorting?: boolean;
+  /** Controlled TanStack pagination (zero-based pageIndex). Takes precedence over pageSize. */
+  pagination?: PaginationState;
+  /** Atomic page/size change; adapt pageIndex + 1 to a one-based URL page. */
+  onPaginationChange?: (pagination: PaginationState) => void;
+  /** Data already contains the current page; do not slice it again. */
+  manualPagination?: boolean;
+  /** Total rows across all pages when manualPagination is enabled. */
+  total?: number;
   /** Page size; omit to show all rows. */
   pageSize?: number;
   /** Optional page-size picker in the shared Pagination footer. */
   pageSizeOptions?: number[];
+  /** Omit the built-in footer when the application owns a separate Pagination. */
+  hidePagination?: boolean;
   /** Plural noun in the range summary. @default "rows" */
   itemLabel?: string;
   /** Pin the first data column and any selection column during horizontal scroll. */
   stickyFirstColumn?: boolean;
+  /** Pin headers inside the scroll area. Set a max height with scrollClassName. */
+  stickyHeader?: boolean;
+  /** Pin a designated data row's cells at the bottom of the scroll area (for ledger totals). */
+  stickyBottomRowId?: string;
+  /** Layout classes for the table scroll area, for example max-h-80. */
+  scrollClassName?: string;
   /** First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. */
   firstColumnWidth?: `${number}rem` | `var(--${string})`;
   /** Empty placeholder when `data` is empty. */
   emptyState?: ReactNode;
+  /** Replace data with matching placeholder rows while content loads. */
+  loading?: boolean;
+  /** Placeholder row count while loading. @default 5 */
+  loadingRows?: number;
+  /** Activate a record through React Aria pointer/keyboard row actions. */
+  onRowAction?: (row: TData) => void;
+  /** Row press with modifier keys and its DOM row. Prefer onRowAction when no event is needed. */
+  onRowPress?: (row: TData, event: DataTableRowPressEvent) => void;
+  /** Disable interactions on auxiliary data rows such as totals and empty placeholders. */
+  isRowDisabled?: (row: TData) => boolean;
+  /** Content before a visible row; return null when it continues the previous group. Spans every column. */
+  renderGroupHeader?: (row: TData, previousRow: TData | undefined) => ReactNode;
+  /** Full-width content after a row; return null while collapsed. Expansion state stays with the owner. */
+  renderRowDetails?: (row: TData) => ReactNode;
+  /** Domain metadata (data-testid, data-person, etc.) for real data rows only. */
+  rowDataAttributes?: (row: TData) => DataTableDataAttributes;
+  /** A totals row in the same grid, aligned to columns. Cell spans must sum to the column count. */
+  footer?: readonly DataTableFooterCell[];
+  /** Domain metadata on the totals row. */
+  footerDataAttributes?: DataTableDataAttributes;
   className?: string;
 }
 
-function selectionToRowState(selection: Selection, dataIds: string[]): RowSelectionState {
+function selectionToRowState(selection: Selection, dataIds: string[], keyFor: (id: string) => string): RowSelectionState {
   if (selection === "all") return Object.fromEntries(dataIds.map((id) => [id, true]));
-  return Object.fromEntries([...selection].map((key) => [String(key), true]));
+  const prefix = keyFor("");
+  // Controlled selection may retain records outside the current server page.
+  return Object.fromEntries([...selection].flatMap((key) => String(key).startsWith(prefix) ? [[String(key).slice(prefix.length), true]] : []));
 }
 
-function rowStateToKeys(selection: RowSelectionState | undefined): Set<string> | undefined {
+function rowStateToKeys(selection: RowSelectionState | undefined, keyFor: (id: string) => string): Set<string> | undefined {
   if (!selection) return undefined;
-  return new Set(Object.keys(selection).filter((id) => selection[id]));
+  return new Set(Object.keys(selection).filter((id) => selection[id]).map(keyFor));
 }
 
 /**
@@ -97,7 +154,22 @@ function rowStateToKeys(selection: RowSelectionState | undefined): Set<string> |
  * Use for admin lists, reports and dense data screens. Work-item lists with
  * inline property pickers should use `ListView` instead. Provide an
  * `aria-label` and prefer `createDataTableColumnHelper` for typed columns.
+ * Set manualSorting/manualPagination for already transformed rows; keep URL
+ * state in the application, using controlled sorting and pagination.
  */
+/**
+ * Footer cells always cover every column, the selection column included (callers
+ * span it with `colSpan`): React Aria builds keyless placeholder cells for a
+ * short footer row and React warns. The last cell stretches over any columns the
+ * caller left uncovered.
+ */
+function footerCells(cells: readonly DataTableFooterCell[], columnCount: number): DataTableFooterCell[] {
+  const covered = cells.reduce((sum, cell) => sum + (cell.colSpan ?? 1), 0);
+  if (!cells.length || covered >= columnCount) return [...cells];
+  const last = cells[cells.length - 1]!;
+  return [...cells.slice(0, -1), { ...last, colSpan: (last.colSpan ?? 1) + columnCount - covered }];
+}
+
 export function DataTable<TData extends { id: string }>({
   data,
   columns,
@@ -107,23 +179,48 @@ export function DataTable<TData extends { id: string }>({
   onRowSelectionChange,
   sorting: controlledSorting,
   onSortingChange,
+  manualSorting = false,
+  pagination: controlledPagination,
+  onPaginationChange,
+  manualPagination = false,
+  total,
   pageSize,
   pageSizeOptions,
+  hidePagination = false,
   itemLabel,
   stickyFirstColumn = false,
+  stickyHeader = false,
+  stickyBottomRowId,
+  scrollClassName,
   firstColumnWidth,
   emptyState,
+  loading = false,
+  loadingRows = 5,
+  onRowAction,
+  onRowPress,
+  isRowDisabled,
+  renderGroupHeader,
+  renderRowDetails,
+  rowDataAttributes,
+  footer,
+  footerDataAttributes,
   className,
 }: DataTableProps<TData>) {
+  // Collections are scoped to each table; stable type prefixes survive SSR/hydration.
+  const auxiliaryRowPrefix = "kit-data-table";
+  const rowKey = (id: string) => `${auxiliaryRowPrefix}:row:${id}`;
+  const columnKey = (id: string) => `${auxiliaryRowPrefix}:column:${id}`;
   const [uncontrolledSorting, setSorting] = useState<SortingState>([]);
   const sorting = controlledSorting ?? uncontrolledSorting;
   const [scrolled, setScrolled] = useState(false);
   const [previousPageSize, setPreviousPageSize] = useState(pageSize);
   const [uncontrolledSelection, setUncontrolledSelection] = useState<RowSelectionState>({});
-  const [pagination, setPagination] = useState({
+  const [uncontrolledPagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
     pageSize: pageSize ?? Math.max(data.length, 1),
   });
+  const pagination = controlledPagination ?? uncontrolledPagination;
+  const totalRows = manualPagination ? (total ?? data.length) : data.length;
 
   const rowSelection = controlledSelection ?? uncontrolledSelection;
   // Prop changes reset the page; user changes to the optional size picker stay local.
@@ -131,12 +228,12 @@ export function DataTable<TData extends { id: string }>({
     setPreviousPageSize(pageSize);
     setPagination({ pageIndex: 0, pageSize: pageSize ?? Math.max(data.length, 1) });
   }
-  const effectivePageSize = pageSize === undefined && !pageSizeOptions
+  const effectivePageSize = controlledPagination === undefined && pageSize === undefined && !pageSizeOptions
     ? Math.max(data.length, 1)
     : Math.max(1, pagination.pageSize);
   const currentPagination = {
     pageSize: effectivePageSize,
-    pageIndex: Math.min(pagination.pageIndex, Math.max(0, Math.ceil(data.length / effectivePageSize) - 1)),
+    pageIndex: Math.max(0, Math.min(pagination.pageIndex, Math.max(0, Math.ceil(totalRows / effectivePageSize) - 1))),
   };
   const width = firstColumnWidth ?? (stickyFirstColumn ? "14rem" : undefined);
   const firstColumnStyle = {
@@ -156,11 +253,18 @@ export function DataTable<TData extends { id: string }>({
     onRowSelectionChange?.(next);
   }
 
+  function changePagination(next: PaginationState) {
+    if (controlledPagination === undefined) setPagination(next);
+    onPaginationChange?.(next);
+  }
+
   const table = useTable(
     {
       features,
       data,
       columns,
+      manualSorting,
+      manualPagination,
       getRowId: (row) => row.id,
       state: { sorting, pagination: currentPagination },
       onSortingChange: (update) => {
@@ -168,7 +272,7 @@ export function DataTable<TData extends { id: string }>({
         if (controlledSorting === undefined) setSorting(next);
         onSortingChange?.(next);
       },
-      onPaginationChange: setPagination,
+      onPaginationChange: (update) => changePagination(typeof update === "function" ? update(currentPagination) : update),
       autoResetPageIndex: false,
     },
     (state) => ({
@@ -180,27 +284,31 @@ export function DataTable<TData extends { id: string }>({
   const rows = table.getRowModel().rows;
   const headerGroup = table.getHeaderGroups()[0];
 
-  if (data.length === 0 && emptyState) {
-    return <div data-slot="data-table-empty">{emptyState}</div>;
-  }
-
   return (
-    <div data-slot="data-table" className={cn("flex flex-col gap-3", className)}>
+    <div data-slot="data-table" aria-busy={loading || undefined} className={cn("flex min-w-0 flex-col gap-3", className)}>
+      {loading ? <span role="status" className="sr-only">Loading {ariaLabel}</span> : null}
       <div
         data-slot="data-table-scroll"
         onScroll={(event) => setScrolled(event.currentTarget.scrollLeft > 0)}
-        className="isolate overflow-x-auto rounded-card border border-border scrollbar-subtle"
+        className={cn("isolate overflow-auto rounded-card border border-border scrollbar-subtle", scrollClassName)}
       >
         <Table
           aria-label={ariaLabel}
-          selectionMode={selectable ? "multiple" : "none"}
-          selectedKeys={selectable ? rowStateToKeys(rowSelection) : undefined}
+          sortDescriptor={sorting[0] ? { column: columnKey(sorting[0].id), direction: sorting[0].desc ? "descending" : "ascending" } : undefined}
+          onSortChange={(descriptor) => table.setSorting([{ id: String(descriptor.column).slice(`${auxiliaryRowPrefix}:column:`.length), desc: descriptor.direction === "descending" }])}
+          onRowAction={!loading && onRowAction ? (key) => {
+            const row = data.find((item) => rowKey(item.id) === String(key));
+            if (row) onRowAction(row);
+          } : undefined}
+          selectionMode={selectable && !loading ? "multiple" : "none"}
+          selectedKeys={selectable ? rowStateToKeys(rowSelection, rowKey) : undefined}
           onSelectionChange={
             selectable
               ? (selection) => {
                   const next = selectionToRowState(
                     selection,
                     data.map((row) => row.id),
+                    rowKey,
                   );
                   changeSelection(next);
                 }
@@ -212,9 +320,9 @@ export function DataTable<TData extends { id: string }>({
             {selectable ? (
               <Column
                 style={selectionStyle}
-                className={cn("h-row w-10 border-b border-border px-2", stickyFirstColumn && "sticky left-0 z-20 bg-muted")}
+                className={cn("h-row w-10 border-b border-border px-2 bg-muted", stickyFirstColumn && "sticky left-0 z-20", stickyHeader && "sticky top-0 z-20", stickyFirstColumn && stickyHeader && "z-30")}
               >
-                <AriaCheckbox slot="selection" className="flex items-center justify-center">
+                <AriaCheckbox slot="selection" isDisabled={loading} className="flex items-center justify-center">
                   {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                     <span
                       className={checkboxBoxClassName({
@@ -233,27 +341,30 @@ export function DataTable<TData extends { id: string }>({
               </Column>
             ) : null}
             {headerGroup?.headers.map((header, index) => {
-              const canSort = header.column.getCanSort();
+              const canSort = !loading && header.column.getCanSort();
               const sorted = header.column.getIsSorted();
               return (
                 <Column
                   key={header.id}
-                  id={header.id}
+                  id={columnKey(header.id)}
                   isRowHeader={index === 0}
                   allowsSorting={canSort}
                   style={index === 0 ? firstColumnStyle : undefined}
                   data-sticky-shadow={(index === 0 && showShadow) || undefined}
                   className={cn(
-                    "h-row border-b border-border px-3 text-left text-xs font-medium whitespace-nowrap text-foreground-secondary",
-                    index === 0 && stickyFirstColumn && "sticky z-20 bg-muted",
+                    "h-row border-b border-border bg-muted px-3 text-left text-xs font-medium whitespace-nowrap text-foreground-secondary",
+                    index === 0 && stickyFirstColumn && "sticky z-20",
+                    stickyHeader && "sticky top-0 z-20",
+                    index === 0 && stickyFirstColumn && stickyHeader && "z-30",
                     index === 0 && showShadow && stickyShadowClassName,
                   )}
                 >
                   {header.isPlaceholder ? null : canSort ? (
-                    <button
+                    <AriaButton
                       type="button"
+                      slot={null}
                       className="inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35"
-                      onClick={header.column.getToggleSortingHandler()}
+                      onPress={(event) => header.column.toggleSorting(undefined, event.shiftKey)}
                     >
                       <table.FlexRender header={header} />
                       {sorted === "asc" ? (
@@ -263,7 +374,7 @@ export function DataTable<TData extends { id: string }>({
                       ) : (
                         <ChevronsUpDown className="size-3.5 text-foreground-quaternary" aria-hidden />
                       )}
-                    </button>
+                    </AriaButton>
                   ) : (
                     <table.FlexRender header={header} />
                   )}
@@ -271,18 +382,35 @@ export function DataTable<TData extends { id: string }>({
               );
             })}
           </TableHeader>
-          <TableBody>
-            {rows.map((row) => (
+          <TableBody renderEmptyState={() => <div data-slot="data-table-empty" className="p-6">{emptyState ?? "No rows"}</div>}>
+            {loading ? Array.from({ length: Math.max(1, Math.floor(loadingRows)) }, (_, index) => <Row key={`loading-${index}`} id={`loading-${index}`} data-slot="data-table-loading-row" className="h-row" textValue="Loading" isDisabled>
+              {selectable ? <Cell style={selectionStyle} className={cn("border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-4" /></Cell> : null}
+              {headerGroup?.headers.map((header, cellIndex) => <Cell key={header.id} style={cellIndex === 0 ? firstColumnStyle : undefined} className={cn("border-b border-border-subtle px-3", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className="h-3.5 w-full min-w-16" /></Cell>)}
+            </Row>) : rows.flatMap((row, rowIndex) => {
+              const groupHeader = renderGroupHeader?.(row.original, rows[rowIndex - 1]?.original);
+              const details = renderRowDetails?.(row.original);
+              const columnCount = (headerGroup?.headers.length ?? 0) + (selectable ? 1 : 0);
+              const disabled = isRowDisabled?.(row.original) ?? false;
+              const stickyBottom = row.original.id === stickyBottomRowId;
+              return [
+              groupHeader != null && groupHeader !== false ? <Row key={`${auxiliaryRowPrefix}-group-${row.id}`} id={`${auxiliaryRowPrefix}-group-${row.id}`} data-slot="data-table-group" isDisabled>
+                <Cell colSpan={columnCount} className="border-b border-border bg-muted px-3 py-2 text-xs font-medium text-foreground-secondary">{groupHeader}</Cell>
+              </Row> : null,
               <Row
+                {...rowDataAttributes?.(row.original)}
                 key={row.id}
-                id={row.id}
+                id={rowKey(row.id)}
+                isDisabled={disabled}
+                onAction={onRowPress && !disabled ? () => undefined : undefined}
+                onPress={onRowPress && !disabled ? (event) => onRowPress(row.original, Object.assign(event, { currentTarget: event.target as HTMLTableRowElement })) : undefined}
                 className={cn(
                   "group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
                   "hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected",
+                  !disabled && (onRowAction || onRowPress) && "cursor-pointer pressed:bg-background-active",
                 )}
               >
                 {selectable ? (
-                  <Cell style={selectionStyle} className={cn("w-10 border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}>
+                  <Cell style={selectionStyle} className={cn("w-10 border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyBottom && "sticky bottom-0 z-20 bg-background", stickyFirstColumn && stickyBottom && "z-30")}>
                     <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={`Select ${row.id}`}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span
@@ -314,6 +442,8 @@ export function DataTable<TData extends { id: string }>({
                         stickyFirstColumn && "whitespace-nowrap",
                         index === 0 && stickyFirstColumn && stickyCellClassName,
                         index === 0 && showShadow && stickyShadowClassName,
+                        stickyBottom && "sticky bottom-0 z-20 bg-background",
+                        index === 0 && stickyFirstColumn && stickyBottom && "z-30",
                       )}
                     >
                       {truncate ? (
@@ -324,25 +454,33 @@ export function DataTable<TData extends { id: string }>({
                     </Cell>
                   );
                 })}
-              </Row>
-            ))}
+              </Row>,
+              details != null && details !== false ? <Row key={`${auxiliaryRowPrefix}-details-${row.id}`} id={`${auxiliaryRowPrefix}-details-${row.id}`} data-slot="data-table-details" isDisabled>
+                <Cell colSpan={columnCount} className="border-b border-border-subtle bg-background-canvas p-4 text-body text-foreground">{details}</Cell>
+              </Row> : null,
+              ];
+            })}
           </TableBody>
+          {footer && !loading ? <TableFooter data-slot="data-table-footer">
+            <Row {...footerDataAttributes} id={`${auxiliaryRowPrefix}-footer`} isDisabled>
+              {footerCells(footer, (headerGroup?.headers.length ?? 0) + (selectable ? 1 : 0)).map((cell, index) => <Cell key={`footer-${index}`} colSpan={cell.colSpan} className="border-t border-border bg-muted px-3 py-2 text-xs font-medium text-foreground">{cell.content}</Cell>)}
+            </Row>
+          </TableFooter> : null}
         </Table>
       </div>
-      <Pagination
-        total={data.length}
+      {!hidePagination && !loading ? <Pagination
+        total={totalRows}
         page={currentPagination.pageIndex + 1}
         pageSize={effectivePageSize}
         pageSizeOptions={pageSizeOptions}
         itemLabel={itemLabel}
         selectedCount={selectedCount}
         onClearSelection={() => changeSelection({})}
-        onPageChange={(next) => table.setPageIndex(next - 1)}
-        onPageSizeChange={(next) => setPagination({ pageIndex: 0, pageSize: next })}
+        onPaginationChange={({ page, pageSize: nextSize }) => changePagination({ pageIndex: page - 1, pageSize: nextSize })}
         className="px-3"
-      />
+      /> : null}
     </div>
   );
 }
 
-export type { ColumnDef, RowSelectionState, SortingState };
+export type { ColumnDef, PaginationState, RowSelectionState, SortingState };

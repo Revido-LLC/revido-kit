@@ -182,6 +182,17 @@ describe("CommandDialog", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
+  it("leaves Ctrl+K to the app's toggle shortcut (no cmdk vim bindings)", () => {
+    render(
+      <CommandDialog defaultOpen>
+        <Palette />
+      </CommandDialog>,
+    );
+    const keyDown = new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true, cancelable: true });
+    screen.getByRole("combobox").dispatchEvent(keyDown);
+    expect(keyDown.defaultPrevented).toBe(false);
+  });
+
   it("closes after an item runs, unless the item opts out", async () => {
     const run = vi.fn();
     render(

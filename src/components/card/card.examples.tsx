@@ -43,7 +43,7 @@ export const { meta, examples } = defineExamples(
       title: { type: "text", default: "Revenue this month" },
     },
     playground: ({ variant, title }) => (
-      <Card variant={variant as (typeof VARIANTS)[number]} className="w-80">
+      <Card variant={variant as (typeof VARIANTS)[number]} className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>{title}</CardTitle>
           <CardDescription>Invoiced, excl. VAT</CardDescription>
@@ -57,7 +57,7 @@ export const { meta, examples } = defineExamples(
       name: "Anatomy",
       description: "Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card.",
       render: () => (
-        <Card className="w-96">
+        <Card className="w-full max-w-sm">
           <CardHeader>
             <CardTitle>Open proposals</CardTitle>
             <CardDescription>Sent in the last 30 days</CardDescription>
@@ -102,7 +102,7 @@ export const { meta, examples } = defineExamples(
           </CardFooter>
         </Card>
       ),
-      code: `<Card className="w-96">
+      code: `<Card className="w-full max-w-sm">
   <CardHeader>
     <CardTitle>Open proposals</CardTitle>
     <CardDescription>Sent in the last 30 days</CardDescription>
@@ -193,5 +193,11 @@ export const { meta, examples } = defineExamples(
     },
 
     { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant="ghost">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>), code: "<Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant=\"ghost\">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>" },
+    {
+      name: "Stored brand preview",
+      description: "Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.",
+      render: () => <Card accent={{ color: "var(--primary)", width: 3 }} className="w-full max-w-sm overflow-hidden"><CardHeader colors={{ background: "var(--primary)", foreground: "var(--primary-foreground)" }}><CardTitle>Client portal proposal</CardTitle><CardDescription>Business brand preview</CardDescription></CardHeader><CardContent className="pt-4">Proposal details retain the app theme.</CardContent></Card>,
+      code: '<Card accent={{ color: moduleColor, width: 3 }}>\n  <CardHeader colors={{ background: brandFill, foreground: contrastingText }}>\n    <CardTitle>Proposal</CardTitle>\n  </CardHeader>\n  <CardContent>Proposal details</CardContent>\n</Card>',
+    },
   ],
 );

@@ -9,14 +9,12 @@
     "sourceMap": false,
     "types": []
   },
-  "include": ["src/**/*"],
+  "include": [
+    "src/**/*"
+  ],
   "exclude": [
     "src/**/__fixtures__/**",
     "src/**/*.test.ts",
-    "src/**/*.test.tsx",
-    "src/**/*.examples.tsx",
-    "src/**/*.demo.tsx",
-    "src/generated/examples.ts",
-    "src/lib/examples.ts"
+    "src/**/*.test.tsx"
   ]
 }

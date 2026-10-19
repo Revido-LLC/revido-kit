@@ -6,6 +6,24 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
 afterEach(cleanup);
 
 describe("Card", () => {
+  it.each([2, 3] as const)("preserves a stored module edge at width %s", (width) => {
+    render(<Card accent={{ color: "#4460e6", width }}>Module</Card>);
+    const card = screen.getByText("Module");
+    expect(card.style.getPropertyValue("--card-accent")).toBe("#4460e6");
+    expect(card).toHaveClass(`border-l-${width}`, "border-l-(--card-accent)", "bg-card");
+  });
+  it("preserves a brand-preview pair through scoped variables on the card or header", () => {
+    const colors = { background: "#4460e6", foreground: "#ffffff" };
+    const view = render(<Card colors={colors}>Brand preview</Card>);
+    const card = screen.getByText("Brand preview");
+    expect(card.style.getPropertyValue("--card-brand-background")).toBe(colors.background);
+    expect(card.style.getPropertyValue("--card-brand-foreground")).toBe(colors.foreground);
+    expect(card).toHaveClass("bg-(--card-brand-background)", "text-(--card-brand-foreground)");
+    view.rerender(<Card><CardHeader colors={colors}>Brand header</CardHeader><CardContent>Ordinary content</CardContent></Card>);
+    expect(screen.getByText("Brand header").style.getPropertyValue("--card-brand-background")).toBe(colors.background);
+    expect(view.container.firstChild).toHaveClass("bg-card", "text-card-foreground");
+    expect(screen.getByText("Ordinary content").style.getPropertyValue("--card-brand-background")).toBe("");
+  });
   it("right-aligns footer actions", () => {
     const { container } = render(<CardFooter>Actions</CardFooter>);
     expect(container.querySelector('[data-slot="card-footer"]')?.className).toContain("justify-end");

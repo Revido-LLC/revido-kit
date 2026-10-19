@@ -6,7 +6,7 @@ export const emailColors = {
   "foreground": "#100e0c",
   "foreground-secondary": "#4a4743",
   "foreground-tertiary": "#66635e",
-  "border": "#080706",
+  "border": "#08070617",
   "primary": "#4460e6",
   "primary-foreground": "#ffffff",
   "primary-text": "#3349cf",

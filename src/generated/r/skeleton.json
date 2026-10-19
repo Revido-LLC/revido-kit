@@ -15,7 +15,7 @@
     {
       "path": "components/skeleton.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/skeleton\nimport { Skeleton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <div className=\"flex h-row items-center gap-3\">\n      <Skeleton className=\"size-5 rounded-pill\" />\n      <Skeleton className=\"h-3.5 flex-1\" />\n    </div>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/skeleton\nimport { Skeleton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <div role=\"status\" aria-label=\"Loading tasks\">\n      <Skeleton variant=\"list\" rows={3} />\n    </div>\n  );\n}\n"
     }
   ],
   "meta": {

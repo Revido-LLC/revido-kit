@@ -16,7 +16,7 @@ afterAll(() => {
 });
 afterEach(cleanup);
 
-/** Apps provide LazyMotion; tests do the same. */
+/** KitProvider (or the app) provides LazyMotion; tests do the same. */
 function Motion({ children }: { children: ReactNode }) {
   return <LazyMotion features={domAnimation}>{children}</LazyMotion>;
 }

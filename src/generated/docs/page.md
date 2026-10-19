@@ -122,6 +122,17 @@ Static component anatomy; bind events in the consuming app.
 <PageCount title="Drafts" count={1} />
 ```
 
+### Long record title
+
+A narrow record frame preserves the full title on pointer hover and keyboard focus.
+
+```tsx
+<PageProvider>
+  <PageBar crumbs={[{ label: "Projects", href: "/projects" }, { label: record.name }]} />
+  <PageContent><Page><PageHeader title={record.name} /></Page></PageContent>
+</PageProvider>
+```
+
 ## Tokens
 
 - `--header-height` — Compact top bar height (breadcrumb + actions). (44px)

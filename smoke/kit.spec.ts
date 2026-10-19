@@ -61,6 +61,25 @@ test("a Kit Button opens a Kit Menu, animated by the Kit's Tailwind plugins", as
   await expect(page.getByTestId("picked")).toHaveText("picked: alpha");
 });
 
+test("a Kit Sheet slides fully into view with only KitProvider set up", async ({ page }) => {
+  await page.getByRole("button", { name: "Open sheet" }).click();
+  const sheet = page.getByRole("dialog", { name: "Smoke sheet" });
+  await expect(sheet).toBeVisible();
+  // Without LazyMotion the m components never animate: the panel stays
+  // translated off-screen and the backdrop at opacity 0 while focus is trapped.
+  await expect
+    .poll(() => sheet.evaluate((el) => {
+      const { left, right } = el.getBoundingClientRect();
+      return left >= 0 && right <= window.innerWidth;
+    }))
+    .toBe(true);
+  await expect
+    .poll(() => page.locator('[data-slot="sheet-overlay"]').evaluate((el) => Number(getComputedStyle(el).opacity)))
+    .toBeGreaterThan(0.9);
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+});
+
 test("the sidebar collapses to its 48px rail", async ({ page }) => {
   await page.getByRole("button", { name: "Collapse sidebar" }).click();
   const sidebar = page.locator('[data-slot="sidebar"]');

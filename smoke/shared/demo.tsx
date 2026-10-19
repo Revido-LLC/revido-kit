@@ -5,14 +5,23 @@
  * a client project would use them. kit.spec.ts asserts on the data-testids.
  */
 import { useState } from "react";
+import { kitExamples } from "@revido-llc/kit/examples";
+import registry from "@revido-llc/kit/registry.json";
+import docs from "@revido-llc/kit/docs.json";
+import recipe from "@revido-llc/kit/r.json";
 import { manifest } from "@revido-llc/kit/manifest";
 import { KitRenderer, validateSpec, type PageSpec } from "@revido-llc/kit/compose";
 import {
   Button,
+  DialogTrigger,
   FilterBar,
   Menu,
   MenuItem,
   MenuTrigger,
+  Sheet,
+  SheetBody,
+  SheetHeader,
+  SheetTitle,
   Sidebar,
   SidebarContent,
   SidebarGroup,
@@ -55,6 +64,7 @@ const INVALID_PAGE: PageSpec = {
 export function Demo() {
   const [picked, setPicked] = useState("nothing");
   const [filters, setFilters] = useState<FilterValue>({});
+  if (!kitExamples.button || !registry.components.length || !docs.components.button || !recipe) throw new Error("Missing published hub subpaths");
   return (
     <div className="flex gap-6 p-6">
       <div className="flex h-72 overflow-hidden rounded-card border border-border">
@@ -90,6 +100,15 @@ export function Demo() {
           </Menu>
         </MenuTrigger>
         <p data-testid="picked">picked: {picked}</p>
+        <DialogTrigger>
+          <Button variant="outline">Open sheet</Button>
+          <Sheet>
+            <SheetHeader>
+              <SheetTitle>Smoke sheet</SheetTitle>
+            </SheetHeader>
+            <SheetBody>Animated by the LazyMotion that KitProvider sets up.</SheetBody>
+          </Sheet>
+        </DialogTrigger>
         <FilterBar fields={FIELDS} value={filters} onChange={setFilters} />
         <div data-testid="fade-row" className="flex w-40 gap-4 overflow-x-auto scroll-fade-x">
           {["Overview", "Issues", "Triage", "Milestones", "QA", "Team"].map((tab) => (

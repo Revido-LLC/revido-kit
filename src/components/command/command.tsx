@@ -225,7 +225,8 @@ export function CommandDialog({
       aria-label={label}
     >
       <InDialogContext.Provider value>
-        <Command label={label} className={className} {...props}>
+        {/* cmdk's vim bindings use Ctrl+K/J; Ctrl+K is the palette toggle on Windows and Linux. */}
+        <Command label={label} className={className} vimBindings={false} {...props}>
           {children}
         </Command>
       </InDialogContext.Provider>

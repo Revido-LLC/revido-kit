@@ -6,9 +6,9 @@ import { defineExamples } from "../../lib/examples";
 import { FilterBar, FilterButton, type FilterValue } from "./filter-bar";
 import { DEMO_FIELDS, ViewControlsDemo } from "./view-controls.demo";
 
-function InlineBar({ initial = {} }: { initial?: FilterValue }) {
+function InlineBar({ initial = {}, isDisabled = false }: { initial?: FilterValue; isDisabled?: boolean }) {
   const [value, setValue] = useState<FilterValue>(initial);
-  return <FilterBar fields={DEMO_FIELDS} value={value} onChange={setValue} />;
+  return <FilterBar fields={DEMO_FIELDS} value={value} onChange={setValue} isDisabled={isDisabled} />;
 }
 
 function FilterPreview() {
@@ -46,11 +46,14 @@ export const { meta, examples } = defineExamples(
     tokens: ["primary-subtle", "primary-text", "background-raised", "border", "radius-control"],
     related: ["SortMenu", "DisplayOptions", "Toolbar", "Command"],
     subcomponents: ["FilterButton", "FilterChips", "isFilterActive"],
-    controls: { withFilters: { type: "boolean", default: true, description: "Start with active filters" } },
-    playground: ({ withFilters }) => <InlineBar key={String(withFilters)} initial={withFilters ? ACTIVE : {}} />,
+    controls: {
+      withFilters: { type: "boolean", default: true, description: "Start with active filters" },
+      isDisabled: { type: "boolean", default: false, description: "A request is pending; all controls are disabled" },
+    },
+    playground: ({ withFilters, isDisabled }) => <InlineBar key={String(withFilters)} initial={withFilters ? ACTIVE : {}} isDisabled={isDisabled} />,
     playgroundCode: () => `const [filters, setFilters] = useState<FilterValue>({});
 
-<FilterBar fields={fields} value={filters} onChange={setFilters} />`,
+<FilterBar fields={fields} value={filters} onChange={setFilters} isDisabled={query.isPending} />`,
   },
   [
     {
@@ -75,9 +78,9 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Inline bar",
-      description: "FilterBar = trigger + chips on one wrapping row, for compact headers.",
-      render: () => <InlineBar initial={ACTIVE} />,
-      code: `<FilterBar fields={fields} value={filters} onChange={setFilters} />`,
+      description: "Trigger + chips on one wrapping row. The second bar is disabled while a request is pending; open pickers and free-value controls receive the same disabled state.",
+      render: () => <div className="flex w-full flex-col gap-4"><InlineBar initial={ACTIVE} /><InlineBar initial={ACTIVE} isDisabled /></div>,
+      code: `<FilterBar fields={fields} value={filters} onChange={setFilters} isDisabled={query.isPending} />\n// Custom field: renderValueControl: ({ value, onValueChange, isDisabled }) => <DatePicker ... isDisabled={isDisabled} />`,
     },
 
     { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<FilterBar fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} onChange={() => {}} />), code: "<FilterBar fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />" },

@@ -75,7 +75,7 @@ function ListPageExample() {
                 <li key={deal.id} className="flex h-row items-center gap-3 border-b border-border-subtle px-3 text-body last:border-b-0">
                   <span className="w-12 shrink-0 text-xs tabular-nums text-foreground-tertiary">{deal.id}</span>
                   <StatusIcon category={deal.status} />
-                  <span className="min-w-0 flex-1 truncate text-foreground">{deal.title}</span>
+                  <span className="min-w-0 flex-1 truncate text-foreground" title={deal.title}>{deal.title}</span>
                   <span className="text-xs tabular-nums text-foreground-secondary">{deal.value}</span>
                 </li>
               ))}
@@ -214,5 +214,11 @@ export const { meta, examples } = defineExamples(
     { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PageProvider><PageBar crumbs={[{ label: "Drafts" }]} /><PageContent><Page><PageHeader title="Drafts" count={1} /><PageSummary items={[{ label: "Ready", value: "1" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>), code: "<PageProvider><PageBar crumbs={[{ label: \"Drafts\" }]} /><PageContent><Page><PageHeader title=\"Drafts\" count={1} /><PageSummary items={[{ label: \"Ready\", value: \"1\" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>" },
     { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PageTitle title="Drafts" count={1} />), code: "<PageTitle title=\"Drafts\" count={1} />" },
     { name: "Literal anatomy 3", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PageCount title="Drafts" count={1} />), code: "<PageCount title=\"Drafts\" count={1} />" },
+    {
+      name: "Long record title",
+      description: "A narrow record frame preserves the full title on pointer hover and keyboard focus.",
+      render: () => <div className="w-80 max-w-full overflow-hidden rounded-card border border-border"><PageProvider><PageBar crumbs={[{ label: "Projects", href: "#" }, { label: "Acme Mobile App — delivery and implementation" }]} /><PageContent><Page><PageHeader title="Acme Mobile App — delivery and implementation" count={12} /><p className="text-xs text-foreground-tertiary">Focus or hover the title to read the complete name.</p></Page></PageContent></PageProvider></div>,
+      code: '<PageProvider>\n  <PageBar crumbs={[{ label: "Projects", href: "/projects" }, { label: record.name }]} />\n  <PageContent><Page><PageHeader title={record.name} /></Page></PageContent>\n</PageProvider>',
+    },
   ],
 );

@@ -39,12 +39,15 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 | `cancelLabel` | `ReactNode` | `"Cancel"` | Cancel button label. Default "Cancel". |
 | `children` | `ReactNode` |  | Optional extra content (e.g. a list of affected items). |
 | `className` | `string` |  |  |
+| `closeOnConfirm` | `boolean` | `true` | Close after onConfirm resolves. Set false when the app closes only after a successful save. |
 | `confirmLabel` | `ReactNode` |  | Confirm button label. Default "Confirm" ("Delete" when `danger`). |
 | `confirmMode` | `"click" \| "hold"` | `"click"` | How the confirm button is activated. `click` (default) is a normal press; `hold` requires pressing and holding it for `holdDurationMs` while a fill shows progress (or holding Space/Enter) — for irreversible actions like Delete. Releasing early cancels. Screen-reader activation (no hold possible) confirms immediately. |
 | `danger` | `boolean` | `false` | Irreversible action: the confirm button uses the `danger` variant. |
 | `defaultOpen` | `boolean` |  |  |
 | `holdDurationMs` | `number` | `1200` | Hold time in milliseconds for `confirmMode="hold"`. |
+| `isConfirmDisabled` | `boolean` | `false` | Block confirmation for validation/stale previews while Cancel and body controls remain usable. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
+| `isPending` | `boolean` | `false` | App-owned pending work. Disables Cancel/Confirm and Escape while a save runs. |
 | `onCancel` | `(() => void)` |  | Runs when the user cancels: the Cancel button, or Escape when controlled with `isOpen`. Inside a `DialogTrigger`, Escape is reported by the trigger's `onOpenChange`. |
 | `onConfirm` | `(() => void \| Promise<unknown>)` |  | Runs on confirm. Return a promise to keep the dialog open with a loading button until it settles; it closes on success and stays open on rejection (show the error yourself — the rejection is not swallowed). |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
@@ -103,6 +106,19 @@ Static component anatomy; bind events in the consuming app.
 
 ```tsx
 <AlertDialog title="Delete draft?" description="This draft will be removed." danger />
+```
+
+### App-owned persistence
+
+Both actions and Escape are disabled while saving. A handled failure stays open; the app closes only after persistence succeeds.
+
+```tsx
+<AlertDialog isOpen={open} onOpenChange={setOpen} isPending={pending} closeOnConfirm={false}
+  title="Delete file?" description="The file will be removed." onConfirm={async () => {
+    setPending(true);
+    try { await deleteFile(); setOpen(false); } catch (error) { showError(error); }
+    finally { setPending(false); }
+  }} />
 ```
 
 ## Tokens
@@ -172,6 +188,21 @@ Static component anatomy; bind events in the consuming app.
       "type": "number",
       "description": "Hold time in milliseconds for `confirmMode=\"hold\"`.",
       "default": 1200
+    },
+    "isPending": {
+      "type": "boolean",
+      "description": "App-owned pending work. Disables Cancel/Confirm and Escape while a save runs.",
+      "default": false
+    },
+    "isConfirmDisabled": {
+      "type": "boolean",
+      "description": "Block confirmation for validation/stale previews while Cancel and body controls remain usable.",
+      "default": false
+    },
+    "closeOnConfirm": {
+      "type": "boolean",
+      "description": "Close after onConfirm resolves. Set false when the app closes only after a successful save.",
+      "default": true
     },
     "isOpen": {
       "type": "boolean",

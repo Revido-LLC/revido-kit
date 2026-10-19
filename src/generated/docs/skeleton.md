@@ -9,7 +9,8 @@
 
 A layout-shaped loading placeholder (pulsing sunken block; the pulse stops
 under reduced motion). Size it with className to match the content it
-stands in for.
+stands in for, or use a list, table, card or stat preset. Presets are hidden
+from assistive technology: label the enclosing loading region once.
 
 Use for page and panel loading together with the top progress bar. Don't
 use a Spinner for page loading, and don't leave skeletons for errors or
@@ -28,6 +29,9 @@ empty results — show the empty/error state instead.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `columns` | `number` | `4` | Number of equally sized cells for the table preset. |
+| `rows` | `number` | `3` | Number of placeholder rows for list/table presets. |
+| `variant` | `"table" \| "block" \| "list" \| "card" \| "stat"` | `"block"` | Shape matching the loaded content. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
 
@@ -38,17 +42,29 @@ empty results — show the empty/error state instead.
 Match the row height (36px) and the avatar/title layout of the real list.
 
 ```tsx
-<div className="flex h-row items-center gap-3">
-  <Skeleton className="size-5 rounded-pill" />
-  <Skeleton className="h-3.5 flex-1" />
+<div role="status" aria-label="Loading tasks">
+  <Skeleton variant="list" rows={3} />
 </div>
 ```
 
 ### Card
 
 ```tsx
-<Skeleton className="h-4 w-1/2" />
-<Skeleton className="h-8 w-2/3" />
+<Skeleton variant="card" />
+```
+
+### Table rows
+
+A shared header and four cells per row. DataTable loading retains the real column geometry.
+
+```tsx
+<Skeleton variant="table" rows={3} columns={4} />
+```
+
+### Stat
+
+```tsx
+<Skeleton variant="stat" />
 ```
 
 ## Tokens
@@ -75,6 +91,28 @@ Match the row height (36px) and the avatar/title layout of the real list.
 {
   "type": "object",
   "properties": {
+    "variant": {
+      "type": "string",
+      "enum": [
+        "table",
+        "block",
+        "list",
+        "card",
+        "stat"
+      ],
+      "description": "Shape matching the loaded content.",
+      "default": "block"
+    },
+    "rows": {
+      "type": "number",
+      "description": "Number of placeholder rows for list/table presets.",
+      "default": 3
+    },
+    "columns": {
+      "type": "number",
+      "description": "Number of equally sized cells for the table preset.",
+      "default": 4
+    },
     "className": {
       "type": "string"
     },
@@ -92,8 +130,9 @@ Match the row height (36px) and the avatar/title layout of the real list.
 
 ## Candidates
 
-- `skeleton/card#skeleton` — Card
-- `skeleton/card#skeleton-2` — Card
+- `skeleton/card` — Card
+- `skeleton/table-rows` — A shared header and four cells per row. DataTable loading retains the real column geometry.
+- `skeleton/stat` — Stat
 
 ## Unsupported props
 

@@ -1,4 +1,4 @@
-import { clampChroma, formatHex, oklch as toOklch, parse } from "culori";
+import { clampChroma, formatHex, formatHex8, oklch as toOklch, parse } from "culori";
 
 /**
  * Build-time colour helpers (culori stays a devDependency).
@@ -19,8 +19,10 @@ export function clampColors(css: string): string {
   return alpha === undefined ? `oklch(${body})` : `oklch(${body} / ${alpha}%)`;
 }
 
+/** Email hex serialization: opaque colors use six digits; translucent colors retain alpha. */
 export function toHex(css: string): string {
   const parsed = parse(clampColors(css));
   if (!parsed) throw new Error(`Cannot convert ${css} to hex`);
-  return formatHex(toOklch(parsed))!;
+  const color = toOklch(parsed);
+  return (color.alpha !== undefined && color.alpha < 1 ? formatHex8(color) : formatHex(color))!;
 }

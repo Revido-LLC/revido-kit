@@ -37,6 +37,16 @@ describe("token definitions", () => {
     const l = (name: string) => Number(/oklch\(([\d.]+)/.exec(resolver(revidoTheme, "dark").raw(name))![1]);
     expect(l("background-raised") - l("background")).toBeGreaterThanOrEqual(0.06);
   });
+
+  it("keep neutral fills visible on the surfaces they sit on, in both modes", () => {
+    // muted (chips, tracks, skeletons) sits on cards; secondary (Cancel buttons) on dialogs and menus.
+    for (const mode of MODES) {
+      const l = (name: string) => Number(/oklch\(([\d.]+)/.exec(resolver(revidoTheme, mode).raw(name))![1]);
+      for (const [fill, surface] of [["muted", "card"], ["muted", "background"], ["secondary", "popover"], ["secondary", "card"]]) {
+        expect(Math.abs(l(fill!) - l(surface!)), `${mode}: ${fill} on ${surface}`).toBeGreaterThanOrEqual(0.03);
+      }
+    }
+  });
 });
 
 describe("WCAG 2.2 AA contrast", () => {

@@ -16,9 +16,6 @@ import { SYNTAX_RULES } from "../eslint/restrictions.js";
 
 const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-/** Hub-only entries: the monorepo uses them, the npm package doesn't ship them. */
-const WORKSPACE_ONLY = ["./examples", "./registry.json", "./docs.json", "./r.json"];
-
 type Target = string | { types: string; default: string };
 const targetsOf = (t: Target) => (typeof t === "string" ? [t] : [t.types, t.default]);
 
@@ -30,9 +27,14 @@ describe("Kit package manifest", () => {
   const source = pkg.exports as Record<string, Target>;
   const published = pkg.publishConfig.exports as Record<string, Target>;
 
-  it("publishes every workspace entry except the hub-only ones", () => {
-    const expected = Object.keys(source).filter((k) => !WORKSPACE_ONLY.includes(k));
-    expect(Object.keys(published).filter((k) => k !== "./package.json").sort()).toEqual(expected.sort());
+  it("publishes every workspace entry, including the installed-version hub", () => {
+    expect(Object.keys(published).sort()).toEqual(Object.keys(source).sort());
+  });
+  it("exposes pure server contracts without routing through UI barrels", () => {
+    for (const name of ["agent/validate-command", "compose/validate-spec", "compose/adapters"]) {
+      expect(source[`./${name}`]).toBe(`./src/${name}.ts`);
+      expect(published[`./${name}`]).toEqual({ types: `./dist/${name}.d.ts`, default: `./dist/${name}.js` });
+    }
   });
 
   it("points published entries at dist/, fonts/, or eslint/, and workspace entries at files that exist", () => {
@@ -62,8 +64,9 @@ describe("Kit package manifest", () => {
     ]);
   });
 
-  it("ships only built output, fonts, and eslint, to GitHub Packages, privately", () => {
-    expect(pkg.files).toEqual(["dist", "fonts", "eslint"]);
+  it("ships only built output, fonts, eslint and the changelog, to GitHub Packages, privately", () => {
+    // CHANGELOG.md feeds the /design changelog page from the installed package.
+    expect(pkg.files).toEqual(["dist", "fonts", "eslint", "CHANGELOG.md"]);
     expect(pkg.publishConfig.registry).toBe("https://npm.pkg.github.com");
     expect(pkg.publishConfig.access).toBe("restricted");
     expect(pkg.name.startsWith("@revido-llc/")).toBe(true);
@@ -110,8 +113,8 @@ describe("Kit package manifest", () => {
 describe("kitEslint", () => {
   it("keeps the shared restriction data and building blocks available", () => {
     expect([VARIANT, PALETTE, COLOR_UTILS, SIZE_UTILS].every(Boolean)).toBe(true);
-    expect(designRestrictions).toHaveLength(7);
-    expect(designRestrictionsWithoutScales).toHaveLength(6);
+    expect(designRestrictions).toHaveLength(8);
+    expect(designRestrictionsWithoutScales).toHaveLength(7);
     expect(designRestrictionsWithoutScales.every((rule) => !rule.message.includes("Raw scale step"))).toBe(true);
     expect(designRestrictions.some((rule) => rule.fix === "$1text-primary-text$2")).toBe(true);
   });

@@ -2,11 +2,9 @@
 
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import {
-  useContext,
   useEffect,
   useRef,
   useState,
-  type ContextType,
   type HTMLAttributes,
   type ReactNode,
   type RefObject,
@@ -21,6 +19,7 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { isInFloatingOverlay, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
+import { useOverlayState, type OverlayState } from "../../lib/overlay-state";
 import { springs } from "../../motion";
 import {
   DialogBody,
@@ -35,8 +34,6 @@ import {
 
 const MotionModalOverlay = m.create(ModalOverlay);
 const MotionModal = m.create(Modal);
-
-type OverlayState = NonNullable<ContextType<typeof OverlayTriggerStateContext>>;
 
 const SIDES = {
   right: "inset-y-0 right-0 h-full max-w-full border-l",
@@ -91,9 +88,9 @@ export interface SheetProps {
  * details, long forms, filters. Composes with `SheetHeader`, `SheetTitle`,
  * `SheetDescription`, `SheetBody`, `SheetFooter` and `SheetClose`.
  *
- * Animates with `m` from motion/react — the app must provide `LazyMotion`
- * (and `MotionConfig reducedMotion="user"`); reduced motion is also honoured
- * here. Use inside a `DialogTrigger` or control with `isOpen`. Not for short
+ * Animates with `m` from motion/react under the `LazyMotion` that `KitProvider`
+ * sets up (or the app's own); reduced motion is also honoured here. Use inside
+ * a `DialogTrigger` or control with `isOpen`. Not for short
  * decisions (use `Dialog`/`AlertDialog`).
  */
 const markModal = (element: HTMLElement | null) => element?.setAttribute("aria-modal", "true");
@@ -111,7 +108,7 @@ export function Sheet({
   className,
   "aria-label": ariaLabel,
 }: SheetProps) {
-  const state = useSheetState({ isOpen, defaultOpen, onOpenChange });
+  const state = useOverlayState({ isOpen, defaultOpen, onOpenChange });
   const reduceMotion = useReducedMotion();
   const { describedBy, value } = useDescriptionWiring();
   const transition = reduceMotion ? { duration: 0 } : springs.panel;
@@ -203,32 +200,6 @@ export function Sheet({
       ) : null}
     </AnimatePresence>
   );
-}
-
-/** Uses the surrounding DialogTrigger's state, or local (un)controlled state. */
-function useSheetState({
-  isOpen,
-  defaultOpen,
-  onOpenChange,
-}: Pick<SheetProps, "isOpen" | "defaultOpen" | "onOpenChange">): OverlayState {
-  const context = useContext(OverlayTriggerStateContext);
-  const [uncontrolled, setUncontrolled] = useState(defaultOpen ?? false);
-  const useLocal = isOpen !== undefined || defaultOpen !== undefined || !context;
-  if (!useLocal) return context;
-  const open = isOpen ?? uncontrolled;
-  const setOpen = (next: boolean) => {
-    if (isOpen === undefined) setUncontrolled(next);
-    onOpenChange?.(next);
-  };
-  return {
-    isOpen: open,
-    setOpen,
-    open: () => setOpen(true),
-    close: () => setOpen(false),
-    toggle: () => setOpen(!open),
-    point: null,
-    setPoint: () => {},
-  };
 }
 
 /**

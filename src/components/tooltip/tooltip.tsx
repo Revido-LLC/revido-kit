@@ -1,6 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { cloneElement, isValidElement, useRef, type ReactElement, type ReactNode, type Ref } from "react";
+import { mergeProps, mergeRefs, useFocusable } from "react-aria";
 import {
   Tooltip as AriaTooltip,
   TooltipTrigger,
@@ -10,7 +11,7 @@ import { cn } from "../../lib/cn";
 import { kitLayerStyle } from "../../lib/overlay";
 
 export interface TooltipProps {
-  /** The trigger: a Kit `Button` (or any focusable React Aria element). */
+  /** One trigger: Kit control, clipped text, native link, or a link component forwarding DOM props/ref. */
   children: ReactNode;
   /** Short label shown in the tooltip. */
   content: ReactNode;
@@ -33,7 +34,9 @@ export interface TooltipProps {
  * A short text hint for an icon-only or truncated control, optionally with its
  * keyboard shortcut. Opens after 500ms of hover or on keyboard focus.
  *
- * Wrap a single focusable trigger (Kit `Button`). Not for essential information
+ * Wrap one trigger. React Aria focus hooks wire native text and links (including router
+ * links that forward DOM props/ref), without adding a button or DOM wrapper.
+ * Not for essential information
  * or interactive content — tooltips are invisible on touch; use a `Popover`.
  */
 export function Tooltip({
@@ -50,6 +53,7 @@ export function Tooltip({
   className,
 }: TooltipProps) {
   const keys = shortcut === undefined ? [] : Array.isArray(shortcut) ? shortcut : [shortcut];
+  const child = isValidElement<{ className?: string }>(children) ? children : <span>{children}</span>;
   return (
     <TooltipTrigger
       delay={delay}
@@ -59,7 +63,7 @@ export function Tooltip({
       defaultOpen={defaultOpen}
       onOpenChange={onOpenChange}
     >
-      {children}
+      <TooltipTarget>{child}</TooltipTarget>
       <AriaTooltip
         placement={placement}
         offset={6}
@@ -90,4 +94,16 @@ export function Tooltip({
       </AriaTooltip>
     </TooltipTrigger>
   );
+}
+
+function TooltipTarget({ children }: { children: ReactElement<{ className?: string; ref?: Ref<HTMLElement> }> }) {
+  const ref = useRef<HTMLElement>(null);
+  // useFocusable consumes TooltipTrigger's context without assigning an action
+  // role to text (the higher-level Focusable component requires such a role).
+  const { focusableProps } = useFocusable({}, ref);
+  return cloneElement(children, {
+    ...mergeProps(focusableProps, children.props),
+    ref: mergeRefs(ref, children.props.ref),
+    className: cn("outline-none focus-visible:ring-3 focus-visible:ring-ring/35", children.props.className),
+  });
 }

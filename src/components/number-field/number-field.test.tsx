@@ -35,6 +35,20 @@ describe("NumberField", () => {
     expect(onChange).toHaveBeenCalledTimes(1);
   });
 
+  it("picks a phone keyboard from the format, and the full keyboard when negatives are allowed", () => {
+    render(
+      <>
+        <NumberField label="Seats" formatOptions={{ maximumFractionDigits: 0 }} />
+        <NumberField label="Rate" formatOptions={{ maximumFractionDigits: 2 }} />
+        <NumberField label="Adjustment" minValue={-100} />
+      </>,
+    );
+    expect(screen.getByRole("textbox", { name: "Seats" })).toHaveAttribute("inputmode", "numeric");
+    expect(screen.getByRole("textbox", { name: "Rate" })).toHaveAttribute("inputmode", "decimal");
+    // Decimal and numeric keypads have no minus key on phones.
+    expect(screen.getByRole("textbox", { name: "Adjustment" })).toHaveAttribute("inputmode", "text");
+  });
+
   it("shows the description and error rows", () => {
     render(<NumberField label="Rate" description="Per hour" isInvalid errorMessage="Required" />);
     expect(screen.getByText("Per hour")).toBeInTheDocument();

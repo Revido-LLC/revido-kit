@@ -46,6 +46,12 @@ export interface AlertDialogProps {
    * (show the error yourself — the rejection is not swallowed).
    */
   onConfirm?: () => void | Promise<unknown>;
+  /** App-owned pending work. Disables Cancel/Confirm and Escape while a save runs. */
+  isPending?: boolean;
+  /** Block confirmation for validation/stale previews while Cancel and body controls remain usable. */
+  isConfirmDisabled?: boolean;
+  /** Close after onConfirm resolves. Set false when the app closes only after a successful save. @default true */
+  closeOnConfirm?: boolean;
   /**
    * Runs when the user cancels: the Cancel button, or Escape when controlled
    * with `isOpen`. Inside a `DialogTrigger`, Escape is reported by the
@@ -77,12 +83,17 @@ export function AlertDialog({
   confirmMode = "click",
   holdDurationMs = DEFAULT_HOLD_DURATION_MS,
   onConfirm,
+  isPending = false,
+  isConfirmDisabled = false,
+  closeOnConfirm = true,
   onCancel,
   isOpen,
   defaultOpen,
   onOpenChange,
   className,
 }: AlertDialogProps) {
+  const [internalPending, setInternalPending] = useState(false);
+  const pending = isPending || internalPending;
   const confirmedRef = useRef(false);
   const hold = confirmMode === "hold";
   const controlled = isOpen !== undefined || defaultOpen !== undefined;
@@ -92,6 +103,7 @@ export function AlertDialog({
       size="sm"
       layer="confirmation"
       isDismissable={false}
+      isKeyboardDismissDisabled={pending}
       isOpen={isOpen}
       defaultOpen={defaultOpen}
       onOpenChange={
@@ -123,6 +135,7 @@ export function AlertDialog({
       ) : null}
       <DialogFooter>
         <DialogClose
+          disabled={pending}
           autoFocus
           onPress={() => {
             // Controlled mode reports the cancel through onOpenChange instead.
@@ -132,6 +145,10 @@ export function AlertDialog({
           {cancelLabel}
         </DialogClose>
         <ConfirmButton
+          isDisabled={isConfirmDisabled}
+          pending={pending}
+          onPendingChange={setInternalPending}
+          closeOnConfirm={closeOnConfirm}
           danger={danger}
           holdDurationMs={hold ? holdDurationMs : undefined}
           onConfirm={onConfirm}
@@ -149,30 +166,36 @@ function ConfirmButton({
   holdDurationMs,
   onConfirm,
   confirmedRef,
+  pending,
+  isDisabled,
+  onPendingChange,
+  closeOnConfirm,
   children,
 }: Pick<AlertDialogProps, "danger" | "onConfirm"> & {
   /** Set in hold mode. */
   holdDurationMs?: number;
   confirmedRef: RefObject<boolean>;
   children: ReactNode;
+  pending: boolean;
+  isDisabled: boolean;
+  onPendingChange: (pending: boolean) => void;
+  closeOnConfirm: boolean;
 }) {
   const state = useContext(OverlayTriggerStateContext);
-  const [pending, setPending] = useState(false);
 
   async function confirm() {
+    if (pending || isDisabled) return;
     const result = onConfirm?.();
     if (!(result instanceof Promise)) {
-      confirmedRef.current = true;
-      state?.close();
+      if (closeOnConfirm) { confirmedRef.current = true; state?.close(); }
       return;
     }
-    setPending(true);
+    onPendingChange(true);
     try {
       await result;
-      confirmedRef.current = true;
-      state?.close();
+      if (closeOnConfirm) { confirmedRef.current = true; state?.close(); }
     } finally {
-      setPending(false);
+      onPendingChange(false);
     }
   }
 
@@ -180,6 +203,7 @@ function ConfirmButton({
   if (holdDurationMs !== undefined) {
     return (
       <HoldToConfirmButton
+        disabled={isDisabled}
         variant={variant}
         loading={pending}
         holdDurationMs={holdDurationMs}
@@ -192,7 +216,7 @@ function ConfirmButton({
   }
 
   return (
-    <Button variant={variant} loading={pending} data-slot="alert-dialog-confirm" onPress={() => void confirm()}>
+    <Button variant={variant} disabled={isDisabled} loading={pending} data-slot="alert-dialog-confirm" onPress={() => void confirm()}>
       {children}
     </Button>
   );

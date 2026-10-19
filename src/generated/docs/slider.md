@@ -2,7 +2,7 @@
 
 > Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Forms
 - Import: `import { Slider } from "@revido-llc/kit";`
 - Live docs: /design/components/slider

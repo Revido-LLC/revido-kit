@@ -42,6 +42,7 @@ Replaces the ERP's FormattedNumberInput.
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
+| `inputMode` | `"search" \| "text" \| "none" \| "numeric" \| "tel" \| "url" \| "email" \| "decimal"` |  | Software keyboard on touch devices. Default: `decimal` when the format allows fractions, else `numeric` — chosen from the format, never the device, so the server and the browser render the same attribute (React Aria's device-based choice breaks hydration on phones and then sticks). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `placeholder` | `string` |  | Placeholder shown while empty. |
 | `showStepper` | `boolean` | `false` | Show − / + buttons. Off by default; arrow keys and the wheel still step. |
@@ -122,6 +123,20 @@ Formats and parses in the user's locale; the value stays a plain number.
 {
   "type": "object",
   "properties": {
+    "inputMode": {
+      "type": "string",
+      "enum": [
+        "search",
+        "text",
+        "none",
+        "numeric",
+        "tel",
+        "url",
+        "email",
+        "decimal"
+      ],
+      "description": "Software keyboard on touch devices. Default: `decimal` when the format allows\nfractions, else `numeric` — chosen from the format, never the device, so the\nserver and the browser render the same attribute (React Aria's device-based\nchoice breaks hydration on phones and then sticks)."
+    },
     "className": {
       "type": "string",
       "description": "Classes for the root (label + control + help)."

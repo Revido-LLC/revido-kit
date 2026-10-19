@@ -182,12 +182,33 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 
+## CursorPagination
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPrevious` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onNext` — Event handlers are not settable props; use component events/actions with an app binding.
+
 ## DataTable
 
 - `onRowSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onSortingChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPaginationChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `firstColumnWidth` — `${number}rem` is not a supported JSON type.
 - `firstColumnWidth` — `var(--${string})` is not a supported JSON type.
+- `onRowAction.payload` — Unresolved generic TData requires an app binding.
+- `onRowAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onRowPress.row` — Unresolved generic TData requires an app binding.
+- `onRowPress.event.target` — Element is a runtime object, not a JSON object.
+- `onRowPress.event.key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onRowPress.event.continuePropagation` — Function/render prop requires application code; it is not a literal or binding.
+- `onRowPress.event.currentTarget` — HTMLTableRowElement is a runtime object, not a JSON object.
+- `onRowPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `isRowDisabled` — Function/render prop requires application code; it is not a literal or binding.
+- `renderGroupHeader` — Function/render prop requires application code; it is not a literal or binding.
+- `renderRowDetails` — Function/render prop requires application code; it is not a literal or binding.
+- `rowDataAttributes` — Function/render prop requires application code; it is not a literal or binding.
+- `footerDataAttributes` — DataTableDataAttributes has no expressible JSON fields.
 
 ## DatePicker
 
@@ -577,6 +598,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `onPageChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onPageSizeChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPaginationChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onClearSelection` — Event handlers are not settable props; use component events/actions with an app binding.
 
 ## Peek

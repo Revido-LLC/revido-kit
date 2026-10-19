@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
@@ -36,6 +36,15 @@ function Shell({ children, crumbs = [{ label: "Deals", href: "/deals" }] }: { ch
 }
 
 describe("PageBar", () => {
+  it("exposes a complete title through a tooltip and keyboard focus without another action role", () => {
+    render(<Shell crumbs={[{ label: "Acme Mobile App — delivery and implementation" }]}><PageHeader title="Acme Mobile App — delivery and implementation" /></Shell>);
+    const title = screen.getByRole("heading", { level: 1 });
+    expect(title).toHaveAttribute("title", "Acme Mobile App — delivery and implementation");
+    expect(title).toHaveAttribute("tabindex", "0");
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => title.focus());
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Acme Mobile App — delivery and implementation");
+  });
   it("aligns its breadcrumb gutter with the shell content at both breakpoints", () => {
     render(<Shell />);
     expect(screen.getByRole("banner").firstElementChild).toHaveClass("px-4", "md:px-6");

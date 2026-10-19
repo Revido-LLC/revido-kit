@@ -48,7 +48,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [RadioGroup](/design/components/radio-group.md): Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot.
 - [SearchField](/design/components/search-field.md): Search input with a leading magnifier and a clear button; Escape clears, Enter submits.
 - [Select](/design/components/select.md): Single-choice popover. Pass items with id/label or nest SelectItem in SelectSection; control selectedKey with onSelectionChange, or initialize defaultSelectedKey.
-- [Slider](/design/components/slider.md) [beta]: Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.
+- [Slider](/design/components/slider.md): Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.
 - [Switch](/design/components/switch.md): 32×18 pill toggle that turns cobalt when on, for settings that apply immediately.
 - [Textarea](/design/components/textarea.md): Multi-line native text input styled like Input; grows with its content.
 

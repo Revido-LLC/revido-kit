@@ -1,12 +1,12 @@
 import type { LucideIcon } from "lucide-react";
-import type { HTMLAttributes, Ref } from "react";
+import type { CSSProperties, HTMLAttributes, Ref } from "react";
 import { cn } from "../../lib/cn";
 import { Icon, type IconSize, type IconTone } from "./icon";
 import { resolveIcon, type IconName } from "./icon-registry";
 
 export type IconTileSize = "sm" | "md" | "lg";
 export type IconTileShape = "square" | "circle";
-export type IconTileVariant = "soft" | "outline" | "solid";
+export type IconTileVariant = "soft" | "outline" | "solid" | "dot";
 
 const SIZES: Record<IconTileSize, { className: string; radius: string; iconSize: IconSize }> = {
   sm: { className: "size-6", radius: "rounded-control", iconSize: "xs" },
@@ -59,12 +59,14 @@ export interface IconTileProps extends Omit<HTMLAttributes<HTMLSpanElement>, "ch
   iconSize?: IconSize;
   /** square (control/card radius) or circle. */
   shape?: IconTileShape;
-  /** soft tint (default), outline, or solid with on-colour glyph. */
+  /** soft tint (default), outline, solid with on-colour glyph, or an 8px dot without a glyph. */
   variant?: IconTileVariant;
   /** Semantic role; default/secondary/tertiary use neutral surfaces. */
   tone?: IconTone;
   /** Accessible name. Omit when nearby text already names the marker. */
   label?: string;
+  /** Stored entity-identification colors, preserved through scoped CSS variables. Standard UI uses tone. */
+  colors?: { background: string; foreground?: string };
 }
 
 /**
@@ -72,6 +74,8 @@ export interface IconTileProps extends Omit<HTMLAttributes<HTMLSpanElement>, "ch
  * Use Icon for plain inline glyphs and Button for actions; the tile itself is
  * non-interactive. A labelled tile is one image with a decorative child SVG.
  * Semantic fill/foreground pairs work in both light and dark themes.
+ * Use colors only for stored entity colors (not feedback intent); the app
+ * supplies the existing background/foreground pair. Dot markers need no glyph.
  */
 export function IconTile({
   as,
@@ -82,12 +86,14 @@ export function IconTile({
   variant = "soft",
   tone = "default",
   label,
+  colors,
   className,
   ref,
+  style,
   ...props
 }: IconTileProps) {
   const Glyph = name === undefined ? as : resolveIcon(name);
-  if (!Glyph) return null;
+  if (!Glyph && variant !== "dot") return null;
   const dimensions = SIZES[size];
   return (
     <span
@@ -95,23 +101,24 @@ export function IconTile({
       ref={ref}
       data-slot="icon-tile"
       data-size={size}
-      data-shape={shape}
+      data-shape={variant === "dot" ? "circle" : shape}
       data-tone={tone}
       data-variant={variant}
       role={label ? "img" : undefined}
       aria-label={label || undefined}
       aria-hidden={label ? undefined : true}
+      style={{ ...style, ...(colors ? { "--icon-tile-background": colors.background, "--icon-tile-foreground": colors.foreground } : {}) } as CSSProperties}
       className={cn(
         "inline-flex shrink-0 items-center justify-center",
-        dimensions.className,
-        shape === "circle" ? "rounded-pill" : dimensions.radius,
-        variant === "soft" && SOFT[tone],
-        variant === "outline" && ["border bg-transparent", OUTLINE[tone]],
-        variant === "solid" && SOLID[tone].background,
+        variant === "dot" ? "size-2 rounded-pill" : [dimensions.className, shape === "circle" ? "rounded-pill" : dimensions.radius],
+        colors && "bg-(--icon-tile-background)",
+        !colors && variant === "soft" && SOFT[tone],
+        variant === "outline" && ["border", !colors && "bg-transparent", OUTLINE[tone]],
+        !colors && (variant === "solid" || variant === "dot") && SOLID[tone].background,
         className,
       )}
     >
-      <Icon as={Glyph} size={iconSize ?? dimensions.iconSize} tone={tone} className={variant === "solid" ? SOLID[tone].foreground : undefined} />
+      {variant !== "dot" ? <Icon as={Glyph} size={iconSize ?? dimensions.iconSize} tone={tone} className={colors?.foreground ? "text-(--icon-tile-foreground)" : variant === "solid" ? SOLID[tone].foreground : undefined} /> : null}
     </span>
   );
 }

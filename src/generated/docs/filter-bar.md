@@ -45,6 +45,7 @@ search (SearchField).
 | `onChange` (required) | `(next: FilterValue) => void` |  |  |
 | `value` (required) | `FilterValue` |  | Active filters (controlled). Keep it in the URL so views are shareable. |
 | `className` | `string` |  |  |
+| `isDisabled` | `boolean` | `false` | Disable every trigger, chip and open picker while a query/mutation is pending. |
 | `label` | `string` | `"Filter"` | Trigger label. Default "Filter". |
 
 ## Examples
@@ -74,10 +75,11 @@ Plain outlined buttons and no chip row: the default view.
 
 ### Inline bar
 
-FilterBar = trigger + chips on one wrapping row, for compact headers.
+Trigger + chips on one wrapping row. The second bar is disabled while a request is pending; open pickers and free-value controls receive the same disabled state.
 
 ```tsx
-<FilterBar fields={fields} value={filters} onChange={setFilters} />
+<FilterBar fields={fields} value={filters} onChange={setFilters} isDisabled={query.isPending} />
+// Custom field: renderValueControl: ({ value, onValueChange, isDisabled }) => <DatePicker ... isDisabled={isDisabled} />
 ```
 
 ### Literal anatomy 1
@@ -462,6 +464,11 @@ Static component anatomy; bind events in the consuming app.
         "additionalProperties": false
       },
       "description": "Active filters (controlled). Keep it in the URL so views are shareable."
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "description": "Disable every trigger, chip and open picker while a query/mutation is pending.",
+      "default": false
     },
     "className": {
       "type": "string"

@@ -49,7 +49,11 @@ export function matchesShortcut(event: KeyboardEvent, shortcut: string, mac = is
   if (!want.key || event.key.toLowerCase() !== want.key) return false;
   const wantMeta = want.meta || (want.mod && mac);
   const wantCtrl = want.ctrl || (want.mod && !mac);
-  return event.metaKey === wantMeta && event.ctrlKey === wantCtrl && event.altKey === want.alt && event.shiftKey === want.shift;
+  // Symbol keys such as "?" need Shift on most layouts, so Shift only counts for
+  // letters, digits and named keys unless the shortcut asks for it.
+  const shiftFree = !want.shift && want.key.length === 1 && !/[a-z0-9]/.test(want.key);
+  const shiftOk = shiftFree || event.shiftKey === want.shift;
+  return event.metaKey === wantMeta && event.ctrlKey === wantCtrl && event.altKey === want.alt && shiftOk;
 }
 
 function isTypingTarget(target: EventTarget | null): boolean {

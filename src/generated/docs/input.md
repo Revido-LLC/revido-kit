@@ -1,0 +1,95 @@
+# Input
+
+> Single-line native text input: 32px, 6px radius, cobalt focus halo. TextField wraps it with label and validation.
+
+- Status: **stable**
+- Category: Forms
+- Import: `import { Input, TextField } from "@revido/kit";`
+- Live docs: /design/components/input
+
+Single-line text input: a native `<input>` with every input prop and `ref`,
+so it works with react-hook-form `register`, `name`/form posts and Radix
+wrappers. 32px tall, 6px radius, cobalt focus halo; set `aria-invalid` for
+the error border.
+
+Pair it with Label (`htmlFor`) in existing forms. New forms should prefer
+TextField (label, description and validation wired by React Aria).
+
+## When to use
+
+- New forms: TextField (label, description, error wired by React Aria).
+- Existing react-hook-form / native forms: bare Input + Label with `htmlFor`.
+
+## When not to use
+
+- Numbers with steppers or currency — use NumberField.
+- Dates — use DatePicker.
+- Picking from a list — use Select or ComboBox.
+- Search boxes with a clear button — use SearchField.
+
+## Keyboard
+
+- Tab — move focus
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### TextField
+
+Label, description and validation in one component — the default for new forms.
+
+```tsx
+<TextField label="Project name" description="Visible to the client." />
+<TextField label="Email" type="email" isRequired errorMessage="Enter a valid email." />
+```
+
+### Bare input
+
+For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border.
+
+```tsx
+<Label htmlFor="client">Client</Label>
+<Input id="client" {...register("client")} />
+```
+
+### States
+
+```tsx
+<Input aria-invalid />
+<Input disabled />
+```
+
+### With icon
+
+Position an icon over the padding; prefer SearchField for real search.
+
+```tsx
+<div className="relative">
+  <Search className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-foreground-tertiary" />
+  <Input className="pl-8" placeholder="Filter tasks" aria-label="Filter tasks" />
+</div>
+```
+
+## Tokens
+
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
+- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.71 0.16 27))
+- `--foreground-quaternary` — Disabled text, placeholders and decorative icons. Not for information that must be read. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--size-control` — Default control height. (2rem)
+
+## Related
+
+- [Label](/design/components/label.md)
+- [Textarea](/design/components/textarea.md)
+- [NumberField](/design/components/number-field.md)
+- [SearchField](/design/components/search-field.md)

@@ -1,0 +1,138 @@
+import { useState } from "react";
+import { defineExamples } from "../../lib/examples";
+import { Button } from "../button/button";
+import { DialogTrigger } from "../dialog/dialog";
+import { Sheet, SheetBody, SheetClose, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "./sheet";
+
+const SIDES = ["right", "left", "bottom"] as const;
+const SIZES = ["sm", "md", "lg", "xl"] as const;
+
+export const { meta, examples } = defineExamples(
+  {
+    component: "Sheet",
+    category: "overlays",
+    status: "beta",
+    description: "Side panel that springs in from an edge; modal by default, non-modal for the peek panel.",
+    whenToUse: [
+      "Record details or edits next to the list the user came from.",
+      "Long forms, filters and settings that need more room than a dialog.",
+    ],
+    whenNotToUse: [
+      "Short decisions or confirmations — use Dialog / AlertDialog.",
+      "Permanent navigation — use the sidebar.",
+    ],
+    keyboard: ["Escape — close", "Tab — cycle focus (trapped when modal)"],
+    tokens: ["popover", "overlay", "shadow-dialog", "drawer-width-sm", "drawer-width-md", "drawer-width-lg", "drawer-width-xl", "z-drawer"],
+    subcomponents: ["SheetHeader", "SheetTitle", "SheetDescription", "SheetBody", "SheetFooter", "SheetClose"],
+    related: ["Dialog", "DialogTrigger", "ResizableGroup"],
+    controls: {
+      side: { type: "select", options: SIDES, default: "right" },
+      size: { type: "select", options: SIZES, default: "md" },
+      modal: { type: "boolean", default: true },
+    },
+    playground: ({ side, size, modal }) => (
+      <DialogTrigger>
+        <Button variant="outline">Open sheet</Button>
+        <Sheet side={side as (typeof SIDES)[number]} size={size as (typeof SIZES)[number]} modal={modal}>
+          <SheetHeader>
+            <SheetTitle>Lead details</SheetTitle>
+            <SheetDescription>Acme Corp · added 3 days ago</SheetDescription>
+          </SheetHeader>
+          <SheetBody>Owner, stage, value and activity go here.</SheetBody>
+          <SheetFooter>
+            <SheetClose>Close</SheetClose>
+            <Button>Save</Button>
+          </SheetFooter>
+        </Sheet>
+      </DialogTrigger>
+    ),
+  },
+  [
+    {
+      name: "Sides",
+      description: "Right is the default; bottom suits mobile-first flows.",
+      render: () => (
+        <div className="flex flex-wrap gap-2">
+          {SIDES.map((side) => (
+            <DialogTrigger key={side}>
+              <Button variant="outline">{side}</Button>
+              <Sheet side={side}>
+                <SheetHeader>
+                  <SheetTitle>From the {side}</SheetTitle>
+                </SheetHeader>
+                <SheetBody>Sheets slide in with the panel spring.</SheetBody>
+                <SheetFooter>
+                  <SheetClose>Close</SheetClose>
+                </SheetFooter>
+              </Sheet>
+            </DialogTrigger>
+          ))}
+        </div>
+      ),
+      code: `<DialogTrigger>
+  <Button variant="outline">Filters</Button>
+  <Sheet side="left" size="sm">…</Sheet>
+</DialogTrigger>`,
+    },
+    {
+      name: "Edit record",
+      render: () => (
+        <DialogTrigger>
+          <Button>Edit deal</Button>
+          <Sheet size="lg">
+            <SheetHeader>
+              <SheetTitle>Website redesign</SheetTitle>
+              <SheetDescription>Deal · Acme Corp</SheetDescription>
+            </SheetHeader>
+            <SheetBody className="flex flex-col gap-3">
+              <p className="text-foreground-secondary">Stage: Proposal sent</p>
+              <p className="text-foreground-secondary">Value: €24,000</p>
+            </SheetBody>
+            <SheetFooter>
+              <SheetClose />
+              <Button>Save changes</Button>
+            </SheetFooter>
+          </Sheet>
+        </DialogTrigger>
+      ),
+      code: `<DialogTrigger>
+  <Button>Edit deal</Button>
+  <Sheet size="lg">
+    <SheetHeader>
+      <SheetTitle>Website redesign</SheetTitle>
+      <SheetDescription>Deal · Acme Corp</SheetDescription>
+    </SheetHeader>
+    <SheetBody>…</SheetBody>
+    <SheetFooter>
+      <SheetClose />
+      <Button>Save changes</Button>
+    </SheetFooter>
+  </Sheet>
+</DialogTrigger>`,
+    },
+    {
+      name: "Non-modal (peek)",
+      description: "modal={false}: no backdrop, the page stays usable; Escape inside closes it.",
+      render: () => <PeekExample />,
+      code: `<Sheet modal={false} isOpen={open} onOpenChange={setOpen} aria-label="Peek">…</Sheet>`,
+    },
+  ],
+);
+
+function PeekExample() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="outline" onPress={() => setOpen((value) => !value)}>
+        {open ? "Close peek" : "Peek"}
+      </Button>
+      <Sheet modal={false} size="sm" isOpen={open} onOpenChange={setOpen} aria-label="Peek">
+        <SheetHeader>
+          <SheetTitle>REV-128</SheetTitle>
+          <SheetDescription>Fix invoice rounding</SheetDescription>
+        </SheetHeader>
+        <SheetBody>The list behind stays interactive.</SheetBody>
+      </Sheet>
+    </>
+  );
+}

@@ -1,0 +1,109 @@
+# NumberField
+
+> Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.
+
+- Status: **beta**
+- Category: Forms
+- Import: `import { NumberField } from "@revido/kit";`
+- Live docs: /design/components/number-field
+
+A localized number input for money, quantities, hours and percentages.
+Formats with `Intl.NumberFormat` options (`formatOptions`), parses what the
+user types in their locale (`1.234,50` in nl-NL), clamps to `minValue` /
+`maxValue`, and steps with ↑/↓ (Shift for ×10 via `step`). Tabular numerals.
+
+Use for any numeric value a person types: `{ style: "currency", currency: "EUR" }`
+for money, `{ style: "percent" }` for rates. Not for IDs, phone numbers or
+codes (use a text input) and not for rough values (use Slider).
+Replaces the ERP's FormattedNumberInput.
+
+## When to use
+
+- Money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.
+- Replaces FormattedNumberInput in new code.
+
+## When not to use
+
+- IDs, phone numbers, postcodes — use a text input.
+- Rough values — use Slider.
+
+## Keyboard
+
+- ↑ / ↓ — step
+- Page Up / Page Down — big step
+- Home / End — min / max
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `align` | `"start" \| "end"` | `"start"` | Right-align the number (amount columns). |
+| `className` | `string` |  | Classes for the root (label + control + help). |
+| `controlClassName` | `string` |  | Classes for the bordered control. |
+| `description` | `ReactNode` |  | One short sentence of help under the control. |
+| `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
+| `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
+| `placeholder` | `string` |  | Placeholder shown while empty. |
+| `showStepper` | `boolean` | `false` | Show − / + buttons. Off by default; arrow keys and the wheel still step. |
+| `size` | `FieldSize` | `"md"` | `md` 32px (default) or `compact` 28px for tables and toolbars. |
+| `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
+| `decrementAriaLabel` | `string` |  | A custom aria-label for the decrement button. If not provided, the localized string "Decrement" is used. |
+| `defaultValue` | `number` |  | The default value (uncontrolled). |
+| `form` | `string` |  | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
+| `incrementAriaLabel` | `string` |  | A custom aria-label for the increment button. If not provided, the localized string "Increment" is used. |
+| `isDisabled` | `boolean` |  | Whether the input is disabled. |
+| `isInvalid` | `boolean` |  | Whether the input value is invalid. |
+| `isReadOnly` | `boolean` |  | Whether the input can be selected but not changed by the user. |
+| `isRequired` | `boolean` |  | Whether user input is required on the input before form submission. |
+| `isWheelDisabled` | `boolean` |  | Enables or disables changing the value with scroll. |
+| `maxValue` | `number` |  | The largest value allowed for the input. |
+| `minValue` | `number` |  | The smallest value allowed for the input. |
+| `name` | `string` |  | The name of the input element, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname). |
+| `onChange` | `((value: number) => void)` |  | Handler that is called when the value changes. |
+| `render` | `DOMRenderFunction<"div", NumberFieldRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `step` | `number` |  | The amount that the input value changes with each increment or decrement "tick". |
+| `validate` | `((value: number) => true \| ValidationError)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
+| `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
+| `value` | `number` |  | The current value (controlled). |
+
+## Examples
+
+### Currency (EUR, nl-NL)
+
+Formats and parses in the user's locale; the value stays a plain number.
+
+```tsx
+<NumberField label="Amount" value={amount} onChange={setAmount}
+  formatOptions={{ style: "currency", currency: "EUR" }} />
+```
+
+### Quantity with stepper
+
+```tsx
+<NumberField label="Seats" showStepper minValue={1} maxValue={50} />
+```
+
+### Percentage and validation
+
+```tsx
+<NumberField label="Discount" formatOptions={{ style: "percent" }} />
+```
+
+### Compact
+
+```tsx
+<NumberField aria-label="Estimate" size="compact" />
+```
+
+## Tokens
+
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--size-control` — Default control height. (2rem)
+
+## Related
+
+- [Slider](/design/components/slider.md)
+- [Input](/design/components/input.md)

@@ -1,0 +1,88 @@
+# Slider
+
+> Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.
+
+- Status: **beta**
+- Category: Forms
+- Import: `import { Slider } from "@revido/kit";`
+- Live docs: /design/components/slider
+
+Pick a number (or a range with two thumbs) by dragging along a track:
+6px track, cobalt fill, 16px thumbs with the focus halo. Arrow keys step,
+Page Up/Down jump, Home/End go to the ends.
+
+Use for approximate values where the position matters more than the exact
+number (zoom, thresholds, budgets in a filter). For exact amounts use
+NumberField.
+
+Accepts the Radix props the ERP used (`value: number[]`, `defaultValue`,
+`onValueChange`, `onValueCommit`, `min`, `max`, `step`, `disabled`) so
+`components/ui/slider` can re-export it.
+
+## When to use
+
+- Approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).
+
+## When not to use
+
+- Exact amounts, money or hours — use NumberField.
+
+## Keyboard
+
+- Arrow keys — step
+- Page Up / Page Down — big step
+- Home / End — min / max
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `className` | `string` |  |  |
+| `defaultValue` | `SliderValue` |  |  |
+| `disabled` | `boolean` |  | Radix compatibility: prefer `isDisabled`. |
+| `label` | `ReactNode` |  | Visible label above the track. |
+| `max` | `number` | `100` | Highest value. |
+| `min` | `number` | `0` | Lowest value. |
+| `onChange` | `((value: SliderValue) => void)` |  | Called continuously while dragging, with the same shape as `value`. |
+| `onChangeEnd` | `((value: SliderValue) => void)` |  | Called when the user lets go. |
+| `onValueChange` | `((value: number[]) => void)` |  | Radix compatibility: always receives an array. Prefer `onChange`. |
+| `onValueCommit` | `((value: number[]) => void)` |  | Radix compatibility: always receives an array. Prefer `onChangeEnd`. |
+| `showValue` | `boolean` | `false` | Show the formatted value next to the label. |
+| `value` | `SliderValue` |  | A number for one thumb, an array for one thumb per entry (a range). |
+| `formatOptions` | `NumberFormatOptions` |  | The display format of the value label. |
+| `render` | `DOMRenderFunction<"div", SliderRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+
+## Examples
+
+### Single value
+
+```tsx
+<Slider label="Confidence" showValue value={value} onChange={setValue} />
+```
+
+### Range
+
+Pass an array for one thumb per entry.
+
+```tsx
+<Slider label="Budget" defaultValue={[2000, 8000]} max={10000} step={500}
+  formatOptions={{ style: "currency", currency: "EUR" }} showValue />
+```
+
+### Disabled
+
+```tsx
+<Slider aria-label="Level" defaultValue={30} isDisabled />
+```
+
+## Tokens
+
+- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 8%) / dark oklch(1 0 75 / 10%))
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+
+## Related
+
+- [NumberField](/design/components/number-field.md)

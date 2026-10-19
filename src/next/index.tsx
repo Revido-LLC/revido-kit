@@ -18,3 +18,5 @@ export function NextKitProvider({ children, locale }: { children: ReactNode; loc
     </KitProvider>
   );
 }
+
+export { NextTopProgressBar, type NextTopProgressBarProps } from "./progress";

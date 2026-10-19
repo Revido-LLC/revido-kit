@@ -1,0 +1,211 @@
+"use client";
+
+import { Command as Cmdk } from "cmdk";
+import { Search } from "lucide-react";
+import { createContext, useCallback, useContext, type ComponentProps, type ReactNode, type Ref } from "react";
+import { cn } from "../../lib/cn";
+import { Dialog } from "../dialog/dialog";
+
+export type CommandProps = ComponentProps<typeof Cmdk>;
+
+/**
+ * cmdk keeps the selected item visible with `el.scrollIntoView()`, which also
+ * scrolls every scrollable ancestor — an inline Command below the fold would
+ * yank the page on mount. Scroll only the nearest `[cmdk-list]` instead.
+ */
+export function scrollWithinList(el: HTMLElement) {
+  const list = el.closest<HTMLElement>("[cmdk-list]");
+  if (!list) return;
+  const bounds = list.getBoundingClientRect();
+  const rect = el.getBoundingClientRect();
+  if (rect.top < bounds.top) list.scrollTop -= bounds.top - rect.top;
+  else if (rect.bottom > bounds.bottom) list.scrollTop += rect.bottom - bounds.bottom;
+}
+
+function useConfinedScrollRef<T extends HTMLElement>(ref: Ref<T> | undefined, target: (node: T) => HTMLElement | null) {
+  return useCallback(
+    (node: T | null) => {
+      const el = node && target(node);
+      if (el) el.scrollIntoView = () => scrollWithinList(el);
+      if (typeof ref === "function") ref(node);
+      else if (ref) ref.current = node;
+    },
+    [ref, target],
+  );
+}
+
+const self = (node: HTMLElement) => node;
+const groupHeading = (node: HTMLElement) => node.querySelector<HTMLElement>(":scope > [cmdk-group-heading]");
+
+/** True inside CommandDialog, so the input takes focus when the palette opens. */
+const InDialogContext = createContext(false);
+
+/**
+ * A searchable list of actions (cmdk): type to filter, arrows to move, Enter
+ * to run. The building block of the ⌘K palette and inline "jump to" pickers.
+ *
+ * Compose `CommandInput`, `CommandList`, `CommandGroup`, `CommandItem`,
+ * `CommandEmpty`, `CommandSeparator`; use `CommandDialog` for the modal
+ * palette. Not for choosing a form value (use ComboBox) or short action lists
+ * (use `Menu`).
+ */
+export function Command({ className, ...props }: CommandProps) {
+  return (
+    <Cmdk
+      data-slot="command"
+      className={cn("flex w-full flex-col overflow-hidden bg-popover text-body text-popover-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+export type CommandInputProps = ComponentProps<typeof Cmdk.Input>;
+
+/** The search field (36px row with a search icon). Autofocuses inside `CommandDialog`. */
+export function CommandInput({ className, autoFocus, ...props }: CommandInputProps) {
+  const inDialog = useContext(InDialogContext);
+  return (
+    <div data-slot="command-input" className="flex h-row shrink-0 items-center gap-2 border-b border-border-subtle px-3">
+      <Search aria-hidden className="size-4 shrink-0 text-foreground-tertiary" />
+      <Cmdk.Input
+        autoFocus={autoFocus ?? inDialog}
+        className={cn(
+          "h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none",
+          "placeholder:text-foreground-tertiary disabled:opacity-50",
+          className,
+        )}
+        {...props}
+      />
+    </div>
+  );
+}
+
+export type CommandListProps = ComponentProps<typeof Cmdk.List>;
+
+/** Scrollable results area (max 320px). */
+export function CommandList({ className, ...props }: CommandListProps) {
+  return (
+    <Cmdk.List
+      data-slot="command-list"
+      className={cn("max-h-80 scroll-py-1 overflow-x-hidden overflow-y-auto p-1", className)}
+      {...props}
+    />
+  );
+}
+
+export type CommandEmptyProps = ComponentProps<typeof Cmdk.Empty>;
+
+/** Shown when nothing matches the search. */
+export function CommandEmpty({ className, ...props }: CommandEmptyProps) {
+  return (
+    <Cmdk.Empty
+      data-slot="command-empty"
+      className={cn("py-6 text-center text-body text-foreground-tertiary", className)}
+      {...props}
+    />
+  );
+}
+
+export type CommandGroupProps = ComponentProps<typeof Cmdk.Group>;
+
+/** A titled group of items (`heading` renders small uppercase). */
+export function CommandGroup({ className, ref, ...props }: CommandGroupProps) {
+  const confinedRef = useConfinedScrollRef(ref, groupHeading);
+  return (
+    <Cmdk.Group
+      ref={confinedRef}
+      data-slot="command-group"
+      className={cn(
+        "not-first:mt-1",
+        "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pt-1.5 [&_[cmdk-group-heading]]:pb-1",
+        "[&_[cmdk-group-heading]]:text-2xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wide",
+        "[&_[cmdk-group-heading]]:text-foreground-tertiary [&_[cmdk-group-heading]]:uppercase",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export interface CommandItemProps extends ComponentProps<typeof Cmdk.Item> {
+  /** Leading icon (16px). */
+  icon?: ReactNode;
+  /** Trailing shortcut hint, e.g. "G P". Display only. */
+  shortcut?: string;
+}
+
+/** One result. `onSelect` runs on click or Enter; `keywords` widen matching. */
+export function CommandItem({ className, icon, shortcut, children, ref, ...props }: CommandItemProps) {
+  const confinedRef = useConfinedScrollRef(ref, self);
+  return (
+    <Cmdk.Item
+      ref={confinedRef}
+      data-slot="command-item"
+      className={cn(
+        "flex h-row cursor-default select-none items-center gap-2 rounded-sm px-2 text-body text-foreground outline-none",
+        "data-[selected=true]:bg-background-hover data-[disabled=true]:text-foreground-quaternary",
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        className,
+      )}
+      {...props}
+    >
+      {icon ? (
+        <span aria-hidden className="flex shrink-0 items-center text-foreground-tertiary">
+          {icon}
+        </span>
+      ) : null}
+      <span className="min-w-0 flex-1 truncate">{children}</span>
+      {shortcut ? <kbd className="ml-auto pl-3 font-sans text-xs text-foreground-tertiary">{shortcut}</kbd> : null}
+    </Cmdk.Item>
+  );
+}
+
+export type CommandSeparatorProps = ComponentProps<typeof Cmdk.Separator>;
+
+/** A hairline between groups. */
+export function CommandSeparator({ className, ...props }: CommandSeparatorProps) {
+  return (
+    <Cmdk.Separator data-slot="command-separator" className={cn("-mx-1 my-1 h-px bg-border-subtle", className)} {...props} />
+  );
+}
+
+export interface CommandDialogProps extends Omit<CommandProps, "children"> {
+  children?: ReactNode;
+  isOpen?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (isOpen: boolean) => void;
+  /** Accessible name of the dialog and the search. Default "Command palette". */
+  label?: string;
+}
+
+/**
+ * The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
+ * Bind the shortcut in the app (e.g. `useShortcut("mod+k", open)`) and put a
+ * `CommandInput` (it autofocuses) and a `CommandList` inside.
+ */
+export function CommandDialog({
+  isOpen,
+  defaultOpen,
+  onOpenChange,
+  label = "Command palette",
+  children,
+  className,
+  ...props
+}: CommandDialogProps) {
+  return (
+    <Dialog
+      size="md"
+      placement="top"
+      isOpen={isOpen}
+      defaultOpen={defaultOpen}
+      onOpenChange={onOpenChange}
+      aria-label={label}
+    >
+      <InDialogContext.Provider value>
+        <Command label={label} className={className} {...props}>
+          {children}
+        </Command>
+      </InDialogContext.Provider>
+    </Dialog>
+  );
+}

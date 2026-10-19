@@ -1,0 +1,52 @@
+"use client";
+
+import type { CSSProperties } from "react";
+import { Toaster as Sonner, toast, type ToasterProps as SonnerProps } from "sonner";
+import { cn } from "../../lib/cn";
+
+export { toast };
+
+export type ToasterProps = SonnerProps;
+
+/** Points sonner's own colour variables at Kit tokens (inline vars beat its theme CSS). */
+const TOKEN_VARS = {
+  "--normal-bg": "var(--popover)",
+  "--normal-text": "var(--popover-foreground)",
+  "--normal-border": "var(--border)",
+  "--border-radius": "var(--radius-card)",
+} as CSSProperties;
+
+/**
+ * Mount once near the app root; then call `toast("Saved")`,
+ * `toast.success(…)`, `toast.error(…)` or `toast.promise(…)` from anywhere.
+ * Bottom-center, popover surface, `z-toast`.
+ *
+ * Use for brief, non-blocking feedback about something the user just did —
+ * ideally with an Undo action instead of a confirm dialog. Not for errors
+ * that need action (inline error or `AlertDialog`) or persistent state
+ * (banner / empty state).
+ */
+export function Toaster({ className, style, toastOptions, position = "bottom-center", ...props }: ToasterProps) {
+  return (
+    <Sonner
+      position={position}
+      gap={8}
+      className={cn("z-toast!", className)}
+      style={{ ...TOKEN_VARS, ...style }}
+      toastOptions={{
+        ...toastOptions,
+        classNames: {
+          toast: "font-sans shadow-popover!",
+          title: "text-body font-medium",
+          description: "text-foreground-secondary!",
+          success: "border-success/30!",
+          error: "border-destructive/30!",
+          warning: "border-warning/30!",
+          info: "border-primary/30!",
+          ...toastOptions?.classNames,
+        },
+      }}
+      {...props}
+    />
+  );
+}

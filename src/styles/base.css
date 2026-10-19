@@ -1,0 +1,36 @@
+/*
+ * Revido Kit base typography. Import once, after @revido/kit/css/tokens.css.
+ *
+ * Font family, Inter's stylistic features and optical sizing come from tokens
+ * (--font-sans, --font-features), so a client theme made with createTheme()
+ * can swap the typeface without touching this file. Load the font itself with
+ * `revidoFont` from @revido/kit/next/font (Next.js) or
+ * @revido/kit/css/fonts.css (any other bundler).
+ */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: var(--font-features);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  /* Inter display sizes read better slightly tighter. */
+  h1 {
+    letter-spacing: -0.022em;
+  }
+  h2 {
+    letter-spacing: -0.018em;
+  }
+  h3 {
+    letter-spacing: -0.012em;
+  }
+}

@@ -1,0 +1,527 @@
+"use client";
+
+import { ChevronDown, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import {
+  Children,
+  cloneElement,
+  createContext,
+  isValidElement,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type HTMLAttributes,
+  type ReactElement,
+  type ReactNode,
+  type Ref,
+} from "react";
+import { Button as AriaButton, Focusable, Link as AriaLink } from "react-aria-components";
+import { cn } from "../../lib/cn";
+import { Button } from "../button/button";
+import { Tooltip } from "../tooltip/tooltip";
+
+/* ------------------------------------------------------------------------- */
+/* State                                                                      */
+/* ------------------------------------------------------------------------- */
+
+export interface SidebarContextValue {
+  /** The user's choice: icon rail (`true`) or full width. */
+  collapsed: boolean;
+  /** A collapsed sidebar temporarily showing at full width over the content (Escape / outside press / leaving closes it). */
+  peeking: boolean;
+  /** Collapsed and not peeking: render icons only, labels in tooltips. */
+  isRail: boolean;
+  setCollapsed: (collapsed: boolean) => void;
+  toggleCollapsed: () => void;
+  setPeeking: (peeking: boolean) => void;
+}
+
+const SidebarContext = createContext<SidebarContextValue | null>(null);
+
+/** Sidebar state for custom parts (e.g. hide a badge in the rail). */
+export function useSidebar(): SidebarContextValue {
+  const value = useContext(SidebarContext);
+  if (!value) throw new Error("useSidebar must be used inside <SidebarProvider>.");
+  return value;
+}
+
+export interface SidebarProviderProps {
+  children: ReactNode;
+  /** Controlled collapsed state (persist it, e.g. in a cookie, to avoid a flash on load). */
+  collapsed?: boolean;
+  defaultCollapsed?: boolean;
+  onCollapsedChange?: (collapsed: boolean) => void;
+}
+
+/**
+ * Holds the sidebar's collapsed (icon rail) and peeking state. Wrap the app
+ * shell once; `Sidebar`, `SidebarToggle` and the content offset read it.
+ */
+export function SidebarProvider({ children, collapsed: controlled, defaultCollapsed = false, onCollapsedChange }: SidebarProviderProps) {
+  const [uncontrolled, setUncontrolled] = useState(defaultCollapsed);
+  const collapsed = controlled ?? uncontrolled;
+  const [peekRequested, setPeeking] = useState(false);
+  // Peeking only means something while collapsed.
+  const peeking = collapsed && peekRequested;
+
+  const setCollapsed = useCallback(
+    (next: boolean) => {
+      setPeeking(false);
+      if (controlled === undefined) setUncontrolled(next);
+      onCollapsedChange?.(next);
+    },
+    [controlled, onCollapsedChange],
+  );
+
+  const value = useMemo<SidebarContextValue>(
+    () => ({
+      collapsed,
+      peeking,
+      isRail: collapsed && !peeking,
+      setCollapsed,
+      toggleCollapsed: () => setCollapsed(!collapsed),
+      setPeeking,
+    }),
+    [collapsed, peeking, setCollapsed],
+  );
+  return <SidebarContext.Provider value={value}>{children}</SidebarContext.Provider>;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Frame                                                                      */
+/* ------------------------------------------------------------------------- */
+
+export interface SidebarProps extends HTMLAttributes<HTMLElement> {
+  ref?: Ref<HTMLElement>;
+}
+
+/**
+ * App navigation sidebar: full width (`--sidebar-width`, 220px) or a 48px icon
+ * rail (`--sidebar-width-collapsed`) where every item keeps its label as a
+ * tooltip. A collapsed sidebar can *peek* — open at full width over the
+ * content — from a section icon; it closes on Escape, on leaving it or after
+ * navigating.
+ *
+ * Compose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /
+ * `SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a
+ * `SidebarProvider`. Place it in a flex row (it stretches to the row's
+ * height); the app positions that row (fixed full-height frame, sticky, or a
+ * grid column). Not for in-page section
+ * navigation — use Tabs or a list.
+ */
+export function Sidebar({ className, children, ...props }: SidebarProps) {
+  const { collapsed, peeking, isRail, setPeeking } = useSidebar();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  };
+  useEffect(() => cancelClose, []);
+
+  // While peeking: Escape anywhere and a press outside the panel close it.
+  // (Document-level, because the control that opened the peek is replaced
+  // when the rail expands, so focus may no longer be inside the panel.)
+  useEffect(() => {
+    if (!peeking) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPeeking(false);
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!panelRef.current?.contains(event.target as Node)) setPeeking(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [peeking, setPeeking]);
+
+  return (
+    <aside
+      data-slot="sidebar"
+      data-state={collapsed ? "collapsed" : "expanded"}
+      data-peeking={peeking || undefined}
+      className={cn(
+        "relative shrink-0 self-stretch transition-[width] duration-(--duration-base) ease-standard motion-reduce:transition-none",
+        collapsed ? "w-(--sidebar-width-collapsed)" : "w-(--sidebar-width)",
+        className,
+      )}
+      {...props}
+    >
+      <div
+        ref={panelRef}
+        data-slot="sidebar-panel"
+        data-rail={isRail || undefined}
+        onMouseEnter={cancelClose}
+        onMouseLeave={() => {
+          if (!peeking) return;
+          cancelClose();
+          closeTimer.current = setTimeout(() => setPeeking(false), 200);
+        }}
+        className={cn(
+          "group/sidebar absolute inset-y-0 left-0 flex flex-col overflow-hidden bg-sidebar text-sidebar-foreground",
+          "transition-[width,box-shadow] duration-(--duration-base) ease-standard motion-reduce:transition-none",
+          peeking
+            ? "z-drawer w-(--sidebar-width) rounded-r-card border-r border-border bg-popover shadow-popover"
+            : "w-full",
+        )}
+      >
+        {children}
+      </div>
+    </aside>
+  );
+}
+
+/** Top row (header height): logo, workspace switcher, `SidebarToggle`. Centred in the rail. */
+export function SidebarHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-slot="sidebar-header"
+      className={cn(
+        "flex h-(--header-height) shrink-0 items-center gap-2 px-3",
+        "group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/** Scrollable middle: groups 24px apart (12px with a hairline in the rail). */
+export function SidebarContent({ className, ...props }: HTMLAttributes<HTMLElement>) {
+  return (
+    <nav
+      data-slot="sidebar-content"
+      className={cn(
+        "flex min-h-0 flex-1 flex-col gap-6 overflow-x-hidden overflow-y-auto px-2 pt-2 pb-3 [scrollbar-width:none]",
+        "group-data-rail/sidebar:gap-3",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/** Pinned bottom area (settings, account). */
+export function SidebarFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return <div data-slot="sidebar-footer" className={cn("shrink-0 px-2 py-2", className)} {...props} />;
+}
+
+export interface SidebarGroupProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
+  /** Small group heading; becomes a hairline in the rail (still named for screen readers). */
+  label?: ReactNode;
+}
+
+/** A titled run of items ("Workspace", "Revenue"). Items are 32px, 2px apart. */
+export function SidebarGroup({ label, className, children, ...props }: SidebarGroupProps) {
+  const labelId = useId();
+  return (
+    <section
+      data-slot="sidebar-group"
+      aria-labelledby={label ? labelId : undefined}
+      // The first group needs no rule above it in the rail.
+      className={cn("flex flex-col first:[&>[data-slot=sidebar-group-rule]]:hidden", className)}
+      {...props}
+    >
+      {label ? (
+        <>
+          <h2
+            id={labelId}
+            className="truncate px-2 pb-1.5 text-2xs font-medium text-foreground-tertiary group-data-rail/sidebar:sr-only"
+          >
+            {label}
+          </h2>
+          <div
+            aria-hidden
+            data-slot="sidebar-group-rule"
+            className="mx-2 mb-3 hidden h-px bg-sidebar-border group-data-rail/sidebar:block"
+          />
+        </>
+      ) : null}
+      <div className="flex flex-col gap-0.5">{children}</div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------------- */
+/* Items                                                                      */
+/* ------------------------------------------------------------------------- */
+
+const itemClass = (isActive: boolean | undefined) =>
+  cn(
+    "group/item flex h-control w-full min-w-0 cursor-default items-center gap-2.5 rounded-control px-2 text-left text-body font-medium",
+    "outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/35",
+    "group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
+    isActive
+      ? "bg-sidebar-accent text-sidebar-accent-foreground"
+      : "text-sidebar-foreground hover:bg-background-hover hover:text-foreground",
+  );
+
+function ItemContent({
+  icon,
+  label,
+  badge,
+  isActive,
+  trailing,
+}: {
+  icon?: ReactNode;
+  label: ReactNode;
+  badge?: ReactNode;
+  isActive?: boolean;
+  trailing?: ReactNode;
+}) {
+  return (
+    <>
+      {icon ? (
+        <span
+          aria-hidden
+          className={cn(
+            "flex size-4 shrink-0 items-center justify-center [&_svg]:size-4",
+            isActive ? "text-foreground" : "text-foreground-tertiary group-hover/item:text-foreground",
+          )}
+        >
+          {icon}
+        </span>
+      ) : null}
+      <span className="min-w-0 flex-1 truncate group-data-rail/sidebar:sr-only">{label}</span>
+      {badge != null ? (
+        <span className="ml-auto shrink-0 text-xs text-foreground-tertiary tabular-nums group-data-rail/sidebar:hidden">
+          {badge}
+        </span>
+      ) : null}
+      {trailing}
+    </>
+  );
+}
+
+export interface SidebarItemProps {
+  /** Leading 16px icon (required for a readable rail). */
+  icon?: ReactNode;
+  /** The label; with `asChild`, the child element's own children. */
+  children?: ReactNode;
+  /** Destination (routed through KitProvider's navigate). */
+  href?: string;
+  /** Action instead of navigation. */
+  onPress?: () => void;
+  /** Current page: tinted row, `aria-current="page"`. */
+  isActive?: boolean;
+  /** Trailing count or status, hidden in the rail. */
+  badge?: ReactNode;
+  /** Plain-text label for the rail tooltip when `children` isn't a string. */
+  tooltip?: string;
+  /**
+   * Render your own link (e.g. Next's `<Link>` for prefetching) with item
+   * styles: `<SidebarItem asChild icon={…}><Link href="/x">Projects</Link></SidebarItem>`.
+   */
+  asChild?: boolean;
+  className?: string;
+}
+
+/**
+ * One navigation row: icon + label, 32px, tinted when active. In the rail it
+ * shows the icon only, with the label as a right-hand tooltip and still in
+ * the accessible name. Navigating closes a peeking sidebar.
+ */
+export function SidebarItem({ icon, children, href, onPress, isActive, badge, tooltip, asChild, className }: SidebarItemProps) {
+  const { isRail, setPeeking } = useSidebar();
+  const closePeek = () => setPeeking(false);
+  const shared = {
+    "data-slot": "sidebar-item",
+    "data-active": isActive || undefined,
+    "aria-current": isActive ? ("page" as const) : undefined,
+  };
+
+  let trigger: ReactElement;
+  if (asChild) {
+    const child = Children.only(children);
+    if (!isValidElement(child)) return null;
+    const element = child as ReactElement<{ className?: string; children?: ReactNode; onClick?: (e: unknown) => void }>;
+    const label = element.props.children;
+    // Focusable is typed for host elements; any ref-forwarding link that
+    // renders an <a> (e.g. Next's Link) works at runtime.
+    const linkElement = cloneElement(element, {
+          ...shared,
+          className: cn(itemClass(isActive), className, element.props.className),
+          onClick: (event: unknown) => {
+            element.props.onClick?.(event);
+            closePeek();
+          },
+          children: <ItemContent icon={icon} label={label} badge={badge} isActive={isActive} />,
+        } as Record<string, unknown>) as ComponentProps<typeof Focusable>["children"];
+    trigger = <Focusable>{linkElement}</Focusable>;
+    return withRailTooltip(trigger, tooltip ?? (typeof label === "string" ? label : undefined), isRail);
+  }
+
+  const content = <ItemContent icon={icon} label={children} badge={badge} isActive={isActive} />;
+  trigger = href ? (
+    <AriaLink {...shared} href={href} onPress={closePeek} className={cn(itemClass(isActive), className)}>
+      {content}
+    </AriaLink>
+  ) : (
+    <AriaButton
+      {...shared}
+      onPress={() => {
+        onPress?.();
+        closePeek();
+      }}
+      className={cn(itemClass(isActive), className)}
+    >
+      {content}
+    </AriaButton>
+  );
+  return withRailTooltip(trigger, tooltip ?? (typeof children === "string" ? children : undefined), isRail);
+}
+
+function withRailTooltip(trigger: ReactElement, label: string | undefined, isRail: boolean) {
+  if (!label) return trigger;
+  return (
+    <Tooltip content={label} placement="right" delay={300} isDisabled={!isRail}>
+      {trigger}
+    </Tooltip>
+  );
+}
+
+export interface SidebarSectionProps {
+  icon?: ReactNode;
+  label: string;
+  /** Highlights the header (e.g. the current page is inside the section). */
+  isActive?: boolean;
+  /** Controlled expanded state. */
+  expanded?: boolean;
+  defaultExpanded?: boolean;
+  onExpandedChange?: (expanded: boolean) => void;
+  /** Nested items (28px rows, 14px icons), shown indented under the header when expanded. */
+  children: ReactNode;
+  className?: string;
+}
+
+/**
+ * A collapsible branch of the navigation (e.g. "Admin" with its pages). In
+ * the rail it is a single icon: pressing it peeks the full sidebar with the
+ * section open, so nested pages stay one click away.
+ */
+export function SidebarSection({
+  icon,
+  label,
+  isActive,
+  expanded: controlled,
+  defaultExpanded = false,
+  onExpandedChange,
+  children,
+  className,
+}: SidebarSectionProps) {
+  const { isRail, setPeeking } = useSidebar();
+  const [uncontrolled, setUncontrolled] = useState(defaultExpanded);
+  const expanded = controlled ?? uncontrolled;
+  const setExpanded = (next: boolean) => {
+    if (controlled === undefined) setUncontrolled(next);
+    onExpandedChange?.(next);
+  };
+  const panelId = useId();
+  const headerRef = useRef<HTMLButtonElement>(null);
+  const railRef = useRef<HTMLButtonElement>(null);
+  const focusHeader = useRef(false);
+  const openedFromRail = useRef(false);
+  // The rail icon and the full header replace each other as the peek opens
+  // and closes; hand focus across so keyboard users never land on <body>.
+  useEffect(() => {
+    if (!isRail && focusHeader.current) {
+      focusHeader.current = false;
+      openedFromRail.current = true;
+      headerRef.current?.focus();
+    } else if (isRail && openedFromRail.current) {
+      openedFromRail.current = false;
+      if (document.activeElement === document.body) railRef.current?.focus();
+    }
+  }, [isRail]);
+
+  if (isRail) {
+    return (
+      <div data-slot="sidebar-section" className={className}>
+        {withRailTooltip(
+          <AriaButton
+            ref={railRef}
+            data-slot="sidebar-item"
+            data-active={isActive || undefined}
+            aria-label={label}
+            onPress={() => {
+              focusHeader.current = true;
+              setExpanded(true);
+              setPeeking(true);
+            }}
+            className={itemClass(isActive)}
+          >
+            <ItemContent icon={icon} label={label} isActive={isActive} />
+          </AriaButton>,
+          label,
+          true,
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div data-slot="sidebar-section" data-expanded={expanded || undefined} className={cn("flex flex-col", className)}>
+      <AriaButton
+        ref={headerRef}
+        aria-expanded={expanded}
+        aria-controls={panelId}
+        onPress={() => setExpanded(!expanded)}
+        className={cn(itemClass(false), isActive && "text-foreground")}
+      >
+        <ItemContent
+          icon={icon}
+          label={label}
+          isActive={isActive}
+          trailing={
+            <ChevronDown
+              aria-hidden
+              className={cn(
+                "size-3.5 shrink-0 text-foreground-tertiary transition-transform duration-(--duration-fast) motion-reduce:transition-none",
+                expanded && "rotate-180",
+              )}
+            />
+          }
+        />
+      </AriaButton>
+      {expanded ? (
+        <div
+          id={panelId}
+          data-slot="sidebar-section-items"
+          className={cn(
+            "mt-0.5 ml-[1.625rem] flex flex-col gap-0.5",
+            "[&_[data-slot=sidebar-item]]:h-control-compact [&_[data-slot=sidebar-item]]:text-xs [&_[data-slot=sidebar-item]_svg]:size-3.5",
+          )}
+        >
+          {children}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** Collapse to the icon rail / expand to full width. Lives in `SidebarHeader`. */
+export function SidebarToggle({ className }: { className?: string }) {
+  const { collapsed, toggleCollapsed } = useSidebar();
+  const label = collapsed ? "Expand sidebar" : "Collapse sidebar";
+  return (
+    <Tooltip content={label} placement="right">
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label={label}
+        aria-expanded={!collapsed}
+        onPress={toggleCollapsed}
+        className={cn("text-foreground-tertiary", className)}
+      >
+        {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
+      </Button>
+    </Tooltip>
+  );
+}

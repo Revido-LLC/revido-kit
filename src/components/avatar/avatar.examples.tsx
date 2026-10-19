@@ -1,0 +1,80 @@
+import { defineExamples } from "../../lib/examples";
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage, AVATAR_SIZES, type AvatarSize } from "./avatar";
+
+const SHAPES = ["person", "company"] as const;
+const TEAM = ["Ada Lovelace", "Grace Hopper", "Alan Turing", "Katherine Johnson", "Linus Torvalds", "Margaret Hamilton"];
+
+export const { meta, examples } = defineExamples(
+  {
+    component: "Avatar",
+    category: "data-display",
+    status: "stable",
+    description: "Picture of a person (circle) or company (rounded square) with an initials fallback.",
+    whenToUse: [
+      "Assignees, authors, attendees and owners — `shape=\"person\"`.",
+      "Clients and organisations — `shape=\"company\"`.",
+      "Several people at once — AvatarGroup with `max`.",
+    ],
+    whenNotToUse: ["Generic icons or status — use an icon or StatusIcon.", "Large profile pictures in a hero — use an image."],
+    tokens: ["background-active", "foreground-secondary", "radius-pill", "radius-control", "background"],
+    subcomponents: ["AvatarImage", "AvatarFallback", "AvatarGroup"],
+    related: ["Badge"],
+    controls: {
+      name: { type: "text", default: "Ada Lovelace" },
+      size: { type: "select", options: AVATAR_SIZES, default: "lg" },
+      shape: { type: "select", options: SHAPES, default: "person" },
+    },
+    playground: ({ name, size, shape }) => (
+      <Avatar name={name} size={size as AvatarSize} shape={shape as (typeof SHAPES)[number]} />
+    ),
+  },
+  [
+    {
+      name: "Sizes and shapes",
+      description: "16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.",
+      render: () => (
+        <div className="flex flex-col gap-3">
+          {SHAPES.map((shape) => (
+            <div key={shape} className="flex items-center gap-3">
+              {AVATAR_SIZES.map((size) => (
+                <Avatar key={size} size={size} shape={shape} name={shape === "person" ? "Ada Lovelace" : "Acme Corp"} />
+              ))}
+            </div>
+          ))}
+        </div>
+      ),
+      code: `<Avatar name="Ada Lovelace" size="md" />
+<Avatar name="Acme Corp" shape="company" size="lg" />`,
+    },
+    {
+      name: "Image with fallback",
+      description: "Initials show while the image loads and when it fails.",
+      render: () => (
+        <div className="flex items-center gap-3">
+          <Avatar name="Broken image" src="/nonexistent.jpg" />
+          <Avatar>
+            <AvatarImage src="/nonexistent.jpg" alt="Grace Hopper" />
+            <AvatarFallback>GH</AvatarFallback>
+          </Avatar>
+        </div>
+      ),
+      code: `<Avatar name={user.name} src={user.avatarUrl} />
+// shadcn-compatible compound form:
+<Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>`,
+    },
+    {
+      name: "Group",
+      description: "Overlapping stack with a +N chip past `max`.",
+      render: () => (
+        <AvatarGroup max={4}>
+          {TEAM.map((name) => (
+            <Avatar key={name} name={name} />
+          ))}
+        </AvatarGroup>
+      ),
+      code: `<AvatarGroup max={4} size="md">
+  {assignees.map((a) => <Avatar key={a.id} name={a.name} src={a.avatarUrl} />)}
+</AvatarGroup>`,
+    },
+  ],
+);

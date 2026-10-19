@@ -1,0 +1,68 @@
+"use client";
+
+import type { ReactNode } from "react";
+import {
+  FieldError,
+  Input as AriaInput,
+  Text,
+  TextArea as AriaTextArea,
+  TextField as AriaTextField,
+  type TextFieldProps as AriaTextFieldProps,
+  type ValidationResult,
+} from "react-aria-components";
+import { cn } from "../../lib/cn";
+import { Label } from "../label/label";
+import { inputStyles, singleLineStyles } from "./input";
+
+export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
+  /** Visible label. Without one, pass `aria-label`. */
+  label?: ReactNode;
+  /** Helper text under the field (linked via aria-describedby). */
+  description?: ReactNode;
+  /** Shown when the field is invalid; defaults to the browser/validator message. */
+  errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
+  placeholder?: string;
+  /** Render a multi-line TextArea instead of an input. */
+  multiline?: boolean;
+  /** Classes for the input/textarea element (className styles the wrapper). */
+  inputClassName?: string;
+}
+
+/**
+ * A complete text field: Label + Input (or TextArea) + description +
+ * FieldError, wired for accessibility and validation by React Aria.
+ *
+ * Use it for new forms. Use the bare Input only when an existing form library
+ * owns the label and error rendering.
+ */
+export function TextField({
+  label,
+  description,
+  errorMessage,
+  placeholder,
+  multiline = false,
+  className,
+  inputClassName,
+  ...props
+}: TextFieldProps) {
+  return (
+    <AriaTextField data-slot="text-field" className={cn("flex flex-col gap-1.5", className)} {...props}>
+      {label != null && <Label>{label}</Label>}
+      {multiline ? (
+        <AriaTextArea
+          data-slot="textarea"
+          placeholder={placeholder}
+          className={cn(inputStyles, "min-h-20 py-1.5", inputClassName)}
+        />
+      ) : (
+        <AriaInput data-slot="input" placeholder={placeholder} className={cn(inputStyles, singleLineStyles, inputClassName)} />
+      )}
+      {description != null && (
+        <Text slot="description" className="text-xs text-foreground-tertiary">
+          {description}
+        </Text>
+      )}
+      <FieldError className="text-xs text-destructive">{errorMessage}</FieldError>
+    </AriaTextField>
+  );
+}

@@ -11,30 +11,54 @@
     ".": "./src/index.ts",
     "./tokens": "./src/tokens/index.ts",
     "./next": "./src/next/index.tsx",
+    "./next/font": "./src/next/font.ts",
     "./css/tokens.css": "./src/generated/tokens.css",
     "./css/theme.css": "./src/generated/theme.css",
+    "./css/base.css": "./src/styles/base.css",
+    "./css/fonts.css": "./src/styles/fonts.css",
     "./tokens.json": "./src/generated/tokens.json",
-    "./email": "./src/generated/email.ts"
+    "./email": "./src/generated/email.ts",
+    "./examples": "./src/generated/examples.ts",
+    "./registry.json": "./src/generated/registry.json",
+    "./docs.json": "./src/generated/docs/index.json",
+    "./fonts/*": "./fonts/*"
   },
   "scripts": {
-    "build": "tsx scripts/build-tokens.ts",
+    "build": "tsx scripts/build-tokens.ts && tsx scripts/build-docs.ts",
     "dev": "tsx watch --clear-screen=false scripts/build-tokens.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:docs": "tsx scripts/build-docs.ts"
   },
   "peerDependencies": {
     "react": "^19",
-    "react-dom": "^19"
+    "react-dom": "^19",
+    "lucide-react": "^1.54.0",
+    "motion": "^14.0.0"
   },
   "dependencies": {
-    "react-aria-components": "^1.22.1"
+    "@internationalized/date": "^3.12.4",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "react-aria": "3.53.1",
+    "react-aria-components": "^1.22.1",
+    "react-resizable-panels": "^4.14.3",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.4.0"
   },
   "devDependencies": {
     "@revido/tsconfig": "workspace:*",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
     "@types/culori": "^4.0.0",
     "@types/node": "^22.15.0",
     "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "culori": "^4.0.2",
+    "jsdom": "^29.0.0",
+    "lucide-react": "^1.54.0",
+    "motion": "^14.0.0",
     "next": "^16.4.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",

@@ -1,0 +1,192 @@
+"use client";
+
+import { useContext, type ReactNode, type Ref } from "react";
+import {
+  RadioButton,
+  LabelContext,
+  RadioField,
+  RadioGroup as AriaRadioGroup,
+  RadioGroupStateContext,
+  type RadioFieldProps,
+  type RadioGroupProps as AriaRadioGroupProps,
+  type RadioRenderProps,
+} from "react-aria-components";
+import { cn } from "../../lib/cn";
+import {
+  FieldDescription,
+  FieldHelp,
+  FieldLabel,
+  splitDataAttributes,
+  type FieldChromeProps,
+} from "../field/field";
+
+/** Classes for the 16px circle, computed from React Aria's render state. */
+export function radioCircleClassName({
+  isSelected,
+  isHovered,
+  isFocusVisible,
+  isInvalid,
+  isDisabled,
+}: Pick<RadioRenderProps, "isSelected" | "isHovered" | "isFocusVisible" | "isInvalid" | "isDisabled">) {
+  return cn(
+    "inline-flex size-4 shrink-0 items-center justify-center rounded-pill border",
+    "transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard",
+    isSelected
+      ? "border-primary bg-primary"
+      : cn("border-input bg-background-raised", isHovered && "border-border-strong bg-background-hover"),
+    isFocusVisible && "ring-3 ring-ring/35",
+    isInvalid && !isSelected && "border-destructive",
+    isDisabled && "opacity-50",
+  );
+}
+
+function RadioDot({ isSelected }: Pick<RadioRenderProps, "isSelected">) {
+  return isSelected ? <span aria-hidden className="size-1.5 rounded-pill bg-primary-foreground" /> : null;
+}
+
+export interface RadioGroupProps
+  extends Omit<AriaRadioGroupProps, "className" | "children" | "style" | "value" | "defaultValue" | "onChange" | "orientation">,
+    FieldChromeProps {
+  ref?: Ref<HTMLDivElement>;
+  className?: string;
+  /** `Radio` elements (or `RadioGroupItem` + your own `<label htmlFor>`). */
+  children?: ReactNode;
+  /** The selected value (controlled). */
+  value?: string | null;
+  /** The initially selected value (uncontrolled). */
+  defaultValue?: string | null;
+  /** Called with the newly selected value. */
+  onChange?: (value: string) => void;
+  /** Column (default) or row. Arrow keys follow the orientation. */
+  orientation?: "vertical" | "horizontal";
+
+  /** Radix compatibility: prefer `onChange`. */
+  onValueChange?: (value: string) => void;
+  /** Radix compatibility: prefer `isDisabled`. */
+  disabled?: boolean;
+  /** Radix compatibility: prefer `isRequired`. */
+  required?: boolean;
+}
+
+/**
+ * Pick exactly one of a few visible options (2–5). Arrow keys move and select.
+ *
+ * Use when every option should be visible at once (rule types, destinations).
+ * For more options or tight space use Select; for on/off use Switch or
+ * Checkbox; for switching views use segmented Tabs.
+ *
+ * Accepts the Radix props the ERP used (`value`, `defaultValue`,
+ * `onValueChange`, `disabled`) so `components/ui/radio-group` can re-export it.
+ * Without a `label`/`description` the root is a plain `grid gap-2` around the
+ * children, exactly like the old Radix wrapper.
+ */
+export function RadioGroup({
+  ref,
+  className,
+  children,
+  label,
+  description,
+  errorMessage,
+  orientation = "vertical",
+  onChange,
+  onValueChange,
+  disabled,
+  isDisabled,
+  required,
+  isRequired,
+  ...props
+}: RadioGroupProps) {
+  const hasChrome = Boolean(label || description || errorMessage);
+  const itemsLayout = orientation === "horizontal" ? "flex flex-row flex-wrap gap-x-4 gap-y-2" : "grid gap-2";
+  return (
+    <AriaRadioGroup
+      {...props}
+      ref={ref}
+      orientation={orientation}
+      isDisabled={isDisabled ?? disabled}
+      isRequired={isRequired ?? required}
+      onChange={(value) => {
+        onChange?.(value);
+        onValueChange?.(value);
+      }}
+      data-slot="radio-group"
+      className={cn(hasChrome ? "flex min-w-0 flex-col gap-2" : itemsLayout, className)}
+    >
+      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {/* The group's label slot belongs to the group, not to labels inside items. */}
+      <LabelContext.Provider value={null}>
+        {hasChrome ? <div className={itemsLayout}>{children}</div> : children}
+      </LabelContext.Provider>
+      {hasChrome ? <FieldHelp description={description} errorMessage={errorMessage} /> : null}
+    </AriaRadioGroup>
+  );
+}
+
+export interface RadioProps extends Omit<RadioFieldProps, "className" | "children" | "style"> {
+  ref?: Ref<HTMLLabelElement>;
+  /** Help text under the label (only with `children`). */
+  description?: ReactNode;
+  /** Classes for the root. Without `children` the root *is* the circle. */
+  className?: string;
+  /** Visible label rendered to the right of the circle. */
+  children?: ReactNode;
+  /** Radix compatibility: prefer `isDisabled`. */
+  disabled?: boolean;
+}
+
+/**
+ * One option of a RadioGroup: a 16px circle that fills cobalt with a white dot
+ * when selected. Pass `children` for a clickable label; without children the
+ * root is just the circle (pair it with `<label htmlFor={id}>`).
+ */
+export function Radio({ ref, className, children, disabled, isDisabled, description, ...rest }: RadioProps) {
+  const { data, rest: props } = splitDataAttributes(rest);
+  const hasLabel = children != null && children !== false;
+  const groupState = useContext(RadioGroupStateContext);
+  const isSelected = groupState?.selectedValue === props.value;
+  return (
+    <RadioField
+      {...props}
+      isDisabled={isDisabled ?? disabled}
+      // Layout-transparent unless there is help text (keeps the Radix-era layout).
+      className={description && hasLabel ? "flex flex-col gap-0.5" : "contents"}
+    >
+      <RadioButton
+        {...data}
+        ref={ref}
+        data-slot="radio"
+        data-state={isSelected ? "checked" : "unchecked"}
+        className={(state) =>
+          hasLabel
+            ? cn(
+                "inline-flex w-fit cursor-default items-center gap-2 text-body text-foreground",
+                state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
+                className,
+              )
+            : cn(radioCircleClassName(state), state.isDisabled && "cursor-not-allowed", className)
+        }
+      >
+        {(state) =>
+          hasLabel ? (
+            <>
+              <span data-slot="radio-indicator" className={radioCircleClassName(state)}>
+                <RadioDot isSelected={state.isSelected} />
+              </span>
+              {children}
+            </>
+          ) : (
+            <RadioDot isSelected={state.isSelected} />
+          )
+        }
+      </RadioButton>
+      {description && hasLabel ? <FieldDescription className="pl-6">{description}</FieldDescription> : null}
+    </RadioField>
+  );
+}
+
+/**
+ * Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`
+ * paired with a sibling `<label htmlFor>`). Prefer `<Radio value>Label</Radio>`.
+ */
+export const RadioGroupItem = Radio;
+export type RadioGroupItemProps = RadioProps;

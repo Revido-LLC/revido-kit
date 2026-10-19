@@ -83,8 +83,9 @@
   --shadow-card: 0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%);
   --shadow-popover: 0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%);
   --shadow-dialog: 0 4px 8px 0px oklch(0.25 0.02 75 / 6%), 0 24px 48px -8px oklch(0.25 0.02 75 / 20%);
-  --font-sans: var(--font-inter), "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter, "Inter Variable"), "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --font-features: "cv11", "ss01";
   --size-control: 2rem;
   --size-control-compact: 1.75rem;
   --size-row: 2.25rem;
@@ -95,8 +96,8 @@
   --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --sidebar-width: 220px;
-  --sidebar-width-collapsed: 56px;
-  --header-height: 48px;
+  --sidebar-width-collapsed: 48px;
+  --header-height: 44px;
   --drawer-width-sm: clamp(340px, 35vw, 500px);
   --drawer-width-md: clamp(420px, 40vw, 680px);
   --drawer-width-lg: clamp(480px, 45vw, 860px);

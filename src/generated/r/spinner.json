@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "Indeterminate activity indicator for buttons and tiny inline waits.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "button",
+    "skeleton"
+  ],
+  "files": [
+    {
+      "path": "components/spinner.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/spinner\nimport { Spinner } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Spinner size=\"sm\" />\n    <Spinner />\n    <Spinner size=\"lg\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "feedback",
+    "status": "stable",
+    "docs": "/design/components/spinner",
+    "import": "import { Spinner } from \"@revido-llc/kit\";"
+  }
+}

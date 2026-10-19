@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-field",
+  "type": "registry:ui",
+  "title": "SearchField",
+  "description": "Search input with a leading magnifier and a clear button; Escape clears, Enter submits.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "combo-box",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "components/search-field.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/search-field\nimport { SearchField } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <SearchField aria-label=\"Search tasks\" placeholder=\"Search tasks\" value={query} onChange={setQuery} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/search-field",
+    "import": "import { SearchField } from \"@revido-llc/kit\";"
+  }
+}

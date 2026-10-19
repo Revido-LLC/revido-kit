@@ -29,7 +29,7 @@ Register the folder once in `src/components/index.ts` (`export * from "./<name>"
   `text-body` (13), `text-xs`, `text-2xs` (11 = floor). No palette colours, no hex,
   no arbitrary px values, no `dark:` variants (tokens already switch per mode).
 - **States via React Aria render-prop data attributes** with the
-  `tailwindcss-react-aria-components` variants: `hovered:`, `pressed:`,
+  `tailwindcss-react-aria-components` variants: `hover:`, `focus:`, `pressed:`,
   `focus-visible:`, `selected:`, `disabled:`, `invalid:`, `open:`, `entering:`,
   `exiting:`, `placeholder-shown:`. (`data-[...]:` works too.)
 - **Focus**: `outline-none focus-visible:ring-3 focus-visible:ring-ring/35`.
@@ -78,6 +78,17 @@ export const { meta, examples } = defineExamples(
 ## Verify
 
 ```bash
-pnpm --filter @revido/kit test        # component tests + token/contrast + boundary
-pnpm --filter @revido/kit typecheck
+pnpm --filter @revido-llc/kit test        # component tests + token/contrast + boundary
+pnpm --filter @revido-llc/kit typecheck
+pnpm --filter @revido-llc/kit smoke       # pack → fresh Next.js + Vite apps → browser checks (~3 min)
+pnpm --filter @revido/mcp-api kit:sync    # after docs/rules change: the MCP gateway's Kit snapshot (CI checks it)
 ```
+
+## Releasing
+
+The Kit is published to GitHub Packages as `@revido-llc/kit`. If your change
+reaches consumers (components, tokens, CSS, exports), add a changeset:
+`pnpm changeset` → `@revido-llc/kit`, patch or minor (pre-1.0: breaking =
+minor), one changelog line. Releases are cut on staging and published from
+main — see `.changeset/README.md`. Never publish by hand with `npm publish`
+(it ignores `publishConfig` and would ship `src/`).

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-table",
+  "type": "registry:ui",
+  "title": "DataTable",
+  "description": "Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "pagination",
+    "list-view",
+    "checkbox",
+    "badge",
+    "empty-state"
+  ],
+  "files": [
+    {
+      "path": "components/data-table.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/data-table\nimport { DataTable } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DataTable aria-label=\"People\" data={[{ id: \"ada\", name: \"Ada\", role: \"Engineer\" }, { id: \"grace\", name: \"Grace\", role: \"Lead\" }]} columns={[{ accessorKey: \"name\", header: \"Name\", enableSorting: true }, { accessorKey: \"role\", header: \"Role\" }]} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/data-table",
+    "import": "import { DataTable } from \"@revido-llc/kit\";"
+  }
+}

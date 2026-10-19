@@ -2,9 +2,9 @@
 
 > Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Overlays
-- Import: `import { Dialog, DialogTrigger, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose } from "@revido/kit";`
+- Import: `import { Dialog, DialogTrigger, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose } from "@revido-llc/kit";`
 - Live docs: /design/components/dialog
 
 Modal dialog: a focused task or decision that blocks the page until done.
@@ -18,13 +18,13 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 
 ## When to use
 
-- A short task that must finish (or be cancelled) before returning to the page: create, rename, edit a few fields.
+- A short blocking decision or one-field task that must finish (or be cancelled) before returning to the page: rename, pick an option.
 - Content that needs the user's full attention.
 
 ## When not to use
 
 - Confirming a destructive action — use AlertDialog.
-- Long forms or record details next to a list — use Sheet.
+- Create / edit forms and record details next to a list — use a right-side Sheet (see its Form drawer example).
 - Light, contextual content anchored to a control — use Popover.
 
 ## Keyboard
@@ -48,39 +48,18 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 | `overlayClassName` | `string` |  | Classes for the backdrop. |
 | `placement` | `"center" \| "top"` | `"center"` | `center` (default) or `top` (15vh from the top — command palettes, search). |
 | `role` | `"dialog" \| "alertdialog"` | `"dialog"` | ARIA role. AlertDialog passes `alertdialog`. |
-| `size` | `"sm" \| "md" \| "lg" \| "xl"` | `"md"` | Max width: sm 400 · md 520 (default) · lg 640 · xl 800. |
+| `size` | `"sm" \| "md" \| "lg" \| "xl" \| "full"` | `"md"` | Max width: sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding). |
 
 ## Examples
 
 ### Sizes
 
-sm 400 · md 520 (default) · lg 640 · xl 800.
+sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
 
 ```tsx
 <DialogTrigger>
   <Button variant="outline">Open</Button>
   <Dialog size="lg">…</Dialog>
-</DialogTrigger>
-```
-
-### Form dialog
-
-Header, body, footer with one primary action on the right.
-
-```tsx
-<DialogTrigger>
-  <Button>New client</Button>
-  <Dialog>
-    <DialogHeader>
-      <DialogTitle>New client</DialogTitle>
-      <DialogDescription>You can add contacts after creating it.</DialogDescription>
-    </DialogHeader>
-    <DialogBody><TextField label="Name" /></DialogBody>
-    <DialogFooter>
-      <DialogClose />
-      <Button type="submit">Create client</Button>
-    </DialogFooter>
-  </Dialog>
 </DialogTrigger>
 ```
 
@@ -91,6 +70,14 @@ Open from code (e.g. a shortcut) with isOpen / onOpenChange — no trigger neede
 ```tsx
 const [open, setOpen] = useState(false);
 <Dialog isOpen={open} onOpenChange={setOpen} aria-label="Keyboard shortcuts">…</Dialog>
+```
+
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>
 ```
 
 ## Tokens
@@ -108,3 +95,124 @@ const [open, setOpen] = useState(false);
 - [Sheet](/design/components/sheet.md)
 - [Popover](/design/components/popover.md)
 - CommandDialog (not in the Kit yet)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ]
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "description": "Max width: sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
+      "default": "md"
+    },
+    "placement": {
+      "type": "string",
+      "enum": [
+        "center",
+        "top"
+      ],
+      "description": "`center` (default) or `top` (15vh from the top — command palettes, search).",
+      "default": "center"
+    },
+    "layer": {
+      "type": "string",
+      "enum": [
+        "dialog",
+        "confirmation"
+      ],
+      "description": "Layer tier. `confirmation` sits above other dialogs (AlertDialog uses it).",
+      "default": "dialog"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "dialog",
+        "alertdialog"
+      ],
+      "description": "ARIA role. AlertDialog passes `alertdialog`.",
+      "default": "dialog"
+    },
+    "isDismissable": {
+      "type": "boolean",
+      "description": "Close when the backdrop is clicked. Default true.",
+      "default": true
+    },
+    "isKeyboardDismissDisabled": {
+      "type": "boolean",
+      "description": "Disable closing with Escape."
+    },
+    "isOpen": {
+      "type": "boolean",
+      "description": "Controlled open state (only when not inside a `DialogTrigger`)."
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "className": {
+      "type": "string",
+      "description": "Classes for the dialog surface."
+    },
+    "overlayClassName": {
+      "type": "string",
+      "description": "Classes for the backdrop."
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `dialog/sizes` — sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).
+- `dialog/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.

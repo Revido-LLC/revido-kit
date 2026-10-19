@@ -1,0 +1,119 @@
+"use client";
+
+import { Check, ChevronRight, Minus, OctagonAlert } from "lucide-react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
+import { KeyboardContext, Text, useContextProps } from "react-aria-components";
+import { cn } from "../../lib/cn";
+import { Avatar } from "../avatar/avatar";
+import { Badge } from "../badge/badge";
+import { Icon, type IconTone } from "../icon/icon";
+import type { IconName } from "../icon/icon-registry";
+import { Kbd } from "../kbd/kbd";
+import { StatusIcon } from "../status-icon/status-icon";
+import type { OptionLeading } from "./option";
+
+const TONES: Record<IconTone, string> = {
+  default: "text-foreground", secondary: "text-foreground-secondary", tertiary: "text-foreground-tertiary",
+  primary: "text-primary-text", success: "text-success", warning: "text-warning", danger: "text-destructive", info: "text-info",
+};
+
+/** The Kit priority glyph family: increasing bars, an urgent alert, and no priority. */
+export function PriorityIcon({ level }: { level: Extract<OptionLeading, { kind: "priority" }>["level"] }) {
+  const className = cn("size-4 shrink-0", level === "urgent" ? "text-destructive" : "text-foreground-tertiary");
+  if (level === "urgent") return <span aria-hidden data-slot="priority-icon" data-level={level} className={className}><Icon as={OctagonAlert} tone="danger" /></span>;
+  if (level === "none") return <span aria-hidden data-slot="priority-icon" data-level={level} className={className}><Icon as={Minus} tone="tertiary" /></span>;
+  const bars = { low: 1, medium: 2, high: 3 }[level];
+  return <svg aria-hidden data-slot="priority-icon" data-level={level} viewBox="0 0 16 16" className={className} fill="currentColor">
+    {[5, 9, 13].map((height, index) => <rect key={height} x={2 + index * 5} y={15 - height} width="3" height={height} rx="0.5" opacity={index < bars ? 1 : 0.2} />)}
+  </svg>;
+}
+
+/** The same decorative 16px leading box in lists, selected values and chips. */
+export function OptionLeadingContent({ leading }: { leading?: OptionLeading }) {
+  if (!leading) return null;
+  let visual: ReactNode;
+  switch (leading.kind) {
+    case "icon": {
+      const tone = leading.tone ?? "tertiary";
+      visual = typeof leading.icon === "string"
+        ? <Icon name={leading.icon as IconName} tone={tone} />
+        : <span className={cn("contents", TONES[tone])}>{leading.icon}</span>;
+      break;
+    }
+    case "status": visual = <StatusIcon category={leading.category} color={leading.color} progress={leading.progress} size={16} />; break;
+    case "avatar": visual = <Avatar size="xs" name={leading.name} src={leading.src} shape={leading.shape} aria-hidden />; break;
+    case "color": visual = <span data-slot="option-color" className="size-3 rounded-sm border border-border-subtle bg-(--option-color)" style={{ "--option-color": leading.color } as CSSProperties} />; break;
+    case "priority": visual = <PriorityIcon level={leading.level} />; break;
+  }
+  return <span aria-hidden data-slot="option-leading" data-kind={leading.kind} className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-4">{visual}</span>;
+}
+
+function OptionShortcut({ shortcut }: { shortcut: string }) {
+  const ref = useRef<HTMLElement>(null);
+  const [props, mergedRef] = useContextProps({ children: shortcut }, ref, KeyboardContext);
+  return <Kbd {...props} ref={mergedRef} data-slot="option-shortcut" className="ml-auto" />;
+}
+
+export interface OptionItemContentProps {
+  label: ReactNode;
+  description?: ReactNode;
+  /** Neutral role/category chip, shown beside the name in lists only. */
+  meta?: string;
+  leading?: OptionLeading;
+  shortcut?: string;
+  disabledReason?: string;
+  tone?: "default" | "danger";
+  selectionMode?: "none" | "single" | "multiple";
+  isSelected?: boolean;
+  /** Closed controls omit description, shortcut and selection chrome. */
+  presentation?: "list" | "value";
+  /** RAC list primitives associate Text slots with their accessible labels. */
+  textSlots?: boolean;
+  labelClassName?: string;
+  descriptionId?: string;
+  hideLabel?: boolean;
+  hasSubmenu?: boolean;
+  trailing?: ReactNode;
+}
+
+/**
+ * Shared option row anatomy. Interactive parents own focus and selection;
+ * this renderer owns all leading, label, shortcut and selection metrics.
+ * Custom lists can use textSlots for React Aria or ordinary spans otherwise.
+ */
+export function OptionItemContent({
+  label, description, meta, leading, shortcut, disabledReason, tone = "default", selectionMode = "none", isSelected = false,
+  presentation = "list", textSlots = false, labelClassName, descriptionId, hideLabel = false, hasSubmenu, trailing,
+}: OptionItemContentProps) {
+  const list = presentation === "list";
+  const Label = textSlots ? Text : "span";
+  const multi = list && selectionMode === "multiple";
+  const selection = (mode: "single" | "multiple") => (
+    <span aria-hidden data-slot="option-selection" data-mode={mode} className={cn(
+      "flex size-4 shrink-0 items-center justify-center",
+      mode === "multiple" ? "rounded-sm border" : "text-primary-text",
+      mode === "multiple" && (isSelected ? "border-primary bg-primary text-primary-foreground" : "border-input"),
+    )}>
+      {isSelected ? <Check className={mode === "multiple" ? "size-3" : "size-4"} /> : null}
+    </span>
+  );
+  return <span data-slot="option-item-content" data-tone={tone} className={cn("flex min-w-0 flex-1 items-center gap-2 text-start", tone === "danger" && "text-destructive")}>
+    {multi ? selection("multiple") : null}
+    <OptionLeadingContent leading={leading} />
+    {!hideLabel ? <span data-slot="option-text" className="flex min-w-0 flex-1 flex-col">
+      <span className="flex min-w-0 items-center gap-2">
+        <Label {...(textSlots ? { slot: "label" } : {})} data-slot="option-label" className={cn("min-w-0 truncate", hideLabel && "sr-only", labelClassName)}>{hideLabel ? null : label}</Label>
+        {list && meta ? <Badge aria-hidden variant="soft" tone="neutral" size="sm" className="max-w-24 min-w-0 shrink truncate">{meta}</Badge> : null}
+      </span>
+      {list && (description || disabledReason || meta) ? <Label {...(textSlots ? { slot: "description" } : {})} data-slot="option-description" id={descriptionId} className="flex min-w-0 flex-col truncate text-xs text-foreground-tertiary">
+        {description ? <><span className="truncate text-foreground-tertiary">{description}</span>{" "}</> : null}
+        {disabledReason ? <><span className="truncate">{disabledReason}</span>{" "}</> : null}
+        {meta ? <span className="sr-only">{meta}</span> : null}
+      </Label> : null}
+    </span> : null}
+    {list && shortcut ? <OptionShortcut shortcut={shortcut} /> : null}
+    {list ? trailing : null}
+    {list && selectionMode === "single" ? selection("single") : null}
+    {hasSubmenu ? <ChevronRight aria-hidden className="ml-auto size-4 shrink-0 text-foreground-tertiary" /> : null}
+  </span>;
+}

@@ -1,0 +1,110 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { Page, PageContent } from "../page/page";
+import { KanbanBoard, KanbanCard, KanbanColumn, KanbanEmptyState } from "./kanban";
+
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+describe("KanbanBoard", () => {
+  it("aligns padding and snap positions with the page gutter at both breakpoints", () => {
+    render(<PageContent><Page bleed fill><KanbanBoard aria-label="Issues">
+      <KanbanColumn name="Todo" count={0} />
+    </KanbanBoard></Page></PageContent>);
+    expect(screen.getByRole("region", { name: "Issues" })).toHaveClass(
+      "px-4", "md:px-6", "scroll-px-4", "md:scroll-px-6", "snap-x", "snap-proximity", "overflow-x-auto", "items-stretch",
+    );
+  });
+
+  it("does not double the gutter of an inset Page", () => {
+    render(<PageContent><Page><KanbanBoard aria-label="Inset issues" /></Page></PageContent>);
+    expect(screen.getByRole("region", { name: "Inset issues" })).toHaveClass("px-0", "scroll-px-0");
+    expect(screen.getByRole("region", { name: "Inset issues" })).not.toHaveClass("px-4", "md:px-6");
+  });
+
+  it("fades only overflowing boards and remeasures when a column changes size", () => {
+    let width = 200;
+    const observers: ResizeObserverCallback[] = [];
+    vi.stubGlobal("ResizeObserver", class {
+      constructor(callback: ResizeObserverCallback) { observers.push(callback); }
+      observe() {} disconnect() {}
+    });
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(200);
+    vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockImplementation(() => width);
+    render(<KanbanBoard aria-label="Board"><KanbanColumn name="Todo" count={0} /></KanbanBoard>);
+    const board = screen.getByRole("region", { name: "Board" });
+    expect(board).not.toHaveClass("scroll-fade-x");
+    width = 700;
+    act(() => observers.forEach((callback) => callback([], {} as ResizeObserver)));
+    expect(board).toHaveClass("scroll-fade-x");
+    expect(board).toHaveAttribute("data-scrollable", "true");
+    width = 200;
+    act(() => observers.forEach((callback) => callback([], {} as ResizeObserver)));
+    expect(board).not.toHaveClass("scroll-fade-x");
+  });
+
+  it("scrolls by columns with arrow keys and reaches both ends without stealing card keys", () => {
+    const scrollTo = vi.fn();
+    render(<KanbanBoard aria-label="Board"><KanbanColumn name="Todo" count={1}><button>Card action</button></KanbanColumn></KanbanBoard>);
+    const board = screen.getByRole("region", { name: "Board" });
+    Object.defineProperties(board, {
+      clientWidth: { value: 400 }, scrollWidth: { value: 1200 }, scrollLeft: { value: 0, writable: true }, scrollTo: { value: scrollTo },
+    });
+    const column = screen.getByRole("region", { name: "Todo" });
+    Object.defineProperty(column, "offsetWidth", { value: 320 });
+    fireEvent.keyDown(board, { key: "ArrowRight" });
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 332, behavior: "auto" });
+    fireEvent.keyDown(board, { key: "End" });
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 800, behavior: "auto" });
+    fireEvent.keyDown(board, { key: "Home" });
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 0, behavior: "auto" });
+    scrollTo.mockClear();
+    fireEvent.keyDown(screen.getByRole("button", { name: "Card action" }), { key: "ArrowRight" });
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+});
+
+describe("KanbanColumn", () => {
+  it("labels the status, counts and add action; attaches the app's drop ref to the body", () => {
+    const setNodeRef = vi.fn();
+    const onAdd = vi.fn();
+    render(<KanbanColumn name="Doing" count={2} statusIcon="in-progress" isOver setNodeRef={setNodeRef}
+      secondaryCount={{ value: 16, label: "16 features in this column's modules" }} addAction={{ label: "Add module to Doing", onPress: onAdd }}>
+      <KanbanEmptyState isOver message="No modules" />
+    </KanbanColumn>);
+    const column = screen.getByRole("region", { name: "Doing" });
+    expect(column).toHaveStyle({ width: "var(--kanban-column-width, calc(var(--spacing) * 80))" });
+    expect(column).toHaveClass("snap-start", "h-full", "min-h-0");
+    expect(column.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
+    expect(screen.getByLabelText("16 features in this column's modules")).toHaveTextContent("(16)");
+    expect(setNodeRef).toHaveBeenCalledWith(column.querySelector('[data-slot="kanban-column-body"]'));
+    expect(column.querySelector('[data-slot="kanban-column-scroll"]')).toHaveClass("overflow-y-auto", "relative");
+    expect(column.querySelector('[data-slot="kanban-column-body"]')).toHaveAttribute("data-over", "true");
+    expect(screen.getByText("Drop here")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Add module to Doing" }));
+    expect(onAdd).toHaveBeenCalledOnce();
+  });
+
+  it("renders a keyboard accessible empty action and omits optional counts", () => {
+    const onAction = vi.fn();
+    render(<KanbanColumn name="Todo" count={0}><KanbanEmptyState message="No items" actionLabel="Add feature" onAction={onAction} /></KanbanColumn>);
+    expect(screen.queryByText(/\(\d+\)/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Add feature" }));
+    expect(onAction).toHaveBeenCalledOnce();
+  });
+});
+
+describe("KanbanCard", () => {
+  it("preserves focus, selected, drag and overlay treatments and app DOM props", () => {
+    const setNodeRef = vi.fn();
+    const { rerender } = render(<KanbanCard setNodeRef={setNodeRef} isSelected isDragging tabIndex={0} aria-label="Issue">Card</KanbanCard>);
+    const card = screen.getByLabelText("Issue");
+    expect(setNodeRef).toHaveBeenCalledWith(card);
+    expect(card).toHaveAttribute("data-selected", "true");
+    expect(card).toHaveAttribute("data-dragging", "true");
+    expect(card).toHaveClass("p-3", "gap-2", "opacity-50", "border-primary", "focus-visible:ring-3", "rounded-card");
+    rerender(<KanbanCard isOverlay aria-label="Issue">Card</KanbanCard>);
+    expect(screen.getByLabelText("Issue")).toHaveClass("shadow-lg", "rotate-1");
+    expect(screen.getByLabelText("Issue")).not.toHaveClass("opacity-50");
+  });
+});

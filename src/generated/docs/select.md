@@ -1,15 +1,15 @@
 # Select
 
-> Pick one option from a popover list: 32px trigger, 28px rows with a check, optional status dot/icon, descriptions and sections.
+> Single-choice popover. Pass items with id/label or nest SelectItem in SelectSection; control selectedKey with onSelectionChange, or initialize defaultSelectedKey.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Forms
-- Import: `import { Select, SelectItem, SelectSection } from "@revido/kit";`
+- Import: `import { Select, SelectItem, SelectSection } from "@revido-llc/kit";`
 - Live docs: /design/components/select
 
 Pick one option from a list in a popover. Trigger is 32px (28 compact),
 6px radius, raised surface; options are 28px rows with a check mark,
-optional status dot/icon and description, and can be grouped in sections.
+shared leading visuals and description, and can be grouped in sections.
 Typeahead, arrow keys, Home/End, Escape.
 
 Use when there are more than ~5 options or space is tight. Not for 2–5
@@ -18,7 +18,7 @@ searchable lists (ComboBox), and not for actions (Menu).
 
 ## When to use
 
-- More than ~5 options, or when space is tight (status, owner, category).
+- Choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections.
 
 ## When not to use
 
@@ -63,34 +63,42 @@ searchable lists (ComboBox), and not for actions (Menu).
 
 ## Examples
 
-### Status with dots and sections
+### Status with glyphs and sections
 
 ```tsx
+const statuses = [{ id: "open", title: "Open", items: [
+  statusOption("todo", "Not started", "todo"),
+  statusOption("doing", "In progress", "in-progress"),
+] }, { id: "closed", title: "Closed", items: [statusOption("done", "Done", "done")] }];
 <Select label="Status" items={statuses} selectedKey={status} onSelectionChange={setStatus} />
-// items: [{ id: "open", title: "Open", items: [{ id: "doing", label: "In progress", dot: "var(--warning)" }] }]
 ```
 
 ### Icons and descriptions
 
 ```tsx
-<Select label="Visibility" items={[{ id: "me", label: "Only me", icon: <User />, description: "Private draft" }]} />
+<Select label="Visibility" items={[{ id: "me", label: "Only me", leading: { kind: "icon", icon: <User /> }, description: "Private draft" }]} />
 ```
 
 ### Compact, placeholder and error
 
 ```tsx
-<Select aria-label="Priority" size="compact" placeholder="Priority">
-  <SelectItem id="high">High</SelectItem>
-  <SelectItem id="low">Low</SelectItem>
-</Select>
+<Select aria-label="Priority" size="compact" placeholder="Priority" items={priorityOptions()} />
 ```
 
 ### Hand-written sections
 
 ```tsx
 <Select label="Assignee">
-  <SelectSection title="Design"><SelectItem id="rodrigo">Rodrigo</SelectItem></SelectSection>
+  <SelectSection title="Design"><SelectItem id="rodrigo" leading={personOption({ id: "rodrigo", name: "Rodrigo" }).leading}>Rodrigo</SelectItem></SelectSection>
 </Select>
+```
+
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<Select label="Status" defaultSelectedKey="todo"><SelectSection title="Workflow"><SelectItem id="todo">Todo</SelectItem><SelectItem id="done">Done</SelectItem></SelectSection></Select>
 ```
 
 ## Tokens
@@ -106,6 +114,516 @@ searchable lists (ComboBox), and not for actions (Menu).
 
 ## Related
 
+- [Option](/design/components/option.md)
 - [ComboBox](/design/components/combo-box.md)
 - [RadioGroup](/design/components/radio-group.md)
 - [Menu](/design/components/menu.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`, `label`, `description`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string",
+      "description": "Classes for the root (label + trigger + help)."
+    },
+    "triggerClassName": {
+      "type": "string",
+      "description": "Classes for the trigger button."
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/shared1"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/shared1"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "meta": {
+                      "$ref": "#/definitions/shared2"
+                    },
+                    "leading": {
+                      "$ref": "#/definitions/shared3"
+                    },
+                    "shortcut": {
+                      "type": "string"
+                    },
+                    "isDisabled": {
+                      "type": "boolean"
+                    },
+                    "disabledReason": {
+                      "type": "string"
+                    },
+                    "tone": {
+                      "type": "string",
+                      "enum": [
+                        "danger",
+                        "default"
+                      ]
+                    },
+                    "keywords": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "options"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "description": "Options and/or sections. Omit to pass `SelectItem` children instead."
+    },
+    "children": {
+      "x-kit": "node",
+      "description": "Hand-written `SelectItem` / `SelectSection` children (when not using `items`)."
+    },
+    "selectedKey": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "description": "The selected option id (controlled). `null` = nothing selected."
+    },
+    "defaultSelectedKey": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "description": "The initially selected option id (uncontrolled)."
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "Text shown while nothing is selected.",
+      "default": "Select…"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "md",
+        "compact"
+      ],
+      "description": "`md` 32px (default) or `compact` 28px for tables, filters and toolbars.",
+      "default": "md"
+    },
+    "form": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isRequired": {
+      "type": "boolean"
+    },
+    "isOpen": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "label": {
+      "x-kit": "node",
+      "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One short sentence of help under the control."
+    },
+    "errorMessage": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ],
+      "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "definitions": {
+    "shared2": {
+      "type": "string",
+      "description": "Compact list-only metadata, such as a person's project or organization role."
+    },
+    "shared5": {
+      "type": "string",
+      "enum": [
+        "bell",
+        "check",
+        "chevron-down",
+        "chevron-left",
+        "chevron-right",
+        "chevron-up",
+        "circle-help",
+        "clipboard",
+        "file-text",
+        "flag",
+        "folder-kanban",
+        "folder-open",
+        "inbox",
+        "info",
+        "mail",
+        "message-square",
+        "minus",
+        "octagon-alert",
+        "pencil",
+        "plus",
+        "search",
+        "settings",
+        "sparkles",
+        "trash-2",
+        "user",
+        "users",
+        "x"
+      ]
+    },
+    "shared6": {
+      "type": "string",
+      "enum": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "secondary",
+        "default",
+        "tertiary"
+      ]
+    },
+    "shared4": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "icon"
+        },
+        "icon": {
+          "$ref": "#/definitions/shared5"
+        },
+        "tone": {
+          "$ref": "#/definitions/shared6"
+        }
+      },
+      "required": [
+        "kind",
+        "icon"
+      ],
+      "additionalProperties": false
+    },
+    "shared8": {
+      "type": "string",
+      "enum": [
+        "done",
+        "backlog",
+        "todo",
+        "in-progress",
+        "in-review",
+        "cancelled",
+        "blocked"
+      ]
+    },
+    "shared7": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "status"
+        },
+        "category": {
+          "$ref": "#/definitions/shared8"
+        },
+        "color": {
+          "type": "string"
+        },
+        "progress": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "category"
+      ],
+      "additionalProperties": false
+    },
+    "shared9": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "avatar"
+        },
+        "name": {
+          "type": "string"
+        },
+        "src": {
+          "type": "string"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "person",
+            "company"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "shared10": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "color"
+        },
+        "color": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "shared11": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "priority"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "urgent"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "level"
+      ],
+      "additionalProperties": false
+    },
+    "shared3": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/shared4"
+        },
+        {
+          "$ref": "#/definitions/shared7"
+        },
+        {
+          "$ref": "#/definitions/shared9"
+        },
+        {
+          "$ref": "#/definitions/shared10"
+        },
+        {
+          "$ref": "#/definitions/shared11"
+        }
+      ]
+    },
+    "shared1": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "meta": {
+          "$ref": "#/definitions/shared2"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string"
+        },
+        "leading": {
+          "$ref": "#/definitions/shared3"
+        },
+        "disabledReason": {
+          "type": "string"
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "danger",
+            "default"
+          ]
+        },
+        "shortcut": {
+          "type": "string"
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onSelectionChange",
+    "payload": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    }
+  },
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `select/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.

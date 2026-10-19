@@ -15,6 +15,27 @@ describe("Link", () => {
     expect(link.className).toContain("text-primary-text");
   });
 
+  it.each(["default", "subtle"] as const)("grows a currentColor underline on hover/press and dims on press (%s)", (variant) => {
+    render(
+      <Link href="/dash/projects" variant={variant}>
+        Projects
+      </Link>,
+    );
+    const classes = screen.getByRole("link", { name: "Projects" }).className.split(" ");
+    // React Aria variants (data-hovered / data-pressed), not the non-existent `hovered:`.
+    expect(classes).toContain("bg-[linear-gradient(currentColor,currentColor)]");
+    expect(classes).toContain("bg-size-[0%_1px]");
+    expect(classes).toContain("hover:bg-size-[100%_1px]");
+    expect(classes).toContain("pressed:bg-size-[100%_1px]");
+    expect(classes).toContain("pressed:opacity-70");
+    expect(classes).toContain("transition-[color,opacity,background-size]");
+    expect(classes).toContain("motion-reduce:transition-none");
+    // No instant text-decoration underline.
+    expect(classes).not.toContain("hover:underline");
+    expect(classes).not.toContain("pressed:underline");
+    expect(classes).not.toContain("hovered:underline");
+  });
+
   it("navigates through the Kit router", () => {
     const navigate = vi.fn();
     render(

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog",
+  "type": "registry:ui",
+  "title": "AlertDialog",
+  "description": "Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "dialog",
+    "button",
+    "toaster"
+  ],
+  "files": [
+    {
+      "path": "components/alert-dialog.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/alert-dialog\nimport { AlertDialog } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"danger\">Delete project</Button>\n      <AlertDialog\n        danger\n        title=\"Delete Website redesign?\"\n        description=\"Its 48 tasks are removed for everyone. This can't be undone.\"\n        confirmLabel=\"Delete project\"\n        onConfirm={deleteProject}\n      />\n    </DialogTrigger>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "stable",
+    "docs": "/design/components/alert-dialog",
+    "import": "import { AlertDialog } from \"@revido-llc/kit\";"
+  }
+}

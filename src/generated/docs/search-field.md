@@ -2,9 +2,9 @@
 
 > Search input with a leading magnifier and a clear button; Escape clears, Enter submits.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Forms
-- Import: `import { SearchField } from "@revido/kit";`
+- Import: `import { SearchField } from "@revido-llc/kit";`
 - Live docs: /design/components/search-field
 
 A search input: leading magnifier, clear (×) button once there is text,
@@ -46,7 +46,7 @@ picking one record from a known set (use ComboBox) and not for the global
 | `defaultValue` | `string` |  | The default value (uncontrolled). |
 | `enterKeyHint` | `"search" \| "enter" \| "done" \| "go" \| "next" \| "previous" \| "send"` |  | An enumerated attribute that defines what action label or icon to preset for the enter key on virtual keyboards. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint). |
 | `form` | `string` |  | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
-| `inputMode` | `"search" \| "text" \| "none" \| "url" \| "tel" \| "email" \| "numeric" \| "decimal"` |  | Hints at the type of data that might be entered by the user while editing the element or its contents. See [MDN](https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute). |
+| `inputMode` | `"search" \| "text" \| "none" \| "numeric" \| "url" \| "tel" \| "email" \| "decimal"` |  | Hints at the type of data that might be entered by the user while editing the element or its contents. See [MDN](https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute). |
 | `isDisabled` | `boolean` |  | Whether the input is disabled. |
 | `isInvalid` | `boolean` |  | Whether the input value is invalid. |
 | `isReadOnly` | `boolean` |  | Whether the input can be selected but not changed by the user. |
@@ -96,3 +96,103 @@ picking one record from a known set (use ComboBox) and not for the global
 
 - [ComboBox](/design/components/combo-box.md)
 - [Input](/design/components/input.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `label`, `description`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string",
+      "description": "Classes for the root (label + control + help)."
+    },
+    "controlClassName": {
+      "type": "string",
+      "description": "Classes for the bordered control."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "md",
+        "compact"
+      ],
+      "description": "`md` 32px (default) or `compact` 28px for toolbars.",
+      "default": "md"
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "Search"
+    },
+    "form": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "default": "search"
+    },
+    "value": {
+      "type": "string"
+    },
+    "defaultValue": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isReadOnly": {
+      "type": "boolean"
+    },
+    "isRequired": {
+      "type": "boolean"
+    },
+    "label": {
+      "x-kit": "node",
+      "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One short sentence of help under the control."
+    },
+    "errorMessage": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ],
+      "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `search-field/toolbar-filter` — Toolbar filter
+- `search-field/sizes` — Sizes
+- `search-field/with-label` — With label
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.

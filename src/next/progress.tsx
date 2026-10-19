@@ -19,6 +19,7 @@ function isInAppNavigation(event: MouseEvent): boolean {
   if (!(target instanceof Element)) return false;
   const anchor = target.closest("a[href]");
   if (!(anchor instanceof HTMLAnchorElement)) return false;
+  if (anchor.closest("[data-no-progress]")) return false;
   if (anchor.target && anchor.target !== "_self") return false;
   if (anchor.hasAttribute("download")) return false;
   const url = new URL(anchor.href, window.location.href);
@@ -60,7 +61,7 @@ function Tracker({ timeout = 10_000, ...props }: NextTopProgressBarProps) {
  * Next.js App Router progress bar: starts when the user clicks an in-app link
  * (Next `<Link>`, Kit `Link`, `href` Buttons — any same-origin `<a>`) and
  * finishes when `usePathname()`/`useSearchParams()` change. Mount once in the
- * root layout.
+ * root layout. Links inside an element with `data-no-progress` (e.g. design-system demos whose links don't navigate) are ignored.
  *
  * Programmatic `router.push()` is not detected (Next exposes no hook); render
  * a `<TopProgressBar active>` yourself for those flows.

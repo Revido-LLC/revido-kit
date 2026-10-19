@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link",
+  "type": "registry:ui",
+  "title": "Link",
+  "description": "Inline text link through the Kit router; external URLs open in a new tab with ↗.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "button",
+    "breadcrumbs"
+  ],
+  "files": [
+    {
+      "path": "components/link.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/link\nimport { Link } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Link href=\"/team/ana\">Ana</Link>\n    <Link variant=\"subtle\" href=\"/projects/42\">Website redesign</Link>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "navigation",
+    "status": "stable",
+    "docs": "/design/components/link",
+    "import": "import { Link } from \"@revido-llc/kit\";"
+  }
+}

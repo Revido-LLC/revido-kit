@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu",
+  "type": "registry:ui",
+  "title": "Menu",
+  "description": "Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "button",
+    "command",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "components/menu.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/menu\nimport { Menu } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <MenuTrigger>\n      <Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\"><Ellipsis /></Button>\n      <Menu onAction={(key) => run(key)}>\n        <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }} shortcut=\"E\">Edit</MenuItem>\n        <SubmenuTrigger>\n          <MenuItem>Move to</MenuItem>\n          <Menu>…</Menu>\n        </SubmenuTrigger>\n        <MenuSeparator />\n        <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n      </Menu>\n    </MenuTrigger>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "stable",
+    "docs": "/design/components/menu",
+    "import": "import { Menu } from \"@revido-llc/kit\";"
+  }
+}

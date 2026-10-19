@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Navigation
-- Import: `import { Sidebar, SidebarProvider, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarItem, SidebarSection, SidebarToggle, useSidebar } from "@revido/kit";`
+- Import: `import { Sidebar, SidebarProvider, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarItem, SidebarSection, SidebarToggle, SidebarTrigger, useSidebar } from "@revido-llc/kit";`
 - Live docs: /design/components/sidebar
 
 App navigation sidebar: full width (`--sidebar-width`, 220px) or a 48px icon
@@ -12,6 +12,7 @@ rail (`--sidebar-width-collapsed`) where every item keeps its label as a
 tooltip. A collapsed sidebar can *peek* — open at full width over the
 content — from a section icon; it closes on Escape, on leaving it or after
 navigating.
+Below the md breakpoint it renders as an off-canvas sheet opened by `SidebarTrigger`; items close it after navigating.
 
 Compose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /
 `SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a
@@ -47,12 +48,13 @@ navigation — use Tabs or a list.
 
 ### Expanded
 
-32px rows 2px apart, groups 24px apart; the active row is tinted and marked aria-current.
+32px rows 2px apart, groups 24px apart; select an item to slide the active background between rows.
 
 ```tsx
+const [active, setActive] = useState("home");
 <SidebarGroup label="Workspace">
-  <SidebarItem href="/home" icon={<Home />} isActive>Home</SidebarItem>
-  <SidebarItem href="/inbox" icon={<Inbox />} badge={4}>Inbox</SidebarItem>
+  <SidebarItem onPress={() => setActive("home")} icon={<Home />} isActive={active === "home"}>Home</SidebarItem>
+  <SidebarItem onPress={() => setActive("inbox")} icon={<Inbox />} badge={4} isActive={active === "inbox"}>Inbox</SidebarItem>
 </SidebarGroup>
 ```
 
@@ -66,6 +68,23 @@ navigation — use Tabs or a list.
 </SidebarProvider>
 ```
 
+### Mobile
+
+Below 768px the sidebar is a sheet: place SidebarTrigger in your header.
+
+```tsx
+<SidebarProvider>
+  <div className="flex h-12 items-center gap-2 border-b border-border px-2">
+    <SidebarTrigger className="inline-flex" />
+    <span>Acme</span>
+  </div>
+  <Sidebar aria-label="Main">
+    <Brand />
+    <SidebarContent>…</SidebarContent>
+  </Sidebar>
+</SidebarProvider>
+```
+
 ### Framework links
 
 Use asChild to render your router's link (e.g. Next's Link for prefetching) with item styles.
@@ -75,6 +94,14 @@ Use asChild to render your router's link (e.g. Next's Link for prefetching) with
 <SidebarItem asChild icon={<FolderKanban />} isActive={pathname.startsWith("/projects")}>
   <Link href="/projects">Projects</Link>
 </SidebarItem>
+```
+
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<SidebarProvider><Sidebar><SidebarHeader>Workspace</SidebarHeader><SidebarContent><SidebarGroup label="Work"><SidebarSection label="Drafts"><SidebarItem href="/drafts">All drafts</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>
 ```
 
 ## Tokens
@@ -93,3 +120,41 @@ Use asChild to render your router's link (e.g. Next's Link for prefetching) with
 - [Tooltip](/design/components/tooltip.md)
 - [Breadcrumbs](/design/components/breadcrumbs.md)
 - [Tabs](/design/components/tabs.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `sidebar/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

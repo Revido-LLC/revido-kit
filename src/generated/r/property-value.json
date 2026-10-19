@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "property-value",
+  "type": "registry:ui",
+  "title": "PropertyValue",
+  "description": "Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "option",
+    "property-number",
+    "property-field"
+  ],
+  "files": [
+    {
+      "path": "components/property-value.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-value\nimport { PropertyValue } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    export default function Example() {\n      return <>\n        <PropertyValue>12.5 SP</PropertyValue>\n        <PropertyValue icon={<Icon as={Clock} tone=\"tertiary\" />}>2h 30m</PropertyValue>\n      </>;\n    }\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/property-value",
+    "import": "import { PropertyValue } from \"@revido-llc/kit\";"
+  }
+}

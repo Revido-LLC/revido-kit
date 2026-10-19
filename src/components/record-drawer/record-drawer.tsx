@@ -1,0 +1,226 @@
+"use client";
+
+import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { AlertDialog } from "../alert-dialog/alert-dialog";
+import { useShortcut } from "../kbd/use-shortcut";
+import { Peek } from "../peek/peek";
+import { RecordHeader } from "./record-header";
+import { RecordEditsContext, usePendingEdits } from "./use-pending-edits";
+
+export interface RecordNavigation {
+  index: number;
+  total: number;
+  onPrevious: () => void;
+  onNext: () => void;
+}
+
+export interface RecordAction {
+  id: string;
+  label: string;
+  icon: ReactNode;
+  onAction: () => void;
+  shortcut?: string;
+  tone?: "default" | "danger";
+  isDisabled?: boolean;
+  disabledReason?: string;
+  isHidden?: boolean;
+}
+
+export interface RecordDrawerProps {
+  isOpen: boolean;
+  /** Render inside an existing overlay; the host owns focus, scrolling and keyboard events. */
+  embedded?: boolean;
+  onOpenChange: (open: boolean) => void;
+  recordType: string;
+  size?: "record" | "md" | "sm";
+  mode?: "view" | "create";
+  /** Parent trail ending in the record ID. The breadcrumb owns identity. */
+  breadcrumb?: ReactNode;
+  /** Current breadcrumb identity and link. Relative links resolve in the browser; feedback names the display ID. */
+  recordId?: { label: string; copyValue: string };
+  title: ReactNode;
+  actions?: RecordAction[];
+  navigation?: RecordNavigation;
+  onBack?: () => void;
+  expanded?: boolean;
+  onExpandedChange?: (expanded: boolean) => void;
+  banner?: ReactNode;
+  /** Compact, wrapping chips at the top of the main column; progress stays inline. */
+  propertyBar?: ReactNode;
+  /** Chronological activity after the content sections; the composer follows the newest entry. */
+  comments?: ReactNode;
+  children: ReactNode;
+  /** Independently scrolling canvas rail aligned with the main column below the header. */
+  rail?: ReactNode;
+  footer?: ReactNode;
+  "aria-label"?: string;
+}
+
+const WIDTHS = { record: 880, md: 640, sm: 480 };
+const WIDTH_TOKENS = { record: "--record-drawer-width", md: "--record-drawer-width-md", sm: "--record-drawer-width-sm" };
+const INTERACTIVE_TARGETS = 'a,button,input,textarea,select,[contenteditable="true"],[role="button"],[role="link"],[role="radio"],[role="checkbox"],[role="row"],[role="option"],[role="menuitem"],[role="tab"],[role="separator"]';
+// Composer Enter shortcuts send a draft; they must reach the editor before drawer expansion.
+const ownsEnter = (target: HTMLElement, modified: boolean) => !target.closest('[data-slot="editor-composer"][data-size="compact"]') && (modified || !target.closest(INTERACTIVE_TARGETS));
+
+function RecordContent({ mode, embedded, children }: { mode: "view" | "create"; embedded: boolean; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (embedded) return;
+    const dialog = ref.current?.closest<HTMLElement>('[role="dialog"]');
+    const title = mode === "create" ? ref.current?.querySelector<HTMLElement>('[data-slot="editable-title"]') : null;
+    (title ?? dialog)?.focus();
+  }, [mode, embedded]);
+  return <div ref={ref} className="flex h-full min-h-0 flex-col">{children}</div>;
+}
+
+/**
+ * Non-modal record layout on Peek. Header: breadcrumb + title across both columns.
+ * Below 44rem the main column precedes the rail. Wider containers align their
+ * tops and scroll independently; propertyBar belongs inside the main column.
+ * Never repeat the ID (breadcrumb owns it) or any property shown in the properties bar.
+ * Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
+ */
+export function RecordDrawer({ isOpen, embedded = false, onOpenChange, recordType, size = "record", mode = "view", expanded: expandedProp, onExpandedChange, breadcrumb, recordId, title, actions, navigation, onBack, banner, propertyBar, comments, children, rail, footer, "aria-label": ariaLabel }: RecordDrawerProps) {
+  const edits = usePendingEdits();
+  const flush = edits.flush;
+  const submissions = useRef(0);
+  const leaving = useRef(false);
+  const keepLeavePrompt = useRef(false);
+  const [leavePrompt, setLeavePrompt] = useState<{ action: () => void; submitting: boolean } | null>(null);
+  const beginSubmission = useCallback(() => {
+    submissions.current += 1;
+    return () => { submissions.current -= 1; };
+  }, []);
+  const requestLeave = useCallback(async (action: () => void) => {
+    if (leaving.current) return;
+    leaving.current = true;
+    if (submissions.current > 0) { setLeavePrompt({ action, submitting: true }); return; }
+    if (!await flush()) { setLeavePrompt({ action, submitting: false }); return; }
+    try { action(); } finally { leaving.current = false; }
+  }, [flush]);
+  const [localExpanded, setLocalExpanded] = useState(false);
+  if (!isOpen && localExpanded) setLocalExpanded(false);
+  const expanded = expandedProp ?? localExpanded;
+  const [defaultWidth, setDefaultWidth] = useState(WIDTHS[size]);
+  const opener = useRef<HTMLElement | null>(typeof document !== "undefined" && document.activeElement instanceof HTMLElement ? document.activeElement : null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const setExpanded = (next: boolean) => {
+    if (expandedProp === undefined) setLocalExpanded(next);
+    onExpandedChange?.(next);
+  };
+
+  useEffect(() => {
+    if (embedded) return;
+    // Resolve the external CSS after layout; themes may change the initial width.
+    const frame = requestAnimationFrame(() => {
+    const token = getComputedStyle(document.documentElement).getPropertyValue(WIDTH_TOKENS[size]);
+    if (!token.trim()) { setDefaultWidth(WIDTHS[size]); return; }
+    const probe = document.createElement("div");
+    probe.style.cssText = `position:fixed;visibility:hidden;width:var(${WIDTH_TOKENS[size]})`;
+    document.body.append(probe);
+    const width = probe.getBoundingClientRect().width;
+    probe.remove();
+    setDefaultWidth(width > 0 ? width : WIDTHS[size]);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [size, embedded]);
+
+  useLayoutEffect(() => {
+    if (embedded) return;
+    if (!isOpen) {
+      const remember = (event: FocusEvent) => { if (event.target instanceof HTMLElement && !event.target.closest('[data-slot="peek"]')) opener.current = event.target; };
+      document.addEventListener("focusin", remember);
+      return () => document.removeEventListener("focusin", remember);
+    }
+    return () => {
+      // React Aria also restores dialog focus; finish after its unmount cleanup.
+      const target = opener.current;
+      requestAnimationFrame(() => { if (target?.isConnected) target.focus(); });
+    };
+  }, [isOpen, embedded]);
+
+  const close = () => { void requestLeave(() => onOpenChange(false)); };
+  const inScope = (event: KeyboardEvent) => !leavePrompt && (event.target === document.body || contentRef.current?.closest('[role="dialog"]')?.contains(event.target as Node));
+  useShortcut("j", (event) => { if (inScope(event) && navigation && navigation.index < navigation.total - 1) void requestLeave(navigation.onNext); }, { enabled: isOpen && !embedded, preventDefault: false });
+  useShortcut("ArrowDown", (event) => { if (inScope(event) && navigation && navigation.index < navigation.total - 1) { event.preventDefault(); void requestLeave(navigation.onNext); } }, { enabled: isOpen && !embedded, preventDefault: false });
+  useShortcut("k", (event) => { if (inScope(event) && navigation && navigation.index > 0) void requestLeave(navigation.onPrevious); }, { enabled: isOpen && !embedded, preventDefault: false });
+  useShortcut("ArrowUp", (event) => { if (inScope(event) && navigation && navigation.index > 0) { event.preventDefault(); void requestLeave(navigation.onPrevious); } }, { enabled: isOpen && !embedded, preventDefault: false });
+
+  useEffect(() => {
+    if (!isOpen || embedded) return;
+    // Peek owns the outer dialog; capture its keys before its document handlers.
+    const handle = (event: KeyboardEvent) => {
+      const dialog = contentRef.current?.closest('[role="dialog"]');
+      if (!dialog?.contains(event.target as Node) || event.defaultPrevented || event.isComposing) return;
+      if (event.key === "Escape") {
+        const target = event.target as HTMLElement;
+        if (target.isContentEditable || /^(input|textarea|select)$/i.test(target.tagName)) return;
+        event.preventDefault(); event.stopPropagation();
+        if (expanded) setExpanded(false); else close();
+      } else if (event.key === "Enter") {
+        const target = event.target as HTMLElement;
+        if (!ownsEnter(target, (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey)) return;
+        event.preventDefault(); event.stopPropagation(); setExpanded(true);
+      }
+    };
+    document.addEventListener("keydown", handle, true);
+    return () => document.removeEventListener("keydown", handle, true);
+  });
+
+  const content = (
+    <div ref={contentRef} data-slot="record-drawer" data-size={size} data-mode={mode} className="flex h-full min-h-0 flex-col bg-background-raised" onKeyDown={(event) => {
+      if (embedded || !contentRef.current?.contains(event.target as Node) || event.nativeEvent.isComposing) return;
+      if (event.defaultPrevented) { event.stopPropagation(); return; }
+      if (event.key === "Escape") {
+        event.preventDefault(); event.stopPropagation();
+        if (expanded) setExpanded(false); else close();
+      } else if (event.key === "Enter") {
+        const target = event.target as HTMLElement;
+        if (!ownsEnter(target, (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey)) return;
+        event.preventDefault(); event.stopPropagation(); setExpanded(true);
+      }
+    }}>
+      <RecordContent mode={mode} embedded={embedded}>
+        <RecordHeader hasRail={Boolean(rail)} breadcrumb={breadcrumb} recordId={recordId} title={title} actions={actions} navigation={navigation ? { ...navigation, onPrevious: () => { void requestLeave(navigation.onPrevious); }, onNext: () => { void requestLeave(navigation.onNext); } } : undefined} onBack={onBack ? () => { void requestLeave(onBack); } : undefined} expanded={expanded} onExpandedChange={setExpanded} onClose={close} />
+        {banner ? <div data-slot="record-banner" className="mx-6 mt-3 shrink-0 space-y-2 empty:hidden">{banner}</div> : null}
+        <div data-slot="record-body" className="@container min-h-0 flex-1 overflow-y-auto scrollbar-subtle">
+          <div className={rail ? "grid min-h-full @[44rem]:h-full @[44rem]:min-h-0 @[44rem]:grid-cols-3" : "min-h-full"}>
+            <div data-slot="record-main" className="min-w-0 @[44rem]:col-span-2 @[44rem]:overflow-y-auto scrollbar-subtle">
+              {propertyBar ? <div data-slot="record-property-bar" className="flex flex-wrap items-center gap-1.5 border-b border-border-subtle px-6 py-2">{propertyBar}</div> : null}
+              <div data-slot="record-main-content" className="space-y-4 px-6 py-4">{children}</div>
+              {comments ? <div data-slot="record-comments" className="border-t border-border-subtle px-6 py-4">{comments}</div> : null}
+            </div>
+            {rail ? <aside aria-label="Record properties" data-slot="record-rail" className="min-w-0 border-t border-border-subtle bg-background-canvas px-4 py-2 @[44rem]:overflow-y-auto @[44rem]:border-t-0 @[44rem]:border-l scrollbar-subtle">{rail}</aside> : null}
+          </div>
+        </div>
+        {footer ? <div data-slot="record-footer-slot" className="shrink-0 border-t border-border-subtle">{footer}</div> : null}
+      </RecordContent>
+    </div>
+  );
+  return <RecordEditsContext.Provider value={{ ...edits, requestLeave, beginSubmission }}>
+    {embedded ? (isOpen ? content : null) : <Peek isOpen={isOpen} onOpenChange={(open) => { if (open) onOpenChange(true); else close(); }} aria-label={ariaLabel ?? (typeof title === "string" ? title : "Record")} widthCookie={`kit-record-${recordType}-width`} defaultWidth={defaultWidth} expanded={expanded} onExpandedChange={setExpanded}>{content}</Peek>}
+    <AlertDialog isOpen={leavePrompt !== null} onOpenChange={(open) => { if (!open && !keepLeavePrompt.current) { setLeavePrompt(null); leaving.current = false; } }} onCancel={() => { keepLeavePrompt.current = false; setLeavePrompt(null); leaving.current = false; }} title={leavePrompt?.submitting ? "Action in progress" : "Discard changes?"} description={leavePrompt?.submitting ? "The action is still running. Leaving this record will not cancel it." : "Your changes couldn't be saved. Discard them to leave this record, or keep editing and try again."} danger={!leavePrompt?.submitting} confirmLabel={leavePrompt?.submitting ? "Leave anyway" : "Discard"} cancelLabel="Keep editing" onConfirm={async () => {
+      if (!leavePrompt) return;
+      keepLeavePrompt.current = false;
+      if (leavePrompt.submitting && !await edits.flush()) {
+        keepLeavePrompt.current = true;
+        setLeavePrompt({ action: leavePrompt.action, submitting: false });
+        return;
+      }
+      const action = leavePrompt.action;
+      setLeavePrompt(null); leaving.current = false; action();
+    }} />
+  </RecordEditsContext.Provider>;
+}
+
+/** Save registration and guarded navigation for editors mounted inside a RecordDrawer. */
+export function useRecordPendingEdits() {
+  const context = useContext(RecordEditsContext);
+  if (!context) throw new Error("useRecordPendingEdits must be used inside RecordDrawer");
+  return context;
+}
+
+/** Inline property-bar group for progress or a compact summary, immediately after the chips. */
+export function RecordPropertyBarEnd({ children }: { children: ReactNode }) {
+  return <div data-slot="record-property-bar-end" className="inline-flex items-center gap-1.5">{children}</div>;
+}

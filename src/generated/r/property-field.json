@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "property-field",
+  "type": "registry:ui",
+  "title": "PropertyField",
+  "description": "Associated property label and value. Rail groups share a content-sized label column capped at 40% / 7rem, giving values the remaining width; long values wrap or expose their complete text.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "property-grid",
+    "property-number",
+    "property-select"
+  ],
+  "files": [
+    {
+      "path": "components/property-field.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-field\nimport { PropertyField } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    \"use client\";\n    \n    export default function Example() {\n      const [estimate, setEstimate] = useState<number | null>(3.5);\n      return (\n        <PropertyField label=\"Estimate\" layout=\"stacked\" icon={<Icon as={Clock} tone=\"tertiary\" />}>\n          <PropertyNumber label=\"Estimate\" value={estimate} onChange={setEstimate} suffix=\"SP\" />\n        </PropertyField>\n      );\n    }\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/property-field",
+    "import": "import { PropertyField } from \"@revido-llc/kit\";"
+  }
+}

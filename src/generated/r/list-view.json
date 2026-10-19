@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "list-view",
+  "type": "registry:ui",
+  "title": "ListView",
+  "description": "Work-item list (GridList) with 36px rows and trailing property slots.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "data-table",
+    "badge",
+    "peek"
+  ],
+  "files": [
+    {
+      "path": "components/list-view.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/list-view\nimport { ListView } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Tasks\" items={tasks} selectionMode=\"single\">\n      {(item) => (\n        <ListRow\n          id={item.id}\n          title={item.title}\n          trailing={<StatusLabel category={item.category}>{item.category}</StatusLabel>}\n        />\n      )}\n    </ListView>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/list-view",
+    "import": "import { ListView } from \"@revido-llc/kit\";"
+  }
+}

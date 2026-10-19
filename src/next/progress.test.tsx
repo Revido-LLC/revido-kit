@@ -71,6 +71,25 @@ describe("NextTopProgressBar", () => {
     expect(bar()).toBeNull();
   });
 
+  it("ignores in-app links inside a no-progress demo area", () => {
+    render(
+      <>
+        <NextTopProgressBar />
+        <div data-no-progress>
+          <a href="/elsewhere" onClick={(event) => event.preventDefault()}>Demo link</a>
+        </div>
+        <a href="/elsewhere" onClick={(event) => event.preventDefault()}>Page link</a>
+      </>,
+    );
+    fireEvent.click(screen.getByText("Demo link"));
+    act(() => vi.advanceTimersByTime(200));
+    expect(bar()).toBeNull();
+
+    fireEvent.click(screen.getByText("Page link"));
+    act(() => vi.advanceTimersByTime(200));
+    expect(bar()).not.toBeNull();
+  });
+
   it("gives up when the URL never changes", () => {
     render(<App />);
     fireEvent.click(screen.getByText("Projects"));

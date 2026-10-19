@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { Button } from "../button/button";
 import { DialogClose } from "../dialog/dialog";
 import { Popover, PopoverTrigger } from "./popover";
+import { examples } from "./popover.examples";
 
 afterEach(cleanup);
 
@@ -40,5 +41,18 @@ describe("Popover", () => {
     fireEvent.click(screen.getByRole("button", { name: "Due date" }));
     fireEvent.click(screen.getByRole("button", { name: "Done" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("saves a Quick edit selection and closes the popover", async () => {
+    const quickEdit = examples.find((example) => example.name === "Quick edit")!;
+    render(quickEdit.render());
+
+    fireEvent.click(screen.getByRole("button", { name: "Estimate: 3 pts" }));
+    expect(screen.getByRole("button", { name: "5" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "3" })).toHaveAttribute("aria-pressed", "true");
+
+    fireEvent.click(screen.getByRole("button", { name: "5" }));
+    expect(screen.getByRole("button", { name: "Estimate: 5 pts" })).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("button", { name: "5" })).toBeNull());
   });
 });

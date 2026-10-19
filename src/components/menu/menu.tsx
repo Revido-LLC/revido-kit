@@ -1,11 +1,9 @@
 "use client";
 
-import { Check, ChevronRight } from "lucide-react";
 import { useCallback, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import {
   Header,
-  Keyboard,
   Menu as AriaMenu,
   MenuItem as AriaMenuItem,
   MenuSection as AriaMenuSection,
@@ -14,7 +12,6 @@ import {
   PopoverContext,
   Separator,
   SubmenuTrigger as AriaSubmenuTrigger,
-  Text,
   type MenuItemProps as AriaMenuItemProps,
   type MenuProps as AriaMenuProps,
   type MenuSectionProps as AriaMenuSectionProps,
@@ -24,6 +21,8 @@ import {
   useSlottedContext,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { OptionItemContent } from "../option/option-item-content";
+import type { OptionLeading } from "../option/option";
 import { kitLayerStyle, popoverSurface } from "../../lib/overlay";
 
 const menuListClass = "max-h-[inherit] min-w-45 overflow-auto p-1 outline-none";
@@ -57,6 +56,12 @@ export function SubmenuTrigger(props: SubmenuTriggerProps) {
 /* ------------------------------------------------------------------------- */
 
 export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps<T>, "className"> {
+  /** Anchor for a custom trigger, such as the overflow segment in a TabList. */
+  triggerRef?: PopoverProps["triggerRef"];
+  /** Controlled visibility when using a custom trigger instead of MenuTrigger. */
+  isOpen?: boolean;
+  /** Visibility changes for a custom trigger (Escape, outside press, dismissal). */
+  onOpenChange?: PopoverProps["onOpenChange"];
   /** Popover placement relative to the trigger. Default `bottom start`. */
   placement?: PopoverProps["placement"];
   /** Distance from the trigger in px. Default 6. */
@@ -68,20 +73,23 @@ export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps
 /**
  * A list of actions or options in a popover: row actions, "more" buttons,
  * display options. Items support a leading icon, a trailing shortcut,
- * destructive tone, sections, separators, submenus and single/multiple
+ * danger tone, sections, separators, submenus and single/multiple
  * selection (`selectionMode`).
  *
  * Use inside `MenuTrigger` (or `SubmenuTrigger`); for right-click menus use
  * `ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for
  * navigation lists (use links).
  */
-export function Menu<T extends object>({ placement, offset, className, ...props }: MenuProps<T>) {
+export function Menu<T extends object>({ placement, offset, className, triggerRef, isOpen, onOpenChange, ...props }: MenuProps<T>) {
   // A SubmenuTrigger supplies its own placement ("end top") through the
   // popover context; explicit props would override it and stack the submenu
   // on top of its parent. Only root menus get the Kit defaults.
   const isSubmenu = useSlottedContext(PopoverContext)?.trigger === "SubmenuTrigger";
   return (
     <AriaPopover
+      triggerRef={triggerRef}
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
       placement={placement ?? (isSubmenu ? undefined : "bottom start")}
       offset={offset ?? (isSubmenu ? undefined : 6)}
       data-slot="menu-popover"
@@ -99,25 +107,28 @@ export function Menu<T extends object>({ placement, offset, className, ...props 
 
 export interface MenuItemProps<T extends object = object> extends Omit<AriaMenuItemProps<T>, "children" | "className"> {
   children?: ReactNode;
-  /** Leading icon (16px lucide icon). */
-  icon?: ReactNode;
+  /** Semantic leading visual, also used in selected controls. */
+  leading?: OptionLeading;
+  /** Explains why this item cannot be selected. */
+  disabledReason?: string;
   /** Trailing shortcut hint, e.g. "⌘D". Display only — bind the key elsewhere. */
   shortcut?: string;
   /** Secondary line under the label. */
   description?: ReactNode;
-  /** `destructive` tints the item red (delete, remove, archive for good). */
-  tone?: "default" | "destructive";
+  /** `danger` tints the item red (delete, remove, archive for good). */
+  tone?: "default" | "danger";
   className?: string;
 }
 
 /**
  * One action or option in a `Menu`. Plain-string children set `textValue` for
  * type-ahead; pass `textValue` yourself for rich content. Shows a check (multiple)
- * or dot (single) when the menu has a `selectionMode`.
+ * or trailing check (single) when the menu has a `selectionMode`.
  */
 export function MenuItem<T extends object>({
   children,
-  icon,
+  leading,
+  disabledReason,
   shortcut,
   description,
   tone = "default",
@@ -131,55 +142,18 @@ export function MenuItem<T extends object>({
       data-tone={tone}
       textValue={textValue ?? (typeof children === "string" ? children : undefined)}
       className={cn(
-        "group flex min-h-control-compact cursor-default select-none items-center gap-2 rounded-sm px-2 py-1",
+        "group flex min-h-control-compact cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1",
         "text-body text-foreground outline-none",
-        "hovered:bg-background-hover focused:bg-background-hover open:bg-background-hover",
-        "disabled:text-foreground-quaternary",
+        "hover:bg-background-hover focus:bg-background-hover open:bg-background-hover",
+        "disabled:cursor-not-allowed disabled:text-foreground-quaternary",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        tone === "destructive" && "text-destructive hovered:bg-destructive-subtle focused:bg-destructive-subtle",
+        tone === "danger" && "text-destructive hover:bg-destructive-subtle focus:bg-destructive-subtle",
         className,
       )}
       {...props}
     >
-      {({ selectionMode, isSelected, hasSubmenu }) => (
-        <>
-          {selectionMode !== "none" ? (
-            <span aria-hidden className="flex size-4 shrink-0 items-center justify-center">
-              {isSelected ? (
-                selectionMode === "multiple" ? (
-                  <Check />
-                ) : (
-                  <span className="size-1.5 rounded-pill bg-current" />
-                )
-              ) : null}
-            </span>
-          ) : null}
-          {icon ? (
-            <span
-              aria-hidden
-              className={cn(
-                "flex shrink-0 items-center",
-                tone === "destructive" ? "text-destructive" : "text-foreground-tertiary",
-              )}
-            >
-              {icon}
-            </span>
-          ) : null}
-          <span className="flex min-w-0 flex-1 flex-col">
-            <Text slot="label" className="truncate">
-              {children}
-            </Text>
-            {description ? (
-              <Text slot="description" className="truncate text-xs text-foreground-tertiary">
-                {description}
-              </Text>
-            ) : null}
-          </span>
-          {shortcut ? (
-            <Keyboard className="ml-auto pl-3 font-sans text-xs text-foreground-tertiary">{shortcut}</Keyboard>
-          ) : null}
-          {hasSubmenu ? <ChevronRight aria-hidden className="ml-auto text-foreground-tertiary" /> : null}
-        </>
+      {({ selectionMode, isSelected, hasSubmenu, isDisabled }) => (
+        <OptionItemContent label={children} leading={leading} description={description} shortcut={shortcut} tone={tone} selectionMode={selectionMode} isSelected={isSelected} hasSubmenu={hasSubmenu} disabledReason={isDisabled ? disabledReason : undefined} textSlots />
       )}
     </AriaMenuItem>
   );

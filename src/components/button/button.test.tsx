@@ -16,6 +16,30 @@ function RadixLikeTrigger({ children, onOpen }: { children: ReactElement; onOpen
 }
 
 describe("Button", () => {
+  it("exposes React Aria's held keyboard press for a ghost control", () => {
+    render(<Button variant="ghost">Coverage detail</Button>);
+    const button = screen.getByRole("button", { name: "Coverage detail" });
+    fireEvent.keyDown(button, { key: " " });
+    expect(button).toHaveAttribute("data-pressed", "true");
+    expect(button).toHaveClass("pressed:bg-background-active");
+    fireEvent.keyUp(button, { key: " " });
+    expect(button).not.toHaveAttribute("data-pressed");
+  });
+  it("is a toggle with aria-pressed: exposes the state, styles it, and toggles by click and keyboard", () => {
+    const onPress = vi.fn();
+    const { rerender } = render(
+      <Button variant="ghost" aria-pressed={false} onPress={onPress}>Panel</Button>,
+    );
+    const button = screen.getByRole("button", { name: "Panel", pressed: false });
+    expect(button.className).toContain("aria-pressed:bg-background-active");
+    fireEvent.click(button);
+    fireEvent.keyDown(button, { key: "Enter" });
+    fireEvent.keyUp(button, { key: "Enter" });
+    expect(onPress).toHaveBeenCalledTimes(2);
+    rerender(<Button variant="ghost" aria-pressed onPress={onPress}>Panel</Button>);
+    expect(screen.getByRole("button", { name: "Panel", pressed: true })).toBeTruthy();
+  });
+
   it("is a native button that fires onClick and onPress", () => {
     const onClick = vi.fn();
     const onPress = vi.fn();
@@ -62,8 +86,8 @@ describe("Button", () => {
   });
 
   it("maps deprecated variant names to the Kit look", () => {
-    expect(buttonVariants({ variant: "default" })).toContain("bg-primary");
-    expect(buttonVariants({ variant: "destructive" })).toContain("bg-destructive-subtle");
-    expect(buttonVariants({ size: "default" })).toContain("h-control");
+    expect(buttonVariants({ variant: "primary" })).toContain("bg-primary");
+    expect(buttonVariants({ variant: "danger" })).toContain("bg-destructive-subtle");
+    expect(buttonVariants({ size: "md" })).toContain("h-control");
   });
 });

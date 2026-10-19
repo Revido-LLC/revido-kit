@@ -21,9 +21,9 @@ import {
 } from "../field/field";
 
 const stepButtonClassName = cn(
-  "inline-flex size-5 shrink-0 cursor-default items-center justify-center rounded-sm text-foreground-tertiary outline-none",
+  "inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
   "hover:bg-background-hover hover:text-foreground pressed:bg-background-active",
-  "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:opacity-40 [&_svg]:size-3.5",
+  "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-3.5",
 );
 
 export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className" | "children" | "style">, FieldChromeProps {

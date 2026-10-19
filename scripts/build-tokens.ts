@@ -1,8 +1,8 @@
 /**
  * Generates packages/kit/src/generated/* from the token source.
  *
- *   pnpm --filter @revido/kit build          # one-off
- *   pnpm --filter @revido/kit dev            # watch: re-renders on token edits,
+ *   pnpm --filter @revido-llc/kit build          # one-off
+ *   pnpm --filter @revido-llc/kit dev            # watch: re-renders on token edits,
  *                                            # Next/Tailwind then hot-reload
  *
  * Generated files are committed so apps never depend on build order; a test
@@ -27,7 +27,8 @@ export function renderAll(): Record<string, string> {
   };
 }
 
-function write() {
+/** Write the generated token files (only those whose content changed). */
+export function writeTokens() {
   mkdirSync(out, { recursive: true });
   const changed: string[] = [];
   for (const [file, content] of Object.entries(renderAll())) {
@@ -40,4 +41,4 @@ function write() {
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-if (isMain) write();
+if (isMain) writeTokens();

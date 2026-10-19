@@ -1,5 +1,5 @@
 /**
- * @revido/kit/tokens — token source and theming API.
+ * @revido-llc/kit/tokens — token source and theming API.
  *
  * - `revidoTheme`: the default theme input.
  * - `createTheme()`: derive a client theme (usually just a new accent).
@@ -8,6 +8,10 @@
  */
 export { revidoTheme, createTheme } from "./theme";
 export { defineTokens } from "./definitions";
-export { renderTokensCss, renderThemeCss, renderTokensJson } from "./render";
-export { NEUTRAL_STEPS, ACCENT_STEPS, neutral, accent, oklch } from "./ramp";
-export type { ThemeInput, TokenDef, TokenType, Mode } from "./types";
+export { renderTokensCss, renderThemeCss, renderTokensJson, themeVariables } from "./render";
+export { contrastReport, contrastRatio, clampToSrgb, CONTRAST_PAIRS } from "./contrast";
+export type { ContrastResult } from "./contrast";
+export { hexToOklch } from "./color";
+export { NEUTRAL_STEPS, ACCENT_STEPS, SCALE_STEPS, neutral, accent, scale, scaleEntries, oklch } from "./ramp";
+export type { ScaleName } from "./ramp";
+export type { ThemeInput, MainColor, TokenDef, TokenType, Mode } from "./types";

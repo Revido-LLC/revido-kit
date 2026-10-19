@@ -43,4 +43,23 @@ describe("Slider", () => {
     expect(thumb).toHaveValue("0");
     expect(thumb).toBeDisabled();
   });
+
+  it("shows grab and grabbing cursors on the thumb", () => {
+    const { container } = render(<Slider aria-label="Level" />);
+    const thumb = container.querySelector('[data-slot="slider-thumb"]')!;
+    expect(thumb.className).toContain("cursor-grab");
+    expect(thumb.className).toContain("dragging:cursor-grabbing");
+  });
+
+  it("centres horizontal and vertical thumbs on their tracks", () => {
+    const { container, rerender } = render(<Slider aria-label="Horizontal" />);
+    const horizontal = container.querySelector('[data-slot="slider-thumb"]')!;
+    expect(horizontal.className).toContain("top-1/2");
+    expect(horizontal.className).not.toContain("top-0");
+
+    rerender(<Slider aria-label="Vertical" orientation="vertical" />);
+    const vertical = container.querySelector('[data-slot="slider-thumb"]')!;
+    expect(vertical.className).toContain("left-1/2");
+    expect(vertical.className).not.toContain("left-0");
+  });
 });

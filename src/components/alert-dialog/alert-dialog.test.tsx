@@ -9,14 +9,14 @@ afterEach(cleanup);
 
 describe("AlertDialog", () => {
   it("is an alertdialog named by its title and described by its description", () => {
-    render(<AlertDialog isOpen title="Delete project?" description="This cannot be undone." destructive />);
+    render(<AlertDialog isOpen title="Delete project?" description="This cannot be undone." danger />);
     const dialog = screen.getByRole("alertdialog", { name: "Delete project?" });
     expect(dialog).toHaveAccessibleDescription("This cannot be undone.");
     expect(document.querySelector('[data-slot="dialog-overlay"]')?.className).toContain("z-confirmation");
   });
 
-  it("uses the danger variant for destructive confirms and focuses Cancel", () => {
-    render(<AlertDialog isOpen title="Delete project?" description="Gone for good." destructive />);
+  it("uses the danger variant for danger confirms and focuses Cancel", () => {
+    render(<AlertDialog isOpen title="Delete project?" description="Gone for good." danger />);
     const confirm = screen.getByRole("button", { name: "Delete" });
     expect(confirm).toHaveAttribute("data-variant", "danger");
     expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
@@ -47,7 +47,7 @@ describe("AlertDialog", () => {
         defaultOpen
         title="Delete?"
         description="Really."
-        destructive
+        danger
         onCancel={onCancel}
         onOpenChange={onOpenChange}
         onConfirm={() => new Promise<void>((r) => (resolve = r))}
@@ -60,6 +60,42 @@ describe("AlertDialog", () => {
     await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
     expect(onOpenChange).toHaveBeenCalledWith(false);
     expect(onCancel).not.toHaveBeenCalled();
+  });
+
+  it("in hold mode confirms and closes only after the confirm button is held", async () => {
+    vi.useFakeTimers();
+    try {
+      const onConfirm = vi.fn();
+      render(
+        <AlertDialog defaultOpen danger confirmMode="hold" holdDurationMs={800} title="Delete?" description="Gone." onConfirm={onConfirm} />,
+      );
+      const confirm = screen.getByRole("button", { name: "Delete" });
+      expect(confirm).toHaveAccessibleDescription("Press and hold for 0.8 seconds to confirm.");
+      expect(document.querySelector('[data-slot="alert-dialog-hold-hint"]')).toHaveTextContent("Press and hold the button for 0.8 seconds");
+
+      // A quick key tap is not enough…
+      fireEvent.keyDown(confirm, { key: "Enter" });
+      act(() => void vi.advanceTimersByTime(400));
+      fireEvent.keyUp(confirm, { key: "Enter" });
+      act(() => void vi.advanceTimersByTime(2000));
+      expect(onConfirm).not.toHaveBeenCalled();
+      expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+
+      // …holding the full duration is.
+      fireEvent.keyDown(confirm, { key: "Enter" });
+      act(() => void vi.advanceTimersByTime(800));
+      expect(onConfirm).toHaveBeenCalledTimes(1);
+      fireEvent.keyUp(confirm, { key: "Enter" });
+    } finally {
+      vi.useRealTimers();
+    }
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+  });
+
+  it("keeps the plain click confirm by default (no hold hint)", () => {
+    render(<AlertDialog isOpen title="Delete?" description="Gone." danger />);
+    expect(document.querySelector('[data-slot="alert-dialog-hold-hint"]')).toBeNull();
+    expect(screen.getByRole("button", { name: "Delete" })).not.toHaveAccessibleDescription();
   });
 
   it("reports Escape as a cancel when controlled", () => {

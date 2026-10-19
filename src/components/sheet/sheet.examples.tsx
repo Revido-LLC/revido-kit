@@ -1,7 +1,11 @@
+"use client";
+
 import { useState } from "react";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { DialogTrigger } from "../dialog/dialog";
+import { TextField } from "../input/text-field";
 import { Sheet, SheetBody, SheetClose, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "./sheet";
 
 const SIDES = ["right", "left", "bottom"] as const;
@@ -9,16 +13,26 @@ const SIZES = ["sm", "md", "lg", "xl"] as const;
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => (
+      <DialogTrigger>
+        <Button variant="outline" size="sm">Open sheet</Button>
+        <Sheet size="sm">
+          <SheetHeader><SheetTitle>Client details</SheetTitle></SheetHeader>
+          <SheetBody>Acme Corp</SheetBody>
+          <SheetFooter><SheetClose>Close</SheetClose></SheetFooter>
+        </Sheet>
+      </DialogTrigger>
+    ),
     component: "Sheet",
     category: "overlays",
-    status: "beta",
+    status: "stable",
     description: "Side panel that springs in from an edge; modal by default, non-modal for the peek panel.",
     whenToUse: [
       "Record details or edits next to the list the user came from.",
-      "Long forms, filters and settings that need more room than a dialog.",
+      "Create / edit forms (the default home for forms), long forms, filters and settings that need more room than a dialog.",
     ],
     whenNotToUse: [
-      "Short decisions or confirmations — use Dialog / AlertDialog.",
+      "Short blocking decisions or confirmations — use Dialog / AlertDialog.",
       "Permanent navigation — use the sidebar.",
     ],
     keyboard: ["Escape — close", "Tab — cycle focus (trapped when modal)"],
@@ -49,25 +63,66 @@ export const { meta, examples } = defineExamples(
   },
   [
     {
+      name: "Form drawer",
+      description:
+        "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.",
+      render: () => (
+        <DialogTrigger>
+          <Button>New client</Button>
+          <Sheet>
+            {({ close }) => (
+              <form
+                className="contents"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  close();
+                }}
+              >
+                <SheetHeader>
+                  <SheetTitle>New client</SheetTitle>
+                  <SheetDescription>You can add contacts after creating it.</SheetDescription>
+                </SheetHeader>
+                <SheetBody>
+                  <TextField label="Name" name="name" isRequired />
+                </SheetBody>
+                <SheetFooter>
+                  <SheetClose />
+                  <Button type="submit">Create client</Button>
+                </SheetFooter>
+              </form>
+            )}
+          </Sheet>
+        </DialogTrigger>
+      ),
+      code: `<DialogTrigger>
+  <Button>New client</Button>
+  <Sheet>
+    <SheetHeader>
+      <SheetTitle>New client</SheetTitle>
+      <SheetDescription>You can add contacts after creating it.</SheetDescription>
+    </SheetHeader>
+    <SheetBody><TextField label="Name" isRequired /></SheetBody>
+    <SheetFooter>
+      <SheetClose />
+      <Button type="submit">Create client</Button>
+    </SheetFooter>
+  </Sheet>
+</DialogTrigger>`,
+    },
+    {
       name: "Sides",
       description: "Right is the default; bottom suits mobile-first flows.",
       render: () => (
-        <div className="flex flex-wrap gap-2">
-          {SIDES.map((side) => (
-            <DialogTrigger key={side}>
-              <Button variant="outline">{side}</Button>
-              <Sheet side={side}>
-                <SheetHeader>
-                  <SheetTitle>From the {side}</SheetTitle>
-                </SheetHeader>
-                <SheetBody>Sheets slide in with the panel spring.</SheetBody>
-                <SheetFooter>
-                  <SheetClose>Close</SheetClose>
-                </SheetFooter>
-              </Sheet>
-            </DialogTrigger>
-          ))}
-        </div>
+        <ExampleMatrix label="Sheet sides" rows={SIDES} columns={["Open"] as const} renderCell={(side) => (
+          <DialogTrigger>
+            <Button variant="outline">{side}</Button>
+            <Sheet side={side}>
+              <SheetHeader><SheetTitle>From the {side}</SheetTitle></SheetHeader>
+              <SheetBody>Sheets slide in with the panel spring.</SheetBody>
+              <SheetFooter><SheetClose>Close</SheetClose></SheetFooter>
+            </Sheet>
+          </DialogTrigger>
+        )} />
       ),
       code: `<DialogTrigger>
   <Button variant="outline">Filters</Button>

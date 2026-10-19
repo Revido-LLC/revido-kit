@@ -19,48 +19,40 @@ const DEFAULT_COLOR: Record<StatusCategory, string> = {
   backlog: "text-foreground-tertiary",
   todo: "text-foreground-tertiary",
   "in-progress": "text-warning",
-  "in-review": "text-primary",
-  done: "text-primary",
-  cancelled: "text-foreground-quaternary",
+  "in-review": "text-primary-text",
+  done: "text-success",
+  cancelled: "text-foreground-tertiary",
   blocked: "text-destructive",
 };
 
-/** A pie slice of the inner disc, from 12 o'clock clockwise. */
-function pie(fraction: number) {
-  const r = 3.5;
-  const angle = fraction * 2 * Math.PI;
-  const x = 7 + r * Math.sin(angle);
-  const y = 7 - r * Math.cos(angle);
-  const large = fraction > 0.5 ? 1 : 0;
-  return `M7 7 L7 ${7 - r} A${r} ${r} 0 ${large} 1 ${x.toFixed(3)} ${y.toFixed(3)} Z`;
-}
-
-function Glyph({ category, maskId }: { category: StatusCategory; maskId: string }) {
-  const ring = <circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" strokeWidth="1.5" />;
+function Glyph({ category, maskId, customColor }: { category: StatusCategory; maskId: string; customColor: boolean }) {
+  // Workflow hues can be very pale on raised surfaces. Theme foreground keeps
+  // their glyphs legible without changing the consumer's stored status colour.
+  const ink = customColor ? "color-mix(in oklab, currentColor 50%, var(--foreground))" : "currentColor";
+  const ring = <circle cx="7" cy="7" r="6" fill="none" stroke={ink} strokeWidth="1.5" />;
   switch (category) {
     case "backlog":
-      return <circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="1.4 1.74" />;
+      return <circle cx="7" cy="7" r="6" fill="none" stroke={ink} strokeWidth="1.5" strokeDasharray="1.4 1.74" />;
     case "todo":
       return ring;
     case "in-progress":
-      return (
-        <>
-          {ring}
-          <path d={pie(0.5)} fill="currentColor" />
-        </>
-      );
     case "in-review":
       return (
         <>
           {ring}
-          <path d={pie(0.75)} fill="currentColor" />
+          {/* A full-width circular stroke is a disc sector, starting at noon.
+              The inherited variable also lets a board lane supply progress. */}
+          <circle data-slot="status-progress" cx="7" cy="7" r="1.75" fill="none"
+            stroke={ink} strokeWidth="3.5" pathLength="1"
+            strokeDasharray={`var(--status-progress, ${category === "in-review" ? 0.75 : 0.5}) 1`}
+            transform="rotate(-90 7 7)" />
         </>
       );
     case "blocked":
       return (
         <>
           {ring}
-          <path d="M3 11 L11 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M4 7 H10" stroke={ink} strokeWidth="1.5" strokeLinecap="round" />
         </>
       );
     case "done":
@@ -76,7 +68,7 @@ function Glyph({ category, maskId }: { category: StatusCategory; maskId: string 
               <path d="M4.9 4.9 L9.1 9.1 M9.1 4.9 L4.9 9.1" stroke="black" strokeWidth="1.5" strokeLinecap="round" />
             )}
           </mask>
-          <circle cx="7" cy="7" r="7" fill="currentColor" mask={`url(#${maskId})`} />
+          <circle cx="7" cy="7" r="7" fill={ink} mask={`url(#${maskId})`} />
         </>
       );
   }
@@ -87,6 +79,9 @@ export interface StatusIconProps extends Omit<SVGAttributes<SVGSVGElement>, "col
   category: StatusCategory;
   /** Any CSS colour or `var(--token)`. Defaults to the category's token colour. */
   color?: string;
+  /** Filled fraction (0–1) within an active category, in workflow position order.
+   * May also be inherited from --status-progress on a containing board lane. */
+  progress?: number;
   /** Pixel size (square). Default 14. */
   size?: number;
   /** Accessible name. Omit when visible text names the status (decorative). */
@@ -99,10 +94,10 @@ export interface StatusIconProps extends Omit<SVGAttributes<SVGSVGElement>, "col
  * (filled check), cancelled (filled x), blocked (ring with a bar).
  *
  * Use it in rows, kanban cards and pickers, always next to the status name
- * (or with `label`). Pass `color` to use a workflow's own status hue. For a
+ * (or with `label`). Pass `color` for a workflow hue and `progress` for its position within a category. For a
  * labelled status use StatusLabel; for non-status chips use Badge.
  */
-export function StatusIcon({ category, color, size = 14, label, className, style, ref, ...props }: StatusIconProps) {
+export function StatusIcon({ category, color, progress, size = 14, label, className, style, ref, ...props }: StatusIconProps) {
   const maskId = `status-icon-${useId().replace(/:/g, "")}`;
   return (
     <svg
@@ -117,11 +112,11 @@ export function StatusIcon({ category, color, size = 14, label, className, style
       focusable="false"
       data-slot="status-icon"
       data-category={category}
-      className={cn("shrink-0", !color && DEFAULT_COLOR[category], className)}
-      style={color ? ({ color, ...style } as CSSProperties) : style}
+      className={cn("shrink-0", color ? "text-(--status-color)" : DEFAULT_COLOR[category], className)}
+      style={{ ...(color ? { "--status-color": color } : {}), ...(progress !== undefined ? { "--status-progress": Math.max(0, Math.min(1, progress)) } : {}), ...style } as CSSProperties}
       {...props}
     >
-      <Glyph category={category} maskId={maskId} />
+      <Glyph category={category} maskId={maskId} customColor={Boolean(color)} />
     </svg>
   );
 }
@@ -131,6 +126,8 @@ export interface StatusLabelProps extends HTMLAttributes<HTMLSpanElement> {
   category: StatusCategory;
   /** Icon colour (any CSS colour or `var(--token)`); the text stays neutral. */
   color?: string;
+  /** Filled fraction (0–1) within an active category. */
+  progress?: number;
   /** The status name, e.g. "In review". */
   children: ReactNode;
 }
@@ -139,7 +136,7 @@ export interface StatusLabelProps extends HTMLAttributes<HTMLSpanElement> {
  * Status icon + status name — the standard way to show a work item's status.
  * Colour is never the only cue: the text carries the meaning.
  */
-export function StatusLabel({ category, color, children, className, ref, ...props }: StatusLabelProps) {
+export function StatusLabel({ category, color, progress, children, className, ref, ...props }: StatusLabelProps) {
   return (
     <span
       ref={ref}
@@ -148,7 +145,7 @@ export function StatusLabel({ category, color, children, className, ref, ...prop
       className={cn("inline-flex min-w-0 items-center gap-1.5 text-body text-foreground", className)}
       {...props}
     >
-      <StatusIcon category={category} color={color} />
+      <StatusIcon category={category} color={color} progress={progress} />
       <span className="truncate">{children}</span>
     </span>
   );

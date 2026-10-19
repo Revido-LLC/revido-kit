@@ -47,7 +47,7 @@ export function TextField({
 }: TextFieldProps) {
   return (
     <AriaTextField data-slot="text-field" className={cn("flex flex-col gap-1.5", className)} {...props}>
-      {label != null && <Label>{label}</Label>}
+      {label != null && <Label isRequired={props.isRequired}>{label}</Label>}
       {multiline ? (
         <AriaTextArea
           data-slot="textarea"

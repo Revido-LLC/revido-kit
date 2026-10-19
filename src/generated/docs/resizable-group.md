@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Layout
-- Import: `import { ResizableGroup, ResizablePanel, ResizableHandle } from "@revido/kit";`
+- Import: `import { ResizableGroup, ResizablePanel, ResizableHandle } from "@revido-llc/kit";`
 - Live docs: /design/components/resizable-group
 
 Splits an area into panels the user can resize by dragging or with arrow
@@ -49,10 +49,18 @@ Persist with onLayoutChanged (fires when a drag ends) → cookie → defaultLayo
   defaultLayout={savedLayout}
   onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie("tasks-layout", layout)}
 >
-  <ResizablePanel id="list" defaultSize="60%" minSize="240px">…</ResizablePanel>
+  <ResizablePanel id="list" defaultSize="60%" minSize="200px">…</ResizablePanel>
   <ResizableHandle />
-  <ResizablePanel id="peek" minSize="280px">…</ResizablePanel>
+  <ResizablePanel id="peek" minSize="240px">…</ResizablePanel>
 </ResizableGroup>
+```
+
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<ResizableGroup><ResizablePanel>Record list</ResizablePanel><ResizableHandle /><ResizablePanel>Record details</ResizablePanel></ResizableGroup>
 ```
 
 ## Tokens
@@ -65,3 +73,43 @@ Persist with onLayoutChanged (fires when a drag ends) → cookie → defaultLayo
 ## Related
 
 - [Sheet](/design/components/sheet.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "disabled": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `resizable-group/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

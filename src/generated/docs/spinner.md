@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Feedback
-- Import: `import { Spinner } from "@revido/kit";`
+- Import: `import { Spinner } from "@revido-llc/kit";`
 - Live docs: /design/components/spinner
 
 Indeterminate activity indicator. Use inside buttons and tiny inline waits;
@@ -67,3 +67,57 @@ When visible text explains the wait, pass `label=""` so screen readers do not he
 
 - [Button](/design/components/button.md)
 - [Skeleton](/design/components/skeleton.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "description": "`sm` 14px (inside buttons), `md` 16px, `lg` 24px.",
+      "default": "md"
+    },
+    "label": {
+      "type": "string",
+      "description": "Accessible name. Pass \"\" when a visible label already explains the wait.",
+      "default": "Loading"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `spinner/sizes#sm` — sm (14px) sits inside buttons; md (16px) inline; lg (24px) only in empty panels that wait on a single fetch.
+- `spinner/sizes#spinner` — sm (14px) sits inside buttons; md (16px) inline; lg (24px) only in empty panels that wait on a single fetch.
+- `spinner/sizes#lg` — sm (14px) sits inside buttons; md (16px) inline; lg (24px) only in empty panels that wait on a single fetch.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

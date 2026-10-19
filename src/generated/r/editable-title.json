@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "editable-title",
+  "type": "registry:ui",
+  "title": "EditableTitle",
+  "description": "Inline record title — always-on input or click-to-edit for peek headers.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "sheet",
+    "peek"
+  ],
+  "files": [
+    {
+      "path": "components/editable-title.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/editable-title\nimport { EditableTitle } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <EditableTitle mode=\"clickToEdit\" value={name} onChange={setName} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/editable-title",
+    "import": "import { EditableTitle } from \"@revido-llc/kit\";"
+  }
+}

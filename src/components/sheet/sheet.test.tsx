@@ -2,9 +2,10 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { domAnimation, LazyMotion, MotionGlobalConfig } from "motion/react";
 import type { ReactNode } from "react";
-import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
 import { DialogTrigger } from "../dialog/dialog";
+import { Select } from "../select/select";
 import { Sheet, SheetBody, SheetClose, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "./sheet";
 
 beforeAll(() => {
@@ -116,6 +117,71 @@ describe("Sheet", () => {
       );
       fireEvent.pointerDown(screen.getByRole("button", { name: "Outside" }));
       await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    });
+
+    it("stays open when the outside target is a portaled listbox", async () => {
+      render(
+        <Motion>
+          <div data-slot="popover-content" role="listbox">
+            <button type="button">Portaled option</button>
+          </div>
+          <Sheet modal={false} isDismissable defaultOpen aria-label="Peek">
+            Peek
+          </Sheet>
+        </Motion>,
+      );
+      fireEvent.pointerDown(screen.getByRole("button", { name: "Portaled option" }));
+      expect(screen.getByRole("dialog", { name: "Peek" })).toBeInTheDocument();
+    });
+  });
+
+  describe("nested select", () => {
+    it("keeps the sheet open when a nested select closes via sheet-chrome click under body pointer-lock", async () => {
+      const onOpenChange = vi.fn();
+      render(
+        <Motion>
+          <Sheet isOpen onOpenChange={onOpenChange} aria-label="New Project">
+            <SheetHeader>
+              <SheetTitle>New Project</SheetTitle>
+            </SheetHeader>
+            <SheetBody>
+              <Select
+                aria-label="Deal"
+                items={[
+                  { id: "a", label: "Acme Mobile App" },
+                  { id: "b", label: "Beta Launch" },
+                ]}
+              />
+            </SheetBody>
+          </Sheet>
+        </Motion>,
+      );
+
+      const trigger = screen.getByRole("button", { name: /Deal/ });
+      fireEvent.keyDown(trigger, { key: "ArrowDown" });
+      fireEvent.keyUp(trigger, { key: "ArrowDown" });
+      expect(screen.getByRole("listbox")).toBeInTheDocument();
+
+      // Simulate a nested Radix modal popover: body pointer-events none makes
+      // chrome clicks miss the panel and land on documentElement.
+      document.body.style.pointerEvents = "none";
+      fireEvent.pointerDown(document.documentElement);
+      document.body.style.pointerEvents = "";
+
+      expect(screen.getByRole("dialog", { name: "New Project" })).toBeInTheDocument();
+      expect(onOpenChange).not.toHaveBeenCalledWith(false);
+    });
+
+    it("keeps the panel pointer-events auto so nested modal popovers can hit sheet chrome", () => {
+      render(
+        <Motion>
+          <Sheet defaultOpen aria-label="Form">
+            Body
+          </Sheet>
+        </Motion>,
+      );
+      expect(document.querySelector('[data-slot="sheet-panel"]')?.className).toContain("pointer-events-auto");
+      expect(document.querySelector('[data-slot="sheet-overlay"]')?.className).toContain("pointer-events-auto");
     });
   });
 });

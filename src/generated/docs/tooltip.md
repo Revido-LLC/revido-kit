@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Overlays
-- Import: `import { Tooltip } from "@revido/kit";`
+- Import: `import { Tooltip } from "@revido-llc/kit";`
 - Live docs: /design/components/tooltip
 
 A short text hint for an icon-only or truncated control, optionally with its
@@ -56,6 +56,14 @@ Opens after 500ms of hover, instantly on keyboard focus.
 </Tooltip>
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<Tooltip content="Open draft"><Button>Open</Button></Tooltip>
+```
+
 ## Tokens
 
 - `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
@@ -68,3 +76,120 @@ Opens after 500ms of hover, instantly on keyboard focus.
 - [Kbd](/design/components/kbd.md)
 - [Button](/design/components/button.md)
 - [Popover](/design/components/popover.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`, `content`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node",
+      "description": "The trigger: a Kit `Button` (or any focusable React Aria element)."
+    },
+    "content": {
+      "x-kit": "node",
+      "description": "Short label shown in the tooltip."
+    },
+    "shortcut": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ],
+      "description": "Keyboard shortcut rendered as keys after the label, e.g. `[\"⌘\", \"K\"]` or `\"E\"`."
+    },
+    "placement": {
+      "type": "string",
+      "enum": [
+        "top",
+        "end",
+        "bottom",
+        "bottom left",
+        "bottom right",
+        "bottom start",
+        "bottom end",
+        "top left",
+        "top right",
+        "top start",
+        "top end",
+        "left",
+        "left top",
+        "left bottom",
+        "start",
+        "start top",
+        "start bottom",
+        "right",
+        "right top",
+        "right bottom",
+        "end top",
+        "end bottom"
+      ],
+      "description": "Default `top`.",
+      "default": "top"
+    },
+    "delay": {
+      "type": "number",
+      "description": "Hover delay before opening, ms. Default 500 (keyboard focus opens immediately).",
+      "default": 500
+    },
+    "closeDelay": {
+      "type": "number",
+      "description": "Delay before closing, ms. Default 0.",
+      "default": 0
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isOpen": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "children",
+    "content"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `tooltip/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.

@@ -2,9 +2,9 @@
 
 > Inline text link through the Kit router; external URLs open in a new tab with ↗.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Navigation
-- Import: `import { Link } from "@revido/kit";`
+- Import: `import { Link } from "@revido-llc/kit";`
 - Live docs: /design/components/link
 
 Inline text navigation. In-app hrefs go through the Kit router (client-side
@@ -76,3 +76,67 @@ Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.
 
 - [Button](/design/components/button.md)
 - [Breadcrumbs](/design/components/breadcrumbs.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle"
+      ],
+      "description": "`default` cobalt text; `subtle` secondary text for dense UI and metadata.",
+      "default": "default"
+    },
+    "external": {
+      "type": "boolean",
+      "description": "Opens in a new tab with `rel=\"noopener noreferrer\"` and a ↗ icon.\nDefaults to true for absolute `http(s)://` hrefs."
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "rel": {
+      "type": "string"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "target": {
+      "type": "string"
+    },
+    "href": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `link/variants#default` — Variants
+- `link/variants#subtle` — Variants
+- `link/external` — Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

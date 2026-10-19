@@ -1,11 +1,19 @@
+"use client";
+
+import { FilterChips } from "./filter-bar";
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
-import { FilterBar, type FilterValue } from "./filter-bar";
+import { FilterBar, FilterButton, type FilterValue } from "./filter-bar";
 import { DEMO_FIELDS, ViewControlsDemo } from "./view-controls.demo";
 
 function InlineBar({ initial = {} }: { initial?: FilterValue }) {
   const [value, setValue] = useState<FilterValue>(initial);
   return <FilterBar fields={DEMO_FIELDS} value={value} onChange={setValue} />;
+}
+
+function FilterPreview() {
+  const [value, setValue] = useState<FilterValue>({});
+  return <FilterButton fields={DEMO_FIELDS} value={value} onChange={setValue} />;
 }
 
 const ACTIVE: FilterValue = {
@@ -15,9 +23,10 @@ const ACTIVE: FilterValue = {
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <FilterPreview />,
     component: "FilterBar",
     category: "navigation",
-    status: "beta",
+    status: "stable",
     description: "Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters.",
     whenToUse: [
       "Narrowing a list or board by properties (status, assignee, priority…).",
@@ -60,7 +69,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Nothing applied",
-      description: "Quiet ghost buttons and no chip row: the default view.",
+      description: "Plain outlined buttons and no chip row: the default view.",
       render: () => <ViewControlsDemo />,
       code: `<FilterButton fields={fields} value={{}} onChange={setFilters} />`,
     },
@@ -70,5 +79,9 @@ export const { meta, examples } = defineExamples(
       render: () => <InlineBar initial={ACTIVE} />,
       code: `<FilterBar fields={fields} value={filters} onChange={setFilters} />`,
     },
+
+    { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<FilterBar fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} onChange={() => {}} />), code: "<FilterBar fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />" },
+    { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<FilterButton fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} onChange={() => {}} />), code: "<FilterButton fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />" },
+    { name: "Literal anatomy 3", description: "Static component anatomy; bind events in the consuming app.", render: () => (<FilterChips fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} onChange={() => {}} />), code: "<FilterChips fields={[{ id: \"status\", label: \"Status\", options: [{ value: \"open\", label: \"Open\" }] }]} value={{}} />" },
   ],
 );

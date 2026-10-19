@@ -1,9 +1,15 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Breadcrumbs } from "./breadcrumbs";
 
 afterEach(cleanup);
+
+const press = (el: HTMLElement) => {
+  fireEvent.pointerDown(el, { pointerType: "mouse", button: 0, pointerId: 1 });
+  fireEvent.pointerUp(el, { pointerType: "mouse", button: 0, pointerId: 1 });
+  fireEvent.click(el);
+};
 
 const SHORT = [
   { label: "Projects", href: "/dash/projects" },
@@ -21,6 +27,43 @@ const LONG = [
 ];
 
 describe("Breadcrumbs", () => {
+  it("discloses a clipped record UUID on the current crumb container", () => {
+    const id = "12345678-1234-4234-8234-123456789abc";
+    render(<Breadcrumbs items={[{ label: "A long project name" }, { label: id }]} />);
+    expect(screen.getByText(id).closest("[title]")).toHaveAttribute("title", id);
+  });
+  it("breadcrumb items can act in place", () => {
+    const onAction = vi.fn();
+    render(<Breadcrumbs items={[{ label: "Acme", href: "/p" }, { label: "Messaging", onAction }, { label: "ACME-8" }]} />);
+    press(screen.getByRole("button", { name: "Messaging" }));
+    expect(onAction).toHaveBeenCalledOnce();
+  });
+
+  it.each(["Enter", " "])("activates an in-place ancestor with the %s key", (key) => {
+    const onAction = vi.fn();
+    render(<Breadcrumbs items={[{ label: "Messaging", onAction }, { label: "ACME-8" }]} />);
+    const crumb = screen.getByRole("button", { name: "Messaging" });
+    fireEvent.keyDown(crumb, { key });
+    fireEvent.keyUp(crumb, { key });
+    expect(onAction).toHaveBeenCalledOnce();
+    expect(screen.getByRole("link", { name: "ACME-8" })).toHaveAttribute("aria-current", "page");
+  });
+
+  it("keeps in-place actions working in the overflow menu", () => {
+    const onAction = vi.fn();
+    render(<Breadcrumbs items={[LONG[0]!, { label: "Acme", onAction }, ...LONG.slice(2)]} />);
+    fireEvent.click(screen.getByRole("button", { name: "Show hidden breadcrumbs" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Acme" }));
+    expect(onAction).toHaveBeenCalledOnce();
+  });
+
+  it("uses href navigation when an item has both href and onAction", () => {
+    const onAction = vi.fn();
+    render(<Breadcrumbs items={[{ label: "Messaging", href: "/project", onAction }, { label: "ACME-8" }]} />);
+    expect(screen.getByRole("link", { name: "Messaging" })).toHaveAttribute("href", "/project");
+    expect(screen.queryByRole("button", { name: "Messaging" })).toBeNull();
+  });
+
   it("renders a navigation landmark with links and a current page", () => {
     render(<Breadcrumbs items={SHORT} />);
     const nav = screen.getByRole("navigation", { name: "Breadcrumbs" });
@@ -46,5 +89,26 @@ describe("Breadcrumbs", () => {
     const items = within(screen.getByRole("menu")).getAllByRole("menuitem");
     expect(items.map((item) => item.textContent)).toEqual(["Acme", "Projects", "Website"]);
     expect(items[0]).toHaveAttribute("href", "/dash/clients/1");
+    for (const item of items) {
+      expect(item.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
+      expect(item.querySelector('[data-slot="option-label"]')).toHaveClass("truncate");
+    }
+  });
+
+  it("gives ancestors hover and press backgrounds and keeps the current page plain", () => {
+    render(<Breadcrumbs items={SHORT} />);
+    const link = screen.getByRole("link", { name: "Projects" });
+    expect(link).toHaveClass("hover:bg-background-hover", "pressed:bg-background-active", "rounded-pill");
+    expect(screen.getByRole("link", { name: "Tasks" })).toHaveAttribute("aria-current", "page");
+  });
+
+  it("keeps every item a link when the trail holds only ancestors", () => {
+    render(<Breadcrumbs endsAtCurrent={false} items={[{ label: "Projects", href: "/dash/projects" }]} />);
+    const link = screen.getByRole("link", { name: "Projects" });
+    expect(link).toHaveAttribute("href", "/dash/projects");
+    expect(link).not.toHaveAttribute("aria-current");
+    expect(link).not.toHaveAttribute("aria-disabled");
+    // The separator before the page's own title follows the last ancestor.
+    expect(link.parentElement?.querySelector("svg")).not.toBeNull();
   });
 });

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "Pill-shaped label: a soft tint plus text for a category, count or state.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "kbd"
+  ],
+  "files": [
+    {
+      "path": "components/badge.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/badge\nimport { Badge } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Badge tone=\"success\">Paid</Badge>\n    <Badge tone=\"warning\" variant=\"outline\">Due soon</Badge>\n    <Badge tone=\"danger\" variant=\"dot\">Overdue</Badge>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/badge",
+    "import": "import { Badge } from \"@revido-llc/kit\";"
+  }
+}

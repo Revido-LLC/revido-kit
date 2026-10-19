@@ -12,11 +12,11 @@ const STATUSES: SelectItems = [
     id: "open",
     title: "Open",
     items: [
-      { id: "todo", label: "To do", dot: "var(--foreground-tertiary)" },
-      { id: "doing", label: "In progress", dot: "var(--warning)", description: "Someone is on it" },
+      { id: "todo", label: "To do", leading: { kind: "status", category: "todo" } },
+      { id: "doing", label: "In progress", leading: { kind: "status", category: "in-progress" }, description: "Someone is on it" },
     ],
   },
-  { id: "closed", title: "Closed", items: [{ id: "done", label: "Done", dot: "var(--success)" }] },
+  { id: "closed", title: "Closed", items: [{ id: "done", label: "Done", leading: { kind: "status", category: "done" } }] },
 ];
 
 function open(name: string) {
@@ -27,6 +27,81 @@ function open(name: string) {
 }
 
 describe("Select", () => {
+  it.each(["mouse", "touch"])("commits a real %s press exactly once", (pointerType) => {
+    const onSelectionChange = vi.fn();
+    render(<Select label="Status" items={[{ id: "doing", label: "Doing" }]} onSelectionChange={onSelectionChange} />);
+    open("Status");
+    expect(onSelectionChange).not.toHaveBeenCalled();
+    const option = screen.getByRole("option", { name: "Doing" });
+    const init = { pointerType, pointerId: 1, button: 0, buttons: 1, width: 1, height: 1, clientX: 1, clientY: 1 };
+    fireEvent.pointerDown(option, init);
+    fireEvent.pointerUp(option, { ...init, buttons: 0 });
+    fireEvent.click(option, { ...init, detail: 1, buttons: 0 });
+    expect(onSelectionChange).toHaveBeenCalledExactlyOnceWith("doing");
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  it("forwards role metadata to list rows and omits it from the selected value", () => {
+    render(<Select label="Owner" defaultSelectedKey="ada" items={[{ id: "ada", label: "Ada", meta: "QA" }]} />);
+    expect(screen.queryByText("QA")).toBeNull();
+    const option = within(open("Owner")).getByRole("option", { name: "Ada" });
+    expect(option).toHaveAccessibleDescription("QA");
+    const chip = option.querySelector('[data-slot="badge"]');
+    expect(chip).toHaveTextContent("QA");
+    expect(chip).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("announces the role exactly once beside existing option descriptions", () => {
+    render(<Select label="Owner" items={[{ id: "ada", label: "Ada", meta: "QA", description: "ada@revido.co", isDisabled: true, disabledReason: "Unavailable this week" }]} />);
+    const option = within(open("Owner")).getByRole("option", { name: "Ada" });
+    expect(option).toHaveAccessibleDescription("ada@revido.co Unavailable this week QA");
+    const describedBy = option.getAttribute("aria-describedby")!.split(" ").map((id) => document.getElementById(id)?.textContent).join(" ");
+    expect(describedBy.match(/QA/g)).toHaveLength(1);
+  });
+  it("uses the same status leading in its selected value and option, with one trailing check", () => {
+    render(<Select label="Status" items={STATUSES} defaultSelectedKey="doing" />);
+    const trigger = screen.getByRole("button", { name: /Status/ });
+    const triggerLead = trigger.querySelector('[data-slot="option-leading"]');
+    expect(triggerLead).toHaveClass("size-4");
+    expect(triggerLead).toHaveAttribute("data-kind", "status");
+    expect(triggerLead?.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
+    const item = within(open("Status")).getByRole("option", { name: /In progress/ });
+    const content = item.querySelector('[data-slot="option-item-content"]');
+    const leading = content?.querySelector('[data-slot="option-leading"]');
+    expect(leading).toHaveClass("size-4");
+    expect(leading).toHaveAttribute("data-kind", "status");
+    expect(leading?.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
+    expect(content?.querySelector('[data-slot="option-description"]')).toHaveTextContent("Someone is on it");
+    expect(content?.querySelectorAll('[data-slot="option-selection"]')).toHaveLength(1);
+    const selection = content?.querySelector('[data-slot="option-selection"]');
+    expect(selection).toHaveAttribute("data-mode", "single");
+    expect(selection?.previousElementSibling).not.toBeNull();
+    expect(content?.lastElementChild).toBe(selection);
+  });
+
+  it("explains a disabled option and prevents it being selected", () => {
+    const onSelectionChange = vi.fn();
+    render(<Select label="Status" items={[{ id: "blocked", label: "Blocked", leading: { kind: "status", category: "blocked" }, isDisabled: true, disabledReason: "Resolve dependencies first" }]} onSelectionChange={onSelectionChange} />);
+    const option = within(open("Status")).getByRole("option", { name: /Blocked/ });
+    expect(option).toHaveAttribute("aria-disabled", "true");
+    expect(option).toHaveAccessibleDescription("Resolve dependencies first");
+    fireEvent.click(option);
+    expect(onSelectionChange).not.toHaveBeenCalled();
+  });
+
+  it("exposes the reason when the parent disables an otherwise enabled option", () => {
+    const onSelectionChange = vi.fn();
+    render(<Select label="Status" disabledKeys={["done"]} items={[
+      { id: "todo", label: "To do" },
+      { id: "done", label: "Done", isDisabled: false, disabledReason: "Complete the tasks first" },
+    ]} onSelectionChange={onSelectionChange} />);
+    const done = within(open("Status")).getByRole("option", { name: "Done" });
+    expect(done).toHaveAttribute("aria-disabled", "true");
+    expect(done).toHaveAccessibleDescription("Complete the tasks first");
+    fireEvent.click(done);
+    expect(onSelectionChange).not.toHaveBeenCalled();
+  });
+
   it("shows the placeholder, opens a sectioned list and selects with the keyboard", () => {
     const onSelectionChange = vi.fn();
     render(<Select label="Status" items={STATUSES} onSelectionChange={onSelectionChange} />);
@@ -39,7 +114,7 @@ describe("Select", () => {
     fireEvent.click(within(listbox).getByRole("option", { name: /In progress/ }));
     expect(onSelectionChange).toHaveBeenCalledWith("doing");
     expect(screen.getByRole("button", { name: /Status/ })).toHaveTextContent("In progress");
-    expect(screen.getByRole("button", { name: /Status/ }).querySelector('[data-slot="select-dot"]')).not.toBeNull();
+    expect(screen.getByRole("button", { name: /Status/ }).querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
   });
 
   it("is controlled through selectedKey", () => {
@@ -59,12 +134,22 @@ describe("Select", () => {
     render(
       <Select aria-label="Priority" defaultSelectedKey="high" size="compact">
         <SelectSection title="Priority">
-          <SelectItem id="high">High</SelectItem>
-          <SelectItem id="low">Low</SelectItem>
+          <SelectItem id="high" leading={{ kind: "priority", level: "high" }}>High</SelectItem>
+          <SelectItem id="low" leading={{ kind: "priority", level: "low" }}>Low</SelectItem>
         </SelectSection>
       </Select>,
     );
     expect(screen.getByRole("button", { name: /Priority/ })).toHaveTextContent("High");
     expect(screen.getByRole("button", { name: /Priority/ }).className).toContain("h-control-compact");
+    expect(screen.getByRole("button", { name: /Priority/ }).querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "priority");
+    const selected = within(open("Priority")).getByRole("option", { name: "High" });
+    expect(selected.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "priority");
+  });
+
+  it("accepts shared option sections with label and options", () => {
+    render(<Select label="Status" items={[{ id: "active", label: "Active", options: [{ id: "doing", label: "In progress", leading: { kind: "status", category: "in-progress" } }] }]} />);
+    const listbox = open("Status");
+    expect(within(listbox).getByRole("group", { name: "Active" })).toBeInTheDocument();
+    expect(within(listbox).getByRole("option", { name: "In progress" }).querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
   });
 });

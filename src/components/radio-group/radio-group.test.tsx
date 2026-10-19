@@ -36,7 +36,7 @@ describe("RadioGroup", () => {
             setValue(next);
             onValueChange(next);
           }}
-          className="space-y-2"
+          className="gap-2"
         >
           <div>
             <RadioGroupItem value="create" id="dest-create" className="mt-0.5" />
@@ -52,7 +52,7 @@ describe("RadioGroup", () => {
     render(<Controlled />);
     const group = screen.getByRole("radiogroup");
     expect(group.className).toContain("grid");
-    expect(group.className).toContain("space-y-2");
+    expect(group.className).toContain("gap-2");
     expect(screen.getByRole("radio", { name: "Create new project" })).toBeChecked();
     fireEvent.click(screen.getByText("Add to existing project"));
     expect(onValueChange).toHaveBeenCalledWith("existing");

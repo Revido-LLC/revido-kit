@@ -1,3 +1,5 @@
+"use client";
+
 import { Archive, Copy, Ellipsis, Pencil, Trash2 } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
@@ -14,9 +16,20 @@ import {
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => (
+      <MenuTrigger>
+        <Button variant="outline" size="sm">Actions</Button>
+        <Menu aria-label="Record actions">
+          <MenuItem leading={{ kind: "icon", icon: <Pencil /> }}>Edit</MenuItem>
+          <MenuItem leading={{ kind: "icon", icon: <Copy /> }}>Duplicate</MenuItem>
+          <MenuSeparator />
+          <MenuItem leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
+        </Menu>
+      </MenuTrigger>
+    ),
     component: "Menu",
     category: "overlays",
-    status: "beta",
+    status: "stable",
     description: "Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.",
     whenToUse: [
       "Row and record actions behind a \"more\" button.",
@@ -44,14 +57,14 @@ export const { meta, examples } = defineExamples(
       <MenuTrigger>
         <Button variant="outline">Actions</Button>
         <Menu placement={placement as "bottom start"}>
-          <MenuItem icon={<Pencil />} shortcut="E">
+          <MenuItem leading={{ kind: "icon", icon: <Pencil /> }} shortcut="E">
             Edit
           </MenuItem>
-          <MenuItem icon={<Copy />} shortcut="⌘D">
+          <MenuItem leading={{ kind: "icon", icon: <Copy /> }} shortcut="⌘D">
             Duplicate
           </MenuItem>
           <MenuSeparator />
-          <MenuItem icon={<Trash2 />} tone="destructive">
+          <MenuItem leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">
             Delete
           </MenuItem>
         </Menu>
@@ -68,21 +81,21 @@ export const { meta, examples } = defineExamples(
             <Ellipsis />
           </Button>
           <Menu>
-            <MenuItem icon={<Pencil />} shortcut="E">
+            <MenuItem leading={{ kind: "icon", icon: <Pencil /> }} shortcut="E">
               Edit
             </MenuItem>
-            <MenuItem icon={<Copy />} shortcut="⌘D">
+            <MenuItem leading={{ kind: "icon", icon: <Copy /> }} shortcut="⌘D">
               Duplicate
             </MenuItem>
             <SubmenuTrigger>
-              <MenuItem icon={<Archive />}>Move to</MenuItem>
+              <MenuItem leading={{ kind: "icon", icon: <Archive /> }}>Move to</MenuItem>
               <Menu>
                 <MenuItem>Website redesign</MenuItem>
                 <MenuItem>Mobile app</MenuItem>
               </Menu>
             </SubmenuTrigger>
             <MenuSeparator />
-            <MenuItem icon={<Trash2 />} tone="destructive">
+            <MenuItem leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">
               Delete
             </MenuItem>
           </Menu>
@@ -91,19 +104,34 @@ export const { meta, examples } = defineExamples(
       code: `<MenuTrigger>
   <Button variant="ghost" size="icon" aria-label="More actions"><Ellipsis /></Button>
   <Menu onAction={(key) => run(key)}>
-    <MenuItem id="edit" icon={<Pencil />} shortcut="E">Edit</MenuItem>
+    <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }} shortcut="E">Edit</MenuItem>
     <SubmenuTrigger>
       <MenuItem>Move to</MenuItem>
       <Menu>…</Menu>
     </SubmenuTrigger>
     <MenuSeparator />
-    <MenuItem id="delete" icon={<Trash2 />} tone="destructive">Delete</MenuItem>
+    <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
   </Menu>
 </MenuTrigger>`,
     },
     {
+      name: "Icon labels",
+      description: "Use `leading` for shared option icons. Rich children also stay on one line and keep text truncation.",
+      render: () => (
+        <MenuTrigger>
+          <Button variant="outline">Sections</Button>
+          <Menu aria-label="Sections">
+            <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }}>Edit</MenuItem>
+            <MenuItem id="copy" leading={{ kind: "icon", icon: <Copy /> }}>Copy link</MenuItem>
+          </Menu>
+        </MenuTrigger>
+      ),
+      code: `<MenuItem leading={{ kind: "icon", icon: <Pencil /> }}>Edit</MenuItem>
+<MenuItem leading={{ kind: "icon", icon: <Copy /> }}>Copy link</MenuItem>`,
+    },
+    {
       name: "Selection",
-      description: "Single (dot) and multiple (check) selection per section.",
+      description: "Single selection uses a trailing check; multiple selection uses a leading checkbox, per section.",
       render: () => (
         <MenuTrigger>
           <Button variant="outline" size="sm">
@@ -139,6 +167,9 @@ export const { meta, examples } = defineExamples(
   <MenuItem id="open">Open</MenuItem>
 </ContextMenu>`,
     },
+
+    { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<MenuTrigger><Button variant="outline">Actions</Button><Menu aria-label="Draft actions"><MenuSection title="Draft"><MenuItem id="open">Open</MenuItem></MenuSection><MenuSeparator /><SubmenuTrigger><MenuItem id="more">More</MenuItem><Menu aria-label="More actions"><MenuItem id="archive">Archive</MenuItem></Menu></SubmenuTrigger></Menu></MenuTrigger>), code: "<MenuTrigger><Button variant=\"outline\">Actions</Button><Menu aria-label=\"Draft actions\"><MenuSection title=\"Draft\"><MenuItem id=\"open\">Open</MenuItem></MenuSection><MenuSeparator /><SubmenuTrigger><MenuItem id=\"more\">More</MenuItem><Menu aria-label=\"More actions\"><MenuItem id=\"archive\">Archive</MenuItem></Menu></SubmenuTrigger></Menu></MenuTrigger>" },
+    { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ContextMenu position={null} onClose={() => {}}><MenuItem id="open">Open</MenuItem></ContextMenu>), code: "<ContextMenu position={{ x: 0, y: 0 }}><MenuItem id=\"open\">Open</MenuItem></ContextMenu>" },
   ],
 );
 
@@ -153,10 +184,10 @@ function ContextMenuExample() {
         Right-click here
       </div>
       <ContextMenu {...menu.menuProps}>
-        <MenuItem icon={<Pencil />}>Open</MenuItem>
-        <MenuItem icon={<Copy />}>Copy link</MenuItem>
+        <MenuItem leading={{ kind: "icon", icon: <Pencil /> }}>Open</MenuItem>
+        <MenuItem leading={{ kind: "icon", icon: <Copy /> }}>Copy link</MenuItem>
         <MenuSeparator />
-        <MenuItem icon={<Trash2 />} tone="destructive">
+        <MenuItem leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">
           Delete
         </MenuItem>
       </ContextMenu>

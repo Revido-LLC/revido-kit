@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "editor",
+  "type": "registry:ui",
+  "title": "Editor",
+  "description": "Selection formatting, project-configured references, inline media and / commands with canonical JSON and portable derived Markdown; no fixed toolbar.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "popover",
+    "toolbar",
+    "menu",
+    "avatar",
+    "badge",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "components/editor.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/editor\nimport { Editor } from \"@revido-llc/kit/editor\";\n\nexport function Example() {\n  return (\n    <Editor aria-label=\"Description\" defaultMarkdown={legacyMarkdown} onChange={({ json, markdown }) => save({ json, markdown })} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "/design/components/editor",
+    "import": "import { Editor } from \"@revido-llc/kit/editor\";"
+  }
+}

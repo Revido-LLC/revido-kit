@@ -148,8 +148,9 @@ export function Radio({ ref, className, children, disabled, isDisabled, descript
     <RadioField
       {...props}
       isDisabled={isDisabled ?? disabled}
-      // Layout-transparent unless there is help text (keeps the Radix-era layout).
-      className={description && hasLabel ? "flex flex-col gap-0.5" : "contents"}
+      // Labelled fields must generate a box so parent `gap` / sibling spacing
+      // applies. Bare radios stay `contents` so the circle is the flex/grid item.
+      className={hasLabel ? "flex flex-col gap-0.5" : "contents"}
     >
       <RadioButton
         {...data}
@@ -159,11 +160,11 @@ export function Radio({ ref, className, children, disabled, isDisabled, descript
         className={(state) =>
           hasLabel
             ? cn(
-                "inline-flex w-fit cursor-default items-center gap-2 text-body text-foreground",
+                "relative inline-flex w-fit cursor-pointer items-center gap-2 text-body text-foreground",
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
                 className,
               )
-            : cn(radioCircleClassName(state), state.isDisabled && "cursor-not-allowed", className)
+            : cn(radioCircleClassName(state), "relative cursor-pointer", state.isDisabled && "cursor-not-allowed", className)
         }
       >
         {(state) =>

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "work-item-row",
+  "type": "registry:ui",
+  "title": "WorkItemRow",
+  "description": "Related work items with fixed estimate, progress, status, assignee and priority columns, inline rename and independent controls.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "inline-add-row",
+    "option",
+    "status-icon",
+    "avatar",
+    "progress-pill",
+    "property-select"
+  ],
+  "files": [
+    {
+      "path": "components/work-item-row.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/work-item-row\nimport { WorkItemRow } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <WorkItemList aria-label=\"Tasks\" compact>\n      <WorkItemRow item={task} identifier={task.display_id} onOpen={openTask}\n        onNameChange={renameTask} leading={<PropertySelect label=\"Status\" presentation=\"icon\" size=\"xs\" {...statusProps} />}\n        metadata={<ProgressPill variant=\"ghost\" value={40} />} actions={quickIconControls} actionsAlwaysVisible />\n      <InlineAddRow label=\"Add task\" onCreate={createTask} />\n    </WorkItemList>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/work-item-row",
+    "import": "import { WorkItemRow } from \"@revido-llc/kit\";"
+  }
+}

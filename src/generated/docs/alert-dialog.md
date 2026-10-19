@@ -1,10 +1,10 @@
 # AlertDialog
 
-> Confirmation dialog (role alertdialog) with a required title and description; `destructive` for irreversible actions.
+> Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Overlays
-- Import: `import { AlertDialog } from "@revido/kit";`
+- Import: `import { AlertDialog } from "@revido-llc/kit";`
 - Live docs: /design/components/alert-dialog
 
 Confirmation dialog (`role="alertdialog"`) for decisions that need an
@@ -28,6 +28,7 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 
 - Escape — cancel
 - Tab — move between Cancel and Confirm (Cancel is focused first)
+- Hold to confirm: hold Space or Enter on the confirm button for the full duration; release early to cancel
 
 ## Props
 
@@ -38,9 +39,11 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 | `cancelLabel` | `ReactNode` | `"Cancel"` | Cancel button label. Default "Cancel". |
 | `children` | `ReactNode` |  | Optional extra content (e.g. a list of affected items). |
 | `className` | `string` |  |  |
-| `confirmLabel` | `ReactNode` |  | Confirm button label. Default "Confirm" ("Delete" when `destructive`). |
+| `confirmLabel` | `ReactNode` |  | Confirm button label. Default "Confirm" ("Delete" when `danger`). |
+| `confirmMode` | `"click" \| "hold"` | `"click"` | How the confirm button is activated. `click` (default) is a normal press; `hold` requires pressing and holding it for `holdDurationMs` while a fill shows progress (or holding Space/Enter) — for irreversible actions like Delete. Releasing early cancels. Screen-reader activation (no hold possible) confirms immediately. |
+| `danger` | `boolean` | `false` | Irreversible action: the confirm button uses the `danger` variant. |
 | `defaultOpen` | `boolean` |  |  |
-| `destructive` | `boolean` | `false` | Irreversible action: the confirm button uses the `danger` variant. |
+| `holdDurationMs` | `number` | `1200` | Hold time in milliseconds for `confirmMode="hold"`. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
 | `onCancel` | `(() => void)` |  | Runs when the user cancels: the Cancel button, or Escape when controlled with `isOpen`. Inside a `DialogTrigger`, Escape is reported by the trigger's `onOpenChange`. |
 | `onConfirm` | `(() => void \| Promise<unknown>)` |  | Runs on confirm. Return a promise to keep the dialog open with a loading button until it settles; it closes on success and stays open on rejection (show the error yourself — the rejection is not swallowed). |
@@ -56,13 +59,29 @@ Danger confirm, Cancel focused, never closes on backdrop click.
 <DialogTrigger>
   <Button variant="danger">Delete project</Button>
   <AlertDialog
-    destructive
+    danger
     title="Delete Website redesign?"
     description="Its 48 tasks are removed for everyone. This can't be undone."
     confirmLabel="Delete project"
     onConfirm={deleteProject}
   />
 </DialogTrigger>
+```
+
+### Hold to confirm
+
+confirmMode="hold": press and hold the confirm button (mouse, touch, or Space/Enter) until the fill completes. Releasing early cancels. For irreversible actions where a stray click must not be enough.
+
+```tsx
+<AlertDialog
+  danger
+  confirmMode="hold"
+  holdDurationMs={1200} // default
+  title="Delete Website redesign?"
+  description="Its 48 tasks are removed for everyone. This can't be undone."
+  confirmLabel="Delete project"
+  onConfirm={deleteProject}
+/>
 ```
 
 ### Async confirm
@@ -78,6 +97,14 @@ Return a promise from onConfirm: the button shows a spinner and the dialog close
 />
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<AlertDialog title="Delete draft?" description="This draft will be removed." danger />
+```
+
 ## Tokens
 
 - `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
@@ -89,4 +116,119 @@ Return a promise from onConfirm: the button shows a spinner and the dialog close
 
 - [Dialog](/design/components/dialog.md)
 - [Button](/design/components/button.md)
+- HoldToConfirmButton (not in the Kit yet)
 - [Toaster](/design/components/toaster.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `title`, `description`, `children`, `confirmLabel`, `cancelLabel`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "x-kit": "node",
+      "description": "The question or statement, e.g. \"Delete this project?\". Required."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "What happens and whether it can be undone. Required."
+    },
+    "children": {
+      "x-kit": "node",
+      "description": "Optional extra content (e.g. a list of affected items)."
+    },
+    "confirmLabel": {
+      "x-kit": "node",
+      "description": "Confirm button label. Default \"Confirm\" (\"Delete\" when `danger`)."
+    },
+    "cancelLabel": {
+      "x-kit": "node",
+      "description": "Cancel button label. Default \"Cancel\".",
+      "default": "Cancel"
+    },
+    "danger": {
+      "type": "boolean",
+      "description": "Irreversible action: the confirm button uses the `danger` variant.",
+      "default": false
+    },
+    "confirmMode": {
+      "type": "string",
+      "enum": [
+        "click",
+        "hold"
+      ],
+      "description": "How the confirm button is activated. `click` (default) is a normal press;\n`hold` requires pressing and holding it for `holdDurationMs` while a fill\nshows progress (or holding Space/Enter) — for irreversible actions like\nDelete. Releasing early cancels. Screen-reader activation (no hold possible)\nconfirms immediately.",
+      "default": "click"
+    },
+    "holdDurationMs": {
+      "type": "number",
+      "description": "Hold time in milliseconds for `confirmMode=\"hold\"`.",
+      "default": 1200
+    },
+    "isOpen": {
+      "type": "boolean",
+      "description": "Controlled open state (only when not inside a `DialogTrigger`)."
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "description"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onConfirm",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onCancel",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `alert-dialog/destructive` — Danger confirm, Cancel focused, never closes on backdrop click.
+- `alert-dialog/hold-to-confirm` — confirmMode="hold": press and hold the confirm button (mouse, touch, or Space/Enter) until the fill completes. Releasing early cancels. For irreversible actions where a stray click must not be enough.
+- `alert-dialog/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `onConfirm` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onCancel` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.

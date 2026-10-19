@@ -1,0 +1,57 @@
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+
+interface InheritedButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Kit intent. */
+  variant?: "primary" | "danger";
+  loading?: boolean;
+  onPress?: () => void;
+}
+
+export function InheritedButton(_props: InheritedButtonProps) { return null; }
+
+export function ConstrainedProps<T extends { value: string; label?: string }>(_props: T) { return null; }
+
+export function PrimitiveGeneric<T extends "one" | "two">(_props: { value: T }) { return null; }
+
+interface SharedAction { label: string; onPress: () => void }
+export function RepeatedAction(_props: { primary: SharedAction; leading: SharedAction }) { return null; }
+
+export function Selection<T extends { mode?: "one"; value: string; onChange: (value: string) => void } | { mode: "many"; value: string[]; onChange: (value: string[]) => void }>(_props: T) { return null; }
+
+interface FixtureProps {
+  /** Visual intent. */
+  tone?: "primary" | "danger";
+  count: number;
+  enabled?: boolean;
+  children?: ReactNode;
+  content?: ReactNode | { message: string };
+  options?: { id: string; leading: { kind: "color"; color: string } | { kind: "avatar"; name: string } }[];
+  onChange?: (value: { id: string; selected: boolean }) => void;
+  render?: (value: string) => ReactNode;
+  mystery?: unknown;
+  autocomplete?: "off" | "on" | (string & {});
+}
+
+export function Fixture({ tone = "primary", count = 2 }: FixtureProps) {
+  return <span>{tone}{count}</span>;
+}
+
+export function Generic<T>({ value }: { value: T }) {
+  return <span>{String(value)}</span>;
+}
+
+export function GenericProps<T extends object>(_props: T) { return null; }
+
+export function EscapeHatches(_props: {
+  dangerouslySetInnerHTML: { __html: string }; ref?: string; key?: string; nonce?: string; is?: string;
+  suppressHydrationWarning?: boolean; suppressContentEditableWarning?: boolean; onClick?: () => void;
+}) { return null; }
+
+export function Union(props: ({ href: string } | { disabled?: boolean }) & { variant?: "primary" | "danger" }) {
+  return <span>{props.variant}</span>;
+}
+
+/** Tabs exposes inherited selection events without accepting callbacks as data. */
+export function InheritedAriaTabs(props: import("react-aria-components").TabsProps) { return <div>{String(props.selectedKey)}</div>; }
+/** Trigger anatomy can require a tuple of node slots. */
+export function TupleChildren(props: { children: [ReactNode, ReactNode] }) { return <div>{props.children}</div>; }

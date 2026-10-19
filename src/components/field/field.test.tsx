@@ -24,6 +24,17 @@ describe("Field parts", () => {
     expect(screen.getByText("Required.").className).toContain("text-destructive");
   });
 
+  it("styles the required marker from the field root's data-required", () => {
+    const { container } = render(
+      <TextField isRequired className="group/field">
+        <FieldLabel>Reference</FieldLabel>
+        <Input />
+      </TextField>,
+    );
+    expect(container.firstElementChild?.hasAttribute("data-required")).toBe(true);
+    expect(screen.getByText("Reference").className).toContain("group-data-[required]/field:after:content-['*']");
+  });
+
   it("does not render the error row while valid", () => {
     render(
       <TextField>

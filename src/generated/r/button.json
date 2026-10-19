@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "description": "Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "link",
+    "menu",
+    "dialog",
+    "alert-dialog"
+  ],
+  "files": [
+    {
+      "path": "components/button.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/button\nimport { Button } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Button size=\"xs\">Save</Button>\n    <Button size=\"sm\">Save</Button>\n    <Button>Save</Button>\n    <Button size=\"lg\">Save</Button>\n    <Button variant=\"secondary\">Cancel</Button>\n    <Button variant=\"outline\">Export</Button>\n    <Button variant=\"ghost\">More</Button>\n    <Button variant=\"danger\">Delete</Button>\n    <Button variant=\"link\">Learn more</Button>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "actions",
+    "status": "stable",
+    "docs": "/design/components/button",
+    "import": "import { Button } from \"@revido-llc/kit\";"
+  }
+}

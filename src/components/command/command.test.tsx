@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   Command,
@@ -9,6 +10,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
+  CommandLoading,
   CommandSeparator,
   scrollWithinList,
 } from "./command";
@@ -37,6 +39,29 @@ function Palette({ onSelect = () => {} }: { onSelect?: (value: string) => void }
 }
 
 describe("Command", () => {
+  it("renders its status leading and shortcut with the shared item content", () => {
+    render(<Command label="Statuses"><CommandInput /><CommandList><CommandItem leading={{ kind: "status", category: "in-progress" }} shortcut="G S">In progress</CommandItem></CommandList></Command>);
+    const item = screen.getByRole("option", { name: /In progress/ });
+    expect(item.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
+    expect(item.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(item.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "status");
+    expect(item.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
+    expect(item.querySelector('[data-slot="option-label"]')).toHaveClass("truncate");
+    expect(item.querySelector('[data-slot="option-shortcut"]')).toHaveTextContent("G S");
+    expect(item.querySelector('[data-slot="option-shortcut"]')?.tagName).toBe("KBD");
+  });
+
+  it("keeps a disabled result's reason accessible and never runs its action", () => {
+    const onSelect = vi.fn();
+    render(<Command label="Commands"><CommandInput /><CommandList><CommandItem disabled disabledReason="Only owners can archive" onSelect={onSelect}>Archive</CommandItem><CommandItem>Open</CommandItem></CommandList></Command>);
+    const archive = screen.getByRole("option", { name: /Archive/ });
+    expect(archive).toHaveAttribute("aria-disabled", "true");
+    expect(archive).toHaveAccessibleDescription("Only owners can archive");
+    fireEvent.click(archive);
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
   it("filters items as you type and shows the empty state", () => {
     render(
       <Command label="Commands">
@@ -93,6 +118,42 @@ describe("Command", () => {
     list.remove();
   });
 
+  it("matches keywords, not just the visible label", () => {
+    render(
+      <Command label="Commands">
+        <CommandInput />
+        <CommandList>
+          <CommandEmpty>No results.</CommandEmpty>
+          <CommandItem keywords={["companies"]}>Clients</CommandItem>
+        </CommandList>
+      </Command>,
+    );
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "compan" } });
+    expect(screen.getByRole("option", { name: "Clients" })).toBeInTheDocument();
+  });
+
+  it("lets the app own filtering with shouldFilter={false} and shows CommandLoading as a progressbar", () => {
+    render(
+      <Command label="Commands" shouldFilter={false}>
+        <CommandInput />
+        <CommandList>
+          <CommandLoading>Searching…</CommandLoading>
+        </CommandList>
+      </Command>,
+    );
+    expect(screen.getByRole("progressbar", { name: "Loading…" })).toHaveTextContent("Searching…");
+  });
+
+  it("names the search through the label for assistive tech", () => {
+    render(
+      <Command label="Search the Kit">
+        <CommandInput />
+        <CommandList />
+      </Command>,
+    );
+    expect(screen.getByRole("combobox")).toHaveAccessibleName("Search the Kit");
+  });
+
   it("renders group headings and item shortcuts", () => {
     render(
       <Command label="Commands">
@@ -119,5 +180,46 @@ describe("CommandDialog", () => {
     fireEvent.keyDown(screen.getByRole("combobox"), { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("closes after an item runs, unless the item opts out", async () => {
+    const run = vi.fn();
+    render(
+      <CommandDialog defaultOpen>
+        <CommandInput />
+        <CommandList>
+          <CommandItem onSelect={run}>Projects</CommandItem>
+          <CommandItem closeOnSelect={false} onSelect={run}>
+            Drill in
+          </CommandItem>
+        </CommandList>
+      </CommandDialog>,
+    );
+    fireEvent.click(screen.getByRole("option", { name: "Drill in" }));
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("option", { name: "Projects" }));
+    expect(run).toHaveBeenCalledTimes(2);
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("starts with a fresh search each time it opens", async () => {
+    function Harness() {
+      const [open, setOpen] = useState(true);
+      return (
+        <>
+          <button onClick={() => setOpen(true)}>open</button>
+          <CommandDialog isOpen={open} onOpenChange={setOpen}>
+            <Palette />
+          </CommandDialog>
+        </>
+      );
+    }
+    render(<Harness />);
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "lea" } });
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    fireEvent.click(screen.getByText("open"));
+    expect(await screen.findByRole("combobox")).toHaveValue("");
   });
 });

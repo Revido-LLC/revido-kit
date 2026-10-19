@@ -1,4 +1,5 @@
-import { accent, hued, neutral, oklch } from "./ramp";
+import { hexToOklch } from "./color";
+import { accent, hued, neutral, oklch, scale, scaleEntries, SCALE_STEPS, type ScaleName, type ScaleStep } from "./ramp";
 import type { ThemeInput, TokenDef } from "./types";
 
 /**
@@ -14,10 +15,10 @@ import type { ThemeInput, TokenDef } from "./types";
  */
 
 const FEEDBACK = {
-  destructive: { hue: 27, light: [0.52, 0.19], dark: [0.71, 0.16] },
-  success: { hue: 150, light: [0.5, 0.13], dark: [0.76, 0.15] },
-  warning: { hue: 70, light: [0.5, 0.12], dark: [0.82, 0.14] },
-  info: { hue: 245, light: [0.52, 0.14], dark: [0.76, 0.12] },
+  destructive: { scale: "error", hue: 27, darkLightness: 0.71 },
+  success: { scale: "success", hue: 150, darkLightness: 0.76 },
+  warning: { scale: "warning", hue: 70, darkLightness: 0.82 },
+  info: { scale: "info", hue: 245, darkLightness: 0.76 },
 } as const;
 
 const CATEGORICAL_HUES = [264, 150, 75, 300, 27, 190, 50, 350] as const;
@@ -43,14 +44,19 @@ function color(
 
 function shadow(theme: ThemeInput, layers: Array<[number, number, number, number, number]>): string {
   // [y, blur, spread, lightness, alpha%] — tinted with the neutral hue.
+  const gray = theme.colors.gray;
+  const hue = typeof gray === "string" ? hexToOklch(gray).h : gray.hue;
   return layers
-    .map(([y, blur, spread, l, a]) => `0 ${y}px ${blur}px ${spread}px ${oklch(l, 0.02, theme.neutral.hue, a / 100)}`)
+    .map(([y, blur, spread, l, a]) => `0 ${y}px ${blur}px ${spread}px ${oklch(l, 0.02, hue, a / 100)}`)
     .join(", ");
 }
 
 export function defineTokens(theme: ThemeInput): TokenDef[] {
   const n = (step: Parameters<typeof neutral>[1], alpha?: number) => neutral(theme, step, alpha);
   const a = (step: Parameters<typeof accent>[1], alpha?: number) => accent(theme, step, alpha);
+  const brand = theme.colors.brand;
+  const brandLightness = typeof brand === "string" ? hexToOklch(brand).l : brand.l;
+  const onBrand = brandLightness >= 0.55 ? n(1000) : n(0);
   /** Translucent neutral layers; the argument is a percentage. */
   const ink = (pct: number) => n(1000, pct / 100);
   const white = (pct: number) => n(0, pct / 100);
@@ -66,6 +72,8 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       "Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border."),
     color("background-sunken", "color.background.sunken", n(100), n(975),
       "Recessed areas inside a surface: table headers, wells, code blocks."),
+    color("background-input-subtle", "color.background.inputSubtle", n(50), n(925),
+      "Quiet resting inputs inside raised panels; a small sunken step that lifts on focus."),
     color("background-hover", "color.background.hover", ink(4.5), white(6),
       "Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface."),
     color("background-active", "color.background.active", ink(8), white(10),
@@ -94,7 +102,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       "Tertiary text: timestamps, IDs, helper text. AA on every surface."),
     color("foreground-quaternary", "color.foreground.quaternary", n(500), n(600),
       "Disabled text, placeholders and decorative icons. Not for information that must be read."),
-    color("foreground-on-accent", "color.foreground.on-accent", n(0), n(0), "Text on primary / destructive fills."),
+    color("foreground-on-accent", "color.foreground.on-accent", onBrand, onBrand, "Text on primary / destructive fills."),
     color("muted-foreground", "color.muted.foreground", n(600), n(450),
       "shadcn alias of foreground-tertiary — the most-used secondary text colour."),
 
@@ -108,7 +116,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
 
     // ── Accent (brand) ─────────────────────────────────────────────────────
     color("primary", "color.primary.default", a(500), a(500), "Brand accent: primary buttons, focus, selection."),
-    color("primary-foreground", "color.primary.foreground", n(0), n(0), "Text on primary fills."),
+    color("primary-foreground", "color.primary.foreground", onBrand, onBrand, "Text on primary fills."),
     color("primary-hover", "color.primary.hover", a(600), a(400), "Hovered primary fill."),
     color("primary-subtle", "color.primary.subtle", a(500, 0.1), a(500, 0.2), "Tinted accent background (badges, highlights)."),
     color("primary-text", "color.primary.text", a(600), a(300), "Accent-coloured text and links on surfaces (AA)."),
@@ -116,10 +124,14 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
 
   // ── Feedback ─────────────────────────────────────────────────────────────
   for (const [role, spec] of Object.entries(FEEDBACK)) {
-    const [ll, lc] = spec.light;
-    const [dl, dc] = spec.dark;
+    const scaleName = spec.scale as ScaleName;
+    const darkStep = (Object.keys(SCALE_STEPS).map(Number) as ScaleStep[]).reduce((closest, step) => {
+      const lightness = Number(/^oklch\(([\d.]+)/.exec(scale(theme, scaleName, step))![1]);
+      const closestLightness = Number(/^oklch\(([\d.]+)/.exec(scale(theme, scaleName, closest))![1]);
+      return Math.abs(lightness - spec.darkLightness) < Math.abs(closestLightness - spec.darkLightness) ? step : closest;
+    });
     tokens.push(
-      color(role, `color.${role}.default`, hued(ll, lc, spec.hue), hued(dl, dc, spec.hue),
+      color(role, `color.${role}.default`, scale(theme, scaleName, 500), scale(theme, scaleName, darkStep),
         `${role} text, icons and solid fills (AA on surfaces).`),
       color(`${role}-subtle`, `color.${role}.subtle`, hued(0.6, 0.15, spec.hue, 0.1), hued(0.65, 0.15, spec.hue, 0.18),
         `Soft ${role} tint for badges, callouts and the soft-tint ${role === "destructive" ? "danger button" : "chip"}.`),
@@ -190,7 +202,7 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "font-mono", path: "font.family.mono", type: "fontFamily", light: theme.font.mono,
       description: "Code blocks only. IDs and amounts use tabular-nums on the sans font." },
     { name: "font-features", path: "font.features.sans", type: "fontFeatures", light: theme.font.features,
-      description: "font-feature-settings for UI text (Inter: cv11 single-storey a, ss01 open digits); applied by @revido/kit/css/base.css." },
+      description: "font-feature-settings for UI text (Inter: cv11 single-storey a, ss01 open digits); applied by @revido-llc/kit/css/base.css." },
 
     { name: "size-control", path: "size.control.default", type: "dimension", light: px(d.control), description: "Default control height." },
     { name: "size-control-compact", path: "size.control.compact", type: "dimension", light: px(d.compact), description: "Compact control height (toolbars, dense tables)." },
@@ -210,7 +222,19 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "drawer-width-md", path: "layout.drawer.md", type: "dimension", light: "clamp(420px, 40vw, 680px)", description: "Medium drawer." },
     { name: "drawer-width-lg", path: "layout.drawer.lg", type: "dimension", light: "clamp(480px, 45vw, 860px)", description: "Large drawer." },
     { name: "drawer-width-xl", path: "layout.drawer.xl", type: "dimension", light: "720px", description: "Extra-large drawer." },
+    { name: "record-drawer-width", path: "layout.drawer.record", type: "dimension", light: "clamp(560px, 62vw, 880px)", description: "Record peek with a main column and property rail." },
+    { name: "record-drawer-width-md", path: "layout.drawer.recordMd", type: "dimension", light: "clamp(420px, 48vw, 640px)", description: "Medium record peek with stacked properties." },
+    { name: "record-drawer-width-sm", path: "layout.drawer.recordSm", type: "dimension", light: "clamp(320px, 38vw, 480px)", description: "Compact record peek; constrained to the viewport." },
   );
 
+  // A semantic token keeps its resolved value; CSS can point opaque matches
+  // at their primitive step without changing JSON, email, or contrast checks.
+  const refs = new Map(scaleEntries(theme).map(({ name, value }) => [value, name]));
+  for (const token of tokens) {
+    if (token.type !== "color") continue;
+    const light = refs.get(token.light);
+    const dark = token.dark === undefined ? undefined : refs.get(token.dark);
+    if (light || dark) token.ref = { light, dark };
+  }
   return tokens;
 }

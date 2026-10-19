@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable-group",
+  "type": "registry:ui",
+  "title": "ResizableGroup",
+  "description": "Panels split by a 1px handle the user can drag or move with arrow keys; layout persisted by the app.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "sheet"
+  ],
+  "files": [
+    {
+      "path": "components/resizable-group.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/resizable-group\nimport { ResizableGroup } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ResizableGroup\n      id=\"tasks\"\n      defaultLayout={savedLayout}\n      onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie(\"tasks-layout\", layout)}\n    >\n      <ResizablePanel id=\"list\" defaultSize=\"60%\" minSize=\"200px\">…</ResizablePanel>\n      <ResizableHandle />\n      <ResizablePanel id=\"peek\" minSize=\"240px\">…</ResizablePanel>\n    </ResizableGroup>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "beta",
+    "docs": "/design/components/resizable-group",
+    "import": "import { ResizableGroup } from \"@revido-llc/kit\";"
+  }
+}

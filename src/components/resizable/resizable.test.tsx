@@ -23,6 +23,8 @@ describe("Resizable", () => {
     expect(handle.className).toContain("bg-border");
     expect(handle.className).toContain("data-[separator=hover]:bg-border-strong");
     expect(handle.className).toContain("focus-visible:ring-3");
+    expect(handle.className).toContain("cursor-col-resize");
+    expect(handle.className).toContain("before:rounded-pill");
   });
 
   it("orients the handle across a vertical group", () => {

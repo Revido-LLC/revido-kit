@@ -1,33 +1,70 @@
 "use client";
 
-import { Check, ChevronRight, Eye, Layers, RotateCcw, SlidersHorizontal } from "lucide-react";
-import { useRef, useState } from "react";
+import { ArrowDownUp, ArrowDownWideNarrow, ArrowUpNarrowWide, Eye, Layers, LayoutTemplate, RotateCcw, SlidersHorizontal } from "lucide-react";
+import type { ReactNode } from "react";
+import { ToggleButton } from "react-aria-components";
+import { OptionItemContent } from "../option/option-item-content";
+import type { Option, OptionLeading } from "../option/option";
 import { cn } from "../../lib/cn";
 import { sameView, viewControlClass } from "../../lib/view-control";
 import { Button } from "../button/button";
-import { Command, CommandGroup, CommandItem, CommandList } from "../command/command";
 import { Popover, PopoverTrigger } from "../popover/popover";
+import { Select } from "../select/select";
 import { Switch } from "../switch/switch";
+import { Tooltip } from "../tooltip/tooltip";
 
-export interface DisplayChoice {
-  id: string;
-  label: string;
+export interface DisplayChoice extends Option {
+  /**
+   * Orderings only: `false` when the choice already fixes the order ("Manual
+   * order", "Priority") — no direction button then. Default `true`.
+   */
+  directional?: boolean;
 }
 
+/** An extra one-of-many view setting beyond layout / grouping / ordering (e.g. timeline Zoom). */
+export interface DisplaySetting {
+  id: string;
+  label: string;
+  icon?: ReactNode;
+  options: readonly DisplayChoice[];
+}
+
+export type DisplayDirection = "asc" | "desc";
+
 export interface DisplayValue {
+  /** Current layout id (from `layouts`). */
+  layout?: string;
   /** Group rows by this field; omit for no grouping. */
   groupBy?: string;
   /** Show groups that have no rows. */
   showEmptyGroups?: boolean;
+  /** Sort field (from `orderings`) and direction. */
+  ordering?: { field: string; direction: DisplayDirection };
   /** Property ids shown on each row / card, in display order. */
   properties: string[];
+  /** Ids of the view options (`toggles`) that are on, e.g. "archived". */
+  options?: string[];
+  /** Values of the extra `settings`, by setting id. */
+  settings?: Record<string, string>;
 }
 
 export interface DisplayOptionsProps {
-  /** Fields a list can be grouped by ("No grouping" is always offered). */
+  /** Layouts of the same data (Board / List): the first setting row, with each layout's icon. */
+  layouts?: readonly DisplayChoice[];
+  /** Label of the layout row when the choices aren't layouts (e.g. "View" for report types). */
+  layoutLabel?: string;
+  /** Fields a list can be grouped by ("No grouping" is offered unless `groupingRequired`). */
   groupOptions?: readonly DisplayChoice[];
+  /** The view is always grouped: no "No grouping" choice. */
+  groupingRequired?: boolean;
+  /** Fields a list can be ordered by; a button beside the select flips the direction. */
+  orderings?: readonly DisplayChoice[];
+  /** Extra one-of-many settings, each a dropdown row after Ordering (e.g. Zoom). */
+  settings?: readonly DisplaySetting[];
   /** Row / card properties the user can show or hide. */
-  properties: readonly DisplayChoice[];
+  properties?: readonly DisplayChoice[];
+  /** On/off view options, e.g. "Show archived". */
+  toggles?: readonly DisplayChoice[];
   value: DisplayValue;
   onChange: (next: DisplayValue) => void;
   /** The view's defaults: the button shows a dot when customised, and "Reset" returns here. */
@@ -36,34 +73,55 @@ export interface DisplayOptionsProps {
   className?: string;
 }
 
-type Section = "grouping" | "properties";
 const NO_GROUPING = "__none";
 
-const indicator = (checked: boolean, round: boolean) => (
-  <span
-    className={cn(
-      "flex size-4 items-center justify-center border",
-      round ? "rounded-pill" : "rounded-sm",
-      checked ? "border-primary bg-primary text-primary-foreground" : "border-input",
-    )}
-  >
-    {checked ? <Check className="size-3" strokeWidth={3} /> : null}
-  </span>
-);
+/** One setting: label (and icon) on the left, its control on the right. */
+function SettingRow({ label, icon, children }: { label: string; icon: ReactNode; children: ReactNode }) {
+  return (
+    <div data-slot="display-setting" className="flex min-h-control items-center gap-3 px-3">
+      <span className="flex min-w-0 flex-1 items-center gap-2 text-body text-foreground-secondary [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-foreground-tertiary">
+        {icon}
+        <span className="truncate">{label}</span>
+      </span>
+      <div className="flex shrink-0 items-center gap-1">{children}</div>
+    </div>
+  );
+}
 
 /**
- * How a list looks, Linear-style, in the same two-pane layout as the filter
- * picker: sections on the left (Grouping, Properties) with their current
- * setting, the highlighted section's choices on the right. The **Display**
+ * A switch row (label left, switch right) — same rhythm as a setting row.
+ * With a `leading` visual the label aligns exactly like a `SettingRow`; without
+ * one it is flush with the section's left padding (never a phantom indent).
+ */
+function SwitchRow({ label, leading, isSelected, onChange }: { label: string; leading?: OptionLeading; isSelected: boolean; onChange: (on: boolean) => void }) {
+  return <Switch isSelected={isSelected} onChange={onChange} className="flex min-h-control w-full flex-row-reverse items-center justify-between gap-3 px-3 text-body text-foreground-secondary">
+    <OptionItemContent presentation="value" label={label} leading={leading} />
+  </Switch>;
+}
+
+const SETTING_SELECT = "w-36";
+
+/**
+ * Everything about how a list looks, in one compact panel (Linear's Display):
+ * one row per setting, every choice a dropdown — **Layout** (Board / List),
+ * **Grouping**, **Ordering** (with a direction button) — then on/off view
+ * **options** as switches and row **properties** as toggle chips. Pass
+ * only what the view supports; missing settings don't show. The **Display**
  * button turns cobalt with a dot once anything differs from the view's
- * defaults; the footer offers **Reset to default**.
+ * defaults, and the panel then offers **Reset to default**.
  *
- * Controlled — persist `value` per view (cookie / user settings). Put it last
- * in the view `Toolbar`. Sorting is `SortMenu`; filtering is `FilterButton`.
+ * Controlled — persist `value` per view (URL / cookie / user settings). Pass it
+ * as the `ViewToolbar` `display` slot, right next to `FilterButton` (filtering).
  */
 export function DisplayOptions({
+  layouts,
+  layoutLabel = "Layout",
   groupOptions,
-  properties,
+  groupingRequired = false,
+  orderings,
+  settings = [],
+  properties = [],
+  toggles = [],
   value,
   onChange,
   defaultValue,
@@ -72,12 +130,13 @@ export function DisplayOptions({
 }: DisplayOptionsProps) {
   const isCustom = !sameView(normalize(value), normalize(defaultValue));
   const hasGrouping = Boolean(groupOptions && groupOptions.length > 0);
-  const [section, setSection] = useState<Section>(hasGrouping ? "grouping" : "properties");
-  const sectionsRef = useRef<HTMLDivElement>(null);
-  const choices = useRef<HTMLDivElement>(null);
-
-  const groupLabel = groupOptions?.find((g) => g.id === value.groupBy)?.label ?? "No grouping";
-  const shown = properties.filter((p) => value.properties.includes(p.id));
+  const orderField = orderings?.find((o) => o.id === value.ordering?.field) ?? orderings?.[0];
+  const direction: DisplayDirection = value.ordering?.direction ?? "desc";
+  const toggleOption = (id: string) =>
+    onChange({
+      ...value,
+      options: value.options?.includes(id) ? value.options.filter((o) => o !== id) : [...(value.options ?? []), id],
+    });
   const toggleProperty = (id: string) =>
     onChange({
       ...value,
@@ -85,148 +144,165 @@ export function DisplayOptions({
         ? value.properties.filter((p) => p !== id)
         : properties.map((p) => p.id).filter((p) => p === id || value.properties.includes(p)),
     });
-
-  const sections: { id: Section; label: string; icon: React.ReactNode; summary: string }[] = [
-    ...(hasGrouping ? [{ id: "grouping" as const, label: "Grouping", icon: <Layers />, summary: groupLabel }] : []),
-    { id: "properties", label: "Properties", icon: <Eye />, summary: `${shown.length} of ${properties.length}` },
-  ];
+  const hasLayouts = Boolean(layouts && layouts.length > 0);
+  const hasSettings = hasLayouts || hasGrouping || Boolean(orderField) || settings.length > 0;
 
   return (
     <PopoverTrigger>
       <Button
-        variant="ghost"
+        variant="outline"
         size="sm"
         data-active={isCustom || undefined}
         aria-label={isCustom ? `${label}, customised` : label}
         className={cn(viewControlClass(isCustom), className)}
       >
-        <SlidersHorizontal /> {label}
+        <SlidersHorizontal /> <span className="max-sm:sr-only">{label}</span>
         {isCustom ? <span aria-hidden className="size-1.5 rounded-pill bg-primary" /> : null}
       </Button>
-      <Popover aria-label="Display options" className="w-120 max-w-none p-0">
-        <div className="flex h-80 min-w-0 flex-col">
-          <div className="flex min-h-0 flex-1">
-            <Command
-              ref={sectionsRef}
-              value={section}
-              onValueChange={(v) => setSection(v as Section)}
-              onKeyDown={(event) => {
-                if (event.key === "ArrowRight") {
-                  event.preventDefault();
-                  choices.current?.focus();
-                }
-              }}
-              className="w-48 shrink-0 border-r border-border-subtle bg-transparent outline-none"
-              tabIndex={0}
-            >
-              <CommandList className="max-h-none flex-1">
-                <CommandGroup heading="Display">
-                  {sections.map((s) => (
-                    <CommandItem
-                      key={s.id}
-                      value={s.id}
-                      icon={s.icon}
-                      onSelect={() => {
-                        setSection(s.id);
-                        choices.current?.focus();
-                      }}
-                    >
-                      <span className="flex w-full min-w-0 items-center gap-2">
-                        <span className="truncate">{s.label}</span>
-                        <span className="ml-auto max-w-20 truncate text-xs text-foreground-tertiary">{s.summary}</span>
-                        <ChevronRight aria-hidden className="size-3.5 shrink-0 text-foreground-tertiary" />
-                      </span>
-                    </CommandItem>
-                  ))}
-                </CommandGroup>
-              </CommandList>
-            </Command>
-            <div data-slot="display-choices" className="flex min-w-0 flex-1 flex-col">
-              <Command
-                key={section}
-                ref={choices}
-                tabIndex={-1}
-                onKeyDown={(event) => {
-                  if (event.key === "ArrowLeft") {
-                    event.preventDefault();
-                    sectionsRef.current?.focus();
-                  }
-                }}
-                className="min-h-0 flex-1 bg-transparent outline-none"
-              >
-                <CommandList className="max-h-none min-h-0 flex-1">
-                  {section === "grouping" ? (
-                    <CommandGroup heading="Group by">
-                      {[{ id: NO_GROUPING, label: "No grouping" }, ...(groupOptions ?? [])].map((g) => {
-                        const checked = (value.groupBy ?? NO_GROUPING) === g.id;
-                        return (
-                          <CommandItem
-                            key={g.id}
-                            value={g.id}
-                            aria-checked={checked}
-                            icon={indicator(checked, true)}
-                            onSelect={() => onChange({ ...value, groupBy: g.id === NO_GROUPING ? undefined : g.id })}
-                          >
-                            {g.label}
-                          </CommandItem>
-                        );
-                      })}
-                    </CommandGroup>
-                  ) : (
-                    <CommandGroup heading="Show on rows">
-                      {properties.map((p) => {
-                        const checked = value.properties.includes(p.id);
-                        return (
-                          <CommandItem
-                            key={p.id}
-                            value={p.id}
-                            aria-checked={checked}
-                            icon={indicator(checked, false)}
-                            onSelect={() => toggleProperty(p.id)}
-                          >
-                            {p.label}
-                          </CommandItem>
-                        );
-                      })}
-                    </CommandGroup>
+      <Popover aria-label="Display options" className="w-80 max-w-[95vw] p-0">
+        <div className="flex flex-col divide-y divide-border-subtle">
+          {hasSettings ? (
+            <div data-slot="display-settings" className="py-1.5">
+              {hasLayouts ? (
+                <SettingRow label={layoutLabel} icon={<LayoutTemplate />}>
+                  <Select
+                    aria-label={layoutLabel}
+                    size="compact"
+                    className={SETTING_SELECT}
+                    selectedKey={value.layout ?? layouts![0]!.id}
+                    onSelectionChange={(key) => (key === null ? undefined : onChange({ ...value, layout: String(key) }))}
+                    items={[...layouts!]}
+                  />
+                </SettingRow>
+              ) : null}
+              {hasGrouping ? (
+                <SettingRow label="Grouping" icon={<Layers />}>
+                  <Select
+                    aria-label="Grouping"
+                    size="compact"
+                    className={SETTING_SELECT}
+                    selectedKey={value.groupBy ?? NO_GROUPING}
+                    onSelectionChange={(key) =>
+                      onChange({ ...value, groupBy: key === NO_GROUPING || key === null ? undefined : String(key) })
+                    }
+                    items={[
+                      ...(groupingRequired ? [] : [{ id: NO_GROUPING, label: "No grouping" }]),
+                      ...groupOptions!,
+                    ]}
+                  />
+                </SettingRow>
+              ) : null}
+              {orderField ? (
+                <SettingRow label="Ordering" icon={<ArrowDownUp />}>
+                  <Select
+                    aria-label="Ordering"
+                    size="compact"
+                    className={orderField.directional === false ? SETTING_SELECT : "w-28"}
+                    selectedKey={orderField.id}
+                    onSelectionChange={(key) =>
+                      key === null ? undefined : onChange({ ...value, ordering: { field: String(key), direction } })
+                    }
+                    items={[...orderings!]}
+                  />
+                  {orderField.directional === false ? null : (
+                    <Tooltip content={direction === "asc" ? "Ascending — click for descending" : "Descending — click for ascending"}>
+                      <Button
+                        variant="outline"
+                        size="icon-sm"
+                        aria-label={direction === "asc" ? "Ascending" : "Descending"}
+                        onPress={() =>
+                          onChange({ ...value, ordering: { field: orderField.id, direction: direction === "asc" ? "desc" : "asc" } })
+                        }
+                      >
+                        {direction === "asc" ? <ArrowUpNarrowWide /> : <ArrowDownWideNarrow />}
+                      </Button>
+                    </Tooltip>
                   )}
-                </CommandList>
-                {section === "grouping" && value.groupBy ? (
-                  <div className="border-t border-border-subtle px-3 py-2.5">
-                    <Switch
-                      isSelected={Boolean(value.showEmptyGroups)}
-                      onChange={(on) => onChange({ ...value, showEmptyGroups: on })}
-                      className="text-xs text-foreground-secondary"
-                    >
-                      Show empty groups
-                    </Switch>
-                  </div>
-                ) : null}
-              </Command>
+                </SettingRow>
+              ) : null}
+              {settings.map((setting) => (
+                <SettingRow key={setting.id} label={setting.label} icon={setting.icon}>
+                  <Select
+                    aria-label={setting.label}
+                    size="compact"
+                    className={SETTING_SELECT}
+                    selectedKey={value.settings?.[setting.id] ?? setting.options[0]?.id ?? null}
+                    onSelectionChange={(key) =>
+                      key === null
+                        ? undefined
+                        : onChange({ ...value, settings: { ...value.settings, [setting.id]: String(key) } })
+                    }
+                    items={[...setting.options]}
+                  />
+                </SettingRow>
+              ))}
+              {hasGrouping && value.groupBy ? (
+                <SwitchRow
+                  leading={{ kind: "icon", icon: <Eye /> }}
+                  label="Show empty groups"
+                  isSelected={Boolean(value.showEmptyGroups)}
+                  onChange={(on) => onChange({ ...value, showEmptyGroups: on })}
+                />
+              ) : null}
             </div>
-          </div>
-          <div
-            data-slot="display-footer"
-            className="flex h-10 shrink-0 items-center gap-2 border-t border-border-subtle px-2 text-xs text-foreground-tertiary"
-          >
-            <Button variant="ghost" size="xs" disabled={!isCustom} onPress={() => onChange(defaultValue)}>
-              <RotateCcw /> Reset to default
-            </Button>
-            <span className="ml-auto pr-1 tabular-nums">
-              {groupLabel} · {shown.length} of {properties.length} properties
-            </span>
-          </div>
+          ) : null}
+          {toggles.length > 0 ? (
+            <div data-slot="display-toggles" className="py-1.5">
+              {toggles.map((t) => (
+                <SwitchRow
+                  key={t.id}
+                  leading={t.leading}
+                  label={t.label}
+                  isSelected={Boolean(value.options?.includes(t.id))}
+                  onChange={() => toggleOption(t.id)}
+                />
+              ))}
+            </div>
+          ) : null}
+          {properties.length > 0 ? (
+            <div data-slot="display-properties" className="flex flex-col gap-2 p-3">
+              <span className="text-xs font-medium text-foreground-tertiary">Display properties</span>
+              <div className="flex flex-wrap gap-1.5">
+                {properties.map((p) => (
+                  <ToggleButton
+                    key={p.id}
+                    isSelected={value.properties.includes(p.id)}
+                    onChange={() => toggleProperty(p.id)}
+                    className={cn(
+                      "inline-flex h-6 cursor-pointer items-center gap-1 rounded-pill border border-border px-2.5 text-xs text-foreground-secondary outline-none",
+                      "transition-[background-color,border-color,color] duration-(--duration-fast) ease-standard",
+                      "hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
+                      "selected:border-primary/30 selected:bg-primary-subtle selected:text-primary-text",
+                    )}
+                  >
+                    <OptionItemContent presentation="value" label={p.label} leading={p.leading} />
+                  </ToggleButton>
+                ))}
+              </div>
+            </div>
+          ) : null}
+          {isCustom ? (
+            <div data-slot="display-footer" className="flex justify-end px-2 py-1.5">
+              <Button variant="ghost" size="xs" onPress={() => onChange(defaultValue)}>
+                <RotateCcw /> Reset to default
+              </Button>
+            </div>
+          ) : null}
         </div>
       </Popover>
     </PopoverTrigger>
   );
 }
 
-/** Order-insensitive comparison for properties; empty-groups only matters when grouped. */
+/** Order-insensitive comparison for properties/options; empty-groups only matters when grouped. */
 function normalize(v: DisplayValue) {
   return {
+    layout: v.layout ?? null,
     groupBy: v.groupBy ?? null,
     showEmptyGroups: v.groupBy ? Boolean(v.showEmptyGroups) : false,
+    ordering: v.ordering ?? null,
     properties: [...v.properties].sort(),
+    options: [...(v.options ?? [])].sort(),
+    settings: Object.fromEntries(Object.entries(v.settings ?? {}).sort(([a], [b]) => a.localeCompare(b))),
   };
 }

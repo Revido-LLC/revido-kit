@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 
 /**
  * - `stable`: a product screen uses it (apps/web imports it, through a shim or
- *   @revido/kit/next, or another in-use Kit component composes it).
+ *   @revido-llc/kit/next, or another in-use Kit component composes it).
  * - `beta`: complete and tested, not adopted by any screen yet — the API may
  *   still change from first real use.
  * - `deprecated`: being removed; set `replacement`.
@@ -47,6 +47,8 @@ export interface ExamplesMeta<C extends Controls = Controls> {
   status: ComponentStatus;
   /** One sentence: what it is. */
   description: string;
+  /** Compact canvas thumbnail: one idea, about five items, fits a 320px card. Full matrices belong in examples. */
+  preview?: () => ReactNode;
   whenToUse: string[];
   whenNotToUse: string[];
   /** Keyboard interactions, e.g. ["Enter / Space — activate"]. */
@@ -64,7 +66,12 @@ export interface ExamplesMeta<C extends Controls = Controls> {
   replacement?: string;
   /** Live controls for the playground; `playground` receives their values. */
   controls?: C;
-  playground?: (values: ControlValues<C>) => ReactNode;
+  /**
+   * `setValues` lets the preview write back to the controls, so a component
+   * that changes its own state (a sidebar's collapse toggle) keeps the panel
+   * in sync instead of being remounted from it.
+   */
+  playground?: (values: ControlValues<C>, setValues: (patch: Partial<ControlValues<C>>) => void) => ReactNode;
   /**
    * Snippet for the current control values, when the generic one can't say it
    * (controls that aren't props, e.g. an `icon` position). Optional — by
@@ -84,5 +91,8 @@ export interface Example {
 
 /** Identity helper that keeps control types inferred. */
 export function defineExamples<C extends Controls>(meta: ExamplesMeta<C>, examples: Example[]) {
+  if (meta.preview !== undefined && typeof meta.preview !== "function") {
+    throw new TypeError(`${meta.component} preview must be a render function`);
+  }
   return { meta, examples };
 }

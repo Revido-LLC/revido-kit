@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar",
+  "type": "registry:ui",
+  "title": "Toolbar",
+  "description": "A row of controls that is one tab stop with arrow-key navigation — filter and display bars.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "button",
+    "menu",
+    "select",
+    "segmented-control"
+  ],
+  "files": [
+    {
+      "path": "components/toolbar.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/toolbar\nimport { Toolbar } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Toolbar aria-label=\"View controls\">\n      <FilterButton … />\n      <SortMenu … />\n      <ToolbarSeparator />\n      <DisplayOptions … />\n    </Toolbar>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "actions",
+    "status": "stable",
+    "docs": "/design/components/toolbar",
+    "import": "import { Toolbar } from \"@revido-llc/kit\";"
+  }
+}

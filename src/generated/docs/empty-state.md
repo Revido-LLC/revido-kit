@@ -1,0 +1,248 @@
+# EmptyState
+
+> Empty result: icon + one line + optional action for lists, boards and search.
+
+- Status: **stable**
+- Category: Feedback
+- Import: `import { EmptyState } from "@revido-llc/kit";`
+- Live docs: /design/components/empty-state
+
+Empty result: icon + one line + optional action. Use when a list, board or
+search has nothing to show — never a spinner or skeleton for “no data”.
+
+Keep the title short; compact record sections center the icon, title, optional
+sentence and secondary sm action vertically. RecordSection chooses compact
+for main placement and inline for rails, which stay a single muted line.
+For loading use
+Skeleton / TopProgressBar; for errors use an AlertDialog or inline error.
+
+## When to use
+
+- A list, board, filter or search returned zero items.
+- A first-run surface that needs a clear next step.
+
+## When not to use
+
+- Loading — use Skeleton and the top progress bar.
+- Errors — use an AlertDialog or an inline error, not an empty state.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `icon` (required) | `"search" \| "info" \| LucideIcon \| "bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-te…` |  | Leading Lucide icon in a muted circle. |
+| `title` (required) | `ReactNode` |  | Short headline (one line). |
+| `actionDisabledReason` | `string` |  |  |
+| `actionLabel` | `string` |  | Label for the optional primary action. Requires `onAction`. |
+| `actionVariant` | `"link" \| "outline" \| "primary" \| "danger" \| "secondary" \| "ghost"` | `"primary"` | Quiet secondary actions suit record sections; pages default to primary. |
+| `density` | `EmptyStateDensity` | `"default"` | `inline` is a muted rail line without an icon; `compact` stacks a size-9 tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement. |
+| `description` | `ReactNode` |  | One supporting sentence. |
+| `isActionDisabled` | `boolean` | `false` | Disabled actions remain focusable so their explanation can be read. |
+| `onAction` | `(() => void)` |  | Called when the action button is pressed. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Literal icon
+
+A registered icon name and literal text compose without application callbacks.
+
+```tsx
+<EmptyState icon="folder-open" title="No projects" description="Start a project to organise modules, features and tasks." />
+```
+
+### Collapsed empty default
+
+RecordSection owns disclosure and chooses the compact body automatically; the empty state starts hidden.
+
+```tsx
+<RecordSection title="Bugs" count={0} addAction={{ label: "Add bug", onPress: addBug }}>{null}</RecordSection>
+```
+
+### With action
+
+Icon + title + one sentence + primary action.
+
+```tsx
+<EmptyState
+  icon={FolderOpen}
+  title="No projects"
+  description="Start a project to organise modules, features and tasks."
+  actionLabel="New project"
+  onAction={createProject}
+/>
+```
+
+### Record section with action
+
+Main section: centered icon tile, sentence-case title and secondary sm action with tight padding.
+
+```tsx
+<EmptyState icon={Inbox} title="No attachments yet" density="compact" actionLabel="Add attachment" actionVariant="secondary" onAction={addAttachment} />
+```
+
+### Expanded empty rail
+
+Rail section: one muted line without the icon tile or a duplicate add action.
+
+```tsx
+<EmptyState
+  icon={Search}
+  title="No matches"
+  description="Try a different search or clear filters."
+  density="inline"
+/>
+```
+
+## Tokens
+
+- `--muted` — Muted neutral fill for chips and placeholders. (oklch(0.95 0.0029 75) / dark oklch(0.225 0.0059 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+
+## Related
+
+- [Skeleton](/design/components/skeleton.md)
+- [Button](/design/components/button.md)
+- [Card](/design/components/card.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `title`, `description`, `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "icon": {
+      "type": "string",
+      "enum": [
+        "bell",
+        "check",
+        "chevron-down",
+        "chevron-left",
+        "chevron-right",
+        "chevron-up",
+        "circle-help",
+        "clipboard",
+        "file-text",
+        "flag",
+        "folder-kanban",
+        "folder-open",
+        "inbox",
+        "info",
+        "mail",
+        "message-square",
+        "minus",
+        "octagon-alert",
+        "pencil",
+        "plus",
+        "search",
+        "settings",
+        "sparkles",
+        "trash-2",
+        "user",
+        "users",
+        "x"
+      ]
+    },
+    "title": {
+      "x-kit": "node",
+      "description": "Short headline (one line)."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One supporting sentence."
+    },
+    "actionLabel": {
+      "type": "string",
+      "description": "Label for the optional primary action. Requires `onAction`."
+    },
+    "actionVariant": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "link",
+            "outline",
+            "primary",
+            "danger",
+            "secondary",
+            "ghost"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Quiet secondary actions suit record sections; pages default to primary.",
+      "default": "primary"
+    },
+    "isActionDisabled": {
+      "type": "boolean",
+      "description": "Disabled actions remain focusable so their explanation can be read.",
+      "default": false
+    },
+    "actionDisabledReason": {
+      "type": "string"
+    },
+    "density": {
+      "type": "string",
+      "enum": [
+        "default",
+        "compact",
+        "inline"
+      ],
+      "description": "`inline` is a muted rail line without an icon; `compact` stacks a size-9 tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement.",
+      "default": "default"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "icon",
+    "title"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onAction",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  }
+]
+```
+
+## Candidates
+
+- `empty-state/literal-icon` — A registered icon name and literal text compose without application callbacks.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onAction` — Event handlers are not settable props; use component events/actions with an app binding.

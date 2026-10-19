@@ -1,44 +1,114 @@
+"use client";
+
 import { I18nProvider } from "react-aria-components";
 import { defineExamples } from "../../lib/examples";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { NumberField } from "./number-field";
 
 const SIZES = ["md", "compact"] as const;
+const FORMATS = ["plain", "currency EUR", "percent", "hours"] as const;
+const FORMAT_OPTIONS: Record<
+  (typeof FORMATS)[number],
+  Intl.NumberFormatOptions
+> = {
+  plain: { maximumFractionDigits: 2 },
+  "currency EUR": { style: "currency", currency: "EUR" },
+  percent: { style: "percent", maximumFractionDigits: 2 },
+  hours: {
+    style: "unit",
+    unit: "hour",
+    unitDisplay: "short",
+    maximumFractionDigits: 2,
+  },
+};
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <NumberField className="w-48" label="Seats" defaultValue={3} minValue={1} maxValue={50} showStepper />,
     component: "NumberField",
     category: "forms",
-    status: "beta",
-    description: "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
+    status: "stable",
+    description:
+      "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
     whenToUse: [
-      "Money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
-      "Replaces FormattedNumberInput in new code.",
+      'Money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.',
+      "ERP rates, capacity, estimates, billing and time entry.",
     ],
-    whenNotToUse: ["IDs, phone numbers, postcodes — use a text input.", "Rough values — use Slider."],
-    keyboard: ["↑ / ↓ — step", "Page Up / Page Down — big step", "Home / End — min / max"],
-    tokens: ["background-raised", "input", "ring", "radius-control", "size-control"],
+    whenNotToUse: [
+      "IDs, phone numbers, postcodes — use a text input.",
+      "Rough values — use Slider.",
+    ],
+    keyboard: [
+      "↑ / ↓ — step",
+      "Page Up / Page Down — big step",
+      "Home / End — min / max",
+    ],
+    tokens: [
+      "background-raised",
+      "input",
+      "ring",
+      "radius-control",
+      "size-control",
+    ],
     related: ["Slider", "Input"],
     controls: {
       size: { type: "select", options: SIZES, default: "md" },
+      format: { type: "select", options: FORMATS, default: "plain" },
+      minValue: { type: "number", default: 0, step: 0.01 },
+      maxValue: { type: "number", default: 100, step: 0.01 },
+      step: { type: "number", default: 0.5, min: 0.01, step: 0.01 },
       showStepper: { type: "boolean", default: false },
       disabled: { type: "boolean", default: false },
+      invalid: { type: "boolean", default: false },
     },
-    playground: ({ size, showStepper, disabled }) => (
+    playground: ({
+      size,
+      format,
+      minValue,
+      maxValue,
+      step,
+      showStepper,
+      disabled,
+      invalid,
+    }) => (
       <NumberField
         className="w-48"
-        label="Hours"
-        defaultValue={8}
-        minValue={0}
+        label="Value"
+        defaultValue={format === "percent" ? 0.15 : 8}
+        formatOptions={FORMAT_OPTIONS[format as (typeof FORMATS)[number]]}
+        minValue={minValue}
+        maxValue={maxValue}
+        step={step}
         size={size as (typeof SIZES)[number]}
         showStepper={showStepper}
         isDisabled={disabled}
+        isInvalid={invalid}
+        errorMessage={invalid ? "Enter a valid value." : undefined}
       />
     ),
+    playgroundCode: ({
+      size,
+      format,
+      minValue,
+      maxValue,
+      step,
+      showStepper,
+      disabled,
+      invalid,
+    }) =>
+      `<NumberField label="Value" size="${size}"\n  formatOptions={${JSON.stringify(
+        FORMAT_OPTIONS[format as (typeof FORMATS)[number]]
+      )}}\n  minValue={${minValue}} maxValue={${maxValue}} step={${step}}${
+        showStepper ? " showStepper" : ""
+      }${disabled ? " isDisabled" : ""}${
+        invalid ? ' isInvalid errorMessage="Enter a valid value."' : ""
+      } />`,
   },
   [
     {
       name: "Currency (EUR, nl-NL)",
-      description: "Formats and parses in the user's locale; the value stays a plain number.",
+      description:
+        "Formats and parses in the user's locale; the value stays a plain number.",
       render: () => (
         <I18nProvider locale="nl-NL">
           <NumberField
@@ -55,23 +125,39 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Quantity with stepper",
-      render: () => <NumberField className="w-40" label="Seats" showStepper defaultValue={3} minValue={1} maxValue={50} />,
+      render: () => (
+        <NumberField
+          className="w-40"
+          label="Seats"
+          showStepper
+          defaultValue={3}
+          minValue={1}
+          maxValue={50}
+        />
+      ),
       code: `<NumberField label="Seats" showStepper minValue={1} maxValue={50} />`,
     },
     {
       name: "Percentage and validation",
       render: () => (
-        <div className="flex flex-wrap items-start gap-4">
-          <NumberField className="w-40" label="Discount" defaultValue={0.15} formatOptions={{ style: "percent" }} />
-          <NumberField className="w-40" label="Rate" isInvalid errorMessage="Enter a rate." description="Per hour" />
-        </div>
+        <ExampleMatrix label="NumberField formatting and validation" rows={["Percentage", "Invalid rate"] as const} columns={["Value"] as const}
+          renderCell={(kind) => kind === "Percentage"
+            ? <NumberField className="w-40" label="Discount" defaultValue={0.15} formatOptions={{ style: "percent" }} />
+            : <NumberField className="w-40" label="Rate" isInvalid errorMessage="Enter a rate." description="Per hour" />} />
       ),
       code: `<NumberField label="Discount" formatOptions={{ style: "percent" }} />`,
     },
     {
       name: "Compact",
-      render: () => <NumberField className="w-32" aria-label="Estimate" size="compact" defaultValue={13} />,
+      render: () => (
+        <NumberField
+          className="w-32"
+          aria-label="Estimate"
+          size="compact"
+          defaultValue={13}
+        />
+      ),
       code: `<NumberField aria-label="Estimate" size="compact" />`,
     },
-  ],
+  ]
 );

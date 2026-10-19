@@ -1,0 +1,165 @@
+# Peek
+
+> Non-modal record peek — resizable, cookie-persisted width, Enter expands full width.
+
+- Status: **stable**
+- Category: Overlays
+- Import: `import { Peek, PeekHeader, PeekTitle, PeekDescription, PeekBody, PeekFooter, PeekClose, peekWidthFromCookie } from "@revido-llc/kit";`
+- Live docs: /design/components/peek
+
+Non-modal record peek: springs in from the right, the page stays usable,
+drag (or ←/→ on the handle) resizes it, width is remembered in a cookie,
+Enter expands to full width when focus is inside.
+
+Compose with PeekHeader / PeekTitle / PeekBody / PeekFooter. Space opens a
+peek from a list (app layer); Escape closes when focus is inside. For modal
+forms use Sheet.
+
+## When to use
+
+- Space-to-peek on a list row (details beside the list).
+- Quick inspection of a record without leaving the page.
+
+## When not to use
+
+- Modal forms that must trap focus — use Sheet or Dialog.
+- Full-page records — use a route + Page frame.
+
+## Keyboard
+
+- Enter — expand / collapse to full width (focus inside)
+- Escape — close when focus is inside
+- ← / → on resize handle — nudge width
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `aria-label` | `string` |  | Accessible name when there is no PeekTitle. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+| `defaultExpanded` | `boolean` | `false` |  |
+| `defaultOpen` | `boolean` |  |  |
+| `defaultWidth` | `number` | `DEFAULT_WIDTH_PX` | Initial width in px when no cookie is set. Default 480. |
+| `expanded` | `boolean` |  | Controlled expanded (full-width) state. |
+| `isOpen` | `boolean` |  |  |
+| `onExpandedChange` | `((expanded: boolean) => void)` |  |  |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
+| `widthCookie` | `string` |  | Cookie name used to remember the peek width across sessions (e.g. `"revido-peek-width"`). Omit to skip persistence. |
+
+## Examples
+
+### Resizable peek
+
+```tsx
+<Peek isOpen={open} onOpenChange={setOpen} widthCookie="revido-peek-width">
+  <PeekHeader>
+    <EditableTitle value={title} onChange={setTitle} />
+    <PeekClose />
+  </PeekHeader>
+  <PeekBody>…</PeekBody>
+</Peek>
+```
+
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>
+```
+
+## Tokens
+
+- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--shadow-dialog` — Dialogs, sheets and the peek panel. (0 4px 8px 0px oklch(0.25 0.02 75 / 6%), 0 24px 48px -8px oklch(0.25 0.02 75 / 20%) / dark 0 0 0 1px oklch(1 0 0 / 7%), 0 24px 48px -8px oklch(0 0 0 / 60%))
+- `z-drawer`
+- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+
+## Related
+
+- [Sheet](/design/components/sheet.md)
+- [ListView](/design/components/list-view.md)
+- [EditableTitle](/design/components/editable-title.md)
+- [Dialog](/design/components/dialog.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node"
+    },
+    "isOpen": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "widthCookie": {
+      "type": "string",
+      "description": "Cookie name used to remember the peek width across sessions\n(e.g. `\"revido-peek-width\"`). Omit to skip persistence."
+    },
+    "defaultWidth": {
+      "type": "number",
+      "description": "Initial width in px when no cookie is set. Default 480."
+    },
+    "expanded": {
+      "type": "boolean",
+      "description": "Controlled expanded (full-width) state."
+    },
+    "defaultExpanded": {
+      "type": "boolean",
+      "default": false
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
+  },
+  {
+    "name": "onExpandedChange",
+    "payload": {
+      "type": "boolean"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `peek/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.

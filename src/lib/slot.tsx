@@ -7,7 +7,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { mergeProps } from "react-aria";
+import { mergeProps } from "react-aria/mergeProps";
 import { cn } from "./cn";
 
 /**

@@ -1,3 +1,6 @@
+"use client";
+
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage, AVATAR_SIZES, type AvatarSize } from "./avatar";
 
@@ -16,9 +19,17 @@ export const { meta, examples } = defineExamples(
       "Several people at once — AvatarGroup with `max`.",
     ],
     whenNotToUse: ["Generic icons or status — use an icon or StatusIcon.", "Large profile pictures in a hero — use an image."],
-    tokens: ["background-active", "foreground-secondary", "radius-pill", "radius-control", "background"],
+    tokens: ["secondary", "foreground-secondary", "radius-pill", "radius-control", "background"],
     subcomponents: ["AvatarImage", "AvatarFallback", "AvatarGroup"],
     related: ["Badge"],
+    preview: () => (
+      <div className="flex items-center gap-3">
+        <Avatar name="Ada Lovelace" size="lg" />
+        <Avatar name="Grace Hopper" size="lg" />
+        <Avatar name="Acme Corp" shape="company" size="lg" />
+        <Avatar name="Initech" shape="company" size="lg" />
+      </div>
+    ),
     controls: {
       name: { type: "text", default: "Ada Lovelace" },
       size: { type: "select", options: AVATAR_SIZES, default: "lg" },
@@ -33,15 +44,8 @@ export const { meta, examples } = defineExamples(
       name: "Sizes and shapes",
       description: "16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.",
       render: () => (
-        <div className="flex flex-col gap-3">
-          {SHAPES.map((shape) => (
-            <div key={shape} className="flex items-center gap-3">
-              {AVATAR_SIZES.map((size) => (
-                <Avatar key={size} size={size} shape={shape} name={shape === "person" ? "Ada Lovelace" : "Acme Corp"} />
-              ))}
-            </div>
-          ))}
-        </div>
+        <ExampleMatrix label="Avatar sizes and shapes" rows={SHAPES} columns={AVATAR_SIZES}
+          renderCell={(shape, size) => <Avatar size={size} shape={shape} name={shape === "person" ? "Ada Lovelace" : "Acme Corp"} />} />
       ),
       code: `<Avatar name="Ada Lovelace" size="md" />
 <Avatar name="Acme Corp" shape="company" size="lg" />`,
@@ -76,5 +80,8 @@ export const { meta, examples } = defineExamples(
   {assignees.map((a) => <Avatar key={a.id} name={a.name} src={a.avatarUrl} />)}
 </AvatarGroup>`,
     },
+
+    { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<AvatarGroup><Avatar name="Ada Lovelace" /><Avatar name="Grace Hopper" /></AvatarGroup>), code: "<AvatarGroup><Avatar name=\"Ada Lovelace\" /><Avatar name=\"Grace Hopper\" /></AvatarGroup>" },
+    { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Avatar><AvatarImage /><AvatarFallback>AL</AvatarFallback></Avatar>), code: "<Avatar><AvatarImage /><AvatarFallback>AL</AvatarFallback></Avatar>" },
   ],
 );

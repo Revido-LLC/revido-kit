@@ -1,15 +1,19 @@
+"use client";
+
+import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { Button } from "../button/button";
-import { DialogClose } from "../dialog/dialog";
 import { Popover, PopoverTrigger } from "./popover";
 
 const PLACEMENTS = ["bottom start", "bottom", "top", "right", "left"] as const;
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <QuickEdit />,
     component: "Popover",
     category: "overlays",
-    status: "beta",
+    status: "stable",
     description: "Floating panel anchored to a trigger for quick edits, pickers and previews.",
     whenToUse: ["Inline editing of one property (assignee, due date, estimate).", "Small forms and previews tied to a control."],
     whenNotToUse: [
@@ -34,50 +38,70 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Quick edit",
-      render: () => (
-        <PopoverTrigger>
-          <Button variant="outline" size="sm">
-            Estimate: 3 pts
-          </Button>
-          <Popover aria-label="Edit estimate" className="w-64">
-            <div className="flex flex-col gap-3">
-              <p className="font-medium">Estimate</p>
-              <div className="flex gap-1">
-                {[1, 2, 3, 5, 8].map((points) => (
-                  <Button key={points} variant="outline" size="sm">
-                    {points}
-                  </Button>
-                ))}
-              </div>
-              <div className="flex justify-end">
-                <DialogClose size="sm">Done</DialogClose>
-              </div>
-            </div>
-          </Popover>
-        </PopoverTrigger>
-      ),
-      code: `<PopoverTrigger>
-  <Button variant="outline" size="sm">Estimate: 3 pts</Button>
-  <Popover aria-label="Edit estimate">…<DialogClose size="sm">Done</DialogClose></Popover>
+      description: "Pick a value: it saves and closes. The current value is highlighted.",
+      render: () => <QuickEdit />,
+      code: `const [points, setPoints] = useState(3);
+const [open, setOpen] = useState(false);
+<PopoverTrigger isOpen={open} onOpenChange={setOpen}>
+  <Button variant="outline" size="sm">Estimate: {points} pts</Button>
+  <Popover aria-label="Edit estimate">
+    {[1, 2, 3, 5, 8].map((v) => (
+      <Button key={v} variant={v === points ? "primary" : "outline"} aria-pressed={v === points}
+        onPress={() => { setPoints(v); setOpen(false); }}>{v}</Button>
+    ))}
+  </Popover>
 </PopoverTrigger>`,
     },
     {
       name: "Placements",
       render: () => (
-        <div className="flex flex-wrap gap-2">
-          {PLACEMENTS.map((placement) => (
-            <PopoverTrigger key={placement}>
+        <ExampleMatrix label="Popover placements" rows={PLACEMENTS} columns={["Popover"] as const} renderCell={(placement) => (
+            <PopoverTrigger>
               <Button variant="outline" size="sm">
-                {placement}
+                Open popover
               </Button>
               <Popover placement={placement} aria-label={placement}>
                 Placed {placement}
               </Popover>
             </PopoverTrigger>
-          ))}
-        </div>
+          )} />
       ),
       code: `<Popover placement="top" aria-label="Details">…</Popover>`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PopoverTrigger><Button>Details</Button><Popover>Ready for review.</Popover></PopoverTrigger>), code: "<PopoverTrigger><Button>Details</Button><Popover>Ready for review.</Popover></PopoverTrigger>" },
   ],
 );
+
+function QuickEdit() {
+  const [points, setPoints] = useState(3);
+  const [open, setOpen] = useState(false);
+  return (
+    <PopoverTrigger isOpen={open} onOpenChange={setOpen}>
+      <Button variant="outline" size="sm">
+        Estimate: {points} pts
+      </Button>
+      <Popover aria-label="Edit estimate" className="w-64">
+        <div className="flex flex-col gap-3">
+          <p className="font-medium">Estimate</p>
+          <div className="flex gap-1">
+            {[1, 2, 3, 5, 8].map((value) => (
+              <Button
+                key={value}
+                variant={value === points ? "primary" : "outline"}
+                size="sm"
+                aria-pressed={value === points}
+                onPress={() => {
+                  setPoints(value);
+                  setOpen(false);
+                }}
+              >
+                {value}
+              </Button>
+            ))}
+          </div>
+        </div>
+      </Popover>
+    </PopoverTrigger>
+  );
+}

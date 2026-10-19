@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-label",
+  "type": "registry:ui",
+  "title": "FieldLabel",
+  "description": "The label, description and error rows every Kit form control shares: 12px medium label, 12px tertiary help, 12px destructive error.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "label",
+    "select",
+    "number-field"
+  ],
+  "files": [
+    {
+      "path": "components/field-label.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/field-label\nimport { FieldLabel } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <TextField className={fieldStyles.root} isInvalid>\n      <FieldLabel>Invoice reference</FieldLabel>\n      <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n      <FieldDescription>Shown on the PDF.</FieldDescription>\n      <FieldError>Enter a full reference.</FieldError>\n    </TextField>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/field-label",
+    "import": "import { FieldLabel } from \"@revido-llc/kit\";"
+  }
+}

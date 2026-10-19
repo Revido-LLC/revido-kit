@@ -2,9 +2,9 @@
 
 > Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Navigation
-- Import: `import { FilterBar, FilterButton, FilterChips, isFilterActive } from "@revido/kit";`
+- Import: `import { FilterBar, FilterButton, FilterChips, isFilterActive } from "@revido-llc/kit";`
 - Live docs: /design/components/filter-bar
 
 Linear-style filtering for lists and boards: **Filter** opens a searchable
@@ -66,7 +66,7 @@ The full pattern on live data. Applied filters show as chips under the bar; a ch
 
 ### Nothing applied
 
-Quiet ghost buttons and no chip row: the default view.
+Plain outlined buttons and no chip row: the default view.
 
 ```tsx
 <FilterButton fields={fields} value={{}} onChange={setFilters} />
@@ -78,6 +78,30 @@ FilterBar = trigger + chips on one wrapping row, for compact headers.
 
 ```tsx
 <FilterBar fields={fields} value={filters} onChange={setFilters} />
+```
+
+### Literal anatomy 1
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<FilterBar fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} />
+```
+
+### Literal anatomy 2
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<FilterButton fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} />
+```
+
+### Literal anatomy 3
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<FilterChips fields={[{ id: "status", label: "Status", options: [{ value: "open", label: "Open" }] }]} value={{}} />
 ```
 
 ## Tokens
@@ -94,3 +118,409 @@ FilterBar = trigger + chips on one wrapping row, for compact headers.
 - [DisplayOptions](/design/components/display-options.md)
 - [Toolbar](/design/components/toolbar.md)
 - [Command](/design/components/command.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "description": "Trigger label. Default \"Filter\".",
+      "default": "Filter"
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "icon": {
+            "x-kit": "node"
+          },
+          "group": {
+            "type": "string",
+            "description": "Section in the field list (\"Properties\", \"People\"…). Default \"Filters\"."
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "number",
+                  "description": "How many records match — shown right-aligned."
+                },
+                "keywords": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Extra search terms."
+                },
+                "label": {
+                  "type": "string"
+                },
+                "meta": {
+                  "type": "string",
+                  "description": "Compact list-only metadata, such as a person's project or organization role."
+                },
+                "isDisabled": {
+                  "type": "boolean"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "leading": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "icon"
+                        },
+                        "icon": {
+                          "type": "string",
+                          "enum": [
+                            "bell",
+                            "check",
+                            "chevron-down",
+                            "chevron-left",
+                            "chevron-right",
+                            "chevron-up",
+                            "circle-help",
+                            "clipboard",
+                            "file-text",
+                            "flag",
+                            "folder-kanban",
+                            "folder-open",
+                            "inbox",
+                            "info",
+                            "mail",
+                            "message-square",
+                            "minus",
+                            "octagon-alert",
+                            "pencil",
+                            "plus",
+                            "search",
+                            "settings",
+                            "sparkles",
+                            "trash-2",
+                            "user",
+                            "users",
+                            "x"
+                          ]
+                        },
+                        "tone": {
+                          "type": "string",
+                          "enum": [
+                            "primary",
+                            "success",
+                            "warning",
+                            "danger",
+                            "info",
+                            "secondary",
+                            "default",
+                            "tertiary"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "icon"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "status"
+                        },
+                        "category": {
+                          "type": "string",
+                          "enum": [
+                            "done",
+                            "backlog",
+                            "todo",
+                            "in-progress",
+                            "in-review",
+                            "cancelled",
+                            "blocked"
+                          ]
+                        },
+                        "color": {
+                          "type": "string"
+                        },
+                        "progress": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "category"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "avatar"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "src": {
+                          "type": "string"
+                        },
+                        "shape": {
+                          "type": "string",
+                          "enum": [
+                            "person",
+                            "company"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "color"
+                        },
+                        "color": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "color"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "priority"
+                        },
+                        "level": {
+                          "type": "string",
+                          "enum": [
+                            "none",
+                            "low",
+                            "medium",
+                            "high",
+                            "urgent"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "level"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "disabledReason": {
+                  "type": "string"
+                },
+                "tone": {
+                  "type": "string",
+                  "enum": [
+                    "danger",
+                    "default"
+                  ]
+                },
+                "shortcut": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "multiple": {
+            "type": "boolean",
+            "description": "Pick several values (OR within the field). Default true."
+          },
+          "negatable": {
+            "type": "boolean",
+            "description": "Offer \"is not\" in the chip's operator menu. Default true."
+          },
+          "emptyMessage": {
+            "type": "string",
+            "description": "Shown when no option matches the search."
+          },
+          "searchValue": {
+            "type": "string",
+            "description": "The remote search query, when the app owns it (kept across reopening)."
+          },
+          "loading": {
+            "type": "boolean",
+            "description": "Results for a remote search are loading."
+          },
+          "searchError": {
+            "type": "string",
+            "description": "A remote search failed — shown above the results."
+          },
+          "pagination": {
+            "type": "object",
+            "properties": {
+              "hasNext": {
+                "type": "boolean"
+              },
+              "hasPrevious": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "hasNext",
+              "hasPrevious"
+            ],
+            "additionalProperties": false,
+            "description": "Remote results come in pages."
+          },
+          "renderValueControl": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "A free value instead of an option list (a number, a date): renders this\ncontrol in the picker and the chip. One value per field."
+          },
+          "formatValue": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Label for a value that isn't one of `options` (free values, remote ids)."
+          },
+          "defaultValues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The view's baseline: these values don't count as an active filter (no chip, no count)."
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "options"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "value": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "is",
+              "is-not"
+            ],
+            "description": "Default \"is\"."
+          }
+        },
+        "required": [
+          "values"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Active filters (controlled). Keep it in the URL so views are shareable."
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "fields",
+    "value"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "is",
+              "is-not"
+            ],
+            "description": "Default \"is\"."
+          }
+        },
+        "required": [
+          "values"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]
+```
+
+## Candidates
+
+- `filter-bar/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `fields[].onSearchChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `fields[].pagination.onNext` — Event handlers are not settable props; use component events/actions with an app binding.
+- `fields[].pagination.onPrevious` — Event handlers are not settable props; use component events/actions with an app binding.
+- `fields[].renderValueControl` — Function/render prop requires application code; it is not a literal or binding.
+- `fields[].formatValue` — Function/render prop requires application code; it is not a literal or binding.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.

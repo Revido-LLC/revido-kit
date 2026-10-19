@@ -31,4 +31,18 @@ describe("Toaster", () => {
     });
     expect(await screen.findByRole("button", { name: "Undo" })).toBeInTheDocument();
   });
+
+  it("colours success and error icons by toast type", async () => {
+    render(<Toaster />);
+    act(() => {
+      toast.success("Saved");
+      toast.error("Failed");
+    });
+    expect(await screen.findByText("Saved")).toBeInTheDocument();
+    expect(await screen.findByText("Failed")).toBeInTheDocument();
+    const success = document.querySelector('li[data-type="success"]')!;
+    const error = document.querySelector('li[data-type="error"]')!;
+    expect(success.className).toContain("[&_[data-icon]]:text-success");
+    expect(error.className).toContain("[&_[data-icon]]:text-destructive");
+  });
 });

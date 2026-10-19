@@ -9,7 +9,7 @@ export interface SeparatorProps extends AriaSeparatorProps {
 }
 
 /**
- * A 1px subtle rule between groups of content (React Aria Separator:
+ * A 1px quiet-but-legible rule (`border-strong`) between groups of content (React Aria Separator:
  * `<hr>` horizontally, `role="separator"` vertically).
  *
  * Use it inside a surface (between card sections, toolbar groups, menu
@@ -23,7 +23,7 @@ export function Separator({ orientation = "horizontal", className, ...props }: S
       data-slot="separator"
       data-orientation={orientation}
       className={cn(
-        "shrink-0 border-0 border-border-subtle",
+        "shrink-0 border-0 border-border-strong",
         orientation === "vertical" ? "h-auto w-0 self-stretch border-l" : "h-0 w-full border-t",
         className,
       )}

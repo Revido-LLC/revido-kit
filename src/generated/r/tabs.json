@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Section navigation with panels: nest Tab elements in a labelled TabList and matching TabPanel ids. Initialize defaultSelectedKey or control selectedKey/onSelectionChange.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "segmented-control",
+    "toolbar",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/tabs.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/tabs\nimport { Tabs } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Tabs defaultSelectedKey=\"overview\">\n      <TabList aria-label=\"Project sections\" overflow={{ items: [\n        { id: \"triage\", label: \"Triage\", leading: { kind: \"icon\", icon: <Inbox /> } },\n        { id: \"updates\", label: \"Updates\", leading: { kind: \"icon\", icon: <Bell /> }, badge: true },\n      ] }}>\n        <Tab id=\"overview\">Overview</Tab>\n        <Tab id=\"issues\">Issues</Tab>\n        <Tab id=\"team\">Team</Tab>\n      </TabList>\n      <TabPanel id=\"triage\">…</TabPanel>\n    </Tabs>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "navigation",
+    "status": "stable",
+    "docs": "/design/components/tabs",
+    "import": "import { Tabs } from \"@revido-llc/kit\";"
+  }
+}

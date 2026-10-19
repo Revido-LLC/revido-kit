@@ -1,4 +1,7 @@
-import { LayoutGrid, List } from "lucide-react";
+"use client";
+
+import { Bell, Inbox, LayoutGrid, List } from "lucide-react";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
 import { Tab, TabList, TabPanel, Tabs } from "./tabs";
 
@@ -6,16 +9,23 @@ const SIZES = ["sm", "md"] as const;
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => (
+      <Tabs size="sm" defaultSelectedKey="overview">
+        <TabList aria-label="Project sections">
+          <Tab id="overview">Overview</Tab><Tab id="activity">Activity</Tab>
+        </TabList>
+      </Tabs>
+    ),
     component: "Tabs",
     category: "navigation",
-    status: "beta",
-    description: "Segmented tabs: a pill track with the selected tab raised — the one tab system in the Kit.",
-    whenToUse: ["Switching views of the same object (Overview / Activity / Files).", "Switching list layouts or scopes (List / Board)."],
-    whenNotToUse: ["Navigating between unrelated pages — use the sidebar or links.", "On/off settings — use Switch."],
-    keyboard: ["ArrowLeft / ArrowRight — move and select", "Home / End — first / last tab", "Tab — into the panel"],
+    status: "stable",
+    description: "Section navigation with panels: nest Tab elements in a labelled TabList and matching TabPanel ids. Initialize defaultSelectedKey or control selectedKey/onSelectionChange.",
+    whenToUse: ["Up to ~7 primary sections; the rest go in More.", "Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.", "Use TabList overflow items for secondary sections when more than seven choices cannot fit."],
+    whenNotToUse: ["Choosing how the same data is presented (Board / List, Day / Week / Month) with no panels — use SegmentedControl.", "Navigating between unrelated pages — use the sidebar or links.", "On/off settings — use Switch."],
+    keyboard: ["ArrowLeft / ArrowRight — move and select", "Home / End — first / last tab", "Enter / Space / ArrowDown on More — open the menu", "Escape in More — close and return focus", "Tab — into the panel"],
     tokens: ["background-sunken", "background-raised", "shadow-card", "foreground-secondary", "radius-pill"],
     subcomponents: ["TabList", "Tab", "TabPanel"],
-    related: ["Toolbar", "Button"],
+    related: ["SegmentedControl", "Toolbar", "Button"],
     controls: { size: { type: "select", options: SIZES, default: "md" } },
     playground: ({ size }) => (
       <Tabs size={size as (typeof SIZES)[number]} defaultSelectedKey="overview">
@@ -28,6 +38,29 @@ export const { meta, examples } = defineExamples(
     ),
   },
   [
+    {
+      name: "With overflow",
+      description: "More shares the segmented track and displays the active secondary section. The narrow example automatically moves trailing sections into its menu; the selected primary tab stays visible.",
+      render: () => (
+        <div className="flex w-full min-w-0 flex-col gap-4">
+          <OverflowExample />
+          <div className="w-64 max-w-full">
+            <OverflowExample narrow />
+          </div>
+        </div>
+      ),
+      code: `<Tabs defaultSelectedKey="overview">
+  <TabList aria-label="Project sections" overflow={{ items: [
+    { id: "triage", label: "Triage", leading: { kind: "icon", icon: <Inbox /> } },
+    { id: "updates", label: "Updates", leading: { kind: "icon", icon: <Bell /> }, badge: true },
+  ] }}>
+    <Tab id="overview">Overview</Tab>
+    <Tab id="issues">Issues</Tab>
+    <Tab id="team">Team</Tab>
+  </TabList>
+  <TabPanel id="triage">…</TabPanel>
+</Tabs>`,
+    },
     {
       name: "With panels",
       render: () => (
@@ -61,20 +94,13 @@ export const { meta, examples } = defineExamples(
       name: "Sizes and icons",
       description: "md matches a 32px control; sm (28px) for toolbars.",
       render: () => (
-        <div className="flex flex-col items-start gap-3">
-          {SIZES.map((size) => (
-            <Tabs key={size} size={size} defaultSelectedKey="list">
-              <TabList aria-label={`Layout ${size}`}>
-                <Tab id="list">
-                  <List /> List
-                </Tab>
-                <Tab id="board">
-                  <LayoutGrid /> Board
-                </Tab>
-              </TabList>
-            </Tabs>
-          ))}
-        </div>
+        <ExampleMatrix label="Tabs sizes and icons" rows={SIZES} columns={["Layout"] as const} renderCell={(size) => (
+          <Tabs size={size} defaultSelectedKey="list">
+            <TabList aria-label={`Layout ${size}`}>
+              <Tab id="list"><List /> List</Tab><Tab id="board"><LayoutGrid /> Board</Tab>
+            </TabList>
+          </Tabs>
+        )} />
       ),
       code: `<Tabs size="sm" selectedKey={layout} onSelectionChange={setLayout}>
   <TabList aria-label="Layout">
@@ -85,3 +111,27 @@ export const { meta, examples } = defineExamples(
     },
   ],
 );
+
+function OverflowExample({ narrow = false }: { narrow?: boolean }) {
+  return (
+    <Tabs defaultSelectedKey={narrow ? "overview" : "triage"}>
+      <TabList aria-label={narrow ? "Narrow project sections" : "Project sections"} overflow={{ items: [
+        { id: "triage", label: "Triage", leading: { kind: "icon", icon: <Inbox /> } },
+        { id: "updates", label: "Updates", leading: { kind: "icon", icon: <Bell /> }, badge: true },
+      ] }}>
+        <Tab id="overview">Overview</Tab>
+        <Tab id="issues">Issues</Tab>
+        <Tab id="milestones">Milestones</Tab>
+        <Tab id="team">Team</Tab>
+        <Tab id="settings">Settings</Tab>
+      </TabList>
+      <TabPanel id="overview">Project overview.</TabPanel>
+      <TabPanel id="issues">Open issues.</TabPanel>
+      <TabPanel id="milestones">Delivery milestones.</TabPanel>
+      <TabPanel id="team">Project team.</TabPanel>
+      <TabPanel id="settings">Project settings.</TabPanel>
+      <TabPanel id="triage">Feedback awaiting triage.</TabPanel>
+      <TabPanel id="updates">Recent updates.</TabPanel>
+    </Tabs>
+  );
+}

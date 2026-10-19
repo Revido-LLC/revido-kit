@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "Layout-shaped pulsing placeholder for loading content; still under reduced motion.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "spinner",
+    "card"
+  ],
+  "files": [
+    {
+      "path": "components/skeleton.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/skeleton\nimport { Skeleton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <div className=\"flex h-row items-center gap-3\">\n      <Skeleton className=\"size-5 rounded-pill\" />\n      <Skeleton className=\"h-3.5 flex-1\" />\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "feedback",
+    "status": "stable",
+    "docs": "/design/components/skeleton",
+    "import": "import { Skeleton } from \"@revido-llc/kit\";"
+  }
+}

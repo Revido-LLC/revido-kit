@@ -1,0 +1,149 @@
+import { existsSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import pkg from "../package.json";
+import {
+  COLOR_UTILS,
+  PALETTE,
+  SIZE_UTILS,
+  VARIANT,
+  designRestrictions,
+  designRestrictionsWithoutScales,
+  kitEslint,
+} from "../eslint/index.js";
+import { SYNTAX_RULES } from "../eslint/restrictions.js";
+
+const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+/** Hub-only entries: the monorepo uses them, the npm package doesn't ship them. */
+const WORKSPACE_ONLY = ["./examples", "./registry.json", "./docs.json", "./r.json"];
+
+type Target = string | { types: string; default: string };
+const targetsOf = (t: Target) => (typeof t === "string" ? [t] : [t.types, t.default]);
+
+/**
+ * The workspace exports point at src/ (instant HMR for apps/web); pnpm swaps in
+ * publishConfig.exports when packing. These stay in lockstep.
+ */
+describe("Kit package manifest", () => {
+  const source = pkg.exports as Record<string, Target>;
+  const published = pkg.publishConfig.exports as Record<string, Target>;
+
+  it("publishes every workspace entry except the hub-only ones", () => {
+    const expected = Object.keys(source).filter((k) => !WORKSPACE_ONLY.includes(k));
+    expect(Object.keys(published).filter((k) => k !== "./package.json").sort()).toEqual(expected.sort());
+  });
+
+  it("points published entries at dist/, fonts/, or eslint/, and workspace entries at files that exist", () => {
+    for (const [key, target] of Object.entries(published)) {
+      for (const path of targetsOf(target)) {
+        expect(path, key).toMatch(/^\.\/(dist|fonts|eslint)\/|^\.\/package\.json$/);
+      }
+    }
+    for (const [key, target] of Object.entries(source)) {
+      for (const path of targetsOf(target)) {
+        if (!path.includes("*")) expect(existsSync(resolve(KIT, path)), key).toBe(true);
+      }
+    }
+  });
+
+  it("ships the same eslint entry in workspace and published exports", () => {
+    expect(source["./eslint"]).toEqual({ types: "./eslint/index.d.ts", default: "./eslint/index.js" });
+    expect(published["./eslint"]).toEqual(source["./eslint"]);
+  });
+
+  it("ships the import-free restrictions entry in both exports", () => {
+    const entry = { types: "./eslint/restrictions.d.ts", default: "./eslint/restrictions.js" };
+    expect(source["./eslint/restrictions"]).toEqual(entry);
+    expect(published["./eslint/restrictions"]).toEqual(entry);
+    expect(SYNTAX_RULES.map((rule) => rule.kind)).toEqual([
+      "native-element", "radix-import", "adhoc-spinner", "inline-color-style",
+    ]);
+  });
+
+  it("ships only built output, fonts, and eslint, to GitHub Packages, privately", () => {
+    expect(pkg.files).toEqual(["dist", "fonts", "eslint"]);
+    expect(pkg.publishConfig.registry).toBe("https://npm.pkg.github.com");
+    expect(pkg.publishConfig.access).toBe("restricted");
+    expect(pkg.name.startsWith("@revido-llc/")).toBe(true);
+    expect("private" in pkg).toBe(false);
+  });
+
+  it("pins React Aria exactly, so consumers never get two copies", () => {
+    expect(pkg.dependencies["react-aria"]).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(pkg.dependencies["react-aria-components"]).toMatch(/^\d+\.\d+\.\d+$/);
+  });
+
+  it("ships the editor as an optional, exactly pinned subpath", () => {
+    expect(source["./editor"]).toBe("./src/editor/index.ts");
+    expect(published["./editor"]).toEqual({ types: "./dist/editor/index.d.ts", default: "./dist/editor/index.js" });
+    const peers = pkg.peerDependencies as Record<string, string>;
+    const optional = pkg.peerDependenciesMeta as Record<string, { optional: boolean }>;
+    const dev = pkg.devDependencies as Record<string, string>;
+    const tiptap = ["core", "react", "pm", "starter-kit", "suggestion", ...[
+      "link", "mention", "placeholder", "image", "table", "table-row", "table-cell", "table-header",
+      "task-list", "task-item", "highlight", "typography", "character-count", "bubble-menu",
+    ].map((name) => `extension-${name}`)].map((name) => `@tiptap/${name}`);
+    for (const dep of tiptap) {
+      expect(peers[dep], dep).toBe("3.30.5");
+      expect(optional[dep], dep).toEqual({ optional: true });
+      expect(dev[dep], dep).toBe("3.30.5");
+      expect(Object.keys(pkg.dependencies)).not.toContain(dep);
+    }
+  });
+
+  it("keeps the lint dependencies optional for apps that do not use ESLint", () => {
+    for (const peer of ["eslint", "eslint-plugin-better-tailwindcss"] as const) {
+      expect(pkg.peerDependencies[peer]).toMatch(/^\^/);
+      expect(pkg.peerDependenciesMeta[peer]).toEqual({ optional: true });
+      expect(pkg.devDependencies[peer]).toBe(pkg.peerDependencies[peer]);
+    }
+  });
+
+  it("has no workspace-only version ranges in what consumers install", () => {
+    const ranges = { ...pkg.dependencies, ...pkg.peerDependencies };
+    expect(Object.entries(ranges).filter(([, v]) => v.startsWith("workspace:"))).toEqual([]);
+  });
+});
+
+describe("kitEslint", () => {
+  it("keeps the shared restriction data and building blocks available", () => {
+    expect([VARIANT, PALETTE, COLOR_UTILS, SIZE_UTILS].every(Boolean)).toBe(true);
+    expect(designRestrictions).toHaveLength(7);
+    expect(designRestrictionsWithoutScales).toHaveLength(6);
+    expect(designRestrictionsWithoutScales.every((rule) => !rule.message.includes("Raw scale step"))).toBe(true);
+    expect(designRestrictions.some((rule) => rule.fix === "$1text-primary-text$2")).toBe(true);
+  });
+
+  it("includes only import and syntax restrictions without a Tailwind entry", () => {
+    const base = kitEslint()[0]!;
+    expect(kitEslint()).toHaveLength(1);
+    expect(base.files).toEqual(["**/*.{ts,tsx,js,jsx}"]);
+    expect(base.ignores).toEqual([]);
+    expect(base.rules["no-restricted-imports"]).toBeDefined();
+    expect(base.rules["no-restricted-syntax"]).toBeDefined();
+    expect(base.rules["better-tailwindcss/no-restricted-classes"]).toBeUndefined();
+  });
+
+  it("configures Tailwind rules, chart scale exception, and consumer import hints", () => {
+    const [base, charts] = kitEslint({
+      files: ["src/**/*.tsx"],
+      ignores: ["**/*.test.tsx"],
+      allowRawScales: ["src/charts/**"],
+      tailwindEntry: "src/app/globals.css",
+      uiImportHint: "@client/kit",
+    });
+    expect(base!.files).toEqual(["src/**/*.tsx"]);
+    expect(base!.ignores).toEqual(["**/*.test.tsx"]);
+    expect(base!.settings).toEqual({ "better-tailwindcss": { entryPoint: "src/app/globals.css" } });
+    expect(base!.rules["better-tailwindcss/no-restricted-classes"]).toEqual(["error", { restrict: designRestrictions }]);
+    expect(base!.rules["better-tailwindcss/no-conflicting-classes"]).toBe("error");
+    expect(JSON.stringify(base!.rules)).toContain("@client/kit");
+    expect(charts!.files).toEqual(["src/charts/**"]);
+    expect(charts!.rules["better-tailwindcss/no-restricted-classes"]).toEqual([
+      "error",
+      { restrict: designRestrictionsWithoutScales },
+    ]);
+  });
+});

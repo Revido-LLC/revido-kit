@@ -2,13 +2,13 @@
 
 > Text input with a filtered option list, same rows as Select, an empty state and an async mode.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Forms
-- Import: `import { ComboBox } from "@revido/kit";`
+- Import: `import { ComboBox } from "@revido-llc/kit";`
 - Live docs: /design/components/combo-box
 
 A text input with a filtered option list: type to narrow, arrows to move,
-Enter to pick. Same option rows as Select (check, dot/icon, description,
+Enter to pick. Same option rows as Select (check, semantic leading, description,
 sections) plus an empty state, and an async mode (`filter="none"` +
 `onInputChange` + `isLoading`) for server-side search.
 
@@ -87,6 +87,14 @@ projects). For short fixed lists use Select; for free text use TextField.
 <ComboBox label="Owner" items={people} isRequired errorMessage="Pick an owner." />
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<ComboBox label="Owner" items={[{ id: "ada", label: "Ada" }, { id: "grace", label: "Grace" }]} />
+```
+
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
@@ -101,3 +109,544 @@ projects). For short fixed lists use Select; for free text use TextField.
 
 - [Select](/design/components/select.md)
 - [SearchField](/design/components/search-field.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `emptyState`, `label`, `description`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string",
+      "description": "Classes for the root (label + input + help)."
+    },
+    "controlClassName": {
+      "type": "string",
+      "description": "Classes for the bordered control."
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/shared1"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/shared1"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "meta": {
+                      "$ref": "#/definitions/shared2"
+                    },
+                    "leading": {
+                      "$ref": "#/definitions/shared3"
+                    },
+                    "shortcut": {
+                      "type": "string"
+                    },
+                    "isDisabled": {
+                      "type": "boolean"
+                    },
+                    "disabledReason": {
+                      "type": "string"
+                    },
+                    "tone": {
+                      "type": "string",
+                      "enum": [
+                        "danger",
+                        "default"
+                      ]
+                    },
+                    "keywords": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "options"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "description": "Options and/or sections (same shape as Select)."
+    },
+    "filter": {
+      "type": "string",
+      "enum": [
+        "contains",
+        "startsWith",
+        "none"
+      ],
+      "description": "`\"contains\"` (default) / `\"startsWith\"` filter `items` as the user types.\n`\"none\"` shows `items` as given — filter them yourself (e.g. server-side\nfrom `onInputChange`) for async search.",
+      "default": "contains"
+    },
+    "selectedKey": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "description": "The selected option id (controlled)."
+    },
+    "defaultSelectedKey": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "description": "The initially selected option id (uncontrolled)."
+    },
+    "isLoading": {
+      "type": "boolean",
+      "description": "Shows a spinner in the input while async results load.",
+      "default": false
+    },
+    "emptyState": {
+      "x-kit": "node",
+      "description": "Shown in the popover when nothing matches.",
+      "default": "No results"
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "md",
+        "compact"
+      ],
+      "description": "`md` 32px (default) or `compact` 28px.",
+      "default": "md"
+    },
+    "form": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isReadOnly": {
+      "type": "boolean"
+    },
+    "isRequired": {
+      "type": "boolean"
+    },
+    "label": {
+      "x-kit": "node",
+      "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One short sentence of help under the control."
+    },
+    "errorMessage": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ],
+      "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "items"
+  ],
+  "definitions": {
+    "shared2": {
+      "type": "string",
+      "description": "Compact list-only metadata, such as a person's project or organization role."
+    },
+    "shared5": {
+      "type": "string",
+      "enum": [
+        "bell",
+        "check",
+        "chevron-down",
+        "chevron-left",
+        "chevron-right",
+        "chevron-up",
+        "circle-help",
+        "clipboard",
+        "file-text",
+        "flag",
+        "folder-kanban",
+        "folder-open",
+        "inbox",
+        "info",
+        "mail",
+        "message-square",
+        "minus",
+        "octagon-alert",
+        "pencil",
+        "plus",
+        "search",
+        "settings",
+        "sparkles",
+        "trash-2",
+        "user",
+        "users",
+        "x"
+      ]
+    },
+    "shared6": {
+      "type": "string",
+      "enum": [
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "secondary",
+        "default",
+        "tertiary"
+      ]
+    },
+    "shared4": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "icon"
+        },
+        "icon": {
+          "$ref": "#/definitions/shared5"
+        },
+        "tone": {
+          "$ref": "#/definitions/shared6"
+        }
+      },
+      "required": [
+        "kind",
+        "icon"
+      ],
+      "additionalProperties": false
+    },
+    "shared8": {
+      "type": "string",
+      "enum": [
+        "done",
+        "backlog",
+        "todo",
+        "in-progress",
+        "in-review",
+        "cancelled",
+        "blocked"
+      ]
+    },
+    "shared7": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "status"
+        },
+        "category": {
+          "$ref": "#/definitions/shared8"
+        },
+        "color": {
+          "type": "string"
+        },
+        "progress": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "category"
+      ],
+      "additionalProperties": false
+    },
+    "shared9": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "avatar"
+        },
+        "name": {
+          "type": "string"
+        },
+        "src": {
+          "type": "string"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "person",
+            "company"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "shared10": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "color"
+        },
+        "color": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "shared11": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "priority"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "urgent"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "level"
+      ],
+      "additionalProperties": false
+    },
+    "shared3": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/shared4"
+        },
+        {
+          "$ref": "#/definitions/shared7"
+        },
+        {
+          "$ref": "#/definitions/shared9"
+        },
+        {
+          "$ref": "#/definitions/shared10"
+        },
+        {
+          "$ref": "#/definitions/shared11"
+        }
+      ]
+    },
+    "shared1": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "meta": {
+          "$ref": "#/definitions/shared2"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string"
+        },
+        "leading": {
+          "$ref": "#/definitions/shared3"
+        },
+        "disabledReason": {
+          "type": "string"
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "danger",
+            "default"
+          ]
+        },
+        "shortcut": {
+          "type": "string"
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onSelectionChange",
+    "payload": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    }
+  },
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "isOpen": {
+          "type": "boolean"
+        },
+        "menuTrigger": {
+          "type": "string",
+          "enum": [
+            "input",
+            "manual",
+            "focus"
+          ]
+        }
+      },
+      "required": [
+        "isOpen",
+        "menuTrigger"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
+```
+
+## Candidates
+
+- `combo-box/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.

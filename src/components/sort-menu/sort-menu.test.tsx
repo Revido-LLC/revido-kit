@@ -2,13 +2,13 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { SortMenu, type SortValue } from "./sort-menu";
+import { SortMenu, type SortOption, type SortValue } from "./sort-menu";
 
 afterEach(cleanup);
 
-const OPTIONS = [
+const OPTIONS: SortOption[] = [
   { id: "updated", label: "Updated", directionLabels: ["Oldest first", "Newest first"] as [string, string] },
-  { id: "priority", label: "Priority" },
+  { id: "priority", label: "Priority", leading: { kind: "priority", level: "high" } },
 ];
 const DEFAULT: SortValue = { field: "updated", direction: "desc" };
 
@@ -33,6 +33,22 @@ const press = (el: HTMLElement) => {
 };
 
 describe("SortMenu", () => {
+  it("renders each field, direction and reset action with the shared item layout", () => {
+    render(<Harness />);
+    press(screen.getByRole("button", { name: /Sort/ }));
+    const priority = screen.getByRole("menuitemradio", { name: "Priority" });
+    expect(priority.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(priority.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "priority");
+    for (const name of ["Oldest first", "Newest first"]) {
+      const direction = screen.getByRole("menuitemradio", { name });
+      expect(direction.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
+      expect(direction.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "icon");
+    }
+    const reset = screen.getByRole("menuitem", { name: "Reset to default" });
+    expect(reset).toHaveAttribute("aria-disabled", "true");
+    expect(reset.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "icon");
+  });
+
   it("reads as a quiet Sort while the default order applies", () => {
     render(<Harness />);
     const trigger = screen.getByRole("button", { name: "Sort: default order" });

@@ -2,6 +2,7 @@ export {
   FilterBar,
   FilterButton,
   FilterChips,
+  isFieldActive,
   isFilterActive,
   type FilterBarProps,
   type FilterClause,

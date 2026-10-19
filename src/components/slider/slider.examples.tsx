@@ -1,8 +1,11 @@
+"use client";
+
 import { defineExamples } from "../../lib/examples";
 import { Slider } from "./slider";
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <Slider className="w-full" aria-label="Zoom" defaultValue={60} />,
     component: "Slider",
     category: "forms",
     status: "beta",

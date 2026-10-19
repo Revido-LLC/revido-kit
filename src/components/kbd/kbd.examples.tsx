@@ -1,8 +1,11 @@
+"use client";
+
 import { defineExamples } from "../../lib/examples";
 import { Kbd, KbdGroup } from "./kbd";
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <KbdGroup shortcut="mod+k" />,
     component: "Kbd",
     category: "data-display",
     status: "stable",

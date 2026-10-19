@@ -1,0 +1,31 @@
+"use client";
+
+import { Bot, Circle } from "lucide-react";
+import type { ReactNode } from "react";
+import { Avatar } from "../avatar/avatar";
+import { Icon } from "../icon/icon";
+import type { StreamItem } from "./record-comments-layout";
+
+/** Internal activity line shared by single events and grouped changes. */
+export function EventLine({ item, children }: { item: StreamItem; children?: ReactNode }) {
+  const event = item.event;
+  const date = new Date(item.createdAt);
+  const valid = !Number.isNaN(date.getTime());
+  const absolute = valid ? new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short" }).format(date) : "Time unavailable";
+  const minutes = valid ? Math.round((date.getTime() - Date.now()) / 60000) : 0;
+  const magnitude = Math.abs(minutes);
+  const unit = magnitude < 60 ? "minute" : magnitude < 1440 ? "hour" : "day";
+  const relative = valid ? new Intl.RelativeTimeFormat("en-US", { numeric: "auto" }).format(Math.round(minutes / (unit === "minute" ? 1 : unit === "hour" ? 60 : 1440)), unit) : absolute;
+  return <div data-slot="timeline-item" data-tone={event?.tone ?? "default"} className="flex min-w-0 items-start gap-2 py-1 text-xs text-foreground-secondary">
+    <span data-slot="timeline-marker" className="inline-flex size-5 shrink-0 items-center justify-center text-foreground-tertiary">
+      {event?.leading?.kind === "avatar" ? <Avatar name={event.leading.name} src={event.leading.src} size="xs" className="size-5" /> : <Icon as={event?.leading?.kind === "bot" ? Bot : event?.leading?.kind === "icon" ? event.leading.icon : Circle} size="sm" />}
+    </span>
+    <div className="min-w-0 flex-1 leading-5">
+      {event?.actor ? <><span className="font-medium">{event.actor}</span>{" "}</> : null}{event?.action ?? item.render()}
+      {children}
+      {event?.details ? <div className="text-foreground-tertiary">{event.details}</div> : null}
+    </div>
+    <time tabIndex={0} dateTime={valid ? item.createdAt : undefined} title={absolute} className="shrink-0 rounded-control text-2xs leading-5 text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{relative}</time>
+  </div>;
+}
+

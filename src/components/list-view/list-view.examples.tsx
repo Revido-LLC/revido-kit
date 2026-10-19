@@ -1,0 +1,122 @@
+"use client";
+
+import { useState } from "react";
+import { defineExamples } from "../../lib/examples";
+import { Badge } from "../badge/badge";
+import { StatusLabel } from "../status-icon/status-icon";
+import { ListRow, ListRowGroup, ListView } from "./list-view";
+
+const ITEMS = [
+  { id: "1", title: "Wire peek resize cookie", category: "in-progress" as const, assignee: "Rodrigo" },
+  { id: "2", title: "DataTable pagination", category: "todo" as const, assignee: "Ada" },
+  { id: "3", title: "Shortcut help dialog", category: "done" as const, assignee: "Grace" },
+];
+
+function BasicDemo() {
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  return (
+    <ListView
+      aria-label="Tasks"
+      items={ITEMS}
+      selectedKeys={selected}
+      onSelectionChange={(keys) => {
+        if (keys === "all") setSelected(new Set(ITEMS.map((i) => i.id)));
+        else setSelected(new Set([...keys].map(String)));
+      }}
+      className="w-full max-w-lg"
+    >
+      {(item) => (
+        <ListRow
+          id={item.id}
+          title={item.title}
+          subtitle={item.assignee}
+          trailing={
+            <>
+              <StatusLabel category={item.category}>{item.category}</StatusLabel>
+              <Badge size="sm" tone="neutral">
+                {item.assignee}
+              </Badge>
+            </>
+          }
+        />
+      )}
+    </ListView>
+  );
+}
+
+export const { meta, examples } = defineExamples(
+  {
+    preview: () => (
+      <ListView aria-label="Tasks" className="w-full">
+        <ListRow id="portal" title="Client portal" leading={{ kind: "status", category: "in-progress" }} />
+      </ListView>
+    ),
+    component: "ListView",
+    category: "data-display",
+    status: "stable",
+    description: "Work-item list (GridList) with 36px rows and trailing property slots.",
+    whenToUse: [
+      "Issue / task / lead lists with inline status and assignee.",
+      "Keyboard-navigable selectable rows (J/K in the app layer).",
+    ],
+    whenNotToUse: [
+      "Dense multi-column data — use DataTable.",
+      "Kanban — use the board patterns.",
+    ],
+    keyboard: [
+      "↑ / ↓ — move between rows",
+      "Enter / Space — activate the focused row",
+      "Shift+↑ / ↓ — extend selection (multi)",
+    ],
+    tokens: ["h-row", "background-hover", "background-selected", "radius-control"],
+    related: ["ListRow", "DataTable", "StatusLabel", "Badge", "Peek"],
+    subcomponents: ["ListRow", "ListRowGroup"],
+    playground: () => <BasicDemo />,
+  },
+  [
+    {
+      name: "With property slots",
+      render: () => <BasicDemo />,
+      code: `<ListView aria-label="Tasks" items={tasks} selectionMode="single">
+  {(item) => (
+    <ListRow
+      id={item.id}
+      title={item.title}
+      trailing={<StatusLabel category={item.category}>{item.category}</StatusLabel>}
+    />
+  )}
+</ListView>`,
+    },
+    {
+      name: "Grouped",
+      render: () => (
+        <div className="flex w-full max-w-lg flex-col gap-3">
+          <ListRowGroup label="In progress" count={1} />
+          <ListView aria-label="In progress" items={ITEMS.filter((i) => i.category === "in-progress")}>
+            {(item) => (
+              <ListRow
+                id={item.id}
+                title={item.title}
+                trailing={<StatusLabel category={item.category}>{item.category}</StatusLabel>}
+              />
+            )}
+          </ListView>
+          <ListRowGroup label="Todo" count={1} />
+          <ListView aria-label="Todo" items={ITEMS.filter((i) => i.category === "todo")}>
+            {(item) => (
+              <ListRow
+                id={item.id}
+                title={item.title}
+                trailing={<StatusLabel category={item.category}>{item.category}</StatusLabel>}
+              />
+            )}
+          </ListView>
+        </div>
+      ),
+      code: `<ListRowGroup label="In progress" count={3} />
+<ListView aria-label="In progress" items={inProgress}>…</ListView>`,
+    },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ListView aria-label="Drafts"><ListRow id="draft" title="Draft proposal" /></ListView>), code: "<ListView aria-label=\"Drafts\"><ListRow id=\"draft\" title=\"Draft proposal\" /></ListView>" },
+  ],
+);

@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "@revido/kit";`
+- Import: `import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "@revido-llc/kit";`
 - Live docs: /design/components/card
 
 A surface that groups related content: 8px radius, card background, 1px
@@ -12,8 +12,12 @@ border, soft shadow in light mode. `variant="interactive"` adds a hover
 border for cards that open something (wrap or contain the link/button).
 
 Compose with CardHeader/CardTitle/CardDescription/CardAction/CardContent/
-CardFooter. The Card itself has no padding — the parts own their `px-6`;
-add vertical padding (`py-6`, `gap-6`) where the layout needs it.
+CardFooter. The Card itself has no padding, so raw children (tables, lists,
+`p-4` tiles) sit flush. The parts own the rhythm — 24px (`p-6`) outer edge,
+16px between header and body: CardHeader `px-6 pt-6 pb-4`, CardContent
+`px-6 pb-6`, CardFooter `px-6 pb-6`. Don't add `py-*`/`gap-*` on the Card
+when using the parts (it double-pads); a Card with no CardHeader should give
+its first CardContent `pt-6`.
 Don't nest cards, and don't use one just to add a border around a list
 (use a plain bordered container).
 
@@ -40,17 +44,46 @@ Don't nest cards, and don't use one just to add a border around a list
 
 ### Anatomy
 
-Header (title, description, action), content and footer. Parts own horizontal padding.
+Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card.
 
 ```tsx
-<Card className="gap-4 py-5">
+<Card className="w-96">
   <CardHeader>
     <CardTitle>Open proposals</CardTitle>
     <CardDescription>Sent in the last 30 days</CardDescription>
-    <CardAction><Button variant="ghost" size="icon-sm" aria-label="More"><MoreHorizontal /></Button></CardAction>
+    <CardAction>
+      <MenuTrigger>
+        <Button variant="ghost" size="icon-sm" aria-label="More">
+          <MoreHorizontal />
+        </Button>
+        <Menu placement="bottom end" aria-label="Proposal actions">
+          <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }}>Edit</MenuItem>
+          <MenuItem id="duplicate" leading={{ kind: "icon", icon: <Copy /> }}>Duplicate</MenuItem>
+          <MenuSeparator />
+          <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
+        </Menu>
+      </MenuTrigger>
+    </CardAction>
   </CardHeader>
-  <CardContent>…</CardContent>
-  <CardFooter><Button size="sm">Review</Button></CardFooter>
+  <CardContent className="flex flex-col gap-3">
+    <div className="flex items-baseline gap-2">
+      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+      <Badge variant="soft" tone="success">+12% vs last month</Badge>
+    </div>
+    <div className="flex items-center justify-between">
+      <AvatarGroup max={3} size="sm">
+        <Avatar name="Ana Silva" />
+        <Avatar name="Bram de Vries" />
+        <Avatar name="Chloé Martin" />
+        <Avatar name="Daan Jansen" />
+      </AvatarGroup>
+      <span className="text-xs text-foreground-tertiary">4 awaiting a reply</span>
+    </div>
+  </CardContent>
+  <CardFooter>
+    <Button size="sm" variant="ghost">Dismiss</Button>
+    <Button size="sm">Review</Button>
+  </CardFooter>
 </Card>
 ```
 
@@ -59,7 +92,38 @@ Header (title, description, action), content and footer. Parts own horizontal pa
 Hover strengthens the border; put the link or button inside.
 
 ```tsx
-<Card variant="interactive">…</Card>
+<Card variant="interactive">
+  <CardHeader className="pb-6">…</CardHeader>
+</Card>
+```
+
+### Settings section
+
+Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle>Defaults</CardTitle>
+    <CardDescription>Applied to new projects.</CardDescription>
+  </CardHeader>
+  <CardContent className="flex flex-col gap-4">
+    <TextField label="Default hourly rate (€)" defaultValue="95" />
+    <TextField label="Proposal validity (days)" defaultValue="30" />
+  </CardContent>
+  <CardFooter>
+    <Button variant="ghost">Cancel</Button>
+    <Button>Save changes</Button>
+  </CardFooter>
+</Card>
+```
+
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant="ghost">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>
 ```
 
 ## Tokens
@@ -75,3 +139,57 @@ Hover strengthens the border; put the link or button inside.
 
 - [Separator](/design/components/separator.md)
 - [Skeleton](/design/components/skeleton.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "variant": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "default",
+            "interactive"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "default"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `card/interactive` — Hover strengthens the border; put the link or button inside.
+- `card/settings-section` — Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
+- `card/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

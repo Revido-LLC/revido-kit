@@ -1,5 +1,9 @@
+"use client";
+
+import { LayoutGrid, List } from "lucide-react";
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { ViewControlsDemo } from "../filter-bar/view-controls.demo";
 import { DisplayOptions, type DisplayValue } from "./display-options";
 
@@ -12,17 +16,44 @@ function Demo({ initial = DEFAULT }: { initial?: DisplayValue }) {
   return <DisplayOptions groupOptions={GROUPS} properties={PROPERTIES} value={value} defaultValue={DEFAULT} onChange={setValue} />;
 }
 
+const FULL_DEFAULT: DisplayValue = {
+  layout: "board",
+  groupBy: "status",
+  ordering: { field: "updated", direction: "desc" },
+  properties: ["priority", "assignee"],
+  options: [],
+};
+
+function FullDemo() {
+  const [value, setValue] = useState(FULL_DEFAULT);
+  return (
+    <DisplayOptions
+      layouts={[{ id: "board", label: "Board", leading: { kind: "icon", icon: <LayoutGrid /> } }, { id: "list", label: "List", leading: { kind: "icon", icon: <List /> } }]}
+      groupOptions={GROUPS}
+      orderings={[{ id: "updated", label: "Updated" }, { id: "created", label: "Created" }, { id: "value", label: "Value" }]}
+      properties={PROPERTIES}
+      toggles={[{ id: "archived", label: "Show archived" }]}
+      value={value}
+      defaultValue={FULL_DEFAULT}
+      onChange={setValue}
+    />
+  );
+}
+
 export const { meta, examples } = defineExamples(
   {
     component: "DisplayOptions",
     category: "navigation",
-    status: "beta",
-    description: "How a list looks: grouping, empty groups and visible row properties; a dot marks a customised view.",
-    whenToUse: ["The Display control at the end of a view toolbar (lists, boards)."],
-    whenNotToUse: ["Ordering — use SortMenu.", "Filtering — use FilterBar.", "App-wide preferences — put them in settings."],
-    keyboard: ["Enter / Space — open", "Tab — move through grouping, switches and property pills", "Escape — close"],
+    status: "stable",
+    description: "Everything about how a list looks in one control: layout (Board / List), grouping, ordering, visible properties and options; a dot marks a customised view.",
+    whenToUse: [
+      "The single Display control of every list page's ViewToolbar, right next to Filter — layout, grouping and ordering live here, not in separate buttons.",
+    ],
+    whenNotToUse: ["Filtering — use FilterBar.", "App-wide preferences — put them in settings.", "A view switch that is the page's main control (calendar Day / Week) — use SegmentedControl."],
+    keyboard: ["Enter / Space — open", "Tab — move through the layout, the grouping and ordering selects, the direction button, switches and property pills", "Enter / Space on a select — open its options", "Escape — close"],
     tokens: ["primary-subtle", "primary-text", "secondary", "border"],
-    related: ["SortMenu", "FilterBar", "Toolbar"],
+    related: ["ViewToolbar", "FilterBar", "SegmentedControl"],
+    preview: () => <FullDemo />,
     controls: { custom: { type: "boolean", default: false, description: "Start customised" } },
     playground: ({ custom }) => (
       <Demo key={String(custom)} initial={custom ? { groupBy: "assignee", properties: ["priority"] } : DEFAULT} />
@@ -37,13 +68,26 @@ export const { meta, examples } = defineExamples(
   },
   [
     {
+      name: "Layout, grouping, ordering and options",
+      description: "One Display control for a list page: Board / List across the top, then Grouping, Ordering (with direction), Properties and Options.",
+      render: () => <FullDemo />,
+      code: `<DisplayOptions
+  layouts={[{ id: "board", label: "Board", leading: { kind: "icon", icon: <LayoutGrid /> } }, { id: "list", label: "List", leading: { kind: "icon", icon: <List /> } }]}
+  groupOptions={groups}
+  orderings={[{ id: "updated", label: "Updated" }, { id: "value", label: "Value" }]}
+  properties={properties}
+  toggles={[{ id: "archived", label: "Show archived" }]}
+  value={display}
+  defaultValue={defaults}
+  onChange={setDisplay}
+/>`,
+    },
+    {
       name: "Default vs customised",
       description: "The dot and cobalt tint say the view no longer matches its defaults.",
       render: () => (
-        <div className="flex items-center gap-3">
-          <Demo />
-          <Demo initial={{ groupBy: "assignee", properties: ["priority"] }} />
-        </div>
+        <ExampleMatrix label="DisplayOptions states" rows={["Default", "Customised"] as const} columns={["Display"] as const}
+          renderCell={(state) => <Demo initial={state === "Default" ? DEFAULT : { groupBy: "assignee", properties: ["priority"] }} />} />
       ),
       code: `<DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />`,
     },
@@ -53,5 +97,7 @@ export const { meta, examples } = defineExamples(
       render: () => <ViewControlsDemo initialDisplay={{ groupBy: "assignee", properties: ["priority", "points"] }} />,
       code: `<DisplayOptions groupOptions={groups} properties={properties} value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<DisplayOptions value={{ properties: ["owner"] }} defaultValue={{ properties: ["owner"] }} properties={[{ id: "owner", label: "Owner" }]} onChange={() => {}} />), code: "<DisplayOptions value={{ properties: [\"owner\"] }} defaultValue={{ properties: [\"owner\"] }} properties={[{ id: \"owner\", label: \"Owner\" }]} />" },
   ],
 );

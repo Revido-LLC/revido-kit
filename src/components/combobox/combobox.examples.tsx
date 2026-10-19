@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import type { SelectOption } from "../select/select";
@@ -31,13 +33,14 @@ export const { meta, examples } = defineExamples(
   {
     component: "ComboBox",
     category: "forms",
-    status: "beta",
+    status: "stable",
     description: "Text input with a filtered option list, same rows as Select, an empty state and an async mode.",
     whenToUse: ["Picking one record from a long or searchable list (clients, people, projects)."],
     whenNotToUse: ["Short fixed lists — use Select.", "Free text — use TextField.", "Filtering a table — use SearchField."],
     keyboard: ["Type — filter", "↓ / ↑ — move", "Enter — select", "Escape — close / revert"],
     tokens: ["background-raised", "input", "popover", "shadow-popover", "background-hover", "radius-control", "size-control"],
     related: ["Select", "SearchField"],
+    preview: () => <ComboBox className="w-full" aria-label="Client" items={CLIENTS} placeholder="Search clients" />,
     controls: {
       label: { type: "text", default: "Client" },
       loading: { type: "boolean", default: false },
@@ -65,5 +68,7 @@ export const { meta, examples } = defineExamples(
       render: () => <ComboBox className="w-64" label="Owner" items={CLIENTS} isInvalid errorMessage="Pick an owner." />,
       code: `<ComboBox label="Owner" items={people} isRequired errorMessage="Pick an owner." />`,
     },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ComboBox label="Owner" items={[{ id: "ada", label: "Ada" }, { id: "grace", label: "Grace" }]} />), code: "<ComboBox label=\"Owner\" items={[{ id: \"ada\", label: \"Ada\" }, { id: \"grace\", label: \"Grace\" }]} />" },
   ],
 );

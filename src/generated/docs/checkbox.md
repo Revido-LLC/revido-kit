@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { Checkbox, CheckboxGroup } from "@revido/kit";`
+- Import: `import { Checkbox, CheckboxGroup, CheckboxIndicator, checkboxBoxClassName } from "@revido-llc/kit";`
 - Live docs: /design/components/checkbox
 
 A checkbox: 16px box, 4px radius, cobalt fill with a check (or a dash when
@@ -100,6 +100,22 @@ Indeterminate when some, not all, rows are selected.
 <Checkbox isSelected={all} isIndeterminate={some && !all} onChange={selectAll}>All tasks</Checkbox>
 ```
 
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<CheckboxGroup label="Notifications" defaultValue={["updates"]}><Checkbox value="updates">Updates</Checkbox><Checkbox value="comments">Comments</Checkbox></CheckboxGroup>
+```
+
+### Static anatomy
+
+A literal starting point; bind selection and validation in the consuming app.
+
+```tsx
+<CheckboxIndicator isSelected isIndeterminate={false} />
+```
+
 ## Tokens
 
 - `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
@@ -114,3 +130,132 @@ Indeterminate when some, not all, rows are selected.
 
 - [Switch](/design/components/switch.md)
 - [RadioGroup](/design/components/radio-group.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `description`, `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "description": {
+      "x-kit": "node",
+      "description": "Help text under the label (only with `children`)."
+    },
+    "className": {
+      "type": "string",
+      "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here."
+    },
+    "children": {
+      "x-kit": "node",
+      "description": "Visible label rendered to the right of the box."
+    },
+    "isSelected": {
+      "type": "boolean",
+      "description": "Whether the box is checked (controlled)."
+    },
+    "defaultSelected": {
+      "type": "boolean",
+      "description": "Whether the box is checked initially (uncontrolled)."
+    },
+    "checked": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": false
+        },
+        {
+          "type": "boolean",
+          "const": true
+        },
+        {
+          "type": "string",
+          "const": "indeterminate"
+        }
+      ],
+      "description": "Radix compatibility: `true`, `false` or `\"indeterminate\"` (controlled). Prefer `isSelected`/`isIndeterminate`."
+    },
+    "defaultChecked": {
+      "type": "boolean",
+      "description": "Radix compatibility: prefer `defaultSelected`."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Radix compatibility: prefer `isDisabled`."
+    },
+    "required": {
+      "type": "boolean",
+      "description": "Radix compatibility: prefer `isRequired`."
+    },
+    "form": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isReadOnly": {
+      "type": "boolean"
+    },
+    "isIndeterminate": {
+      "type": "boolean"
+    },
+    "isRequired": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "boolean"
+    }
+  },
+  {
+    "name": "onCheckedChange",
+    "payload": {
+      "type": "boolean"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `checkbox/states#unchecked` — States
+- `checkbox/states#checked` — States
+- `checkbox/states#indeterminate` — States
+- `checkbox/states#disabled` — States
+- `checkbox/with-description` — With description
+- `checkbox/group` — One labelled set; `value` is the array of checked values.
+- `checkbox/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onCheckedChange` — Event handlers are not settable props; use component events/actions with an app binding.

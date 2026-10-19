@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combo-box",
+  "type": "registry:ui",
+  "title": "ComboBox",
+  "description": "Text input with a filtered option list, same rows as Select, an empty state and an async mode.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "select",
+    "search-field"
+  ],
+  "files": [
+    {
+      "path": "components/combo-box.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/combo-box\nimport { ComboBox } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ComboBox label=\"Client\" items={clients} selectedKey={clientId} onSelectionChange={setClientId} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/combo-box",
+    "import": "import { ComboBox } from \"@revido-llc/kit\";"
+  }
+}

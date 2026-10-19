@@ -4,7 +4,7 @@
 
 - Status: **stable**
 - Category: Forms
-- Import: `import { FieldLabel, FieldDescription, FieldError } from "@revido/kit";`
+- Import: `import { FieldLabel, FieldDescription, FieldError } from "@revido-llc/kit";`
 - Live docs: /design/components/field-label
 
 The visible label of a Kit form field (12px, medium). Inside a React Aria
@@ -53,11 +53,35 @@ Label, control, description, error — wired with aria-labelledby/-describedby b
 <div className={fieldControlVariants({ size: "compact" })}>…</div>
 ```
 
+### Literal anatomy 1
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<FieldLabel>Name</FieldLabel>
+```
+
+### Literal anatomy 2
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<FieldDescription>Use a short descriptive name.</FieldDescription>
+```
+
+### Static anatomy
+
+A literal starting point; bind selection and validation in the consuming app.
+
+```tsx
+<FieldError>Choose a value.</FieldError>
+```
+
 ## Tokens
 
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.71 0.16 27))
+- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
 - `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
@@ -68,3 +92,43 @@ Label, control, description, error — wired with aria-labelledby/-describedby b
 - TextField (not in the Kit yet)
 - [Select](/design/components/select.md)
 - [NumberField](/design/components/number-field.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "form": {
+      "type": "string"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `field-label/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

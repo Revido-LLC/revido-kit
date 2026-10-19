@@ -1,8 +1,12 @@
+"use client";
+
+import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
 import { Switch } from "./switch";
 
 export const { meta, examples } = defineExamples(
   {
+    preview: () => <Switch defaultSelected>Email notifications</Switch>,
     component: "Switch",
     category: "forms",
     status: "stable",
@@ -30,18 +34,17 @@ export const { meta, examples } = defineExamples(
     {
       name: "States",
       render: () => (
-        <div className="flex flex-wrap items-center gap-6">
-          <Switch>Off</Switch>
-          <Switch defaultSelected>On</Switch>
-          <Switch isDisabled>Disabled</Switch>
-          <Switch isDisabled defaultSelected>
-            Disabled on
-          </Switch>
-        </div>
+        <ExampleMatrix label="Switch states" rows={["Off", "On", "Disabled", "Disabled on"] as const} columns={["Setting"] as const}
+          renderCell={(state) => <Switch aria-label={state} defaultSelected={state === "On" || state === "Disabled on"} isDisabled={state.startsWith("Disabled")} />} />
       ),
       code: `<Switch>Off</Switch>
 <Switch defaultSelected>On</Switch>
 <Switch isDisabled>Disabled</Switch>`,
+    },
+    {
+      name: "Compact rail settings",
+      render: () => <div className="flex gap-4"><Switch size="sm" defaultSelected>Billable</Switch><Switch size="sm" defaultSelected>Visible</Switch></div>,
+      code: `<Switch size="sm" isSelected={billable} onChange={setBillable}>Billable</Switch>`,
     },
     {
       name: "Settings row",

@@ -1,0 +1,344 @@
+// @vitest-environment jsdom
+import { act, cleanup, render, screen, within } from "@testing-library/react";
+import { useState } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { Button } from "../button/button";
+import { Page, PageBar, PageContent, PageHeader, PageInset, PageProvider, PageSummary, PageTitle } from "./index";
+import { ViewToolbar } from "../view-toolbar/view-toolbar";
+import { Tabs, TabList, Tab, TabPanel } from "../tabs/tabs";
+
+let desktop = true;
+const listeners = new Set<() => void>();
+beforeEach(() => {
+  desktop = true;
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    get matches() {
+      return query.includes("768px") ? desktop : false;
+    },
+    media: query,
+    addEventListener: (_: string, cb: () => void) => listeners.add(cb),
+    removeEventListener: (_: string, cb: () => void) => listeners.delete(cb),
+  }));
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  listeners.clear();
+});
+
+function Shell({ children, crumbs = [{ label: "Deals", href: "/deals" }] }: { children?: React.ReactNode; crumbs?: { label: string; href?: string }[] }) {
+  return (
+    <PageProvider>
+      <PageBar crumbs={crumbs} trailing={<button>Account</button>} />
+      <main>{children}</main>
+    </PageProvider>
+  );
+}
+
+describe("PageBar", () => {
+  it("aligns its breadcrumb gutter with the shell content at both breakpoints", () => {
+    render(<Shell />);
+    expect(screen.getByRole("banner").firstElementChild).toHaveClass("px-4", "md:px-6");
+  });
+  it("titles every page: the last crumb is the h1 even without a PageHeader", () => {
+    render(<Shell crumbs={[{ label: "Settings", href: "/settings" }, { label: "Appearance" }]} />);
+    const bar = screen.getByRole("banner");
+    expect(within(bar).getByRole("heading", { level: 1, name: "Appearance" })).toBeInTheDocument();
+    expect(within(bar).getByRole("link", { name: "Settings" })).toBeInTheDocument();
+  });
+
+  it("stays the page's banner landmark inside an app shell's <main>", () => {
+    // A <header> nested in <main> is not a banner by default; app shells put the bar there.
+    render(
+      <main>
+        <Shell crumbs={[{ label: "Deals" }]} />
+      </main>,
+    );
+    expect(within(screen.getByRole("banner")).getByRole("heading", { level: 1, name: "Deals" })).toBeInTheDocument();
+  });
+
+  it("lets a PageHeader replace the route's ancestors with real names", () => {
+    render(
+      <Shell crumbs={[{ label: "Docs", href: "/docs" }, { label: "Folders", href: "/docs/folders" }, { label: "eng-runbooks" }]}>
+        <PageHeader title="Runbooks" ancestors={[{ label: "Documentation", href: "/docs" }, { label: "Engineering", href: "/docs/eng" }]} />
+      </Shell>,
+    );
+    const nav = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(within(nav).getByRole("link", { name: "Engineering" })).toHaveAttribute("href", "/docs/eng");
+    expect(within(nav).queryByText("Folders")).toBeNull();
+    expect(screen.getByRole("heading", { level: 1, name: "Runbooks" })).toBeInTheDocument();
+  });
+
+  it("links back to the parent on phones (trail hidden below md)", () => {
+    render(<Shell crumbs={[{ label: "Proposals", href: "/proposals" }, { label: "New proposal" }]} />);
+    const back = screen.getByRole("link", { name: "Back to Proposals" });
+    expect(back).toHaveAttribute("href", "/proposals");
+    expect(back.className).toContain("md:hidden");
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveClass("hidden", "md:block");
+  });
+
+  it("uses the PageHeader title and count; the count badge has a spoken label", () => {
+    render(
+      <Shell crumbs={[{ label: "Projects", href: "/projects" }, { label: "Details" }]}>
+        <PageHeader title="Acme App" count={5} />
+      </Shell>,
+    );
+    const bar = screen.getByRole("banner");
+    expect(within(bar).getByRole("heading", { level: 1, name: "Acme App" })).toBeInTheDocument();
+    expect(within(bar).getByLabelText("5 acme app")).toHaveTextContent("5");
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+  });
+
+  it("moves page actions into the bar on desktop", () => {
+    render(
+      <Shell>
+        <PageHeader title="Deals">
+          <Button>New deal</Button>
+        </PageHeader>
+      </Shell>,
+    );
+    const slot = screen.getByRole("banner").querySelector('[data-slot="page-bar-actions"]')!;
+    expect(within(slot as HTMLElement).getByRole("button", { name: "New deal" })).toBeInTheDocument();
+    expect(within(screen.getByRole("main")).queryByRole("button", { name: "New deal" })).toBeNull();
+  });
+
+  it("keeps page actions as a right-aligned row in the page below md", () => {
+    desktop = false;
+    render(
+      <Shell>
+        <PageHeader title="Deals">
+          <Button>New deal</Button>
+        </PageHeader>
+      </Shell>,
+    );
+    const row = screen.getByRole("main").querySelector('[data-slot="page-header-actions"]')!;
+    expect(row.className).toContain("justify-end");
+    expect(within(row as HTMLElement).getByRole("button", { name: "New deal" })).toBeInTheDocument();
+  });
+
+  it("lets the innermost PageHeader own the bar and restores the outer one", () => {
+    function Nested() {
+      const [inner, setInner] = useState(true);
+      return (
+        <Shell>
+          <PageHeader title="Settings">
+            <Button>Outer</Button>
+          </PageHeader>
+          {inner ? (
+            <PageHeader title="Profile">
+              <Button onPress={() => setInner(false)}>Inner</Button>
+            </PageHeader>
+          ) : null}
+        </Shell>
+      );
+    }
+    render(<Nested />);
+    expect(screen.getByRole("heading", { level: 1, name: "Profile" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Outer" })).toBeNull();
+    act(() => screen.getByRole("button", { name: "Inner" }).click());
+    expect(screen.getByRole("heading", { level: 1, name: "Settings" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Outer" })).toBeInTheDocument();
+  });
+});
+
+describe("PageHeader actions", () => {
+  const actions = {
+    primaryAction: { label: "New deal", onPress: () => {} },
+    secondaryActions: [{ label: "Export", onPress: () => {} }],
+  };
+
+  it("desktop: labelled buttons on the right of the bar, primary last", () => {
+    render(
+      <Shell>
+        <PageHeader title="Deals" {...actions} />
+      </Shell>,
+    );
+    const slot = screen.getByRole("banner").querySelector('[data-slot="page-bar-actions"]') as HTMLElement;
+    expect(within(slot).getAllByRole("button").map((b) => b.textContent)).toEqual(["Export", "New deal"]);
+    expect(screen.getByRole("main").querySelector('[data-slot="page-header-actions"]')).toBeNull();
+  });
+
+  it("below md: '+' after the title, the rest in a ⋯ menu, and no extra row", () => {
+    desktop = false;
+    render(
+      <Shell>
+        <PageHeader title="Deals" {...actions} />
+      </Shell>,
+    );
+    const titleSlot = screen.getByRole("banner").querySelector('[data-slot="page-bar-title-actions"]') as HTMLElement;
+    expect(within(titleSlot).getByRole("button", { name: "New deal" })).toBeInTheDocument();
+    expect(within(titleSlot).getByRole("button", { name: "More page actions" })).toBeInTheDocument();
+    expect(titleSlot.className).toContain("md:hidden");
+    expect(screen.getByRole("main").querySelector('[data-slot="page-header-actions"]')).toBeNull();
+    expect(screen.queryByRole("button", { name: "Export" })).toBeNull();
+  });
+
+  it("custom children still get their row below md", () => {
+    desktop = false;
+    render(
+      <Shell>
+        <PageHeader title="Docs">
+          <Button>Add new</Button>
+        </PageHeader>
+      </Shell>,
+    );
+    const row = screen.getByRole("main").querySelector('[data-slot="page-header-actions"]') as HTMLElement;
+    expect(within(row).getByRole("button", { name: "Add new" })).toBeInTheDocument();
+  });
+});
+
+describe("PageTitle", () => {
+  it("names the page in the bar and renders nothing in the body", () => {
+    render(
+      <Shell crumbs={[{ label: "Deals", href: "/deals" }, { label: "Details" }]}>
+        <PageTitle title="Acme internal tools" />
+        <h2>Acme internal tools</h2>
+      </Shell>,
+    );
+    expect(within(screen.getByRole("banner")).getByRole("heading", { level: 1, name: "Acme internal tools" })).toBeInTheDocument();
+    expect(screen.getAllByText("Acme internal tools")).toHaveLength(2);
+  });
+
+  it("renders nothing without a PageProvider", () => {
+    const { container } = render(<PageTitle title="Acme" />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe("PageHeader without a PageProvider", () => {
+  it("renders a classic header: h1, count and actions", () => {
+    render(
+      <PageHeader title="Proposals" count={3}>
+        <Button>New proposal</Button>
+      </PageHeader>,
+    );
+    expect(screen.getByRole("heading", { level: 1, name: "Proposals" })).toBeInTheDocument();
+    expect(screen.getByLabelText("3 proposals")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "New proposal" })).toBeInTheDocument();
+  });
+});
+
+describe("Page", () => {
+  it("does not negate a gutter when no gutter provider exists", () => {
+    render(<div className="overflow-hidden"><Page bleed data-testid="standalone">Wide content</Page></div>);
+    expect(screen.getByTestId("standalone")).not.toHaveAttribute("data-bleed");
+    expect(screen.getByTestId("standalone")).toHaveAttribute("data-gutter", "edge");
+    expect(screen.getByTestId("standalone")).not.toHaveClass("-mx-4", "md:-mx-6");
+  });
+
+  it("does not let a nested bleed escape a clipping tab panel", () => {
+    const { container } = render(
+      <PageContent><Page>
+        <Tabs defaultSelectedKey="issues" className="overflow-hidden">
+          <TabList aria-label="Sections"><Tab id="issues">Issues</Tab></TabList>
+          <TabPanel id="issues" className="overflow-hidden">
+            <Page bleed data-testid="nested-board"><div className="w-96">Wide board</div></Page>
+          </TabPanel>
+        </Tabs>
+      </Page></PageContent>,
+    );
+    const board = screen.getByTestId("nested-board");
+    expect(board).not.toHaveAttribute("data-bleed");
+    expect(board).toHaveAttribute("data-gutter", "inset");
+    expect(board).not.toHaveClass("-mx-4", "md:-mx-6");
+    expect(container.querySelectorAll('[data-bleed="true"]')).toHaveLength(0);
+  });
+
+  it("consumes a gutter once and restores bleed only at an explicit PageInset", () => {
+    render(<PageContent><Page bleed>
+      <Page bleed data-testid="consumed">No second escape</Page>
+      <PageInset><Page bleed data-testid="restored">An actual new gutter</Page></PageInset>
+    </Page></PageContent>);
+    expect(screen.getByTestId("consumed")).not.toHaveAttribute("data-bleed");
+    expect(screen.getByTestId("consumed")).toHaveAttribute("data-gutter", "edge");
+    expect(screen.getByTestId("restored")).toHaveAttribute("data-bleed", "true");
+  });
+
+  it("treats Tabs as a bleed boundary even without an intermediate Page", () => {
+    render(<PageContent><Tabs defaultSelectedKey="board">
+      <TabList aria-label="Views"><Tab id="board">Board</Tab></TabList>
+      <TabPanel id="board"><Page bleed data-testid="tab-board">Board</Page></TabPanel>
+    </Tabs></PageContent>);
+    expect(screen.getByTestId("tab-board")).not.toHaveClass("-mx-4", "md:-mx-6");
+    expect(screen.getByTestId("tab-board")).toHaveAttribute("data-gutter", "inset");
+  });
+  it("preserves the page body's DOM attributes and ref", () => {
+    const ref = { current: null };
+    render(<Page ref={ref} aria-label="Workspace" data-testid="workspace">Content</Page>);
+    expect(screen.getByTestId("workspace")).toHaveAttribute("aria-label", "Workspace");
+    expect(ref.current).toBe(screen.getByTestId("workspace"));
+  });
+  it("uses the shell inset by default and centers narrow pages", () => {
+    const { rerender, container } = render(<Page>x</Page>);
+    const page = container.querySelector('[data-slot="page"]')!;
+    expect(page).toHaveAttribute("data-width", "full");
+    expect(page.className).toContain("gap-4");
+    expect(page).not.toHaveAttribute("data-bleed");
+    expect(page).not.toHaveClass("p-4", "p-6", "-mx-4");
+    rerender(<Page width="narrow">x</Page>);
+    expect(container.querySelector('[data-slot="page"]')!.className).toContain("max-w-3xl");
+  });
+
+  it("lets a board reach both edges while its toolbar and summary keep the gutter", () => {
+    const { container } = render(
+      <PageContent>
+        <Page bleed fill>
+          <PageHeader title="Deals" />
+          <ViewToolbar aria-label="Deal filters">Filters</ViewToolbar>
+          <PageSummary items={[{ value: 2, label: "overdue" }]} />
+          <section aria-label="Board">Columns</section>
+        </Page>
+      </PageContent>,
+    );
+    const page = container.querySelector('[data-slot="page"]')!;
+    expect(page).toHaveAttribute("data-bleed", "true");
+    expect(page).toHaveClass("-mx-4", "md:-mx-6", "w-auto", "h-full", "min-h-0", "flex-1");
+    for (const slot of ["page-header", "view-toolbar", "page-summary"]) {
+      expect(page).toHaveClass(`[&>[data-slot=${slot}]]:mx-4`, `md:[&>[data-slot=${slot}]]:mx-6`);
+    }
+    expect(screen.getByRole("region", { name: "Board" })).not.toHaveClass("px-4", "md:px-6");
+  });
+
+  it("keeps narrow documents inset even if bleed is requested", () => {
+    const { container } = render(<Page width="narrow" bleed>Document</Page>);
+    const page = container.querySelector('[data-slot="page"]')!;
+    expect(page).toHaveClass("mx-auto", "max-w-3xl");
+    expect(page).not.toHaveAttribute("data-bleed");
+    expect(page).not.toHaveClass("-mx-4", "md:-mx-6");
+  });
+});
+
+describe("PageContent", () => {
+  it("owns the only scrolling inset without adding a second Page", () => {
+    const { container } = render(<PageContent><Page>Content</Page></PageContent>);
+    const content = container.querySelector('[data-slot="page-content"]')!;
+    expect(content).toHaveClass("relative", "overflow-y-auto", "p-4", "md:p-6");
+    expect(content.firstElementChild).toHaveAttribute("data-slot", "page");
+    expect(container.querySelectorAll('[data-slot="page"]')).toHaveLength(1);
+  });
+});
+
+describe("PageInset", () => {
+  it("aligns custom chrome or a pane inside a full-bleed page without adding vertical space", () => {
+    const { container } = render(<Page bleed><PageInset>Custom toolbar</PageInset></Page>);
+    const inset = container.querySelector('[data-slot="page-inset"]')!;
+    expect(inset).toHaveClass("min-w-0", "px-4", "md:px-6");
+    expect(inset).not.toHaveClass("p-4", "py-4", "md:p-6");
+    expect(inset).toHaveTextContent("Custom toolbar");
+  });
+});
+
+describe("PageSummary", () => {
+  it("lists metrics as terms and values, value first visually", () => {
+    render(<PageSummary items={[{ value: "€48k", label: "pipeline" }, { value: "2", label: "overdue", tone: "danger" }]} />);
+    const terms = screen.getAllByRole("term").map((t) => t.textContent);
+    const values = screen.getAllByRole("definition").map((d) => d.textContent);
+    expect(terms).toEqual(["pipeline", "overdue"]);
+    expect(values).toEqual(["€48k", "2"]);
+  });
+
+  it("renders nothing without items", () => {
+    const { container } = render(<PageSummary items={[]} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});

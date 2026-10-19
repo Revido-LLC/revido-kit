@@ -1,0 +1,218 @@
+"use client";
+
+import { PageCount, PageTitle } from "./page-header";
+import { Check, Clock, Download, LayoutGrid, List } from "lucide-react";
+import { useState } from "react";
+import { defineExamples } from "../../lib/examples";
+import { Badge } from "../badge/badge";
+import { FilterButton, FilterChips, type FilterValue } from "../filter-bar/filter-bar";
+import { DEMO_FIELDS } from "../filter-bar/view-controls.demo";
+import { SearchField } from "../search-field/search-field";
+import { DisplayOptions, type DisplayChoice, type DisplayValue } from "../display-options/display-options";
+import { StatusIcon } from "../status-icon/status-icon";
+import { TextField } from "../input/text-field";
+import { ViewToolbar } from "../view-toolbar/view-toolbar";
+import { Page, PageContent, PageInset, PageSummary } from "./page";
+import { PageBar } from "./page-bar";
+import { PageHeader } from "./page-header";
+import { PageProvider } from "./page-context";
+
+const DEALS = [
+  { id: "D-31", title: "Acme internal tools", status: "in-progress", value: "€24,000" },
+  { id: "D-29", title: "Globex mobile v2", status: "in-review", value: "€18,500" },
+  { id: "D-27", title: "Initech data platform", status: "todo", value: "€5,500" },
+] as const;
+
+const VIEWS: DisplayChoice[] = [
+  { id: "board", label: "Board", leading: { kind: "icon", icon: <LayoutGrid /> } },
+  { id: "list", label: "List", leading: { kind: "icon", icon: <List /> } },
+];
+
+const DISPLAY_DEFAULT: DisplayValue = { layout: "list", ordering: { field: "updated", direction: "desc" }, properties: [] };
+
+function ListPageExample() {
+  const [display, setDisplay] = useState<DisplayValue>(DISPLAY_DEFAULT);
+  const [query, setQuery] = useState("");
+  const [filters, setFilters] = useState<FilterValue>({});
+  return (
+    <div className="w-full overflow-hidden rounded-card border border-border bg-background text-left">
+      <PageProvider>
+        <PageBar crumbs={[{ label: "Revenue", href: "#" }, { label: "Deals" }]} trailing={<Badge size="sm">app controls</Badge>} />
+        <PageContent>
+          <Page>
+            <PageHeader
+              title="Deals"
+              count={DEALS.length}
+              secondaryActions={[{ label: "Export", icon: <Download /> }]}
+              primaryAction={{ label: "New deal" }}
+            />
+            <ViewToolbar
+              aria-label="Deal filters"
+              filters={<FilterChips fields={DEMO_FIELDS} value={filters} onChange={setFilters} />}
+              display={
+                <DisplayOptions
+                  layouts={VIEWS}
+                  orderings={[{ id: "updated", label: "Updated" }, { id: "value", label: "Value" }]}
+                  toggles={[{ id: "archived", label: "Show archived" }]}
+                  value={display}
+                  defaultValue={DISPLAY_DEFAULT}
+                  onChange={setDisplay}
+                />
+              }
+            >
+              <SearchField aria-label="Search deals" placeholder="Search deals…" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
+              <FilterButton fields={DEMO_FIELDS} value={filters} onChange={setFilters} />
+            </ViewToolbar>
+            <PageSummary
+              items={[
+                { value: "€48,000", label: "pipeline" },
+                { value: "€21,300", label: "forecast", tone: "primary" },
+                { value: "1", label: "overdue", tone: "danger", icon: <Clock className="size-3" /> },
+              ]}
+            />
+            <ul className="overflow-hidden rounded-card border border-border-subtle">
+              {DEALS.map((deal) => (
+                <li key={deal.id} className="flex h-row items-center gap-3 border-b border-border-subtle px-3 text-body last:border-b-0">
+                  <span className="w-12 shrink-0 text-xs tabular-nums text-foreground-tertiary">{deal.id}</span>
+                  <StatusIcon category={deal.status} />
+                  <span className="min-w-0 flex-1 truncate text-foreground">{deal.title}</span>
+                  <span className="text-xs tabular-nums text-foreground-secondary">{deal.value}</span>
+                </li>
+              ))}
+            </ul>
+          </Page>
+        </PageContent>
+      </PageProvider>
+    </div>
+  );
+}
+
+function NarrowPageExample() {
+  return (
+    <div className="w-full overflow-hidden rounded-card border border-border bg-background text-left">
+      <PageProvider>
+        <PageBar crumbs={[{ label: "Settings", href: "#" }, { label: "Profile" }]} />
+        <PageContent>
+          <Page width="narrow">
+            <PageHeader title="Profile" primaryAction={{ label: "Save", icon: <Check /> }} />
+            <TextField label="Name" defaultValue="Ana Silva" />
+            <TextField label="Email" defaultValue="ana@acme.com" />
+          </Page>
+        </PageContent>
+      </PageProvider>
+    </div>
+  );
+}
+
+function BleedPageExample() {
+  return (
+    <div className="flex h-80 w-full flex-col overflow-hidden rounded-card border border-border bg-background text-left">
+      <PageProvider>
+        <PageBar crumbs={[{ label: "Projects", href: "#" }, { label: "Delivery" }]} />
+        <PageContent>
+          <Page bleed fill>
+            <PageHeader title="Delivery" primaryAction={{ label: "New task" }} />
+            <ViewToolbar aria-label="Delivery filters"><SearchField aria-label="Search tasks" placeholder="Search tasks…" /></ViewToolbar>
+            <div className="scrollbar-subtle flex min-h-0 flex-1 gap-4 overflow-x-auto">
+              {["Planned", "In progress", "Done"].map((status) => (
+                <section key={status} className="w-64 shrink-0 rounded-card border border-border-subtle bg-background-raised p-4">
+                  <h2 className="text-body font-medium">{status}</h2>
+                </section>
+              ))}
+            </div>
+            <PageInset className="text-xs text-foreground-tertiary">Custom footer aligned with the toolbar.</PageInset>
+          </Page>
+        </PageContent>
+      </PageProvider>
+    </div>
+  );
+}
+
+export const { meta, examples } = defineExamples(
+  {
+    preview: () => (
+      <div className="w-full overflow-hidden rounded-card border border-border-subtle">
+        <PageProvider>
+          <PageBar crumbs={[{ label: "Deals" }]} />
+          <Page>
+            <PageHeader title="Deals" count={3} />
+            <ul>
+              <li className="flex h-row items-center gap-2 px-3 text-body"><StatusIcon category="in-progress" /><span>Acme portal</span></li>
+            </ul>
+          </Page>
+        </PageProvider>
+      </div>
+    ),
+    component: "Page",
+    subcomponents: ["PageBar", "PageHeader", "PageTitle", "PageProvider", "PageContent", "PageInset", "PageSummary", "PageCount"],
+    category: "layout",
+    status: "stable",
+    description: "The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.",
+    whenToUse: [
+      "Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
+      "Lists: PageHeader count + ViewToolbar (search, filters, view switch) + optional PageSummary.",
+      "Forms, settings, documents: <Page width=\"narrow\">.",
+      "Boards, tables, split views: <Page bleed fill>. Kit headers/toolbars/summaries keep the gutter; custom chrome uses PageInset.",
+    ],
+    whenNotToUse: [
+      "A second h1 in the body — the bar's title is the page's only h1.",
+      "Repeating the item count in the body (it's the count badge) or putting view switches in PageHeader (they go in ViewToolbar).",
+      "Route-owned padding or containers: PageContent owns the single 16px / md:24px inset, and Page owns gap-4.",
+    ],
+    tokens: ["header-height", "border-border-subtle", "background"],
+    related: ["ViewToolbar", "Breadcrumbs", "SegmentedControl", "Sidebar"],
+  },
+  [
+    {
+      name: "List page",
+      description: "PageBar + Page: the title and count become the bar's h1; page actions are labelled buttons in the bar wherever the sidebar shows (md+) and collapse to a '+' (primary) and a ⋯ menu next to the title on phones. Layout, grouping and ordering live in one Display control in the ViewToolbar; metrics in PageSummary.",
+      render: () => <ListPageExample />,
+      code: `// app shell, once
+<PageProvider>
+  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />
+  <PageContent>{children}</PageContent>
+</PageProvider>
+
+// a page
+<Page>
+  <PageHeader
+    title="Deals"
+    count={deals.length}
+    secondaryActions={[{ label: "Export", icon: <Download />, onPress: exportCsv }]}
+    primaryAction={{ label: "New deal", onPress: openNewDeal }}
+  />
+  <ViewToolbar aria-label="Deal filters" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>
+    <SearchField aria-label="Search deals" value={query} onChange={setQuery} />
+    <FilterButton fields={fields} value={filters} onChange={setFilters} />
+  </ViewToolbar>
+  <PageSummary items={[{ value: "€48,000", label: "pipeline" }, { value: "€21,300", label: "forecast", tone: "primary" }]} />
+  <DealList deals={deals} />
+</Page>`,
+    },
+    {
+      name: "Narrow page (settings, forms)",
+      render: () => <NarrowPageExample />,
+      code: `<Page width="narrow">
+  <PageHeader title="Profile" primaryAction={{ label: "Save", icon: <Check />, onPress: save }} />
+  <TextField label="Name" />
+</Page>`,
+    },
+    {
+      name: "Full-bleed board",
+      description: "The board scrolls to the panel edges while the toolbar stays aligned with the PageBar. Use PageInset only for custom chrome or panes inside a bleed view; ordinary pages inherit the shell gutter.",
+      render: () => <BleedPageExample />,
+      code: `<PageContent>
+  <Page bleed fill>
+    <PageHeader title="Delivery" primaryAction={{ label: "New task" }} />
+    <ViewToolbar aria-label="Delivery filters"><SearchField aria-label="Search tasks" /></ViewToolbar>
+    <Board />
+    <PageInset>Custom footer</PageInset>
+  </Page>
+</PageContent>`,
+    },
+
+    { name: "Literal anatomy 1", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PageProvider><PageBar crumbs={[{ label: "Drafts" }]} /><PageContent><Page><PageHeader title="Drafts" count={1} /><PageSummary items={[{ label: "Ready", value: "1" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>), code: "<PageProvider><PageBar crumbs={[{ label: \"Drafts\" }]} /><PageContent><Page><PageHeader title=\"Drafts\" count={1} /><PageSummary items={[{ label: \"Ready\", value: \"1\" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>" },
+    { name: "Literal anatomy 2", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PageTitle title="Drafts" count={1} />), code: "<PageTitle title=\"Drafts\" count={1} />" },
+    { name: "Literal anatomy 3", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PageCount title="Drafts" count={1} />), code: "<PageCount title=\"Drafts\" count={1} />" },
+  ],
+);

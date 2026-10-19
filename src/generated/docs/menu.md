@@ -2,14 +2,14 @@
 
 > Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.
 
-- Status: **beta**
+- Status: **stable**
 - Category: Overlays
-- Import: `import { Menu, MenuTrigger, MenuItem, MenuSection, MenuSeparator, SubmenuTrigger, ContextMenu, useContextMenu } from "@revido/kit";`
+- Import: `import { Menu, MenuTrigger, MenuItem, MenuSection, MenuSeparator, SubmenuTrigger, ContextMenu, useContextMenu } from "@revido-llc/kit";`
 - Live docs: /design/components/menu
 
 A list of actions or options in a popover: row actions, "more" buttons,
 display options. Items support a leading icon, a trailing shortcut,
-destructive tone, sections, separators, submenus and single/multiple
+danger tone, sections, separators, submenus and single/multiple
 selection (`selectionMode`).
 
 Use inside `MenuTrigger` (or `SubmenuTrigger`); for right-click menus use
@@ -42,8 +42,11 @@ navigation lists (use links).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `className` | `string` |  | Classes for the popover surface. |
+| `isOpen` | `boolean` |  | Controlled visibility when using a custom trigger instead of MenuTrigger. |
 | `offset` | `number` |  | Distance from the trigger in px. Default 6. |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Visibility changes for a custom trigger (Escape, outside press, dismissal). |
 | `placement` | `Placement` |  | Popover placement relative to the trigger. Default `bottom start`. |
+| `triggerRef` | `RefObject<Element>` |  | Anchor for a custom trigger, such as the overflow segment in a TabList. |
 | `autoFocus` | `boolean \| FocusStrategy` |  | Where the focus should be set. |
 | `children` | `ReactNode \| ((item: T) => ReactNode)` |  | The contents of the collection. |
 | `defaultSelectedKeys` | `Iterable<Key> \| "all"` |  | The initial selected keys in the collection (uncontrolled). |
@@ -71,20 +74,29 @@ Leading icons, trailing shortcuts, destructive last and separated.
 <MenuTrigger>
   <Button variant="ghost" size="icon" aria-label="More actions"><Ellipsis /></Button>
   <Menu onAction={(key) => run(key)}>
-    <MenuItem id="edit" icon={<Pencil />} shortcut="E">Edit</MenuItem>
+    <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }} shortcut="E">Edit</MenuItem>
     <SubmenuTrigger>
       <MenuItem>Move to</MenuItem>
       <Menu>…</Menu>
     </SubmenuTrigger>
     <MenuSeparator />
-    <MenuItem id="delete" icon={<Trash2 />} tone="destructive">Delete</MenuItem>
+    <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
   </Menu>
 </MenuTrigger>
 ```
 
+### Icon labels
+
+Use `leading` for shared option icons. Rich children also stay on one line and keep text truncation.
+
+```tsx
+<MenuItem leading={{ kind: "icon", icon: <Pencil /> }}>Edit</MenuItem>
+<MenuItem leading={{ kind: "icon", icon: <Copy /> }}>Copy link</MenuItem>
+```
+
 ### Selection
 
-Single (dot) and multiple (check) selection per section.
+Single selection uses a trailing check; multiple selection uses a leading checkbox, per section.
 
 ```tsx
 <Menu aria-label="Display options">
@@ -106,11 +118,27 @@ const menu = useContextMenu();
 </ContextMenu>
 ```
 
+### Literal anatomy 1
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<MenuTrigger><Button variant="outline">Actions</Button><Menu aria-label="Draft actions"><MenuSection title="Draft"><MenuItem id="open">Open</MenuItem></MenuSection><MenuSeparator /><SubmenuTrigger><MenuItem id="more">More</MenuItem><Menu aria-label="More actions"><MenuItem id="archive">Archive</MenuItem></Menu></SubmenuTrigger></Menu></MenuTrigger>
+```
+
+### Literal anatomy 2
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<ContextMenu position={{ x: 0, y: 0 }}><MenuItem id="open">Open</MenuItem></ContextMenu>
+```
+
 ## Tokens
 
 - `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
-- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.71 0.16 27))
+- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
 - `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `z-popover`
@@ -120,3 +148,149 @@ const menu = useContextMenu();
 - [Button](/design/components/button.md)
 - [Command](/design/components/command.md)
 - [Popover](/design/components/popover.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "triggerRef": {
+      "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+      "description": "Anchor for a custom trigger, such as the overflow segment in a TabList."
+    },
+    "isOpen": {
+      "type": "boolean",
+      "description": "Controlled visibility when using a custom trigger instead of MenuTrigger."
+    },
+    "placement": {
+      "type": "string",
+      "enum": [
+        "top",
+        "end",
+        "bottom",
+        "bottom left",
+        "bottom right",
+        "bottom start",
+        "bottom end",
+        "top left",
+        "top right",
+        "top start",
+        "top end",
+        "left",
+        "left top",
+        "left bottom",
+        "start",
+        "start top",
+        "start bottom",
+        "right",
+        "right top",
+        "right bottom",
+        "end top",
+        "end bottom"
+      ],
+      "description": "Popover placement relative to the trigger. Default `bottom start`."
+    },
+    "offset": {
+      "type": "number",
+      "description": "Distance from the trigger in px. Default 6."
+    },
+    "className": {
+      "type": "string",
+      "description": "Classes for the popover surface."
+    },
+    "id": {
+      "type": "string"
+    },
+    "children": {
+      "anyOf": [
+        {
+          "x-kit": "node"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ]
+    },
+    "selectionMode": {
+      "type": "string",
+      "enum": [
+        "single",
+        "none",
+        "multiple"
+      ]
+    },
+    "selectedKeys": {
+      "$ref": "#/definitions/shared1"
+    },
+    "defaultSelectedKeys": {
+      "$ref": "#/definitions/shared1"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "definitions": {
+    "shared1": {
+      "anyOf": [
+        {
+          "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
+        },
+        {
+          "type": "string",
+          "const": "all"
+        }
+      ]
+    }
+  }
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
+  },
+  {
+    "name": "onSelectionChange",
+    "payload": {
+      "anyOf": [
+        {
+          "type": "string",
+          "const": "all"
+        },
+        {
+          "x-kit-unsupported": "Set is a runtime collection; supply a JSON array or object binding."
+        }
+      ]
+    }
+  }
+]
+```
+
+## Candidates
+
+- `menu/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `triggerRef` — React refs point to mounted objects; wire them in the app.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `children` — Function/render prop requires application code; it is not a literal or binding.
+- `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
+- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
+- `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.

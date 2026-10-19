@@ -1,5 +1,5 @@
 import { Marked, type TokenizerExtension } from "marked";
-import { isSafeMediaUrl } from "../media-url";
+import { isSafeMediaUrl, parseVideoUrl } from "../media-url";
 import {
   isSafeRichUrl,
   isValidVideoAttrs,
@@ -169,6 +169,32 @@ const paragraph = (content: RichNode[]): RichNode => ({
   type: "paragraph",
   content,
 });
+// The previous ERP editor stored a video as this HTML block inside Markdown.
+const LEGACY_VIDEO_EMBED =
+  /^<div\b[^>]*\bdata-video-embed=(["'])true\1[^>]*>\s*<iframe\b[^>]*?\bsrc=(["'])([^"'<>]*)\2[^>]*>\s*<\/iframe>\s*<\/div>/i;
+/**
+ * A legacy video embed becomes a validated video node when its source is an
+ * allowlisted provider, and a plain link when it is not. No HTML is kept, and
+ * an unsafe source leaves the block literal text, as any other HTML is.
+ */
+function legacyVideoEmbed(html: string): RichNode[] | null {
+  const raw = html.trim();
+  const match = LEGACY_VIDEO_EMBED.exec(raw);
+  if (!match) return null;
+  const src = decode(match[3]!);
+  const provider = parseVideoUrl(src)?.provider;
+  const attrs = { src, provider };
+  let node: RichNode;
+  if (provider && isValidVideoAttrs(attrs)) node = { type: "video", attrs };
+  else if (isSafeRichUrl(src))
+    node = paragraph([
+      { type: "text", text: src, marks: [{ type: "link", attrs: { href: src, title: null } }] },
+    ]);
+  else return null;
+  // An HTML block runs to the next blank line, so Markdown can follow the embed.
+  const rest = raw.slice(match[0].length).trim();
+  return [node, ...(rest ? blocks(lexer.lexer(rest) as unknown as MdToken[]) : [])];
+}
 function blocks(tokens: MdToken[]): RichNode[] {
   return tokens.flatMap((t): RichNode[] => {
     switch (t.type) {
@@ -209,6 +235,10 @@ function blocks(tokens: MdToken[]): RichNode[] {
       }
       case "hr":
         return [{ type: "horizontalRule" }];
+      case "html":
+        return (
+          legacyVideoEmbed(t.raw) ?? [paragraph([{ type: "text", text: t.raw }])]
+        );
       case "list": {
         // Mixed checkbox/bullet runs must retain both item kinds in valid PM lists.
         const lists: RichNode[] = [];

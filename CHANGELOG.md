@@ -1,5 +1,11 @@
 # @revido-llc/kit
 
+## 0.2.1
+
+### Patch Changes
+
+- 085d01d: `fromMarkdown` reads the previous ERP editor's video embeds (`<div data-video-embed="true"><iframe src="…">`) as video nodes when the source is a YouTube, Vimeo or Loom link, and as a plain link otherwise. They used to fall through as literal HTML text, which a save then stored as the canonical JSON. Any other HTML stays literal text.
+
 ## 0.2.0
 
 ### Minor Changes

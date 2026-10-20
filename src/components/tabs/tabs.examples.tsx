@@ -20,10 +20,10 @@ export const { meta, examples } = defineExamples(
     category: "navigation",
     status: "stable",
     description: "Section navigation with panels: nest Tab elements in a labelled TabList and matching TabPanel ids. Initialize defaultSelectedKey or control selectedKey/onSelectionChange.",
-    whenToUse: ["Up to ~7 primary sections; the rest go in More.", "Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.", "Use TabList overflow items for secondary sections when more than seven choices cannot fit."],
-    whenNotToUse: ["Choosing how the same data is presented (Board / List, Day / Week / Month) with no panels — use SegmentedControl.", "Navigating between unrelated pages — use the sidebar or links.", "On/off settings — use Switch."],
+    whenToUse: ["Up to ~7 primary sections; the rest go in More.", "Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.", "Use variant=\"secondary\" for second-level navigation beneath primary tabs, such as a month or sub-section switch.", "Use TabList overflow items for secondary sections when more than seven choices cannot fit."],
+    whenNotToUse: ["Never use the secondary variant as the only tab row.", "Choosing how the same data is presented (Board / List, Day / Week / Month) with no panels — use SegmentedControl.", "Navigating between unrelated pages — use the sidebar or links.", "On/off settings — use Switch."],
     keyboard: ["ArrowLeft / ArrowRight — move and select", "Home / End — first / last tab", "Enter / Space / ArrowDown on More — open the menu", "Escape in More — close and return focus", "Tab — into the panel"],
-    tokens: ["background-sunken", "background-raised", "shadow-card", "foreground-secondary", "radius-pill"],
+    tokens: ["background-sunken", "background-raised", "shadow-card", "foreground-secondary", "foreground", "border-subtle", "radius-pill"],
     subcomponents: ["TabList", "Tab", "TabPanel"],
     related: ["SegmentedControl", "Toolbar", "Button"],
     controls: { size: { type: "select", options: SIZES, default: "md" } },
@@ -38,6 +38,46 @@ export const { meta, examples } = defineExamples(
     ),
   },
   [
+    {
+      name: "Secondary navigation",
+      description: "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
+      render: () => (
+        <Tabs defaultSelectedKey="month-close" className="w-80">
+          <TabList aria-label="Finance sections">
+            <Tab id="summary">Summary</Tab>
+            <Tab id="month-close">Month close</Tab>
+          </TabList>
+          <TabPanel id="summary">Finance summary.</TabPanel>
+          <TabPanel id="month-close">
+            <Tabs variant="secondary" defaultSelectedKey="september">
+              <TabList aria-label="Month close period">
+                <Tab id="september">September</Tab>
+                <Tab id="october">October</Tab>
+              </TabList>
+              <TabPanel id="september">September close.</TabPanel>
+              <TabPanel id="october">October close.</TabPanel>
+            </Tabs>
+          </TabPanel>
+        </Tabs>
+      ),
+      code: `<Tabs defaultSelectedKey="month-close">
+  <TabList aria-label="Finance sections">
+    <Tab id="summary">Summary</Tab>
+    <Tab id="month-close">Month close</Tab>
+  </TabList>
+  <TabPanel id="summary">Finance summary.</TabPanel>
+  <TabPanel id="month-close">
+    <Tabs variant="secondary" defaultSelectedKey="september">
+      <TabList aria-label="Month close period">
+        <Tab id="september">September</Tab>
+        <Tab id="october">October</Tab>
+      </TabList>
+      <TabPanel id="september">September close.</TabPanel>
+      <TabPanel id="october">October close.</TabPanel>
+    </Tabs>
+  </TabPanel>
+</Tabs>`,
+    },
     {
       name: "With overflow",
       description: "More shares the segmented track and displays the active secondary section. The narrow example automatically moves trailing sections into its menu; the selected primary tab stays visible.",

@@ -98,10 +98,6 @@ Static component anatomy; bind events in the consuming app.
       "items": {
         "type": "object",
         "properties": {
-          "directionLabels": {
-            "x-kit-unsupported": "Tuple requires positional schemas (only fixed ReactNode tuples are composable).",
-            "description": "Direction words for this field, e.g. [\"Oldest first\", \"Newest first\"]. Default ascending / descending."
-          },
           "id": {
             "type": "string"
           },
@@ -159,14 +155,14 @@ Static component anatomy; bind events in the consuming app.
                   "tone": {
                     "type": "string",
                     "enum": [
-                      "primary",
-                      "success",
-                      "warning",
                       "danger",
-                      "info",
-                      "secondary",
                       "default",
-                      "tertiary"
+                      "info",
+                      "primary",
+                      "secondary",
+                      "success",
+                      "tertiary",
+                      "warning"
                     ]
                   }
                 },
@@ -186,13 +182,13 @@ Static component anatomy; bind events in the consuming app.
                   "category": {
                     "type": "string",
                     "enum": [
-                      "done",
                       "backlog",
-                      "todo",
+                      "blocked",
+                      "cancelled",
+                      "done",
                       "in-progress",
                       "in-review",
-                      "cancelled",
-                      "blocked"
+                      "todo"
                     ]
                   },
                   "color": {
@@ -290,8 +286,8 @@ Static component anatomy; bind events in the consuming app.
           "tone": {
             "type": "string",
             "enum": [
-              "danger",
-              "default"
+              "default",
+              "danger"
             ]
           },
           "keywords": {
@@ -299,6 +295,10 @@ Static component anatomy; bind events in the consuming app.
             "items": {
               "type": "string"
             }
+          },
+          "directionLabels": {
+            "x-kit-unsupported": "Tuple requires positional schemas (only fixed ReactNode tuples are composable).",
+            "description": "Direction words for this field, e.g. [\"Oldest first\", \"Newest first\"]. Default ascending / descending."
           }
         },
         "required": [
@@ -317,8 +317,8 @@ Static component anatomy; bind events in the consuming app.
         "direction": {
           "type": "string",
           "enum": [
-            "desc",
-            "asc"
+            "asc",
+            "desc"
           ]
         }
       },
@@ -337,8 +337,8 @@ Static component anatomy; bind events in the consuming app.
         "direction": {
           "type": "string",
           "enum": [
-            "desc",
-            "asc"
+            "asc",
+            "desc"
           ]
         }
       },
@@ -381,8 +381,8 @@ Static component anatomy; bind events in the consuming app.
         "direction": {
           "type": "string",
           "enum": [
-            "desc",
-            "asc"
+            "asc",
+            "desc"
           ]
         }
       },

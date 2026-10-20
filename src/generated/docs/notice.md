@@ -74,10 +74,10 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
       "type": "string",
       "enum": [
         "neutral",
+        "info",
         "success",
         "warning",
-        "danger",
-        "info"
+        "danger"
       ],
       "default": "neutral"
     },
@@ -96,14 +96,14 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
       ],
       "additionalProperties": false
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

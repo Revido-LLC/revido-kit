@@ -30,6 +30,8 @@ test("server components render from the package root (Next)", async ({ request }
   // Server-rendered HTML, before any client JS: no client-only code leaked in.
   expect(html).toContain('data-testid="server-card"');
   expect(html).toContain("Server badge");
+  // formatAmount is server-safe: it formats during the server render, typographic minus included.
+  expect(html).toMatch(/data-testid="server-amount"[^>]*>−\$5\.00</);
   // next/font ran on the Kit's font inside node_modules.
   expect(html).toMatch(/<link[^>]+rel="preload"[^>]+as="font"/);
 });
@@ -59,6 +61,25 @@ test("a Kit Button opens a Kit Menu, animated by the Kit's Tailwind plugins", as
   expect(animation).toContain("enter");
   await page.getByRole("menuitem", { name: "Alpha" }).click();
   await expect(page.getByTestId("picked")).toHaveText("picked: alpha");
+});
+
+test("a Kit Sheet slides fully into view with only KitProvider set up", async ({ page }) => {
+  await page.getByRole("button", { name: "Open sheet" }).click();
+  const sheet = page.getByRole("dialog", { name: "Smoke sheet" });
+  await expect(sheet).toBeVisible();
+  // Without LazyMotion the m components never animate: the panel stays
+  // translated off-screen and the backdrop at opacity 0 while focus is trapped.
+  await expect
+    .poll(() => sheet.evaluate((el) => {
+      const { left, right } = el.getBoundingClientRect();
+      return left >= 0 && right <= window.innerWidth;
+    }))
+    .toBe(true);
+  await expect
+    .poll(() => page.locator('[data-slot="sheet-overlay"]').evaluate((el) => Number(getComputedStyle(el).opacity)))
+    .toBeGreaterThan(0.9);
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
 });
 
 test("the sidebar collapses to its 48px rail", async ({ page }) => {

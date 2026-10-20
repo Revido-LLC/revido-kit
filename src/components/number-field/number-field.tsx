@@ -76,7 +76,10 @@ export function NumberField({
   ...props
 }: NumberFieldProps) {
   const { locale } = useLocale();
-  const keyboard = useMemo(() => inputMode ?? defaultInputMode(locale, props.formatOptions), [inputMode, locale, props.formatOptions]);
+  const keyboard = useMemo(
+    () => inputMode ?? defaultInputMode(locale, props.formatOptions, props.minValue),
+    [inputMode, locale, props.formatOptions, props.minValue],
+  );
   return (
     <AriaNumberField {...props} ref={ref} data-slot="number-field" className={cn(fieldStyles.root, className)}>
       {label ? <FieldLabel>{label}</FieldLabel> : null}
@@ -103,7 +106,10 @@ export function NumberField({
 }
 
 /** `decimal` when the number format allows fractions, else `numeric`. */
-function defaultInputMode(locale: string, formatOptions?: Intl.NumberFormatOptions): "decimal" | "numeric" {
+function defaultInputMode(locale: string, formatOptions?: Intl.NumberFormatOptions, minValue?: number): "decimal" | "numeric" | "text" {
+  // Phone decimal/numeric keypads have no minus key: a field that explicitly allows
+  // negatives gets the full keyboard. Fields without a minValue keep the keypad.
+  if (minValue !== undefined && minValue < 0) return "text";
   const fractions = new Intl.NumberFormat(locale, formatOptions).resolvedOptions().maximumFractionDigits ?? 0;
   return fractions > 0 ? "decimal" : "numeric";
 }

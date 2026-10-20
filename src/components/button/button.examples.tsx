@@ -220,6 +220,15 @@ export const { meta, examples } = defineExamples(
 <Button disabled>Disabled</Button>
 <Button href="/projects">Open projects</Button>`,
     },
+    {
+      name: "Disabled with a reason",
+      description:
+        "`disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.",
+      render: () => <Button disabled disabledReason="You can send another reminder in 5 hours.">Send reminder</Button>,
+      code: `<Button disabled disabledReason="You can send another reminder in 5 hours.">
+  Send reminder
+</Button>`,
+    },
 
     { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<HoldToConfirmButton variant="danger" onConfirm={() => {}}>Delete draft</HoldToConfirmButton>), code: "<HoldToConfirmButton variant=\"danger\">Delete draft</HoldToConfirmButton>" },
   ],

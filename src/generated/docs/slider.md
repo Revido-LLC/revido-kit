@@ -157,17 +157,17 @@ Pass an array for one thumb per entry.
     "id": {
       "type": "string"
     },
-    "isDisabled": {
-      "type": "boolean"
-    },
     "orientation": {
       "type": "string",
       "enum": [
-        "vertical",
-        "horizontal"
+        "horizontal",
+        "vertical"
       ],
       "description": "The orientation of the Slider.",
       "default": "horizontal"
+    },
+    "isDisabled": {
+      "type": "boolean"
     }
   },
   "additionalProperties": false,

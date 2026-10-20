@@ -36,7 +36,7 @@ Don't nest cards, and don't use one just to add a border around a list
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `accent` | `{ color: string; width?: 3 \| 2; }` |  | Stored entity-identification edge. Width 2 or 3 uses the existing border scale. |
+| `accent` | `{ color: string; width?: 2 \| 3; }` |  | Stored entity-identification edge. Width 2 or 3 uses the existing border scale. |
 | `colors` | `{ background: string; foreground: string; }` |  | Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens. |
 | `variant` | `"default" \| "interactive"` | `"default"` |  |
 | `children` | `ReactNode` |  |  |
@@ -120,6 +120,16 @@ Header, form body and a footer action row. Footer actions sit 24px below the bod
 </Card>
 ```
 
+### Content only
+
+CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.
+
+```tsx
+<Card>
+  <CardContent className="pt-6">…</CardContent>
+</Card>
+```
+
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
@@ -169,6 +179,21 @@ Only the preview banner uses the stored business fill and contrasting text. Ordi
 {
   "type": "object",
   "properties": {
+    "variant": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "default",
+            "interactive"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "default"
+    },
     "colors": {
       "type": "object",
       "properties": {
@@ -195,8 +220,8 @@ Only the preview banner uses the stored business fill and contrasting text. Ordi
         "width": {
           "type": "number",
           "enum": [
-            3,
-            2
+            2,
+            3
           ]
         }
       },
@@ -206,29 +231,14 @@ Only the preview banner uses the stored business fill and contrasting text. Ordi
       "additionalProperties": false,
       "description": "Stored entity-identification edge. Width 2 or 3 uses the existing border scale."
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
-    },
-    "variant": {
-      "anyOf": [
-        {
-          "type": "string",
-          "enum": [
-            "default",
-            "interactive"
-          ]
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": "default"
     }
   },
   "additionalProperties": false,
@@ -240,6 +250,7 @@ Only the preview banner uses the stored business fill and contrasting text. Ordi
 
 - `card/interactive` — Hover strengthens the border; put the link or button inside.
 - `card/settings-section` — Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.
+- `card/content-only` — CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.
 - `card/literal-anatomy` — Static component anatomy; bind events in the consuming app.
 - `card/stored-brand-preview` — Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.
 

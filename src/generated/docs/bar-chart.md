@@ -10,6 +10,7 @@
 A single-series comparison with thin cobalt bars, a zero baseline, keyboard
 tooltips and a screen-reader data table. Use for distributions or sequences;
 use StatCard for headline totals and avoid repeating the same totals here.
+For two+ series on the same categories, use `GroupedBarChart`.
 
 ## When to use
 
@@ -18,7 +19,8 @@ use StatCard for headline totals and avoid repeating the same totals here.
 ## When not to use
 
 - Repeating headline numbers already shown in StatCard.
-- Multiple series, stacked values or negative values.
+- Multiple series on the same categories — use GroupedBarChart.
+- Stacked values or negative values.
 
 ## Keyboard
 
@@ -80,6 +82,7 @@ Static component anatomy; bind events in the consuming app.
 
 ## Related
 
+- [GroupedBarChart](/design/components/grouped-bar-chart.md)
 - [StatCard](/design/components/stat-card.md)
 - [Tooltip](/design/components/tooltip.md)
 - [EmptyState](/design/components/empty-state.md)
@@ -135,14 +138,14 @@ Static component anatomy; bind events in the consuming app.
       "type": "string",
       "description": "Label of the one emphasized bar. Defaults to the first maximum."
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

@@ -16,7 +16,7 @@
     {
       "path": "components/list-view.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/list-view\nimport { ListView } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Tasks\" items={tasks} selectionMode=\"single\">\n      {(item) => (\n        <ListRow\n          id={item.id}\n          title={item.title}\n          trailing={<StatusLabel category={item.category}>{item.category}</StatusLabel>}\n        />\n      )}\n    </ListView>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/list-view\nimport { ListView, ListRow, StatusLabel } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Tasks\" items={tasks} selectionMode=\"single\">\n      {(item) => (\n        <ListRow\n          id={item.id}\n          title={item.title}\n          trailing={<StatusLabel category={item.category}>{item.category}</StatusLabel>}\n        />\n      )}\n    </ListView>\n  );\n}\n"
     }
   ],
   "meta": {

@@ -28,9 +28,9 @@ This is a display primitive with no keyboard interaction.
 |---|---|---|---|
 | `as` | `LucideIcon` |  | Lucide component to render, e.g. `as={Inbox}`. |
 | `label` | `string` |  | Accessible name for a standalone image. Omit beside visible text. |
-| `name` | `"search" \| "info" \| "bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-text" \| "flag" …` |  | Registered Lucide kebab name for JSON composition. Supply name or as. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Optical size; md (16px) by default. Strokes are 1.25 / 1.5 / 1.75px. |
-| `tone` | `"primary" \| "success" \| "warning" \| "danger" \| "info" \| "secondary" \| "default" \| "tertiary"` | `"default"` | Semantic text colour; default uses foreground. |
+| `name` | `"bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-text" \| "flag" \| "folder-kanban" \| …` |  | Registered Lucide kebab name for JSON composition. Supply name or as. |
+| `size` | `"lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"md"` | Optical size; md (16px) by default. Strokes are 1.25 / 1.5 / 1.75px. |
+| `tone` | `"danger" \| "default" \| "info" \| "primary" \| "secondary" \| "success" \| "tertiary" \| "warning"` | `"default"` | Semantic text colour; default uses foreground. |
 | `className` | `string` |  |  |
 
 ## Examples
@@ -154,11 +154,11 @@ An empty inbox, a settings row and a notification keep their meaning in nearby t
     "size": {
       "type": "string",
       "enum": [
-        "xs",
-        "sm",
-        "md",
         "lg",
-        "xl"
+        "md",
+        "sm",
+        "xl",
+        "xs"
       ],
       "description": "Optical size; md (16px) by default. Strokes are 1.25 / 1.5 / 1.75px.",
       "default": "md"
@@ -166,14 +166,14 @@ An empty inbox, a settings row and a notification keep their meaning in nearby t
     "tone": {
       "type": "string",
       "enum": [
-        "primary",
-        "success",
-        "warning",
         "danger",
-        "info",
-        "secondary",
         "default",
-        "tertiary"
+        "info",
+        "primary",
+        "secondary",
+        "success",
+        "tertiary",
+        "warning"
       ],
       "description": "Semantic text colour; default uses foreground.",
       "default": "default"
@@ -182,9 +182,6 @@ An empty inbox, a settings row and a notification keep their meaning in nearby t
       "type": "string",
       "description": "Accessible name for a standalone image. Omit beside visible text."
     },
-    "type": {
-      "type": "string"
-    },
     "className": {
       "type": "string"
     },
@@ -192,6 +189,9 @@ An empty inbox, a settings row and a notification keep their meaning in nearby t
       "type": "string"
     },
     "target": {
+      "type": "string"
+    },
+    "type": {
       "type": "string"
     },
     "href": {

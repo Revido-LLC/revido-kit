@@ -31,7 +31,7 @@ empty results — show the empty/error state instead.
 |---|---|---|---|
 | `columns` | `number` | `4` | Number of equally sized cells for the table preset. |
 | `rows` | `number` | `3` | Number of placeholder rows for list/table presets. |
-| `variant` | `"table" \| "block" \| "list" \| "card" \| "stat"` | `"block"` | Shape matching the loaded content. |
+| `variant` | `"block" \| "list" \| "table" \| "card" \| "stat"` | `"block"` | Shape matching the loaded content. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
 
@@ -94,9 +94,9 @@ A shared header and four cells per row. DataTable loading retains the real colum
     "variant": {
       "type": "string",
       "enum": [
-        "table",
         "block",
         "list",
+        "table",
         "card",
         "stat"
       ],
@@ -113,14 +113,14 @@ A shared header and four cells per row. DataTable loading retains the real colum
       "description": "Number of equally sized cells for the table preset.",
       "default": 4
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

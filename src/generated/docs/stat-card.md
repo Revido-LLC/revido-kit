@@ -4,12 +4,13 @@
 
 - Status: **stable**
 - Category: Data display
-- Import: `import { StatCard } from "@revido-llc/kit";`
+- Import: `import { StatCard, StatCardAction } from "@revido-llc/kit";`
 - Live docs: /design/components/stat-card
 
 A single labelled metric on a Card surface — pipeline totals, forecast,
-overdue counts. Use in a `PageSummary` row or a metrics strip; not for
-interactive cards (use `Card variant="interactive"`).
+overdue counts. Use in a `PageSummary` row or a metrics strip. Footer
+actions go in `action` via `StatCardAction` and pin to the bottom so a grid
+of cards lines up; for a pressable whole card use `Card variant="interactive"`.
 
 ## When to use
 
@@ -19,6 +20,7 @@ interactive cards (use `Card variant="interactive"`).
 
 - Interactive cards that open a record — use Card variant="interactive".
 - Long prose or lists — StatCard is for one number.
+- Primary page actions — use Button, not StatCardAction.
 
 ## Props
 
@@ -26,7 +28,8 @@ interactive cards (use `Card variant="interactive"`).
 |---|---|---|---|
 | `label` (required) | `ReactNode` |  | Metric label (e.g. “Pipeline”). |
 | `value` (required) | `ReactNode` |  | The number or short value — use tabular numerals via the default styles. |
-| `detail` | `ReactNode` |  | Optional context under the value (period, unit, delta). |
+| `action` | `ReactNode` |  | Optional drill-down control pinned to the bottom of the card — typically a `StatCardAction` (“View invoices”). Cards in a grid stretch to equal height so every action sits on the same baseline. For a whole-card open target, use `Card variant="interactive"`. |
+| `detail` | `ReactNode` |  | Optional context under the value (period, unit, delta). Always above the action. |
 | `icon` | `ComponentType<{ className?: string; "aria-hidden"?: boolean; }>` |  | Optional leading icon next to the label. |
 | `valueClassName` | `string` |  | Extra classes on the value (e.g. `text-success`). |
 | `children` | `ReactNode` |  |  |
@@ -41,10 +44,22 @@ interactive cards (use `Card variant="interactive"`).
 <StatCard label="Won (MTD)" value="$42k" detail="+8%" valueClassName="text-success" />
 ```
 
+### Aligned footer actions
+
+```tsx
+<StatCard
+  label="Receivables"
+  value="$73.5k"
+  detail="12 open"
+  action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}
+/>
+```
+
 ## Tokens
 
 - `--card` — shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--radius-card` — Cards and panels. (0.5rem)
 - `--shadow-card` — Card elevation. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark none)
 
@@ -53,6 +68,8 @@ interactive cards (use `Card variant="interactive"`).
 - [Card](/design/components/card.md)
 - PageSummary (not in the Kit yet)
 - [Badge](/design/components/badge.md)
+- [Button](/design/components/button.md)
+- StatCardAction (not in the Kit yet)
 
 ## Agent readiness
 
@@ -60,7 +77,7 @@ interactive cards (use `Card variant="interactive"`).
 - Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
 - Component entry: `@revido-llc/kit`
 
-- Slots: `label`, `value`, `detail`, `children`
+- Slots: `label`, `value`, `detail`, `action`, `children`
 
 ### Props schema
 
@@ -78,7 +95,11 @@ interactive cards (use `Card variant="interactive"`).
     },
     "detail": {
       "x-kit": "node",
-      "description": "Optional context under the value (period, unit, delta)."
+      "description": "Optional context under the value (period, unit, delta). Always above the action."
+    },
+    "action": {
+      "x-kit": "node",
+      "description": "Optional drill-down control pinned to the bottom of the card — typically a\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\nso every action sits on the same baseline. For a whole-card open target,\nuse `Card variant=\"interactive\"`."
     },
     "icon": {
       "anyOf": [
@@ -127,14 +148,14 @@ interactive cards (use `Card variant="interactive"`).
       "type": "string",
       "description": "Extra classes on the value (e.g. `text-success`)."
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

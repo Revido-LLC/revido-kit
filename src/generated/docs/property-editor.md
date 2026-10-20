@@ -76,14 +76,14 @@ import { Editor } from "@revido-llc/kit/editor";
 {
   "type": "object",
   "properties": {
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

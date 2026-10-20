@@ -44,9 +44,9 @@ picking one record from a known set (use ComboBox) and not for the global
 | `autoCorrect` | `string` |  | An attribute that takes as its value a space-separated string that describes what, if any, type of autocomplete functionality the input should provide. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete). |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `defaultValue` | `string` |  | The default value (uncontrolled). |
-| `enterKeyHint` | `"search" \| "enter" \| "done" \| "go" \| "next" \| "previous" \| "send"` |  | An enumerated attribute that defines what action label or icon to preset for the enter key on virtual keyboards. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint). |
+| `enterKeyHint` | `"enter" \| "done" \| "go" \| "next" \| "previous" \| "search" \| "send"` |  | An enumerated attribute that defines what action label or icon to preset for the enter key on virtual keyboards. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint). |
 | `form` | `string` |  | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
-| `inputMode` | `"search" \| "text" \| "none" \| "numeric" \| "tel" \| "url" \| "email" \| "decimal"` |  | Hints at the type of data that might be entered by the user while editing the element or its contents. See [MDN](https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute). |
+| `inputMode` | `"none" \| "text" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" \| "search"` |  | Hints at the type of data that might be entered by the user while editing the element or its contents. See [MDN](https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute). |
 | `isDisabled` | `boolean` |  | Whether the input is disabled. |
 | `isInvalid` | `boolean` |  | Whether the input value is invalid. |
 | `isReadOnly` | `boolean` |  | Whether the input can be selected but not changed by the user. |
@@ -58,8 +58,8 @@ picking one record from a known set (use ComboBox) and not for the global
 | `pattern` | `string` |  | Regex pattern that the value of the input must match to be valid. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefpattern). |
 | `render` | `DOMRenderFunction<"div", SearchFieldRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `spellCheck` | `string` |  | An enumerated attribute that defines whether the element may be checked for spelling errors. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck). |
-| `type` | `"search" \| "text" \| (string & {}) \| "tel" \| "url" \| "email" \| "password"` | `'search'` | The type of input to render. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdeftype). |
-| `validate` | `((value: string) => true \| ValidationError)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
+| `type` | `"text" \| "search" \| "url" \| "tel" \| "email" \| "password" \| (string & {})` | `'search'` | The type of input to render. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdeftype). |
+| `validate` | `((value: string) => ValidationError \| true)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
 | `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
 | `value` | `string` |  | The current value (controlled). |
 
@@ -111,6 +111,25 @@ picking one record from a known set (use ComboBox) and not for the global
 {
   "type": "object",
   "properties": {
+    "label": {
+      "x-kit": "node",
+      "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One short sentence of help under the control."
+    },
+    "errorMessage": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ],
+      "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    },
     "className": {
       "type": "string",
       "description": "Classes for the root (label + control + help)."
@@ -132,24 +151,17 @@ picking one record from a known set (use ComboBox) and not for the global
       "type": "string",
       "default": "Search"
     },
-    "form": {
+    "id": {
       "type": "string"
     },
     "name": {
       "type": "string"
     },
-    "type": {
-      "type": "string",
-      "default": "search"
-    },
-    "value": {
+    "form": {
       "type": "string"
     },
-    "defaultValue": {
-      "type": "string"
-    },
-    "id": {
-      "type": "string"
+    "isRequired": {
+      "type": "boolean"
     },
     "isDisabled": {
       "type": "boolean"
@@ -157,27 +169,15 @@ picking one record from a known set (use ComboBox) and not for the global
     "isReadOnly": {
       "type": "boolean"
     },
-    "isRequired": {
-      "type": "boolean"
+    "value": {
+      "type": "string"
     },
-    "label": {
-      "x-kit": "node",
-      "description": "Visible label. Omit only when an `aria-label` names the field."
+    "defaultValue": {
+      "type": "string"
     },
-    "description": {
-      "x-kit": "node",
-      "description": "One short sentence of help under the control."
-    },
-    "errorMessage": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-        }
-      ],
-      "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    "type": {
+      "type": "string",
+      "default": "search"
     }
   },
   "additionalProperties": false,
@@ -194,5 +194,5 @@ picking one record from a known set (use ComboBox) and not for the global
 ## Unsupported props
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

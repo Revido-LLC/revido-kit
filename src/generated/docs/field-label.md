@@ -107,8 +107,8 @@ A literal starting point; bind selection and validation in the consuming app.
 {
   "type": "object",
   "properties": {
-    "form": {
-      "type": "string"
+    "children": {
+      "x-kit": "node"
     },
     "className": {
       "type": "string"
@@ -116,8 +116,8 @@ A literal starting point; bind selection and validation in the consuming app.
     "id": {
       "type": "string"
     },
-    "children": {
-      "x-kit": "node"
+    "form": {
+      "type": "string"
     }
   },
   "additionalProperties": false,

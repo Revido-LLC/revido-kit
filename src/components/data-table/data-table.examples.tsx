@@ -68,17 +68,17 @@ function SelectableDemo() {
   );
 }
 
-function PressLedgerDemo() {
+function PressTotalsDemo() {
   const [pressed, setPressed] = useState("Activate a row; try holding Shift or Command/Ctrl.");
-  const ledger = [
+  const entries = [
     { id: "planning", name: "Planning", amount: 5 },
     { id: "delivery", name: "Delivery", amount: 8 },
-    { id: "total", name: "All entries", amount: 13 },
+    { id: "review", name: "Review", amount: 3 },
   ];
   return <div className="flex flex-col gap-2">
-    <DataTable aria-label="Sticky ledger" data={ledger} columns={[{ accessorKey: "name", header: "Entry" }, { accessorKey: "amount", header: "SP" }]}
-      stickyHeader stickyFirstColumn stickyBottomRowId="total" scrollClassName="max-h-32" hidePagination
-      isRowDisabled={row => row.id === "total"}
+    <DataTable aria-label="Sticky totals" data={entries} columns={[{ accessorKey: "name", header: "Entry" }, { accessorKey: "amount", header: "pts" }]}
+      stickyHeader stickyFirstColumn stickyFooter columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: 16 }]}
+      scrollClassName="max-h-32" hidePagination
       onRowPress={(row, event) => setPressed(`${row.name} · ${event.pointerType}${event.shiftKey ? " · Shift" : ""}${event.metaKey || event.ctrlKey ? " · Command/Ctrl" : ""}`)} />
     <p role="status" className="text-xs text-foreground-tertiary">{pressed}</p>
   </div>;
@@ -130,6 +130,7 @@ export const { meta, examples } = defineExamples(
     whenToUse: [
       "Admin lists, reports and dense tabular data.",
       "Sortable / paginated / selectable rows of records.",
+      "Numeric reports: right-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.",
     ],
     whenNotToUse: [
       "Work-item lists with inline property pickers — use ListView.",
@@ -183,14 +184,14 @@ const columns = helper.columns([
       code: `<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />`,
     },
     {
-      name: "Sticky ledger, row presses and loading",
-      description: "Names, headers and totals stay visible while scrolling. Row presses retain modifier keys and the row element; totals are disabled. Loading and empty results retain headers.",
+      name: "Sticky totals, row presses and loading",
+      description: "Names, headers and the totals row stay visible while scrolling; the amount column is right-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.",
       render: () => <div className="flex w-full max-w-sm flex-col gap-4">
-        <PressLedgerDemo />
+        <PressTotalsDemo />
         <DataTable aria-label="Loading people" data={[]} columns={previewColumns} loading loadingRows={3} />
         <DataTable aria-label="Empty people" data={[]} columns={previewColumns} emptyState={<EmptyState icon={Users} title="No people found" />} />
       </div>,
-      code: '<DataTable aria-label="Ledger" data={entriesWithTotals} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn stickyBottomRowId="total" hidePagination\n  isRowDisabled={(row) => row.id === "total"}\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />',
+      code: '<DataTable aria-label="Entries" data={entries} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn hidePagination\n  columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />',
     },
     {
       name: "URL-controlled rows",

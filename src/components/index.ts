@@ -3,11 +3,13 @@
  * index.ts). Kept sorted; the lead registers new folders during integration.
  */
 export * from "./alert-dialog";
+export * from "./amount";
 export * from "./avatar";
 export * from "./badge";
 export * from "./bar-chart";
 export * from "./grouped-bar-chart";
 export * from "./breadcrumbs";
+export * from "./breakdown";
 export * from "./button";
 export * from "./calendar";
 export * from "./card";

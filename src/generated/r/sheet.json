@@ -15,7 +15,7 @@
     {
       "path": "components/sheet.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sheet\nimport { Sheet } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button>New client</Button>\n      <Sheet>\n        <SheetHeader>\n          <SheetTitle>New client</SheetTitle>\n          <SheetDescription>You can add contacts after creating it.</SheetDescription>\n        </SheetHeader>\n        <SheetBody><TextField label=\"Name\" isRequired /></SheetBody>\n        <SheetFooter>\n          <SheetClose />\n          <Button type=\"submit\">Create client</Button>\n        </SheetFooter>\n      </Sheet>\n    </DialogTrigger>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sheet\nimport { Sheet, DialogTrigger, Button, SheetHeader, SheetTitle, SheetDescription, SheetBody, TextField, SheetFooter, SheetClose } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button>New client</Button>\n      <Sheet>\n        <SheetHeader>\n          <SheetTitle>New client</SheetTitle>\n          <SheetDescription>You can add contacts after creating it.</SheetDescription>\n        </SheetHeader>\n        <SheetBody><TextField label=\"Name\" isRequired /></SheetBody>\n        <SheetFooter>\n          <SheetClose />\n          <Button type=\"submit\">Create client</Button>\n        </SheetFooter>\n      </Sheet>\n    </DialogTrigger>\n  );\n}\n"
     }
   ],
   "meta": {

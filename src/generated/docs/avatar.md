@@ -86,7 +86,7 @@ Static component anatomy; bind events in the consuming app.
 
 ## Tokens
 
-- `--secondary` — Secondary (neutral) control fill. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--secondary` — Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
@@ -132,10 +132,10 @@ Static component anatomy; bind events in the consuming app.
     "src": {
       "anyOf": [
         {
-          "type": "null"
+          "type": "string"
         },
         {
-          "type": "string"
+          "type": "null"
         }
       ],
       "description": "Image URL. With `src`/`name` and no children, the Avatar renders image + initials itself."
@@ -143,22 +143,22 @@ Static component anatomy; bind events in the consuming app.
     "name": {
       "anyOf": [
         {
-          "type": "null"
+          "type": "string"
         },
         {
-          "type": "string"
+          "type": "null"
         }
       ],
       "description": "Person or company name: initials fallback, image alt and accessible name."
+    },
+    "children": {
+      "x-kit": "node"
     },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

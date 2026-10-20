@@ -14,6 +14,12 @@ Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
 toggle; the pressed state is styled and announced. Don't pair it with
 `aria-expanded` on the same button.
 
+Disabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and
+touch users can learn why an action is unavailable, instead of a dead native `disabled` button.
+It then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:
+wrap it (for example in a `<span className="inline-flex">`) where a parent styles or counts its direct
+children (`:last-child`, `divide-*`, `space-x-*`) or expects a single child element.
+
 Renders a native `<button>` driven by React Aria's `useButton`, with DOM
 props merged in. That keeps it usable both inside React Aria triggers
 (MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.
@@ -40,13 +46,14 @@ props merged in. That keeps it usable both inside React Aria triggers
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `asChild` | `boolean` | `false` | Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. |
+| `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
 | `href` | `string` |  | Navigate on press through the Kit router (client-side in Next via NextKitProvider). |
 | `loading` | `boolean` | `false` | Shows a spinner, keeps the width, and blocks presses. |
-| `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too. |
+| `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. |
 | `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` |  |
-| `variant` | `"link" \| "outline" \| "primary" \| "danger" \| "secondary" \| "ghost"` | `"primary"` |  |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "danger" \| "link"` | `"primary"` |  |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
 
@@ -136,6 +143,16 @@ const [open, setOpen] = useState(false);
 <Button href="/projects">Open projects</Button>
 ```
 
+### Disabled with a reason
+
+`disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.
+
+```tsx
+<Button disabled disabledReason="You can send another reminder in 5 hours.">
+  Send reminder
+</Button>
+```
+
 ### Literal anatomy
 
 Static component anatomy; bind events in the consuming app.
@@ -148,7 +165,7 @@ Static component anatomy; bind events in the consuming app.
 
 - `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--primary-hover` — Hovered primary fill. (oklch(0.48 0.2065 269.41) / dark oklch(0.68 0.168 269.41))
-- `--secondary` — Secondary (neutral) control fill. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--secondary` — Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
 - `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
 - `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
@@ -176,73 +193,17 @@ Static component anatomy; bind events in the consuming app.
 {
   "type": "object",
   "properties": {
-    "asChild": {
-      "type": "boolean",
-      "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`.",
-      "default": false
-    },
-    "href": {
-      "type": "string",
-      "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
-    },
-    "loading": {
-      "type": "boolean",
-      "description": "Shows a spinner, keeps the width, and blocks presses.",
-      "default": false
-    },
-    "form": {
-      "type": "string"
-    },
-    "disabled": {
-      "type": "boolean"
-    },
-    "name": {
-      "type": "string"
-    },
-    "type": {
-      "type": "string",
-      "enum": [
-        "button",
-        "reset",
-        "submit"
-      ]
-    },
-    "value": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "number"
-        },
-        {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "className": {
-      "type": "string"
-    },
-    "id": {
-      "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
-    },
     "variant": {
       "anyOf": [
         {
           "type": "string",
           "enum": [
-            "link",
-            "outline",
             "primary",
-            "danger",
             "secondary",
-            "ghost"
+            "outline",
+            "ghost",
+            "danger",
+            "link"
           ]
         },
         {
@@ -271,6 +232,66 @@ Static component anatomy; bind events in the consuming app.
         }
       ],
       "default": "md"
+    },
+    "asChild": {
+      "type": "boolean",
+      "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`.",
+      "default": false
+    },
+    "href": {
+      "type": "string",
+      "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
+    },
+    "loading": {
+      "type": "boolean",
+      "description": "Shows a spinner, keeps the width, and blocks presses.",
+      "default": false
+    },
+    "disabledReason": {
+      "type": "string",
+      "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "form": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "submit",
+        "reset",
+        "button"
+      ]
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "number"
+        }
+      ]
     }
   },
   "additionalProperties": false,
@@ -322,6 +343,7 @@ Static component anatomy; bind events in the consuming app.
 - `button/states#primary` — States
 - `button/states#primary-2` — States
 - `button/states#primary-3` — States
+- `button/disabled-with-a-reason` — `disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.
 
 ## Unsupported props
 

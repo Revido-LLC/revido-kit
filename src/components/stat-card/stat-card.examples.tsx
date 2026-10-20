@@ -16,6 +16,7 @@ export const { meta, examples } = defineExamples(
       />
     ),
     component: "StatCard",
+    subcomponents: ["StatCardAction"],
     category: "data-display",
     status: "stable",
     description: "Labelled metric on a Card — pipeline totals, forecast, overdue counts.",

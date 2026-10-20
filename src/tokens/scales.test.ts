@@ -40,7 +40,11 @@ function semanticValues(json: Record<string, unknown>): Map<string, ResolvedToke
 }
 
 describe("frozen semantic baseline", () => {
-  it("preserves every resolved value except the four feedback roles in dark mode", () => {
+  // Deliberate dark-mode changes: the four feedback roles were re-tuned, and muted/secondary
+  // were lifted a step because they equalled the card/popover surfaces they sit on.
+  const DARK_CHANGES = /^(destructive|success|warning|info)|^(muted|secondary)$/;
+
+  it("preserves every resolved value except the deliberate dark-mode changes", () => {
     const before = semanticValues(baseline);
     const after = semanticValues(JSON.parse(renderTokensJson(revidoTheme, clampColors)));
     const changed: string[] = [];
@@ -48,7 +52,7 @@ describe("frozen semantic baseline", () => {
       const next = after.get(name);
       if (!next) { changed.push(`${name}: missing`); continue; }
       for (const mode of MODES) {
-        if (old[mode] !== next[mode] && !(mode === "dark" && /^(destructive|success|warning|info)/.test(name))) {
+        if (old[mode] !== next[mode] && !(mode === "dark" && DARK_CHANGES.test(name))) {
           changed.push(`${name} ${mode}: ${old[mode]} → ${next[mode]}`);
         }
       }

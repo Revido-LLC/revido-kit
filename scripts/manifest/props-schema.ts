@@ -1,6 +1,7 @@
 import ts from "typescript";
 import type { JSONSchema7, ManifestComponent } from "../../src/manifest/types";
 import { blockedPropReason } from "../../src/manifest/prop-policy";
+import { literalKey, memberComparator, sortPropsBySource, sourceDeclarations, typeComparator, type MemberComparator } from "./source-order";
 
 export interface PropsSchemaResult {
   schema: JSONSchema7;
@@ -39,8 +40,30 @@ export function literalValue(node: ts.Expression): { ok: true; value: unknown } 
   return { ok: false };
 }
 
-/** Optional propNames uses the docs pipeline's existing public-prop selection. */
-export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbol, propNames?: Set<string>): PropsSchemaResult {
+/**
+ * A prop's `@throws` notes, joined: what it rejects instead of silently falling back. A note that ends a
+ * sentence is followed by a space, a bare clause by "; " (never ".;"). A bare tag reads "yes", like the
+ * docs' other tags. Shared by the docs props table and the manifest.
+ */
+export function throwsText(symbol: ts.Symbol, checker: ts.TypeChecker): string | undefined {
+  const notes = symbol.getJsDocTags(checker).filter((tag) => tag.name === "throws").map((tag) => ts.displayPartsToString(tag.text).trim() || "yes");
+  return notes.length ? notes.reduce((joined, note) => `${joined}${/[.!?]$/.test(joined) ? " " : "; "}${note}`) : undefined;
+}
+
+/**
+ * Type-expansion steps one prop may take before it is reported unsupported. It bounds the cost of a
+ * deep or self-similar type; a prop past it gets an "x-kit-unsupported" schema (or its authored
+ * contract in `checkpoint-schemas.ts`). A guard test in `build-docs.test.ts` keeps every real prop
+ * well under it, so growth fails a test before a prop silently loses its schema.
+ */
+export const PROP_EXPANSION_LIMIT = 128;
+const EXPANSION_LIMIT_REASON = `Type expansion exceeds the per-prop extraction limit (${PROP_EXPANSION_LIMIT}); supply a narrower app schema.`;
+
+/**
+ * Optional propNames uses the docs pipeline's existing public-prop selection. Optional onExpansion
+ * hears each expansion step as (top-level prop, steps so far); only the limit guard test uses it.
+ */
+export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbol, propNames?: Set<string>, onExpansion?: (prop: string, steps: number) => void): PropsSchemaResult {
   const checker = program.getTypeChecker();
   const symbol = componentExport.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(componentExport) : componentExport;
   const declaration = symbol.valueDeclaration ?? symbol.declarations?.[0];
@@ -67,7 +90,11 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
     if (!result.unsupported.some((entry) => entry.prop === path && entry.reason === reason)) result.unsupported.push({ prop: path, reason });
     return { "x-kit-unsupported": reason };
   };
-  const doc = (prop: ts.Symbol) => ts.displayPartsToString(prop.getDocumentationComment(checker)).trim();
+  // Agents compose from the manifest alone, so a prop's thrown errors belong in its description.
+  const doc = (prop: ts.Symbol) => {
+    const throws = throwsText(prop, checker);
+    return [ts.displayPartsToString(prop.getDocumentationComment(checker)).trim(), throws ? `Throws: ${throws}` : ""].join(" ").trim();
+  };
   const propType = (prop: ts.Symbol) => checker.getTypeOfSymbolAtLocation(prop, prop.valueDeclaration ?? prop.declarations?.[0] ?? declaration);
   const withoutUndefined = (value: ts.Type) => value.isUnion() ? value.types.filter((part) => !(part.flags & ts.TypeFlags.Undefined)) : [value];
   const isNode = (value: ts.Type) => value.aliasSymbol?.name === "ReactNode" || value.aliasSymbol?.name === "ReactElement" || value.symbol?.name === "ReactElement";
@@ -90,18 +117,34 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
     return reactNode;
   };
   let visited = 0;
+  // Union order follows the declaration of the prop being converted, never the checker's type ids.
+  let compareMembers: MemberComparator = memberComparator(checker, undefined);
+  const underProp = <T,>(prop: ts.Symbol, run: () => T): T => {
+    const saved = compareMembers;
+    compareMembers = memberComparator(checker, sourceDeclarations(prop));
+    try { return run(); } finally { compareMembers = saved; }
+  };
+  const byLiteral = (a: string | number, b: string | number) => compareMembers(literalKey(a), literalKey(b));
   const cache = new Map<ts.Type, JSONSchema7>();
+  // Counts unions whose schema lists members in order. A conversion that emitted one anywhere inside (the
+  // union itself, an array of one, an object with one) took that order from the declaring prop, so the
+  // interned type is not cached: another prop may spell the same union in another order.
+  let unionsSorted = 0;
   const convert = (value: ts.Type, path: string, ancestors: ts.Type[] = []): JSONSchema7 => {
     const cached = cache.get(value);
     if (cached && !ancestors.includes(value)) return structuredClone(cached);
     const diagnosticCount = result.unsupported.length;
+    const sortedBefore = unionsSorted;
     const schema = convertType(value, path, ancestors);
     // Cache only complete shapes: unsupported paths must retain their own diagnostic locations.
-    if (result.unsupported.length === diagnosticCount && !JSON.stringify(schema).includes('"x-kit-unsupported"')) cache.set(value, structuredClone(schema));
+    if (unionsSorted === sortedBefore && result.unsupported.length === diagnosticCount && !JSON.stringify(schema).includes('"x-kit-unsupported"')) cache.set(value, structuredClone(schema));
     return schema;
   };
   const convertType = (value: ts.Type, path: string, ancestors: ts.Type[]): JSONSchema7 => {
-    if (++visited > 128) throw new Error("Type expansion exceeds the per-prop extraction limit (128); supply a narrower app schema.");
+    // Count first: arguments of an optional call are skipped when there is no listener.
+    visited += 1;
+    onExpansion?.(path.split(/[.[]/)[0]!, visited);
+    if (visited > PROP_EXPANSION_LIMIT) throw new Error(EXPANSION_LIMIT_REASON);
     if (isNode(value) || value.symbol?.name === "ReactPortal") return { "x-kit": "node" };
     if (["Ref", "RefObject", "RefCallback"].includes(value.aliasSymbol?.name ?? value.symbol?.name ?? "")) return fail(path, "React refs point to mounted objects; wire them in the app.");
     if (["Set", "Map", "ReadonlySet", "ReadonlyMap", "Iterable", "IterableIterator", "Iterator", "IteratorObject"].includes(value.symbol?.name ?? "")) return fail(path, `${value.symbol!.name} is a runtime collection; supply a JSON array or object binding.`);
@@ -126,7 +169,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
     if (value.flags & ts.TypeFlags.Boolean) return { type: "boolean" };
     if (value.flags & ts.TypeFlags.Null) return { type: "null" };
     if (value.isUnion()) {
-      const parts = withoutUndefined(value);
+      const parts = withoutUndefined(value).sort(typeComparator(checker, compareMembers));
       if (parts.length === 1) return convert(parts[0]!, path, ancestors);
       for (const primitive of ["string", "number"] as const) {
         const broad = parts.find((part) => openPrimitive(part) === primitive);
@@ -134,17 +177,19 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
         if (broad && parts.every((part) => part === broad || !!(part.flags & flag))) return { type: primitive };
       }
       if (parts.some((part) => ["RefObject", "RefCallback"].includes(part.symbol?.name ?? ""))) return fail(path, "React refs point to mounted objects; wire them in the app.");
+      if (parts.every((part) => part.flags & ts.TypeFlags.BooleanLiteral)) return { type: "boolean" };
+      // Every schema below lists the members in the declaring prop's order.
+      unionsSorted++;
       if (parts.some(isNode)) {
         const node = nodeType();
         const others = parts.filter((part) => node ? !checker.isTypeAssignableTo(part, node) : !isNode(part) && !(part.flags & (ts.TypeFlags.StringLike | ts.TypeFlags.NumberLike | ts.TypeFlags.BooleanLike | ts.TypeFlags.Null | ts.TypeFlags.Undefined)));
         return others.length ? { anyOf: [{ "x-kit": "node" }, ...others.map((part) => convert(part, path, next))] } : { "x-kit": "node" };
       }
-      if (parts.every((part) => part.flags & ts.TypeFlags.BooleanLiteral)) return { type: "boolean" };
-      if (parts.every((part) => part.flags & ts.TypeFlags.StringLiteral)) return { type: "string", enum: parts.map((part) => (part as ts.StringLiteralType).value) };
-      if (parts.every((part) => part.flags & ts.TypeFlags.NumberLiteral)) return { type: "number", enum: parts.map((part) => (part as ts.NumberLiteralType).value) };
+      if (parts.every((part) => part.flags & ts.TypeFlags.StringLiteral)) return { type: "string", enum: parts.map((part) => (part as ts.StringLiteralType).value).sort(byLiteral) };
+      if (parts.every((part) => part.flags & ts.TypeFlags.NumberLiteral)) return { type: "number", enum: parts.map((part) => (part as ts.NumberLiteralType).value).sort(byLiteral) };
       const strings = parts.filter((part) => part.flags & ts.TypeFlags.StringLiteral);
       const schemas = strings.length > 1
-        ? [{ type: "string" as const, enum: strings.map((part) => (part as ts.StringLiteralType).value) }, ...parts.filter((part) => !(part.flags & ts.TypeFlags.StringLiteral)).map((part) => convert(part, path, next))]
+        ? [{ type: "string" as const, enum: strings.map((part) => (part as ts.StringLiteralType).value).sort(byLiteral) }, ...parts.filter((part) => !(part.flags & ts.TypeFlags.StringLiteral)).map((part) => convert(part, path, next))]
         : parts.map((part) => convert(part, path, next));
       const keys = Object.keys(schemas[0]?.properties ?? {});
       const discriminated = keys.some((key) => schemas.every((entry) => entry.properties?.[key]?.const !== undefined) && new Set(schemas.map((entry) => entry.properties?.[key]?.const)).size === schemas.length);
@@ -167,10 +212,11 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
       if (checker.getPropertiesOfType(value).some((prop) => prop.name.startsWith("__@"))) return fail(path, "Symbol-keyed members cannot be expressed as JSON.");
       const properties: Record<string, JSONSchema7> = {};
       const required: string[] = [];
-      for (const prop of checker.getPropertiesOfType(value)) {
+      // Declaration order, not checker order: type ids shift when unrelated components change.
+      for (const prop of sortPropsBySource(checker.getPropertiesOfType(value))) {
         const blocked = blockedPropReason(prop.name);
         if (blocked) { fail(`${path}.${prop.name}`, blocked); continue; }
-        properties[prop.name] = convert(propType(prop), `${path}.${prop.name}`, next);
+        properties[prop.name] = underProp(prop, () => convert(propType(prop), `${path}.${prop.name}`, next));
         const description = doc(prop);
         if (description) properties[prop.name]!.description = description;
         if (!(prop.flags & ts.SymbolFlags.Optional)) required.push(prop.name);
@@ -185,8 +231,8 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
   const defaults = new Map<string, unknown>();
   const eventPayload = (callable: ts.Signature, name: string): JSONSchema7 => {
     const params = callable.getParameters();
-    return params.length === 1 ? convert(propType(params[0]!), `${name}.payload`) : {
-      type: "object", properties: Object.fromEntries(params.map((entry) => [entry.name, convert(propType(entry), `${name}.${entry.name}`)])),
+    return params.length === 1 ? underProp(params[0]!, () => convert(propType(params[0]!), `${name}.payload`)) : {
+      type: "object", properties: Object.fromEntries(params.map((entry) => [entry.name, underProp(entry, () => convert(propType(entry), `${name}.${entry.name}`))])),
       ...(params.length ? { required: params.filter((entry) => !(entry.flags & ts.SymbolFlags.Optional)).map((entry) => entry.name) } : {}), additionalProperties: false,
     };
   };
@@ -200,10 +246,16 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
     }
   }
   const required: string[] = [];
+  // Branches of a props union follow the parameter's declaration, like any other union.
+  const propsParts = props.isUnion() ? [...props.types].sort(typeComparator(checker, memberComparator(checker, parameter?.valueDeclaration))) : [props];
   const allProps = new Map<string, ts.Symbol>();
-  for (const part of props.isUnion() ? props.types : [props]) {
+  for (const part of propsParts) {
     for (const prop of checker.getPropertiesOfType(part)) if (!allProps.has(prop.name)) allProps.set(prop.name, prop);
   }
+  // Re-key in declaration order: checker order follows type ids and shifts when other components change.
+  const declared = sortPropsBySource(allProps.values());
+  allProps.clear();
+  for (const prop of declared) allProps.set(prop.name, prop);
   const own = (prop: ts.Symbol) => prop.declarations?.some((entry) => !entry.getSourceFile().fileName.includes("/node_modules/")) ?? false;
   const curated = new Set([
     "id", "className", "children", "href", "target", "rel", "name", "value", "defaultValue", "form", "type",
@@ -237,7 +289,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
     // Only Kit-specific aria contracts need a schema override (e.g. a required label).
     if (!own(prop)) continue;
     visited = 0;
-    const schema = convert(propType(prop), prop.name);
+    const schema = underProp(prop, () => convert(propType(prop), prop.name));
     const key = JSON.stringify(schema);
     const group = ariaGroups.get(key) ?? { names: [], schema };
     group.names.push(prop.name.slice(5));
@@ -263,7 +315,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
         result.events.push({ name: prop.name, payload });
         schema = { "x-kit": "event" };
       } else {
-        schema = convert(value, prop.name);
+        schema = underProp(prop, () => convert(value, prop.name));
         const nodeSlot = (entry: JSONSchema7): boolean => entry["x-kit"] === "node" || !!(entry.items && nodeSlot(entry.items)) || !!entry.anyOf?.some(nodeSlot) || !!entry.oneOf?.some(nodeSlot);
         if (nodeSlot(schema)) result.slots.push(prop.name);
       }
@@ -295,35 +347,35 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
   }
   if (props.isUnion()) {
     for (const event of result.events) {
-      const payloads = props.types.flatMap((part) => {
+      const payloads = propsParts.flatMap((part) => {
         const prop = checker.getPropertyOfType(part, event.name);
         const signature = prop && withoutUndefined(propType(prop))[0]?.getCallSignatures()[0];
         if (!signature) return [];
         visited = 0;
         try { return [eventPayload(signature, event.name)]; }
-        catch { return [fail(`${event.name}.payload`, "Type expansion exceeds the per-prop extraction limit (128); supply a narrower app schema.")]; }
+        catch { return [fail(`${event.name}.payload`, EXPANSION_LIMIT_REASON)]; }
       });
       const unique = [...new Map(payloads.map((schema) => [JSON.stringify(schema), schema])).values()];
       if (unique.length > 1) event.payload = { anyOf: unique };
     }
-    const branches = props.types.map((part) => {
+    const branches = propsParts.map((part) => {
       const properties: Record<string, JSONSchema7> = {};
       const branchRequired: string[] = [];
-      for (const prop of checker.getPropertiesOfType(part)) {
+      for (const prop of sortPropsBySource(checker.getPropertiesOfType(part))) {
         if (!selected.has(prop.name) || (propNames && !propNames.has(prop.name)) || blockedPropReason(prop.name)) continue;
         const first = allProps.get(prop.name)!;
         if (prop === first || /^on[A-Z]/.test(prop.name)) properties[prop.name] = result.schema.properties![prop.name]!;
         else {
           visited = 0;
-          try { properties[prop.name] = convert(propType(prop), prop.name); }
-          catch { properties[prop.name] = fail(prop.name, "Type expansion exceeds the per-prop extraction limit (128); supply a narrower app schema."); }
+          try { properties[prop.name] = underProp(prop, () => convert(propType(prop), prop.name)); }
+          catch { properties[prop.name] = fail(prop.name, EXPANSION_LIMIT_REASON); }
           const description = own(prop) || defaults.has(prop.name) ? doc(prop) : "";
           if (description) properties[prop.name]!.description = description;
           if (defaults.has(prop.name)) properties[prop.name]!.default = defaults.get(prop.name);
         }
         if (!(prop.flags & ts.SymbolFlags.Optional)) branchRequired.push(prop.name);
       }
-      for (const prop of checker.getPropertiesOfType(part)) if (prop.name.startsWith("aria-") && !(prop.flags & ts.SymbolFlags.Optional)) branchRequired.push(prop.name);
+      for (const prop of sortPropsBySource(checker.getPropertiesOfType(part))) if (prop.name.startsWith("aria-") && !(prop.flags & ts.SymbolFlags.Optional)) branchRequired.push(prop.name);
       return { type: "object" as const, properties, ...(result.aria ? { "x-kit-aria": true as const } : {}), ...(result.schema.patternProperties ? { patternProperties: result.schema.patternProperties } : {}), ...(branchRequired.length ? { required: branchRequired } : {}), additionalProperties: false };
     });
     const commonRequired = required.filter((key) => branches.every((branch) => branch.required?.includes(key)));

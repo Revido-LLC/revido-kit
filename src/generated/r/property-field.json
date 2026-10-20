@@ -16,7 +16,7 @@
     {
       "path": "components/property-field.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-field\nimport { PropertyField } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    \"use client\";\n    \n    export default function Example() {\n      const [estimate, setEstimate] = useState<number | null>(3.5);\n      return (\n        <PropertyField label=\"Estimate\" layout=\"stacked\" icon={<Icon as={Clock} tone=\"tertiary\" />}>\n          <PropertyNumber label=\"Estimate\" value={estimate} onChange={setEstimate} suffix=\"SP\" />\n        </PropertyField>\n      );\n    }\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-field\nimport { PropertyField, Icon, PropertyNumber } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    \"use client\";\n    \n    export default function Example() {\n      const [estimate, setEstimate] = useState<number | null>(3.5);\n      return (\n        <PropertyField label=\"Estimate\" layout=\"stacked\" icon={<Icon as={Clock} tone=\"tertiary\" />}>\n          <PropertyNumber label=\"Estimate\" value={estimate} onChange={setEstimate} suffix=\"SP\" />\n        </PropertyField>\n      );\n    }\n  );\n}\n"
     }
   ],
   "meta": {

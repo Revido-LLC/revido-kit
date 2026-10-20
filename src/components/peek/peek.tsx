@@ -95,6 +95,10 @@ function usePeekState({
   };
 }
 
+/** Elements that handle Enter themselves; Peek only expands when Enter lands elsewhere. */
+const PEEK_INTERACTIVE_TARGETS =
+  'a,button,input,textarea,select,[contenteditable="true"],[role="button"],[role="link"],[role="checkbox"],[role="radio"],[role="switch"],[role="combobox"],[role="textbox"],[role="row"],[role="option"],[role="menuitem"],[role="tab"]';
+
 /**
  * Non-modal record peek: springs in from the right, the page stays usable,
  * drag (or ←/→ on the handle) resizes it, width is remembered in a cookie,
@@ -157,7 +161,8 @@ export function Peek({
       if (event.key !== "Enter" || event.defaultPrevented || event.isComposing) return;
       if (!panelRef.current?.contains(event.target as Node)) return;
       const target = event.target as HTMLElement;
-      if (/^(input|textarea|select|button)$/i.test(target.tagName) || target.isContentEditable) return;
+      // Enter on a link, button, field, row or option belongs to that element.
+      if (target.isContentEditable || target.closest(PEEK_INTERACTIVE_TARGETS)) return;
       event.preventDefault();
       setExpanded(!expanded);
     };

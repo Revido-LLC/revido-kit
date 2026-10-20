@@ -1,6 +1,6 @@
 # Peek
 
-> Non-modal record peek — resizable, cookie-persisted width, Enter expands full width.
+> Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset.
 
 - Status: **stable**
 - Category: Overlays
@@ -11,9 +11,10 @@ Non-modal record peek: springs in from the right, the page stays usable,
 drag (or ←/→ on the handle) resizes it, width is remembered in a cookie,
 Enter expands to full width when focus is inside.
 
-Compose with PeekHeader / PeekTitle / PeekBody / PeekFooter. Space opens a
-peek from a list (app layer); Escape closes when focus is inside. For modal
-forms use Sheet.
+Floats inset from the viewport like the dashboard content panel (`--shell-inset`
+/ `--peek-inset`), with card radius and shadow — not flush full-bleed.
+Expanded mode keeps the same inset on all sides. Compose with PeekHeader /
+PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
 
 ## When to use
 
@@ -43,6 +44,7 @@ forms use Sheet.
 | `defaultWidth` | `number` | `DEFAULT_WIDTH_PX` | Initial width in px when no cookie is set. Default 480. |
 | `expanded` | `boolean` |  | Controlled expanded (full-width) state. |
 | `isOpen` | `boolean` |  |  |
+| `onExitComplete` | `(() => void)` |  | Fires after the close slide-out finishes. Keep the Peek mounted until then so exit motion can play. |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  |  |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
 | `widthCookie` | `string` |  | Cookie name used to remember the peek width across sessions (e.g. `"revido-peek-width"`). Omit to skip persistence. |
@@ -75,6 +77,7 @@ Static component anatomy; bind events in the consuming app.
 - `--shadow-dialog` — Dialogs, sheets and the peek panel. (0 4px 8px 0px oklch(0.25 0.02 75 / 6%), 0 24px 48px -8px oklch(0.25 0.02 75 / 20%) / dark 0 0 0 1px oklch(1 0 0 / 7%), 0 24px 48px -8px oklch(0 0 0 / 60%))
 - `z-drawer`
 - `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `rounded-card`
 
 ## Related
 
@@ -147,6 +150,14 @@ Static component anatomy; bind events in the consuming app.
     }
   },
   {
+    "name": "onExitComplete",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "onExpandedChange",
     "payload": {
       "type": "boolean"
@@ -162,4 +173,5 @@ Static component anatomy; bind events in the consuming app.
 ## Unsupported props
 
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onExitComplete` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.

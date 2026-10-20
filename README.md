@@ -41,8 +41,10 @@ Kit pins it; a second copy breaks overlay triggers.
 ## Registry pins and local development
 
 After a version is published, run `pnpm kit:pin <x.y.z>` at the repository root.
-It updates both consumers, installs, and verifies the GitHub Packages tarball
-and matching lockfile pins. `pnpm kit:pin <x.y.z> --dry-run` previews without
+It updates both consumers, installs, verifies the GitHub Packages tarball and
+matching lockfile pins, then regenerates the MCP gateway's Kit catalog
+(`kit:sync`). Commit the regenerated `apps/mcp-api/src/mcp/kit/*.generated.ts`
+files with the pins. `pnpm kit:pin <x.y.z> --dry-run` previews without
 changing files or installing. Do not run a real pin before that version exists.
 The production guard rejects ranges, workspace links and mismatched pins.
 
@@ -99,6 +101,13 @@ import { NextKitProvider } from "@revido-llc/kit/next";
 import { KitProvider } from "@revido-llc/kit";
 <KitProvider navigate={(href) => router.push(href)} locale="nl-NL">{children}</KitProvider>
 ```
+
+The provider also sets up motion: `LazyMotion` (features load after the first
+paint) and `MotionConfig reducedMotion="user"`. Sheet, Peek, Calendar and
+Disclosure animate with motion's `m` components, which don't move without
+`LazyMotion`. If your app already wraps the tree in its own `LazyMotion` (the
+ERP does), pass `motion={false}`. Animate your own elements with `m.div` so they
+share the lazily loaded features.
 
 Next.js doesn't need `transpilePackages` for the published package (the smoke
 test builds without it). Server components can import pure components (Badge,

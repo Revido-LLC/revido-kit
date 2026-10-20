@@ -10,7 +10,7 @@
 A collapsible record section with a count and independent header actions.
 Content stays mounted and hidden when collapsed. Use compact density for
 property rails; use Tabs for switching views rather than collapsing them.
-Height motion uses the app's LazyMotion features and respects reduced motion.
+Height motion runs under KitProvider's LazyMotion and respects reduced motion.
 Count zero starts collapsed unless defaultExpanded/isExpanded is supplied.
 An untouched, implicitly collapsed empty section opens when its first item arrives;
 user toggles and controlled state always win. Adding to an empty section opens

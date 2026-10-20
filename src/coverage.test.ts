@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import ts from "typescript";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { loadExamples, renderAllDocs } from "../scripts/build-docs";
 import * as kit from "./index";
 
@@ -23,7 +23,13 @@ function isComponent(value: unknown): boolean {
 
 const generated = resolve(__dirname, "generated");
 
+let exportNames: Set<string> | undefined;
+/** The package entry's export names; one TypeScript program serves every test. */
 function publicExportNames(): Set<string> {
+  return exportNames ??= compileExportNames();
+}
+
+function compileExportNames(): Set<string> {
   const entry = resolve(__dirname, "index.ts");
   const configPath = resolve(__dirname, "../tsconfig.json");
   const config = ts.readConfigFile(configPath, ts.sys.readFile);
@@ -36,6 +42,14 @@ function publicExportNames(): Set<string> {
 }
 
 describe("Kit export coverage", () => {
+  // The expensive steps run once here, not inside a test's 5 s budget: a TypeScript program over the
+  // package entry (5.4 s under the full parallel suite, built twice before) and the first import of
+  // every examples module (4.4 s). The hook gets the same headroom as the full docs render below.
+  beforeAll(async () => {
+    publicExportNames();
+    await loadExamples();
+  }, 120_000);
+
   it("recognizes public type exports without accepting an unknown API", () => {
     const names = publicExportNames();
     expect(names.has("Option")).toBe(true);

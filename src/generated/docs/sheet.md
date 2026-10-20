@@ -36,7 +36,7 @@
 | `modal` | `boolean` | `true` | `true` (default): blocks the page with a backdrop and traps focus. `false`: a non-modal panel — the page stays usable, focus is not trapped, Escape inside the panel still closes it. Prefer `Peek` for record peeks (resize + cookie width + Enter expand). |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
 | `side` | `"bottom" \| "left" \| "right"` | `"right"` | Edge it slides in from. Default `right`. |
-| `size` | `"sm" \| "md" \| "lg" \| "xl"` | `"md"` | Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`. |
+| `size` | `"lg" \| "md" \| "sm" \| "xl"` | `"md"` | Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`. |
 
 ## Examples
 
@@ -153,9 +153,9 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
     "size": {
       "type": "string",
       "enum": [
-        "sm",
-        "md",
         "lg",
+        "md",
+        "sm",
         "xl"
       ],
       "description": "Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`.",

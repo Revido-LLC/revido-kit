@@ -18,7 +18,8 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
 import type { Control, Example, ExamplesMeta } from "../src/lib/examples";
-import { literalValue, propsToJsonSchema, type PropsSchemaResult } from "./manifest/props-schema";
+import { memberComparator, sortPropsBySource, sortUnionText, sourceDeclarations } from "./manifest/source-order";
+import { literalValue, propsToJsonSchema, throwsText, type PropsSchemaResult } from "./manifest/props-schema";
 import { buildManifest, renderCatalogs } from "./manifest/build-manifest";
 import { loadActionDeclarations } from "./manifest/action-declarations";
 import type { ManifestComponent } from "../src/manifest/types";
@@ -39,6 +40,8 @@ export interface PropDoc {
   default?: string;
   description?: string;
   deprecated?: string;
+  /** The prop's `@throws` notes, joined (see `throwsText`): what it rejects instead of silently falling back. */
+  throws?: string;
   /** Where the prop is declared: the Kit itself, React Aria, or the DOM/React types. */
   source: "kit" | "react-aria" | "dom";
 }
@@ -231,7 +234,7 @@ function propsOfType(type: ts.Type, checker: ts.TypeChecker): ts.Symbol[] {
       if (!byName.has(prop.name)) byName.set(prop.name, prop);
     }
   }
-  return [...byName.values()];
+  return sortPropsBySource(byName.values());
 }
 
 export interface ComponentTypeInfo {
@@ -241,8 +244,11 @@ export interface ComponentTypeInfo {
   manifestProps?: PropsSchemaResult;
 }
 
-/** Props + JSDoc for each named export of src/index.ts (or of a component folder's index.ts). */
-export function extractComponentTypes(names: string[]): Map<string, ComponentTypeInfo> {
+/**
+ * Props + JSDoc for each named export of src/index.ts (or of a component folder's index.ts). Optional
+ * onExpansion hears the manifest schema's type-expansion steps per component prop (limit guard test).
+ */
+export function extractComponentTypes(names: string[], onExpansion?: (component: string, prop: string, steps: number) => void): Map<string, ComponentTypeInfo> {
   const entries = entryFiles();
   const program = createProgram(entries);
   const checker = program.getTypeChecker();
@@ -269,7 +275,7 @@ export function extractComponentTypes(names: string[]): Map<string, ComponentTyp
     if (propsType) {
       const defaults = sourceDefaults(decl);
       for (const prop of propsOfType(propsType, checker)) {
-        const propDecl = prop.valueDeclaration ?? prop.declarations?.[0];
+        const propDecl = sourceDeclarations(prop)[0];
         const file = propDecl?.getSourceFile().fileName ?? "";
         const source: PropDoc["source"] = file.includes("/node_modules/")
           ? ARIA_SOURCE.test(file)
@@ -281,12 +287,13 @@ export function extractComponentTypes(names: string[]): Map<string, ComponentTyp
         if (source === "react-aria" && ARIA_NOISE.test(prop.name)) continue;
         const optional = (prop.flags & ts.SymbolFlags.Optional) !== 0;
         const propType = propDecl ? checker.getTypeOfSymbolAtLocation(prop, propDecl) : checker.getTypeOfSymbol(prop);
-        const typeText = checker.typeToString(
+        const typeText = sortUnionText(checker.typeToString(
           propType,
           undefined,
           ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope,
-        );
+        ), memberComparator(checker, sourceDeclarations(prop)));
         const deprecated = tagText(prop, checker, "deprecated");
+        const throws = throwsText(prop, checker);
         props.push({
           name: prop.name,
           type: cleanType(typeText, optional),
@@ -294,6 +301,7 @@ export function extractComponentTypes(names: string[]): Map<string, ComponentTyp
           default: tagText(prop, checker, "default") ?? defaults.get(prop.name),
           description: docText(prop, checker),
           ...(deprecated ? { deprecated } : {}),
+          ...(throws ? { throws } : {}),
           source,
         });
       }
@@ -311,7 +319,7 @@ export function extractComponentTypes(names: string[]): Map<string, ComponentTyp
   // TypeScript caches union/alias display order as types are visited.
   for (const [name, info] of result) {
     const symbol = exportsByName.get(name)!;
-    const manifestProps = propsToJsonSchema(program, symbol);
+    const manifestProps = propsToJsonSchema(program, symbol, undefined, onExpansion && ((prop, steps) => onExpansion(name, prop, steps)));
     for (const prop of info.props) {
       if (!prop.default || !manifestProps.schema.properties?.[prop.name]) continue;
       const parsed = ts.createSourceFile("default.ts", `(${prop.default})`, ts.ScriptTarget.Latest);
@@ -421,6 +429,28 @@ function cell(text: string | undefined): string {
   return (text ?? "").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
 }
 
+/**
+ * Import lines for a registry example: the item's own component first, then every other Kit component the
+ * example renders (JSX tags and `={Name}` references), grouped by entry point in order of first use.
+ */
+export function exampleImports(c: Pick<RegistryComponent, "component" | "isTypeOnly" | "importPath">, code: string, kitImportPaths: ReadonlyMap<string, string>): string {
+  const own = c.importPath ?? "@revido-llc/kit";
+  const byPath = new Map<string, string[]>([[own, [c.isTypeOnly ? `type ${c.component}` : c.component]]]);
+  for (const [, name] of code.matchAll(/(?:<|=\{)([A-Z]\w*)\b/g)) {
+    const path = kitImportPaths.get(name!);
+    if (!path || name === c.component) continue;
+    const names = byPath.get(path) ?? [];
+    if (!names.includes(name!)) names.push(name!);
+    byPath.set(path, names);
+  }
+  return [...byPath].map(([path, names]) => `import { ${names.join(", ")} } from "${path}";\n`).join("");
+}
+
+/** One inline code span; text with backticks (template literals) gets a double-backtick fence. */
+function codeCell(text: string): string {
+  return text.includes("`") ? `\`\` ${cell(text)} \`\`` : `\`${cell(text)}\``;
+}
+
 function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, known: Set<string>, agent: ManifestComponent): string {
   c = { ...c, component: agent.name, slug: agent.slug, description: agent.description, whenToUse: agent.whenToUse, whenNotToUse: agent.whenNotToUse };
   const lines: string[] = [];
@@ -442,8 +472,8 @@ function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, kn
     lines.push("## Props", "", "| Prop | Type | Default | Description |", "|---|---|---|---|");
     for (const p of c.props) {
       const name = `\`${p.name}\`${p.required ? " (required)" : ""}`;
-      const desc = [p.deprecated ? `**Deprecated:** ${p.deprecated}.` : "", p.description ?? ""].join(" ").trim();
-      lines.push(`| ${name} | \`${cell(p.type)}\` | ${p.default ? `\`${cell(p.default)}\`` : ""} | ${cell(desc)} |`);
+      const desc = [p.deprecated ? `**Deprecated:** ${p.deprecated}.` : "", p.description ?? "", p.throws ? `**Throws:** ${p.throws}` : ""].join(" ").trim();
+      lines.push(`| ${name} | ${codeCell(p.type)} | ${p.default ? codeCell(p.default) : ""} | ${cell(desc)} |`);
     }
     lines.push("");
   }
@@ -609,6 +639,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   })) + '\nManifest: `import { manifest, getComponent, extendManifest } from "@revido-llc/kit/manifest";` (also `@revido-llc/kit/manifest.json`). Readiness: documented → composable → agent-actionable. Unsupported props always include a reason.\n';
 
   /** shadcn-compatible private registry items (`/design/r/<slug>.json`). */
+  const kitImportPaths = new Map(components.flatMap((c) => [...(c.isTypeOnly ? [] : [c.component]), ...c.subcomponents].map((name) => [name, c.importPath ?? "@revido-llc/kit"] as const)));
   const shadcnItems = Object.fromEntries(
     components.map((c) => {
       const example = (c.examples[0]?.code ?? `<${c.component} />`).replace(/^import .*;\n/gm, "");
@@ -626,7 +657,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
           {
             path: `components/${c.slug}.tsx`,
             type: "registry:ui",
-            content: `// Install: pnpm add @revido-llc/kit\n// Docs: ${HUB}/components/${c.slug}\nimport { ${c.isTypeOnly ? `type ${c.component}` : c.component} } from "${c.importPath ?? "@revido-llc/kit"}";\n\nexport function Example() {\n  return (\n${example
+            content: `// Install: pnpm add @revido-llc/kit\n// Docs: ${HUB}/components/${c.slug}\n${exampleImports(c, example, kitImportPaths)}\nexport function Example() {\n  return (\n${example
               .split("\n")
               .map((line) => `    ${line}`)
               .join("\n")}\n  );\n}\n`,

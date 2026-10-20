@@ -127,13 +127,12 @@ Text becomes focusable without an action role. Native or router links must forwa
     "placement": {
       "type": "string",
       "enum": [
-        "top",
-        "end",
         "bottom",
         "bottom left",
         "bottom right",
         "bottom start",
         "bottom end",
+        "top",
         "top left",
         "top right",
         "top start",
@@ -147,6 +146,7 @@ Text becomes focusable without an action role. Native or router links must forwa
         "right",
         "right top",
         "right bottom",
+        "end",
         "end top",
         "end bottom"
       ],

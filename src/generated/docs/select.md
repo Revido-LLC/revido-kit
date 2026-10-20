@@ -58,7 +58,7 @@ searchable lists (ComboBox), and not for actions (Menu).
 | `isRequired` | `boolean` |  | Whether user input is required on the input before form submission. |
 | `name` | `string` |  | The name of the input, used when submitting an HTML form. |
 | `render` | `DOMRenderFunction<"div", SelectRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
-| `validate` | `((value: Key) => true \| ValidationError)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
+| `validate` | `((value: Key) => ValidationError \| true)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
 | `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
 
 ## Examples
@@ -125,7 +125,7 @@ Static component anatomy; bind events in the consuming app.
 - Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
 - Component entry: `@revido-llc/kit`
 
-- Slots: `children`, `label`, `description`
+- Slots: `label`, `description`, `children`
 
 ### Props schema
 
@@ -133,6 +133,25 @@ Static component anatomy; bind events in the consuming app.
 {
   "type": "object",
   "properties": {
+    "label": {
+      "x-kit": "node",
+      "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One short sentence of help under the control."
+    },
+    "errorMessage": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ],
+      "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    },
     "className": {
       "type": "string",
       "description": "Classes for the root (label + trigger + help)."
@@ -219,8 +238,8 @@ Static component anatomy; bind events in the consuming app.
                     "tone": {
                       "type": "string",
                       "enum": [
-                        "danger",
-                        "default"
+                        "default",
+                        "danger"
                       ]
                     },
                     "keywords": {
@@ -255,13 +274,13 @@ Static component anatomy; bind events in the consuming app.
     "selectedKey": {
       "anyOf": [
         {
-          "type": "null"
-        },
-        {
           "type": "string"
         },
         {
           "type": "number"
+        },
+        {
+          "type": "null"
         }
       ],
       "description": "The selected option id (controlled). `null` = nothing selected."
@@ -269,13 +288,13 @@ Static component anatomy; bind events in the consuming app.
     "defaultSelectedKey": {
       "anyOf": [
         {
-          "type": "null"
-        },
-        {
           "type": "string"
         },
         {
           "type": "number"
+        },
+        {
+          "type": "null"
         }
       ],
       "description": "The initially selected option id (uncontrolled)."
@@ -294,45 +313,26 @@ Static component anatomy; bind events in the consuming app.
       "description": "`md` 32px (default) or `compact` 28px for tables, filters and toolbars.",
       "default": "md"
     },
-    "form": {
-      "type": "string"
-    },
-    "name": {
-      "type": "string"
-    },
     "id": {
       "type": "string"
+    },
+    "isRequired": {
+      "type": "boolean"
     },
     "isDisabled": {
       "type": "boolean"
     },
-    "isRequired": {
-      "type": "boolean"
+    "name": {
+      "type": "string"
+    },
+    "form": {
+      "type": "string"
     },
     "isOpen": {
       "type": "boolean"
     },
     "defaultOpen": {
       "type": "boolean"
-    },
-    "label": {
-      "x-kit": "node",
-      "description": "Visible label. Omit only when an `aria-label` names the field."
-    },
-    "description": {
-      "x-kit": "node",
-      "description": "One short sentence of help under the control."
-    },
-    "errorMessage": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
-        }
-      ],
-      "description": "Error text shown while the field is invalid (or a function of the validation result)."
     }
   },
   "additionalProperties": false,
@@ -377,14 +377,14 @@ Static component anatomy; bind events in the consuming app.
     "shared6": {
       "type": "string",
       "enum": [
-        "primary",
-        "success",
-        "warning",
         "danger",
-        "info",
-        "secondary",
         "default",
-        "tertiary"
+        "info",
+        "primary",
+        "secondary",
+        "success",
+        "tertiary",
+        "warning"
       ]
     },
     "shared4": {
@@ -410,13 +410,13 @@ Static component anatomy; bind events in the consuming app.
     "shared8": {
       "type": "string",
       "enum": [
-        "done",
         "backlog",
-        "todo",
+        "blocked",
+        "cancelled",
+        "done",
         "in-progress",
         "in-review",
-        "cancelled",
-        "blocked"
+        "todo"
       ]
     },
     "shared7": {
@@ -532,6 +532,40 @@ Static component anatomy; bind events in the consuming app.
     "shared1": {
       "type": "object",
       "properties": {
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "meta": {
+          "$ref": "#/definitions/shared2"
+        },
+        "leading": {
+          "$ref": "#/definitions/shared3"
+        },
+        "shortcut": {
+          "type": "string"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        },
+        "disabledReason": {
+          "type": "string"
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "default",
+            "danger"
+          ]
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "id": {
           "anyOf": [
             {
@@ -541,45 +575,11 @@ Static component anatomy; bind events in the consuming app.
               "type": "number"
             }
           ]
-        },
-        "label": {
-          "type": "string"
-        },
-        "meta": {
-          "$ref": "#/definitions/shared2"
-        },
-        "isDisabled": {
-          "type": "boolean"
-        },
-        "description": {
-          "type": "string"
-        },
-        "leading": {
-          "$ref": "#/definitions/shared3"
-        },
-        "disabledReason": {
-          "type": "string"
-        },
-        "tone": {
-          "type": "string",
-          "enum": [
-            "danger",
-            "default"
-          ]
-        },
-        "shortcut": {
-          "type": "string"
-        },
-        "keywords": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
         }
       },
       "required": [
-        "id",
-        "label"
+        "label",
+        "id"
       ],
       "additionalProperties": false
     }
@@ -596,13 +596,13 @@ Static component anatomy; bind events in the consuming app.
     "payload": {
       "anyOf": [
         {
-          "type": "null"
-        },
-        {
           "type": "string"
         },
         {
           "type": "number"
+        },
+        {
+          "type": "null"
         }
       ]
     }
@@ -623,7 +623,7 @@ Static component anatomy; bind events in the consuming app.
 ## Unsupported props
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.

@@ -32,10 +32,13 @@ when an explicit decision must interrupt the flow.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `actions` | `ReactNode` |  | Kit Buttons, ordered secondary first and primary last. |
+| `collapseLabel` | `string` | `"Hide details"` | Accessible name of the disclosure button while the details are shown (it collapses them). Pass a translation for non-English UIs. |
 | `collapsible` | `boolean` |  | Collapse long supporting content into a single header. |
 | `defaultExpanded` | `boolean` |  |  |
 | `density` | `"default" \| "compact"` |  |  |
 | `description` | `ReactNode` |  |  |
+| `dismissLabel` | `string` | `"Dismiss message"` | Accessible name of the dismiss button. Pass a translation for non-English UIs. |
+| `expandLabel` | `string` | `"Show details"` | Accessible name of the disclosure button while the details are hidden (it expands them). Pass a translation for non-English UIs. |
 | `icon` | `LucideIcon` |  | Override the tone's glyph, or pass null for a quiet message. |
 | `isExpanded` | `boolean` |  |  |
 | `onDismiss` | `(() => void)` |  |  |
@@ -65,6 +68,22 @@ when an explicit decision must interrupt the flow.
 
 ```tsx
 <Callout tone="info" title="Preview available" onDismiss={dismiss} actions={<Button href={previewUrl}>Open preview</Button>}>Review the latest changes.</Callout>
+```
+
+### Long title in a narrow container
+
+Titles wrap rather than truncate. Below the sm container width the actions move to their own line under the title, primary last.
+
+```tsx
+<Callout tone="warning" density="compact" title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>} />
+```
+
+### Narrow container with every control
+
+Actions, details toggle and dismiss stay in one group in reading order; below the sm container width the group takes its own line under the title.
+
+```tsx
+<Callout tone="warning" density="compact" collapsible onDismiss={dismiss} title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>}>Bugs go to the repair queue.</Callout>
 ```
 
 ### Transition requirements · collapsed
@@ -134,19 +153,19 @@ Pass done and total counts from getChecklistSummary(items) to show readiness pro
       "type": "string",
       "enum": [
         "neutral",
+        "info",
         "success",
         "warning",
-        "danger",
-        "info"
+        "danger"
       ]
     },
     "icon": {
       "anyOf": [
         {
-          "type": "null"
+          "$ref": "#/definitions/shared1"
         },
         {
-          "$ref": "#/definitions/shared1"
+          "type": "null"
         }
       ],
       "description": "Override the tone's glyph, or pass null for a quiet message."
@@ -161,9 +180,24 @@ Pass done and total counts from getChecklistSummary(items) to show readiness pro
       "x-kit": "node",
       "description": "Kit Buttons, ordered secondary first and primary last."
     },
+    "dismissLabel": {
+      "type": "string",
+      "description": "Accessible name of the dismiss button. Pass a translation for non-English UIs.",
+      "default": "Dismiss message"
+    },
     "collapsible": {
       "type": "boolean",
       "description": "Collapse long supporting content into a single header."
+    },
+    "expandLabel": {
+      "type": "string",
+      "description": "Accessible name of the disclosure button while the details are hidden (it expands them). Pass a translation for non-English UIs.",
+      "default": "Show details"
+    },
+    "collapseLabel": {
+      "type": "string",
+      "description": "Accessible name of the disclosure button while the details are shown (it collapses them). Pass a translation for non-English UIs.",
+      "default": "Hide details"
     },
     "defaultExpanded": {
       "type": "boolean"
@@ -193,14 +227,14 @@ Pass done and total counts from getChecklistSummary(items) to show readiness pro
         "compact"
       ]
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

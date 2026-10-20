@@ -64,8 +64,9 @@ describe("Kit package manifest", () => {
     ]);
   });
 
-  it("ships only built output, fonts, and eslint, to GitHub Packages, privately", () => {
-    expect(pkg.files).toEqual(["dist", "fonts", "eslint"]);
+  it("ships only built output, fonts, eslint and the changelog, to GitHub Packages, privately", () => {
+    // CHANGELOG.md feeds the /design changelog page from the installed package.
+    expect(pkg.files).toEqual(["dist", "fonts", "eslint", "CHANGELOG.md"]);
     expect(pkg.publishConfig.registry).toBe("https://npm.pkg.github.com");
     expect(pkg.publishConfig.access).toBe("restricted");
     expect(pkg.name.startsWith("@revido-llc/")).toBe(true);
@@ -112,8 +113,8 @@ describe("Kit package manifest", () => {
 describe("kitEslint", () => {
   it("keeps the shared restriction data and building blocks available", () => {
     expect([VARIANT, PALETTE, COLOR_UTILS, SIZE_UTILS].every(Boolean)).toBe(true);
-    expect(designRestrictions).toHaveLength(7);
-    expect(designRestrictionsWithoutScales).toHaveLength(6);
+    expect(designRestrictions).toHaveLength(8);
+    expect(designRestrictionsWithoutScales).toHaveLength(7);
     expect(designRestrictionsWithoutScales.every((rule) => !rule.message.includes("Raw scale step"))).toBe(true);
     expect(designRestrictions.some((rule) => rule.fix === "$1text-primary-text$2")).toBe(true);
   });

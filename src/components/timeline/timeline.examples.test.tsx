@@ -19,4 +19,27 @@ describe("Timeline examples", () => {
     fireEvent.click(screen.getByRole("button", { name: "Show 2 more" }));
     expect(container.querySelectorAll('[data-slot="timeline-item"]')).toHaveLength(3);
   });
+  it("lists the dated-values example by name", () => {
+    expect(examples.map((example) => example.name)).toEqual(["Markers and tones", "Collapsed history", "Dated values per row", "Literal history", "Literal event", "Dutch labels (nl-NL)"]);
+  });
+  it("shows a signed trailing value per row, grouped by day in the given zone", () => {
+    const { container } = render(<>{examples[2]!.render()}</>);
+    const trailing = [...container.querySelectorAll('[data-slot="timeline-trailing"]')].map((node) => node.textContent);
+    expect(trailing).toHaveLength(3);
+    expect(trailing[0]).toContain("+6");
+    expect(trailing[1]).toContain("1.5");
+    expect(screen.getByRole("heading", { name: "Today" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Yesterday" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Oct 1" })).toBeVisible();
+    expect(container.querySelector("time")).toHaveTextContent(/\d{1,2}:\d{2}/);
+  });
+  it("shows Dutch day titles and labels through the Kit locale and the label props", () => {
+    render(<>{examples[5]!.render()}</>);
+    expect(screen.getByRole("heading", { name: "Vandaag" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Toon nog 2" }));
+    expect(screen.getByRole("heading", { name: "Gisteren" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Eerder" })).toBeVisible();
+    expect(screen.getByText("Tijd onbekend")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Toon minder" })).toBeVisible();
+  });
 });

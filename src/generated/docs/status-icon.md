@@ -29,7 +29,7 @@ labelled status use StatusLabel; for non-status chips use Badge.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `category` (required) | `"done" \| "backlog" \| "todo" \| "in-progress" \| "in-review" \| "cancelled" \| "blocked"` |  |  |
+| `category` (required) | `"backlog" \| "blocked" \| "cancelled" \| "done" \| "in-progress" \| "in-review" \| "todo"` |  |  |
 | `color` | `string` |  | Any CSS colour or `var(--token)`. Defaults to the category's token colour. |
 | `label` | `string` |  | Accessible name. Omit when visible text names the status (decorative). |
 | `progress` | `number` |  | Filled fraction (0–1) within an active category, in workflow position order. May also be inherited from --status-progress on a containing board lane. |
@@ -104,13 +104,13 @@ In tight spots (a kanban card corner), give the icon a `label` so it is announce
     "category": {
       "type": "string",
       "enum": [
-        "done",
         "backlog",
-        "todo",
+        "blocked",
+        "cancelled",
+        "done",
         "in-progress",
         "in-review",
-        "cancelled",
-        "blocked"
+        "todo"
       ]
     },
     "color": {
@@ -130,11 +130,8 @@ In tight spots (a kanban card corner), give the icon a `label` so it is announce
       "type": "string",
       "description": "Accessible name. Omit when visible text names the status (decorative)."
     },
-    "name": {
-      "type": "string"
-    },
-    "type": {
-      "type": "string"
+    "children": {
+      "x-kit": "node"
     },
     "className": {
       "type": "string"
@@ -142,10 +139,13 @@ In tight spots (a kanban card corner), give the icon a `label` so it is announce
     "id": {
       "type": "string"
     },
-    "children": {
-      "x-kit": "node"
+    "name": {
+      "type": "string"
     },
     "target": {
+      "type": "string"
+    },
+    "type": {
       "type": "string"
     },
     "href": {

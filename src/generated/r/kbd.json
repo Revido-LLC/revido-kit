@@ -15,7 +15,7 @@
     {
       "path": "components/kbd.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/kbd\nimport { Kbd } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <KbdGroup shortcut=\"mod+k\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/kbd\nimport { Kbd, KbdGroup } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <KbdGroup shortcut=\"mod+k\" />\n  );\n}\n"
     }
   ],
   "meta": {

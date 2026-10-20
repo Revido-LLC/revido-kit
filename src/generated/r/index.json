@@ -10,6 +10,12 @@
       "description": "Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions."
     },
     {
+      "name": "amount",
+      "type": "registry:ui",
+      "title": "Amount",
+      "description": "A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale."
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -32,6 +38,12 @@
       "type": "registry:ui",
       "title": "Breadcrumbs",
       "description": "Hierarchy trail with links or in-place parent actions; the middle of long trails collapses into a … menu."
+    },
+    {
+      "name": "breakdown",
+      "type": "registry:ui",
+      "title": "Breakdown",
+      "description": "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule."
     },
     {
       "name": "button",
@@ -142,6 +154,12 @@
       "description": "Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters."
     },
     {
+      "name": "grouped-bar-chart",
+      "type": "registry:ui",
+      "title": "GroupedBarChart",
+      "description": "Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month)."
+    },
+    {
       "name": "icon",
       "type": "registry:ui",
       "title": "Icon",
@@ -241,7 +259,7 @@
       "name": "peek",
       "type": "registry:ui",
       "title": "Peek",
-      "description": "Non-modal record peek — resizable, cookie-persisted width, Enter expands full width."
+      "description": "Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset."
     },
     {
       "name": "popover",
@@ -433,7 +451,7 @@
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
-      "description": "Compact activity events with day groups, small semantic markers, actor sentences and exact timestamps on focus or hover."
+      "description": "Compact activity events with day groups, small semantic markers, actor sentences, an optional right-aligned value per row and exact timestamps on focus or hover."
     },
     {
       "name": "toaster",

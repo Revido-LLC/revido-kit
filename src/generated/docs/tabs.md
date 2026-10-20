@@ -9,7 +9,9 @@
 
 Segmented tabs — the one tab system in the Kit: a pill track with the
 selected tab raised. Switches between views of the same object (Overview /
-Activity / Files) or filters a list. For alternate presentations of the
+Activity / Files) or filters a list. `secondary` is quiet second-level
+navigation beneath primary tabs (a month or sub-section switch); never use
+it as the only tab row. For alternate presentations of the
 same data with no panels (Board / List), use SegmentedControl.
 
 Compose `TabList` + `Tab` (+ `TabPanel` when tabs swap content). Arrow keys
@@ -20,10 +22,12 @@ move between tabs. Not for page navigation between routes — pass `href` on
 
 - Up to ~7 primary sections; the rest go in More.
 - Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.
+- Use variant="secondary" for second-level navigation beneath primary tabs, such as a month or sub-section switch.
 - Use TabList overflow items for secondary sections when more than seven choices cannot fit.
 
 ## When not to use
 
+- Never use the secondary variant as the only tab row.
 - Choosing how the same data is presented (Board / List, Day / Week / Month) with no panels — use SegmentedControl.
 - Navigating between unrelated pages — use the sidebar or links.
 - On/off settings — use Switch.
@@ -42,12 +46,37 @@ move between tabs. Not for page navigation between routes — pass `href` on
 |---|---|---|---|
 | `className` | `string` |  |  |
 | `size` | `TabsSize` | `"md"` | `md` (default) is 32px tall like a control; `sm` 28px for toolbars and panels. |
+| `variant` | `"primary" \| "secondary"` | `"primary"` | `secondary` is second-level navigation beneath primary tabs; never the only tab row. |
 | `children` | `ChildrenOrFunction<TabsRenderProps>` |  | The children of the component. A function may be provided to alter the children based on component state. |
 | `disabledKeys` | `Iterable<Key>` |  | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
 | `keyboardActivation` | `"automatic" \| "manual"` | `'automatic'` | Whether tabs are activated automatically on focus or manually. |
 | `render` | `DOMRenderFunction<"div", TabsRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 
 ## Examples
+
+### Secondary navigation
+
+A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.
+
+```tsx
+<Tabs defaultSelectedKey="month-close">
+  <TabList aria-label="Finance sections">
+    <Tab id="summary">Summary</Tab>
+    <Tab id="month-close">Month close</Tab>
+  </TabList>
+  <TabPanel id="summary">Finance summary.</TabPanel>
+  <TabPanel id="month-close">
+    <Tabs variant="secondary" defaultSelectedKey="september">
+      <TabList aria-label="Month close period">
+        <Tab id="september">September</Tab>
+        <Tab id="october">October</Tab>
+      </TabList>
+      <TabPanel id="september">September close.</TabPanel>
+      <TabPanel id="october">October close.</TabPanel>
+    </Tabs>
+  </TabPanel>
+</Tabs>
+```
 
 ### With overflow
 
@@ -99,6 +128,8 @@ md matches a 32px control; sm (28px) for toolbars.
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--shadow-card` — Card elevation. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark none)
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
 ## Related
@@ -129,6 +160,15 @@ md matches a 32px control; sm (28px) for toolbars.
       ],
       "description": "`md` (default) is 32px tall like a control; `sm` 28px for toolbars and panels.",
       "default": "md"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "primary",
+        "secondary"
+      ],
+      "description": "`secondary` is second-level navigation beneath primary tabs; never the only tab row.",
+      "default": "primary"
     },
     "className": {
       "type": "string"
@@ -232,6 +272,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Candidates
 
+- `tabs/secondary-navigation` — A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.
 - `tabs/with-panels` — With panels
 
 ## Unsupported props

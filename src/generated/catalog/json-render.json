@@ -17233,7 +17233,7 @@
       "slots": [
         "default"
       ],
-      "description": "The pill track holding the `Tab`s. Needs an `aria-label`. The selected pill\nslides between tabs (shared with SegmentedControl via `segment-indicator`).\nUp to ~7 primary sections; the rest go in More. Use direct Tab children (or\nan items render function) so trailing sections can move into the menu.",
+      "description": "The track holding the `Tab`s. Needs an `aria-label`. The selected pill (or\nsecondary underline) slides between tabs via `segment-indicator`.\nUp to ~7 primary sections; the rest go in More. Use direct Tab children (or\nan items render function) so trailing sections can move into the menu.",
       "events": []
     },
     "TabPanel": {
@@ -17285,6 +17285,15 @@
             ],
             "description": "`md` (default) is 32px tall like a control; `sm` 28px for toolbars and panels.",
             "default": "md"
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "secondary"
+            ],
+            "description": "`secondary` is second-level navigation beneath primary tabs; never the only tab row.",
+            "default": "primary"
           },
           "className": {
             "type": "string"
@@ -31956,6 +31965,118 @@
       }
     },
     {
+      "id": "tab/secondary-navigation",
+      "description": "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
+      "spec": {
+        "kitVersion": "0.2.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Tabs",
+            "props": {
+              "defaultSelectedKey": "month-close"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "TabList",
+            "props": {
+              "aria-label": "Finance sections"
+            },
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "Tab",
+            "props": {
+              "id": "summary",
+              "children": "Summary"
+            }
+          },
+          "element-3": {
+            "type": "Tab",
+            "props": {
+              "id": "month-close",
+              "children": "Month close"
+            }
+          },
+          "element-4": {
+            "type": "TabPanel",
+            "props": {
+              "id": "summary",
+              "children": "Finance summary."
+            }
+          },
+          "element-5": {
+            "type": "TabPanel",
+            "props": {
+              "id": "month-close"
+            },
+            "children": [
+              "element-6"
+            ]
+          },
+          "element-6": {
+            "type": "Tabs",
+            "props": {
+              "variant": "secondary",
+              "defaultSelectedKey": "september"
+            },
+            "children": [
+              "element-7",
+              "element-10",
+              "element-11"
+            ]
+          },
+          "element-7": {
+            "type": "TabList",
+            "props": {
+              "aria-label": "Month close period"
+            },
+            "children": [
+              "element-8",
+              "element-9"
+            ]
+          },
+          "element-8": {
+            "type": "Tab",
+            "props": {
+              "id": "september",
+              "children": "September"
+            }
+          },
+          "element-9": {
+            "type": "Tab",
+            "props": {
+              "id": "october",
+              "children": "October"
+            }
+          },
+          "element-10": {
+            "type": "TabPanel",
+            "props": {
+              "id": "september",
+              "children": "September close."
+            }
+          },
+          "element-11": {
+            "type": "TabPanel",
+            "props": {
+              "id": "october",
+              "children": "October close."
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "tab/with-panels",
       "description": "With panels",
       "spec": {
@@ -32010,6 +32131,118 @@
             "props": {
               "id": "activity",
               "children": "…"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "tab-list/secondary-navigation",
+      "description": "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
+      "spec": {
+        "kitVersion": "0.2.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Tabs",
+            "props": {
+              "defaultSelectedKey": "month-close"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "TabList",
+            "props": {
+              "aria-label": "Finance sections"
+            },
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "Tab",
+            "props": {
+              "id": "summary",
+              "children": "Summary"
+            }
+          },
+          "element-3": {
+            "type": "Tab",
+            "props": {
+              "id": "month-close",
+              "children": "Month close"
+            }
+          },
+          "element-4": {
+            "type": "TabPanel",
+            "props": {
+              "id": "summary",
+              "children": "Finance summary."
+            }
+          },
+          "element-5": {
+            "type": "TabPanel",
+            "props": {
+              "id": "month-close"
+            },
+            "children": [
+              "element-6"
+            ]
+          },
+          "element-6": {
+            "type": "Tabs",
+            "props": {
+              "variant": "secondary",
+              "defaultSelectedKey": "september"
+            },
+            "children": [
+              "element-7",
+              "element-10",
+              "element-11"
+            ]
+          },
+          "element-7": {
+            "type": "TabList",
+            "props": {
+              "aria-label": "Month close period"
+            },
+            "children": [
+              "element-8",
+              "element-9"
+            ]
+          },
+          "element-8": {
+            "type": "Tab",
+            "props": {
+              "id": "september",
+              "children": "September"
+            }
+          },
+          "element-9": {
+            "type": "Tab",
+            "props": {
+              "id": "october",
+              "children": "October"
+            }
+          },
+          "element-10": {
+            "type": "TabPanel",
+            "props": {
+              "id": "september",
+              "children": "September close."
+            }
+          },
+          "element-11": {
+            "type": "TabPanel",
+            "props": {
+              "id": "october",
+              "children": "October close."
             }
           }
         }
@@ -32076,6 +32309,118 @@
       }
     },
     {
+      "id": "tab-panel/secondary-navigation",
+      "description": "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
+      "spec": {
+        "kitVersion": "0.2.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Tabs",
+            "props": {
+              "defaultSelectedKey": "month-close"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "TabList",
+            "props": {
+              "aria-label": "Finance sections"
+            },
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "Tab",
+            "props": {
+              "id": "summary",
+              "children": "Summary"
+            }
+          },
+          "element-3": {
+            "type": "Tab",
+            "props": {
+              "id": "month-close",
+              "children": "Month close"
+            }
+          },
+          "element-4": {
+            "type": "TabPanel",
+            "props": {
+              "id": "summary",
+              "children": "Finance summary."
+            }
+          },
+          "element-5": {
+            "type": "TabPanel",
+            "props": {
+              "id": "month-close"
+            },
+            "children": [
+              "element-6"
+            ]
+          },
+          "element-6": {
+            "type": "Tabs",
+            "props": {
+              "variant": "secondary",
+              "defaultSelectedKey": "september"
+            },
+            "children": [
+              "element-7",
+              "element-10",
+              "element-11"
+            ]
+          },
+          "element-7": {
+            "type": "TabList",
+            "props": {
+              "aria-label": "Month close period"
+            },
+            "children": [
+              "element-8",
+              "element-9"
+            ]
+          },
+          "element-8": {
+            "type": "Tab",
+            "props": {
+              "id": "september",
+              "children": "September"
+            }
+          },
+          "element-9": {
+            "type": "Tab",
+            "props": {
+              "id": "october",
+              "children": "October"
+            }
+          },
+          "element-10": {
+            "type": "TabPanel",
+            "props": {
+              "id": "september",
+              "children": "September close."
+            }
+          },
+          "element-11": {
+            "type": "TabPanel",
+            "props": {
+              "id": "october",
+              "children": "October close."
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "tab-panel/with-panels",
       "description": "With panels",
       "spec": {
@@ -32130,6 +32475,118 @@
             "props": {
               "id": "activity",
               "children": "…"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "tabs/secondary-navigation",
+      "description": "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
+      "spec": {
+        "kitVersion": "0.2.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Tabs",
+            "props": {
+              "defaultSelectedKey": "month-close"
+            },
+            "children": [
+              "element-1",
+              "element-4",
+              "element-5"
+            ]
+          },
+          "element-1": {
+            "type": "TabList",
+            "props": {
+              "aria-label": "Finance sections"
+            },
+            "children": [
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-2": {
+            "type": "Tab",
+            "props": {
+              "id": "summary",
+              "children": "Summary"
+            }
+          },
+          "element-3": {
+            "type": "Tab",
+            "props": {
+              "id": "month-close",
+              "children": "Month close"
+            }
+          },
+          "element-4": {
+            "type": "TabPanel",
+            "props": {
+              "id": "summary",
+              "children": "Finance summary."
+            }
+          },
+          "element-5": {
+            "type": "TabPanel",
+            "props": {
+              "id": "month-close"
+            },
+            "children": [
+              "element-6"
+            ]
+          },
+          "element-6": {
+            "type": "Tabs",
+            "props": {
+              "variant": "secondary",
+              "defaultSelectedKey": "september"
+            },
+            "children": [
+              "element-7",
+              "element-10",
+              "element-11"
+            ]
+          },
+          "element-7": {
+            "type": "TabList",
+            "props": {
+              "aria-label": "Month close period"
+            },
+            "children": [
+              "element-8",
+              "element-9"
+            ]
+          },
+          "element-8": {
+            "type": "Tab",
+            "props": {
+              "id": "september",
+              "children": "September"
+            }
+          },
+          "element-9": {
+            "type": "Tab",
+            "props": {
+              "id": "october",
+              "children": "October"
+            }
+          },
+          "element-10": {
+            "type": "TabPanel",
+            "props": {
+              "id": "september",
+              "children": "September close."
+            }
+          },
+          "element-11": {
+            "type": "TabPanel",
+            "props": {
+              "id": "october",
+              "children": "October close."
             }
           }
         }

@@ -15998,7 +15998,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "The pill track holding the `Tab`s. Needs an `aria-label`. The selected pill\nslides between tabs (shared with SegmentedControl via `segment-indicator`).\nUp to ~7 primary sections; the rest go in More. Use direct Tab children (or\nan items render function) so trailing sections can move into the menu."
+      "description": "The track holding the `Tab`s. Needs an `aria-label`. The selected pill (or\nsecondary underline) slides between tabs via `segment-indicator`.\nUp to ~7 primary sections; the rest go in More. Use direct Tab children (or\nan items render function) so trailing sections can move into the menu."
     },
     "TabPanel": {
       "type": "object",
@@ -16042,6 +16042,15 @@
           ],
           "description": "`md` (default) is 32px tall like a control; `sm` 28px for toolbars and panels.",
           "default": "md"
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary"
+          ],
+          "description": "`secondary` is second-level navigation beneath primary tabs; never the only tab row.",
+          "default": "primary"
         },
         "className": {
           "type": "string"

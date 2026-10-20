@@ -75,7 +75,7 @@ export const { meta, examples } = defineExamples(
             label="Invoices"
             value="18"
             detail="Across filters"
-            action={<StatCardAction href="/dash/finance/invoices">View invoices</StatCardAction>}
+            action={<StatCardAction href="/invoices">View invoices</StatCardAction>}
           />
         </div>
       ),

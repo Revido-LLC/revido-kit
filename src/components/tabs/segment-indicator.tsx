@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState, type RefObject } from "react";
+import { useEffect, useState, type RefObject } from "react";
 import { cn } from "../../lib/cn";
+import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 
 /**
  * The sliding selected pill shared by `Tabs` and `SegmentedControl`. The two
@@ -16,8 +17,6 @@ interface Box {
   width: number;
   height: number;
 }
-
-const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /**
  * Measures the selected segment inside the track (offset geometry, so it is

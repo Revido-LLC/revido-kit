@@ -171,14 +171,14 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
             "tone": {
               "type": "string",
               "enum": [
-                "primary",
-                "success",
-                "warning",
                 "danger",
-                "info",
-                "secondary",
                 "default",
-                "tertiary"
+                "info",
+                "primary",
+                "secondary",
+                "success",
+                "tertiary",
+                "warning"
               ]
             }
           },
@@ -198,13 +198,13 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
             "category": {
               "type": "string",
               "enum": [
-                "done",
                 "backlog",
-                "todo",
+                "blocked",
+                "cancelled",
+                "done",
                 "in-progress",
                 "in-review",
-                "cancelled",
-                "blocked"
+                "todo"
               ]
             },
             "color": {
@@ -310,14 +310,14 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
     "compact": {
       "type": "boolean"
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

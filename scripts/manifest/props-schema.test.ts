@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { propsToJsonSchema } from "./props-schema";
+import { propsToJsonSchema, throwsText } from "./props-schema";
 
 const path = resolve(__dirname, "__fixtures__/components.tsx");
 const program = ts.createProgram([path], { strict: true, jsx: ts.JsxEmit.ReactJSX, skipLibCheck: true });
@@ -13,6 +13,12 @@ function fixture(name: string) {
 }
 
 describe("propsToJsonSchema", () => {
+  it("enforces the expansion limit without an onExpansion listener", () => {
+    // A normal build passes no listener; the step counter must still advance.
+    const result = fixture("ExpansionLimit");
+    expect(result.unsupported).toEqual([{ prop: "wide", reason: expect.stringMatching(/exceeds the per-prop extraction limit/) }]);
+    expect(result.schema.properties!.wide).toMatchObject({ "x-kit-unsupported": expect.stringMatching(/extraction limit/) });
+  });
   it("keeps inherited React Aria value events and tuple node children composable", () => {
     const tabs = fixture("InheritedAriaTabs");
     expect(tabs.events.map((event) => event.name)).toContain("onSelectionChange");
@@ -32,6 +38,65 @@ describe("propsToJsonSchema", () => {
     expect(result.inherits!.count).toBeGreaterThan(100);
     expect(result.events.map((entry) => entry.name)).toEqual(["onPress"]);
     expect(result.unsupported.map((entry) => entry.prop)).toEqual(["$inherits", "onPress"]);
+  });
+
+  it("emits nested object properties and event payloads in source declaration order", () => {
+    const result = fixture("NestedOrder");
+    const item = result.schema.properties!.item as { properties: Record<string, unknown>; required: string[] };
+    expect(Object.keys(item.properties)).toEqual(["first", "second", "third"]);
+    expect(item.required).toEqual(["first", "second", "third"]);
+    const payload = result.events[0]!.payload as { properties: Record<string, unknown> };
+    expect(Object.keys(payload.properties)).toEqual(["first", "second", "third"]);
+  });
+
+  it("lists each union branch's props and required aria props in source declaration order", () => {
+    const picked = fixture("BranchOrder").schema.anyOf!.find((branch) => branch.properties?.mode?.const === "picked")!;
+    expect(picked.required).toEqual(["branchFirst", "branchSecond", "branchThird", "mode", "aria-first", "aria-second", "aria-third"]);
+  });
+
+  it("does not reuse a converted union across props that spell it in different orders", () => {
+    const { properties } = fixture("SharedUnion").schema;
+    expect(properties?.forward).toEqual({ type: "string", enum: ["cacheX", "cacheY"] });
+    expect(properties?.backward).toEqual({ type: "string", enum: ["cacheY", "cacheX"] });
+  });
+
+  it("does not reuse a converted array of a union across props that spell the union in different orders", () => {
+    const { properties } = fixture("SharedArrayUnion").schema;
+    expect(properties?.forward).toEqual({ type: "array", items: { type: "string", enum: ["arrX", "arrY"] } });
+    expect(properties?.backward).toEqual({ type: "array", items: { type: "string", enum: ["arrY", "arrX"] } });
+  });
+
+  it("orders the instantiated members of a generic alias as the alias spells them", () => {
+    const icon = fixture("GenericAliasOrder").schema.properties?.icon;
+    expect(icon?.anyOf?.map((entry) => entry.type ?? entry["x-kit-unsupported"])).toEqual(["object", "Function/render prop requires application code; it is not a literal or binding."]);
+  });
+
+  it("appends @throws notes to the prop description, a bare tag as yes", () => {
+    const { properties } = fixture("ThrowsNotes").schema;
+    expect(properties?.zone?.description).toBe("IANA zone. Throws: RangeError for an unknown zone. TypeError for a number.");
+    expect(properties?.strict?.description).toBe("Rejects bad input. Throws: yes");
+  });
+
+  it("reads @throws notes like other tags: joined without a stray \".;\", and yes when a tag has no text", () => {
+    const checker = program.getTypeChecker();
+    const source = program.getSourceFile(path)!;
+    const component = checker.getExportsOfModule(checker.getSymbolAtLocation(source)!).find((entry) => entry.name === "ThrowsNotes")!;
+    const props = checker.getTypeOfSymbol(component).getCallSignatures()[0]!.getParameters()[0]!;
+    const prop = (name: string) => checker.getPropertyOfType(checker.getTypeOfSymbol(props), name)!;
+    // A note that ends a sentence is followed by a space; a bare clause by "; ".
+    expect(throwsText(prop("zone"), checker)).toBe("RangeError for an unknown zone. TypeError for a number.");
+    expect(throwsText(prop("range"), checker)).toBe("RangeError when start is after end; TypeError for a string");
+    expect(throwsText(prop("strict"), checker)).toBe("yes");
+  });
+
+  it("lists cva variants in config order", () => {
+    expect(fixture("CvaVariants").schema.properties?.tone).toEqual({ anyOf: [{ type: "string", enum: ["warm", "cold", "neutral"] }, { type: "null" }] });
+  });
+
+  it("orders non-literal union members and number literals as the declaration spells them", () => {
+    const { properties } = fixture("MixedOrder").schema;
+    expect(properties?.value?.anyOf?.map((entry) => entry.type)).toEqual(["array", "object", "string"]);
+    expect(properties?.size).toEqual({ type: "number", enum: [3, 1, 2] });
   });
 
   it("extracts a concrete generic constraint without inventing a schema for unconstrained generics", () => {

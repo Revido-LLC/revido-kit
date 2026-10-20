@@ -11,6 +11,7 @@
 
 - Admin lists, reports and dense tabular data.
 - Sortable / paginated / selectable rows of records.
+- Numeric reports: right-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.
 
 ## When not to use
 
@@ -31,9 +32,10 @@
 | `columns` (required) | `ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; rowPaginationFeature: TableFeature; pagina…` |  | TanStack column defs (prefer `createDataTableColumnHelper`). |
 | `data` (required) | `TData[]` |  | Row data. Each row needs a stable `id`. |
 | `className` | `string` |  |  |
+| `columnAlign` | `Readonly<Partial<Record<string, DataTableAlign>>>` | `"start"` | Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons and footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) — use it for numbers and amounts. |
 | `emptyState` | `ReactNode` |  | Empty placeholder when `data` is empty. |
-| `firstColumnWidth` | ``${number}rem` \| `var(--${string})`` |  | First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. |
-| `footer` | `readonly DataTableFooterCell[]` |  | A totals row in the same grid, aligned to columns. Cell spans must sum to the column count. |
+| `firstColumnWidth` | `` `${number}rem` \| `var(--${string})` `` |  | First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. |
+| `footer` | `readonly DataTableFooterCell[]` |  | A totals row in the same grid, aligned to columns. Cell spans must sum to the column count. With `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first data column) stay in place while scrolling horizontally. One cell may span both pinned columns; a cell that spans past them is not pinned and scrolls with the rest of the row. |
 | `footerDataAttributes` | `DataTableDataAttributes` |  | Domain metadata on the totals row. |
 | `hidePagination` | `boolean` | `false` | Omit the built-in footer when the application owns a separate Pagination. |
 | `isRowDisabled` | `((row: TData) => boolean)` |  | Disable interactions on auxiliary data rows such as totals and empty placeholders. |
@@ -57,8 +59,9 @@
 | `scrollClassName` | `string` |  | Layout classes for the table scroll area, for example max-h-80. |
 | `selectable` | `boolean` | `false` | Enable multi-row checkbox selection (React Aria Table selection). |
 | `sorting` | `SortingState` |  | Controlled sorting shared with agent adapters and application toolbars. |
-| `stickyBottomRowId` | `string` |  | Pin a designated data row's cells at the bottom of the scroll area (for ledger totals). |
+| `stickyBottomRowId` | `string` |  | Pin a designated data row's cells at the bottom of the scroll area (for a total kept as a data row). |
 | `stickyFirstColumn` | `boolean` | `false` | Pin the first data column and any selection column during horizontal scroll. |
+| `stickyFooter` | `boolean` | `false` | Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName. |
 | `stickyHeader` | `boolean` | `false` | Pin headers inside the scroll area. Set a max height with scrollClassName. |
 | `total` | `number` |  | Total rows across all pages when manualPagination is enabled. |
 
@@ -91,13 +94,13 @@ const columns = helper.columns([
 <DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />
 ```
 
-### Sticky ledger, row presses and loading
+### Sticky totals, row presses and loading
 
-Names, headers and totals stay visible while scrolling. Row presses retain modifier keys and the row element; totals are disabled. Loading and empty results retain headers.
+Names, headers and the totals row stay visible while scrolling; the amount column is right-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.
 
 ```tsx
-<DataTable aria-label="Ledger" data={entriesWithTotals} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn stickyBottomRowId="total" hidePagination
-  isRowDisabled={(row) => row.id === "total"}
+<DataTable aria-label="Entries" data={entries} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn hidePagination
+  columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: total }]} stickyFooter
   onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />
 <DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />
 <DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />
@@ -317,7 +320,25 @@ function updateUrl(patch) {
     },
     "stickyBottomRowId": {
       "type": "string",
-      "description": "Pin a designated data row's cells at the bottom of the scroll area (for ledger totals)."
+      "description": "Pin a designated data row's cells at the bottom of the scroll area (for a total kept as a data row)."
+    },
+    "stickyFooter": {
+      "type": "boolean",
+      "description": "Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName.",
+      "default": false
+    },
+    "columnAlign": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "start",
+          "end"
+        ]
+      },
+      "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
+      "default": "start"
     },
     "scrollClassName": {
       "type": "string",
@@ -374,6 +395,13 @@ function updateUrl(patch) {
           },
           "colSpan": {
             "type": "number"
+          },
+          "align": {
+            "type": "string",
+            "enum": [
+              "start",
+              "end"
+            ]
           }
         },
         "required": [
@@ -381,7 +409,7 @@ function updateUrl(patch) {
         ],
         "additionalProperties": false
       },
-      "description": "A totals row in the same grid, aligned to columns. Cell spans must sum to the column count."
+      "description": "A totals row in the same grid, aligned to columns. Cell spans must sum to the column count.\nWith `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first\ndata column) stay in place while scrolling horizontally. One cell may span both pinned columns;\na cell that spans past them is not pinned and scrolls with the rest of the row."
     },
     "footerDataAttributes": {
       "x-kit-unsupported": "DataTableDataAttributes has no expressible JSON fields.",
@@ -483,6 +511,9 @@ function updateUrl(patch) {
         "event": {
           "type": "object",
           "properties": {
+            "currentTarget": {
+              "x-kit-unsupported": "HTMLTableRowElement is a runtime object, not a JSON object."
+            },
             "type": {
               "type": "string",
               "enum": [
@@ -535,12 +566,10 @@ function updateUrl(patch) {
             "continuePropagation": {
               "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
               "description": "By default, press events stop propagation to parent elements.\nIn cases where a handler decides not to handle a specific event,\nit can call `continuePropagation()` to allow a parent to handle it."
-            },
-            "currentTarget": {
-              "x-kit-unsupported": "HTMLTableRowElement is a runtime object, not a JSON object."
             }
           },
           "required": [
+            "currentTarget",
             "type",
             "pointerType",
             "target",
@@ -550,8 +579,7 @@ function updateUrl(patch) {
             "altKey",
             "x",
             "y",
-            "continuePropagation",
-            "currentTarget"
+            "continuePropagation"
           ],
           "additionalProperties": false
         }
@@ -661,10 +689,10 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - `onRowAction.payload` — Unresolved generic TData requires an app binding.
 - `onRowAction` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onRowPress.row` — Unresolved generic TData requires an app binding.
+- `onRowPress.event.currentTarget` — HTMLTableRowElement is a runtime object, not a JSON object.
 - `onRowPress.event.target` — Element is a runtime object, not a JSON object.
 - `onRowPress.event.key` — DOM escape hatches and mounted references are not settable manifest props.
 - `onRowPress.event.continuePropagation` — Function/render prop requires application code; it is not a literal or binding.
-- `onRowPress.event.currentTarget` — HTMLTableRowElement is a runtime object, not a JSON object.
 - `onRowPress` — Event handlers are not settable props; use component events/actions with an app binding.
 - `isRowDisabled` — Function/render prop requires application code; it is not a literal or binding.
 - `renderGroupHeader` — Function/render prop requires application code; it is not a literal or binding.

@@ -26,6 +26,21 @@ describe("Callout examples", () => {
     fireEvent.click(screen.getByRole("button", { name: "Dismiss message" }));
     expect(screen.queryByRole("status")).toBeNull();
   });
+  it("shows a long title wrapping beside actions in a narrow container", () => {
+    const { container } = render(<>{examples.find(({ name }) => name === "Long title in a narrow container")!.render()}</>);
+    const title = container.querySelector('[data-slot="callout-header"] [id]')!;
+    expect(title.className).not.toMatch(/\btruncate\b/);
+    expect(title.textContent!.length).toBeGreaterThan(60);
+    expect(screen.getAllByRole("status")).toHaveLength(2);
+    expect(screen.getAllByRole("button", { name: "Review" })).toHaveLength(2);
+  });
+  it("shows dismiss, collapse and actions as one control group in a narrow container", () => {
+    const { container } = render(<>{examples.find(({ name }) => name === "Narrow container with every control")!.render()}</>);
+    const callout = within(container).getByRole("status");
+    const controls = callout.querySelector('[data-slot="callout-controls"]')!;
+    expect(controls).toHaveClass("@max-sm/callout:basis-full");
+    expect(within(controls as HTMLElement).getAllByRole("button").map((b) => b.getAttribute("aria-label") ?? b.textContent)).toEqual(["Not now", "Review", "Show details", "Dismiss message"]);
+  });
   it("reveals the real checklist states from the collapsed transition summary", () => {
     render(<>{examples.find(({ name }) => name === "Transition requirements · collapsed")!.render()}</>);
     expect(screen.getAllByText("3/5")).toHaveLength(1);
@@ -70,6 +85,6 @@ describe("Callout tone matrix", () => {
     expect(within(matrix).getAllByRole("rowheader").map((row) => row.textContent)).toEqual(["neutral", "info", "success", "warning", "danger"]);
     expect(within(matrix).getAllByRole("cell")).toHaveLength(5);
     expect(within(matrix).getByRole("alert")).toHaveAttribute("data-tone", "danger");
-    expect(container.querySelector(".flex-wrap")).toBeNull();
+    expect(container.querySelector(".flex-wrap:not([data-slot=callout-header])")).toBeNull();
   });
 });

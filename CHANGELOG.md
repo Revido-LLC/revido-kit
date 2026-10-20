@@ -1,5 +1,109 @@
 # @revido-llc/kit
 
+## 0.2.0
+
+### Minor Changes
+
+- e7a125b: Goal meters, dated values, `Amount`, `Breakdown` and numeric tables:
+
+  - `Meter` gains `target` (a goal line that values may pass; percentages are measured against it) and
+    `markers` (reference ticks such as milestones), `showMarkLabels`, projected segments
+    (`variant: "projected"`, a lighter outlined fill announced as projected), `valueFormat` and
+    `remainderLabel`. With `target` and no `max`, the scale extends to fit the target, segments and
+    markers, so progress past the target no longer throws. An explicit `max` keeps the RangeError guard.
+    The remainder always matches what the track shows: without a target it is the unfilled track
+    ("Not started"); with a target it is the target minus the solid (non-projected) segments
+    ("Remaining"). Mark labels that would overlap are hidden (the target label wins), while every mark
+    keeps its tick and stays named in the tooltip, legend and `aria-valuetext`. Labels re-measure when
+    the meter or a label resizes. `projectedLabel` and `valueOfLabel(value, total)` translate the
+    "(projected)" and "of" wording. `MeterMark` is exported.
+  - `Timeline` events take a `trailing` value (right-aligned, read after the sentence, e.g. a signed
+    amount). `timeZone` groups days and formats times in an IANA zone (an unknown zone throws a
+    RangeError); `timeFormat="time"` shows the time of day instead of a relative age. "Today" and
+    "Yesterday" come from the Kit locale. The record drawer's event lines show `trailing` too, and
+    `RecordCommentStream` takes the same `timeZone` and `timeFormat` for its event lines.
+  - New label props with English defaults: `Timeline` `earlierLabel`, `showMoreLabel(hidden)` and
+    `showLessLabel`; `Timeline`, `TimelineItem` and `RecordCommentStream` `timeUnavailableLabel`;
+    `Callout` `dismissLabel`, `expandLabel` and `collapseLabel`; `Meter` `projectedLabel` and
+    `valueOfLabel`; `Breakdown` `operatorLabels`; `Amount` `fallbackLabel`.
+  - New `Amount`: a formatted number with tabular numerals, a typographic minus, `signDisplay`,
+    `tone="sign"` (colour follows the value's sign after rounding, even when `signDisplay` hides it),
+    currency/percent/unit formats, `minorUnits` (integer cents input) and a quiet `unit` suffix, in the
+    Kit locale. Values that round to zero never show a minus. `formatAmount` and `useAmountFormatter`
+    format numbers the same way, and `AmountFormatOptions` types their options; `formatAmount` is
+    server-safe (no client boundary), so server components can call it. Formatters are cached.
+    Screen readers hear a space between the value and its suffix ("92 pts"). An empty value reads a
+    non-empty string `fallback` as written, `accessibleLabel` when given, and otherwise `fallbackLabel`
+    ("Not available").
+  - New `Breakdown`: labelled calculation lines with + − × ÷ operators, source details, subtotal rules
+    and a result; operators are spoken as words (`operatorLabels` translates them). The root is a group
+    named by `aria-label` around a plain description list; values align to the inline end, so
+    right-to-left pages mirror.
+  - `DataTable`: `columnAlign` aligns numeric columns to the inline end (header, cells, skeletons,
+    footer) with logical classes, and headers start-align, so right-to-left pages mirror;
+    `stickyFooter` pins the totals row; footer cells accept `align`. With `stickyFirstColumn`, the footer
+    cell under the first data column stays pinned beside the selection cell (only when it fits within
+    the pinned columns; a wider spanning cell scrolls). `DataTableAlign` is exported.
+  - `Button`: `disabledReason` keeps a disabled button focusable and explains why in a tooltip and
+    description. With an `href` and a reason it renders a non-link button that does not navigate. It
+    then renders two sibling nodes (the button and a visually hidden reason), so wrap it where a parent
+    styles or counts its direct children. `PropertyToggle` now uses the same implementation, so a
+    disabled chip with a reason no longer shows a pressed state. Both keep their resting look on hover
+    while disabled with a reason.
+  - `Callout`: titles wrap instead of truncating (the title's tooltip `title` attribute is removed), and
+    a narrow callout keeps the title readable by moving its summary below it. Actions, collapse and
+    dismiss sit in one trailing group, so focus order matches visual order at every width; on a narrow
+    callout with actions, the controls drop to their own row. An empty summary renders nothing.
+  - Fix: `Meter`, `Timeline` and the record drawer's event lines format numbers and dates in the
+    `KitProvider` locale instead of always `en-US`. The ERP passes `en-US`, so it does not change.
+  - Docs: generated props docs, the registry and the manifest list union members, nested props and
+    `cva` variants in source order, so adding a prop no longer reshuffles other components' docs. Props
+    document what they throw (`@throws`). Registry items import every Kit component their example uses.
+    The per-prop type expansion limit now applies in normal builds, and props-table defaults containing
+    backticks render as one code span.
+
+  Known limit: some older components still have English-only built-in strings (for example
+  `RecordCommentStream` "Show N earlier updates" and "Jump to latest", and `Pagination`). Localising
+  them is a separate Kit-wide change.
+
+- e1a4df1: New design lint rule: arbitrary colours in class names (`text-[#ff0000]`,
+  `bg-[rgb(…)]`, `shadow-[0_1px_2px_#000]`) now fail like raw palette classes, with a
+  fix instruction pointing at semantic tokens. `var()` values are still allowed.
+  When the ERP pins this version, two files need an inline exception with a reason:
+  `apps/web/src/app/global-error.tsx` (it renders without the app's CSS) and the
+  GitHub button in `apps/web/src/lib/auth-providers.tsx` (brand colours).
+- e1a4df1: KitProvider and NextKitProvider now set up motion themselves: `LazyMotion` with
+  lazily loaded `domMax` features, and `MotionConfig reducedMotion="user"`. Sheet,
+  Peek, Calendar and Disclosure animate with motion's `m` components, which never
+  move without LazyMotion. In an app that only followed the README, a Sheet opened
+  off-screen with an invisible backdrop while it trapped focus. Apps that already
+  provide their own LazyMotion pass `motion={false}`. The ERP should do this when it
+  pins this version, so its strict provider stays in charge.
+
+### Patch Changes
+
+- 26f615c: Fixes from the Kit stack review:
+
+  - Button: `onClick` now runs for Enter and Space too. React Aria cancels the
+    browser's own key activation and only re-fires an `onClick` it is given, so a
+    click handler merged straight onto the element never saw keyboard presses.
+    This also fixes Radix `asChild` triggers (dialogs, popovers) wrapped around a
+    Kit Button.
+  - Dark mode: `muted` is one step above cards and `secondary` one step above
+    popovers. Both used to equal the surface they sit on, so muted chips, tracks
+    and skeletons vanished on cards and secondary buttons (Cancel) lost their pill
+    in dialogs, sheets and menus. New tests keep fills visible on their surfaces
+    and keep their text at AA.
+  - The package ships `CHANGELOG.md`, which the `/design` changelog page reads.
+  - NumberField picks the full keyboard when `minValue` is negative: phone
+    decimal and numeric keypads have no minus key.
+  - Peek (and RecordDrawer) leave Enter to links, buttons, rows and other
+    interactive elements: Enter on a link opens it instead of expanding the drawer.
+  - `useShortcut("?")` fires: symbol keys typed with Shift (`?` is Shift+/) match
+    unless the shortcut asks for Shift. Letters keep exact Shift matching.
+  - CommandDialog turns off cmdk's vim bindings, which swallowed Ctrl+K, the
+    palette toggle on Windows and Linux.
+
 ## 0.1.1
 
 ### Patch Changes
@@ -23,7 +127,7 @@ First published release on GitHub Packages (`@revido-llc/kit`, restricted). Ever
 - Add ListView/ListRow, Peek (resizable + cookie width + Enter expand), and a scoped shortcut registry for help discovery.
 - Generate a shadcn-compatible private registry (`/design/r/<slug>.json`) from component examples for Kit 1.0 distribution.
 - Render record activity chronologically after content with a compact composer, consistent internal visibility badges, flexible property rails, and copy-link feedback beside the record ID.
-- Credential URL detection matches parameter names that end in a credential word (access_token, refresh_token, client_secret, X-Amz-Signature, X-Amz-Credential, apiKey) or are short credential words on a `_`/`-`/`.` boundary (sig, key, auth), so assignee, designer, author and sigil links stay editable while OAuth and signed-storage credentials are rejected.
+- Credential URL detection matches parameter names that end in a credential word (`access_token`, `refresh_token`, `client_secret`, `X-Amz-Signature`, `X-Amz-Credential`, `apiKey`) or are short credential words on a `_`/`-`/`.` boundary (sig, key, auth), so assignee, designer, author and sigil links stay editable while OAuth and signed-storage credentials are rejected.
 - SegmentedControl and Tabs: the selected pill now slides to the newly chosen segment instead of snapping (measured per segment, so variable-width labels and icons work; instant under `prefers-reduced-motion`). The motion is one shared helper (`useSegmentIndicator` + `SegmentIndicator` in `tabs/segment-indicator.tsx`) alongside the shared `segmentStyles`; the two components keep separate APIs and semantics (tablist with panels vs. radiogroup view switch). Docs now say when to use which.
 - Unify list options and selected values around OptionLeading and OptionItemContent. Replace per-item icon/dot/avatar APIs with semantic leading visuals; add status, priority and person presets with consistent glyphs and selection marks.
 - Keep ghost date editing inside the calendar popover with a final-value commit callback, provide compact rail switches and equal single-line stat tiles with quiet units, and expose reliable pointer and keyboard press states for tracking controls.

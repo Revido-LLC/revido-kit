@@ -61,7 +61,7 @@ projects). For short fixed lists use Select; for free text use TextField.
 | `name` | `string` |  | The name of the input element, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname). |
 | `render` | `DOMRenderFunction<"div", ComboBoxRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `shouldFocusWrap` | `boolean` |  | Whether keyboard navigation is circular. |
-| `validate` | `((value: ComboBoxValidationValue<"single">) => true \| ValidationError)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
+| `validate` | `((value: ComboBoxValidationValue<"single">) => ValidationError \| true)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
 | `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
 
 ## Examples
@@ -210,8 +210,8 @@ Static component anatomy; bind events in the consuming app.
                     "tone": {
                       "type": "string",
                       "enum": [
-                        "danger",
-                        "default"
+                        "default",
+                        "danger"
                       ]
                     },
                     "keywords": {
@@ -252,13 +252,13 @@ Static component anatomy; bind events in the consuming app.
     "selectedKey": {
       "anyOf": [
         {
-          "type": "null"
-        },
-        {
           "type": "string"
         },
         {
           "type": "number"
+        },
+        {
+          "type": "null"
         }
       ],
       "description": "The selected option id (controlled)."
@@ -266,13 +266,13 @@ Static component anatomy; bind events in the consuming app.
     "defaultSelectedKey": {
       "anyOf": [
         {
-          "type": "null"
-        },
-        {
           "type": "string"
         },
         {
           "type": "number"
+        },
+        {
+          "type": "null"
         }
       ],
       "description": "The initially selected option id (uncontrolled)."
@@ -299,24 +299,6 @@ Static component anatomy; bind events in the consuming app.
       "description": "`md` 32px (default) or `compact` 28px.",
       "default": "md"
     },
-    "form": {
-      "type": "string"
-    },
-    "name": {
-      "type": "string"
-    },
-    "id": {
-      "type": "string"
-    },
-    "isDisabled": {
-      "type": "boolean"
-    },
-    "isReadOnly": {
-      "type": "boolean"
-    },
-    "isRequired": {
-      "type": "boolean"
-    },
     "label": {
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
@@ -335,6 +317,24 @@ Static component anatomy; bind events in the consuming app.
         }
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "form": {
+      "type": "string"
+    },
+    "isRequired": {
+      "type": "boolean"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isReadOnly": {
+      "type": "boolean"
     }
   },
   "additionalProperties": false,
@@ -382,14 +382,14 @@ Static component anatomy; bind events in the consuming app.
     "shared6": {
       "type": "string",
       "enum": [
-        "primary",
-        "success",
-        "warning",
         "danger",
-        "info",
-        "secondary",
         "default",
-        "tertiary"
+        "info",
+        "primary",
+        "secondary",
+        "success",
+        "tertiary",
+        "warning"
       ]
     },
     "shared4": {
@@ -415,13 +415,13 @@ Static component anatomy; bind events in the consuming app.
     "shared8": {
       "type": "string",
       "enum": [
-        "done",
         "backlog",
-        "todo",
+        "blocked",
+        "cancelled",
+        "done",
         "in-progress",
         "in-review",
-        "cancelled",
-        "blocked"
+        "todo"
       ]
     },
     "shared7": {
@@ -537,6 +537,40 @@ Static component anatomy; bind events in the consuming app.
     "shared1": {
       "type": "object",
       "properties": {
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "meta": {
+          "$ref": "#/definitions/shared2"
+        },
+        "leading": {
+          "$ref": "#/definitions/shared3"
+        },
+        "shortcut": {
+          "type": "string"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        },
+        "disabledReason": {
+          "type": "string"
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "default",
+            "danger"
+          ]
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "id": {
           "anyOf": [
             {
@@ -546,45 +580,11 @@ Static component anatomy; bind events in the consuming app.
               "type": "number"
             }
           ]
-        },
-        "label": {
-          "type": "string"
-        },
-        "meta": {
-          "$ref": "#/definitions/shared2"
-        },
-        "isDisabled": {
-          "type": "boolean"
-        },
-        "description": {
-          "type": "string"
-        },
-        "leading": {
-          "$ref": "#/definitions/shared3"
-        },
-        "disabledReason": {
-          "type": "string"
-        },
-        "tone": {
-          "type": "string",
-          "enum": [
-            "danger",
-            "default"
-          ]
-        },
-        "shortcut": {
-          "type": "string"
-        },
-        "keywords": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
         }
       },
       "required": [
-        "id",
-        "label"
+        "label",
+        "id"
       ],
       "additionalProperties": false
     }
@@ -601,13 +601,13 @@ Static component anatomy; bind events in the consuming app.
     "payload": {
       "anyOf": [
         {
-          "type": "null"
-        },
-        {
           "type": "string"
         },
         {
           "type": "number"
+        },
+        {
+          "type": "null"
         }
       ]
     }
@@ -623,9 +623,9 @@ Static component anatomy; bind events in the consuming app.
         "menuTrigger": {
           "type": "string",
           "enum": [
+            "focus",
             "input",
-            "manual",
-            "focus"
+            "manual"
           ]
         }
       },
@@ -648,5 +648,5 @@ Static component anatomy; bind events in the consuming app.
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.

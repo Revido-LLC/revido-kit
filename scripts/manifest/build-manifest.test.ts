@@ -126,7 +126,8 @@ describe("buildManifest", () => {
     expect(Buffer.byteLength(files["manifest.json"]!)).toBeLessThan(1_000_000);
     expect(getComponent("Button", manifest)?.candidates.some((entry) => entry.id === "button/variants#primary" && !entry.unsupported)).toBe(true);
     expect(getComponent("Button", manifest)?.candidates.every((entry) => !entry.unsupported)).toBe(true);
-    expect(getComponent("Button", manifest)?.props.properties?.variant).toEqual({ anyOf: [{ type: "string", enum: ["link", "outline", "primary", "danger", "secondary", "ghost"] }, { type: "null" }], default: "primary" });
+    // Literal order follows the source (cva variants: the config's key order), never the checker's type-id order.
+    expect(getComponent("Button", manifest)?.props.properties?.variant).toEqual({ anyOf: [{ type: "string", enum: ["primary", "secondary", "outline", "ghost", "danger", "link"] }, { type: "null" }], default: "primary" });
     const leading = getComponent("Option", manifest)?.props.properties?.leading;
     expect(leading?.oneOf?.map((entry) => entry.properties?.kind?.const)).toEqual(["icon", "status", "avatar", "color", "priority"]);
     const catalogs = renderCatalogs(manifest);

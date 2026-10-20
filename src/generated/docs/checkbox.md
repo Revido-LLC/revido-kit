@@ -61,7 +61,7 @@ and exposes `data-state="checked|unchecked|indeterminate"` on the root.
 | `name` | `string` |  | The name of the input element, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname). |
 | `onPress` | `((e: PressEvent) => void)` |  | Handler that is called when the press is released over the target. |
 | `render` | `DOMRenderFunction<"div", CheckboxFieldRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
-| `validate` | `((value: boolean) => true \| ValidationError)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
+| `validate` | `((value: boolean) => ValidationError \| true)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
 | `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
 
 ## Examples
@@ -194,17 +194,17 @@ A literal starting point; bind selection and validation in the consuming app.
       "type": "boolean",
       "description": "Radix compatibility: prefer `isRequired`."
     },
-    "form": {
+    "id": {
       "type": "string"
     },
     "name": {
       "type": "string"
     },
-    "value": {
+    "form": {
       "type": "string"
     },
-    "id": {
-      "type": "string"
+    "isRequired": {
+      "type": "boolean"
     },
     "isDisabled": {
       "type": "boolean"
@@ -215,8 +215,8 @@ A literal starting point; bind selection and validation in the consuming app.
     "isIndeterminate": {
       "type": "boolean"
     },
-    "isRequired": {
-      "type": "boolean"
+    "value": {
+      "type": "string"
     }
   },
   "additionalProperties": false,

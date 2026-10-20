@@ -157,14 +157,14 @@ Only the application knows cursor availability; no page count is inferred. Pendi
       "description": "Always use ‹ page / count ›; otherwise compact at narrow container widths.",
       "default": false
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

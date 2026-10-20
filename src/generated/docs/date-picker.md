@@ -64,7 +64,7 @@ numeric display format; timestamp/timezone conversion stays in the app.
 | `name` | `string` |  | The name of the input element, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname). |
 | `onChange` | `((value: MappedDateValue<T>) => void)` |  | Handler that is called when the value changes. |
 | `render` | `DOMRenderFunction<"div", DatePickerRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
-| `validate` | `((value: MappedDateValue<T>) => true \| ValidationError)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
+| `validate` | `((value: MappedDateValue<T>) => ValidationError \| true)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
 | `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
 | `value` | `T` |  | The current value (controlled). |
 
@@ -194,36 +194,6 @@ Press the value to open date fields above the calendar. Clear or Done closes the
       "description": "How the chosen date reads when the field isn't being edited.\n`numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL).\n`month-day`: \"Sep 26th, 2026\" (ordinal suffix in English locales only).\n`day-month`: \"26 Sep, 2026\".\nOutline fields expose segments on focus; ghost controls open a popover\ncontaining the typeable segments.",
       "default": "numeric"
     },
-    "form": {
-      "type": "string"
-    },
-    "name": {
-      "type": "string"
-    },
-    "value": {
-      "$ref": "#/definitions/shared1"
-    },
-    "defaultValue": {
-      "$ref": "#/definitions/shared1"
-    },
-    "id": {
-      "type": "string"
-    },
-    "isDisabled": {
-      "type": "boolean"
-    },
-    "isReadOnly": {
-      "type": "boolean"
-    },
-    "isRequired": {
-      "type": "boolean"
-    },
-    "isOpen": {
-      "type": "boolean"
-    },
-    "defaultOpen": {
-      "type": "boolean"
-    },
     "label": {
       "x-kit": "node",
       "description": "Visible label. Omit only when an `aria-label` names the field."
@@ -242,6 +212,36 @@ Press the value to open date fields above the calendar. Clear or Done closes the
         }
       ],
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "form": {
+      "type": "string"
+    },
+    "isRequired": {
+      "type": "boolean"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isReadOnly": {
+      "type": "boolean"
+    },
+    "value": {
+      "$ref": "#/definitions/shared1"
+    },
+    "defaultValue": {
+      "$ref": "#/definitions/shared1"
+    },
+    "isOpen": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
     }
   },
   "additionalProperties": false,
@@ -250,10 +250,10 @@ Press the value to open date fields above the calendar. Clear or Done closes the
     "shared1": {
       "anyOf": [
         {
-          "type": "null"
+          "x-kit-unsupported": "Unresolved generic T requires an app binding."
         },
         {
-          "x-kit-unsupported": "Unresolved generic T requires an app binding."
+          "type": "null"
         }
       ]
     }
@@ -270,16 +270,16 @@ Press the value to open date fields above the calendar. Clear or Done closes the
     "payload": {
       "anyOf": [
         {
-          "type": "null"
+          "x-kit-unsupported": "CalendarDate is a runtime object, not a JSON object."
+        },
+        {
+          "x-kit-unsupported": "CalendarDateTime is a runtime object, not a JSON object."
         },
         {
           "x-kit-unsupported": "ZonedDateTime is a runtime object, not a JSON object."
         },
         {
-          "x-kit-unsupported": "CalendarDate is a runtime object, not a JSON object."
-        },
-        {
-          "x-kit-unsupported": "CalendarDateTime is a runtime object, not a JSON object."
+          "type": "null"
         }
       ]
     }
@@ -301,11 +301,11 @@ Press the value to open date fields above the calendar. Clear or Done closes the
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `onCommit.payload` — ZonedDateTime is a runtime object, not a JSON object.
 - `onCommit.payload` — CalendarDate is a runtime object, not a JSON object.
 - `onCommit.payload` — CalendarDateTime is a runtime object, not a JSON object.
+- `onCommit.payload` — ZonedDateTime is a runtime object, not a JSON object.
 - `onCommit` — Event handlers are not settable props; use component events/actions with an app binding.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
 - `value` — Unresolved generic T requires an app binding.
 - `defaultValue` — Unresolved generic T requires an app binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
-- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.

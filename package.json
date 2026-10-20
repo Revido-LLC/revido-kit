@@ -1,7 +1,7 @@
 {
   "name": "@revido-llc/kit",
-  "version": "0.1.1",
-  "description": "Revido Kit \u2014 tokens, themes and React Aria components for Revido-built apps. Tailwind v4; Next.js adapter included.",
+  "version": "0.2.0",
+  "description": "Revido Kit — tokens, themes and React Aria components for Revido-built apps. Tailwind v4; Next.js adapter included.",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
@@ -156,7 +156,7 @@
     "build": "tsx scripts/build-tokens.ts && tsx scripts/build-docs.ts",
     "dev": "tsx watch --clear-screen=false scripts/build-tokens.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit",
     "build:docs": "tsx scripts/build-docs.ts",
     "build:package": "tsx scripts/build-package.ts",
     "prepack": "pnpm run build:package",

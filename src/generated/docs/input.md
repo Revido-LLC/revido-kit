@@ -108,42 +108,8 @@ Position an icon over the padding; prefer SearchField for real search.
 {
   "type": "object",
   "properties": {
-    "checked": {
-      "type": "boolean"
-    },
-    "disabled": {
-      "type": "boolean"
-    },
-    "form": {
-      "type": "string"
-    },
-    "name": {
-      "type": "string"
-    },
-    "readOnly": {
-      "type": "boolean"
-    },
-    "required": {
-      "type": "boolean"
-    },
-    "type": {
-      "type": "string"
-    },
-    "value": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "number"
-        },
-        {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      ]
+    "children": {
+      "x-kit": "node"
     },
     "defaultChecked": {
       "type": "boolean"
@@ -173,8 +139,42 @@ Position an icon over the padding; prefer SearchField for real search.
     "rel": {
       "type": "string"
     },
-    "children": {
-      "x-kit": "node"
+    "checked": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "form": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "readOnly": {
+      "type": "boolean"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "type": {
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "number"
+        }
+      ]
     }
   },
   "additionalProperties": false,

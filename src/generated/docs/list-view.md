@@ -38,21 +38,21 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 | `className` | `string` |  |  |
 | `density` | `"default" \| "compact"` | `"default"` | Dense 36px rows (default) matching DESIGN.md list density. |
 | `autoFocus` | `boolean \| FocusStrategy` |  | Whether to auto focus the gridlist or an option. |
-| `defaultSelectedKeys` | `Iterable<Key> \| "all"` |  | The initial selected keys in the collection (uncontrolled). |
+| `defaultSelectedKeys` | `"all" \| Iterable<Key>` |  | The initial selected keys in the collection (uncontrolled). |
 | `dependencies` | `readonly any[]` |  | Values that should invalidate the item cache when using dynamic collections. |
 | `disabledBehavior` | `DisabledBehavior` | `'all'` | Whether `disabledKeys` applies to all interactions, or only selection. |
 | `disabledKeys` | `Iterable<Key>` |  | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
 | `disallowEmptySelection` | `boolean` |  | Whether the collection allows empty selection. |
 | `disallowTypeAhead` | `boolean` | `false` | Whether typeahead navigation is disabled. |
 | `dragAndDropHooks` | `DragAndDropHooks<NoInfer<T>>` |  | The drag and drop hooks returned by `useDragAndDrop` used to enable drag and drop behavior for the GridList. |
-| `escapeKeyBehavior` | `"none" \| "clearSelection"` | `'clearSelection'` | Whether pressing the escape key should clear selection in the grid list or not. Most experiences should not modify this option as it eliminates a keyboard user's ability to easily clear selection. Only use if the escape key is being handled externally or should not trigger selection clearing contextually. |
+| `escapeKeyBehavior` | `"clearSelection" \| "none"` | `'clearSelection'` | Whether pressing the escape key should clear selection in the grid list or not. Most experiences should not modify this option as it eliminates a keyboard user's ability to easily clear selection. Only use if the escape key is being handled externally or should not trigger selection clearing contextually. |
 | `items` | `Iterable<T>` |  | Item objects in the collection. |
 | `keyboardNavigationBehavior` | `"arrow" \| "tab"` | `'arrow'` | Whether keyboard navigation to focusable elements within grid list items is via the left/right arrow keys or the tab key. |
 | `onAction` | `((key: Key) => void)` |  | Handler that is called when a user performs an action on an item. The exact user event depends on the collection's `selectionBehavior` prop and the interaction modality. |
 | `orientation` | `Orientation` | `'vertical'` | The primary orientation of the items. Usually this is the direction that the collection scrolls. |
 | `render` | `DOMRenderFunction<"div", GridListRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `renderEmptyState` | `((props: GridListRenderProps) => ReactNode)` |  | Provides content to display when there are no items in the list. |
-| `selectedKeys` | `Iterable<Key> \| "all"` |  | The currently selected keys in the collection (controlled). |
+| `selectedKeys` | `"all" \| Iterable<Key>` |  | The currently selected keys in the collection (controlled). |
 | `selectionBehavior` | `SelectionBehavior` | `'toggle'` | How multiple selection should behave in the collection. |
 | `selectionMode` | `SelectionMode` | `"single"` | The type of selection that is allowed in the collection. |
 | `shouldSelectOnPressUp` | `boolean` |  | Whether selection should occur on press up instead of press down. |
@@ -146,8 +146,8 @@ Static component anatomy; bind events in the consuming app.
     "selectionMode": {
       "type": "string",
       "enum": [
-        "single",
         "none",
+        "single",
         "multiple"
       ],
       "description": "The type of selection that is allowed in the collection.",
@@ -169,11 +169,11 @@ Static component anatomy; bind events in the consuming app.
     "shared1": {
       "anyOf": [
         {
-          "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
-        },
-        {
           "type": "string",
           "const": "all"
+        },
+        {
+          "x-kit-unsupported": "Iterable is a runtime collection; supply a JSON array or object binding."
         }
       ]
     }
@@ -210,7 +210,7 @@ Static component anatomy; bind events in the consuming app.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `children` — Function/render prop requires application code; it is not a literal or binding.
-- `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
-- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `selectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
 - `defaultSelectedKeys` — Iterable is a runtime collection; supply a JSON array or object binding.
+- `onSelectionChange.payload` — Set is a runtime collection; supply a JSON array or object binding.
+- `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.

@@ -77,14 +77,14 @@ KbdGroup with `shortcut="mod+k"` (platform-aware). Not for code — use
 {
   "type": "object",
   "properties": {
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

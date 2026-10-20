@@ -5,12 +5,12 @@ import {
   createContext,
   useContext,
   useEffect,
-  useLayoutEffect,
   useState,
   type ComponentProps,
   type ReactNode,
 } from "react";
 import { cn } from "../../lib/cn";
+import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
 /** People are circles; companies (clients, organisations) are rounded squares. */
@@ -32,8 +32,6 @@ const SHAPE: Record<AvatarShape, Record<AvatarSize, string>> = {
   person: { xs: "rounded-pill", sm: "rounded-pill", md: "rounded-pill", lg: "rounded-pill", xl: "rounded-pill" },
   company: { xs: "rounded-sm", sm: "rounded-sm", md: "rounded-sm", lg: "rounded-control", xl: "rounded-control" },
 };
-
-const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** Up to two initials from a name or email: "Ada Lovelace" → "AL", "ada@x.io" → "AD". */
 export function getInitials(name?: string | null, max = 2): string {

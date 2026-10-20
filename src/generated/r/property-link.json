@@ -15,7 +15,7 @@
     {
       "path": "components/property-link.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-link\nimport { PropertyLink } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PropertyField label=\"Preview link\"><PropertyLink label=\"Preview link\" value={url} onChange={setUrl} /></PropertyField>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/property-link\nimport { PropertyLink, PropertyField } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PropertyField label=\"Preview link\"><PropertyLink label=\"Preview link\" value={url} onChange={setUrl} /></PropertyField>\n  );\n}\n"
     }
   ],
   "meta": {

@@ -127,14 +127,14 @@ Static component anatomy; bind events in the consuming app.
       "description": "Own scrolling within the available panel height. Default true.",
       "default": true
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

@@ -323,14 +323,14 @@ Static component anatomy; bind events in the consuming app.
     "shared7": {
       "type": "string",
       "enum": [
-        "primary",
-        "success",
-        "warning",
         "danger",
-        "info",
-        "secondary",
         "default",
-        "tertiary"
+        "info",
+        "primary",
+        "secondary",
+        "success",
+        "tertiary",
+        "warning"
       ]
     },
     "shared5": {
@@ -356,13 +356,13 @@ Static component anatomy; bind events in the consuming app.
     "shared9": {
       "type": "string",
       "enum": [
-        "done",
         "backlog",
-        "todo",
+        "blocked",
+        "cancelled",
+        "done",
         "in-progress",
         "in-review",
-        "cancelled",
-        "blocked"
+        "todo"
       ]
     },
     "shared8": {
@@ -511,8 +511,8 @@ Static component anatomy; bind events in the consuming app.
         "tone": {
           "type": "string",
           "enum": [
-            "danger",
-            "default"
+            "default",
+            "danger"
           ]
         },
         "keywords": {
@@ -537,8 +537,8 @@ Static component anatomy; bind events in the consuming app.
         "direction": {
           "type": "string",
           "enum": [
-            "desc",
-            "asc"
+            "asc",
+            "desc"
           ]
         }
       },
@@ -605,8 +605,8 @@ Static component anatomy; bind events in the consuming app.
             "direction": {
               "type": "string",
               "enum": [
-                "desc",
-                "asc"
+                "asc",
+                "desc"
               ]
             }
           },

@@ -182,10 +182,10 @@ export default function PropertyAnatomy() {
     "value": {
       "anyOf": [
         {
-          "type": "null"
+          "type": "number"
         },
         {
-          "type": "number"
+          "type": "null"
         }
       ]
     },
@@ -226,10 +226,10 @@ export default function PropertyAnatomy() {
     "payload": {
       "anyOf": [
         {
-          "type": "null"
+          "type": "number"
         },
         {
-          "type": "number"
+          "type": "null"
         }
       ]
     }

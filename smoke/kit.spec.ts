@@ -30,6 +30,8 @@ test("server components render from the package root (Next)", async ({ request }
   // Server-rendered HTML, before any client JS: no client-only code leaked in.
   expect(html).toContain('data-testid="server-card"');
   expect(html).toContain("Server badge");
+  // formatAmount is server-safe: it formats during the server render, typographic minus included.
+  expect(html).toMatch(/data-testid="server-amount"[^>]*>−\$5\.00</);
   // next/font ran on the Kit's font inside node_modules.
   expect(html).toMatch(/<link[^>]+rel="preload"[^>]+as="font"/);
 });

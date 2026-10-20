@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { KitProvider } from "../../providers/kit-provider";
 import { EventLine } from "./record-event-line";
 import type { StreamItem } from "./record-comments-layout";
 
@@ -35,5 +36,34 @@ describe("EventLine", () => {
     expect(time.tagName).toBe("TIME");
     expect(time).not.toHaveAttribute("datetime");
     expect(container.querySelector('[data-slot="timeline-item"]')).toHaveAttribute("data-tone", "default");
+  });
+
+  it("formats the absolute and relative time in the Kit locale", () => {
+    const createdAt = new Date(Date.now() - 3_600_000).toISOString();
+    const { container } = render(<KitProvider locale="nl-NL" motion={false}><EventLine item={event({ createdAt })} /></KitProvider>);
+    const time = container.querySelector("time")!;
+    expect(time).toHaveTextContent("1 uur geleden");
+    expect(time.title).toMatch(/\d{2}:\d{2}/);
+    expect(time.title).not.toMatch(/AM|PM/);
+  });
+
+  it("renders the trailing value on the first line, before the time", () => {
+    const { container } = render(<EventLine item={event({ event: { actor: "Ada", action: "logged a change that is long enough to wrap on a phone", trailing: "+5 pts" } })} />);
+    const trailing = container.querySelector('[data-slot="timeline-trailing"]')!;
+    expect(trailing).toHaveTextContent("+5 pts");
+    expect(trailing).toHaveClass("shrink-0", "whitespace-nowrap", "tabular-nums");
+    expect(trailing.nextElementSibling?.tagName).toBe("TIME");
+    expect(container.querySelector('[data-slot="timeline-item"]')!.textContent).toMatch(/phone\+5 pts/);
+  });
+
+  it("renders no trailing slot without a trailing value", () => {
+    const { container } = render(<EventLine item={event({ event: { action: "moved to QA" } })} />);
+    expect(container.querySelector('[data-slot="timeline-trailing"]')).toBeNull();
+  });
+
+  it("uses the given label when the time is unavailable", () => {
+    render(<EventLine item={event({ createdAt: "invalid" })} time={{ timeUnavailableLabel: "Tijd onbekend" }} />);
+    expect(screen.getByText("Tijd onbekend").tagName).toBe("TIME");
+    expect(screen.queryByText("Time unavailable")).toBeNull();
   });
 });

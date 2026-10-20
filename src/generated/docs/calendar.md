@@ -42,7 +42,7 @@ DatePicker, which opens this in a popover. Values are
 | `className` | `string` |  |  |
 | `errorMessage` | `string` |  | Shown under the grid while the value is invalid. |
 | `showFooter` | `boolean` | `true` | The "Today" button and selection summary under the grid. Default true. |
-| `visibleMonths` | `3 \| 1 \| 2` | `1` | Months shown side by side (1–3). Default 1. |
+| `visibleMonths` | `1 \| 2 \| 3` | `1` | Months shown side by side (1–3). Default 1. |
 | `createCalendar` | `((identifier: CalendarIdentifier) => Calendar)` |  | A function to create a new [Calendar](https://react-spectrum.adobe.com/internationalized/date/Calendar.html) object for a given calendar identifier. If not provided, the `createCalendar` function from `@internationalized/date` will be used. |
 | `defaultValue` | `T` |  | The default value (uncontrolled). |
 | `onChange` | `((value: MappedDateValue<T>) => void)` |  | Handler that is called when the value changes. |
@@ -131,28 +131,6 @@ A literal starting point; bind selection and validation in the consuming app.
 {
   "type": "object",
   "properties": {
-    "value": {
-      "$ref": "#/definitions/shared1"
-    },
-    "defaultValue": {
-      "$ref": "#/definitions/shared1"
-    },
-    "id": {
-      "type": "string"
-    },
-    "selectionMode": {
-      "type": "string",
-      "const": "single",
-      "default": "single"
-    },
-    "isDisabled": {
-      "type": "boolean",
-      "default": false
-    },
-    "isReadOnly": {
-      "type": "boolean",
-      "default": false
-    },
     "className": {
       "type": "string"
     },
@@ -163,9 +141,9 @@ A literal starting point; bind selection and validation in the consuming app.
     "visibleMonths": {
       "type": "number",
       "enum": [
-        3,
         1,
-        2
+        2,
+        3
       ],
       "description": "Months shown side by side (1–3). Default 1.",
       "default": 1
@@ -174,6 +152,28 @@ A literal starting point; bind selection and validation in the consuming app.
       "type": "boolean",
       "description": "The \"Today\" button and selection summary under the grid. Default true.",
       "default": true
+    },
+    "id": {
+      "type": "string"
+    },
+    "value": {
+      "$ref": "#/definitions/shared1"
+    },
+    "defaultValue": {
+      "$ref": "#/definitions/shared1"
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "isReadOnly": {
+      "type": "boolean",
+      "default": false
+    },
+    "selectionMode": {
+      "type": "string",
+      "const": "single",
+      "default": "single"
     }
   },
   "additionalProperties": false,
@@ -182,10 +182,10 @@ A literal starting point; bind selection and validation in the consuming app.
     "shared1": {
       "anyOf": [
         {
-          "type": "null"
+          "x-kit-unsupported": "Unresolved generic T requires an app binding."
         },
         {
-          "x-kit-unsupported": "Unresolved generic T requires an app binding."
+          "type": "null"
         }
       ]
     }
@@ -200,6 +200,6 @@ A literal starting point; bind selection and validation in the consuming app.
 ## Unsupported props
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `value` — Unresolved generic T requires an app binding.
 - `defaultValue` — Unresolved generic T requires an app binding.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.

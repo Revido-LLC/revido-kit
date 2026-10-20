@@ -97,14 +97,14 @@ When visible text explains the wait, pass `label=""` so screen readers do not he
       "description": "Accessible name. Pass \"\" when a visible label already explains the wait.",
       "default": "Loading"
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
     }
   },
   "additionalProperties": false,

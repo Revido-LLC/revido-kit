@@ -36,7 +36,7 @@ Don't nest cards, and don't use one just to add a border around a list
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `accent` | `{ color: string; width?: 3 \| 2; }` |  | Stored entity-identification edge. Width 2 or 3 uses the existing border scale. |
+| `accent` | `{ color: string; width?: 2 \| 3; }` |  | Stored entity-identification edge. Width 2 or 3 uses the existing border scale. |
 | `colors` | `{ background: string; foreground: string; }` |  | Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens. |
 | `variant` | `"default" \| "interactive"` | `"default"` |  |
 | `children` | `ReactNode` |  |  |
@@ -169,6 +169,21 @@ Only the preview banner uses the stored business fill and contrasting text. Ordi
 {
   "type": "object",
   "properties": {
+    "variant": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "default",
+            "interactive"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "default"
+    },
     "colors": {
       "type": "object",
       "properties": {
@@ -195,8 +210,8 @@ Only the preview banner uses the stored business fill and contrasting text. Ordi
         "width": {
           "type": "number",
           "enum": [
-            3,
-            2
+            2,
+            3
           ]
         }
       },
@@ -206,29 +221,14 @@ Only the preview banner uses the stored business fill and contrasting text. Ordi
       "additionalProperties": false,
       "description": "Stored entity-identification edge. Width 2 or 3 uses the existing border scale."
     },
+    "children": {
+      "x-kit": "node"
+    },
     "className": {
       "type": "string"
     },
     "id": {
       "type": "string"
-    },
-    "children": {
-      "x-kit": "node"
-    },
-    "variant": {
-      "anyOf": [
-        {
-          "type": "string",
-          "enum": [
-            "default",
-            "interactive"
-          ]
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": "default"
     }
   },
   "additionalProperties": false,

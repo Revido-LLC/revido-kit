@@ -63,4 +63,12 @@ describe("Button examples", () => {
     fireEvent.click(buttons[0]!);
     for (const button of buttons) expect(button).toHaveAttribute("aria-pressed", "false");
   });
+
+  it("shows a focusable disabled button that explains itself", () => {
+    render(examples.find((example) => example.name === "Disabled with a reason")!.render());
+    const button = screen.getByRole("button", { name: "Send reminder" });
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(button).not.toBeDisabled();
+    expect(button).toHaveAccessibleDescription("You can send another reminder in 5 hours.");
+  });
 });

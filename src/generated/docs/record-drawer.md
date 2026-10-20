@@ -58,7 +58,7 @@ Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
 | `propertyBar` | `ReactNode` |  | Compact, wrapping chips at the top of the main column; progress stays inline. |
 | `rail` | `ReactNode` |  | Independently scrolling canvas rail aligned with the main column below the header. |
 | `recordId` | `{ label: string; copyValue: string; }` |  | Current breadcrumb identity and link. Relative links resolve in the browser; feedback names the display ID. |
-| `size` | `"sm" \| "md" \| "record"` | `"record"` |  |
+| `size` | `"record" \| "md" \| "sm"` | `"record"` |  |
 
 ## Examples
 
@@ -174,9 +174,9 @@ A title value; bind changes in the consuming app.
     "size": {
       "type": "string",
       "enum": [
-        "sm",
+        "record",
         "md",
-        "record"
+        "sm"
       ],
       "default": "record"
     },
@@ -232,8 +232,8 @@ A title value; bind changes in the consuming app.
           "tone": {
             "type": "string",
             "enum": [
-              "danger",
-              "default"
+              "default",
+              "danger"
             ]
           },
           "isDisabled": {

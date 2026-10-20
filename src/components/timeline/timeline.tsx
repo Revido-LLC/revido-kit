@@ -2,7 +2,9 @@
 
 import { Bot, Circle, type LucideIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
+import { cachedDateTimeFormat, cachedRelativeTimeFormat } from "../../lib/intl-formatters";
 import { Avatar } from "../avatar/avatar";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
@@ -23,58 +25,124 @@ export interface TimelineEvent {
   actor?: ReactNode;
   action: ReactNode;
   details?: ReactNode;
+  /**
+   * Right-aligned value on the first line (for example `<Amount signDisplay="exceptZero" />`).
+   * Read by screen readers right after the sentence. Keep it short: it never wraps.
+   * RecordCommentStream event lines show it too, before the time.
+   */
+  trailing?: ReactNode;
   leading?: TimelineLeading;
   tone?: "default" | "warning" | "danger";
 }
 
-function relativeTime(date: Date, now: Date) {
+/** "Today" / "Yesterday" in the Kit locale ("Vandaag" / "Gisteren" in nl-NL), from Intl's relative day names. */
+function relativeDayTitle(locale: string, days: 0 | -1) {
+  const text = cachedRelativeTimeFormat(locale).format(days, "day");
+  return text.charAt(0).toLocaleUpperCase(locale) + text.slice(1);
+}
+
+function relativeTime(date: Date, now: Date, locale: string) {
   const seconds = (date.getTime() - now.getTime()) / 1000;
   const magnitude = Math.abs(seconds);
   const unit = magnitude < 60 ? "second" : magnitude < 3600 ? "minute" : magnitude < 86400 ? "hour" : magnitude < 604800 ? "day" : magnitude < 2592000 ? "week" : magnitude < 31536000 ? "month" : "year";
   const divisor = { second: 1, minute: 60, hour: 3600, day: 86400, week: 604800, month: 2592000, year: 31536000 }[unit];
-  return new Intl.RelativeTimeFormat("en-US", { numeric: "auto" }).format(Math.round(seconds / divisor), unit);
+  return cachedRelativeTimeFormat(locale).format(Math.round(seconds / divisor), unit);
+}
+
+// Day keys only need to be stable and comparable; they are never shown, so they use a fixed
+// locale (Gregorian calendar, Latin digits) regardless of the Kit locale.
+const KEY_LOCALE = "en-US";
+
+/** Calendar day of `date` in `timeZone` as `YYYY-MM-DD`. */
+function dayKey(date: Date, timeZone: string | undefined) {
+  const parts = cachedDateTimeFormat(KEY_LOCALE, { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+  const part = (type: string) => parts.find((entry) => entry.type === type)?.value ?? "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+/** The calendar day before `key`. Pure date arithmetic, so DST days of 23 or 25 hours cannot skew it. */
+function previousDayKey(key: string) {
+  const [year = 0, month = 1, day = 1] = key.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day - 1)).toISOString().slice(0, 10);
 }
 
 /** Shared activity row for Timeline and interleaved RecordCommentStream events; use as="div" outside a list. */
-export function TimelineItem({ event, as: Element = "li", now = new Date(), density = "compact" }: { event: TimelineEvent; as?: "li" | "div"; now?: Date; density?: "default" | "compact" }) {
+export function TimelineItem({ event, as: Element = "li", now = new Date(), density = "compact", timeZone, timeFormat = "relative", timeUnavailableLabel = "Time unavailable" }: {
+  event: TimelineEvent;
+  as?: "li" | "div";
+  now?: Date;
+  density?: "default" | "compact";
+  /** IANA zone for the absolute and time-of-day text. @default the browser zone @throws RangeError for an unknown zone: there is no silent fallback. */
+  timeZone?: string;
+  /** "relative" ("3 hours ago") or "time" (time of day; the day heading carries the date). @default "relative" */
+  timeFormat?: "relative" | "time";
+  /** Shown instead of the time when `createdAt` is not a valid date. Pass a translation for non-English UIs. @default "Time unavailable" */
+  timeUnavailableLabel?: string;
+}) {
+  const { locale } = useLocale();
   const tone = event.tone ?? "default";
   const leading = event.leading;
   const date = new Date(event.createdAt);
   const validDate = !Number.isNaN(date.getTime());
-  const absolute = validDate ? new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short" }).format(date) : "Time unavailable";
+  const absolute = validDate ? cachedDateTimeFormat(locale, { timeZone, dateStyle: "medium", timeStyle: "short" }).format(date) : timeUnavailableLabel;
+  const shownTime = validDate ? (timeFormat === "time" ? cachedDateTimeFormat(locale, { timeZone, timeStyle: "short" }).format(date) : relativeTime(date, now, locale)) : absolute;
   return <Element role={Element === "li" ? "listitem" : undefined} data-slot="timeline-item" data-tone={tone} className={cn("relative flex min-w-0 gap-2 border-l pl-3 text-body", density === "compact" ? "py-2" : "py-3", tone === "warning" ? "border-warning/25" : tone === "danger" ? "border-destructive/25" : "border-border-subtle")}>
     <span data-slot="timeline-marker" className={cn("mt-0.5 inline-flex size-4 shrink-0 items-center justify-center", tone === "warning" ? "text-warning" : tone === "danger" ? "text-destructive" : "text-foreground-tertiary")}>
       {leading?.kind === "avatar" ? <Avatar name={leading.name} src={leading.src} size="xs" className="size-4" /> : leading?.kind === "status" ? <StatusIcon category={leading.category} className="size-4 text-current" /> : <Icon as={leading?.kind === "bot" ? Bot : leading?.kind === "icon" ? leading.icon : Circle} className="text-current" />}
     </span>
     <div className="min-w-0 flex-1 space-y-0.5">
-      <div className="text-foreground">{event.actor ? <><span className="font-medium">{event.actor}</span>{" "}</> : null}{event.action}</div>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1 text-foreground">{event.actor ? <><span className="font-medium">{event.actor}</span>{" "}</> : null}{event.action}</div>
+        {event.trailing != null && event.trailing !== false ? <span data-slot="timeline-trailing" className="shrink-0 whitespace-nowrap tabular-nums text-body text-foreground">{event.trailing}</span> : null}
+      </div>
       {event.details ? <div data-slot="timeline-details" className="space-y-1 text-xs text-foreground-secondary">{event.details}</div> : null}
-      {validDate ? <Tooltip content={absolute}><Button variant="link" size="xs" className="h-auto p-0 font-normal text-foreground-tertiary"><time dateTime={event.createdAt} title={absolute} className="inline-block rounded-control text-xs text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{relativeTime(date, now)}</time></Button></Tooltip> : <span className="text-xs text-foreground-tertiary">{absolute}</span>}
+      {validDate ? <Tooltip content={absolute}><Button variant="link" size="xs" className="h-auto p-0 font-normal text-foreground-tertiary"><time dateTime={event.createdAt} title={absolute} className="inline-block rounded-control text-xs text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{shownTime}</time></Button></Tooltip> : <span className="text-xs text-foreground-tertiary">{absolute}</span>}
     </div>
   </Element>;
 }
 
 /** A compact activity list grouped by day. Use for event history; editable conversations belong in RecordCommentStream. */
-export function Timeline({ items, now = new Date(), limit = 5, density = "compact", "aria-label": label = "Activity", className }: { items: readonly TimelineEvent[]; now?: Date; limit?: number; density?: "default" | "compact"; "aria-label"?: string; className?: string }) {
+export function Timeline({ items, now = new Date(), limit = 5, density = "compact", timeZone, timeFormat = "relative", "aria-label": label = "Activity", earlierLabel = "Earlier", showMoreLabel = (hidden) => `Show ${hidden} more`, showLessLabel = "Show less", timeUnavailableLabel, className }: {
+  items: readonly TimelineEvent[];
+  now?: Date;
+  limit?: number;
+  density?: "default" | "compact";
+  /** IANA zone for day groups, "Today"/"Yesterday" (named in the Kit locale) and absolute times. @default the browser zone @throws RangeError for an unknown zone: there is no silent fallback. */
+  timeZone?: string;
+  /** "relative" ("3 hours ago") or "time" (time of day; the day heading already carries the date, for histories reviewed after the fact). @default "relative" */
+  timeFormat?: "relative" | "time";
+  "aria-label"?: string;
+  /** Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs. @default "Earlier" */
+  earlierLabel?: string;
+  /** Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs. @default (hidden) => `Show ${hidden} more` */
+  showMoreLabel?: (hidden: number) => string;
+  /** Text of the button that collapses the list back to `limit` events. Pass a translation for non-English UIs. @default "Show less" */
+  showLessLabel?: string;
+  /** Shown instead of the time for an event whose `createdAt` is not a valid date. Passed to every item. @default "Time unavailable" */
+  timeUnavailableLabel?: string;
+  className?: string;
+}) {
+  const { locale } = useLocale();
   const [expanded, setExpanded] = useState(false);
   const shown = expanded ? items : items.slice(0, limit);
   const hidden = Math.max(0, items.length - limit);
   const groups: { key: string; title: string; events: TimelineEvent[] }[] = [];
-  const today = now.toDateString();
-  const yesterday = new Date(now); yesterday.setDate(yesterday.getDate() - 1);
-  // Keep the caller's order: ledger sequence is more authoritative than a timestamp.
+  const titles = { sameYear: cachedDateTimeFormat(locale, { timeZone, month: "short", day: "numeric" }), otherYear: cachedDateTimeFormat(locale, { timeZone, month: "short", day: "numeric", year: "numeric" }) };
+  const today = dayKey(now, timeZone);
+  const yesterday = previousDayKey(today);
+  // Keep the caller's order: the recorded sequence is more authoritative than a timestamp.
   for (const event of shown) {
     const date = new Date(event.createdAt);
-    const key = Number.isNaN(date.getTime()) ? "unknown" : date.toDateString();
-    const title = key === today ? "Today" : key === yesterday.toDateString() ? "Yesterday" : key === "unknown" ? "Earlier" : new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", ...(date.getFullYear() !== now.getFullYear() ? { year: "numeric" } as const : {}) }).format(date);
+    const key = Number.isNaN(date.getTime()) ? "unknown" : dayKey(date, timeZone);
+    const title = key === today ? relativeDayTitle(locale, 0) : key === yesterday ? relativeDayTitle(locale, -1) : key === "unknown" ? earlierLabel : (key.slice(0, 4) === today.slice(0, 4) ? titles.sameYear : titles.otherYear).format(date);
     const last = groups.at(-1);
     if (last?.key === key) last.events.push(event); else groups.push({ key, title, events: [event] });
   }
   return <div role="list" data-slot="timeline" aria-label={label} className={cn("min-w-0 space-y-3", className)}>
     {groups.map((group, index) => <section role="group" key={`${group.key}:${index}`} aria-label={group.title}>
       <h4 className="mb-1 text-xs font-medium text-foreground-tertiary">{group.title}</h4>
-      <ol role="presentation">{group.events.map((event) => <TimelineItem key={event.id} event={event} now={now} density={density} />)}</ol>
+      <ol role="presentation">{group.events.map((event) => <TimelineItem key={event.id} event={event} now={now} density={density} timeZone={timeZone} timeFormat={timeFormat} timeUnavailableLabel={timeUnavailableLabel} />)}</ol>
     </section>)}
-    {hidden > 0 ? <Button variant="ghost" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)}>{expanded ? "Show less" : `Show ${hidden} more`}</Button> : null}
+    {hidden > 0 ? <Button variant="ghost" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)}>{expanded ? showLessLabel : showMoreLabel(hidden)}</Button> : null}
   </div>;
 }

@@ -219,6 +219,175 @@
       ]
     },
     {
+      "slug": "amount",
+      "component": "Amount",
+      "category": "data-display",
+      "status": "beta",
+      "description": "A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale.",
+      "docs": "A tabular, locale-aware number display for quantities, money and signed changes.\nUse in table cells, stats and summaries; use NumberField to edit a value.",
+      "whenToUse": [
+        "Money and quantities in tables, stats, timelines and summaries.",
+        "Signed changes: pass signDisplay=\"exceptZero\" and tone=\"sign\"."
+      ],
+      "whenNotToUse": [
+        "Editing a number — use NumberField.",
+        "A rail property pill — use PropertyValue.",
+        "Status words — use Badge or InlineStatus."
+      ],
+      "keyboard": [],
+      "tokens": [
+        "foreground",
+        "foreground-secondary",
+        "foreground-tertiary",
+        "primary-text",
+        "success",
+        "warning",
+        "destructive"
+      ],
+      "related": [
+        "StatCard",
+        "StatGroup",
+        "Breakdown",
+        "NumberField",
+        "Timeline"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "value": {
+          "type": "number",
+          "default": -1.5,
+          "step": 0.5
+        },
+        "signDisplay": {
+          "type": "select",
+          "options": [
+            "auto",
+            "exceptZero",
+            "always",
+            "never"
+          ],
+          "default": "exceptZero"
+        },
+        "tone": {
+          "type": "select",
+          "options": [
+            "default",
+            "secondary",
+            "primary",
+            "success",
+            "warning",
+            "danger",
+            "sign"
+          ],
+          "default": "sign"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/amount/amount.examples.tsx",
+      "examples": [
+        {
+          "name": "Signs and tones",
+          "code": "<Amount value={-1.5} signDisplay=\"exceptZero\" tone=\"sign\" />"
+        },
+        {
+          "name": "Money, percent and units",
+          "code": "<Amount value={48250} minorUnits format={{ style: \"currency\", currency: \"USD\" }} />  // $482.50"
+        },
+        {
+          "name": "In a stat and a table cell",
+          "code": "<StatCard label=\"Balance\" value={<Amount value={1234.5} format={{ style: \"currency\", currency: \"USD\" }} />} />\n<DataTable aria-label=\"Payments\" data={rows} columns={columns} columnAlign={{ value: \"end\" }} />"
+        },
+        {
+          "name": "Missing value",
+          "code": "<Amount value={null} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "number | null | undefined",
+          "required": true,
+          "description": "Major units by default. Null and undefined render fallback. Must be finite.",
+          "source": "kit"
+        },
+        {
+          "name": "accessibleLabel",
+          "type": "string",
+          "required": false,
+          "description": "Spoken replacement for the visible amount, or for the fallback when the value is empty.",
+          "source": "kit"
+        },
+        {
+          "name": "fallback",
+          "type": "ReactNode",
+          "required": false,
+          "default": "\"—\"",
+          "description": "Visible fallback for null or undefined values. A non-empty string fallback is also what screen readers hear.",
+          "source": "kit"
+        },
+        {
+          "name": "fallbackLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Not available\"",
+          "description": "Spoken text for the default, an empty string or a non-string fallback. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "format",
+          "type": "AmountFormat",
+          "required": false,
+          "description": "Intl formatting options. Decimal values default to two fraction digits.",
+          "source": "kit"
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "description": "BCP 47 locale override; defaults to KitProvider locale.",
+          "source": "kit"
+        },
+        {
+          "name": "minorUnits",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Treat value as an integer in currency minor units (integer cents input); requires currency style.",
+          "source": "kit"
+        },
+        {
+          "name": "signDisplay",
+          "type": "\"auto\" | \"exceptZero\" | \"always\" | \"never\"",
+          "required": false,
+          "default": "\"auto\"",
+          "description": "Controls whether plus and minus signs are shown.",
+          "source": "kit"
+        },
+        {
+          "name": "tone",
+          "type": "AmountTone",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Text colour. \"sign\" follows the value's sign after rounding: success above zero, danger below, secondary for\na value that rounds to zero. It does not follow `signDisplay`, so `signDisplay=\"never\"` with `tone=\"sign\"`\nshows the magnitude and lets colour carry the direction (pair it with `accessibleLabel` for screen readers).",
+          "source": "kit"
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "description": "Quiet suffix for units Intl cannot name, such as \"pts\".",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "avatar",
       "component": "Avatar",
       "category": "data-display",
@@ -465,14 +634,14 @@
         },
         {
           "name": "tone",
-          "type": "\"neutral\" | \"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+          "type": "\"danger\" | \"info\" | \"neutral\" | \"primary\" | \"success\" | \"warning\"",
           "required": false,
           "description": "Colour role. Defaults to `neutral`.",
           "source": "kit"
         },
         {
           "name": "variant",
-          "type": "\"soft\" | \"outline\" | \"dot\"",
+          "type": "\"dot\" | \"outline\" | \"soft\"",
           "required": false,
           "description": "`soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot\n+ neutral label).",
           "source": "kit"
@@ -707,12 +876,116 @@
       ]
     },
     {
+      "slug": "breakdown",
+      "component": "Breakdown",
+      "category": "data-display",
+      "status": "beta",
+      "description": "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.",
+      "docs": "How a number is produced: labelled calculation lines with optional + − × ÷\noperators, quiet source details, subtotal rules and a result under a rule.\nOperators are spoken as words (\"minus 110\", \"equals −18\").\nUse DataTable with a footer for many comparable rows, PropertyGrid for record\nproperties and StatGroup for unrelated metrics.",
+      "whenToUse": [
+        "Totals that people must be able to check: invoices, proposals, statements.",
+        "Explaining a computed figure step by step."
+      ],
+      "whenNotToUse": [
+        "Many comparable rows — use DataTable with a footer.",
+        "Record properties — use PropertyGrid.",
+        "Unrelated headline metrics — use StatGroup."
+      ],
+      "keyboard": [],
+      "tokens": [
+        "foreground",
+        "foreground-secondary",
+        "foreground-tertiary",
+        "border",
+        "border-subtle"
+      ],
+      "related": [
+        "Amount",
+        "DataTable",
+        "PropertyGrid",
+        "StatGroup"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/components/breakdown/breakdown.examples.tsx",
+      "examples": [
+        {
+          "name": "Operators and result",
+          "code": "<Breakdown aria-label=\"Calculation\" lines={[{ id: \"a\", label: \"Delivered\", value: <Amount value={92} /> }, { id: \"b\", label: \"Goal\", operator: \"minus\", value: <Amount value={110} /> }]} result={{ id: \"r\", label: \"Balance\", value: <Amount value={-18} signDisplay=\"exceptZero\" tone=\"sign\" /> }} />"
+        },
+        {
+          "name": "Multiplication chain with subtotals",
+          "code": "<Breakdown aria-label=\"Payment\" subtotalAfter={[\"rate\"]} lines={lines} result={result} />"
+        },
+        {
+          "name": "Nested and muted lines",
+          "code": "<Breakdown aria-label=\"Working days\" lines={[{ id: \"off\", label: \"Days off\", operator: \"minus\", level: 1, value: <Amount value={2} /> }, { id: \"room\", label: \"Cap room\", muted: true, value: <Amount value={60} unit=\"pts\" /> }]} />"
+        },
+        {
+          "name": "Compact",
+          "code": "<Breakdown aria-label=\"Order total\" density=\"compact\" lines={lines} result={result} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": true,
+          "description": "Names the calculation for assistive technology (on the group that wraps the list).",
+          "source": "kit"
+        },
+        {
+          "name": "lines",
+          "type": "readonly BreakdownLine[]",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "density",
+          "type": "\"default\" | \"compact\"",
+          "required": false,
+          "default": "\"default\"",
+          "source": "kit"
+        },
+        {
+          "name": "operatorLabels",
+          "type": "Partial<Record<BreakdownOperator | \"result\", string>>",
+          "required": false,
+          "default": "{ plus: \"plus\", minus: \"minus\", times: \"times\", divide: \"divided by\", result: \"equals\" }",
+          "description": "Spoken operator words.",
+          "source": "kit"
+        },
+        {
+          "name": "result",
+          "type": "Omit<BreakdownLine, \"operator\" | \"level\">",
+          "required": false,
+          "description": "The result, under a rule, in semibold; spoken with \"equals\".",
+          "source": "kit"
+        },
+        {
+          "name": "subtotalAfter",
+          "type": "readonly string[]",
+          "required": false,
+          "description": "Intermediate results: line ids after which a hairline subtotal rule is drawn.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "button",
       "component": "Button",
       "category": "actions",
       "status": "stable",
       "description": "Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent.",
-      "docs": "The action primitive: pill-shaped, 32px by default, cobalt `primary`,\nsoft-tint `danger`.\n\nToggle: pass `aria-pressed` (true/false) for an on/off button such as a panel\ntoggle; the pressed state is styled and announced. Don't pair it with\n`aria-expanded` on the same button.\n\nRenders a native `<button>` driven by React Aria's `useButton`, with DOM\nprops merged in. That keeps it usable both inside React Aria triggers\n(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.",
+      "docs": "The action primitive: pill-shaped, 32px by default, cobalt `primary`,\nsoft-tint `danger`.\n\nToggle: pass `aria-pressed` (true/false) for an on/off button such as a panel\ntoggle; the pressed state is styled and announced. Don't pair it with\n`aria-expanded` on the same button.\n\nDisabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and\ntouch users can learn why an action is unavailable, instead of a dead native `disabled` button.\nIt then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:\nwrap it (for example in a `<span className=\"inline-flex\">`) where a parent styles or counts its direct\nchildren (`:last-child`, `divide-*`, `space-x-*`) or expects a single child element.\n\nRenders a native `<button>` driven by React Aria's `useButton`, with DOM\nprops merged in. That keeps it usable both inside React Aria triggers\n(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.",
       "whenToUse": [
         "The main action of a view or dialog (one primary per area).",
         "Secondary actions next to a primary one (secondary, outline or ghost).",
@@ -837,6 +1110,11 @@
           "code": "<Button loading>Saving</Button>\n<Button disabled>Disabled</Button>\n<Button href=\"/projects\">Open projects</Button>"
         },
         {
+          "name": "Disabled with a reason",
+          "description": "`disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.",
+          "code": "<Button disabled disabledReason=\"You can send another reminder in 5 hours.\">\n  Send reminder\n</Button>"
+        },
+        {
           "name": "Literal anatomy",
           "description": "Static component anatomy; bind events in the consuming app.",
           "code": "<HoldToConfirmButton variant=\"danger\">Delete draft</HoldToConfirmButton>"
@@ -849,6 +1127,13 @@
           "required": false,
           "default": "false",
           "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`.",
+          "source": "kit"
+        },
+        {
+          "name": "disabledReason",
+          "type": "string",
+          "required": false,
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`.",
           "source": "kit"
         },
         {
@@ -896,7 +1181,7 @@
         },
         {
           "name": "variant",
-          "type": "\"link\" | \"outline\" | \"primary\" | \"danger\" | \"secondary\" | \"ghost\"",
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"link\"",
           "required": false,
           "default": "\"primary\"",
           "source": "kit"
@@ -1056,7 +1341,7 @@
         },
         {
           "name": "visibleMonths",
-          "type": "3 | 1 | 2",
+          "type": "1 | 2 | 3",
           "required": false,
           "default": "1",
           "description": "Months shown side by side (1–3). Default 1.",
@@ -1180,6 +1465,16 @@
           "code": "<Callout tone=\"info\" title=\"Preview available\" onDismiss={dismiss} actions={<Button href={previewUrl}>Open preview</Button>}>Review the latest changes.</Callout>"
         },
         {
+          "name": "Long title in a narrow container",
+          "description": "Titles wrap rather than truncate. Below the sm container width the actions move to their own line under the title, primary last.",
+          "code": "<Callout tone=\"warning\" density=\"compact\" title=\"Classify this report as a bug or new scope before it is assigned to the team\" actions={<><Button variant=\"secondary\" size=\"sm\">Not now</Button><Button size=\"sm\">Review</Button></>} />"
+        },
+        {
+          "name": "Narrow container with every control",
+          "description": "Actions, details toggle and dismiss stay in one group in reading order; below the sm container width the group takes its own line under the title.",
+          "code": "<Callout tone=\"warning\" density=\"compact\" collapsible onDismiss={dismiss} title=\"Classify this report as a bug or new scope before it is assigned to the team\" actions={<><Button variant=\"secondary\" size=\"sm\">Not now</Button><Button size=\"sm\">Review</Button></>}>Bugs go to the repair queue.</Callout>"
+        },
+        {
           "name": "Transition requirements · collapsed",
           "code": "<Callout tone=\"warning\" collapsible defaultExpanded={false} title=\"Ready for QA Review — 2 to go\" summary={<ChecklistProgress {...getChecklistSummary(requirements)} />}>\n  <Checklist items={requirements} grouped />\n</Callout>"
         },
@@ -1207,6 +1502,14 @@
           "source": "kit"
         },
         {
+          "name": "collapseLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Hide details\"",
+          "description": "Accessible name of the disclosure button while the details are shown (it collapses them). Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
           "name": "collapsible",
           "type": "boolean",
           "required": false,
@@ -1229,6 +1532,22 @@
           "name": "description",
           "type": "ReactNode",
           "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "dismissLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Dismiss message\"",
+          "description": "Accessible name of the dismiss button. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "expandLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Show details\"",
+          "description": "Accessible name of the disclosure button while the details are hidden (it expands them). Pass a translation for non-English UIs.",
           "source": "kit"
         },
         {
@@ -1380,7 +1699,7 @@
       "props": [
         {
           "name": "accent",
-          "type": "{ color: string; width?: 3 | 2; }",
+          "type": "{ color: string; width?: 2 | 3; }",
           "required": false,
           "description": "Stored entity-identification edge. Width 2 or 3 uses the existing border scale.",
           "source": "kit"
@@ -1660,7 +1979,7 @@
         },
         {
           "name": "validate",
-          "type": "((value: boolean) => true | ValidationError)",
+          "type": "((value: boolean) => ValidationError | true)",
           "required": false,
           "description": "A function that returns an error message if a given value is invalid.\nValidation errors are displayed to the user when the form is submitted\nif `validationBehavior=\"native\"`. For realtime validation, use the `isInvalid`\nprop instead.",
           "source": "react-aria"
@@ -2032,7 +2351,7 @@
         },
         {
           "name": "validate",
-          "type": "((value: ComboBoxValidationValue<\"single\">) => true | ValidationError)",
+          "type": "((value: ComboBoxValidationValue<\"single\">) => ValidationError | true)",
           "required": false,
           "description": "A function that returns an error message if a given value is invalid.\nValidation errors are displayed to the user when the form is submitted\nif `validationBehavior=\"native\"`. For realtime validation, use the `isInvalid`\nprop instead.",
           "source": "react-aria"
@@ -2150,7 +2469,8 @@
       "description": "Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.",
       "whenToUse": [
         "Admin lists, reports and dense tabular data.",
-        "Sortable / paginated / selectable rows of records."
+        "Sortable / paginated / selectable rows of records.",
+        "Numeric reports: right-align amount columns with columnAlign and pin the totals row with footer + stickyFooter."
       ],
       "whenNotToUse": [
         "Work-item lists with inline property pickers — use ListView.",
@@ -2208,9 +2528,9 @@
           "code": "<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />"
         },
         {
-          "name": "Sticky ledger, row presses and loading",
-          "description": "Names, headers and totals stay visible while scrolling. Row presses retain modifier keys and the row element; totals are disabled. Loading and empty results retain headers.",
-          "code": "<DataTable aria-label=\"Ledger\" data={entriesWithTotals} columns={columns} stickyHeader scrollClassName=\"max-h-80\" stickyFirstColumn stickyBottomRowId=\"total\" hidePagination\n  isRowDisabled={(row) => row.id === \"total\"}\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title=\"No people found\" />} />"
+          "name": "Sticky totals, row presses and loading",
+          "description": "Names, headers and the totals row stay visible while scrolling; the amount column is right-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.",
+          "code": "<DataTable aria-label=\"Entries\" data={entries} columns={columns} stickyHeader scrollClassName=\"max-h-80\" stickyFirstColumn hidePagination\n  columnAlign={{ amount: \"end\" }} footer={[{ content: \"All entries\" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title=\"No people found\" />} />"
         },
         {
           "name": "URL-controlled rows",
@@ -2247,6 +2567,14 @@
           "source": "kit"
         },
         {
+          "name": "columnAlign",
+          "type": "Readonly<Partial<Record<string, DataTableAlign>>>",
+          "required": false,
+          "default": "\"start\"",
+          "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
+          "source": "kit"
+        },
+        {
           "name": "emptyState",
           "type": "ReactNode",
           "required": false,
@@ -2264,7 +2592,7 @@
           "name": "footer",
           "type": "readonly DataTableFooterCell[]",
           "required": false,
-          "description": "A totals row in the same grid, aligned to columns. Cell spans must sum to the column count.",
+          "description": "A totals row in the same grid, aligned to columns. Cell spans must sum to the column count.\nWith `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first\ndata column) stay in place while scrolling horizontally. One cell may span both pinned columns;\na cell that spans past them is not pinned and scrolls with the rest of the row.",
           "source": "kit"
         },
         {
@@ -2439,7 +2767,7 @@
           "name": "stickyBottomRowId",
           "type": "string",
           "required": false,
-          "description": "Pin a designated data row's cells at the bottom of the scroll area (for ledger totals).",
+          "description": "Pin a designated data row's cells at the bottom of the scroll area (for a total kept as a data row).",
           "source": "kit"
         },
         {
@@ -2448,6 +2776,14 @@
           "required": false,
           "default": "false",
           "description": "Pin the first data column and any selection column during horizontal scroll.",
+          "source": "kit"
+        },
+        {
+          "name": "stickyFooter",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName.",
           "source": "kit"
         },
         {
@@ -2733,7 +3069,7 @@
         },
         {
           "name": "validate",
-          "type": "((value: MappedDateValue<T>) => true | ValidationError)",
+          "type": "((value: MappedDateValue<T>) => ValidationError | true)",
           "required": false,
           "description": "A function that returns an error message if a given value is invalid.\nValidation errors are displayed to the user when the form is submitted\nif `validationBehavior=\"native\"`. For realtime validation, use the `isInvalid`\nprop instead.",
           "source": "react-aria"
@@ -2928,7 +3264,7 @@
         },
         {
           "name": "size",
-          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
+          "type": "\"full\" | \"lg\" | \"md\" | \"sm\" | \"xl\"",
           "required": false,
           "default": "\"md\"",
           "description": "Max width: sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding).",
@@ -3756,7 +4092,7 @@
       "props": [
         {
           "name": "icon",
-          "type": "\"search\" | \"info\" | LucideIcon | \"bell\" | \"check\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"circle-help\" | \"clipboard\" | \"file-te…",
+          "type": "LucideIcon | \"bell\" | \"check\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"circle-help\" | \"clipboard\" | \"file-text\" | \"flag\" | \"fold…",
           "required": true,
           "description": "Leading Lucide icon in a muted circle.",
           "source": "kit"
@@ -3783,7 +4119,7 @@
         },
         {
           "name": "actionVariant",
-          "type": "\"link\" | \"outline\" | \"primary\" | \"danger\" | \"secondary\" | \"ghost\"",
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"link\"",
           "required": false,
           "default": "\"primary\"",
           "description": "Quiet secondary actions suit record sections; pages default to primary.",
@@ -4227,14 +4563,14 @@
         },
         {
           "name": "name",
-          "type": "\"search\" | \"info\" | \"bell\" | \"check\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"circle-help\" | \"clipboard\" | \"file-text\" | \"flag\" …",
+          "type": "\"bell\" | \"check\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"circle-help\" | \"clipboard\" | \"file-text\" | \"flag\" | \"folder-kanban\" | …",
           "required": false,
           "description": "Registered Lucide kebab name for JSON composition. Supply name or as.",
           "source": "kit"
         },
         {
           "name": "size",
-          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+          "type": "\"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\"",
           "required": false,
           "default": "\"md\"",
           "description": "Optical size; md (16px) by default. Strokes are 1.25 / 1.5 / 1.75px.",
@@ -4242,7 +4578,7 @@
         },
         {
           "name": "tone",
-          "type": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"secondary\" | \"default\" | \"tertiary\"",
+          "type": "\"danger\" | \"default\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"tertiary\" | \"warning\"",
           "required": false,
           "default": "\"default\"",
           "description": "Semantic text colour; default uses foreground.",
@@ -4916,7 +5252,7 @@
         },
         {
           "name": "download",
-          "type": "string | boolean",
+          "type": "boolean | string",
           "required": false,
           "description": "Causes the browser to download the linked URL. A string may be provided to suggest a file name.\nSee [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download).",
           "source": "react-aria"
@@ -4972,7 +5308,7 @@
         },
         {
           "name": "render",
-          "type": "((props: DetailedHTMLProps<HTMLAttributes<HTMLSpanElement>, HTMLSpanElement> | DetailedHTMLProps<LinkWithRequiredHref, HTMLAnchorElement>, renderProps: LinkR…",
+          "type": "((props: DetailedHTMLProps<LinkWithRequiredHref, HTMLAnchorElement> | DetailedHTMLProps<HTMLAttributes<HTMLSpanElement>, HTMLSpanElement>, renderProps: LinkR…",
           "required": false,
           "description": "Overrides the default DOM element with a custom render function.\nThis allows rendering existing components with built-in styles and behaviors\nsuch as router links, animation libraries, and pre-styled components.\n\nNote: You can check if `'href' in props` in order to tell whether to render an `<a>` element.\n\nRequirements:\n\n- You must render the expected element type (e.g. if `<a>` is expected, you cannot render a\n  `<button>`).\n- Only a single root DOM element can be rendered (no fragments).\n- You must pass through props and ref to the underlying DOM element, merging with your own prop\n  as appropriate.",
           "source": "react-aria"
@@ -5079,7 +5415,7 @@
         },
         {
           "name": "defaultSelectedKeys",
-          "type": "Iterable<Key> | \"all\"",
+          "type": "\"all\" | Iterable<Key>",
           "required": false,
           "description": "The initial selected keys in the collection (uncontrolled).",
           "source": "react-aria"
@@ -5130,7 +5466,7 @@
         },
         {
           "name": "escapeKeyBehavior",
-          "type": "\"none\" | \"clearSelection\"",
+          "type": "\"clearSelection\" | \"none\"",
           "required": false,
           "default": "'clearSelection'",
           "description": "Whether pressing the escape key should clear selection in the grid list or not.\n\nMost experiences should not modify this option as it eliminates a keyboard user's ability to\neasily clear selection. Only use if the escape key is being handled externally or should not\ntrigger selection clearing contextually.",
@@ -5182,7 +5518,7 @@
         },
         {
           "name": "selectedKeys",
-          "type": "Iterable<Key> | \"all\"",
+          "type": "\"all\" | Iterable<Key>",
           "required": false,
           "description": "The currently selected keys in the collection (controlled).",
           "source": "react-aria"
@@ -5371,7 +5707,7 @@
         },
         {
           "name": "defaultSelectedKeys",
-          "type": "Iterable<Key> | \"all\"",
+          "type": "\"all\" | Iterable<Key>",
           "required": false,
           "description": "The initial selected keys in the collection (uncontrolled).",
           "source": "react-aria"
@@ -5399,7 +5735,7 @@
         },
         {
           "name": "escapeKeyBehavior",
-          "type": "\"none\" | \"clearSelection\"",
+          "type": "\"clearSelection\" | \"none\"",
           "required": false,
           "default": "'clearSelection'",
           "description": "Whether pressing the escape key should clear selection in the menu or not.\n\nMost experiences should not modify this option as it eliminates a keyboard user's ability to\neasily clear selection. Only use if the escape key is being handled externally or should not\ntrigger selection clearing contextually.",
@@ -5442,7 +5778,7 @@
         },
         {
           "name": "selectedKeys",
-          "type": "Iterable<Key> | \"all\"",
+          "type": "\"all\" | Iterable<Key>",
           "required": false,
           "description": "The currently selected keys in the collection (controlled).",
           "source": "react-aria"
@@ -5476,10 +5812,10 @@
       "category": "data-display",
       "status": "stable",
       "description": "Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns.",
-      "docs": "Thin single or stacked progress with named segment tooltips and an accessible\nfull breakdown. Hover a segment, Tab to the meter, or tap a segment for detail.\nUse for a known scale; show unavailable text when scope is unknown, and use\nSpinner for indeterminate work. Invalid or overflowing values throw RangeError.",
       "whenToUse": [
         "Known progress against a positive maximum.",
-        "Delivery states with fixed colors assigned by meaning."
+        "Delivery states with fixed colors assigned by meaning.",
+        "Progress toward a goal that can be exceeded, with reference ticks."
       ],
       "whenNotToUse": [
         "Unknown scope — show No scope yet.",
@@ -5499,6 +5835,7 @@
         "destructive",
         "foreground-quaternary",
         "foreground-tertiary",
+        "foreground",
         "background-active",
         "background",
         "ring",
@@ -5544,7 +5881,18 @@
         },
         {
           "name": "With legend",
-          "code": "<Meter label=\"Delivery\" value={4} max={10} segments={[{ id: \"done\", label: \"Deployed\", value: 4, tone: \"success\" }]} showLegend details=\"Verified delivery\" />"
+          "description": "A legend with token swatches under the track. valueFormat (here euros) formats every number; build it from the Kit locale inside a component, e.g. `const euros = useAmountFormatter({ format: { style: \"currency\", currency: \"EUR\", maximumFractionDigits: 0 } })`.",
+          "code": "<Meter label=\"Delivery\" value={4} max={10} segments={[{ id: \"done\", label: \"Deployed\", value: 4, tone: \"success\" }]} showLegend details=\"Verified delivery\" />\n// euros is a formatter in the Kit locale; create it inside your component:\n// const euros = useAmountFormatter({ format: { style: \"currency\", currency: \"EUR\", maximumFractionDigits: 0 } });\n<Meter label=\"Balance\" value={1200} max={2000} valueFormat={euros} valueText={`${euros(1200)} of ${euros(2000)}`}\n  segments={[{ id: \"paid\", label: \"Paid\", value: 1200, tone: \"success\" }, { id: \"due\", label: \"Due\", value: 450, tone: \"warning\" }]} />"
+        },
+        {
+          "name": "Target and markers",
+          "description": "Progress toward a goal line with ticks beyond it. Without max, the scale extends to the furthest mark; percentages are measured against the target.",
+          "code": "<Meter label=\"Monthly goal\" value={92} target={{ value: 110, label: \"Target\" }}\n  markers={[{ value: 130, label: \"Milestone 1\" }, { value: 150, label: \"Milestone 2\" }]}\n  segments={[{ id: \"done\", label: \"Done\", value: 92, tone: \"primary\" },\n             { id: \"planned\", label: \"Planned\", value: 24, tone: \"primary\", variant: \"projected\" }]}\n  valueText=\"92 of 110 · 18 to go\" />"
+        },
+        {
+          "name": "Over target",
+          "description": "Values may pass the target; the summary can exceed 100%. An explicit max still rejects overflow.",
+          "code": "<Meter label=\"Monthly goal\" value={138} target={{ value: 110, label: \"Target\" }}\n  markers={[{ value: 130, label: \"Milestone 1\" }, { value: 150, label: \"Milestone 2\" }]} showMarkLabels />"
         },
         {
           "name": "Sizes",
@@ -5586,11 +5934,34 @@
           "source": "kit"
         },
         {
+          "name": "markers",
+          "type": "readonly MeterMark[]",
+          "required": false,
+          "description": "Ticks on the scale, for example milestones beyond the target. Ids (or labels) must be unique.",
+          "source": "kit"
+        },
+        {
           "name": "max",
           "type": "number",
           "required": false,
           "default": "100",
-          "description": "Positive upper bound.",
+          "description": "Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to\nthe largest of target, value, segment total and markers, so progress past the target never throws.\nAn explicit max still throws on overflow.",
+          "source": "kit"
+        },
+        {
+          "name": "projectedLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"projected\"",
+          "description": "Word after a projected segment's label, shown in parentheses. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "remainderLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Not started\"",
+          "description": "Name of the unfilled part; \"Remaining\" when `target` is set.",
           "source": "kit"
         },
         {
@@ -5616,11 +5987,26 @@
           "source": "kit"
         },
         {
+          "name": "showMarkLabels",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, the legend (when shown) and accessible text.",
+          "source": "kit"
+        },
+        {
           "name": "size",
           "type": "\"sm\" | \"md\"",
           "required": false,
           "default": "\"md\"",
           "description": "Fill thickness: sm = 4px, md = 8px. Hover targets remain 16px tall.",
+          "source": "kit"
+        },
+        {
+          "name": "target",
+          "type": "MeterMark",
+          "required": false,
+          "description": "Goal line. Percentages in the summary, tooltip and breakdown are measured against it, so they can exceed 100%.",
           "source": "kit"
         },
         {
@@ -5635,6 +6021,22 @@
           "name": "trailing",
           "type": "ReactNode",
           "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "valueFormat",
+          "type": "((value: number) => string)",
+          "required": false,
+          "default": "KitProvider locale number format, up to 6 fraction digits",
+          "description": "Formats every number in the tooltip, legend and accessible text.",
+          "source": "kit"
+        },
+        {
+          "name": "valueOfLabel",
+          "type": "((value: string, total: string) => string)",
+          "required": false,
+          "default": "(value, total) => `${value} of ${total}`",
+          "description": "Joins an amount and the total it is measured against, both already formatted. Pass a translation for\nnon-English UIs.",
           "source": "kit"
         },
         {
@@ -5820,7 +6222,7 @@
       "props": [
         {
           "name": "align",
-          "type": "\"end\" | \"start\"",
+          "type": "\"start\" | \"end\"",
           "required": false,
           "default": "\"start\"",
           "description": "Right-align the number (amount columns).",
@@ -5856,7 +6258,7 @@
         },
         {
           "name": "inputMode",
-          "type": "\"search\" | \"text\" | \"none\" | \"numeric\" | \"tel\" | \"url\" | \"email\" | \"decimal\"",
+          "type": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\"",
           "required": false,
           "description": "Software keyboard on touch devices. Default: `decimal` when the format allows\nfractions, else `numeric` — chosen from the format, never the device, so the\nserver and the browser render the same attribute (React Aria's device-based\nchoice breaks hydration on phones and then sticks).",
           "source": "kit"
@@ -6005,7 +6407,7 @@
         },
         {
           "name": "validate",
-          "type": "((value: number) => true | ValidationError)",
+          "type": "((value: number) => ValidationError | true)",
           "required": false,
           "description": "A function that returns an error message if a given value is invalid.\nValidation errors are displayed to the user when the form is submitted\nif `validationBehavior=\"native\"`. For realtime validation, use the `isInvalid`\nprop instead.",
           "source": "react-aria"
@@ -6196,7 +6598,7 @@
         },
         {
           "name": "tone",
-          "type": "\"danger\" | \"default\"",
+          "type": "\"default\" | \"danger\"",
           "required": false,
           "source": "kit"
         }
@@ -7767,7 +8169,7 @@
         },
         {
           "name": "options",
-          "type": "(OptionSection | Option)[]",
+          "type": "(Option | OptionSection)[]",
           "required": true,
           "description": "Each option's leading is its value visual, shared by the closed chip and list.",
           "source": "kit"
@@ -8318,7 +8720,7 @@
         },
         {
           "name": "validate",
-          "type": "((value: string) => true | ValidationError)",
+          "type": "((value: string) => ValidationError | true)",
           "required": false,
           "description": "A function that returns an error message if a given value is invalid.\nValidation errors are displayed to the user when the form is submitted\nif `validationBehavior=\"native\"`. For realtime validation, use the `isInvalid`\nprop instead.",
           "source": "react-aria"
@@ -8590,7 +8992,7 @@
         },
         {
           "name": "size",
-          "type": "\"sm\" | \"md\" | \"record\"",
+          "type": "\"record\" | \"md\" | \"sm\"",
           "required": false,
           "default": "\"record\"",
           "source": "kit"
@@ -8969,7 +9371,7 @@
         },
         {
           "name": "enterKeyHint",
-          "type": "\"search\" | \"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"send\"",
+          "type": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\"",
           "required": false,
           "description": "An enumerated attribute that defines what action label or icon to preset for the enter key on\nvirtual keyboards. See\n[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint).",
           "source": "react-aria"
@@ -8983,7 +9385,7 @@
         },
         {
           "name": "inputMode",
-          "type": "\"search\" | \"text\" | \"none\" | \"numeric\" | \"tel\" | \"url\" | \"email\" | \"decimal\"",
+          "type": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\"",
           "required": false,
           "description": "Hints at the type of data that might be entered by the user while editing the element or its\ncontents. See\n[MDN](https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute).",
           "source": "react-aria"
@@ -9067,7 +9469,7 @@
         },
         {
           "name": "type",
-          "type": "\"search\" | \"text\" | (string & {}) | \"tel\" | \"url\" | \"email\" | \"password\"",
+          "type": "\"text\" | \"search\" | \"url\" | \"tel\" | \"email\" | \"password\" | (string & {})",
           "required": false,
           "default": "'search'",
           "description": "The type of input to render. See\n[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdeftype).",
@@ -9075,7 +9477,7 @@
         },
         {
           "name": "validate",
-          "type": "((value: string) => true | ValidationError)",
+          "type": "((value: string) => ValidationError | true)",
           "required": false,
           "description": "A function that returns an error message if a given value is invalid.\nValidation errors are displayed to the user when the form is submitted\nif `validationBehavior=\"native\"`. For realtime validation, use the `isInvalid`\nprop instead.",
           "source": "react-aria"
@@ -9469,7 +9871,7 @@
         },
         {
           "name": "validate",
-          "type": "((value: Key) => true | ValidationError)",
+          "type": "((value: Key) => ValidationError | true)",
           "required": false,
           "description": "A function that returns an error message if a given value is invalid.\nValidation errors are displayed to the user when the form is submitted\nif `validationBehavior=\"native\"`. For realtime validation, use the `isInvalid`\nprop instead.",
           "source": "react-aria"
@@ -9725,7 +10127,7 @@
         },
         {
           "name": "size",
-          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+          "type": "\"lg\" | \"md\" | \"sm\" | \"xl\"",
           "required": false,
           "default": "\"md\"",
           "description": "Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`.",
@@ -9916,7 +10318,7 @@
         },
         {
           "name": "variant",
-          "type": "\"table\" | \"block\" | \"list\" | \"card\" | \"stat\"",
+          "type": "\"block\" | \"list\" | \"table\" | \"card\" | \"stat\"",
           "required": false,
           "default": "\"block\"",
           "description": "Shape matching the loaded content.",
@@ -10538,7 +10940,7 @@
         },
         {
           "name": "variant",
-          "type": "\"outline\" | \"primary\" | \"secondary\" | \"ghost\"",
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\"",
           "required": false,
           "default": "\"primary\"",
           "description": "Button intent. Default: `primary`.",
@@ -10821,7 +11223,7 @@
       "props": [
         {
           "name": "category",
-          "type": "\"done\" | \"backlog\" | \"todo\" | \"in-progress\" | \"in-review\" | \"cancelled\" | \"blocked\"",
+          "type": "\"backlog\" | \"blocked\" | \"cancelled\" | \"done\" | \"in-progress\" | \"in-review\" | \"todo\"",
           "required": true,
           "source": "kit"
         },
@@ -11081,7 +11483,7 @@
         },
         {
           "name": "validate",
-          "type": "((value: boolean) => true | ValidationError)",
+          "type": "((value: boolean) => ValidationError | true)",
           "required": false,
           "description": "A function that returns an error message if a given value is invalid.\nValidation errors are displayed to the user when the form is submitted\nif `validationBehavior=\"native\"`. For realtime validation, use the `isInvalid`\nprop instead.",
           "source": "react-aria"
@@ -11289,10 +11691,11 @@
       "component": "Timeline",
       "category": "data-display",
       "status": "stable",
-      "description": "Compact activity events with day groups, small semantic markers, actor sentences and exact timestamps on focus or hover.",
+      "description": "Compact activity events with day groups, small semantic markers, actor sentences, an optional right-aligned value per row and exact timestamps on focus or hover.",
       "docs": "A compact activity list grouped by day. Use for event history; editable conversations belong in RecordCommentStream.",
       "whenToUse": [
         "Status changes, audit logs and activity dialogs.",
+        "A history where each row carries one signed value: pass trailing, plus timeZone and timeFormat=\"time\" for after-the-fact review.",
         "Use TimelineItem for events interleaved with comments."
       ],
       "whenNotToUse": [
@@ -11315,7 +11718,8 @@
         "Callout",
         "RecordDrawer",
         "StatusIcon",
-        "Avatar"
+        "Avatar",
+        "Amount"
       ],
       "subcomponents": [
         "TimelineItem"
@@ -11334,6 +11738,11 @@
           "code": "<Timeline items={events} limit={1} />"
         },
         {
+          "name": "Dated values per row",
+          "description": "One right-aligned value per row; day groups and times in an explicit zone.",
+          "code": "<Timeline items={entries} limit={entries.length} timeZone=\"Europe/Amsterdam\" timeFormat=\"time\" />"
+        },
+        {
           "name": "Literal history",
           "description": "Pass dated event objects directly; now defaults to the current time.",
           "code": "<Timeline items={[{ id: \"created\", actor: \"Ada\", action: \"created this item\", createdAt: \"2026-10-12T10:00:00Z\", leading: { kind: \"avatar\", name: \"Ada\" } }]} />"
@@ -11342,6 +11751,11 @@
           "name": "Literal event",
           "description": "Use as=div when embedding an event outside a list.",
           "code": "<TimelineItem as=\"div\" event={{ id: \"created\", actor: \"Ada\", action: \"created this item\", createdAt: \"2026-10-12T10:00:00Z\" }} />"
+        },
+        {
+          "name": "Dutch labels (nl-NL)",
+          "description": "Day titles and times follow the Kit locale (KitProvider locale). The strings the Kit cannot translate for you are props: pass each in your language.",
+          "code": "<Timeline items={events} limit={1}\n  earlierLabel=\"Eerder\"\n  showMoreLabel={(hidden) => `Toon nog ${hidden}`}\n  showLessLabel=\"Toon minder\"\n  timeUnavailableLabel=\"Tijd onbekend\" />"
         }
       ],
       "props": [
@@ -11371,6 +11785,14 @@
           "source": "kit"
         },
         {
+          "name": "earlierLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Earlier\"",
+          "description": "Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
           "name": "limit",
           "type": "number",
           "required": false,
@@ -11382,6 +11804,47 @@
           "type": "Date",
           "required": false,
           "default": "new Date()",
+          "source": "kit"
+        },
+        {
+          "name": "showLessLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Show less\"",
+          "description": "Text of the button that collapses the list back to `limit` events. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "showMoreLabel",
+          "type": "((hidden: number) => string)",
+          "required": false,
+          "default": "(hidden) => `Show ${hidden} more`",
+          "description": "Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "timeFormat",
+          "type": "\"relative\" | \"time\"",
+          "required": false,
+          "default": "\"relative\"",
+          "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact).",
+          "source": "kit"
+        },
+        {
+          "name": "timeUnavailableLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Time unavailable\"",
+          "description": "Shown instead of the time for an event whose `createdAt` is not a valid date. Passed to every item.",
+          "source": "kit"
+        },
+        {
+          "name": "timeZone",
+          "type": "string",
+          "required": false,
+          "default": "the browser zone",
+          "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" (named in the Kit locale) and absolute times.",
+          "throws": "RangeError for an unknown zone: there is no silent fallback.",
           "source": "kit"
         }
       ]

@@ -3,10 +3,12 @@
 import type { ReactNode } from "react";
 import type { Example, ExamplesMeta } from "../lib/examples";
 import * as alertDialogExamples from "../components/alert-dialog/alert-dialog.examples";
+import * as amountExamples from "../components/amount/amount.examples";
 import * as avatarExamples from "../components/avatar/avatar.examples";
 import * as badgeExamples from "../components/badge/badge.examples";
 import * as barChartExamples from "../components/bar-chart/bar-chart.examples";
 import * as breadcrumbsExamples from "../components/breadcrumbs/breadcrumbs.examples";
+import * as breakdownExamples from "../components/breakdown/breakdown.examples";
 import * as buttonExamples from "../components/button/button.examples";
 import * as calendarExamples from "../components/calendar/calendar.examples";
 import * as calloutExamples from "../components/callout/callout.examples";
@@ -95,10 +97,12 @@ export interface KitExamplesModule {
 /** slug → examples module, sorted by component name. */
 export const kitExamples: Record<string, KitExamplesModule> = {
   "alert-dialog": alertDialogExamples,
+  "amount": amountExamples,
   "avatar": avatarExamples,
   "badge": badgeExamples,
   "bar-chart": barChartExamples,
   "breadcrumbs": breadcrumbsExamples,
+  "breakdown": breakdownExamples,
   "button": buttonExamples,
   "calendar": calendarExamples,
   "callout": calloutExamples,

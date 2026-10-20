@@ -1,6 +1,6 @@
 # Timeline
 
-> Compact activity events with day groups, small semantic markers, actor sentences and exact timestamps on focus or hover.
+> Compact activity events with day groups, small semantic markers, actor sentences, an optional right-aligned value per row and exact timestamps on focus or hover.
 
 - Status: **stable**
 - Category: Data display
@@ -12,6 +12,7 @@ A compact activity list grouped by day. Use for event history; editable conversa
 ## When to use
 
 - Status changes, audit logs and activity dialogs.
+- A history where each row carries one signed value: pass trailing, plus timeZone and timeFormat="time" for after-the-fact review.
 - Use TimelineItem for events interleaved with comments.
 
 ## When not to use
@@ -32,8 +33,14 @@ A compact activity list grouped by day. Use for event history; editable conversa
 | `aria-label` | `string` |  |  |
 | `className` | `string` |  |  |
 | `density` | `"default" \| "compact"` | `"compact"` |  |
+| `earlierLabel` | `string` | `"Earlier"` | Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs. |
 | `limit` | `number` | `5` |  |
 | `now` | `Date` | `new Date()` |  |
+| `showLessLabel` | `string` | `"Show less"` | Text of the button that collapses the list back to `limit` events. Pass a translation for non-English UIs. |
+| `showMoreLabel` | `((hidden: number) => string)` | `` (hidden) => `Show ${hidden} more` `` | Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs. |
+| `timeFormat` | `"relative" \| "time"` | `"relative"` | "relative" ("3 hours ago") or "time" (time of day; the day heading already carries the date, for histories reviewed after the fact). |
+| `timeUnavailableLabel` | `string` | `"Time unavailable"` | Shown instead of the time for an event whose `createdAt` is not a valid date. Passed to every item. |
+| `timeZone` | `string` | `the browser zone` | IANA zone for day groups, "Today"/"Yesterday" (named in the Kit locale) and absolute times. **Throws:** RangeError for an unknown zone: there is no silent fallback. |
 
 ## Examples
 
@@ -47,6 +54,14 @@ A compact activity list grouped by day. Use for event history; editable conversa
 
 ```tsx
 <Timeline items={events} limit={1} />
+```
+
+### Dated values per row
+
+One right-aligned value per row; day groups and times in an explicit zone.
+
+```tsx
+<Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="time" />
 ```
 
 ### Literal history
@@ -65,6 +80,18 @@ Use as=div when embedding an event outside a list.
 <TimelineItem as="div" event={{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z" }} />
 ```
 
+### Dutch labels (nl-NL)
+
+Day titles and times follow the Kit locale (KitProvider locale). The strings the Kit cannot translate for you are props: pass each in your language.
+
+```tsx
+<Timeline items={events} limit={1}
+  earlierLabel="Eerder"
+  showMoreLabel={(hidden) => `Toon nog ${hidden}`}
+  showLessLabel="Toon minder"
+  timeUnavailableLabel="Tijd onbekend" />
+```
+
 ## Tokens
 
 - `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
@@ -80,6 +107,7 @@ Use as=div when embedding an event outside a list.
 - [RecordDrawer](/design/components/record-drawer.md)
 - [StatusIcon](/design/components/status-icon.md)
 - [Avatar](/design/components/avatar.md)
+- [Amount](/design/components/amount.md)
 
 ## Agent readiness
 
@@ -113,6 +141,10 @@ Use as=div when embedding an event outside a list.
           "details": {
             "x-kit": "node"
           },
+          "trailing": {
+            "x-kit": "node",
+            "description": "Right-aligned value on the first line (for example `<Amount signDisplay=\"exceptZero\" />`).\nRead by screen readers right after the sentence. Keep it short: it never wraps.\nRecordCommentStream event lines show it too, before the time."
+          },
           "leading": {
             "oneOf": [
               {
@@ -125,13 +157,13 @@ Use as=div when embedding an event outside a list.
                   "category": {
                     "type": "string",
                     "enum": [
-                      "done",
                       "backlog",
-                      "todo",
+                      "blocked",
+                      "cancelled",
+                      "done",
                       "in-progress",
                       "in-review",
-                      "cancelled",
-                      "blocked"
+                      "todo"
                     ]
                   }
                 },
@@ -225,9 +257,9 @@ Use as=div when embedding an event outside a list.
           "tone": {
             "type": "string",
             "enum": [
+              "default",
               "warning",
-              "danger",
-              "default"
+              "danger"
             ]
           }
         },
@@ -254,6 +286,38 @@ Use as=div when embedding an event outside a list.
       ],
       "default": "compact"
     },
+    "timeZone": {
+      "type": "string",
+      "description": "IANA zone for day groups, \"Today\"/\"Yesterday\" (named in the Kit locale) and absolute times. Throws: RangeError for an unknown zone: there is no silent fallback."
+    },
+    "timeFormat": {
+      "type": "string",
+      "enum": [
+        "relative",
+        "time"
+      ],
+      "description": "\"relative\" (\"3 hours ago\") or \"time\" (time of day; the day heading already carries the date, for histories reviewed after the fact).",
+      "default": "relative"
+    },
+    "earlierLabel": {
+      "type": "string",
+      "description": "Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs.",
+      "default": "Earlier"
+    },
+    "showMoreLabel": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs."
+    },
+    "showLessLabel": {
+      "type": "string",
+      "description": "Text of the button that collapses the list back to `limit` events. Pass a translation for non-English UIs.",
+      "default": "Show less"
+    },
+    "timeUnavailableLabel": {
+      "type": "string",
+      "description": "Shown instead of the time for an event whose `createdAt` is not a valid date. Passed to every item.",
+      "default": "Time unavailable"
+    },
     "className": {
       "type": "string"
     }
@@ -279,3 +343,4 @@ Use as=div when embedding an event outside a list.
 
 - `items[].leading.icon` — Function/render prop requires application code; it is not a literal or binding.
 - `now` — Date is a runtime object, not a JSON object.
+- `showMoreLabel` — Function/render prop requires application code; it is not a literal or binding.

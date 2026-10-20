@@ -1,5 +1,11 @@
 # @revido-llc/kit
 
+## 0.2.2
+
+### Patch Changes
+
+- b642e77: Tabs: add a `secondary` variant for second-level navigation.
+
 ## 0.2.1
 
 ### Patch Changes

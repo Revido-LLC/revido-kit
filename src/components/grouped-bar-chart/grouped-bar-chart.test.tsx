@@ -55,6 +55,21 @@ describe("GroupedBarChart", () => {
     ).toBeInTheDocument();
   });
 
+  it("clamps a loss bar to the baseline but reports the real figure", () => {
+    render(
+      <GroupedBarChart
+        data={[{ label: "Nov", values: { revenue: 9000, profit: -1500 } }]}
+        series={series}
+        aria-label="Loss month"
+        valueFormat={(value) => `$${value}`}
+      />,
+    );
+
+    expect(screen.getByRole("cell", { name: "$-1500" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Nov · Profit: $-1500" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /Profit \$-1500/ })).toBeInTheDocument();
+  });
+
   it("notifies when a category bar is pressed", () => {
     const onCategoryPress = vi.fn();
     render(

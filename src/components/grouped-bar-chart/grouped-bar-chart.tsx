@@ -51,10 +51,21 @@ function toneFor(series: GroupedBarChartSeries, index: number): GroupedBarChartT
   return (Math.min(index + 1, 5) as GroupedBarChartTone);
 }
 
+/** The supplied figure, or 0 when it is missing or not finite. */
+function reportedValue(raw: number | undefined): number {
+  return Number.isFinite(raw) ? (raw as number) : 0;
+}
+
+/** Bar length: negatives clamp to the baseline. Labels keep `reportedValue`. */
+function drawnValue(raw: number | undefined): number {
+  return Math.max(0, reportedValue(raw));
+}
+
 /**
  * Side-by-side bars for two or more series sharing a category axis (e.g. revenue
- * and profit by month). Prefer `BarChart` for a single series. Non-negative
- * values only — negatives clamp to the baseline; show the real figure in a table.
+ * and profit by month). Prefer `BarChart` for a single series. Bars draw
+ * non-negative values only — a negative bar clamps to the baseline, while its
+ * tooltip, accessible label and data table keep the real (negative) figure.
  */
 export function GroupedBarChart({
   data,
@@ -76,10 +87,7 @@ export function GroupedBarChart({
   const vertical = orientation === "vertical";
 
   const allValues = data.flatMap((category) =>
-    series.map((item) => {
-      const raw = category.values[item.key];
-      return Number.isFinite(raw) ? Math.max(0, raw as number) : 0;
-    }),
+    series.map((item) => drawnValue(category.values[item.key])),
   );
   const maximum = Math.max(0, ...allValues);
   const roughStep = maximum > 0 ? maximum / 4 : 1;
@@ -94,11 +102,7 @@ export function GroupedBarChart({
   const summary = data
     .map((category) => {
       const parts = series
-        .map((item) => {
-          const raw = category.values[item.key];
-          const value = Number.isFinite(raw) ? Math.max(0, raw as number) : 0;
-          return `${item.label} ${format(value)}`;
-        })
+        .map((item) => `${item.label} ${format(reportedValue(category.values[item.key]))}`)
         .join(", ");
       return `${category.label}: ${parts}`;
     })
@@ -110,11 +114,10 @@ export function GroupedBarChart({
     seriesIndex: number,
     categoryHighlighted: boolean,
   ) {
-    const raw = category.values[item.key];
-    const value = Number.isFinite(raw) ? Math.max(0, raw as number) : 0;
+    const value = drawnValue(category.values[item.key]);
     const percentage = `${(value / axisMaximum) * 100}%`;
     const tone = TONE_CLASS[toneFor(item, seriesIndex)];
-    const description = `${category.label} · ${item.label}: ${format(value)}`;
+    const description = `${category.label} · ${item.label}: ${format(reportedValue(category.values[item.key]))}`;
 
     return (
       <Tooltip key={item.key} content={description} placement={vertical ? "top" : "right"}>
@@ -311,11 +314,9 @@ export function GroupedBarChart({
           {data.map((category, index) => (
             <tr key={`${category.label}-${index}`}>
               <th scope="row">{category.label}</th>
-              {series.map((item) => {
-                const raw = category.values[item.key];
-                const value = Number.isFinite(raw) ? Math.max(0, raw as number) : 0;
-                return <td key={item.key}>{format(value)}</td>;
-              })}
+              {series.map((item) => (
+                <td key={item.key}>{format(reportedValue(category.values[item.key]))}</td>
+              ))}
             </tr>
           ))}
         </tbody>

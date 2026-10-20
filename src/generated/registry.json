@@ -4423,7 +4423,7 @@
       "category": "data-display",
       "status": "beta",
       "description": "Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month).",
-      "docs": "Side-by-side bars for two or more series sharing a category axis (e.g. revenue\nand profit by month). Prefer `BarChart` for a single series. Non-negative\nvalues only — negatives clamp to the baseline; show the real figure in a table.",
+      "docs": "Side-by-side bars for two or more series sharing a category axis (e.g. revenue\nand profit by month). Prefer `BarChart` for a single series. Bars draw\nnon-negative values only — a negative bar clamps to the baseline, while its\ntooltip, accessible label and data table keep the real (negative) figure.",
       "whenToUse": [
         "Compare two related measures across the same categories.",
         "Month or stage sequences where a single BarChart cannot show both series."

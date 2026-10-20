@@ -8,8 +8,9 @@
 - Live docs: /design/components/grouped-bar-chart
 
 Side-by-side bars for two or more series sharing a category axis (e.g. revenue
-and profit by month). Prefer `BarChart` for a single series. Non-negative
-values only — negatives clamp to the baseline; show the real figure in a table.
+and profit by month). Prefer `BarChart` for a single series. Bars draw
+non-negative values only — a negative bar clamps to the baseline, while its
+tooltip, accessible label and data table keep the real (negative) figure.
 
 ## When to use
 

@@ -412,6 +412,12 @@
       "description": "Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction."
     },
     {
+      "name": "stacked-bar-chart",
+      "type": "registry:ui",
+      "title": "StackedBarChart",
+      "description": "One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month)."
+    },
+    {
       "name": "stat-card",
       "type": "registry:ui",
       "title": "StatCard",

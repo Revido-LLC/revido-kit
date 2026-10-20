@@ -414,6 +414,12 @@
         "description": "Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction."
       },
       {
+        "name": "stacked-bar-chart",
+        "type": "registry:ui",
+        "title": "StackedBarChart",
+        "description": "One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month)."
+      },
+      {
         "name": "stat-card",
         "type": "registry:ui",
         "title": "StatCard",
@@ -1204,6 +1210,7 @@
       ],
       "registryDependencies": [
         "bar-chart",
+        "stacked-bar-chart",
         "stat-card",
         "tooltip"
       ],
@@ -2387,6 +2394,35 @@
         "status": "beta",
         "docs": "/design/components/split-button",
         "import": "import { SplitButton } from \"@revido-llc/kit\";"
+      }
+    },
+    "stacked-bar-chart": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stacked-bar-chart",
+      "type": "registry:ui",
+      "title": "StackedBarChart",
+      "description": "One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month).",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "grouped-bar-chart",
+        "bar-chart",
+        "stat-card",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/stacked-bar-chart.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/stacked-bar-chart\nimport { StackedBarChart } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <StackedBarChart\n      data={[{ label: \"Oct\", values: { profit: 15661, expenses: 2400 } }]}\n      series={[\n        { id: \"profit\", label: \"Profit\", tone: 1 },\n        { id: \"expenses\", label: \"Expenses\", tone: 4 },\n      ]}\n      highlight=\"Oct\"\n    />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/stacked-bar-chart",
+        "import": "import { StackedBarChart } from \"@revido-llc/kit\";"
       }
     },
     "stat-card": {

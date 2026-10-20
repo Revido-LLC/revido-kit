@@ -20,7 +20,7 @@ tooltip, accessible label and data table keep the real (negative) figure.
 ## When not to use
 
 - A single series — use BarChart.
-- Stacked composition of a whole — not supported.
+- Parts of one whole (revenue split into profit and expenses) — use StackedBarChart.
 - Negative values — clamp to the baseline and show the real figure in a table.
 
 ## Keyboard
@@ -96,6 +96,7 @@ Static component anatomy; bind onCategoryPress in the consuming app.
 ## Related
 
 - [BarChart](/design/components/bar-chart.md)
+- [StackedBarChart](/design/components/stacked-bar-chart.md)
 - [StatCard](/design/components/stat-card.md)
 - [Tooltip](/design/components/tooltip.md)
 

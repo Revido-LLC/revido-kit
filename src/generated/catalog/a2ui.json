@@ -15318,6 +15318,101 @@
       ],
       "description": "Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction."
     },
+    "StackedBarChart": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "label",
+              "values"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Categories in axis order. Each holds one value per series `id`."
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Key into each category's `values` map. Named `id`, not `key`: the Kit\nmanifest blocks `key` (React's reserved prop) at every depth, so a JSON\nspec could not set it."
+              },
+              "label": {
+                "type": "string",
+                "description": "Legend / tooltip / table column label."
+              },
+              "tone": {
+                "type": "number",
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "description": "Maps to `bg-chart-{n}`. Defaults by series order (1, 2, …)."
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Segments of each bar, in drawing order: from the baseline outward."
+        },
+        "orientation": {
+          "type": "string",
+          "enum": [
+            "vertical",
+            "horizontal"
+          ],
+          "description": "Vertical for short sequences; horizontal when category labels are long.",
+          "default": "vertical"
+        },
+        "valueFormat": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Formats axis ticks, totals, tooltips and the accessible table."
+        },
+        "highlight": {
+          "type": "string",
+          "description": "Category label to emphasize; the other bars dim. Defaults to none."
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "data",
+        "series"
+      ],
+      "description": "One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month)."
+    },
     "StatCard": {
       "type": "object",
       "properties": {

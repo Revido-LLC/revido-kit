@@ -8,6 +8,7 @@ export * from "./avatar";
 export * from "./badge";
 export * from "./bar-chart";
 export * from "./grouped-bar-chart";
+export * from "./stacked-bar-chart";
 export * from "./breadcrumbs";
 export * from "./breakdown";
 export * from "./button";

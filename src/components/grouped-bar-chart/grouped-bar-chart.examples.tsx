@@ -36,7 +36,7 @@ export const { meta, examples } = defineExamples(
     ],
     whenNotToUse: [
       "A single series — use BarChart.",
-      "Stacked composition of a whole — not supported.",
+      "Parts of one whole (revenue split into profit and expenses) — use StackedBarChart.",
       "Negative values — clamp to the baseline and show the real figure in a table.",
     ],
     keyboard: [
@@ -45,7 +45,7 @@ export const { meta, examples } = defineExamples(
       "Escape — dismiss the tooltip",
     ],
     tokens: ["chart-1", "chart-2", "border-subtle", "foreground-tertiary", "ring"],
-    related: ["BarChart", "StatCard", "Tooltip"],
+    related: ["BarChart", "StackedBarChart", "StatCard", "Tooltip"],
     preview: () => (
       <GroupedBarChart
         data={months}

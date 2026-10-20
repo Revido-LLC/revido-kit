@@ -68,6 +68,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [Meter](/design/components/meter.md): Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns.
 - [Option](/design/components/option.md): One semantic option model and renderer for labels, leading visuals, descriptions, shortcuts and selection across Kit controls.
 - [PropertyValue](/design/components/property-value.md): Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual.
+- [StackedBarChart](/design/components/stacked-bar-chart.md) [beta]: One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month).
 - [StatCard](/design/components/stat-card.md): Labelled metric on a Card — pipeline totals, forecast, overdue counts.
 - [StatGroup](/design/components/stat-group.md): Equal compact metric tiles on one surface, with values above labels and source hints.
 - [StatusIcon](/design/components/status-icon.md): Workflow status glyph with per-status hue and position fill; StatusLabel adds its name.

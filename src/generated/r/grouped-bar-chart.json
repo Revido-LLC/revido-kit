@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "bar-chart",
+    "stacked-bar-chart",
     "stat-card",
     "tooltip"
   ],

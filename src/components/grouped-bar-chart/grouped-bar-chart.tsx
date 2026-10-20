@@ -4,9 +4,17 @@ import type { HTMLAttributes, Ref } from "react";
 import { useLocale } from "react-aria";
 import { Button as AriaButton } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import {
+  CHART_TONE_CLASS,
+  chartAxis,
+  chartToneFor,
+  drawnValue,
+  reportedValue,
+  type ChartTone,
+} from "../../lib/chart-scale";
 import { Tooltip } from "../tooltip/tooltip";
 
-export type GroupedBarChartTone = 1 | 2 | 3 | 4 | 5;
+export type GroupedBarChartTone = ChartTone;
 
 export interface GroupedBarChartSeries {
   /**
@@ -42,29 +50,6 @@ export interface GroupedBarChartProps extends HTMLAttributes<HTMLDivElement> {
   onCategoryPress?: (label: string) => void;
 }
 
-const TONE_CLASS: Record<GroupedBarChartTone, { solid: string; muted: string }> = {
-  1: { solid: "bg-chart-1", muted: "bg-chart-1/45" },
-  2: { solid: "bg-chart-2", muted: "bg-chart-2/45" },
-  3: { solid: "bg-chart-3", muted: "bg-chart-3/45" },
-  4: { solid: "bg-chart-4", muted: "bg-chart-4/45" },
-  5: { solid: "bg-chart-5", muted: "bg-chart-5/45" },
-};
-
-function toneFor(series: GroupedBarChartSeries, index: number): GroupedBarChartTone {
-  if (series.tone) return series.tone;
-  return (Math.min(index + 1, 5) as GroupedBarChartTone);
-}
-
-/** The supplied figure, or 0 when it is missing or not finite. */
-function reportedValue(raw: number | undefined): number {
-  return Number.isFinite(raw) ? (raw as number) : 0;
-}
-
-/** Bar length: negatives clamp to the baseline. Labels keep `reportedValue`. */
-function drawnValue(raw: number | undefined): number {
-  return Math.max(0, reportedValue(raw));
-}
-
 /**
  * Side-by-side bars for two or more series sharing a category axis (e.g. revenue
  * and profit by month). Prefer `BarChart` for a single series. Bars draw
@@ -90,18 +75,9 @@ export function GroupedBarChart({
   const name = ariaLabel ?? title ?? "Grouped bar chart";
   const vertical = orientation === "vertical";
 
-  const allValues = data.flatMap((category) =>
-    series.map((item) => drawnValue(category.values[item.id])),
+  const { maximum, axisMaximum, ticks } = chartAxis(
+    data.flatMap((category) => series.map((item) => drawnValue(category.values[item.id]))),
   );
-  const maximum = Math.max(0, ...allValues);
-  const roughStep = maximum > 0 ? maximum / 4 : 1;
-  const magnitude = 10 ** Math.floor(Math.log10(roughStep));
-  const niceStep =
-    ([1, 2, 2.5, 5, 10].find((step) => step >= roughStep / magnitude) ?? 10) * magnitude;
-  const allInteger = allValues.every((value) => Number.isInteger(value));
-  const interval = allInteger ? Math.max(1, niceStep) : niceStep;
-  const axisMaximum = interval * 4;
-  const ticks = Array.from({ length: 5 }, (_, index) => interval * index);
 
   const summary = data
     .map((category) => {
@@ -120,7 +96,7 @@ export function GroupedBarChart({
   ) {
     const value = drawnValue(category.values[item.id]);
     const percentage = `${(value / axisMaximum) * 100}%`;
-    const tone = TONE_CLASS[toneFor(item, seriesIndex)];
+    const tone = CHART_TONE_CLASS[chartToneFor(item.tone, seriesIndex)];
     const description = `${category.label} · ${item.label}: ${format(reportedValue(category.values[item.id]))}`;
 
     return (
@@ -214,7 +190,7 @@ export function GroupedBarChart({
       <div role="img" aria-label={`${name}. ${summary}`} className="sr-only" />
       <div className="mb-3 flex flex-wrap gap-4 text-body text-foreground-secondary">
         {series.map((item, index) => {
-          const tone = TONE_CLASS[toneFor(item, index)];
+          const tone = CHART_TONE_CLASS[chartToneFor(item.tone, index)];
           return (
             <span key={item.id} className="inline-flex items-center gap-1.5">
               <span aria-hidden className={cn("size-2 rounded-sm", tone.solid)} />

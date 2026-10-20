@@ -330,6 +330,39 @@ describe("Tabs", () => {
     // React Aria builds the tab collection after the first commit; the hook picks it up via MutationObserver.
     const settle = () => act(async () => { await new Promise((resolve) => requestAnimationFrame(() => resolve(null))); });
 
+    it("renders secondary tabs without a pill track and moves the selected underline with the keyboard", async () => {
+      setup();
+      render(
+        <Tabs variant="secondary" defaultSelectedKey="overview">
+          <TabList aria-label="Sub-sections">
+            <Tab id="overview">Overview</Tab>
+            <Tab id="activity">Activity</Tab>
+          </TabList>
+        </Tabs>,
+      );
+      await settle();
+      await settle();
+      const list = screen.getByRole("tablist", { name: "Sub-sections" });
+      expect(list).toHaveClass("border-b", "border-border-subtle");
+      expect(list).not.toHaveClass("rounded-pill");
+      expect(list).not.toHaveClass("bg-background-sunken");
+      const overview = screen.getByRole("tab", { name: "Overview" });
+      expect(overview).toHaveAttribute("aria-selected", "true");
+      expect(overview).toHaveClass("text-foreground-secondary", "selected:text-foreground", "selected:font-medium", "h-control-compact", "focus-visible:ring-3");
+      expect(overview).not.toHaveClass("selected:bg-background-raised");
+      expect(indicator()).toHaveClass("bottom-0", "h-0.5!", "bg-foreground", "rounded-none", "shadow-none");
+      expect(indicator()?.style.width).toBe("70px");
+      act(() => overview.focus());
+      fireEvent.keyDown(overview, { key: "ArrowRight" });
+      const activity = screen.getByRole("tab", { name: "Activity" });
+      expect(activity).toHaveFocus();
+      expect(activity).toHaveAttribute("aria-selected", "true");
+      expect(overview).toHaveAttribute("aria-selected", "false");
+      await waitFor(() => expect(indicator()?.style.width).toBe("60px"));
+      expect(indicator()?.style.transform).toBe("translate(74px, 0px)");
+      expect(indicator()).toHaveClass("motion-reduce:transition-none");
+    });
+
     it("renders a decorative pill behind the selected tab and hands it the raised surface", async () => {
       setup();
       render(<Example />);

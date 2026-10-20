@@ -27,7 +27,8 @@ import { PageGutterBoundary } from "../page/page-gutter";
 
 type TabsSize = "sm" | "md";
 
-const SizeContext = createContext<TabsSize>("md");
+const SizeContext = createContext<{ size: TabsSize; variant: "primary" | "secondary" }>({ size: "md", variant: "primary" });
+const secondaryTabStyles = "rounded-none font-normal border-b-2 border-transparent selected:border-foreground group-data-pill/segments:selected:border-transparent hover:not-selected:bg-transparent selected:bg-transparent selected:font-medium selected:shadow-none";
 const SEGMENT_SELECTOR = '[data-slot="tab"]';
 const MORE_KEY = "__kit_tabs_more__";
 const OverflowContext = createContext<{
@@ -43,13 +44,17 @@ const OverflowContext = createContext<{
 export interface TabsProps extends Omit<AriaTabsProps, "className" | "orientation"> {
   /** `md` (default) is 32px tall like a control; `sm` 28px for toolbars and panels. */
   size?: TabsSize;
+  /** `secondary` is second-level navigation beneath primary tabs; never the only tab row. */
+  variant?: "primary" | "secondary";
   className?: string;
 }
 
 /**
  * Segmented tabs — the one tab system in the Kit: a pill track with the
  * selected tab raised. Switches between views of the same object (Overview /
- * Activity / Files) or filters a list. For alternate presentations of the
+ * Activity / Files) or filters a list. `secondary` is quiet second-level
+ * navigation beneath primary tabs (a month or sub-section switch); never use
+ * it as the only tab row. For alternate presentations of the
  * same data with no panels (Board / List), use SegmentedControl.
  *
  * Compose `TabList` + `Tab` (+ `TabPanel` when tabs swap content). Arrow keys
@@ -57,7 +62,7 @@ export interface TabsProps extends Omit<AriaTabsProps, "className" | "orientatio
  * `Tab` only when each tab is a URL; not for on/off settings (use Switch).
  * @whenToUse Up to ~7 primary sections; the rest go in More.
  */
-export function Tabs({ size = "md", className, selectedKey, defaultSelectedKey, onSelectionChange, ...props }: TabsProps) {
+export function Tabs({ size = "md", variant = "primary", className, selectedKey, defaultSelectedKey, onSelectionChange, ...props }: TabsProps) {
   const [uncontrolledKey, setUncontrolledKey] = useState(defaultSelectedKey);
   const [collapsed, setCollapsedKeys] = useState<Key[]>([]);
   const [isOpen, setOpen] = useState(false);
@@ -74,7 +79,7 @@ export function Tabs({ size = "md", className, selectedKey, defaultSelectedKey, 
   }, []);
   const overflow = useMemo(() => ({ selectedKey: key, select, collapsed, setCollapsed, triggerRef, isOpen, setOpen }), [key, select, collapsed, setCollapsed, isOpen]);
   return (
-    <SizeContext.Provider value={size}>
+    <SizeContext.Provider value={{ size, variant }}>
       <OverflowContext.Provider value={overflow}>
         <PageGutterBoundary>
           <AriaTabs data-slot="tabs" data-size={size} className={cn("flex min-w-0 flex-col gap-3", className)} selectedKey={key} onSelectionChange={select} {...props} />
@@ -148,8 +153,8 @@ function cancelDisabledPress(event: SyntheticEvent<HTMLElement>) {
 }
 
 /**
- * The pill track holding the `Tab`s. Needs an `aria-label`. The selected pill
- * slides between tabs (shared with SegmentedControl via `segment-indicator`).
+ * The track holding the `Tab`s. Needs an `aria-label`. The selected pill (or
+ * secondary underline) slides between tabs via `segment-indicator`.
  * Up to ~7 primary sections; the rest go in More. Use direct Tab children (or
  * an items render function) so trailing sections can move into the menu.
  */
@@ -159,7 +164,7 @@ export function TabList<T extends object>({ className, children, items, overflow
   const widths = useRef(new Map<Key, number>());
   const availableWidth = useRef(0);
   const menuId = useId();
-  const size = useContext(SizeContext);
+  const { size, variant } = useContext(SizeContext);
   const context = useContext(OverflowContext)!;
   const { triggerRef, isOpen, setOpen, setCollapsed } = context;
   const state = useContext(TabListStateContext);
@@ -184,7 +189,7 @@ export function TabList<T extends object>({ className, children, items, overflow
   const accessibleName = overflow?.["aria-label"] ?? "More sections";
   const showMore = menuItems.length > 0;
   const visibleTabs = tabs.filter((tab) => !collapsed.includes(tab));
-  const { box, animated } = useSegmentIndicator(trackRef, SEGMENT_SELECTOR, [size]);
+  const { box, animated } = useSegmentIndicator(trackRef, SEGMENT_SELECTOR, [size, variant]);
 
   useEffect(() => {
     const list = trackRef.current;
@@ -230,7 +235,7 @@ export function TabList<T extends object>({ className, children, items, overflow
     if (parent) observer.observe(parent);
     for (const segment of list.querySelectorAll(SEGMENT_SELECTOR)) observer.observe(segment);
     return () => observer.disconnect();
-  }, [tabs, explicit, selectedKey, setCollapsed, state, size, showMore, triggerRef]);
+  }, [tabs, explicit, selectedKey, setCollapsed, state, size, variant, showMore, triggerRef]);
 
   const close = () => {
     setOpen(false);
@@ -247,8 +252,8 @@ export function TabList<T extends object>({ className, children, items, overflow
     // track: React Aria's TabList only renders collection items as children.
     // `data-pill` tells the tabs (via `group-data-pill`) the pill now paints the raised surface.
     <div data-slot="tab-list-frame" data-pill={box ? "" : undefined} className="group/segments relative isolate w-fit min-w-0 max-w-full">
-      <SegmentIndicator box={box} animated={animated} slot="tab-indicator" />
-      <AriaTabList ref={trackRef} data-slot="tab-list" className={cn(segmentStyles.track, className)} {...props}>
+      <SegmentIndicator box={box && variant === "secondary" ? { ...box, y: 0 } : box} animated={animated} slot="tab-indicator" className={variant === "secondary" ? "top-auto bottom-0 h-0.5! rounded-none bg-foreground shadow-none" : undefined} />
+      <AriaTabList ref={trackRef} data-slot="tab-list" className={cn(variant === "secondary" ? "inline-flex w-fit max-w-full items-center gap-0.5 border-b border-border-subtle" : segmentStyles.track, className)} {...props}>
         {visibleTabs}
         {showMore ? (
           <Tab
@@ -286,7 +291,7 @@ export function TabList<T extends object>({ className, children, items, overflow
         ) : null}
       </AriaTabList>
       {!showMore ? (
-        <span ref={measureRef} aria-hidden="true" data-slot="tab-overflow-measure" className={cn(...segmentStyles.segment, segmentStyles.sizes[size], "pointer-events-none invisible absolute top-0 left-0")}>
+        <span ref={measureRef} aria-hidden="true" data-slot="tab-overflow-measure" className={cn(...segmentStyles.segment, variant === "secondary" && secondaryTabStyles, segmentStyles.sizes[size], "pointer-events-none invisible absolute top-0 left-0")}>
           {moreLabel}<ChevronDown />
         </span>
       ) : null}
@@ -331,11 +336,11 @@ export interface TabProps extends Omit<AriaTabProps, "className"> {
 
 /** One segment. `id` links it to the `TabPanel` with the same id. */
 export function Tab({ className, leading, children, ...props }: TabProps) {
-  const size = useContext(SizeContext);
+  const { size, variant } = useContext(SizeContext);
   return (
     <AriaTab
       data-slot="tab"
-      className={cn(...segmentStyles.segment, segmentStyles.sizes[size], className)}
+      className={cn(...segmentStyles.segment, variant === "secondary" && secondaryTabStyles, segmentStyles.sizes[size], className)}
       {...props}
     >
       {leading ? <OptionItemContent presentation="value" label={children as ReactNode} leading={leading} /> : children}

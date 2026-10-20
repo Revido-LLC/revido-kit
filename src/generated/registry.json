@@ -11677,13 +11677,15 @@
       "category": "navigation",
       "status": "stable",
       "description": "Section navigation with panels: nest Tab elements in a labelled TabList and matching TabPanel ids. Initialize defaultSelectedKey or control selectedKey/onSelectionChange.",
-      "docs": "Segmented tabs — the one tab system in the Kit: a pill track with the\nselected tab raised. Switches between views of the same object (Overview /\nActivity / Files) or filters a list. For alternate presentations of the\nsame data with no panels (Board / List), use SegmentedControl.\n\nCompose `TabList` + `Tab` (+ `TabPanel` when tabs swap content). Arrow keys\nmove between tabs. Not for page navigation between routes — pass `href` on\n`Tab` only when each tab is a URL; not for on/off settings (use Switch).",
+      "docs": "Segmented tabs — the one tab system in the Kit: a pill track with the\nselected tab raised. Switches between views of the same object (Overview /\nActivity / Files) or filters a list. `secondary` is quiet second-level\nnavigation beneath primary tabs (a month or sub-section switch); never use\nit as the only tab row. For alternate presentations of the\nsame data with no panels (Board / List), use SegmentedControl.\n\nCompose `TabList` + `Tab` (+ `TabPanel` when tabs swap content). Arrow keys\nmove between tabs. Not for page navigation between routes — pass `href` on\n`Tab` only when each tab is a URL; not for on/off settings (use Switch).",
       "whenToUse": [
         "Up to ~7 primary sections; the rest go in More.",
         "Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.",
+        "Use variant=\"secondary\" for second-level navigation beneath primary tabs, such as a month or sub-section switch.",
         "Use TabList overflow items for secondary sections when more than seven choices cannot fit."
       ],
       "whenNotToUse": [
+        "Never use the secondary variant as the only tab row.",
         "Choosing how the same data is presented (Board / List, Day / Week / Month) with no panels — use SegmentedControl.",
         "Navigating between unrelated pages — use the sidebar or links.",
         "On/off settings — use Switch."
@@ -11700,6 +11702,8 @@
         "background-raised",
         "shadow-card",
         "foreground-secondary",
+        "foreground",
+        "border-subtle",
         "radius-pill"
       ],
       "related": [
@@ -11726,6 +11730,11 @@
       "hasPreview": true,
       "source": "src/components/tabs/tabs.examples.tsx",
       "examples": [
+        {
+          "name": "Secondary navigation",
+          "description": "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
+          "code": "<Tabs defaultSelectedKey=\"month-close\">\n  <TabList aria-label=\"Finance sections\">\n    <Tab id=\"summary\">Summary</Tab>\n    <Tab id=\"month-close\">Month close</Tab>\n  </TabList>\n  <TabPanel id=\"summary\">Finance summary.</TabPanel>\n  <TabPanel id=\"month-close\">\n    <Tabs variant=\"secondary\" defaultSelectedKey=\"september\">\n      <TabList aria-label=\"Month close period\">\n        <Tab id=\"september\">September</Tab>\n        <Tab id=\"october\">October</Tab>\n      </TabList>\n      <TabPanel id=\"september\">September close.</TabPanel>\n      <TabPanel id=\"october\">October close.</TabPanel>\n    </Tabs>\n  </TabPanel>\n</Tabs>"
+        },
         {
           "name": "With overflow",
           "description": "More shares the segmented track and displays the active secondary section. The narrow example automatically moves trailing sections into its menu; the selected primary tab stays visible.",
@@ -11754,6 +11763,14 @@
           "required": false,
           "default": "\"md\"",
           "description": "`md` (default) is 32px tall like a control; `sm` 28px for toolbars and panels.",
+          "source": "kit"
+        },
+        {
+          "name": "variant",
+          "type": "\"primary\" | \"secondary\"",
+          "required": false,
+          "default": "\"primary\"",
+          "description": "`secondary` is second-level navigation beneath primary tabs; never the only tab row.",
           "source": "kit"
         },
         {

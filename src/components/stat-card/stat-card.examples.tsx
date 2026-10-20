@@ -2,11 +2,19 @@
 
 import { TrendingUp } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
-import { StatCard } from "./stat-card";
+import { StatCard, StatCardAction } from "./stat-card";
 
 export const { meta, examples } = defineExamples(
   {
-    preview: () => <StatCard label="Pipeline" value="$128k" detail="12 open deals" className="w-full" />,
+    preview: () => (
+      <StatCard
+        label="Receivables"
+        value="$73.5k"
+        detail="12 open"
+        action={<StatCardAction onPress={() => undefined}>View outstanding</StatCardAction>}
+        className="w-full"
+      />
+    ),
     component: "StatCard",
     category: "data-display",
     status: "stable",
@@ -15,16 +23,24 @@ export const { meta, examples } = defineExamples(
     whenNotToUse: [
       "Interactive cards that open a record — use Card variant=\"interactive\".",
       "Long prose or lists — StatCard is for one number.",
+      "Primary page actions — use Button, not StatCardAction.",
     ],
-    tokens: ["card", "foreground-tertiary", "radius-card", "shadow-card"],
-    related: ["Card", "PageSummary", "Badge"],
+    tokens: ["card", "foreground-tertiary", "primary-text", "radius-card", "shadow-card"],
+    related: ["Card", "PageSummary", "Badge", "Button", "StatCardAction"],
     controls: {
       label: { type: "text", default: "Pipeline" },
       value: { type: "text", default: "$128k" },
       detail: { type: "text", default: "12 open deals" },
     },
     playground: ({ label, value, detail }) => (
-      <StatCard label={label} value={value} detail={detail} icon={TrendingUp} className="w-56" />
+      <StatCard
+        label={label}
+        value={value}
+        detail={detail}
+        action={<StatCardAction onPress={() => undefined}>View pipeline</StatCardAction>}
+        icon={TrendingUp}
+        className="w-56"
+      />
     ),
   },
   [
@@ -39,6 +55,36 @@ export const { meta, examples } = defineExamples(
       ),
       code: `<StatCard label="Pipeline" value="$128k" detail="12 open" />
 <StatCard label="Won (MTD)" value="$42k" detail="+8%" valueClassName="text-success" />`,
+    },
+    {
+      name: "Aligned footer actions",
+      render: () => (
+        <div className="grid w-full max-w-2xl grid-cols-3 gap-3">
+          <StatCard
+            label="Receivables"
+            value="$73.5k"
+            detail="12 open"
+            action={<StatCardAction onPress={() => undefined}>View outstanding</StatCardAction>}
+          />
+          <StatCard
+            label="Paid"
+            value="$42k"
+            action={<StatCardAction onPress={() => undefined}>View paid</StatCardAction>}
+          />
+          <StatCard
+            label="Invoices"
+            value="18"
+            detail="Across filters"
+            action={<StatCardAction href="/dash/finance/invoices">View invoices</StatCardAction>}
+          />
+        </div>
+      ),
+      code: `<StatCard
+  label="Receivables"
+  value="$73.5k"
+  detail="12 open"
+  action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}
+/>`,
     },
   ],
 );

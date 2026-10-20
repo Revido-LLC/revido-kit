@@ -29,6 +29,9 @@ const DEFAULT_WIDTH_PX = 480;
 const MIN_WIDTH_PX = 320;
 const MAX_WIDTH_RATIO = 0.9;
 
+/** Matches the app shell inset when `--shell-inset` is set; falls back for Kit demos. */
+const PEEK_INSET = "var(--peek-inset, var(--shell-inset, 0px))";
+
 type OverlayState = NonNullable<ContextType<typeof OverlayTriggerStateContext>>;
 
 export interface PeekProps {
@@ -36,6 +39,8 @@ export interface PeekProps {
   isOpen?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
+  /** Fires after the close slide-out finishes. Keep the Peek mounted until then so exit motion can play. */
+  onExitComplete?: () => void;
   /** Accessible name when there is no PeekTitle. */
   "aria-label"?: string;
   /**
@@ -95,15 +100,17 @@ function usePeekState({
  * drag (or ←/→ on the handle) resizes it, width is remembered in a cookie,
  * Enter expands to full width when focus is inside.
  *
- * Compose with PeekHeader / PeekTitle / PeekBody / PeekFooter. Space opens a
- * peek from a list (app layer); Escape closes when focus is inside. For modal
- * forms use Sheet.
+ * Floats inset from the viewport like the dashboard content panel (`--shell-inset`
+ * / `--peek-inset`), with card radius and shadow — not flush full-bleed.
+ * Expanded mode keeps the same inset on all sides. Compose with PeekHeader /
+ * PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
  */
 export function Peek({
   children,
   isOpen,
   defaultOpen,
   onOpenChange,
+  onExitComplete,
   "aria-label": ariaLabel,
   widthCookie,
   defaultWidth = DEFAULT_WIDTH_PX,
@@ -182,24 +189,34 @@ export function Peek({
     document.addEventListener("pointerup", onUp);
   };
 
+  // Same spring for enter and exit so close mirrors open (slide from/to the right).
   const transition = reduceMotion ? { duration: 0 } : springs.panel;
-  const panelWidth = expanded ? "100%" : `${width}px`;
-  const style = { width: panelWidth, maxWidth: expanded ? "100%" : undefined } as CSSProperties;
+  const style = {
+    top: PEEK_INSET,
+    right: PEEK_INSET,
+    bottom: PEEK_INSET,
+    left: expanded ? PEEK_INSET : undefined,
+    width: expanded ? undefined : `${width}px`,
+    maxWidth: expanded ? undefined : `calc(100% - 2 * ${PEEK_INSET})`,
+  } as CSSProperties;
 
   if (!mounted) return null;
 
   return createPortal(
     <OverlayTriggerStateContext.Provider value={state}>
       <DialogDescriptionProvider value={value}>
-        <AnimatePresence>
+        <AnimatePresence onExitComplete={onExitComplete}>
           {state.isOpen ? (
             <m.div
               ref={panelRef}
               key="peek"
               data-slot="peek"
               data-expanded={expanded || undefined}
+              data-inset=""
               className={cn(
-                "fixed inset-y-0 right-0 z-drawer flex h-full max-w-full flex-col border-l border-border bg-popover text-body text-popover-foreground shadow-dialog outline-none",
+                "fixed z-drawer flex max-w-full flex-col overflow-hidden bg-popover text-body text-popover-foreground shadow-dialog outline-none",
+                "border border-border md:rounded-card",
+                "max-md:border-l max-md:border-y-0 max-md:border-r-0 max-md:rounded-none",
                 className,
               )}
               style={style}

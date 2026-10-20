@@ -28,6 +28,38 @@ describe("Peek", () => {
     );
     expect(screen.getByRole("separator", { name: "Resize peek" })).toBeTruthy();
   });
+
+  it("floats inset from the viewport with card chrome (not flush full-bleed)", () => {
+    render(
+      <Peek isOpen aria-label="Record">
+        <PeekBody>Details</PeekBody>
+      </Peek>,
+    );
+    const panel = document.querySelector('[data-slot="peek"]') as HTMLElement;
+    expect(panel).toBeTruthy();
+    expect(panel.hasAttribute("data-inset")).toBe(true);
+    expect(panel.className).toContain("md:rounded-card");
+    expect(panel.className).toContain("shadow-dialog");
+    expect(panel.style.top).toContain("shell-inset");
+    expect(panel.style.right).toContain("shell-inset");
+    expect(panel.style.bottom).toContain("shell-inset");
+  });
+
+  it("notifies onExitComplete after isOpen becomes false", async () => {
+    const onExitComplete = vi.fn();
+    const { rerender } = render(
+      <Peek isOpen onExitComplete={onExitComplete} aria-label="Record">
+        <PeekBody>Details</PeekBody>
+      </Peek>,
+    );
+    expect(document.querySelector('[data-slot="peek"]')).toBeTruthy();
+    rerender(
+      <Peek isOpen={false} onExitComplete={onExitComplete} aria-label="Record">
+        <PeekBody>Details</PeekBody>
+      </Peek>,
+    );
+    await vi.waitFor(() => expect(onExitComplete).toHaveBeenCalled());
+  });
 });
 
 describe("peekWidthFromCookie", () => {

@@ -100,7 +100,11 @@ export function CardAction({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-/** Main body of a Card. */
+/**
+ * Main body of a Card. Owns horizontal + bottom padding only (`px-6 pb-6`) so
+ * it sits flush under CardHeader. Prefer CardHeader + CardTitle for titled
+ * cards; if this is the first child (no CardHeader), pass `className="pt-6"`.
+ */
 export function CardContent({ className, ...props }: ComponentProps<"div">) {
   return <div data-slot="card-content" className={cn("px-6 pb-6", className)} {...props} />;
 }

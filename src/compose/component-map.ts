@@ -3,6 +3,7 @@ import { AlertDialog } from "../components/alert-dialog/alert-dialog";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../components/avatar/avatar";
 import { Badge } from "../components/badge/badge";
 import { BarChart } from "../components/bar-chart/bar-chart";
+import { GroupedBarChart } from "../components/grouped-bar-chart/grouped-bar-chart";
 import { Breadcrumbs } from "../components/breadcrumbs/breadcrumbs";
 import { Button } from "../components/button/button";
 import { HoldToConfirmButton } from "../components/button/hold-to-confirm-button";
@@ -76,7 +77,7 @@ import { Slider } from "../components/slider/slider";
 import { SortMenu } from "../components/sort-menu/sort-menu";
 import { Spinner } from "../components/spinner/spinner";
 import { SplitButton } from "../components/split-button/split-button";
-import { StatCard } from "../components/stat-card/stat-card";
+import { StatCard, StatCardAction } from "../components/stat-card/stat-card";
 import { StatusIcon, StatusLabel } from "../components/status-icon/status-icon";
 import { Switch } from "../components/switch/switch";
 import { Tab, TabList, TabPanel, Tabs } from "../components/tabs/tabs";
@@ -95,7 +96,7 @@ export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>
 /** Explicit Kit components; spec strings are keys in this map, never module paths. */
 export const componentMap: ComponentMap = Object.freeze({
   AlertDialog, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
-  Badge, BarChart, Breadcrumbs, Button, Calendar,
+  Badge, BarChart, Breadcrumbs, Button, Calendar, GroupedBarChart,
   Callout, Card, CardAction, CardContent, CardDescription,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,
   CheckboxIndicator, Checklist, ChecklistProgress, ColorPicker, ComboBox,
@@ -125,7 +126,7 @@ export const componentMap: ComponentMap = Object.freeze({
   SheetDescription, SheetFooter, SheetHeader, SheetTitle, Sidebar,
   SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem,
   SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, Skeleton,
-  Slider, SortMenu, Spinner, SplitButton, StatCard, StatGroup,
+  Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup,
   StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
   TabList, TabPanel, Tabs, TextField, Textarea,
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,

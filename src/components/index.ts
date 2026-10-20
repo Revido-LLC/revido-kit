@@ -6,6 +6,7 @@ export * from "./alert-dialog";
 export * from "./avatar";
 export * from "./badge";
 export * from "./bar-chart";
+export * from "./grouped-bar-chart";
 export * from "./breadcrumbs";
 export * from "./button";
 export * from "./calendar";

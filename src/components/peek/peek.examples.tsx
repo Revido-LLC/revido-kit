@@ -43,7 +43,8 @@ export const { meta, examples } = defineExamples(
     component: "Peek",
     category: "overlays",
     status: "stable",
-    description: "Non-modal record peek — resizable, cookie-persisted width, Enter expands full width.",
+    description:
+      "Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset.",
     whenToUse: [
       "Space-to-peek on a list row (details beside the list).",
       "Quick inspection of a record without leaving the page.",
@@ -57,7 +58,7 @@ export const { meta, examples } = defineExamples(
       "Escape — close when focus is inside",
       "← / → on resize handle — nudge width",
     ],
-    tokens: ["popover", "shadow-dialog", "z-drawer", "border"],
+    tokens: ["popover", "shadow-dialog", "z-drawer", "border", "rounded-card"],
     related: ["Sheet", "ListView", "EditableTitle", "Dialog"],
     subcomponents: [
       "PeekHeader",

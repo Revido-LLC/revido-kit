@@ -22,6 +22,7 @@ export interface BarChartProps extends HTMLAttributes<HTMLDivElement> {
  * A single-series comparison with thin cobalt bars, a zero baseline, keyboard
  * tooltips and a screen-reader data table. Use for distributions or sequences;
  * use StatCard for headline totals and avoid repeating the same totals here.
+ * For two+ series on the same categories, use `GroupedBarChart`.
  */
 export function BarChart({
   data,

@@ -33,7 +33,7 @@ tooltip, accessible label and data table keep the real (negative) figure.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `data` (required) | `readonly GroupedBarChartCategory[]` |  | Categories in axis order. Each holds one value per series key. |
+| `data` (required) | `readonly GroupedBarChartCategory[]` |  | Categories in axis order. Each holds one value per series `id`. |
 | `series` (required) | `readonly GroupedBarChartSeries[]` |  | Two or more series drawn side-by-side within each category. |
 | `highlight` | `string` |  | Category label to emphasize. Defaults to none. |
 | `onCategoryPress` | `((label: string) => void)` |  | Fired when a category group is activated (bar or category label). |
@@ -50,8 +50,8 @@ tooltip, accessible label and data table keep the real (negative) figure.
 <GroupedBarChart
   data={[{ label: "Oct", values: { revenue: 35000, profit: 11800 } }]}
   series={[
-    { key: "revenue", label: "Revenue", tone: 1 },
-    { key: "profit", label: "Profit", tone: 2 },
+    { id: "revenue", label: "Revenue", tone: 1 },
+    { id: "profit", label: "Profit", tone: 2 },
   ]}
   highlight="Oct"
 />
@@ -63,8 +63,8 @@ tooltip, accessible label and data table keep the real (negative) figure.
 <GroupedBarChart
   data={months}
   series={[
-    { key: "revenue", label: "Revenue", tone: 1 },
-    { key: "profit", label: "Profit", tone: 2 },
+    { id: "revenue", label: "Revenue", tone: 1 },
+    { id: "profit", label: "Profit", tone: 2 },
   ]}
   valueFormat={money}
   highlight="Oct"
@@ -101,7 +101,7 @@ Static component anatomy; bind onCategoryPress in the consuming app.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
 - Component entry: `@revido-llc/kit`
 
@@ -135,13 +135,17 @@ Static component anatomy; bind onCategoryPress in the consuming app.
         ],
         "additionalProperties": false
       },
-      "description": "Categories in axis order. Each holds one value per series key."
+      "description": "Categories in axis order. Each holds one value per series `id`."
     },
     "series": {
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "description": "Key into each category's `values` map. Named `id`, not `key`: the Kit\nmanifest blocks `key` (React's reserved prop) at every depth, so a JSON\nspec could not set it."
+          },
           "label": {
             "type": "string",
             "description": "Legend / tooltip / table column label."
@@ -159,6 +163,7 @@ Static component anatomy; bind onCategoryPress in the consuming app.
           }
         },
         "required": [
+          "id",
           "label"
         ],
         "additionalProperties": false
@@ -216,12 +221,11 @@ Static component anatomy; bind onCategoryPress in the consuming app.
 
 ## Candidates
 
-- `grouped-bar-chart/orientations` — Orientations (documented: Element props require an app binding or do not satisfy the exported props schema.)
+- `grouped-bar-chart/orientations` — Orientations
 
 ## Unsupported props
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
-- `series[].key` — DOM escape hatches and mounted references are not settable manifest props.
 - `valueFormat` — Function/render prop requires application code; it is not a literal or binding.
 - `onCategoryPress` — Event handlers are not settable props; use component events/actions with an app binding.

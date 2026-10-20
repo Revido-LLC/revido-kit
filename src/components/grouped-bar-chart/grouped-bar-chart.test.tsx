@@ -11,8 +11,8 @@ const months = [
 ];
 
 const series = [
-  { key: "revenue", label: "Revenue", tone: 1 as const },
-  { key: "profit", label: "Profit", tone: 2 as const },
+  { id: "revenue", label: "Revenue", tone: 1 as const },
+  { id: "profit", label: "Profit", tone: 2 as const },
 ];
 
 afterEach(cleanup);

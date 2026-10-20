@@ -8338,13 +8338,17 @@
               ],
               "additionalProperties": false
             },
-            "description": "Categories in axis order. Each holds one value per series key."
+            "description": "Categories in axis order. Each holds one value per series `id`."
           },
           "series": {
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Key into each category's `values` map. Named `id`, not `key`: the Kit\nmanifest blocks `key` (React's reserved prop) at every depth, so a JSON\nspec could not set it."
+                },
                 "label": {
                   "type": "string",
                   "description": "Legend / tooltip / table column label."
@@ -8362,6 +8366,7 @@
                 }
               },
               "required": [
+                "id",
                 "label"
               ],
               "additionalProperties": false
@@ -25392,6 +25397,44 @@
                 }
               ],
               "value": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "grouped-bar-chart/orientations",
+      "description": "Orientations",
+      "spec": {
+        "kitVersion": "0.2.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "GroupedBarChart",
+            "props": {
+              "data": [
+                {
+                  "label": "Oct",
+                  "values": {
+                    "revenue": 35000,
+                    "profit": 11800
+                  }
+                }
+              ],
+              "series": [
+                {
+                  "id": "revenue",
+                  "label": "Revenue",
+                  "tone": 1
+                },
+                {
+                  "id": "profit",
+                  "label": "Profit",
+                  "tone": 2
+                }
+              ],
+              "highlight": "Oct"
             }
           }
         }

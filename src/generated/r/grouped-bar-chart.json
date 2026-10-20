@@ -16,7 +16,7 @@
     {
       "path": "components/grouped-bar-chart.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/grouped-bar-chart\nimport { GroupedBarChart } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <GroupedBarChart\n      data={[{ label: \"Oct\", values: { revenue: 35000, profit: 11800 } }]}\n      series={[\n        { key: \"revenue\", label: \"Revenue\", tone: 1 },\n        { key: \"profit\", label: \"Profit\", tone: 2 },\n      ]}\n      highlight=\"Oct\"\n    />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/grouped-bar-chart\nimport { GroupedBarChart } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <GroupedBarChart\n      data={[{ label: \"Oct\", values: { revenue: 35000, profit: 11800 } }]}\n      series={[\n        { id: \"revenue\", label: \"Revenue\", tone: 1 },\n        { id: \"profit\", label: \"Profit\", tone: 2 },\n      ]}\n      highlight=\"Oct\"\n    />\n  );\n}\n"
     }
   ],
   "meta": {

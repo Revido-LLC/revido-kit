@@ -62,6 +62,12 @@ describe("KitRenderer", () => {
     expect(screen.getByRole("img", { name: "Inbox" })).toHaveAttribute("data-slot", "icon");
   });
 
+  it("renders GroupedBarChart values from a manifest-validated JSON spec", () => {
+    render(<KitRenderer manifest={publishedManifest} spec={{ kitVersion: publishedManifest.kitVersion, schemaVersion: 1, root: "chart", elements: { chart: { type: "GroupedBarChart", props: { "aria-label": "Revenue and profit", data: [{ label: "Oct", values: { revenue: 1200, profit: 300 } }], series: [{ id: "revenue", label: "Revenue" }, { id: "profit", label: "Profit" }] } } } }} />);
+    expect(screen.getByRole("cell", { name: "1,200" })).toBeInTheDocument();
+    expect(screen.getByRole("cell", { name: "300" })).toBeInTheDocument();
+  });
+
   it("renders named slots as registered element references", () => {
     render(<KitRenderer spec={page({ root: { type: "ViewToolbar", props: { "aria-label": "Tools" }, slots: { actions: "action" } }, action: { type: "Button", props: { children: "Create" } } }, "root", publishedManifest)} />);
     expect(screen.getByRole("button", { name: "Create" })).toBeVisible();

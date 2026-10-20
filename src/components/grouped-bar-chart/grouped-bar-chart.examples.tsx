@@ -12,8 +12,8 @@ const months = [
 ];
 
 const series = [
-  { key: "revenue", label: "Revenue", tone: 1 as const },
-  { key: "profit", label: "Profit", tone: 2 as const },
+  { id: "revenue", label: "Revenue", tone: 1 as const },
+  { id: "profit", label: "Profit", tone: 2 as const },
 ];
 
 const money = (value: number) =>
@@ -104,8 +104,8 @@ export const { meta, examples } = defineExamples(
       code: `<GroupedBarChart
   data={[{ label: "Oct", values: { revenue: 35000, profit: 11800 } }]}
   series={[
-    { key: "revenue", label: "Revenue", tone: 1 },
-    { key: "profit", label: "Profit", tone: 2 },
+    { id: "revenue", label: "Revenue", tone: 1 },
+    { id: "profit", label: "Profit", tone: 2 },
   ]}
   highlight="Oct"
 />`,
@@ -125,8 +125,8 @@ export const { meta, examples } = defineExamples(
       code: `<GroupedBarChart
   data={months}
   series={[
-    { key: "revenue", label: "Revenue", tone: 1 },
-    { key: "profit", label: "Profit", tone: 2 },
+    { id: "revenue", label: "Revenue", tone: 1 },
+    { id: "profit", label: "Profit", tone: 2 },
   ]}
   valueFormat={money}
   highlight="Oct"

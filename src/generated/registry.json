@@ -4477,11 +4477,11 @@
       "examples": [
         {
           "name": "Orientations",
-          "code": "<GroupedBarChart\n  data={[{ label: \"Oct\", values: { revenue: 35000, profit: 11800 } }]}\n  series={[\n    { key: \"revenue\", label: \"Revenue\", tone: 1 },\n    { key: \"profit\", label: \"Profit\", tone: 2 },\n  ]}\n  highlight=\"Oct\"\n/>"
+          "code": "<GroupedBarChart\n  data={[{ label: \"Oct\", values: { revenue: 35000, profit: 11800 } }]}\n  series={[\n    { id: \"revenue\", label: \"Revenue\", tone: 1 },\n    { id: \"profit\", label: \"Profit\", tone: 2 },\n  ]}\n  highlight=\"Oct\"\n/>"
         },
         {
           "name": "Billing months",
-          "code": "<GroupedBarChart\n  data={months}\n  series={[\n    { key: \"revenue\", label: \"Revenue\", tone: 1 },\n    { key: \"profit\", label: \"Profit\", tone: 2 },\n  ]}\n  valueFormat={money}\n  highlight=\"Oct\"\n/>"
+          "code": "<GroupedBarChart\n  data={months}\n  series={[\n    { id: \"revenue\", label: \"Revenue\", tone: 1 },\n    { id: \"profit\", label: \"Profit\", tone: 2 },\n  ]}\n  valueFormat={money}\n  highlight=\"Oct\"\n/>"
         },
         {
           "name": "No measurements",
@@ -4498,7 +4498,7 @@
           "name": "data",
           "type": "readonly GroupedBarChartCategory[]",
           "required": true,
-          "description": "Categories in axis order. Each holds one value per series key.",
+          "description": "Categories in axis order. Each holds one value per series `id`.",
           "source": "kit"
         },
         {

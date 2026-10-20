@@ -9,8 +9,12 @@ import { Tooltip } from "../tooltip/tooltip";
 export type GroupedBarChartTone = 1 | 2 | 3 | 4 | 5;
 
 export interface GroupedBarChartSeries {
-  /** Key into each category's `values` map. */
-  key: string;
+  /**
+   * Key into each category's `values` map. Named `id`, not `key`: the Kit
+   * manifest blocks `key` (React's reserved prop) at every depth, so a JSON
+   * spec could not set it.
+   */
+  id: string;
   /** Legend / tooltip / table column label. */
   label: string;
   /** Maps to `bg-chart-{n}`. Defaults by series order (1, 2, …). */
@@ -24,7 +28,7 @@ export interface GroupedBarChartCategory {
 
 export interface GroupedBarChartProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>;
-  /** Categories in axis order. Each holds one value per series key. */
+  /** Categories in axis order. Each holds one value per series `id`. */
   data: readonly GroupedBarChartCategory[];
   /** Two or more series drawn side-by-side within each category. */
   series: readonly GroupedBarChartSeries[];
@@ -87,7 +91,7 @@ export function GroupedBarChart({
   const vertical = orientation === "vertical";
 
   const allValues = data.flatMap((category) =>
-    series.map((item) => drawnValue(category.values[item.key])),
+    series.map((item) => drawnValue(category.values[item.id])),
   );
   const maximum = Math.max(0, ...allValues);
   const roughStep = maximum > 0 ? maximum / 4 : 1;
@@ -102,7 +106,7 @@ export function GroupedBarChart({
   const summary = data
     .map((category) => {
       const parts = series
-        .map((item) => `${item.label} ${format(reportedValue(category.values[item.key]))}`)
+        .map((item) => `${item.label} ${format(reportedValue(category.values[item.id]))}`)
         .join(", ");
       return `${category.label}: ${parts}`;
     })
@@ -114,13 +118,13 @@ export function GroupedBarChart({
     seriesIndex: number,
     categoryHighlighted: boolean,
   ) {
-    const value = drawnValue(category.values[item.key]);
+    const value = drawnValue(category.values[item.id]);
     const percentage = `${(value / axisMaximum) * 100}%`;
     const tone = TONE_CLASS[toneFor(item, seriesIndex)];
-    const description = `${category.label} · ${item.label}: ${format(reportedValue(category.values[item.key]))}`;
+    const description = `${category.label} · ${item.label}: ${format(reportedValue(category.values[item.id]))}`;
 
     return (
-      <Tooltip key={item.key} content={description} placement={vertical ? "top" : "right"}>
+      <Tooltip key={item.id} content={description} placement={vertical ? "top" : "right"}>
         <AriaButton
           aria-label={description}
           data-slot="grouped-bar-chart-target"
@@ -134,7 +138,7 @@ export function GroupedBarChart({
           <span
             aria-hidden
             data-slot="grouped-bar-chart-bar"
-            data-series={item.key}
+            data-series={item.id}
             data-highlighted={categoryHighlighted || undefined}
             className={cn(
               "pointer-events-none absolute",
@@ -212,7 +216,7 @@ export function GroupedBarChart({
         {series.map((item, index) => {
           const tone = TONE_CLASS[toneFor(item, index)];
           return (
-            <span key={item.key} className="inline-flex items-center gap-1.5">
+            <span key={item.id} className="inline-flex items-center gap-1.5">
               <span aria-hidden className={cn("size-2 rounded-sm", tone.solid)} />
               {item.label}
             </span>
@@ -304,7 +308,7 @@ export function GroupedBarChart({
           <tr>
             <th scope="col">Category</th>
             {series.map((item) => (
-              <th key={item.key} scope="col">
+              <th key={item.id} scope="col">
                 {item.label}
               </th>
             ))}
@@ -315,7 +319,7 @@ export function GroupedBarChart({
             <tr key={`${category.label}-${index}`}>
               <th scope="row">{category.label}</th>
               {series.map((item) => (
-                <td key={item.key}>{format(reportedValue(category.values[item.key]))}</td>
+                <td key={item.id}>{format(reportedValue(category.values[item.id]))}</td>
               ))}
             </tr>
           ))}

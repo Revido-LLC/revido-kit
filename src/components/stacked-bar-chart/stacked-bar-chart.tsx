@@ -52,10 +52,11 @@ export interface StackedBarChartProps extends HTMLAttributes<HTMLDivElement> {
 
 /**
  * One bar per category, split into its series (e.g. revenue split into profit
- * and expenses). The bar's length is the sum of its parts, shown at its end.
- * Use `GroupedBarChart` to compare series side by side and `BarChart` for a
- * single series. Parts draw non-negative values only: a negative one draws as
- * zero, while its tooltip, accessible label and table keep the real figure.
+ * and expenses). The bar's length is the sum of its parts, and the total sits
+ * at the bar's end. Use `GroupedBarChart` to compare series side by side and
+ * `BarChart` for a single series. Parts draw non-negative values only: a
+ * negative part draws as zero, so it has no segment or tooltip; the real figure
+ * stays in the accessible summary and data table.
  */
 export function StackedBarChart({
   data,
@@ -197,8 +198,11 @@ export function StackedBarChart({
             >
               <span className="truncate">{category.label}</span>
             </div>
-            <div className="flex min-w-0 flex-1 items-center">{segments(category)}</div>
-            <div className="flex w-14 shrink-0 justify-end">{totalLabel(category)}</div>
+            {/* The total follows the last segment; pr-14 keeps room for it when a bar spans the axis. */}
+            <div className="flex min-w-0 flex-1 items-center pr-14">
+              {segments(category)}
+              <span className="ml-2 shrink-0">{totalLabel(category)}</span>
+            </div>
           </div>
         )}
       </div>
@@ -277,7 +281,7 @@ export function StackedBarChart({
       ) : (
         <div>
           <div className="relative">
-            <div aria-hidden className="pointer-events-none absolute inset-y-0 left-30 right-16">
+            <div aria-hidden className="pointer-events-none absolute inset-y-0 left-30 right-14">
               {ticks.slice(1).map((_, index) => (
                 <div
                   key={index}
@@ -297,7 +301,7 @@ export function StackedBarChart({
           </div>
           <div
             aria-hidden
-            className="mt-2 ml-30 mr-16 flex justify-between text-2xs tabular-nums text-foreground-tertiary"
+            className="mt-2 ml-30 mr-14 flex justify-between text-2xs tabular-nums text-foreground-tertiary"
           >
             {ticks.map((tick, index) => (
               <span key={index}>{format(tick)}</span>

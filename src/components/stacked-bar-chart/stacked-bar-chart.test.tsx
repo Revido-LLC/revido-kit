@@ -65,6 +65,19 @@ describe("StackedBarChart", () => {
     expect(totals).toEqual(["$34000", "$42000", "$18000"]);
   });
 
+  it("puts a horizontal total right after its own bar, not in a column at the axis end", () => {
+    const { container } = render(
+      <StackedBarChart data={months} series={series} orientation="horizontal" valueFormat={money} />,
+    );
+    for (const total of container.querySelectorAll('[data-slot="stacked-bar-chart-total"]')) {
+      const row = total.parentElement?.parentElement;
+      const lastSegment = [...(row?.querySelectorAll('[data-slot="stacked-bar-chart-target"]') ?? [])].at(-1);
+      // Same flex container as the segments, and after the last one in document order.
+      expect(lastSegment?.parentElement).toBe(row);
+      expect(lastSegment?.compareDocumentPosition(total) ?? 0).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    }
+  });
+
   it("draws a negative part as zero but reports the real figure", () => {
     render(
       <StackedBarChart

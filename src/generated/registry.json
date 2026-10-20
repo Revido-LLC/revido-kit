@@ -11117,7 +11117,7 @@
       "category": "data-display",
       "status": "beta",
       "description": "One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month).",
-      "docs": "One bar per category, split into its series (e.g. revenue split into profit\nand expenses). The bar's length is the sum of its parts, shown at its end.\nUse `GroupedBarChart` to compare series side by side and `BarChart` for a\nsingle series. Parts draw non-negative values only: a negative one draws as\nzero, while its tooltip, accessible label and table keep the real figure.",
+      "docs": "One bar per category, split into its series (e.g. revenue split into profit\nand expenses). The bar's length is the sum of its parts, and the total sits\nat the bar's end. Use `GroupedBarChart` to compare series side by side and\n`BarChart` for a single series. Parts draw non-negative values only: a\nnegative part draws as zero, so it has no segment or tooltip; the real figure\nstays in the accessible summary and data table.",
       "whenToUse": [
         "Show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining.",
         "Month or stage sequences where the total and its composition both matter."
@@ -11125,7 +11125,7 @@
       "whenNotToUse": [
         "Compare two measures that are not parts of one whole — use GroupedBarChart.",
         "A single series — use BarChart.",
-        "Negative parts — they draw as zero and the real figure stays in the tooltip and table; pass parts that add up to the whole."
+        "Negative parts — they draw as zero with no segment or tooltip, and the real figure stays in the accessible summary and table; pass parts that add up to the whole."
       ],
       "keyboard": [
         "Tab — focus each segment and reveal its tooltip",

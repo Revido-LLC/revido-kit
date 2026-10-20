@@ -8,10 +8,11 @@
 - Live docs: /design/components/stacked-bar-chart
 
 One bar per category, split into its series (e.g. revenue split into profit
-and expenses). The bar's length is the sum of its parts, shown at its end.
-Use `GroupedBarChart` to compare series side by side and `BarChart` for a
-single series. Parts draw non-negative values only: a negative one draws as
-zero, while its tooltip, accessible label and table keep the real figure.
+and expenses). The bar's length is the sum of its parts, and the total sits
+at the bar's end. Use `GroupedBarChart` to compare series side by side and
+`BarChart` for a single series. Parts draw non-negative values only: a
+negative part draws as zero, so it has no segment or tooltip; the real figure
+stays in the accessible summary and data table.
 
 ## When to use
 
@@ -22,7 +23,7 @@ zero, while its tooltip, accessible label and table keep the real figure.
 
 - Compare two measures that are not parts of one whole — use GroupedBarChart.
 - A single series — use BarChart.
-- Negative parts — they draw as zero and the real figure stays in the tooltip and table; pass parts that add up to the whole.
+- Negative parts — they draw as zero with no segment or tooltip, and the real figure stays in the accessible summary and table; pass parts that add up to the whole.
 
 ## Keyboard
 

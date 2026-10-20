@@ -37,7 +37,7 @@ export const { meta, examples } = defineExamples(
     whenNotToUse: [
       "Compare two measures that are not parts of one whole — use GroupedBarChart.",
       "A single series — use BarChart.",
-      "Negative parts — they draw as zero and the real figure stays in the tooltip and table; pass parts that add up to the whole.",
+      "Negative parts — they draw as zero with no segment or tooltip, and the real figure stays in the accessible summary and table; pass parts that add up to the whole.",
     ],
     keyboard: [
       "Tab — focus each segment and reveal its tooltip",

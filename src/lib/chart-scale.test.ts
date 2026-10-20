@@ -9,6 +9,15 @@ describe("chart-scale", () => {
     expect(chartAxis([0, 0])).toEqual({ maximum: 0, axisMaximum: 4, ticks: [0, 1, 2, 3, 4] });
   });
 
+  it("keeps whole-number data on whole-number ticks", () => {
+    expect(chartAxis([5]).ticks).toEqual([0, 2, 4, 6, 8]);
+    expect(chartAxis([6]).ticks).toEqual([0, 2, 4, 6, 8]);
+    expect(chartAxis([10]).ticks).toEqual([0, 5, 10, 15, 20]);
+    expect(chartAxis([3]).ticks).toEqual([0, 1, 2, 3, 4]);
+    // Large counts can still use 1.5 × a power of ten: 15, 30, 45, 60.
+    expect(chartAxis([42]).ticks).toEqual([0, 15, 30, 45, 60]);
+  });
+
   it("keeps fractional ticks for fractional data", () => {
     expect(chartAxis([0.6]).ticks).toEqual([0, 0.15, 0.3, 0.45, 0.6]);
   });

@@ -423,6 +423,13 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `fields[].formatValue` — Function/render prop requires application code; it is not a literal or binding.
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
 
+## GroupedBarChart
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `valueFormat` — Function/render prop requires application code; it is not a literal or binding.
+- `onCategoryPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
 ## HoldToConfirmButton
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
@@ -616,6 +623,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 ## Peek
 
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onExitComplete` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onExpandedChange` — Event handlers are not settable props; use component events/actions with an app binding.
 
 ## PeekBody
@@ -723,6 +731,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 
 ## RecordDrawer
 
+- `onExitComplete` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `actions[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
 - `navigation.onPrevious` — Event handlers are not settable props; use component events/actions with an app binding.
@@ -886,6 +895,13 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onAction` — Event handlers are not settable props; use component events/actions with an app binding.
 
+## StackedBarChart
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `valueFormat` — Function/render prop requires application code; it is not a literal or binding.
+- `onCategoryPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
 ## StatCard
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
@@ -895,6 +911,10 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `icon.getDerivedStateFromProps` — Function/render prop requires application code; it is not a literal or binding.
 - `icon.getDerivedStateFromError` — Function/render prop requires application code; it is not a literal or binding.
 - `icon` — Function/render prop requires application code; it is not a literal or binding.
+
+## StatCardAction
+
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
 
 ## StatGroup
 

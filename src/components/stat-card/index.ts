@@ -1,1 +1,1 @@
-export { StatCard, type StatCardProps } from "./stat-card";
+export { StatCard, StatCardAction, type StatCardActionProps, type StatCardProps } from "./stat-card";

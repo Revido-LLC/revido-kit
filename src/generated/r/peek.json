@@ -3,7 +3,7 @@
   "name": "peek",
   "type": "registry:ui",
   "title": "Peek",
-  "description": "Non-modal record peek — resizable, cookie-persisted width, Enter expands full width.",
+  "description": "Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset.",
   "dependencies": [
     "@revido-llc/kit"
   ],

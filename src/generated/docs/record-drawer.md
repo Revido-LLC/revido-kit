@@ -54,6 +54,7 @@ Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
 | `mode` | `"view" \| "create"` | `"view"` |  |
 | `navigation` | `RecordNavigation` |  |  |
 | `onBack` | `(() => void)` |  |  |
+| `onExitComplete` | `(() => void)` |  | Forwarded to Peek — keep the drawer mounted until this fires so close can slide out. |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  |  |
 | `propertyBar` | `ReactNode` |  | Compact, wrapping chips at the top of the main column; progress stays inline. |
 | `rail` | `ReactNode` |  | Independently scrolling canvas rail aligned with the main column below the header. |
@@ -316,6 +317,14 @@ A title value; bind changes in the consuming app.
 ```json
 [
   {
+    "name": "onExitComplete",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "onOpenChange",
     "payload": {
       "type": "boolean"
@@ -400,6 +409,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 
 ## Unsupported props
 
+- `onExitComplete` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `actions[].onAction` — Event handlers are not settable props; use component events/actions with an app binding.
 - `navigation.onPrevious` — Event handlers are not settable props; use component events/actions with an app binding.

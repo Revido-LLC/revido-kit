@@ -30,6 +30,8 @@ export interface RecordDrawerProps {
   isOpen: boolean;
   /** Render inside an existing overlay; the host owns focus, scrolling and keyboard events. */
   embedded?: boolean;
+  /** Forwarded to Peek — keep the drawer mounted until this fires so close can slide out. */
+  onExitComplete?: () => void;
   onOpenChange: (open: boolean) => void;
   recordType: string;
   size?: "record" | "md" | "sm";
@@ -80,7 +82,7 @@ function RecordContent({ mode, embedded, children }: { mode: "view" | "create"; 
  * Never repeat the ID (breadcrumb owns it) or any property shown in the properties bar.
  * Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
  */
-export function RecordDrawer({ isOpen, embedded = false, onOpenChange, recordType, size = "record", mode = "view", expanded: expandedProp, onExpandedChange, breadcrumb, recordId, title, actions, navigation, onBack, banner, propertyBar, comments, children, rail, footer, "aria-label": ariaLabel }: RecordDrawerProps) {
+export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenChange, recordType, size = "record", mode = "view", expanded: expandedProp, onExpandedChange, breadcrumb, recordId, title, actions, navigation, onBack, banner, propertyBar, comments, children, rail, footer, "aria-label": ariaLabel }: RecordDrawerProps) {
   const edits = usePendingEdits();
   const flush = edits.flush;
   const submissions = useRef(0);
@@ -198,7 +200,7 @@ export function RecordDrawer({ isOpen, embedded = false, onOpenChange, recordTyp
     </div>
   );
   return <RecordEditsContext.Provider value={{ ...edits, requestLeave, beginSubmission }}>
-    {embedded ? (isOpen ? content : null) : <Peek isOpen={isOpen} onOpenChange={(open) => { if (open) onOpenChange(true); else close(); }} aria-label={ariaLabel ?? (typeof title === "string" ? title : "Record")} widthCookie={`kit-record-${recordType}-width`} defaultWidth={defaultWidth} expanded={expanded} onExpandedChange={setExpanded}>{content}</Peek>}
+    {embedded ? (isOpen ? content : null) : <Peek isOpen={isOpen} onOpenChange={(open) => { if (open) onOpenChange(true); else close(); }} onExitComplete={onExitComplete} aria-label={ariaLabel ?? (typeof title === "string" ? title : "Record")} widthCookie={`kit-record-${recordType}-width`} defaultWidth={defaultWidth} expanded={expanded} onExpandedChange={setExpanded}>{content}</Peek>}
     <AlertDialog isOpen={leavePrompt !== null} onOpenChange={(open) => { if (!open && !keepLeavePrompt.current) { setLeavePrompt(null); leaving.current = false; } }} onCancel={() => { keepLeavePrompt.current = false; setLeavePrompt(null); leaving.current = false; }} title={leavePrompt?.submitting ? "Action in progress" : "Discard changes?"} description={leavePrompt?.submitting ? "The action is still running. Leaving this record will not cancel it." : "Your changes couldn't be saved. Discard them to leave this record, or keep editing and try again."} danger={!leavePrompt?.submitting} confirmLabel={leavePrompt?.submitting ? "Leave anyway" : "Discard"} cancelLabel="Keep editing" onConfirm={async () => {
       if (!leavePrompt) return;
       keepLeavePrompt.current = false;

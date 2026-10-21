@@ -666,13 +666,14 @@
       "category": "data-display",
       "status": "stable",
       "description": "Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table.",
-      "docs": "A single-series comparison with thin cobalt bars, a zero baseline, keyboard\ntooltips and a screen-reader data table. Use for distributions or sequences;\nuse StatCard for headline totals and avoid repeating the same totals here.",
+      "docs": "A single-series comparison with thin cobalt bars, a zero baseline, keyboard\ntooltips and a screen-reader data table. Use for distributions or sequences;\nuse StatCard for headline totals and avoid repeating the same totals here.\nFor two+ series on the same categories, use `GroupedBarChart`.",
       "whenToUse": [
         "Compare categories in workflow order or values over a short sequence."
       ],
       "whenNotToUse": [
         "Repeating headline numbers already shown in StatCard.",
-        "Multiple series, stacked values or negative values."
+        "Multiple series on the same categories — use GroupedBarChart.",
+        "Stacked values or negative values."
       ],
       "keyboard": [
         "Tab — focus each bar and reveal its label and value",
@@ -686,6 +687,7 @@
         "card"
       ],
       "related": [
+        "GroupedBarChart",
         "StatCard",
         "Tooltip",
         "EmptyState"
@@ -1684,6 +1686,11 @@
           "name": "Settings section",
           "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
           "code": "<Card>\n  <CardHeader>\n    <CardTitle>Defaults</CardTitle>\n    <CardDescription>Applied to new projects.</CardDescription>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-4\">\n    <TextField label=\"Default hourly rate (€)\" defaultValue=\"95\" />\n    <TextField label=\"Proposal validity (days)\" defaultValue=\"30\" />\n  </CardContent>\n  <CardFooter>\n    <Button variant=\"ghost\">Cancel</Button>\n    <Button>Save changes</Button>\n  </CardFooter>\n</Card>"
+        },
+        {
+          "name": "Content only",
+          "description": "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
+          "code": "<Card>\n  <CardContent className=\"pt-6\">…</CardContent>\n</Card>"
         },
         {
           "name": "Literal anatomy",
@@ -4411,6 +4418,141 @@
       ]
     },
     {
+      "slug": "grouped-bar-chart",
+      "component": "GroupedBarChart",
+      "category": "data-display",
+      "status": "beta",
+      "description": "Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month).",
+      "docs": "Side-by-side bars for two or more series sharing a category axis (e.g. revenue\nand profit by month). Prefer `BarChart` for a single series. Bars draw\nnon-negative values only — a negative bar clamps to the baseline, while its\ntooltip, accessible label and data table keep the real (negative) figure.",
+      "whenToUse": [
+        "Compare two related measures across the same categories.",
+        "Month or stage sequences where a single BarChart cannot show both series."
+      ],
+      "whenNotToUse": [
+        "A single series — use BarChart.",
+        "Parts of one whole (revenue split into profit and expenses) — use StackedBarChart.",
+        "Negative values — clamp to the baseline and show the real figure in a table."
+      ],
+      "keyboard": [
+        "Tab — focus each series bar and reveal its tooltip",
+        "Enter / Space — activate onCategoryPress when provided",
+        "Escape — dismiss the tooltip"
+      ],
+      "tokens": [
+        "chart-1",
+        "chart-2",
+        "border-subtle",
+        "foreground-tertiary",
+        "ring"
+      ],
+      "related": [
+        "BarChart",
+        "StackedBarChart",
+        "StatCard",
+        "Tooltip"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "orientation": {
+          "type": "select",
+          "options": [
+            "vertical",
+            "horizontal"
+          ],
+          "default": "vertical"
+        },
+        "highlight": {
+          "type": "select",
+          "options": [
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct"
+          ],
+          "default": "Oct"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/grouped-bar-chart/grouped-bar-chart.examples.tsx",
+      "examples": [
+        {
+          "name": "Orientations",
+          "code": "<GroupedBarChart\n  data={[{ label: \"Oct\", values: { revenue: 35000, profit: 11800 } }]}\n  series={[\n    { id: \"revenue\", label: \"Revenue\", tone: 1 },\n    { id: \"profit\", label: \"Profit\", tone: 2 },\n  ]}\n  highlight=\"Oct\"\n/>"
+        },
+        {
+          "name": "Billing months",
+          "code": "<GroupedBarChart\n  data={months}\n  series={[\n    { id: \"revenue\", label: \"Revenue\", tone: 1 },\n    { id: \"profit\", label: \"Profit\", tone: 2 },\n  ]}\n  valueFormat={money}\n  highlight=\"Oct\"\n/>"
+        },
+        {
+          "name": "No measurements",
+          "code": "<GroupedBarChart data={[{ label: \"Jul\", values: { revenue: 0, profit: 0 } }]} series={series} />"
+        },
+        {
+          "name": "Literal anatomy",
+          "description": "Static component anatomy; bind onCategoryPress in the consuming app.",
+          "code": "<GroupedBarChart aria-label=\"Revenue and profit by month\" data={months} series={series} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "data",
+          "type": "readonly GroupedBarChartCategory[]",
+          "required": true,
+          "description": "Categories in axis order. Each holds one value per series `id`.",
+          "source": "kit"
+        },
+        {
+          "name": "series",
+          "type": "readonly GroupedBarChartSeries[]",
+          "required": true,
+          "description": "Two or more series drawn side-by-side within each category.",
+          "source": "kit"
+        },
+        {
+          "name": "highlight",
+          "type": "string",
+          "required": false,
+          "description": "Category label to emphasize. Defaults to none.",
+          "source": "kit"
+        },
+        {
+          "name": "onCategoryPress",
+          "type": "((label: string) => void)",
+          "required": false,
+          "description": "Fired when a category group is activated (bar or category label).",
+          "source": "kit"
+        },
+        {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\"",
+          "required": false,
+          "default": "\"vertical\"",
+          "description": "Vertical for short sequences; horizontal when category labels are long.",
+          "source": "kit"
+        },
+        {
+          "name": "valueFormat",
+          "type": "((value: number) => string)",
+          "required": false,
+          "description": "Formats axis ticks, direct labels, tooltips and the accessible table.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "icon",
       "component": "Icon",
       "category": "data-display",
@@ -6913,8 +7055,8 @@
       "component": "Peek",
       "category": "overlays",
       "status": "stable",
-      "description": "Non-modal record peek — resizable, cookie-persisted width, Enter expands full width.",
-      "docs": "Non-modal record peek: springs in from the right, the page stays usable,\ndrag (or ←/→ on the handle) resizes it, width is remembered in a cookie,\nEnter expands to full width when focus is inside.\n\nCompose with PeekHeader / PeekTitle / PeekBody / PeekFooter. Space opens a\npeek from a list (app layer); Escape closes when focus is inside. For modal\nforms use Sheet.",
+      "description": "Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset.",
+      "docs": "Non-modal record peek: springs in from the right, the page stays usable,\ndrag (or ←/→ on the handle) resizes it, width is remembered in a cookie,\nEnter expands to full width when focus is inside.\n\nFloats inset from the viewport like the dashboard content panel (`--shell-inset`\n/ `--peek-inset`), with card radius and shadow — not flush full-bleed.\nExpanded mode keeps the same inset on all sides. Compose with PeekHeader /\nPeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.",
       "whenToUse": [
         "Space-to-peek on a list row (details beside the list).",
         "Quick inspection of a record without leaving the page."
@@ -6932,7 +7074,8 @@
         "popover",
         "shadow-dialog",
         "z-drawer",
-        "border"
+        "border",
+        "rounded-card"
       ],
       "related": [
         "Sheet",
@@ -7016,6 +7159,13 @@
           "name": "isOpen",
           "type": "boolean",
           "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "onExitComplete",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Fires after the close slide-out finishes. Keep the Peek mounted until then so exit motion can play.",
           "source": "kit"
         },
         {
@@ -8961,6 +9111,13 @@
           "name": "onBack",
           "type": "(() => void)",
           "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "onExitComplete",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Forwarded to Peek — keep the drawer mounted until this fires so close can slide out.",
           "source": "kit"
         },
         {
@@ -10955,32 +11112,174 @@
       ]
     },
     {
+      "slug": "stacked-bar-chart",
+      "component": "StackedBarChart",
+      "category": "data-display",
+      "status": "beta",
+      "description": "One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month).",
+      "docs": "One bar per category, split into its series (e.g. revenue split into profit\nand expenses). The bar's length is the sum of its parts, and the total sits\nat the bar's end. Use `GroupedBarChart` to compare series side by side and\n`BarChart` for a single series. Parts draw non-negative values only: a\nnegative part draws as zero, so it has no segment or tooltip; the real figure\nstays in the accessible summary and data table.",
+      "whenToUse": [
+        "Show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining.",
+        "Month or stage sequences where the total and its composition both matter."
+      ],
+      "whenNotToUse": [
+        "Compare two measures that are not parts of one whole — use GroupedBarChart.",
+        "A single series — use BarChart.",
+        "Negative parts — they draw as zero with no segment or tooltip, and the real figure stays in the accessible summary and table; pass parts that add up to the whole."
+      ],
+      "keyboard": [
+        "Tab — focus each segment and reveal its tooltip",
+        "Enter / Space — activate onCategoryPress when provided",
+        "Escape — dismiss the tooltip"
+      ],
+      "tokens": [
+        "chart-1",
+        "chart-4",
+        "border-subtle",
+        "foreground-tertiary",
+        "ring"
+      ],
+      "related": [
+        "GroupedBarChart",
+        "BarChart",
+        "StatCard",
+        "Tooltip"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "orientation": {
+          "type": "select",
+          "options": [
+            "vertical",
+            "horizontal"
+          ],
+          "default": "horizontal"
+        },
+        "highlight": {
+          "type": "select",
+          "options": [
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct"
+          ],
+          "default": "Oct"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/stacked-bar-chart/stacked-bar-chart.examples.tsx",
+      "examples": [
+        {
+          "name": "Orientations",
+          "code": "<StackedBarChart\n  data={[{ label: \"Oct\", values: { profit: 15661, expenses: 2400 } }]}\n  series={[\n    { id: \"profit\", label: \"Profit\", tone: 1 },\n    { id: \"expenses\", label: \"Expenses\", tone: 4 },\n  ]}\n  highlight=\"Oct\"\n/>"
+        },
+        {
+          "name": "Revenue by month",
+          "description": "Each bar is the month's revenue; its parts are the profit kept and the expenses it paid for.",
+          "code": "<StackedBarChart\n  orientation=\"horizontal\"\n  data={months}\n  series={[\n    { id: \"profit\", label: \"Profit\", tone: 1 },\n    { id: \"expenses\", label: \"Expenses\", tone: 4 },\n  ]}\n  valueFormat={money}\n  highlight=\"Oct\"\n/>"
+        },
+        {
+          "name": "No measurements",
+          "code": "<StackedBarChart data={[{ label: \"Jul\", values: { profit: 0, expenses: 0 } }]} series={series} />"
+        },
+        {
+          "name": "Literal anatomy",
+          "description": "Static component anatomy; bind onCategoryPress in the consuming app.",
+          "code": "<StackedBarChart aria-label=\"Revenue split into profit and expenses\" data={months} series={series} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "data",
+          "type": "readonly StackedBarChartCategory[]",
+          "required": true,
+          "description": "Categories in axis order. Each holds one value per series `id`.",
+          "source": "kit"
+        },
+        {
+          "name": "series",
+          "type": "readonly StackedBarChartSeries[]",
+          "required": true,
+          "description": "Segments of each bar, in drawing order: from the baseline outward.",
+          "source": "kit"
+        },
+        {
+          "name": "highlight",
+          "type": "string",
+          "required": false,
+          "description": "Category label to emphasize; the other bars dim. Defaults to none.",
+          "source": "kit"
+        },
+        {
+          "name": "onCategoryPress",
+          "type": "((label: string) => void)",
+          "required": false,
+          "description": "Fired when a segment is activated.",
+          "source": "kit"
+        },
+        {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\"",
+          "required": false,
+          "default": "\"vertical\"",
+          "description": "Vertical for short sequences; horizontal when category labels are long.",
+          "source": "kit"
+        },
+        {
+          "name": "valueFormat",
+          "type": "((value: number) => string)",
+          "required": false,
+          "description": "Formats axis ticks, totals, tooltips and the accessible table.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "stat-card",
       "component": "StatCard",
       "category": "data-display",
       "status": "stable",
       "description": "Labelled metric on a Card — pipeline totals, forecast, overdue counts.",
-      "docs": "A single labelled metric on a Card surface — pipeline totals, forecast,\noverdue counts. Use in a `PageSummary` row or a metrics strip; not for\ninteractive cards (use `Card variant=\"interactive\"`).",
+      "docs": "A single labelled metric on a Card surface — pipeline totals, forecast,\noverdue counts. Use in a `PageSummary` row or a metrics strip. Footer\nactions go in `action` via `StatCardAction` and pin to the bottom so a grid\nof cards lines up; for a pressable whole card use `Card variant=\"interactive\"`.",
       "whenToUse": [
         "PageSummary metrics, dashboard KPI strips, report headlines."
       ],
       "whenNotToUse": [
         "Interactive cards that open a record — use Card variant=\"interactive\".",
-        "Long prose or lists — StatCard is for one number."
+        "Long prose or lists — StatCard is for one number.",
+        "Primary page actions — use Button, not StatCardAction."
       ],
       "keyboard": [],
       "tokens": [
         "card",
         "foreground-tertiary",
+        "primary-text",
         "radius-card",
         "shadow-card"
       ],
       "related": [
         "Card",
         "PageSummary",
-        "Badge"
+        "Badge",
+        "Button",
+        "StatCardAction"
       ],
-      "subcomponents": [],
+      "subcomponents": [
+        "StatCardAction"
+      ],
       "controls": {
         "label": {
           "type": "text",
@@ -11002,6 +11301,10 @@
         {
           "name": "Metrics row",
           "code": "<StatCard label=\"Pipeline\" value=\"$128k\" detail=\"12 open\" />\n<StatCard label=\"Won (MTD)\" value=\"$42k\" detail=\"+8%\" valueClassName=\"text-success\" />"
+        },
+        {
+          "name": "Aligned footer actions",
+          "code": "<StatCard\n  label=\"Receivables\"\n  value=\"$73.5k\"\n  detail=\"12 open\"\n  action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}\n/>"
         }
       ],
       "props": [
@@ -11020,10 +11323,17 @@
           "source": "kit"
         },
         {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional drill-down control pinned to the bottom of the card — typically a\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\nso every action sits on the same baseline. For a whole-card open target,\nuse `Card variant=\"interactive\"`.",
+          "source": "kit"
+        },
+        {
           "name": "detail",
           "type": "ReactNode",
           "required": false,
-          "description": "Optional context under the value (period, unit, delta).",
+          "description": "Optional context under the value (period, unit, delta). Always above the action.",
           "source": "kit"
         },
         {

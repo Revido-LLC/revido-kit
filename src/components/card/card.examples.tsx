@@ -191,6 +191,21 @@ export const { meta, examples } = defineExamples(
   </CardFooter>
 </Card>`,
     },
+    {
+      name: "Content only",
+      description:
+        "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
+      render: () => (
+        <Card className="w-full max-w-sm">
+          <CardContent className="pt-6 text-body text-foreground-secondary">
+            Untitled body: first CardContent needs <code className="text-xs">pt-6</code>.
+          </CardContent>
+        </Card>
+      ),
+      code: `<Card>
+  <CardContent className="pt-6">…</CardContent>
+</Card>`,
+    },
 
     { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant="ghost">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>), code: "<Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant=\"ghost\">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>" },
     {

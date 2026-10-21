@@ -27,6 +27,7 @@ import * as editorExamples from "../editor/editor.examples";
 import * as emptyStateExamples from "../components/empty-state/empty-state.examples";
 import * as fieldLabelExamples from "../components/field/field.examples";
 import * as filterBarExamples from "../components/filter-bar/filter-bar.examples";
+import * as groupedBarChartExamples from "../components/grouped-bar-chart/grouped-bar-chart.examples";
 import * as iconExamples from "../components/icon/icon.examples";
 import * as inlineAddRowExamples from "../components/inline-add-row/inline-add-row.examples";
 import * as inlineStatusExamples from "../components/inline-status/inline-status.examples";
@@ -69,6 +70,7 @@ import * as sliderExamples from "../components/slider/slider.examples";
 import * as sortMenuExamples from "../components/sort-menu/sort-menu.examples";
 import * as spinnerExamples from "../components/spinner/spinner.examples";
 import * as splitButtonExamples from "../components/split-button/split-button.examples";
+import * as stackedBarChartExamples from "../components/stacked-bar-chart/stacked-bar-chart.examples";
 import * as statCardExamples from "../components/stat-card/stat-card.examples";
 import * as statGroupExamples from "../components/stat-group/stat-group.examples";
 import * as statusIconExamples from "../components/status-icon/status-icon.examples";
@@ -121,6 +123,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "empty-state": emptyStateExamples,
   "field-label": fieldLabelExamples,
   "filter-bar": filterBarExamples,
+  "grouped-bar-chart": groupedBarChartExamples,
   "icon": iconExamples,
   "inline-add-row": inlineAddRowExamples,
   "inline-status": inlineStatusExamples,
@@ -163,6 +166,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "sort-menu": sortMenuExamples,
   "spinner": spinnerExamples,
   "split-button": splitButtonExamples,
+  "stacked-bar-chart": stackedBarChartExamples,
   "stat-card": statCardExamples,
   "stat-group": statGroupExamples,
   "status-icon": statusIconExamples,

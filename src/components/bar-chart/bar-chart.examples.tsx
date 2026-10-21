@@ -18,10 +18,14 @@ export const { meta, examples } = defineExamples(
     status: "stable",
     description: "Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table.",
     whenToUse: ["Compare categories in workflow order or values over a short sequence."],
-    whenNotToUse: ["Repeating headline numbers already shown in StatCard.", "Multiple series, stacked values or negative values."],
+    whenNotToUse: [
+      "Repeating headline numbers already shown in StatCard.",
+      "Multiple series on the same categories — use GroupedBarChart.",
+      "Stacked values or negative values.",
+    ],
     keyboard: ["Tab — focus each bar and reveal its label and value", "Escape — dismiss the tooltip"],
     tokens: ["chart-1", "border-subtle", "foreground-tertiary", "ring", "card"],
-    related: ["StatCard", "Tooltip", "EmptyState"],
+    related: ["GroupedBarChart", "StatCard", "Tooltip", "EmptyState"],
     preview: () => <BarChart data={[{ label: "Mon", value: 12 }, { label: "Tue", value: 18 }, { label: "Wed", value: 15 }]} title="Weekly delivery" className="w-full" />,
     controls: {
       orientation: { type: "select", options: ["vertical", "horizontal"], default: "vertical" },

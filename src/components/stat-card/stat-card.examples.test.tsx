@@ -9,8 +9,9 @@ afterEach(cleanup);
 describe(`${meta.component} examples`, () => {
   it("provides a compact, meaningful preview", () => {
     const { container } = render(meta.preview!());
-    expect(screen.getByText("Pipeline")).toBeInTheDocument();
-    expect(screen.getByText("$128k")).toBeInTheDocument();
+    expect(screen.getByText("Receivables")).toBeInTheDocument();
+    expect(screen.getByText("$73.5k")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "View outstanding" })).toBeInTheDocument();
     expect(container.querySelectorAll('[data-slot="stat-card"]')).toHaveLength(1);
     expect(container.querySelector('[data-slot="stat-card"]')).toHaveClass("w-full", "rounded-card");
   });

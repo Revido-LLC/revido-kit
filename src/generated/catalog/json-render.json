@@ -1181,7 +1181,7 @@
       "slots": [
         "default"
       ],
-      "description": "Main body of a Card.",
+      "description": "Main body of a Card. Owns horizontal + bottom padding only (`px-6 pb-6`) so\nit sits flush under CardHeader. Prefer CardHeader + CardTitle for titled\ncards; if this is the first child (no CardHeader), pass `className=\"pt-6\"`.",
       "events": []
     },
     "CardDescription": {
@@ -8312,6 +8312,109 @@
         "onChange"
       ]
     },
+    "GroupedBarChart": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "values": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "values"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Categories in axis order. Each holds one value per series `id`."
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Key into each category's `values` map. Named `id`, not `key`: the Kit\nmanifest blocks `key` (React's reserved prop) at every depth, so a JSON\nspec could not set it."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Legend / tooltip / table column label."
+                },
+                "tone": {
+                  "type": "number",
+                  "enum": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "description": "Maps to `bg-chart-{n}`. Defaults by series order (1, 2, …)."
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Two or more series drawn side-by-side within each category."
+          },
+          "orientation": {
+            "type": "string",
+            "enum": [
+              "vertical",
+              "horizontal"
+            ],
+            "description": "Vertical for short sequences; horizontal when category labels are long.",
+            "default": "vertical"
+          },
+          "valueFormat": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Formats axis ticks, direct labels, tooltips and the accessible table."
+          },
+          "highlight": {
+            "type": "string",
+            "description": "Category label to emphasize. Defaults to none."
+          },
+          "children": {
+            "x-kit": "node"
+          },
+          "className": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "data",
+          "series"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month).",
+      "events": [
+        "onCategoryPress"
+      ]
+    },
     "HoldToConfirmButton": {
       "props": {
         "type": "object",
@@ -11705,9 +11808,10 @@
       "slots": [
         "default"
       ],
-      "description": "Non-modal record peek — resizable, cookie-persisted width, Enter expands full width.",
+      "description": "Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset.",
       "events": [
         "onOpenChange",
+        "onExitComplete",
         "onExpandedChange"
       ]
     },
@@ -13863,6 +13967,7 @@
       ],
       "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots.",
       "events": [
+        "onExitComplete",
         "onOpenChange",
         "onBack",
         "onExpandedChange"
@@ -16404,6 +16509,109 @@
         "onAction"
       ]
     },
+    "StackedBarChart": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "values": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "values"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Categories in axis order. Each holds one value per series `id`."
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Key into each category's `values` map. Named `id`, not `key`: the Kit\nmanifest blocks `key` (React's reserved prop) at every depth, so a JSON\nspec could not set it."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Legend / tooltip / table column label."
+                },
+                "tone": {
+                  "type": "number",
+                  "enum": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "description": "Maps to `bg-chart-{n}`. Defaults by series order (1, 2, …)."
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Segments of each bar, in drawing order: from the baseline outward."
+          },
+          "orientation": {
+            "type": "string",
+            "enum": [
+              "vertical",
+              "horizontal"
+            ],
+            "description": "Vertical for short sequences; horizontal when category labels are long.",
+            "default": "vertical"
+          },
+          "valueFormat": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Formats axis ticks, totals, tooltips and the accessible table."
+          },
+          "highlight": {
+            "type": "string",
+            "description": "Category label to emphasize; the other bars dim. Defaults to none."
+          },
+          "children": {
+            "x-kit": "node"
+          },
+          "className": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "data",
+          "series"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month).",
+      "events": [
+        "onCategoryPress"
+      ]
+    },
     "StatCard": {
       "props": {
         "type": "object",
@@ -16418,7 +16626,11 @@
           },
           "detail": {
             "x-kit": "node",
-            "description": "Optional context under the value (period, unit, delta)."
+            "description": "Optional context under the value (period, unit, delta). Always above the action."
+          },
+          "action": {
+            "x-kit": "node",
+            "description": "Optional drill-down control pinned to the bottom of the card — typically a\n`StatCardAction` (“View invoices”). Cards in a grid stretch to equal height\nso every action sits on the same baseline. For a whole-card open target,\nuse `Card variant=\"interactive\"`."
           },
           "icon": {
             "anyOf": [
@@ -16493,10 +16705,48 @@
         "label",
         "value",
         "detail",
+        "action",
         "default"
       ],
       "description": "Labelled metric on a Card — pipeline totals, forecast, overdue counts.",
       "events": []
+    },
+    "StatCardAction": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "x-kit": "node"
+          },
+          "href": {
+            "type": "string",
+            "description": "Navigate through the Kit router when set."
+          },
+          "className": {
+            "type": "string"
+          },
+          "isDisabled": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "patternProperties": {
+          "^aria-(label)$": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "children"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "Compact ghost button for a StatCard footer. Uses the same pill chrome as\n`Button variant=\"ghost\" size=\"xs\"` so it reads as a control, not body text.\nPrefer this over `Button variant=\"link\"` inside metric cards.",
+      "events": [
+        "onPress"
+      ]
     },
     "StatGroup": {
       "props": {
@@ -21995,6 +22245,31 @@
       }
     },
     {
+      "id": "card/content-only",
+      "description": "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
+      "spec": {
+        "kitVersion": "0.2.2",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Card",
+            "props": {},
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "CardContent",
+            "props": {
+              "className": "pt-6",
+              "children": "…"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "card/literal-anatomy",
       "description": "Static component anatomy; bind events in the consuming app.",
       "spec": {
@@ -22237,6 +22512,31 @@
             "type": "Button",
             "props": {
               "children": "Save changes"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "card-content/content-only",
+      "description": "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
+      "spec": {
+        "kitVersion": "0.2.2",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Card",
+            "props": {},
+            "children": [
+              "element-1"
+            ]
+          },
+          "element-1": {
+            "type": "CardContent",
+            "props": {
+              "className": "pt-6",
+              "children": "…"
             }
           }
         }
@@ -25209,6 +25509,44 @@
                 }
               ],
               "value": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "grouped-bar-chart/orientations",
+      "description": "Orientations",
+      "spec": {
+        "kitVersion": "0.2.2",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "GroupedBarChart",
+            "props": {
+              "data": [
+                {
+                  "label": "Oct",
+                  "values": {
+                    "revenue": 35000,
+                    "profit": 11800
+                  }
+                }
+              ],
+              "series": [
+                {
+                  "id": "revenue",
+                  "label": "Revenue",
+                  "tone": 1
+                },
+                {
+                  "id": "profit",
+                  "label": "Profit",
+                  "tone": 2
+                }
+              ],
+              "highlight": "Oct"
             }
           }
         }
@@ -31555,6 +31893,44 @@
             "props": {
               "id": "view",
               "children": "View drafts"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stacked-bar-chart/orientations",
+      "description": "Orientations",
+      "spec": {
+        "kitVersion": "0.2.2",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "StackedBarChart",
+            "props": {
+              "data": [
+                {
+                  "label": "Oct",
+                  "values": {
+                    "profit": 15661,
+                    "expenses": 2400
+                  }
+                }
+              ],
+              "series": [
+                {
+                  "id": "profit",
+                  "label": "Profit",
+                  "tone": 1
+                },
+                {
+                  "id": "expenses",
+                  "label": "Expenses",
+                  "tone": 4
+                }
+              ],
+              "highlight": "Oct"
             }
           }
         }

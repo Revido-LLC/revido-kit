@@ -154,6 +154,12 @@
       "description": "Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters."
     },
     {
+      "name": "grouped-bar-chart",
+      "type": "registry:ui",
+      "title": "GroupedBarChart",
+      "description": "Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month)."
+    },
+    {
       "name": "icon",
       "type": "registry:ui",
       "title": "Icon",
@@ -253,7 +259,7 @@
       "name": "peek",
       "type": "registry:ui",
       "title": "Peek",
-      "description": "Non-modal record peek — resizable, cookie-persisted width, Enter expands full width."
+      "description": "Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset."
     },
     {
       "name": "popover",
@@ -404,6 +410,12 @@
       "type": "registry:ui",
       "title": "SplitButton",
       "description": "Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction."
+    },
+    {
+      "name": "stacked-bar-chart",
+      "type": "registry:ui",
+      "title": "StackedBarChart",
+      "description": "One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month)."
     },
     {
       "name": "stat-card",

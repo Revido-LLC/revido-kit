@@ -11370,9 +11370,10 @@
       "category": "data-display",
       "status": "stable",
       "description": "Equal compact metric tiles on one surface, with values above labels and source hints.",
-      "docs": "Compact metrics for a rail or record summary: values first, labels below,\nwith hairline dividers on one surface. Null values show an em dash.\nUse StatCard for dashboard headlines; use PropertyGrid for prose properties.",
+      "docs": "Compact metrics for a rail, drawer or record summary: values first, labels\nbelow, with hairline dividers on one surface. Null values show an em dash.\nFits its own container: every tile shares one row when there is room and\ntiles pair up two per row when there is not, so values never truncate and\nlabels wrap instead of cutting off. Use StatCard for dashboard headlines;\nuse PropertyGrid for prose properties.",
       "whenToUse": [
-        "Record rails and compact tracking summaries with two or three related numbers."
+        "Record rails and compact tracking summaries with two or three related numbers.",
+        "Drawer and page summaries of up to four or five numbers: the group fits its container, one row when there is room and two per row when not."
       ],
       "whenNotToUse": [
         "Dashboard headlines — use StatCard.",
@@ -11416,8 +11417,13 @@
         },
         {
           "name": "Narrow rail",
-          "description": "Long values and labels stay on one line; focus a tile to read the full value.",
+          "description": "Too narrow for one row, the tiles pair up two per row; labels wrap and values stay whole.",
           "code": "<StatGroup items={[{ label: \"Estimate\", value: \"120–180 SP\" }, { label: \"Recorded\", value: \"123.75 SP\" }, { label: \"Completed\", value: \"99.25 SP\" }]} />"
+        },
+        {
+          "name": "Drawer summary",
+          "description": "Four numbers in a drawer: one row when the drawer is wide enough, two per row when it is not. Dividers follow the layout.",
+          "code": "<StatGroup items={[\n  { label: \"Fee so far\", value: \"$1,417.50\" },\n  { label: \"If they finish their list\", value: \"$1,890.00\" },\n  { label: \"Funding\", value: \"100%\" },\n  { label: \"Carried in\", value: \"0\" },\n]} />"
         }
       ],
       "props": [

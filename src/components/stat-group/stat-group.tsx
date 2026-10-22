@@ -13,7 +13,7 @@ export interface StatGroupItem {
   unit?: string;
   /** Explain the metric's source or how it can be changed. */
   hint?: string;
-  /** Full readable value for truncated custom content (for example "4–7 SP"). */
+  /** Full readable value for custom content (for example "4–7 SP"). */
   valueText?: string;
 }
 
@@ -23,36 +23,75 @@ export interface StatGroupProps extends HTMLAttributes<HTMLDListElement> {
   items: readonly StatGroupItem[];
 }
 
-function StatTileSurface({ label, value, unit, isOpen, onToggle }: StatGroupItem & { isOpen: boolean; onToggle: () => void }) {
+/**
+ * The container width from which every tile shares one row; narrower, tiles
+ * pair up two per row. Literal classes per breakpoint so Tailwind generates them.
+ */
+const ONE_ROW = {
+  sm: { basis: "@sm/stat-group:basis-0", rule: "@sm/stat-group:after:block", noRule: "@sm/stat-group:after:hidden", noUnder: "@sm/stat-group:before:hidden" },
+  md: { basis: "@md/stat-group:basis-0", rule: "@md/stat-group:after:block", noRule: "@md/stat-group:after:hidden", noUnder: "@md/stat-group:before:hidden" },
+  lg: { basis: "@lg/stat-group:basis-0", rule: "@lg/stat-group:after:block", noRule: "@lg/stat-group:after:hidden", noUnder: "@lg/stat-group:before:hidden" },
+} as const;
+const oneRowAt = (count: number) => (count <= 3 ? ONE_ROW.sm : count === 4 ? ONE_ROW.md : ONE_ROW.lg);
+
+/**
+ * Where a tile draws its hairlines: a vertical rule before the next tile in the
+ * same row and a horizontal rule above the next row. Inset lines, so a tile's
+ * rounded hover surface never bends a divider.
+ */
+function tileLayout(index: number, count: number): string {
+  const last = index === count - 1;
+  if (count <= 2) return cn("basis-0", last ? "after:hidden" : "after:block", "before:hidden");
+  const row = oneRowAt(count);
+  // Two per row: the left tile of a pair rules off its neighbour; every row but
+  // the last is underlined (an odd count's last tile fills the final row alone).
+  const pairedLeft = index % 2 === 0 && !last;
+  const lastRowStart = count % 2 === 0 ? count - 2 : count - 1;
+  return cn(
+    "basis-1/2", row.basis,
+    pairedLeft ? "after:block" : "after:hidden",
+    last ? row.noRule : row.rule,
+    index < lastRowStart ? "before:block" : "before:hidden",
+    row.noUnder,
+  );
+}
+
+function StatTileSurface({ label, value, unit, isOpen, onToggle, layout }: StatGroupItem & { isOpen: boolean; onToggle: () => void; layout: string }) {
   const ref = useRef<HTMLDivElement>(null);
   // Consume the tooltip's focus context without turning the definition pair
   // into a button that would swallow an editable value's semantics.
   const { focusableProps } = useFocusable({}, ref);
   const { pressProps, isPressed } = usePress({ ref, onPress: onToggle });
   return <div {...mergeProps(focusableProps, pressProps)} ref={ref} role="group" aria-label={label} data-slot="stat-group-item" data-pressed={isPressed || undefined}
-    className={cn("flex min-w-0 flex-1 cursor-pointer flex-col gap-1 rounded-control border-r border-border-subtle px-2 py-1 outline-none last:border-r-transparent",
+    className={cn("relative flex min-w-0 grow cursor-pointer flex-col gap-1 rounded-control px-2 py-1 outline-none",
+      "after:pointer-events-none after:absolute after:inset-y-2 after:right-0 after:w-px after:bg-border-subtle",
+      "before:pointer-events-none before:absolute before:inset-x-2 before:bottom-0 before:h-px before:bg-border-subtle",
+      layout,
       "hover:bg-background-hover active:bg-background-active pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35", isOpen && "bg-background-selected hover:bg-background-selected")}>
-    <dt className="order-last min-w-0 truncate text-2xs leading-4 text-foreground-tertiary">{label}</dt>
-    <dd className="min-w-0 truncate text-sm leading-5 font-medium tabular-nums text-foreground">{value ?? "—"}{value != null && unit ? <> <span data-slot="stat-group-unit" className="text-2xs font-normal text-foreground-tertiary">{unit}</span></> : null}</dd>
+    <dt className="order-last min-w-0 text-balance text-2xs leading-4 text-foreground-tertiary">{label}</dt>
+    <dd className="min-w-0 whitespace-nowrap text-sm leading-5 font-medium tabular-nums text-foreground">{value ?? "—"}{value != null && unit ? <> <span data-slot="stat-group-unit" className="text-2xs font-normal text-foreground-tertiary">{unit}</span></> : null}</dd>
   </div>;
 }
 
-function StatTile({ label, value, unit, hint, valueText }: StatGroupItem) {
+function StatTile({ label, value, unit, hint, valueText, layout }: StatGroupItem & { layout: string }) {
   const [isOpen, setOpen] = useState(false);
   const readableValue = valueText ?? (typeof value === "string" || typeof value === "number" ? [value, unit].filter(part => part != null).join(" ") : value == null ? "—" : undefined);
   const detail = [readableValue, hint].filter(Boolean).join(". ");
   return <Tooltip content={detail ? `${label}: ${detail}` : label} isOpen={isOpen} onOpenChange={setOpen}>
-    <StatTileSurface label={label} value={value} unit={unit} isOpen={isOpen} onToggle={() => setOpen(!isOpen)} />
+    <StatTileSurface label={label} value={value} unit={unit} isOpen={isOpen} onToggle={() => setOpen(!isOpen)} layout={layout} />
   </Tooltip>;
 }
 
 /**
- * Compact metrics for a rail or record summary: values first, labels below,
- * with hairline dividers on one surface. Null values show an em dash.
- * Use StatCard for dashboard headlines; use PropertyGrid for prose properties.
+ * Compact metrics for a rail, drawer or record summary: values first, labels
+ * below, with hairline dividers on one surface. Null values show an em dash.
+ * Fits its own container: every tile shares one row when there is room and
+ * tiles pair up two per row when there is not, so values never truncate and
+ * labels wrap instead of cutting off. Use StatCard for dashboard headlines;
+ * use PropertyGrid for prose properties.
  */
 export function StatGroup({ items, className, ref, ...props }: StatGroupProps) {
-  return <dl {...props} ref={ref} role="group" data-slot="stat-group" className={cn("flex min-w-0 rounded-card border border-border-subtle bg-background-canvas p-1", className)}>
-    {items.map((item) => <StatTile key={item.label} {...item} />)}
+  return <dl {...props} ref={ref} role="group" data-slot="stat-group" className={cn("@container/stat-group flex min-w-0 flex-wrap rounded-card border border-border-subtle bg-background-canvas p-1", className)}>
+    {items.map((item, index) => <StatTile key={item.label} {...item} layout={tileLayout(index, items.length)} />)}
   </dl>;
 }

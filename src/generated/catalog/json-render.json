@@ -16773,7 +16773,7 @@
                 },
                 "valueText": {
                   "type": "string",
-                  "description": "Full readable value for truncated custom content (for example \"4–7 SP\")."
+                  "description": "Full readable value for custom content (for example \"4–7 SP\")."
                 }
               },
               "required": [
@@ -32039,7 +32039,7 @@
     },
     {
       "id": "stat-group/narrow-rail",
-      "description": "Long values and labels stay on one line; focus a tile to read the full value.",
+      "description": "Too narrow for one row, the tiles pair up two per row; labels wrap and values stay whole.",
       "spec": {
         "kitVersion": "0.2.2",
         "schemaVersion": 1,
@@ -32060,6 +32060,40 @@
                 {
                   "label": "Completed",
                   "value": "99.25 SP"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stat-group/drawer-summary",
+      "description": "Four numbers in a drawer: one row when the drawer is wide enough, two per row when it is not. Dividers follow the layout.",
+      "spec": {
+        "kitVersion": "0.2.2",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "StatGroup",
+            "props": {
+              "items": [
+                {
+                  "label": "Fee so far",
+                  "value": "$1,417.50"
+                },
+                {
+                  "label": "If they finish their list",
+                  "value": "$1,890.00"
+                },
+                {
+                  "label": "Funding",
+                  "value": "100%"
+                },
+                {
+                  "label": "Carried in",
+                  "value": "0"
                 }
               ]
             }

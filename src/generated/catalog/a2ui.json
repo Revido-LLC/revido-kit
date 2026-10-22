@@ -15555,7 +15555,7 @@
               },
               "valueText": {
                 "type": "string",
-                "description": "Full readable value for truncated custom content (for example \"4–7 SP\")."
+                "description": "Full readable value for custom content (for example \"4–7 SP\")."
               }
             },
             "required": [

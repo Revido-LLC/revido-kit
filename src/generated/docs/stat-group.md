@@ -7,13 +7,17 @@
 - Import: `import { StatGroup } from "@revido-llc/kit";`
 - Live docs: /design/components/stat-group
 
-Compact metrics for a rail or record summary: values first, labels below,
-with hairline dividers on one surface. Null values show an em dash.
-Use StatCard for dashboard headlines; use PropertyGrid for prose properties.
+Compact metrics for a rail, drawer or record summary: values first, labels
+below, with hairline dividers on one surface. Null values show an em dash.
+Fits its own container: every tile shares one row when there is room and
+tiles pair up two per row when there is not, so values never truncate and
+labels wrap instead of cutting off. Use StatCard for dashboard headlines;
+use PropertyGrid for prose properties.
 
 ## When to use
 
 - Record rails and compact tracking summaries with two or three related numbers.
+- Drawer and page summaries of up to four or five numbers: the group fits its container, one row when there is room and two per row when not.
 
 ## When not to use
 
@@ -58,10 +62,23 @@ A local fixture for pointer and keyboard checks; edits only affect this example.
 
 ### Narrow rail
 
-Long values and labels stay on one line; focus a tile to read the full value.
+Too narrow for one row, the tiles pair up two per row; labels wrap and values stay whole.
 
 ```tsx
 <StatGroup items={[{ label: "Estimate", value: "120–180 SP" }, { label: "Recorded", value: "123.75 SP" }, { label: "Completed", value: "99.25 SP" }]} />
+```
+
+### Drawer summary
+
+Four numbers in a drawer: one row when the drawer is wide enough, two per row when it is not. Dividers follow the layout.
+
+```tsx
+<StatGroup items={[
+  { label: "Fee so far", value: "$1,417.50" },
+  { label: "If they finish their list", value: "$1,890.00" },
+  { label: "Funding", value: "100%" },
+  { label: "Carried in", value: "0" },
+]} />
 ```
 
 ## Tokens
@@ -113,7 +130,7 @@ Long values and labels stay on one line; focus a tile to read the full value.
           },
           "valueText": {
             "type": "string",
-            "description": "Full readable value for truncated custom content (for example \"4–7 SP\")."
+            "description": "Full readable value for custom content (for example \"4–7 SP\")."
           }
         },
         "required": [
@@ -145,7 +162,8 @@ Long values and labels stay on one line; focus a tile to read the full value.
 
 - `stat-group/tracking-strip` — Tracking strip
 - `stat-group/tracking-rail-states` — A local fixture for pointer and keyboard checks; edits only affect this example.
-- `stat-group/narrow-rail` — Long values and labels stay on one line; focus a tile to read the full value.
+- `stat-group/narrow-rail` — Too narrow for one row, the tiles pair up two per row; labels wrap and values stay whole.
+- `stat-group/drawer-summary` — Four numbers in a drawer: one row when the drawer is wide enough, two per row when it is not. Dividers follow the layout.
 
 ## Unsupported props
 

@@ -34,7 +34,7 @@ function TrackingRailExample({ disabled = false }: { disabled?: boolean }) {
 export const { meta, examples } = defineExamples({
   component: "StatGroup", category: "data-display", status: "stable",
   description: "Equal compact metric tiles on one surface, with values above labels and source hints.",
-  whenToUse: ["Record rails and compact tracking summaries with two or three related numbers."],
+  whenToUse: ["Record rails and compact tracking summaries with two or three related numbers.", "Drawer and page summaries of up to four or five numbers: the group fits its container, one row when there is room and two per row when not."],
   whenNotToUse: ["Dashboard headlines — use StatCard.", "Prose properties — use PropertyGrid."],
   tokens: ["background-canvas", "border-subtle", "foreground", "foreground-tertiary", "radius-card"],
   related: ["StatCard", "Meter", "Notice"],
@@ -48,7 +48,15 @@ export const { meta, examples } = defineExamples({
   { name: "Tracking rail states", description: "A local fixture for pointer and keyboard checks; edits only affect this example.",
     render: () => <div className="flex flex-wrap gap-6"><TrackingRailExample /><TrackingRailExample disabled /></div>,
     code: `<StatGroup items={[{ label: "Estimate", value: "4–7 SP", hint: "Sum of task estimates." }, { label: "Recorded", value: "7 SP" }, { label: "Completed", value: "7 SP" }]} />` },
-  { name: "Narrow rail", description: "Long values and labels stay on one line; focus a tile to read the full value.",
+  { name: "Narrow rail", description: "Too narrow for one row, the tiles pair up two per row; labels wrap and values stay whole.",
     render: () => <div className="w-55 max-w-full"><StatGroup items={[{ label: "Long estimate label", value: "120–180 SP" }, { label: "Recorded", value: "123.75 SP" }, { label: "Completed", value: "99.25 SP" }]} /></div>,
     code: `<StatGroup items={[{ label: "Estimate", value: "120–180 SP" }, { label: "Recorded", value: "123.75 SP" }, { label: "Completed", value: "99.25 SP" }]} />` },
+  { name: "Drawer summary", description: "Four numbers in a drawer: one row when the drawer is wide enough, two per row when it is not. Dividers follow the layout.",
+    render: () => <div className="flex flex-col gap-4"><div className="w-80 max-w-full"><StatGroup items={[{ label: "Fee so far", value: "$1,417.50" }, { label: "If they finish their list", value: "$1,890.00" }, { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" }]} /></div><div className="w-130 max-w-full"><StatGroup items={[{ label: "Fee so far", value: "$1,417.50" }, { label: "If they finish their list", value: "$1,890.00" }, { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" }]} /></div></div>,
+    code: `<StatGroup items={[
+  { label: "Fee so far", value: "$1,417.50" },
+  { label: "If they finish their list", value: "$1,890.00" },
+  { label: "Funding", value: "100%" },
+  { label: "Carried in", value: "0" },
+]} />` },
 ]);

@@ -56,14 +56,13 @@ describe("StatGroup", () => {
     expect(tiles.item(0).querySelector("dd")).toHaveTextContent("—");
     expect(tiles.item(1).querySelector("dd")).toHaveTextContent("0");
     expect(tiles.item(2).querySelector("dd")).toHaveTextContent("7 SP");
-    for (const tile of tiles) expect(tile).toHaveClass("flex-1", "min-w-0", "border-border-subtle");
+    for (const tile of tiles) expect(tile).toHaveClass("grow", "min-w-0", "after:bg-border-subtle", "before:bg-border-subtle");
     expect(tiles.item(0).querySelector("dt")).toHaveClass("text-2xs", "order-last");
-    expect(tiles.item(0).querySelector("dd")).toHaveClass("text-sm", "tabular-nums");
-    expect(tiles.item(0).querySelector("dd")).toHaveClass("truncate");
-    expect(tiles.item(0).querySelector("dd")).not.toHaveClass("break-words");
+    expect(tiles.item(0).querySelector("dd")).toHaveClass("text-sm", "tabular-nums", "whitespace-nowrap");
+    expect(tiles.item(0).querySelector("dd")).not.toHaveClass("truncate");
   });
 
-  it("keeps every label on one line and exposes the hint from the whole tile", () => {
+  it("wraps labels instead of cutting them off and exposes the hint from the whole tile", () => {
     const { container } = render(<StatGroup items={[
       { label: "Estimate", value: "4 SP", hint: "Edit the tasks to change this estimate." },
       { label: "Recorded", value: "3 SP", hint: "Time recorded against the tasks." },
@@ -73,16 +72,47 @@ describe("StatGroup", () => {
     for (const tile of tiles) {
       expect(tile.tagName).toBe("DIV");
       expect(tile).toHaveAttribute("tabindex", "0");
-      expect(tile).toHaveClass("flex-1", "min-w-0");
+      expect(tile).toHaveClass("grow", "min-w-0");
       const label = tile.querySelector("dt")!;
-      expect(label.className).toMatch(/(?:^|\s)(?:truncate|whitespace-nowrap)(?:\s|$)/);
-      expect(label).not.toHaveClass("flex-wrap");
+      expect(label).toHaveClass("text-balance");
+      expect(label.className).not.toMatch(/(?:^|\s)(?:truncate|whitespace-nowrap)(?:\s|$)/);
       expect(tile.querySelector("dd")).toHaveClass("text-sm", "font-medium", "tabular-nums");
       expect(tile).toHaveClass("hover:bg-background-hover", "active:bg-background-active", "focus-visible:ring-3", "focus-visible:ring-ring/35");
     }
     expect(screen.queryByRole("button")).toBeNull();
     expect(tiles.item(0)).toHaveAttribute("role", "group");
     expect(tiles.item(0)).toHaveAttribute("aria-label", "Estimate");
+  });
+
+  it("fits its container: one row when there is room, two per row when not, with dividers between neighbours", () => {
+    const { container } = render(<StatGroup items={[
+      { label: "Fee so far", value: "$1,417.50" }, { label: "If they finish their list", value: "$1,417.50" },
+      { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" },
+    ]} />);
+    expect(container.querySelector("dl")).toHaveClass("@container/stat-group", "flex-wrap");
+    const tiles = [...container.querySelectorAll<HTMLElement>('[data-slot="stat-group-item"]')];
+    // Narrow: two per row. The left tile of each pair rules off its neighbour; only the first row is underlined.
+    expect(tiles.map((tile) => tile.classList.contains("basis-1/2"))).toEqual([true, true, true, true]);
+    expect(tiles.map((tile) => tile.classList.contains("after:block"))).toEqual([true, false, true, false]);
+    expect(tiles.map((tile) => tile.classList.contains("before:block"))).toEqual([true, true, false, false]);
+    // From the four-tile breakpoint: one row, a rule before every next tile, no underlines.
+    expect(tiles.map((tile) => tile.classList.contains("@md/stat-group:basis-0"))).toEqual([true, true, true, true]);
+    expect(tiles.map((tile) => tile.classList.contains("@md/stat-group:after:block"))).toEqual([true, true, true, false]);
+    for (const tile of tiles) expect(tile).toHaveClass("@md/stat-group:before:hidden");
+    // Inset hairlines: a tile's rounded hover surface never bends a divider.
+    for (const tile of tiles) expect(tile).not.toHaveClass("border-r");
+  });
+
+  it("lets an odd last tile fill the final row alone, and keeps two tiles side by side", () => {
+    const { container } = render(<StatGroup items={[{ label: "Estimate", value: "4 SP" }, { label: "Recorded", value: "3 SP" }, { label: "Completed", value: "2 SP" }]} />);
+    const three = [...container.querySelectorAll<HTMLElement>('[data-slot="stat-group-item"]')];
+    expect(three.map((tile) => tile.classList.contains("after:block"))).toEqual([true, false, false]);
+    expect(three.map((tile) => tile.classList.contains("before:block"))).toEqual([true, true, false]);
+    expect(three.map((tile) => tile.classList.contains("@sm/stat-group:after:block"))).toEqual([true, true, false]);
+    cleanup();
+    const { container: pair } = render(<StatGroup items={[{ label: "Estimate", value: "4 SP" }, { label: "Recorded", value: "3 SP" }]} />);
+    const two = [...pair.querySelectorAll<HTMLElement>('[data-slot="stat-group-item"]')];
+    expect(two.map((tile) => [tile.classList.contains("basis-0"), tile.classList.contains("after:block")])).toEqual([[true, true], [true, false]]);
   });
 
   it("exposes the source hint on tile keyboard focus and dismisses with Escape", async () => {

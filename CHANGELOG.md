@@ -1,5 +1,18 @@
 # @revido-llc/kit
 
+## 0.3.0
+
+### Minor Changes
+
+- 9df8b78: New `GroupedBarChart`: side-by-side bars for two or more series on a shared category axis (revenue and profit by month), vertical or horizontal, with a `highlight` category, per-bar tooltips and an accessible data table. Bars draw non-negative values only; a negative one clamps to the baseline while its tooltip, label and table keep the real figure. Series name their value key `id`, so a JSON spec can supply it.
+- 9df8b78: `Peek` and `RecordDrawer` float inset from the viewport like the dashboard content panel (`--peek-inset`, falling back to `--shell-inset`), with card radius and shadow, instead of sitting flush against the right edge. On narrow screens they stay full-bleed. `Peek` and `RecordDrawer` take `onExitComplete`, called after the close slide-out finishes, so an app can keep the panel mounted until then.
+- 8ec5cb8: New `StackedBarChart`: one bar per category, split into its parts (revenue split into profit and expenses), with the total at the end of each bar. Vertical or horizontal, a `highlight` category (the others dim), per-segment tooltips and an accessible table with a Total column. Parts draw non-negative values only; a negative part draws as zero, with no segment or tooltip, while the accessible summary and table keep the real figure. Series name their value key `id`, so a JSON spec can supply it. The chart axis now also rounds to 1.5 × a power of ten (a $42k maximum gives a $60k axis instead of $80k), which tightens `GroupedBarChart` too; whole-number data still gets whole-number ticks.
+- 9df8b78: `StatCard` takes an `action` slot pinned to the bottom of the card, so cards in a grid line their drill-down controls up on one baseline. New `StatCardAction` is the compact ghost button for it (`onPress` or `href`), preferred over `Button variant="link"` inside metric cards.
+
+### Patch Changes
+
+- ab3ca04: `StatGroup` fits its own container: every tile shares one row when there is room, and tiles pair up two per row when there is not (an odd last tile fills the final row). Dividers are inset hairlines placed for the layout, so a rounded hover surface never bends them, and labels wrap instead of truncating while values stay whole. No API change; drop any app classes that forced a grid onto the group.
+
 ## 0.2.2
 
 ### Patch Changes

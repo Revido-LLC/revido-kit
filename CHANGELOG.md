@@ -1,5 +1,11 @@
 # @revido-llc/kit
 
+## 0.3.1
+
+### Patch Changes
+
+- 36386cd: Add AuthLayout for responsive sign-in, recovery and workspace setup. The shared frame owns readable widths, compact step headings and consistent gaps between conditional chooser, error and form panels.
+
 ## 0.3.0
 
 ### Minor Changes

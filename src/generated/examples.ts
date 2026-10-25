@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { Example, ExamplesMeta } from "../lib/examples";
 import * as alertDialogExamples from "../components/alert-dialog/alert-dialog.examples";
 import * as amountExamples from "../components/amount/amount.examples";
+import * as authLayoutExamples from "../components/auth-layout/auth-layout.examples";
 import * as avatarExamples from "../components/avatar/avatar.examples";
 import * as badgeExamples from "../components/badge/badge.examples";
 import * as barChartExamples from "../components/bar-chart/bar-chart.examples";
@@ -100,6 +101,7 @@ export interface KitExamplesModule {
 export const kitExamples: Record<string, KitExamplesModule> = {
   "alert-dialog": alertDialogExamples,
   "amount": amountExamples,
+  "auth-layout": authLayoutExamples,
   "avatar": avatarExamples,
   "badge": badgeExamples,
   "bar-chart": barChartExamples,

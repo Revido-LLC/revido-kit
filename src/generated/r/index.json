@@ -16,6 +16,12 @@
       "description": "A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale."
     },
     {
+      "name": "auth-layout",
+      "type": "registry:ui",
+      "title": "AuthLayout",
+      "description": "Responsive sign-in and setup frame with readable form widths and consistent spacing between panels."
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",

@@ -112,6 +112,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 
 ### Layout
 
+- [AuthLayout](/design/components/auth-layout.md) [beta]: Responsive sign-in and setup frame with readable form widths and consistent spacing between panels.
 - [Card](/design/components/card.md): Surface that groups related content: 8px radius, border, soft shadow in light mode.
 - [Disclosure](/design/components/disclosure.md): Collapsible record section with a count chip, independent add and header actions, and placement-based emptiness; empty lists start collapsed.
 - [KanbanBoard](/design/components/kanban-board.md): Horizontally scrolling workflow lanes. Nest KanbanColumn with name/count and WorkItemKanbanCard with title inside KanbanBoard; use Page bleed fill when the board owns page scrolling.

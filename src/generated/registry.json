@@ -388,6 +388,108 @@
       ]
     },
     {
+      "slug": "auth-layout",
+      "component": "AuthLayout",
+      "category": "layout",
+      "status": "beta",
+      "description": "Responsive sign-in and setup frame with readable form widths and consistent spacing between panels.",
+      "docs": "Responsive frame for sign-in, recovery and workspace setup outside an app\nshell. Owns readable widths, heading hierarchy and the gap between form\npanels, including conditional error/choice panels. Keep product copy and\nauthentication in the app. Use Page inside an authenticated app shell.",
+      "whenToUse": [
+        "Sign-in, account recovery and workspace setup outside the application shell.",
+        "Flows with a conditional workspace chooser, error and form panel."
+      ],
+      "whenNotToUse": [
+        "Authenticated pages inside a sidebar shell — use Page.",
+        "Dialogs or cards — they already have a containing surface."
+      ],
+      "keyboard": [],
+      "tokens": [
+        "background-canvas",
+        "foreground",
+        "foreground-secondary",
+        "foreground-tertiary",
+        "primary-text"
+      ],
+      "related": [
+        "Card",
+        "TextField",
+        "Button",
+        "Page"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/components/auth-layout/auth-layout.examples.tsx",
+      "examples": [
+        {
+          "name": "Sign in",
+          "code": "<AuthLayout title=\"Welcome back\" eyebrow=\"Sign in\" description=\"Continue to your workspace.\" header={<Brand />} footer={<PrivacyLinks />}>\n  <SignInCard />\n</AuthLayout>"
+        },
+        {
+          "name": "Multiple setup panels",
+          "description": "The content column owns the gap even when chooser and error panels appear conditionally. Product authentication and workspace data stay in the app.",
+          "code": "<AuthLayout title=\"Choose your workspace\" description=\"Open an existing workspace or create a new one.\">\n  <WorkspaceChooser />\n  {error ? <Callout tone=\"danger\">{error}</Callout> : null}\n  <CreateWorkspaceCard />\n</AuthLayout>"
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Page heading. The layout renders the page's single h1.",
+          "source": "kit"
+        },
+        {
+          "name": "aside",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional supporting content, visible beside the form on wide screens.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Explain the current step, rather than repeating general product copy.",
+          "source": "kit"
+        },
+        {
+          "name": "eyebrow",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Short context above the heading, such as “Get started”.",
+          "source": "kit"
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional reassurance or legal links below the content.",
+          "source": "kit"
+        },
+        {
+          "name": "header",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Product identity and utilities, such as a theme switch.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "avatar",
       "component": "Avatar",
       "category": "data-display",

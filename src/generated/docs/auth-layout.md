@@ -1,0 +1,137 @@
+# AuthLayout
+
+> Responsive sign-in and setup frame with readable form widths and consistent spacing between panels.
+
+- Status: **beta**
+- Category: Layout
+- Import: `import { AuthLayout } from "@revido-llc/kit";`
+- Live docs: /design/components/auth-layout
+
+Responsive frame for sign-in, recovery and workspace setup outside an app
+shell. Owns readable widths, heading hierarchy and the gap between form
+panels, including conditional error/choice panels. Keep product copy and
+authentication in the app. Use Page inside an authenticated app shell.
+
+## When to use
+
+- Sign-in, account recovery and workspace setup outside the application shell.
+- Flows with a conditional workspace chooser, error and form panel.
+
+## When not to use
+
+- Authenticated pages inside a sidebar shell — use Page.
+- Dialogs or cards — they already have a containing surface.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` (required) | `ReactNode` |  | Page heading. The layout renders the page's single h1. |
+| `aside` | `ReactNode` |  | Optional supporting content, visible beside the form on wide screens. |
+| `description` | `ReactNode` |  | Explain the current step, rather than repeating general product copy. |
+| `eyebrow` | `ReactNode` |  | Short context above the heading, such as “Get started”. |
+| `footer` | `ReactNode` |  | Optional reassurance or legal links below the content. |
+| `header` | `ReactNode` |  | Product identity and utilities, such as a theme switch. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Sign in
+
+```tsx
+<AuthLayout title="Welcome back" eyebrow="Sign in" description="Continue to your workspace." header={<Brand />} footer={<PrivacyLinks />}>
+  <SignInCard />
+</AuthLayout>
+```
+
+### Multiple setup panels
+
+The content column owns the gap even when chooser and error panels appear conditionally. Product authentication and workspace data stay in the app.
+
+```tsx
+<AuthLayout title="Choose your workspace" description="Open an existing workspace or create a new one.">
+  <WorkspaceChooser />
+  {error ? <Callout tone="danger">{error}</Callout> : null}
+  <CreateWorkspaceCard />
+</AuthLayout>
+```
+
+## Tokens
+
+- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+
+## Related
+
+- [Card](/design/components/card.md)
+- TextField (not in the Kit yet)
+- [Button](/design/components/button.md)
+- [Page](/design/components/page.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `title`, `eyebrow`, `description`, `header`, `aside`, `footer`, `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "x-kit": "node",
+      "description": "Page heading. The layout renders the page's single h1."
+    },
+    "eyebrow": {
+      "x-kit": "node",
+      "description": "Short context above the heading, such as “Get started”."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "Explain the current step, rather than repeating general product copy."
+    },
+    "header": {
+      "x-kit": "node",
+      "description": "Product identity and utilities, such as a theme switch."
+    },
+    "aside": {
+      "x-kit": "node",
+      "description": "Optional supporting content, visible beside the form on wide screens."
+    },
+    "footer": {
+      "x-kit": "node",
+      "description": "Optional reassurance or legal links below the content."
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "title"
+  ]
+}
+```
+
+## Candidates
+
+- `auth-layout/sign-in` — Sign in (documented: Prop header is not a literal or binding.)
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

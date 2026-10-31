@@ -42,6 +42,15 @@ function Example(props: { modal?: boolean; side?: "left" | "right" | "bottom" })
 }
 
 describe("Sheet", () => {
+  it.each([["left", "border-r"], ["right", "border-l"], ["bottom", "border-t"]] as const)("uses the shared border and drawer layer on the %s side", (side, border) => {
+    render(<Example side={side} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open" }));
+    expect(document.querySelector('[data-slot="sheet-panel"]')).toHaveClass("border-border", border);
+    const overlay = document.querySelector('[data-slot="sheet-overlay"]');
+    expect(overlay).toHaveClass("z-drawer");
+    expect(overlay).not.toHaveClass("z-50");
+  });
+
   it("opens as a modal dialog on the drawer layer with the token width", () => {
     render(<Example />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));

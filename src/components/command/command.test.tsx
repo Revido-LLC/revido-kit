@@ -39,6 +39,11 @@ function Palette({ onSelect = () => {} }: { onSelect?: (value: string) => void }
 }
 
 describe("Command", () => {
+  it("uses the shared popover surface and foreground tokens", () => {
+    const { container } = render(<Command label="Commands"><Palette /></Command>);
+    expect(container.querySelector('[data-slot="command"]')).toHaveClass("bg-popover", "text-popover-foreground");
+  });
+
   it("renders its status leading and shortcut with the shared item content", () => {
     render(<Command label="Statuses"><CommandInput /><CommandList><CommandItem leading={{ kind: "status", category: "in-progress" }} shortcut="G S">In progress</CommandItem></CommandList></Command>);
     const item = screen.getByRole("option", { name: /In progress/ });

@@ -1,5 +1,8 @@
 # CI runners
 
+Pull requests run package checks; pushes to main validate the resulting integration.
+Staging pushes do not repeat the same heavy checks already triggered by their PR.
+
 Kit's package checks use Boat Large for component tests, TypeScript, playground
 and packed Next/Vite browser checks. Manual version preparation uses Boat;
 manual private release validation uses Boat Large. Fork PRs do not receive private

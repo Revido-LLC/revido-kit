@@ -56,6 +56,7 @@ test('release remains manual and restricted with bounded, cancellable PR checks'
   assert.match(release, /pnpm publish --access restricted/);
   assert.match(release, /environment: npm-private-release/);
   assert.match(ci, /cancel-in-progress: true/);
+  assert.match(ci, /push:\n    branches: \[main\]/);
   for (const body of [job(ci, 'package-contract'), job(ci, 'package'), job(release, 'version'), job(release, 'publish')]) {
     assert.match(body, /timeout-minutes: \d+/);
   }

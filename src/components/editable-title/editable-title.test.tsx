@@ -6,6 +6,14 @@ import { EditableTitle } from "./editable-title";
 afterEach(cleanup);
 
 describe("EditableTitle", () => {
+  it("keeps the title type scale consistent before and during editing", () => {
+    render(<EditableTitle mode="clickToEdit" value="Alpha" onChange={() => {}} />);
+    const restingTitle = screen.getByRole("button", { name: "Edit Alpha" });
+    expect(restingTitle).toHaveClass("text-2xl");
+    fireEvent.click(restingTitle);
+    expect(screen.getByRole("textbox")).toHaveClass("text-2xl");
+  });
+
   it("shows a button in click-to-edit and switches to a textarea on click", () => {
     const onChange = vi.fn();
     render(<EditableTitle mode="clickToEdit" value="Alpha" onChange={onChange} />);

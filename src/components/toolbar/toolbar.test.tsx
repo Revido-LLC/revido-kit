@@ -21,6 +21,9 @@ describe("Toolbar", () => {
     );
     const toolbar = screen.getByRole("toolbar", { name: "Filters" });
     expect(toolbar.className).toContain("gap-1");
+    // The host owns the surrounding surface; Toolbar only arranges its controls.
+    const shellClasses = toolbar.className.split(/\s+/).filter((token) => /^(rounded|border|bg|shadow)(?:-|$)/.test(token));
+    expect(shellClasses).toEqual([]);
     expect(screen.getByRole("separator")).toHaveAttribute("aria-orientation", "vertical");
   });
 

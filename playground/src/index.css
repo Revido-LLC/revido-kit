@@ -1,0 +1,4 @@
+/* Exactly what the Kit README tells a non-Next client app to write. */
+@import "tailwindcss";
+@import "@revido-llc/kit/css/fonts.css";
+@import "@revido-llc/kit/css";

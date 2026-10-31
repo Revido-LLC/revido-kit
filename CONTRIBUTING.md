@@ -78,17 +78,16 @@ export const { meta, examples } = defineExamples(
 ## Verify
 
 ```bash
-pnpm --filter @revido-llc/kit test        # component tests + token/contrast + boundary
-pnpm --filter @revido-llc/kit typecheck
-pnpm --filter @revido-llc/kit smoke       # pack → fresh Next.js + Vite apps → browser checks (~3 min)
-pnpm --filter @revido/mcp-api kit:sync    # after docs/rules change: the MCP gateway's Kit snapshot (CI checks it)
+pnpm test        # component tests + token/contrast + boundary
+pnpm typecheck
+pnpm smoke       # pack → fresh Next.js + Vite apps → browser checks (~3 min)
+pnpm build       # regenerate tokens, manifest and docs
 ```
 
 ## Releasing
 
-The Kit is published to GitHub Packages as `@revido-llc/kit`. If your change
-reaches consumers (components, tokens, CSS, exports), add a changeset:
-`pnpm changeset` → `@revido-llc/kit`, patch or minor (pre-1.0: breaking =
-minor), one changelog line. Releases are cut on staging and published from
-main — see `.changeset/README.md`. Never publish by hand with `npm publish`
-(it ignores `publishConfig` and would ship `src/`).
+The package is prepared for restricted npm publication as `@revido-llc/kit`.
+For consumer-visible changes add a changeset with `pnpm changeset`.
+Before 1.0, breaking changes are minor. See [release instructions](docs/releases.md)
+for version PRs, the manual private release workflow, and consumer upgrades.
+Use `pnpm pack`/`pnpm publish` so built exports replace source exports.

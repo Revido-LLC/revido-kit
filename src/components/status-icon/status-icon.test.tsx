@@ -1,5 +1,4 @@
 // @vitest-environment jsdom
-import { readFileSync } from "node:fs";
 import { interpolate, wcagContrast } from "culori";
 import { resolver } from "../../tokens/contrast";
 import { revidoTheme } from "../../tokens/theme";
@@ -10,13 +9,11 @@ import { STATUS_CATEGORIES, StatusIcon, StatusLabel } from "./status-icon";
 afterEach(cleanup);
 
 describe("StatusIcon", () => {
-  it("keeps every ERP workflow glyph above AA non-text contrast on light and dark popovers", () => {
-    const css = readFileSync("../../apps/web/src/styles/app-tokens.css", "utf8");
-    const hues = [...css.matchAll(/--status-[a-z-]+:\s*(#[a-f0-9]+);/g)].map((match) => match[1]!);
-    expect(hues).toHaveLength(15);
+  it("keeps Kit status hues above AA non-text contrast on light and dark popovers", () => {
     for (const mode of ["light", "dark"] as const) {
       const { solid } = resolver(revidoTheme, mode);
-      for (const hue of hues) {
+      for (const role of ["foreground-tertiary", "foreground-secondary", "info", "warning", "destructive", "primary-text", "success"]) {
+        const hue = solid(role);
         const ink = interpolate([hue, solid("foreground")], "oklab")(0.5);
         expect(wcagContrast(ink, solid("background-raised")), `${mode}: ${hue}`).toBeGreaterThanOrEqual(3);
       }

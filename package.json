@@ -1,12 +1,11 @@
 {
   "name": "@revido-llc/kit",
   "version": "0.3.1",
-  "description": "Revido Kit — tokens, themes and React Aria components for Revido-built apps. Tailwind v4; Next.js adapter included.",
+  "description": "Revido Kit \u2014 tokens, themes and React Aria components for Revido-built apps. Tailwind v4; Next.js adapter included.",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Revido-LLC/revido-app.git",
-    "directory": "packages/kit"
+    "url": "https://github.com/Revido-LLC/revido-kit.git"
   },
   "type": "module",
   "sideEffects": [
@@ -59,7 +58,7 @@
     "./examples/record-drawer": "./src/components/record-drawer/record-drawer.examples.tsx"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
+    "registry": "https://registry.npmjs.org",
     "access": "restricted",
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",
@@ -161,7 +160,10 @@
     "build:package": "tsx scripts/build-package.ts",
     "prepack": "pnpm run build:package",
     "smoke": "tsx scripts/smoke.ts",
-    "eval": "tsx ../../evals/kit/run.ts"
+    "eval": "tsx evals/kit/run.ts",
+    "changeset": "changeset",
+    "version:kit": "changeset version && pnpm build",
+    "playground": "pnpm --filter @revido-kit/playground dev"
   },
   "peerDependencies": {
     "eslint": "^9",
@@ -278,8 +280,7 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
     "@playwright/test": "1.59.1",
-    "@revido/tsconfig": "workspace:*",
-    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "^16.3.2",
     "@types/culori": "^4.0.0",
     "@types/node": "^22.15.0",
@@ -317,6 +318,18 @@
     "@tiptap/extension-highlight": "3.30.5",
     "@tiptap/extension-typography": "3.30.5",
     "@tiptap/extension-character-count": "3.30.5",
-    "@tiptap/extension-bubble-menu": "3.30.5"
+    "@tiptap/extension-bubble-menu": "3.30.5",
+    "@changesets/cli": "^2.29.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "pnpm": {
+    "overrides": {
+      "@tiptap/extension-floating-menu": "3.30.5",
+      "prosemirror-model": "1.25.11",
+      "prosemirror-view": "1.42.3"
+    }
   }
 }

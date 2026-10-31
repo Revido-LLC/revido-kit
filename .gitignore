@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tgz
+playwright-report/
+test-results/
+.env*
+!.env.example
+evals/kit/results/

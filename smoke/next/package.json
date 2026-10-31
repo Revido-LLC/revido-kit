@@ -2,12 +2,15 @@
   "name": "kit-smoke-next",
   "private": true,
   "type": "module",
-  "scripts": { "build": "next build", "start": "next start" },
+  "scripts": {
+    "build": "next build",
+    "start": "next start"
+  },
   "dependencies": {
     "@revido-llc/kit": "file:KIT_TARBALL",
     "lucide-react": "1.54.0",
     "motion": "14.0.0",
-    "next": "16.4.0",
+    "next": "16.4.3",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },

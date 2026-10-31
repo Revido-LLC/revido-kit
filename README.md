@@ -5,69 +5,35 @@ apps Revido builds: cobalt on warm grays, Inter, an 11px text floor, WCAG 2.2
 AA in light and dark. The live reference is the team-only hub at `/design`;
 agents read `src/generated/llms.txt` and `src/generated/docs/<component>.md`.
 
-> Published privately to **GitHub Packages** as `@revido-llc/kit`. Inside this
-> monorepo `apps/web` and `apps/mcp-api` consume the same **exact pinned registry
-> version**, just like client apps. Every change is verified as a packed tarball in a fresh Next.js and Vite app
-> (`pnpm --filter @revido-llc/kit smoke`, CI job `kit-package`).
+This private repository owns the single `@revido-llc/kit` package. Components,
+themes, editor, agent contracts and optional framework adapters use subpath exports.
+Publication is prepared for **restricted npm access**; the first npm release still
+requires organization credentials. Existing ERP consumers retain their published
+GitHub Packages pin until that release exists.
 
 ## Install
 
-The package is private to the Revido-LLC GitHub org. Point the scope at
-GitHub Packages in the app's `.npmrc`:
-
-```ini
-@revido-llc:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-```
-
-- **Locally:** `NODE_AUTH_TOKEN` = a GitHub **classic** personal access token
-  with `read:packages` (GitHub Packages doesn't accept fine-grained tokens).
-- **GitHub Actions in another repo:** `permissions: packages: read` and
-  `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` — and grant that repo access
-  once under the package's *Package settings → Manage Actions access*.
-- **Hosted builds (Railway, Vercel…):** a machine user's classic token in
-  `NODE_AUTH_TOKEN`.
+Authenticate to npm using an account permitted to read the private package. Choose
+an **existing published version** and install it exactly:
 
 ```bash
-pnpm add -E @revido-llc/kit@0.1.1
-pnpm add lucide-react motion
-pnpm add -D tailwindcss @tailwindcss/postcss   # or @tailwindcss/vite
+npm install --save-exact @revido-llc/kit@<version>
+pnpm add -E @revido-llc/kit@<version>
+yarn add --exact @revido-llc/kit@<version>
+bun add --exact @revido-llc/kit@<version>
 ```
 
-Peers: React 19, `lucide-react`, `motion`, Tailwind CSS v4 (and Next.js 16 for
-the `/next` entries). Don't install `react-aria-components` separately — the
-Kit pins it; a second copy breaks overlay triggers.
+Peers are React 19, `lucide-react`, `motion` and Tailwind CSS v4. Next.js is optional
+and needed only for `/next`; TipTap is optional and needed only for `/editor`.
+The Kit pins React Aria; do not install a second copy.
 
-## Registry pins and local development
+## Develop and release
 
-After a version is published, run `pnpm kit:pin <x.y.z>` at the repository root.
-It updates both consumers, installs, verifies the GitHub Packages tarball and
-matching lockfile pins, then regenerates the MCP gateway's Kit catalog
-(`kit:sync`). Commit the regenerated `apps/mcp-api/src/mcp/kit/*.generated.ts`
-files with the pins. `pnpm kit:pin <x.y.z> --dry-run` previews without
-changing files or installing. Do not run a real pin before that version exists.
-The production guard rejects ranges, workspace links and mismatched pins.
-
-For live Kit edits, run `pnpm kit:dev`; this temporarily switches both consumers
-to `workspace:*`. Next.js enables source transpilation only in this mode.
-`pnpm kit:dev --off` restores the exact saved registry pins and lockfile, then
-installs with `--frozen-lockfile`. It preserves unrelated manifest edits and
-refuses to overwrite a lockfile changed by another dependency operation.
-Do not commit development mode. Both commands support `--dry-run`.
-
-Before local installs, source `. ./scripts/kit-install-auth.sh`. It preserves
-an injected `NODE_AUTH_TOKEN`, otherwise silently exports the owner's
-`gh auth token`. Devbox, setup and `/doctor` use this helper. If neither works,
-it reports the required `read:packages` access without printing credentials.
-Railway's portal service needs `NODE_AUTH_TOKEN` in its build variables;
-mcp-api passes the variable as an install-stage Docker ARG (or BuildKit secret),
-writes a temporary `.npmrc`, and removes it in the same RUN. The final image
-contains no auth ARG, ENV or `.npmrc`.
-
-Staging publishes unpublished Kit versions with tag `next` after Changesets
-has prepared the version. Pending changesets and already-published versions
-skip publication. Main promotes `latest` to the exact version the ERP pins;
-it never rebuilds the package.
+Use Node 22 and pnpm 9.15. Run `pnpm install`, `pnpm build`, `pnpm typecheck`,
+and `pnpm test`. Start the standalone Vite playground with `pnpm playground`.
+`pnpm smoke` builds and tests fresh npm/Vite and pnpm/Next consumers of the packed
+artifact. See [releases, local development and consumer upgrades](docs/releases.md)
+for changesets, private publication, credentials and the registry transition.
 
 The `/design` hub and MCP resolve their data from the installed package:
 `/examples`, `/registry.json`, `/docs.json`, `/r.json`, `/manifest.json`,

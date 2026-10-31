@@ -7,7 +7,7 @@ const pkg = JSON.parse(read('package.json'));
 const ci = read('.github/workflows/ci.yml');
 const release = read('.github/workflows/release.yml');
 const job = (workflow, name) => workflow.split("\njobs:\n")[1]?.split(`  ${name}:\n`)[1]?.split(/\n  [a-z][a-z-]*:\n/)[0];
-const forkGuard = "if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository";
+const forkGuard = "github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository";
 
 test('the standalone package cannot publish publicly or resolve a monorepo dependency', () => {
   assert.equal(pkg.publishConfig.access, 'restricted');
@@ -31,7 +31,7 @@ test('Micro validates real package contracts without installing or building depe
   const contract = job(ci, 'package-contract');
   assert.ok(contract);
   assert.match(contract, /runs-on: \[self-hosted, celesto-micro\]/);
-  assert.ok(contract.includes(forkGuard));
+  assert.ok(contract.includes(`if: vars.CI_CELESTO_ENABLED == 'true' && (${forkGuard})`));
   assert.match(contract, /persist-credentials: false/);
   assert.match(contract, /run: node --test scripts\/ci-policy.test.mjs/);
   assert.doesNotMatch(contract, /pnpm |npm (install|ci)|celesto-(memory|large)/);
@@ -42,6 +42,7 @@ test('heavy package and release validation use Boat, and forks get no private ru
   assert.ok(heavy);
   assert.match(heavy, /runs-on: boat-large/);
   assert.ok(heavy.includes(forkGuard));
+  assert.match(heavy, /node --test scripts\/ci-policy.test.mjs/);
   assert.match(heavy, /pnpm test/);
   assert.match(heavy, /pnpm smoke/);
   assert.match(job(release, 'version'), /runs-on: boat\n/);

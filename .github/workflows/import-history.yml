@@ -1,0 +1,28 @@
+name: Import Kit history into review branch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kit-history-review-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Verify the bundle and create a new review branch
+        run: |
+          git bundle verify kit-history.bundle
+          git fetch ./kit-history.bundle refs/heads/staging:refs/remotes/import/kit
+          expected=7abb61ebc65109c1a5bfe56dd293e488086aebda
+          test "$(git rev-parse refs/remotes/import/kit)" = "$expected"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --detach "$expected"
+          git merge --allow-unrelated-histories --strategy=ours "$GITHUB_SHA" -m "chore: attach preserved Kit history for review"
+          git push origin HEAD:refs/heads/migration/preserved-kit-history

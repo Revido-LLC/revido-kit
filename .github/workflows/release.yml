@@ -14,7 +14,7 @@ concurrency:
 jobs:
   version:
     if: inputs.publish == false && github.ref == 'refs/heads/staging'
-    runs-on: ubuntu-latest
+    runs-on: boat
     timeout-minutes: 10
     permissions:
       contents: write
@@ -35,7 +35,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   publish:
     if: inputs.publish == true && github.ref == 'refs/heads/staging'
-    runs-on: ubuntu-latest
+    runs-on: boat-large
     timeout-minutes: 25
     environment: npm-private-release
     steps:

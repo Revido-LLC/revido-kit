@@ -235,13 +235,19 @@ describe("RangeCalendar", () => {
     expect(document.querySelector('[data-slot="calendar-summary"]')).toHaveTextContent("12 days");
   });
 
-  it("marks today inside a selected range with an accent ring and no dot", () => {
-    const now = today(getLocalTimeZone());
-    render(<RangeCalendar aria-label="Period" defaultValue={{ start: now.subtract({ days: 2 }), end: now.add({ days: 2 }) }} />);
-    const current = document.querySelector('[data-slot="calendar-cell"][data-today]:not([data-outside-month])')!;
-    expect(current).toHaveClass("bg-primary-subtle");
-    expect(current.firstElementChild).toHaveClass("text-primary-text", "before:ring-inset", "before:ring-primary-text/35");
-    expect(current.firstElementChild).not.toHaveClass("after:bg-current");
+  it.each(["2026-11-01T12:00:00", "2026-11-15T12:00:00"])("marks today inside a selected range with an accent ring and no dot on %s", (date) => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(date));
+    try {
+      const now = today(getLocalTimeZone());
+      render(<RangeCalendar aria-label="Period" defaultFocusedValue={now} defaultValue={{ start: now.subtract({ days: 2 }), end: now.add({ days: 2 }) }} />);
+      const current = document.querySelector('[data-slot="calendar-cell"][data-today]:not([data-outside-month])')!;
+      expect(current).toHaveClass("bg-primary-subtle");
+      expect(current.firstElementChild).toHaveClass("text-primary-text", "before:ring-inset", "before:ring-primary-text/35");
+      expect(current.firstElementChild).not.toHaveClass("after:bg-current");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("renders several months side by side", () => {

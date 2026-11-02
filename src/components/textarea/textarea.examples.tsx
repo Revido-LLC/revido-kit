@@ -1,0 +1,54 @@
+"use client";
+
+import { ExampleMatrix } from "../../lib/example-matrix";
+import { defineExamples } from "../../lib/examples";
+import { Label } from "../label/label";
+import { Textarea } from "./textarea";
+
+export const { meta, examples } = defineExamples(
+  {
+    preview: () => <Textarea className="w-full" aria-label="Note" rows={2} placeholder="Add a note…" />,
+    component: "Textarea",
+    category: "forms",
+    status: "stable",
+    description: "Multi-line native text input styled like Input; grows with its content.",
+    whenToUse: ["Notes, descriptions and comments — free text longer than one line."],
+    whenNotToUse: [
+      "Rich text (mentions, formatting) — use the document editor.",
+      "New forms with label + validation — use `<TextField multiline>`.",
+    ],
+    keyboard: ["Tab — move focus", "Enter — new line"],
+    tokens: ["background-raised", "input", "ring", "destructive", "radius-control"],
+    related: ["Input", "TextField"],
+    controls: {
+      placeholder: { type: "text", default: "Add a note…" },
+      disabled: { type: "boolean", default: false },
+      invalid: { type: "boolean", default: false },
+    },
+    playground: ({ placeholder, disabled, invalid }) => (
+      <Textarea className="w-80" placeholder={placeholder} disabled={disabled} aria-invalid={invalid || undefined} />
+    ),
+  },
+  [
+    {
+      name: "Default",
+      render: () => (
+        <div className="flex w-80 flex-col gap-1.5">
+          <Label htmlFor="example-notes">Notes</Label>
+          <Textarea id="example-notes" placeholder="Add a note…" />
+        </div>
+      ),
+      code: `<Label htmlFor="notes">Notes</Label>
+<Textarea id="notes" placeholder="Add a note…" />`,
+    },
+    {
+      name: "States",
+      render: () => (
+        <ExampleMatrix label="Textarea states" rows={["Invalid", "Disabled"] as const} columns={["Note"] as const}
+          renderCell={(state) => <Textarea className="w-64" aria-label={state} aria-invalid={state === "Invalid" || undefined} disabled={state === "Disabled"} placeholder={state} />} />
+      ),
+      code: `<Textarea aria-invalid />
+<Textarea disabled />`,
+    },
+  ],
+);

@@ -1,0 +1,356 @@
+# Meter
+
+> Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns.
+
+- Status: **stable**
+- Category: Data display
+- Import: `import { Meter } from "@revido-llc/kit";`
+- Live docs: /design/components/meter
+
+## When to use
+
+- Known progress against a positive maximum.
+- Delivery states with fixed colors assigned by meaning.
+- Progress toward a goal that can be exceeded, with reference ticks.
+
+## When not to use
+
+- Unknown scope — show No scope yet.
+- Indeterminate loading — use Spinner.
+- Compact record property — use ProgressPill.
+
+## Keyboard
+
+- Tab — reveal the full breakdown
+- Escape — dismiss the tooltip
+- Touch — tap a segment to toggle its breakdown
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` (required) | `string` |  |  |
+| `value` (required) | `number` |  |  |
+| `className` | `string` |  |  |
+| `details` | `ReactNode` |  |  |
+| `markers` | `readonly MeterMark[]` |  | Ticks on the scale, for example milestones beyond the target. Ids (or labels) must be unique. |
+| `max` | `number` | `100` | Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to the largest of target, value, segment total and markers, so progress past the target never throws. An explicit max still throws on overflow. |
+| `projectedLabel` | `string` | `"projected"` | Word after a projected segment's label, shown in parentheses. Pass a translation for non-English UIs. |
+| `remainderLabel` | `string` | `"Not started"` | Name of the unfilled part; "Remaining" when `target` is set. |
+| `segments` | `readonly MeterSegment[]` |  |  |
+| `showHeader` | `boolean` | `true` | Show the label and summary above the track. |
+| `showLegend` | `boolean` | `true` | Show a neutral-text legend with token swatches. |
+| `showMarkLabels` | `boolean` | `false` | Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend. A label that would overlap another at the current width is hidden (target first, then scale order); its tick stays, and every mark is still named in the tooltip, the legend (when shown) and accessible text. |
+| `size` | `"sm" \| "md"` | `"md"` | Fill thickness: sm = 4px, md = 8px. Hover targets remain 16px tall. |
+| `target` | `MeterMark` |  | Goal line. Percentages in the summary, tooltip and breakdown are measured against it, so they can exceed 100%. |
+| `tooltip` | `boolean` | `true` | Hover, keyboard and tap breakdown. |
+| `trailing` | `ReactNode` |  |  |
+| `valueFormat` | `((value: number) => string)` | `KitProvider locale number format, up to 6 fraction digits` | Formats every number in the tooltip, legend and accessible text. |
+| `valueOfLabel` | `((value: string, total: string) => string)` | `` (value, total) => `${value} of ${total}` `` | Joins an amount and the total it is measured against, both already formatted. Pass a translation for non-English UIs. |
+| `valueText` | `string` |  | Summary shared by the visible header and assistive technology. |
+
+## Examples
+
+### Single and stacked
+
+```tsx
+<Meter label="Upload" value={65} valueText="13 of 20 files" />
+<Meter label="Features" value={6} max={26} segments={[
+  { id: "deployed", label: "Deployed", value: 4, tone: "success" },
+  { id: "claimed", label: "Claimed", value: 2, tone: "warning" },
+  { id: "in-progress", label: "In progress", value: 15, tone: "info" },
+]} showLegend={false} />
+```
+
+### With legend
+
+A legend with token swatches under the track. valueFormat (here euros) formats every number; build it from the Kit locale inside a component, e.g. `const euros = useAmountFormatter({ format: { style: "currency", currency: "EUR", maximumFractionDigits: 0 } })`.
+
+```tsx
+<Meter label="Delivery" value={4} max={10} segments={[{ id: "done", label: "Deployed", value: 4, tone: "success" }]} showLegend details="Verified delivery" />
+// euros is a formatter in the Kit locale; create it inside your component:
+// const euros = useAmountFormatter({ format: { style: "currency", currency: "EUR", maximumFractionDigits: 0 } });
+<Meter label="Balance" value={1200} max={2000} valueFormat={euros} valueText={`${euros(1200)} of ${euros(2000)}`}
+  segments={[{ id: "paid", label: "Paid", value: 1200, tone: "success" }, { id: "due", label: "Due", value: 450, tone: "warning" }]} />
+```
+
+### Target and markers
+
+Progress toward a goal line with ticks beyond it. Without max, the scale extends to the furthest mark; percentages are measured against the target.
+
+```tsx
+<Meter label="Monthly goal" value={92} target={{ value: 110, label: "Target" }}
+  markers={[{ value: 130, label: "Milestone 1" }, { value: 150, label: "Milestone 2" }]}
+  segments={[{ id: "done", label: "Done", value: 92, tone: "primary" },
+             { id: "planned", label: "Planned", value: 24, tone: "primary", variant: "projected" }]}
+  valueText="92 of 110 · 18 to go" />
+```
+
+### Over target
+
+Values may pass the target; the summary can exceed 100%. An explicit max still rejects overflow.
+
+```tsx
+<Meter label="Monthly goal" value={138} target={{ value: 110, label: "Target" }}
+  markers={[{ value: 130, label: "Milestone 1" }, { value: 150, label: "Milestone 2" }]} showMarkLabels />
+```
+
+### Sizes
+
+```tsx
+<Meter label="Small" value={40} size="sm" />
+<Meter label="Medium" value={40} size="md" />
+```
+
+### Empty
+
+```tsx
+<Meter label="Upload" value={0} max={20} valueText="0 of 20 files" />
+```
+
+### Overflow guard
+
+Values above max and overflowing segment totals are rejected with RangeError; validate data before rendering.
+
+```tsx
+<Meter label="Complete" value={100} max={100} />
+```
+
+## Tokens
+
+- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--success` — success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
+- `--warning` — warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
+- `--info` — info text, icons and solid fills (AA on surfaces). (oklch(0.52 0.1309 245) / dark oklch(0.79 0.1141 245))
+- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--foreground-quaternary` — Disabled text, placeholders and decorative icons. Not for information that must be read. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 8%) / dark oklch(1 0 75 / 10%))
+- `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+
+## Related
+
+- [ProgressPill](/design/components/progress-pill.md)
+- [Tooltip](/design/components/tooltip.md)
+- [StatCard](/design/components/stat-card.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `details`, `trailing`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "number"
+    },
+    "max": {
+      "type": "number",
+      "description": "Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to\nthe largest of target, value, segment total and markers, so progress past the target never throws.\nAn explicit max still throws on overflow.",
+      "default": 100
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable key; defaults to the label."
+        },
+        "value": {
+          "type": "number",
+          "description": "Finite, greater than 0 and at most the scale maximum."
+        },
+        "label": {
+          "$ref": "#/definitions/shared1"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "Goal line. Percentages in the summary, tooltip and breakdown are measured against it, so they can exceed 100%."
+    },
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable key; defaults to the label."
+          },
+          "value": {
+            "type": "number",
+            "description": "Finite, greater than 0 and at most the scale maximum."
+          },
+          "label": {
+            "$ref": "#/definitions/shared1"
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Ticks on the scale, for example milestones beyond the target. Ids (or labels) must be unique."
+    },
+    "showMarkLabels": {
+      "type": "boolean",
+      "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, the legend (when shown) and accessible text.",
+      "default": false
+    },
+    "valueFormat": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Formats every number in the tooltip, legend and accessible text."
+    },
+    "remainderLabel": {
+      "type": "string",
+      "description": "Name of the unfilled part; \"Remaining\" when `target` is set.",
+      "default": "Not started"
+    },
+    "projectedLabel": {
+      "type": "string",
+      "description": "Word after a projected segment's label, shown in parentheses. Pass a translation for non-English UIs.",
+      "default": "projected"
+    },
+    "valueOfLabel": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Joins an amount and the total it is measured against, both already formatted. Pass a translation for\nnon-English UIs."
+    },
+    "valueText": {
+      "type": "string",
+      "description": "Summary shared by the visible header and assistive technology."
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "primary",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "chart-1",
+              "chart-2",
+              "chart-3",
+              "chart-4",
+              "chart-5"
+            ]
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "solid",
+              "projected"
+            ],
+            "description": "\"projected\" draws a lighter, outlined fill for planned or forecast amounts and is announced\nwith `projectedLabel` (\"(projected)\" by default). It never counts toward `value` or toward the amount remaining to `target`;\nwithout a target, the unfilled (\"Not started\") part is what is left after solid and projected segments."
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "value",
+          "tone"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "showLegend": {
+      "type": "boolean",
+      "description": "Show a neutral-text legend with token swatches.",
+      "default": true
+    },
+    "details": {
+      "x-kit": "node"
+    },
+    "trailing": {
+      "x-kit": "node"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md"
+      ],
+      "description": "Fill thickness: sm = 4px, md = 8px. Hover targets remain 16px tall.",
+      "default": "md"
+    },
+    "showHeader": {
+      "type": "boolean",
+      "description": "Show the label and summary above the track.",
+      "default": true
+    },
+    "tooltip": {
+      "type": "boolean",
+      "description": "Hover, keyboard and tap breakdown.",
+      "default": true
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "label",
+    "value"
+  ],
+  "definitions": {
+    "shared1": {
+      "type": "string",
+      "description": "Name announced in the value text, for example \"Target\" or \"Milestone 1\"."
+    }
+  }
+}
+```
+
+## Candidates
+
+- `meter/single-and-stacked#upload` — Single and stacked
+- `meter/single-and-stacked#features` — Single and stacked
+- `meter/with-legend#delivery` — A legend with token swatches under the track. valueFormat (here euros) formats every number; build it from the Kit locale inside a component, e.g. `const euros = useAmountFormatter({ format: { style: "currency", currency: "EUR", maximumFractionDigits: 0 } })`.
+- `meter/target-and-markers` — Progress toward a goal line with ticks beyond it. Without max, the scale extends to the furthest mark; percentages are measured against the target.
+- `meter/over-target` — Values may pass the target; the summary can exceed 100%. An explicit max still rejects overflow.
+- `meter/sizes#sm` — Sizes
+- `meter/sizes#md` — Sizes
+- `meter/empty` — Empty
+- `meter/overflow-guard` — Values above max and overflowing segment totals are rejected with RangeError; validate data before rendering.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `valueFormat` — Function/render prop requires application code; it is not a literal or binding.
+- `valueOfLabel` — Function/render prop requires application code; it is not a literal or binding.

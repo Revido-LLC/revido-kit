@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar",
+  "type": "registry:ui",
+  "title": "Calendar",
+  "description": "Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "date-picker"
+  ],
+  "files": [
+    {
+      "path": "components/calendar.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/calendar\nimport { Calendar } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Calendar aria-label=\"Due date\" value={date} onChange={setDate} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/calendar",
+    "import": "import { Calendar } from \"@revido-llc/kit\";"
+  }
+}

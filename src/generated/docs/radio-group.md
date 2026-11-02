@@ -1,0 +1,253 @@
+# RadioGroup
+
+> Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot.
+
+- Status: **stable**
+- Category: Forms
+- Import: `import { RadioGroup, Radio, RadioGroupItem } from "@revido-llc/kit";`
+- Live docs: /design/components/radio-group
+
+Pick exactly one of a few visible options (2–5). Arrow keys move and select.
+
+Use when every option should be visible at once (rule types, destinations).
+For more options or tight space use Select; for on/off use Switch or
+Checkbox; for switching views use segmented Tabs.
+
+Accepts the Radix props the ERP used (`value`, `defaultValue`,
+`onValueChange`, `disabled`) so `components/ui/radio-group` can re-export it.
+Without a `label`/`description` the root is a plain `grid gap-2` around the
+children, exactly like the old Radix wrapper.
+
+## When to use
+
+- 2–5 mutually exclusive options that should all be visible (rule type, destination).
+
+## When not to use
+
+- More options or tight space — use Select.
+- On/off — use Switch or Checkbox.
+- Switching views — use segmented Tabs.
+
+## Keyboard
+
+- Arrow keys — move and select
+- Tab — into / out of the group
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` |  | `Radio` elements (or `RadioGroupItem` + your own `<label htmlFor>`). |
+| `className` | `string` |  |  |
+| `defaultValue` | `string` |  | The initially selected value (uncontrolled). |
+| `description` | `ReactNode` |  | One short sentence of help under the control. |
+| `disabled` | `boolean` |  | Radix compatibility: prefer `isDisabled`. |
+| `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
+| `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
+| `onChange` | `((value: string) => void)` |  | Called with the newly selected value. |
+| `onValueChange` | `((value: string) => void)` |  | Radix compatibility: prefer `onChange`. |
+| `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Column (default) or row. Arrow keys follow the orientation. |
+| `required` | `boolean` |  | Radix compatibility: prefer `isRequired`. |
+| `value` | `string` |  | The selected value (controlled). |
+| `form` | `string` |  | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
+| `isDisabled` | `boolean` |  | Whether the input is disabled. |
+| `isInvalid` | `boolean` |  | Whether the input value is invalid. |
+| `isReadOnly` | `boolean` |  | Whether the input can be selected but not changed by the user. |
+| `isRequired` | `boolean` |  | Whether user input is required on the input before form submission. |
+| `name` | `string` |  | The name of the input element, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname). |
+| `render` | `DOMRenderFunction<"div", RadioGroupRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `validate` | `((value: string) => ValidationError \| true)` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
+| `validationBehavior` | `"native" \| "aria"` | `'native'` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
+
+## Examples
+
+### Basic
+
+```tsx
+<RadioGroup label="Billing" value={billing} onChange={setBilling}>
+  <Radio value="hourly">Hourly</Radio>
+  <Radio value="fixed">Fixed price</Radio>
+</RadioGroup>
+```
+
+### With descriptions
+
+```tsx
+<Radio value="any" description="The parent moves when one child reaches the status.">Any child matches</Radio>
+```
+
+### Horizontal
+
+```tsx
+<RadioGroup label="Size" orientation="horizontal">…</RadioGroup>
+```
+
+### Card options (RadioGroupItem)
+
+Bare circles paired with your own `<label htmlFor>` — the Radix-era pattern.
+
+```tsx
+<RadioGroup value={dest} onValueChange={setDest}>
+  <RadioGroupItem value="create" id="dest-create" />
+  <label htmlFor="dest-create">Create new project</label>
+</RadioGroup>
+```
+
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<RadioGroup label="Visibility" defaultValue="team"><RadioGroupItem value="team">Team</RadioGroupItem><RadioGroupItem value="private">Private</RadioGroupItem></RadioGroup>
+```
+
+## Tokens
+
+- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--primary-foreground` — Text on primary fills. (oklch(1 0 75))
+- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
+- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+
+## Related
+
+- [Select](/design/components/select.md)
+- [Checkbox](/design/components/checkbox.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `label`, `description`, `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "label": {
+      "x-kit": "node",
+      "description": "Visible label. Omit only when an `aria-label` names the field."
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One short sentence of help under the control."
+    },
+    "errorMessage": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ],
+      "description": "Error text shown while the field is invalid (or a function of the validation result)."
+    },
+    "className": {
+      "type": "string"
+    },
+    "children": {
+      "x-kit": "node",
+      "description": "`Radio` elements (or `RadioGroupItem` + your own `<label htmlFor>`)."
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The selected value (controlled)."
+    },
+    "defaultValue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The initially selected value (uncontrolled)."
+    },
+    "orientation": {
+      "type": "string",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ],
+      "description": "Column (default) or row. Arrow keys follow the orientation.",
+      "default": "vertical"
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Radix compatibility: prefer `isDisabled`."
+    },
+    "required": {
+      "type": "boolean",
+      "description": "Radix compatibility: prefer `isRequired`."
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "form": {
+      "type": "string"
+    },
+    "isRequired": {
+      "type": "boolean"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isReadOnly": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "onValueChange",
+    "payload": {
+      "type": "string"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `radio-group/basic` — Basic
+- `radio-group/with-descriptions` — With descriptions
+- `radio-group/horizontal` — Horizontal
+- `radio-group/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onValueChange` — Event handlers are not settable props; use component events/actions with an app binding.

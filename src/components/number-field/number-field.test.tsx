@@ -1,0 +1,57 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { I18nProvider } from "react-aria-components";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { NumberField } from "./number-field";
+
+afterEach(cleanup);
+
+describe("NumberField", () => {
+  it("formats money in the locale (EUR, nl-NL)", () => {
+    render(
+      <I18nProvider locale="nl-NL">
+        <NumberField label="Amount" defaultValue={1234.5} formatOptions={{ style: "currency", currency: "EUR" }} />
+      </I18nProvider>,
+    );
+    const input = screen.getByRole("textbox", { name: "Amount" }) as HTMLInputElement;
+    expect(input.value.replace(/\s/g, " ")).toBe("€ 1.234,50");
+  });
+
+  it("parses typed input on blur and reports the number", () => {
+    const onChange = vi.fn();
+    render(<NumberField label="Hours" onChange={onChange} />);
+    const input = screen.getByRole("textbox", { name: "Hours" });
+    fireEvent.change(input, { target: { value: "12.5" } });
+    fireEvent.blur(input);
+    expect(onChange).toHaveBeenCalledWith(12.5);
+  });
+
+  it("steps with the optional buttons and clamps to the range", () => {
+    const onChange = vi.fn();
+    render(<NumberField label="Quantity" showStepper defaultValue={1} minValue={0} maxValue={2} onChange={onChange} />);
+    fireEvent.click(screen.getByRole("button", { name: /increase/i }));
+    expect(onChange).toHaveBeenLastCalledWith(2);
+    fireEvent.click(screen.getByRole("button", { name: /increase/i }));
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("picks a phone keyboard from the format, and the full keyboard when negatives are allowed", () => {
+    render(
+      <>
+        <NumberField label="Seats" formatOptions={{ maximumFractionDigits: 0 }} />
+        <NumberField label="Rate" formatOptions={{ maximumFractionDigits: 2 }} />
+        <NumberField label="Adjustment" minValue={-100} />
+      </>,
+    );
+    expect(screen.getByRole("textbox", { name: "Seats" })).toHaveAttribute("inputmode", "numeric");
+    expect(screen.getByRole("textbox", { name: "Rate" })).toHaveAttribute("inputmode", "decimal");
+    // Decimal and numeric keypads have no minus key on phones.
+    expect(screen.getByRole("textbox", { name: "Adjustment" })).toHaveAttribute("inputmode", "text");
+  });
+
+  it("shows the description and error rows", () => {
+    render(<NumberField label="Rate" description="Per hour" isInvalid errorMessage="Required" />);
+    expect(screen.getByText("Per hour")).toBeInTheDocument();
+    expect(screen.getByText("Required")).toBeInTheDocument();
+  });
+});

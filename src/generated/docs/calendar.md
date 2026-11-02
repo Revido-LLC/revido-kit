@@ -1,0 +1,205 @@
+# Calendar
+
+> Month grid for one date or a range; click the title to jump months and years, quick-range presets and side-by-side months for periods.
+
+- Status: **stable**
+- Category: Forms
+- Import: `import { Calendar, RangeCalendar } from "@revido-llc/kit";`
+- Live docs: /design/components/calendar
+
+A month grid for picking one date. Click the month/year title to choose a
+month, then its year header to jump years; week start, weekday and month names
+follow the locale (KitProvider `locale`). Today is cobalt with a dot, the
+selection a cobalt cap; a footer shows the choice and a Today shortcut.
+Arrow keys move by day/week, Page Up/Down by month, Esc leaves a picker.
+
+Use inline when the date is the main input (scheduling). In forms use
+DatePicker, which opens this in a popover. Values are
+`@internationalized/date` objects; the Kit re-exports `parseDate`, `today`,
+`getLocalTimeZone` and friends (`parseDate("2026-10-10")`, `today(tz)`).
+
+## When to use
+
+- Inline date picking where the calendar is the main input (scheduling, availability).
+- Reporting periods: RangeCalendar with `presets` and `visibleMonths={2}`.
+
+## When not to use
+
+- Dates inside forms — use DatePicker / DateRangePicker (they open this in a popover).
+
+## Keyboard
+
+- Arrows — day / week
+- Page Up / Page Down — month
+- Home / End — week edges
+- Enter — select
+- Esc — leave the month / year picker
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `className` | `string` |  |  |
+| `errorMessage` | `string` |  | Shown under the grid while the value is invalid. |
+| `showFooter` | `boolean` | `true` | The "Today" button and selection summary under the grid. Default true. |
+| `visibleMonths` | `1 \| 2 \| 3` | `1` | Months shown side by side (1–3). Default 1. |
+| `createCalendar` | `((identifier: CalendarIdentifier) => Calendar)` |  | A function to create a new [Calendar](https://react-spectrum.adobe.com/internationalized/date/Calendar.html) object for a given calendar identifier. If not provided, the `createCalendar` function from `@internationalized/date` will be used. |
+| `defaultValue` | `T` |  | The default value (uncontrolled). |
+| `onChange` | `((value: MappedDateValue<T>) => void)` |  | Handler that is called when the value changes. |
+| `render` | `DOMRenderFunction<"div", CalendarRenderProps<"single">>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `value` | `T` |  | The current value (controlled). |
+
+## Examples
+
+### Single date (nl-NL)
+
+Today has a cobalt number and dot, or an inner ring when selected; Monday starts the week in nl-NL.
+
+```tsx
+<Calendar aria-label="Due date" value={date} onChange={setDate} />
+```
+
+### Jump to a month or year
+
+Click the month/year title, then the year in the month picker header. Picking a year opens its months; Esc goes back to the days.
+
+```tsx
+<Calendar aria-label="Start date" value={date} onChange={setDate} />
+```
+
+### Range with presets
+
+Two months side by side, quick ranges on the left; the band previews while you hover after the first click.
+
+```tsx
+<RangeCalendar aria-label="Reporting period" visibleMonths={2} presets value={range} onChange={setRange} />
+// Your own (translated) presets:
+<RangeCalendar presets={[{ label: "Deze week", range: (t) => ({ start: startOfWeek(t, "nl-NL"), end: t }) }]} />
+```
+
+### Constraints
+
+`minValue` and `isDateUnavailable` (weekends struck through); months before the minimum are disabled in the month picker.
+
+```tsx
+<Calendar minValue={today(tz)} isDateUnavailable={(d) => isWeekend(d, locale)} />
+```
+
+### Static anatomy 1
+
+A literal starting point; bind selection and validation in the consuming app.
+
+```tsx
+<Calendar aria-label="Choose a date" />
+```
+
+### Static anatomy 2
+
+A literal starting point; bind selection and validation in the consuming app.
+
+```tsx
+<RangeCalendar aria-label="Choose a date range" />
+```
+
+## Tokens
+
+- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--primary-foreground` — Text on primary fills. (oklch(1 0 75))
+- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
+- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
+- `--background-selected` — Selected rows and items. Accent-tinted, translucent. (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--foreground-quaternary` — Disabled text, placeholders and decorative icons. Not for information that must be read. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
+- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+
+## Related
+
+- [DatePicker](/design/components/date-picker.md)
+- DateRangePicker (not in the Kit yet)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string"
+    },
+    "errorMessage": {
+      "type": "string",
+      "description": "Shown under the grid while the value is invalid."
+    },
+    "visibleMonths": {
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "description": "Months shown side by side (1–3). Default 1.",
+      "default": 1
+    },
+    "showFooter": {
+      "type": "boolean",
+      "description": "The \"Today\" button and selection summary under the grid. Default true.",
+      "default": true
+    },
+    "id": {
+      "type": "string"
+    },
+    "value": {
+      "$ref": "#/definitions/shared1"
+    },
+    "defaultValue": {
+      "$ref": "#/definitions/shared1"
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "isReadOnly": {
+      "type": "boolean",
+      "default": false
+    },
+    "selectionMode": {
+      "type": "string",
+      "const": "single",
+      "default": "single"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "definitions": {
+    "shared1": {
+      "anyOf": [
+        {
+          "x-kit-unsupported": "Unresolved generic T requires an app binding."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}
+```
+
+## Candidates
+
+- `calendar/static-anatomy-1` — A literal starting point; bind selection and validation in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `value` — Unresolved generic T requires an app binding.
+- `defaultValue` — Unresolved generic T requires an app binding.

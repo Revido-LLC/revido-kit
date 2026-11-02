@@ -1,0 +1,86 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { describe, expect, it } from "vitest";
+import ts from "typescript";
+
+/**
+ * Revido Kit must run in any React 19 app (Next, Vite, …). Only the optional
+ * `src/next/` adapter may import Next.js, and nothing may reach into an app.
+ */
+const SRC = join(__dirname);
+const FORBIDDEN = [
+  { pattern: /from ["']next(\/[^"']*)?["']/, why: "Next.js (only src/next/ may import it)" },
+  { pattern: /from ["']@\//, why: "an app path alias (@/…)" },
+  { pattern: /from ["']@supabase\//, why: "Supabase (data access belongs to apps)" },
+  { pattern: /from ["']@revido\//, why: "a @revido workspace package (the Kit has no app dependencies)" },
+  // Anchored to real import/export lines so usage examples in doc comments don't count.
+  { pattern: /^\s*(?:import|export|\})[^\n]*from ["']@revido-llc\/kit/m, why: "itself by package name (use a relative import)" },
+];
+
+function files(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) return files(path);
+    return /\.(ts|tsx)$/.test(name) && !/\.test\.tsx?$/.test(name) ? [path] : [];
+  });
+}
+
+describe("Kit boundary", () => {
+  it("keeps compose optional outside the core entry", () => {
+    expect(boundaryViolations("index.ts", 'export { KitRenderer } from "./compose";')).not.toEqual([]);
+  });
+  it("rejects component imports selected by spec strings but allows the fixed lazy Editor", () => {
+    expect(boundaryViolations("compose/renderer.tsx", 'const component = import(spec.type);')).not.toEqual([]);
+    expect(boundaryViolations("compose/renderer.tsx", 'const Editor = lazy(() => import("../editor"));')).toEqual([]);
+    for (const entry of ["editor", "composer", "reference-provider", "read-only"]) expect(boundaryViolations("compose/component-map.ts", `const Component = lazy(() => import("../editor/${entry}"));`)).toEqual([]);
+    expect(boundaryViolations("compose/component-map.ts", 'const EditorAgent = lazy(() => import("../editor/agent-target"));')).not.toEqual([]);
+  });
+  it("rejects AI SDKs and network APIs while allowing text in generated documentation", () => {
+    for (const source of ['import OpenAI from "openai";', 'import { generateText } from "ai";', 'import { model } from "@ai-sdk/openai";', 'import Anthropic from "@anthropic-ai/sdk";', 'fetch("/api");', 'globalThis.fetch("/api");', 'new XMLHttpRequest();', 'new WebSocket("wss://example.test");']) {
+      expect(boundaryViolations("components/fixture.ts", source), source).not.toEqual([]);
+    }
+    expect(boundaryViolations("generated/manifest.ts", 'const example = "fetch( is forbidden";')).toEqual([]);
+  });
+  it("has no AI SDK dependencies in the published package", () => {
+    const pkg = JSON.parse(readFileSync(join(SRC, "../package.json"), "utf8"));
+    expect(Object.keys({ ...pkg.dependencies, ...pkg.peerDependencies }).filter((name) => AI_PACKAGE.test(name))).toEqual([]);
+  });
+
+  it("keeps the core framework-agnostic and app-independent", () => {
+    const violations: string[] = [];
+    for (const file of files(SRC)) {
+      const rel = relative(SRC, file);
+      const source = readFileSync(file, "utf8");
+      violations.push(...boundaryViolations(rel, source));
+    }
+    expect(violations).toEqual([]);
+  });
+});
+
+const AI_PACKAGE = /^(?:openai|ai|@anthropic-ai\/[^/]+|@ai-sdk\/[^/]+)(?:\/|$)/;
+
+function boundaryViolations(file: string, source: string): string[] {
+  const violations: string[] = [];
+  for (const { pattern, why } of FORBIDDEN) {
+    if (file.startsWith("next/") && why.startsWith("Next.js")) continue;
+    if (pattern.test(source)) violations.push(`${file} imports ${why}`);
+  }
+  const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, file.endsWith("tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  const visit = (node: ts.Node) => {
+    if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier) && AI_PACKAGE.test(node.moduleSpecifier.text)) violations.push(`${file} imports an AI SDK (${node.moduleSpecifier.text})`);
+    if (file === "index.ts" && (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier) && /^\.\/compose(?:\/|$)/.test(node.moduleSpecifier.text)) violations.push(`${file} imports the optional compose entry`);
+    if (ts.isCallExpression(node) || ts.isNewExpression(node)) {
+      const expression = node.expression;
+      const name = ts.isIdentifier(expression) ? expression.text : ts.isPropertyAccessExpression(expression) ? expression.name.text : "";
+      if (["fetch", "XMLHttpRequest", "WebSocket"].includes(name)) violations.push(`${file} calls ${name}; inject app IO instead`);
+      if (ts.isCallExpression(node) && (expression.kind === ts.SyntaxKind.ImportKeyword || name === "require")) {
+        const arg = node.arguments?.[0];
+        if (arg && ts.isStringLiteral(arg) && AI_PACKAGE.test(arg.text)) violations.push(`${file} imports an AI SDK (${arg.text})`);
+        if (file.startsWith("compose/") && expression.kind === ts.SyntaxKind.ImportKeyword && (!arg || !ts.isStringLiteral(arg) || !/^\.\.\/editor(?:\/(?:index|editor|composer|reference-provider|read-only))?(?:\.js)?$/.test(arg.text))) violations.push(`${file} selects a component through a dynamic import; use the explicit component map`);
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(ast);
+  return violations;
+}

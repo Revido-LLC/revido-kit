@@ -1,0 +1,219 @@
+/**
+ * Consumer smoke test — proves the npm package works the way a client app
+ * uses it, without publishing anything:
+ *
+ *   pnpm --filter @revido-llc/kit smoke        (KEEP_SMOKE=1 keeps the temp dir)
+ *
+ * 1. `pnpm pack` (prepack builds dist/) into a temp dir outside the repo.
+ * 2. Check the tarball: only dist/ + fonts/ + eslint/, exports point at shipped files, the
+ *    manifest is publishable (publint) and its types resolve (attw).
+ * 3. Install it into two fresh apps — Next.js 16 with pnpm (strict layout,
+ *    no transpilePackages) and Vite with npm (hoisted layout) — and build them.
+ * 4. Lint a deliberately bad Next.js fixture and assert the Kit instructions.
+ * 5. Node checks: one React Aria copy, plain Node can import the ESM entries,
+ *    Vite emitted the font files.
+ * 6. Playwright (smoke/kit.spec.ts) against both running apps.
+ */
+import { execFileSync, type ExecFileSyncOptions } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const KIT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const SMOKE = join(KIT, "smoke");
+const BIN = join(KIT, "node_modules/.bin");
+const TMP = mkdtempSync(join(tmpdir(), "kit-smoke-"));
+
+const run = (cmd: string, args: string[], opts: ExecFileSyncOptions = {}) => {
+  console.log(`\n$ ${cmd} ${args.join(" ")}${opts.cwd ? `   (in ${opts.cwd})` : ""}`);
+  return execFileSync(cmd, args, { stdio: "inherit", ...opts });
+};
+const output = (cmd: string, args: string[], opts: ExecFileSyncOptions = {}) =>
+  execFileSync(cmd, args, { encoding: "utf8", ...opts }) as string;
+
+function fail(problems: string[]): never {
+  throw new Error(`Kit smoke test failed:\n  - ${problems.join("\n  - ")}`);
+}
+
+function checkTarball(tgz: string) {
+  const entries = output("tar", ["-tzf", tgz]).trim().split("\n");
+  const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|dist\/.+\.(js|d\.ts|css|json|md|txt)|eslint\/(index|restrictions)\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
+  const problems = entries.filter((e) => !allowed.test(e)).map((e) => `unexpected file in tarball: ${e}`);
+  for (const must of ["package/dist/generated/examples.js", "package/dist/generated/examples.d.ts", "package/dist/generated/registry.json", "package/dist/generated/docs/index.json", "package/dist/generated/docs/button.md", "package/dist/generated/r.json", "package/dist/generated/llms.txt", "package/dist/compose/index.js", "package/dist/compose/index.d.ts", "package/dist/compose/editor-component-map.js", "package/dist/compose/editor-component-map.d.ts", "package/dist/agent/index.js", "package/dist/agent/index.d.ts", "package/dist/manifest/index.js", "package/dist/generated/manifest.json", "package/dist/index.js", "package/dist/editor/index.js", "package/dist/editor/index.d.ts", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/eslint/restrictions.js", "package/eslint/restrictions.d.ts", "package/fonts/InterVariable.woff2", "package/CHANGELOG.md"]) {
+    if (!entries.includes(must)) problems.push(`tarball is missing ${must}`);
+  }
+
+  const extract = join(TMP, "extract");
+  mkdirSync(extract, { recursive: true });
+  run("tar", ["-xzf", tgz, "-C", extract]);
+  const manifest = JSON.parse(readFileSync(join(extract, "package/package.json"), "utf8"));
+  const targets = JSON.stringify(manifest.exports);
+  if (targets.includes("./src/")) problems.push("packed exports still point at src/ (was it packed with npm instead of pnpm?)");
+  if (manifest.private) problems.push("packed manifest is private");
+  for (const subpath of ["./examples", "./registry.json", "./docs.json", "./r.json", "./llms.txt", "./docs/*"]) {
+    if (!manifest.exports[subpath]) problems.push(`published hub entry missing: ${subpath}`);
+  }
+  if (JSON.stringify({ ...manifest.dependencies, ...manifest.peerDependencies }).includes("workspace:")) {
+    problems.push("workspace: ranges leaked into the published manifest");
+  }
+  if (problems.length) fail(problems);
+
+  run(join(BIN, "publint"), ["--strict"], { cwd: join(extract, "package") });
+  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./examples", "./examples/record-drawer", "./compose", "./compose/validate-spec", "./compose/adapters", "./compose/editor", "./agent", "./agent/validate-command", "./manifest", "./editor", "./editor/codec", "./tokens", "./next", "./next/font", "./email", "./eslint", "./eslint/restrictions"]);
+}
+
+function checkLint(nextDir: string) {
+  let status = 0;
+  let result = "";
+  try {
+    result = output("pnpm", ["exec", "eslint", "lint-fixture"], { cwd: nextDir });
+  } catch (error) {
+    const failed = error as { status?: number; stdout?: Buffer | string; stderr?: Buffer | string };
+    if (typeof failed.status !== "number") throw error;
+    status = failed.status;
+    result = `${failed.stdout?.toString() ?? ""}\n${failed.stderr?.toString() ?? ""}`;
+  }
+  const problems: string[] = [];
+  if (status === 0) problems.push("bad Next.js lint fixture unexpectedly passed");
+  for (const expected of ["Raw Tailwind palette color", "Arbitrary colour", "text-primary-text", "Native form/table element"]) {
+    if (!result.includes(expected)) problems.push(`lint output is missing ${JSON.stringify(expected)}`);
+  }
+  if (problems.length) fail([...problems, `lint output:\n${result}`]);
+  console.log("[kit smoke] ✓ lint fixture fails with all four Kit instructions");
+}
+
+function stageFixture(name: "next" | "vite", tgz: string) {
+  const dir = join(TMP, name);
+  cpSync(join(SMOKE, name), dir, { recursive: true });
+  cpSync(join(SMOKE, "shared/demo.tsx"), join(dir, name === "next" ? "app/demo.tsx" : "src/demo.tsx"));
+  const pkgPath = join(dir, "package.json");
+  writeFileSync(pkgPath, readFileSync(pkgPath, "utf8").replace("KIT_TARBALL", tgz));
+  // The hub entry includes editor examples, so install its optional peers only
+  // in these hub fixtures. Core isolation is checked separately below.
+  const fixture = JSON.parse(readFileSync(pkgPath, "utf8"));
+  const kit = JSON.parse(readFileSync(join(KIT, "package.json"), "utf8"));
+  for (const [name, version] of Object.entries(kit.peerDependencies)) {
+    if (name.startsWith("@tiptap/")) fixture.dependencies[name] = version;
+  }
+  writeFileSync(pkgPath, JSON.stringify(fixture, null, 2) + "\n");
+  return dir;
+}
+
+function nodeChecks(nextDir: string, viteDir: string) {
+  const problems: string[] = [];
+  const store = readdirSync(join(nextDir, "node_modules/.pnpm"));
+  for (const pkg of ["react-aria@", "react-aria-components@"]) {
+    const copies = new Set(store.filter((d) => d.startsWith(pkg)).map((d) => d.split("_")[0]));
+    if (copies.size !== 1) problems.push(`expected one ${pkg.slice(0, -1)} version, found ${[...copies].join(", ")}`);
+  }
+  // A fresh Node process rejects every agent/TipTap module before loading
+  // compose. This checks actual transitive ESM loading in the packed consumer.
+  const composeScript = `
+    import { createRequire, register } from "node:module";
+    register("data:text/javascript," + encodeURIComponent(\`
+      export async function resolve(specifier, context, nextResolve) {
+        if (specifier.startsWith("@tiptap/")) throw new Error("Compose must not load TipTap: " + specifier);
+        const resolved = await nextResolve(specifier, context);
+        if (resolved.url.includes("/dist/agent/")) throw new Error("Compose must not load agent: " + resolved.url);
+        return resolved;
+      }
+    \`), import.meta.url);
+    const require = createRequire(import.meta.url);
+    const { manifest } = await import("@revido-llc/kit/manifest");
+    const { validateSpec, KitRenderer } = await import("@revido-llc/kit/compose");
+    const { createElement } = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const spec = { kitVersion: manifest.kitVersion, schemaVersion: 1, root: "ready", elements: { ready: { type: "Badge", props: { tone: "success", children: "Portable composition" } } } };
+    if (!validateSpec(manifest, spec).ok) throw new Error("Compose cannot validate a portable spec");
+    const html = renderToStaticMarkup(createElement(KitRenderer, { manifest, spec }));
+    if (!html.includes("Portable composition") || !html.includes('data-slot="badge"')) throw new Error("Compose cannot render a Kit component");
+    const invalid = { ...spec, elements: { ready: { type: "MissingSmokeWidget", props: {} } } };
+    const placeholder = renderToStaticMarkup(createElement(KitRenderer, { manifest, spec: invalid }));
+    if (!placeholder.includes("render MissingSmokeWidget")) throw new Error("Compose hid an invalid node");
+  `;
+  // Plain Node ESM: every relative import must be fully specified.
+  const script = `
+    import { createRequire, register } from "node:module";
+    register("data:text/javascript," + encodeURIComponent(\`
+      export async function resolve(specifier, context, nextResolve) {
+        if (specifier.startsWith("@tiptap/")) throw new Error("Core must not load TipTap: " + specifier);
+        return nextResolve(specifier, context);
+      }
+    \`), import.meta.url);
+    const require = createRequire(import.meta.url);
+    const { manifest, getComponent, extendManifest } = await import("@revido-llc/kit/manifest");
+    await import("@revido-llc/kit/editor/codec");
+    await import("@revido-llc/kit/compose/validate-spec");
+    await import("@revido-llc/kit/compose/adapters");
+    await import("@revido-llc/kit/agent/validate-command");
+    if (manifest.schemaVersion !== 1 || getComponent("Editor").import !== "@revido-llc/kit/editor") throw new Error("Manifest entry is incomplete");
+    if (extendManifest(manifest, []).components.length !== manifest.components.length) throw new Error("Manifest extension failed");
+    const { readFileSync } = await import("node:fs");
+    const json = JSON.parse(readFileSync(require.resolve("@revido-llc/kit/manifest.json"), "utf8"));
+    if (json.components.length !== manifest.components.length) throw new Error("Published manifest JSON differs");
+    const { validateCommand, resolvePolicy } = await import("@revido-llc/kit/agent");
+    const command = { id: "smoke", idempotencyKey: "smoke-once", target: { view: "tabs", instance: "smoke-tabs" }, action: "tabs.select", args: { key: "overview" }, actor: { kind: "agent", id: "rev", name: "Rev" } };
+    const validation = validateCommand(manifest, command);
+    if (!validation.ok || resolvePolicy({}, validation.action) !== "apply") throw new Error("Agent entry cannot validate a declared command without editor peers");
+    await import("@revido-llc/kit/tokens"); await import("@revido-llc/kit/email"); await import("@revido-llc/kit");
+  `;
+  try {
+    // pnpm exports NODE_PATH pointing at the workspace's package store; a real
+    // consumer has none, so drop it or the workspace's TipTap leaks in.
+    const consumerEnv = { ...process.env };
+    delete consumerEnv.NODE_PATH;
+    execFileSync("node", ["--input-type=module", "-e", composeScript], { cwd: viteDir, stdio: "pipe", env: consumerEnv });
+    execFileSync("node", ["--input-type=module", "-e", script], { cwd: viteDir, stdio: "pipe", env: consumerEnv });
+  } catch (error) {
+    problems.push(`Node could not import the Kit's ESM entries: ${(error as { stderr?: Buffer }).stderr?.toString().split("\n").filter(Boolean).slice(0, 8).join("\n")}`);
+  }
+  const hubScript = `
+    import { createRequire } from "node:module";
+    import { readFileSync } from "node:fs";
+    const require = createRequire(import.meta.url);
+    const { kitExamples } = await import("@revido-llc/kit/examples");
+    const { RecordDrawerShowcase } = await import("@revido-llc/kit/examples/record-drawer");
+    if (typeof RecordDrawerShowcase !== "function") throw new Error("Missing published record drawer showcase");
+    const registry = JSON.parse(readFileSync(require.resolve("@revido-llc/kit/registry.json"), "utf8"));
+    const docs = JSON.parse(readFileSync(require.resolve("@revido-llc/kit/docs.json"), "utf8"));
+    JSON.parse(readFileSync(require.resolve("@revido-llc/kit/r.json"), "utf8"));
+    if (!kitExamples || registry.components.length < 1 || !docs.components.button) throw new Error("Installed hub data is incomplete");
+    if (!readFileSync(require.resolve("@revido-llc/kit/llms.txt"), "utf8").includes("Revido Kit")) throw new Error("Missing llms.txt");
+    if (!readFileSync(require.resolve("@revido-llc/kit/docs/button.md"), "utf8").includes("Button")) throw new Error("Missing Markdown");
+  `;
+  execFileSync("node", ["--input-type=module", "-e", hubScript], { cwd: viteDir, stdio: "inherit" });
+  const assets = readdirSync(join(viteDir, "dist/assets"));
+  if (!assets.some((a) => a.endsWith(".woff2"))) problems.push("Vite did not emit the Inter woff2 files from css/fonts.css");
+  if (problems.length) fail(problems);
+}
+
+function main() {
+  console.log(`[kit smoke] working in ${TMP}`);
+  run("pnpm", ["pack", "--pack-destination", TMP], { cwd: KIT });
+  const tgz = join(TMP, readdirSync(TMP).find((f) => f.endsWith(".tgz"))!);
+  checkTarball(tgz);
+
+  const nextDir = stageFixture("next", tgz);
+  const viteDir = stageFixture("vite", tgz);
+  run("pnpm", ["install", "--ignore-workspace", "--no-frozen-lockfile", "--config.auto-install-peers=false"], { cwd: nextDir });
+  run("pnpm", ["build"], { cwd: nextDir, env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" } });
+  checkLint(nextDir);
+  run("npm", ["install", "--no-audit", "--no-fund"], { cwd: viteDir });
+  run("npm", ["run", "build"], { cwd: viteDir });
+
+  nodeChecks(nextDir, viteDir);
+  if (!process.argv.includes("--no-browser")) {
+    run(join(BIN, "playwright"), ["test", "-c", join(SMOKE, "playwright.config.ts")], {
+      cwd: KIT, env: { ...process.env, SMOKE_DIR: TMP },
+    });
+  } else console.log("[kit smoke] browser/server stage skipped (--no-browser)");
+  console.log("\n[kit smoke] ✓ the packed Kit works in Next.js and Vite");
+}
+
+try {
+  main();
+} finally {
+  if (process.env.KEEP_SMOKE) console.log(`[kit smoke] kept ${TMP}`);
+  else rmSync(TMP, { recursive: true, force: true });
+}

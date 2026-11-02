@@ -1,0 +1,101 @@
+# PropertyEditor
+
+> A compact rich-text rail value that expands on focus while keeping the editor and draft mounted.
+
+- Status: **stable**
+- Category: Forms
+- Import: `import { PropertyEditor } from "@revido-llc/kit";`
+- Live docs: /design/components/property-editor
+
+Compact rich-text value surface for a PropertyField. Resting content stays
+at 28px; focus expands to 64px without unmounting the editor or its draft.
+Pass Editor from the Kit /editor entry as its child; the surface itself
+does not load that optional engine. Use the regular Editor surface for
+descriptions and documents, and a Dialog for comfortable expanded editing.
+
+## When to use
+
+- Steps or short rich-text notes in a PropertyField row.
+- Keep the full editor optional by importing it from the Kit /editor entry.
+
+## When not to use
+
+- Long descriptions or documents — use Editor without this compact surface.
+
+## Keyboard
+
+- Tab — focus the child editor
+- The child editor owns typing and formatting shortcuts
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Editable rich-text value
+
+```tsx
+import { PropertyField, PropertyEditor } from "@revido-llc/kit";
+import { Editor } from "@revido-llc/kit/editor";
+<PropertyField label="Steps"><PropertyEditor><Editor aria-label="Steps to replicate" defaultMarkdown={steps} onChange={onChange} /></PropertyEditor></PropertyField>
+```
+
+### Read-only preview
+
+```tsx
+<PropertyEditor><Editor aria-label="Steps to replicate" defaultMarkdown={steps} readOnly /></PropertyEditor>
+```
+
+## Tokens
+
+- `--size-control-compact` — Compact control height (toolbars, dense tables). (1.75rem)
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
+
+## Related
+
+- [PropertyField](/design/components/property-field.md)
+- [Editor](/design/components/editor.md)
+- [Dialog](/design/components/dialog.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `property-editor/editable-rich-text-value` — Editable rich-text value (documented: Prop defaultMarkdown is not a literal or binding.)
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

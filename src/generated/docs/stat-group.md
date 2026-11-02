@@ -1,0 +1,171 @@
+# StatGroup
+
+> Equal compact metric tiles on one surface, with values above labels and source hints.
+
+- Status: **stable**
+- Category: Data display
+- Import: `import { StatGroup } from "@revido-llc/kit";`
+- Live docs: /design/components/stat-group
+
+Compact metrics for a rail, drawer or record summary: values first, labels
+below, with hairline dividers on one surface. Null values show an em dash.
+Fits its own container: every tile shares one row when there is room and
+tiles pair up two per row when there is not, so values never truncate and
+labels wrap instead of cutting off. Use StatCard for dashboard headlines;
+use PropertyGrid for prose properties.
+
+## When to use
+
+- Record rails and compact tracking summaries with two or three related numbers.
+- Drawer and page summaries of up to four or five numbers: the group fits its container, one row when there is room and two per row when not.
+
+## When not to use
+
+- Dashboard headlines — use StatCard.
+- Prose properties — use PropertyGrid.
+
+## Keyboard
+
+- Tab — focus a metric and show its source hint
+- Enter / Space — toggle the hint
+- Escape — dismiss the hint
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` (required) | `readonly StatGroupItem[]` |  |  |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Tracking strip
+
+```tsx
+<StatGroup items={[{ label: "Estimate", value: "4–7 SP", hint: "Sum of task estimates." }, { label: "Recorded", value: "3 SP" }, { label: "Completed", value: "2 SP" }]} />
+```
+
+### Empty and editable
+
+```tsx
+<StatGroup items={[{ label: "Estimate", value: null }, { label: "Recorded", value: <Button variant="ghost" size="xs" onPress={editActual}>0 SP</Button> }]} />
+```
+
+### Tracking rail states
+
+A local fixture for pointer and keyboard checks; edits only affect this example.
+
+```tsx
+<StatGroup items={[{ label: "Estimate", value: "4–7 SP", hint: "Sum of task estimates." }, { label: "Recorded", value: "7 SP" }, { label: "Completed", value: "7 SP" }]} />
+```
+
+### Narrow rail
+
+Too narrow for one row, the tiles pair up two per row; labels wrap and values stay whole.
+
+```tsx
+<StatGroup items={[{ label: "Estimate", value: "120–180 SP" }, { label: "Recorded", value: "123.75 SP" }, { label: "Completed", value: "99.25 SP" }]} />
+```
+
+### Drawer summary
+
+Four numbers in a drawer: one row when the drawer is wide enough, two per row when it is not. Dividers follow the layout.
+
+```tsx
+<StatGroup items={[
+  { label: "Fee so far", value: "$1,417.50" },
+  { label: "If they finish their list", value: "$1,890.00" },
+  { label: "Funding", value: "100%" },
+  { label: "Carried in", value: "0" },
+]} />
+```
+
+## Tokens
+
+- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--radius-card` — Cards and panels. (0.5rem)
+
+## Related
+
+- [StatCard](/design/components/stat-card.md)
+- [Meter](/design/components/meter.md)
+- [Notice](/design/components/notice.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "x-kit": "node"
+          },
+          "unit": {
+            "type": "string",
+            "description": "Quiet measurement unit beside a known value; omitted when the value is missing."
+          },
+          "hint": {
+            "type": "string",
+            "description": "Explain the metric's source or how it can be changed."
+          },
+          "valueText": {
+            "type": "string",
+            "description": "Full readable value for custom content (for example \"4–7 SP\")."
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "items"
+  ]
+}
+```
+
+## Candidates
+
+- `stat-group/tracking-strip` — Tracking strip
+- `stat-group/tracking-rail-states` — A local fixture for pointer and keyboard checks; edits only affect this example.
+- `stat-group/narrow-rail` — Too narrow for one row, the tiles pair up two per row; labels wrap and values stay whole.
+- `stat-group/drawer-summary` — Four numbers in a drawer: one row when the drawer is wide enough, two per row when it is not. Dividers follow the layout.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

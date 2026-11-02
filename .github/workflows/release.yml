@@ -1,0 +1,61 @@
+name: Kit release
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the prepared version privately to npm after validation
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: kit-release
+  cancel-in-progress: false
+jobs:
+  version:
+    if: inputs.publish == false && github.ref == 'refs/heads/staging'
+    runs-on: boat
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: pnpm install --frozen-lockfile
+      - uses: changesets/action@v1
+        with:
+          version: pnpm version:kit
+          title: 'chore(kit): release'
+          commit: 'chore(kit): release'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  publish:
+    if: inputs.publish == true && github.ref == 'refs/heads/staging'
+    runs-on: boat-large
+    timeout-minutes: 25
+    environment: npm-private-release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build && pnpm typecheck && pnpm test
+      - run: pnpm smoke --no-browser
+      - name: Publish a restricted immutable version
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          test -n "$NODE_AUTH_TOKEN"
+          test "$(node -p 'require("./package.json").publishConfig.access')" = restricted
+          if find .changeset -name '*.md' ! -name README.md | read -r pending; then
+            echo 'Pending changesets must be versioned first.' >&2
+            exit 1
+          fi
+          pnpm publish --access restricted --tag next --no-git-checks

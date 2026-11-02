@@ -1,0 +1,15 @@
+export {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarImage,
+  AVATAR_SIZES,
+  getInitials,
+  type AvatarFallbackProps,
+  type AvatarGroupProps,
+  type AvatarImageProps,
+  type AvatarImageStatus,
+  type AvatarProps,
+  type AvatarShape,
+  type AvatarSize,
+} from "./avatar";

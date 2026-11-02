@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "grouped-bar-chart",
+  "type": "registry:ui",
+  "title": "GroupedBarChart",
+  "description": "Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month).",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "bar-chart",
+    "stacked-bar-chart",
+    "stat-card",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "components/grouped-bar-chart.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/grouped-bar-chart\nimport { GroupedBarChart } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <GroupedBarChart\n      data={[{ label: \"Oct\", values: { revenue: 35000, profit: 11800 } }]}\n      series={[\n        { id: \"revenue\", label: \"Revenue\", tone: 1 },\n        { id: \"profit\", label: \"Profit\", tone: 2 },\n      ]}\n      highlight=\"Oct\"\n    />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/grouped-bar-chart",
+    "import": "import { GroupedBarChart } from \"@revido-llc/kit\";"
+  }
+}

@@ -1,0 +1,65 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { renderAll } from "../../scripts/build-tokens";
+import { MODES, resolver, wcagAaFailures } from "./__fixtures__/contrast";
+import { defineTokens } from "./definitions";
+import { createTheme, revidoTheme } from "./theme";
+
+const generated = resolve(__dirname, "../generated");
+
+describe("generated files", () => {
+  it("match a fresh render — run `pnpm --filter @revido-llc/kit build` after editing tokens", () => {
+    for (const [file, content] of Object.entries(renderAll())) {
+      expect(readFileSync(resolve(generated, file), "utf8"), file).toBe(content);
+    }
+  });
+});
+
+describe("token definitions", () => {
+  const tokens = defineTokens(revidoTheme);
+
+  it("have unique names and a description for agents and the /design hub", () => {
+    expect(new Set(tokens.map((t) => t.name)).size).toBe(tokens.length);
+    for (const t of tokens) expect(t.description.length, t.name).toBeGreaterThan(8);
+  });
+
+  it("give every colour an explicit dark value", () => {
+    for (const t of tokens.filter((x) => x.type === "color")) expect(t.dark, t.name).toBeDefined();
+  });
+
+  it("point deprecated tokens at a real replacement", () => {
+    const names = new Set(tokens.map((t) => t.name));
+    for (const t of tokens.filter((x) => x.deprecated)) expect(names.has(t.deprecated!), t.name).toBe(true);
+  });
+
+  it("keep dark cards ≥ 0.06 lightness above the page (boards stay readable)", () => {
+    const l = (name: string) => Number(/oklch\(([\d.]+)/.exec(resolver(revidoTheme, "dark").raw(name))![1]);
+    expect(l("background-raised") - l("background")).toBeGreaterThanOrEqual(0.06);
+  });
+
+  it("keep neutral fills visible on the surfaces they sit on, in both modes", () => {
+    // muted (chips, tracks, skeletons) sits on cards; secondary (Cancel buttons) on dialogs and menus.
+    for (const mode of MODES) {
+      const l = (name: string) => Number(/oklch\(([\d.]+)/.exec(resolver(revidoTheme, mode).raw(name))![1]);
+      for (const [fill, surface] of [["muted", "card"], ["muted", "background"], ["secondary", "popover"], ["secondary", "card"]]) {
+        expect(Math.abs(l(fill!) - l(surface!)), `${mode}: ${fill} on ${surface}`).toBeGreaterThanOrEqual(0.03);
+      }
+    }
+  });
+});
+
+describe("WCAG 2.2 AA contrast", () => {
+  for (const mode of MODES) {
+    it(`${mode}: the text, fill, badge and non-text UI matrix passes`, () => {
+      expect(wcagAaFailures(revidoTheme, mode)).toEqual([]);
+    });
+  }
+});
+
+describe("createTheme", () => {
+  it("keeps the AA guarantees when a client swaps the brand", () => {
+    const acme = createTheme({ name: "acme", colors: { brand: "#16A34A" } });
+    for (const mode of MODES) expect(wcagAaFailures(acme, mode)).toEqual([]);
+  });
+});

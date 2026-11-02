@@ -1,0 +1,139 @@
+# Skeleton
+
+> Layout-shaped pulsing placeholder for loading content; still under reduced motion.
+
+- Status: **stable**
+- Category: Feedback
+- Import: `import { Skeleton } from "@revido-llc/kit";`
+- Live docs: /design/components/skeleton
+
+A layout-shaped loading placeholder (pulsing sunken block; the pulse stops
+under reduced motion). Size it with className to match the content it
+stands in for, or use a list, table, card or stat preset. Presets are hidden
+from assistive technology: label the enclosing loading region once.
+
+Use for page and panel loading together with the top progress bar. Don't
+use a Spinner for page loading, and don't leave skeletons for errors or
+empty results — show the empty/error state instead.
+
+## When to use
+
+- Page, panel and list loading — shape it like the content that will appear.
+
+## When not to use
+
+- Inside buttons — Button `loading` shows a spinner.
+- Errors or empty results — show the error or empty state.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `columns` | `number` | `4` | Number of equally sized cells for the table preset. |
+| `rows` | `number` | `3` | Number of placeholder rows for list/table presets. |
+| `variant` | `"block" \| "list" \| "table" \| "card" \| "stat"` | `"block"` | Shape matching the loaded content. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### List rows
+
+Match the row height (36px) and the avatar/title layout of the real list.
+
+```tsx
+<div role="status" aria-label="Loading tasks">
+  <Skeleton variant="list" rows={3} />
+</div>
+```
+
+### Card
+
+```tsx
+<Skeleton variant="card" />
+```
+
+### Table rows
+
+A shared header and four cells per row. DataTable loading retains the real column geometry.
+
+```tsx
+<Skeleton variant="table" rows={3} columns={4} />
+```
+
+### Stat
+
+```tsx
+<Skeleton variant="stat" />
+```
+
+## Tokens
+
+- `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 8%) / dark oklch(1 0 75 / 10%))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+
+## Related
+
+- [Spinner](/design/components/spinner.md)
+- [Card](/design/components/card.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "variant": {
+      "type": "string",
+      "enum": [
+        "block",
+        "list",
+        "table",
+        "card",
+        "stat"
+      ],
+      "description": "Shape matching the loaded content.",
+      "default": "block"
+    },
+    "rows": {
+      "type": "number",
+      "description": "Number of placeholder rows for list/table presets.",
+      "default": 3
+    },
+    "columns": {
+      "type": "number",
+      "description": "Number of equally sized cells for the table preset.",
+      "default": 4
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `skeleton/card` — Card
+- `skeleton/table-rows` — A shared header and four cells per row. DataTable loading retains the real column geometry.
+- `skeleton/stat` — Stat
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

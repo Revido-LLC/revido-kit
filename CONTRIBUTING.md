@@ -1,0 +1,93 @@
+# Building Revido Kit components
+
+Rules every Kit component follows. Humans and coding agents read this; the
+`/design` hub, generated docs and tests depend on it. Reference implementation:
+`src/components/button/`.
+
+## Files (one folder per component)
+
+```
+src/components/<name>/
+  <name>.tsx            # the component(s)
+  <name>.examples.tsx   # REQUIRED — meta + examples (drives the hub, docs, llms.txt)
+  <name>.test.tsx       # behaviour tests (jsdom: `// @vitest-environment jsdom`)
+  index.ts              # public exports of this folder only
+```
+
+Register the folder once in `src/components/index.ts` (`export * from "./<name>";`).
+
+## Implementation
+
+- **Base on React Aria Components** (`react-aria-components`) for anything
+  interactive: Checkbox, Switch, RadioGroup, Slider, TextField, NumberField,
+  SearchField, Select, ComboBox, DatePicker, Calendar, Menu, Popover, Dialog/
+  Modal, Tooltip, Tabs, GridList, Table, Tree, Breadcrumbs, Link, Toolbar.
+  Use React Aria hooks (`react-aria`) when you need a native element (see Button).
+- **Style with Kit tokens only**: `bg-background-raised`, `text-foreground-tertiary`,
+  `border-input`, `rounded-control` (6px), `rounded-card` (8px), `rounded-dialog`
+  (10px), `rounded-pill`, `shadow-popover`, `h-control` (32), `h-control-compact` (28),
+  `text-body` (13), `text-xs`, `text-2xs` (11 = floor). No palette colours, no hex,
+  no arbitrary px values, no `dark:` variants (tokens already switch per mode).
+- **States via React Aria render-prop data attributes** with the
+  `tailwindcss-react-aria-components` variants: `hover:`, `focus:`, `pressed:`,
+  `focus-visible:`, `selected:`, `disabled:`, `invalid:`, `open:`, `entering:`,
+  `exiting:`, `placeholder-shown:`. (`data-[...]:` works too.)
+- **Focus**: `outline-none focus-visible:ring-3 focus-visible:ring-ring/35`.
+- **Overlay layering**: popovers/menus/tooltips `z-popover`, modal dialogs
+  `z-dialog`, sheets `z-drawer`, toasts `z-toast`.
+- **Motion**: menus/popovers use CSS (`entering:animate-in exiting:animate-out
+  fade-in-0 zoom-in-95` from tw-animate-css, `duration-(--duration-base)`).
+  Sheets, dialogs and the peek panel may use `motion/react` with `springs` from
+  `src/motion.ts` (always respect reduced motion).
+- `className` merges last via `cn()` from `src/lib/cn.ts`. Accept `ref` as a prop
+  (React 19); forward DOM props.
+- Add `data-slot="<name>"` on the root (tests and app CSS hook onto it).
+- No `next/*`, no `@/` imports, no Supabase, no app code (a test enforces this).
+  Routing goes through React Aria's RouterProvider (KitProvider).
+- Every exported component gets a JSDoc block: what it is, when to use, when not.
+
+## Examples file contract (`src/lib/examples.ts`)
+
+```tsx
+export const { meta, examples } = defineExamples(
+  {
+    component: "Badge",              // exported name
+    category: "data-display",        // actions | forms | data-display | feedback | overlays | navigation | layout
+    status: "stable",                // stable | beta | deprecated (+ replacement)
+    description: "One sentence.",
+    whenToUse: ["…"], whenNotToUse: ["…"],
+    keyboard: ["…"],                 // interactive components
+    tokens: ["primary-subtle", "radius-pill"],
+    related: ["StatusIcon"],
+    controls: { tone: { type: "select", options: TONES, default: "neutral" } },
+    playground: ({ tone }) => <Badge tone={tone}>Label</Badge>,
+  },
+  [{ name: "Tones", render: () => <…/>, code: `<Badge tone="success">Done</Badge>` }],
+);
+```
+
+- `status` follows real usage, not confidence: **stable** once a product screen
+  uses the component (directly, through a `ui/*` shim, or composed by another
+  in-use Kit component); **beta** while it's complete and tested but not yet
+  adopted — its API may still change from first real use. A test
+  (`apps/web/scripts/design-status.test.ts`) tells you when to flip it.
+- 2–5 examples: the variants matrix first, then states, then a realistic ERP use.
+- `code` is a short, idiomatic snippet an agent can paste.
+- Examples must render without app context (no data fetching, no next/*).
+
+## Verify
+
+```bash
+pnpm test        # component tests + token/contrast + boundary
+pnpm typecheck
+pnpm smoke       # pack → fresh Next.js + Vite apps → browser checks (~3 min)
+pnpm build       # regenerate tokens, manifest and docs
+```
+
+## Releasing
+
+The package is prepared for restricted npm publication as `@revido-llc/kit`.
+For consumer-visible changes add a changeset with `pnpm changeset`.
+Before 1.0, breaking changes are minor. See [release instructions](docs/releases.md)
+for version PRs, the manual private release workflow, and consumer upgrades.
+Use `pnpm pack`/`pnpm publish` so built exports replace source exports.

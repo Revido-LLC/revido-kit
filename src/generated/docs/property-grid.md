@@ -1,0 +1,136 @@
+# PropertyGrid
+
+> One or two tightly spaced columns of record property fields with spanning rows.
+
+- Status: **stable**
+- Category: Layout
+- Import: `import { PropertyGrid } from "@revido-llc/kit";`
+- Live docs: /design/components/property-grid
+
+One or two tightly spaced columns of record properties. Use inside a
+compact Disclosure. RecordSection rail placement always uses one column.
+Use a regular form layout for long data-entry forms.
+
+## When to use
+
+- RecordSection rail placement automatically keeps a single property column, including existing two-column callers.
+- Tracking and metadata groups in a record property rail.
+
+## When not to use
+
+- Page layout — use Page.
+- Long data-entry forms — use a regular form layout.
+
+## Keyboard
+
+- Tab — move through child controls in reading order
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` (required) | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+| `columns` | `1 \| 2` | `1` |  |
+
+## Examples
+
+### Tracking grid
+
+```tsx
+"use client";
+import { useState } from "react";
+import { PropertyField, PropertyGrid, PropertyNumber, PropertyToggle } from "@revido-llc/kit";
+
+export default function TrackingProperties() {
+  const [estimate, setEstimate] = useState<number | null>(3.5);
+  const [actual, setActual] = useState<number | null>(2.5);
+  const [billable, setBillable] = useState(true);
+  return <PropertyGrid columns={2}>
+    <PropertyField label="Estimate"><PropertyNumber label="Estimate" value={estimate} onChange={setEstimate} suffix="SP" /></PropertyField>
+    <PropertyField label="Actual"><PropertyNumber label="Actual" value={actual} onChange={setActual} suffix="SP" /></PropertyField>
+    <PropertyField label="Billing" span={2}><PropertyToggle label="Billable" isSelected={billable} onChange={setBillable} /></PropertyField>
+  </PropertyGrid>;
+}
+```
+
+### Single column
+
+```tsx
+"use client";
+import { useState } from "react";
+import { PropertyField, PropertyGrid, PropertyNumber, PropertyToggle } from "@revido-llc/kit";
+
+export default function TrackingProperties() {
+  const [estimate, setEstimate] = useState<number | null>(3.5);
+  const [actual, setActual] = useState<number | null>(2.5);
+  const [billable, setBillable] = useState(true);
+  return <PropertyGrid columns={1}>
+    <PropertyField label="Estimate"><PropertyNumber label="Estimate" value={estimate} onChange={setEstimate} suffix="SP" /></PropertyField>
+    <PropertyField label="Actual"><PropertyNumber label="Actual" value={actual} onChange={setActual} suffix="SP" /></PropertyField>
+    <PropertyField label="Billing" span={1}><PropertyToggle label="Billable" isSelected={billable} onChange={setBillable} /></PropertyField>
+  </PropertyGrid>;
+}
+```
+
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+import { useState } from "react";
+import { PropertyGrid, PropertyField, PropertyNumber } from "@revido-llc/kit";
+export default function PropertyAnatomy() {
+ const [value, setValue] = useState<number | null>(3);
+ return <PropertyGrid><PropertyField label="Estimate"><PropertyNumber label="Estimate" value={value} onChange={setValue} /></PropertyField></PropertyGrid>;
+}
+```
+
+## Tokens
+
+- `spacing`
+
+## Related
+
+- [PropertyField](/design/components/property-field.md)
+- [Disclosure](/design/components/disclosure.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "columns": {
+      "type": "number",
+      "enum": [
+        1,
+        2
+      ],
+      "default": 1
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "children"
+  ]
+}
+```
+
+## Candidates
+
+- `property-grid/literal-anatomy` — Static component anatomy; bind events in the consuming app.

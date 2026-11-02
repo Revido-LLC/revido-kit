@@ -1,0 +1,25 @@
+/*
+ * Inter 4.1 (rsms/inter, SIL OFL 1.1 — see ../../fonts/LICENSE.txt) for apps
+ * NOT on Next.js (Vite, Remix, Astro…): import once and the bundler copies
+ * the woff2 files. Next.js apps use `revidoFont` from @revido-llc/kit/next/font
+ * instead (preloading + size-adjusted fallback metrics).
+ *
+ * These are the upstream files: Google Fonts / Fontsource builds of Inter
+ * drop cv11 (single-storey a) and ss01 (open digits), which the Revido look
+ * relies on — don't swap them for a CDN copy.
+ */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fonts/InterVariable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fonts/InterVariable-Italic.woff2") format("woff2");
+}

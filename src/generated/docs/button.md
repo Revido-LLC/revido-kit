@@ -1,0 +1,356 @@
+# Button
+
+> Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent.
+
+- Status: **stable**
+- Category: Actions
+- Import: `import { Button, HoldToConfirmButton } from "@revido-llc/kit";`
+- Live docs: /design/components/button
+
+The action primitive: pill-shaped, 32px by default, cobalt `primary`,
+soft-tint `danger`.
+
+Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
+toggle; the pressed state is styled and announced. Don't pair it with
+`aria-expanded` on the same button.
+
+Disabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and
+touch users can learn why an action is unavailable, instead of a dead native `disabled` button.
+It then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:
+wrap it (for example in a `<span className="inline-flex">`) where a parent styles or counts its direct
+children (`:last-child`, `divide-*`, `space-x-*`) or expects a single child element.
+
+Renders a native `<button>` driven by React Aria's `useButton`, with DOM
+props merged in. That keeps it usable both inside React Aria triggers
+(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.
+
+## When to use
+
+- The main action of a view or dialog (one primary per area).
+- Secondary actions next to a primary one (secondary, outline or ghost).
+- Navigation that should look like an action — pass `href`.
+
+## When not to use
+
+- Inline navigation in text — use a link.
+- Toggling a setting — use Switch or SegmentedControl. (A panel/surface open-close toggle is the exception: `aria-pressed`.)
+- Destructive actions without confirmation — pair danger with a confirm dialog.
+
+## Keyboard
+
+- Enter / Space — activate (or toggle, with aria-pressed)
+- Tab — move focus (soft cobalt halo)
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `asChild` | `boolean` | `false` | Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. |
+| `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
+| `href` | `string` |  | Navigate on press through the Kit router (client-side in Next via NextKitProvider). |
+| `loading` | `boolean` | `false` | Shows a spinner, keeps the width, and blocks presses. |
+| `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. |
+| `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
+| `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` |  |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "danger" \| "link"` | `"primary"` |  |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Variants
+
+Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+
+```tsx
+<Button size="xs">Save</Button>
+<Button size="sm">Save</Button>
+<Button>Save</Button>
+<Button size="lg">Save</Button>
+<Button variant="secondary">Cancel</Button>
+<Button variant="outline">Export</Button>
+<Button variant="ghost">More</Button>
+<Button variant="danger">Delete</Button>
+<Button variant="link">Learn more</Button>
+```
+
+### Sizes
+
+md (32px) is the default; sm (28px) for toolbars and dense tables.
+
+```tsx
+<Button size="sm">Filter</Button>
+<Button>Save</Button>
+<Button size="lg">Create project</Button>
+```
+
+### Leading icon
+
+Icon before the label for creation and file actions; 16px, stroke follows the text colour.
+
+```tsx
+<Button><Plus /> New task</Button>
+<Button variant="secondary"><ListFilter /> Filter</Button>
+<Button variant="danger"><Trash2 /> Delete</Button>
+```
+
+### Trailing icon
+
+After the label for menus (chevron), next steps (arrow) and external destinations.
+
+```tsx
+<Button variant="secondary">Status <ChevronDown /></Button>
+<Button>Continue <ArrowRight /></Button>
+```
+
+### Icon only
+
+Square sizes matching each text size (24/28/32/36). Always pass aria-label; add a Tooltip.
+
+```tsx
+<Button variant="ghost" size="icon" aria-label="More actions"><MoreHorizontal /></Button>
+<Button variant="outline" size="icon-sm" aria-label="Add"><Plus /></Button>
+```
+
+### Hold to confirm
+
+HoldToConfirmButton fires onConfirm only after the press is held (mouse, touch, or Space/Enter); a fill shows progress and releasing early cancels. AlertDialog uses it for confirmMode="hold".
+
+```tsx
+<HoldToConfirmButton variant="danger" onConfirm={deleteProject}>
+  <Trash2 /> Hold to delete
+</HoldToConfirmButton>
+<HoldToConfirmButton holdDurationMs={2000} onConfirm={publish}>Hold to publish (2s)</HoldToConfirmButton>
+```
+
+### Toggle (pressed)
+
+`aria-pressed` turns a Button into an on/off toggle: the pressed tint is built in. Use it for opening and closing a panel or surface from a fixed control (e.g. the ERP header's Rev button).
+
+```tsx
+const [open, setOpen] = useState(false);
+<Button variant="ghost" aria-pressed={open} onPress={() => setOpen(!open)}>
+  <Sparkles /> Rev
+</Button>
+```
+
+### States
+
+```tsx
+<Button loading>Saving</Button>
+<Button disabled>Disabled</Button>
+<Button href="/projects">Open projects</Button>
+```
+
+### Disabled with a reason
+
+`disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.
+
+```tsx
+<Button disabled disabledReason="You can send another reminder in 5 hours.">
+  Send reminder
+</Button>
+```
+
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<HoldToConfirmButton variant="danger">Delete draft</HoldToConfirmButton>
+```
+
+## Tokens
+
+- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--primary-hover` — Hovered primary fill. (oklch(0.48 0.2065 269.41) / dark oklch(0.68 0.168 269.41))
+- `--secondary` — Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
+- `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
+- `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
+- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--size-control` — Default control height. (2rem)
+
+## Related
+
+- [Link](/design/components/link.md)
+- [Menu](/design/components/menu.md)
+- [Dialog](/design/components/dialog.md)
+- [AlertDialog](/design/components/alert-dialog.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "variant": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost",
+            "danger",
+            "link"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "primary"
+    },
+    "size": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "icon-xs",
+            "icon-sm",
+            "icon",
+            "icon-lg"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "md"
+    },
+    "asChild": {
+      "type": "boolean",
+      "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`.",
+      "default": false
+    },
+    "href": {
+      "type": "string",
+      "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
+    },
+    "loading": {
+      "type": "boolean",
+      "description": "Shows a spinner, keeps the width, and blocks presses.",
+      "default": false
+    },
+    "disabledReason": {
+      "type": "string",
+      "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "form": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "submit",
+        "reset",
+        "button"
+      ]
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "number"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onPress",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onPressStart",
+    "payload": {
+      "x-kit-unsupported": "PressEvent contains browser objects; bind the event in the app."
+    }
+  },
+  {
+    "name": "onPressEnd",
+    "payload": {
+      "x-kit-unsupported": "PressEvent contains browser objects; bind the event in the app."
+    }
+  }
+]
+```
+
+## Candidates
+
+- `button/variants#xs` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#sm` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#primary` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#lg` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#secondary` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#outline` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#ghost` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#danger` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#link` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/sizes#sm` — md (32px) is the default; sm (28px) for toolbars and dense tables.
+- `button/sizes#primary` — md (32px) is the default; sm (28px) for toolbars and dense tables.
+- `button/sizes#lg` — md (32px) is the default; sm (28px) for toolbars and dense tables.
+- `button/states#primary` — States
+- `button/states#primary-2` — States
+- `button/states#primary-3` — States
+- `button/disabled-with-a-reason` — `disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressStart.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressStart` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressEnd.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressEnd` — Event handlers are not settable props; use component events/actions with an app binding.

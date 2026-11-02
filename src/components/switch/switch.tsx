@@ -1,0 +1,151 @@
+"use client";
+
+import { useState, type ReactNode, type Ref } from "react";
+import { SwitchButton, SwitchField, type SwitchFieldProps, type SwitchRenderProps } from "react-aria-components";
+import { cn } from "../../lib/cn";
+import { FieldDescription, splitDataAttributes } from "../field/field";
+
+/** Classes for a pill track computed from React Aria state; sm fits record rails. */
+export function switchTrackClassName({
+  isSelected,
+  isHovered,
+  isFocusVisible,
+  isDisabled,
+  isPressed = false,
+}: Pick<SwitchRenderProps, "isSelected" | "isHovered" | "isFocusVisible" | "isDisabled"> & Partial<Pick<SwitchRenderProps, "isPressed">>, size: "sm" | "md" = "md") {
+  return cn(
+    "inline-flex shrink-0 items-center rounded-pill p-0.5",
+    size === "sm" ? "h-4 w-7" : "h-4.5 w-8",
+    "transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard",
+    isSelected ? (isPressed && !isDisabled ? "bg-primary-hover brightness-90" : isHovered && !isDisabled ? "bg-primary-hover" : "bg-primary") : isPressed && !isDisabled ? "bg-foreground-tertiary" : isHovered && !isDisabled ? "bg-foreground-quaternary" : "bg-border-strong",
+    isFocusVisible && "ring-3 ring-ring/35",
+    isDisabled && "opacity-50",
+  );
+}
+
+function SwitchThumb({ isSelected, size }: Pick<SwitchRenderProps, "isSelected"> & { size: "sm" | "md" }) {
+  return (
+    <span
+      data-slot="switch-thumb"
+      data-state={isSelected ? "checked" : "unchecked"}
+      className={cn(
+        "pointer-events-none block rounded-pill bg-primary-foreground",
+        size === "sm" ? "size-3" : "size-3.5",
+        "transition-transform duration-(--duration-fast) ease-standard motion-reduce:transition-none",
+        isSelected ? (size === "sm" ? "translate-x-3" : "translate-x-3.5") : "translate-x-0",
+      )}
+    />
+  );
+}
+
+export interface SwitchProps
+  extends Omit<SwitchFieldProps, "className" | "children" | "style" | "isSelected" | "defaultSelected" | "onChange" | "onClick"> {
+  ref?: Ref<HTMLLabelElement>;
+  /** Track size: sm = 28×16, md = 32×18. Labelled sm keeps a 28px target. */
+  size?: "sm" | "md";
+  /** Help text under the label (only with `children`). */
+  description?: ReactNode;
+  /** Classes for the root. Without `children` the root *is* the track. */
+  className?: string;
+  /** Visible label rendered to the right of the track. */
+  children?: ReactNode;
+  /** Whether the switch is on (controlled). */
+  isSelected?: boolean;
+  /** Whether the switch is on initially (uncontrolled). */
+  defaultSelected?: boolean;
+  /** Called with the new on/off state. */
+  onChange?: (isSelected: boolean) => void;
+
+  /** Radix compatibility: prefer `isSelected`. */
+  checked?: boolean;
+  /** Radix compatibility: prefer `defaultSelected`. */
+  defaultChecked?: boolean;
+  /** Radix compatibility: prefer `onChange`. */
+  onCheckedChange?: (checked: boolean) => void;
+  /** Radix compatibility: prefer `isDisabled`. */
+  disabled?: boolean;
+}
+
+/**
+ * An on/off toggle for settings that take effect immediately: a 32×18 pill
+ * track that turns cobalt when on. Pass `children` for a clickable label.
+ *
+ * Use for preferences and feature toggles that save on change. Not for form
+ * fields that are submitted later (use Checkbox) or for choosing between
+ * views (use segmented Tabs).
+ *
+ * Accepts the Radix props the ERP used (`checked`, `defaultChecked`,
+ * `onCheckedChange`, `disabled`) so `components/ui/switch` can re-export it,
+ * and exposes `data-state="checked|unchecked"` on the root.
+ */
+export function Switch({
+  ref,
+  className,
+  children,
+  size = "md",
+  isSelected: isSelectedProp,
+  defaultSelected,
+  onChange,
+  checked,
+  defaultChecked,
+  onCheckedChange,
+  disabled,
+  isDisabled,
+  description,
+  ...rest
+}: SwitchProps) {
+  const { data, rest: props } = splitDataAttributes(rest);
+  const [uncontrolled, setUncontrolled] = useState(defaultSelected ?? defaultChecked ?? false);
+  const controlledValue = isSelectedProp ?? checked;
+  const isSelected = controlledValue ?? uncontrolled;
+  const hasLabel = children != null && children !== false;
+
+  return (
+    <SwitchField
+      {...props}
+      isSelected={isSelected}
+      isDisabled={isDisabled ?? disabled}
+      onChange={(next) => {
+        if (isDisabled ?? disabled) return;
+        if (controlledValue === undefined) setUncontrolled(next);
+        onChange?.(next);
+        onCheckedChange?.(next);
+      }}
+      // Labelled fields must generate a box so parent `gap` / sibling spacing
+      // applies. Bare switches stay `contents` so the track is the flex/grid item.
+      className={hasLabel ? "flex flex-col gap-0.5" : "contents"}
+    >
+      <SwitchButton
+        {...data}
+        ref={ref}
+        data-slot="switch"
+        data-state={isSelected ? "checked" : "unchecked"}
+        className={(state) =>
+          hasLabel
+            ? cn(
+                "relative inline-flex w-fit cursor-pointer items-center gap-2 rounded-control px-1 text-foreground outline-none",
+                "hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
+                size === "sm" ? "min-h-control-compact text-xs" : "text-body",
+                state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
+                className,
+              )
+            : cn(switchTrackClassName(state, size), "relative cursor-pointer", state.isDisabled && "cursor-not-allowed", className)
+        }
+      >
+        {(state) =>
+          hasLabel ? (
+            <>
+              <span data-slot="switch-track" className={switchTrackClassName(state, size)}>
+                <SwitchThumb isSelected={state.isSelected} size={size} />
+              </span>
+              {children}
+            </>
+          ) : (
+            <SwitchThumb isSelected={state.isSelected} size={size} />
+          )
+        }
+      </SwitchButton>
+      {description && hasLabel ? <FieldDescription className={size === "sm" ? "pl-8" : "pl-10"}>{description}</FieldDescription> : null}
+    </SwitchField>
+  );
+}

@@ -1,0 +1,264 @@
+"use client";
+
+import {
+  createContext,
+  useContext,
+  useId,
+  useLayoutEffect,
+  useState,
+  type HTMLAttributes,
+  type ReactNode,
+} from "react";
+import {
+  Dialog as AriaDialog,
+  DialogTrigger as AriaDialogTrigger,
+  Heading,
+  Modal,
+  ModalOverlay,
+  OverlayTriggerStateContext,
+  type DialogRenderProps,
+  type DialogTriggerProps as AriaDialogTriggerProps,
+  type HeadingProps,
+} from "react-aria-components";
+import { cn } from "../../lib/cn";
+import { shouldCloseModalOnInteractOutside } from "../../lib/overlay";
+import { Button, type ButtonProps } from "../button/button";
+
+/* ------------------------------------------------------------------------- */
+/* Description wiring (shared with Sheet and AlertDialog)                     */
+/* ------------------------------------------------------------------------- */
+
+interface DescriptionContextValue {
+  id: string;
+  register: (present: boolean) => void;
+}
+
+const DescriptionContext = createContext<DescriptionContextValue | null>(null);
+
+/**
+ * Internal: gives a dialog surface an `aria-describedby` that points at its
+ * `DialogDescription`, but only while one is actually rendered.
+ * @internal
+ */
+export function useDescriptionWiring() {
+  const id = useId();
+  const [present, setPresent] = useState(false);
+  const value: DescriptionContextValue = { id, register: setPresent };
+  return { describedBy: present ? id : undefined, value };
+}
+
+/** @internal */
+export const DialogDescriptionProvider = DescriptionContext.Provider;
+
+/* ------------------------------------------------------------------------- */
+/* Trigger                                                                    */
+/* ------------------------------------------------------------------------- */
+
+export type DialogTriggerProps = AriaDialogTriggerProps;
+
+/**
+ * Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its
+ * trigger (a Kit `Button` or any React Aria pressable). Owns the open state;
+ * pass `isOpen`/`onOpenChange` to control it.
+ */
+export function DialogTrigger(props: DialogTriggerProps) {
+  return <AriaDialogTrigger {...props} />;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Dialog                                                                     */
+/* ------------------------------------------------------------------------- */
+
+const SIZES = {
+  sm: "max-w-100",
+  md: "max-w-130",
+  lg: "max-w-160",
+  xl: "max-w-200",
+  /** Near-fullscreen (padded by the overlay). Used by ERP DetailDrawer expand. */
+  full: "max-w-none h-full",
+} as const;
+
+export type DialogSize = keyof typeof SIZES;
+
+export interface DialogProps {
+  children?: ReactNode | ((opts: DialogRenderProps) => ReactNode);
+  /** Max width: sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding). */
+  size?: DialogSize;
+  /** `center` (default) or `top` (15vh from the top — command palettes, search). */
+  placement?: "center" | "top";
+  /** Layer tier. lightbox sits above dialogs/drawers; confirmation remains above it. */
+  layer?: "dialog" | "lightbox" | "confirmation";
+  /** ARIA role. AlertDialog passes `alertdialog`. */
+  role?: "dialog" | "alertdialog";
+  /** Close when the backdrop is clicked. Default true. */
+  isDismissable?: boolean;
+  /** Disable closing with Escape. */
+  isKeyboardDismissDisabled?: boolean;
+  /** Controlled open state (only when not inside a `DialogTrigger`). */
+  isOpen?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (isOpen: boolean) => void;
+  /** Accessible name when the dialog has no `DialogTitle`. */
+  "aria-label"?: string;
+  /** Classes for the dialog surface. */
+  className?: string;
+  /** Classes for the backdrop. */
+  overlayClassName?: string;
+}
+
+/**
+ * Modal dialog: a focused task or decision that blocks the page until done.
+ * 10px radius, popover surface, dimmed backdrop, zoom/fade in (reduced motion:
+ * none). CSS, not a motion spring: React Aria unmounts it the moment it closes,
+ * so the page is never left inert behind an exiting dialog. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
+ * `DialogBody` and `DialogFooter`; `DialogClose` closes it.
+ *
+ * Put it inside a `DialogTrigger` next to its trigger button, or control it with
+ * `isOpen`/`onOpenChange`. Not for confirmations (use `AlertDialog`), side panels
+ * (use `Sheet`) or light contextual content (use `Popover`).
+ */
+export function Dialog({
+  children,
+  size = "md",
+  placement = "center",
+  layer = "dialog",
+  role = "dialog",
+  isDismissable = true,
+  isKeyboardDismissDisabled,
+  isOpen,
+  defaultOpen,
+  onOpenChange,
+  className,
+  overlayClassName,
+  "aria-label": ariaLabel,
+}: DialogProps) {
+  const { describedBy, value } = useDescriptionWiring();
+  return (
+    <ModalOverlay
+      isOpen={isOpen}
+      defaultOpen={defaultOpen}
+      onOpenChange={onOpenChange}
+      isDismissable={isDismissable}
+      isKeyboardDismissDisabled={isKeyboardDismissDisabled}
+      shouldCloseOnInteractOutside={shouldCloseModalOnInteractOutside}
+      data-slot="dialog-overlay"
+      className={cn(
+        "pointer-events-auto fixed inset-0 flex justify-center overflow-y-auto bg-overlay p-4",
+        layer === "confirmation" ? "z-confirmation" : layer === "lightbox" ? "z-lightbox" : "z-dialog",
+        placement === "top" ? "items-start pt-[15vh]" : "items-center",
+        "entering:animate-in entering:fade-in-0 exiting:animate-out exiting:fade-out-0",
+        "duration-(--duration-base) ease-standard motion-reduce:animate-none",
+        overlayClassName,
+      )}
+    >
+      <Modal
+        className={cn(
+          "pointer-events-auto flex max-h-full w-full outline-none",
+          SIZES[size],
+          "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
+          "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",
+          "duration-(--duration-base) ease-emphasized motion-reduce:animate-none",
+        )}
+      >
+        <DescriptionContext.Provider value={value}>
+          <AriaDialog
+            role={role}
+            aria-label={ariaLabel}
+            aria-describedby={describedBy}
+            data-slot="dialog"
+            data-size={size}
+            className={cn(
+              "relative flex min-h-0 w-full flex-col overflow-hidden rounded-dialog border border-border",
+              "pointer-events-auto bg-popover text-body text-popover-foreground shadow-dialog outline-none",
+              className,
+            )}
+          >
+            {children}
+          </AriaDialog>
+        </DescriptionContext.Provider>
+      </Modal>
+    </ModalOverlay>
+  );
+}
+
+/* ------------------------------------------------------------------------- */
+/* Slots                                                                      */
+/* ------------------------------------------------------------------------- */
+
+/** Title + description block at the top of a Dialog or Sheet. */
+export function DialogHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return <div data-slot="dialog-header" className={cn("flex flex-col gap-1 px-5 pt-5 pb-3", className)} {...props} />;
+}
+
+/** The dialog's accessible name (16px semibold). Required unless `aria-label` is set. */
+export function DialogTitle({ className, ...props }: HeadingProps) {
+  return (
+    <Heading
+      slot="title"
+      data-slot="dialog-title"
+      className={cn("text-base font-semibold text-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+/** Supporting text under the title; wired to the dialog's `aria-describedby`. */
+export function DialogDescription({ className, id, ...props }: HTMLAttributes<HTMLParagraphElement>) {
+  const ctx = useContext(DescriptionContext);
+  const register = ctx?.register;
+  useLayoutEffect(() => {
+    if (!register) return;
+    register(true);
+    return () => register(false);
+  }, [register]);
+  return (
+    <p
+      id={id ?? ctx?.id}
+      data-slot="dialog-description"
+      className={cn("text-body text-foreground-secondary", className)}
+      {...props}
+    />
+  );
+}
+
+/** Scrollable content area between header and footer. */
+export function DialogBody({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-slot="dialog-body"
+      className={cn("flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-5 pb-3", className)}
+      {...props}
+    />
+  );
+}
+
+/** Actions right-aligned; primary action last (rightmost). */
+export function DialogFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-slot="dialog-footer"
+      className={cn("flex items-center justify-end gap-2 px-5 pt-2 pb-5", className)}
+      {...props}
+    />
+  );
+}
+
+/**
+ * A Kit `Button` (secondary by default) that closes the surrounding Dialog,
+ * Sheet or Popover. Its `onPress` still runs first.
+ */
+export function DialogClose({ variant = "secondary", onPress, children = "Cancel", ...props }: ButtonProps) {
+  const state = useContext(OverlayTriggerStateContext);
+  return (
+    <Button
+      variant={variant}
+      onPress={() => {
+        onPress?.();
+        state?.close();
+      }}
+      {...props}
+    >
+      {children}
+    </Button>
+  );
+}

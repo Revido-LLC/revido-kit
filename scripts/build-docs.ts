@@ -1,0 +1,745 @@
+/**
+ * Generates the Kit's documentation from the co-located `*.examples.tsx` files,
+ * the components' TypeScript props/JSDoc and the generated tokens.
+ *
+ *   pnpm --filter @revido-llc/kit build:docs
+ *
+ * Outputs (committed; a test asserts they match a fresh run):
+ *   src/generated/registry.json     every component: meta + example code + props
+ *   src/generated/docs/<slug>.md    one Markdown page per component (served at /design/components/<slug>.md)
+ *   src/generated/docs/index.json   the same Markdown + llms.txt, importable by the gated route handlers
+ *   src/generated/llms.txt          index of foundations and components for agents
+ *   src/generated/examples.ts       static import map of every examples file (the /design hub renders it live)
+ *
+ * New `src/components/<name>/<name>.examples.tsx` files are discovered automatically.
+ */
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import ts from "typescript";
+import type { Control, Example, ExamplesMeta } from "../src/lib/examples";
+import { memberComparator, sortPropsBySource, sortUnionText, sourceDeclarations } from "./manifest/source-order";
+import { literalValue, propsToJsonSchema, throwsText, type PropsSchemaResult } from "./manifest/props-schema";
+import { buildManifest, renderCatalogs } from "./manifest/build-manifest";
+import { loadActionDeclarations } from "./manifest/action-declarations";
+import type { ManifestComponent } from "../src/manifest/types";
+import { READINESS_GAPS } from "../src/manifest/readiness-gaps";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const SRC = resolve(root, "src");
+const COMPONENTS = resolve(SRC, "components");
+const GENERATED = resolve(SRC, "generated");
+const HUB = "/design";
+
+// ─── Types ──────────────────────────────────────────────────────────────
+
+export interface PropDoc {
+  name: string;
+  type: string;
+  required: boolean;
+  default?: string;
+  description?: string;
+  deprecated?: string;
+  /** The prop's `@throws` notes, joined (see `throwsText`): what it rejects instead of silently falling back. */
+  throws?: string;
+  /** Where the prop is declared: the Kit itself, React Aria, or the DOM/React types. */
+  source: "kit" | "react-aria" | "dom";
+}
+
+export interface RegistryExample {
+  name: string;
+  description?: string;
+  code: string;
+  layout?: "center" | "fill";
+}
+
+export interface RegistryComponent {
+  slug: string;
+  component: string;
+  /** Public data models have no runtime component export. */
+  isTypeOnly?: boolean;
+  /** Optional feature entry; absent for components from the core package. */
+  importPath?: string;
+  category: ExamplesMeta["category"];
+  status: ExamplesMeta["status"];
+  description: string;
+  /** JSDoc on the exported component. */
+  docs?: string;
+  whenToUse: string[];
+  whenNotToUse: string[];
+  keyboard: string[];
+  tokens: string[];
+  related: string[];
+  subcomponents: string[];
+  replacement?: string;
+  controls: Record<string, Control>;
+  hasPlayground: boolean;
+  hasPreview?: boolean;
+  playgroundLayout?: "center" | "fill";
+  /** Examples file, relative to packages/kit. */
+  source: string;
+  examples: RegistryExample[];
+  props: PropDoc[];
+}
+
+export interface Registry {
+  $description: string;
+  components: RegistryComponent[];
+  foundations: {
+    typeScale: { name: string; className: string; size: string; lineHeight: string }[];
+    zIndex: { name: string; className: string; value: number }[];
+  };
+}
+
+interface LoadedExamples {
+  file: string;
+  meta: ExamplesMeta & { playgroundLayout?: "center" | "fill" };
+  examples: (Example & { layout?: "center" | "fill" })[];
+}
+
+// ─── Discovery ──────────────────────────────────────────────────────────
+
+/** `src/components/<dir>/<file>.examples.tsx`, absolute, sorted. */
+export function discoverExampleFiles(includeEditor = false): string[] {
+  if (!existsSync(COMPONENTS)) return [];
+  const components = readdirSync(COMPONENTS, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .flatMap((d) =>
+      readdirSync(join(COMPONENTS, d.name))
+        .filter((f) => f.endsWith(".examples.tsx"))
+        .map((f) => join(COMPONENTS, d.name, f)),
+    )
+    .sort();
+  const editor = resolve(SRC, "editor/editor.examples.tsx");
+  return includeEditor && existsSync(editor) ? [...components, editor].sort() : components;
+}
+
+/** Imports every examples file (tsx / vitest compile them on the fly). */
+export async function loadExamples(includeEditor = false): Promise<LoadedExamples[]> {
+  const loaded: LoadedExamples[] = [];
+  for (const file of discoverExampleFiles(includeEditor)) {
+    const mod = (await import(pathToFileURL(file).href)) as { meta?: ExamplesMeta; examples?: Example[] };
+    const rel = relative(root, file);
+    if (!mod.meta || !Array.isArray(mod.examples)) {
+      throw new Error(`${rel} must export \`meta\` and \`examples\` (use defineExamples).`);
+    }
+    loaded.push({ file, meta: mod.meta, examples: mod.examples });
+  }
+  const seen = new Map<string, string>();
+  for (const { file, meta } of loaded) {
+    const other = seen.get(meta.component);
+    if (other) throw new Error(`Duplicate examples for ${meta.component}: ${other} and ${relative(root, file)}`);
+    seen.set(meta.component, relative(root, file));
+  }
+  return loaded.sort((a, b) => a.meta.component.localeCompare(b.meta.component));
+}
+
+export function toSlug(component: string): string {
+  return component
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .replace(/([A-Z])([A-Z][a-z])/g, "$1-$2")
+    .toLowerCase();
+}
+
+/** Resolve package entries by source directory, including nested editor blocks. */
+export function componentImportPath(source: string): string {
+  return source.replace(/\\/g, "/").startsWith("src/editor/")
+    ? "@revido-llc/kit/editor"
+    : "@revido-llc/kit";
+}
+
+// ─── Props via the TypeScript compiler API ──────────────────────────────
+
+const ARIA_SOURCE = /node_modules\/(?:\.pnpm\/[^/]+\/node_modules\/)?(?:react-aria-components|react-aria|@react-aria|@react-types|@react-stately)\//;
+const ARIA_NOISE =
+  /^(aria-|UNSAFE_|on(Hover|Focus|Blur|Key|Press(Start|End|Up|Change)|Copy|Cut|Paste|Composition|BeforeInput|Select|Input|Scroll|Click)|slot$|id$|dir$|lang$|translate$|style$|excludeFromTabOrder$|preventFocusOnPress$|form[A-Z]|on(Mouse|Pointer|Touch|Animation|Transition|Wheel|ContextMenu|DoubleClick|AuxClick|GotPointer|LostPointer)|\w+Capture$|hidden$|inert$|suppressHydrationWarning$)/;
+const KEEP_FROM_DOM = new Set(["children", "className"]);
+
+/** Entry points: the package index first, then each component folder's index (not yet in the barrel). */
+function entryFiles(): string[] {
+  const folders = existsSync(COMPONENTS)
+    ? readdirSync(COMPONENTS, { withFileTypes: true })
+        .filter((d) => d.isDirectory() && existsSync(join(COMPONENTS, d.name, "index.ts")))
+        .map((d) => join(COMPONENTS, d.name, "index.ts"))
+        .sort()
+    : [];
+  const editor = resolve(SRC, "editor/index.ts");
+  return [resolve(SRC, "index.ts"), ...folders, ...(existsSync(editor) ? [editor] : [])];
+}
+
+function createProgram(rootNames: string[]): ts.Program {
+  const configPath = resolve(root, "tsconfig.json");
+  const config = ts.readConfigFile(configPath, ts.sys.readFile);
+  const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, root);
+  return ts.createProgram({ rootNames, options: { ...parsed.options, noEmit: true } });
+}
+
+function docText(symbol: ts.Symbol, checker: ts.TypeChecker): string | undefined {
+  const text = ts.displayPartsToString(symbol.getDocumentationComment(checker)).trim();
+  return text || undefined;
+}
+
+function tagText(symbol: ts.Symbol, checker: ts.TypeChecker, tag: string): string | undefined {
+  const found = symbol.getJsDocTags(checker).find((t) => t.name === tag);
+  if (!found) return undefined;
+  return ts.displayPartsToString(found.text).trim() || "yes";
+}
+
+function cleanType(text: string, optional: boolean): string {
+  let out = text.replace(/\s+/g, " ");
+  if (optional) out = out.replace(/ \| undefined\b/g, "").replace(/ \| null\b/g, "");
+  return out.length > 160 ? `${out.slice(0, 157)}…` : out;
+}
+
+/** `{ size = "md" }` destructuring defaults and cva `defaultVariants` in the component's file. */
+function sourceDefaults(decl: ts.Declaration): Map<string, string> {
+  const defaults = new Map<string, string>();
+  let fn: ts.SignatureDeclaration | undefined;
+  if (ts.isFunctionDeclaration(decl)) fn = decl;
+  else if (ts.isVariableDeclaration(decl) && decl.initializer) {
+    const init = decl.initializer;
+    if (ts.isArrowFunction(init) || ts.isFunctionExpression(init)) fn = init;
+  }
+  const param = fn?.parameters[0];
+  if (param && ts.isObjectBindingPattern(param.name)) {
+    for (const el of param.name.elements) {
+      if (!el.initializer) continue;
+      const key = (el.propertyName ?? el.name).getText();
+      defaults.set(key, el.initializer.getText());
+    }
+  }
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isPropertyAssignment(node) &&
+      node.name.getText() === "defaultVariants" &&
+      ts.isObjectLiteralExpression(node.initializer)
+    ) {
+      for (const prop of node.initializer.properties) {
+        if (ts.isPropertyAssignment(prop) && !defaults.has(prop.name.getText())) {
+          defaults.set(prop.name.getText(), prop.initializer.getText());
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(decl.getSourceFile());
+  return defaults;
+}
+
+function propsOfType(type: ts.Type, checker: ts.TypeChecker): ts.Symbol[] {
+  const byName = new Map<string, ts.Symbol>();
+  const parts = type.isUnion() ? type.types : [type];
+  for (const part of parts) {
+    for (const prop of checker.getPropertiesOfType(checker.getApparentType(part))) {
+      if (!byName.has(prop.name)) byName.set(prop.name, prop);
+    }
+  }
+  return sortPropsBySource(byName.values());
+}
+
+export interface ComponentTypeInfo {
+  isTypeOnly?: boolean;
+  docs?: string;
+  props: PropDoc[];
+  manifestProps?: PropsSchemaResult;
+}
+
+/**
+ * Props + JSDoc for each named export of src/index.ts (or of a component folder's index.ts). Optional
+ * onExpansion hears the manifest schema's type-expansion steps per component prop (limit guard test).
+ */
+export function extractComponentTypes(names: string[], onExpansion?: (component: string, prop: string, steps: number) => void): Map<string, ComponentTypeInfo> {
+  const entries = entryFiles();
+  const program = createProgram(entries);
+  const checker = program.getTypeChecker();
+  const result = new Map<string, ComponentTypeInfo>();
+  const exportsByName = new Map<string, ts.Symbol>();
+  for (const entry of entries) {
+    const file = program.getSourceFile(entry);
+    const moduleSymbol = file && checker.getSymbolAtLocation(file);
+    if (!moduleSymbol) continue;
+    for (const s of checker.getExportsOfModule(moduleSymbol)) if (!exportsByName.has(s.name)) exportsByName.set(s.name, s);
+  }
+  for (const name of names) {
+    let symbol = exportsByName.get(name);
+    if (!symbol) continue;
+    if (symbol.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
+    const decl = symbol.valueDeclaration ?? symbol.declarations?.[0];
+    if (!decl) continue;
+    const isTypeOnly = !(symbol.flags & ts.SymbolFlags.Value);
+    const type = isTypeOnly ? checker.getDeclaredTypeOfSymbol(symbol) : checker.getTypeOfSymbolAtLocation(symbol, decl);
+    const signature = type.getCallSignatures()[0];
+    const param = signature?.getParameters()[0];
+    const props: PropDoc[] = [];
+    const propsType = param ? checker.getTypeOfSymbolAtLocation(param, decl) : isTypeOnly ? type : undefined;
+    if (propsType) {
+      const defaults = sourceDefaults(decl);
+      for (const prop of propsOfType(propsType, checker)) {
+        const propDecl = sourceDeclarations(prop)[0];
+        const file = propDecl?.getSourceFile().fileName ?? "";
+        const source: PropDoc["source"] = file.includes("/node_modules/")
+          ? ARIA_SOURCE.test(file)
+            ? "react-aria"
+            : "dom"
+          : "kit";
+        if (prop.name === "ref" || prop.name === "key") continue;
+        if (source === "dom" && !KEEP_FROM_DOM.has(prop.name)) continue;
+        if (source === "react-aria" && ARIA_NOISE.test(prop.name)) continue;
+        const optional = (prop.flags & ts.SymbolFlags.Optional) !== 0;
+        const propType = propDecl ? checker.getTypeOfSymbolAtLocation(prop, propDecl) : checker.getTypeOfSymbol(prop);
+        const typeText = sortUnionText(checker.typeToString(
+          propType,
+          undefined,
+          ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope,
+        ), memberComparator(checker, sourceDeclarations(prop)));
+        const deprecated = tagText(prop, checker, "deprecated");
+        const throws = throwsText(prop, checker);
+        props.push({
+          name: prop.name,
+          type: cleanType(typeText, optional),
+          required: !optional,
+          default: tagText(prop, checker, "default") ?? defaults.get(prop.name),
+          description: docText(prop, checker),
+          ...(deprecated ? { deprecated } : {}),
+          ...(throws ? { throws } : {}),
+          source,
+        });
+      }
+    }
+    const order = { kit: 0, "react-aria": 1, dom: 2 } as const;
+    props.sort((a, b) => order[a.source] - order[b.source] || Number(b.required) - Number(a.required) || a.name.localeCompare(b.name));
+    // JSON has no `undefined`; drop empty optional fields so output is stable.
+    result.set(name, {
+      ...(isTypeOnly ? { isTypeOnly: true } : {}),
+      docs: docText(symbol, checker),
+      props: props.map((p) => JSON.parse(JSON.stringify(p)) as PropDoc),
+    });
+  }
+  // Finish every legacy props table before resolving extra schema types:
+  // TypeScript caches union/alias display order as types are visited.
+  for (const [name, info] of result) {
+    const symbol = exportsByName.get(name)!;
+    const manifestProps = propsToJsonSchema(program, symbol, undefined, onExpansion && ((prop, steps) => onExpansion(name, prop, steps)));
+    for (const prop of info.props) {
+      if (!prop.default || !manifestProps.schema.properties?.[prop.name]) continue;
+      const parsed = ts.createSourceFile("default.ts", `(${prop.default})`, ts.ScriptTarget.Latest);
+      const statement = parsed.statements[0];
+      if (statement && ts.isExpressionStatement(statement)) {
+        const literal = literalValue(statement.expression);
+        if (literal.ok) manifestProps.schema.properties[prop.name]!.default = literal.value;
+      }
+    }
+    info.manifestProps = manifestProps;
+  }
+  return result;
+}
+
+// ─── Tokens + foundations ───────────────────────────────────────────────
+
+export interface FlatToken {
+  name: string;
+  cssVar: string;
+  type: string;
+  value: string;
+  dark?: string;
+  description: string;
+  deprecated?: string;
+}
+
+/** Flattens tokens.json into one entry per CSS variable, keyed by name without `--`. */
+export function flattenTokens(json: unknown): Map<string, FlatToken> {
+  const out = new Map<string, FlatToken>();
+  const walk = (node: Record<string, unknown>) => {
+    if (typeof node.$value === "string") {
+      const ext = (node.$extensions as Record<string, Record<string, string>> | undefined)?.["dev.revido.kit"] ?? {};
+      if (!ext.cssVar) return;
+      const name = ext.cssVar.replace(/^--/, "");
+      out.set(name, {
+        name,
+        cssVar: ext.cssVar,
+        type: String(node.$type ?? ""),
+        value: node.$value,
+        ...(ext.dark ? { dark: ext.dark } : {}),
+        description: String(node.$description ?? ""),
+        ...(ext.deprecated ? { deprecated: ext.deprecated } : {}),
+      });
+      return;
+    }
+    for (const [key, child] of Object.entries(node)) {
+      if (!key.startsWith("$") && child && typeof child === "object") walk(child as Record<string, unknown>);
+    }
+  };
+  walk(json as Record<string, unknown>);
+  return out;
+}
+
+// Tailwind v4 defaults the Kit keeps; theme.css adds 2xs and body.
+const TAILWIND_TEXT: Record<string, [string, string]> = {
+  xs: ["0.75rem", "1rem"],
+  sm: ["0.875rem", "1.25rem"],
+  base: ["1rem", "1.5rem"],
+  xl: ["1.25rem", "1.75rem"],
+  "2xl": ["1.5rem", "2rem"],
+};
+const TYPE_ORDER = ["2xs", "xs", "body", "sm", "base", "xl", "2xl"];
+
+function readFoundations(): Registry["foundations"] {
+  const css = readFileSync(resolve(GENERATED, "theme.css"), "utf8");
+  const text: Record<string, [string, string]> = { ...TAILWIND_TEXT };
+  for (const [, name, size] of css.matchAll(/--text-([\w-]+):\s*([^;]+);/g)) {
+    if (name!.endsWith("--line-height")) continue;
+    const lh = new RegExp(`--text-${name}--line-height:\\s*([^;]+);`).exec(css)?.[1] ?? "normal";
+    text[name!] = [size!.trim(), lh.trim()];
+  }
+  const typeScale = TYPE_ORDER.filter((n) => text[n]).map((n) => ({
+    name: n,
+    className: `text-${n}`,
+    size: text[n]![0],
+    lineHeight: text[n]![1],
+  }));
+  const zIndex = [...css.matchAll(/--z-index-([\w-]+):\s*(\d+);/g)]
+    .map(([, name, value]) => ({ name: name!, className: `z-${name}`, value: Number(value) }))
+    .sort((a, b) => a.value - b.value);
+  return { typeScale, zIndex };
+}
+
+// ─── Rendering ──────────────────────────────────────────────────────────
+
+const FOUNDATIONS = [
+  ["Colors", "colors", "Semantic colour roles for surfaces, text, lines, accent, feedback and charts — light and dark."],
+  ["Typography", "typography", "Inter type scale (11px floor, 13px body), weights and tabular numerals."],
+  ["Spacing & sizes", "spacing", "Control and row heights, layout sizes and the 4px spacing grid."],
+  ["Radius", "radius", "Pills for buttons and chips, 6px controls, 8px cards, 10px dialogs."],
+  ["Elevation", "elevation", "Card, popover and dialog shadows; dark mode separates by lightness + border."],
+  ["Motion", "motion", "Durations, easings and spring presets; reduced motion respected."],
+  ["Z-index", "z-index", "Overlay tiers: drawer < dialog < lightbox < confirmation < popover < toast."],
+] as const;
+
+const CATEGORY_LABELS: Record<ExamplesMeta["category"], string> = {
+  actions: "Actions",
+  forms: "Forms",
+  "data-display": "Data display",
+  feedback: "Feedback",
+  overlays: "Overlays",
+  navigation: "Navigation",
+  layout: "Layout",
+};
+
+function cell(text: string | undefined): string {
+  return (text ?? "").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
+}
+
+/**
+ * Import lines for a registry example: the item's own component first, then every other Kit component the
+ * example renders (JSX tags and `={Name}` references), grouped by entry point in order of first use.
+ */
+export function exampleImports(c: Pick<RegistryComponent, "component" | "isTypeOnly" | "importPath">, code: string, kitImportPaths: ReadonlyMap<string, string>): string {
+  const own = c.importPath ?? "@revido-llc/kit";
+  const byPath = new Map<string, string[]>([[own, [c.isTypeOnly ? `type ${c.component}` : c.component]]]);
+  for (const [, name] of code.matchAll(/(?:<|=\{)([A-Z]\w*)\b/g)) {
+    const path = kitImportPaths.get(name!);
+    if (!path || name === c.component) continue;
+    const names = byPath.get(path) ?? [];
+    if (!names.includes(name!)) names.push(name!);
+    byPath.set(path, names);
+  }
+  return [...byPath].map(([path, names]) => `import { ${names.join(", ")} } from "${path}";\n`).join("");
+}
+
+/** One inline code span; text with backticks (template literals) gets a double-backtick fence. */
+function codeCell(text: string): string {
+  return text.includes("`") ? `\`\` ${cell(text)} \`\`` : `\`${cell(text)}\``;
+}
+
+function renderMarkdown(c: RegistryComponent, tokens: Map<string, FlatToken>, known: Set<string>, agent: ManifestComponent): string {
+  c = { ...c, component: agent.name, slug: agent.slug, description: agent.description, whenToUse: agent.whenToUse, whenNotToUse: agent.whenNotToUse };
+  const lines: string[] = [];
+  lines.push(`# ${c.component}`, "", `> ${c.description}`, "");
+  lines.push(`- Status: **${c.status}**${c.replacement ? ` — use \`${c.replacement}\` instead` : ""}`);
+  lines.push(`- Category: ${CATEGORY_LABELS[c.category] ?? c.category}`);
+  const imports = [c.isTypeOnly ? `type ${c.component}` : c.component, ...c.subcomponents].join(", ");
+  lines.push(`- Import: \`import { ${imports} } from "${c.importPath ?? "@revido-llc/kit"}";\``);
+  lines.push(`- Live docs: ${HUB}/components/${c.slug}`, "");
+  if (c.docs) lines.push(c.docs, "");
+  const list = (title: string, items: string[]) => {
+    if (!items.length) return;
+    lines.push(`## ${title}`, "", ...items.map((i) => `- ${i}`), "");
+  };
+  list("When to use", c.whenToUse);
+  list("When not to use", c.whenNotToUse);
+  list("Keyboard", c.keyboard);
+  if (c.props.length) {
+    lines.push("## Props", "", "| Prop | Type | Default | Description |", "|---|---|---|---|");
+    for (const p of c.props) {
+      const name = `\`${p.name}\`${p.required ? " (required)" : ""}`;
+      const desc = [p.deprecated ? `**Deprecated:** ${p.deprecated}.` : "", p.description ?? "", p.throws ? `**Throws:** ${p.throws}` : ""].join(" ").trim();
+      lines.push(`| ${name} | ${codeCell(p.type)} | ${p.default ? codeCell(p.default) : ""} | ${cell(desc)} |`);
+    }
+    lines.push("");
+  }
+  if (c.examples.length) {
+    lines.push("## Examples", "");
+    for (const e of c.examples) {
+      lines.push(`### ${e.name}`, "");
+      if (e.description) lines.push(e.description, "");
+      lines.push("```tsx", e.code.trim(), "```", "");
+    }
+  }
+  if (c.tokens.length) {
+    lines.push("## Tokens", "");
+    for (const name of c.tokens) {
+      const t = tokens.get(name);
+      if (!t) {
+        lines.push(`- \`${name}\``);
+        continue;
+      }
+      const values = t.dark ? `${t.value} / dark ${t.dark}` : t.value;
+      lines.push(`- \`${t.cssVar}\` — ${t.description} (${values})`);
+    }
+    lines.push("");
+  }
+  if (c.related.length) {
+    lines.push("## Related", "");
+    for (const r of c.related) {
+      lines.push(known.has(r) ? `- [${r}](${HUB}/components/${toSlug(r)}.md)` : `- ${r} (not in the Kit yet)`);
+    }
+    lines.push("");
+  }
+  lines.push("## Agent readiness", "", `- Readiness: **${agent.readiness}**`, `- Manifest import: \`import { manifest, getComponent } from "@revido-llc/kit/manifest";\``, `- Component entry: \`${agent.import}\``, "");
+  if (agent.slots.length) lines.push(`- Slots: ${agent.slots.map((slot) => `\`${slot}\``).join(", ")}`, "");
+  lines.push("### Props schema", "", "```json", JSON.stringify(agent.props, null, 2), "```", "");
+  if (agent.events.length) lines.push("### Events", "", "```json", JSON.stringify(agent.events, null, 2), "```", "");
+  if (agent.actions.length) lines.push("### Agent actions", "", "```json", JSON.stringify(agent.actions, null, 2), "```", "", "Commands validate shape only. The app authorizes and persists them; destructive actions always require a person.", "");
+  list("Candidates", agent.candidates.map((candidate) => `\`${candidate.id}\` — ${candidate.description}${candidate.unsupported ? ` (documented: ${candidate.unsupported})` : ""}`));
+  list("Unsupported props", agent.unsupported.map((prop) => `\`${prop.prop}\` — ${prop.reason}`));
+  return `${lines.join("\n").trimEnd()}\n`;
+}
+
+function renderLlms(components: RegistryComponent[]): string {
+  const lines = [
+    "# Revido Kit",
+    "",
+    "> Themable React Aria component system for the Revido ERP and the client apps Revido builds. Cobalt on warm grays, Inter, 11px text floor, WCAG 2.2 AA in light and dark.",
+    "",
+    'Import components from "@revido-llc/kit", tokens from "@revido-llc/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). Every component page below is Markdown with props, examples and tokens; the live hub is team-only at /design.',
+    "",
+    'Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). Next.js: `import { revidoFont } from "@revido-llc/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido-llc/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: packages/kit/README.md.',
+    "",
+    "## Foundations",
+    "",
+    ...FOUNDATIONS.map(([name, slug, desc]) => `- [${name}](${HUB}/foundations/${slug}): ${desc}`),
+    `- [Tokens (DTCG JSON)](${HUB}/tokens.json): every semantic token with light/dark values and a description.`,
+    "",
+    "## Components",
+    "",
+  ];
+  const byCategory = new Map<string, RegistryComponent[]>();
+  for (const c of components) byCategory.set(c.category, [...(byCategory.get(c.category) ?? []), c]);
+  for (const [category, label] of Object.entries(CATEGORY_LABELS)) {
+    const items = byCategory.get(category);
+    if (!items?.length) continue;
+    lines.push(`### ${label}`, "");
+    for (const c of items) {
+      const status = c.status === "stable" ? "" : ` [${c.status}]`;
+      const entry = c.importPath
+        ? ` Import: \`import { ${[c.component, ...c.subcomponents].join(", ")} } from "${c.importPath}";\``
+        : "";
+      lines.push(`- [${c.component}](${HUB}/components/${c.slug}.md)${status}: ${c.description}${entry}`);
+    }
+    lines.push("");
+  }
+  return `${lines.join("\n").trimEnd()}\n`;
+}
+
+function renderExamplesModule(loaded: LoadedExamples[]): string {
+  const entries = loaded.map(({ file, meta }) => {
+    const rel = `../${relative(SRC, file).replace(/\\/g, "/").replace(/\.tsx$/, "")}`;
+    return { slug: toSlug(meta.component), id: `${toSlug(meta.component).replace(/-(\w)/g, (_, ch: string) => ch.toUpperCase())}Examples`, rel };
+  });
+  return [
+    "// GENERATED by packages/kit/scripts/build-docs.ts — do not edit.",
+    "// Static import map of every Kit examples file; the /design hub renders it live (HMR).",
+    'import type { ReactNode } from "react";',
+    'import type { Example, ExamplesMeta } from "../lib/examples";',
+    ...entries.map((e) => `import * as ${e.id} from "${e.rel}";`),
+    "",
+    "/** An examples module with its control types erased (call `playground` with the control values). */",
+    "export interface KitExamplesModule {",
+    '  meta: Omit<ExamplesMeta, "playground" | "playgroundCode"> & {',
+    '    playgroundLayout?: "center" | "fill";',
+    "    preview?: () => ReactNode;",
+    "    playground?: (values: never, setValues: (patch: Record<string, unknown>) => void) => ReactNode;",
+    "    playgroundCode?: (values: never) => string;",
+    "  };",
+    '  examples: (Example & { layout?: "center" | "fill" })[];',
+    "}",
+    "",
+    "/** slug → examples module, sorted by component name. */",
+    "export const kitExamples: Record<string, KitExamplesModule> = {",
+    ...entries.map((e) => `  ${JSON.stringify(e.slug)}: ${e.id},`),
+    "};",
+    "",
+  ].join("\n");
+}
+
+/** Renders every generated docs file: path (relative to src/generated) → content. */
+export async function renderAllDocs(): Promise<Record<string, string>> {
+  // Editor examples belong to the hub; core export coverage stays independent
+  // of the optional TipTap entry and its peers.
+  const loaded = await loadExamples(true);
+  const types = extractComponentTypes([...loaded.map((l) => l.meta.component), ...loaded.flatMap((l) => l.meta.subcomponents ?? [])]);
+  const tokens = flattenTokens(JSON.parse(readFileSync(resolve(GENERATED, "tokens.json"), "utf8")));
+
+  const components: RegistryComponent[] = loaded.map(({ file, meta, examples }) => {
+    const info = types.get(meta.component);
+    const source = relative(root, file).replace(/\\/g, "/");
+    const importPath = componentImportPath(source);
+    return JSON.parse(
+      JSON.stringify({
+        slug: toSlug(meta.component),
+        component: meta.component,
+        ...(importPath !== "@revido-llc/kit" ? { importPath } : {}),
+        category: meta.category,
+        status: meta.status,
+        description: meta.description,
+        docs: info?.docs,
+        ...(info?.isTypeOnly ? { isTypeOnly: true } : {}),
+        whenToUse: meta.whenToUse ?? [],
+        whenNotToUse: meta.whenNotToUse ?? [],
+        keyboard: meta.keyboard ?? [],
+        tokens: meta.tokens ?? [],
+        related: meta.related ?? [],
+        subcomponents: meta.subcomponents ?? [],
+        replacement: meta.replacement,
+        controls: meta.controls ?? {},
+        hasPlayground: typeof meta.playground === "function",
+        hasPreview: typeof meta.preview === "function",
+        playgroundLayout: meta.playgroundLayout,
+        source,
+        examples: examples.map((e) => ({ name: e.name, description: e.description, code: e.code.trim(), layout: e.layout })),
+        props: info?.props ?? [],
+      }),
+    ) as RegistryComponent;
+  });
+
+  const registry: Registry = {
+    $description: "Revido Kit component registry. Generated by packages/kit/scripts/build-docs.ts from *.examples.tsx + TypeScript; do not edit.",
+    components,
+    foundations: readFoundations(),
+  };
+
+  const version = (JSON.parse(readFileSync(resolve(root, "package.json"), "utf8")) as { version: string }).version;
+  const manifest = buildManifest(components, types, version, await loadActionDeclarations(SRC));
+  const catalogs = renderCatalogs(manifest);
+  const known = new Set(components.map((c) => c.component));
+  const markdown = Object.fromEntries(components.map((c) => [c.slug, renderMarkdown(c, tokens, known, manifest.components.find((entry) => entry.name === c.component)!)]));
+  const llms = renderLlms(components.map((c) => {
+    const entry = manifest.components.find((item) => item.name === c.component)!;
+    return { ...c, description: entry.description, whenToUse: entry.whenToUse, whenNotToUse: entry.whenNotToUse };
+  })) + '\nManifest: `import { manifest, getComponent, extendManifest } from "@revido-llc/kit/manifest";` (also `@revido-llc/kit/manifest.json`). Readiness: documented → composable → agent-actionable. Unsupported props always include a reason.\n';
+
+  /** shadcn-compatible private registry items (`/design/r/<slug>.json`). */
+  const kitImportPaths = new Map(components.flatMap((c) => [...(c.isTypeOnly ? [] : [c.component]), ...c.subcomponents].map((name) => [name, c.importPath ?? "@revido-llc/kit"] as const)));
+  const shadcnItems = Object.fromEntries(
+    components.map((c) => {
+      const example = (c.examples[0]?.code ?? `<${c.component} />`).replace(/^import .*;\n/gm, "");
+      const item = {
+        $schema: "https://ui.shadcn.com/schema/registry-item.json",
+        name: c.slug,
+        type: "registry:ui",
+        title: c.component,
+        description: c.description,
+        dependencies: ["@revido-llc/kit"],
+        registryDependencies: c.related
+          .map((name) => toSlug(name))
+          .filter((slug) => components.some((other) => other.slug === slug)),
+        files: [
+          {
+            path: `components/${c.slug}.tsx`,
+            type: "registry:ui",
+            content: `// Install: pnpm add @revido-llc/kit\n// Docs: ${HUB}/components/${c.slug}\n${exampleImports(c, example, kitImportPaths)}\nexport function Example() {\n  return (\n${example
+              .split("\n")
+              .map((line) => `    ${line}`)
+              .join("\n")}\n  );\n}\n`,
+          },
+        ],
+        meta: {
+          category: c.category,
+          status: c.status,
+          docs: `${HUB}/components/${c.slug}`,
+          import: `import { ${c.isTypeOnly ? `type ${c.component}` : c.component} } from "${c.importPath ?? "@revido-llc/kit"}";`,
+        },
+      };
+      return [c.slug, `${JSON.stringify(item, null, 2)}\n`] as const;
+    }),
+  );
+
+  const shadcnIndex = {
+    $schema: "https://ui.shadcn.com/schema/registry.json",
+    name: "revido-kit",
+    homepage: HUB,
+    items: components.map((c) => ({
+      name: c.slug,
+      type: "registry:ui",
+      title: c.component,
+      description: c.description,
+    })),
+  };
+
+  const rBundle = {
+    $description: "shadcn-compatible Kit registry items. Generated by build-docs.ts; served at /design/r/<slug>.json.",
+    index: shadcnIndex,
+    items: Object.fromEntries(
+      Object.entries(shadcnItems).map(([slug, json]) => [slug, JSON.parse(json) as unknown]),
+    ),
+  };
+
+  const files: Record<string, string> = {
+    "manifest-unsupported.md": `# Manifest extraction gaps\n\nReadiness allow-list (shrink only): ${READINESS_GAPS.join(", ")}.\n\n${manifest.components.filter((component) => component.unsupported.length).map((component) => `## ${component.name}\n\n${component.unsupported.map((prop) => `- \`${prop.prop}\` — ${prop.reason}`).join("\n")}`).join("\n\n")}\n`,
+    // Agents consume this artifact over npm/MCP; compact JSON preserves every field within the byte budget.
+    "manifest.json": `${JSON.stringify(manifest)}\n`,
+    "manifest.ts": `// GENERATED by build-docs.ts — do not edit.\nimport type { KitManifest } from "../manifest/types";\n\nexport const manifest: KitManifest = JSON.parse(${JSON.stringify(JSON.stringify(manifest))}) as KitManifest;\n`,
+    "catalog/json-render.json": `${JSON.stringify(catalogs.jsonRender, null, 2)}\n`,
+    "catalog/a2ui.json": `${JSON.stringify(catalogs.a2ui, null, 2)}\n`,
+    "registry.json": `${JSON.stringify(registry, null, 2)}\n`,
+    "llms.txt": llms,
+    "examples.ts": renderExamplesModule(loaded),
+    "docs/index.json": `${JSON.stringify({ llms, components: markdown }, null, 2)}\n`,
+    "r.json": `${JSON.stringify(rBundle, null, 2)}\n`,
+    "r/index.json": `${JSON.stringify(shadcnIndex, null, 2)}\n`,
+  };
+  for (const [slug, md] of Object.entries(markdown)) files[`docs/${slug}.md`] = md;
+  for (const [slug, json] of Object.entries(shadcnItems)) files[`r/${slug}.json`] = json;
+  return files;
+}
+
+async function write() {
+  const files = await renderAllDocs();
+  mkdirSync(resolve(GENERATED, "docs"), { recursive: true });
+  mkdirSync(resolve(GENERATED, "r"), { recursive: true });
+  const changed: string[] = [];
+  for (const [file, content] of Object.entries(files)) {
+    const path = resolve(GENERATED, file);
+    mkdirSync(dirname(path), { recursive: true });
+    if (existsSync(path) && readFileSync(path, "utf8") === content) continue;
+    writeFileSync(path, content);
+    changed.push(file);
+  }
+  for (const dir of ["docs", "r"] as const) {
+    for (const stale of readdirSync(resolve(GENERATED, dir))) {
+      if (!(`${dir}/${stale}` in files)) {
+        rmSync(resolve(GENERATED, dir, stale));
+        changed.push(`-${dir}/${stale}`);
+      }
+    }
+  }
+  console.log(`[kit] docs ${changed.length ? `updated: ${changed.join(", ")}` : "up to date"}`);
+}
+
+const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  write().catch((error: unknown) => {
+    console.error(error);
+    process.exit(1);
+  });
+}

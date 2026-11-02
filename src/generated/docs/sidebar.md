@@ -1,0 +1,160 @@
+# Sidebar
+
+> App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.
+
+- Status: **stable**
+- Category: Navigation
+- Import: `import { Sidebar, SidebarProvider, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarItem, SidebarSection, SidebarToggle, SidebarTrigger, useSidebar } from "@revido-llc/kit";`
+- Live docs: /design/components/sidebar
+
+App navigation sidebar: full width (`--sidebar-width`, 220px) or a 48px icon
+rail (`--sidebar-width-collapsed`) where every item keeps its label as a
+tooltip. A collapsed sidebar can *peek* — open at full width over the
+content — from a section icon; it closes on Escape, on leaving it or after
+navigating.
+Below the md breakpoint it renders as an off-canvas sheet opened by `SidebarTrigger`; items close it after navigating.
+
+Compose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /
+`SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a
+`SidebarProvider`. Place it in a flex row (it stretches to the row's
+height); the app positions that row (fixed full-height frame, sticky, or a
+grid column). Not for in-page section
+navigation — use Tabs or a list.
+
+## When to use
+
+- The primary navigation of an app shell (one per app).
+- Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load.
+
+## When not to use
+
+- In-page navigation between views of one record — use segmented Tabs.
+- A list of records — use a list or table.
+
+## Keyboard
+
+- Tab — move through items (the rail shows the label as a tooltip on focus)
+- Enter — open the item; Enter / Space on a section expands it (peeks from the rail)
+- Escape — close a peeking sidebar
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Expanded
+
+32px rows 2px apart, groups 24px apart; select an item to slide the active background between rows.
+
+```tsx
+const [active, setActive] = useState("home");
+<SidebarGroup label="Workspace">
+  <SidebarItem onPress={() => setActive("home")} icon={<Home />} isActive={active === "home"}>Home</SidebarItem>
+  <SidebarItem onPress={() => setActive("inbox")} icon={<Inbox />} badge={4} isActive={active === "inbox"}>Inbox</SidebarItem>
+</SidebarGroup>
+```
+
+### Icon rail
+
+48px rail: icons only, labels as right-hand tooltips (and still in the accessible name). Click Admin to peek.
+
+```tsx
+<SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>
+  <Sidebar aria-label="Main">…</Sidebar>
+</SidebarProvider>
+```
+
+### Mobile
+
+Below 768px the sidebar is a sheet: place SidebarTrigger in your header.
+
+```tsx
+<SidebarProvider>
+  <div className="flex h-12 items-center gap-2 border-b border-border px-2">
+    <SidebarTrigger className="inline-flex" />
+    <span>Acme</span>
+  </div>
+  <Sidebar aria-label="Main">
+    <Brand />
+    <SidebarContent>…</SidebarContent>
+  </Sidebar>
+</SidebarProvider>
+```
+
+### Framework links
+
+Use asChild to render your router's link (e.g. Next's Link for prefetching) with item styles.
+
+```tsx
+// Link = your router's link component (Next, React Router, …)
+<SidebarItem asChild icon={<FolderKanban />} isActive={pathname.startsWith("/projects")}>
+  <Link href="/projects">Projects</Link>
+</SidebarItem>
+```
+
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<SidebarProvider><Sidebar><SidebarHeader>Workspace</SidebarHeader><SidebarContent><SidebarGroup label="Work"><SidebarSection label="Drafts"><SidebarItem href="/drafts">All drafts</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>
+```
+
+## Tokens
+
+- `--sidebar` — Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar-foreground` — Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--sidebar-accent` — Active sidebar item. (oklch(0.13 0.0044 75 / 8%) / dark oklch(1 0 75 / 10%))
+- `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--sidebar-width` — Expanded sidebar width. (220px)
+- `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
+- `--size-control` — Default control height. (2rem)
+- `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
+
+## Related
+
+- [Tooltip](/design/components/tooltip.md)
+- [Breadcrumbs](/design/components/breadcrumbs.md)
+- [Tabs](/design/components/tabs.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `sidebar/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

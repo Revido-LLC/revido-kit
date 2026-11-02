@@ -1,0 +1,91 @@
+"use client";
+
+import { defineExamples } from "../../lib/examples";
+import { ResizableGroup, ResizableHandle, ResizablePanel } from "./resizable";
+
+const ORIENTATIONS = ["horizontal", "vertical"] as const;
+
+function Pane({ label }: { label: string }) {
+  return <div className="flex h-full items-center justify-center text-foreground-tertiary">{label}</div>;
+}
+
+export const { meta, examples } = defineExamples(
+  {
+    preview: () => (
+      <div className="h-24 w-full rounded-card border border-border">
+        <ResizableGroup>
+          <ResizablePanel id="preview-list" defaultSize="50%" minSize="25%"><Pane label="List" /></ResizablePanel>
+          <ResizableHandle />
+          <ResizablePanel id="preview-details" minSize="25%"><Pane label="Details" /></ResizablePanel>
+        </ResizableGroup>
+      </div>
+    ),
+    component: "ResizableGroup",
+    category: "layout",
+    status: "beta",
+    description: "Panels split by a 1px handle the user can drag or move with arrow keys; layout persisted by the app.",
+    whenToUse: ["List + peek, sidebar + content, editor + preview."],
+    whenNotToUse: ["Fixed layouts — use CSS grid.", "Showing/hiding a panel — use Sheet or a toggle."],
+    keyboard: ["Tab — focus the handle", "Arrow keys — resize", "Home / End — min / max", "Enter — collapse (collapsible panels)"],
+    tokens: ["border", "border-strong", "primary", "ring"],
+    subcomponents: ["ResizablePanel", "ResizableHandle"],
+    related: ["Sheet"],
+    controls: { orientation: { type: "select", options: ORIENTATIONS, default: "horizontal" } },
+    playground: ({ orientation }) => (
+      <div className="h-48 w-120 rounded-card border border-border">
+        <ResizableGroup orientation={orientation as (typeof ORIENTATIONS)[number]}>
+          <ResizablePanel id="a" defaultSize="40%" minSize="20%">
+            <Pane label="Left panel" />
+          </ResizablePanel>
+          <ResizableHandle />
+          <ResizablePanel id="b" minSize="20%">
+            <Pane label="Right panel" />
+          </ResizablePanel>
+        </ResizableGroup>
+      </div>
+    ),
+  },
+  [
+    {
+      name: "List + peek",
+      description: "Persist with onLayoutChanged (fires when a drag ends) → cookie → defaultLayout.",
+      render: () => (
+        <div className="flex flex-col gap-2">
+          <div className="h-56 w-120 rounded-card border border-border">
+            <ResizableGroup id="example-peek">
+              <ResizablePanel id="list" defaultSize="60%" minSize="200px">
+                <div className="flex h-full flex-col gap-0.5 p-2">
+                  <div className="flex h-row items-center gap-2 rounded-control bg-background-selected px-2 text-body text-foreground"><span className="text-xs tabular-nums text-foreground-tertiary">REV-12</span> Fix login redirect</div>
+                  <div className="flex h-row items-center gap-2 rounded-control px-2 text-body text-foreground"><span className="text-xs tabular-nums text-foreground-tertiary">REV-14</span> Invoice PDF export</div>
+                  <div className="flex h-row items-center gap-2 rounded-control px-2 text-body text-foreground"><span className="text-xs tabular-nums text-foreground-tertiary">REV-15</span> Slack digest</div>
+                  <div className="flex h-row items-center gap-2 rounded-control px-2 text-body text-foreground"><span className="text-xs tabular-nums text-foreground-tertiary">REV-18</span> Client portal search</div>
+                  <div className="flex h-row items-center gap-2 rounded-control px-2 text-body text-foreground"><span className="text-xs tabular-nums text-foreground-tertiary">REV-21</span> Bulk edit tasks</div>
+                </div>
+              </ResizablePanel>
+              <ResizableHandle />
+              <ResizablePanel id="peek" minSize="240px" maxSize="60%">
+                <div className="flex h-full flex-col gap-2 p-4">
+                  <span className="text-xs tabular-nums text-foreground-tertiary">REV-12</span>
+                  <span className="text-body font-medium text-foreground">Fix login redirect</span>
+                  <span className="text-xs text-foreground-secondary">In progress · Ana Silva · Due Oct 14</span>
+                </div>
+              </ResizablePanel>
+            </ResizableGroup>
+          </div>
+          <p className="text-xs text-foreground-tertiary">Drag the divider, or focus it and use ← →.</p>
+        </div>
+      ),
+      code: `<ResizableGroup
+  id="tasks"
+  defaultLayout={savedLayout}
+  onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie("tasks-layout", layout)}
+>
+  <ResizablePanel id="list" defaultSize="60%" minSize="200px">…</ResizablePanel>
+  <ResizableHandle />
+  <ResizablePanel id="peek" minSize="240px">…</ResizablePanel>
+</ResizableGroup>`,
+    },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<ResizableGroup><ResizablePanel>Record list</ResizablePanel><ResizableHandle /><ResizablePanel>Record details</ResizablePanel></ResizableGroup>), code: "<ResizableGroup><ResizablePanel>Record list</ResizablePanel><ResizableHandle /><ResizablePanel>Record details</ResizablePanel></ResizableGroup>" },
+  ],
+);

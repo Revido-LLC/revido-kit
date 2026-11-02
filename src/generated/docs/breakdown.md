@@ -1,0 +1,252 @@
+# Breakdown
+
+> How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.
+
+- Status: **beta**
+- Category: Data display
+- Import: `import { Breakdown } from "@revido-llc/kit";`
+- Live docs: /design/components/breakdown
+
+How a number is produced: labelled calculation lines with optional + − × ÷
+operators, quiet source details, subtotal rules and a result under a rule.
+Operators are spoken as words ("minus 110", "equals −18").
+Use DataTable with a footer for many comparable rows, PropertyGrid for record
+properties and StatGroup for unrelated metrics.
+
+## When to use
+
+- Totals that people must be able to check: invoices, proposals, statements.
+- Explaining a computed figure step by step.
+
+## When not to use
+
+- Many comparable rows — use DataTable with a footer.
+- Record properties — use PropertyGrid.
+- Unrelated headline metrics — use StatGroup.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `aria-label` (required) | `string` |  | Names the calculation for assistive technology (on the group that wraps the list). |
+| `lines` (required) | `readonly BreakdownLine[]` |  |  |
+| `density` | `"default" \| "compact"` | `"default"` |  |
+| `operatorLabels` | `Partial<Record<BreakdownOperator \| "result", string>>` | `{ plus: "plus", minus: "minus", times: "times", divide: "divided by", result: "equals" }` | Spoken operator words. |
+| `result` | `Omit<BreakdownLine, "operator" \| "level">` |  | The result, under a rule, in semibold; spoken with "equals". |
+| `subtotalAfter` | `readonly string[]` |  | Intermediate results: line ids after which a hairline subtotal rule is drawn. |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Operators and result
+
+```tsx
+<Breakdown aria-label="Calculation" lines={[{ id: "a", label: "Delivered", value: <Amount value={92} /> }, { id: "b", label: "Goal", operator: "minus", value: <Amount value={110} /> }]} result={{ id: "r", label: "Balance", value: <Amount value={-18} signDisplay="exceptZero" tone="sign" /> }} />
+```
+
+### Multiplication chain with subtotals
+
+```tsx
+<Breakdown aria-label="Payment" subtotalAfter={["rate"]} lines={lines} result={result} />
+```
+
+### Nested and muted lines
+
+```tsx
+<Breakdown aria-label="Working days" lines={[{ id: "off", label: "Days off", operator: "minus", level: 1, value: <Amount value={2} /> }, { id: "room", label: "Cap room", muted: true, value: <Amount value={60} unit="pts" /> }]} />
+```
+
+### Compact
+
+```tsx
+<Breakdown aria-label="Order total" density="compact" lines={lines} result={result} />
+```
+
+## Tokens
+
+- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+
+## Related
+
+- [Amount](/design/components/amount.md)
+- [DataTable](/design/components/data-table.md)
+- [PropertyGrid](/design/components/property-grid.md)
+- [StatGroup](/design/components/stat-group.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable key; must be unique across lines and the result."
+          },
+          "label": {
+            "x-kit": "node"
+          },
+          "value": {
+            "x-kit": "node",
+            "description": "Usually an <Amount />; right-aligned with tabular numerals."
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "plus",
+              "minus",
+              "times",
+              "divide"
+            ],
+            "description": "Shown before the value as + − × ÷ and spoken as a word. Omit for a starting value."
+          },
+          "detail": {
+            "$ref": "#/definitions/shared1"
+          },
+          "level": {
+            "type": "number",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "One level of nesting for sub-steps (e.g. days off under working days)."
+          },
+          "muted": {
+            "$ref": "#/definitions/shared2"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable key; must be unique across lines and the result."
+        },
+        "label": {
+          "x-kit": "node"
+        },
+        "value": {
+          "x-kit": "node",
+          "description": "Usually an <Amount />; right-aligned with tabular numerals."
+        },
+        "detail": {
+          "$ref": "#/definitions/shared1"
+        },
+        "muted": {
+          "$ref": "#/definitions/shared2"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "value"
+      ],
+      "additionalProperties": false,
+      "description": "The result, under a rule, in semibold; spoken with \"equals\"."
+    },
+    "subtotalAfter": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Intermediate results: line ids after which a hairline subtotal rule is drawn."
+    },
+    "density": {
+      "type": "string",
+      "enum": [
+        "default",
+        "compact"
+      ],
+      "default": "default"
+    },
+    "operatorLabels": {
+      "type": "object",
+      "properties": {
+        "divide": {
+          "type": "string"
+        },
+        "minus": {
+          "type": "string"
+        },
+        "plus": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        },
+        "times": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Spoken operator words.",
+      "default": {
+        "plus": "plus",
+        "minus": "minus",
+        "times": "times",
+        "divide": "divided by",
+        "result": "equals"
+      }
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "lines",
+    "aria-label"
+  ],
+  "definitions": {
+    "shared1": {
+      "x-kit": "node",
+      "description": "Quiet second line: formula, source or explanation; may contain links."
+    },
+    "shared2": {
+      "type": "boolean",
+      "description": "Muted line that does not change the result (context such as \"Cap room: 60\")."
+    }
+  }
+}
+```
+
+## Candidates
+
+- `breakdown/operators-and-result` — Operators and result (documented: Prop lines is not a literal or binding.)
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

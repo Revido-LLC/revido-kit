@@ -1,0 +1,178 @@
+# Avatar
+
+> Picture of a person (circle) or company (rounded square) with an initials fallback.
+
+- Status: **stable**
+- Category: Data display
+- Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from "@revido-llc/kit";`
+- Live docs: /design/components/avatar
+
+A person's or company's picture with an initials fallback on an opaque neutral
+tint. People are circles, companies rounded squares (`shape="company"`).
+
+Simple form: `<Avatar name="Ada Lovelace" src={url} size="md" />`.
+Compound form (shadcn-compatible): `<Avatar><AvatarImage src alt />
+<AvatarFallback>AL</AvatarFallback></Avatar>`. Stack several with
+AvatarGroup. Not for icons or logos without a fallback — use an icon.
+
+## When to use
+
+- Assignees, authors, attendees and owners — `shape="person"`.
+- Clients and organisations — `shape="company"`.
+- Several people at once — AvatarGroup with `max`.
+
+## When not to use
+
+- Generic icons or status — use an icon or StatusIcon.
+- Large profile pictures in a hero — use an image.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `name` | `string` |  | Person or company name: initials fallback, image alt and accessible name. |
+| `shape` | `AvatarShape` |  | `person` (circle, default) or `company` (rounded square). |
+| `size` | `AvatarSize` |  | 16 · 20 · 24 · 32 · 40 px. Default `lg` (32px, the old shadcn size) or the AvatarGroup's size. |
+| `src` | `string` |  | Image URL. With `src`/`name` and no children, the Avatar renders image + initials itself. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Sizes and shapes
+
+16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.
+
+```tsx
+<Avatar name="Ada Lovelace" size="md" />
+<Avatar name="Acme Corp" shape="company" size="lg" />
+```
+
+### Image with fallback
+
+Initials show while the image loads and when it fails.
+
+```tsx
+<Avatar name={user.name} src={user.avatarUrl} />
+// shadcn-compatible compound form:
+<Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>
+```
+
+### Group
+
+Overlapping stack with a +N chip past `max`.
+
+```tsx
+<AvatarGroup max={4} size="md">
+  {assignees.map((a) => <Avatar key={a.id} name={a.name} src={a.avatarUrl} />)}
+</AvatarGroup>
+```
+
+### Literal anatomy 1
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<AvatarGroup><Avatar name="Ada Lovelace" /><Avatar name="Grace Hopper" /></AvatarGroup>
+```
+
+### Literal anatomy 2
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<Avatar><AvatarImage /><AvatarFallback>AL</AvatarFallback></Avatar>
+```
+
+## Tokens
+
+- `--secondary` — Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+
+## Related
+
+- [Badge](/design/components/badge.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "description": "16 · 20 · 24 · 32 · 40 px. Default `lg` (32px, the old shadcn size) or the AvatarGroup's size."
+    },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "person",
+        "company"
+      ],
+      "description": "`person` (circle, default) or `company` (rounded square)."
+    },
+    "src": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Image URL. With `src`/`name` and no children, the Avatar renders image + initials itself."
+    },
+    "name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Person or company name: initials fallback, image alt and accessible name."
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `avatar/sizes-and-shapes#md` — 16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.
+- `avatar/sizes-and-shapes#lg` — 16 · 20 · 24 · 32 · 40 px. People are circles; companies rounded squares.
+- `avatar/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `avatar/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

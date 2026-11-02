@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "type": "registry:ui",
+  "title": "Dialog",
+  "description": "Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "alert-dialog",
+    "sheet",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "components/dialog.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/dialog\nimport { Dialog, DialogTrigger, Button } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button variant=\"outline\">Open</Button>\n      <Dialog size=\"lg\">…</Dialog>\n    </DialogTrigger>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "stable",
+    "docs": "/design/components/dialog",
+    "import": "import { Dialog } from \"@revido-llc/kit\";"
+  }
+}

@@ -1,0 +1,95 @@
+import type { ComponentProps, ReactNode } from "react";
+import { cn } from "../../lib/cn";
+
+export interface AuthLayoutProps extends Omit<ComponentProps<"main">, "title"> {
+  /** Page heading. The layout renders the page's single h1. */
+  title: ReactNode;
+  /** Short context above the heading, such as “Get started”. */
+  eyebrow?: ReactNode;
+  /** Explain the current step, rather than repeating general product copy. */
+  description?: ReactNode;
+  /** Product identity and utilities, such as a theme switch. */
+  header?: ReactNode;
+  /** Optional supporting content, visible beside the form on wide screens. */
+  aside?: ReactNode;
+  /** Optional reassurance or legal links below the content. */
+  footer?: ReactNode;
+}
+
+/**
+ * Responsive frame for sign-in, recovery and workspace setup outside an app
+ * shell. Owns readable widths, heading hierarchy and the gap between form
+ * panels, including conditional error/choice panels. Keep product copy and
+ * authentication in the app. Use Page inside an authenticated app shell.
+ */
+export function AuthLayout({
+  title,
+  eyebrow,
+  description,
+  header,
+  aside,
+  footer,
+  children,
+  className,
+  ...props
+}: AuthLayoutProps) {
+  return (
+    <main
+      {...props}
+      data-slot="auth-layout"
+      className={cn(
+        "flex min-h-dvh min-w-0 flex-col bg-background-canvas p-4 text-foreground sm:p-6",
+        className,
+      )}
+    >
+      {header ? (
+        <header
+          data-slot="auth-layout-header"
+          className="flex min-w-0 items-center justify-between gap-4"
+        >
+          {header}
+        </header>
+      ) : null}
+      <div
+        data-slot="auth-layout-body"
+        className="mx-auto grid w-full min-w-0 max-w-5xl flex-1 content-center gap-8 py-8 sm:py-12 lg:grid-cols-2 lg:items-center lg:gap-16"
+      >
+        <div
+          data-slot="auth-layout-intro"
+          className="mx-auto flex w-full min-w-0 max-w-md flex-col gap-3"
+        >
+          {eyebrow ? (
+            <p className="text-xs font-medium text-primary-text">{eyebrow}</p>
+          ) : null}
+          <h1 className="break-words text-2xl font-semibold leading-tight tracking-tight">
+            {title}
+          </h1>
+          {description ? (
+            <div className="text-sm leading-6 text-foreground-secondary">
+              {description}
+            </div>
+          ) : null}
+          {aside ? (
+            <div data-slot="auth-layout-aside" className="mt-4 hidden lg:block">
+              {aside}
+            </div>
+          ) : null}
+        </div>
+        <div
+          data-slot="auth-layout-content"
+          className="mx-auto flex w-full min-w-0 max-w-md flex-col gap-6"
+        >
+          {children}
+        </div>
+      </div>
+      {footer ? (
+        <footer
+          data-slot="auth-layout-footer"
+          className="mx-auto w-full min-w-0 max-w-5xl text-xs text-foreground-tertiary"
+        >
+          {footer}
+        </footer>
+      ) : null}
+    </main>
+  );
+}

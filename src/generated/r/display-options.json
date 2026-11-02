@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "display-options",
+  "type": "registry:ui",
+  "title": "DisplayOptions",
+  "description": "Everything about how a list looks in one control: layout (Board / List), grouping, ordering, visible properties and options; a dot marks a customised view.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "view-toolbar",
+    "filter-bar",
+    "segmented-control"
+  ],
+  "files": [
+    {
+      "path": "components/display-options.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/display-options\nimport { DisplayOptions } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DisplayOptions\n      layouts={[{ id: \"board\", label: \"Board\", leading: { kind: \"icon\", icon: <LayoutGrid /> } }, { id: \"list\", label: \"List\", leading: { kind: \"icon\", icon: <List /> } }]}\n      groupOptions={groups}\n      orderings={[{ id: \"updated\", label: \"Updated\" }, { id: \"value\", label: \"Value\" }]}\n      properties={properties}\n      toggles={[{ id: \"archived\", label: \"Show archived\" }]}\n      value={display}\n      defaultValue={defaults}\n      onChange={setDisplay}\n    />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "navigation",
+    "status": "stable",
+    "docs": "/design/components/display-options",
+    "import": "import { DisplayOptions } from \"@revido-llc/kit\";"
+  }
+}

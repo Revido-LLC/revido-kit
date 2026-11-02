@@ -1,0 +1,218 @@
+"use client";
+
+import { Copy, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import { defineExamples } from "../../lib/examples";
+import { Avatar, AvatarGroup } from "../avatar/avatar";
+import { Badge } from "../badge/badge";
+import { Button } from "../button/button";
+import { TextField } from "../input/text-field";
+import { Menu, MenuItem, MenuSeparator, MenuTrigger } from "../menu/menu";
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./card";
+
+const VARIANTS = ["default", "interactive"] as const;
+
+export const { meta, examples } = defineExamples(
+  {
+    component: "Card",
+    category: "layout",
+    status: "stable",
+    description: "Surface that groups related content: 8px radius, border, soft shadow in light mode.",
+    whenToUse: [
+      "Dashboard widgets, settings sections and summary panels.",
+      "Kanban and grid items — `variant=\"interactive\"` when the card opens something.",
+    ],
+    whenNotToUse: [
+      "Lists of work items — use rows, not a card per item.",
+      "Inside another card — flatten with a separator instead.",
+      "Dialog bodies — the dialog is already a surface.",
+    ],
+    tokens: ["card", "card-foreground", "border", "border-strong", "shadow-card", "radius-card"],
+    subcomponents: ["CardHeader", "CardTitle", "CardDescription", "CardAction", "CardContent", "CardFooter"],
+    related: ["Separator", "Skeleton"],
+    preview: () => (
+      <Card className="w-full">
+        <CardHeader>
+          <CardTitle>Pipeline</CardTitle>
+          <CardDescription>Open deals</CardDescription>
+        </CardHeader>
+        <CardContent className="text-2xl font-semibold tabular-nums">€48,000</CardContent>
+      </Card>
+    ),
+    controls: {
+      variant: { type: "select", options: VARIANTS, default: "default" },
+      title: { type: "text", default: "Revenue this month" },
+    },
+    playground: ({ variant, title }) => (
+      <Card variant={variant as (typeof VARIANTS)[number]} className="w-full max-w-sm">
+        <CardHeader>
+          <CardTitle>{title}</CardTitle>
+          <CardDescription>Invoiced, excl. VAT</CardDescription>
+        </CardHeader>
+        <CardContent className="text-2xl font-semibold tabular-nums">€ 48.250</CardContent>
+      </Card>
+    ),
+  },
+  [
+    {
+      name: "Anatomy",
+      description: "Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card.",
+      render: () => (
+        <Card className="w-full max-w-sm">
+          <CardHeader>
+            <CardTitle>Open proposals</CardTitle>
+            <CardDescription>Sent in the last 30 days</CardDescription>
+            <CardAction>
+              <MenuTrigger>
+                <Button variant="ghost" size="icon-sm" aria-label="More">
+                  <MoreHorizontal />
+                </Button>
+                <Menu placement="bottom end" aria-label="Proposal actions">
+                  <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }}>
+                    Edit
+                  </MenuItem>
+                  <MenuItem id="duplicate" leading={{ kind: "icon", icon: <Copy /> }}>
+                    Duplicate
+                  </MenuItem>
+                  <MenuSeparator />
+                  <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">
+                    Delete
+                  </MenuItem>
+                </Menu>
+              </MenuTrigger>
+            </CardAction>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-3">
+            <div className="flex items-baseline gap-2">
+              <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+              <Badge variant="soft" tone="success">+12% vs last month</Badge>
+            </div>
+            <div className="flex items-center justify-between">
+              <AvatarGroup max={3} size="sm">
+                <Avatar name="Ana Silva" />
+                <Avatar name="Bram de Vries" />
+                <Avatar name="Chloé Martin" />
+                <Avatar name="Daan Jansen" />
+              </AvatarGroup>
+              <span className="text-xs text-foreground-tertiary">4 awaiting a reply</span>
+            </div>
+          </CardContent>
+          <CardFooter>
+            <Button size="sm" variant="ghost">Dismiss</Button>
+            <Button size="sm">Review</Button>
+          </CardFooter>
+        </Card>
+      ),
+      code: `<Card className="w-full max-w-sm">
+  <CardHeader>
+    <CardTitle>Open proposals</CardTitle>
+    <CardDescription>Sent in the last 30 days</CardDescription>
+    <CardAction>
+      <MenuTrigger>
+        <Button variant="ghost" size="icon-sm" aria-label="More">
+          <MoreHorizontal />
+        </Button>
+        <Menu placement="bottom end" aria-label="Proposal actions">
+          <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }}>Edit</MenuItem>
+          <MenuItem id="duplicate" leading={{ kind: "icon", icon: <Copy /> }}>Duplicate</MenuItem>
+          <MenuSeparator />
+          <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
+        </Menu>
+      </MenuTrigger>
+    </CardAction>
+  </CardHeader>
+  <CardContent className="flex flex-col gap-3">
+    <div className="flex items-baseline gap-2">
+      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+      <Badge variant="soft" tone="success">+12% vs last month</Badge>
+    </div>
+    <div className="flex items-center justify-between">
+      <AvatarGroup max={3} size="sm">
+        <Avatar name="Ana Silva" />
+        <Avatar name="Bram de Vries" />
+        <Avatar name="Chloé Martin" />
+        <Avatar name="Daan Jansen" />
+      </AvatarGroup>
+      <span className="text-xs text-foreground-tertiary">4 awaiting a reply</span>
+    </div>
+  </CardContent>
+  <CardFooter>
+    <Button size="sm" variant="ghost">Dismiss</Button>
+    <Button size="sm">Review</Button>
+  </CardFooter>
+</Card>`,
+    },
+    {
+      name: "Interactive",
+      description: "Hover strengthens the border; put the link or button inside.",
+      render: () => (
+        <Card variant="interactive" className="w-72">
+          <CardHeader className="pb-6">
+            <CardTitle>Acme B.V.</CardTitle>
+            <CardDescription>3 active projects</CardDescription>
+          </CardHeader>
+        </Card>
+      ),
+      code: `<Card variant="interactive">
+  <CardHeader className="pb-6">…</CardHeader>
+</Card>`,
+    },
+    {
+      name: "Settings section",
+      description:
+        "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
+      render: () => (
+        <Card className="w-full max-w-md">
+          <CardHeader>
+            <CardTitle>Defaults</CardTitle>
+            <CardDescription>Applied to new projects.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            <TextField label="Default hourly rate (€)" defaultValue="95" />
+            <TextField label="Proposal validity (days)" defaultValue="30" />
+          </CardContent>
+          <CardFooter>
+            <Button variant="ghost">Cancel</Button>
+            <Button>Save changes</Button>
+          </CardFooter>
+        </Card>
+      ),
+      code: `<Card>
+  <CardHeader>
+    <CardTitle>Defaults</CardTitle>
+    <CardDescription>Applied to new projects.</CardDescription>
+  </CardHeader>
+  <CardContent className="flex flex-col gap-4">
+    <TextField label="Default hourly rate (€)" defaultValue="95" />
+    <TextField label="Proposal validity (days)" defaultValue="30" />
+  </CardContent>
+  <CardFooter>
+    <Button variant="ghost">Cancel</Button>
+    <Button>Save changes</Button>
+  </CardFooter>
+</Card>`,
+    },
+    {
+      name: "Content only",
+      description:
+        "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
+      render: () => (
+        <Card className="w-full max-w-sm">
+          <CardContent className="pt-6 text-body text-foreground-secondary">
+            Untitled body: first CardContent needs <code className="text-xs">pt-6</code>.
+          </CardContent>
+        </Card>
+      ),
+      code: `<Card>
+  <CardContent className="pt-6">…</CardContent>
+</Card>`,
+    },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant="ghost">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>), code: "<Card><CardHeader><CardTitle>Draft</CardTitle><CardAction><Button variant=\"ghost\">Edit</Button></CardAction></CardHeader><CardContent>Ready for review.</CardContent></Card>" },
+    {
+      name: "Stored brand preview",
+      description: "Only the preview banner uses the stored business fill and contrasting text. Ordinary panels retain semantic surfaces.",
+      render: () => <Card accent={{ color: "var(--primary)", width: 3 }} className="w-full max-w-sm overflow-hidden"><CardHeader colors={{ background: "var(--primary)", foreground: "var(--primary-foreground)" }}><CardTitle>Client portal proposal</CardTitle><CardDescription>Business brand preview</CardDescription></CardHeader><CardContent className="pt-4">Proposal details retain the app theme.</CardContent></Card>,
+      code: '<Card accent={{ color: moduleColor, width: 3 }}>\n  <CardHeader colors={{ background: brandFill, foreground: contrastingText }}>\n    <CardTitle>Proposal</CardTitle>\n  </CardHeader>\n  <CardContent>Proposal details</CardContent>\n</Card>',
+    },
+  ],
+);

@@ -1,0 +1,220 @@
+"use client";
+
+import { MoreHorizontal, Plus } from "lucide-react";
+import { Children, useId, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { cn } from "../../lib/cn";
+import { Badge } from "../badge/badge";
+import { Button } from "../button/button";
+import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
+import { Tooltip } from "../tooltip/tooltip";
+import {
+  useActivePage,
+  useIsDesktopBar,
+  useMounted,
+  usePageContext,
+  usePageRegistration,
+  type PageRegistration,
+} from "./page-context";
+
+/** A list page's item count after its title — the same badge on every page. */
+export function PageCount({ count, title }: { count: number; title: string }) {
+  return (
+    <Badge size="sm" tone="neutral" aria-label={`${count} ${title.toLowerCase()}`} className="min-w-5 justify-center tabular-nums">
+      {count}
+    </Badge>
+  );
+}
+
+/**
+ * Names the page in the `PageBar` (title, count, accessory, ancestors) and
+ * renders nothing — for record pages whose body shows its own record heading
+ * (an editable title, a hero). Outside a PageProvider it does nothing.
+ */
+export function PageTitle({ title, count, accessory, ancestors }: Omit<PageRegistration, "id">) {
+  const id = useId();
+  usePageRegistration({ id, title, count, accessory, ancestors });
+  return null;
+}
+
+/** A page action the bar can show as a button (desktop) or compactly (narrow screens). */
+export interface PageAction {
+  label: string;
+  /** The primary action defaults to "+" — also its compact form below `md`. */
+  icon?: ReactNode;
+  onPress?: () => void;
+  /** Navigates instead of pressing (Kit router). */
+  href?: string;
+  disabled?: boolean;
+}
+
+export interface PageHeaderProps {
+  /** The page title. Inside a `PageBar` it becomes the bar's h1 (last breadcrumb). */
+  title: string;
+  /** Item count of a list page — the standard count badge after the title. Never repeat it in the body. */
+  count?: number;
+  /** Small extra after the title (status badge, star). Keep it short. */
+  accessory?: ReactNode;
+  /**
+   * The trail before the title when the route can't name it (folders, parent
+   * records): replaces the PageBar's route-derived ancestors.
+   */
+  ancestors?: Array<{ label: string; href?: string }>;
+  /**
+   * One line under the title — only shown without a PageBar (standalone
+   * header). Inside an app shell the bar has no description line: put
+   * essential context in the page body.
+   */
+  description?: ReactNode;
+  /**
+   * The page's main action ("New deal"). A labelled button on the right of the
+   * bar from `md` (where the sidebar shows); below `md` a "+" icon button right after the title (tooltip
+   * and accessible name = label). Never an extra row.
+   */
+  primaryAction?: PageAction;
+  /** Other page actions ("Export", "Automations"): buttons from `md`, a ⋯ menu after the title below. */
+  secondaryActions?: PageAction[];
+  /**
+   * Custom page actions that can't be a `PageAction` (a dropdown trigger).
+   * Prefer `primaryAction` / `secondaryActions`: custom actions need their own
+   * row below `md`. View switches and filters belong in the `ViewToolbar`.
+   */
+  children?: ReactNode;
+  className?: string;
+}
+
+function ActionButton({ action, primary }: { action: PageAction; primary?: boolean }) {
+  return (
+    <Button size="sm" variant={primary ? "primary" : "secondary"} href={action.href} onPress={action.onPress} disabled={action.disabled}>
+      {action.icon ?? (primary ? <Plus /> : null)}
+      {action.label}
+    </Button>
+  );
+}
+
+function CompactActions({ primary, secondary }: { primary?: PageAction; secondary: PageAction[] }) {
+  return (
+    <>
+      {primary ? (
+        <Tooltip content={primary.label}>
+          <Button
+            size="icon-xs"
+            variant="primary"
+            aria-label={primary.label}
+            href={primary.href}
+            onPress={primary.onPress}
+            disabled={primary.disabled}
+          >
+            {primary.icon ?? <Plus />}
+          </Button>
+        </Tooltip>
+      ) : null}
+      {secondary.length > 0 ? (
+        <MenuTrigger>
+          <Button size="icon-xs" variant="ghost" aria-label="More page actions">
+            <MoreHorizontal />
+          </Button>
+          <Menu placement="bottom start">
+            {secondary.map((action) => (
+              <MenuItem key={action.label} leading={{ kind: "icon", icon: action.icon }} href={action.href} onAction={action.onPress} isDisabled={action.disabled}>
+                {action.label}
+              </MenuItem>
+            ))}
+          </Menu>
+        </MenuTrigger>
+      ) : null}
+    </>
+  );
+}
+
+/**
+ * Declares the page: its title, count and page actions.
+ *
+ * Inside a `PageProvider` + `PageBar` shell it renders nothing of its own: the
+ * title becomes the bar's h1; from `md` the actions are labelled buttons on the
+ * right of the bar (secondary first, primary last); below `md` the primary
+ * action becomes a "+" right after the title and the secondary ones a ⋯ menu —
+ * no extra row. Only custom `children` actions still take a row below `md`.
+ * The innermost PageHeader wins (a layout's header under a page's header).
+ *
+ * Without a PageProvider (simple apps, client portals) it renders a classic
+ * header: h1 + count on the left, actions on the right.
+ */
+export function PageHeader({
+  title,
+  count,
+  accessory,
+  ancestors,
+  description,
+  primaryAction,
+  secondaryActions = [],
+  children,
+  className,
+}: PageHeaderProps) {
+  const id = useId();
+  const context = usePageContext();
+  usePageRegistration({ id, title, count, accessory, ancestors });
+  const active = useActivePage();
+  const mounted = useMounted();
+  const isDesktop = useIsDesktopBar();
+  const hasCustom = Children.toArray(children).length > 0;
+  const hasStructured = Boolean(primaryAction) || secondaryActions.length > 0;
+
+  const fullActions = (
+    <>
+      {children}
+      {secondaryActions.map((action) => (
+        <ActionButton key={action.label} action={action} />
+      ))}
+      {primaryAction ? <ActionButton action={primaryAction} primary /> : null}
+    </>
+  );
+
+  if (context) {
+    // Before hydration nothing moves into the bar; custom actions reserve their row (no shift).
+    if (!mounted) return hasCustom ? <CustomRow className={className} /> : null;
+    if ((!hasCustom && !hasStructured) || active?.id !== id) return null;
+    if (isDesktop) return context.actionsSlot ? createPortal(fullActions, context.actionsSlot) : null;
+    return (
+      <>
+        {hasStructured && context.titleActionsSlot
+          ? createPortal(<CompactActions primary={primaryAction} secondary={secondaryActions} />, context.titleActionsSlot)
+          : null}
+        {hasCustom ? <CustomRow className={className}>{children}</CustomRow> : null}
+      </>
+    );
+  }
+
+  return (
+    <div data-slot="page-header" className={cn("flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between", className)}>
+      <div className="flex min-w-0 flex-col gap-1">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <h1 className="break-words text-xl font-semibold text-foreground">{title}</h1>
+          {count !== undefined ? <PageCount count={count} title={title} /> : null}
+          {accessory}
+        </div>
+        {description ? <p className="text-body text-foreground-secondary">{description}</p> : null}
+      </div>
+      {hasCustom || hasStructured ? (
+        <div className="flex shrink-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x sm:justify-end [&::-webkit-scrollbar]:hidden">
+          {fullActions}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** Below md, custom (non-structured) page actions keep one right-aligned row with reserved height. */
+function CustomRow({ children, className }: { children?: ReactNode; className?: string }) {
+  return (
+    <div
+      data-slot="page-header-actions"
+      className={cn(
+        "flex min-h-control-compact items-center justify-end gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x md:hidden [&::-webkit-scrollbar]:hidden",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}

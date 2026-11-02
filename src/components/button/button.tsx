@@ -1,0 +1,227 @@
+"use client";
+
+import { cva, type VariantProps } from "class-variance-authority";
+import { useId, type ButtonHTMLAttributes, type Ref } from "react";
+import { mergeProps, useButton, useObjectRef, type AriaButtonOptions, type PressEvent } from "react-aria";
+import { Link as AriaLink } from "react-aria-components";
+import { cn } from "../../lib/cn";
+import { Slot } from "../../lib/slot";
+import { Spinner } from "../spinner/spinner";
+import { Tooltip } from "../tooltip/tooltip";
+
+/**
+ * Button styles. Exported so non-button elements (e.g. a Next `<Link>`) can
+ * look like a button — prefer `<Button asChild>` or `<Button href>` though.
+ */
+export const buttonVariants = cva(
+  [
+    "relative inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-pill font-medium",
+    "transition-[background-color,border-color,color,box-shadow] duration-(--duration-fast) ease-standard",
+    "outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
+    "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+    "cursor-pointer select-none",
+  ],
+  {
+    variants: {
+      variant: {
+        primary: "bg-primary text-primary-foreground hover:bg-primary-hover pressed:bg-primary-hover pressed:brightness-90",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-background-active",
+        outline: "border border-input bg-background-raised text-foreground hover:bg-background-hover pressed:bg-background-active",
+        ghost: "text-foreground hover:bg-background-hover pressed:bg-background-active",
+        danger: "bg-destructive-subtle text-destructive hover:bg-destructive/20",
+        link: "h-auto rounded-none px-0 text-primary-text underline-offset-4 hover:underline",
+      },
+      size: {
+        xs: "h-6 px-2.5 text-xs",
+        sm: "h-control-compact px-3 text-xs",
+        md: "h-control px-3.5 text-body",
+        lg: "h-9 px-4 text-sm",
+        "icon-xs": "size-6",
+        "icon-sm": "size-control-compact",
+        icon: "size-control",
+        "icon-lg": "size-9",
+      },
+    },
+    compoundVariants: [
+      { variant: "link", className: "h-auto px-0" },
+      // Toggle state: `aria-pressed="true"` holds the hover tint (and primary its hover fill).
+      { variant: "primary", className: "aria-pressed:bg-primary-hover" },
+      { variant: ["secondary", "outline", "ghost"], className: "aria-pressed:bg-background-active aria-pressed:text-foreground" },
+    ],
+    defaultVariants: { variant: "primary", size: "md" },
+  },
+);
+
+type ButtonVariant = NonNullable<VariantProps<typeof buttonVariants>["variant"]>;
+
+// A reasoned disabled button still receives hover (for its tooltip) but must not look actionable:
+// on hover it keeps its resting fill. Pressed toggles rest on their pressed fill.
+const EXPLAINED_DISABLED_HOVER: Record<ButtonVariant, string> = {
+  primary: "aria-disabled:hover:bg-primary",
+  secondary: "aria-disabled:hover:bg-secondary",
+  outline: "aria-disabled:hover:bg-background-raised",
+  ghost: "aria-disabled:hover:bg-transparent",
+  danger: "aria-disabled:hover:bg-destructive-subtle",
+  link: "aria-disabled:hover:no-underline",
+};
+const EXPLAINED_DISABLED_PRESSED_HOVER: Partial<Record<ButtonVariant, string>> = {
+  primary: "aria-disabled:hover:bg-primary-hover",
+  secondary: "aria-disabled:hover:bg-background-active",
+  outline: "aria-disabled:hover:bg-background-active",
+  ghost: "aria-disabled:hover:bg-background-active",
+};
+
+type NativeButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onCopy">;
+
+export interface ButtonProps extends NativeButtonProps, VariantProps<typeof buttonVariants> {
+  ref?: Ref<HTMLButtonElement>;
+  /** Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. */
+  asChild?: boolean;
+  /** Navigate on press through the Kit router (client-side in Next via NextKitProvider). */
+  href?: string;
+  /** Shows a spinner, keeps the width, and blocks presses. */
+  loading?: boolean;
+  /**
+   * With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this
+   * reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a
+   * non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`.
+   */
+  disabledReason?: string;
+  /** React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. */
+  onPress?: () => void;
+  /** React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. */
+  onPressStart?: (event: PressEvent) => void;
+  /** React Aria press end (release, pointer leaving the button, or key up). */
+  onPressEnd?: (event: PressEvent) => void;
+}
+
+/**
+ * The action primitive: pill-shaped, 32px by default, cobalt `primary`,
+ * soft-tint `danger`.
+ *
+ * Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
+ * toggle; the pressed state is styled and announced. Don't pair it with
+ * `aria-expanded` on the same button.
+ *
+ * Disabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and
+ * touch users can learn why an action is unavailable, instead of a dead native `disabled` button.
+ * It then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:
+ * wrap it (for example in a `<span className="inline-flex">`) where a parent styles or counts its direct
+ * children (`:last-child`, `divide-*`, `space-x-*`) or expects a single child element.
+ *
+ * Renders a native `<button>` driven by React Aria's `useButton`, with DOM
+ * props merged in. That keeps it usable both inside React Aria triggers
+ * (MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.
+ */
+export function Button({
+  className,
+  variant,
+  size,
+  asChild = false,
+  href,
+  loading = false,
+  disabled,
+  disabledReason,
+  onPress,
+  onPressStart,
+  onPressEnd,
+  onClick,
+  children,
+  ref,
+  ...props
+}: ButtonProps) {
+  const objectRef = useObjectRef(ref);
+  const isDisabled = disabled || loading;
+  const reasonId = useId();
+  // Loading wins: a pending button is natively disabled and never explains itself.
+  const explainsDisabled = Boolean(disabled && disabledReason && !loading && !asChild);
+  const isPressedToggle = props["aria-pressed"] === true || props["aria-pressed"] === "true";
+  const classes = cn(
+    buttonVariants({ variant, size }),
+    // Hover must reach the tooltip, so the reasoned button re-enables pointer events, but keeps its resting look.
+    explainsDisabled && "aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed",
+    explainsDisabled && ((isPressedToggle && EXPLAINED_DISABLED_PRESSED_HOVER[variant ?? "primary"]) || EXPLAINED_DISABLED_HOVER[variant ?? "primary"]),
+    className,
+  );
+  const { buttonProps, isPressed } = useButton(
+    // onClick goes through React Aria as well: it cancels the browser's own
+    // Enter/Space activation and re-fires only the onClick it was given, so a
+    // click handler merged straight onto the element never sees keyboard presses.
+    {
+      elementType: "button",
+      isDisabled,
+      // A reasoned button is blocked by React Aria (no presses, no pressed state) but not natively disabled.
+      onPress: explainsDisabled ? undefined : onPress,
+      onPressStart: explainsDisabled ? undefined : onPressStart,
+      onPressEnd: explainsDisabled ? undefined : onPressEnd,
+      // React Aria types the target as any focusable element; here it is always this <button>.
+      onClick: explainsDisabled ? undefined : (onClick as AriaButtonOptions<"button">["onClick"]),
+      // Never submits a form while explaining why it can't.
+      type: explainsDisabled ? "button" : (props.type ?? "button"),
+    },
+    objectRef,
+  );
+
+  if (asChild) {
+    return (
+      <Slot data-slot="button" data-variant={variant ?? "primary"} className={classes} {...props} onClick={onClick}>
+        {children}
+      </Slot>
+    );
+  }
+
+  if (href && !explainsDisabled) {
+    return (
+      <AriaLink
+        href={href}
+        isDisabled={isDisabled}
+        data-slot="button"
+        className={classes}
+        aria-label={props["aria-label"]}
+        onPress={onPress}
+      >
+        {children}
+      </AriaLink>
+    );
+  }
+
+  const button = (
+    <button
+      {...mergeProps(props, buttonProps)}
+      ref={objectRef}
+      data-slot="button"
+      data-variant={variant ?? "primary"}
+      data-size={size ?? "md"}
+      data-pressed={isPressed || undefined}
+      aria-busy={loading || undefined}
+      {...(explainsDisabled
+        ? {
+            disabled: undefined,
+            "aria-disabled": true,
+            "aria-describedby": [props["aria-describedby"], reasonId].filter(Boolean).join(" "),
+          }
+        : null)}
+      className={classes}
+    >
+      {loading ? (
+        <>
+          <Spinner size="sm" label="" className="absolute" />
+          {/* Keeps the label's width while hidden, so the button doesn't jump. */}
+          <span className="invisible contents">{children}</span>
+        </>
+      ) : (
+        children
+      )}
+    </button>
+  );
+
+  if (!explainsDisabled) return button;
+  return (
+    <>
+      <Tooltip content={disabledReason}>{button}</Tooltip>
+      {/* A sibling, not a child: inside the button it would become part of the accessible name. */}
+      <span id={reasonId} className="sr-only">{disabledReason}</span>
+    </>
+  );
+}

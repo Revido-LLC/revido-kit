@@ -1,0 +1,107 @@
+"use client";
+
+import { useState, type Ref } from "react";
+import {
+  ColorArea, ColorField, ColorPicker as AriaColorPicker, ColorSlider, ColorSwatch,
+  ColorSwatchPicker, ColorSwatchPickerItem, ColorThumb, Input as AriaInput,
+  parseColor, SliderTrack,
+} from "react-aria-components";
+import { cn } from "../../lib/cn";
+import { Button } from "../button/button";
+import { inputStyles, singleLineStyles } from "../input/input";
+import { Label } from "../label/label";
+import { Popover, PopoverTrigger } from "../popover/popover";
+
+export interface ColorPickerProps {
+  /** Current color as a hex string. */
+  value: string;
+  /** Called with an uppercase six-digit hex string when a color is picked. */
+  onChange: (hex: string) => void;
+  /** Accessible name for the swatch trigger and its popover. */
+  "aria-label": string;
+  /** Optional hex colors offered as quick picks inside the popover. */
+  presets?: string[];
+  /** Classes for the swatch trigger. */
+  className?: string;
+  ref?: Ref<HTMLButtonElement>;
+}
+
+const thumbStyles = cn(
+  "size-4 rounded-pill border-2 border-background-raised shadow-card",
+  "outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
+);
+
+/**
+ * Swatch control opening a saturation/brightness area, hue slider, hex field
+ * and optional presets. Use for choosing an arbitrary color in a theme or
+ * appearance editor; use Select for named categories and Badge for status.
+ *
+ * Enter / Space opens, arrow keys adjust color channels, and Escape closes.
+ * The controlled API accepts and emits hex strings; React Aria supplies the
+ * color descriptions and keyboard behavior for each channel.
+ */
+export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets, className, ref }: ColorPickerProps) {
+  const parsed = parseColor(value).toFormat("hsb");
+  const [channels, setChannels] = useState(parsed);
+  // Hex cannot represent hue at zero saturation/brightness. Retain those
+  // channels when the parent's hex matches, while honoring external changes.
+  const color = channels.toString("hex") === parsed.toString("hex") ? channels : parsed;
+
+  return (
+    <div data-slot="color-picker" className="inline-flex">
+      <AriaColorPicker value={color} onChange={(next) => {
+        setChannels(next.toFormat("hsb"));
+        onChange(next.toString("hex").toUpperCase());
+      }}>
+        <PopoverTrigger>
+          <Button
+            ref={ref}
+            aria-label={ariaLabel}
+            variant="outline"
+            size="icon"
+            className={cn("overflow-hidden rounded-control p-0", className)}
+          >
+            <ColorSwatch aria-hidden className="size-full" />
+          </Button>
+          <Popover aria-label={ariaLabel} className="w-64">
+            <div className="space-y-3">
+              <ColorArea
+                aria-label="Saturation and brightness"
+                colorSpace="hsb"
+                xChannel="saturation"
+                yChannel="brightness"
+                className="relative h-40 w-full touch-none rounded-control border border-input"
+              >
+                <ColorThumb className={thumbStyles} />
+              </ColorArea>
+              <ColorSlider colorSpace="hsb" channel="hue" className="flex flex-col gap-2">
+                <Label>Hue</Label>
+                <SliderTrack className="relative h-4 w-full rounded-pill border border-input">
+                  <ColorThumb className={cn(thumbStyles, "top-1/2")} />
+                </SliderTrack>
+              </ColorSlider>
+              <ColorField className="flex flex-col gap-1.5">
+                <Label>Hex</Label>
+                <AriaInput className={cn(inputStyles, singleLineStyles)} />
+              </ColorField>
+              {presets?.length ? (
+                <ColorSwatchPicker aria-label="Preset colors" className="flex flex-wrap gap-2">
+                  {presets.map((preset) => (
+                    <ColorSwatchPickerItem
+                      key={preset}
+                      color={preset}
+                      aria-label={`Use ${preset}`}
+                      className="size-6 cursor-pointer rounded-control border border-input p-0.5 outline-none selected:border-ring selected:ring-2 selected:ring-ring/35 focus-visible:ring-3 focus-visible:ring-ring/35"
+                    >
+                      <ColorSwatch className="size-full rounded-control" />
+                    </ColorSwatchPickerItem>
+                  ))}
+                </ColorSwatchPicker>
+              ) : null}
+          </div>
+        </Popover>
+      </PopoverTrigger>
+    </AriaColorPicker>
+    </div>
+  );
+}

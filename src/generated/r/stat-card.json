@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-card",
+  "type": "registry:ui",
+  "title": "StatCard",
+  "description": "Labelled metric on a Card — pipeline totals, forecast, overdue counts.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "card",
+    "badge",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/stat-card.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/stat-card\nimport { StatCard } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <StatCard label=\"Pipeline\" value=\"$128k\" detail=\"12 open\" />\n    <StatCard label=\"Won (MTD)\" value=\"$42k\" detail=\"+8%\" valueClassName=\"text-success\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/stat-card",
+    "import": "import { StatCard } from \"@revido-llc/kit\";"
+  }
+}

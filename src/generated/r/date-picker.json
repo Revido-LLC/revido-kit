@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker",
+  "type": "registry:ui",
+  "title": "DatePicker",
+  "description": "Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "calendar"
+  ],
+  "files": [
+    {
+      "path": "components/date-picker.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/date-picker\nimport { DatePicker } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    // Preserve the app's timestamp ↔ local conversion; parseDateTime accepts no timezone suffix.\n    const value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : null;\n    <DatePicker label=\"Introduction at\" value={value} granularity=\"minute\" hourCycle={24}\n      onChange={(next) => persistLocalDateTime(next?.toString() ?? null)} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/date-picker",
+    "import": "import { DatePicker } from \"@revido-llc/kit\";"
+  }
+}

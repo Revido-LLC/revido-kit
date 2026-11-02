@@ -1,0 +1,86 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { AuthLayout } from "./auth-layout";
+
+afterEach(cleanup);
+
+describe("AuthLayout", () => {
+  it("keeps conditional choice, error and form panels in one spaced content column", () => {
+    const { container } = render(
+      <AuthLayout
+        title="Choose your workspace"
+        description="Open a workspace or create one."
+      >
+        <section aria-label="Existing workspaces">Workspace choices</section>
+        <p role="alert">Unable to open this workspace.</p>
+        <form aria-label="Create a workspace">Workspace form</form>
+      </AuthLayout>,
+    );
+    const content = container.querySelector(
+      '[data-slot="auth-layout-content"]',
+    )!;
+    expect(content).toHaveClass(
+      "flex",
+      "flex-col",
+      "gap-6",
+      "min-w-0",
+      "w-full",
+      "max-w-md",
+    );
+    expect(content.children).toHaveLength(3);
+    expect(within(content as HTMLElement).getByRole("alert")).toHaveTextContent(
+      "Unable to open",
+    );
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByText("Open a workspace or create one.")).toBeVisible();
+  });
+
+  it("keeps the content in document flow and reserves the split layout for wide screens", () => {
+    const { container } = render(<AuthLayout title="Sign in">Form</AuthLayout>);
+    const body = container.querySelector('[data-slot="auth-layout-body"]')!;
+    expect(body).toHaveClass(
+      "grid",
+      "gap-8",
+      "py-8",
+      "lg:grid-cols-2",
+      "min-w-0",
+    );
+    expect(body).not.toHaveClass("h-screen", "overflow-hidden", "grid-cols-2");
+    expect(
+      container.querySelector('[data-slot="auth-layout-header"]'),
+    ).toBeNull();
+    expect(
+      container.querySelector('[data-slot="auth-layout-footer"]'),
+    ).toBeNull();
+  });
+
+  it("owns a reusable frame while leaving identity, footer links and actions to the consumer", () => {
+    const ref = { current: null };
+    const { container } = render(
+      <AuthLayout
+        ref={ref}
+        id="setup"
+        title="Set up"
+        eyebrow="Get started"
+        header={<a href="/">Product</a>}
+        aside={<p>Supplementary benefits</p>}
+        footer={<a href="/privacy">Privacy</a>}
+        className="p-8"
+      >
+        <form aria-label="Setup">Fields</form>
+      </AuthLayout>,
+    );
+    expect(screen.getByRole("main")).toHaveAttribute("id", "setup");
+    expect(ref.current).toBe(screen.getByRole("main"));
+    expect(screen.getByRole("main")).toHaveClass("p-8");
+    expect(screen.getByRole("main")).not.toHaveClass("p-4");
+    expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute(
+      "href",
+      "/privacy",
+    );
+    expect(
+      container.querySelector('[data-slot="auth-layout-aside"]'),
+    ).toHaveClass("hidden", "lg:block");
+  });
+});

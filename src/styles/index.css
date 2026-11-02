@@ -1,0 +1,23 @@
+/*
+ * @revido-llc/kit/css — everything a Tailwind v4 app needs, in one import:
+ *
+ *   @import "tailwindcss";
+ *   @import "@revido-llc/kit/css";
+ *
+ * Pulls in the animation utilities and React Aria state variants the Kit's
+ * classes use, every token (light + .dark), the Tailwind theme mapping, the
+ * base typography layer, the Kit utilities (scrollbar-subtle, scroll-fade-x),
+ * and tells Tailwind to scan the Kit's own files
+ * (paths resolve relative to this file: src/ in the monorepo, dist/ when
+ * installed). Non-Next apps also import `@revido-llc/kit/css/fonts.css`.
+ */
+@import "tw-animate-css";
+@import "../generated/tokens.css";
+@import "../generated/theme.css";
+@import "./base.css";
+@import "./utilities.css";
+
+@plugin "tailwindcss-react-aria-components";
+@custom-variant dark (&:is(.dark *));
+
+@source "../";

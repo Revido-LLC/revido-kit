@@ -1,0 +1,115 @@
+# ResizableGroup
+
+> Panels split by a 1px handle the user can drag or move with arrow keys; layout persisted by the app.
+
+- Status: **beta**
+- Category: Layout
+- Import: `import { ResizableGroup, ResizablePanel, ResizableHandle } from "@revido-llc/kit";`
+- Live docs: /design/components/resizable-group
+
+Splits an area into panels the user can resize by dragging or with arrow
+keys on the handle: list + peek, sidebar + content, editor + preview.
+
+Persist sizes with `onLayoutChanged` (fires once a drag/keypress ends) and
+feed them back via `defaultLayout` — apps store it in a cookie so the server
+renders the remembered split. Not for fixed layouts (use CSS grid).
+
+## When to use
+
+- List + peek, sidebar + content, editor + preview.
+
+## When not to use
+
+- Fixed layouts — use CSS grid.
+- Showing/hiding a panel — use Sheet or a toggle.
+
+## Keyboard
+
+- Tab — focus the handle
+- Arrow keys — resize
+- Home / End — min / max
+- Enter — collapse (collapsible panels)
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` |  | Panel and Separator components that comprise this group. |
+| `className` | `string` |  | CSS class name. |
+
+## Examples
+
+### List + peek
+
+Persist with onLayoutChanged (fires when a drag ends) → cookie → defaultLayout.
+
+```tsx
+<ResizableGroup
+  id="tasks"
+  defaultLayout={savedLayout}
+  onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie("tasks-layout", layout)}
+>
+  <ResizablePanel id="list" defaultSize="60%" minSize="200px">…</ResizablePanel>
+  <ResizableHandle />
+  <ResizablePanel id="peek" minSize="240px">…</ResizablePanel>
+</ResizableGroup>
+```
+
+### Literal anatomy
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<ResizableGroup><ResizablePanel>Record list</ResizablePanel><ResizableHandle /><ResizablePanel>Record details</ResizablePanel></ResizableGroup>
+```
+
+## Tokens
+
+- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
+- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+
+## Related
+
+- [Sheet](/design/components/sheet.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "disabled": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `resizable-group/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

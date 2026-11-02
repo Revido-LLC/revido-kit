@@ -1,0 +1,189 @@
+# Command
+
+> Searchable action list (cmdk) and the ⌘K palette (CommandDialog).
+
+- Status: **stable**
+- Category: Navigation
+- Import: `import { Command, CommandDialog, CommandInput, CommandList, CommandGroup, CommandItem, CommandLoading, CommandEmpty, CommandSeparator } from "@revido-llc/kit";`
+- Live docs: /design/components/command
+
+A searchable list of actions (cmdk): type to filter, arrows to move, Enter
+to run. The building block of the ⌘K palette and inline "jump to" pickers.
+
+Compose `CommandInput`, `CommandList`, `CommandGroup`, `CommandItem`,
+`CommandEmpty`, `CommandSeparator`; use `CommandDialog` for the modal
+palette. Not for choosing a form value (use ComboBox) or short action lists
+(use `Menu`).
+
+## When to use
+
+- The global ⌘K palette (open it with `useShortcut("mod+k")`).
+- "Jump to" and "move to" pickers over many targets.
+
+## When not to use
+
+- Choosing a form value — use ComboBox.
+- A handful of actions — use Menu.
+
+## Keyboard
+
+- Type — filter (items also match their keywords)
+- ArrowUp / ArrowDown (or Ctrl+N / Ctrl+P) — move
+- Home / End — first / last item
+- Enter — run the highlighted item
+- Escape — close the dialog
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Inline
+
+A "jump to" picker in the page. Groups, keywords, shortcut hints and the empty state; the list scrolls inside itself.
+
+```tsx
+<Command label="Commands">
+  <CommandInput placeholder="Type a command or search…" />
+  <CommandList>
+    <CommandEmpty>No results.</CommandEmpty>
+    <CommandGroup heading="Navigate">
+      <CommandItem
+        leading={{ kind: "icon", icon: <FolderKanban /> }}
+        shortcut="G P"
+        keywords={["work", "tasks"]}
+        onSelect={() => router.push("/projects")}
+      >
+        Projects
+      </CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+### Palette dialog
+
+Medium dialog, top-aligned at 15vh; the input takes focus, Enter runs the item and the palette closes. Bind ⌘K / Ctrl+K with `useShortcut` as in the code (the /design hub search does); the live demo leaves it unbound so it doesn't fight the hub's own palette.
+
+```tsx
+const [open, setOpen] = useState(false);
+useShortcut("mod+k", () => setOpen((o) => !o));
+
+<Button variant="outline" onPress={() => setOpen(true)}>
+  Search <KbdGroup shortcut="mod+k" />
+</Button>
+<CommandDialog isOpen={open} onOpenChange={setOpen} label="Search">
+  <CommandInput placeholder="Type a command or search…" />
+  <CommandList>
+    <CommandEmpty>No results.</CommandEmpty>
+    <CommandGroup heading="Navigate">
+      <CommandItem onSelect={() => router.push("/projects")}>Projects</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</CommandDialog>
+```
+
+### Your own filtering
+
+`shouldFilter={false}` when results come from a server or a custom ranking: control the input with `value` / `onValueChange` and render only the matches. `CommandLoading` covers the wait; `CommandEmpty` still shows when nothing is rendered.
+
+```tsx
+<Command label="Search" shouldFilter={false}>
+  <CommandInput value={query} onValueChange={setQuery} placeholder="Search projects…" />
+  <CommandList>
+    {isLoading ? <CommandLoading>Searching…</CommandLoading> : null}
+    {!isLoading && <CommandEmpty>No projects match.</CommandEmpty>}
+    {results.map((p) => (
+      <CommandItem key={p.id} value={p.id} onSelect={() => open(p)}>{p.name}</CommandItem>
+    ))}
+  </CommandList>
+</Command>
+```
+
+### Literal anatomy 1
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value="draft">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label="Loading choices" /></CommandList></Command>
+```
+
+### Literal anatomy 2
+
+Static component anatomy; bind events in the consuming app.
+
+```tsx
+<CommandDialog label="Find a record"><CommandInput /><CommandList><CommandItem value="draft">Open draft</CommandItem></CommandList></CommandDialog>
+```
+
+## Tokens
+
+- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
+- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+
+## Related
+
+- [Menu](/design/components/menu.md)
+- [Dialog](/design/components/dialog.md)
+- [ComboBox](/design/components/combo-box.md)
+- [Kbd](/design/components/kbd.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onValueChange",
+    "payload": {
+      "type": "string"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `command/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `onValueChange` — Event handlers are not settable props; use component events/actions with an app binding.

@@ -1,0 +1,56 @@
+"use client";
+
+import { useState } from "react";
+import { defineExamples } from "../../lib/examples";
+import { ExampleMatrix } from "../../lib/example-matrix";
+import { Button } from "../button/button";
+import { getChecklistSummary } from "./checklist-summary";
+import { Callout, type CalloutTone } from "./callout";
+import { Checklist, ChecklistProgress, type ChecklistItem } from "./checklist";
+
+const TONES = ["neutral", "info", "success", "warning", "danger"] as const;
+const transitionItems: ChecklistItem[] = [
+  { id: "loom", label: "Video walkthrough", state: "done" },
+  { id: "preview", label: "Preview link", state: "missing", actionLabel: "Add", onAction: () => {} },
+  { id: "criteria", label: "Acceptance criteria", state: "done" },
+  { id: "evidence", label: "Evidence", state: "blocked", actionLabel: "Add", onAction: () => {} },
+  { id: "qa", label: "QA", state: "done" },
+  { id: "notes", label: "Release notes", state: "optional" },
+];
+
+function DismissibleMessage() {
+  const [visible, setVisible] = useState(true);
+  return visible ? <Callout tone="info" title="A new preview is available" onDismiss={() => setVisible(false)} actions={<><Button variant="secondary" size="sm" onPress={() => setVisible(false)}>Later</Button><Button size="sm" href="https://example.com">Open preview</Button></>}>Review the latest changes before starting QA.</Callout> : <Button variant="outline" size="sm" onPress={() => setVisible(true)}>Show message</Button>;
+}
+
+export const { meta, examples } = defineExamples({
+  component: "Callout", category: "feedback", status: "stable",
+  description: "Inline contextual feedback: set tone, optional title, and description or children. Place follow-up controls in actions; nest Checklist with items for completion requirements.",
+  whenToUse: ["Explain a recoverable issue or contextual status in a page or record drawer.", "Explain completion requirements with Checklist items and actions; bind onDismiss when the message can be cleared."],
+  whenNotToUse: ["Transient feedback: use Toaster.", "An interrupting confirmation: use AlertDialog.", "User-owned toggles: use Checkbox instead of Checklist."],
+  keyboard: ["Tab — focus actions and dismiss.", "Enter / Space — toggle details, done groups and actions; Enter — follow links."],
+  tokens: ["background-canvas", "info-subtle", "success-subtle", "warning-subtle", "destructive-subtle", "foreground-secondary", "radius-card"],
+  related: ["Button", "RecordDrawer", "AlertDialog", "Toaster"],
+  subcomponents: ["Checklist", "ChecklistProgress"],
+  preview: () => <Callout tone="success" density="compact" title="Preview saved." />,
+  controls: {
+    tone: { type: "select", options: TONES, default: "warning" },
+    density: { type: "select", options: ["default", "compact"], default: "default" },
+    title: { type: "text", default: "Transition requirements" },
+  },
+  playground: ({ tone, density, title }) => <Callout tone={tone as CalloutTone} density={density as "default" | "compact"} title={title}>Complete the required fields to continue.</Callout>,
+}, [
+  { name: "Tones", render: () => <ExampleMatrix label="Callout tones" rows={TONES} columns={["Message"] as const}
+    renderCell={(tone) => <Callout className="w-80" tone={tone} title={{ neutral: "Project context", info: "Preview available", success: "Ready for review", warning: "Requirements missing", danger: "Could not save" }[tone]}>The message stays readable in light and dark themes.</Callout>} />, code: '<Callout tone="warning" title="Requirements missing">Complete the handoff to continue.</Callout>' },
+  { name: "Without title · compact", render: () => <Callout tone="success" density="compact" description="Preview link saved." />, code: '<Callout tone="success" density="compact" description="Preview link saved." />' },
+  { name: "Actions and dismiss", render: () => <DismissibleMessage />, code: '<Callout tone="info" title="Preview available" onDismiss={dismiss} actions={<Button href={previewUrl}>Open preview</Button>}>Review the latest changes.</Callout>' },
+  { name: "Long title in a narrow container", description: "Titles wrap rather than truncate. Below the sm container width the actions move to their own line under the title, primary last.", render: () => <div className="flex flex-col gap-3">{["w-80", "w-full max-w-3xl"].map((width) => <Callout key={width} className={width} tone="warning" density="compact" title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>} />)}</div>, code: '<Callout tone="warning" density="compact" title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>} />' },
+  { name: "Narrow container with every control", description: "Actions, details toggle and dismiss stay in one group in reading order; below the sm container width the group takes its own line under the title.", render: () => <Callout className="w-80" tone="warning" density="compact" collapsible onDismiss={() => {}} title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>}>Bugs go to the repair queue; new scope goes to the next estimate.</Callout>, code: '<Callout tone="warning" density="compact" collapsible onDismiss={dismiss} title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>}>Bugs go to the repair queue.</Callout>' },
+  ...[false, true].map((expanded) => ({
+    name: `Transition requirements · ${expanded ? "expanded" : "collapsed"}`,
+    render: () => <Callout tone="warning" density="compact" collapsible defaultExpanded={expanded} title="Ready for QA Review — 2 to go" summary={({ isExpanded, setExpanded }) => <><ChecklistProgress {...getChecklistSummary(transitionItems)} />{!isExpanded ? <Checklist variant="compact" items={transitionItems} onShowAll={() => setExpanded(true)} /> : null}</>}><Checklist items={transitionItems} grouped /></Callout>,
+    code: `<Callout tone="warning" collapsible defaultExpanded={${expanded}} title="Ready for QA Review — 2 to go" summary={<ChecklistProgress {...getChecklistSummary(requirements)} />}>\n  <Checklist items={requirements} grouped />\n</Callout>`,
+  })),
+  { name: "Literal requirements", description: "Render requirement states from JSON data; use href for an editing destination.", render: () => <Checklist items={[{ id: "preview", label: "Preview link", state: "missing", href: "/preview" }, { id: "criteria", label: "Acceptance criteria", state: "done" }]} />, code: '<Checklist items={[{ id: "preview", label: "Preview link", state: "missing", href: "/preview" }, { id: "criteria", label: "Acceptance criteria", state: "done" }]} />' },
+  { name: "Literal progress", description: "Pass done and total counts from getChecklistSummary(items) to show readiness progress.", render: () => <ChecklistProgress done={2} total={3} />, code: '<ChecklistProgress done={2} total={3} />' },
+]);

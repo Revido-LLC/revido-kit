@@ -1,0 +1,701 @@
+# DataTable
+
+> Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.
+
+- Status: **stable**
+- Category: Data display
+- Import: `import { DataTable, createDataTableColumnHelper } from "@revido-llc/kit";`
+- Live docs: /design/components/data-table
+
+## When to use
+
+- Admin lists, reports and dense tabular data.
+- Sortable / paginated / selectable rows of records.
+- Numeric reports: right-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.
+
+## When not to use
+
+- Work-item lists with inline property pickers — use ListView.
+- Workflow columns — use KanbanBoard with KanbanColumn.
+
+## Keyboard
+
+- Arrow keys — move between cells
+- Enter / Space — activate the focused cell control
+- Tab — leave the grid for the next page control
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `aria-label` (required) | `string` |  | Accessible name for the table. |
+| `columns` (required) | `ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; rowPaginationFeature: TableFeature; pagina…` |  | TanStack column defs (prefer `createDataTableColumnHelper`). |
+| `data` (required) | `TData[]` |  | Row data. Each row needs a stable `id`. |
+| `className` | `string` |  |  |
+| `columnAlign` | `Readonly<Partial<Record<string, DataTableAlign>>>` | `"start"` | Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons and footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) — use it for numbers and amounts. |
+| `emptyState` | `ReactNode` |  | Empty placeholder when `data` is empty. |
+| `firstColumnWidth` | `` `${number}rem` \| `var(--${string})` `` |  | First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. |
+| `footer` | `readonly DataTableFooterCell[]` |  | A totals row in the same grid, aligned to columns. Cell spans must sum to the column count. With `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first data column) stay in place while scrolling horizontally. One cell may span both pinned columns; a cell that spans past them is not pinned and scrolls with the rest of the row. |
+| `footerDataAttributes` | `DataTableDataAttributes` |  | Domain metadata on the totals row. |
+| `hidePagination` | `boolean` | `false` | Omit the built-in footer when the application owns a separate Pagination. |
+| `isRowDisabled` | `((row: TData) => boolean)` |  | Disable interactions on auxiliary data rows such as totals and empty placeholders. |
+| `itemLabel` | `string` | `"rows"` | Plural noun in the range summary. |
+| `loading` | `boolean` | `false` | Replace data with matching placeholder rows while content loads. |
+| `loadingRows` | `number` | `5` | Placeholder row count while loading. |
+| `manualPagination` | `boolean` | `false` | Data already contains the current page; do not slice it again. |
+| `manualSorting` | `boolean` | `false` | Preserve application/server row order while reporting header sort changes. |
+| `onPaginationChange` | `((pagination: PaginationState) => void)` |  | Atomic page/size change; adapt pageIndex + 1 to a one-based URL page. |
+| `onRowAction` | `((row: TData) => void)` |  | Activate a record through React Aria pointer/keyboard row actions. |
+| `onRowPress` | `((row: TData, event: DataTableRowPressEvent) => void)` |  | Row press with modifier keys and its DOM row. Prefer onRowAction when no event is needed. |
+| `onRowSelectionChange` | `((selection: RowSelectionState) => void)` |  | Selection change. |
+| `onSortingChange` | `((sorting: SortingState) => void)` |  | Human header-sort changes, using the same literal column IDs. |
+| `pageSize` | `number` |  | Page size; omit to show all rows. |
+| `pageSizeOptions` | `number[]` |  | Optional page-size picker in the shared Pagination footer. |
+| `pagination` | `PaginationState` |  | Controlled TanStack pagination (zero-based pageIndex). Takes precedence over pageSize. |
+| `renderGroupHeader` | `((row: TData, previousRow: TData) => ReactNode)` |  | Content before a visible row; return null when it continues the previous group. Spans every column. |
+| `renderRowDetails` | `((row: TData) => ReactNode)` |  | Full-width content after a row; return null while collapsed. Expansion state stays with the owner. |
+| `rowDataAttributes` | `((row: TData) => DataTableDataAttributes)` |  | Domain metadata (data-testid, data-person, etc.) for real data rows only. |
+| `rowSelection` | `RowSelectionState` |  | Controlled selection (row id → selected). |
+| `scrollClassName` | `string` |  | Layout classes for the table scroll area, for example max-h-80. |
+| `selectable` | `boolean` | `false` | Enable multi-row checkbox selection (React Aria Table selection). |
+| `sorting` | `SortingState` |  | Controlled sorting shared with agent adapters and application toolbars. |
+| `stickyBottomRowId` | `string` |  | Pin a designated data row's cells at the bottom of the scroll area (for a total kept as a data row). |
+| `stickyFirstColumn` | `boolean` | `false` | Pin the first data column and any selection column during horizontal scroll. |
+| `stickyFooter` | `boolean` | `false` | Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName. |
+| `stickyHeader` | `boolean` | `false` | Pin headers inside the scroll area. Set a max height with scrollClassName. |
+| `total` | `number` |  | Total rows across all pages when manualPagination is enabled. |
+
+## Examples
+
+### Literal rows and columns
+
+JSON-safe accessor keys and scalar rows; use a helper for application renderers.
+
+```tsx
+<DataTable aria-label="People" data={[{ id: "ada", name: "Ada", role: "Engineer" }, { id: "grace", name: "Grace", role: "Lead" }]} columns={[{ accessorKey: "name", header: "Name", enableSorting: true }, { accessorKey: "role", header: "Role" }]} />
+```
+
+### Sortable + paginated
+
+Click a header to sort; page through rows.
+
+```tsx
+const helper = createDataTableColumnHelper<Person>();
+const columns = helper.columns([
+  helper.accessor("name", { header: "Name", enableSorting: true }),
+  helper.accessor("role", { header: "Role" }),
+]);
+<DataTable aria-label="Team" data={people} columns={columns} pageSize={20} />
+```
+
+### Selectable
+
+```tsx
+<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />
+```
+
+### Sticky totals, row presses and loading
+
+Names, headers and the totals row stay visible while scrolling; the amount column is right-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.
+
+```tsx
+<DataTable aria-label="Entries" data={entries} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn hidePagination
+  columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: total }]} stickyFooter
+  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />
+<DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />
+<DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />
+```
+
+### URL-controlled rows
+
+Manual transforms preserve server results. Update sort/order/page/pageSize in one URL replacement, retaining unrelated parameters. Inspect opens full-width details; group labels and expansion state belong to the app.
+
+```tsx
+// searchParams and replaceUrl come from the consuming app's router.
+const sorting = [{ id: searchParams.get("sort") ?? "name", desc: searchParams.get("order") === "desc" }];
+const pagination = { pageIndex: Number(searchParams.get("page") ?? 1) - 1, pageSize: Number(searchParams.get("pageSize") ?? 25) };
+function updateUrl(patch) {
+  const next = new URLSearchParams(searchParams);
+  for (const [key, value] of Object.entries(patch)) next.set(key, String(value));
+  replaceUrl(next.toString());
+}
+<DataTable aria-label="People" data={serverRows} columns={columns} manualSorting manualPagination total={total}
+  sorting={sorting} onSortingChange={(next) => updateUrl({ sort: next[0]?.id ?? "name", order: next[0]?.desc ? "desc" : "asc", page: 1 })}
+  pagination={pagination} onPaginationChange={(next) => updateUrl({ page: next.pageIndex + 1, pageSize: next.pageSize })}
+  pageSizeOptions={[10, 25, 50]} onRowAction={(row) => openRecord(row.id)}
+  renderGroupHeader={(row, previous) => row.group !== previous?.group ? row.groupLabel : null}
+  renderRowDetails={(row) => expandedIds.has(row.id) ? <Details record={row} /> : null} />
+// Domain metadata and totals: spans match the column count.
+// rowDataAttributes={(row) => ({ "data-person": row.personId })}
+// footer={[{ content: "All entries", colSpan: 2 }, { content: totals.amount }]}
+// footerDataAttributes={{ "data-testid": "reconciliation-total" }}
+// Independent row controls: helper.display({ id: "actions", header: "Actions", cell: ({ row }) => <Button onPress={() => inspect(row.original)}>Inspect</Button> })
+```
+
+## Tokens
+
+- `--muted` — Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
+- `--background-selected` — Selected rows and items. Accent-tinted, translucent. (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
+- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--radius-card` — Cards and panels. (0.5rem)
+- `h-row`
+
+## Related
+
+- [Pagination](/design/components/pagination.md)
+- [ListView](/design/components/list-view.md)
+- [Checkbox](/design/components/checkbox.md)
+- [Badge](/design/components/badge.md)
+- [EmptyState](/design/components/empty-state.md)
+
+## Agent readiness
+
+- Readiness: **agent-actionable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `emptyState`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "columns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "accessorKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "header": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "enableSorting": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accessorKey",
+          "header"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "selectable": {
+      "type": "boolean",
+      "description": "Enable multi-row checkbox selection (React Aria Table selection).",
+      "default": false
+    },
+    "rowSelection": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "boolean",
+        "const": true
+      },
+      "description": "Controlled selection (row id → selected)."
+    },
+    "sorting": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "desc": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "desc",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Controlled sorting shared with agent adapters and application toolbars."
+    },
+    "manualSorting": {
+      "type": "boolean",
+      "description": "Preserve application/server row order while reporting header sort changes.",
+      "default": false
+    },
+    "pagination": {
+      "type": "object",
+      "properties": {
+        "pageIndex": {
+          "type": "number"
+        },
+        "pageSize": {
+          "type": "number",
+          "description": "The number of rows per page. Set to `Infinity` to place all rows on a\nsingle page."
+        }
+      },
+      "required": [
+        "pageIndex",
+        "pageSize"
+      ],
+      "additionalProperties": false,
+      "description": "Controlled TanStack pagination (zero-based pageIndex). Takes precedence over pageSize."
+    },
+    "manualPagination": {
+      "type": "boolean",
+      "description": "Data already contains the current page; do not slice it again.",
+      "default": false
+    },
+    "total": {
+      "type": "number",
+      "description": "Total rows across all pages when manualPagination is enabled."
+    },
+    "pageSize": {
+      "type": "number",
+      "description": "Page size; omit to show all rows."
+    },
+    "pageSizeOptions": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "Optional page-size picker in the shared Pagination footer."
+    },
+    "hidePagination": {
+      "type": "boolean",
+      "description": "Omit the built-in footer when the application owns a separate Pagination.",
+      "default": false
+    },
+    "itemLabel": {
+      "type": "string",
+      "description": "Plural noun in the range summary.",
+      "default": "rows"
+    },
+    "stickyFirstColumn": {
+      "type": "boolean",
+      "description": "Pin the first data column and any selection column during horizontal scroll.",
+      "default": false
+    },
+    "stickyHeader": {
+      "type": "boolean",
+      "description": "Pin headers inside the scroll area. Set a max height with scrollClassName.",
+      "default": false
+    },
+    "stickyBottomRowId": {
+      "type": "string",
+      "description": "Pin a designated data row's cells at the bottom of the scroll area (for a total kept as a data row)."
+    },
+    "stickyFooter": {
+      "type": "boolean",
+      "description": "Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName.",
+      "default": false
+    },
+    "columnAlign": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "start",
+          "end"
+        ]
+      },
+      "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
+      "default": "start"
+    },
+    "scrollClassName": {
+      "type": "string",
+      "description": "Layout classes for the table scroll area, for example max-h-80."
+    },
+    "firstColumnWidth": {
+      "anyOf": [
+        {
+          "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+        },
+        {
+          "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+        }
+      ],
+      "description": "First data-column width, in rem or a CSS token. Defaults to 14rem when pinned."
+    },
+    "emptyState": {
+      "x-kit": "node",
+      "description": "Empty placeholder when `data` is empty."
+    },
+    "loading": {
+      "type": "boolean",
+      "description": "Replace data with matching placeholder rows while content loads.",
+      "default": false
+    },
+    "loadingRows": {
+      "type": "number",
+      "description": "Placeholder row count while loading.",
+      "default": 5
+    },
+    "isRowDisabled": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Disable interactions on auxiliary data rows such as totals and empty placeholders."
+    },
+    "renderGroupHeader": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Content before a visible row; return null when it continues the previous group. Spans every column."
+    },
+    "renderRowDetails": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Full-width content after a row; return null while collapsed. Expansion state stays with the owner."
+    },
+    "rowDataAttributes": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Domain metadata (data-testid, data-person, etc.) for real data rows only."
+    },
+    "footer": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "x-kit": "node"
+          },
+          "colSpan": {
+            "type": "number"
+          },
+          "align": {
+            "type": "string",
+            "enum": [
+              "start",
+              "end"
+            ]
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "description": "A totals row in the same grid, aligned to columns. Cell spans must sum to the column count.\nWith `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first\ndata column) stay in place while scrolling horizontally. One cell may span both pinned columns;\na cell that spans past them is not pinned and scrolls with the rest of the row."
+    },
+    "footerDataAttributes": {
+      "x-kit-unsupported": "DataTableDataAttributes has no expressible JSON fields.",
+      "description": "Domain metadata on the totals row."
+    },
+    "className": {
+      "type": "string"
+    },
+    "aria-label": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "data",
+    "columns",
+    "aria-label"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onRowSelectionChange",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "boolean",
+        "const": true
+      }
+    }
+  },
+  {
+    "name": "onSortingChange",
+    "payload": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "desc": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "desc",
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "name": "onPaginationChange",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "pageIndex": {
+          "type": "number"
+        },
+        "pageSize": {
+          "type": "number",
+          "description": "The number of rows per page. Set to `Infinity` to place all rows on a\nsingle page."
+        }
+      },
+      "required": [
+        "pageIndex",
+        "pageSize"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onRowAction",
+    "payload": {
+      "x-kit-unsupported": "Unresolved generic TData requires an app binding."
+    }
+  },
+  {
+    "name": "onRowPress",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "row": {
+          "x-kit-unsupported": "Unresolved generic TData requires an app binding."
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "currentTarget": {
+              "x-kit-unsupported": "HTMLTableRowElement is a runtime object, not a JSON object."
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "pressstart",
+                "pressend",
+                "pressup",
+                "press"
+              ],
+              "description": "The type of press event being fired."
+            },
+            "pointerType": {
+              "type": "string",
+              "enum": [
+                "mouse",
+                "pen",
+                "touch",
+                "keyboard",
+                "virtual"
+              ],
+              "description": "The pointer type that triggered the press event."
+            },
+            "target": {
+              "x-kit-unsupported": "Element is a runtime object, not a JSON object.",
+              "description": "The target element of the press event."
+            },
+            "shiftKey": {
+              "type": "boolean",
+              "description": "Whether the shift keyboard modifier was held during the press event."
+            },
+            "ctrlKey": {
+              "type": "boolean",
+              "description": "Whether the ctrl keyboard modifier was held during the press event."
+            },
+            "metaKey": {
+              "type": "boolean",
+              "description": "Whether the meta keyboard modifier was held during the press event."
+            },
+            "altKey": {
+              "type": "boolean",
+              "description": "Whether the alt keyboard modifier was held during the press event."
+            },
+            "x": {
+              "type": "number",
+              "description": "X position relative to the target."
+            },
+            "y": {
+              "type": "number",
+              "description": "Y position relative to the target."
+            },
+            "continuePropagation": {
+              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+              "description": "By default, press events stop propagation to parent elements.\nIn cases where a handler decides not to handle a specific event,\nit can call `continuePropagation()` to allow a parent to handle it."
+            }
+          },
+          "required": [
+            "currentTarget",
+            "type",
+            "pointerType",
+            "target",
+            "shiftKey",
+            "ctrlKey",
+            "metaKey",
+            "altKey",
+            "x",
+            "y",
+            "continuePropagation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "row",
+        "event"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
+```
+
+### Agent actions
+
+```json
+[
+  {
+    "name": "dataTable.filter",
+    "kind": "view",
+    "risk": "low",
+    "reversible": true,
+    "describe": "Filter visible rows by case-insensitive text; an empty query clears the filter.",
+    "args": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "dataTable.sort",
+    "kind": "view",
+    "risk": "low",
+    "reversible": true,
+    "describe": "Sort visible rows by an available sortable column ID.",
+    "args": {
+      "type": "object",
+      "properties": {
+        "column": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        }
+      },
+      "required": [
+        "column",
+        "direction"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "dataTable.select",
+    "kind": "view",
+    "risk": "low",
+    "reversible": true,
+    "describe": "Select available row IDs; an empty list clears selection. Selection must be enabled.",
+    "args": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "ids"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
+```
+
+Commands validate shape only. The app authorizes and persists them; destructive actions always require a person.
+
+## Candidates
+
+- `data-table/literal-rows-and-columns` — JSON-safe accessor keys and scalar rows; use a helper for application renderers.
+
+## Unsupported props
+
+- `onRowSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onSortingChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPaginationChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `firstColumnWidth` — `${number}rem` is not a supported JSON type.
+- `firstColumnWidth` — `var(--${string})` is not a supported JSON type.
+- `onRowAction.payload` — Unresolved generic TData requires an app binding.
+- `onRowAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onRowPress.row` — Unresolved generic TData requires an app binding.
+- `onRowPress.event.currentTarget` — HTMLTableRowElement is a runtime object, not a JSON object.
+- `onRowPress.event.target` — Element is a runtime object, not a JSON object.
+- `onRowPress.event.key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onRowPress.event.continuePropagation` — Function/render prop requires application code; it is not a literal or binding.
+- `onRowPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `isRowDisabled` — Function/render prop requires application code; it is not a literal or binding.
+- `renderGroupHeader` — Function/render prop requires application code; it is not a literal or binding.
+- `renderRowDetails` — Function/render prop requires application code; it is not a literal or binding.
+- `rowDataAttributes` — Function/render prop requires application code; it is not a literal or binding.
+- `footerDataAttributes` — DataTableDataAttributes has no expressible JSON fields.

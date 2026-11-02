@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "record-section",
+  "type": "registry:ui",
+  "title": "RecordSection",
+  "description": "Collapsible RecordDrawer list or rail group with count, independent add action, and placement-based emptiness; empty lists start collapsed.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "record-drawer",
+    "disclosure",
+    "property-field"
+  ],
+  "files": [
+    {
+      "path": "components/record-section.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-section\nimport { RecordSection } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordSection title=\"Tasks\" count={tasks.length} addAction={{ label: \"Add task\", onPress: addTask }}>{taskList}</RecordSection>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "stable",
+    "docs": "/design/components/record-section",
+    "import": "import { RecordSection } from \"@revido-llc/kit\";"
+  }
+}

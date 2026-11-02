@@ -1,0 +1,20 @@
+/**
+ * @revido-llc/kit — Revido Kit components and providers.
+ *
+ * Tokens/theming: "@revido-llc/kit/tokens". Next.js adapter: "@revido-llc/kit/next".
+ * CSS: `@import "tailwindcss"; @import "@revido-llc/kit/css";` in the app's
+ * global stylesheet (tokens, theme, plugins and source scanning included).
+ * Fonts: `revidoFont` from "@revido-llc/kit/next/font", or
+ * "@revido-llc/kit/css/fonts.css" outside Next.js. Full setup: README.md.
+ *
+ * Every component has a co-located `*.examples.tsx` — the /design hub and the
+ * generated docs (llms.txt) are built from them.
+ */
+export { cn } from "./lib/cn";
+export { formatPriorityLabel } from "./lib/format-priority-label";
+export { Slot } from "./lib/slot";
+export { KitProvider, type KitProviderProps } from "./providers/kit-provider";
+export { OverlayHost } from "./providers/overlay-host";
+export { springs, type SpringName } from "./motion";
+
+export * from "./components";

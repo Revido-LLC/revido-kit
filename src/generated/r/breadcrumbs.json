@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumbs",
+  "type": "registry:ui",
+  "title": "Breadcrumbs",
+  "description": "Hierarchy trail with links or in-place parent actions; the middle of long trails collapses into a … menu.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "link",
+    "menu"
+  ],
+  "files": [
+    {
+      "path": "components/breadcrumbs.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/breadcrumbs\nimport { Breadcrumbs } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Breadcrumbs\n      items={[\n        { label: \"Website redesign\", href: \"/projects/42\" },\n        { label: \"Tasks\", href: \"/projects/42/tasks\" },\n        { label: \"REV-128\" },\n      ]}\n    />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "navigation",
+    "status": "stable",
+    "docs": "/design/components/breadcrumbs",
+    "import": "import { Breadcrumbs } from \"@revido-llc/kit\";"
+  }
+}

@@ -1,0 +1,270 @@
+"use client";
+
+import { BarChart3, FolderKanban, Home, Inbox, Settings, Shield, Users } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { defineExamples } from "../../lib/examples";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarItem,
+  SidebarProvider,
+  SidebarSection,
+  SidebarToggle,
+  SidebarTrigger,
+  useSidebar,
+} from "./sidebar";
+
+/** Examples render in a fixed frame; in an app the sidebar fills the viewport height. */
+function Frame({ children }: { children: ReactNode }) {
+  return <div className="flex h-96 w-full min-w-120 overflow-hidden rounded-card border border-border bg-background-canvas">{children}</div>;
+}
+
+function Brand() {
+  const { isRail } = useSidebar();
+  return (
+    <SidebarHeader>
+      {isRail ? (
+        <SidebarToggle />
+      ) : (
+        <>
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-sm bg-primary text-2xs font-semibold text-primary-foreground">
+            R
+          </span>
+          <span className="truncate text-body font-semibold">Acme</span>
+          <SidebarToggle className="ml-auto" />
+        </>
+      )}
+    </SidebarHeader>
+  );
+}
+
+function NavContents() {
+  const [active, setActive] = useState("Home");
+  return (
+    <>
+      <Sidebar aria-label="Main">
+        <Brand />
+        <SidebarContent>
+          <SidebarGroup label="Workspace">
+            <SidebarItem onPress={() => setActive("Home")} icon={<Home />} isActive={active === "Home"}>
+              Home
+            </SidebarItem>
+            <SidebarItem onPress={() => setActive("Inbox")} icon={<Inbox />} badge={4} isActive={active === "Inbox"}>
+              Inbox
+            </SidebarItem>
+          </SidebarGroup>
+          <SidebarGroup label="Delivery">
+            <SidebarItem onPress={() => setActive("Projects")} icon={<FolderKanban />} isActive={active === "Projects"}>
+              Projects
+            </SidebarItem>
+            <SidebarItem onPress={() => setActive("Reports")} icon={<BarChart3 />} isActive={active === "Reports"}>
+              Reports
+            </SidebarItem>
+          </SidebarGroup>
+          <SidebarGroup label="Manage">
+            <SidebarSection icon={<Shield />} label="Admin" isActive={active === "Users" || active === "Roles"}>
+              <SidebarItem onPress={() => setActive("Users")} icon={<Users />} isActive={active === "Users"}>
+                Users
+              </SidebarItem>
+              <SidebarItem onPress={() => setActive("Roles")} isActive={active === "Roles"}>Roles</SidebarItem>
+            </SidebarSection>
+          </SidebarGroup>
+        </SidebarContent>
+        <SidebarFooter>
+          <SidebarItem onPress={() => setActive("Settings")} icon={<Settings />} isActive={active === "Settings"}>
+            Settings
+          </SidebarItem>
+        </SidebarFooter>
+      </Sidebar>
+      <div className="flex-1 bg-background p-4 text-xs text-foreground-tertiary">{active} page content</div>
+    </>
+  );
+}
+
+function Nav({
+  collapsed,
+  onCollapsedChange,
+}: {
+  collapsed?: boolean;
+  onCollapsedChange?: (collapsed: boolean) => void;
+}) {
+  // Controlled when `collapsed` is given (the playground), else self-managed starting expanded.
+  return (
+    <SidebarProvider collapsed={collapsed} onCollapsedChange={onCollapsedChange}>
+      <NavContents />
+    </SidebarProvider>
+  );
+}
+
+function RailNav() {
+  return (
+    <SidebarProvider defaultCollapsed>
+      <NavContents />
+    </SidebarProvider>
+  );
+}
+
+function SidebarPreview() {
+  const [active, setActive] = useState("Home");
+  return (
+    <div className="w-full overflow-hidden rounded-card border border-border bg-background-canvas">
+      <SidebarProvider>
+        <Sidebar aria-label="Preview navigation" className="w-full max-md:block">
+          <SidebarContent>
+            <SidebarGroup label="Workspace">
+              <SidebarItem icon={<Home />} isActive={active === "Home"} onPress={() => setActive("Home")}>Home</SidebarItem>
+              <SidebarItem icon={<Inbox />} isActive={active === "Inbox"} onPress={() => setActive("Inbox")}>Inbox</SidebarItem>
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+      </SidebarProvider>
+    </div>
+  );
+}
+
+export const { meta, examples } = defineExamples(
+  {
+    preview: () => <SidebarPreview />,
+    component: "Sidebar",
+    category: "navigation",
+    status: "stable",
+    description: "App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.",
+    whenToUse: [
+      "The primary navigation of an app shell (one per app).",
+      "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load.",
+    ],
+    whenNotToUse: [
+      "In-page navigation between views of one record — use segmented Tabs.",
+      "A list of records — use a list or table.",
+    ],
+    keyboard: [
+      "Tab — move through items (the rail shows the label as a tooltip on focus)",
+      "Enter — open the item; Enter / Space on a section expands it (peeks from the rail)",
+      "Escape — close a peeking sidebar",
+    ],
+    tokens: ["sidebar", "sidebar-foreground", "sidebar-accent", "sidebar-border", "sidebar-width", "sidebar-width-collapsed", "size-control", "shadow-popover"],
+    related: ["Tooltip", "Breadcrumbs", "Tabs"],
+    subcomponents: [
+      "SidebarProvider",
+      "SidebarHeader",
+      "SidebarContent",
+      "SidebarFooter",
+      "SidebarGroup",
+      "SidebarItem",
+      "SidebarSection",
+      "SidebarToggle",
+      "SidebarTrigger",
+      "useSidebar",
+    ],
+    controls: {
+      collapsed: { type: "boolean", default: false, description: "Start as the icon rail" },
+    },
+    // Controlled: the control drives the real SidebarProvider (so it animates
+    // like the app shell) and the sidebar's own toggle writes back to the control.
+    playground: ({ collapsed }, setValues) => (
+      <Frame>
+        <Nav collapsed={collapsed} onCollapsedChange={(next) => setValues({ collapsed: next })} />
+      </Frame>
+    ),
+    playgroundCode: ({ collapsed }) => `// In the rail, show only the toggle so it can always expand again (const { isRail } = useSidebar()).
+<SidebarProvider${collapsed ? " defaultCollapsed" : ""}>
+  <Sidebar aria-label="Main">
+    <SidebarHeader>{isRail ? <SidebarToggle /> : <>{logo}<SidebarToggle className="ml-auto" /></>}</SidebarHeader>
+    <SidebarContent>
+      <SidebarGroup label="Workspace">
+        <SidebarItem href="/home" icon={<Home />} isActive>Home</SidebarItem>
+      </SidebarGroup>
+    </SidebarContent>
+    <SidebarFooter>…</SidebarFooter>
+  </Sidebar>
+</SidebarProvider>`,
+  },
+  [
+    {
+      name: "Expanded",
+      description: "32px rows 2px apart, groups 24px apart; select an item to slide the active background between rows.",
+      render: () => (
+        <Frame>
+          <Nav />
+        </Frame>
+      ),
+      code: `const [active, setActive] = useState("home");
+<SidebarGroup label="Workspace">
+  <SidebarItem onPress={() => setActive("home")} icon={<Home />} isActive={active === "home"}>Home</SidebarItem>
+  <SidebarItem onPress={() => setActive("inbox")} icon={<Inbox />} badge={4} isActive={active === "inbox"}>Inbox</SidebarItem>
+</SidebarGroup>`,
+    },
+    {
+      name: "Icon rail",
+      description: "48px rail: icons only, labels as right-hand tooltips (and still in the accessible name). Click Admin to peek.",
+      render: () => (
+        <Frame>
+          <RailNav />
+        </Frame>
+      ),
+      code: `<SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>
+  <Sidebar aria-label="Main">…</Sidebar>
+</SidebarProvider>`,
+    },
+    {
+      name: "Mobile",
+      description: "Below 768px the sidebar is a sheet: place SidebarTrigger in your header.",
+      render: () => (
+        <Frame>
+          <SidebarProvider>
+            <div className="flex min-w-0 flex-1 flex-col">
+              <div className="flex h-12 items-center gap-2 border-b border-border px-2">
+                <SidebarTrigger className="inline-flex" />
+                <span className="text-body font-semibold">Acme</span>
+              </div>
+              <div className="flex min-h-0 flex-1">
+                <NavContents />
+              </div>
+            </div>
+          </SidebarProvider>
+        </Frame>
+      ),
+      code: `<SidebarProvider>
+  <div className="flex h-12 items-center gap-2 border-b border-border px-2">
+    <SidebarTrigger className="inline-flex" />
+    <span>Acme</span>
+  </div>
+  <Sidebar aria-label="Main">
+    <Brand />
+    <SidebarContent>…</SidebarContent>
+  </Sidebar>
+</SidebarProvider>`,
+    },
+    {
+      name: "Framework links",
+      description: "Use asChild to render your router's link (e.g. Next's Link for prefetching) with item styles.",
+      render: () => (
+        <Frame>
+          <SidebarProvider>
+            <Sidebar aria-label="Example">
+              <SidebarContent>
+                <SidebarGroup label="Workspace">
+                  <SidebarItem asChild icon={<Home />} isActive>
+                    <a href="#home">Home</a>
+                  </SidebarItem>
+                  <SidebarItem asChild icon={<Inbox />}>
+                    <a href="#inbox">Inbox</a>
+                  </SidebarItem>
+                </SidebarGroup>
+              </SidebarContent>
+            </Sidebar>
+          </SidebarProvider>
+        </Frame>
+      ),
+      code: `// Link = your router's link component (Next, React Router, …)
+<SidebarItem asChild icon={<FolderKanban />} isActive={pathname.startsWith("/projects")}>
+  <Link href="/projects">Projects</Link>
+</SidebarItem>`,
+    },
+
+    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<SidebarProvider><Sidebar><SidebarHeader>Workspace</SidebarHeader><SidebarContent><SidebarGroup label="Work"><SidebarSection label="Drafts"><SidebarItem href="/drafts">All drafts</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>), code: "<SidebarProvider><Sidebar><SidebarHeader>Workspace</SidebarHeader><SidebarContent><SidebarGroup label=\"Work\"><SidebarSection label=\"Drafts\"><SidebarItem href=\"/drafts\">All drafts</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>" },
+  ],
+);

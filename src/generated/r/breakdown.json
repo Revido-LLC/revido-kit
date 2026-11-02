@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breakdown",
+  "type": "registry:ui",
+  "title": "Breakdown",
+  "description": "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "amount",
+    "data-table",
+    "property-grid",
+    "stat-group"
+  ],
+  "files": [
+    {
+      "path": "components/breakdown.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/breakdown\nimport { Breakdown, Amount } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Breakdown aria-label=\"Calculation\" lines={[{ id: \"a\", label: \"Delivered\", value: <Amount value={92} /> }, { id: \"b\", label: \"Goal\", operator: \"minus\", value: <Amount value={110} /> }]} result={{ id: \"r\", label: \"Balance\", value: <Amount value={-18} signDisplay=\"exceptZero\" tone=\"sign\" /> }} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/breakdown",
+    "import": "import { Breakdown } from \"@revido-llc/kit\";"
+  }
+}

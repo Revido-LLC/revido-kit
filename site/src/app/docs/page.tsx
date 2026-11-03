@@ -3,23 +3,31 @@ export default function Docs() {
     <a href="/" className="document-back">← Revido Kit</a>
     <div className="document-head"><span>GETTING STARTED</span><h1>Make it yours.</h1><p>Revido Kit brings together React components, design tokens, and themes.</p></div>
     <div className="doc-panel">
-      <h2>Install</h2>
-      <p>The public package is being prepared. Once it is released, install it from npm:</p>
-      <pre><code>npm install @revido-llc/kit</code></pre>
-      <p>Revido Kit uses React 19 and Tailwind CSS v4. Its Next.js adapter is optional.</p>
-      <h2>Add styles</h2>
+      <h2>Before you start</h2>
+      <p>The public package is being prepared. After the npm release, select a published version and install it in your React application:</p>
+      <pre><code>npm install --save-exact @revido-llc/kit@&lt;version&gt;</code></pre>
+      <p>The Kit uses React 19, Tailwind CSS v4, <code>lucide-react</code> and <code>motion</code>. Next.js is optional and is needed for the Next.js adapter. The editor is a separate optional entry point.</p>
+      <h2>1. Add styles</h2>
       <p>Import Tailwind and the Kit styles once in your global stylesheet:</p>
-      <pre><code>{`@import "tailwindcss";\n@import "@revido-llc/kit/css";\n@import "@revido-llc/kit/css/fonts.css";`}</code></pre>
-      <p>For Next.js, use the Kit&apos;s Next font adapter instead of the fonts stylesheet.</p>
-      <h2>Wrap your app</h2>
-      <p>Use KitProvider for router integration and motion. For Next.js App Router, use NextKitProvider from <code>@revido-llc/kit/next</code>.</p>
-      <pre><code>{`import { KitProvider, Button } from "@revido-llc/kit";\n\n<KitProvider>\n  <Button>Get started</Button>\n</KitProvider>`}</code></pre>
+      <pre><code>{`@import "tailwindcss";\n@import "@revido-llc/kit/css";`}</code></pre>
+      <p>The Kit stylesheet includes its tokens, theme and source scanning. For dark mode, put the <code>dark</code> class on the document&apos;s <code>html</code> element.</p>
+      <h2>2. Load the font</h2>
+      <p>For Next.js, load the Kit&apos;s self-hosted Inter font in the root layout:</p>
+      <pre><code>{`import { revidoFont } from "@revido-llc/kit/next/font";\n\n<html className={revidoFont.variable}>\n  {/* Your application */}\n</html>`}</code></pre>
+      <p>For other React setups, import the font stylesheet in your global CSS instead:</p>
+      <pre><code>{`@import "@revido-llc/kit/css/fonts.css";`}</code></pre>
+      <h2>3. Wrap your app</h2>
+      <p>The provider connects Kit navigation to your router and sets up motion. For Next.js App Router, wrap your application with the adapter:</p>
+      <pre><code>{`import { NextKitProvider } from "@revido-llc/kit/next";\n\n<NextKitProvider>{children}</NextKitProvider>`}</code></pre>
+      <p>For other React apps, use <code>KitProvider</code>. Pass its <code>navigate</code> callback to use your router for links and buttons with an <code>href</code>.</p>
+      <pre><code>{`import { KitProvider } from "@revido-llc/kit";\n\n<KitProvider navigate={(href) => router.push(href)}>\n  {children}\n</KitProvider>`}</code></pre>
+      <h2>4. Use a component</h2>
+      <pre><code>{`import { Button } from "@revido-llc/kit";\n\n<Button onPress={() => saveChanges()}>Save changes</Button>`}</code></pre>
+      <p>Use labels for form fields and accessible names for icon-only controls. Each component reference includes its documented keyboard behavior and usage guidance where available.</p>
+      <a href="/components" className="text-link">Browse components ↗</a>
       <h2>Compose a page</h2>
       <p>The page composer uses Kit components and synthetic sample data. The preview is a front-end starting point; connecting it to a production backend is separate work.</p>
       <a href="/build" className="text-link">Explore the composer ↗</a>
-      <h2>Explore components</h2>
-      <p>Browse each component&apos;s preview, examples and usage guidance.</p>
-      <a href="/components" className="text-link">Explore components ↗</a>
     </div>
   </main>;
 }

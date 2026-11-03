@@ -1,2 +1,7 @@
 import registry from '@revido-llc/kit/registry.json';
-export default function ComponentsPage(){return <main className="document"><a href="/" className="document-back">← Revido Kit</a><div className="document-head"><span>THE KIT / COMPONENTS</span><h1>Made to fit together.</h1><p>Explore the components and patterns behind Revido Kit.</p></div><div className="component-grid">{registry.components.map(component=><a className="component-card" href={`/components/${component.slug}`} key={component.slug}><span>{component.category}</span><h2>{component.component}</h2><p>{component.description}</p><strong>Explore component ↗</strong></a>)}</div></main>}
+import { ComponentCatalog } from '../../features/catalog/component-catalog';
+
+export default function ComponentsPage() {
+  const components = registry.components.map(({ slug, component, category, description }) => ({ slug, component, category, description }));
+  return <main className="document"><a href="/" className="document-back">← Revido Kit</a><div className="document-head"><span>THE KIT / COMPONENTS</span><h1>Made to fit together.</h1><p>Explore the components and patterns behind Revido Kit.</p></div><ComponentCatalog components={components}/></main>;
+}

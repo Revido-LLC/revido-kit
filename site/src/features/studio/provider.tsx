@@ -34,7 +34,14 @@ export function StudioProvider({children}:{children:React.ReactNode}){
      if(abort.signal.aborted)return;
      const active=await loadStudio(container,manifest,{mode:'embedded',seedId:'projects',prompt:draft.current});
      if(abort.signal.aborted){unloadStudio(container);return}
-     owned=active;controller.current=active;active.setMode(activeMode.current);active.setPrompt(draft.current);setMounted(true);setGenerationAvailable(Boolean(health&&typeof health==='object'&&'generationEnabled' in health&&health.generationEnabled===true&&active.snapshot().phase!=='unavailable'));return;
+     const healthReady=Boolean(health&&typeof health==='object'&&'generationEnabled' in health&&health.generationEnabled===true);
+     if(healthReady !== (active.snapshot().phase!=='unavailable')){
+      // The studio checks readiness independently during mount. Inconsistent
+      // results can be transient and must not leave a stale controller cached.
+      unloadStudio(container);
+      throw new Error('Studio unavailable');
+     }
+     owned=active;controller.current=active;active.setMode(activeMode.current);active.setPrompt(draft.current);setMounted(true);setGenerationAvailable(healthReady);return;
     }catch{
      if(abort.signal.aborted)return;
      if(attempt===2){setError('The builder could not connect. Refresh the page to try again.');return}

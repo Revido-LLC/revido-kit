@@ -1,6 +1,6 @@
 'use client';
 
-import {Badge, StatCard} from '@revido-llc/kit';
+import {Avatar, Badge, Button, Card, Link, StatCard} from '@revido-llc/kit';
 import {useRouter} from 'next/navigation';
 import {useStudio} from '../../features/studio/provider';
 import styles from './examples.module.css';
@@ -23,19 +23,19 @@ export default function Examples(){
     <div className={styles.gallery}>
       {examples.map(example=><article className={styles.example} key={example.id}>
         <div className={`${styles.canvas} ${styles[example.id]}`}>
-          <div className={styles.window} aria-label={`${example.title} example preview`}>
+          <Card className={styles.window} aria-label={`${example.title} example preview`}>
             <div className={styles.windowBar}><span className={styles.dots} aria-hidden="true"><i/><i/><i/></span><span>WORKSPACE / {example.category}</span><span>✦</span></div>
             <div className={styles.previewBody}>
               <div className={styles.previewHeading}><div><span className={styles.previewOverline}>OVERVIEW</span><h3>{example.title}</h3></div><Badge size="sm" tone="neutral">Sample</Badge></div>
               <div className={styles.metric}><StatCard label={example.metric} value={example.value} detail={example.detail}/></div>
               <div className={styles.listTitle}><strong>{example.id==='billing'?'Recent invoices':example.id==='clients'?'Your clients':'Recent projects'}</strong><span>Sample data</span></div>
-              <div className={styles.list}>{example.rows.map(([name,status])=><div className={styles.row} key={name}><span className={styles.rowIcon} aria-hidden="true">{name[0]}</span><strong>{name}</strong><Badge size="sm" tone={status==='Paid'?'success':status==='In progress'?'primary':'neutral'}>{status}</Badge></div>)}</div>
+              <div className={styles.list}>{example.rows.map(([name,status])=><div className={styles.row} key={name}><Avatar name={name} shape="company" size="md"/><strong>{name}</strong><Badge size="sm" tone={status==='Paid'?'success':status==='In progress'?'primary':'neutral'}>{status}</Badge></div>)}</div>
             </div>
-          </div>
+          </Card>
         </div>
-        <div className={styles.exampleInfo}><div><span className={styles.exampleMeta}>{example.number} / {example.category}</span><h2>{example.title}</h2><p>{example.description}</p></div><button className={styles.start} type="button" onClick={()=>start(example.prompt)} aria-label={`Start with ${example.title}`}>Start with this idea <span aria-hidden="true">↗</span></button></div>
+        <div className={styles.exampleInfo}><div><span className={styles.exampleMeta}>{example.number} / {example.category}</span><h2>{example.title}</h2><p>{example.description}</p></div><Button variant="outline" className={styles.start} onPress={()=>start(example.prompt)} aria-label={`Start with ${example.title}`}>Start with this idea <span aria-hidden="true">↗</span></Button></div>
       </article>)}
     </div>
-    <div className={styles.bottom}><div><span className={styles.eyebrow}>MAKE SOMETHING YOURS</span><h2>Start with a page.<br/>Make it your own.</h2><p>These are curated examples using sample data. Starting an idea opens the composer with a suggested prompt; it won&apos;t generate a page until you choose to.</p></div><a href="/components">Explore the components <span aria-hidden="true">↗</span></a></div>
+    <div className={styles.bottom}><div><span className={styles.eyebrow}>MAKE SOMETHING YOURS</span><h2>Start with a page.<br/>Make it your own.</h2><p>These are curated examples using sample data. Starting an idea opens the composer with a suggested prompt; it won&apos;t generate a page until you choose to.</p></div><Link href="/components">Explore the components <span aria-hidden="true">↗</span></Link></div>
   </main>
 }

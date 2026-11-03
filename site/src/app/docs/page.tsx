@@ -1,8 +1,9 @@
+import {Card, Link} from '@revido-llc/kit';
 export default function Docs() {
   return <main className="document">
-    <a href="/" className="document-back">← Revido Kit</a>
+    <Link href="/" className="document-back">← Revido Kit</Link>
     <div className="document-head"><span>GETTING STARTED</span><h1>Make it yours.</h1><p>Revido Kit brings together React components, design tokens, and themes.</p></div>
-    <div className="doc-panel">
+    <Card className="doc-panel">
       <h2>Before you start</h2>
       <p>The public package is being prepared. After the npm release, select a published version and install it in your React application:</p>
       <pre><code>npm install --save-exact @revido-llc/kit@&lt;version&gt;</code></pre>
@@ -24,10 +25,10 @@ export default function Docs() {
       <h2>4. Use a component</h2>
       <pre><code>{`import { Button } from "@revido-llc/kit";\n\n<Button onPress={() => saveChanges()}>Save changes</Button>`}</code></pre>
       <p>Use labels for form fields and accessible names for icon-only controls. Each component reference includes its documented keyboard behavior and usage guidance where available.</p>
-      <a href="/components" className="text-link">Browse components ↗</a>
+      <Link href="/components" className="text-link">Browse components ↗</Link>
       <h2>Compose a page</h2>
       <p>The page composer uses Kit components and synthetic sample data. The preview is a front-end starting point; connecting it to a production backend is separate work.</p>
-      <a href="/build" className="text-link">Explore the composer ↗</a>
-    </div>
+      <Link href="/build" className="text-link">Explore the composer ↗</Link>
+    </Card>
   </main>;
 }

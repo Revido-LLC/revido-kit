@@ -26,7 +26,7 @@ export default function Examples(){
           <div className={styles.window} aria-label={`${example.title} example preview`}>
             <div className={styles.windowBar}><span className={styles.dots} aria-hidden="true"><i/><i/><i/></span><span>WORKSPACE / {example.category}</span><span>✦</span></div>
             <div className={styles.previewBody}>
-              <div className={styles.previewHeading}><div><span className={styles.previewOverline}>OVERVIEW</span><h3>{example.title}</h3></div><Badge size="sm" tone="success">Live</Badge></div>
+              <div className={styles.previewHeading}><div><span className={styles.previewOverline}>OVERVIEW</span><h3>{example.title}</h3></div><Badge size="sm" tone="neutral">Sample</Badge></div>
               <div className={styles.metric}><StatCard label={example.metric} value={example.value} detail={example.detail}/></div>
               <div className={styles.listTitle}><strong>{example.id==='billing'?'Recent invoices':example.id==='clients'?'Your clients':'Recent projects'}</strong><span>Sample data</span></div>
               <div className={styles.list}>{example.rows.map(([name,status])=><div className={styles.row} key={name}><span className={styles.rowIcon} aria-hidden="true">{name[0]}</span><strong>{name}</strong><Badge size="sm" tone={status==='Paid'?'success':status==='In progress'?'primary':'neutral'}>{status}</Badge></div>)}</div>

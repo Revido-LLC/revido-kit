@@ -13,3 +13,4 @@
 :global(.dark) .appPreview :global(.side-item.active) { background:var(--primary-subtle); color:var(--primary-text); }
 .mobile :global(.sidebar) { display:none; }
 .mobile .metrics { grid-template-columns:1fr; }
+.promptLabel { display:block; margin-bottom:0.625rem; }

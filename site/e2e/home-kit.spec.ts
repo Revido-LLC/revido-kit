@@ -32,3 +32,12 @@ test('the Kit preview follows light and dark themes', async ({page})=>{
   const dark=await preview.evaluate(element=>getComputedStyle(element).backgroundColor);
   expect(dark).not.toEqual(light);
 });
+
+test('composer controls retain Kit form and action styling', async ({page})=>{
+  await page.goto('/');
+  const prompt=page.getByLabel('What page do you want to build?');
+  await expect(prompt).toHaveCSS('border-top-width','1px');
+  const button=page.getByRole('button',{name:'Generate a page'});
+  await expect(button).toHaveCSS('border-radius','9999px');
+  await expect(button).toBeDisabled();
+});

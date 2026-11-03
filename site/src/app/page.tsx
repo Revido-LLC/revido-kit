@@ -2,7 +2,7 @@
 
 import {useState} from 'react';
 import {
-  Avatar, Badge, Button, DataTable, SegmentedControl, StatCard,
+  Avatar, Badge, Button, DataTable, Label, Link, SegmentedControl, StatCard,
   Tab, TabList, TabPanel, Tabs, Textarea, createDataTableColumnHelper,
 } from '@revido-llc/kit';
 import {Monitor, Smartphone} from 'lucide-react';
@@ -43,10 +43,10 @@ export default function Home() {
       <Badge tone="primary" className={styles.eyebrow}>{positioning.eyebrow}</Badge>
       <h1>Beautiful components.<br/><span>Pages you can make your own.</span></h1>
       <p>{positioning.description}</p>
-      <a className="text-link" href="/components">Explore components <span>↗</span></a>
+      <Link href="/components">Explore components <span aria-hidden="true">↗</span></Link>
     </div>
     <div className="composer">
-      <label htmlFor="prompt">What page do you want to build?</label>
+      <Label htmlFor="prompt" className={styles.promptLabel}>What page do you want to build?</Label>
       <div className="prompt-row">
         <Textarea id="prompt" value={prompt} onChange={event=>updatePrompt(event.target.value)} placeholder="A client dashboard with project progress, invoices, and recent activity"/>
         <Button disabled={!generationAvailable} onPress={submit} title={generationAvailable ? undefined : 'The page composer is being connected'}>{positioning.submit} <span aria-hidden="true">↗</span></Button>
@@ -79,7 +79,7 @@ export default function Home() {
       <div className="stage-bottom"><span>✳ &nbsp; Built with Revido Kit</span><span>Explore what’s possible &nbsp; ↗</span></div>
     </div>
   </section>
-  <section className="intro"><div><span className="section-number">01 / THE KIT</span><h2>Everything you need<br/><em>to make it yours.</em></h2></div><div><p>Thoughtful foundations for the details that matter. Explore real components, bring ideas together, and build something people love to use.</p><a href="/components" className="text-link">Browse the kit ↗</a></div></section>
-  <section className="features"><article><span>01</span><h3>Explore components</h3><p>Discover the building blocks behind every interface.</p><a href="/components">Browse components ↗</a></article><article><span>02</span><h3>Start with a page</h3><p>See complete interfaces made with the same kit.</p><a href="/examples">Explore examples ↗</a></article><article><span>03</span><h3>Make it yours</h3><p>Install the kit and bring your idea into React.</p><a href="/docs">Read the docs ↗</a></article></section>
+  <section className="intro"><div><span className="section-number">01 / THE KIT</span><h2>Everything you need<br/><em>to make it yours.</em></h2></div><div><p>Thoughtful foundations for the details that matter. Explore real components, bring ideas together, and build something people love to use.</p><Link href="/components">Browse the kit <span aria-hidden="true">↗</span></Link></div></section>
+  <section className="features"><article><span>01</span><h3>Explore components</h3><p>Discover the building blocks behind every interface.</p><Link href="/components">Browse components <span aria-hidden="true">↗</span></Link></article><article><span>02</span><h3>Start with a page</h3><p>See complete interfaces made with the same kit.</p><Link href="/examples">Explore examples <span aria-hidden="true">↗</span></Link></article><article><span>03</span><h3>Make it yours</h3><p>Install the kit and bring your idea into React.</p><Link href="/docs">Read the docs <span aria-hidden="true">↗</span></Link></article></section>
   </main>;
 }

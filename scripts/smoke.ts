@@ -190,8 +190,10 @@ function nodeChecks(nextDir: string, viteDir: string) {
 
 function main() {
   console.log(`[kit smoke] working in ${TMP}`);
-  run("pnpm", ["pack", "--pack-destination", TMP], { cwd: KIT });
-  const tgz = join(TMP, readdirSync(TMP).find((f) => f.endsWith(".tgz"))!);
+  const index = process.argv.indexOf("--tarball");
+  if (index !== -1 && (!process.argv[index + 1] || process.argv[index + 1]!.startsWith("--"))) throw new Error("--tarball requires a path");
+  if (index === -1) run("pnpm", ["pack", "--pack-destination", TMP], { cwd: KIT });
+  const tgz = index === -1 ? join(TMP, readdirSync(TMP).find((f) => f.endsWith(".tgz"))!) : resolve(process.argv[index + 1]!);
   checkTarball(tgz);
 
   const nextDir = stageFixture("next", tgz);

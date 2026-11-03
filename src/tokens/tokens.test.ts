@@ -28,6 +28,17 @@ describe("token definitions", () => {
     for (const t of tokens.filter((x) => x.type === "color")) expect(t.dark, t.name).toBeDefined();
   });
 
+  it("composites every soft badge tint over an opaque surface in both themes", () => {
+    for (const tone of ["neutral", "primary", "success", "warning", "danger", "info"]) {
+      const token = tokens.find((entry) => entry.name === `badge-${tone}`);
+      expect(token, tone).toBeDefined();
+      for (const mode of ["light", "dark"] as const) {
+        const value = token![mode]!;
+        expect(value).toMatch(/^color-mix\(in srgb, oklch\([\d. ]+\) [\d.]+%, oklch\([\d. ]+\)\)$/);
+      }
+    }
+  });
+
   it("point deprecated tokens at a real replacement", () => {
     const names = new Set(tokens.map((t) => t.name));
     for (const t of tokens.filter((x) => x.deprecated)) expect(names.has(t.deprecated!), t.name).toBe(true);

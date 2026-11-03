@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertTriangle, Check, Clock, Info, Sparkles, XCircle, type LucideIcon } from "lucide-react";
+import { AlertTriangle, Bell, Check, Clock, Info, Sparkles, XCircle, type LucideIcon } from "lucide-react";
+import { Button } from "../button/button";
 import { ExampleMatrix } from "../../lib/example-matrix";
 import { defineExamples } from "../../lib/examples";
 import { Badge, BADGE_TONES, BADGE_VARIANTS, type BadgeTone } from "./badge";
@@ -45,13 +46,13 @@ export const { meta, examples } = defineExamples(
       "Long text — keep it to one or two words.",
     ],
     tokens: [
-      "primary-subtle",
+      "badge-neutral",
+      "badge-primary",
       "primary-text",
-      "success-subtle",
-      "warning-subtle",
-      "destructive-subtle",
-      "info-subtle",
-      "background-active",
+      "badge-success",
+      "badge-warning",
+      "badge-danger",
+      "badge-info",
       "radius-pill",
     ],
     related: ["StatusLabel", "Kbd"],
@@ -129,6 +130,24 @@ export const { meta, examples } = defineExamples(
       code: `<Badge tone="success"><Check aria-hidden />Approved</Badge>
 <Badge tone="warning" variant="outline"><AlertTriangle aria-hidden />Due soon</Badge>
 <Badge size="sm" tone="info"><Info aria-hidden />Sent</Badge>`,
+    },
+    {
+      name: "Notification counts",
+      description: "Soft fills are opaque, so the bell cannot show through an overlapping count. The button announces the unread count; the badge is decorative.",
+      render: () => (
+        <div className="flex items-center gap-6 p-2">
+          {(["primary", "danger"] as const).map((tone) => (
+            <Button key={tone} variant="ghost" size="icon-sm" className="relative" aria-label={tone === "danger" ? "Notifications (99+ unread, critical)" : "Notifications (62 unread)"}>
+              <Bell aria-hidden />
+              <Badge size="sm" tone={tone} className="absolute -top-1 -right-1" aria-hidden="true">{tone === "danger" ? "99+" : "62"}</Badge>
+            </Button>
+          ))}
+        </div>
+      ),
+      code: `<Button variant="ghost" size="icon-sm" className="relative" aria-label="Notifications (62 unread)">
+  <Bell aria-hidden />
+  <Badge size="sm" tone="primary" className="absolute -top-1 -right-1" aria-hidden="true">62</Badge>
+</Button>`,
     },
     {
       name: "In a row",

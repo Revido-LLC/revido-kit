@@ -11,12 +11,12 @@ export type BadgeVariant = (typeof BADGE_VARIANTS)[number];
 export type BadgeSize = "sm" | "md";
 
 const SOFT: Record<BadgeTone, string> = {
-  neutral: "bg-background-active text-foreground-secondary",
-  primary: "bg-primary-subtle text-primary-text",
-  success: "bg-success-subtle text-success",
-  warning: "bg-warning-subtle text-warning",
-  danger: "bg-destructive-subtle text-destructive",
-  info: "bg-info-subtle text-info",
+  neutral: "bg-badge-neutral text-foreground-secondary",
+  primary: "bg-badge-primary text-primary-text",
+  success: "bg-badge-success text-success",
+  warning: "bg-badge-warning text-warning",
+  danger: "bg-badge-danger text-destructive",
+  info: "bg-badge-info text-info",
 };
 
 const OUTLINE: Record<BadgeTone, string> = {

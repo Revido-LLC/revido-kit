@@ -102,6 +102,39 @@ test("dark mode switches the tokens", async ({ page }) => {
   expect(await bg(page, "probe-background")).not.toBe(light);
 });
 
+test("notification count surfaces are opaque and readable in both themes", async ({ page }) => {
+  for (const dark of [false, true]) {
+    await page.evaluate((value) => document.documentElement.classList.toggle("dark", value), dark);
+    const results = await page.getByTestId("notification-counts").locator('[data-slot="badge"]').evaluateAll((badges) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 1;
+      const context = canvas.getContext("2d")!;
+      const rgba = (color: string) => {
+        context.clearRect(0, 0, 1, 1);
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+        return [...context.getImageData(0, 0, 1, 1).data];
+      };
+      const luminance = (channels: number[]) => channels.slice(0, 3).map((byte) => {
+        const value = byte / 255;
+        return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+      }).reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index]!, 0);
+      return badges.map((badge) => {
+        const style = getComputedStyle(badge);
+        const fill = rgba(style.backgroundColor);
+        const foreground = luminance(rgba(style.color));
+        const background = luminance(fill);
+        return { tone: badge.getAttribute("data-tone"), alpha: fill[3], contrast: (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05) };
+      });
+    });
+    expect(results).toHaveLength(6);
+    for (const result of results) {
+      expect(result.alpha, `${dark ? "dark" : "light"} ${result.tone}`).toBe(255);
+      expect(result.contrast, `${dark ? "dark" : "light"} ${result.tone}`).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});
+
 test("Inter loads with the Revido stylistic features", async ({ page }) => {
   const font = await page.evaluate(async () => {
     await document.fonts.ready;

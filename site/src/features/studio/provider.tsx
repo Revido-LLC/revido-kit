@@ -22,17 +22,26 @@ export function StudioProvider({children}:{children:React.ReactNode}){
  useEffect(()=>{
   try{const stored=JSON.parse(sessionStorage.getItem('revido-kit-draft')??'null') as {prompt?:unknown;expiresAt?:unknown}|null;if(stored&&typeof stored.prompt==='string'&&typeof stored.expiresAt==='number'&&stored.expiresAt>Date.now()){draft.current=stored.prompt;setPromptState(stored.prompt)}}catch{/* Storage is optional. */}
   const abort=new AbortController();const container=document.createElement('div');host.current=container;(currentSlot.current??parking.current)?.append(container);let owned:StudioController|null=null;const fork=()=>router.push('/build');container.addEventListener('revido:fork',fork);
-  async function init(){try{
-   const [manifestResponse,healthResponse]=await Promise.all([fetch('/api/studio-manifest',{signal:abort.signal}),fetch('/api/health',{signal:abort.signal}).catch(()=>null)]);
-   if(!manifestResponse.ok)return;
-   const health:unknown=healthResponse?.ok?await healthResponse.json():null;
-   const manifest=parseStudioManifest(await manifestResponse.json(),kitPackage.version);
-   if(abort.signal.aborted)return;
-   const active=await loadStudio(container,manifest,{mode:'embedded',seedId:'projects',prompt:draft.current});
-   if(abort.signal.aborted){unloadStudio(container);return}
-   owned=active;controller.current=active;active.setMode(activeMode.current);active.setPrompt(draft.current);setMounted(true);
-   setGenerationAvailable(Boolean(health&&typeof health==='object'&&'generationEnabled' in health&&health.generationEnabled===true&&active.snapshot().phase!=='unavailable'));
-  }catch{ /* A missing studio must never prevent browsing the Kit. */ }}
+  async function init(){
+   // Startup may race a local Worker restart or a briefly unavailable asset.
+   // Retry boundedly; never enable generation without both ready signals.
+   for(let attempt=0;attempt<3&&!abort.signal.aborted;attempt++){
+    try{
+     const [manifestResponse,healthResponse]=await Promise.all([fetch('/api/studio-manifest',{signal:abort.signal}),fetch('/api/health',{signal:abort.signal})]);
+     if(!manifestResponse.ok||!healthResponse.ok)throw new Error('Studio unavailable');
+     const health:unknown=await healthResponse.json();
+     const manifest=parseStudioManifest(await manifestResponse.json(),kitPackage.version);
+     if(abort.signal.aborted)return;
+     const active=await loadStudio(container,manifest,{mode:'embedded',seedId:'projects',prompt:draft.current});
+     if(abort.signal.aborted){unloadStudio(container);return}
+     owned=active;controller.current=active;active.setMode(activeMode.current);active.setPrompt(draft.current);setMounted(true);setGenerationAvailable(Boolean(health&&typeof health==='object'&&'generationEnabled' in health&&health.generationEnabled===true&&active.snapshot().phase!=='unavailable'));return;
+    }catch{
+     if(abort.signal.aborted)return;
+     if(attempt===2){setError('The builder could not connect. Refresh the page to try again.');return}
+     await new Promise<void>(resolve=>{const timer=setTimeout(resolve,1000);abort.signal.addEventListener('abort',()=>{clearTimeout(timer);resolve()},{once:true})});
+    }
+   }
+  }
   void init();return ()=>{abort.abort();container.removeEventListener('revido:fork',fork);if(owned)unloadStudio(container);if(controller.current===owned)controller.current=null;container.remove();if(host.current===container)host.current=null};
  },[router]);
  return <Context.Provider value={{theme,toggleTheme,mounted,generationAvailable,prompt,error,setPrompt,submit,attach,park}}>{children}<div ref={parking} hidden/></Context.Provider>;

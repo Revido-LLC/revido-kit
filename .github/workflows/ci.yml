@@ -2,7 +2,7 @@ name: Kit checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, staging]
 permissions:
   contents: read
 concurrency:
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   package-contract:
-    if: vars.CI_CELESTO_ENABLED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.event_name == 'push' && vars.CI_CELESTO_ENABLED == 'true'
     runs-on: [self-hosted, celesto-micro]
     timeout-minutes: 5
     steps:
@@ -24,7 +24,7 @@ jobs:
       - name: Validate standalone package and private runner policy
         run: node --test scripts/ci-policy.test.mjs
   package:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'push'
     runs-on: boat-large
     timeout-minutes: 25
     steps:
@@ -44,3 +44,40 @@ jobs:
       - run: pnpm --filter @revido-kit/playground build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm smoke
+  fork-package:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: node --test scripts/ci-policy.test.mjs
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm --filter @revido-kit/playground build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm smoke
+  kit-checks:
+    if: always()
+    needs: [package, fork-package, package-contract]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check applicable jobs
+        env:
+          TRUSTED_RESULT: ${{ needs.package.result }}
+          FORK_RESULT: ${{ needs.fork-package.result }}
+          CONTRACT_RESULT: ${{ needs.package-contract.result }}
+        run: |
+          if { [ "$TRUSTED_RESULT" = success ] && [ "$FORK_RESULT" = skipped ]; } || { [ "$TRUSTED_RESULT" = skipped ] && [ "$FORK_RESULT" = success ]; }; then
+            case "$CONTRACT_RESULT" in success|skipped) exit 0 ;; esac
+          fi
+          exit 1

@@ -4,6 +4,7 @@ import kitPackage from '@revido-llc/kit/package.json';
 import { parseStudioManifest } from './contract';
 import { loadStudio, unloadStudio, type StudioController } from './load-studio';
 import {useRouter} from 'next/navigation';
+import {composeErrorMessage} from './errors';
 type Mode='embedded'|'workspace'|'share';
 type StudioContextValue = {theme:'light'|'dark'; toggleTheme:()=>void; mounted:boolean; generationAvailable:boolean; prompt:string; error:string; setPrompt:(value:string)=>void; submit:()=>void; attach:(slot:HTMLElement,mode:Mode)=>void; park:()=>void};
 const Context=createContext<StudioContextValue|null>(null);
@@ -17,7 +18,7 @@ export function StudioProvider({children}:{children:React.ReactNode}){
  const setPrompt=useCallback((value:string)=>{draft.current=value;setPromptState(value);controller.current?.setPrompt(value);try{sessionStorage.setItem('revido-kit-draft',JSON.stringify({prompt:value,expiresAt:Date.now()+300000}))}catch{/* Browsing works without storage. */}},[]);
  const attach=useCallback((slot:HTMLElement,mode:Mode)=>{activeMode.current=mode;controller.current?.setMode(mode);currentSlot.current=slot;if(host.current&&host.current.parentElement!==slot)slot.append(host.current)},[]);
  const park=useCallback(()=>{currentSlot.current=null;if(host.current&&parking.current)parking.current.append(host.current)},[]);
- const submit=useCallback(()=>{setError('');void controller.current?.submit().catch(()=>setError('Generation is temporarily unavailable. Your prompt is still here.'))},[]);
+ const submit=useCallback(()=>{setError('');void controller.current?.submit().catch(error=>setError(composeErrorMessage(error)))},[]);
  useEffect(()=>{
   try{const stored=JSON.parse(sessionStorage.getItem('revido-kit-draft')??'null') as {prompt?:unknown;expiresAt?:unknown}|null;if(stored&&typeof stored.prompt==='string'&&typeof stored.expiresAt==='number'&&stored.expiresAt>Date.now()){draft.current=stored.prompt;setPromptState(stored.prompt)}}catch{/* Storage is optional. */}
   const abort=new AbortController();const container=document.createElement('div');host.current=container;(currentSlot.current??parking.current)?.append(container);let owned:StudioController|null=null;const fork=()=>router.push('/build');container.addEventListener('revido:fork',fork);

@@ -11,6 +11,7 @@ export default function Build(){
       <span>PAGE COMPOSER</span>
       <h1>Make a page your own.</h1>
       <p>Compose a page with Revido Kit and sample data.</p>
+      <p>This early preview allows up to three generation or edit attempts per session each UTC day.</p>
       <div className="build-composer">
         <Label htmlFor="build-prompt">What page do you want to build?</Label>
         <Textarea id="build-prompt" value={prompt} onChange={event=>setPrompt(event.target.value)} />

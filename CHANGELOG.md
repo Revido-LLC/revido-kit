@@ -1,5 +1,11 @@
 # @revido-llc/kit
 
+## 0.3.2
+
+### Patch Changes
+
+- 1afc8ad: Give soft Badge fills opaque, theme-derived surfaces so notification counts hide the bell beneath them. Preserve the Badge API, tone contrast, and intentional outline/dot transparency. Add an overlapping-count example and opacity/contrast regression coverage.
+
 ## 0.3.1
 
 ### Patch Changes

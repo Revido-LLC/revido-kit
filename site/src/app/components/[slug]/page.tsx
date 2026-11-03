@@ -1,0 +1,5 @@
+import { notFound } from 'next/navigation';
+import registry from '@revido-llc/kit/registry.json';
+export const dynamicParams = false;
+export function generateStaticParams(){return registry.components.map(component=>({slug:component.slug}))}
+export default async function ComponentPage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const component=registry.components.find(item=>item.slug===slug);if(!component)notFound();return <main className="document"><a href="/components" className="document-back">← All components</a><div className="document-head"><span>{component.category} / {component.status}</span><h1>{component.component}</h1><p>{component.description}</p></div><div className="doc-panel"><h2>When to use</h2><ul>{component.whenToUse.map(item=><li key={item}>{item}</li>)}</ul><h2>Import</h2><pre><code>{`import { ${component.component} } from '@revido-llc/kit';`}</code></pre><h2>Examples</h2>{component.examples.map(example=><section key={example.name}><h3>{example.name}</h3>{'description' in example && example.description && <p>{example.description}</p>}<pre><code>{example.code}</code></pre></section>)}</div></main>}

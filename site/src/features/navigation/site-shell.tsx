@@ -15,10 +15,10 @@ export function SiteShell({children}:{children:React.ReactNode}) {
   const {theme,toggleTheme}=useStudio();
   const [menuOpen,setMenuOpen]=useState(false);
   const pathname=usePathname();
-  const navLinks=links.map(({href,label})=><Link key={href} href={href} aria-current={pathname===href||pathname.startsWith(`${href}/`)?'page':undefined} onPress={()=>setMenuOpen(false)}>{label}</Link>);
+  const navLinks=links.map(({href,label})=><Link variant="subtle" key={href} href={href} aria-current={pathname===href||pathname.startsWith(`${href}/`)?'page':undefined} onPress={()=>setMenuOpen(false)}>{label}</Link>);
   return <div className="site" data-theme={theme}>
     <header className="nav">
-      <Link className="brand" href="/" aria-label="Revido Kit home" onPress={()=>setMenuOpen(false)}><span className="brand-mark" aria-hidden="true">✳</span><span>revido <b>kit</b></span></Link>
+      <Link variant="subtle" className="brand" href="/" aria-label="Revido Kit home" onPress={()=>setMenuOpen(false)}><span className="brand-mark" aria-hidden="true">✳</span><span>revido <b>kit</b></span></Link>
       <nav aria-label="Main navigation">{navLinks}</nav>
       <div className="nav-end">
         <Button variant="ghost" size="icon" className="mobile-menu-toggle" aria-label={menuOpen?'Close navigation':'Open navigation'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onPress={()=>setMenuOpen(open=>!open)}>{menuOpen?'×':'☰'}</Button>
@@ -28,6 +28,6 @@ export function SiteShell({children}:{children:React.ReactNode}) {
       <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-navigation" hidden={!menuOpen}>{navLinks}</nav>
     </header>
     {children}
-    <footer><Link href="/" className="brand">✳ &nbsp;revido kit</Link><span>Made for building, by Revido.</span><a href="https://revido.co">Meet Revido ↗</a></footer>
+    <footer><Link variant="subtle" href="/" className="brand">✳ &nbsp;revido kit</Link><span>Made for building, by Revido.</span><Link variant="subtle" href="https://revido.co">Meet Revido</Link></footer>
   </div>;
 }

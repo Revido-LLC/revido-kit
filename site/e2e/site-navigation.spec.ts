@@ -30,3 +30,12 @@ test('mobile navigation opens, follows a link, and closes',async({page})=>{
   await expect(nav).toBeHidden();
   await expect(page.getByRole('contentinfo')).toHaveCount(1);
 });
+
+test('footer uses the Kit link for safe external navigation',async({page})=>{
+  await page.goto('/');
+  const link=page.getByRole('link',{name:/Meet Revido/});
+  await expect(link).toHaveAttribute('data-slot','link');
+  await expect(link).toHaveAttribute('href','https://revido.co');
+  await expect(link).toHaveAttribute('target','_blank');
+  await expect(link).toHaveAttribute('rel','noopener noreferrer');
+});

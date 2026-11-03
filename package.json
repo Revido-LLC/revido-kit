@@ -1,8 +1,8 @@
 {
   "name": "@revido-llc/kit",
   "version": "0.3.2",
-  "description": "Revido Kit — tokens, themes and React Aria components for Revido-built apps. Tailwind v4; Next.js adapter included.",
-  "license": "UNLICENSED",
+  "description": "Revido Kit \u2014 tokens, themes and React Aria components for Revido-built apps. Tailwind v4; Next.js adapter included.",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/Revido-LLC/revido-kit.git"
@@ -15,7 +15,9 @@
     "dist",
     "fonts",
     "eslint",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "exports": {
     ".": "./src/index.ts",
@@ -59,7 +61,7 @@
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org",
-    "access": "restricted",
+    "access": "public",
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",
     "exports": {

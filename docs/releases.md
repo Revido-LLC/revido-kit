@@ -72,3 +72,7 @@ and uses npm credentials instead of GitHub Packages credentials.
 Imported package history: 172 commits. The final source tree was checked against
 the source snapshot before adapting standalone configuration. The former private
 repository placeholder is retained as a second parent of the extraction commit.
+
+## Public release preparation
+
+The repository is being prepared for public npm distribution. The current release workflow retains its restricted-publication guard and must be replaced and verified before any public publication. Existing GitHub Packages versions remain available for pinned consumers. Do not publish a version until the package contents, public source history, package namespace, and release workflow have been reviewed.

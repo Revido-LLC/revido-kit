@@ -14,9 +14,9 @@ describe('standalone distribution', () => {
     const workspace = await getPackages(new URL('..', import.meta.url).pathname);
     expect(workspace.packages.map((entry) => entry.packageJson.name)).toContain(pkg.name);
   });
-  it('requires private npm publishing and has no monorepo dependency', () => {
+  it('prepares public npm publishing and has no monorepo dependency', () => {
     expect(pkg.publishConfig.registry).toBe('https://registry.npmjs.org');
-    expect(pkg.publishConfig.access).toBe('restricted');
+    expect(pkg.publishConfig.access).toBe('public');
     expect(pkg.repository.url).toBe('https://github.com/Revido-LLC/revido-kit.git');
     expect(JSON.stringify(pkg.devDependencies)).not.toContain('workspace:');
     expect(read('tsconfig.json')).not.toContain('@revido/tsconfig');

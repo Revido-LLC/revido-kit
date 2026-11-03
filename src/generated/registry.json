@@ -637,13 +637,13 @@
       ],
       "keyboard": [],
       "tokens": [
-        "primary-subtle",
+        "badge-neutral",
+        "badge-primary",
         "primary-text",
-        "success-subtle",
-        "warning-subtle",
-        "destructive-subtle",
-        "info-subtle",
-        "background-active",
+        "badge-success",
+        "badge-warning",
+        "badge-danger",
+        "badge-info",
         "radius-pill"
       ],
       "related": [
@@ -718,6 +718,11 @@
           "name": "With icon",
           "description": "Badge has no icon prop: put a Lucide icon before the label. It is sized to 12px automatically; mark it aria-hidden so the label carries the meaning.",
           "code": "<Badge tone=\"success\"><Check aria-hidden />Approved</Badge>\n<Badge tone=\"warning\" variant=\"outline\"><AlertTriangle aria-hidden />Due soon</Badge>\n<Badge size=\"sm\" tone=\"info\"><Info aria-hidden />Sent</Badge>"
+        },
+        {
+          "name": "Notification counts",
+          "description": "Soft fills are opaque, so the bell cannot show through an overlapping count. The button announces the unread count; the badge is decorative.",
+          "code": "<Button variant=\"ghost\" size=\"icon-sm\" className=\"relative\" aria-label=\"Notifications (62 unread)\">\n  <Bell aria-hidden />\n  <Badge size=\"sm\" tone=\"primary\" className=\"absolute -top-1 -right-1\" aria-hidden=\"true\">62</Badge>\n</Button>"
         },
         {
           "name": "In a row",

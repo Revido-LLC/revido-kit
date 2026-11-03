@@ -35,4 +35,15 @@ describe("Badge examples", () => {
     expect(within(matrix).getByText("Small")).toHaveClass("h-5", "text-2xs");
     expect(within(matrix).getByText("Medium")).toHaveClass("h-6", "text-xs");
   });
+
+  it("documents overlapping counts with accessible labels and opaque soft surfaces", () => {
+    render(examples.find((example) => example.name === "Notification counts")!.render());
+    for (const [name, tone] of [["Notifications (62 unread)", "primary"], ["Notifications (99+ unread, critical)", "danger"]]) {
+      const button = screen.getByRole("button", { name });
+      const badge = button.querySelector('[data-slot="badge"]');
+      expect(badge).toHaveClass(`bg-badge-${tone}`);
+      expect(badge).toHaveAttribute("aria-hidden", "true");
+      expect(button.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    }
+  });
 });

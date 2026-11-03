@@ -122,6 +122,17 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     color("primary-hover", "color.primary.hover", a(600), a(400), "Hovered primary fill."),
     color("primary-subtle", "color.primary.subtle", a(500, 0.1), a(500, 0.2), "Tinted accent background (badges, highlights)."),
     color("primary-text", "color.primary.text", a(600), a(300), "Accent-coloured text and links on surfaces (AA)."),
+
+    // Badges can overlap glyphs (notification counts). Keep the soft tint but
+    // composite it over the page surface so the glyph cannot show through.
+    color("badge-neutral", "color.badge.neutral",
+      `color-mix(in srgb, ${n(1000)} 8%, ${n(25)})`,
+      `color-mix(in srgb, ${n(0)} 10%, ${n(950)})`,
+      "Opaque neutral soft badge surface, including overlaid counts."),
+    color("badge-primary", "color.badge.primary",
+      `color-mix(in srgb, ${a(500)} 10%, ${n(25)})`,
+      `color-mix(in srgb, ${a(500)} 20%, ${n(950)})`,
+      "Opaque primary soft badge surface, including notification counts."),
   ];
 
   // ── Feedback ─────────────────────────────────────────────────────────────
@@ -141,6 +152,10 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       // surfaces, so text ON a solid fill flips to near-black there.
       color(`${role}-foreground`, `color.${role}.foreground`, n(0), n(1000),
         `Text on a solid ${role} fill.`),
+      color(`badge-${role === "destructive" ? "danger" : role}`, `color.badge.${role === "destructive" ? "danger" : role}`,
+        `color-mix(in srgb, ${hued(0.6, 0.15, spec.hue)} 10%, ${n(25)})`,
+        `color-mix(in srgb, ${hued(0.65, 0.15, spec.hue)} 18%, ${n(950)})`,
+        `Opaque ${role} soft badge surface, including overlaid counts.`),
     );
   }
 

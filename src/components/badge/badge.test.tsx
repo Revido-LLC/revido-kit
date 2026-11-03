@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { BADGE_VARIANTS, Badge, badgeVariants } from "./badge";
+import { BADGE_TONES, BADGE_VARIANTS, Badge, badgeVariants } from "./badge";
 
 afterEach(cleanup);
 
@@ -13,13 +13,13 @@ describe("Badge", () => {
     expect(badge.getAttribute("data-variant")).toBe("soft");
     expect(badge.getAttribute("data-tone")).toBe("neutral");
     expect(badge.className).toContain("rounded-pill");
-    expect(badge.className).toContain("bg-background-active");
+    expect(badge.className).toContain("bg-badge-neutral");
   });
 
   it("tints by tone", () => {
     render(<Badge tone="success">Paid</Badge>);
     const badge = screen.getByText("Paid");
-    expect(badge.className).toContain("bg-success-subtle");
+    expect(badge.className).toContain("bg-badge-success");
     expect(badge.className).toContain("text-success");
   });
 
@@ -38,16 +38,25 @@ describe("Badge", () => {
 
   it("has one vocabulary: soft / outline / dot variants × tones (no shadcn aliases)", () => {
     expect(BADGE_VARIANTS).toEqual(["soft", "outline", "dot"]);
-    expect(badgeVariants({ tone: "primary" })).toContain("bg-primary-subtle");
-    expect(badgeVariants({ tone: "danger" })).toContain("bg-destructive-subtle");
+    expect(badgeVariants({ tone: "primary" })).toContain("bg-badge-primary");
+    expect(badgeVariants({ tone: "danger" })).toContain("bg-badge-danger");
     expect(badgeVariants({ variant: "outline" })).toContain("border-border");
-    expect(badgeVariants({})).toContain("bg-background-active");
+    expect(badgeVariants({})).toContain("bg-badge-neutral");
+  });
+
+  it.each(BADGE_TONES)("uses an opaque %s surface when a count overlaps an icon", (tone) => {
+    render(<Badge tone={tone} size="sm" className="absolute -top-1 -right-1" aria-hidden="true">62</Badge>);
+    const badge = screen.getByText("62");
+    expect(badge).toHaveClass(`bg-badge-${tone}`, "absolute", "rounded-pill");
+    expect(badge).toHaveAttribute("aria-hidden", "true");
+    expect(badgeVariants({ tone, variant: "outline" })).not.toContain("bg-badge-");
+    expect(badgeVariants({ tone, variant: "dot" })).not.toContain("bg-badge-");
   });
 
   it("lets className override colours (legacy call sites)", () => {
     render(<Badge className="bg-warning/15 text-warning">Pending</Badge>);
     const badge = screen.getByText("Pending");
     expect(badge.className).toContain("bg-warning/15");
-    expect(badge.className).not.toContain("bg-background-active");
+    expect(badge.className).not.toContain("bg-badge-neutral");
   });
 });

@@ -5,6 +5,7 @@
  * a client project would use them. kit.spec.ts asserts on the data-testids.
  */
 import { useState } from "react";
+import { Bell } from "lucide-react";
 import { kitExamples } from "@revido-llc/kit/examples";
 import registry from "@revido-llc/kit/registry.json";
 import docs from "@revido-llc/kit/docs.json";
@@ -13,6 +14,8 @@ import { manifest } from "@revido-llc/kit/manifest";
 import { KitRenderer, validateSpec, type PageSpec } from "@revido-llc/kit/compose";
 import {
   Button,
+  Badge,
+  BADGE_TONES,
   DialogTrigger,
   FilterBar,
   Menu,
@@ -85,6 +88,14 @@ export function Demo() {
       </div>
       <div className="flex flex-col items-start gap-4">
         <Button data-testid="primary-button">Save changes</Button>
+        <div className="flex gap-6 p-2" data-testid="notification-counts">
+          {BADGE_TONES.map((tone) => (
+            <Button key={tone} variant="ghost" size="icon-sm" className="relative" aria-label={`${tone} notifications (62 unread)`}>
+              <Bell aria-hidden />
+              <Badge tone={tone} size="sm" className="absolute -top-1 -right-1" aria-hidden="true">62</Badge>
+            </Button>
+          ))}
+        </div>
         <p data-testid="compose-validation">{validateSpec(manifest, COMPOSED_PAGE).ok ? "valid" : "invalid"}</p>
         <div data-testid="composed-page">
           <KitRenderer manifest={manifest} spec={COMPOSED_PAGE} data={{ title: "Published composition" }} />

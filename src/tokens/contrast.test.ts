@@ -17,6 +17,13 @@ describe("clampToSrgb", () => {
         ...defineTokens(theme).filter((token) => token.type === "color").map((token) => resolver(theme, mode).raw(token.name)),
       ];
       for (const value of values) {
+        if (value.startsWith("color-mix(")) {
+          // The browser resolves these expressions; clamping must preserve
+          // them. Their resolved opacity and AA pairs are verified below.
+          expect(clampToSrgb(value)).toBe(value);
+          expect(clampColors(value)).toBe(value);
+          continue;
+        }
         const actual = parseOklch(clampToSrgb(value));
         const expected = parseOklch(clampColors(value));
         expect(actual.l, value).toBe(expected.l);
@@ -31,6 +38,18 @@ describe("clampToSrgb", () => {
 });
 
 describe("contrastReport", () => {
+  it("resolves opaque badge fills like the former tint on the page, for every theme and mode", () => {
+    const pairs = [["neutral", "background-active"], ["primary", "primary-subtle"], ["success", "success-subtle"], ["warning", "warning-subtle"], ["danger", "destructive-subtle"], ["info", "info-subtle"]] as const;
+    for (const theme of themes) for (const mode of ["light", "dark"] as const) {
+      const { solid } = resolver(theme, mode);
+      for (const [tone, tint] of pairs) {
+        const actual = solid(`badge-${tone}`);
+        const expected = solid(tint);
+        expect(actual.alpha).toBe(1);
+        for (const channel of ["r", "g", "b"] as const) expect(actual[channel]).toBeCloseTo(expected[channel], 3);
+      }
+    }
+  });
   it("agrees with culori WCAG contrast and passes the default and sample brands", () => {
     let maxDelta = 0;
     for (const theme of themes.slice(0, 4)) {

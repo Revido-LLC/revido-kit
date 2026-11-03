@@ -120,6 +120,8 @@ function nodeChecks(nextDir: string, viteDir: string) {
       }
     \`), import.meta.url);
     const require = createRequire(import.meta.url);
+    const badgeExample = await import("@revido-llc/kit/examples/badge");
+    if (badgeExample.meta.component !== "Badge" || !Array.isArray(badgeExample.examples)) throw new Error("Individual Badge example is missing");
     const { manifest } = await import("@revido-llc/kit/manifest");
     const { validateSpec, KitRenderer } = await import("@revido-llc/kit/compose");
     const { createElement } = await import("react");

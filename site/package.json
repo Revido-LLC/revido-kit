@@ -1,0 +1,32 @@
+{
+  "name": "@revido-kit/site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "build:previews": "tsx scripts/build-preview-map.ts",
+    "prebuild": "pnpm build:previews"
+  },
+  "dependencies": {
+    "@revido-llc/kit": "workspace:*",
+    "next": "16.4.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "lucide-react": "1.54.0",
+    "motion": "14.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0",
+    "@playwright/test": "1.59.1",
+    "@tailwindcss/postcss": "4.2.2",
+    "tailwindcss": "4.2.2"
+  }
+}

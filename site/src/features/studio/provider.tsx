@@ -1,0 +1,38 @@
+'use client';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import kitPackage from '@revido-llc/kit/package.json';
+import { parseStudioManifest } from './contract';
+import { loadStudio, unloadStudio, type StudioController } from './load-studio';
+type StudioContextValue = {theme:'light'|'dark'; toggleTheme:()=>void; mounted:boolean; generationAvailable:boolean; prompt:string; error:string; setPrompt:(value:string)=>void; submit:()=>void; attach:(slot:HTMLElement,mode:'embedded'|'workspace')=>void; park:()=>void};
+const Context=createContext<StudioContextValue|null>(null);
+export function StudioProvider({children}:{children:React.ReactNode}){
+ const parking=useRef<HTMLDivElement>(null);const host=useRef<HTMLDivElement|null>(null);const currentSlot=useRef<HTMLElement|null>(null);const controller=useRef<StudioController|null>(null);const draft=useRef('');const activeMode=useRef<'embedded'|'workspace'>('embedded');
+ const [theme,setTheme]=useState<'light'|'dark'>('light');
+ const toggleTheme=useCallback(()=>setTheme(previous=>{const next=previous==='light'?'dark':'light';try{localStorage.setItem('revido-kit-theme',next)}catch{}return next}),[]);
+ useEffect(()=>{const query=matchMedia('(prefers-color-scheme: dark)');const update=()=>{let saved:string|null=null;try{saved=localStorage.getItem('revido-kit-theme')}catch{}setTheme(saved==='dark'||saved==='light'?saved:query.matches?'dark':'light')};update();query.addEventListener('change',update);return ()=>query.removeEventListener('change',update)},[]);
+ useEffect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.classList.toggle('dark',theme==='dark')},[theme]);
+ const [mounted,setMounted]=useState(false);const [generationAvailable,setGenerationAvailable]=useState(false);const [prompt,setPromptState]=useState('');const [error,setError]=useState('');
+ const setPrompt=useCallback((value:string)=>{draft.current=value;setPromptState(value);controller.current?.setPrompt(value);try{sessionStorage.setItem('revido-kit-draft',JSON.stringify({prompt:value,expiresAt:Date.now()+300000}))}catch{/* Browsing works without storage. */}},[]);
+ const attach=useCallback((slot:HTMLElement,mode:'embedded'|'workspace')=>{activeMode.current=mode;controller.current?.setMode(mode);currentSlot.current=slot;if(host.current&&host.current.parentElement!==slot)slot.append(host.current)},[]);
+ const park=useCallback(()=>{currentSlot.current=null;if(host.current&&parking.current)parking.current.append(host.current)},[]);
+ const submit=useCallback(()=>{setError('');void controller.current?.submit().catch(()=>setError('Generation is temporarily unavailable. Your prompt is still here.'))},[]);
+ useEffect(()=>{
+  try{const stored=JSON.parse(sessionStorage.getItem('revido-kit-draft')??'null') as {prompt?:unknown;expiresAt?:unknown}|null;if(stored&&typeof stored.prompt==='string'&&typeof stored.expiresAt==='number'&&stored.expiresAt>Date.now()){draft.current=stored.prompt;setPromptState(stored.prompt)}}catch{/* Storage is optional. */}
+  const abort=new AbortController();const container=document.createElement('div');host.current=container;(currentSlot.current??parking.current)?.append(container);let owned:StudioController|null=null;
+  async function init(){try{
+   const [manifestResponse,healthResponse]=await Promise.all([fetch('/api/studio-manifest',{signal:abort.signal}),fetch('/api/health',{signal:abort.signal}).catch(()=>null)]);
+   if(!manifestResponse.ok)return;
+   const health:unknown=healthResponse?.ok?await healthResponse.json():null;
+   const manifest=parseStudioManifest(await manifestResponse.json(),kitPackage.version);
+   if(abort.signal.aborted)return;
+   const active=await loadStudio(container,manifest,{mode:'embedded',seedId:'projects',prompt:draft.current});
+   if(abort.signal.aborted){unloadStudio(container);return}
+   owned=active;controller.current=active;active.setMode(activeMode.current);active.setPrompt(draft.current);setMounted(true);
+   setGenerationAvailable(Boolean(health&&typeof health==='object'&&'generationEnabled' in health&&health.generationEnabled===true&&active.snapshot().phase!=='unavailable'));
+  }catch{ /* A missing studio must never prevent browsing the Kit. */ }}
+  void init();return ()=>{abort.abort();if(owned)unloadStudio(container);if(controller.current===owned)controller.current=null;container.remove();if(host.current===container)host.current=null};
+ },[]);
+ return <Context.Provider value={{theme,toggleTheme,mounted,generationAvailable,prompt,error,setPrompt,submit,attach,park}}>{children}<div ref={parking} hidden/></Context.Provider>;
+}
+export function useStudio(){const value=useContext(Context);if(!value)throw new Error('StudioProvider is required');return value}
+export function StudioSlot({mode}:{mode:'embedded'|'workspace'}){const ref=useRef<HTMLDivElement>(null);const {mounted,attach,park}=useStudio();useEffect(()=>{if(ref.current)attach(ref.current,mode);return park},[attach,park,mode]);return <div ref={ref} hidden={!mounted} data-studio-mode={mode}/>}

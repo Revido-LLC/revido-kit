@@ -57,7 +57,8 @@
     "./agent/validate-command": "./src/agent/validate-command.ts",
     "./compose/validate-spec": "./src/compose/validate-spec.ts",
     "./compose/adapters": "./src/compose/adapters.ts",
-    "./examples/record-drawer": "./src/components/record-drawer/record-drawer.examples.tsx"
+    "./examples/record-drawer": "./src/components/record-drawer/record-drawer.examples.tsx",
+    "./examples/*": "./src/generated/examples/*.ts"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org",
@@ -150,6 +151,10 @@
       "./examples/record-drawer": {
         "types": "./dist/components/record-drawer/record-drawer.examples.d.ts",
         "default": "./dist/components/record-drawer/record-drawer.examples.js"
+      },
+      "./examples/*": {
+        "types": "./dist/generated/examples/*.d.ts",
+        "default": "./dist/generated/examples/*.js"
       }
     }
   },

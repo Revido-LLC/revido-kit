@@ -2,5 +2,5 @@
   "name": "revido-kit-site",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-03",
-  "assets": { "directory": "./out", "binding": "ASSETS", "run_worker_first": ["/api/*", "/studio-assets/*"] }
+  "assets": { "directory": "./out", "binding": "ASSETS", "run_worker_first": ["/api/*", "/studio-assets/*", "/share", "/share/"] }
 }

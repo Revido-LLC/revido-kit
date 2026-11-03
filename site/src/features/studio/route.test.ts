@@ -11,4 +11,11 @@ describe('routeRequest',()=>{
   expect(await (await routeRequest(new Request('https://kit.revido.co/docs'),{ASSETS:{fetch}})).text()).toBe('docs');
   expect((await routeRequest(new Request('https://kit.revido.co/api/compose'),{ASSETS:{fetch}})).status).toBe(503);
  });
+ it('protects the initial share response before scripts run',async()=>{
+  const fetch=vi.fn(async()=>new Response('share'));
+  const response=await routeRequest(new Request('https://kit.revido.co/share'),{ASSETS:{fetch}});
+  expect(response.headers.get('Referrer-Policy')).toBe('no-referrer');
+  expect(response.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
+  expect(response.headers.get('Cache-Control')).toBe('no-store');
+ });
 });

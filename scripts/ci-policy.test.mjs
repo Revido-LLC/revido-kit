@@ -51,3 +51,13 @@ test('required gate accepts exactly one passing validation and rejects failures'
     assert.equal(result.status,status,`${trusted}/${fork}/${contract}`);
   }
 });
+test('public publication is an explicit protected OIDC job using an exact artifact', () => {
+  const release = read('.github/workflows/release.yml');
+  assert.match(release,/environment: npm-public-release/);
+  assert.match(release,/id-token: write/);
+  assert.match(release,/actions\/download-artifact@v4/);
+  assert.match(release,/release-artifact\.ts/);
+  assert.match(release,/npm publish .*--ignore-scripts.*--access public.*--tag next.*--provenance/);
+  assert.match(release,/runs-on: boat-large/);
+  assert.match(release,/runs-on: ubuntu-latest/);
+});

@@ -21,13 +21,13 @@ describe('standalone distribution', () => {
     expect(JSON.stringify(pkg.devDependencies)).not.toContain('workspace:');
     expect(read('tsconfig.json')).not.toContain('@revido/tsconfig');
   });
-  it('requires deliberate private release dispatch after package validation', () => {
+  it('requires deliberate protected public release dispatch after validation', () => {
     const workflow = read('.github/workflows/release.yml');
     expect(workflow).toContain('workflow_dispatch:');
     expect(workflow).not.toContain('push:');
-    expect(workflow).toContain('environment: npm-private-release');
+    expect(workflow).toContain('environment: npm-public-release');
     expect(workflow).toContain('pnpm smoke --no-browser');
-    expect(workflow).toContain('pnpm publish --access restricted');
-    expect(workflow).not.toContain('--access public');
+    expect(workflow).toContain('actions/download-artifact@v4');
+    expect(workflow).toContain('--access public');
   });
 });

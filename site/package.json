@@ -7,7 +7,9 @@
     "build": "next build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:previews": "tsx scripts/build-preview-map.ts",
+    "prebuild": "pnpm build:previews"
   },
   "dependencies": {
     "@revido-llc/kit": "workspace:*",

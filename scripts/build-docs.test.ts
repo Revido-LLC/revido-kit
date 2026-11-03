@@ -141,3 +141,13 @@ describe("registry items", () => {
     expect([...new Set(missing)]).toEqual([]);
   });
 });
+
+describe("individual example entries", () => {
+  it("emits independent exports for every catalog example including optional editor", () => {
+    expect(files["examples/badge.ts"]).toContain('export { meta, examples } from "../../components/badge/badge.examples"');
+    expect(files["examples/editor.ts"]).toContain('export { meta, examples } from "../../editor/editor.examples"');
+    expect(files["examples/badge.ts"]).not.toContain("editor");
+    const registry = JSON.parse(files["registry.json"]!) as {components:{slug:string}[]};
+    for(const component of registry.components) expect(files[`examples/${component.slug}.ts`], component.slug).toBeDefined();
+  });
+});

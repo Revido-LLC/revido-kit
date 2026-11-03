@@ -1,7 +1,7 @@
 {
   "name": "@revido-llc/kit",
   "version": "0.3.2",
-  "description": "Revido Kit — tokens, themes and React Aria components for Revido-built apps. Tailwind v4; Next.js adapter included.",
+  "description": "Revido Kit \u2014 tokens, themes and React Aria components for Revido-built apps. Tailwind v4; Next.js adapter included.",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
@@ -55,7 +55,8 @@
     "./agent/validate-command": "./src/agent/validate-command.ts",
     "./compose/validate-spec": "./src/compose/validate-spec.ts",
     "./compose/adapters": "./src/compose/adapters.ts",
-    "./examples/record-drawer": "./src/components/record-drawer/record-drawer.examples.tsx"
+    "./examples/record-drawer": "./src/components/record-drawer/record-drawer.examples.tsx",
+    "./examples/*": "./src/generated/examples/*.ts"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org",
@@ -148,6 +149,10 @@
       "./examples/record-drawer": {
         "types": "./dist/components/record-drawer/record-drawer.examples.d.ts",
         "default": "./dist/components/record-drawer/record-drawer.examples.js"
+      },
+      "./examples/*": {
+        "types": "./dist/generated/examples/*.d.ts",
+        "default": "./dist/generated/examples/*.js"
       }
     }
   },

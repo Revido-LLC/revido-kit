@@ -1,5 +1,13 @@
 import {test, expect} from '@playwright/test';
 
+test('example tabs are not actionable before hydration', async ({browser}) => {
+  const context = await browser.newContext({javaScriptEnabled:false});
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.getByRole('tab',{name:'Tasks'})).toBeDisabled();
+  await context.close();
+});
+
 test('home showcases interactive Kit components and keeps prompt actions local', async ({page})=>{
   let composeRequests=0;
   page.on('request',request=>{if(request.url().includes('/api/compose')) composeRequests++;});

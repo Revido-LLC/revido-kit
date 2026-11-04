@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {
   Avatar, Badge, Button, DataTable, Label, Link, SegmentedControl, StatCard,
   Tab, TabList, TabPanel, Tabs, Textarea, createDataTableColumnHelper,
@@ -38,6 +38,8 @@ function TaskList() {
 export default function Home() {
   const {mounted:studioReady,generationAvailable,prompt,error:studioError,setPrompt:updatePrompt,submit}=useStudio();
   const [mode,setMode]=useState<'desktop'|'mobile'>('desktop');
+  const [hydrated,setHydrated]=useState(false);
+  useEffect(()=>setHydrated(true),[]);
   return <main><section className="hero" id="compose">
     <div className="hero-copy">
       <Badge tone="primary" className={styles.eyebrow}>{positioning.eyebrow}</Badge>
@@ -65,7 +67,7 @@ export default function Home() {
         <div className="app-main"><div className="app-bar"><span>Projects <span className="muted"> / </span> <strong>Website refresh</strong></span><Avatar name="Alex Lee" size="sm"/></div>
           <div className="app-content"><div className="breadcrumbs">PROJECT OVERVIEW <span>↗</span></div><div className="project-title"><div><h2>Website refresh</h2><p>A better home for everything we do.</p></div><Badge tone="success">On track</Badge></div>
             <Tabs defaultSelectedKey="overview" className={styles.previewTabs}>
-              <TabList aria-label="Project sections"><Tab id="overview">Overview</Tab><Tab id="tasks">Tasks</Tab></TabList>
+              <TabList aria-label="Project sections"><Tab id="overview">Overview</Tab><Tab id="tasks" isDisabled={!hydrated}>Tasks</Tab></TabList>
               <TabPanel id="overview"><div className={styles.metrics}>
                 <StatCard label="Progress" value="68%" detail="Across 3 milestones"/>
                 <StatCard label="Tasks completed" value="24 / 35" detail="Across 3 milestones"/>

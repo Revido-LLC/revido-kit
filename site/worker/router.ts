@@ -26,6 +26,9 @@ export async function routeRequest(request: Request, env: SiteEnv): Promise<Resp
     }
     const headers = new Headers(request.headers);
     headers.delete('X-Revido-Trusted-Client-IP');
+    // This Cloudflare service-binding header can target unpublished Worker versions.
+    // Only internal release tooling may choose a version; never trust an inbound value.
+    headers.delete('Cloudflare-Workers-Version-Overrides');
     const ip = protectedRoute ? normalizedIp : request.headers.get('CF-Connecting-IP');
     if (ip) headers.set('X-Revido-Trusted-Client-IP', ip);
     return env.BUILDER.fetch(new Request(request,{headers}));

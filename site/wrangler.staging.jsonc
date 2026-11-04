@@ -1,0 +1,10 @@
+{
+  "name": "revido-kit-site-staging",
+  "account_id": "1d2bc8e0d0a0d8b38bcab4e9d73b3d65",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-03",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./out", "binding": "ASSETS", "run_worker_first": ["/api/*", "/studio-assets/*", "/share", "/share/"] },
+  "services": [{ "binding": "BUILDER", "service": "revido-kit-builder-staging" }]
+}

@@ -1,0 +1,5 @@
+# Site ingress
+
+The site checks Cloudflare Workers Rate Limiting before forwarding `/api/compose` and `/api/health` to the private builder. Missing, failing or malformed limiter decisions return 503; a denied decision returns 429. Other routes are unaffected. Keys are route labels and contain no user data. The staging bindings use separate account namespaces: `COMPOSE_INGRESS_LIMIT` 83791001 at 100 requests per 60 seconds and `HEALTH_INGRESS_LIMIT` 83791002 at 300 requests per 60 seconds. The default local/site config uses separate namespaces 83791003 and 83791004 so staging and the default config do not share counters.
+
+These thresholds are approximate and separate in each Cloudflare location. They can be exceeded during asynchronous propagation and are an ingress shield, not a global quota or spending cap. The builder's Durable Object remains responsible for strict admission and usage limits. Local multi-Worker configurations must supply simulated bindings with the same names; missing bindings intentionally fail closed. [Cloudflare Rate Limiting documentation](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)

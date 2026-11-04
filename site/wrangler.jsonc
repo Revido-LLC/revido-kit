@@ -2,5 +2,32 @@
   "name": "revido-kit-site",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-03",
-  "assets": { "directory": "./out", "binding": "ASSETS", "run_worker_first": ["/api/*", "/studio-assets/*", "/share", "/share/"] }
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/studio-assets/*",
+      "/share",
+      "/share/"
+    ]
+  },
+  "ratelimits": [
+    {
+      "name": "COMPOSE_INGRESS_LIMIT",
+      "namespace_id": "83791003",
+      "simple": {
+        "limit": 100,
+        "period": 60
+      }
+    },
+    {
+      "name": "HEALTH_INGRESS_LIMIT",
+      "namespace_id": "83791004",
+      "simple": {
+        "limit": 300,
+        "period": 60
+      }
+    }
+  ]
 }

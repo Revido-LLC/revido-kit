@@ -37,6 +37,22 @@
         "limit": 300,
         "period": 60
       }
+    },
+    {
+      "name": "COMPOSE_IP_LIMIT",
+      "namespace_id": "83791005",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    },
+    {
+      "name": "HEALTH_IP_LIMIT",
+      "namespace_id": "83791006",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
     }
   ]
 }

@@ -4,7 +4,7 @@ const safeMessages = new Set([
  'Your current page could not be used for editing.',
  'Usage limit reached. Please try again later.',
  'A generation is already in progress.',
- 'Check your prompt: use at most one quoted title.',
+ 'Check the request and try again.',
 ]);
 /** Only display messages we control; provider errors and response bodies stay private. */
 export function composeErrorMessage(error:unknown):string {

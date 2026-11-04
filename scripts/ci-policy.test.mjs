@@ -33,6 +33,15 @@ test('forks use a credential-free hosted runner and required checks include fail
   assert.match(job('package'),/runs-on: boat-large/);
   assert.match(job('package-contract'),/celesto-micro/);
 });
+test('site checks run on an isolated hosted runner and gate Kit checks', () => {
+  const site = job('site');
+  assert.match(site,/runs-on: ubuntu-latest/);
+  assert.match(site,/persist-credentials: false/);
+  assert.doesNotMatch(site,/secrets\.|environment:|id-token:|boat|celesto/);
+  assert.match(site,/pnpm install --frozen-lockfile/);
+  for (const command of ['test','typecheck','build','test:e2e']) assert.match(site,new RegExp(`pnpm --filter @revido-kit/site ${command}`));
+  assert.match(job('kit-checks'),/needs\.site\.result/);
+});
 test('package exports remain built and publicly distributable', () => {
   assert.equal(pkg.publishConfig.access,'public');
   assert.deepEqual(Object.keys(pkg.exports).sort(),Object.keys(pkg.publishConfig.exports).sort());
@@ -41,14 +50,15 @@ test('package exports remain built and publicly distributable', () => {
 
 test('required gate accepts exactly one passing validation and rejects failures', () => {
   const gate = job('kit-checks').split('        run: |\n')[1].split('\n').map(x => x.trimStart()).join('\n');
-  for (const [trusted, fork, contract, status] of [
-    ['success','skipped','success',0], ['success','skipped','skipped',0],
-    ['skipped','success','skipped',0], ['skipped','failure','skipped',1],
-    ['failure','skipped','skipped',1], ['success','skipped','failure',1],
-    ['skipped','skipped','skipped',1], ['success','success','skipped',1],
+  for (const [trusted, fork, contract, site, status] of [
+    ['success','skipped','success','success',0], ['success','skipped','skipped','success',0],
+    ['skipped','success','skipped','success',0], ['skipped','failure','skipped','success',1],
+    ['failure','skipped','skipped','success',1], ['success','skipped','failure','success',1],
+    ['skipped','skipped','skipped','success',1], ['success','success','skipped','success',1],
+    ['skipped','success','skipped','failure',1], ['skipped','success','skipped','skipped',1],
   ]) {
-    const result = spawnSync('sh',['-c',gate],{env:{...process.env,TRUSTED_RESULT:trusted,FORK_RESULT:fork,CONTRACT_RESULT:contract}});
-    assert.equal(result.status,status,`${trusted}/${fork}/${contract}`);
+    const result = spawnSync('sh',['-c',gate],{env:{...process.env,TRUSTED_RESULT:trusted,FORK_RESULT:fork,CONTRACT_RESULT:contract,SITE_RESULT:site}});
+    assert.equal(result.status,status,`${trusted}/${fork}/${contract}/${site}`);
   }
 });
 test('public publication is an explicit protected OIDC job using an exact artifact', () => {

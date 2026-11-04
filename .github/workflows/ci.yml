@@ -65,9 +65,28 @@ jobs:
       - run: pnpm --filter @revido-kit/playground build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm smoke
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter @revido-kit/site test
+      - run: pnpm --filter @revido-kit/site typecheck
+      - run: pnpm --filter @revido-kit/site build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm --filter @revido-kit/site test:e2e
   kit-checks:
     if: always()
-    needs: [package, fork-package, package-contract]
+    needs: [package, fork-package, package-contract, site]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -76,7 +95,9 @@ jobs:
           TRUSTED_RESULT: ${{ needs.package.result }}
           FORK_RESULT: ${{ needs.fork-package.result }}
           CONTRACT_RESULT: ${{ needs.package-contract.result }}
+          SITE_RESULT: ${{ needs.site.result }}
         run: |
+          [ "$SITE_RESULT" = success ] || exit 1
           if { [ "$TRUSTED_RESULT" = success ] && [ "$FORK_RESULT" = skipped ]; } || { [ "$TRUSTED_RESULT" = skipped ] && [ "$FORK_RESULT" = success ]; }; then
             case "$CONTRACT_RESULT" in success|skipped) exit 0 ;; esac
           fi

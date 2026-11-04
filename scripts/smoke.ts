@@ -38,9 +38,9 @@ function fail(problems: string[]): never {
 
 function checkTarball(tgz: string) {
   const entries = output("tar", ["-tzf", tgz]).trim().split("\n");
-  const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|dist\/.+\.(js|d\.ts|css|json|md|txt)|eslint\/(index|restrictions)\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
+  const allowed = /^package\/(package\.json|README\.md|CHANGELOG\.md|LICENSE|THIRD_PARTY_NOTICES\.md|dist\/.+\.(js|d\.ts|css|json|md|txt)|eslint\/(index|restrictions)\.(js|d\.ts)|fonts\/(InterVariable(-Italic)?\.woff2|LICENSE\.txt))$/;
   const problems = entries.filter((e) => !allowed.test(e)).map((e) => `unexpected file in tarball: ${e}`);
-  for (const must of ["package/dist/generated/examples.js", "package/dist/generated/examples.d.ts", "package/dist/generated/registry.json", "package/dist/generated/docs/index.json", "package/dist/generated/docs/button.md", "package/dist/generated/r.json", "package/dist/generated/llms.txt", "package/dist/compose/index.js", "package/dist/compose/index.d.ts", "package/dist/compose/editor-component-map.js", "package/dist/compose/editor-component-map.d.ts", "package/dist/agent/index.js", "package/dist/agent/index.d.ts", "package/dist/manifest/index.js", "package/dist/generated/manifest.json", "package/dist/index.js", "package/dist/editor/index.js", "package/dist/editor/index.d.ts", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/eslint/restrictions.js", "package/eslint/restrictions.d.ts", "package/fonts/InterVariable.woff2", "package/CHANGELOG.md"]) {
+  for (const must of ["package/LICENSE", "package/THIRD_PARTY_NOTICES.md", "package/fonts/LICENSE.txt", "package/dist/generated/examples.js", "package/dist/generated/examples.d.ts", "package/dist/generated/registry.json", "package/dist/generated/docs/index.json", "package/dist/generated/docs/button.md", "package/dist/generated/r.json", "package/dist/generated/llms.txt", "package/dist/compose/index.js", "package/dist/compose/index.d.ts", "package/dist/compose/editor-component-map.js", "package/dist/compose/editor-component-map.d.ts", "package/dist/agent/index.js", "package/dist/agent/index.d.ts", "package/dist/manifest/index.js", "package/dist/generated/manifest.json", "package/dist/index.js", "package/dist/editor/index.js", "package/dist/editor/index.d.ts", "package/dist/next/font.js", "package/dist/css/index.css", "package/eslint/index.js", "package/eslint/index.d.ts", "package/eslint/restrictions.js", "package/eslint/restrictions.d.ts", "package/fonts/InterVariable.woff2", "package/CHANGELOG.md"]) {
     if (!entries.includes(must)) problems.push(`tarball is missing ${must}`);
   }
 
@@ -120,6 +120,8 @@ function nodeChecks(nextDir: string, viteDir: string) {
       }
     \`), import.meta.url);
     const require = createRequire(import.meta.url);
+    const badgeExample = await import("@revido-llc/kit/examples/badge");
+    if (badgeExample.meta.component !== "Badge" || !Array.isArray(badgeExample.examples)) throw new Error("Individual Badge example is missing");
     const { manifest } = await import("@revido-llc/kit/manifest");
     const { validateSpec, KitRenderer } = await import("@revido-llc/kit/compose");
     const { createElement } = await import("react");
@@ -190,8 +192,10 @@ function nodeChecks(nextDir: string, viteDir: string) {
 
 function main() {
   console.log(`[kit smoke] working in ${TMP}`);
-  run("pnpm", ["pack", "--pack-destination", TMP], { cwd: KIT });
-  const tgz = join(TMP, readdirSync(TMP).find((f) => f.endsWith(".tgz"))!);
+  const index = process.argv.indexOf("--tarball");
+  if (index !== -1 && (!process.argv[index + 1] || process.argv[index + 1]!.startsWith("--"))) throw new Error("--tarball requires a path");
+  if (index === -1) run("pnpm", ["pack", "--pack-destination", TMP], { cwd: KIT });
+  const tgz = index === -1 ? join(TMP, readdirSync(TMP).find((f) => f.endsWith(".tgz"))!) : resolve(process.argv[index + 1]!);
   checkTarball(tgz);
 
   const nextDir = stageFixture("next", tgz);

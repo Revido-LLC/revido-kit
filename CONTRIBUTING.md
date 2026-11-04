@@ -91,3 +91,7 @@ For consumer-visible changes add a changeset with `pnpm changeset`.
 Before 1.0, breaking changes are minor. See [release instructions](docs/releases.md)
 for version PRs, the manual private release workflow, and consumer upgrades.
 Use `pnpm pack`/`pnpm publish` so built exports replace source exports.
+
+## CI for contributions
+
+Pull requests run on GitHub-hosted runners without publication credentials. Trusted pushes to staging and main also run on the configured Boat and Celesto runners. Please run `pnpm build`, `pnpm typecheck`, `pnpm test`, and `pnpm smoke` before requesting review.

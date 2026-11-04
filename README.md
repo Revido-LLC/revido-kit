@@ -5,16 +5,14 @@ apps Revido builds: cobalt on warm grays, Inter, an 11px text floor, WCAG 2.2
 AA in light and dark. The live reference is the team-only hub at `/design`;
 agents read `src/generated/llms.txt` and `src/generated/docs/<component>.md`.
 
-This private repository owns the single `@revido-llc/kit` package. Components,
+This repository owns the single `@revido-llc/kit` package. Components,
 themes, editor, agent contracts and optional framework adapters use subpath exports.
-Publication is prepared for **restricted npm access**; the first npm release still
-requires organization credentials. Existing ERP consumers retain their published
-GitHub Packages pin until that release exists.
+Public npm distribution is being prepared. Existing ERP consumers retain their
+private GitHub Packages pins until upgraded through their normal release process.
 
 ## Install
 
-Authenticate to npm using an account permitted to read the private package. Choose
-an **existing published version** and install it exactly:
+After the public npm release, choose an **existing published version** and install it exactly without registry credentials:
 
 ```bash
 npm install --save-exact @revido-llc/kit@<version>

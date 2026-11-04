@@ -8,7 +8,7 @@ test('keeps one studio and its draft across workspace navigation without inferen
  const code=`customElements.define('revido-studio',class extends HTMLElement{async mount(options){let prompt=options.prompt||'';return {setMode(){},selectSeed(){},setPrompt(v){prompt=v},async submit(){throw Error('unavailable')},playRecording(){},inspect(){},snapshot(){return {prompt,selectedVersionId:null,phase:'unavailable'}},destroy(){}}}});`;
  const id='b'.repeat(40);let requests=0;
  await page.route('**/api/studio-manifest',r=>r.fulfill({json:{apiVersion:1,kitVersion:kitPackage.version,catalogHash:'a'.repeat(64),studioBuildId:id,modulePath:`/studio-assets/releases/${id}/entry.js`,integrity:'sha256-'+createHash('sha256').update(code).digest('base64'),seedIds:['projects'],componentSlugs:['badge']}}));
- await page.route('**/api/health',r=>r.fulfill({json:{generationEnabled:true}}));
+ await page.route('**/api/health',r=>r.fulfill({json:{generationEnabled:false}}));
  await page.route('**/api/compose',r=>{requests++;return r.abort()});
  await page.route('**/studio-assets/releases/**',r=>r.fulfill({contentType:'application/javascript',body:code}));
  await page.goto('/');await page.locator('revido-studio').waitFor({state:'attached'});await page.locator('#prompt').fill('A project dashboard');

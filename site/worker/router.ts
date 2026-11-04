@@ -15,13 +15,13 @@ export async function routeRequest(request: Request, env: SiteEnv): Promise<Resp
     if (!env.BUILDER) return new Response('Studio unavailable', {status:503, headers:{'Cache-Control':'no-store'}});
     // First bound each client, then apply a coarse per-location cap. Raw IPs
     // are sent only as Cloudflare limiter keys and never logged or stored here.
-    const protectedRoute = path === '/api/compose' ? ['compose',env.COMPOSE_IP_LIMIT,env.COMPOSE_INGRESS_LIMIT] as const : path === '/api/health' ? ['health',env.HEALTH_IP_LIMIT,env.HEALTH_INGRESS_LIMIT] as const : undefined;
+    const protectedRoute = path === '/api/compose' ? ['compose',env.COMPOSE_IP_LIMIT,env.COMPOSE_INGRESS_LIMIT] as const : path === '/api/health' ? ['health',env.HEALTH_IP_LIMIT,env.HEALTH_INGRESS_LIMIT] as const : path === '/api/share' ? ['share',env.HEALTH_IP_LIMIT,env.HEALTH_INGRESS_LIMIT] as const : path === '/api/data/npm-downloads' ? ['npm-downloads',env.HEALTH_IP_LIMIT,env.HEALTH_INGRESS_LIMIT] as const : undefined;
     let normalizedIp:string|null=null;
     if(protectedRoute){
       const [key,ipLimiter,aggregateLimiter]=protectedRoute;const ip=clientIp(request.headers.get('CF-Connecting-IP'));normalizedIp=ip;
       if(!ip||!ipLimiter||!aggregateLimiter)return new Response('Studio unavailable',{status:503,headers:{'Cache-Control':'no-store'}});
       try {
-        for(const [limiter,limitKey] of [[ipLimiter,ip],[aggregateLimiter,key]] as const){const decision=await limiter.limit({key:limitKey});if(!decision||typeof decision.success!=='boolean')throw Error('invalid rate decision');if(!decision.success)return new Response('Too many requests',{status:429,headers:{'Cache-Control':'no-store','Retry-After':'60'}});}
+        for(const [limiter,limitKey] of [[ipLimiter,`${key}:${ip}`],[aggregateLimiter,key]] as const){const decision=await limiter.limit({key:limitKey});if(!decision||typeof decision.success!=='boolean')throw Error('invalid rate decision');if(!decision.success)return new Response('Too many requests',{status:429,headers:{'Cache-Control':'no-store','Retry-After':'60'}});}
       } catch {return new Response('Studio unavailable',{status:503,headers:{'Cache-Control':'no-store'}})}
     }
     const headers = new Headers(request.headers);

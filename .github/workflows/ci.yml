@@ -1,3 +1,4 @@
+# CI_PROVIDER_FAILOVER_V1
 name: Kit checks
 on:
   pull_request:
@@ -11,7 +12,7 @@ concurrency:
 jobs:
   package-contract:
     if: vars.CI_CELESTO_ENABLED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: [self-hosted, celesto-micro]
+    runs-on: ${{ fromJSON(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && ((vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:boat:general', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:boat:heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:boat:general,heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt)) && '"boat"' || (vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:blacksmith:general', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:blacksmith:heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:blacksmith:general,heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt)) && '"blacksmith-2vcpu-ubuntu-2404"' || '["self-hosted","celesto-micro"]') || '["self-hosted","celesto-micro"]') }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -22,10 +23,10 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
       - name: Validate standalone package and private runner policy
-        run: node --test scripts/ci-policy.test.mjs
+        run: node --test scripts/ci-policy.test.mjs scripts/ci-failover-policy.test.mjs
   package:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: boat-large
+    runs-on: ${{ fromJSON(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && ((vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:boat:general', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:boat:heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:boat:general,heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt)) && '"boat-large"' || (vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:blacksmith:general', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:blacksmith:heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:blacksmith:general,heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt)) && '"blacksmith-4vcpu-ubuntu-2404"' || '["self-hosted","celesto-large"]') || '"boat-large"') }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +37,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: node --test scripts/ci-policy.test.mjs
+      - run: node --test scripts/ci-policy.test.mjs scripts/ci-failover-policy.test.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm typecheck

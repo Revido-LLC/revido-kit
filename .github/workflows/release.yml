@@ -1,61 +1,44 @@
-name: Kit release
+name: OVH Kit browser-workload compatibility probe
+
 on:
   workflow_dispatch:
-    inputs:
-      publish:
-        description: Publish the prepared version privately to npm after validation
-        type: boolean
-        default: false
+
 permissions:
   contents: read
-concurrency:
-  group: kit-release
-  cancel-in-progress: false
+
 jobs:
-  version:
-    if: inputs.publish == false && github.ref == 'refs/heads/staging'
-    runs-on: boat
-    timeout-minutes: 10
-    permissions:
-      contents: write
-      pull-requests: write
+  ovh-package-probe:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'Revido-LLC/revido-kit' && github.ref == 'refs/heads/codex/kit-ovh-browser-probe-20261107'
+    runs-on:
+      group: Revido CI
+      labels: Revido CI Heavy
+    container:
+      image: mcr.microsoft.com/playwright:v1.59.1-noble
+      options: --user 2000
+    env:
+      NODE_USE_ENV_PROXY: '1'
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
-      - run: pnpm install --frozen-lockfile
-      - uses: changesets/action@v1
-        with:
-          version: pnpm version:kit
-          title: 'chore(kit): release'
-          commit: 'chore(kit): release'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  publish:
-    if: inputs.publish == true && github.ref == 'refs/heads/staging'
-    runs-on: boat-large
-    timeout-minutes: 25
-    environment: npm-private-release
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          registry-url: https://registry.npmjs.org
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build && pnpm typecheck && pnpm test
-      - run: pnpm smoke --no-browser
-      - name: Publish a restricted immutable version
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          ref: df2243b725751f4e44c66d0e201b9d288ef14252
+          persist-credentials: false
+      - name: Verify immutable source and runner mounts
         run: |
-          test -n "$NODE_AUTH_TOKEN"
-          test "$(node -p 'require("./package.json").publishConfig.access')" = restricted
-          if find .changeset -name '*.md' ! -name README.md | read -r pending; then
-            echo 'Pending changesets must be versioned first.' >&2
-            exit 1
-          fi
-          pnpm publish --access restricted --tag next --no-git-checks
+          test "$(git rev-parse HEAD)" = 'df2243b725751f4e44c66d0e201b9d288ef14252'
+          test "$(id -u)" = 2000
+          test -w "$GITHUB_WORKSPACE" && test -w "$RUNNER_TEMP"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: node --test scripts/ci-policy.test.mjs scripts/ci-failover-policy.check.mjs
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm --filter @revido-kit/playground build
+      - name: Verify preinstalled browser matches Kit
+        run: test "$(pnpm exec playwright --version)" = 'Version 1.59.1'
+      - run: pnpm smoke

@@ -1,3 +1,4 @@
+# CI_PROVIDER_FAILOVER_V1
 name: Kit checks
 on:
   pull_request:
@@ -11,36 +12,48 @@ concurrency:
 jobs:
   package-contract:
     if: vars.CI_CELESTO_ENABLED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: [self-hosted, celesto-micro]
+    runs-on: ${{ fromJSON(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && ((vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:boat:general', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:boat:general,heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt)) && '"boat"' || (vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:ovh:general', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:ovh:general,heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt)) && '{"group":"Revido CI","labels":"Revido CI General"}' || (vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:blacksmith:general', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:blacksmith:general,heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt)) && '"blacksmith-2vcpu-ubuntu-2404"' || '["self-hosted","celesto-micro"]') || '["self-hosted","celesto-micro"]') }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Enable Node proxy on OVH
+        if: startsWith(runner.name, 'ci-general-')
+        run: echo 'NODE_USE_ENV_PROXY=1' >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
       - name: Validate standalone package and private runner policy
-        run: node --test scripts/ci-policy.test.mjs
+        run: node --test scripts/ci-policy.test.mjs scripts/ci-failover-policy.check.mjs
   package:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: boat-large
+    runs-on: ${{ fromJSON(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && ((vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:boat:heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:boat:general,heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt)) && '"boat-large"' || (vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:ovh:heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:ovh:general,heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt)) && '{"group":"Revido CI","labels":"Revido CI Heavy"}' || (vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:blacksmith:heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:blacksmith:general,heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt)) && '"blacksmith-4vcpu-ubuntu-2404"' || '["self-hosted","celesto-large"]') || '"boat-large"') }}
+    container: ${{ fromJSON(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:ovh:heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:ovh:general,heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt)) && '{"image":"mcr.microsoft.com/playwright:v1.59.1-noble","options":"--user 2000"}' || 'null') }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Enable Node proxy on OVH
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:ovh:heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:ovh:general,heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt))
+        run: echo 'NODE_USE_ENV_PROXY=1' >> "$GITHUB_ENV"
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: node --test scripts/ci-policy.test.mjs
+      - run: node --test scripts/ci-policy.test.mjs scripts/ci-failover-policy.check.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm --filter @revido-kit/playground build
-      - run: pnpm exec playwright install --with-deps chromium
+      - name: Install browser on cloud runners
+        if: ${{ !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:ovh:heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:ovh:general,heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt))) }}
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Verify preinstalled browser matches Kit
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:ovh:heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt) || vars[format('CI_FAILOVER_{0}', github.run_id)] == format('v1:{0}:{1}:{2}:ovh:general,heavy', github.run_id, github.event.pull_request.head.sha || github.sha, github.run_attempt))
+        run: test "$(pnpm exec playwright --version)" = 'Version 1.59.1'
       - run: pnpm smoke

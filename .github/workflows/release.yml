@@ -42,3 +42,25 @@ jobs:
       - name: Verify preinstalled browser matches Kit
         run: test "$(pnpm exec playwright --version)" = 'Version 1.59.1'
       - run: pnpm smoke
+
+  ovh-contract-probe:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'Revido-LLC/revido-kit' && github.ref == 'refs/heads/codex/kit-ovh-general-probe-20261108'
+    runs-on:
+      group: Revido CI
+      labels: Revido CI General
+    timeout-minutes: 5
+    env:
+      NODE_USE_ENV_PROXY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: df2243b725751f4e44c66d0e201b9d288ef14252
+          persist-credentials: false
+      - name: Verify immutable source
+        run: test "$(git rev-parse HEAD)" = 'df2243b725751f4e44c66d0e201b9d288ef14252'
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Validate standalone package and private runner policy
+        run: node --test scripts/ci-policy.test.mjs scripts/ci-failover-policy.check.mjs

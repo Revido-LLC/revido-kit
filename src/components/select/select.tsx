@@ -1,7 +1,8 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useContext, useId, type ReactNode, type Ref } from "react";
+import { useContext, useId, useRef, type ReactNode, type Ref } from "react";
+import { useInteractOutside } from "react-aria";
 import {
   Button as AriaButton,
   Collection,
@@ -241,9 +242,7 @@ export function Select({
         <ChevronDown aria-hidden className="text-foreground-tertiary" />
       </AriaButton>
       <FieldHelp description={description} errorMessage={errorMessage} />
-      {/* Non-modal so selects nested in Sheet/Dialog don't mount a full underlay
-          that fights the parent modal (ComboBox already sets this via context). */}
-      <Popover isNonModal offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+      <SelectPopover>
         {items ? (
           <ListBox items={items} className={listBoxClassName}>
             {renderSelectItems}
@@ -251,7 +250,30 @@ export function Select({
         ) : (
           <ListBox className={listBoxClassName}>{children}</ListBox>
         )}
-      </Popover>
+      </SelectPopover>
     </AriaSelect>
+  );
+}
+
+/**
+ * The list's popover. Non-modal so selects nested in Sheet/Dialog don't mount a
+ * full underlay that fights the parent modal (ComboBox already sets this via
+ * context). React Aria never dismisses a non-modal popover on an outside press,
+ * and as the topmost overlay it also keeps a parent Popover from closing, so it
+ * closes itself here. A press on the trigger counts as outside too, which is how
+ * the trigger closes an open list.
+ */
+function SelectPopover({ children }: { children: ReactNode }) {
+  const state = useContext(SelectStateContext);
+  const ref = useRef<HTMLElement>(null);
+  useInteractOutside({
+    ref,
+    isDisabled: !state?.isOpen,
+    onInteractOutside: () => state?.close(),
+  });
+  return (
+    <Popover ref={ref} isNonModal offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+      {children}
+    </Popover>
   );
 }

@@ -2,6 +2,7 @@ import { Extension } from "@tiptap/core";
 import { Plugin } from "@tiptap/pm/state";
 import { hasDisallowedContent, allowsMark, type EditorProfile } from "../profiles";
 import type { RichDoc } from "../codec/schema";
+import { elementAlignment } from "../codec/text-style";
 
 /** Final transaction boundary covers shortcuts, consumer commands and programmatic insertions. */
 export function profileExtension(getProfile: () => EditorProfile) {
@@ -13,7 +14,8 @@ export function profileExtension(getProfile: () => EditorProfile) {
     addGlobalAttributes() {
       return [{ types: ["paragraph"], attributes: { textAlign: {
         default: null,
-        parseHTML: (element) => ["left", "center", "right", "justify"].includes(element.style.textAlign) ? element.style.textAlign : null,
+        // text-align or the legacy align attribute, only left/center/right/justify (as `fromHtml` reads it).
+        parseHTML: (element) => elementAlignment({ style: element.getAttribute("style"), align: element.getAttribute("align") }),
         renderHTML: (attrs) => ["left", "center", "right", "justify"].includes(attrs.textAlign) ? { style: `text-align: ${attrs.textAlign}` } : {},
       } } }];
     },

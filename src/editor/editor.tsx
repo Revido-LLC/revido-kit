@@ -25,7 +25,6 @@ import TaskItem from "@tiptap/extension-task-item";
 import Highlight from "@tiptap/extension-highlight";
 import { TextStyle } from "./extensions/text-style";
 import { TEXT_ALIGNMENTS, dropUnsafePresentation, elementAlignment } from "./codec/text-style";
-import { normalizePastedHtml } from "./paste-html";
 import Typography from "@tiptap/extension-typography";
 import CharacterCount from "@tiptap/extension-character-count";
 import { useContextMenu } from "../components/menu/menu";
@@ -76,7 +75,7 @@ import { applyEditorProfile, resolveEditorProfile, allowsMark, allowsNode, allow
 import { withProfileRules } from "./extensions/profile-rules";
 import { profileExtension } from "./extensions/profile";
 import { FixedToolbar } from "./fixed-toolbar";
-import { DOMParser as ProseMirrorDOMParser, Fragment, Slice } from "@tiptap/pm/model";
+import { DOMParser as ProseMirrorDOMParser, Fragment, Slice, type Mark as ProseMirrorMark, type Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { BlockIds, withBlockIds } from "./extensions/block-ids";
 import { EditorAgentTarget } from "./agent-target";
 import { editorAgentDecorations } from "./agent-controller";
@@ -88,11 +87,22 @@ const cellAlignment = (key: "textAlign" | "align") => ({
   parseHTML: (element: HTMLElement) => elementAlignment({ style: element.getAttribute("style"), align: element.getAttribute("align") }),
   renderHTML: (attrs: Record<string, unknown>) => (TEXT_ALIGNMENTS as readonly unknown[]).includes(attrs[key]) ? { style: `text-align: ${attrs[key]}` } : {},
 });
-const pasteStyleOptions = (profile: ReturnType<typeof resolveEditorProfile>) => ({
-  textStyle: allowsMark(profile, "textStyle"),
-  alignment: profile.alignment !== false,
-  allowsNode: (type: string) => allowsNode(profile, type),
-});
+// A pasted slice keeps what the profile can show: text style the profile does not allow and alignment it does not
+// allow are stripped, so the rest of the paste (marks, lists) stays instead of degrading to plain text.
+function profilePastedSlice(slice: Slice, profile: ReturnType<typeof resolveEditorProfile>): Slice {
+  const dropStyle = !allowsMark(profile, "textStyle"), dropAlign = profile.alignment === false;
+  if (!dropStyle && !dropAlign) return slice;
+  const marks = (list: readonly ProseMirrorMark[]) => dropStyle ? list.filter((mark) => mark.type.name !== "textStyle") : list;
+  const clean = (fragment: Fragment): Fragment => {
+    const nodes: ProseMirrorNode[] = [];
+    fragment.forEach((node) => {
+      if (node.isText) nodes.push(node.mark(marks(node.marks)));
+      else nodes.push(node.type.create(dropAlign && node.attrs.textAlign ? { ...node.attrs, textAlign: null } : node.attrs, clean(node.content), marks(node.marks)));
+    });
+    return Fragment.fromArray(nodes);
+  };
+  return new Slice(clean(slice.content), slice.openStart, slice.openEnd);
+}
 
 /**
  * Channel-aware rich text with selection formatting and / commands. Use toolbar for persistent controls, or EditorReadOnly for display.
@@ -259,16 +269,6 @@ export function Editor(props: EditorProps) {
     ].map((extension) => withProfileRules(extension, () => latest.current)),
     [bridge, latest, setFormat, props.templateHeadings]
   );
-  // The paste check and ProseMirror's own parse read the same normalized HTML; normalize each paste once.
-  const pasteCache = useRef<{ raw: string; profile: EditorProps["profile"]; html: string } | null>(null);
-  const normalizePaste = (raw: string) => {
-    const { profile: current } = latest.current;
-    const cached = pasteCache.current;
-    if (cached && cached.raw === raw && cached.profile === current) return cached.html;
-    const html = normalizePastedHtml(raw, pasteStyleOptions(resolveEditorProfile(current)));
-    pasteCache.current = { raw, profile: current, html };
-    return html;
-  };
   const editor = useEditor({
     extensions,
     content: initialContent,
@@ -285,9 +285,8 @@ export function Editor(props: EditorProps) {
         "data-placeholder": placeholder,
         class: cn(richTextClassName, "min-h-16", props.textboxClassName),
       },
-      // Paste and drop parse the same normalized HTML: one style/alignment reading shared with the server's fromHtml.
-      // A drop too deeply nested to read drops nothing rather than unreadable markup.
-      transformPastedHTML: (html) => { try { return normalizePaste(html); } catch { return ""; } },
+      // The browser parses pasted and dropped HTML; the profile then strips what it cannot show from the slice.
+      transformPasted: (slice) => profilePastedSlice(slice, resolveEditorProfile(latest.current.profile)),
       handlePaste: (view, event) => {
         if (!view.editable) return true;
         if (latest.current.onPaste?.(event) === true || event.defaultPrevented) return true;
@@ -295,20 +294,15 @@ export function Editor(props: EditorProps) {
         const data = event.clipboardData;
         if (!data) return false;
         const filesDisallowed = Boolean(data.files?.length && !allowsNode(policy, "image"));
-        const raw = data.getData?.("text/html");
-        // HTML too deeply nested to read is pasted as its plain text.
-        let html: string | undefined, unreadable = false;
-        try { html = raw ? normalizePaste(raw) : raw; } catch { unreadable = true; }
-        // HTML with nothing readable (only scripts, styles or empty markup) is pasted as its plain text.
-        if (raw && html !== undefined && !html.replace(/<[^>]*>/g, "").trim() && !/<img\b/i.test(html)) { unreadable = true; html = undefined; }
+        const html = data.getData?.("text/html");
         const plain = data.getData?.("text/plain") ?? "";
-        const plainNeedsDegradation = unreadable || filesDisallowed || (!html && plain && ((policy.pasteRules ?? latest.current.inputRules ?? policy.inputRules) === false || hasDisallowedContent(fromMarkdown(plain), policy)));
+        const plainNeedsDegradation = filesDisallowed || (!html && plain && ((policy.pasteRules ?? latest.current.inputRules ?? policy.inputRules) === false || hasDisallowedContent(fromMarkdown(plain), policy)));
         if (!html && !plainNeedsDegradation) return false;
         // Parse clipboard HTML in an inert document: a live-document element would
         // start loading <img onerror> etc. before any cleanup below runs.
         const container = new DOMParser().parseFromString(html ?? "", "text/html").body;
         container.querySelectorAll("script,style,iframe,object,embed,template").forEach((element) => element.remove());
-        const slice = ProseMirrorDOMParser.fromSchema(view.state.schema).parseSlice(container);
+        const slice = profilePastedSlice(ProseMirrorDOMParser.fromSchema(view.state.schema).parseSlice(container), policy);
         const json = { type: "doc", content: slice.content.toJSON() ?? [] } as RichDoc;
         // Unknown HTML such as SVG/iframe/table must also degrade, even if PM silently drops it.
         const unsupported = Boolean(policy.allowedNodes && container.querySelector("img,svg,iframe,video,table,h1,h2,h3,h4,h5,h6,hr,input") && [...container.querySelectorAll("img,svg,iframe,video,table,h1,h2,h3,h4,h5,h6,hr,input")].some((element) => {

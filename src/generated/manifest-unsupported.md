@@ -190,6 +190,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 ## ColorPicker
 
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 
 ## ComboBox

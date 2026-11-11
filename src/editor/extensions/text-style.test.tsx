@@ -95,7 +95,6 @@ describe("Editor text style", () => {
   it.each<[string, EditorProfileInput | undefined]>([
     ["whatsapp", "whatsapp"],
     ["whatsapp-markup-literal", "whatsapp-markup-literal"],
-    ["no profile", undefined],
     ["a custom profile without textStyle", { allowedMarks: ["bold", "italic", "link"] }],
   ])("refuses setTextStyle with %s", (_, profile) => {
     render(<Editor aria-label="Reply" profile={profile} defaultMarkdown="Hello" />);
@@ -110,7 +109,6 @@ describe("Editor text style", () => {
   it.each<[string, EditorProfileInput | undefined]>([
     ["whatsapp", "whatsapp"],
     ["a custom profile without textStyle", { allowedMarks: ["bold", "italic", "link"] }],
-    ["no profile", undefined],
   ])("strips the styled wrapper of a paste with %s and keeps its formatting and list", (_, profile) => {
     render(<Editor aria-label="Reply" profile={profile} />);
     paste(wrapper, "Bold and italic\nOne");
@@ -130,14 +128,43 @@ describe("Editor text style", () => {
     expect(nodes(json).every((node) => !node.attrs?.textAlign)).toBe(true);
   });
 
-  it("drops stored text style when the value is shown with a WhatsApp profile or no profile", () => {
-    const { unmount } = render(<Editor aria-label="Reply" profile="whatsapp" value={styled("Styled", { fontSize: "18px" }, { type: "bold" })} />);
+  it("drops stored text style when the value is shown with a WhatsApp profile", () => {
+    render(<Editor aria-label="Reply" profile="whatsapp" value={styled("Styled", { fontSize: "18px" }, { type: "bold" })} />);
     expect(textbox().querySelector("span[style]")).toBeNull();
     expect(textbox().querySelector("strong")).toHaveTextContent("Styled");
+  });
+
+  // No profile is the full schema, as in Kit 0.4.0-heedbox.8: text style is kept, pasted and settable.
+  it("keeps, pastes and sets text style in an editor without a profile", () => {
+    const { unmount } = render(<Editor aria-label="Reply" value={styled("Styled", { color: "#000000" })} />);
+    expect(set(styleOf(instance().getJSON() as RichDoc, "Styled")!)).toEqual({ color: "#000000" });
+    act(() => { instance().commands.selectAll(); });
+    let result = false;
+    act(() => { result = instance().commands.setTextStyle({ fontSize: "18px" }); });
+    expect(result).toBe(true);
+    expect(set(styleOf(instance().getJSON() as RichDoc, "Styled")!)).toEqual({ color: "#000000", fontSize: "18px" });
     unmount();
-    render(<Editor aria-label="Reply" value={styled("Styled", { color: "#000000" })} />);
-    expect(textbox().querySelector("span[style]")).toBeNull();
-    expect(styleOf(instance().getJSON() as RichDoc, "Styled")).toBeUndefined();
+    render(<Editor aria-label="Reply" />);
+    paste(wrapper, "Bold and italic\nOne");
+    const json = instance().getJSON() as RichDoc;
+    expect(nodes(json).find((node) => node.text === "Bold")?.marks?.map((mark) => mark.type)).toEqual(["textStyle", "bold"]);
+    expect(set(styleOf(json, "Bold")!)).toEqual({ color: "rgb(34, 34, 34)", fontFamily: "Arial, sans-serif", fontSize: "14px" });
+    expect(nodes(json).some((node) => node.type === "bulletList")).toBe(true);
+  });
+
+  it("keeps the text and inline formatting of pasted headings, table cells, images and rules in the email profile", () => {
+    const onChange = vi.fn();
+    render(<Editor aria-label="Reply" profile="email" onChange={onChange} />);
+    const html = '<p>start</p><h2><strong>Title</strong></h2><table><tbody><tr><td style="color: #f00"><a href="https://example.com">Cell</a></td><td>Two</td></tr></tbody></table><p><em><img src="x.png" alt="Logo"></em></p><hr><p>end</p>';
+    paste(html, "start\nTitle\nCell Two\nLogo\nend");
+    const json = onChange.mock.lastCall?.[0].json as RichDoc;
+    expect(validateRichDoc(json).ok).toBe(true);
+    expect(nodes(json).map((node) => node.type)).not.toEqual(expect.arrayContaining(["heading", "table", "image", "horizontalRule"]));
+    expect(json.content.map((node) => node.content?.map((child) => child.text).join(""))).toEqual(["start", "Title", "Cell", "Two", "Logo", "end"]);
+    expect(nodes(json).find((node) => node.text === "Title")?.marks).toEqual([{ type: "bold" }]);
+    expect(set(styleOf(json, "Cell")!)).toEqual({ color: "#f00" });
+    expect(nodes(json).find((node) => node.text === "Cell")?.marks?.map((mark) => mark.type).sort()).toEqual(["link", "textStyle"]);
+    expect(nodes(json).find((node) => node.text === "Logo")?.marks).toEqual([{ type: "italic" }]);
   });
 
   it("shows, pastes and keeps paragraph alignment, including the align attribute", () => {
@@ -177,6 +204,11 @@ describe("Editor paste and fromHtml parity", () => {
     '<div align="center"><span style="font-size: 7.5pt">Disclaimer</span></div>',
     '<div style="color: navy"><p style="text-align: right">Right <span style="font-size: 14.6667px">sized</span></p></div>',
     '<p><font face="Georgia" color="#008000">Gmail</font> <span style="font-family: \'Segoe UI\', \'Segoe UI Web (West European)\', sans-serif !important">Segoe</span></p>',
+    '<div style="text-align:center">Lead<center>Hi</center>Tail</div>',
+    '<div>Before<hr>After</div><section><p>Section</p></section><address>Address</address>',
+    '<span style="color: #f00"><p>Wrapped A</p><p>Wrapped B</p></span>',
+    '<p><span style="mso-highlight: yellow; background: yellow">Marked</span> <span style="font: italic 11pt/1.2 Calibri, sans-serif">Shorthand</span></p>',
+    '<h2><strong>Heading</strong></h2><table><tbody><tr><td style="color: #f00"><a href="https://example.com">Cell</a></td><td>Two</td></tr></tbody></table><p><em><img src="x.png" alt="Logo"></em></p>',
   ])("reads %s identically", (html) => {
     // Plain first and last paragraphs: ProseMirror merges the open ends of a paste into the paragraph at the caret.
     const framed = `<p>start</p>${html}<p>end</p>`;
@@ -184,6 +216,15 @@ describe("Editor paste and fromHtml parity", () => {
     paste(framed, "");
     expect(runs(instance().getJSON() as RichDoc)).toEqual(runs(fromHtml(framed)));
     expect(runs(fromHtml(framed)).length).toBeGreaterThan(2);
+  });
+
+  it("applies the body style of a full HTML document like fromHtml", () => {
+    const html = '<html><head><title>Ignored</title></head><body style="font-family: Arial; font-size: 10pt"><p>start</p><p>Body A</p><p>Body B</p><p>end</p></body></html>';
+    render(<Editor aria-label="Reply" profile="email" />);
+    paste(html, "");
+    expect(runs(instance().getJSON() as RichDoc)).toEqual(runs(fromHtml(html)));
+    expect(set(styleOf(instance().getJSON() as RichDoc, "Body A")!)).toEqual({ fontFamily: "Arial", fontSize: "10pt" });
+    expect(textbox()).not.toHaveTextContent("Ignored");
   });
 
   it("carries a table-cell font down to its text in the editor paste", () => {
@@ -200,6 +241,7 @@ describe("Editor text style toolbar", () => {
     const { rerender } = render(<Editor aria-label="Reply" toolbar profile="email" />);
     const toolbar = () => screen.getByRole("toolbar", { name: "Editor formatting" });
     for (const name of ["Font", "Font size", "Text color", "Highlight color"]) expect(within(toolbar()).getAllByRole("button", { name: label(name) }).length).toBeGreaterThan(0);
+    // An editor without a profile keeps text style but only an explicit textStyle profile adds the controls.
     for (const profile of ["whatsapp", undefined] as const) {
       rerender(<Editor aria-label="Reply" toolbar profile={profile} />);
       for (const name of ["Font", "Font size", "Text color", "Highlight color"]) expect(within(toolbar()).queryByRole("button", { name: label(name) })).toBeNull();
@@ -247,6 +289,31 @@ describe("Editor text style toolbar", () => {
       fireEvent.keyDown(hex, { key: "Escape" });
       act(() => { editor.commands.selectAll(); });
     }
+  });
+
+  it("returns focus to the editor after a pick, and the next typed text at a collapsed caret gets the colour", async () => {
+    render(<Editor aria-label="Reply" toolbar profile="email" defaultMarkdown="Hello" />);
+    const editor = instance();
+    act(() => { editor.commands.focus("end"); });
+    fireEvent.click(within(screen.getByRole("toolbar", { name: "Editor formatting" })).getByRole("button", { name: "Text color" }));
+    const hex = await screen.findByRole("textbox", { name: "Hex" });
+    act(() => hex.focus());
+    fireEvent.change(hex, { target: { value: "#C00000" } });
+    fireEvent.keyDown(hex, { key: "Enter" });
+    expect(document.activeElement).toBe(hex);
+    fireEvent.keyDown(hex, { key: "Escape" });
+    await waitFor(() => expect(document.activeElement).toBe(editor.view.dom));
+    act(() => { editor.view.dispatch(editor.state.tr.insertText(" world")); });
+    const json = editor.getJSON() as RichDoc;
+    expect(styleOf(json, "Hello")).toBeUndefined();
+    expect(set(styleOf(json, "world")!)).toEqual({ color: "#c00000" });
+  });
+
+  it("disables every text style control with the editor", () => {
+    render(<Editor aria-label="Reply" toolbar profile="email" isDisabled defaultMarkdown="Hello" />);
+    const toolbar = screen.getByRole("toolbar", { name: "Editor formatting" });
+    for (const name of ["Text color", "Highlight color"]) expect(within(toolbar).getByRole("button", { name })).toBeDisabled();
+    for (const name of ["Font", "Font size"]) expect(within(toolbar).getByRole("button", { name: label(name) })).toBeDisabled();
   });
 });
 

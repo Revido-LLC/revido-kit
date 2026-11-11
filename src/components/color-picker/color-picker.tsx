@@ -24,6 +24,10 @@ export interface ColorPickerProps {
   presets?: string[];
   /** Classes for the swatch trigger. */
   className?: string;
+  /** Disables the swatch trigger. */
+  isDisabled?: boolean;
+  /** Called when the popover opens or closes, for example to return focus to the content being edited. */
+  onOpenChange?: (isOpen: boolean) => void;
   ref?: Ref<HTMLButtonElement>;
 }
 
@@ -41,7 +45,7 @@ const thumbStyles = cn(
  * The controlled API accepts and emits hex strings; React Aria supplies the
  * color descriptions and keyboard behavior for each channel.
  */
-export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets, className, ref }: ColorPickerProps) {
+export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets, className, isDisabled, onOpenChange, ref }: ColorPickerProps) {
   const t = useKitMessages();
   const parsed = parseColor(value).toFormat("hsb");
   const [channels, setChannels] = useState(parsed);
@@ -55,10 +59,11 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
         setChannels(next.toFormat("hsb"));
         onChange(next.toString("hex").toUpperCase());
       }}>
-        <PopoverTrigger>
+        <PopoverTrigger onOpenChange={onOpenChange}>
           <Button
             ref={ref}
             aria-label={ariaLabel}
+            disabled={isDisabled}
             variant="outline"
             size="icon"
             className={cn("overflow-hidden rounded-control p-0", className)}

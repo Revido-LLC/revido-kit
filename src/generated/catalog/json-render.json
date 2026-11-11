@@ -2558,6 +2558,10 @@
           "className": {
             "type": "string",
             "description": "Classes for the swatch trigger."
+          },
+          "isDisabled": {
+            "type": "boolean",
+            "description": "Disables the swatch trigger."
           }
         },
         "additionalProperties": false,
@@ -2575,7 +2579,8 @@
       "slots": [],
       "description": "A color swatch opening an accessible area, hue slider, hex field and optional preset colors.",
       "events": [
-        "onChange"
+        "onChange",
+        "onOpenChange"
       ]
     },
     "ComboBox": {

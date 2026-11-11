@@ -35,9 +35,8 @@ export function allowsNode(profile: EditorProfile, type: string): boolean {
   if (type === "videoUpload") type = "video";
   return !profile.allowedNodes || profile.allowedNodes.includes(type);
 }
-/** Whether a canonical mark is enabled for this channel. Text style is opt-in: only profiles that list it allow it. */
+/** Whether a canonical mark is enabled for this channel. */
 export function allowsMark(profile: EditorProfile, type: string): boolean {
-  if (type === "textStyle") return Boolean(profile.allowedMarks?.includes(type));
   return !profile.allowedMarks || profile.allowedMarks.includes(type);
 }
 /** Plain text fallback retains block boundaries and accessible media/reference labels. */

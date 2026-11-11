@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import type { Editor as TiptapEditor } from "@tiptap/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Editor } from "./editor";
@@ -46,5 +46,23 @@ describe("Kit 0.4.0-heedbox.8 text colour documents", () => {
     // The editor orders marks by priority (the colour span outermost, as .8's did), so compare what renders.
     expect(spans(toHtml(json, { profile: "email" }))).toEqual(spans(c.html));
     expect(new DOMParser().parseFromString(toHtml(json, { profile: "email" }), "text/html").body.textContent).toBe(new DOMParser().parseFromString(c.html, "text/html").body.textContent);
+  });
+
+  // Wrap&Go's composer renders the Kit editor without a profile and relies on colour surviving edits, as with .8.
+  it.each(cases.map((c, index) => [index, c] as const))("case %i keeps its colours through an edit in a composer without a profile", (_, c) => {
+    const onChange = vi.fn();
+    render(<Editor aria-label="Reply" variant="composer" value={c.doc} onChange={onChange} />);
+    const textbox = screen.getByRole("textbox", { name: "Reply" }) as HTMLElement & { editor: TiptapEditor };
+    expect(spans(textbox.innerHTML)).toEqual(spans(c.html));
+    act(() => {
+      const { editor } = textbox;
+      editor.commands.focus("start");
+      editor.view.dispatch(editor.state.tr.insertText("!"));
+    });
+    const json = onChange.mock.lastCall?.[0].json as RichDoc;
+    expect(validateRichDoc(json).ok).toBe(true);
+    const before = spans(c.html), after = spans(toHtml(json, { profile: "email" }));
+    expect(after.map(({ color, backgroundColor }) => ({ color, backgroundColor }))).toEqual(before.map(({ color, backgroundColor }) => ({ color, backgroundColor })));
+    expect(after.map((span) => span.text).join("").replace("!", "")).toBe(before.map((span) => span.text).join(""));
   });
 });

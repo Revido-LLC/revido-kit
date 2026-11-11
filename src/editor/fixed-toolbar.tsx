@@ -39,12 +39,14 @@ const options = (current: unknown, presets: readonly string[], label: string) =>
   ...presets.map((value) => ({ id: value, label: value.replace(/px$/, "") })),
 ];
 /**
- * Font family, font size, text colour and highlight for profiles that allow the `textStyle` mark (the email
+ * Font family, font size, text colour and highlight for profiles that list the `textStyle` mark (the email
  * profile). Values come from the presets or the colour picker and pass through the validated `setTextStyle`.
  */
 export function TextStyleControls({ editor, isDisabled }: { editor: Editor; isDisabled?: boolean }) {
   const t = useKitMessages();
   const style = editor.getAttributes("textStyle") as Record<string, unknown>;
+  // After the popover restores focus to its trigger, move it back to the editor; the stored colour stays for typing.
+  const refocus = (isOpen: boolean) => { if (!isOpen && !isDisabled) setTimeout(() => { if (!editor.isDestroyed) editor.commands.focus(); }, 0); };
   const pick = (key: "fontFamily" | "fontSize") => (value: unknown) => {
     if (value == null) return;
     editor.chain().focus().setTextStyle({ [key]: value === DEFAULT ? null : String(value) }).run();
@@ -52,9 +54,9 @@ export function TextStyleControls({ editor, isDisabled }: { editor: Editor; isDi
   return <>
     <Select aria-label={t("Font")} size="compact" className="w-32" isDisabled={isDisabled} selectedKey={typeof style.fontFamily === "string" && style.fontFamily ? style.fontFamily : DEFAULT} items={options(style.fontFamily, FONT_FAMILY_PRESETS, t("Default"))} onSelectionChange={pick("fontFamily")} />
     <Select aria-label={t("Font size")} size="compact" className="w-20" isDisabled={isDisabled} selectedKey={typeof style.fontSize === "string" && style.fontSize ? style.fontSize : DEFAULT} items={options(style.fontSize, FONT_SIZE_PRESETS, t("Default"))} onSelectionChange={pick("fontSize")} />
-    {/* Picking a colour keeps the picker open, so it does not move focus back to the text. */}
-    <ColorPicker aria-label={t("Text color")} className="size-7" value={hex(style.color, "#000000")} onChange={(color) => { if (!isDisabled) editor.chain().setTextStyle({ color }).run(); }} />
-    <ColorPicker aria-label={t("Highlight color")} className="size-7" value={hex(style.backgroundColor, "#FFFFFF")} onChange={(backgroundColor) => { if (!isDisabled) editor.chain().setTextStyle({ backgroundColor }).run(); }} />
+    {/* Picking keeps the picker open (dragging sends many values); focus returns to the text when it closes. */}
+    <ColorPicker aria-label={t("Text color")} className="size-7" isDisabled={isDisabled} onOpenChange={refocus} value={hex(style.color, "#000000")} onChange={(color) => { if (!isDisabled) editor.chain().setTextStyle({ color }).run(); }} />
+    <ColorPicker aria-label={t("Highlight color")} className="size-7" isDisabled={isDisabled} onOpenChange={refocus} value={hex(style.backgroundColor, "#FFFFFF")} onChange={(backgroundColor) => { if (!isDisabled) editor.chain().setTextStyle({ backgroundColor }).run(); }} />
   </>;
 }
 /** Persistent formatting controls using Kit's React Aria roving-focus toolbar and tooltips. */
@@ -74,7 +76,8 @@ export function FixedToolbar({ editor, profile, isDisabled, onLink }: { editor: 
     { name: t("Clear formatting"), icon: RemoveFormatting, run: () => editor.chain().focus().unsetAllMarks().clearNodes().updateAttributes("paragraph", { textAlign: null }).run() },
   ];
   return <Toolbar aria-label={t("Editor formatting")} data-slot="editor-toolbar" className="mb-2 flex-wrap border-b border-border-subtle pb-2">
-    {allowsMark(profile, "textStyle") ? <TextStyleControls editor={editor} isDisabled={isDisabled} /> : null}
+    {/* Only a profile that lists textStyle (email) adds the controls; an editor without a profile keeps styles without them. */}
+    {profile.allowedMarks?.includes("textStyle") ? <TextStyleControls editor={editor} isDisabled={isDisabled} /> : null}
     {controls.map((control) => <Tooltip key={control.name} content={control.name}><Button aria-label={control.name} aria-pressed={"active" in control ? control.active : undefined} disabled={isDisabled || ("disabled" in control && control.disabled)} variant="ghost" size="icon-sm" onPress={control.run}><control.icon aria-hidden /></Button></Tooltip>)}
   </Toolbar>;
 }

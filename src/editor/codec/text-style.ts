@@ -11,7 +11,9 @@
  *   parentheses) plus the generic families. Unsafe names are left out of the list. Canonical: names joined by `, `,
  *   quoted only when CSS requires it.
  *
- * `!important` is ignored. Shared by the server codec and the editor's paste handling, so both read HTML the same way.
+ * `!important` is ignored. Word/Outlook highlight (`background`, `mso-highlight`, colour values only) and the size and
+ * family of the `font` shorthand are read. Shared by the server codec and the editor's paste handling, so both read
+ * HTML the same way. Normalizing happens only when reading HTML: `validateRichDoc` accepts only canonical values.
  */
 const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 const RGB = /^rgb(a?)\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*(\d(?:\.\d{1,4})?|\.\d{1,4})\s*)?\)$/i;
@@ -123,11 +125,14 @@ const entries = Object.entries(TEXT_STYLE_PROPERTIES) as [TextStyleAttribute, (t
 /** Whether `key` is a `textStyle` attribute (an own key, never an inherited object member). */
 export const isTextStyleAttribute = (key: string): key is TextStyleAttribute => own(TEXT_STYLE_PROPERTIES, key);
 
-/** Whether `attrs` is a valid `textStyle` mark: only known attributes, each safe or null, at least one set. */
+/**
+ * Whether `attrs` is a valid stored `textStyle` mark: only known attributes, each null or already canonical (the value
+ * its grammar would produce), at least one set. A server gate: it never accepts a value it would have to rewrite.
+ */
 export function isValidTextStyleAttrs(attrs: unknown): boolean {
   if (typeof attrs !== "object" || attrs === null || Array.isArray(attrs)) return false;
   const values = Object.entries(attrs);
-  return values.every(([key, value]) => isTextStyleAttribute(key) && (value == null || TEXT_STYLE_PROPERTIES[key].safe(value) !== null)) &&
+  return values.every(([key, value]) => isTextStyleAttribute(key) && (value == null || TEXT_STYLE_PROPERTIES[key].safe(value) === value)) &&
     values.some(([, value]) => value != null);
 }
 
@@ -151,11 +156,22 @@ export function textStyleCss(attrs: unknown): string {
 const declaration = (style: string | null | undefined, property: string) =>
   new RegExp(`(?:^|;)\\s*${property}\\s*:\\s*([^;]*)`, "i").exec(style ?? "")?.[1];
 
-/** The safe declarations of an inline `style` attribute, as `textStyle` attributes. */
+const FONT_SHORTHAND = /(?:^|\s)(\d*\.?\d+[a-z%]+)(?:\s*\/\s*\S+)?\s+(\S.*)$/i;
+
+/**
+ * The safe declarations of an inline `style` attribute, as `textStyle` attributes. Longhands win over the `font`
+ * shorthand; `background-color` wins over Word's `mso-highlight`, which wins over a `background` that is only a colour.
+ */
 export function textStyleFromCss(style: string | null | undefined): TextStyleAttrs {
   const attrs: TextStyleAttrs = {};
+  const font = FONT_SHORTHAND.exec(clean(declaration(style, "font") ?? ""));
+  const fallbacks: Partial<Record<TextStyleAttribute, (string | undefined)[]>> = {
+    backgroundColor: [declaration(style, "mso-highlight"), declaration(style, "background")],
+    fontSize: [font?.[1]],
+    fontFamily: [font?.[2]],
+  };
   for (const [key, { css, safe }] of entries) {
-    const value = safe(declaration(style, css));
+    const value = [declaration(style, css), ...(fallbacks[key] ?? [])].map((candidate) => safe(candidate)).find(Boolean);
     if (value) attrs[key] = value;
   }
   return attrs;

@@ -39,14 +39,16 @@ export function toHtml(doc: RichDoc, { profile = "email" }: { profile?: EditorPr
 }
 
 interface ElementNode { tag: string; attrs: Record<string, string>; children: (ElementNode | string)[] }
-const blockTags = new Set(["p", "div", "blockquote", "ul", "ol", "li", "pre", "h1", "h2", "h3", "h4", "h5", "h6", "table", "thead", "tbody", "tfoot", "tr", "td", "th"]);
+/** Elements that start a new block; the editor's paste uses the same set. */
+export const HTML_BLOCK_TAGS: ReadonlySet<string> = new Set(["p", "div", "blockquote", "ul", "ol", "li", "pre", "h1", "h2", "h3", "h4", "h5", "h6", "table", "thead", "tbody", "tfoot", "tr", "td", "th", "hr", "center", "section", "article", "header", "footer", "main", "aside", "nav", "figure", "figcaption", "address", "dl", "dt", "dd", "form", "fieldset", "html", "body"]);
+const blockTags = HTML_BLOCK_TAGS;
 /** Parse the email HTML subset into canonical JSON. Scripts/styles, event handlers and unsupported attributes are discarded (inline styles keep only literal text styles and alignment); never executes HTML. */
 export function fromHtml(html: string): RichDoc {
   if (html.length > 1_000_000) throw new RangeError("HTML exceeds the 1,000,000-character limit");
   const root: ElementNode = { tag: "root", attrs: {}, children: [] };
   const stack = [root];
   // This is a subset reader, not a browser HTML renderer. Unknown containers are unwrapped.
-  const tokens = html.replace(/<!--[\s\S]*?(?:-->|$)/g, "").replace(/<(script|style|iframe|object|template)\b[^>]*>[\s\S]*?(?:<\/\1\s*>|$)/gi, "").match(/<(?:[^>"']|"[^"]*"|'[^']*')*>|[^<]+|</g) ?? [];
+  const tokens = html.replace(/<!--[\s\S]*?(?:-->|$)/g, "").replace(/<(script|style|iframe|object|template)\b[^>]*>[\s\S]*?(?:<\/\1\s*>|$)/gi, "").replace(/<head\b[^>]*>[\s\S]*?(?:<\/head\s*>|(?=<body\b)|$)/gi, "").match(/<(?:[^>"']|"[^"]*"|'[^']*')*>|[^<]+|</g) ?? [];
   for (const token of tokens) {
     const close = /^<\/\s*([\w-]+)\s*>$/.exec(token);
     if (close) {
@@ -75,17 +77,21 @@ export function fromHtml(html: string): RichDoc {
     const outer = marks.find((m) => m.type === "textStyle");
     return [...marks.filter((m) => m !== outer), { type: "textStyle", attrs: { ...outer?.attrs, ...style } }];
   };
-  const inline = (nodes: (ElementNode | string)[], marks: RichMark[] = [], pre = false): RichNode[] => nodes.flatMap((node): RichNode[] => {
-    if (typeof node === "string") {
-      const text = pre ? node : node.replace(/[\t\r\n ]+/g, " ");
-      return text ? [{ type: "text", text, ...(marks.length ? { marks } : {}) }] : [];
-    }
-    if (node.tag === "br") return [{ type: "hardBreak" }];
-    if (node.tag === "img") return node.attrs.alt ? [{ type: "text", text: node.attrs.alt }] : [];
+  // An inline element's own mark and style added to the marks around it.
+  const marked = (marks: RichMark[], node: ElementNode): RichMark[] => {
     const type = ({ strong: "bold", b: "bold", em: "italic", i: "italic", u: "underline", s: "strike", strike: "strike", del: "strike", code: "code" } as Record<string, string>)[node.tag];
     const mark = node.tag === "a" && isSafeRichUrl(node.attrs.href) ? { type: "link", attrs: { href: node.attrs.href } } : type ? { type } : null;
-    return inline(node.children, styled(mark && !marks.some((m) => m.type === mark.type) ? [...marks, mark] : marks, node), pre);
+    return styled(mark && !marks.some((m) => m.type === mark.type) ? [...marks, mark] : marks, node);
+  };
+  const text = (value: string, marks: RichMark[]): RichNode[] => value ? [{ type: "text", text: value, ...(marks.length ? { marks } : {}) }] : [];
+  const inline = (nodes: (ElementNode | string)[], marks: RichMark[] = [], pre = false): RichNode[] => nodes.flatMap((node): RichNode[] => {
+    if (typeof node === "string") return text(pre ? node : node.replace(/[\t\r\n ]+/g, " "), marks);
+    if (node.tag === "br") return [{ type: "hardBreak" }];
+    if (node.tag === "img") return text(node.attrs.alt ?? "", marks);
+    return inline(node.children, marked(marks, node), pre);
   });
+  // An inline or unknown element holding blocks (a styled <span> around paragraphs, <html>) keeps their breaks.
+  const holdsBlocks = (node: ElementNode): boolean => node.children.some((child) => typeof child !== "string" && (blockTags.has(child.tag) || holdsBlocks(child)));
   type Context = { marks: RichMark[]; align: string | null };
   const paragraph = (align: string | null, content: RichNode[]): RichNode => ({ type: "paragraph", ...(align ? { attrs: { textAlign: align } } : {}), content });
   const blocks = (nodes: (ElementNode | string)[], context: Context = { marks: [], align: null }): RichNode[] => {
@@ -96,8 +102,9 @@ export function fromHtml(html: string): RichDoc {
       pending = [];
     };
     for (const node of nodes) {
-      if (typeof node === "string" || !blockTags.has(node.tag)) { pending.push(node); continue; }
+      if (typeof node === "string" || (!blockTags.has(node.tag) && !holdsBlocks(node))) { pending.push(node); continue; }
       flush();
+      if (!blockTags.has(node.tag)) { out.push(...blocks(node.children, { marks: marked(context.marks, node), align: context.align })); continue; }
       const inner: Context = { marks: styled(context.marks, node), align: elementAlignment(node.attrs) ?? context.align };
       if (node.tag === "ul" || node.tag === "ol") {
         const items = node.children.filter((child): child is ElementNode => typeof child !== "string" && child.tag === "li");

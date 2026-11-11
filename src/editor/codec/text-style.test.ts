@@ -108,7 +108,6 @@ describe("safeFontFamily", () => {
 describe("textStyle attributes", () => {
   it("accepts any combination of safe colours, size and family with at least one value", () => {
     expect(isValidTextStyleAttrs({ color: "#ff0000" })).toBe(true);
-    expect(isValidTextStyleAttrs({ color: "red" })).toBe(true);
     expect(isValidTextStyleAttrs({ fontSize: "14px", fontFamily: "Arial", color: null, backgroundColor: null })).toBe(true);
     expect(isValidTextStyleAttrs({ color: "#000", backgroundColor: "rgb(1, 2, 3)", fontSize: "10pt", fontFamily: "Georgia, serif" })).toBe(true);
   });
@@ -117,6 +116,34 @@ describe("textStyle attributes", () => {
     for (const attrs of [undefined, null, [], "color: red", {}, { color: null, fontSize: null }, { lineHeight: "2" },
       { color: "#fff", style: "x" }, { fontSize: "2em" }, { fontFamily: "Arial; color: red" }, { color: "transparent" }])
       expect(isValidTextStyleAttrs(attrs)).toBe(false);
+  });
+
+  it("accepts only canonical values, so validation never rewrites what it stores", () => {
+    for (const attrs of [{ color: "red" }, { color: "red !important" }, { color: "#ABC" }, { fontSize: "9999px" }, { fontSize: "7.5pt" },
+      { fontFamily: "Arial, </span><script>alert(1)</script>" }, { fontFamily: "Arial, x;background:url(https://evil.example/t.gif)" }, { fontFamily: "'Arial'" }])
+      expect(isValidTextStyleAttrs(attrs)).toBe(false);
+    for (const attrs of [{ color: "#abc" }, { color: "rgba(1, 2, 3, 0.5)" }, { fontSize: "14.67px" }, { fontSize: "8pt" }, { fontFamily: 'Segoe UI, "Segoe UI Web (West European)", sans-serif' }])
+      expect(isValidTextStyleAttrs(attrs)).toBe(true);
+  });
+
+  it("reads Word and Outlook highlight, colour values only", () => {
+    expect(textStyleFromCss("background: yellow")).toEqual({ backgroundColor: "#ffff00" });
+    expect(textStyleFromCss("mso-highlight: yellow")).toEqual({ backgroundColor: "#ffff00" });
+    expect(textStyleFromCss("background: #FF0 !important")).toEqual({ backgroundColor: "#ff0" });
+    expect(textStyleFromCss("mso-highlight: lime; background: yellow; background-color: #00f")).toEqual({ backgroundColor: "#00f" });
+    expect(textStyleFromCss("mso-highlight: lime; background: yellow")).toEqual({ backgroundColor: "#00ff00" });
+    expect(textStyleFromCss("background: url(https://e.com/x.png) yellow")).toEqual({});
+    expect(textStyleFromCss("background: yellow no-repeat")).toEqual({});
+    expect(textStyleFromCss("mso-highlight: auto")).toEqual({});
+  });
+
+  it("reads the size and family of the font shorthand, longhands winning", () => {
+    expect(textStyleFromCss("font: 11pt Calibri, sans-serif")).toEqual({ fontSize: "11pt", fontFamily: "Calibri, sans-serif" });
+    expect(textStyleFromCss("font: italic bold 14.6667px/1.2 'Segoe UI', sans-serif")).toEqual({ fontSize: "14.67px", fontFamily: "Segoe UI, sans-serif" });
+    expect(textStyleFromCss("font: 12pt Arial; font-size: 10pt")).toEqual({ fontSize: "10pt", fontFamily: "Arial" });
+    expect(textStyleFromCss("font: small-caps 2em Georgia")).toEqual({ fontFamily: "Georgia" });
+    expect(textStyleFromCss("font: caption")).toEqual({});
+    expect(textStyleFromCss("font: 700 11pt Calibri")).toEqual({ fontSize: "11pt", fontFamily: "Calibri" });
   });
 
   it.each(['{"toString":"x"}', '{"constructor":"x"}', '{"__proto__":"x"}', '{"hasOwnProperty":1}', '{"color":"#fff","constructor":null}', '{"valueOf":"#fff"}'])(
@@ -139,7 +166,7 @@ describe("textStyle attributes", () => {
     expect(textStyleFromCss('font-size: 18px; FONT-FAMILY: "Times New Roman", serif; color: #F00; background-color: rgb(1,2,3); width: 10px'))
       .toEqual({ color: "#f00", backgroundColor: "rgb(1, 2, 3)", fontSize: "18px", fontFamily: "Times New Roman, serif" });
     expect(textStyleFromCss("background-color: #fff")).toEqual({ backgroundColor: "#fff" });
-    expect(textStyleFromCss("font: 12px Arial; color: currentColor; font-size: 2em")).toEqual({});
+    expect(textStyleFromCss("color: currentColor; font-size: 2em")).toEqual({});
     expect(textStyleFromCss("color: black !important; font-size: 7.5pt")).toEqual({ color: "#000000", fontSize: "8pt" });
     expect(textStyleFromCss(undefined)).toEqual({});
   });

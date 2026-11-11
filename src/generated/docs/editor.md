@@ -7,15 +7,20 @@
 - Import: `import { Editor, EditorComposer, EditorReadOnly, EditorProvider } from "@revido-llc/kit/editor";`
 - Live docs: /design/components/editor
 
+Channel-aware rich text with selection formatting and / commands. Use toolbar for persistent controls, or EditorReadOnly for display.
+Localize toolbar, menu, media and announcement copy through `KitProvider messages`
+or nested `KitProvider messages`. App-authored document content, references,
+extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/localization.md`.
+
 ## When to use
 
 - Record descriptions, documents, and comment composers.
 - Use profile=email for email formatting/alignment, profile=whatsapp for WhatsApp-supported formatting, or profile=whatsapp-markup-literal to preserve typed markup. Custom profiles accept allowedMarks/allowedNodes and inputRules; inputRules on Editor overrides the profile.
-- Profiles govern initial/controlled content, menus, shortcuts, rules and paste. A pasted fragment with unsupported content degrades entirely to plain text. Changing profile normalizes the current draft; changing input rules preserves the engine, selection and undo history.
+- Profiles govern initial/controlled content, menus, shortcuts, rules and paste. Pasted headings, tables, images and rules the profile cannot hold become paragraphs (one per table cell), alt text and paragraph breaks, keeping their text and inline formatting; a fragment with other unsupported content or marks degrades entirely to plain text. Changing profile normalizes the current draft; changing input rules preserves the engine, selection and undo history.
 - Use toolbar for fixed controls, textboxClassName/textboxAttributes for textbox hooks, ref for focus/blur/getText, isDisabled to block edits, and onPaste to intercept paste (return true or preventDefault).
 - Composer submitShortcut is enter, mod-enter or none; onSubmit receives the original KeyboardEvent. Omit to retain legacy submission. Shift+Enter adds a block; Mod+Shift+Enter also submits in mod-enter mode.
 - Import toHtml/fromHtml and toWhatsAppMarkup/fromWhatsAppMarkup from @revido-llc/kit/editor/codec on the server. HTML is a minimal sanitized email subset with safe hrefs. Codecs omit persistence IDs and unsupported formatting, so keep JSON as the source of truth.
-- Email text style is the textStyle mark (color, backgroundColor, fontSize, fontFamily) plus paragraph textAlign. It is opt-in: only profiles listing textStyle (profile=email) keep it; elsewhere pasted styles are stripped and the rest of the paste kept. Safe values are normalized (named colours to hex, sizes clamped to 8–72 px/pt, unsafe font names left out); paste and fromHtml read block and inline styles the same way. With toolbar, email adds font, size, text colour and highlight controls. safeTextColor, safeFontSize, safeFontFamily and FONT_SIZE_PRESETS/FONT_FAMILY_PRESETS come from /editor/codec; setTextStyle sets or clears (null) values.
+- Text style is the textStyle mark (color, backgroundColor, fontSize, fontFamily) plus paragraph textAlign. Without a profile the full schema applies and text style is kept; profile=email keeps it and adds font, size, text colour and highlight toolbar controls; WhatsApp and custom profiles that do not list textStyle strip pasted styles and keep the rest of the paste. Paste and fromHtml read block and inline styles, Word highlight and the font shorthand the same way, normalizing safe values (named colours to hex, sizes clamped to 8–72 px/pt, unsafe font names left out). validateRichDoc accepts only canonical values. safeTextColor, safeFontSize, safeFontFamily and FONT_SIZE_PRESETS/FONT_FAMILY_PRESETS come from /editor/codec; setTextStyle sets or clears (null) values.
 - WhatsApp codecs support backslash escapes for literal delimiters and block prefixes; transport normalizes marks and omits code language/alignment. They are a codec pair, not a full WhatsApp client parser. Inputs over 1,000,000 characters or 100 nested levels are refused.
 - Configure reference sources once with EditorProvider; editor sources extend the provider and replace sources with the same id for a project.
 - Use value JSON for saved records; defaultMarkdown loads legacy records. onChange emits both; servers re-derive Markdown from validated JSON.

@@ -2295,6 +2295,10 @@
         "className": {
           "type": "string",
           "description": "Classes for the swatch trigger."
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Disables the swatch trigger."
         }
       },
       "additionalProperties": false,

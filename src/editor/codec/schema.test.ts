@@ -34,10 +34,7 @@ describe("validateRichDoc text style and alignment", () => {
     { fontSize: "14px" },
     { fontFamily: "Times New Roman, serif" },
     { color: "#000", backgroundColor: null, fontSize: "10pt", fontFamily: "Arial" },
-    // Safe values that display normalized: a named colour, a clamped size, a partly safe family list.
-    { color: "red" },
-    { fontSize: "100px" },
-    { fontFamily: "Arial, inherit" },
+    { fontFamily: '"Font 3", sans-serif' },
   ])("accepts the literal text style %j", (attrs) => {
     expect(validateRichDoc(styled(attrs)).ok).toBe(true);
   });
@@ -53,6 +50,19 @@ describe("validateRichDoc text style and alignment", () => {
     { fontFamily: "Arial; background: url(x)" },
     { fontFamily: "inherit" },
     { lineHeight: "2" },
+    // The server gate takes only canonical values; normalizing is for parsing HTML, never for validation.
+    { fontFamily: "Arial, </span><script>alert(1)</script>" },
+    { fontFamily: "Arial, x;background:url(https://evil.example/t.gif)" },
+    { color: "red !important" },
+    { fontSize: "9999px" },
+    { color: "red" },
+    { color: "#ABC" },
+    { color: "rgb(1,2,3)" },
+    { fontSize: "100px" },
+    { fontSize: "14.0px" },
+    { fontSize: "14.6667px" },
+    { fontFamily: "Arial, inherit" },
+    { fontFamily: '"Times New Roman", serif' },
   ])("refuses the text style %j", (attrs) => {
     expect(validateRichDoc(styled(attrs))).toEqual({ ok: false, reason: "Text style requires a literal color, font size or font family" });
   });

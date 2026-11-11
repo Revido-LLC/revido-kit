@@ -384,3 +384,52 @@ describe("fromHtml block styles", () => {
     expect(styleOf(doc, "disclaimer")).toEqual({ fontSize: "8pt" });
   });
 });
+
+describe("fromHtml containers and structure", () => {
+  const styleOf = (doc: RichDoc, value: string) => walk(doc).find((node) => node.text?.includes(value))?.marks?.find((mark) => mark.type === "textStyle")?.attrs;
+  const paragraphs = (doc: RichDoc) => doc.content.map((node) => [plainText({ type: "doc", content: [node] }), node.attrs?.textAlign ?? null]);
+
+  it("keeps paragraph breaks inside a full HTML document and drops its head", () => {
+    const doc = fromHtml("<html><head><title>Title</title><meta charset=\"utf-8\"></head><body><p>A</p><p>B</p></body></html>");
+    expect(paragraphs(doc)).toEqual([["A", null], ["B", null]]);
+  });
+
+  it("keeps paragraph breaks inside an inline wrapper and passes its style and marks down", () => {
+    const doc = fromHtml('<span style="color: #f00"><p>A</p><p>B</p></span><strong><p>C</p></strong>');
+    expect(paragraphs(doc)).toEqual([["A", null], ["B", null], ["C", null]]);
+    expect(styleOf(doc, "A")).toEqual({ color: "#f00" });
+    expect(styleOf(doc, "B")).toEqual({ color: "#f00" });
+    expect(walk(doc).find((node) => node.text === "C")?.marks).toEqual([{ type: "bold" }]);
+  });
+
+  it("applies the body style", () => {
+    const doc = fromHtml('<html><body style="font-family: Arial; font-size: 10pt"><p>Body</p></body></html>');
+    expect(styleOf(doc, "Body")).toEqual({ fontFamily: "Arial", fontSize: "10pt" });
+  });
+
+  it("treats block-level HTML elements as paragraph breaks", () => {
+    expect(paragraphs(fromHtml('<div style="text-align:center">Lead<center>Hi</center>Tail</div>'))).toEqual([["Lead", "center"], ["Hi", "center"], ["Tail", "center"]]);
+    expect(paragraphs(fromHtml("<div>Before<hr>After</div><section><p>S</p></section><address>Addr</address>"))).toEqual([["Before", null], ["After", null], ["S", null], ["Addr", null]]);
+  });
+
+  it("keeps the text and inline formatting of headings, table cells and image alt text", () => {
+    const doc = fromHtml('<h2><strong>Title</strong></h2><table><tbody><tr><td style="color: #f00"><a href="https://example.com">Cell</a></td><td>Two</td></tr></tbody></table><p><em><img src="x.png" alt="Logo"></em></p>');
+    expect(validateRichDoc(doc).ok).toBe(true);
+    expect(paragraphs(doc)).toEqual([["Title", null], ["Cell", null], ["Two", null], ["Logo", null]]);
+    expect(walk(doc).find((node) => node.text === "Title")?.marks).toEqual([{ type: "bold" }]);
+    expect(walk(doc).find((node) => node.text === "Cell")?.marks).toEqual([{ type: "textStyle", attrs: { color: "#f00" } }, { type: "link", attrs: { href: "https://example.com" } }]);
+    expect(walk(doc).find((node) => node.text === "Logo")?.marks).toEqual([{ type: "italic" }]);
+  });
+
+  it("reads Word highlight and the font shorthand", () => {
+    const doc = fromHtml('<p><span style="mso-highlight: yellow; background: yellow">Marked</span> <span style="font: 11pt Calibri, sans-serif">Body</span></p>');
+    expect(styleOf(doc, "Marked")).toEqual({ backgroundColor: "#ffff00" });
+    expect(styleOf(doc, "Body")).toEqual({ fontSize: "11pt", fontFamily: "Calibri, sans-serif" });
+  });
+});
+
+describe("fromHtml document head", () => {
+  it("drops a head whose end tag is omitted, keeping the body", () => {
+    expect(plainText(fromHtml("<html><head><meta charset=utf-8><title>T</title><body><p>Body</p></body></html>"))).toBe("Body");
+  });
+});

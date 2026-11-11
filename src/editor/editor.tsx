@@ -81,14 +81,18 @@ import { BlockIds, withBlockIds } from "./extensions/block-ids";
 import { EditorAgentTarget } from "./agent-target";
 import { editorAgentDecorations } from "./agent-controller";
 
+const pasteStyleOptions = (profile: ReturnType<typeof resolveEditorProfile>) => ({
+  textStyle: allowsMark(profile, "textStyle"),
+  alignment: profile.alignment !== false,
+  allowsNode: (type: string) => allowsNode(profile, type),
+});
+
 /**
  * Channel-aware rich text with selection formatting and / commands. Use toolbar for persistent controls, or EditorReadOnly for display.
  * Localize toolbar, menu, media and announcement copy through `KitProvider messages`
  * or nested `KitProvider messages`. App-authored document content, references,
  * extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/localization.md`.
  */
-const pasteStyleOptions = (profile: ReturnType<typeof resolveEditorProfile>) => ({ textStyle: allowsMark(profile, "textStyle"), alignment: profile.alignment !== false });
-
 export function Editor(props: EditorProps) {
   const t = useKitMessages();
   const messagesRef = useRef(t);

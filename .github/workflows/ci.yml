@@ -44,9 +44,11 @@ jobs:
       - run: pnpm --filter @revido-kit/playground build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm smoke
+  # Browser jobs pin Ubuntu 24.04: ubuntu-latest became 26.04 in November 2026 and
+  # Playwright 1.59 cannot install Chromium there. Move to ubuntu-latest with a Playwright upgrade.
   fork-package:
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -66,7 +68,7 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm smoke
   site:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

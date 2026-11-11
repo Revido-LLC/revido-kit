@@ -18,6 +18,7 @@ export {
   type RichMark,
   type RichNode,
 } from "./schema";
+export { safeTextColor, safeFontSize, safeFontFamily, FONT_SIZE_PRESETS, FONT_FAMILY_PRESETS } from "./text-style";
 export { toHtml, fromHtml } from "./html";
 export { toWhatsAppMarkup, fromWhatsAppMarkup } from "./whatsapp";
 export { editorProfiles, resolveEditorProfile, applyEditorProfile, type EditorProfile, type EditorProfileInput } from "../profiles";

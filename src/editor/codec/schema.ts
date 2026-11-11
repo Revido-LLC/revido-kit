@@ -1,5 +1,6 @@
 import { hasSensitiveUrlParameters, isSafeMediaUrl, parseVideoUrl } from "../media-url";
 import type { JSONSchema7 } from "../../manifest/types";
+import { isValidTextStyleAttrs } from "./text-style";
 
 /** Canonical TipTap JSON, shared by browser editors and server save paths. */
 export interface RichMark {
@@ -58,6 +59,7 @@ export const RICH_SCHEMA = {
     "link",
     "highlight",
     "commentAnchor",
+    "textStyle",
   ],
 } as const;
 
@@ -296,6 +298,8 @@ export function validateRichDoc(
       return "Invalid image metadata";
     if (type === "video" && !isValidVideoAttrs(attrs))
       return "Invalid video metadata";
+    if (attrs.textAlign != null && !["left", "center", "right", "justify"].includes(attrs.textAlign as string))
+      return "Invalid text alignment";
     if (
       type === "reference" &&
       (typeof attrs.type !== "string" ||
@@ -343,6 +347,8 @@ export function validateRichDoc(
           (!object(mark.attrs) || !isSafeRichUrl(mark.attrs.href))
         )
           return "Invalid link URL";
+        if (mark.type === "textStyle" && !isValidTextStyleAttrs(mark.attrs))
+          return "Text style requires a literal color, font size or font family";
         if (markTypes.has(mark.type))
           return `Duplicate mark: ${String(mark.type)}`;
         markTypes.add(mark.type);

@@ -5,6 +5,7 @@ import { Fragment, createElement, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { Link } from "../components/link/link";
 import { fromMarkdown } from "./codec/from-markdown";
+import { safeTextStyle } from "./codec/text-style";
 import {
   validateRichDoc,
   type RichDoc,
@@ -81,6 +82,10 @@ export function EditorReadOnly({
         return <code>{children}</code>;
       case "highlight":
         return <mark>{children}</mark>;
+      case "textStyle": {
+        const style = safeTextStyle(m.attrs);
+        return Object.keys(style).length ? <span style={style}>{children}</span> : children;
+      }
       case "commentAnchor":
         return anchor(children, String(m.attrs?.id ?? ""));
       case "link":

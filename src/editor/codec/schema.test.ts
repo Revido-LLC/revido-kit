@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { RICH_SCHEMA, richDocSchema, validateRichDoc } from "./schema";
 import { toMarkdown } from "./to-markdown";
+import { fromMarkdown } from "./from-markdown";
 
 describe("richDocSchema", () => {
   it("describes every portable node and mark with recursive draft-7 references", () => {
@@ -15,5 +16,53 @@ describe("richDocSchema", () => {
     const doc = { type: "doc", content: [{ type: "paragraph", attrs: { blockId: "block-1" }, content: [{ type: "text", text: "Portable" }] }] };
     expect(validateRichDoc(doc)).toEqual({ ok: true, doc });
     expect(toMarkdown(doc as Parameters<typeof toMarkdown>[0])).toBe("Portable");
+  });
+});
+
+describe("validateRichDoc text style and alignment", () => {
+  const styled = (attrs: unknown) => ({ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "Styled", marks: [{ type: "textStyle", attrs }] }] }] });
+  const aligned = (textAlign: unknown) => ({ type: "doc", content: [{ type: "paragraph", attrs: { textAlign }, content: [{ type: "text", text: "Aligned" }] }] });
+
+  it("lists the textStyle mark in the portable schema", () => {
+    expect(RICH_SCHEMA.marks).toContain("textStyle");
+    expect(richDocSchema.definitions?.mark?.properties?.type?.enum).toContain("textStyle");
+  });
+
+  it.each([
+    { color: "#ff0000" },
+    { backgroundColor: "rgba(0, 0, 0, 0.5)" },
+    { fontSize: "14px" },
+    { fontFamily: "Times New Roman, serif" },
+    { color: "#000", backgroundColor: null, fontSize: "10pt", fontFamily: "Arial" },
+  ])("accepts the literal text style %j", (attrs) => {
+    expect(validateRichDoc(styled(attrs)).ok).toBe(true);
+  });
+
+  it.each([
+    undefined,
+    {},
+    { color: null, backgroundColor: null, fontSize: null, fontFamily: null },
+    { color: "red" },
+    { color: "url(https://example.com/x)" },
+    { fontSize: "2em" },
+    { fontSize: "100px" },
+    { fontFamily: "Arial; background: url(x)" },
+    { fontFamily: "inherit" },
+    { lineHeight: "2" },
+  ])("refuses the text style %j", (attrs) => {
+    expect(validateRichDoc(styled(attrs))).toEqual({ ok: false, reason: "Text style requires a literal color, font size or font family" });
+  });
+
+  it.each(["left", "center", "right", "justify", null])("accepts alignment %s", (textAlign) => {
+    expect(validateRichDoc(aligned(textAlign)).ok).toBe(true);
+  });
+
+  it.each(["start", "middle", "center; color: red", 1, { value: "left" }])("refuses alignment %j", (textAlign) => {
+    expect(validateRichDoc(aligned(textAlign))).toEqual({ ok: false, reason: "Invalid text alignment" });
+  });
+
+  it("keeps Markdown table column alignment valid", () => {
+    const doc = fromMarkdown("| A | B |\n| :-: | --- |\n| 1 | 2 |");
+    expect(validateRichDoc(doc).ok).toBe(true);
   });
 });

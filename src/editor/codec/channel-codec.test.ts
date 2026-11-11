@@ -2,6 +2,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { fromHtml, fromWhatsAppMarkup, toHtml, toWhatsAppMarkup } from "./index";
 import { fromMarkdown } from "./from-markdown";
+import { toMarkdown } from "./to-markdown";
 import { validateRichDoc, type RichDoc, type RichMark, type RichNode } from "./schema";
 
 const text = (value: string, marks?: RichMark[]): RichNode => ({ type: "text", text: value, ...(marks?.length ? { marks } : {}) });
@@ -258,5 +259,91 @@ describe("fromHtml quoted attributes", () => {
     const doc = fromHtml('<p title="a>b"><a href="https://example.com?a=>">hello</a></p>');
     expect(plainText(doc)).toBe("hello");
     expect(walk(doc).flatMap((node) => node.marks ?? [])).toContainEqual({ type: "link", attrs: { href: "https://example.com?a=>" } });
+  });
+});
+
+describe("email text style", () => {
+  const styled = (value: string, attrs: Record<string, unknown>, ...marks: RichMark[]) => text(value, [...marks, { type: "textStyle", attrs }]);
+  const styleOf = (doc: RichDoc, value: string) => walk(doc).find((node) => node.text === value)?.marks?.find((mark) => mark.type === "textStyle")?.attrs;
+
+  it("round-trips literal colours, font size and font family through the email profile", () => {
+    const doc = documentWith(paragraph(
+      styled("Red", { color: "#ff0000" }),
+      text(" "),
+      styled("Marked", { backgroundColor: "rgb(255, 255, 0)" }),
+      text(" "),
+      styled("Big", { fontSize: "24px" }),
+      text(" "),
+      styled("Serif", { fontFamily: "Times New Roman, serif" }),
+      text(" "),
+      styled("All", { color: "#00f", backgroundColor: "#eee", fontSize: "10.5pt", fontFamily: "Arial" }, { type: "bold" }),
+    ));
+    const { html, restored } = emailRoundTrip(doc);
+    expect(html).toContain('<span style="color: #ff0000">Red</span>');
+    expect(html).toContain('<span style="background-color: rgb(255, 255, 0)">Marked</span>');
+    expect(html).toContain('<span style="font-size: 24px">Big</span>');
+    expect(html).toContain('<span style="font-family: Times New Roman, serif">Serif</span>');
+    expect(html).toContain('<strong><span style="color: #00f; background-color: #eee; font-size: 10.5pt; font-family: Arial">All</span></strong>');
+    expect(styleOf(restored, "Big")).toEqual({ fontSize: "24px" });
+    expect(styleOf(restored, "All")).toEqual({ color: "#00f", backgroundColor: "#eee", fontSize: "10.5pt", fontFamily: "Arial" });
+  });
+
+  it("escapes a quoted font family inside the style attribute", () => {
+    const html = toHtml(documentWith(paragraph(styled("Quoted", { fontFamily: '"Font 3", sans-serif' }))));
+    expect(html).toBe('<p><span style="font-family: &quot;Font 3&quot;, sans-serif">Quoted</span></p>');
+    expect(walk(fromHtml(html)).find((node) => node.text === "Quoted")?.marks).toEqual([{ type: "textStyle", attrs: { fontFamily: '"Font 3", sans-serif' } }]);
+  });
+
+  it("parses pasted signature styles from spans and legacy font tags, inner values overriding outer ones", () => {
+    const doc = fromHtml('<p><span style="font-family: Calibri, sans-serif; font-size: 11pt; color: #1F497D">Ana <b style="color: rgb(192, 0, 0)">Silva</b></span> <font face="Georgia" color="#008000">Sales</font></p>');
+    expect(validateRichDoc(doc).ok).toBe(true);
+    expect(styleOf(doc, "Ana ")).toEqual({ fontFamily: "Calibri, sans-serif", fontSize: "11pt", color: "#1f497d" });
+    expect(styleOf(doc, "Silva")).toEqual({ fontFamily: "Calibri, sans-serif", fontSize: "11pt", color: "rgb(192, 0, 0)" });
+    expect(walk(doc).find((node) => node.text === "Silva")?.marks?.map((mark) => mark.type)).toEqual(["bold", "textStyle"]);
+    expect(styleOf(doc, "Sales")).toEqual({ fontFamily: "Georgia", color: "#008000" });
+  });
+
+  it("drops unsafe or unsupported pasted styles while keeping the text", () => {
+    const doc = fromHtml('<p><span style="color: red; font-size: 2em; font-family: Arial;background:url(https://e.com/x)">Plain</span> <span style="font-family: expression(alert(1))">Safe</span> <font size="7" face="x;y">Old</font></p>');
+    expect(validateRichDoc(doc).ok).toBe(true);
+    expect(styleOf(doc, "Plain")).toEqual({ fontFamily: "Arial" });
+    expect(walk(doc).flatMap((node) => node.marks ?? [])).toHaveLength(1);
+    expect(plainText(doc)).toBe("Plain Safe Old");
+    expect(toHtml(doc)).not.toMatch(/url|expression|red|2em|x;y/);
+  });
+
+  it("drops every text style from the WhatsApp profiles and keeps the text", () => {
+    const doc = documentWith(paragraph(styled("Styled", { color: "#f00", fontSize: "18px", fontFamily: "Arial" }, { type: "bold" })));
+    expect(toWhatsAppMarkup(doc)).toBe("*Styled*");
+    for (const profile of ["whatsapp", "whatsapp-markup-literal"] as const) {
+      const html = toHtml(doc, { profile });
+      expect(html).toBe("<p><strong>Styled</strong></p>");
+    }
+  });
+
+  it("keeps the text of styled runs in Markdown", () => {
+    expect(toMarkdown(documentWith(paragraph(styled("Styled", { fontSize: "18px" }), text(" text"))))).toBe("Styled text");
+  });
+});
+
+describe("email alignment", () => {
+  it.each(["left", "center", "right", "justify"])("round-trips %s paragraphs", (textAlign) => {
+    const doc = documentWith({ ...paragraph(text("Aligned")), attrs: { textAlign } });
+    const { html, restored } = emailRoundTrip(doc);
+    expect(html).toBe(`<p style="text-align: ${textAlign}">Aligned</p>`);
+    expect(restored.content[0]?.attrs).toEqual({ textAlign });
+  });
+
+  it("parses pasted alignment from styles and the align attribute, never other CSS", () => {
+    const doc = fromHtml('<p style="TEXT-ALIGN:Center;color:red">One</p><p align="right">Two</p><p style="text-align: start">Three</p><p style="text-align: center; position: fixed">Four</p>');
+    expect(validateRichDoc(doc).ok).toBe(true);
+    expect(doc.content.map((node) => node.attrs?.textAlign ?? null)).toEqual(["center", "right", null, "center"]);
+    expect(toHtml(doc)).not.toMatch(/position|start|red/);
+  });
+
+  it("drops alignment from the WhatsApp profiles", () => {
+    const doc = documentWith({ ...paragraph(text("Centered")), attrs: { textAlign: "center" } });
+    expect(toWhatsAppMarkup(doc)).toBe("Centered");
+    expect(toHtml(doc, { profile: "whatsapp" })).toBe("<p>Centered</p>");
   });
 });

@@ -23,6 +23,7 @@ import TableHeader from "@tiptap/extension-table-header";
 import TaskList from "@tiptap/extension-task-list";
 import TaskItem from "@tiptap/extension-task-item";
 import Highlight from "@tiptap/extension-highlight";
+import { TextStyle } from "./extensions/text-style";
 import Typography from "@tiptap/extension-typography";
 import CharacterCount from "@tiptap/extension-character-count";
 import { useContextMenu } from "../components/menu/menu";
@@ -190,6 +191,7 @@ export function Editor(props: EditorProps) {
         HTMLAttributes: { "data-type": "taskItem" },
       }),
       Highlight,
+      TextStyle,
       Typography,
       CharacterCount,
       createReferences(() => latest.current.sources ?? []),

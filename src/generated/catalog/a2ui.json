@@ -6451,7 +6451,8 @@
                 "code",
                 "link",
                 "highlight",
-                "commentAnchor"
+                "commentAnchor",
+                "textStyle"
               ]
             },
             "attrs": {
@@ -7511,7 +7512,8 @@
                 "code",
                 "link",
                 "highlight",
-                "commentAnchor"
+                "commentAnchor",
+                "textStyle"
               ]
             },
             "attrs": {
@@ -8326,7 +8328,8 @@
                 "code",
                 "link",
                 "highlight",
-                "commentAnchor"
+                "commentAnchor",
+                "textStyle"
               ]
             },
             "attrs": {
@@ -20720,7 +20723,8 @@
                   "code",
                   "link",
                   "highlight",
-                  "commentAnchor"
+                  "commentAnchor",
+                  "textStyle"
                 ]
               },
               "attrs": {
@@ -21433,7 +21437,8 @@
                   "code",
                   "link",
                   "highlight",
-                  "commentAnchor"
+                  "commentAnchor",
+                  "textStyle"
                 ]
               },
               "attrs": {
@@ -22136,7 +22141,8 @@
                   "code",
                   "link",
                   "highlight",
-                  "commentAnchor"
+                  "commentAnchor",
+                  "textStyle"
                 ]
               },
               "attrs": {

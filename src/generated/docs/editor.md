@@ -20,6 +20,7 @@ extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/loca
 - Use toolbar for fixed controls, textboxClassName/textboxAttributes for textbox hooks, ref for focus/blur/getText, isDisabled to block edits, and onPaste to intercept paste (return true or preventDefault).
 - Composer submitShortcut is enter, mod-enter or none; onSubmit receives the original KeyboardEvent. Omit to retain legacy submission. Shift+Enter adds a block; Mod+Shift+Enter also submits in mod-enter mode.
 - Import toHtml/fromHtml and toWhatsAppMarkup/fromWhatsAppMarkup from @revido-llc/kit/editor/codec on the server. HTML is a minimal sanitized email subset with safe hrefs. Codecs omit persistence IDs and unsupported formatting, so keep JSON as the source of truth.
+- Email text style is the textStyle mark (color, backgroundColor, fontSize, fontFamily) plus paragraph textAlign. Only literal colours, 8–72 px/pt sizes and plain font-family names validate, parse from paste and serialize; WhatsApp profiles drop them. safeTextColor, safeFontSize, safeFontFamily and the FONT_SIZE_PRESETS/FONT_FAMILY_PRESETS control values come from /editor/codec; the setTextStyle command sets or clears (null) them.
 - WhatsApp codecs support backslash escapes for literal delimiters and block prefixes; transport normalizes marks and omits code language/alignment. They are a codec pair, not a full WhatsApp client parser. Inputs over 1,000,000 characters or 100 nested levels are refused.
 - Configure reference sources once with EditorProvider; editor sources extend the provider and replace sources with the same id for a project.
 - Use value JSON for saved records; defaultMarkdown loads legacy records. onChange emits both; servers re-derive Markdown from validated JSON.
@@ -1275,7 +1276,8 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
             "code",
             "link",
             "highlight",
-            "commentAnchor"
+            "commentAnchor",
+            "textStyle"
           ]
         },
         "attrs": {
@@ -2187,7 +2189,8 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
                 "code",
                 "link",
                 "highlight",
-                "commentAnchor"
+                "commentAnchor",
+                "textStyle"
               ]
             },
             "attrs": {
@@ -2899,7 +2902,8 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
                 "code",
                 "link",
                 "highlight",
-                "commentAnchor"
+                "commentAnchor",
+                "textStyle"
               ]
             },
             "attrs": {
@@ -3601,7 +3605,8 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
                 "code",
                 "link",
                 "highlight",
-                "commentAnchor"
+                "commentAnchor",
+                "textStyle"
               ]
             },
             "attrs": {

@@ -15,7 +15,7 @@ const channelNodes = ["doc", "paragraph", "text", "hardBreak", "bulletList", "or
 const whatsapp: EditorProfile = { allowedMarks: ["bold", "italic", "strike", "code"], allowedNodes: channelNodes, alignment: false };
 /** Ready-to-use channel policies. The literal profile keeps typed markup unchanged. */
 export const editorProfiles = {
-  email: { allowedMarks: ["bold", "italic", "underline", "strike", "link", "code"], allowedNodes: channelNodes, alignment: true },
+  email: { allowedMarks: ["bold", "italic", "underline", "strike", "link", "code", "textStyle"], allowedNodes: channelNodes, alignment: true },
   whatsapp,
   "whatsapp-markup-literal": { ...whatsapp, inputRules: false, pasteRules: false },
 } satisfies Record<string, EditorProfile>;

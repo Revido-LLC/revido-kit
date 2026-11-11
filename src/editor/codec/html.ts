@@ -1,5 +1,6 @@
 import { applyEditorProfile, type EditorProfileInput } from "../profiles";
 import { isSafeRichUrl, type RichDoc, type RichMark, type RichNode } from "./schema";
+import { textStyleCss, textStyleFromCss, textStyleFromFont } from "./text-style";
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const decode = (text: string) => text.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (raw, entity: string) => {
@@ -8,7 +9,7 @@ const decode = (text: string) => text.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|
   return code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : "\ufffd";
 });
 const markTags: Record<string, string> = { bold: "strong", italic: "em", underline: "u", strike: "s", code: "code" };
-/** Minimal escaped email HTML. Only safe links, alignment and the channel's allowed subset survive. No DOM is required. */
+/** Minimal escaped email HTML. Only safe links, alignment, literal text styles and the channel's allowed subset survive. No DOM is required. */
 export function toHtml(doc: RichDoc, { profile = "email" }: { profile?: EditorProfileInput } = {}): string {
   const render = (node: RichNode): string => {
     let children = (node.content ?? []).map(render).join("");
@@ -24,6 +25,10 @@ export function toHtml(doc: RichDoc, { profile = "email" }: { profile?: EditorPr
     }
     for (const mark of [...(node.marks ?? [])].reverse()) {
       if (mark.type === "link" && isSafeRichUrl(mark.attrs?.href)) children = `<a href="${escapeHtml(mark.attrs.href)}">${children}</a>`;
+      else if (mark.type === "textStyle") {
+        const style = textStyleCss(mark.attrs);
+        if (style) children = `<span style="${escapeHtml(style)}">${children}</span>`;
+      }
       else if (markTags[mark.type]) children = `<${markTags[mark.type]}>${children}</${markTags[mark.type]}>`;
     }
     return children;
@@ -35,7 +40,7 @@ export function toHtml(doc: RichDoc, { profile = "email" }: { profile?: EditorPr
 
 interface ElementNode { tag: string; attrs: Record<string, string>; children: (ElementNode | string)[] }
 const blockTags = new Set(["p", "div", "blockquote", "ul", "ol", "li", "pre", "h1", "h2", "h3", "h4", "h5", "h6", "table", "tr", "td", "th"]);
-/** Parse the email HTML subset into canonical JSON. Scripts/styles, event handlers and unsupported attributes are discarded; never executes HTML. */
+/** Parse the email HTML subset into canonical JSON. Scripts/styles, event handlers and unsupported attributes are discarded (inline styles keep only literal text styles and alignment); never executes HTML. */
 export function fromHtml(html: string): RichDoc {
   if (html.length > 1_000_000) throw new RangeError("HTML exceeds the 1,000,000-character limit");
   const root: ElementNode = { tag: "root", attrs: {}, children: [] };
@@ -71,7 +76,12 @@ export function fromHtml(html: string): RichDoc {
     if (node.tag === "img") return node.attrs.alt ? [{ type: "text", text: node.attrs.alt }] : [];
     const type = ({ strong: "bold", b: "bold", em: "italic", i: "italic", u: "underline", s: "strike", strike: "strike", del: "strike", code: "code" } as Record<string, string>)[node.tag];
     const mark = node.tag === "a" && isSafeRichUrl(node.attrs.href) ? { type: "link", attrs: { href: node.attrs.href } } : type ? { type } : null;
-    return inline(node.children, mark && !marks.some((m) => m.type === mark.type) ? [...marks, mark] : marks, pre);
+    const next = mark && !marks.some((m) => m.type === mark.type) ? [...marks, mark] : marks;
+    // Literal text styles on any inline element; an inner value overrides the outer one, attribute by attribute.
+    const style = { ...(node.tag === "font" ? textStyleFromFont(node.attrs) : {}), ...textStyleFromCss(node.attrs.style) };
+    if (!Object.keys(style).length) return inline(node.children, next, pre);
+    const outer = next.find((m) => m.type === "textStyle");
+    return inline(node.children, [...next.filter((m) => m !== outer), { type: "textStyle", attrs: { ...outer?.attrs, ...style } }], pre);
   });
   const blocks = (nodes: (ElementNode | string)[]): RichNode[] => {
     const out: RichNode[] = [];
@@ -94,7 +104,7 @@ export function fromHtml(html: string): RichDoc {
         const text = inline(node.children, [], true).map((part) => part.type === "hardBreak" ? "\n" : part.text ?? "").join("");
         out.push({ type: "codeBlock", ...(text ? { content: [{ type: "text", text }] } : {}) });
       } else if (node.tag === "p" || /^h[1-6]$/.test(node.tag)) {
-        const alignment = /(?:^|;)\s*text-align\s*:\s*(left|center|right|justify)\s*(?:;|$)/i.exec(node.attrs.style ?? "")?.[1]?.toLowerCase();
+        const alignment = (/(?:^|;)\s*text-align\s*:\s*(left|center|right|justify)\s*(?:;|$)/i.exec(node.attrs.style ?? "")?.[1] ?? /^(left|center|right|justify)$/i.exec(node.attrs.align ?? "")?.[1])?.toLowerCase();
         out.push({ type: "paragraph", ...(alignment ? { attrs: { textAlign: alignment } } : {}), content: inline(node.children) });
       } else out.push(...blocks(node.children));
     }

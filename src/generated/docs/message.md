@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { Message, MessageMark } from "@revido-llc/kit";`
+- Import: `import { Message, MessageMark, MessageCopyButton } from "@revido-llc/kit";`
 - Live docs: /design/components/message
 
 One turn in a conversation. Use for assistant replies and quiet user bubbles;
@@ -36,6 +36,7 @@ use TypingIndicator before the assistant has begun a reply.
 | `avatar` | `ReactNode` | `` `<MessageMark />`. `null` removes the column. Ignored for a user message. `` | Mark in the leading column of an assistant message, for example `<Avatar />`. |
 | `cancelledLabel` | `string` | `"This response was cancelled. Any visible text is a saved partial response."` | Status line of a cancelled message. Pass a translation for non-English UIs. |
 | `continued` | `boolean` | `false` | Follows another message from the same author: the mark is hidden but keeps its column, and the name is only read by screen readers. |
+| `copyText` | `string \| (() => string)` |  | Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages. |
 | `failedLabel` | `string` | `"This response did not finish. Review what was saved before retrying."` | Status line of a failed message. Pass a translation for non-English UIs. |
 | `now` | `Date` | `new Date()` | The current time, for deciding "today" and for tests. |
 | `origin` | `ReactNode` |  | Where the message came from when it was not written here, for example "From Slack". |
@@ -74,12 +75,12 @@ Streaming marks the reply busy; cancelled and failed replies explain what happen
 <Message from="assistant" status="failed"><p>The search started.</p></Message>
 ```
 
-### With actions
+### Copy a reply
 
-Quiet actions appear beneath an assistant reply and have accessible button names.
+The built-in copy action uses the exact text supplied by the application and appears before other actions.
 
 ```tsx
-<Message from="assistant" actions={<><Button variant="ghost" size="icon-sm" aria-label="Copy" onPress={copy}><Copy /></Button><Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button></>}><p>I found three matching records.</p></Message>
+<Message from="assistant" copyText={replyMarkdown} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><Prose density="compact">{reply}</Prose></Message>
 ```
 
 ### From another surface
@@ -188,6 +189,17 @@ The origin stays with the message when a conversation continues across surfaces.
       "x-kit": "node",
       "description": "Quiet actions under an assistant message, for example copy or retry buttons. Revealed on hover or keyboard focus, always visible on touch screens. Ignored for a user message."
     },
+    "copyText": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      ],
+      "description": "Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages."
+    },
     "className": {
       "type": "string"
     },
@@ -206,10 +218,11 @@ The origin stays with the message when a conversation continues across surfaces.
 
 ## Candidates
 
-- `message/conversation/side-panel` — Full-width messages and compact spacing inside a narrow panel.
+- `message/conversation/with-an-outline` — The lines stay at the top right of the conversation and reveal the user's questions on hover.
 
 ## Unsupported props
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `now` — Date is a runtime object, not a JSON object.
+- `copyText` — Function/render prop requires application code; it is not a literal or binding.

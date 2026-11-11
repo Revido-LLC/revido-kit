@@ -19,6 +19,16 @@ afterEach(() => {
   localStorage.clear();
 });
 describe("EditorComposer", () => {
+  it("keeps flat elevation by default and raises either size on request", () => {
+    const { container, rerender } = render(<EditorComposer aria-label="Comment" />);
+    const composer = container.querySelector('[data-slot="editor-composer"]');
+    expect(composer).not.toHaveClass("shadow-card");
+    rerender(<EditorComposer aria-label="Comment" elevation="raised" />);
+    expect(composer).toHaveClass("shadow-card");
+    rerender(<EditorComposer aria-label="Comment" size="compact" elevation="raised" />);
+    expect(composer).toHaveClass("shadow-card");
+  });
+
   it("gives stop precedence over send and restores send when stop is removed", () => {
     const onPress = vi.fn();
     const send = vi.fn();

@@ -7,7 +7,7 @@ afterEach(cleanup);
 
 describe("Prose examples", () => {
   it("renders the preview and playground at default controls", () => {
-    for (const view of [meta.preview!(), meta.playground!({ density: "default" }, () => {})]) {
+    for (const view of [meta.preview!(), meta.playground!({ density: meta.controls!.density.default, measure: meta.controls!.measure.default }, () => {})]) {
       const { container, unmount } = render(<>{view}</>);
       expect(container.querySelector('[data-slot="prose"]')).toBeInTheDocument();
       unmount();

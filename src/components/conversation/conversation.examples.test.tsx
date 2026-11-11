@@ -21,4 +21,12 @@ describe("Conversation examples", () => {
     const { container } = render(<>{example.render()}</>);
     expect(container.querySelector('[data-slot="conversation"]')).toBeInTheDocument();
   });
+
+  it("renders the outline example with three user message links", () => {
+    const example = examples.find((entry) => entry.name === "With an outline")!;
+    const { container } = render(<>{example.render()}</>);
+    expect(meta.subcomponents).toContain("ConversationOutline");
+    expect(container.querySelector('[data-slot="conversation-outline"]')).toBeInTheDocument();
+    expect(container.querySelectorAll('[data-slot="conversation-log"] [data-from="user"]')).toHaveLength(3);
+  });
 });

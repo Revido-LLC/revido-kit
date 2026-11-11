@@ -4,6 +4,7 @@ import { ArrowDown } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref, type UIEvent } from "react";
 import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
+import { ConversationOutline, type ConversationOutlineItem } from "./conversation-outline";
 
 export interface ConversationProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   /** Ref to the outer layout element. */
@@ -28,6 +29,8 @@ export interface ConversationProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   logRef?: Ref<HTMLDivElement>;
   /** Called on every scroll of the log, after the Kit has updated its own state. For apps that save a reading position. */
   onLogScroll?: (event: UIEvent<HTMLDivElement>) => void;
+  /** Your messages, oldest first, for the outline in the top-right corner. Shown when there are at least two. */
+  outline?: readonly ConversationOutlineItem[];
 }
 
 /**
@@ -45,6 +48,7 @@ export function Conversation({
   scrollClassName,
   logRef: forwardedLogRef,
   onLogScroll,
+  outline,
   className,
   ref,
   ...props
@@ -69,9 +73,18 @@ export function Conversation({
     onLogScroll?.(event);
   };
 
-  useLayoutEffect(() => {
+  const pinToBottom = () => {
     const log = logRef.current;
     if (log && stickToBottom && pinned.current) log.scrollTop = log.scrollHeight;
+  };
+
+  // Start at the newest message, and again whenever following is switched back on.
+  useLayoutEffect(pinToBottom, [stickToBottom]);
+
+  // Growth is followed by the ResizeObserver below. Re-measuring after every render instead would
+  // force a layout read per streamed token, so this fallback runs only where ResizeObserver is missing.
+  useLayoutEffect(() => {
+    if (typeof ResizeObserver === "undefined") pinToBottom();
   });
 
   useEffect(() => {
@@ -105,6 +118,7 @@ export function Conversation({
           {children}
         </div>
       </div>
+      {outline && outline.length >= 2 ? <ConversationOutline items={outline} scrollContainer={logRef} className="absolute right-3 top-3 z-10 hidden md:flex" /> : null}
       {showJump ? (
         <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center">
           <Button size="sm" variant="secondary" className="pointer-events-auto rounded-pill shadow-popover" onPress={jumpToLatest}>

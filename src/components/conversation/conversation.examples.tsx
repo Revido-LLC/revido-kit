@@ -27,6 +27,12 @@ const RISK_COLUMNS = helper.columns([
   helper.accessor("risk", { header: "Key risk", cell }),
   helper.accessor("owner", { header: "Next owner", cell }),
 ]);
+const OUTLINE_QUESTIONS = [
+  { id: "outline-scope", text: "What changed in the project scope?" },
+  { id: "outline-risk", text: "Which risks need my attention?" },
+  { id: "outline-next", text: "What should we do next?" },
+] as const;
+const OUTLINE_ITEMS = OUTLINE_QUESTIONS.map(({ id, text }) => ({ targetId: id, label: text }));
 
 const Reply = () => (
   <Message
@@ -56,13 +62,14 @@ const Reply = () => (
 export const { meta, examples } = defineExamples(
   {
     component: "Conversation",
+    subcomponents: ["ConversationOutline"],
     category: "data-display",
     status: "beta",
     description: "A scrolling live log that keeps the newest message in view while the reader is at the bottom.",
     whenToUse: ["Show the messages of one conversation in order, newest last.", "Keep streamed replies visible without moving a reader who has scrolled up."],
     whenNotToUse: ["Use ConversationEmpty before a thread has messages.", "Use Timeline for dated activity that is not a conversation."],
-    keyboard: ["Tab — focus the log, then scroll with the arrow keys", "Enter / Space — jump to latest when the button has focus"],
-    tokens: ["ring", "shadow-popover", "radius-pill"],
+    keyboard: ["Tab — focus the log, then scroll with the arrow keys", "Tab — focus outline lines; Enter / Space — jump to a user message; Escape — close the outline list", "Enter / Space — jump to latest when the button has focus"],
+    tokens: ["ring", "shadow-popover", "radius-pill", "border-strong", "primary", "popover"],
     related: ["Message", "TypingIndicator", "WorkSteps", "ConversationEmpty", "Prose", "InlineRichText"],
     preview: () => <Conversation className="h-40" width="full" density="compact">
       <Message from="user">What changed in the project?</Message>
@@ -91,7 +98,7 @@ export const { meta, examples } = defineExamples(
   <Message from="user" sentAt={sentAt}>Prepare a cited owner brief.</Message>
   <Message from="assistant" author="Rev" sentAt={repliedAt} actions={<Button variant="ghost" size="icon-sm" aria-label="Copy"><Copy aria-hidden /></Button>}>
     <WorkSteps state="finished" durationMs={224000} steps={steps} />
-    <Prose density="compact" dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
+    <Prose density="compact"><p>One of ten projects reports a health status.</p></Prose>
     <DataTable aria-label="Delivery risk and next owner" data={rows} columns={columns} />
   </Message>
 </Conversation>`,
@@ -110,6 +117,23 @@ export const { meta, examples } = defineExamples(
   <Message from="assistant" author="Rev" status="streaming">
     <WorkSteps state="running" startedAt={startedAt} steps={steps} />
   </Message>
+</Conversation>`,
+    },
+    {
+      name: "With an outline",
+      description: "The lines stay at the top right of the conversation and reveal the user's questions on hover.",
+      render: () => <Conversation className="h-64" outline={OUTLINE_ITEMS}>
+        <Message id={OUTLINE_QUESTIONS[0].id} from="user">{OUTLINE_QUESTIONS[0].text}</Message>
+        <Message from="assistant" author="Rev">The review moved to Friday, and the team added an accessibility check before release.</Message>
+        <Message id={OUTLINE_QUESTIONS[1].id} from="user">{OUTLINE_QUESTIONS[1].text}</Message>
+        <Message from="assistant" author="Rev">The supplier handoff is waiting on a final document. The team has a fallback ready.</Message>
+        <Message id={OUTLINE_QUESTIONS[2].id} from="user">{OUTLINE_QUESTIONS[2].text}</Message>
+        <Message from="assistant" author="Rev">Confirm the handoff owner, then review the updated schedule with the client.</Message>
+      </Conversation>,
+      code: `<Conversation outline={[{ targetId: "scope", label: "What changed?" }, { targetId: "next", label: "What next?" }]}>
+  <Message id="scope" from="user">What changed?</Message>
+  <Message from="assistant">The review moved to Friday.</Message>
+  <Message id="next" from="user">What next?</Message>
 </Conversation>`,
     },
     {

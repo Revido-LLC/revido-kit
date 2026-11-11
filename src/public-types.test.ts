@@ -10,8 +10,8 @@ const RELEASE_TYPES = [
   "DataTableAlign", "DataTableFooterCell",
   "MeterMark", "MeterProps", "MeterSegment", "MeterTone",
   "TimelineEvent",
-  "ConversationProps", "ConversationEmptyProps", "ConversationSuggestion",
-  "MessageProps", "MessageMarkProps", "MessageStatus",
+  "ConversationProps", "ConversationOutlineItem", "ConversationOutlineProps", "ConversationEmptyProps", "ConversationSuggestion",
+  "MessageProps", "MessageMarkProps", "MessageStatus", "MessageCopyButtonProps",
   "TypingIndicatorProps", "WorkStep", "WorkStepsProps",
   "ProseProps", "InlineRichTextProps", "InlineRichTextToken",
 ];

@@ -2824,6 +2824,28 @@
             "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
             "description": "Ref to the scrolling log element, for apps that restore a saved scroll position or load earlier messages."
           },
+          "outline": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "targetId": {
+                  "type": "string",
+                  "description": "DOM id of the element to scroll to, for example the user's message article."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "One-line message text. Long text is truncated with an ellipsis by CSS."
+                }
+              },
+              "required": [
+                "targetId",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Your messages, oldest first, for the outline in the top-right corner. Shown when there are at least two."
+          },
           "className": {
             "type": "string"
           },
@@ -2981,6 +3003,59 @@
       "events": [
         "onSuggestion"
       ]
+    },
+    "ConversationOutline": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "targetId": {
+                  "type": "string",
+                  "description": "DOM id of the element to scroll to, for example the user's message article."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "One-line message text. Long text is truncated with an ellipsis by CSS."
+                }
+              },
+              "required": [
+                "targetId",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "description": "User messages, oldest first. At least two are needed to show the outline."
+          },
+          "scrollContainer": {
+            "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+            "description": "The scrolling element containing the targets. Conversation passes its log."
+          },
+          "className": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "patternProperties": {
+          "^aria-(label)$": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "scrollContainer"
+        ]
+      },
+      "slots": [],
+      "description": "Compact navigation for the user turns in a conversation. Use beside a long\nscrolling log; omit it when there are fewer than two user messages.",
+      "events": []
     },
     "CursorPagination": {
       "props": {
@@ -5541,6 +5616,15 @@
             ],
             "description": "Compact rests on one line with its send action inline; tools and resize appear while editing.",
             "default": "default"
+          },
+          "elevation": {
+            "type": "string",
+            "enum": [
+              "flat",
+              "raised"
+            ],
+            "description": "`raised` adds the Kit card shadow for a full-page chat composer floating over the conversation.",
+            "default": "flat"
           },
           "hasDraft": {
             "type": "boolean",
@@ -10690,6 +10774,17 @@
             "x-kit": "node",
             "description": "Quiet actions under an assistant message, for example copy or retry buttons. Revealed on hover or keyboard focus, always visible on touch screens. Ignored for a user message."
           },
+          "copyText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              }
+            ],
+            "description": "Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages."
+          },
           "className": {
             "type": "string"
           },
@@ -10712,6 +10807,60 @@
       ],
       "description": "One turn of a conversation, with a full-width assistant reply or a quiet user bubble.",
       "events": []
+    },
+    "MessageCopyButton": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              }
+            ],
+            "description": "The text to copy, or a function returning it (called on press, so an expensive conversion such as Markdown export only runs when used)."
+          },
+          "label": {
+            "type": "string",
+            "description": "Accessible name and tooltip at rest. Pass a translation for non-English UIs.",
+            "default": "Copy"
+          },
+          "copiedLabel": {
+            "type": "string",
+            "description": "Shown for 2 seconds after a successful copy. Pass a translation for non-English UIs.",
+            "default": "Copied"
+          },
+          "failedLabel": {
+            "type": "string",
+            "description": "Shown for 2 seconds when the clipboard is unavailable or refuses. Pass a translation for non-English UIs.",
+            "default": "Couldn't copy"
+          },
+          "children": {
+            "x-kit": "node"
+          },
+          "className": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "text"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "A quiet copy action for an assistant message's actions row. Use it when the\napplication can supply the exact text to copy; do not use it for an unfinished reply.",
+      "events": [
+        "onCopy"
+      ]
     },
     "MessageMark": {
       "props": {
@@ -13583,6 +13732,15 @@
             ],
             "description": "`default` is document scale, the same as the Kit editor. `compact` is conversation scale: headings step down so a reply never outshouts the page title.",
             "default": "default"
+          },
+          "measure": {
+            "type": "string",
+            "enum": [
+              "full",
+              "readable"
+            ],
+            "description": "`readable` limits line length to about 65 characters; use it for assistant replies on wide pages. `full` keeps the available width.",
+            "default": "full"
           },
           "children": {
             "x-kit": "node"
@@ -25111,6 +25269,60 @@
       }
     },
     {
+      "id": "conversation/with-an-outline",
+      "description": "The lines stay at the top right of the conversation and reveal the user's questions on hover.",
+      "spec": {
+        "kitVersion": "0.3.2",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Conversation",
+            "props": {
+              "outline": [
+                {
+                  "targetId": "scope",
+                  "label": "What changed?"
+                },
+                {
+                  "targetId": "next",
+                  "label": "What next?"
+                }
+              ]
+            },
+            "children": [
+              "element-1",
+              "element-2",
+              "element-3"
+            ]
+          },
+          "element-1": {
+            "type": "Message",
+            "props": {
+              "id": "scope",
+              "from": "user",
+              "children": "What changed?"
+            }
+          },
+          "element-2": {
+            "type": "Message",
+            "props": {
+              "from": "assistant",
+              "children": "The review moved to Friday."
+            }
+          },
+          "element-3": {
+            "type": "Message",
+            "props": {
+              "id": "next",
+              "from": "user",
+              "children": "What next?"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "conversation/side-panel",
       "description": "Full-width messages and compact spacing inside a narrow panel.",
       "spec": {
@@ -27589,8 +27801,8 @@
       }
     },
     {
-      "id": "message/conversation/side-panel",
-      "description": "Full-width messages and compact spacing inside a narrow panel.",
+      "id": "message/conversation/with-an-outline",
+      "description": "The lines stay at the top right of the conversation and reveal the user's questions on hover.",
       "spec": {
         "kitVersion": "0.3.2",
         "schemaVersion": 1,
@@ -27599,28 +27811,44 @@
           "element-0": {
             "type": "Conversation",
             "props": {
-              "width": "full",
-              "density": "compact"
+              "outline": [
+                {
+                  "targetId": "scope",
+                  "label": "What changed?"
+                },
+                {
+                  "targetId": "next",
+                  "label": "What next?"
+                }
+              ]
             },
             "children": [
               "element-1",
-              "element-2"
+              "element-2",
+              "element-3"
             ]
           },
           "element-1": {
             "type": "Message",
             "props": {
+              "id": "scope",
               "from": "user",
-              "children": "Any blockers?"
+              "children": "What changed?"
             }
           },
           "element-2": {
             "type": "Message",
             "props": {
               "from": "assistant",
-              "author": "Rev",
-              "avatar": null,
-              "children": "Waiting on one document from the client."
+              "children": "The review moved to Friday."
+            }
+          },
+          "element-3": {
+            "type": "Message",
+            "props": {
+              "id": "next",
+              "from": "user",
+              "children": "What next?"
             }
           }
         }

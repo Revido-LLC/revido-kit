@@ -21,6 +21,7 @@ export function EditorComposer({
   sendAction,
   stopAction,
   size = "default",
+  elevation = "flat",
   hasDraft = false,
   storageKey,
   minHeight = 64,
@@ -38,6 +39,8 @@ export function EditorComposer({
   stopAction?: { onPress: () => void; isDisabled?: boolean; /** Accessible name. Pass a translation for non-English UIs. @default "Stop response" */ label?: string };
   /** Compact rests on one line with its send action inline; tools and resize appear while editing. */
   size?: "default" | "compact";
+  /** `raised` adds the Kit card shadow for a full-page chat composer floating over the conversation. @default "flat" */
+  elevation?: "flat" | "raised";
   /** Keep tools visible for a draft outside the document, such as queued attachments. */
   hasDraft?: boolean;
   storageKey?: string;
@@ -95,6 +98,7 @@ export function EditorComposer({
       className={cn(
         "overflow-hidden border",
         compact ? cn("rounded-control border-border-subtle hover:border-border transition-colors duration-(--duration-fast) motion-reduce:transition-none", expanded ? "bg-background-raised" : "bg-background-input-subtle", "focus-within:bg-background-raised focus-within:border-ring hover:focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/35") : "rounded-card border-border bg-background-raised",
+        elevation === "raised" && "shadow-card",
         className
       )}
     >

@@ -9,6 +9,8 @@ export interface ProseProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>;
   /** `default` is document scale, the same as the Kit editor. `compact` is conversation scale: headings step down so a reply never outshouts the page title. @default "default" */
   density?: "default" | "compact";
+  /** `readable` limits line length to about 65 characters; use it for assistant replies on wide pages. `full` keeps the available width. @default "full" */
+  measure?: "full" | "readable";
 }
 
 /**
@@ -16,6 +18,6 @@ export interface ProseProps extends HTMLAttributes<HTMLDivElement> {
  * for multi-element content; a single line needs no Prose, and editable text uses the Kit editor.
  * The Kit does not parse Markdown or sanitise HTML. Pass React children, or HTML you have already sanitised through `dangerouslySetInnerHTML`.
  */
-export function Prose({ density = "default", className, ref, ...props }: ProseProps) {
-  return <div ref={ref} data-slot="prose" data-density={density} className={cn(richTextClassName, density === "compact" && COMPACT, className)} {...props} />;
+export function Prose({ density = "default", measure = "full", className, ref, ...props }: ProseProps) {
+  return <div ref={ref} data-slot="prose" data-density={density} className={cn(richTextClassName, density === "compact" && COMPACT, measure === "readable" && "max-w-prose", className)} {...props} />;
 }

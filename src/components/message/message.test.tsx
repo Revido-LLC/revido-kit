@@ -1,10 +1,20 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { createRef } from "react";
-import { afterEach, describe, expect, it } from "vitest";
-import { Message, MessageMark } from "./message";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { Message, MessageCopyButton, MessageMark } from "./message";
 
-afterEach(cleanup);
+const clipboardDescriptor = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+  if (clipboardDescriptor) Object.defineProperty(navigator, "clipboard", clipboardDescriptor);
+  else Reflect.deleteProperty(navigator, "clipboard");
+});
+
+function setClipboard(writeText?: (text: string) => Promise<void>) {
+  Object.defineProperty(navigator, "clipboard", { configurable: true, value: writeText ? { writeText } : undefined });
+}
 
 const now = new Date("2026-11-11T12:00:00Z");
 
@@ -95,6 +105,22 @@ describe("Message", () => {
     expect(container.querySelector('[data-slot="message-actions"]')).toContainElement(screen.getByRole("button", { name: "Copy" }));
   });
 
+  it("places the convenience copy action before custom assistant actions", () => {
+    const { container } = render(<Message from="assistant" copyText="Reply" actions={<button type="button">Retry</button>}><p>Reply</p></Message>);
+    const actions = container.querySelector('[data-slot="message-actions"]')!;
+    expect(actions.firstElementChild).toHaveAttribute("data-slot", "message-copy-button");
+    expect(within(actions as HTMLElement).getByRole("button", { name: "Copy" })).toBeInTheDocument();
+    expect(actions.lastElementChild).toHaveTextContent("Retry");
+  });
+
+  it("omits convenience copy for user and streaming messages", () => {
+    const { container, rerender } = render(<Message from="user" copyText="Question"><p>Question</p></Message>);
+    expect(container.querySelector('[data-slot="message-copy-button"]')).toBeNull();
+    rerender(<Message from="assistant" status="streaming" copyText="Partial"><p>Partial</p></Message>);
+    expect(container.querySelector('[data-slot="message-copy-button"]')).toBeNull();
+    expect(container.querySelector('[data-slot="message-actions"]')).toBeNull();
+  });
+
   it("renders user content in a quiet bubble and ignores assistant-only parts", () => {
     const { container, rerender } = render(<Message from="user" avatar={<span data-testid="avatar">A</span>} actions={<button>Copy</button>} status="failed" sentAt="2026-11-11T09:53:00Z" now={now} timeZone="UTC"><p>Find the record.</p></Message>);
     const article = screen.getByRole("article");
@@ -116,6 +142,98 @@ describe("Message", () => {
     render(<Message from="assistant" ref={ref} className="custom-message" data-testid="message"><p>Hi.</p></Message>);
     expect(ref.current).toBe(screen.getByTestId("message"));
     expect(ref.current).toHaveClass("group/message", "custom-message");
+  });
+});
+
+describe("MessageCopyButton", () => {
+  it("starts with a quiet named button and empty live status", () => {
+    const { container } = render(<MessageCopyButton text="Reply" />);
+    const button = screen.getByRole("button", { name: "Copy" });
+    expect(button).toHaveAttribute("data-variant", "ghost");
+    expect(button).toHaveAttribute("data-size", "icon-sm");
+    expect(container.querySelector('[data-slot="message-copy-button"]')).toContainElement(button);
+    expect(screen.getByRole("status")).toHaveAttribute("aria-live", "polite");
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  });
+
+  it("copies a string, announces success, and returns to rest after two seconds", async () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    const onCopy = vi.fn();
+    setClipboard(writeText);
+    render(<MessageCopyButton text="Reply" onCopy={onCopy} />);
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Copy" })); });
+    expect(writeText).toHaveBeenCalledExactlyOnceWith("Reply");
+    expect(onCopy).toHaveBeenCalledExactlyOnceWith("copied");
+    expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Copied");
+    await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  });
+
+  it("evaluates a text function only when pressed and restarts feedback on repeat press", async () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    const text = vi.fn(() => "Exported Markdown");
+    setClipboard(writeText);
+    render(<MessageCopyButton text={text} />);
+    expect(text).not.toHaveBeenCalled();
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Copy" })); });
+    expect(text).toHaveBeenCalledOnce();
+    expect(writeText).toHaveBeenCalledWith("Exported Markdown");
+    await act(async () => { await vi.advanceTimersByTimeAsync(1500); });
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Copied" })); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(500); });
+    expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
+    await act(async () => { await vi.advanceTimersByTimeAsync(1500); });
+    expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
+    expect(text).toHaveBeenCalledTimes(2);
+  });
+
+  it("announces a rejected copy with custom labels and calls onCopy", async () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn().mockRejectedValue(new Error("Denied"));
+    const onCopy = vi.fn();
+    setClipboard(writeText);
+    render(<MessageCopyButton text="Reply" label="Kopjo" copiedLabel="U kopjua" failedLabel="S’u kopjua" onCopy={onCopy} />);
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Kopjo" })); });
+    expect(screen.getByRole("button", { name: "S’u kopjua" })).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("S’u kopjua");
+    expect(onCopy).toHaveBeenCalledExactlyOnceWith("failed");
+    await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    expect(screen.getByRole("button", { name: "Kopjo" })).toBeInTheDocument();
+  });
+
+  it("uses a custom success label for the button and live status", async () => {
+    vi.useFakeTimers();
+    setClipboard(vi.fn().mockResolvedValue(undefined));
+    render(<MessageCopyButton text="Reply" label="Kopjo" copiedLabel="U kopjua" />);
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Kopjo" })); });
+    expect(screen.getByRole("button", { name: "U kopjua" })).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("U kopjua");
+  });
+
+  it("announces failure when the clipboard API is missing", async () => {
+    vi.useFakeTimers();
+    const onCopy = vi.fn();
+    setClipboard();
+    render(<MessageCopyButton text="Reply" onCopy={onCopy} />);
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Copy" })); });
+    expect(screen.getByRole("button", { name: "Couldn't copy" })).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Couldn't copy");
+    expect(onCopy).toHaveBeenCalledExactlyOnceWith("failed");
+  });
+
+  it("clears its feedback timer on unmount", async () => {
+    vi.useFakeTimers();
+    setClipboard(vi.fn().mockResolvedValue(undefined));
+    const clearTimeout = vi.spyOn(globalThis, "clearTimeout");
+    const { unmount } = render(<MessageCopyButton text="Reply" />);
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Copy" })); });
+    unmount();
+    expect(clearTimeout).toHaveBeenCalled();
+    clearTimeout.mockRestore();
   });
 });
 

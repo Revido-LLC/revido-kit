@@ -163,6 +163,15 @@ import { EditorComposer } from "@revido-llc/kit/editor";
 <EditorComposer aria-label="Comment" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly />, right: <Send /> }} />
 ```
 
+### Raised page composer
+
+A page-level composer with a Kit card shadow and a built-in send action.
+
+```tsx
+import { EditorComposer } from "@revido-llc/kit/editor";
+<EditorComposer size="default" elevation="raised" aria-label="Message" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: send }} />
+```
+
 ### Compact record comment
 
 Rest, focus, retained draft and dark states. One centred 20px line on a subtle sunken surface; the ghost send becomes primary for content, and focus reveals tools beneath it.

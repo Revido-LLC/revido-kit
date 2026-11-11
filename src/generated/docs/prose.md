@@ -25,6 +25,7 @@ The Kit does not parse Markdown or sanitise HTML. Pass React children, or HTML y
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `density` | `"default" \| "compact"` | `"default"` | `default` is document scale, the same as the Kit editor. `compact` is conversation scale: headings step down so a reply never outshouts the page title. |
+| `measure` | `"full" \| "readable"` | `"full"` | `readable` limits line length to about 65 characters; use it for assistant replies on wide pages. `full` keeps the available width. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
 
@@ -44,6 +45,14 @@ Compact headings keep a reply subordinate to the page title.
 
 ```tsx
 <Prose density="compact"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Ada</td></tr></tbody></table></Prose>
+```
+
+### Readable measure
+
+Limit long assistant paragraphs on wide pages while adjacent cards and tables can fill the message width.
+
+```tsx
+<Prose density="compact" measure="readable"><h2>Review summary</h2><p>{summary}</p></Prose>
 ```
 
 ### Already-sanitised HTML
@@ -91,6 +100,15 @@ Use DOM HTML props only with content sanitised before it reaches Prose.
       ],
       "description": "`default` is document scale, the same as the Kit editor. `compact` is conversation scale: headings step down so a reply never outshouts the page title.",
       "default": "default"
+    },
+    "measure": {
+      "type": "string",
+      "enum": [
+        "full",
+        "readable"
+      ],
+      "description": "`readable` limits line length to about 65 characters; use it for assistant replies on wide pages. `full` keeps the available width.",
+      "default": "full"
     },
     "children": {
       "x-kit": "node"

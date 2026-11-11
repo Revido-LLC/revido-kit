@@ -1,6 +1,6 @@
 "use client";
 
-import { Copy, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { Message } from "./message";
@@ -16,7 +16,7 @@ export const { meta, examples } = defineExamples(
     keyboard: ["Tab — focus supplied actions.", "Enter or Space — activate a focused action."],
     tokens: ["muted", "secondary", "foreground-tertiary", "warning", "radius-card", "radius-pill"],
     related: ["Conversation", "Prose", "TypingIndicator", "WorkSteps", "Avatar"],
-    subcomponents: ["MessageMark"],
+    subcomponents: ["MessageMark", "MessageCopyButton"],
     preview: () => <Message from="assistant"><p>I found three matching records.</p></Message>,
     controls: {
       from: { type: "select", options: ["assistant", "user"], default: "assistant" },
@@ -48,10 +48,10 @@ export const { meta, examples } = defineExamples(
 <Message from="assistant" status="failed"><p>The search started.</p></Message>`,
     },
     {
-      name: "With actions",
-      description: "Quiet actions appear beneath an assistant reply and have accessible button names.",
-      render: () => <Message from="assistant" actions={<><Button variant="ghost" size="icon-sm" aria-label="Copy" onPress={() => {}}><Copy /></Button><Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={() => {}}><RotateCcw /></Button></>}><p>I found three matching records.</p></Message>,
-      code: `<Message from="assistant" actions={<><Button variant="ghost" size="icon-sm" aria-label="Copy" onPress={copy}><Copy /></Button><Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button></>}><p>I found three matching records.</p></Message>`,
+      name: "Copy a reply",
+      description: "The built-in copy action uses the exact text supplied by the application and appears before other actions.",
+      render: () => <Message from="assistant" copyText="I found three matching records." actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={() => {}}><RotateCcw /></Button>}><p>I found three matching records.</p></Message>,
+      code: `<Message from="assistant" copyText={replyMarkdown} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><Prose density="compact">{reply}</Prose></Message>`,
     },
     {
       name: "From another surface",

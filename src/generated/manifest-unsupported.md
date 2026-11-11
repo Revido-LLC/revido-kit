@@ -213,6 +213,12 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `onSuggestion.payload.icon` — Function/render prop requires application code; it is not a literal or binding.
 - `onSuggestion` — Event handlers are not settable props; use component events/actions with an app binding.
 
+## ConversationOutline
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `scrollContainer` — React refs point to mounted objects; wire them in the app.
+
 ## CursorPagination
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
@@ -610,6 +616,14 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `now` — Date is a runtime object, not a JSON object.
+- `copyText` — Function/render prop requires application code; it is not a literal or binding.
+
+## MessageCopyButton
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `text` — Function/render prop requires application code; it is not a literal or binding.
+- `onCopy` — Event handlers are not settable props; use component events/actions with an app binding.
 
 ## MessageMark
 

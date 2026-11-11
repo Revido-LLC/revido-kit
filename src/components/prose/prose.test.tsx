@@ -24,6 +24,21 @@ describe("Prose", () => {
     expect(prose).not.toHaveClass("[&_h1]:text-2xl", "[&_h2]:text-xl", "[&_h3]:text-lg");
   });
 
+  it("uses full width by default and limits readable measure", () => {
+    const { container, rerender } = render(<Prose><p>Answer</p></Prose>);
+    const prose = container.querySelector('[data-slot="prose"]');
+    expect(prose).not.toHaveClass("max-w-prose");
+    rerender(<Prose measure="readable"><p>Answer</p></Prose>);
+    expect(prose).toHaveClass("max-w-prose");
+  });
+
+  it("lets a caller's className override readable measure", () => {
+    const { container } = render(<Prose measure="readable" className="max-w-none"><p>Answer</p></Prose>);
+    const prose = container.querySelector('[data-slot="prose"]');
+    expect(prose).toHaveClass("max-w-none");
+    expect(prose).not.toHaveClass("max-w-prose");
+  });
+
   it("renders already-sanitised HTML passed through DOM props", () => {
     render(<Prose dangerouslySetInnerHTML={{ __html: "<h2>Title</h2><p>Body</p>" }} />);
     expect(screen.getByRole("heading", { level: 2, name: "Title" })).toBeInTheDocument();

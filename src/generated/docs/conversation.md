@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { Conversation } from "@revido-llc/kit";`
+- Import: `import { Conversation, ConversationOutline } from "@revido-llc/kit";`
 - Live docs: /design/components/conversation
 
 Scrolling live log for one conversation. Use for a thread whose newest message
@@ -23,6 +23,7 @@ arrives at the end; use ConversationEmpty before the first message exists.
 ## Keyboard
 
 - Tab — focus the log, then scroll with the arrow keys
+- Tab — focus outline lines; Enter / Space — jump to a user message; Escape — close the outline list
 - Enter / Space — jump to latest when the button has focus
 
 ## Props
@@ -36,6 +37,7 @@ arrives at the end; use ConversationEmpty before the first message exists.
 | `jumpToLatestLabel` | `string` | `"Jump to latest"` | Text of the button that returns to the newest message, shown only while the reader has scrolled up. Pass a translation for non-English UIs. |
 | `logRef` | `Ref<HTMLDivElement>` |  | Ref to the scrolling log element, for apps that restore a saved scroll position or load earlier messages. |
 | `onLogScroll` | `((event: UIEvent<HTMLDivElement, UIEvent>) => void)` |  | Called on every scroll of the log, after the Kit has updated its own state. For apps that save a reading position. |
+| `outline` | `readonly ConversationOutlineItem[]` |  | Your messages, oldest first, for the outline in the top-right corner. Shown when there are at least two. |
 | `scrollClassName` | `string` |  | Extra classes for the scrolling log element, for example padding or a background. |
 | `stickToBottom` | `boolean` | `true` | Keep the newest content in view while the reader is at the bottom. Never moves a reader who has scrolled up. |
 | `width` | `"readable" \| "full"` | `"readable"` | `readable` centres messages in a column of at most 56rem; `full` uses the whole width (side panels). |
@@ -52,7 +54,7 @@ A full reply: finished work steps, prose, a table with linked records, and quiet
   <Message from="user" sentAt={sentAt}>Prepare a cited owner brief.</Message>
   <Message from="assistant" author="Rev" sentAt={repliedAt} actions={<Button variant="ghost" size="icon-sm" aria-label="Copy"><Copy aria-hidden /></Button>}>
     <WorkSteps state="finished" durationMs={224000} steps={steps} />
-    <Prose density="compact" dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
+    <Prose density="compact"><p>One of ten projects reports a health status.</p></Prose>
     <DataTable aria-label="Delivery risk and next owner" data={rows} columns={columns} />
   </Message>
 </Conversation>
@@ -68,6 +70,18 @@ The log is busy; the running work steps report what the assistant is doing.
   <Message from="assistant" author="Rev" status="streaming">
     <WorkSteps state="running" startedAt={startedAt} steps={steps} />
   </Message>
+</Conversation>
+```
+
+### With an outline
+
+The lines stay at the top right of the conversation and reveal the user's questions on hover.
+
+```tsx
+<Conversation outline={[{ targetId: "scope", label: "What changed?" }, { targetId: "next", label: "What next?" }]}>
+  <Message id="scope" from="user">What changed?</Message>
+  <Message from="assistant">The review moved to Friday.</Message>
+  <Message id="next" from="user">What next?</Message>
 </Conversation>
 ```
 
@@ -95,6 +109,9 @@ Scroll the log upward to reveal the jump button, then return to the latest messa
 - `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
+- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 
 ## Related
 
@@ -164,6 +181,28 @@ Scroll the log upward to reveal the jump button, then return to the latest messa
       "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
       "description": "Ref to the scrolling log element, for apps that restore a saved scroll position or load earlier messages."
     },
+    "outline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "targetId": {
+            "type": "string",
+            "description": "DOM id of the element to scroll to, for example the user's message article."
+          },
+          "label": {
+            "type": "string",
+            "description": "One-line message text. Long text is truncated with an ellipsis by CSS."
+          }
+        },
+        "required": [
+          "targetId",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Your messages, oldest first, for the outline in the top-right corner. Shown when there are at least two."
+    },
     "className": {
       "type": "string"
     },
@@ -199,6 +238,7 @@ Scroll the log upward to reveal the jump button, then return to the latest messa
 
 ## Candidates
 
+- `conversation/with-an-outline` — The lines stay at the top right of the conversation and reveal the user's questions on hover.
 - `conversation/side-panel` — Full-width messages and compact spacing inside a narrow panel.
 
 ## Unsupported props

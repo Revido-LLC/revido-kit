@@ -373,6 +373,12 @@ const editorExamples = defineExamples(
       code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Comment" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly />, right: <Send /> }} />',
     },
     {
+      name: "Raised page composer",
+      description: "A page-level composer with a Kit card shadow and a built-in send action.",
+      render: () => <EditorComposer size="default" elevation="raised" aria-label="Message" defaultMarkdown="Ready to send." sendAction={{ onPress: () => {} }} />,
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer size="default" elevation="raised" aria-label="Message" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: send }} />',
+    },
+    {
       name: "Compact record comment",
       description: "Rest, focus, retained draft and dark states. One centred 20px line on a subtle sunken surface; the ghost send becomes primary for content, and focus reveals tools beneath it.",
       render: () => <CompactCommentStates />,

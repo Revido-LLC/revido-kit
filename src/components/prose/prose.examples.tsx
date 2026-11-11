@@ -12,8 +12,11 @@ export const { meta, examples } = defineExamples(
     tokens: ["foreground", "foreground-secondary", "primary-text", "muted", "border", "radius-card"],
     related: ["Message", "InlineRichText", "Link"],
     preview: () => <Prose density="compact"><h2>Summary</h2><p>Three items need review.</p></Prose>,
-    controls: { density: { type: "select", options: ["default", "compact"], default: "default" } },
-    playground: ({ density }) => <Prose density={density as "default" | "compact"}><h2>Project update</h2><p>Review the next milestone.</p><ul><li>Confirm scope</li><li>Assign owners</li></ul></Prose>,
+    controls: {
+      density: { type: "select", options: ["default", "compact"], default: "default" },
+      measure: { type: "select", options: ["full", "readable"], default: "full" },
+    },
+    playground: ({ density, measure }) => <Prose density={density as "default" | "compact"} measure={measure as "full" | "readable"}><h2>Project update</h2><p>Review the next milestone.</p><ul><li>Confirm scope</li><li>Assign owners</li></ul></Prose>,
   },
   [
     {
@@ -27,6 +30,12 @@ export const { meta, examples } = defineExamples(
       description: "Compact headings keep a reply subordinate to the page title.",
       render: () => <Prose density="compact"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><thead><tr><th>Item</th><th>Owner</th></tr></thead><tbody><tr><td>Review</td><td>Ada</td></tr></tbody></table></Prose>,
       code: `<Prose density="compact"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Ada</td></tr></tbody></table></Prose>`,
+    },
+    {
+      name: "Readable measure",
+      description: "Limit long assistant paragraphs on wide pages while adjacent cards and tables can fill the message width.",
+      render: () => <Prose density="compact" measure="readable"><h2>Review summary</h2><p>The delivery plan is ready for review. Confirm the milestones and owners before sharing the final update with the team.</p></Prose>,
+      code: `<Prose density="compact" measure="readable"><h2>Review summary</h2><p>{summary}</p></Prose>`,
     },
     {
       name: "Already-sanitised HTML",

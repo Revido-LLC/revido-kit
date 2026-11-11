@@ -91,9 +91,10 @@ import { Toaster } from "../components/toast/toast";
 import { Toolbar, ToolbarSeparator } from "../components/toolbar/toolbar";
 import { Tooltip } from "../components/tooltip/tooltip";
 import { Conversation } from "../components/conversation/conversation";
+import { ConversationOutline } from "../components/conversation/conversation-outline";
 import { ConversationEmpty } from "../components/conversation-empty/conversation-empty";
 import { InlineRichText } from "../components/inline-rich-text/inline-rich-text";
-import { Message, MessageMark } from "../components/message/message";
+import { Message, MessageCopyButton, MessageMark } from "../components/message/message";
 import { Prose } from "../components/prose/prose";
 import { TypingIndicator } from "../components/typing-indicator/typing-indicator";
 import { WorkSteps } from "../components/work-steps/work-steps";
@@ -142,5 +143,5 @@ export const componentMap: ComponentMap = Object.freeze({
   TabList, TabPanel, Tabs, TextField, Textarea,
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,
-  Conversation, ConversationEmpty, InlineRichText, Message, MessageMark, Prose, TypingIndicator, WorkSteps,
+  Conversation, ConversationOutline, ConversationEmpty, InlineRichText, Message, MessageCopyButton, MessageMark, Prose, TypingIndicator, WorkSteps,
 });

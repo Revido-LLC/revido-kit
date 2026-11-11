@@ -16,6 +16,19 @@ function setScrollMetrics(log: HTMLElement, scrollHeight: number, clientHeight: 
 }
 
 describe("Conversation", () => {
+  it("places an outline beside the log only when at least two questions exist", () => {
+    const outline = [{ targetId: "first", label: "First" }, { targetId: "second", label: "Second" }];
+    const { rerender } = render(<Conversation><article id="first">First</article><article id="second">Second</article></Conversation>);
+    expect(screen.queryByRole("navigation", { name: "Your messages" })).toBeNull();
+    rerender(<Conversation outline={outline}><article id="first">First</article><article id="second">Second</article></Conversation>);
+    const nav = screen.getByRole("navigation", { name: "Your messages" });
+    expect(screen.getByRole("log")).not.toContainElement(nav);
+    expect(screen.getByRole("log").parentElement).toContainElement(nav);
+    expect(nav).toHaveClass("absolute", "right-3", "top-3", "z-10", "hidden", "md:flex");
+    rerender(<Conversation outline={outline.slice(0, 1)}>First</Conversation>);
+    expect(screen.queryByRole("navigation", { name: "Your messages" })).toBeNull();
+  });
+
   it("names the live message log by default and accepts a translated name", () => {
     const { rerender } = render(<Conversation><article>Hello</article></Conversation>);
     const log = screen.getByRole("log", { name: "Conversation" });
@@ -59,7 +72,8 @@ describe("Conversation", () => {
     expect(screen.queryByRole("button", { name: "Shko te fundi" })).toBeNull();
   });
 
-  it("follows new content while pinned to the bottom", () => {
+  it("follows new content after each render where ResizeObserver is unavailable", () => {
+    vi.stubGlobal("ResizeObserver", undefined);
     const { rerender } = render(<Conversation><article>First</article></Conversation>);
     const log = screen.getByRole("log");
     setScrollMetrics(log, 1000, 200, 800);
@@ -78,6 +92,19 @@ describe("Conversation", () => {
     rerender(<Conversation><article>First</article><article>Second</article></Conversation>);
     expect(log.scrollTop).toBe(0);
     expect(screen.getByRole("button", { name: "Jump to latest" })).toBeInTheDocument();
+  });
+
+  it("does not touch the scroll position on a re-render that changes no size", () => {
+    vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+    const { rerender } = render(<Conversation><article>First</article></Conversation>);
+    const log = screen.getByRole("log");
+    let writes = 0;
+    let top = 800;
+    Object.defineProperty(log, "scrollHeight", { configurable: true, value: 1000 });
+    Object.defineProperty(log, "clientHeight", { configurable: true, value: 200 });
+    Object.defineProperty(log, "scrollTop", { configurable: true, get: () => top, set: (value: number) => { writes += 1; top = value; } });
+    for (let tick = 0; tick < 20; tick++) rerender(<Conversation data-tick={tick}><article>First</article></Conversation>);
+    expect(writes).toBe(0);
   });
 
   it("follows resized content only while the reader remains pinned", () => {

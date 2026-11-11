@@ -2592,12 +2592,16 @@
       ],
       "keyboard": [
         "Tab — focus the log, then scroll with the arrow keys",
+        "Tab — focus outline lines; Enter / Space — jump to a user message; Escape — close the outline list",
         "Enter / Space — jump to latest when the button has focus"
       ],
       "tokens": [
         "ring",
         "shadow-popover",
-        "radius-pill"
+        "radius-pill",
+        "border-strong",
+        "primary",
+        "popover"
       ],
       "related": [
         "Message",
@@ -2607,7 +2611,9 @@
         "Prose",
         "InlineRichText"
       ],
-      "subcomponents": [],
+      "subcomponents": [
+        "ConversationOutline"
+      ],
       "controls": {
         "width": {
           "type": "select",
@@ -2637,12 +2643,17 @@
         {
           "name": "Assistant reply with a table",
           "description": "A full reply: finished work steps, prose, a table with linked records, and quiet actions.",
-          "code": "<Conversation>\n  <Message from=\"user\" sentAt={sentAt}>Prepare a cited owner brief.</Message>\n  <Message from=\"assistant\" author=\"Rev\" sentAt={repliedAt} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Copy\"><Copy aria-hidden /></Button>}>\n    <WorkSteps state=\"finished\" durationMs={224000} steps={steps} />\n    <Prose density=\"compact\" dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />\n    <DataTable aria-label=\"Delivery risk and next owner\" data={rows} columns={columns} />\n  </Message>\n</Conversation>"
+          "code": "<Conversation>\n  <Message from=\"user\" sentAt={sentAt}>Prepare a cited owner brief.</Message>\n  <Message from=\"assistant\" author=\"Rev\" sentAt={repliedAt} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Copy\"><Copy aria-hidden /></Button>}>\n    <WorkSteps state=\"finished\" durationMs={224000} steps={steps} />\n    <Prose density=\"compact\"><p>One of ten projects reports a health status.</p></Prose>\n    <DataTable aria-label=\"Delivery risk and next owner\" data={rows} columns={columns} />\n  </Message>\n</Conversation>"
         },
         {
           "name": "While a reply is running",
           "description": "The log is busy; the running work steps report what the assistant is doing.",
           "code": "<Conversation isBusy>\n  <Message from=\"user\">Which deals need me this week?</Message>\n  <Message from=\"assistant\" author=\"Rev\" status=\"streaming\">\n    <WorkSteps state=\"running\" startedAt={startedAt} steps={steps} />\n  </Message>\n</Conversation>"
+        },
+        {
+          "name": "With an outline",
+          "description": "The lines stay at the top right of the conversation and reveal the user's questions on hover.",
+          "code": "<Conversation outline={[{ targetId: \"scope\", label: \"What changed?\" }, { targetId: \"next\", label: \"What next?\" }]}>\n  <Message id=\"scope\" from=\"user\">What changed?</Message>\n  <Message from=\"assistant\">The review moved to Friday.</Message>\n  <Message id=\"next\" from=\"user\">What next?</Message>\n</Conversation>"
         },
         {
           "name": "Side panel",
@@ -2707,6 +2718,13 @@
           "type": "((event: UIEvent<HTMLDivElement, UIEvent>) => void)",
           "required": false,
           "description": "Called on every scroll of the log, after the Kit has updated its own state. For apps that save a reading position.",
+          "source": "kit"
+        },
+        {
+          "name": "outline",
+          "type": "readonly ConversationOutlineItem[]",
+          "required": false,
+          "description": "Your messages, oldest first, for the outline in the top-right corner. Shown when there are at least two.",
           "source": "kit"
         },
         {
@@ -4285,6 +4303,12 @@
         {
           "name": "Comment composer",
           "code": "import { EditorComposer } from \"@revido-llc/kit/editor\";\n<EditorComposer aria-label=\"Comment\" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey=\"comment-height\" footer={{ left: <InternalOnly />, right: <Send /> }} />",
+          "layout": "fill"
+        },
+        {
+          "name": "Raised page composer",
+          "description": "A page-level composer with a Kit card shadow and a built-in send action.",
+          "code": "import { EditorComposer } from \"@revido-llc/kit/editor\";\n<EditorComposer size=\"default\" elevation=\"raised\" aria-label=\"Message\" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: send }} />",
           "layout": "fill"
         },
         {
@@ -6492,7 +6516,8 @@
         "Avatar"
       ],
       "subcomponents": [
-        "MessageMark"
+        "MessageMark",
+        "MessageCopyButton"
       ],
       "controls": {
         "from": {
@@ -6534,9 +6559,9 @@
           "code": "<Message from=\"assistant\" status=\"streaming\"><p>Checking the records…</p></Message>\n<Message from=\"assistant\" status=\"cancelled\"><p>Two records were found.</p></Message>\n<Message from=\"assistant\" status=\"failed\"><p>The search started.</p></Message>"
         },
         {
-          "name": "With actions",
-          "description": "Quiet actions appear beneath an assistant reply and have accessible button names.",
-          "code": "<Message from=\"assistant\" actions={<><Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Copy\" onPress={copy}><Copy /></Button><Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Retry\" onPress={retry}><RotateCcw /></Button></>}><p>I found three matching records.</p></Message>"
+          "name": "Copy a reply",
+          "description": "The built-in copy action uses the exact text supplied by the application and appears before other actions.",
+          "code": "<Message from=\"assistant\" copyText={replyMarkdown} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Retry\" onPress={retry}><RotateCcw /></Button>}><Prose density=\"compact\">{reply}</Prose></Message>"
         },
         {
           "name": "From another surface",
@@ -6596,6 +6621,13 @@
           "required": false,
           "default": "false",
           "description": "Follows another message from the same author: the mark is hidden but keeps its column, and the name is only read by screen readers.",
+          "source": "kit"
+        },
+        {
+          "name": "copyText",
+          "type": "string | (() => string)",
+          "required": false,
+          "description": "Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages.",
           "source": "kit"
         },
         {
@@ -9399,6 +9431,14 @@
             "compact"
           ],
           "default": "default"
+        },
+        "measure": {
+          "type": "select",
+          "options": [
+            "full",
+            "readable"
+          ],
+          "default": "full"
         }
       },
       "hasPlayground": true,
@@ -9416,6 +9456,11 @@
           "code": "<Prose density=\"compact\"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Ada</td></tr></tbody></table></Prose>"
         },
         {
+          "name": "Readable measure",
+          "description": "Limit long assistant paragraphs on wide pages while adjacent cards and tables can fill the message width.",
+          "code": "<Prose density=\"compact\" measure=\"readable\"><h2>Review summary</h2><p>{summary}</p></Prose>"
+        },
+        {
           "name": "Already-sanitised HTML",
           "description": "Use DOM HTML props only with content sanitised before it reaches Prose.",
           "code": "<Prose dangerouslySetInnerHTML={{ __html: sanitisedHtml }} />"
@@ -9428,6 +9473,14 @@
           "required": false,
           "default": "\"default\"",
           "description": "`default` is document scale, the same as the Kit editor. `compact` is conversation scale: headings step down so a reply never outshouts the page title.",
+          "source": "kit"
+        },
+        {
+          "name": "measure",
+          "type": "\"full\" | \"readable\"",
+          "required": false,
+          "default": "\"full\"",
+          "description": "`readable` limits line length to about 65 characters; use it for assistant replies on wide pages. `full` keeps the available width.",
           "source": "kit"
         },
         {

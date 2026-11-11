@@ -1,11 +1,13 @@
 "use client";
 
-import { AlertTriangle, Ban, Sparkles, type LucideIcon } from "lucide-react";
-import type { HTMLAttributes, ReactNode, Ref } from "react";
+import { AlertTriangle, Ban, Check, Copy, Sparkles, type LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
 import { cachedDateTimeFormat } from "../../lib/intl-formatters";
+import { Button } from "../button/button";
 import { iconRegistry, type IconName } from "../icon/icon-registry";
+import { Tooltip } from "../tooltip/tooltip";
 
 export type MessageStatus = "complete" | "streaming" | "cancelled" | "failed";
 
@@ -37,6 +39,23 @@ export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "childre
   failedLabel?: string;
   /** Quiet actions under an assistant message, for example copy or retry buttons. Revealed on hover or keyboard focus, always visible on touch screens. Ignored for a user message. */
   actions?: ReactNode;
+  /** Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages. */
+  copyText?: string | (() => string);
+}
+
+export interface MessageCopyButtonProps extends Omit<HTMLAttributes<HTMLSpanElement>, "onCopy"> {
+  /** Ref to the root span. */
+  ref?: Ref<HTMLSpanElement>;
+  /** The text to copy, or a function returning it (called on press, so an expensive conversion such as Markdown export only runs when used). */
+  text: string | (() => string);
+  /** Accessible name and tooltip at rest. Pass a translation for non-English UIs. @default "Copy" */
+  label?: string;
+  /** Shown for 2 seconds after a successful copy. Pass a translation for non-English UIs. @default "Copied" */
+  copiedLabel?: string;
+  /** Shown for 2 seconds when the clipboard is unavailable or refuses. Pass a translation for non-English UIs. @default "Couldn't copy" */
+  failedLabel?: string;
+  /** Called after each attempt, with the outcome. */
+  onCopy?: (result: "copied" | "failed") => void;
 }
 
 export interface MessageMarkProps extends HTMLAttributes<HTMLSpanElement> {
@@ -69,6 +88,40 @@ export function MessageMark({ icon = Sparkles, className, ref, ...props }: Messa
 }
 
 /**
+ * A quiet copy action for an assistant message's actions row. Use it when the
+ * application can supply the exact text to copy; do not use it for an unfinished reply.
+ */
+export function MessageCopyButton({ text, label = "Copy", copiedLabel = "Copied", failedLabel = "Couldn't copy", onCopy, className, ref, ...props }: MessageCopyButtonProps) {
+  const [result, setResult] = useState<"copied" | "failed" | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current !== null) clearTimeout(timer.current); }, []);
+  const currentLabel = result === "copied" ? copiedLabel : result === "failed" ? failedLabel : label;
+  const copy = async () => {
+    if (timer.current !== null) clearTimeout(timer.current);
+    let outcome: "copied" | "failed" = "failed";
+    try {
+      const value = typeof text === "function" ? text() : text;
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(value);
+      outcome = "copied";
+    } catch {
+      outcome = "failed";
+    }
+    setResult(outcome);
+    onCopy?.(outcome);
+    timer.current = setTimeout(() => { setResult(null); timer.current = null; }, 2000);
+  };
+  return <span ref={ref} {...props} data-slot="message-copy-button" className={cn("inline-flex items-center", className)}>
+    <Tooltip content={currentLabel}>
+      <Button variant="ghost" size="icon-sm" aria-label={currentLabel} onPress={copy}>
+        {result === "copied" ? <Check aria-hidden /> : <Copy aria-hidden />}
+      </Button>
+    </Tooltip>
+    <span role="status" aria-live="polite" className="sr-only">{result === "copied" ? copiedLabel : result === "failed" ? failedLabel : null}</span>
+  </span>;
+}
+
+/**
  * One turn in a conversation. Use for assistant replies and quiet user bubbles;
  * use TypingIndicator before the assistant has begun a reply.
  */
@@ -86,6 +139,7 @@ export function Message({
   cancelledLabel = "This response was cancelled. Any visible text is a saved partial response.",
   failedLabel = "This response did not finish. Review what was saved before retrying.",
   actions,
+  copyText,
   className,
   ref,
   ...props
@@ -135,8 +189,9 @@ export function Message({
             <AlertTriangle aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />{failedLabel}
           </p>
         ) : null}
-        {actions != null ? (
+        {(copyText != null && status !== "streaming") || actions != null ? (
           <div data-slot="message-actions" className="-ml-1.5 mt-1 flex items-center gap-0.5 opacity-0 transition-opacity duration-(--duration-fast) group-hover/message:opacity-100 group-focus-within/message:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
+            {copyText != null && status !== "streaming" ? <MessageCopyButton text={copyText} /> : null}
             {actions}
           </div>
         ) : null}

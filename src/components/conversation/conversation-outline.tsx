@@ -62,22 +62,42 @@ export function ConversationOutline({
   };
 
   useEffect(() => {
-    setCurrent(0);
     const container = scrollContainer.current;
-    if (!container || items.length < 2 || typeof IntersectionObserver === "undefined") return;
-    const targets = items.map((item) => document.getElementById(item.targetId)).filter((target): target is HTMLElement => Boolean(target && container.contains(target)));
-    const observer = new IntersectionObserver((entries) => {
-      if (container.clientHeight > 0) {
-        const upperThird = container.getBoundingClientRect().top + container.clientHeight / 3;
-        const crossed = targets.reduce((last, target) => target.getBoundingClientRect().top <= upperThird ? items.findIndex((item) => item.targetId === target.id) : last, 0);
-        setCurrent(crossed);
-        return;
-      }
-      const visible = entries.filter((entry) => entry.isIntersecting).map((entry) => items.findIndex((item) => item.targetId === entry.target.id)).filter((index) => index >= 0);
-      if (visible.length) setCurrent(Math.max(...visible));
-    }, { root: container, rootMargin: "0px 0px -66% 0px" });
-    targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
+    if (!container || items.length < 2) return;
+    // Recompute from the live DOM on every scroll and resize: messages render
+    // and grow after mount, so a list taken once goes stale. The current item
+    // is the last question whose top has passed the upper third of the view;
+    // at the very bottom it is the last question still in view, so short
+    // final exchanges below that line are not skipped.
+    let frame = 0;
+    const compute = () => {
+      frame = 0;
+      // Not laid out yet (hidden, or measuring): keep the first question.
+      if (container.clientHeight === 0) { setCurrent(0); return; }
+      const box = container.getBoundingClientRect();
+      const upperThird = box.top + container.clientHeight / 3;
+      const atBottom = container.scrollTop + container.clientHeight >= container.scrollHeight - 4;
+      let next = 0;
+      items.forEach((item, index) => {
+        const target = document.getElementById(item.targetId);
+        if (!target || !container.contains(target)) return;
+        const top = target.getBoundingClientRect().top;
+        if (top <= upperThird || (atBottom && top < box.bottom)) next = index;
+      });
+      setCurrent(next);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(compute); };
+    compute();
+    container.addEventListener("scroll", schedule, { passive: true });
+    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
+    resize?.observe(container);
+    const content = container.firstElementChild;
+    if (content) resize?.observe(content);
+    return () => {
+      container.removeEventListener("scroll", schedule);
+      resize?.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, [scrollContainer, targetKey]);
 
   useEffect(() => () => cancelClose(), []);

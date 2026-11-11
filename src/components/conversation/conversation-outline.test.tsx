@@ -120,65 +120,69 @@ describe("ConversationOutline", () => {
     expect(document.querySelector('[data-slot="conversation-outline-panel"]')).toBeNull();
   });
 
-  it("marks the second target current when the observer reports it in view and disconnects", () => {
-    let notify!: IntersectionObserverCallback;
-    const observe = vi.fn();
-    const disconnect = vi.fn();
-    const options: IntersectionObserverInit[] = [];
-    vi.stubGlobal("IntersectionObserver", class {
-      constructor(callback: IntersectionObserverCallback, init: IntersectionObserverInit) { notify = callback; options.push(init); }
-      observe = observe;
-      disconnect = disconnect;
-    });
-    const { scrollContainer, unmount } = renderOutline();
-    expect(options[0]).toMatchObject({ root: scrollContainer.current, rootMargin: "0px 0px -66% 0px" });
-    expect(observe).toHaveBeenCalledTimes(3);
-    act(() => notify([{ target: document.getElementById("question-two"), isIntersecting: true } as unknown as IntersectionObserverEntry], {} as IntersectionObserver));
-    const second = screen.getByRole("button", { name: "Second question" });
-    expect(second).toHaveAttribute("aria-current", "location");
-    expect(second.firstElementChild).toHaveClass("bg-primary");
-    unmount();
-    expect(disconnect).toHaveBeenCalledTimes(1);
-  });
-
-  it("re-observes changed targets and falls back to the first item", () => {
-    let notify!: IntersectionObserverCallback;
-    const observe = vi.fn();
-    const disconnect = vi.fn();
-    vi.stubGlobal("IntersectionObserver", class {
-      constructor(callback: IntersectionObserverCallback) { notify = callback; }
-      observe = observe;
-      disconnect = disconnect;
-    });
-    const scrollContainer = createRef<HTMLDivElement>();
-    const fixture = (outlineItems: readonly ConversationOutlineItem[]) => <>
-      <div ref={scrollContainer}>{items.map((item) => <article id={item.targetId} key={item.targetId}>{item.label}</article>)}</div>
-      <ConversationOutline items={outlineItems} scrollContainer={scrollContainer} />
-    </>;
-    const { rerender } = render(fixture(items));
-    act(() => notify([{ target: document.getElementById("question-three"), isIntersecting: true } as unknown as IntersectionObserverEntry], {} as IntersectionObserver));
-    expect(screen.getByRole("button", { name: "Third question" })).toHaveAttribute("aria-current", "location");
-    rerender(fixture(items.slice(0, 2)));
-    expect(disconnect).toHaveBeenCalledTimes(1);
-    expect(observe).toHaveBeenCalledTimes(5);
-    expect(screen.getByRole("button", { name: "First question" })).toHaveAttribute("aria-current", "location");
-  });
-
-  it("keeps the last top crossing current when an earlier tall target intersects from above", () => {
-    let notify!: IntersectionObserverCallback;
-    vi.stubGlobal("IntersectionObserver", class {
-      constructor(callback: IntersectionObserverCallback) { notify = callback; }
-      observe() {}
-      disconnect() {}
-    });
-    const { scrollContainer } = renderOutline();
-    Object.defineProperty(scrollContainer.current, "clientHeight", { configurable: true, value: 300 });
-    Object.defineProperty(scrollContainer.current, "getBoundingClientRect", { configurable: true, value: () => ({ top: 0 }) });
+  // Lays out the log: a 300px-tall view at top 0, the three questions at the
+  // given tops, scrolled `scrollTop` of `scrollHeight`.
+  function layout(container: HTMLElement, tops: number[], scroll: { scrollTop: number; scrollHeight: number }) {
+    Object.defineProperty(container, "clientHeight", { configurable: true, value: 300 });
+    Object.defineProperty(container, "scrollHeight", { configurable: true, value: scroll.scrollHeight });
+    Object.defineProperty(container, "scrollTop", { configurable: true, writable: true, value: scroll.scrollTop });
+    Object.defineProperty(container, "getBoundingClientRect", { configurable: true, value: () => ({ top: 0, bottom: 300 }) });
     for (const [index, item] of items.entries()) {
-      Object.defineProperty(document.getElementById(item.targetId), "getBoundingClientRect", { configurable: true, value: () => ({ top: [-100, 50, 200][index] }) });
+      Object.defineProperty(document.getElementById(item.targetId), "getBoundingClientRect", { configurable: true, value: () => ({ top: tops[index] }) });
     }
-    act(() => notify([{ target: document.getElementById("question-two"), isIntersecting: true } as unknown as IntersectionObserverEntry], {} as IntersectionObserver));
-    act(() => notify([{ target: document.getElementById("question-one"), isIntersecting: true } as unknown as IntersectionObserverEntry], {} as IntersectionObserver));
+  }
+  // Frames run when the test flushes them, as a browser would after the event.
+  let frames: FrameRequestCallback[] = [];
+  function stubFrames() {
+    frames = [];
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => frames.push(callback));
+    vi.stubGlobal("cancelAnimationFrame", () => {});
+  }
+  const scroll = (container: HTMLElement) => act(() => {
+    container.dispatchEvent(new Event("scroll"));
+    const queued = frames; frames = [];
+    queued.forEach((callback) => callback(0));
+  });
+
+  it("follows the last question whose top passed the upper third as the log scrolls", () => {
+    stubFrames();
+    const { scrollContainer } = renderOutline();
+    const container = scrollContainer.current!;
+    layout(container, [-400, 50, 200], { scrollTop: 600, scrollHeight: 2000 });
+    scroll(container);
     expect(screen.getByRole("button", { name: "Second question" })).toHaveAttribute("aria-current", "location");
+    expect(screen.getByRole("button", { name: "Second question" }).firstElementChild).toHaveClass("bg-primary");
+    layout(container, [-800, -350, 40], { scrollTop: 1000, scrollHeight: 2000 });
+    scroll(container);
+    expect(screen.getByRole("button", { name: "Third question" })).toHaveAttribute("aria-current", "location");
+  });
+
+  it("marks the last visible question current at the bottom, even below the upper third", () => {
+    stubFrames();
+    const { scrollContainer } = renderOutline();
+    const container = scrollContainer.current!;
+    // Scrolled to the end: the final short exchange sits low in the view.
+    layout(container, [-900, -200, 220], { scrollTop: 1700, scrollHeight: 2000 });
+    scroll(container);
+    expect(screen.getByRole("button", { name: "Third question" })).toHaveAttribute("aria-current", "location");
+  });
+
+  it("finds questions rendered after mount, and stops listening on unmount", () => {
+    stubFrames();
+    const scrollContainer = createRef<HTMLDivElement>();
+    const fixture = (rendered: readonly ConversationOutlineItem[]) => <>
+      <div ref={scrollContainer}>{rendered.map((item) => <article id={item.targetId} key={item.targetId}>{item.label}</article>)}</div>
+      <ConversationOutline items={items} scrollContainer={scrollContainer} />
+    </>;
+    const { rerender, unmount } = render(fixture([]));
+    expect(screen.getByRole("button", { name: "First question" })).toHaveAttribute("aria-current", "location");
+    rerender(fixture(items));
+    const container = scrollContainer.current!;
+    layout(container, [-500, -100, 60], { scrollTop: 800, scrollHeight: 2000 });
+    scroll(container);
+    expect(screen.getByRole("button", { name: "Third question" })).toHaveAttribute("aria-current", "location");
+    const remove = vi.spyOn(container, "removeEventListener");
+    unmount();
+    expect(remove).toHaveBeenCalledWith("scroll", expect.any(Function));
   });
 });

@@ -19,6 +19,83 @@ afterEach(() => {
   localStorage.clear();
 });
 describe("EditorComposer", () => {
+  it("opens the attachment picker and sends chosen files", () => {
+    const onFiles = vi.fn();
+    const { container } = render(<EditorComposer aria-label="Comment" attachAction={{ onFiles, accept: ".pdf", multiple: true, label: "Add files" }} />);
+    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const click = vi.spyOn(input, "click");
+    fireEvent.click(screen.getByRole("button", { name: "Add files" }));
+    expect(click).toHaveBeenCalledOnce();
+    expect(input).toHaveAttribute("accept", ".pdf");
+    expect(input).toHaveAttribute("multiple");
+    const file = new File(["report"], "report.pdf", { type: "application/pdf" });
+    fireEvent.change(input, { target: { files: [file] } });
+    expect(onFiles).toHaveBeenCalledExactlyOnceWith([file]);
+  });
+
+  it("routes document paste and drop to attachments while keeping image paste inline", async () => {
+    const onFiles = vi.fn();
+    const onUploadImage = vi.fn().mockResolvedValue({ src: "/image.png" });
+    render(<EditorComposer aria-label="Comment" attachAction={{ onFiles }} onUploadImage={onUploadImage} />);
+    const textbox = screen.getByRole("textbox", { name: "Comment" });
+    const pdf = new File(["pdf"], "report.pdf", { type: "application/pdf" });
+    fireEvent.paste(textbox, { clipboardData: { files: [pdf] } });
+    fireEvent.drop(textbox, { dataTransfer: { files: [pdf] } });
+    expect(onFiles).toHaveBeenCalledTimes(2);
+    const image = new File(["image"], "image.png", { type: "image/png" });
+    fireEvent.paste(textbox, { clipboardData: { files: [image] } });
+    await waitFor(() => expect(onUploadImage).toHaveBeenCalledOnce());
+    expect(onFiles).toHaveBeenCalledTimes(2);
+  });
+
+  it("routes images to attachments when inline image upload is absent", () => {
+    const onFiles = vi.fn();
+    render(<EditorComposer aria-label="Comment" attachAction={{ onFiles }} />);
+    const image = new File(["image"], "image.png", { type: "image/png" });
+    fireEvent.paste(screen.getByRole("textbox", { name: "Comment" }), { clipboardData: { files: [image] } });
+    expect(onFiles).toHaveBeenCalledExactlyOnceWith([image]);
+  });
+
+  it("ignores file selection, paste and drop while attachment handling is disabled", () => {
+    const onFiles = vi.fn();
+    const { container } = render(<EditorComposer aria-label="Comment" attachAction={{ onFiles, isDisabled: true }} />);
+    const button = screen.getByRole("button", { name: "Attach file" });
+    expect(button).toBeDisabled();
+    const pdf = new File(["pdf"], "report.pdf", { type: "application/pdf" });
+    fireEvent.change(container.querySelector('input[type="file"]')!, { target: { files: [pdf] } });
+    const textbox = screen.getByRole("textbox", { name: "Comment" });
+    fireEvent.paste(textbox, { clipboardData: { files: [pdf], getData: () => "" } });
+    fireEvent.drop(textbox, { dataTransfer: { files: [pdf] }, clientX: 0, clientY: 0 });
+    expect(onFiles).not.toHaveBeenCalled();
+  });
+
+  it("splits a mixed drop between queued files and inline image and video uploads", async () => {
+    const onFiles = vi.fn();
+    const onUploadImage = vi.fn().mockResolvedValue({ src: "/image.png" });
+    const onUploadVideo = vi.fn().mockResolvedValue({ src: "/video.mp4" });
+    render(<EditorComposer aria-label="Comment" attachAction={{ onFiles }} onUploadImage={onUploadImage} onUploadVideo={onUploadVideo} />);
+    const pdf = new File(["pdf"], "report.pdf", { type: "application/pdf" });
+    const image = new File(["image"], "image.png", { type: "image/png" });
+    const video = new File(["video"], "video.mp4", { type: "video/mp4" });
+    fireEvent.drop(screen.getByRole("textbox", { name: "Comment" }), { dataTransfer: { files: [pdf, image, video] }, clientX: 0, clientY: 0 });
+    expect(onFiles).toHaveBeenCalledExactlyOnceWith([pdf]);
+    await waitFor(() => expect(onUploadImage).toHaveBeenCalledOnce());
+    await waitFor(() => expect(onUploadVideo).toHaveBeenCalledOnce());
+  });
+
+  it("shows and removes draft attachments, and sends without text", () => {
+    const onRemove = vi.fn();
+    const onPress = vi.fn();
+    const { container } = render(<EditorComposer size="compact" aria-label="Comment" attachments={{ items: [{ id: "one", name: "report.pdf", type: "application/pdf", size: 1024 }], onRemove }} sendAction={{ onPress }} />);
+    expect(container.querySelector('[data-slot="editor-composer"]')).toHaveAttribute("data-expanded", "true");
+    expect(container.querySelector('[data-slot="attachment-list"]')).toHaveTextContent("report.pdf");
+    fireEvent.click(screen.getByRole("button", { name: "Remove report.pdf" }));
+    expect(onRemove).toHaveBeenCalledExactlyOnceWith("one");
+    const send = screen.getByRole("button", { name: "Send comment" });
+    expect(send).not.toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(send);
+    expect(onPress).toHaveBeenCalledOnce();
+  });
   it("keeps flat elevation by default and raises either size on request", () => {
     const { container, rerender } = render(<EditorComposer aria-label="Comment" />);
     const composer = container.querySelector('[data-slot="editor-composer"]');

@@ -1,6 +1,6 @@
 # Message
 
-> One turn of a conversation, with a full-width assistant reply or a quiet user bubble.
+> A conversation turn with text, sent file cards, and a consistent time and actions row.
 
 - Status: **beta**
 - Category: Data display
@@ -13,7 +13,7 @@ use TypingIndicator before the assistant has begun a reply.
 ## When to use
 
 - Show a user turn or assistant reply in a conversation transcript.
-- Keep an assistant's status, origin, time and actions attached to its reply.
+- Keep sent files below the text and place the time in one quiet row.
 
 ## When not to use
 
@@ -22,7 +22,7 @@ use TypingIndicator before the assistant has begun a reply.
 
 ## Keyboard
 
-- Tab — focus supplied actions.
+- Tab — focus sent files and supplied actions.
 - Enter or Space — activate a focused action.
 
 ## Props
@@ -32,12 +32,16 @@ use TypingIndicator before the assistant has begun a reply.
 | `children` (required) | `ReactNode` |  | The message content: text, tables, cards, work steps. Blocks stack with a small gap. |
 | `from` (required) | `"user" \| "assistant"` |  | Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left with a mark and a name. |
 | `actions` | `ReactNode` |  | Quiet actions under an assistant message, for example copy or retry buttons. Revealed on hover or keyboard focus, always visible on touch screens. Ignored for a user message. |
+| `attachments` | `readonly AttachmentItem[]` |  | Read-only files belonging to this turn. |
+| `attachmentsLabel` | `string` | `"Attachments"` | Accessible name for the sent file row. Pass a translation for non-English UIs. |
+| `attachmentTypeLabel` | `((item: AttachmentItem) => string)` | `derived from MIME type and extension` | File kind shown on sent cards. Pass a translation for non-English UIs. |
 | `author` | `string` | `"Assistant" for assistant, "You" for user` | Name shown above an assistant message and read to screen readers for a user message. Pass a translation for non-English UIs. |
 | `avatar` | `ReactNode` | `` `<MessageMark />`. `null` removes the column. Ignored for a user message. `` | Mark in the leading column of an assistant message, for example `<Avatar />`. |
 | `cancelledLabel` | `string` | `"This response was cancelled. Any visible text is a saved partial response."` | Status line of a cancelled message. Pass a translation for non-English UIs. |
 | `continued` | `boolean` | `false` | Follows another message from the same author: the mark is hidden but keeps its column, and the name is only read by screen readers. |
 | `copyText` | `string \| (() => string)` |  | Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages. |
 | `failedLabel` | `string` | `"This response did not finish. Review what was saved before retrying."` | Status line of a failed message. Pass a translation for non-English UIs. |
+| `moreAttachmentsLabel` | `((count: number) => string)` | `` (count) => `+${count} more` `` | Label for files beyond the first four. Pass a translation for non-English UIs. |
 | `now` | `Date` | `new Date()` | The current time, for deciding "today" and for tests. |
 | `origin` | `ReactNode` |  | Where the message came from when it was not written here, for example "From Slack". |
 | `sentAt` | `string` |  | ISO time the message was sent. No time is shown when it is missing or not a valid date. |
@@ -47,53 +51,51 @@ use TypingIndicator before the assistant has begun a reply.
 
 ## Examples
 
-### Assistant and user
+### Text with two files
 
-The user speaks in a right-aligned bubble; the assistant reads across the available width.
+The user text stays in its bubble; sent file cards follow below it.
 
 ```tsx
-<Message from="user"><p>Find the open invoices.</p></Message>
-<Message from="assistant"><p>I found three open invoices.</p></Message>
+<Message from="user" sentAt={message.sentAt} attachments={message.attachments}><p>Summarise the report and notes.</p></Message>
 ```
 
-### Continued replies
+### File-only turn
 
-A follow-up keeps the leading column but hides the repeated mark and name visually.
-
-```tsx
-<Message from="assistant"><p>Here is the summary.</p></Message>
-<Message from="assistant" continued><p>The oldest item is due tomorrow.</p></Message>
-```
-
-### States
-
-Streaming marks the reply busy; cancelled and failed replies explain what happened.
+A file-only user turn shows cards and time without an empty bubble.
 
 ```tsx
-<Message from="assistant" status="streaming"><p>Checking the records…</p></Message>
-<Message from="assistant" status="cancelled"><p>Two records were found.</p></Message>
-<Message from="assistant" status="failed"><p>The search started.</p></Message>
+<Message from="user" sentAt={message.sentAt} attachments={message.attachments}>{null}</Message>
 ```
 
 ### Copy a reply
 
-The built-in copy action uses the exact text supplied by the application and appears before other actions.
+Time, copy and a custom action share the row beneath the reply.
 
 ```tsx
-<Message from="assistant" copyText={replyMarkdown} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><Prose density="compact">{reply}</Prose></Message>
+<Message from="assistant" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>
 ```
 
-### From another surface
+### Image thumbnail
 
-The origin stays with the message when a conversation continues across surfaces.
+A preview URL turns an image attachment into a rounded thumbnail.
 
 ```tsx
-<Message from="assistant" origin="From Slack"><p>The request was shared here.</p></Message>
+<Message from="user" attachments={[{ id: "image", name: "sketch.svg", type: "image/svg+xml", size: 2048, previewUrl: file.previewUrl }]}><p>What is in this sketch?</p></Message>
+```
+
+### Continued and stopped
+
+A continuation keeps its column while a cancelled reply explains the saved partial text.
+
+```tsx
+<Message from="assistant" continued status="cancelled" sentAt={reply.sentAt}><p>{reply.partialText}</p></Message>
 ```
 
 ## Tokens
 
 - `--muted` — Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--secondary` — Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--warning` — warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
@@ -103,6 +105,7 @@ The origin stays with the message when a conversation continues across surfaces.
 ## Related
 
 - [Conversation](/design/components/conversation.md)
+- [AttachmentCard](/design/components/attachment-card.md)
 - [Prose](/design/components/prose.md)
 - [TypingIndicator](/design/components/typing-indicator.md)
 - [WorkSteps](/design/components/work-steps.md)
@@ -200,6 +203,76 @@ The origin stays with the message when a conversation continues across surfaces.
       ],
       "description": "Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages."
     },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable identity for list actions."
+          },
+          "name": {
+            "type": "string",
+            "description": "File name shown in the chip."
+          },
+          "type": {
+            "type": "string",
+            "description": "MIME type, used for the icon and the accessible description."
+          },
+          "size": {
+            "type": "number",
+            "description": "Bytes."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "uploading",
+              "ready",
+              "error"
+            ],
+            "description": "`uploading` shows progress; `error` shows `error` text and a retry if `onRetry` is given."
+          },
+          "progress": {
+            "type": "number",
+            "description": "0–100 while uploading."
+          },
+          "error": {
+            "type": "string",
+            "description": "Explanation of an upload failure."
+          },
+          "href": {
+            "type": "string",
+            "description": "Optional link to open or download the file (sent messages)."
+          },
+          "previewUrl": {
+            "type": "string",
+            "description": "Optional image preview URL for a sent message thumbnail."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "size"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Read-only files belonging to this turn."
+    },
+    "attachmentsLabel": {
+      "type": "string",
+      "description": "Accessible name for the sent file row. Pass a translation for non-English UIs.",
+      "default": "Attachments"
+    },
+    "moreAttachmentsLabel": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Label for files beyond the first four. Pass a translation for non-English UIs."
+    },
+    "attachmentTypeLabel": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "File kind shown on sent cards. Pass a translation for non-English UIs."
+    },
     "className": {
       "type": "string"
     },
@@ -226,3 +299,5 @@ The origin stays with the message when a conversation continues across surfaces.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `now` — Date is a runtime object, not a JSON object.
 - `copyText` — Function/render prop requires application code; it is not a literal or binding.
+- `moreAttachmentsLabel` — Function/render prop requires application code; it is not a literal or binding.
+- `attachmentTypeLabel` — Function/render prop requires application code; it is not a literal or binding.

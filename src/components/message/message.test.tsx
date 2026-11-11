@@ -19,6 +19,46 @@ function setClipboard(writeText?: (text: string) => Promise<void>) {
 const now = new Date("2026-11-11T12:00:00Z");
 
 describe("Message", () => {
+  it("places the user bubble, attachment list, and meta row in order", () => {
+    const attachments = [{ id: "one", name: "report.pdf", type: "application/pdf", size: 1024, href: "/report.pdf" }];
+    const { container } = render(<Message from="user" attachments={attachments} sentAt="2026-11-11T09:53:00Z" now={now} timeZone="UTC"><p>See attached.</p></Message>);
+    const article = screen.getByRole("article");
+    const column = article.firstElementChild!;
+    expect(Array.from(column.children).map((child) => child.getAttribute("data-slot"))).toEqual(["message-bubble", "attachment-list", "message-meta"]);
+    const bubble = container.querySelector('[data-slot="message-bubble"]')!;
+    expect(bubble).toHaveTextContent("See attached.");
+    expect(bubble.querySelector("time, [data-slot='attachment-card'], [data-slot='attachment-list']")).toBeNull();
+    expect(container.querySelector('[data-slot="attachment-list"]')).toHaveAttribute("aria-label", "Attachments");
+    expect(container.querySelector('[data-slot="message-meta"] time')).toHaveAttribute("dateTime", "2026-11-11T09:53:00Z");
+    expect(screen.getByRole("link", { name: "report.pdf, PDF, 1 KB" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Remove report.pdf" })).toBeNull();
+    expect(article).toHaveAttribute("aria-label", expect.stringMatching(/^You, .*9:53/));
+  });
+
+  it("renders a file-only user message without an empty bubble", () => {
+    const { container } = render(<Message from="user" attachments={[{ id: "one", name: "notes.md", type: "text/markdown", size: 100 }]} sentAt="2026-11-11T09:53:00Z" now={now} timeZone="UTC">{null}</Message>);
+    expect(container.querySelector('[data-slot="message-bubble"]')).toBeNull();
+    expect(container.querySelector('[data-slot="attachment-list"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-slot="message-meta"] time')).toBeInTheDocument();
+  });
+
+  it("places the assistant time and actions together after its body and attachments", () => {
+    const { container } = render(<Message from="assistant" sentAt="2026-11-11T09:53:00Z" now={now} timeZone="UTC" copyText="Reply" actions={<button type="button">Retry</button>} attachments={[{ id: "one", name: "notes.md", type: "text/markdown", size: 100 }]}><p>Reply</p></Message>);
+    expect(container.querySelector('[data-slot="message-header"] time')).toBeNull();
+    const content = container.querySelector('[data-slot="message-header"]')!.parentElement!;
+    expect(Array.from(content.children).map((child) => child.getAttribute("data-slot"))).toEqual(["message-header", "message-body", "attachment-list", "message-meta"]);
+    const meta = container.querySelector('[data-slot="message-meta"]')!;
+    expect(meta.querySelector("time")).toHaveAttribute("dateTime", "2026-11-11T09:53:00Z");
+    expect(meta.querySelector("time")!.compareDocumentPosition(within(meta as HTMLElement).getByRole("button", { name: "Copy" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("article")).toHaveAttribute("aria-label", expect.stringMatching(/^Assistant, .*9:53/));
+  });
+
+  it("caps sent attachments at four cards and shows the remaining count", () => {
+    const files = Array.from({ length: 6 }, (_, index) => ({ id: `${index}`, name: `file-${index}.pdf`, type: "application/pdf", size: 100 }));
+    const { container } = render(<Message from="user" attachments={files}>{null}</Message>);
+    expect(container.querySelectorAll('[data-slot="attachment-card"]')).toHaveLength(4);
+    expect(screen.getByText("+2 more")).toBeInTheDocument();
+  });
   it("renders an assistant article with a named, decorative default mark", () => {
     const { container } = render(<Message from="assistant"><p>Ready to help.</p></Message>);
     const article = screen.getByRole("article");

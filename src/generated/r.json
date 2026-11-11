@@ -18,6 +18,18 @@
         "description": "A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale."
       },
       {
+        "name": "attachment-card",
+        "type": "registry:ui",
+        "title": "AttachmentCard",
+        "description": "A sent file card with a type and size, or a thumbnail when an image preview is available."
+      },
+      {
+        "name": "attachment-chip",
+        "type": "registry:ui",
+        "title": "AttachmentChip",
+        "description": "Compact draft chips and sent file cards with type and size."
+      },
+      {
         "name": "auth-layout",
         "type": "registry:ui",
         "title": "AuthLayout",
@@ -249,7 +261,7 @@
         "name": "message",
         "type": "registry:ui",
         "title": "Message",
-        "description": "One turn of a conversation, with a full-width assistant reply or a quiet user bubble."
+        "description": "A conversation turn with text, sent file cards, and a consistent time and actions row."
       },
       {
         "name": "meter",
@@ -604,6 +616,61 @@
         "status": "beta",
         "docs": "/design/components/amount",
         "import": "import { Amount } from \"@revido-llc/kit\";"
+      }
+    },
+    "attachment-card": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "attachment-card",
+      "type": "registry:ui",
+      "title": "AttachmentCard",
+      "description": "A sent file card with a type and size, or a thumbnail when an image preview is available.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "attachment-chip",
+        "message"
+      ],
+      "files": [
+        {
+          "path": "components/attachment-card.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/attachment-card\nimport { AttachmentCard } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentCard item={{ id: \"report\", name: \"quarterly-financial-report.pdf\", type: \"application/pdf\", size: 12288, href: \"/report.pdf\" }} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/attachment-card",
+        "import": "import { AttachmentCard } from \"@revido-llc/kit\";"
+      }
+    },
+    "attachment-chip": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "attachment-chip",
+      "type": "registry:ui",
+      "title": "AttachmentChip",
+      "description": "Compact draft chips and sent file cards with type and size.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "message",
+        "button",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/attachment-chip.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/attachment-chip\nimport { AttachmentChip } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentChip item={file} onRemove={() => removeFile(file.id)} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/attachment-chip",
+        "import": "import { AttachmentChip } from \"@revido-llc/kit\";"
       }
     },
     "auth-layout": {
@@ -1672,12 +1739,13 @@
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
-      "description": "One turn of a conversation, with a full-width assistant reply or a quiet user bubble.",
+      "description": "A conversation turn with text, sent file cards, and a consistent time and actions row.",
       "dependencies": [
         "@revido-llc/kit"
       ],
       "registryDependencies": [
         "conversation",
+        "attachment-card",
         "prose",
         "typing-indicator",
         "work-steps",
@@ -1687,7 +1755,7 @@
         {
           "path": "components/message.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message\nimport { Message } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\"><p>Find the open invoices.</p></Message>\n    <Message from=\"assistant\"><p>I found three open invoices.</p></Message>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message\nimport { Message } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" sentAt={message.sentAt} attachments={message.attachments}><p>Summarise the report and notes.</p></Message>\n  );\n}\n"
         }
       ],
       "meta": {

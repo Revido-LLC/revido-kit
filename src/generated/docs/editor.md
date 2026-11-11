@@ -172,6 +172,15 @@ import { EditorComposer } from "@revido-llc/kit/editor";
 <EditorComposer size="default" elevation="raised" aria-label="Message" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: send }} />
 ```
 
+### Composer with attachments
+
+The file picker and queued PDF stay with an empty message and keep send available.
+
+```tsx
+import { EditorComposer } from "@revido-llc/kit/editor";
+<EditorComposer aria-label="Message" attachments={{ items: files, onRemove: removeFile, onRetry: retryFile }} attachAction={{ onFiles: addFiles, multiple: true }} sendAction={{ onPress: send }} />
+```
+
 ### Compact record comment
 
 Rest, focus, retained draft and dark states. One centred 20px line on a subtle sunken surface; the ghost send becomes primary for content, and focus reveals tools beneath it.

@@ -2,6 +2,8 @@
 export const previewMap = {
   "alert-dialog": () => import('@revido-llc/kit/examples/alert-dialog'),
   "amount": () => import('@revido-llc/kit/examples/amount'),
+  "attachment-card": () => import('@revido-llc/kit/examples/attachment-card'),
+  "attachment-chip": () => import('@revido-llc/kit/examples/attachment-chip'),
   "auth-layout": () => import('@revido-llc/kit/examples/auth-layout'),
   "avatar": () => import('@revido-llc/kit/examples/avatar'),
   "badge": () => import('@revido-llc/kit/examples/badge'),

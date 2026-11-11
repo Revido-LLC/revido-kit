@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import type { Example, ExamplesMeta } from "../lib/examples";
 import * as alertDialogExamples from "../components/alert-dialog/alert-dialog.examples";
 import * as amountExamples from "../components/amount/amount.examples";
+import * as attachmentCardExamples from "../components/attachment/attachment-card.examples";
+import * as attachmentChipExamples from "../components/attachment/attachment.examples";
 import * as authLayoutExamples from "../components/auth-layout/auth-layout.examples";
 import * as avatarExamples from "../components/avatar/avatar.examples";
 import * as badgeExamples from "../components/badge/badge.examples";
@@ -108,6 +110,8 @@ export interface KitExamplesModule {
 export const kitExamples: Record<string, KitExamplesModule> = {
   "alert-dialog": alertDialogExamples,
   "amount": amountExamples,
+  "attachment-card": attachmentCardExamples,
+  "attachment-chip": attachmentChipExamples,
   "auth-layout": authLayoutExamples,
   "avatar": avatarExamples,
   "badge": badgeExamples,

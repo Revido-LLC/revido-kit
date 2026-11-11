@@ -1,17 +1,20 @@
 "use client";
 
 import { AlertTriangle, Ban, Check, Copy, Sparkles, type LucideIcon } from "lucide-react";
-import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { Fragment, isValidElement, useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
 import { cachedDateTimeFormat } from "../../lib/intl-formatters";
 import { Button } from "../button/button";
+import { AttachmentList } from "../attachment/attachment-list";
+import type { AttachmentItem } from "../attachment/attachment-chip";
 import { iconRegistry, type IconName } from "../icon/icon-registry";
 import { Tooltip } from "../tooltip/tooltip";
 
 export type MessageStatus = "complete" | "streaming" | "cancelled" | "failed";
 
 export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
+  /** Ref to the article root. */
   ref?: Ref<HTMLElement>;
   /** Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left with a mark and a name. */
   from: "user" | "assistant";
@@ -41,6 +44,14 @@ export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "childre
   actions?: ReactNode;
   /** Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages. */
   copyText?: string | (() => string);
+  /** Read-only files belonging to this turn. */
+  attachments?: readonly AttachmentItem[];
+  /** Accessible name for the sent file row. Pass a translation for non-English UIs. @default "Attachments" */
+  attachmentsLabel?: string;
+  /** Label for files beyond the first four. Pass a translation for non-English UIs. @default (count) => `+${count} more` */
+  moreAttachmentsLabel?: (count: number) => string;
+  /** File kind shown on sent cards. Pass a translation for non-English UIs. @default derived from MIME type and extension */
+  attachmentTypeLabel?: (item: AttachmentItem) => string;
 }
 
 export interface MessageCopyButtonProps extends Omit<HTMLAttributes<HTMLSpanElement>, "onCopy"> {
@@ -59,6 +70,7 @@ export interface MessageCopyButtonProps extends Omit<HTMLAttributes<HTMLSpanElem
 }
 
 export interface MessageMarkProps extends HTMLAttributes<HTMLSpanElement> {
+  /** Ref to the mark root. */
   ref?: Ref<HTMLSpanElement>;
   /** Leading glyph. @default the sparkles icon */
   icon?: LucideIcon | IconName;
@@ -72,6 +84,23 @@ function dayKey(date: Date, timeZone: string | undefined) {
   const parts = cachedDateTimeFormat(KEY_LOCALE, { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
   const part = (type: string) => parts.find((entry) => entry.type === type)?.value ?? "";
   return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+function hasBody(node: ReactNode): boolean {
+  if (node == null || typeof node === "boolean") return false;
+  if (typeof node === "string") return node.trim().length > 0;
+  if (Array.isArray(node)) return node.some(hasBody);
+  if (isValidElement<{ children?: ReactNode }>(node) && node.type === Fragment) return hasBody(node.props.children);
+  return true;
+}
+
+function MessageMeta({ time, actions, align = "start", author, origin }: { time: ReactNode; actions?: ReactNode; align?: "start" | "end"; author?: string; origin?: ReactNode }) {
+  return <div data-slot="message-meta" className={cn("flex min-h-6 items-center gap-2 text-xs text-foreground-tertiary", align === "end" && "justify-end")}>
+    {origin != null ? <span data-slot="message-origin">{origin}</span> : null}
+    {time}
+    {actions != null ? <div data-slot="message-actions" className="flex items-center gap-0.5 opacity-0 transition-opacity duration-(--duration-fast) group-hover/message:opacity-100 group-focus-within/message:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">{actions}</div> : null}
+    {author != null ? <span className="sr-only">{author}</span> : null}
+  </div>;
 }
 
 /**
@@ -140,6 +169,10 @@ export function Message({
   failedLabel = "This response did not finish. Review what was saved before retrying.",
   actions,
   copyText,
+  attachments,
+  attachmentsLabel = "Attachments",
+  moreAttachmentsLabel = (count) => `+${count} more`,
+  attachmentTypeLabel,
   className,
   ref,
   ...props
@@ -152,34 +185,37 @@ export function Message({
     ? { timeZone, timeStyle: "short" }
     : { timeZone, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(date) : null;
   const time = validDate ? <time dateTime={sentAt} title={absolute ?? undefined}>{shownTime}</time> : null;
+  const files = attachments?.length ? <AttachmentList items={attachments} variant="card" maxVisible={4} aria-label={attachmentsLabel} moreLabel={moreAttachmentsLabel} typeLabel={attachmentTypeLabel} className={from === "assistant" ? "mt-1.5" : undefined} /> : null;
+  const namedTime = shownTime ? `${author}, ${shownTime}` : author;
 
   if (from === "user") {
     return (
-      <article ref={ref} data-slot="message" data-from="user" data-status={status} className={cn("flex min-w-0 justify-end", className)} {...props}>
-        <div data-slot="message-bubble" className="flex min-w-0 max-w-2xl flex-wrap items-end justify-end gap-x-3 gap-y-1 rounded-card bg-muted px-3 py-2 text-foreground">
-          <span className="sr-only">{author}</span>
-          {origin != null ? <p data-slot="message-origin" className="w-full text-2xs text-foreground-tertiary">{origin}</p> : null}
-          <div data-slot="message-body" className="flex min-w-0 max-w-full flex-col gap-3 text-body leading-relaxed">{children}</div>
-          {time != null ? <span className="shrink-0 text-2xs text-foreground-tertiary">{time}</span> : null}
+      <article ref={ref} data-slot="message" data-from="user" data-status={status} aria-label={namedTime} className={cn("group/message flex min-w-0 justify-end", className)} {...props}>
+        <div className="flex min-w-0 max-w-2xl flex-col items-end gap-1.5">
+          {hasBody(children) ? <div data-slot="message-bubble" className="min-w-0 max-w-full rounded-card bg-muted px-3 py-2 text-foreground">
+            <div data-slot="message-body" className="flex min-w-0 flex-col gap-3 text-body leading-relaxed">{children}</div>
+          </div> : null}
+          {files}
+          <MessageMeta time={time} align="end" author={author} origin={origin} />
         </div>
       </article>
     );
   }
 
   return (
-    <article ref={ref} data-slot="message" data-from="assistant" data-status={status} aria-busy={status === "streaming" || undefined} className={cn("group/message flex min-w-0 items-start gap-3", className)} {...props}>
+    <article ref={ref} data-slot="message" data-from="assistant" data-status={status} aria-label={namedTime} aria-busy={status === "streaming" || undefined} className={cn("group/message flex min-w-0 items-start gap-3", className)} {...props}>
       {avatar !== null ? (
         <span data-slot="message-avatar" className={cn("mt-0.5 hidden shrink-0 md:block", continued && "invisible")}>
           {avatar ?? <MessageMark />}
         </span>
       ) : null}
       <div className="min-w-0 flex-1">
-        <header data-slot="message-header" className={cn("mb-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs text-foreground-tertiary", continued && time == null && origin == null && "sr-only")}>
+        <header data-slot="message-header" className={cn("mb-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs text-foreground-tertiary", continued && origin == null && "sr-only")}>
           <span className={cn("font-medium text-foreground", continued && "sr-only")}>{author}</span>
           {origin != null ? <span data-slot="message-origin">{origin}</span> : null}
-          {time}
         </header>
-        <div data-slot="message-body" className="flex min-w-0 flex-col gap-3 text-body leading-relaxed text-foreground">{children}</div>
+        {hasBody(children) ? <div data-slot="message-body" className="flex min-w-0 flex-col gap-3 text-body leading-relaxed text-foreground">{children}</div> : null}
+        {files}
         {status === "cancelled" ? (
           <p role="status" data-slot="message-status" className="mt-2 flex items-center gap-1.5 text-xs text-foreground-tertiary">
             <Ban aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />{cancelledLabel}
@@ -189,12 +225,7 @@ export function Message({
             <AlertTriangle aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />{failedLabel}
           </p>
         ) : null}
-        {(copyText != null && status !== "streaming") || actions != null ? (
-          <div data-slot="message-actions" className="-ml-1.5 mt-1 flex items-center gap-0.5 opacity-0 transition-opacity duration-(--duration-fast) group-hover/message:opacity-100 group-focus-within/message:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
-            {copyText != null && status !== "streaming" ? <MessageCopyButton text={copyText} /> : null}
-            {actions}
-          </div>
-        ) : null}
+        <MessageMeta time={time} actions={(copyText != null && status !== "streaming") || actions != null ? <>{copyText != null && status !== "streaming" ? <MessageCopyButton text={copyText} /> : null}{actions}</> : null} />
       </div>
     </article>
   );

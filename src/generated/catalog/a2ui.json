@@ -218,6 +218,266 @@
       ],
       "description": "A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale."
     },
+    "AttachmentCard": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Stable identity for list actions."
+            },
+            "name": {
+              "type": "string",
+              "description": "File name shown in the chip."
+            },
+            "type": {
+              "type": "string",
+              "description": "MIME type, used for the icon and the accessible description."
+            },
+            "size": {
+              "type": "number",
+              "description": "Bytes."
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "uploading",
+                "ready",
+                "error"
+              ],
+              "description": "`uploading` shows progress; `error` shows `error` text and a retry if `onRetry` is given."
+            },
+            "progress": {
+              "type": "number",
+              "description": "0–100 while uploading."
+            },
+            "error": {
+              "type": "string",
+              "description": "Explanation of an upload failure."
+            },
+            "href": {
+              "type": "string",
+              "description": "Optional link to open or download the file (sent messages)."
+            },
+            "previewUrl": {
+              "type": "string",
+              "description": "Optional image preview URL for a sent message thumbnail."
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "type",
+            "size"
+          ],
+          "additionalProperties": false,
+          "description": "Sent file represented by this card or thumbnail."
+        },
+        "typeLabel": {
+          "type": "string",
+          "description": "File kind shown alongside the size. Pass a translation for non-English UIs."
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "item"
+      ],
+      "description": "A sent file card with a type and size, or a thumbnail when an image preview is available."
+    },
+    "AttachmentChip": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Stable identity for list actions."
+            },
+            "name": {
+              "type": "string",
+              "description": "File name shown in the chip."
+            },
+            "type": {
+              "type": "string",
+              "description": "MIME type, used for the icon and the accessible description."
+            },
+            "size": {
+              "type": "number",
+              "description": "Bytes."
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "uploading",
+                "ready",
+                "error"
+              ],
+              "description": "`uploading` shows progress; `error` shows `error` text and a retry if `onRetry` is given."
+            },
+            "progress": {
+              "type": "number",
+              "description": "0–100 while uploading."
+            },
+            "error": {
+              "type": "string",
+              "description": "Explanation of an upload failure."
+            },
+            "href": {
+              "type": "string",
+              "description": "Optional link to open or download the file (sent messages)."
+            },
+            "previewUrl": {
+              "type": "string",
+              "description": "Optional image preview URL for a sent message thumbnail."
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "type",
+            "size"
+          ],
+          "additionalProperties": false,
+          "description": "File represented by this chip."
+        },
+        "removeLabel": {
+          "type": "string",
+          "description": "Accessible remove name. Pass a translation for non-English UIs."
+        },
+        "retryLabel": {
+          "type": "string",
+          "description": "Accessible retry name. Pass a translation for non-English UIs."
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "item"
+      ],
+      "description": "Compact draft chips and sent file cards with type and size."
+    },
+    "AttachmentList": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable identity for list actions."
+              },
+              "name": {
+                "type": "string",
+                "description": "File name shown in the chip."
+              },
+              "type": {
+                "type": "string",
+                "description": "MIME type, used for the icon and the accessible description."
+              },
+              "size": {
+                "type": "number",
+                "description": "Bytes."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "uploading",
+                  "ready",
+                  "error"
+                ],
+                "description": "`uploading` shows progress; `error` shows `error` text and a retry if `onRetry` is given."
+              },
+              "progress": {
+                "type": "number",
+                "description": "0–100 while uploading."
+              },
+              "error": {
+                "type": "string",
+                "description": "Explanation of an upload failure."
+              },
+              "href": {
+                "type": "string",
+                "description": "Optional link to open or download the file (sent messages)."
+              },
+              "previewUrl": {
+                "type": "string",
+                "description": "Optional image preview URL for a sent message thumbnail."
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "type",
+              "size"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Files in display order. An empty list renders nothing."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "chip",
+            "card"
+          ],
+          "description": "Sent messages use cards; composer drafts keep compact chips.",
+          "default": "chip"
+        },
+        "maxVisible": {
+          "type": "number",
+          "description": "Maximum visible cards before the count chip. Chip lists show all items."
+        },
+        "moreLabel": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Remaining-count chip. Pass a translation for non-English UIs."
+        },
+        "typeLabel": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "File kind for cards. Pass a translation for non-English UIs."
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "description": "A wrapping row of draft chips or sent file cards. Use chips beneath a composer and cards below message text."
+    },
     "AuthLayout": {
       "type": "object",
       "properties": {
@@ -5175,6 +5435,96 @@
           "additionalProperties": false,
           "description": "Replaces the send button while a response can be stopped: a quiet square button.\nTakes precedence over `sendAction` and `footer.right`. Remove it when there is nothing to stop."
         },
+        "attachments": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Stable identity for list actions."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "File name shown in the chip."
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "MIME type, used for the icon and the accessible description."
+                  },
+                  "size": {
+                    "type": "number",
+                    "description": "Bytes."
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "uploading",
+                      "ready",
+                      "error"
+                    ],
+                    "description": "`uploading` shows progress; `error` shows `error` text and a retry if `onRetry` is given."
+                  },
+                  "progress": {
+                    "type": "number",
+                    "description": "0–100 while uploading."
+                  },
+                  "error": {
+                    "type": "string",
+                    "description": "Explanation of an upload failure."
+                  },
+                  "href": {
+                    "type": "string",
+                    "description": "Optional link to open or download the file (sent messages)."
+                  },
+                  "previewUrl": {
+                    "type": "string",
+                    "description": "Optional image preview URL for a sent message thumbnail."
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "type",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Files in display order."
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "additionalProperties": false,
+          "description": "Files attached to the draft, shown above the footer. Removing one calls `onRemove`."
+        },
+        "attachAction": {
+          "type": "object",
+          "properties": {
+            "accept": {
+              "type": "string",
+              "description": "Native file picker filter."
+            },
+            "multiple": {
+              "type": "boolean",
+              "description": "Allow several picker files."
+            },
+            "label": {
+              "type": "string",
+              "description": "Accessible name. Pass a translation for non-English UIs."
+            },
+            "isDisabled": {
+              "type": "boolean",
+              "description": "Disable file selection, paste and drop handling."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Shows a Paperclip button in the footer that opens a file picker; `accept` is passed to the input."
+        },
         "size": {
           "type": "string",
           "enum": [
@@ -10087,6 +10437,76 @@
           ],
           "description": "Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages."
         },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable identity for list actions."
+              },
+              "name": {
+                "type": "string",
+                "description": "File name shown in the chip."
+              },
+              "type": {
+                "type": "string",
+                "description": "MIME type, used for the icon and the accessible description."
+              },
+              "size": {
+                "type": "number",
+                "description": "Bytes."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "uploading",
+                  "ready",
+                  "error"
+                ],
+                "description": "`uploading` shows progress; `error` shows `error` text and a retry if `onRetry` is given."
+              },
+              "progress": {
+                "type": "number",
+                "description": "0–100 while uploading."
+              },
+              "error": {
+                "type": "string",
+                "description": "Explanation of an upload failure."
+              },
+              "href": {
+                "type": "string",
+                "description": "Optional link to open or download the file (sent messages)."
+              },
+              "previewUrl": {
+                "type": "string",
+                "description": "Optional image preview URL for a sent message thumbnail."
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "type",
+              "size"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Read-only files belonging to this turn."
+        },
+        "attachmentsLabel": {
+          "type": "string",
+          "description": "Accessible name for the sent file row. Pass a translation for non-English UIs.",
+          "default": "Attachments"
+        },
+        "moreAttachmentsLabel": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Label for files beyond the first four. Pass a translation for non-English UIs."
+        },
+        "attachmentTypeLabel": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "File kind shown on sent cards. Pass a translation for non-English UIs."
+        },
         "className": {
           "type": "string"
         },
@@ -10100,7 +10520,7 @@
         "from",
         "children"
       ],
-      "description": "One turn of a conversation, with a full-width assistant reply or a quiet user bubble."
+      "description": "A conversation turn with text, sent file cards, and a consistent time and actions row."
     },
     "MessageCopyButton": {
       "type": "object",

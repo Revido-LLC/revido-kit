@@ -1,5 +1,8 @@
 import type { ElementType } from "react";
 import { AlertDialog } from "../components/alert-dialog/alert-dialog";
+import { AttachmentChip } from "../components/attachment/attachment-chip";
+import { AttachmentCard } from "../components/attachment/attachment-card";
+import { AttachmentList } from "../components/attachment/attachment-list";
 import { AuthLayout } from "../components/auth-layout/auth-layout";
 import { Amount } from "../components/amount/amount";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../components/avatar/avatar";
@@ -107,7 +110,7 @@ export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>
 
 /** Explicit Kit components; spec strings are keys in this map, never module paths. */
 export const componentMap: ComponentMap = Object.freeze({
-  AlertDialog, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
+  AlertDialog, AttachmentCard, AttachmentChip, AttachmentList, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
   Badge, BarChart, Breadcrumbs, Breakdown, Button, Calendar, GroupedBarChart, StackedBarChart,
   Callout, Card, CardAction, CardContent, CardDescription,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,

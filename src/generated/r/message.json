@@ -3,12 +3,13 @@
   "name": "message",
   "type": "registry:ui",
   "title": "Message",
-  "description": "One turn of a conversation, with a full-width assistant reply or a quiet user bubble.",
+  "description": "A conversation turn with text, sent file cards, and a consistent time and actions row.",
   "dependencies": [
     "@revido-llc/kit"
   ],
   "registryDependencies": [
     "conversation",
+    "attachment-card",
     "prose",
     "typing-indicator",
     "work-steps",
@@ -18,7 +19,7 @@
     {
       "path": "components/message.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message\nimport { Message } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\"><p>Find the open invoices.</p></Message>\n    <Message from=\"assistant\"><p>I found three open invoices.</p></Message>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message\nimport { Message } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" sentAt={message.sentAt} attachments={message.attachments}><p>Summarise the report and notes.</p></Message>\n  );\n}\n"
     }
   ],
   "meta": {

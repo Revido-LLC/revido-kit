@@ -1,10 +1,14 @@
 "use client";
 
-import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore, type ClipboardEvent, type DragEvent, type ReactNode } from "react";
+import type { Editor as TiptapEditor } from "@tiptap/core";
 import { cn } from "../lib/cn";
-import { Send, Square } from "lucide-react";
+import { Paperclip, Send, Square } from "lucide-react";
 import { Button } from "../components/button/button";
+import { AttachmentList } from "../components/attachment/attachment-list";
+import type { AttachmentItem } from "../components/attachment/attachment-chip";
 import { Editor } from "./editor";
+import { uploadMediaFiles } from "./extensions/upload-image";
 import { composerHeightStore } from "./composer-height";
 import type { EditorProps } from "./types";
 import type { RichNode } from "./codec/schema";
@@ -20,6 +24,8 @@ export function EditorComposer({
   footer,
   sendAction,
   stopAction,
+  attachments,
+  attachAction,
   size = "default",
   elevation = "flat",
   hasDraft = false,
@@ -37,6 +43,28 @@ export function EditorComposer({
    * Takes precedence over `sendAction` and `footer.right`. Remove it when there is nothing to stop.
    */
   stopAction?: { onPress: () => void; isDisabled?: boolean; /** Accessible name. Pass a translation for non-English UIs. @default "Stop response" */ label?: string };
+  /** Files attached to the draft, shown above the footer. Removing one calls `onRemove`. */
+  attachments?: {
+    /** Files in display order. */
+    items: readonly AttachmentItem[];
+    /** Remove one file by ID. */
+    onRemove?: (id: string) => void;
+    /** Retry a failed file by ID. */
+    onRetry?: (id: string) => void;
+  };
+  /** Shows a Paperclip button in the footer that opens a file picker; `accept` is passed to the input. */
+  attachAction?: {
+    /** Receives files selected, pasted or dropped onto the composer. */
+    onFiles: (files: File[]) => void;
+    /** Native file picker filter. */
+    accept?: string;
+    /** Allow several picker files. @default false */
+    multiple?: boolean;
+    /** Accessible name. Pass a translation for non-English UIs. @default "Attach file" */
+    label?: string;
+    /** Disable file selection, paste and drop handling. @default false */
+    isDisabled?: boolean;
+  };
   /** Compact rests on one line with its send action inline; tools and resize appear while editing. */
   size?: "default" | "compact";
   /** `raised` adds the Kit card shadow for a full-page chat composer floating over the conversation. @default "flat" */
@@ -49,10 +77,36 @@ export function EditorComposer({
 }) {
   const [focused, setFocused] = useState(false);
   const [draftHasContent, setDraftHasContent] = useState(Boolean(props.defaultMarkdown?.trim()));
+  const fileInput = useRef<HTMLInputElement>(null);
   const compact = size === "compact";
   const hasDocument = props.value ? hasContent(props.value) : draftHasContent;
-  const canSend = (hasDraft || hasDocument) && !sendAction?.isDisabled;
-  const expanded = !compact || focused || hasDraft || hasDocument;
+  const hasAttachments = Boolean(attachments?.items.length);
+  const canSend = (hasDraft || hasDocument || hasAttachments) && !sendAction?.isDisabled;
+  const expanded = !compact || focused || hasDraft || hasDocument || hasAttachments;
+  const routeFiles = (files: FileList | File[] | null | undefined, root: HTMLDivElement, point?: { left: number; top: number }) => {
+    if (!attachAction || attachAction.isDisabled || props.readOnly || !files?.length) return false;
+    const all = Array.from(files);
+    const images = props.onUploadImage ? all.filter((file) => file.type.startsWith("image/")) : [];
+    const videos = props.onUploadVideo ? all.filter((file) => file.type.startsWith("video/")) : [];
+    const picked = all.filter((file) => !images.includes(file) && !videos.includes(file));
+    if (picked.length) attachAction.onFiles(picked);
+    const editor = (root.querySelector('[role="textbox"]') as (HTMLElement & { editor?: TiptapEditor }) | null)?.editor;
+    if (editor) {
+      let position: number | undefined;
+      if (point) {
+        try { position = editor.view.posAtCoords(point)?.pos; } catch { /* Use the current selection. */ }
+      }
+      if (images.length) void uploadMediaFiles(editor, images, props.onUploadImage, "image", position);
+      if (videos.length) void uploadMediaFiles(editor, videos, props.onUploadVideo, "video", position);
+    }
+    return picked.length > 0 || Boolean(editor);
+  };
+  const onPasteCapture = (event: ClipboardEvent<HTMLDivElement>) => {
+    if (routeFiles(event.clipboardData?.files, event.currentTarget)) { event.preventDefault(); event.stopPropagation(); }
+  };
+  const onDropCapture = (event: DragEvent<HTMLDivElement>) => {
+    if (routeFiles(event.dataTransfer?.files, event.currentTarget, { left: event.clientX, top: event.clientY })) { event.preventDefault(); event.stopPropagation(); }
+  };
   const send = stopAction ? <Button
     variant="secondary"
     size={compact ? "icon-sm" : "sm"}
@@ -91,6 +145,8 @@ export function EditorComposer({
       data-slot="editor-composer"
       data-size={size}
       data-expanded={expanded}
+      onPasteCapture={onPasteCapture}
+      onDropCapture={onDropCapture}
       onFocusCapture={() => setFocused(true)}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
@@ -121,12 +177,13 @@ export function EditorComposer({
         </div>
         {compact && send ? <div data-slot="editor-composer-send" className="mr-1 flex h-9.5 shrink-0 items-center gap-1">{send}</div> : null}
       </div>
-      {(footer || send) && expanded ? (
+      {hasAttachments ? <AttachmentList items={attachments!.items} onRemove={attachments?.onRemove} onRetry={attachments?.onRetry} className="px-3 pb-2" /> : null}
+      {(footer || send || attachAction) && expanded ? (
         <div
           data-slot="editor-composer-footer"
           className="flex flex-wrap items-center justify-between gap-3 px-3 pb-2 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 duration-(--duration-fast) motion-reduce:animate-none"
         >
-          <div className="flex min-w-0 flex-wrap items-center gap-2">{footer?.left}</div>
+          <div className="flex min-w-0 flex-wrap items-center gap-2">{attachAction ? <><input ref={fileInput} type="file" className="hidden" tabIndex={-1} accept={attachAction.accept} multiple={attachAction.multiple} aria-label={attachAction.label ?? "Attach file"} disabled={attachAction.isDisabled} onChange={(event) => { const files = Array.from(event.currentTarget.files ?? []); if (files.length && !attachAction.isDisabled) attachAction.onFiles(files); event.currentTarget.value = ""; }} /><Button variant="ghost" size="icon-sm" aria-label={attachAction.label ?? "Attach file"} disabled={attachAction.isDisabled} onPress={() => fileInput.current?.click()}><Paperclip aria-hidden /></Button></> : null}{footer?.left}</div>
           {!compact ? <div className="ml-auto flex shrink-0 items-center justify-end gap-2">
             {send}
           </div> : null}

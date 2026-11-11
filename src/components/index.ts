@@ -79,6 +79,7 @@ export * from "./inline-status";
 export * from "./conversation";
 export * from "./conversation-empty";
 export * from "./message";
+export * from "./attachment";
 export * from "./typing-indicator";
 export * from "./work-steps";
 export * from "./prose";

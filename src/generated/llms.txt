@@ -55,6 +55,8 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 ### Data display
 
 - [Amount](/design/components/amount.md) [beta]: A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale.
+- [AttachmentCard](/design/components/attachment-card.md) [beta]: A sent file card with a type and size, or a thumbnail when an image preview is available.
+- [AttachmentChip](/design/components/attachment-chip.md) [beta]: Compact draft chips and sent file cards with type and size.
 - [Avatar](/design/components/avatar.md): Picture of a person (circle) or company (rounded square) with an initials fallback.
 - [Badge](/design/components/badge.md): Pill-shaped label: a soft tint plus text for a category, count or state.
 - [BarChart](/design/components/bar-chart.md): Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table.
@@ -67,7 +69,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [InlineStatus](/design/components/inline-status.md): Small tone-and-icon text inside captions, with optional source detail on focus or hover.
 - [Kbd](/design/components/kbd.md): Keycap for showing keyboard shortcuts; KbdGroup renders a platform-aware shortcut.
 - [ListView](/design/components/list-view.md): Work-item list (GridList) with 36px rows and trailing property slots.
-- [Message](/design/components/message.md) [beta]: One turn of a conversation, with a full-width assistant reply or a quiet user bubble.
+- [Message](/design/components/message.md) [beta]: A conversation turn with text, sent file cards, and a consistent time and actions row.
 - [Meter](/design/components/meter.md): Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns.
 - [Option](/design/components/option.md): One semantic option model and renderer for labels, leading visuals, descriptions, shortcuts and selection across Kit controls.
 - [PropertyValue](/design/components/property-value.md): Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual.

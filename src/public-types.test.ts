@@ -10,6 +10,10 @@ const RELEASE_TYPES = [
   "DataTableAlign", "DataTableFooterCell",
   "MeterMark", "MeterProps", "MeterSegment", "MeterTone",
   "TimelineEvent",
+  "ConversationProps", "ConversationEmptyProps", "ConversationSuggestion",
+  "MessageProps", "MessageMarkProps", "MessageStatus",
+  "TypingIndicatorProps", "WorkStep", "WorkStepsProps",
+  "ProseProps", "InlineRichTextProps", "InlineRichTextToken",
 ];
 
 describe("package root types", () => {

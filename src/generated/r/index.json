@@ -100,6 +100,18 @@
       "description": "Searchable action list (cmdk) and the ⌘K palette (CommandDialog)."
     },
     {
+      "name": "conversation",
+      "type": "registry:ui",
+      "title": "Conversation",
+      "description": "A scrolling live log that keeps the newest message in view while the reader is at the bottom."
+    },
+    {
+      "name": "conversation-empty",
+      "type": "registry:ui",
+      "title": "ConversationEmpty",
+      "description": "A greeting and optional starter prompts before a conversation has messages."
+    },
+    {
       "name": "data-table",
       "type": "registry:ui",
       "title": "DataTable",
@@ -178,6 +190,12 @@
       "description": "Inline creation at the end of a related-item list, with retained drafts and an optional full form."
     },
     {
+      "name": "inline-rich-text",
+      "type": "registry:ui",
+      "title": "InlineRichText",
+      "description": "Render links and bold in one short string while keeping other syntax literal."
+    },
+    {
       "name": "inline-status",
       "type": "registry:ui",
       "title": "InlineStatus",
@@ -224,6 +242,12 @@
       "type": "registry:ui",
       "title": "Menu",
       "description": "Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection."
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "One turn of a conversation, with a full-width assistant reply or a quiet user bubble."
     },
     {
       "name": "meter",
@@ -326,6 +350,12 @@
       "type": "registry:ui",
       "title": "PropertyValue",
       "description": "Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual."
+    },
+    {
+      "name": "prose",
+      "type": "registry:ui",
+      "title": "Prose",
+      "description": "Typography for rendered rich text in documents and conversation replies."
     },
     {
       "name": "radio-group",
@@ -490,6 +520,12 @@
       "description": "2px primary bar at the top of the viewport for page-level loading; hidden for work under 120ms."
     },
     {
+      "name": "typing-indicator",
+      "type": "registry:ui",
+      "title": "TypingIndicator",
+      "description": "An assistant mark and three quiet dots before the first words of a reply."
+    },
+    {
       "name": "view-toolbar",
       "type": "registry:ui",
       "title": "ViewToolbar",
@@ -500,6 +536,12 @@
       "type": "registry:ui",
       "title": "WorkItemRow",
       "description": "Related work items with fixed estimate, progress, status, assignee and priority columns, inline rename and independent controls."
+    },
+    {
+      "name": "work-steps",
+      "type": "registry:ui",
+      "title": "WorkSteps",
+      "description": "Shows the steps an assistant takes during a reply and a compact summary when finished."
     }
   ]
 }

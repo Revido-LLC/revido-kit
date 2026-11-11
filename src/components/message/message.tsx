@@ -1,0 +1,146 @@
+"use client";
+
+import { AlertTriangle, Ban, Sparkles, type LucideIcon } from "lucide-react";
+import type { HTMLAttributes, ReactNode, Ref } from "react";
+import { useLocale } from "react-aria";
+import { cn } from "../../lib/cn";
+import { cachedDateTimeFormat } from "../../lib/intl-formatters";
+import { iconRegistry, type IconName } from "../icon/icon-registry";
+
+export type MessageStatus = "complete" | "streaming" | "cancelled" | "failed";
+
+export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
+  ref?: Ref<HTMLElement>;
+  /** Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left with a mark and a name. */
+  from: "user" | "assistant";
+  /** The message content: text, tables, cards, work steps. Blocks stack with a small gap. */
+  children: ReactNode;
+  /** Name shown above an assistant message and read to screen readers for a user message. Pass a translation for non-English UIs. @default "Assistant" for assistant, "You" for user */
+  author?: string;
+  /** Mark in the leading column of an assistant message, for example `<Avatar />`. @default `<MessageMark />`. `null` removes the column. Ignored for a user message. */
+  avatar?: ReactNode;
+  /** ISO time the message was sent. No time is shown when it is missing or not a valid date. */
+  sentAt?: string;
+  /** The current time, for deciding "today" and for tests. @default new Date() */
+  now?: Date;
+  /** IANA zone for the shown time. @default the browser zone */
+  timeZone?: string;
+  /** Where the message came from when it was not written here, for example "From Slack". */
+  origin?: ReactNode;
+  /** Follows another message from the same author: the mark is hidden but keeps its column, and the name is only read by screen readers. @default false */
+  continued?: boolean;
+  /** `streaming` marks the message busy; `cancelled` and `failed` add a status line under the content. @default "complete" */
+  status?: MessageStatus;
+  /** Status line of a cancelled message. Pass a translation for non-English UIs. @default "This response was cancelled. Any visible text is a saved partial response." */
+  cancelledLabel?: string;
+  /** Status line of a failed message. Pass a translation for non-English UIs. @default "This response did not finish. Review what was saved before retrying." */
+  failedLabel?: string;
+  /** Quiet actions under an assistant message, for example copy or retry buttons. Revealed on hover or keyboard focus, always visible on touch screens. Ignored for a user message. */
+  actions?: ReactNode;
+}
+
+export interface MessageMarkProps extends HTMLAttributes<HTMLSpanElement> {
+  ref?: Ref<HTMLSpanElement>;
+  /** Leading glyph. @default the sparkles icon */
+  icon?: LucideIcon | IconName;
+}
+
+// Day keys only need to be stable and comparable, so use fixed Gregorian dates and Latin digits.
+const KEY_LOCALE = "en-US";
+
+/** Calendar day of `date` in `timeZone` as `YYYY-MM-DD`. */
+function dayKey(date: Date, timeZone: string | undefined) {
+  const parts = cachedDateTimeFormat(KEY_LOCALE, { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+  const part = (type: string) => parts.find((entry) => entry.type === type)?.value ?? "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+/**
+ * A quiet assistant mark for Message and TypingIndicator. Use it when no
+ * custom avatar is needed; omit it when the author already has a visual mark.
+ */
+export function MessageMark({ icon = Sparkles, className, ref, ...props }: MessageMarkProps) {
+  const Icon = typeof icon === "string" ? Object.hasOwn(iconRegistry, icon) ? iconRegistry[icon] : undefined : icon;
+  return (
+    <span ref={ref} aria-hidden data-slot="message-mark" className={cn("flex size-7 shrink-0 items-center justify-center rounded-pill bg-secondary text-secondary-foreground", className)} {...props}>
+      {Icon ? <Icon className="size-3.5" strokeWidth={1.5} /> : null}
+    </span>
+  );
+}
+
+/**
+ * One turn in a conversation. Use for assistant replies and quiet user bubbles;
+ * use TypingIndicator before the assistant has begun a reply.
+ */
+export function Message({
+  from,
+  children,
+  author = from === "assistant" ? "Assistant" : "You",
+  avatar,
+  sentAt,
+  now = new Date(),
+  timeZone,
+  origin,
+  continued = false,
+  status = "complete",
+  cancelledLabel = "This response was cancelled. Any visible text is a saved partial response.",
+  failedLabel = "This response did not finish. Review what was saved before retrying.",
+  actions,
+  className,
+  ref,
+  ...props
+}: MessageProps) {
+  const { locale } = useLocale();
+  const date = sentAt ? new Date(sentAt) : null;
+  const validDate = date !== null && Number.isFinite(date.getTime());
+  const absolute = validDate ? cachedDateTimeFormat(locale, { timeZone, dateStyle: "medium", timeStyle: "short" }).format(date) : null;
+  const shownTime = validDate ? cachedDateTimeFormat(locale, dayKey(date, timeZone) === dayKey(now, timeZone)
+    ? { timeZone, timeStyle: "short" }
+    : { timeZone, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(date) : null;
+  const time = validDate ? <time dateTime={sentAt} title={absolute ?? undefined}>{shownTime}</time> : null;
+
+  if (from === "user") {
+    return (
+      <article ref={ref} data-slot="message" data-from="user" data-status={status} className={cn("flex min-w-0 justify-end", className)} {...props}>
+        <div data-slot="message-bubble" className="flex min-w-0 max-w-2xl flex-wrap items-end justify-end gap-x-3 gap-y-1 rounded-card bg-muted px-3 py-2 text-foreground">
+          <span className="sr-only">{author}</span>
+          {origin != null ? <p data-slot="message-origin" className="w-full text-2xs text-foreground-tertiary">{origin}</p> : null}
+          <div data-slot="message-body" className="flex min-w-0 max-w-full flex-col gap-3 text-body leading-relaxed">{children}</div>
+          {time != null ? <span className="shrink-0 text-2xs text-foreground-tertiary">{time}</span> : null}
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <article ref={ref} data-slot="message" data-from="assistant" data-status={status} aria-busy={status === "streaming" || undefined} className={cn("group/message flex min-w-0 items-start gap-3", className)} {...props}>
+      {avatar !== null ? (
+        <span data-slot="message-avatar" className={cn("mt-0.5 hidden shrink-0 md:block", continued && "invisible")}>
+          {avatar ?? <MessageMark />}
+        </span>
+      ) : null}
+      <div className="min-w-0 flex-1">
+        <header data-slot="message-header" className={cn("mb-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs text-foreground-tertiary", continued && time == null && origin == null && "sr-only")}>
+          <span className={cn("font-medium text-foreground", continued && "sr-only")}>{author}</span>
+          {origin != null ? <span data-slot="message-origin">{origin}</span> : null}
+          {time}
+        </header>
+        <div data-slot="message-body" className="flex min-w-0 flex-col gap-3 text-body leading-relaxed text-foreground">{children}</div>
+        {status === "cancelled" ? (
+          <p role="status" data-slot="message-status" className="mt-2 flex items-center gap-1.5 text-xs text-foreground-tertiary">
+            <Ban aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />{cancelledLabel}
+          </p>
+        ) : status === "failed" ? (
+          <p role="status" data-slot="message-status" className="mt-2 flex items-center gap-1.5 text-xs text-warning">
+            <AlertTriangle aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />{failedLabel}
+          </p>
+        ) : null}
+        {actions != null ? (
+          <div data-slot="message-actions" className="-ml-1.5 mt-1 flex items-center gap-0.5 opacity-0 transition-opacity duration-(--duration-fast) group-hover/message:opacity-100 group-focus-within/message:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
+            {actions}
+          </div>
+        ) : null}
+      </div>
+    </article>
+  );
+}

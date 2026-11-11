@@ -18,6 +18,8 @@ import * as checkboxExamples from "../components/checkbox/checkbox.examples";
 import * as colorPickerExamples from "../components/color-picker/color-picker.examples";
 import * as comboBoxExamples from "../components/combobox/combobox.examples";
 import * as commandExamples from "../components/command/command.examples";
+import * as conversationExamples from "../components/conversation/conversation.examples";
+import * as conversationEmptyExamples from "../components/conversation-empty/conversation-empty.examples";
 import * as dataTableExamples from "../components/data-table/data-table.examples";
 import * as datePickerExamples from "../components/date-picker/date-picker.examples";
 import * as dialogExamples from "../components/dialog/dialog.examples";
@@ -31,6 +33,7 @@ import * as filterBarExamples from "../components/filter-bar/filter-bar.examples
 import * as groupedBarChartExamples from "../components/grouped-bar-chart/grouped-bar-chart.examples";
 import * as iconExamples from "../components/icon/icon.examples";
 import * as inlineAddRowExamples from "../components/inline-add-row/inline-add-row.examples";
+import * as inlineRichTextExamples from "../components/inline-rich-text/inline-rich-text.examples";
 import * as inlineStatusExamples from "../components/inline-status/inline-status.examples";
 import * as inputExamples from "../components/input/input.examples";
 import * as kanbanBoardExamples from "../components/kanban/kanban.examples";
@@ -39,6 +42,7 @@ import * as labelExamples from "../components/label/label.examples";
 import * as linkExamples from "../components/link/link.examples";
 import * as listViewExamples from "../components/list-view/list-view.examples";
 import * as menuExamples from "../components/menu/menu.examples";
+import * as messageExamples from "../components/message/message.examples";
 import * as meterExamples from "../components/meter/meter.examples";
 import * as noticeExamples from "../components/notice/notice.examples";
 import * as numberFieldExamples from "../components/number-field/number-field.examples";
@@ -56,6 +60,7 @@ import * as propertyNumberExamples from "../components/property/property-number.
 import * as propertySelectExamples from "../components/property/property.examples";
 import * as propertyToggleExamples from "../components/property/property-toggle.examples";
 import * as propertyValueExamples from "../components/property/property-value.examples";
+import * as proseExamples from "../components/prose/prose.examples";
 import * as radioGroupExamples from "../components/radio-group/radio-group.examples";
 import * as recordDrawerExamples from "../components/record-drawer/record-drawer.examples";
 import * as recordSectionExamples from "../components/record-drawer/record-section.examples";
@@ -83,8 +88,10 @@ import * as toasterExamples from "../components/toast/toast.examples";
 import * as toolbarExamples from "../components/toolbar/toolbar.examples";
 import * as tooltipExamples from "../components/tooltip/tooltip.examples";
 import * as topProgressBarExamples from "../components/top-progress-bar/top-progress-bar.examples";
+import * as typingIndicatorExamples from "../components/typing-indicator/typing-indicator.examples";
 import * as viewToolbarExamples from "../components/view-toolbar/view-toolbar.examples";
 import * as workItemRowExamples from "../components/work-item/work-item.examples";
+import * as workStepsExamples from "../components/work-steps/work-steps.examples";
 
 /** An examples module with its control types erased (call `playground` with the control values). */
 export interface KitExamplesModule {
@@ -115,6 +122,8 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "color-picker": colorPickerExamples,
   "combo-box": comboBoxExamples,
   "command": commandExamples,
+  "conversation": conversationExamples,
+  "conversation-empty": conversationEmptyExamples,
   "data-table": dataTableExamples,
   "date-picker": datePickerExamples,
   "dialog": dialogExamples,
@@ -128,6 +137,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "grouped-bar-chart": groupedBarChartExamples,
   "icon": iconExamples,
   "inline-add-row": inlineAddRowExamples,
+  "inline-rich-text": inlineRichTextExamples,
   "inline-status": inlineStatusExamples,
   "input": inputExamples,
   "kanban-board": kanbanBoardExamples,
@@ -136,6 +146,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "link": linkExamples,
   "list-view": listViewExamples,
   "menu": menuExamples,
+  "message": messageExamples,
   "meter": meterExamples,
   "notice": noticeExamples,
   "number-field": numberFieldExamples,
@@ -153,6 +164,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "property-select": propertySelectExamples,
   "property-toggle": propertyToggleExamples,
   "property-value": propertyValueExamples,
+  "prose": proseExamples,
   "radio-group": radioGroupExamples,
   "record-drawer": recordDrawerExamples,
   "record-section": recordSectionExamples,
@@ -180,6 +192,8 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "toolbar": toolbarExamples,
   "tooltip": tooltipExamples,
   "top-progress-bar": topProgressBarExamples,
+  "typing-indicator": typingIndicatorExamples,
   "view-toolbar": viewToolbarExamples,
   "work-item-row": workItemRowExamples,
+  "work-steps": workStepsExamples,
 };

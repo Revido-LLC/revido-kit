@@ -6,6 +6,7 @@ import { defineExamples } from "../../lib/examples";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { EmptyState } from "../empty-state/empty-state";
+import { InlineRichText } from "../inline-rich-text/inline-rich-text";
 import { createDataTableColumnHelper, DataTable } from "./data-table";
 
 type Person = { id: string; name: string; role: string; status: "active" | "invited"; email: string; project: string; location: string };
@@ -216,6 +217,38 @@ function updateUrl(patch) {
 // footer={[{ content: "All entries", colSpan: 2 }, { content: totals.amount }]}
 // footerDataAttributes={{ "data-testid": "reconciliation-total" }}
 // Independent row controls: helper.display({ id: "actions", header: "Actions", cell: ({ row }) => <Button onPress={() => inspect(row.original)}>Inspect</Button> })`,
+    },
+    {
+      name: "Links and bold in cells",
+      description: "Model- or user-written cell text with links and bold, rendered safely with InlineRichText.",
+      render: () => {
+        type ProjectRow = { id: string; project: string; health: string; keyRisk: string };
+        const rows: ProjectRow[] = [
+          { id: "d-1", project: "[D-1](https://x.test/dash/deals/D-1)", health: "**on_track**", keyRisk: "~25–28% complete" },
+          { id: "d-2", project: "[D-2](https://x.test/dash/deals/D-2)", health: "**at_risk**", keyRisk: "[Review](https://x.test/risks/2) pending" },
+          { id: "d-3", project: "[D-3](https://x.test/dash/deals/D-3)", health: "Stable", keyRisk: "1. Core dependency" },
+        ];
+        const projectHelper = createDataTableColumnHelper<ProjectRow>();
+        const projectColumns = projectHelper.columns([
+          projectHelper.accessor("project", { header: "Project", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+          projectHelper.accessor("health", { header: "Health", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+          projectHelper.accessor("keyRisk", { header: "Key risk", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+        ]);
+        return <DataTable aria-label="Project health and risks" data={rows} columns={projectColumns} hidePagination />;
+      },
+      code: `type ProjectRow = { id: string; project: string; health: string; keyRisk: string };
+const rows: ProjectRow[] = [
+  { id: "d-1", project: "[D-1](https://x.test/dash/deals/D-1)", health: "**on_track**", keyRisk: "~25–28% complete" },
+  { id: "d-2", project: "[D-2](https://x.test/dash/deals/D-2)", health: "**at_risk**", keyRisk: "[Review](https://x.test/risks/2) pending" },
+  { id: "d-3", project: "[D-3](https://x.test/dash/deals/D-3)", health: "Stable", keyRisk: "1. Core dependency" },
+];
+const helper = createDataTableColumnHelper<ProjectRow>();
+const columns = helper.columns([
+  helper.accessor("project", { header: "Project", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+  helper.accessor("health", { header: "Health", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+  helper.accessor("keyRisk", { header: "Key risk", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+]);
+<DataTable aria-label="Project health and risks" data={rows} columns={columns} />`,
     },
   ],
 );

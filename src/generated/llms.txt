@@ -59,15 +59,19 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [Badge](/design/components/badge.md): Pill-shaped label: a soft tint plus text for a category, count or state.
 - [BarChart](/design/components/bar-chart.md): Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table.
 - [Breakdown](/design/components/breakdown.md) [beta]: How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.
+- [Conversation](/design/components/conversation.md) [beta]: A scrolling live log that keeps the newest message in view while the reader is at the bottom.
 - [DataTable](/design/components/data-table.md): Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.
 - [GroupedBarChart](/design/components/grouped-bar-chart.md) [beta]: Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month).
 - [Icon](/design/components/icon.md): Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels.
+- [InlineRichText](/design/components/inline-rich-text.md) [beta]: Render links and bold in one short string while keeping other syntax literal.
 - [InlineStatus](/design/components/inline-status.md): Small tone-and-icon text inside captions, with optional source detail on focus or hover.
 - [Kbd](/design/components/kbd.md): Keycap for showing keyboard shortcuts; KbdGroup renders a platform-aware shortcut.
 - [ListView](/design/components/list-view.md): Work-item list (GridList) with 36px rows and trailing property slots.
+- [Message](/design/components/message.md) [beta]: One turn of a conversation, with a full-width assistant reply or a quiet user bubble.
 - [Meter](/design/components/meter.md): Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns.
 - [Option](/design/components/option.md): One semantic option model and renderer for labels, leading visuals, descriptions, shortcuts and selection across Kit controls.
 - [PropertyValue](/design/components/property-value.md): Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual.
+- [Prose](/design/components/prose.md) [beta]: Typography for rendered rich text in documents and conversation replies.
 - [StackedBarChart](/design/components/stacked-bar-chart.md) [beta]: One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month).
 - [StatCard](/design/components/stat-card.md): Labelled metric on a Card — pipeline totals, forecast, overdue counts.
 - [StatGroup](/design/components/stat-group.md): Equal compact metric tiles on one surface, with values above labels and source hints.
@@ -78,6 +82,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 ### Feedback
 
 - [Callout](/design/components/callout.md): Inline contextual feedback: set tone, optional title, and description or children. Place follow-up controls in actions; nest Checklist with items for completion requirements.
+- [ConversationEmpty](/design/components/conversation-empty.md) [beta]: A greeting and optional starter prompts before a conversation has messages.
 - [EmptyState](/design/components/empty-state.md): Empty result: icon + one line + optional action for lists, boards and search.
 - [Notice](/design/components/notice.md): Compact regional icon-and-text notice with an optional action for record rails.
 - [ProgressPill](/design/components/progress-pill.md): Compact tabular percentage and progress track with detail available on hover or focus.
@@ -85,6 +90,8 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [Spinner](/design/components/spinner.md): Indeterminate activity indicator for buttons and tiny inline waits.
 - [Toaster](/design/components/toaster.md): Bottom-center toasts (sonner) on the popover surface; call `toast()` from anywhere.
 - [TopProgressBar](/design/components/top-progress-bar.md): 2px primary bar at the top of the viewport for page-level loading; hidden for work under 120ms.
+- [TypingIndicator](/design/components/typing-indicator.md) [beta]: An assistant mark and three quiet dots before the first words of a reply.
+- [WorkSteps](/design/components/work-steps.md) [beta]: Shows the steps an assistant takes during a reply and a compact summary when finished.
 
 ### Overlays
 

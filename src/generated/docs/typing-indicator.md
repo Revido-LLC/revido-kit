@@ -1,0 +1,117 @@
+# TypingIndicator
+
+> An assistant mark and three quiet dots before the first words of a reply.
+
+- Status: **beta**
+- Category: Feedback
+- Import: `import { TypingIndicator } from "@revido-llc/kit";`
+- Live docs: /design/components/typing-indicator
+
+The quiet wait before an assistant's first words. Use while awaiting a reply;
+use WorkSteps once the assistant reports what it is doing.
+
+## When to use
+
+- Show that the assistant is preparing a reply before any message text appears.
+
+## When not to use
+
+- Once the assistant reports what it is doing, use WorkSteps.
+- For page loading, use Skeleton.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `avatar` | `ReactNode` | `` `<MessageMark />`. `null` omits it. `` | Leading mark; lines up with `Message`'s avatar column. |
+| `label` | `string` | `"Assistant is responding"` | Status text read by screen readers. Pass a translation for non-English UIs. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Waiting for a reply
+
+The default mark lines up with assistant messages in the transcript.
+
+```tsx
+<TypingIndicator />
+```
+
+### Without the mark
+
+Omit the leading mark when the surrounding layout already identifies the assistant.
+
+```tsx
+<TypingIndicator avatar={null} />
+```
+
+### Custom label
+
+Translate the status text for the UI locale.
+
+```tsx
+<TypingIndicator label="Assistent antwoordt" />
+```
+
+## Tokens
+
+- `--muted` — Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--secondary` — Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+
+## Related
+
+- [Message](/design/components/message.md)
+- [WorkSteps](/design/components/work-steps.md)
+- [Spinner](/design/components/spinner.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `avatar`, `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "description": "Status text read by screen readers. Pass a translation for non-English UIs.",
+      "default": "Assistant is responding"
+    },
+    "avatar": {
+      "x-kit": "node",
+      "description": "Leading mark; lines up with `Message`'s avatar column."
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `typing-indicator/waiting-for-a-reply` — The default mark lines up with assistant messages in the transcript.
+- `typing-indicator/without-the-mark` — Omit the leading mark when the surrounding layout already identifies the assistant.
+- `typing-indicator/custom-label` — Translate the status text for the UI locale.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

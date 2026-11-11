@@ -2498,6 +2498,195 @@
       },
       "description": "A `Menu` opened at the pointer by right-click. Pair with `useContextMenu()`:\nspread `triggerProps` on the target and `menuProps` here.\n\nAlways mirror its actions in a visible \"more\" `Menu` — context menus are\nundiscoverable and absent on touch."
     },
+    "Conversation": {
+      "type": "object",
+      "properties": {
+        "children": {
+          "x-kit": "node",
+          "description": "Messages and their companions (typing indicator, work steps, empty state), newest last."
+        },
+        "isBusy": {
+          "type": "boolean",
+          "description": "A reply is being produced. Sets `aria-busy` on the log so a screen reader announces the reply once, when it settles.",
+          "default": false
+        },
+        "width": {
+          "type": "string",
+          "enum": [
+            "readable",
+            "full"
+          ],
+          "description": "`readable` centres messages in a column of at most 48rem; `full` uses the whole width (side panels).",
+          "default": "readable"
+        },
+        "density": {
+          "type": "string",
+          "enum": [
+            "default",
+            "compact"
+          ],
+          "description": "Space between messages: `default` for a page, `compact` for a side panel.",
+          "default": "default"
+        },
+        "stickToBottom": {
+          "type": "boolean",
+          "description": "Keep the newest content in view while the reader is at the bottom. Never moves a reader who has scrolled up.",
+          "default": true
+        },
+        "jumpToLatestLabel": {
+          "type": "string",
+          "description": "Text of the button that returns to the newest message, shown only while the reader has scrolled up. Pass a translation for non-English UIs.",
+          "default": "Jump to latest"
+        },
+        "scrollClassName": {
+          "type": "string",
+          "description": "Extra classes for the scrolling log element, for example padding or a background."
+        },
+        "logRef": {
+          "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+          "description": "Ref to the scrolling log element, for apps that restore a saved scroll position or load earlier messages."
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "children"
+      ],
+      "description": "A scrolling live log that keeps the newest message in view while the reader is at the bottom."
+    },
+    "ConversationEmpty": {
+      "type": "object",
+      "properties": {
+        "icon": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/shared1"
+            },
+            {
+              "$ref": "#/definitions/shared2"
+            }
+          ],
+          "description": "Mark above the title."
+        },
+        "title": {
+          "x-kit": "node",
+          "description": "Greeting or question, one line."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One supporting sentence."
+        },
+        "suggestions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable key; defaults to the label."
+              },
+              "label": {
+                "type": "string",
+                "description": "The prompt text, shown on the button and passed back on press."
+              },
+              "icon": {
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/shared1"
+                  },
+                  {
+                    "$ref": "#/definitions/shared2"
+                  }
+                ],
+                "description": "Leading icon."
+              }
+            },
+            "required": [
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Starter prompts; show at most four."
+        },
+        "suggestionsLabel": {
+          "type": "string",
+          "description": "Accessible name of the suggestion list. Pass a translation for non-English UIs.",
+          "default": "Suggestions"
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "start",
+            "center"
+          ],
+          "description": "`start` reads like the top of a document; `center` suits a small panel.",
+          "default": "start"
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "title"
+      ],
+      "definitions": {
+        "shared1": {
+          "type": "string",
+          "enum": [
+            "bell",
+            "check",
+            "chevron-down",
+            "chevron-left",
+            "chevron-right",
+            "chevron-up",
+            "circle-help",
+            "clipboard",
+            "file-text",
+            "flag",
+            "folder-kanban",
+            "folder-open",
+            "inbox",
+            "info",
+            "mail",
+            "message-square",
+            "minus",
+            "octagon-alert",
+            "pencil",
+            "plus",
+            "search",
+            "settings",
+            "sparkles",
+            "trash-2",
+            "user",
+            "users",
+            "x"
+          ]
+        },
+        "shared2": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      },
+      "description": "A greeting and optional starter prompts before a conversation has messages."
+    },
     "CursorPagination": {
       "type": "object",
       "properties": {
@@ -4901,6 +5090,19 @@
           },
           "additionalProperties": false,
           "description": "Kit-owned send affordance: quiet and focusable while empty, primary once a draft can be sent."
+        },
+        "stopAction": {
+          "type": "object",
+          "properties": {
+            "isDisabled": {
+              "type": "boolean"
+            },
+            "label": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Replaces the send button while a response can be stopped: a quiet square button.\nTakes precedence over `sendAction` and `footer.right`. Remove it when there is nothing to stop."
         },
         "size": {
           "type": "string",
@@ -8345,6 +8547,33 @@
       ],
       "description": "Inline creation at the end of a related-item list, with retained drafts and an optional full form."
     },
+    "InlineRichText": {
+      "type": "object",
+      "properties": {
+        "children": {
+          "type": "string",
+          "description": "The text. Anything that is not a link or bold is rendered literally."
+        },
+        "resolveHref": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written."
+        },
+        "linkVariant": {
+          "type": "string",
+          "enum": [
+            "default",
+            "subtle"
+          ],
+          "description": "Passed to every `Link`.",
+          "default": "default"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "children"
+      ],
+      "description": "Render links and bold in one short string while keeping other syntax literal."
+    },
     "InlineStatus": {
       "type": "object",
       "properties": {
@@ -9696,6 +9925,148 @@
         "children"
       ],
       "description": "Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,\nSpace or ArrowDown. Use `isOpen`/`onOpenChange` to control it."
+    },
+    "Message": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "enum": [
+            "user",
+            "assistant"
+          ],
+          "description": "Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left with a mark and a name."
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "The message content: text, tables, cards, work steps. Blocks stack with a small gap."
+        },
+        "author": {
+          "type": "string",
+          "description": "Name shown above an assistant message and read to screen readers for a user message. Pass a translation for non-English UIs.",
+          "default": "Assistant"
+        },
+        "avatar": {
+          "x-kit": "node",
+          "description": "Mark in the leading column of an assistant message, for example `<Avatar />`."
+        },
+        "sentAt": {
+          "type": "string",
+          "description": "ISO time the message was sent. No time is shown when it is missing or not a valid date."
+        },
+        "now": {
+          "x-kit-unsupported": "Date is a runtime object, not a JSON object.",
+          "description": "The current time, for deciding \"today\" and for tests."
+        },
+        "timeZone": {
+          "type": "string",
+          "description": "IANA zone for the shown time."
+        },
+        "origin": {
+          "x-kit": "node",
+          "description": "Where the message came from when it was not written here, for example \"From Slack\"."
+        },
+        "continued": {
+          "type": "boolean",
+          "description": "Follows another message from the same author: the mark is hidden but keeps its column, and the name is only read by screen readers.",
+          "default": false
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "streaming",
+            "cancelled",
+            "failed"
+          ],
+          "description": "`streaming` marks the message busy; `cancelled` and `failed` add a status line under the content.",
+          "default": "complete"
+        },
+        "cancelledLabel": {
+          "type": "string",
+          "description": "Status line of a cancelled message. Pass a translation for non-English UIs.",
+          "default": "This response was cancelled. Any visible text is a saved partial response."
+        },
+        "failedLabel": {
+          "type": "string",
+          "description": "Status line of a failed message. Pass a translation for non-English UIs.",
+          "default": "This response did not finish. Review what was saved before retrying."
+        },
+        "actions": {
+          "x-kit": "node",
+          "description": "Quiet actions under an assistant message, for example copy or retry buttons. Revealed on hover or keyboard focus, always visible on touch screens. Ignored for a user message."
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "from",
+        "children"
+      ],
+      "description": "One turn of a conversation, with a full-width assistant reply or a quiet user bubble."
+    },
+    "MessageMark": {
+      "type": "object",
+      "properties": {
+        "icon": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "bell",
+                "check",
+                "chevron-down",
+                "chevron-left",
+                "chevron-right",
+                "chevron-up",
+                "circle-help",
+                "clipboard",
+                "file-text",
+                "flag",
+                "folder-kanban",
+                "folder-open",
+                "inbox",
+                "info",
+                "mail",
+                "message-square",
+                "minus",
+                "octagon-alert",
+                "pencil",
+                "plus",
+                "search",
+                "settings",
+                "sparkles",
+                "trash-2",
+                "user",
+                "users",
+                "x"
+              ]
+            },
+            {
+              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+            }
+          ],
+          "description": "Leading glyph."
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "A quiet assistant mark for Message and TypingIndicator. Use it when no\ncustom avatar is needed; omit it when the author already has a visual mark."
     },
     "Meter": {
       "type": "object",
@@ -12258,6 +12629,32 @@
         "children"
       ],
       "description": "Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual."
+    },
+    "Prose": {
+      "type": "object",
+      "properties": {
+        "density": {
+          "type": "string",
+          "enum": [
+            "default",
+            "compact"
+          ],
+          "description": "`default` is document scale, the same as the Kit editor. `compact` is conversation scale: headings step down so a reply never outshouts the page title.",
+          "default": "default"
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "Typography for rendered rich text in documents and conversation replies."
     },
     "Radio": {
       "type": "object",
@@ -17102,6 +17499,32 @@
       ],
       "description": "2px primary bar at the top of the viewport for page-level loading; hidden for work under 120ms."
     },
+    "TypingIndicator": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Status text read by screen readers. Pass a translation for non-English UIs.",
+          "default": "Assistant is responding"
+        },
+        "avatar": {
+          "x-kit": "node",
+          "description": "Leading mark; lines up with `Message`'s avatar column."
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "An assistant mark and three quiet dots before the first words of a reply."
+    },
     "ViewToolbar": {
       "type": "object",
       "properties": {
@@ -17489,6 +17912,105 @@
         "item"
       ],
       "description": "Related work items with fixed estimate, progress, status, assignee and priority columns, inline rename and independent controls."
+    },
+    "WorkSteps": {
+      "type": "object",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "A short sentence: \"Read 10 projects\"."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "running",
+                  "done",
+                  "error"
+                ],
+                "description": "Whether this step is active, completed, or failed."
+              }
+            },
+            "required": [
+              "label",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Steps in the order they happened. They only append or settle in place."
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "running",
+            "finished"
+          ],
+          "description": "`running`: a live status line with the current step and timer, with the list always shown. `finished`: one summary line that expands to the list."
+        },
+        "startedAt": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "`running` only: when the work started, as epoch milliseconds or an ISO string. Drives the elapsed timer; omit to hide it."
+        },
+        "durationMs": {
+          "type": "number",
+          "description": "`finished` only: total duration in milliseconds, shown in the summary."
+        },
+        "defaultOpen": {
+          "type": "boolean",
+          "description": "`finished` only: start with the list expanded.",
+          "default": false
+        },
+        "thinkingLabel": {
+          "type": "string",
+          "description": "Shown while running before the first step. Pass a translation for non-English UIs.",
+          "default": "Thinking"
+        },
+        "writingLabel": {
+          "type": "string",
+          "description": "Shown while running once every step has settled. Pass a translation for non-English UIs.",
+          "default": "Writing the answer"
+        },
+        "summaryLabel": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Text of the finished summary. `duration` is null when `durationMs` was not given. Pass a translation for non-English UIs."
+        },
+        "notCompletedLabel": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Text appended to the summary when steps failed. Pass a translation for non-English UIs."
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "steps",
+        "state"
+      ],
+      "description": "Shows the steps an assistant takes during a reply and a compact summary when finished."
     }
   },
   "functions": [

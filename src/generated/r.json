@@ -102,6 +102,18 @@
         "description": "Searchable action list (cmdk) and the ⌘K palette (CommandDialog)."
       },
       {
+        "name": "conversation",
+        "type": "registry:ui",
+        "title": "Conversation",
+        "description": "A scrolling live log that keeps the newest message in view while the reader is at the bottom."
+      },
+      {
+        "name": "conversation-empty",
+        "type": "registry:ui",
+        "title": "ConversationEmpty",
+        "description": "A greeting and optional starter prompts before a conversation has messages."
+      },
+      {
         "name": "data-table",
         "type": "registry:ui",
         "title": "DataTable",
@@ -180,6 +192,12 @@
         "description": "Inline creation at the end of a related-item list, with retained drafts and an optional full form."
       },
       {
+        "name": "inline-rich-text",
+        "type": "registry:ui",
+        "title": "InlineRichText",
+        "description": "Render links and bold in one short string while keeping other syntax literal."
+      },
+      {
         "name": "inline-status",
         "type": "registry:ui",
         "title": "InlineStatus",
@@ -226,6 +244,12 @@
         "type": "registry:ui",
         "title": "Menu",
         "description": "Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection."
+      },
+      {
+        "name": "message",
+        "type": "registry:ui",
+        "title": "Message",
+        "description": "One turn of a conversation, with a full-width assistant reply or a quiet user bubble."
       },
       {
         "name": "meter",
@@ -328,6 +352,12 @@
         "type": "registry:ui",
         "title": "PropertyValue",
         "description": "Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual."
+      },
+      {
+        "name": "prose",
+        "type": "registry:ui",
+        "title": "Prose",
+        "description": "Typography for rendered rich text in documents and conversation replies."
       },
       {
         "name": "radio-group",
@@ -492,6 +522,12 @@
         "description": "2px primary bar at the top of the viewport for page-level loading; hidden for work under 120ms."
       },
       {
+        "name": "typing-indicator",
+        "type": "registry:ui",
+        "title": "TypingIndicator",
+        "description": "An assistant mark and three quiet dots before the first words of a reply."
+      },
+      {
         "name": "view-toolbar",
         "type": "registry:ui",
         "title": "ViewToolbar",
@@ -502,6 +538,12 @@
         "type": "registry:ui",
         "title": "WorkItemRow",
         "description": "Related work items with fixed estimate, progress, status, assignee and priority columns, inline rename and independent controls."
+      },
+      {
+        "name": "work-steps",
+        "type": "registry:ui",
+        "title": "WorkSteps",
+        "description": "Shows the steps an assistant takes during a reply and a compact summary when finished."
       }
     ]
   },
@@ -950,6 +992,64 @@
         "import": "import { Command } from \"@revido-llc/kit\";"
       }
     },
+    "conversation": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "conversation",
+      "type": "registry:ui",
+      "title": "Conversation",
+      "description": "A scrolling live log that keeps the newest message in view while the reader is at the bottom.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "message",
+        "typing-indicator",
+        "work-steps",
+        "conversation-empty",
+        "prose",
+        "inline-rich-text"
+      ],
+      "files": [
+        {
+          "path": "components/conversation.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/conversation\nimport { Conversation, Message, Button, WorkSteps, Prose, DataTable } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Conversation>\n      <Message from=\"user\" sentAt={sentAt}>Prepare a cited owner brief.</Message>\n      <Message from=\"assistant\" author=\"Rev\" sentAt={repliedAt} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Copy\"><Copy aria-hidden /></Button>}>\n        <WorkSteps state=\"finished\" durationMs={224000} steps={steps} />\n        <Prose density=\"compact\" dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />\n        <DataTable aria-label=\"Delivery risk and next owner\" data={rows} columns={columns} />\n      </Message>\n    </Conversation>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/conversation",
+        "import": "import { Conversation } from \"@revido-llc/kit\";"
+      }
+    },
+    "conversation-empty": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "conversation-empty",
+      "type": "registry:ui",
+      "title": "ConversationEmpty",
+      "description": "A greeting and optional starter prompts before a conversation has messages.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "conversation",
+        "empty-state"
+      ],
+      "files": [
+        {
+          "path": "components/conversation-empty.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/conversation-empty\nimport { ConversationEmpty } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ConversationEmpty title=\"What can I help you move forward?\" description=\"Ask about projects, clients, meetings or documents.\" suggestions={[{ label: \"Summarize my projects\" }, { label: \"Find a client\" }, { label: \"Prepare for a meeting\" }]} onSuggestion={handleSuggestion} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "feedback",
+        "status": "beta",
+        "docs": "/design/components/conversation-empty",
+        "import": "import { ConversationEmpty } from \"@revido-llc/kit\";"
+      }
+    },
     "data-table": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "data-table",
@@ -1317,6 +1417,34 @@
         "import": "import { InlineAddRow } from \"@revido-llc/kit\";"
       }
     },
+    "inline-rich-text": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "inline-rich-text",
+      "type": "registry:ui",
+      "title": "InlineRichText",
+      "description": "Render links and bold in one short string while keeping other syntax literal.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "link",
+        "prose",
+        "data-table"
+      ],
+      "files": [
+        {
+          "path": "components/inline-rich-text.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/inline-rich-text\nimport { InlineRichText } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <InlineRichText>{\"[D-9002](https://x.test/dash/deals/D-9002) is **on_track**\"}</InlineRichText>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/inline-rich-text",
+        "import": "import { InlineRichText } from \"@revido-llc/kit\";"
+      }
+    },
     "inline-status": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "inline-status",
@@ -1537,6 +1665,36 @@
         "status": "stable",
         "docs": "/design/components/menu",
         "import": "import { Menu } from \"@revido-llc/kit\";"
+      }
+    },
+    "message": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "One turn of a conversation, with a full-width assistant reply or a quiet user bubble.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "conversation",
+        "prose",
+        "typing-indicator",
+        "work-steps",
+        "avatar"
+      ],
+      "files": [
+        {
+          "path": "components/message.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message\nimport { Message } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\"><p>Find the open invoices.</p></Message>\n    <Message from=\"assistant\"><p>I found three open invoices.</p></Message>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/message",
+        "import": "import { Message } from \"@revido-llc/kit\";"
       }
     },
     "meter": {
@@ -2016,6 +2174,34 @@
         "status": "stable",
         "docs": "/design/components/property-value",
         "import": "import { PropertyValue } from \"@revido-llc/kit\";"
+      }
+    },
+    "prose": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "prose",
+      "type": "registry:ui",
+      "title": "Prose",
+      "description": "Typography for rendered rich text in documents and conversation replies.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "message",
+        "inline-rich-text",
+        "link"
+      ],
+      "files": [
+        {
+          "path": "components/prose.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/prose\nimport { Prose } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Prose><h1>Release notes</h1><p>Read the <a href=\"https://example.com/guide\">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/prose",
+        "import": "import { Prose } from \"@revido-llc/kit\";"
       }
     },
     "radio-group": {
@@ -2761,6 +2947,34 @@
         "import": "import { TopProgressBar } from \"@revido-llc/kit\";"
       }
     },
+    "typing-indicator": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "typing-indicator",
+      "type": "registry:ui",
+      "title": "TypingIndicator",
+      "description": "An assistant mark and three quiet dots before the first words of a reply.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "message",
+        "work-steps",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "components/typing-indicator.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/typing-indicator\nimport { TypingIndicator } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <TypingIndicator />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "feedback",
+        "status": "beta",
+        "docs": "/design/components/typing-indicator",
+        "import": "import { TypingIndicator } from \"@revido-llc/kit\";"
+      }
+    },
     "view-toolbar": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "view-toolbar",
@@ -2819,6 +3033,35 @@
         "status": "stable",
         "docs": "/design/components/work-item-row",
         "import": "import { WorkItemRow } from \"@revido-llc/kit\";"
+      }
+    },
+    "work-steps": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "work-steps",
+      "type": "registry:ui",
+      "title": "WorkSteps",
+      "description": "Shows the steps an assistant takes during a reply and a compact summary when finished.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "message",
+        "typing-indicator",
+        "timeline",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "components/work-steps.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/work-steps\nimport { WorkSteps } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <WorkSteps state=\"running\" steps={steps} startedAt={Date.now() - 4000} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "feedback",
+        "status": "beta",
+        "docs": "/design/components/work-steps",
+        "import": "import { WorkSteps } from \"@revido-llc/kit\";"
       }
     }
   }

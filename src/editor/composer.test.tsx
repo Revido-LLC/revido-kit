@@ -19,6 +19,61 @@ afterEach(() => {
   localStorage.clear();
 });
 describe("EditorComposer", () => {
+  it("gives stop precedence over send and restores send when stop is removed", () => {
+    const onPress = vi.fn();
+    const send = vi.fn();
+    const { rerender } = render(<EditorComposer aria-label="Comment" hasDraft stopAction={{ onPress }} sendAction={{ onPress: send }} />);
+    const stop = screen.getByRole("button", { name: "Stop response" });
+    expect(screen.queryByRole("button", { name: "Send comment" })).toBeNull();
+    expect(stop).toHaveAttribute("data-variant", "secondary");
+    const footer = stop.closest('[data-slot="editor-composer-footer"]');
+    expect(footer).not.toBeNull();
+    fireEvent.click(stop);
+    expect(onPress).toHaveBeenCalledOnce();
+    expect(send).not.toHaveBeenCalled();
+    rerender(<EditorComposer aria-label="Comment" hasDraft sendAction={{ onPress: send }} />);
+    const sendButton = screen.getByRole("button", { name: "Send comment" });
+    expect(sendButton.closest('[data-slot="editor-composer-footer"]')).toBe(footer);
+    fireEvent.click(sendButton);
+    expect(send).toHaveBeenCalledOnce();
+  });
+
+  it("uses the stop label as the accessible name", () => {
+    render(<EditorComposer aria-label="Comment" stopAction={{ onPress: vi.fn(), label: "Stop" }} />);
+    expect(screen.getByRole("button", { name: "Stop" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Stop response" })).toBeNull();
+  });
+
+  it("blocks the stop action when disabled", () => {
+    const onPress = vi.fn();
+    render(<EditorComposer aria-label="Comment" stopAction={{ onPress, isDisabled: true }} />);
+    const stop = screen.getByRole("button", { name: "Stop response" });
+    expect(stop).toBeDisabled();
+    fireEvent.click(stop);
+    expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it("gives stop precedence over footer right while keeping footer left", () => {
+    render(<EditorComposer aria-label="Comment" stopAction={{ onPress: vi.fn() }} footer={{ left: <button>Attach</button>, right: <button>Custom</button> }} />);
+    expect(screen.getByRole("button", { name: "Stop response" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Custom" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Attach" })).toBeInTheDocument();
+  });
+
+  it("shows stop text at default size and only the icon at compact size", () => {
+    const { rerender } = render(<EditorComposer aria-label="Comment" stopAction={{ onPress: vi.fn(), label: "Stop" }} />);
+    const stop = screen.getByRole("button", { name: "Stop" });
+    expect(stop).toHaveTextContent("Stop");
+    expect(stop).toHaveAttribute("data-size", "sm");
+    expect(stop.querySelector("svg")).toHaveClass("fill-current");
+    rerender(<EditorComposer size="compact" aria-label="Comment" stopAction={{ onPress: vi.fn(), label: "Stop" }} />);
+    const compactStop = screen.getByRole("button", { name: "Stop" });
+    expect(compactStop.textContent).toBe("");
+    expect(compactStop).toHaveAttribute("data-size", "icon-sm");
+    expect(compactStop.parentElement).toHaveAttribute("data-slot", "editor-composer-send");
+    expect(compactStop.querySelector("svg")).toBeInTheDocument();
+  });
+
   it("keeps an empty reply or anchor context expanded without a filled send action", () => {
     const onPress = vi.fn();
     const { container } = render(<EditorComposer size="compact" aria-label="Reply" hasDraft sendAction={{ onPress, isDisabled: true }} />);

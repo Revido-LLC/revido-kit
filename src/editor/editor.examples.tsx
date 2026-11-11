@@ -379,6 +379,12 @@ const editorExamples = defineExamples(
       code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer size="compact" aria-label="Comment" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} sendAction={{ onPress: send, loading: sending }} storageKey="record-comment-height" footer={{ left: <InternalOnly /> }} />',
     },
     {
+      name: "Composer with stop",
+      description: "While a response is running the send button becomes a stop button.",
+      render: () => <EditorComposer size="compact" aria-label="Message" stopAction={{ onPress: () => {} }} />,
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer size="compact" aria-label="Message" stopAction={{ onPress: () => {} }} />',
+    },
+    {
       name: "Read-only with identity links and anchors",
       render: () => (
         <EditorReadOnly

@@ -1,0 +1,117 @@
+# Prose
+
+> Typography for rendered rich text in documents and conversation replies.
+
+- Status: **beta**
+- Category: Data display
+- Import: `import { Prose } from "@revido-llc/kit";`
+- Live docs: /design/components/prose
+
+Typography for rendered rich text in answers, documents and release notes. Use
+for multi-element content; a single line needs no Prose, and editable text uses the Kit editor.
+The Kit does not parse Markdown or sanitise HTML. Pass React children, or HTML you have already sanitised through `dangerouslySetInnerHTML`.
+
+## When to use
+
+- An assistant answer, document body or release note has headings, lists and other HTML elements.
+
+## When not to use
+
+- Editable text uses the Kit editor (`@revido-llc/kit/editor`).
+- A single line of text needs no Prose.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `density` | `"default" \| "compact"` | `"default"` | `default` is document scale, the same as the Kit editor. `compact` is conversation scale: headings step down so a reply never outshouts the page title. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Document
+
+Document scale for headings, links, inline code, lists and quotations.
+
+```tsx
+<Prose><h1>Release notes</h1><p>Read the <a href="https://example.com/guide">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>
+```
+
+### Conversation reply
+
+Compact headings keep a reply subordinate to the page title.
+
+```tsx
+<Prose density="compact"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Ada</td></tr></tbody></table></Prose>
+```
+
+### Already-sanitised HTML
+
+Use DOM HTML props only with content sanitised before it reaches Prose.
+
+```tsx
+<Prose dangerouslySetInnerHTML={{ __html: sanitisedHtml }} />
+```
+
+## Tokens
+
+- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--muted` — Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--radius-card` — Cards and panels. (0.5rem)
+
+## Related
+
+- [Message](/design/components/message.md)
+- [InlineRichText](/design/components/inline-rich-text.md)
+- [Link](/design/components/link.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "density": {
+      "type": "string",
+      "enum": [
+        "default",
+        "compact"
+      ],
+      "description": "`default` is document scale, the same as the Kit editor. `compact` is conversation scale: headings step down so a reply never outshouts the page title.",
+      "default": "default"
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `prose/document` — Document scale for headings, links, inline code, lists and quotations. (documented: Element h1 is outside the Kit catalog.)
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

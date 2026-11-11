@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "conversation-empty",
+  "type": "registry:ui",
+  "title": "ConversationEmpty",
+  "description": "A greeting and optional starter prompts before a conversation has messages.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "conversation",
+    "empty-state"
+  ],
+  "files": [
+    {
+      "path": "components/conversation-empty.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/conversation-empty\nimport { ConversationEmpty } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ConversationEmpty title=\"What can I help you move forward?\" description=\"Ask about projects, clients, meetings or documents.\" suggestions={[{ label: \"Summarize my projects\" }, { label: \"Find a client\" }, { label: \"Prepare for a meeting\" }]} onSuggestion={handleSuggestion} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "feedback",
+    "status": "beta",
+    "docs": "/design/components/conversation-empty",
+    "import": "import { ConversationEmpty } from \"@revido-llc/kit\";"
+  }
+}

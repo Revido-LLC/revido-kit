@@ -1,0 +1,113 @@
+"use client";
+
+import { ArrowDown } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { cn } from "../../lib/cn";
+import { Button } from "../button/button";
+
+export interface ConversationProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+  /** Ref to the outer layout element. */
+  ref?: Ref<HTMLDivElement>;
+  /** Messages and their companions (typing indicator, work steps, empty state), newest last. */
+  children: ReactNode;
+  /** Accessible name of the message log. Pass a translation for non-English UIs. @default "Conversation" */
+  "aria-label"?: string;
+  /** A reply is being produced. Sets `aria-busy` on the log so a screen reader announces the reply once, when it settles. @default false */
+  isBusy?: boolean;
+  /** `readable` centres messages in a column of at most 48rem; `full` uses the whole width (side panels). @default "readable" */
+  width?: "readable" | "full";
+  /** Space between messages: `default` for a page, `compact` for a side panel. @default "default" */
+  density?: "default" | "compact";
+  /** Keep the newest content in view while the reader is at the bottom. Never moves a reader who has scrolled up. @default true */
+  stickToBottom?: boolean;
+  /** Text of the button that returns to the newest message, shown only while the reader has scrolled up. Pass a translation for non-English UIs. @default "Jump to latest" */
+  jumpToLatestLabel?: string;
+  /** Extra classes for the scrolling log element, for example padding or a background. */
+  scrollClassName?: string;
+  /** Ref to the scrolling log element, for apps that restore a saved scroll position or load earlier messages. */
+  logRef?: Ref<HTMLDivElement>;
+}
+
+/**
+ * Scrolling live log for one conversation. Use for a thread whose newest message
+ * arrives at the end; use ConversationEmpty before the first message exists.
+ */
+export function Conversation({
+  children,
+  "aria-label": label = "Conversation",
+  isBusy = false,
+  width = "readable",
+  density = "default",
+  stickToBottom = true,
+  jumpToLatestLabel = "Jump to latest",
+  scrollClassName,
+  logRef: forwardedLogRef,
+  className,
+  ref,
+  ...props
+}: ConversationProps) {
+  const logRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const pinned = useRef(true);
+  const [showJump, setShowJump] = useState(false);
+
+  const setLogRef = (node: HTMLDivElement | null) => {
+    logRef.current = node;
+    if (typeof forwardedLogRef === "function") forwardedLogRef(node);
+    else if (forwardedLogRef) forwardedLogRef.current = node;
+  };
+
+  const handleScroll = () => {
+    const log = logRef.current;
+    if (!log) return;
+    const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight <= 48;
+    pinned.current = atBottom;
+    setShowJump(!atBottom);
+  };
+
+  useLayoutEffect(() => {
+    const log = logRef.current;
+    if (log && stickToBottom && pinned.current) log.scrollTop = log.scrollHeight;
+  });
+
+  useEffect(() => {
+    const content = contentRef.current;
+    if (!content || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+      const log = logRef.current;
+      if (log && stickToBottom && pinned.current) log.scrollTop = log.scrollHeight;
+    });
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, [stickToBottom]);
+
+  const jumpToLatest = () => {
+    const log = logRef.current;
+    if (!log) return;
+    pinned.current = true;
+    setShowJump(false);
+    if (typeof log.scrollTo === "function") {
+      const behavior = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      log.scrollTo({ top: log.scrollHeight, behavior });
+    } else {
+      log.scrollTop = log.scrollHeight;
+    }
+  };
+
+  return (
+    <div ref={ref} data-slot="conversation" data-width={width} data-density={density} className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col", className)} {...props}>
+      <div ref={setLogRef} data-slot="conversation-log" role="log" tabIndex={0} aria-label={label} aria-busy={isBusy} aria-live="polite" aria-relevant="additions" aria-atomic="false" onScroll={handleScroll} className={cn("min-h-0 flex-1 overflow-y-auto scrollbar-subtle px-4 py-6 outline-none md:px-6 focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/35", scrollClassName)}>
+        <div ref={contentRef} data-slot="conversation-content" className={cn("mx-auto flex w-full min-w-0 flex-col", width === "readable" && "max-w-3xl", density === "compact" ? "gap-4" : "gap-6")}>
+          {children}
+        </div>
+      </div>
+      {showJump ? (
+        <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center">
+          <Button size="sm" variant="secondary" className="pointer-events-auto rounded-pill shadow-popover" onPress={jumpToLatest}>
+            <ArrowDown aria-hidden />{jumpToLatestLabel}
+          </Button>
+        </div>
+      ) : null}
+    </div>
+  );
+}

@@ -2576,6 +2576,298 @@
       ]
     },
     {
+      "slug": "conversation",
+      "component": "Conversation",
+      "category": "data-display",
+      "status": "beta",
+      "description": "A scrolling live log that keeps the newest message in view while the reader is at the bottom.",
+      "docs": "Scrolling live log for one conversation. Use for a thread whose newest message\narrives at the end; use ConversationEmpty before the first message exists.",
+      "whenToUse": [
+        "Show the messages of one conversation in order, newest last.",
+        "Keep streamed replies visible without moving a reader who has scrolled up."
+      ],
+      "whenNotToUse": [
+        "Use ConversationEmpty before a thread has messages.",
+        "Use Timeline for dated activity that is not a conversation."
+      ],
+      "keyboard": [
+        "Tab — focus the log, then scroll with the arrow keys",
+        "Enter / Space — jump to latest when the button has focus"
+      ],
+      "tokens": [
+        "ring",
+        "shadow-popover",
+        "radius-pill"
+      ],
+      "related": [
+        "Message",
+        "TypingIndicator",
+        "WorkSteps",
+        "ConversationEmpty",
+        "Prose",
+        "InlineRichText"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "width": {
+          "type": "select",
+          "options": [
+            "readable",
+            "full"
+          ],
+          "default": "readable"
+        },
+        "density": {
+          "type": "select",
+          "options": [
+            "default",
+            "compact"
+          ],
+          "default": "default"
+        },
+        "isBusy": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/conversation/conversation.examples.tsx",
+      "examples": [
+        {
+          "name": "Assistant reply with a table",
+          "description": "A full reply: finished work steps, prose, a table with linked records, and quiet actions.",
+          "code": "<Conversation>\n  <Message from=\"user\" sentAt={sentAt}>Prepare a cited owner brief.</Message>\n  <Message from=\"assistant\" author=\"Rev\" sentAt={repliedAt} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Copy\"><Copy aria-hidden /></Button>}>\n    <WorkSteps state=\"finished\" durationMs={224000} steps={steps} />\n    <Prose density=\"compact\" dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />\n    <DataTable aria-label=\"Delivery risk and next owner\" data={rows} columns={columns} />\n  </Message>\n</Conversation>"
+        },
+        {
+          "name": "While a reply is running",
+          "description": "The log is busy; the running work steps report what the assistant is doing.",
+          "code": "<Conversation isBusy>\n  <Message from=\"user\">Which deals need me this week?</Message>\n  <Message from=\"assistant\" author=\"Rev\" status=\"streaming\">\n    <WorkSteps state=\"running\" startedAt={startedAt} steps={steps} />\n  </Message>\n</Conversation>"
+        },
+        {
+          "name": "Side panel",
+          "description": "Full-width messages and compact spacing inside a narrow panel.",
+          "code": "<Conversation width=\"full\" density=\"compact\">\n  <Message from=\"user\">Any blockers?</Message>\n  <Message from=\"assistant\" author=\"Rev\" avatar={null}>Waiting on one document from the client.</Message>\n</Conversation>"
+        },
+        {
+          "name": "Scrolled up",
+          "description": "Scroll the log upward to reveal the jump button, then return to the latest message.",
+          "code": "<Conversation className=\"h-64\">{messages.map((message) => <Message key={message.id} from={message.from}>{message.text}</Message>)}</Conversation>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Messages and their companions (typing indicator, work steps, empty state), newest last.",
+          "source": "kit"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "default": "\"Conversation\"",
+          "description": "Accessible name of the message log. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "density",
+          "type": "\"default\" | \"compact\"",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Space between messages: `default` for a page, `compact` for a side panel.",
+          "source": "kit"
+        },
+        {
+          "name": "isBusy",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "A reply is being produced. Sets `aria-busy` on the log so a screen reader announces the reply once, when it settles.",
+          "source": "kit"
+        },
+        {
+          "name": "jumpToLatestLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Jump to latest\"",
+          "description": "Text of the button that returns to the newest message, shown only while the reader has scrolled up. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "logRef",
+          "type": "Ref<HTMLDivElement>",
+          "required": false,
+          "description": "Ref to the scrolling log element, for apps that restore a saved scroll position or load earlier messages.",
+          "source": "kit"
+        },
+        {
+          "name": "scrollClassName",
+          "type": "string",
+          "required": false,
+          "description": "Extra classes for the scrolling log element, for example padding or a background.",
+          "source": "kit"
+        },
+        {
+          "name": "stickToBottom",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Keep the newest content in view while the reader is at the bottom. Never moves a reader who has scrolled up.",
+          "source": "kit"
+        },
+        {
+          "name": "width",
+          "type": "\"readable\" | \"full\"",
+          "required": false,
+          "default": "\"readable\"",
+          "description": "`readable` centres messages in a column of at most 48rem; `full` uses the whole width (side panels).",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
+        }
+      ]
+    },
+    {
+      "slug": "conversation-empty",
+      "component": "ConversationEmpty",
+      "category": "feedback",
+      "status": "beta",
+      "description": "A greeting and optional starter prompts before a conversation has messages.",
+      "docs": "Greeting and starter prompts at the beginning of a conversation. Use before\nany messages exist; use EmptyState for an empty list or search result.",
+      "whenToUse": [
+        "Welcome someone at the start of a conversation.",
+        "Offer a few concrete prompts to help them begin."
+      ],
+      "whenNotToUse": [
+        "An empty list or search result uses EmptyState.",
+        "A thread with messages uses Conversation."
+      ],
+      "keyboard": [
+        "Tab — focus each starter prompt",
+        "Enter / Space — choose a prompt"
+      ],
+      "tokens": [
+        "foreground-tertiary",
+        "foreground-secondary",
+        "radius-pill"
+      ],
+      "related": [
+        "Conversation",
+        "EmptyState"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "align": {
+          "type": "select",
+          "options": [
+            "start",
+            "center"
+          ],
+          "default": "start"
+        },
+        "title": {
+          "type": "text",
+          "default": "What can I help you move forward?"
+        },
+        "description": {
+          "type": "text",
+          "default": "Ask about projects, clients, meetings or documents."
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/conversation-empty/conversation-empty.examples.tsx",
+      "examples": [
+        {
+          "name": "Start of a conversation",
+          "description": "A greeting with three starter prompts for a new thread.",
+          "code": "<ConversationEmpty title=\"What can I help you move forward?\" description=\"Ask about projects, clients, meetings or documents.\" suggestions={[{ label: \"Summarize my projects\" }, { label: \"Find a client\" }, { label: \"Prepare for a meeting\" }]} onSuggestion={handleSuggestion} />"
+        },
+        {
+          "name": "Centered in a panel",
+          "description": "A centered greeting suits a compact conversation panel.",
+          "code": "<ConversationEmpty align=\"center\" title=\"Ask a question\" description=\"Start with a project or client.\" suggestions={[{ label: \"Summarize my projects\" }]} onSuggestion={handleSuggestion} />"
+        },
+        {
+          "name": "Without suggestions",
+          "description": "Use a short greeting when prompts would repeat nearby actions.",
+          "code": "<ConversationEmpty title=\"Start a conversation\" description=\"Ask about the work on your desk.\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Greeting or question, one line.",
+          "source": "kit"
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\"",
+          "required": false,
+          "default": "\"start\"",
+          "description": "`start` reads like the top of a document; `center` suits a small panel.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "One supporting sentence.",
+          "source": "kit"
+        },
+        {
+          "name": "icon",
+          "type": "LucideIcon | \"bell\" | \"check\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"circle-help\" | \"clipboard\" | \"file-text\" | \"flag\" | \"fold…",
+          "required": false,
+          "default": "the sparkles icon",
+          "description": "Mark above the title.",
+          "source": "kit"
+        },
+        {
+          "name": "onSuggestion",
+          "type": "((suggestion: ConversationSuggestion) => void)",
+          "required": false,
+          "description": "Called with the pressed suggestion. The list renders only when this is set and there is at least one suggestion.",
+          "source": "kit"
+        },
+        {
+          "name": "suggestions",
+          "type": "readonly ConversationSuggestion[]",
+          "required": false,
+          "description": "Starter prompts; show at most four.",
+          "source": "kit"
+        },
+        {
+          "name": "suggestionsLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Suggestions\"",
+          "description": "Accessible name of the suggestion list. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "data-table",
       "component": "DataTable",
       "category": "data-display",
@@ -2650,6 +2942,11 @@
           "name": "URL-controlled rows",
           "description": "Manual transforms preserve server results. Update sort/order/page/pageSize in one URL replacement, retaining unrelated parameters. Inspect opens full-width details; group labels and expansion state belong to the app.",
           "code": "// searchParams and replaceUrl come from the consuming app's router.\nconst sorting = [{ id: searchParams.get(\"sort\") ?? \"name\", desc: searchParams.get(\"order\") === \"desc\" }];\nconst pagination = { pageIndex: Number(searchParams.get(\"page\") ?? 1) - 1, pageSize: Number(searchParams.get(\"pageSize\") ?? 25) };\nfunction updateUrl(patch) {\n  const next = new URLSearchParams(searchParams);\n  for (const [key, value] of Object.entries(patch)) next.set(key, String(value));\n  replaceUrl(next.toString());\n}\n<DataTable aria-label=\"People\" data={serverRows} columns={columns} manualSorting manualPagination total={total}\n  sorting={sorting} onSortingChange={(next) => updateUrl({ sort: next[0]?.id ?? \"name\", order: next[0]?.desc ? \"desc\" : \"asc\", page: 1 })}\n  pagination={pagination} onPaginationChange={(next) => updateUrl({ page: next.pageIndex + 1, pageSize: next.pageSize })}\n  pageSizeOptions={[10, 25, 50]} onRowAction={(row) => openRecord(row.id)}\n  renderGroupHeader={(row, previous) => row.group !== previous?.group ? row.groupLabel : null}\n  renderRowDetails={(row) => expandedIds.has(row.id) ? <Details record={row} /> : null} />\n// Domain metadata and totals: spans match the column count.\n// rowDataAttributes={(row) => ({ \"data-person\": row.personId })}\n// footer={[{ content: \"All entries\", colSpan: 2 }, { content: totals.amount }]}\n// footerDataAttributes={{ \"data-testid\": \"reconciliation-total\" }}\n// Independent row controls: helper.display({ id: \"actions\", header: \"Actions\", cell: ({ row }) => <Button onPress={() => inspect(row.original)}>Inspect</Button> })"
+        },
+        {
+          "name": "Links and bold in cells",
+          "description": "Model- or user-written cell text with links and bold, rendered safely with InlineRichText.",
+          "code": "type ProjectRow = { id: string; project: string; health: string; keyRisk: string };\nconst rows: ProjectRow[] = [\n  { id: \"d-1\", project: \"[D-1](https://x.test/dash/deals/D-1)\", health: \"**on_track**\", keyRisk: \"~25–28% complete\" },\n  { id: \"d-2\", project: \"[D-2](https://x.test/dash/deals/D-2)\", health: \"**at_risk**\", keyRisk: \"[Review](https://x.test/risks/2) pending\" },\n  { id: \"d-3\", project: \"[D-3](https://x.test/dash/deals/D-3)\", health: \"Stable\", keyRisk: \"1. Core dependency\" },\n];\nconst helper = createDataTableColumnHelper<ProjectRow>();\nconst columns = helper.columns([\n  helper.accessor(\"project\", { header: \"Project\", cell: (info) => <InlineRichText>{String(info.getValue() ?? \"\")}</InlineRichText> }),\n  helper.accessor(\"health\", { header: \"Health\", cell: (info) => <InlineRichText>{String(info.getValue() ?? \"\")}</InlineRichText> }),\n  helper.accessor(\"keyRisk\", { header: \"Key risk\", cell: (info) => <InlineRichText>{String(info.getValue() ?? \"\")}</InlineRichText> }),\n]);\n<DataTable aria-label=\"Project health and risks\" data={rows} columns={columns} />"
         }
       ],
       "props": [
@@ -3990,6 +4287,12 @@
           "layout": "fill"
         },
         {
+          "name": "Composer with stop",
+          "description": "While a response is running the send button becomes a stop button.",
+          "code": "import { EditorComposer } from \"@revido-llc/kit/editor\";\n<EditorComposer size=\"compact\" aria-label=\"Message\" stopAction={{ onPress: () => {} }} />",
+          "layout": "fill"
+        },
+        {
           "name": "Read-only with identity links and anchors",
           "code": "import { EditorProvider, EditorReadOnly } from \"@revido-llc/kit/editor\";\n<EditorProvider sources={projectSources}>\n  <EditorReadOnly value={record.description_json} markdown={record.description} />\n</EditorProvider>",
           "layout": "fill"
@@ -4962,6 +5265,98 @@
           "name": "placeholder",
           "type": "string",
           "required": false,
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "inline-rich-text",
+      "component": "InlineRichText",
+      "category": "data-display",
+      "status": "beta",
+      "description": "Render links and bold in one short string while keeping other syntax literal.",
+      "docs": "One short model- or user-written value with links and bold. Use in table cells,\nfields and rows; multi-paragraph content belongs in Prose, and known URLs use Link.\nRenders React nodes only and never interprets input as HTML.",
+      "whenToUse": [
+        "A table cell, field value or list row contains user- or model-written links and bold."
+      ],
+      "whenNotToUse": [
+        "Multi-paragraph or rendered Markdown uses Prose.",
+        "A known URL uses Link."
+      ],
+      "keyboard": [
+        "Tab — focus each link",
+        "Enter — follow the focused link"
+      ],
+      "tokens": [
+        "primary-text",
+        "foreground-secondary"
+      ],
+      "related": [
+        "Link",
+        "Prose",
+        "DataTable"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "text": {
+          "type": "text",
+          "default": "[D-1](https://x.test/dash/deals/D-1) is **on_track**"
+        },
+        "linkVariant": {
+          "type": "select",
+          "options": [
+            "default",
+            "subtle"
+          ],
+          "default": "default"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/inline-rich-text/inline-rich-text.examples.tsx",
+      "examples": [
+        {
+          "name": "Link and bold",
+          "description": "Short record links stay together and bold adds emphasis.",
+          "code": "<InlineRichText>{\"[D-9002](https://x.test/dash/deals/D-9002) is **on_track**\"}</InlineRichText>"
+        },
+        {
+          "name": "Kept literal",
+          "description": "Unsupported Markdown and HTML-like text remain ordinary text.",
+          "code": "<InlineRichText>{\"~25–28% complete · 1. Core · <b>html</b>\"}</InlineRichText>"
+        },
+        {
+          "name": "In-app links",
+          "description": "Resolve a URL to a local path for Kit router navigation.",
+          "code": "<InlineRichText resolveHref={(url) => new URL(url).pathname}>{\"[D-1](https://x.test/dash/deals/D-1)\"}</InlineRichText>"
+        },
+        {
+          "name": "In a table cell",
+          "description": "A column cell renderer can turn written values into safe React nodes.",
+          "code": "type Task = { id: string; project: string; status: string };\nconst tasks: Task[] = [\n  { id: \"d-1\", project: \"[D-1](https://x.test/dash/deals/D-1)\", status: \"**on_track**\" },\n  { id: \"d-2\", project: \"[D-2](https://x.test/dash/deals/D-2)\", status: \"Review next week\" },\n];\nconst helper = createDataTableColumnHelper<Task>();\nconst columns = helper.columns([\n  helper.accessor(\"project\", { header: \"Project\", cell: (info) => <InlineRichText>{String(info.getValue() ?? \"\")}</InlineRichText> }),\n  helper.accessor(\"status\", { header: \"Status\", cell: (info) => <InlineRichText>{String(info.getValue() ?? \"\")}</InlineRichText> }),\n]);\n<DataTable aria-label=\"Project health\" data={tasks} columns={columns} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "string",
+          "required": true,
+          "description": "The text. Anything that is not a link or bold is rendered literally.",
+          "source": "kit"
+        },
+        {
+          "name": "linkVariant",
+          "type": "\"default\" | \"subtle\"",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Passed to every `Link`.",
+          "source": "kit"
+        },
+        {
+          "name": "resolveHref",
+          "type": "((url: string) => string)",
+          "required": false,
+          "description": "Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written.",
           "source": "kit"
         }
       ]
@@ -6052,6 +6447,201 @@
           "required": false,
           "description": "Whether keyboard navigation is circular.",
           "source": "react-aria"
+        }
+      ]
+    },
+    {
+      "slug": "message",
+      "component": "Message",
+      "category": "data-display",
+      "status": "beta",
+      "description": "One turn of a conversation, with a full-width assistant reply or a quiet user bubble.",
+      "docs": "One turn in a conversation. Use for assistant replies and quiet user bubbles;\nuse TypingIndicator before the assistant has begun a reply.",
+      "whenToUse": [
+        "Show a user turn or assistant reply in a conversation transcript.",
+        "Keep an assistant's status, origin, time and actions attached to its reply."
+      ],
+      "whenNotToUse": [
+        "Before the first words of a reply, use TypingIndicator.",
+        "For a standalone notice outside a conversation, use Callout."
+      ],
+      "keyboard": [
+        "Tab — focus supplied actions.",
+        "Enter or Space — activate a focused action."
+      ],
+      "tokens": [
+        "muted",
+        "secondary",
+        "foreground-tertiary",
+        "warning",
+        "radius-card",
+        "radius-pill"
+      ],
+      "related": [
+        "Conversation",
+        "Prose",
+        "TypingIndicator",
+        "WorkSteps",
+        "Avatar"
+      ],
+      "subcomponents": [
+        "MessageMark"
+      ],
+      "controls": {
+        "from": {
+          "type": "select",
+          "options": [
+            "assistant",
+            "user"
+          ],
+          "default": "assistant"
+        },
+        "status": {
+          "type": "select",
+          "options": [
+            "complete",
+            "streaming",
+            "cancelled",
+            "failed"
+          ],
+          "default": "complete"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/message/message.examples.tsx",
+      "examples": [
+        {
+          "name": "Assistant and user",
+          "description": "The user speaks in a right-aligned bubble; the assistant reads across the available width.",
+          "code": "<Message from=\"user\"><p>Find the open invoices.</p></Message>\n<Message from=\"assistant\"><p>I found three open invoices.</p></Message>"
+        },
+        {
+          "name": "Continued replies",
+          "description": "A follow-up keeps the leading column but hides the repeated mark and name visually.",
+          "code": "<Message from=\"assistant\"><p>Here is the summary.</p></Message>\n<Message from=\"assistant\" continued><p>The oldest item is due tomorrow.</p></Message>"
+        },
+        {
+          "name": "States",
+          "description": "Streaming marks the reply busy; cancelled and failed replies explain what happened.",
+          "code": "<Message from=\"assistant\" status=\"streaming\"><p>Checking the records…</p></Message>\n<Message from=\"assistant\" status=\"cancelled\"><p>Two records were found.</p></Message>\n<Message from=\"assistant\" status=\"failed\"><p>The search started.</p></Message>"
+        },
+        {
+          "name": "With actions",
+          "description": "Quiet actions appear beneath an assistant reply and have accessible button names.",
+          "code": "<Message from=\"assistant\" actions={<><Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Copy\" onPress={copy}><Copy /></Button><Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Retry\" onPress={retry}><RotateCcw /></Button></>}><p>I found three matching records.</p></Message>"
+        },
+        {
+          "name": "From another surface",
+          "description": "The origin stays with the message when a conversation continues across surfaces.",
+          "code": "<Message from=\"assistant\" origin=\"From Slack\"><p>The request was shared here.</p></Message>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The message content: text, tables, cards, work steps. Blocks stack with a small gap.",
+          "source": "kit"
+        },
+        {
+          "name": "from",
+          "type": "\"user\" | \"assistant\"",
+          "required": true,
+          "description": "Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left with a mark and a name.",
+          "source": "kit"
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Quiet actions under an assistant message, for example copy or retry buttons. Revealed on hover or keyboard focus, always visible on touch screens. Ignored for a user message.",
+          "source": "kit"
+        },
+        {
+          "name": "author",
+          "type": "string",
+          "required": false,
+          "default": "\"Assistant\" for assistant, \"You\" for user",
+          "description": "Name shown above an assistant message and read to screen readers for a user message. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "avatar",
+          "type": "ReactNode",
+          "required": false,
+          "default": "`<MessageMark />`. `null` removes the column. Ignored for a user message.",
+          "description": "Mark in the leading column of an assistant message, for example `<Avatar />`.",
+          "source": "kit"
+        },
+        {
+          "name": "cancelledLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"This response was cancelled. Any visible text is a saved partial response.\"",
+          "description": "Status line of a cancelled message. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "continued",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Follows another message from the same author: the mark is hidden but keeps its column, and the name is only read by screen readers.",
+          "source": "kit"
+        },
+        {
+          "name": "failedLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"This response did not finish. Review what was saved before retrying.\"",
+          "description": "Status line of a failed message. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "now",
+          "type": "Date",
+          "required": false,
+          "default": "new Date()",
+          "description": "The current time, for deciding \"today\" and for tests.",
+          "source": "kit"
+        },
+        {
+          "name": "origin",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Where the message came from when it was not written here, for example \"From Slack\".",
+          "source": "kit"
+        },
+        {
+          "name": "sentAt",
+          "type": "string",
+          "required": false,
+          "description": "ISO time the message was sent. No time is shown when it is missing or not a valid date.",
+          "source": "kit"
+        },
+        {
+          "name": "status",
+          "type": "MessageStatus",
+          "required": false,
+          "default": "\"complete\"",
+          "description": "`streaming` marks the message busy; `cancelled` and `failed` add a status line under the content.",
+          "source": "kit"
+        },
+        {
+          "name": "timeZone",
+          "type": "string",
+          "required": false,
+          "default": "the browser zone",
+          "description": "IANA zone for the shown time.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
         }
       ]
     },
@@ -8762,6 +9352,88 @@
           "required": false,
           "description": "Inline unit for a computed fact, e.g. 7 SP.",
           "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "prose",
+      "component": "Prose",
+      "category": "data-display",
+      "status": "beta",
+      "description": "Typography for rendered rich text in documents and conversation replies.",
+      "docs": "Typography for rendered rich text in answers, documents and release notes. Use\nfor multi-element content; a single line needs no Prose, and editable text uses the Kit editor.\nThe Kit does not parse Markdown or sanitise HTML. Pass React children, or HTML you have already sanitised through `dangerouslySetInnerHTML`.",
+      "whenToUse": [
+        "An assistant answer, document body or release note has headings, lists and other HTML elements."
+      ],
+      "whenNotToUse": [
+        "Editable text uses the Kit editor (`@revido-llc/kit/editor`).",
+        "A single line of text needs no Prose."
+      ],
+      "keyboard": [],
+      "tokens": [
+        "foreground",
+        "foreground-secondary",
+        "primary-text",
+        "muted",
+        "border",
+        "radius-card"
+      ],
+      "related": [
+        "Message",
+        "InlineRichText",
+        "Link"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "density": {
+          "type": "select",
+          "options": [
+            "default",
+            "compact"
+          ],
+          "default": "default"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/prose/prose.examples.tsx",
+      "examples": [
+        {
+          "name": "Document",
+          "description": "Document scale for headings, links, inline code, lists and quotations.",
+          "code": "<Prose><h1>Release notes</h1><p>Read the <a href=\"https://example.com/guide\">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>"
+        },
+        {
+          "name": "Conversation reply",
+          "description": "Compact headings keep a reply subordinate to the page title.",
+          "code": "<Prose density=\"compact\"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Ada</td></tr></tbody></table></Prose>"
+        },
+        {
+          "name": "Already-sanitised HTML",
+          "description": "Use DOM HTML props only with content sanitised before it reaches Prose.",
+          "code": "<Prose dangerouslySetInnerHTML={{ __html: sanitisedHtml }} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "density",
+          "type": "\"default\" | \"compact\"",
+          "required": false,
+          "default": "\"default\"",
+          "description": "`default` is document scale, the same as the Kit editor. `compact` is conversation scale: headings step down so a reply never outshouts the page title.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
         }
       ]
     },
@@ -12726,6 +13398,90 @@
       ]
     },
     {
+      "slug": "typing-indicator",
+      "component": "TypingIndicator",
+      "category": "feedback",
+      "status": "beta",
+      "description": "An assistant mark and three quiet dots before the first words of a reply.",
+      "docs": "The quiet wait before an assistant's first words. Use while awaiting a reply;\nuse WorkSteps once the assistant reports what it is doing.",
+      "whenToUse": [
+        "Show that the assistant is preparing a reply before any message text appears."
+      ],
+      "whenNotToUse": [
+        "Once the assistant reports what it is doing, use WorkSteps.",
+        "For page loading, use Skeleton."
+      ],
+      "keyboard": [],
+      "tokens": [
+        "muted",
+        "secondary",
+        "foreground-tertiary",
+        "radius-pill"
+      ],
+      "related": [
+        "Message",
+        "WorkSteps",
+        "Spinner"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "label": {
+          "type": "text",
+          "default": "Assistant is responding"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/typing-indicator/typing-indicator.examples.tsx",
+      "examples": [
+        {
+          "name": "Waiting for a reply",
+          "description": "The default mark lines up with assistant messages in the transcript.",
+          "code": "<TypingIndicator />"
+        },
+        {
+          "name": "Without the mark",
+          "description": "Omit the leading mark when the surrounding layout already identifies the assistant.",
+          "code": "<TypingIndicator avatar={null} />"
+        },
+        {
+          "name": "Custom label",
+          "description": "Translate the status text for the UI locale.",
+          "code": "<TypingIndicator label=\"Assistent antwoordt\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "avatar",
+          "type": "ReactNode",
+          "required": false,
+          "default": "`<MessageMark />`. `null` omits it.",
+          "description": "Leading mark; lines up with `Message`'s avatar column.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "\"Assistant is responding\"",
+          "description": "Status text read by screen readers. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "view-toolbar",
       "component": "ViewToolbar",
       "category": "layout",
@@ -12954,6 +13710,166 @@
           "name": "reviewer",
           "type": "ReactNode",
           "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "source": "dom"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
+        }
+      ]
+    },
+    {
+      "slug": "work-steps",
+      "component": "WorkSteps",
+      "category": "feedback",
+      "status": "beta",
+      "description": "Shows the steps an assistant takes during a reply and a compact summary when finished.",
+      "docs": "Ordered work steps for an assistant reply. Use while work is running to show\nthe current action and elapsed time, then as an expandable finished summary.\nFor an unreported wait use TypingIndicator; for long record history use Timeline.",
+      "whenToUse": [
+        "An assistant has short, meaningful steps to report while answering or after its reply."
+      ],
+      "whenNotToUse": [
+        "A wait with nothing to report — use TypingIndicator.",
+        "A multi-day record history — use Timeline."
+      ],
+      "keyboard": [
+        "Enter / Space — expand or collapse the finished steps"
+      ],
+      "tokens": [
+        "foreground-tertiary",
+        "success",
+        "warning",
+        "border-subtle"
+      ],
+      "related": [
+        "Message",
+        "TypingIndicator",
+        "Timeline",
+        "Spinner"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "state": {
+          "type": "select",
+          "options": [
+            "running",
+            "finished"
+          ],
+          "default": "running"
+        },
+        "defaultOpen": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/work-steps/work-steps.examples.tsx",
+      "examples": [
+        {
+          "name": "Running",
+          "description": "The latest active step and elapsed time appear above the ordered list.",
+          "code": "<WorkSteps state=\"running\" steps={steps} startedAt={Date.now() - 4000} />"
+        },
+        {
+          "name": "Finished",
+          "description": "A compact summary expands to the completed steps.",
+          "code": "<WorkSteps state=\"finished\" steps={steps} durationMs={6400} />"
+        },
+        {
+          "name": "Finished with a failed step",
+          "description": "The summary calls out steps that could not be completed.",
+          "code": "<WorkSteps state=\"finished\" steps={steps} durationMs={6400} defaultOpen />"
+        },
+        {
+          "name": "Thinking",
+          "description": "Before the first step, the status line shows a short waiting label.",
+          "code": "<WorkSteps state=\"running\" steps={[]} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "state",
+          "type": "\"running\" | \"finished\"",
+          "required": true,
+          "description": "`running`: a live status line with the current step and timer, with the list always shown. `finished`: one summary line that expands to the list.",
+          "source": "kit"
+        },
+        {
+          "name": "steps",
+          "type": "readonly WorkStep[]",
+          "required": true,
+          "description": "Steps in the order they happened. They only append or settle in place.",
+          "source": "kit"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "default": "\"Assistant is responding\"",
+          "description": "Accessible name of the live status. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "`finished` only: start with the list expanded.",
+          "source": "kit"
+        },
+        {
+          "name": "durationMs",
+          "type": "number",
+          "required": false,
+          "description": "`finished` only: total duration in milliseconds, shown in the summary.",
+          "source": "kit"
+        },
+        {
+          "name": "notCompletedLabel",
+          "type": "((failed: number) => string)",
+          "required": false,
+          "default": "(failed) => `${failed} not completed`",
+          "description": "Text appended to the summary when steps failed. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "startedAt",
+          "type": "number | string",
+          "required": false,
+          "description": "`running` only: when the work started, as epoch milliseconds or an ISO string. Drives the elapsed timer; omit to hide it.",
+          "source": "kit"
+        },
+        {
+          "name": "summaryLabel",
+          "type": "((summary: { duration: string; count: number; }) => string)",
+          "required": false,
+          "default": "({ duration, count }) => duration ? `Worked for ${duration} · ${count} ${count === 1 ? \"step\" : \"steps\"}` : `${count} ${count === 1 ? \"step\" : \"steps\"}`",
+          "description": "Text of the finished summary. `duration` is null when `durationMs` was not given. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "thinkingLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Thinking\"",
+          "description": "Shown while running before the first step. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "writingLabel",
+          "type": "string",
+          "required": false,
+          "default": "\"Writing the answer\"",
+          "description": "Shown while running once every step has settled. Pass a translation for non-English UIs.",
           "source": "kit"
         },
         {

@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { cn } from "../lib/cn";
-import { Send } from "lucide-react";
+import { Send, Square } from "lucide-react";
 import { Button } from "../components/button/button";
 import { Editor } from "./editor";
 import { composerHeightStore } from "./composer-height";
@@ -19,6 +19,7 @@ function hasContent(node: RichNode): boolean {
 export function EditorComposer({
   footer,
   sendAction,
+  stopAction,
   size = "default",
   hasDraft = false,
   storageKey,
@@ -30,6 +31,11 @@ export function EditorComposer({
   footer?: { left?: ReactNode; right?: ReactNode };
   /** Kit-owned send affordance: quiet and focusable while empty, primary once a draft can be sent. */
   sendAction?: { onPress: () => void; isDisabled?: boolean; loading?: boolean; label?: string };
+  /**
+   * Replaces the send button while a response can be stopped: a quiet square button.
+   * Takes precedence over `sendAction` and `footer.right`. Remove it when there is nothing to stop.
+   */
+  stopAction?: { onPress: () => void; isDisabled?: boolean; /** Accessible name. Pass a translation for non-English UIs. @default "Stop response" */ label?: string };
   /** Compact rests on one line with its send action inline; tools and resize appear while editing. */
   size?: "default" | "compact";
   /** Keep tools visible for a draft outside the document, such as queued attachments. */
@@ -44,7 +50,15 @@ export function EditorComposer({
   const hasDocument = props.value ? hasContent(props.value) : draftHasContent;
   const canSend = (hasDraft || hasDocument) && !sendAction?.isDisabled;
   const expanded = !compact || focused || hasDraft || hasDocument;
-  const send = sendAction ? <Button
+  const send = stopAction ? <Button
+    variant="secondary"
+    size={compact ? "icon-sm" : "sm"}
+    aria-label={stopAction.label ?? "Stop response"}
+    disabled={stopAction.isDisabled}
+    onPress={stopAction.onPress}
+  >
+    <Square aria-hidden className="fill-current" />{!compact ? (stopAction.label ?? "Stop response") : null}
+  </Button> : sendAction ? <Button
     variant={compact && !canSend ? "ghost" : "primary"}
     size={compact ? "icon-sm" : "sm"}
     aria-label={sendAction.label ?? "Send comment"}

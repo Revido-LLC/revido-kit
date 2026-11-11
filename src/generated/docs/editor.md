@@ -172,6 +172,15 @@ import { EditorComposer } from "@revido-llc/kit/editor";
 <EditorComposer size="compact" aria-label="Comment" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} sendAction={{ onPress: send, loading: sending }} storageKey="record-comment-height" footer={{ left: <InternalOnly /> }} />
 ```
 
+### Composer with stop
+
+While a response is running the send button becomes a stop button.
+
+```tsx
+import { EditorComposer } from "@revido-llc/kit/editor";
+<EditorComposer size="compact" aria-label="Message" stopAction={{ onPress: () => {} }} />
+```
+
 ### Read-only with identity links and anchors
 
 ```tsx

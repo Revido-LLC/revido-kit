@@ -132,6 +132,26 @@ function updateUrl(patch) {
 // Independent row controls: helper.display({ id: "actions", header: "Actions", cell: ({ row }) => <Button onPress={() => inspect(row.original)}>Inspect</Button> })
 ```
 
+### Links and bold in cells
+
+Model- or user-written cell text with links and bold, rendered safely with InlineRichText.
+
+```tsx
+type ProjectRow = { id: string; project: string; health: string; keyRisk: string };
+const rows: ProjectRow[] = [
+  { id: "d-1", project: "[D-1](https://x.test/dash/deals/D-1)", health: "**on_track**", keyRisk: "~25–28% complete" },
+  { id: "d-2", project: "[D-2](https://x.test/dash/deals/D-2)", health: "**at_risk**", keyRisk: "[Review](https://x.test/risks/2) pending" },
+  { id: "d-3", project: "[D-3](https://x.test/dash/deals/D-3)", health: "Stable", keyRisk: "1. Core dependency" },
+];
+const helper = createDataTableColumnHelper<ProjectRow>();
+const columns = helper.columns([
+  helper.accessor("project", { header: "Project", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+  helper.accessor("health", { header: "Health", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+  helper.accessor("keyRisk", { header: "Key risk", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+]);
+<DataTable aria-label="Project health and risks" data={rows} columns={columns} />
+```
+
 ## Tokens
 
 - `--muted` — Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))

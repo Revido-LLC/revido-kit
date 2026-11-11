@@ -82,11 +82,12 @@ import { EditorAgentTarget } from "./agent-target";
 import { editorAgentDecorations } from "./agent-controller";
 
 // Cell alignment is read only as left/center/right/justify (from text-align or the align attribute), like paragraphs.
-const cellAlignment = {
+// TipTap's own `align` cell attribute is rendered into CSS too, so it gets the same validation.
+const cellAlignment = (key: "textAlign" | "align") => ({
   default: null,
   parseHTML: (element: HTMLElement) => elementAlignment({ style: element.getAttribute("style"), align: element.getAttribute("align") }),
-  renderHTML: (attrs: Record<string, unknown>) => (TEXT_ALIGNMENTS as readonly unknown[]).includes(attrs.textAlign) ? { style: `text-align: ${attrs.textAlign}` } : {},
-};
+  renderHTML: (attrs: Record<string, unknown>) => (TEXT_ALIGNMENTS as readonly unknown[]).includes(attrs[key]) ? { style: `text-align: ${attrs[key]}` } : {},
+});
 const pasteStyleOptions = (profile: ReturnType<typeof resolveEditorProfile>) => ({
   textStyle: allowsMark(profile, "textStyle"),
   alignment: profile.alignment !== false,
@@ -190,12 +191,12 @@ export function Editor(props: EditorProps) {
       TableRow,
       TableCell.extend({
         addAttributes() {
-          return { ...this.parent?.(), textAlign: cellAlignment };
+          return { ...this.parent?.(), textAlign: cellAlignment("textAlign"), align: cellAlignment("align") };
         },
       }),
       TableHeader.extend({
         addAttributes() {
-          return { ...this.parent?.(), textAlign: cellAlignment };
+          return { ...this.parent?.(), textAlign: cellAlignment("textAlign"), align: cellAlignment("align") };
         },
       }),
       TaskList,
@@ -298,6 +299,8 @@ export function Editor(props: EditorProps) {
         // HTML too deeply nested to read is pasted as its plain text.
         let html: string | undefined, unreadable = false;
         try { html = raw ? normalizePaste(raw) : raw; } catch { unreadable = true; }
+        // HTML with nothing readable (only scripts, styles or empty markup) is pasted as its plain text.
+        if (raw && html !== undefined && !html.replace(/<[^>]*>/g, "").trim() && !/<img\b/i.test(html)) { unreadable = true; html = undefined; }
         const plain = data.getData?.("text/plain") ?? "";
         const plainNeedsDegradation = unreadable || filesDisallowed || (!html && plain && ((policy.pasteRules ?? latest.current.inputRules ?? policy.inputRules) === false || hasDisallowedContent(fromMarkdown(plain), policy)));
         if (!html && !plainNeedsDegradation) return false;

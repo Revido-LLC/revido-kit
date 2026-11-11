@@ -165,7 +165,8 @@ export function textStyleCss(attrs: unknown): string {
   return entries.filter(([key]) => style[key]).map(([key, { css }]) => `${css}: ${style[key]}`).join("; ");
 }
 
-const declaration = (style: string | null | undefined, property: string) =>
+/** The raw value of a declaration in an inline `style` attribute. */
+export const declaration = (style: string | null | undefined, property: string) =>
   new RegExp(`(?:^|;)\\s*${property}\\s*:\\s*([^;]*)`, "i").exec(style ?? "")?.[1];
 
 // One shorthand token: a number (unambiguous grammar) with a unit, optionally followed by `/line-height`.
@@ -254,10 +255,12 @@ export function dropUnsafePresentation<T>(doc: T): T {
       }
     }
     let attrs = node.attrs;
-    if (typeof attrs === "object" && attrs !== null && own(attrs, "textAlign")) {
-      const align = (attrs as Record<string, unknown>).textAlign;
+    // `textAlign` (paragraphs, cells) and `align` (TipTap's table-cell alignment) are both rendered into CSS.
+    for (const key of ["textAlign", "align"]) {
+      if (typeof attrs !== "object" || attrs === null || !own(attrs, key)) continue;
+      const align = (attrs as Record<string, unknown>)[key];
       if (align != null && !(TEXT_ALIGNMENTS as readonly unknown[]).includes(align)) {
-        attrs = { ...attrs, textAlign: null };
+        attrs = { ...attrs, [key]: null };
         changed = true;
       }
     }

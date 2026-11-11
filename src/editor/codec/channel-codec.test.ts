@@ -419,7 +419,8 @@ describe("fromHtml containers and structure", () => {
     expect(validateRichDoc(doc).ok).toBe(true);
     expect(paragraphs(doc)).toEqual([["Title", null], ["Cell · Two", null], ["Logo", null]]);
     expect(walk(doc).find((node) => node.text === "Title")?.marks).toEqual([{ type: "bold" }]);
-    expect(walk(doc).find((node) => node.text === "Cell")?.marks).toEqual(expect.arrayContaining([{ type: "textStyle", attrs: { color: "#f00" } }, { type: "link", attrs: { href: "https://example.com" } }]));
+    // A link shows its own colour, not the cell's.
+    expect(walk(doc).find((node) => node.text === "Cell")?.marks).toEqual([{ type: "link", attrs: { href: "https://example.com" } }]);
     expect(walk(doc).find((node) => node.text === "Logo")?.marks).toEqual([{ type: "italic" }]);
   });
 

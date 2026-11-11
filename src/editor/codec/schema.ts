@@ -299,7 +299,9 @@ export function validateRichDoc(
       return "Invalid image metadata";
     if (type === "video" && !isValidVideoAttrs(attrs))
       return "Invalid video metadata";
-    if (attrs.textAlign != null && !["left", "center", "right", "justify"].includes(attrs.textAlign as string))
+    // `align` is TipTap's table-cell alignment; both are rendered into CSS, so both take only these values.
+    if ((attrs.textAlign != null && !["left", "center", "right", "justify"].includes(attrs.textAlign as string)) ||
+      (attrs.align != null && !["left", "center", "right", "justify"].includes(attrs.align as string)))
       return "Invalid text alignment";
     if (
       type === "reference" &&

@@ -208,4 +208,9 @@ describe("dropUnsafePresentation", () => {
     ] });
     expect(dropUnsafePresentation(doc.content[1])).toBe(doc.content[1]);
   });
+
+  it("drops an unsafe table-cell align attribute", () => {
+    const cell = { type: "tableCell", attrs: { align: "left; background-image: url(https://attacker.example/pixel.gif)", colspan: 1 }, content: [] };
+    expect(dropUnsafePresentation(cell)).toEqual({ ...cell, attrs: { align: null, colspan: 1 } });
+  });
 });

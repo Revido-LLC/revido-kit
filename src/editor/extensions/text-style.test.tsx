@@ -177,8 +177,9 @@ describe("Editor text style", () => {
     expect(nodes(json).map((node) => node.type)).not.toEqual(expect.arrayContaining(["heading", "table", "image", "horizontalRule"]));
     expect(json.content.map((node) => node.content?.map((child) => child.text).join(""))).toEqual(["start", "Title", "Cell · Two", "Logo", "end"]);
     expect(nodes(json).find((node) => node.text === "Title")?.marks).toEqual([{ type: "bold" }]);
-    expect(set(styleOf(json, "Cell")!)).toEqual({ color: "#f00" });
-    expect(nodes(json).find((node) => node.text === "Cell")?.marks?.map((mark) => mark.type).sort()).toEqual(["link", "textStyle"]);
+    // A link shows its own colour, not the cell's.
+    expect(styleOf(json, "Cell")).toBeUndefined();
+    expect(nodes(json).find((node) => node.text === "Cell")?.marks?.map((mark) => mark.type)).toEqual(["link"]);
     expect(nodes(json).find((node) => node.text === "Logo")?.marks).toEqual([{ type: "italic" }]);
   });
 
@@ -216,6 +217,22 @@ describe("Editor text style", () => {
     const { container } = render(<EditorReadOnly value={stored} />);
     expect(container).toHaveTextContent("Para");
     expect(container.querySelector("p")?.getAttribute("style") ?? "").not.toContain("text-align");
+  });
+
+  it("renders no CSS from an unsafe stored table-cell align attribute", () => {
+    const stored = { type: "doc", content: [{ type: "table", content: [{ type: "tableRow", content: [{ type: "tableCell", attrs: { align: "left; background-image: url(https://attacker.example/pixel.gif)" }, content: [{ type: "paragraph", content: [{ type: "text", text: "Cell" }] }] }] }] }] } as RichDoc;
+    render(<Editor aria-label="Reply" value={stored} />);
+    expect(textbox().innerHTML).not.toContain("attacker");
+    expect(validateRichDoc(instance().getJSON()).ok).toBe(true);
+  });
+
+  it("pastes the plain text when the HTML has no readable content or is over the limits", () => {
+    for (const html of ["<script>x</script><style>p{}</style>", `<p>${Array.from({ length: 1_000 }, (_, i) => `<b id=${i}>`).join("")}x${"<p>x".repeat(50)}`]) {
+      const { unmount } = render(<Editor aria-label="Reply" profile="email" />);
+      paste(html, "Plain fallback");
+      expect(textbox()).toHaveTextContent("Plain fallback");
+      unmount();
+    }
   });
 
   it("never crashes on stored attributes named like object members", () => {
@@ -306,6 +323,12 @@ describe("Editor paste and fromHtml parity", () => {
     "<pre>\ncode</pre><p>after</p>",
     "<p>One<p>Two<p>Three",
     '<b style="font-weight:normal;" id="docs-internal-guid-1"><p>Plain</p><p><b>Bold</b></p></b>',
+    '<p>Story text</p><noscript><img src="https://www.facebook.com/tr?id=1&amp;ev=PageView&amp;noscript=1" height="1" width="1"></noscript><p>More text</p>',
+    '<p>Chart: <svg viewBox="0 0 10 10"><title>Hidden</title><text x="0" y="5">Sales</text></svg> up</p>',
+    '<p><span style="font-weight:700">B</span> <span style="font-style:italic">I</span> <span style="font-weight:400">N</span></p><p style="font-weight:bold">Para</p>',
+    '<div style="background-color: rgb(255, 255, 255); color: #333"><p>Plain <a href="https://example.com">link</a> <span style="background-color: yellow">marked</span></p></div>',
+    "<xmp><b>raw</b></xmp><p>after xmp</p>",
+    "<p>Intro<table><tr><td>a</td><td>b</td></tr></table>Outro</p>",
   ];
   it.each(malformed)("reads malformed %s identically with the email profile", (html) => {
     const framed = `<p>start</p>${html}<p>end</p>`;
@@ -313,7 +336,8 @@ describe("Editor paste and fromHtml parity", () => {
     paste(framed, "");
     expect(runs(instance().getJSON() as RichDoc)).toEqual(runs(fromHtml(framed)));
   });
-  it.each([...malformed, '<p><span style="color: #f00">Red</span> <b>bold</b></p><table><tr><td>x<td>y</table><h2>Title</h2>'])("reads malformed %s identically with the WhatsApp profile", (html) => {
+  // WhatsApp turns a paste with links into plain text by design, so link cases are compared for email only.
+  it.each([...malformed.filter((html) => !html.includes("<a ")), '<p><span style="color: #f00">Red</span> <b>bold</b></p><table><tr><td>x<td>y</table><h2>Title</h2>'])("reads malformed %s identically with the WhatsApp profile", (html) => {
     const framed = `<p>start</p>${html}<p>end</p>`;
     render(<Editor aria-label="Reply" profile="whatsapp" />);
     paste(framed, "");

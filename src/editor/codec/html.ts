@@ -47,7 +47,9 @@ const EMAIL_READING = { textStyle: true, alignment: true, allowsNode: (type: str
  * row a paragraph with its cells separated by " · ", images their alt text and rules paragraph breaks.
  *
  * Call it inside try/catch: it throws a RangeError for input over 1,000,000 characters ("HTML exceeds the
- * 1,000,000-character limit"), elements nested deeper than 100 ("HTML is too deeply nested"), or a document
+ * 1,000,000-character limit"), more than 100,000 start tags, more than 500 formatting elements left open, more than
+ * 300,000 parsed nodes (see `HTML_LIMITS`, each with its own reason), elements nested deeper than 100 ("HTML is too
+ * deeply nested"), or a document
  * `validateRichDoc` would refuse ("HTML cannot be stored: …", for example over 100,000 nodes). Links beyond 200 keep
  * their text. Whatever it returns passes `validateRichDoc`.
  */

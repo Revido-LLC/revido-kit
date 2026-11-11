@@ -90,6 +90,13 @@ describe("validateRichDoc text style and alignment", () => {
     expect(validateRichDoc(cell("middle"))).toEqual({ ok: false, reason: "Invalid text alignment" });
   });
 
+  it("refuses a table-cell align attribute outside left, center, right and justify", () => {
+    const cell = (align: unknown) => ({ type: "doc", content: [{ type: "table", content: [{ type: "tableRow", content: [{ type: "tableCell", attrs: { align }, content: [{ type: "paragraph", content: [{ type: "text", text: "Cell" }] }] }] }] }] });
+    expect(validateRichDoc(cell("left; background-image: url(https://attacker.example/pixel.gif)"))).toEqual({ ok: false, reason: "Invalid text alignment" });
+    expect(validateRichDoc(cell("right")).ok).toBe(true);
+    expect(validateRichDoc(cell(null)).ok).toBe(true);
+  });
+
   it("names the node limit apart from nesting and cycles", () => {
     const many = { type: "doc", content: Array.from({ length: 50_001 }, () => ({ type: "paragraph", content: [{ type: "text", text: "x" }] })) };
     expect(validateRichDoc(many)).toEqual({ ok: false, reason: "Document has more than 100,000 nodes" });

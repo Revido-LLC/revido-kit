@@ -87,4 +87,52 @@ describe("fromHtml reads malformed HTML like a browser", () => {
     expect(() => fromHtml(`${"<div>".repeat(101)}x`)).toThrow(new RangeError("HTML is too deeply nested"));
     expect(() => fromHtml("<p>x</p>".repeat(50_001))).toThrow(new RangeError("HTML cannot be stored: Document has more than 100,000 nodes"));
   });
+
+  it("never shows noscript content or its tracking links", () => {
+    const doc = read('<p>Story text</p><noscript><img src="https://www.facebook.com/tr?id=1&amp;ev=PageView&amp;noscript=1" height="1" width="1" style="display:none"></noscript><p>More text</p>');
+    expect(paragraphs(doc)).toEqual(["Story text", "More text"]);
+    expect(JSON.stringify(doc)).not.toContain("facebook");
+  });
+
+  it("keeps the text inside SVG and MathML", () => {
+    expect(paragraphs(read('<p>Chart: <svg viewBox="0 0 10 10"><title>Hidden title</title><text x="0" y="5">Sales</text><style>text{fill:red}</style></svg> up</p><p><math><mi>x</mi><mo>=</mo><mn>2</mn></math></p>'))).toEqual(["Chart: Sales up", "x=2"]);
+  });
+
+  it("reads CSS-only bold, italic, underline and strike-through like the tags", () => {
+    const doc = read('<p><span style="font-weight:700">B</span><span style="font-weight: bold">B2</span><span style="font-style:italic">I</span><span style="text-decoration:underline">U</span><span style="text-decoration-line: line-through">S</span><span style="font-weight:400">N</span></p><p style="font-weight:bold">Para</p>');
+    const marksOf = (text: string) => walk(doc).find((node) => node.text === text)?.marks?.map((mark) => mark.type).sort();
+    expect(marksOf("B")).toEqual(["bold"]);
+    expect(marksOf("B2")).toEqual(["bold"]);
+    expect(marksOf("I")).toEqual(["italic"]);
+    expect(marksOf("U")).toEqual(["underline"]);
+    expect(marksOf("S")).toEqual(["strike"]);
+    expect(marksOf("N")).toBeUndefined();
+    expect(marksOf("Para")).toEqual(["bold"]);
+  });
+
+  it("takes a highlight only from an inline element, and keeps a link's own colour", () => {
+    const doc = read('<div style="background-color: rgb(255, 255, 255); color: #333"><p>Plain <a href="https://example.com">link</a> <span style="background-color: yellow">marked</span> <a href="https://example.com" style="color: #0563c1">blue</a></p></div>');
+    const styleOf = (text: string) => walk(doc).find((node) => node.text === text)?.marks?.find((mark) => mark.type === "textStyle")?.attrs;
+    expect(styleOf("Plain ")).toEqual({ color: "#333" });
+    expect(styleOf("link")).toBeUndefined();
+    expect(styleOf("marked")).toEqual({ color: "#333", backgroundColor: "#ffff00" });
+    expect(styleOf("blue")).toEqual({ color: "#0563c1" });
+  });
+
+  it("reads xmp and plaintext as preformatted text", () => {
+    expect(read("<xmp><b>raw</b></xmp><p>after</p>").content[0]).toEqual({ type: "codeBlock", content: [{ type: "text", text: "<b>raw</b>" }] });
+    expect(paragraphs(read("<p>before</p><plaintext><p>all raw"))).toEqual(["before", "<p>all raw"]);
+  });
+
+  it("adds no empty paragraph after a table inside a paragraph (quirks mode)", () => {
+    expect(paragraphs(read("<p>Intro<table><tr><td>a</td><td>b</td></tr></table>Outro</p>"))).toEqual(["Intro", "a · b", "Outro"]);
+  });
+});
+
+describe("serializeHtml round trip", () => {
+  it("keeps a leading blank line in <pre> through paste serialization", async () => {
+    const { readHtml, serializeHtml } = await import("./html-reader");
+    const html = serializeHtml(readHtml("<pre>\n\nfirst line after a blank</pre>", { textStyle: true, alignment: true }));
+    expect(fromHtml(html).content[0]).toEqual({ type: "codeBlock", content: [{ type: "text", text: "\nfirst line after a blank" }] });
+  });
 });

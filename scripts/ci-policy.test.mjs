@@ -18,7 +18,7 @@ test('event classification rejects privileged unknown events and isolates forks'
 });
 test('forks use a credential-free hosted runner and required checks include failures', () => {
   const fork = job('fork-package');
-  assert.match(fork,/runs-on: ubuntu-latest/);
+  assert.match(fork,/runs-on: ubuntu-24\.04/);
   assert.match(fork,/if: github.event_name == 'pull_request'/);
   assert.match(job('package'),/if: github.event_name == 'push'/);
   assert.match(job('package-contract'),/github.event_name == 'push'/);
@@ -35,7 +35,7 @@ test('forks use a credential-free hosted runner and required checks include fail
 });
 test('site checks run on an isolated hosted runner and gate Kit checks', () => {
   const site = job('site');
-  assert.match(site,/runs-on: ubuntu-latest/);
+  assert.match(site,/runs-on: ubuntu-24\.04/);
   assert.match(site,/persist-credentials: false/);
   assert.doesNotMatch(site,/secrets\.|environment:|id-token:|boat|celesto/);
   assert.match(site,/pnpm install --frozen-lockfile/);

@@ -129,6 +129,24 @@ describe("fromHtml reads malformed HTML like a browser", () => {
   });
 });
 
+describe("fromHtml reads styles and preformatted text precisely", () => {
+  it("lets the last declaration win", () => {
+    const doc = read('<p><span style="color: red; color: blue">x</span></p>');
+    expect(walk(doc).find((node) => node.text === "x")?.marks).toEqual([{ type: "textStyle", attrs: { color: "#0000ff" } }]);
+  });
+
+  it("reads <listing> like <pre>, keeping its markup's text", () => {
+    expect(read("<listing><b>bold</b> rest</listing>").content[0]).toEqual({ type: "codeBlock", content: [{ type: "text", text: "bold rest" }] });
+  });
+
+  it("keeps a table cell's and row's CSS bold in the flattened row", () => {
+    const doc = read('<table><tr><td style="font-weight:700">Total</td><td>9</td></tr><tr style="font-style:italic"><td>Note</td></tr></table>');
+    expect(walk(doc).find((node) => node.text === "Total")?.marks).toEqual([{ type: "bold" }]);
+    expect(walk(doc).find((node) => node.text === "9")?.marks).toBeUndefined();
+    expect(walk(doc).find((node) => node.text === "Note")?.marks).toEqual([{ type: "italic" }]);
+  });
+});
+
 describe("serializeHtml round trip", () => {
   it("keeps a leading blank line in <pre> through paste serialization", async () => {
     const { readHtml, serializeHtml } = await import("./html-reader");

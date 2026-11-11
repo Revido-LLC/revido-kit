@@ -107,14 +107,14 @@ export function fromHtml(html: string): RichDoc {
     for (const node of list) {
       if (!isBlock(node)) { pending.push(node); continue; }
       flush();
-      if (!blockTags.has(node.tag)) { out.push(...blocks(node.children, marked(marks, node))); continue; }
+      if (!blockTags.has(node.tag)) { for (const block of blocks(node.children, marked(marks, node))) out.push(block); continue; }
       if (node.tag === "ul" || node.tag === "ol") {
         // Items, a list nested directly in the list (Gmail) joining the item before it, and other content as an item.
         const items: RichNode[][] = [];
         for (const child of node.children) {
           if (isOutText(child)) { if (child.text.trim()) items.push([paragraph(null, inline([child], marks))]); continue; }
           if (child.tag === "li") items.push(blocks(child.children, marks));
-          else if ((child.tag === "ul" || child.tag === "ol") && items.length) items[items.length - 1]!.push(...blocks([child], marks));
+          else if ((child.tag === "ul" || child.tag === "ol") && items.length) for (const block of blocks([child], marks)) items[items.length - 1]!.push(block);
           else { const content = blocks([child], marks); if (content.length) items.push(content); }
         }
         if (items.length) {
@@ -126,7 +126,7 @@ export function fromHtml(html: string): RichDoc {
         const code = node.children.map((child) => isOutText(child) ? child.text : child.tag === "br" ? "\n" : textOf(child)).join("");
         out.push({ type: "codeBlock", ...(code ? { content: [{ type: "text", text: code }] } : {}) });
       } else if (node.tag === "p" && !node.children.some(isBlock)) out.push(paragraph(node, inline(node.children, marks)));
-      else out.push(...blocks(node.children, marks));
+      else for (const block of blocks(node.children, marks)) out.push(block);
     }
     flush();
     return out;

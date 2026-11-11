@@ -165,9 +165,12 @@ export function textStyleCss(attrs: unknown): string {
   return entries.filter(([key]) => style[key]).map(([key, { css }]) => `${css}: ${style[key]}`).join("; ");
 }
 
-/** The raw value of a declaration in an inline `style` attribute. */
-export const declaration = (style: string | null | undefined, property: string) =>
-  new RegExp(`(?:^|;)\\s*${property}\\s*:\\s*([^;]*)`, "i").exec(style ?? "")?.[1];
+/** The raw value of a declaration in an inline `style` attribute; the last one wins, as in CSS. */
+export const declaration = (style: string | null | undefined, property: string) => {
+  let value: string | undefined;
+  for (const match of (style ?? "").matchAll(new RegExp(`(?:^|;)\\s*${property}\\s*:\\s*([^;]*)`, "gi"))) value = match[1];
+  return value;
+};
 
 // One shorthand token: a number (unambiguous grammar) with a unit, optionally followed by `/line-height`.
 const SIZE_TOKEN = /^((?:\d+(?:\.\d+)?|\.\d+)[a-z%]+)(\/.*)?$/i;

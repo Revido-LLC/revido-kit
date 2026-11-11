@@ -34,6 +34,8 @@ describe("normalizePastedHtml in linear time", { timeout: 60_000 }, () => {
   // while parsing (RangeError), costing no more than reading plain text of the same length.
   it.each([
     ["1,000 distinct unclosed <b> across 5,000 paragraphs", `<p>${Array.from({ length: 1_000 }, (_, i) => `<b id=${i}>`).join("")}x${"<p>x".repeat(5_000)}`],
+    ["misnested <b> around nine divs, 9,500 times", `${"<b>" + "<div>".repeat(9) + "</b>"}`.repeat(9_500)],
+    ["templates with spans", "<template><span>".repeat(5_000)],
     ["90 distinct <b> re-opened in 50,000 paragraphs", `<p>${Array.from({ length: 90 }, (_, i) => `<b id=${i}>`).join("")}x${"<p>x".repeat(50_000)}`],
     ["<b><div>x</b> repeated 50,000 times", "<b><div>x</b>".repeat(50_000)],
   ])("refuses %s quickly", (_, html) => {
@@ -64,6 +66,16 @@ describe("normalizePastedHtml in linear time", { timeout: 60_000 }, () => {
     const ordinary = "<p>x</p>".repeat(Math.ceil(html.length / 8));
     const baseline = Math.max(Math.min(parseTime(html), parseTime(html)), timed(ordinary));
     expect(timed(html)).toBeLessThan(baseline * 4 + 20);
+  });
+
+  it("reads 40,000 body tags with attributes in linear time", () => {
+    const html = Array.from({ length: 40_000 }, (_, i) => `<body a${i}>`).join("") + "<p>x</p>";
+    const ordinary = "<p>x</p>".repeat(Math.ceil(html.length / 8));
+    expect(timed(html)).toBeLessThan(timed(ordinary) * 4 + 20);
+  });
+
+  it("applies the 1,000,000-character limit to a paste", () => {
+    expect(() => normalizePastedHtml(`<p>${"x".repeat(1_000_000)}</p>`, options)).toThrow(new RangeError("HTML exceeds the 1,000,000-character limit"));
   });
 
   it("flattens a deeply nested cell into one row with a line per block", () => {

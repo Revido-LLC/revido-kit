@@ -11602,7 +11602,10 @@
         "MessagePreview",
         "ListRowButton"
       ],
-      "subcomponents": [],
+      "subcomponents": [
+        "ReviewValues",
+        "ReviewSummaryButton"
+      ],
       "controls": {},
       "hasPlayground": false,
       "hasPreview": true,

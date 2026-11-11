@@ -15527,6 +15527,152 @@
       ],
       "description": "Source, prepared content and explicit action aligned in a responsive review row."
     },
+    "ReviewSummaryButton": {
+      "type": "object",
+      "properties": {
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "primary",
+                "secondary",
+                "outline",
+                "ghost",
+                "danger",
+                "link"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "icon-xs",
+                "icon-sm",
+                "icon",
+                "icon-lg"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "asChild": {
+          "type": "boolean",
+          "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."
+        },
+        "href": {
+          "type": "string",
+          "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
+        },
+        "loading": {
+          "type": "boolean",
+          "description": "Shows a spinner, keeps the width, and blocks presses."
+        },
+        "disabledReason": {
+          "type": "string",
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "form": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "submit",
+            "reset",
+            "button"
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "Multiline prepared content opener. A control-shaped focus/hover surface, separate from the commit action."
+    },
+    "ReviewValues": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "emphasis": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "items"
+      ],
+      "description": "Consumer-formatted values. No arithmetic, parsing, currencies or approval logic live here."
+    },
     "SearchField": {
       "type": "object",
       "properties": {

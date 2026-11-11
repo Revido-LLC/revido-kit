@@ -929,6 +929,20 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 
+## ReviewSummaryButton
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressStart.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressStart` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressEnd.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressEnd` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## ReviewValues
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
 ## SearchField
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

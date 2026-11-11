@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { ReviewRow } from "@revido-llc/kit";`
+- Import: `import { ReviewRow, ReviewValues, ReviewSummaryButton } from "@revido-llc/kit";`
 - Live docs: /design/components/review-row
 
 Review a prepared action beside its source. Container width, not device width, determines the layout.

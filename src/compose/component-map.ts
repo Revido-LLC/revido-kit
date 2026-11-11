@@ -1,4 +1,4 @@
-import { ReviewRow, ReviewValues } from "../components/review-row/review-row";
+import { ReviewRow, ReviewSummaryButton, ReviewValues } from "../components/review-row/review-row";
 import { ResponsivePanel } from "../components/responsive-panel/responsive-panel";
 import { CommandTrigger } from "../components/command/command-trigger";
 import { MessagePreview } from "../components/message-preview/message-preview";
@@ -150,7 +150,7 @@ export const componentMap: ComponentMap = Object.freeze({
   Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup,
   StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
   TabList, TabPanel, Tabs, TextField, Textarea,
-  CommandTrigger, MessagePreview, ListRowButton, ResponsivePanel, ReviewRow, ReviewValues,
+  CommandTrigger, MessagePreview, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
   ChatMessageActions, ChatReactionPicker, ChatReplyPreview, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatThread, ChatUnreadDivider,
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,

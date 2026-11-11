@@ -3,6 +3,7 @@
 import { createKitMessageFormatter, type KitMessageFormatter } from "../lib/messages";
 import { useKitMessages } from "../providers/kit-messages";
 import type { Editor } from "@tiptap/core";
+import { useRef } from "react";
 import { Bold, Italic, Underline, Strikethrough, Code, List, ListOrdered, Quote, Link, Undo, Redo, RemoveFormatting, AlignLeft, AlignCenter, AlignRight, AlignJustify } from "lucide-react";
 import { Toolbar } from "../components/toolbar/toolbar";
 import { Button } from "../components/button/button";
@@ -45,8 +46,20 @@ const options = (current: unknown, presets: readonly string[], label: string) =>
 export function TextStyleControls({ editor, isDisabled }: { editor: Editor; isDisabled?: boolean }) {
   const t = useKitMessages();
   const style = editor.getAttributes("textStyle") as Record<string, unknown>;
-  // After the popover restores focus to its trigger, move it back to the editor; the stored colour stays for typing.
-  const refocus = (isOpen: boolean) => { if (!isOpen && !isDisabled) setTimeout(() => { if (!editor.isDestroyed) editor.commands.focus(); }, 0); };
+  // Closing after a pick returns focus to the text so typing continues in the new colour; closing without one (Escape)
+  // leaves focus on the picker's trigger, where the popover restores it.
+  const picked = useRef(false);
+  const onOpenChange = (isOpen: boolean) => {
+    if (isOpen) { picked.current = false; return; }
+    if (!picked.current || isDisabled) return;
+    picked.current = false;
+    setTimeout(() => { if (!editor.isDestroyed) editor.commands.focus(); }, 0);
+  };
+  const pickColor = (key: "color" | "backgroundColor") => (value: string) => {
+    if (isDisabled) return;
+    picked.current = true;
+    editor.chain().setTextStyle({ [key]: value }).run();
+  };
   const pick = (key: "fontFamily" | "fontSize") => (value: unknown) => {
     if (value == null) return;
     editor.chain().focus().setTextStyle({ [key]: value === DEFAULT ? null : String(value) }).run();
@@ -55,8 +68,8 @@ export function TextStyleControls({ editor, isDisabled }: { editor: Editor; isDi
     <Select aria-label={t("Font")} size="compact" className="w-32" isDisabled={isDisabled} selectedKey={typeof style.fontFamily === "string" && style.fontFamily ? style.fontFamily : DEFAULT} items={options(style.fontFamily, FONT_FAMILY_PRESETS, t("Default"))} onSelectionChange={pick("fontFamily")} />
     <Select aria-label={t("Font size")} size="compact" className="w-20" isDisabled={isDisabled} selectedKey={typeof style.fontSize === "string" && style.fontSize ? style.fontSize : DEFAULT} items={options(style.fontSize, FONT_SIZE_PRESETS, t("Default"))} onSelectionChange={pick("fontSize")} />
     {/* Picking keeps the picker open (dragging sends many values); focus returns to the text when it closes. */}
-    <ColorPicker aria-label={t("Text color")} className="size-7" isDisabled={isDisabled} onOpenChange={refocus} value={hex(style.color, "#000000")} onChange={(color) => { if (!isDisabled) editor.chain().setTextStyle({ color }).run(); }} />
-    <ColorPicker aria-label={t("Highlight color")} className="size-7" isDisabled={isDisabled} onOpenChange={refocus} value={hex(style.backgroundColor, "#FFFFFF")} onChange={(backgroundColor) => { if (!isDisabled) editor.chain().setTextStyle({ backgroundColor }).run(); }} />
+    <ColorPicker aria-label={t("Text color")} className="size-7" isDisabled={isDisabled} onOpenChange={onOpenChange} value={hex(style.color, "#000000")} onChange={pickColor("color")} />
+    <ColorPicker aria-label={t("Highlight color")} className="size-7" isDisabled={isDisabled} onOpenChange={onOpenChange} value={hex(style.backgroundColor, "#FFFFFF")} onChange={pickColor("backgroundColor")} />
   </>;
 }
 /** Persistent formatting controls using Kit's React Aria roving-focus toolbar and tooltips. */

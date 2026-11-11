@@ -152,6 +152,20 @@ describe("Editor text style", () => {
     expect(nodes(json).some((node) => node.type === "bulletList")).toBe(true);
   });
 
+  it.each([
+    '<meta charset="utf-8"><p>One</p><p>Two</p><br class="Apple-interchange-newline">',
+    '<meta charset="utf-8"><div><p>One</p><p>Two</p><br class="Apple-interchange-newline"></div>',
+    '<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-1234"><p>One</p><p>Two</p></b><br class="Apple-interchange-newline">',
+  ])("adds no empty paragraph for the trailing line break browsers add: %s", (html) => {
+    for (const profile of ["email", undefined] as const) {
+      const { unmount } = render(<Editor aria-label="Reply" profile={profile} defaultMarkdown="Hello" />);
+      act(() => { instance().commands.setTextSelection(instance().state.doc.content.size - 1); });
+      paste(html, "One\nTwo");
+      expect((instance().getJSON() as RichDoc).content.map((node) => node.content?.map((child) => child.text ?? "").join("") ?? "")).toEqual(["HelloOne", "Two"]);
+      unmount();
+    }
+  });
+
   it("keeps the text and inline formatting of pasted headings, table cells, images and rules in the email profile", () => {
     const onChange = vi.fn();
     render(<Editor aria-label="Reply" profile="email" onChange={onChange} />);
@@ -160,7 +174,7 @@ describe("Editor text style", () => {
     const json = onChange.mock.lastCall?.[0].json as RichDoc;
     expect(validateRichDoc(json).ok).toBe(true);
     expect(nodes(json).map((node) => node.type)).not.toEqual(expect.arrayContaining(["heading", "table", "image", "horizontalRule"]));
-    expect(json.content.map((node) => node.content?.map((child) => child.text).join(""))).toEqual(["start", "Title", "Cell", "Two", "Logo", "end"]);
+    expect(json.content.map((node) => node.content?.map((child) => child.text).join(""))).toEqual(["start", "Title", "Cell · Two", "Logo", "end"]);
     expect(nodes(json).find((node) => node.text === "Title")?.marks).toEqual([{ type: "bold" }]);
     expect(set(styleOf(json, "Cell")!)).toEqual({ color: "#f00" });
     expect(nodes(json).find((node) => node.text === "Cell")?.marks?.map((mark) => mark.type).sort()).toEqual(["link", "textStyle"]);
@@ -192,9 +206,31 @@ describe("Editor text style", () => {
 
 // The editor's paste and the server's fromHtml must read the same HTML the same way.
 describe("Editor paste and fromHtml parity", () => {
-  const runs = (doc: RichDoc) => doc.content.flatMap((block) => nodes({ type: "doc", content: [block] })
-    .filter((node) => node.type === "text" && node.text?.trim())
-    .map((node) => ({ text: node.text!.trim(), align: block.attrs?.textAlign ?? null, style: set(node.marks?.find((mark) => mark.type === "textStyle")?.attrs ?? {}) })));
+  // The block structure: every text block in order with its container path, alignment and marked runs. Adjacent runs
+  // with the same marks are merged and whitespace is collapsed, so only real differences (merged or split paragraphs,
+  // lost or extra marks and styles) fail the comparison. Empty blocks are left out.
+  const signature = (marks: RichMark[] = []) => marks.map((mark) => mark.type === "textStyle" ? `textStyle${JSON.stringify(Object.entries(set(mark.attrs ?? {})).sort())}` : mark.type === "link" ? `link:${String(mark.attrs?.href)}` : mark.type).sort().join("+");
+  const runs = (doc: RichDoc) => {
+    const out: { path: string; align: unknown; runs: [string, string][] }[] = [];
+    const visit = (node: RichNode, path: string[]) => {
+      if (node.type === "paragraph" || node.type === "heading") {
+        const merged: [string, string][] = [];
+        for (const child of node.content ?? []) {
+          const [text, marks] = child.type === "hardBreak" ? ["\n", ""] : [child.text ?? "", signature(child.marks)];
+          const last = merged.at(-1);
+          if (last && last[1] === marks) last[0] += text; else merged.push([text, marks]);
+        }
+        const cleaned = merged.map(([text, marks]) => [text.replace(/[ \t\r]+/g, " ").replace(/ ?\n ?/g, "\n"), marks] as [string, string]);
+        if (cleaned.length) { cleaned[0]![0] = cleaned[0]![0].trimStart(); cleaned.at(-1)![0] = cleaned.at(-1)![0].trimEnd(); }
+        const content = cleaned.filter(([text]) => text);
+        if (content.length) out.push({ path: path.join(">"), align: node.attrs?.textAlign ?? null, runs: content });
+        return;
+      }
+      for (const child of node.content ?? []) visit(child, [...path, node.type]);
+    };
+    for (const node of doc.content) visit(node, []);
+    return out;
+  };
   it.each([
     '<p><span style="color:#1F497D">Ana <b style="color: rgb(192,0,0)">Silva</b></span></p>',
     '<p><a href="https://example.com" style="color:#0563C1">Site</a> after</p>',
@@ -209,6 +245,13 @@ describe("Editor paste and fromHtml parity", () => {
     '<span style="color: #f00"><p>Wrapped A</p><p>Wrapped B</p></span>',
     '<p><span style="mso-highlight: yellow; background: yellow">Marked</span> <span style="font: italic 11pt/1.2 Calibri, sans-serif">Shorthand</span></p>',
     '<h2><strong>Heading</strong></h2><table><tbody><tr><td style="color: #f00"><a href="https://example.com">Cell</a></td><td>Two</td></tr></tbody></table><p><em><img src="x.png" alt="Logo"></em></p>',
+    '<span>Before<hr>After</span>',
+    '<b>Bold before<hr>Bold after</b>',
+    '<p>One<p>Two<p>Three</p>',
+    '<p>Para before<hr>Para after</p>',
+    '<p><img alt="<head>">After <span title="<script>">kept</span></p>',
+    '<table style="color: navy"><tr><th>Name</th><th>Qty</th></tr><tr><td> Apples </td><td><b>3</b></td></tr><tr><td><img alt="Logo"><img alt="Banner"></td><td><p>Ana</p><p style="font-size: 9pt">Sales</p><table><tr><td>Inner</td><td>Cell</td></tr></table></td></tr></table>',
+    '<p><img alt="One"><img alt="Two"></p>',
   ])("reads %s identically", (html) => {
     // Plain first and last paragraphs: ProseMirror merges the open ends of a paste into the paragraph at the caret.
     const framed = `<p>start</p>${html}<p>end</p>`;
@@ -216,6 +259,16 @@ describe("Editor paste and fromHtml parity", () => {
     paste(framed, "");
     expect(runs(instance().getJSON() as RichDoc)).toEqual(runs(fromHtml(framed)));
     expect(runs(fromHtml(framed)).length).toBeGreaterThan(2);
+  });
+
+  it.each([
+    '<html><head><meta charset="utf-8"><p>start</p><p>Hello</p><p>end</p></html>',
+    "<title>Title</title><p>start</p><p>A</p><p>end</p>",
+  ])("reads the document %s like fromHtml", (html) => {
+    render(<Editor aria-label="Reply" profile="email" />);
+    paste(html, "");
+    expect(runs(instance().getJSON() as RichDoc)).toEqual(runs(fromHtml(html)));
+    expect(textbox()).not.toHaveTextContent("Title");
   });
 
   it("applies the body style of a full HTML document like fromHtml", () => {
@@ -295,6 +348,7 @@ describe("Editor text style toolbar", () => {
     render(<Editor aria-label="Reply" toolbar profile="email" defaultMarkdown="Hello" />);
     const editor = instance();
     act(() => { editor.commands.focus("end"); });
+    await waitFor(() => expect(editor.view.hasFocus()).toBe(true));
     fireEvent.click(within(screen.getByRole("toolbar", { name: "Editor formatting" })).getByRole("button", { name: "Text color" }));
     const hex = await screen.findByRole("textbox", { name: "Hex" });
     act(() => hex.focus());
@@ -307,6 +361,24 @@ describe("Editor text style toolbar", () => {
     const json = editor.getJSON() as RichDoc;
     expect(styleOf(json, "Hello")).toBeUndefined();
     expect(set(styleOf(json, "world")!)).toEqual({ color: "#c00000" });
+  });
+
+  it("leaves focus on the picker's trigger when it closes without a pick", async () => {
+    render(<Editor aria-label="Reply" toolbar profile="email" defaultMarkdown="Hello" />);
+    const editor = instance();
+    act(() => { editor.commands.focus("end"); });
+    // TipTap focuses on the next frame; let that land before moving focus to the trigger.
+    await waitFor(() => expect(editor.view.hasFocus()).toBe(true));
+    const trigger = within(screen.getByRole("toolbar", { name: "Editor formatting" })).getByRole("button", { name: "Highlight color" });
+    act(() => trigger.focus());
+    fireEvent.click(trigger);
+    const hex = await screen.findByRole("textbox", { name: "Hex" });
+    act(() => hex.focus());
+    fireEvent.keyDown(hex, { key: "Escape" });
+    await waitFor(() => expect(document.activeElement).toBe(trigger));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(document.activeElement).toBe(trigger);
+    expect(styleOf(editor.getJSON() as RichDoc, "Hello")).toBeUndefined();
   });
 
   it("disables every text style control with the editor", () => {

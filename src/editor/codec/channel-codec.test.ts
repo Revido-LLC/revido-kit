@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { fromHtml, fromWhatsAppMarkup, toHtml, toWhatsAppMarkup } from "./index";
 import { fromMarkdown } from "./from-markdown";
 import { toMarkdown } from "./to-markdown";
+import fixtures from "./fixtures/heedbox-8-text-color.json";
 import { validateRichDoc, type RichDoc, type RichMark, type RichNode } from "./schema";
 
 const text = (value: string, marks?: RichMark[]): RichNode => ({ type: "text", text: value, ...(marks?.length ? { marks } : {}) });
@@ -350,6 +351,7 @@ describe("email alignment", () => {
 
 describe("fromHtml block styles", () => {
   const styleOf = (doc: RichDoc, value: string) => walk(doc).find((node) => node.text?.includes(value))?.marks?.find((mark) => mark.type === "textStyle")?.attrs;
+  const paragraphs = (doc: RichDoc) => doc.content.map((node) => [plainText({ type: "doc", content: [node] }), node.attrs?.textAlign ?? null]);
 
   it("carries an Outlook on the web block style down to its text", () => {
     const doc = fromHtml('<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">Kind regards,<br>Ana</div>');
@@ -369,7 +371,7 @@ describe("fromHtml block styles", () => {
     const doc = fromHtml('<table><tbody><tr><td style="font-family:Georgia; color: navy">Name</td><td><span style="font-size: 9pt">Title</span></td></tr></tbody></table>');
     expect(styleOf(doc, "Name")).toEqual({ fontFamily: "Georgia", color: "#000080" });
     expect(styleOf(doc, "Title")).toEqual({ fontSize: "9pt" });
-    expect(doc.content.map((node) => node.type)).toEqual(["paragraph", "paragraph"]);
+    expect(paragraphs(doc)).toEqual([["Name · Title", null]]);
   });
 
   it("keeps block styles in lists and lets an inline value override them", () => {
@@ -415,7 +417,7 @@ describe("fromHtml containers and structure", () => {
   it("keeps the text and inline formatting of headings, table cells and image alt text", () => {
     const doc = fromHtml('<h2><strong>Title</strong></h2><table><tbody><tr><td style="color: #f00"><a href="https://example.com">Cell</a></td><td>Two</td></tr></tbody></table><p><em><img src="x.png" alt="Logo"></em></p>');
     expect(validateRichDoc(doc).ok).toBe(true);
-    expect(paragraphs(doc)).toEqual([["Title", null], ["Cell", null], ["Two", null], ["Logo", null]]);
+    expect(paragraphs(doc)).toEqual([["Title", null], ["Cell · Two", null], ["Logo", null]]);
     expect(walk(doc).find((node) => node.text === "Title")?.marks).toEqual([{ type: "bold" }]);
     expect(walk(doc).find((node) => node.text === "Cell")?.marks).toEqual([{ type: "textStyle", attrs: { color: "#f00" } }, { type: "link", attrs: { href: "https://example.com" } }]);
     expect(walk(doc).find((node) => node.text === "Logo")?.marks).toEqual([{ type: "italic" }]);
@@ -431,5 +433,87 @@ describe("fromHtml containers and structure", () => {
 describe("fromHtml document head", () => {
   it("drops a head whose end tag is omitted, keeping the body", () => {
     expect(plainText(fromHtml("<html><head><meta charset=utf-8><title>T</title><body><p>Body</p></body></html>"))).toBe("Body");
+  });
+});
+
+describe("fromHtml document structure like a browser", () => {
+  const paragraphs = (doc: RichDoc) => doc.content.map((node) => walk({ type: "doc", content: [node] }).map((child) => child.type === "hardBreak" ? "\n" : child.text ?? "").join(""));
+
+  it("keeps the document when the head's end tag and the body's start tag are both omitted", () => {
+    expect(paragraphs(fromHtml('<html><head><meta charset="utf-8"><p>start</p><p>Hello</p><p>end</p></html>'))).toEqual(["start", "Hello", "end"]);
+    expect(paragraphs(fromHtml('<head><title>Title</title><link rel="x">Loose text<p>After</p>'))).toEqual(["Loose text", "After"]);
+  });
+
+  it("never reads markup inside attribute values", () => {
+    expect(paragraphs(fromHtml('<p><img alt="<head>">After <span title="<script>">kept</span> <a href="https://example.com" title="<!--">link</a></p><p>end</p>'))).toEqual(["<head>After kept link", "end"]);
+  });
+
+  it("closes open paragraphs and headings like a browser", () => {
+    expect(paragraphs(fromHtml("<p>One<p>Two<p>end</p>"))).toEqual(["One", "Two", "end"]);
+    expect(paragraphs(fromHtml("<p>Before<hr>After</p>"))).toEqual(["Before", "After"]);
+    expect(paragraphs(fromHtml("<p>Para<div>Block</div>"))).toEqual(["Para", "Block"]);
+    expect(paragraphs(fromHtml("<h1>One<h2>Two</h2>"))).toEqual(["One", "Two"]);
+    expect(fromHtml("<ul><li>One<li>Two</ul>").content[0]?.content).toHaveLength(2);
+  });
+
+  it("drops a title anywhere", () => {
+    expect(paragraphs(fromHtml("<title>Title</title><p>A</p>"))).toEqual(["A"]);
+  });
+
+  it("splits an inline wrapper around a rule", () => {
+    expect(paragraphs(fromHtml("<span>Before<hr>After</span>"))).toEqual(["Before", "After"]);
+    const bold = fromHtml("<b>Before<hr>After</b>");
+    expect(paragraphs(bold)).toEqual(["Before", "After"]);
+    expect(walk(bold).filter((node) => node.type === "text").every((node) => node.marks?.some((mark) => mark.type === "bold"))).toBe(true);
+  });
+
+  it("keeps one paragraph per table row with cells separated by ' · ', cell blocks becoming line breaks", () => {
+    const doc = fromHtml('<table><tr><th>Name</th><th>Qty</th></tr><tr><td> Apples </td><td><b>3</b></td></tr><tr><td><img alt="Logo"><img alt="Banner"></td><td><p>Ana</p><p>Sales</p><table><tr><td>Inner</td><td>Cell</td></tr></table></td></tr></table>');
+    expect(validateRichDoc(doc).ok).toBe(true);
+    expect(paragraphs(doc)).toEqual(["Name · Qty", "Apples · 3", "Logo Banner · Ana\nSales\nInner · Cell"]);
+    expect(walk(doc).find((node) => node.text === "3")?.marks).toEqual([{ type: "bold" }]);
+  });
+
+  it("separates adjacent image alt texts", () => {
+    expect(paragraphs(fromHtml('<p><img alt="One"><img alt="Two"> <img alt="Three"></p>'))).toEqual(["One Two Three"]);
+  });
+
+  it("stops adding links at the gate's limit and keeps their text", () => {
+    const doc = fromHtml(Array.from({ length: 205 }, (_, i) => `<a href="https://example.com/${i}">${i}</a>`).join(" "));
+    expect(walk(doc).filter((node) => node.marks?.some((mark) => mark.type === "link"))).toHaveLength(200);
+    expect(plainText(doc)).toContain("204");
+  });
+});
+
+describe("fromHtml always returns what validateRichDoc accepts", () => {
+  // A small deterministic generator mixes styles, structures and edge values.
+  const random = (() => { let seed = 7; return () => (seed = (seed * 16807) % 2147483647) / 2147483647; })();
+  const pick = <T,>(items: readonly T[]) => items[Math.floor(random() * items.length)]!;
+  // Ten long names starting with a digit: CSS needs them quoted, which used to grow the list past the 1,000-character limit.
+  const longFamily = Array.from({ length: 10 }, (_, i) => `${i}${"a".repeat(96)}`).join(", ");
+  const styles = ["color: Navy !important", "color: #ABC", "font-size: 14.6667px", "font-size: 7.5pt", "font-size: 9999px", `font-family: ${longFamily}`,
+    "font-family: 'Segoe UI', 'Segoe UI Web (West European)', expression(x), sans-serif", "background: yellow", "mso-highlight: lime", "font: italic 700 11pt/1.2 Calibri, sans-serif",
+    "text-align: center", "color: rgb(1,2,3)", "font-family: inherit"];
+  const tags = ["p", "div", "span", "b", "td", "li", "h2", "font", "a"];
+  const generated = Array.from({ length: 200 }, () => {
+    const tag = pick(tags);
+    const inner = `<${pick(tags)} style="${pick(styles)}">${pick(["text", "<br>more", "<img alt=\"x\">", "<hr>"])}</${pick(tags)}>`;
+    return `<${tag} style="${pick(styles)}; ${pick(styles)}"${tag === "a" ? ' href="https://example.com"' : ""}>${inner}</${tag}>`;
+  });
+  const corpus = [
+    ...(fixtures as { cases: { input?: string }[] }).cases.flatMap((c) => c.input ? [c.input] : []),
+    `<p style="font-family: ${longFamily}">Long family</p>`,
+    "<table><tr><td>a</td></tr></table>", "<html><head><meta charset=utf-8><p>x</p></html>", "<p>One<p>Two", "<span>Before<hr>After</span>",
+    ...generated,
+  ];
+  it.each(corpus.map((html, index) => [index, html] as const))("input %i", (_, html) => {
+    expect(validateRichDoc(fromHtml(html)).ok).toBe(true);
+  });
+
+  it("normalizes a long family list within the limit", () => {
+    const style = walk(fromHtml(`<p style="font-family: ${longFamily}">x</p>`)).find((node) => node.text === "x")?.marks?.[0]?.attrs?.fontFamily as string;
+    expect(longFamily.length).toBeLessThan(1000);
+    expect(style.length).toBeLessThanOrEqual(1000);
+    expect(style.split(", ")).toHaveLength(9);
   });
 });

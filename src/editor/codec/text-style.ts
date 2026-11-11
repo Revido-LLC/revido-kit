@@ -18,7 +18,15 @@
 const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 const RGB = /^rgb(a?)\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*(\d(?:\.\d{1,4})?|\.\d{1,4})\s*)?\)$/i;
 const own = (object: object, key: string) => Object.prototype.hasOwnProperty.call(object, key);
-const clean = (value: string) => value.trim().replace(/\s*!\s*important$/i, "").trim();
+// Ignore a trailing `!important`. Written without a regular expression: value scans stay linear on any input.
+const clean = (value: string) => {
+  const trimmed = value.trim();
+  if (!trimmed.toLowerCase().endsWith("important")) return trimmed;
+  const bang = trimmed.slice(0, -"important".length).trimEnd();
+  return bang.endsWith("!") ? bang.slice(0, -1).trim() : trimmed;
+};
+// Colours and sizes are short; anything longer is refused before any pattern runs.
+const MAX_COLOR = 64, MAX_SIZE = 32, MAX_FAMILY_INPUT = 2000, MAX_FAMILY = 1000;
 
 // CSS Color 4 named colours; `transparent` and `currentColor` are not literal colours.
 const NAMED_COLORS: Record<string, string> = Object.fromEntries(
@@ -53,7 +61,7 @@ export const CSS_NAMED_COLORS: Readonly<Record<string, string>> = NAMED_COLORS;
 
 /** The canonical colour, or null for anything that is not a literal or named colour. */
 export function safeTextColor(value: unknown): string | null {
-  if (typeof value !== "string") return null;
+  if (typeof value !== "string" || value.length > MAX_COLOR) return null;
   const raw = clean(value);
   if (HEX.test(raw)) return raw.toLowerCase();
   const named = raw.toLowerCase();
@@ -72,11 +80,11 @@ export function safeTextColor(value: unknown): string | null {
 
 /** Sizes offered by formatting controls; pasted sizes may use any safe value. */
 export const FONT_SIZE_PRESETS = ["10px", "12px", "14px", "16px", "18px", "24px", "32px"] as const;
-const SIZE = /^(\d{1,4}(?:\.\d+)?|\.\d+)(px|pt)$/i;
+const SIZE = /^(\d{1,4}(?:\.\d{1,8})?|\.\d{1,8})(px|pt)$/i;
 
 /** The canonical font size: `px` or `pt`, clamped to 8–72 and rounded to two decimals; null for other units. */
 export function safeFontSize(value: unknown): string | null {
-  if (typeof value !== "string") return null;
+  if (typeof value !== "string" || value.length > MAX_SIZE) return null;
   const size = SIZE.exec(clean(value));
   if (!size || !(Number(size[1]) > 0)) return null;
   const amount = Math.round(Math.min(72, Math.max(8, Number(size[1]))) * 100) / 100;
@@ -90,9 +98,12 @@ const GENERIC_FAMILIES = new Set(["serif", "sans-serif", "monospace", "cursive",
 const CSS_KEYWORDS = new Set(["inherit", "initial", "unset", "revert", "revert-layer", "default"]);
 const IDENTIFIER = /^-?[A-Za-z_][\w-]*$/;
 
-/** The canonical font family list with only its safe names (at most 10), or null if none is safe. */
+/**
+ * The canonical font family list with only its safe names, or null if none is safe. Names are kept while the list stays
+ * within 10 names and 1,000 characters, so the result is always a canonical value itself.
+ */
 export function safeFontFamily(value: unknown): string | null {
-  if (typeof value !== "string" || value.length > 1000) return null;
+  if (typeof value !== "string" || value.length > MAX_FAMILY_INPUT) return null;
   const names: string[] = [];
   for (const part of clean(value).split(",")) {
     const family = FAMILY.exec(part.trim());
@@ -101,10 +112,11 @@ export function safeFontFamily(value: unknown): string | null {
     const quoted = family[3] === undefined;
     const lower = name.toLowerCase();
     if (!name || (!quoted && CSS_KEYWORDS.has(lower))) continue;
-    if (!quoted && GENERIC_FAMILIES.has(lower)) names.push(lower);
     // A quoted generic or keyword name is a real family name, and so is any name CSS cannot read unquoted.
-    else if (GENERIC_FAMILIES.has(lower) || CSS_KEYWORDS.has(lower) || !name.split(" ").every((word) => IDENTIFIER.test(word))) names.push(`"${name}"`);
-    else names.push(name);
+    const canonical = !quoted && GENERIC_FAMILIES.has(lower) ? lower
+      : GENERIC_FAMILIES.has(lower) || CSS_KEYWORDS.has(lower) || !name.split(" ").every((word) => IDENTIFIER.test(word)) ? `"${name}"` : name;
+    if ([...names, canonical].join(", ").length > MAX_FAMILY) break;
+    names.push(canonical);
     if (names.length === 10) break;
   }
   return names.length ? names.join(", ") : null;
@@ -156,7 +168,19 @@ export function textStyleCss(attrs: unknown): string {
 const declaration = (style: string | null | undefined, property: string) =>
   new RegExp(`(?:^|;)\\s*${property}\\s*:\\s*([^;]*)`, "i").exec(style ?? "")?.[1];
 
-const FONT_SHORTHAND = /(?:^|\s)(\d*\.?\d+[a-z%]+)(?:\s*\/\s*\S+)?\s+(\S.*)$/i;
+// One shorthand token: a number (unambiguous grammar) with a unit, optionally followed by `/line-height`.
+const SIZE_TOKEN = /^((?:\d+(?:\.\d+)?|\.\d+)[a-z%]+)(\/.*)?$/i;
+/** The size and family of a `font` shorthand (`[style] [weight] size[/line-height] family`), split on whitespace. */
+function fontShorthand(value: string | undefined): [string?, string?] {
+  if (!value || value.length > MAX_FAMILY_INPUT) return [];
+  const tokens = clean(value).split(/\s+/);
+  const index = tokens.findIndex((token) => token.length <= MAX_SIZE && SIZE_TOKEN.test(token));
+  if (index < 0) return [];
+  let rest = tokens.slice(index + 1);
+  // A line height written apart from the size: `12pt / 1.2 Arial`.
+  if (!SIZE_TOKEN.exec(tokens[index]!)?.[2] && rest[0]?.startsWith("/")) rest = rest.slice(rest[0] === "/" ? 2 : 1);
+  return [SIZE_TOKEN.exec(tokens[index]!)![1], rest.join(" ") || undefined];
+}
 
 /**
  * The safe declarations of an inline `style` attribute, as `textStyle` attributes. Longhands win over the `font`
@@ -164,11 +188,11 @@ const FONT_SHORTHAND = /(?:^|\s)(\d*\.?\d+[a-z%]+)(?:\s*\/\s*\S+)?\s+(\S.*)$/i;
  */
 export function textStyleFromCss(style: string | null | undefined): TextStyleAttrs {
   const attrs: TextStyleAttrs = {};
-  const font = FONT_SHORTHAND.exec(clean(declaration(style, "font") ?? ""));
+  const font = fontShorthand(declaration(style, "font"));
   const fallbacks: Partial<Record<TextStyleAttribute, (string | undefined)[]>> = {
     backgroundColor: [declaration(style, "mso-highlight"), declaration(style, "background")],
-    fontSize: [font?.[1]],
-    fontFamily: [font?.[2]],
+    fontSize: [font[0]],
+    fontFamily: [font[1]],
   };
   for (const [key, { css, safe }] of entries) {
     const value = [declaration(style, css), ...(fallbacks[key] ?? [])].map((candidate) => safe(candidate)).find(Boolean);

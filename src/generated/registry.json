@@ -2703,6 +2703,13 @@
           "source": "kit"
         },
         {
+          "name": "onLogScroll",
+          "type": "((event: UIEvent<HTMLDivElement, UIEvent>) => void)",
+          "required": false,
+          "description": "Called on every scroll of the log, after the Kit has updated its own state. For apps that save a reading position.",
+          "source": "kit"
+        },
+        {
           "name": "scrollClassName",
           "type": "string",
           "required": false,
@@ -2722,7 +2729,7 @@
           "type": "\"readable\" | \"full\"",
           "required": false,
           "default": "\"readable\"",
-          "description": "`readable` centres messages in a column of at most 48rem; `full` uses the whole width (side panels).",
+          "description": "`readable` centres messages in a column of at most 56rem; `full` uses the whole width (side panels).",
           "source": "kit"
         },
         {

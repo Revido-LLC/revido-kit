@@ -35,9 +35,10 @@ arrives at the end; use ConversationEmpty before the first message exists.
 | `isBusy` | `boolean` | `false` | A reply is being produced. Sets `aria-busy` on the log so a screen reader announces the reply once, when it settles. |
 | `jumpToLatestLabel` | `string` | `"Jump to latest"` | Text of the button that returns to the newest message, shown only while the reader has scrolled up. Pass a translation for non-English UIs. |
 | `logRef` | `Ref<HTMLDivElement>` |  | Ref to the scrolling log element, for apps that restore a saved scroll position or load earlier messages. |
+| `onLogScroll` | `((event: UIEvent<HTMLDivElement, UIEvent>) => void)` |  | Called on every scroll of the log, after the Kit has updated its own state. For apps that save a reading position. |
 | `scrollClassName` | `string` |  | Extra classes for the scrolling log element, for example padding or a background. |
 | `stickToBottom` | `boolean` | `true` | Keep the newest content in view while the reader is at the bottom. Never moves a reader who has scrolled up. |
-| `width` | `"readable" \| "full"` | `"readable"` | `readable` centres messages in a column of at most 48rem; `full` uses the whole width (side panels). |
+| `width` | `"readable" \| "full"` | `"readable"` | `readable` centres messages in a column of at most 56rem; `full` uses the whole width (side panels). |
 | `className` | `string` |  |  |
 
 ## Examples
@@ -133,7 +134,7 @@ Scroll the log upward to reveal the jump button, then return to the latest messa
         "readable",
         "full"
       ],
-      "description": "`readable` centres messages in a column of at most 48rem; `full` uses the whole width (side panels).",
+      "description": "`readable` centres messages in a column of at most 56rem; `full` uses the whole width (side panels).",
       "default": "readable"
     },
     "density": {
@@ -183,6 +184,19 @@ Scroll the log upward to reveal the jump button, then return to the latest messa
 }
 ```
 
+### Events
+
+```json
+[
+  {
+    "name": "onLogScroll",
+    "payload": {
+      "x-kit-unsupported": "UIEvent<HTMLDivElement, UIEvent> contains browser objects; bind the event in the app."
+    }
+  }
+]
+```
+
 ## Candidates
 
 - `conversation/side-panel` — Full-width messages and compact spacing inside a narrow panel.
@@ -192,3 +206,5 @@ Scroll the log upward to reveal the jump button, then return to the latest messa
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `logRef` — React refs point to mounted objects; wire them in the app.
+- `onLogScroll.payload` — UIEvent<HTMLDivElement, UIEvent> contains browser objects; bind the event in the app.
+- `onLogScroll` — Event handlers are not settable props; use component events/actions with an app binding.

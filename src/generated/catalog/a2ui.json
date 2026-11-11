@@ -2516,7 +2516,7 @@
             "readable",
             "full"
           ],
-          "description": "`readable` centres messages in a column of at most 48rem; `full` uses the whole width (side panels).",
+          "description": "`readable` centres messages in a column of at most 56rem; `full` uses the whole width (side panels).",
           "default": "readable"
         },
         "density": {

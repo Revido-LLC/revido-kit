@@ -39,9 +39,9 @@ describe("Conversation", () => {
   it("switches between readable and full widths and default and compact spacing", () => {
     const { container, rerender } = render(<Conversation>Message</Conversation>);
     const content = container.querySelector('[data-slot="conversation-content"]');
-    expect(content).toHaveClass("max-w-3xl", "gap-6");
+    expect(content).toHaveClass("max-w-4xl", "gap-6");
     rerender(<Conversation width="full" density="compact">Message</Conversation>);
-    expect(content).not.toHaveClass("max-w-3xl", "gap-6");
+    expect(content).not.toHaveClass("max-w-4xl", "gap-6");
     expect(content).toHaveClass("gap-4");
   });
 
@@ -123,6 +123,13 @@ describe("Conversation", () => {
     expect(root).toHaveClass("custom-root");
     expect(screen.getByRole("log")).toHaveClass("custom-scroll");
     expect(root).not.toHaveClass("custom-scroll");
+  });
+
+  it("reports every scroll of the log to onLogScroll", () => {
+    const onLogScroll = vi.fn();
+    render(<Conversation onLogScroll={onLogScroll}>Message</Conversation>);
+    fireEvent.scroll(screen.getByRole("log"));
+    expect(onLogScroll).toHaveBeenCalledTimes(1);
   });
 
   it("hands the scrolling log element to logRef, as an object or a callback", () => {

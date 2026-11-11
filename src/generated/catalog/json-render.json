@@ -2794,7 +2794,7 @@
               "readable",
               "full"
             ],
-            "description": "`readable` centres messages in a column of at most 48rem; `full` uses the whole width (side panels).",
+            "description": "`readable` centres messages in a column of at most 56rem; `full` uses the whole width (side panels).",
             "default": "readable"
           },
           "density": {
@@ -2846,7 +2846,9 @@
         "default"
       ],
       "description": "A scrolling live log that keeps the newest message in view while the reader is at the bottom.",
-      "events": []
+      "events": [
+        "onLogScroll"
+      ]
     },
     "ConversationEmpty": {
       "props": {

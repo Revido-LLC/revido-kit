@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDown } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref, type UIEvent } from "react";
 import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
 
@@ -14,7 +14,7 @@ export interface ConversationProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   "aria-label"?: string;
   /** A reply is being produced. Sets `aria-busy` on the log so a screen reader announces the reply once, when it settles. @default false */
   isBusy?: boolean;
-  /** `readable` centres messages in a column of at most 48rem; `full` uses the whole width (side panels). @default "readable" */
+  /** `readable` centres messages in a column of at most 56rem; `full` uses the whole width (side panels). @default "readable" */
   width?: "readable" | "full";
   /** Space between messages: `default` for a page, `compact` for a side panel. @default "default" */
   density?: "default" | "compact";
@@ -26,6 +26,8 @@ export interface ConversationProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   scrollClassName?: string;
   /** Ref to the scrolling log element, for apps that restore a saved scroll position or load earlier messages. */
   logRef?: Ref<HTMLDivElement>;
+  /** Called on every scroll of the log, after the Kit has updated its own state. For apps that save a reading position. */
+  onLogScroll?: (event: UIEvent<HTMLDivElement>) => void;
 }
 
 /**
@@ -42,6 +44,7 @@ export function Conversation({
   jumpToLatestLabel = "Jump to latest",
   scrollClassName,
   logRef: forwardedLogRef,
+  onLogScroll,
   className,
   ref,
   ...props
@@ -57,12 +60,13 @@ export function Conversation({
     else if (forwardedLogRef) forwardedLogRef.current = node;
   };
 
-  const handleScroll = () => {
+  const handleScroll = (event: UIEvent<HTMLDivElement>) => {
     const log = logRef.current;
     if (!log) return;
     const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight <= 48;
     pinned.current = atBottom;
     setShowJump(!atBottom);
+    onLogScroll?.(event);
   };
 
   useLayoutEffect(() => {
@@ -97,7 +101,7 @@ export function Conversation({
   return (
     <div ref={ref} data-slot="conversation" data-width={width} data-density={density} className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col", className)} {...props}>
       <div ref={setLogRef} data-slot="conversation-log" role="log" tabIndex={0} aria-label={label} aria-busy={isBusy} aria-live="polite" aria-relevant="additions" aria-atomic="false" onScroll={handleScroll} className={cn("min-h-0 flex-1 overflow-y-auto scrollbar-subtle px-4 py-6 outline-none md:px-6 focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/35", scrollClassName)}>
-        <div ref={contentRef} data-slot="conversation-content" className={cn("mx-auto flex w-full min-w-0 flex-col", width === "readable" && "max-w-3xl", density === "compact" ? "gap-4" : "gap-6")}>
+        <div ref={contentRef} data-slot="conversation-content" className={cn("mx-auto flex w-full min-w-0 flex-col", width === "readable" && "max-w-4xl", density === "compact" ? "gap-4" : "gap-6")}>
           {children}
         </div>
       </div>

@@ -58,10 +58,19 @@ export function parseInlineRichText(text: string): InlineRichTextToken[] {
 export interface InlineRichTextProps {
   /** The text. Anything that is not a link or bold is rendered literally. */
   children: string;
-  /** Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written. */
+  /**
+   * Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written.
+   * The text is written by a model or a user, so map only URLs whose origin you trust. A result is used only if it is a path with one leading slash or an http(s) URL; anything else (`//host`, `javascript:`) is ignored and the original URL is kept.
+   */
   resolveHref?: (url: string) => string | undefined;
   /** Passed to every `Link`. @default "default" */
   linkVariant?: LinkProps["variant"];
+}
+
+/** Accept a resolved href only as an in-app path (one leading slash) or an http(s) URL; otherwise keep the URL as written. */
+function safeHref(resolved: string | undefined, url: string): string {
+  if (resolved === undefined) return url;
+  return /^\/(?![/\\])/.test(resolved) || /^https?:\/\//i.test(resolved) ? resolved : url;
 }
 
 function plainTextLength(tokens: InlineRichTextToken[]): number {
@@ -72,7 +81,7 @@ function renderTokens(tokens: InlineRichTextToken[], resolveHref: InlineRichText
   return tokens.map((token, index) => {
     if (token.type === "text") return token.text;
     if (token.type === "bold") return <strong key={index} className="font-semibold">{renderTokens(token.children, resolveHref, linkVariant)}</strong>;
-    return <Link key={index} href={resolveHref?.(token.url) ?? token.url} variant={linkVariant} className={plainTextLength(token.children) <= 24 ? "whitespace-nowrap" : undefined}>{renderTokens(token.children, resolveHref, linkVariant)}</Link>;
+    return <Link key={index} href={safeHref(resolveHref?.(token.url), token.url)} variant={linkVariant} className={plainTextLength(token.children) <= 24 ? "whitespace-nowrap" : undefined}>{renderTokens(token.children, resolveHref, linkVariant)}</Link>;
   });
 }
 

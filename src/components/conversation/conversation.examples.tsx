@@ -18,7 +18,9 @@ const RISKS: RiskRow[] = [
   { id: "lmn", project: "[LMN-PTL](https://portal.example/dash/projects/LMN-PTL)", health: "not reported", risk: "2 features belong to no module", owner: "Product Owner" },
 ];
 const helper = createDataTableColumnHelper<RiskRow>();
-const cell = (info: { getValue: () => unknown }) => <InlineRichText resolveHref={(url) => new URL(url).pathname}>{String(info.getValue() ?? "")}</InlineRichText>;
+// Model-written links stay in-app only when they point at the app's own origin; everything else keeps its URL.
+const inAppHref = (url) => { const target = new URL(url); return target.origin === "https://portal.example" ? `${target.pathname}${target.search}${target.hash}` : undefined; };
+const cell = (info: { getValue: () => unknown }) => <InlineRichText resolveHref={inAppHref}>{String(info.getValue() ?? "")}</InlineRichText>;
 const RISK_COLUMNS = helper.columns([
   helper.accessor("project", { header: "Project", cell }),
   helper.accessor("health", { header: "Health", cell }),

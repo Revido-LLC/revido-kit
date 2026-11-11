@@ -5335,7 +5335,7 @@
         {
           "name": "In-app links",
           "description": "Resolve a URL to a local path for Kit router navigation.",
-          "code": "<InlineRichText resolveHref={(url) => new URL(url).pathname}>{\"[D-1](https://x.test/dash/deals/D-1)\"}</InlineRichText>"
+          "code": "// Map only your own origin; a model or a user wrote this text.\n<InlineRichText resolveHref={(url) => { const target = new URL(url); return target.origin === APP_ORIGIN ? target.pathname + target.search + target.hash : undefined; }}>{\"[D-1](https://x.test/dash/deals/D-1)\"}</InlineRichText>"
         },
         {
           "name": "In a table cell",
@@ -5363,7 +5363,7 @@
           "name": "resolveHref",
           "type": "((url: string) => string)",
           "required": false,
-          "description": "Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written.",
+          "description": "Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written.\nThe text is written by a model or a user, so map only URLs whose origin you trust. A result is used only if it is a path with one leading slash or an http(s) URL; anything else (`//host`, `javascript:`) is ignored and the original URL is kept.",
           "source": "kit"
         }
       ]

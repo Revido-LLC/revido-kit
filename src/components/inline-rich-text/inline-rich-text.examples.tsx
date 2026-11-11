@@ -47,8 +47,9 @@ export const { meta, examples } = defineExamples(
     {
       name: "In-app links",
       description: "Resolve a URL to a local path for Kit router navigation.",
-      render: () => <InlineRichText resolveHref={(url) => new URL(url).pathname}>[D-1](https://x.test/dash/deals/D-1)</InlineRichText>,
-      code: `<InlineRichText resolveHref={(url) => new URL(url).pathname}>{"[D-1](https://x.test/dash/deals/D-1)"}</InlineRichText>`,
+      render: () => <InlineRichText resolveHref={(url) => { const target = new URL(url); return target.origin === "https://x.test" ? `${target.pathname}${target.search}${target.hash}` : undefined; }}>[D-1](https://x.test/dash/deals/D-1)</InlineRichText>,
+      code: `// Map only your own origin; a model or a user wrote this text.
+<InlineRichText resolveHref={(url) => { const target = new URL(url); return target.origin === APP_ORIGIN ? target.pathname + target.search + target.hash : undefined; }}>{"[D-1](https://x.test/dash/deals/D-1)"}</InlineRichText>`,
     },
     {
       name: "In a table cell",

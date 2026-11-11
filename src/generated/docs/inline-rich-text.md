@@ -31,7 +31,7 @@ Renders React nodes only and never interprets input as HTML.
 |---|---|---|---|
 | `children` (required) | `string` |  | The text. Anything that is not a link or bold is rendered literally. |
 | `linkVariant` | `"default" \| "subtle"` | `"default"` | Passed to every `Link`. |
-| `resolveHref` | `((url: string) => string)` |  | Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written. |
+| `resolveHref` | `((url: string) => string)` |  | Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written. The text is written by a model or a user, so map only URLs whose origin you trust. A result is used only if it is a path with one leading slash or an http(s) URL; anything else (`//host`, `javascript:`) is ignored and the original URL is kept. |
 
 ## Examples
 
@@ -56,7 +56,8 @@ Unsupported Markdown and HTML-like text remain ordinary text.
 Resolve a URL to a local path for Kit router navigation.
 
 ```tsx
-<InlineRichText resolveHref={(url) => new URL(url).pathname}>{"[D-1](https://x.test/dash/deals/D-1)"}</InlineRichText>
+// Map only your own origin; a model or a user wrote this text.
+<InlineRichText resolveHref={(url) => { const target = new URL(url); return target.origin === APP_ORIGIN ? target.pathname + target.search + target.hash : undefined; }}>{"[D-1](https://x.test/dash/deals/D-1)"}</InlineRichText>
 ```
 
 ### In a table cell
@@ -106,7 +107,7 @@ const columns = helper.columns([
     },
     "resolveHref": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written."
+      "description": "Map a link's URL before rendering. Return an in-app path to keep navigation inside the app (through the Kit router); return nothing to keep the URL as written.\nThe text is written by a model or a user, so map only URLs whose origin you trust. A result is used only if it is a path with one leading slash or an http(s) URL; anything else (`//host`, `javascript:`) is ignored and the original URL is kept."
     },
     "linkVariant": {
       "type": "string",

@@ -131,4 +131,13 @@ describe("InlineRichText", () => {
     render(<InlineRichText>[A](https://x.test/a) and [B](https://x.test/b)</InlineRichText>);
     expect(screen.getAllByRole("link")).toHaveLength(2);
   });
+  it("ignores a resolved href that is not an in-app path or an http(s) URL", () => {
+    for (const unsafe of ["//evil.test/phish", "/\\evil.test", "javascript:alert(1)", "data:text/html,x", ""]) {
+      const { container, unmount } = render(<InlineRichText resolveHref={() => unsafe}>[D-1](https://x.test/dash/deals/D-1)</InlineRichText>);
+      expect(container.querySelector("a")).toHaveAttribute("href", "https://x.test/dash/deals/D-1");
+      unmount();
+    }
+    const { container } = render(<InlineRichText resolveHref={() => "/dash/deals/D-1?tab=notes#top"}>[D-1](https://x.test/dash/deals/D-1)</InlineRichText>);
+    expect(container.querySelector("a")).toHaveAttribute("href", "/dash/deals/D-1?tab=notes#top");
+  });
 });

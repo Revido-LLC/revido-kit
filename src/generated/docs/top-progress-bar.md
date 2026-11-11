@@ -32,7 +32,7 @@ button work (use Button `loading`).
 | `active` (required) | `boolean` |  | True while work (usually a navigation) is in progress. |
 | `className` | `string` |  |  |
 | `delay` | `number` | `120` | Wait this long (ms) before showing, so fast work shows nothing. Default 120. |
-| `label` | `string` | `"Loading"` | Accessible name. Default "Loading". |
+| `label` | `string` |  | Accessible name. Default "Loading". |
 
 ## Examples
 
@@ -88,8 +88,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "label": {
       "type": "string",
-      "description": "Accessible name. Default \"Loading\".",
-      "default": "Loading"
+      "description": "Accessible name. Default \"Loading\"."
     },
     "className": {
       "type": "string"

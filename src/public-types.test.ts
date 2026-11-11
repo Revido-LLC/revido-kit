@@ -10,6 +10,10 @@ const RELEASE_TYPES = [
   "DataTableAlign", "DataTableFooterCell",
   "MeterMark", "MeterProps", "MeterSegment", "MeterTone",
   "TimelineEvent",
+  "ChatMessage", "ChatSenderGroup", "ChatDaySection", "GroupChatMessagesOptions",
+  "ChatThreadProps", "ChatBubbleProps", "ChatBubblePosition", "ChatDeliveryStatus",
+  "ChatMessageAction", "ChatMessageActionsProps", "ChatReactionPickerProps", "ChatReplyPreviewProps", "ChatEmoji",
+  "ChatQuote", "ChatReaction", "ChatAttachment", "ChatMessageGroupProps", "ChatComposerShellProps",
 ];
 
 describe("package root types", () => {

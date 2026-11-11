@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../providers/kit-messages";
 import { createPortal } from "react-dom";
 import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from "react";
 import { ListBox } from "react-aria-components";
@@ -23,6 +24,7 @@ export function SuggestionMenu({
   className?: string;
   footer?: ReactNode;
 }) {
+  const t = useKitMessages();
   const ref = useRef<HTMLSpanElement>(null);
   const id = useId();
   useEffect(() => {
@@ -100,7 +102,7 @@ export function SuggestionMenu({
             className={listBoxClassName}
             renderEmptyState={() => state.kind === "reference" && !state.loading ? (
               <span className="block px-2 py-3 text-body text-foreground-tertiary">
-                No results
+                {t("No results")}
               </span>
             ) : null}
           >

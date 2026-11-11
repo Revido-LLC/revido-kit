@@ -1,0 +1,20 @@
+"use client";
+import { Search } from "lucide-react";
+import { cn } from "../../lib/cn";
+import { Button, type ButtonProps } from "../button/button";
+
+export interface CommandTriggerProps extends Omit<ButtonProps, "children"> {
+  label: string;
+  shortcut?: string;
+  /** Type-to-search while focused. The consumer opens its palette with this initial text. */
+  onSearchText?: (text: string) => void;
+}
+/** Visible, keyboard-accessible front door to a command palette. It owns no search data or routing. */
+export function CommandTrigger({ label, shortcut, onSearchText, onKeyDown, className, ...props }: CommandTriggerProps) {
+  return <Button {...props} variant="outline" data-slot="command-trigger" aria-haspopup="dialog" aria-label={props["aria-label"] ?? label}
+    className={cn("h-9 w-full min-w-0 justify-start gap-2 rounded-control border-border-strong bg-background-raised px-3 text-foreground-secondary hover:bg-background-hover", className)}
+    onKeyDown={event => {
+      onKeyDown?.(event);
+      if (!props.disabled && !props.loading && props["aria-disabled"] !== true && props["aria-disabled"] !== "true" && !event.defaultPrevented && onSearchText && event.key.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); onSearchText(event.key); }
+    }}><Search aria-hidden className="size-4 shrink-0" /><span className="min-w-0 flex-1 truncate text-start">{label}</span>{shortcut ? <kbd aria-hidden className="hidden rounded-sm border border-border px-1 text-2xs text-foreground-tertiary sm:inline">{shortcut}</kbd> : null}</Button>;
+}

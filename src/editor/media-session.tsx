@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../providers/kit-messages";
 import { createContext, useCallback, useContext, useMemo, useSyncExternalStore } from "react";
 import type { MediaSrcResolver } from "./types";
 
@@ -149,5 +150,6 @@ export function useMediaSrc(src: string, kind: Kind) {
 
 /** Neutral media state avoids asking the browser to load an unavailable URL. */
 export function MediaPlaceholder({ kind, loading }: { kind: Kind; loading: boolean }) {
-  return <span role="status" data-slot="editor-media-placeholder" className="inline-flex min-h-16 w-full items-center justify-center rounded-card bg-muted px-4 py-3 text-body text-foreground-tertiary">{loading ? `Loading ${kind}…` : `${kind === "image" ? "Image" : "Video"} unavailable`}</span>;
+  const t = useKitMessages();
+  return <span role="status" data-slot="editor-media-placeholder" className="inline-flex min-h-16 w-full items-center justify-center rounded-card bg-muted px-4 py-3 text-body text-foreground-tertiary">{loading ? (kind === "image" ? t("Loading image…") : t("Loading video…")) : (kind === "image" ? t("Image unavailable") : t("Video unavailable"))}</span>;
 }

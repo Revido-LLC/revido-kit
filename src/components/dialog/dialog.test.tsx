@@ -66,6 +66,20 @@ describe("Dialog", () => {
     expect(overlay?.className).toContain("bg-overlay");
   });
 
+  // Regression: React Aria keeps a closing overlay mounted until the animations running at close settle. An enter
+  // animation keyed on data-entering/data-exiting could be cancelled mid-close, never settle, and leave an invisible
+  // overlay intercepting every click. jsdom has no Web Animations, so this pins the class contract instead.
+  it("never ties its animations to the entering or exiting state", () => {
+    render(<Example />);
+    fireEvent.click(screen.getByRole("button", { name: "Open" }));
+    const overlay = document.querySelector('[data-slot="dialog-overlay"]');
+    const modal = overlay?.firstElementChild;
+    for (const element of [overlay, modal]) {
+      expect(element?.className).toContain("animate-in");
+      expect(element?.className).not.toMatch(/(^|\s)(data-)?(entering|exiting):/);
+    }
+  });
+
   it("closes on Escape", async () => {
     const onOpenChange = vi.fn();
     render(<Example onOpenChange={onOpenChange} />);

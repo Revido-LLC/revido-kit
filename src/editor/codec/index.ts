@@ -18,3 +18,6 @@ export {
   type RichMark,
   type RichNode,
 } from "./schema";
+export { toHtml, fromHtml } from "./html";
+export { toWhatsAppMarkup, fromWhatsAppMarkup } from "./whatsapp";
+export { editorProfiles, resolveEditorProfile, applyEditorProfile, type EditorProfile, type EditorProfileInput } from "../profiles";

@@ -13,8 +13,12 @@
 export { cn } from "./lib/cn";
 export { formatPriorityLabel } from "./lib/format-priority-label";
 export { Slot } from "./lib/slot";
+export { useDraftSync } from "./hooks/use-draft-sync";
+export { createDraftSync, isRetryableDraftError, type DraftSnapshot, type DraftSyncContext, type DraftSyncOptions, type DraftSyncState, type DraftSyncStatus, type DraftSyncController } from "./lib/draft-sync";
 export { KitProvider, type KitProviderProps } from "./providers/kit-provider";
 export { OverlayHost } from "./providers/overlay-host";
 export { springs, type SpringName } from "./motion";
 
 export * from "./components";
+
+export { kitMessageKeys, createKitMessageFormatter, type KitMessageKey, type KitMessageValues, type KitMessages, type KitMessageFormatter } from "./lib/messages";

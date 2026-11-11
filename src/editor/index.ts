@@ -24,3 +24,7 @@ export { toMarkdown } from "./codec/to-markdown";
 export { fromMarkdown } from "./codec/from-markdown";
 
 export type { TemplateHeading } from "./extensions/template-headings";
+export { toHtml, fromHtml } from "./codec/html";
+export { toWhatsAppMarkup, fromWhatsAppMarkup } from "./codec/whatsapp";
+export { editorProfiles, type EditorProfile, type EditorProfileInput } from "./profiles";
+export type { EditorHandle } from "./types";

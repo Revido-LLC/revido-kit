@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { useContext, useRef, useState, type ReactNode, type RefObject } from "react";
 import { OverlayTriggerStateContext } from "react-aria-components";
 import { Button } from "../button/button";
@@ -78,7 +79,7 @@ export function AlertDialog({
   description,
   children,
   confirmLabel,
-  cancelLabel = "Cancel",
+  cancelLabel: cancelLabelMessageOverride,
   danger = false,
   confirmMode = "click",
   holdDurationMs = DEFAULT_HOLD_DURATION_MS,
@@ -92,6 +93,8 @@ export function AlertDialog({
   onOpenChange,
   className,
 }: AlertDialogProps) {
+  const t = useKitMessages();
+  const cancelLabel = cancelLabelMessageOverride === undefined ? t("Cancel") : cancelLabelMessageOverride;
   const [internalPending, setInternalPending] = useState(false);
   const pending = isPending || internalPending;
   const confirmedRef = useRef(false);
@@ -128,7 +131,7 @@ export function AlertDialog({
             // Sighted hint; screen readers get the same instruction on the button itself.
             // Spacing from optional body children comes from DialogBody's flex gap.
             <p aria-hidden data-slot="alert-dialog-hold-hint" className="text-xs text-foreground-tertiary">
-              Press and hold the button for {formatSeconds(holdDurationMs)} seconds to confirm.
+              {t("Press and hold the button for {seconds} seconds to confirm.", { seconds: formatSeconds(holdDurationMs) })}
             </p>
           ) : null}
         </DialogBody>
@@ -154,7 +157,7 @@ export function AlertDialog({
           onConfirm={onConfirm}
           confirmedRef={confirmedRef}
         >
-          {confirmLabel ?? (danger ? "Delete" : "Confirm")}
+          {confirmLabel ?? (danger ? t("Delete") : t("Confirm"))}
         </ConfirmButton>
       </DialogFooter>
     </Dialog>

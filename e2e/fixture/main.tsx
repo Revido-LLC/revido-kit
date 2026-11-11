@@ -1,0 +1,11 @@
+import { createRoot } from "react-dom/client";
+import { KitProvider } from "../../src/providers/kit-provider";
+import { ChatActionsExample } from "../../src/components/chat/chat-message-actions.examples";
+import { ChatBubble, ChatDaySeparator, ChatMessageGroup } from "../../src/components/chat/chat";
+import { ChatThread } from "../../src/components/chat/chat-thread";
+import "./style.css";
+const params = new URLSearchParams(location.search);
+document.documentElement.classList.toggle("dark", params.get("theme") === "dark");
+const rtl = params.has("rtl");
+document.documentElement.dir = rtl ? "rtl" : "ltr";
+createRoot(document.getElementById("root")!).render(<KitProvider locale={rtl ? "ar" : "en-GB"} motion={false}><main className="mx-auto max-w-3xl space-y-6 p-4 text-foreground sm:p-8"><div className="text-lg font-medium">Message actions</div><ChatActionsExample /><div className="text-sm font-medium">Inline metadata · direct conversation</div><ChatThread variant="direct" messageIds={["short", "wrapped", "long", "rich", "attachment"]} className="h-80"><ChatDaySeparator>Today</ChatDaySeparator><ChatMessageGroup sender="Jan" direction="in"><ChatBubble messageId="short" sender="Jan" time="17:57" direction="in" text={rtl ? "مرحبا" : "Hi"} /><ChatBubble messageId="wrapped" sender="Jan" time="17:58" direction="in" text={rtl ? "هذا نص طويل للتحقق من التفاف السطر الأخير ومكان الوقت" : "The preview is ready. Can you review the welcome screen with me tomorrow morning?"} status="read" edited /><ChatBubble messageId="long" sender="Jan" time="17:59" direction="in" text={"Superlongunbrokenword".repeat(7)} /><ChatBubble messageId="rich" sender="Jan" time="18:00" direction="in" text="Rich body summary" bodyClassName="[&_p]:m-0"><p>A <strong>rich body</strong> with block composition.</p></ChatBubble><ChatBubble messageId="attachment" sender="Jan" time="18:01" direction="in" text="Here it is" attachments={[{ id: "doc", kind: "document", name: "Brief.pdf", size: "240 KB" }]} /></ChatMessageGroup></ChatThread></main></KitProvider>);

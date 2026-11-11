@@ -1,17 +1,26 @@
 # Editor
 
-> Selection formatting, project-configured references, inline media and / commands with canonical JSON and portable derived Markdown; no fixed toolbar.
+> Selection formatting, project-configured references, inline media and / commands with channel profiles, optional fixed toolbar, canonical JSON and portable transport codecs.
 
 - Status: **beta**
 - Category: Forms
 - Import: `import { Editor, EditorComposer, EditorReadOnly, EditorProvider } from "@revido-llc/kit/editor";`
 - Live docs: /design/components/editor
 
-Rich text with selection formatting and / commands. The resting editor has no toolbar.
+Channel-aware rich text with selection formatting and / commands. Use toolbar for persistent controls, or EditorReadOnly for display.
+Localize toolbar, menu, media and announcement copy through `KitProvider messages`
+or nested `KitProvider messages`. App-authored document content, references,
+extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/localization.md`.
 
 ## When to use
 
 - Record descriptions, documents, and comment composers.
+- Use profile=email for email formatting/alignment, profile=whatsapp for WhatsApp-supported formatting, or profile=whatsapp-markup-literal to preserve typed markup. Custom profiles accept allowedMarks/allowedNodes and inputRules; inputRules on Editor overrides the profile.
+- Profiles govern initial/controlled content, menus, shortcuts, rules and paste. A pasted fragment with unsupported content degrades entirely to plain text. Changing profile normalizes the current draft; changing input rules preserves the engine, selection and undo history.
+- Use toolbar for fixed controls, textboxClassName/textboxAttributes for textbox hooks, ref for focus/blur/getText, isDisabled to block edits, and onPaste to intercept paste (return true or preventDefault).
+- Composer submitShortcut is enter, mod-enter or none; onSubmit receives the original KeyboardEvent. Omit to retain legacy submission. Shift+Enter adds a block; Mod+Shift+Enter also submits in mod-enter mode.
+- Import toHtml/fromHtml and toWhatsAppMarkup/fromWhatsAppMarkup from @revido-llc/kit/editor/codec on the server. HTML is a minimal sanitized email subset with safe hrefs. Codecs omit persistence IDs and unsupported formatting, so keep JSON as the source of truth.
+- WhatsApp codecs support backslash escapes for literal delimiters and block prefixes; transport normalizes marks and omits code language/alignment. They are a codec pair, not a full WhatsApp client parser. Inputs over 1,000,000 characters or 100 nested levels are refused.
 - Configure reference sources once with EditorProvider; editor sources extend the provider and replace sources with the same id for a project.
 - Use value JSON for saved records; defaultMarkdown loads legacy records. onChange emits both; servers re-derive Markdown from validated JSON.
 - Paste, drop or pick inline images with onUploadImage; paste YouTube, Vimeo or Loom URLs on their own line, or use /video and onUploadVideo.
@@ -34,7 +43,8 @@ Rich text with selection formatting and / commands. The resting editor has no to
 - / after whitespace or at a block start — insert a block; unmatched commands close the menu
 - @ — search configured sources; # / [[ — dedicated triggers when configured
 - Arrow keys / Tab / Enter / Escape — navigate reference groups, choose or dismiss suggestions
-- Composer Enter — send; Shift+Enter — new line
+- Composer Enter — send by default; submitShortcut chooses Enter, Cmd/Ctrl+Enter or none; Shift+Enter — new line
+- Fixed toolbar arrows — move between controls; Tab — leave toolbar
 - Resize handle ↑ / ↓ — 16px; Home / End — minimum / maximum
 
 ## Props
@@ -47,16 +57,24 @@ Rich text with selection formatting and / commands. The resting editor has no to
 | `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  |  |
 | `defaultMarkdown` | `string` |  |  |
 | `extraSlashCommands` | `SlashCommand[]` |  |  |
+| `inputRules` | `boolean` |  | Override the profile's Markdown typing rules. |
+| `isDisabled` | `boolean` |  | Disable editing and submission while retaining the textbox for assistive technology. |
 | `onChange` | `((value: { json: RichDoc; markdown: string; }) => void)` |  |  |
-| `onSubmit` | `(() => void)` |  |  |
+| `onPaste` | `((event: ClipboardEvent) => boolean \| void)` |  | Return true or preventDefault to handle paste; otherwise the profile policy runs. |
+| `onSubmit` | `((event: KeyboardEvent) => void)` |  | Keyboard submission receives the original key event, including shiftKey. |
 | `onUploadImage` | `MediaUploader` |  |  |
 | `onUploadVideo` | `MediaUploader` |  |  |
 | `placeholder` | `string` |  |  |
+| `profile` | `EditorProfileInput` |  | Built-in channel or custom allowlists. Omit for the complete editor vocabulary. |
 | `readOnly` | `boolean` |  |  |
 | `resolveMediaSrc` | `MediaSrcResolver` |  | Overrides the provider's display resolver without changing saved media identities. |
 | `sources` | `ReferenceSource<unknown>[]` |  | Extends EditorProvider sources, overriding an existing source with the same id. |
-| `submitOnModEnter` | `boolean` |  | Composer integration: reserve Cmd/Ctrl+Enter for submission instead of a hard break. Default false. |
+| `submitOnModEnter` | `boolean` |  | Legacy option: also submit on Cmd/Ctrl+Enter. submitShortcut takes precedence. Default false. |
+| `submitShortcut` | `"enter" \| "mod-enter" \| "none"` |  | Explicit composer shortcut. Shift+Enter always inserts a newline; Mod+Shift+Enter also submits in mod-enter mode. |
 | `templateHeadings` | `readonly TemplateHeading[]` |  | Create-only template headings: protect their text and show a guidance line under each. Read at mount. |
+| `textboxAttributes` | `Record<string, string>` |  | Extra DOM attributes on the textbox; Kit owns role, label, multiline and disabled state. |
+| `textboxClassName` | `string` |  | Applied to the contenteditable textbox; className continues to style the surface. |
+| `toolbar` | `boolean` |  | Show a fixed, keyboard-accessible formatting toolbar. Default false. |
 | `value` | `RichDoc` |  |  |
 | `variant` | `"inline" \| "document" \| "composer"` |  |  |
 
@@ -179,6 +197,29 @@ import { EditorProvider, EditorReadOnly } from "@revido-llc/kit/editor";
 <EditorProvider sources={projectSources}>
   <EditorReadOnly value={record.description_json} markdown={record.description} />
 </EditorProvider>
+```
+
+### Email reply with fixed toolbar
+
+Email controls and paragraph alignment, a focus ref and Cmd/Ctrl+Enter submission. The preview is the sanitized transport HTML.
+
+```tsx
+import { EditorComposer } from "@revido-llc/kit/editor";
+import { toHtml, fromHtml } from "@revido-llc/kit/editor/codec";
+<EditorComposer aria-label="Email reply" profile="email" toolbar submitShortcut="mod-enter" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={(event) => send(toHtml(draft, { profile: "email" }), event.shiftKey)} />;
+// Restore a received message with fromHtml(html).
+```
+
+### WhatsApp reply with literal typing
+
+Supported WhatsApp formatting with automatic typing rules disabled. Enter remains available for newlines and Send is explicit.
+
+```tsx
+import { EditorComposer, type EditorHandle } from "@revido-llc/kit/editor";
+import { toWhatsAppMarkup, fromWhatsAppMarkup } from "@revido-llc/kit/editor/codec";
+const editor = useRef<EditorHandle>(null);
+<EditorComposer ref={editor} aria-label="WhatsApp reply" profile="whatsapp-markup-literal" submitShortcut="none" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: () => send(toWhatsAppMarkup(draft)) }} />;
+// Restore transport markup with fromWhatsAppMarkup(text).
 ```
 
 ### Portable description
@@ -448,9 +489,85 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
         "additionalProperties": false
       }
     },
+    "submitShortcut": {
+      "type": "string",
+      "enum": [
+        "enter",
+        "mod-enter",
+        "none"
+      ],
+      "description": "Explicit composer shortcut. Shift+Enter always inserts a newline; Mod+Shift+Enter also submits in mod-enter mode."
+    },
+    "profile": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "email",
+            "whatsapp",
+            "whatsapp-markup-literal"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "allowedMarks": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "allowedNodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "inputRules": {
+              "type": "boolean",
+              "description": "Markdown-style typing rules. Defaults to true."
+            },
+            "pasteRules": {
+              "type": "boolean",
+              "description": "Automatic paste formatting. Defaults to inputRules."
+            },
+            "alignment": {
+              "type": "boolean",
+              "description": "Paragraph alignment controls and attributes. Defaults to true for custom profiles."
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "description": "Built-in channel or custom allowlists. Omit for the complete editor vocabulary."
+    },
+    "inputRules": {
+      "type": "boolean",
+      "description": "Override the profile's Markdown typing rules."
+    },
+    "toolbar": {
+      "type": "boolean",
+      "description": "Show a fixed, keyboard-accessible formatting toolbar. Default false."
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "description": "Disable editing and submission while retaining the textbox for assistive technology."
+    },
+    "textboxClassName": {
+      "type": "string",
+      "description": "Applied to the contenteditable textbox; className continues to style the surface."
+    },
+    "textboxAttributes": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Extra DOM attributes on the textbox; Kit owns role, label, multiline and disabled state."
+    },
     "submitOnModEnter": {
       "type": "boolean",
-      "description": "Composer integration: reserve Cmd/Ctrl+Enter for submission instead of a hard break. Default false."
+      "description": "Legacy option: also submit on Cmd/Ctrl+Enter. submitShortcut takes precedence. Default false."
     },
     "agent": {
       "type": "object",
@@ -1296,9 +1413,13 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
   {
     "name": "onSubmit",
     "payload": {
-      "type": "object",
-      "properties": {},
-      "additionalProperties": false
+      "x-kit-unsupported": "KeyboardEvent contains browser objects; bind the event in the app."
+    }
+  },
+  {
+    "name": "onPaste",
+    "payload": {
+      "x-kit-unsupported": "ClipboardEvent contains browser objects; bind the event in the app."
     }
   }
 ]
@@ -3558,6 +3679,10 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - `onUploadVideo` — Event handlers are not settable props; use component events/actions with an app binding.
 - `resolveMediaSrc` — Function/render prop requires application code; it is not a literal or binding.
 - `extraSlashCommands[].run` — Function/render prop requires application code; it is not a literal or binding.
+- `onSubmit.payload` — KeyboardEvent contains browser objects; bind the event in the app.
 - `onSubmit` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPaste.payload` — ClipboardEvent contains browser objects; bind the event in the app.
+- `onPaste` — Event handlers are not settable props; use component events/actions with an app binding.
 - `agent.onComment` — Event handlers are not settable props; use component events/actions with an app binding.
 - `agent.onProposalDecision` — Event handlers are not settable props; use component events/actions with an app binding.

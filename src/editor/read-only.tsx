@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../providers/kit-messages";
 import { Fragment, createElement, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { Link } from "../components/link/link";
@@ -40,6 +41,7 @@ export function EditorReadOnly({
   sources?: ReferenceSource[];
   resolveMediaSrc?: MediaSrcResolver;
 }) {
+  const t = useKitMessages();
   const media = useMediaSession(resolveMediaSrc);
   const sources = useReferenceSources(configuredSources);
   const result = validateRichDoc(value ?? fromMarkdown(markdown));
@@ -136,7 +138,7 @@ export function EditorReadOnly({
         break;
       }
       case "paragraph":
-        content = <p>{children}</p>;
+        content = <p style={["left", "center", "right", "justify"].includes(String(a.textAlign)) ? { textAlign: a.textAlign as "left" | "center" | "right" | "justify" } : undefined}>{children}</p>;
         break;
       case "heading":
         content = createElement(`h${Number(a.level ?? 1)}`, null, children);
@@ -162,7 +164,7 @@ export function EditorReadOnly({
             <span
               role="checkbox"
               aria-checked={Boolean(a.checked)}
-              aria-label={a.checked ? "Completed" : "Incomplete"}
+              aria-label={a.checked ? t("Completed") : t("Incomplete")}
               className="mt-0.5 shrink-0 text-foreground-tertiary"
             >
               {a.checked ? "☑" : "☐"}

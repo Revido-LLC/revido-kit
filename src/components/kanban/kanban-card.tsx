@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import type { ComponentProps, ReactNode } from "react";
 import { MoreHorizontal } from "lucide-react";
 import { Badge } from "../badge/badge";
@@ -87,12 +89,14 @@ export function KanbanCardHeader({ id, trailing, children, className, ...props }
 
 /** The "⋯" button (or another icon via `children`). Pass `onClick` (it never bubbles to the card) or use it as a menu trigger. */
 export function KanbanCardMenuButton({
-  label = "Card actions",
+  label: labelMessageOverride,
   className,
   onClick,
   children,
   ...props
 }: Omit<ComponentProps<typeof Button>, "variant" | "size"> & { label?: string }) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Card actions") : labelMessageOverride;
   return (
     <Button
       type="button"

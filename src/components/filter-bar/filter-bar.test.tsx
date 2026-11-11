@@ -218,6 +218,8 @@ describe("FilterBar", () => {
     }
     render(<Free />);
     press(screen.getByRole("button", { name: "Filter" }));
+    const valuePane = document.querySelector('[data-slot="filter-value-control"]');
+    expect(valuePane).toHaveClass("border-0", "m-0", "min-w-0", "shadow-none");
     fireEvent.change(screen.getByLabelText("Minimum points"), { target: { value: "5" } });
     expect(onChange).toHaveBeenLastCalledWith({ minPoints: { operator: "is", values: ["5"] } });
     expect(screen.getByRole("group", { name: /Min points is ≥ 5 SP/, hidden: true })).toBeInTheDocument();

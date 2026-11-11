@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from "react-aria-components";
@@ -48,6 +49,7 @@ const ABSOLUTE = /^https?:\/\//i;
  * navigation that should look like a button (use `<Button href>`).
  */
 export function Link({ variant = "default", external, href, target, rel, className, children, ...props }: LinkProps) {
+  const t = useKitMessages();
   const isExternal = external ?? (href !== undefined && ABSOLUTE.test(href));
   return (
     <AriaLink
@@ -69,7 +71,7 @@ export function Link({ variant = "default", external, href, target, rel, classNa
       {isExternal ? (
         <>
           <ArrowUpRight aria-hidden className="ml-0.5 inline-block size-3.5 align-middle" />
-          <span className="sr-only"> (opens in a new tab)</span>
+          <span className="sr-only"> {t("(opens in a new tab)")}</span>
         </>
       ) : null}
     </AriaLink>

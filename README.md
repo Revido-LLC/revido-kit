@@ -66,6 +66,29 @@ import { KitProvider } from "@revido-llc/kit";
 <KitProvider navigate={(href) => router.push(href)} locale="nl-NL">{children}</KitProvider>
 ```
 
+`locale` controls React Aria translations and date/number formatting. Translate
+Kit-owned copy separately with `messages`; use existing `label`, `emptyState`,
+`cancelLabel`, and similar props for app-owned labels and content:
+
+```tsx
+import { KitProvider, type KitMessages } from "@revido-llc/kit";
+
+const messages = {
+  "Display options": "Weergaveopties",
+  "{label}, customised": "{label}, aangepast",
+  "Select row {row}": "Rij {row} selecteren",
+  "Retry": "Opnieuw proberen",
+} satisfies KitMessages;
+
+<KitProvider locale="nl-NL" messages={messages}>{children}</KitProvider>;
+```
+
+`NextKitProvider` accepts the same `messages` prop. Missing keys keep English
+defaults. Nested `KitProvider messages={...} motion={false}` merges overrides for a subtree.
+Message values are strings with `{name}` placeholders or functions for plural
+rules. See [LOCALIZATION.md](./LOCALIZATION.md) for every component/key and the
+existing override props, also shipped as `@revido-llc/kit/docs/localization.md`.
+
 The provider also sets up motion: `LazyMotion` (features load after the first
 paint) and `MotionConfig reducedMotion="user"`. Sheet, Peek, Calendar and
 Disclosure animate with motion's `m` components, which don't move without
@@ -278,3 +301,27 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md). `pnpm --filter @revido-llc/kit dev`
 regenerates token CSS on save; `build` regenerates tokens and docs;
 `build:package` builds `dist/` (what `pnpm pack` ships) and `smoke` proves the
 packed tarball in fresh Next.js and Vite apps.
+
+## Chat conversations
+
+Use the [chat component family](./CHAT.md) for incoming/outgoing conversations:
+`ChatThread`, `ChatMessageGroup`, `ChatBubble`, `ChatDaySeparator`,
+`ChatUnreadDivider`, `ChatSystemNotice`, `ChatComposerShell` and the pure
+`groupChatMessages` helper are exported from the package root. See the generated
+`docs/chat-thread.md` and the mixed EN/NL examples for composition and localization.
+
+For controlled comment, chat or document editors, root exports `useDraftSync`,
+`createDraftSync` and `DraftStatus` coordinate debounced saves, transient retries,
+offline recovery and app-owned version conflicts. The editor remains immediately
+editable while the initial server load fences writes. See [draft persistence](./CHAT.md#draft-persistence)
+for load/save contracts, late-load merging, flush and English/Dutch status copy.
+
+## Message review and shell controls
+
+Use `SegmentedControl emphasis="primary" size="lg"` for the main workspace view. Its default neutral treatment is unchanged. `CommandTrigger` opens an app-owned command palette; it is a button, with optional `onSearchText` for type-to-search.
+
+`MessagePreview` separates editable prepared prose from an always-visible `supporting` slot (for example a calculated quote), with independent `details`, `notice` and `actions` slots. It never parses prices or initiates sending. `ListRowButton` is the button counterpart of the GridList-backed `ListRow`, for ordinary lists that do not need grid selection.
+
+`ChatBubble` accepts semantic outgoing `tone`, a single `accent`, and `header`, `media` and `footer` slots. Consumers must sanitize rich HTML before passing children; Kit does not parse email or choose recipients. `Notice actionLayout="separate"` keeps Undo/Retry as a distinct focusable button; its message is not an action. All draft, quote approval and delivery state stays with the application.
+
+`ResponsivePanel` keeps inline content in the document on larger screens and owns focus containment, restoration and the named dialog on phones. The application decides whether dismissal is allowed and retains its controlled draft. Use the existing `ChatComposerShell` for editor/action layout inside it; use `Sheet` for content that is always modal.

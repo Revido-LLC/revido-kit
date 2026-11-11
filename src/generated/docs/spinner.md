@@ -24,7 +24,7 @@ page and panel loading uses Skeleton (layout-shaped placeholders) instead.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` | `string` | `"Loading"` | Accessible name. Pass "" when a visible label already explains the wait. |
+| `label` | `string` |  | Accessible name. Pass "" when a visible label already explains the wait. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | `sm` 14px (inside buttons), `md` 16px, `lg` 24px. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
@@ -94,8 +94,7 @@ When visible text explains the wait, pass `label=""` so screen readers do not he
     },
     "label": {
       "type": "string",
-      "description": "Accessible name. Pass \"\" when a visible label already explains the wait.",
-      "default": "Loading"
+      "description": "Accessible name. Pass \"\" when a visible label already explains the wait."
     },
     "children": {
       "x-kit": "node"

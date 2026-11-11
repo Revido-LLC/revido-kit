@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { useState, type Ref } from "react";
 import {
   ColorArea, ColorField, ColorPicker as AriaColorPicker, ColorSlider, ColorSwatch,
@@ -41,6 +42,7 @@ const thumbStyles = cn(
  * color descriptions and keyboard behavior for each channel.
  */
 export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets, className, ref }: ColorPickerProps) {
+  const t = useKitMessages();
   const parsed = parseColor(value).toFormat("hsb");
   const [channels, setChannels] = useState(parsed);
   // Hex cannot represent hue at zero saturation/brightness. Retain those
@@ -66,7 +68,7 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
           <Popover aria-label={ariaLabel} className="w-64">
             <div className="space-y-3">
               <ColorArea
-                aria-label="Saturation and brightness"
+                aria-label={t("Saturation and brightness")}
                 colorSpace="hsb"
                 xChannel="saturation"
                 yChannel="brightness"
@@ -75,22 +77,22 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
                 <ColorThumb className={thumbStyles} />
               </ColorArea>
               <ColorSlider colorSpace="hsb" channel="hue" className="flex flex-col gap-2">
-                <Label>Hue</Label>
+                <Label>{t("Hue")}</Label>
                 <SliderTrack className="relative h-4 w-full rounded-pill border border-input">
                   <ColorThumb className={cn(thumbStyles, "top-1/2")} />
                 </SliderTrack>
               </ColorSlider>
               <ColorField className="flex flex-col gap-1.5">
-                <Label>Hex</Label>
+                <Label>{t("Hex")}</Label>
                 <AriaInput className={cn(inputStyles, singleLineStyles)} />
               </ColorField>
               {presets?.length ? (
-                <ColorSwatchPicker aria-label="Preset colors" className="flex flex-wrap gap-2">
+                <ColorSwatchPicker aria-label={t("Preset colors")} className="flex flex-wrap gap-2">
                   {presets.map((preset) => (
                     <ColorSwatchPickerItem
                       key={preset}
                       color={preset}
-                      aria-label={`Use ${preset}`}
+                      aria-label={t("Use {color}", { color: preset })}
                       className="size-6 cursor-pointer rounded-control border border-input p-0.5 outline-none selected:border-ring selected:ring-2 selected:ring-ring/35 focus-visible:ring-3 focus-visible:ring-ring/35"
                     >
                       <ColorSwatch className="size-full rounded-control" />

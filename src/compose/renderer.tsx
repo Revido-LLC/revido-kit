@@ -1,6 +1,7 @@
 "use client";
 
-import { Component, Suspense, createElement, type ReactNode } from "react";
+import { Component, Suspense, createContext, useContext, createElement, type ReactNode } from "react";
+import { useKitMessages } from "../providers/kit-messages";
 import { manifest as publishedManifest } from "../manifest";
 import { blockedPropReason } from "../manifest/prop-policy";
 import type { KitManifest } from "../manifest/types";
@@ -18,6 +19,8 @@ export interface KitRendererProps {
   onAction?: (command: AgentCommand) => unknown;
   actions?: Record<string, (command: AgentCommand) => unknown>;
   components?: ComponentMap;
+  /** Replace the full loading/error status, including developer diagnostics, with localized app copy. */
+  renderPlaceholder?: (type: string, diagnostics: readonly string[]) => ReactNode;
 }
 
 const prototypeKeys = new Set(["__proto__", "prototype", "constructor"]);
@@ -44,9 +47,14 @@ function stripProps(value: unknown): unknown {
   return result;
 }
 
+const PlaceholderContext = createContext<KitRendererProps["renderPlaceholder"]>(undefined);
+
 function Placeholder({ type, messages }: { type: string; messages: string[] }) {
+  const t = useKitMessages();
+  const custom = useContext(PlaceholderContext);
+  if (custom) return custom(type, messages);
   return <div role="status" data-slot="kit-renderer-placeholder" className="rounded-card border border-border bg-background-raised p-3 text-body text-foreground-secondary">
-    <p className="font-medium">{"Can't render "}{type}</p>
+    <p className="font-medium">{t("Can't render {type}", { type })}</p>
     {messages.map((message, index) => <p key={index} className="mt-1 text-xs">{message}</p>)}
   </div>;
 }
@@ -145,7 +153,11 @@ function preparePage(spec: unknown, manifest: KitManifest, sources: { data?: unk
  * Invalid branches remain visible while their valid siblings render progressively.
  * Events emit command envelopes to app handlers; the app owns trust and persistence.
  */
-export function KitRenderer({ spec, manifest = publishedManifest, data, state, onAction, actions, components = componentMap }: KitRendererProps) {
+export function KitRenderer({ renderPlaceholder, ...props }: KitRendererProps) {
+  return <PlaceholderContext.Provider value={renderPlaceholder}><Renderer {...props} /></PlaceholderContext.Provider>;
+}
+
+function Renderer({ spec, manifest = publishedManifest, data, state, onAction, actions, components = componentMap }: KitRendererProps) {
   const prepared = preparePage(spec, manifest, { data, state });
   if (!prepared.ok) return <Placeholder type={prepared.type} messages={prepared.messages} />;
   const { spec: { root, elements }, errors, nodeErrors } = prepared;

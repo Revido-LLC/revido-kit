@@ -30,12 +30,22 @@ function page(elements: Record<string, SpecElement>, root = "root", source = tes
 const textNode = (title: unknown): SpecElement => ({ type: "Text", props: { title } });
 
 describe("KitRenderer", () => {
+  it("lets an application localize the entire status fallback and diagnostics", () => {
+    render(<KitRenderer spec={null} renderPlaceholder={(type, diagnostics) => <p role="status" aria-label="Weergavefout">Kan {type} niet tonen ({diagnostics.length})</p>} />);
+    expect(screen.getByRole("status", { name: "Weergavefout" })).toHaveTextContent("Kan page niet tonen (1)");
+    expect(screen.queryByText(/Can't render/)).toBeNull();
+  });
+
   it("renders cursor navigation from the published component registry without an inferred count", () => {
     render(<KitRenderer manifest={publishedManifest} spec={{ kitVersion: publishedManifest.kitVersion, schemaVersion: 1, root: "cursor", elements: { cursor: { type: "CursorPagination", props: { hasPrevious: false, hasNext: true, summary: "20 gaps in this window" } } } }} />);
     expect(screen.getByRole("navigation", { name: "Pagination" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Previous results" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Next results" })).not.toBeDisabled();
     expect(screen.getByText("20 gaps in this window")).toBeInTheDocument();
+  });
+  it("renders draft status from the published component registry", () => {
+    render(<KitRenderer manifest={publishedManifest} spec={{ kitVersion: publishedManifest.kitVersion, schemaVersion: 1, root: "draft", elements: { draft: { type: "DraftStatus", props: { status: "offline" } } } }} />);
+    expect(screen.getByRole("status")).toHaveTextContent("Offline · retrying");
   });
   it("registers every published runtime component, with explicit model/editor exclusions", () => {
     const expectedCore = new Set(publishedManifest.components.filter((entry) => entry.import === "@revido-llc/kit" && entry.name !== "Option").map((entry) => entry.name));

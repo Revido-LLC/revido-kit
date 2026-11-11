@@ -34,11 +34,11 @@ navigation without editing and TextField for conventional forms.
 | `label` (required) | `string` |  |  |
 | `onChange` (required) | `(value: string) => void` |  |  |
 | `value` (required) | `string` |  | A URL or a short reference such as a branch name. |
-| `emptyLabel` | `string` | `"Add link"` |  |
+| `emptyLabel` | `string` |  |  |
 | `isDisabled` | `boolean` |  |  |
 | `isRequired` | `boolean` |  |  |
 | `onBlur` | `(() => void)` |  | Existing auto-save consumers can commit on editor blur. |
-| `placeholder` | `string` | `"https://…"` |  |
+| `placeholder` | `string` |  |  |
 
 ## Examples
 
@@ -92,12 +92,10 @@ navigation without editing and TextField for conventional forms.
       "description": "A URL or a short reference such as a branch name."
     },
     "placeholder": {
-      "type": "string",
-      "default": "https://…"
+      "type": "string"
     },
     "emptyLabel": {
-      "type": "string",
-      "default": "Add link"
+      "type": "string"
     },
     "isDisabled": {
       "type": "boolean"

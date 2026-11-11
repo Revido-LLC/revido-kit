@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../providers/kit-messages";
 import { SuggestionMenu } from "./suggestion-menu";
 import type { SuggestionMenuState } from "./extensions/suggestions";
 import type { SlashCommand } from "./types";
@@ -17,12 +18,13 @@ export function SlashMenu({
   state: SuggestionMenuState;
   optionPrefix: string;
 }) {
+  const t = useKitMessages();
   const commands = state.items as SlashCommand[];
   const sections = ["Basic blocks", "Lists", "Other"] as const;
   return (
     <SuggestionMenu
       state={state}
-      label="Insert block"
+      label={t("Insert block")}
       optionPrefix={optionPrefix}
       className="w-80"
     >
@@ -30,7 +32,7 @@ export function SlashMenu({
         const items = commands.filter((item) => (item.section ?? "Other") === section);
         if (!items.length) return null;
         return (
-          <SelectSection key={section} id={section} title={section}>
+          <SelectSection key={section} id={section} title={t(section)}>
             {items.map((item) => {
               const index = commands.indexOf(item);
               const hintId = `${optionPrefix}-${index}-hint`;
@@ -59,7 +61,7 @@ export function SlashMenu({
                       <span id={`${optionPrefix}-${index}`}>{item.label}</span>
                     </Text>
                     <Text id={hintId} slot="description" className="truncate text-xs text-foreground-tertiary">
-                      {item.hint ?? `Insert ${item.label.toLowerCase()}`}
+                      {item.hint ?? t("Insert {label}", { label: item.label.toLowerCase() })}
                     </Text>
                   </span>
                   {item.shortcut ? <Kbd aria-hidden className="ml-auto">{item.shortcut}</Kbd> : null}

@@ -78,6 +78,30 @@
         "description": "Surface that groups related content: 8px radius, border, soft shadow in light mode."
       },
       {
+        "name": "chat-message-actions",
+        "type": "registry:ui",
+        "title": "ChatMessageActions",
+        "description": "Bubble hover/focus actions with quick reactions, replies, consumer menu items and touch long-press."
+      },
+      {
+        "name": "chat-reaction-picker",
+        "type": "registry:ui",
+        "title": "ChatReactionPicker",
+        "description": "Anchored quick emoji reactions and a searchable compact English/Dutch emoji collection."
+      },
+      {
+        "name": "chat-reply-preview",
+        "type": "registry:ui",
+        "title": "ChatReplyPreview",
+        "description": "Compact reply or editing context above a chat composer with a one-line snippet and cancellation."
+      },
+      {
+        "name": "chat-thread",
+        "type": "registry:ui",
+        "title": "ChatThread",
+        "description": "Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling."
+      },
+      {
         "name": "checkbox",
         "type": "registry:ui",
         "title": "Checkbox",
@@ -100,6 +124,24 @@
         "type": "registry:ui",
         "title": "Command",
         "description": "Searchable action list (cmdk) and the ⌘K palette (CommandDialog)."
+      },
+      {
+        "name": "command-trigger",
+        "type": "registry:ui",
+        "title": "CommandTrigger",
+        "description": "A visible, accessible front door to a command palette."
+      },
+      {
+        "name": "count-chip",
+        "type": "registry:ui",
+        "title": "CountChip",
+        "description": "Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay."
+      },
+      {
+        "name": "data-grid",
+        "type": "registry:ui",
+        "title": "DataGrid",
+        "description": "Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves."
       },
       {
         "name": "data-table",
@@ -132,6 +174,12 @@
         "description": "Everything about how a list looks in one control: layout (Board / List), grouping, ordering, visible properties and options; a dot marks a customised view."
       },
       {
+        "name": "draft-status",
+        "type": "registry:ui",
+        "title": "DraftStatus",
+        "description": "Quiet localized draft persistence state and retry action alongside any controlled editor."
+      },
+      {
         "name": "editable-title",
         "type": "registry:ui",
         "title": "EditableTitle",
@@ -141,7 +189,7 @@
         "name": "editor",
         "type": "registry:ui",
         "title": "Editor",
-        "description": "Selection formatting, project-configured references, inline media and / commands with canonical JSON and portable derived Markdown; no fixed toolbar."
+        "description": "Selection formatting, project-configured references, inline media and / commands with channel profiles, optional fixed toolbar, canonical JSON and portable transport codecs."
       },
       {
         "name": "empty-state",
@@ -154,6 +202,18 @@
         "type": "registry:ui",
         "title": "FieldLabel",
         "description": "The label, description and error rows every Kit form control shares: 12px medium label, 12px tertiary help, 12px destructive error."
+      },
+      {
+        "name": "file-drop-zone",
+        "type": "registry:ui",
+        "title": "FileDropZone",
+        "description": "Accessible file drop and chooser with shared type and size validation."
+      },
+      {
+        "name": "file-preview",
+        "type": "registry:ui",
+        "title": "FilePreview",
+        "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text."
       },
       {
         "name": "filter-bar",
@@ -216,6 +276,12 @@
         "description": "Inline text link through the Kit router; external URLs open in a new tab with ↗."
       },
       {
+        "name": "list-row-button",
+        "type": "registry:ui",
+        "title": "ListRowButton",
+        "description": "A consistent list row opener with title, summary and metadata."
+      },
+      {
         "name": "list-view",
         "type": "registry:ui",
         "title": "ListView",
@@ -228,10 +294,22 @@
         "description": "Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection."
       },
       {
+        "name": "message-preview",
+        "type": "registry:ui",
+        "title": "MessagePreview",
+        "description": "A prepared message with editable prose and always-visible supporting content."
+      },
+      {
         "name": "meter",
         "type": "registry:ui",
         "title": "Meter",
         "description": "Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns."
+      },
+      {
+        "name": "multi-combo-box",
+        "type": "registry:ui",
+        "title": "MultiComboBox",
+        "description": "Searchable multiple selection with removable chips, async loading and record creation."
       },
       {
         "name": "notice",
@@ -352,6 +430,18 @@
         "type": "registry:ui",
         "title": "ResizableGroup",
         "description": "Panels split by a 1px handle the user can drag or move with arrow keys; layout persisted by the app."
+      },
+      {
+        "name": "responsive-panel",
+        "type": "registry:ui",
+        "title": "ResponsivePanel",
+        "description": "An inline detail or composer panel that becomes a focus-contained phone dialog."
+      },
+      {
+        "name": "review-row",
+        "type": "registry:ui",
+        "title": "ReviewRow",
+        "description": "Source, prepared content and explicit action aligned in a responsive review row."
       },
       {
         "name": "search-field",
@@ -840,6 +930,115 @@
         "import": "import { Card } from \"@revido-llc/kit\";"
       }
     },
+    "chat-message-actions": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-message-actions",
+      "type": "registry:ui",
+      "title": "ChatMessageActions",
+      "description": "Bubble hover/focus actions with quick reactions, replies, consumer menu items and touch long-press.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "chat-reaction-picker",
+        "chat-reply-preview",
+        "menu"
+      ],
+      "files": [
+        {
+          "path": "components/chat-message-actions.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/chat-message-actions\nimport { ChatMessageActions, ChatBubble } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ChatBubble messageId=\"m1\" sender=\"Jan\" direction=\"in\" time=\"17:57\" text=\"See you tomorrow\" actions={<ChatMessageActions onReact={openPicker} onReply={reply} replyShortcut onEditShortcut={edit} items={[{ id: \"copy\", label: \"Copy\", onPress: copy }]} />} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "actions",
+        "status": "beta",
+        "docs": "/design/components/chat-message-actions",
+        "import": "import { ChatMessageActions } from \"@revido-llc/kit\";"
+      }
+    },
+    "chat-reaction-picker": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-reaction-picker",
+      "type": "registry:ui",
+      "title": "ChatReactionPicker",
+      "description": "Anchored quick emoji reactions and a searchable compact English/Dutch emoji collection.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "chat-message-actions",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "components/chat-reaction-picker.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/chat-reaction-picker\nimport { ChatReactionPicker, PopoverTrigger, Button } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "overlays",
+        "status": "beta",
+        "docs": "/design/components/chat-reaction-picker",
+        "import": "import { ChatReactionPicker } from \"@revido-llc/kit\";"
+      }
+    },
+    "chat-reply-preview": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-reply-preview",
+      "type": "registry:ui",
+      "title": "ChatReplyPreview",
+      "description": "Compact reply or editing context above a chat composer with a one-line snippet and cancellation.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/chat-reply-preview.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/chat-reply-preview\nimport { ChatReplyPreview, ChatComposerShell } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ChatComposerShell top={<ChatReplyPreview sender=\"Jan\" text=\"The welcome screen preview\" media=\"image\" onCancel={cancelReply} />} editor={editor} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/chat-reply-preview",
+        "import": "import { ChatReplyPreview } from \"@revido-llc/kit\";"
+      }
+    },
+    "chat-thread": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-thread",
+      "type": "registry:ui",
+      "title": "ChatThread",
+      "description": "Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "editor",
+        "timeline",
+        "badge",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/chat-thread.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/chat-thread\nimport { ChatThread, ChatBubble } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ChatThread messageIds={[\"m1\"]} className=\"h-72\">\n      <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"The preview is ready.\" status=\"read\" />\n    </ChatThread>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/chat-thread",
+        "import": "import { ChatThread } from \"@revido-llc/kit\";"
+      }
+    },
     "checkbox": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "checkbox",
@@ -948,6 +1147,90 @@
         "status": "stable",
         "docs": "/design/components/command",
         "import": "import { Command } from \"@revido-llc/kit\";"
+      }
+    },
+    "command-trigger": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "command-trigger",
+      "type": "registry:ui",
+      "title": "CommandTrigger",
+      "description": "A visible, accessible front door to a command palette.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "command",
+        "search-field"
+      ],
+      "files": [
+        {
+          "path": "components/command-trigger.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/command-trigger\nimport { CommandTrigger } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <CommandTrigger label=\"Search and commands\" shortcut=\"⌘ K\" onPress={open} onSearchText={openWithText} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "navigation",
+        "status": "beta",
+        "docs": "/design/components/command-trigger",
+        "import": "import { CommandTrigger } from \"@revido-llc/kit\";"
+      }
+    },
+    "count-chip": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "count-chip",
+      "type": "registry:ui",
+      "title": "CountChip",
+      "description": "Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "badge",
+        "tabs",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "components/count-chip.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/count-chip\nimport { CountChip } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <CountChip count={12} />\n    <CountChip count={unread} tone=\"attention\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "stable",
+        "docs": "/design/components/count-chip",
+        "import": "import { CountChip } from \"@revido-llc/kit\";"
+      }
+    },
+    "data-grid": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "data-grid",
+      "type": "registry:ui",
+      "title": "DataGrid",
+      "description": "Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "data-table",
+        "multi-combo-box",
+        "number-field",
+        "date-picker"
+      ],
+      "files": [
+        {
+          "path": "components/data-grid.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/data-grid\nimport { DataGrid } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DataGrid aria-label=\"Projects\" data={rows} columns={columns} frozenColumns={1} selectable onCellCommit={saveCell} onRowOpen={openDrawer} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/data-grid",
+        "import": "import { DataGrid } from \"@revido-llc/kit\";"
       }
     },
     "data-table": {
@@ -1080,7 +1363,7 @@
         {
           "path": "components/display-options.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/display-options\nimport { DisplayOptions } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DisplayOptions\n      layouts={[{ id: \"board\", label: \"Board\", leading: { kind: \"icon\", icon: <LayoutGrid /> } }, { id: \"list\", label: \"List\", leading: { kind: \"icon\", icon: <List /> } }]}\n      groupOptions={groups}\n      orderings={[{ id: \"updated\", label: \"Updated\" }, { id: \"value\", label: \"Value\" }]}\n      properties={properties}\n      toggles={[{ id: \"archived\", label: \"Show archived\" }]}\n      value={display}\n      defaultValue={defaults}\n      onChange={setDisplay}\n    />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/display-options\nimport { DisplayOptions } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <KitProvider locale=\"nl-NL\" messages={{\n      \"Display options\": \"Weergaveopties\",\n      \"{label}, customised\": \"{label}, aangepast\",\n      \"Grouping\": \"Groepering\",\n      \"No grouping\": \"Geen groepering\",\n      \"Reset to default\": \"Standaard herstellen\",\n    }}>\n      <DisplayOptions label=\"Weergave\" value={display} defaultValue={defaults} onChange={setDisplay} />\n    </KitProvider>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -1088,6 +1371,33 @@
         "status": "stable",
         "docs": "/design/components/display-options",
         "import": "import { DisplayOptions } from \"@revido-llc/kit\";"
+      }
+    },
+    "draft-status": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "draft-status",
+      "type": "registry:ui",
+      "title": "DraftStatus",
+      "description": "Quiet localized draft persistence state and retry action alongside any controlled editor.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "editor",
+        "chat-thread"
+      ],
+      "files": [
+        {
+          "path": "components/draft-status.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/draft-status\nimport { DraftStatus } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DraftStatus status={sync.status} onRetry={sync.retry} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "feedback",
+        "status": "stable",
+        "docs": "/design/components/draft-status",
+        "import": "import { DraftStatus } from \"@revido-llc/kit\";"
       }
     },
     "editable-title": {
@@ -1122,7 +1432,7 @@
       "name": "editor",
       "type": "registry:ui",
       "title": "Editor",
-      "description": "Selection formatting, project-configured references, inline media and / commands with canonical JSON and portable derived Markdown; no fixed toolbar.",
+      "description": "Selection formatting, project-configured references, inline media and / commands with channel profiles, optional fixed toolbar, canonical JSON and portable transport codecs.",
       "dependencies": [
         "@revido-llc/kit"
       ],
@@ -1202,6 +1512,59 @@
         "status": "stable",
         "docs": "/design/components/field-label",
         "import": "import { FieldLabel } from \"@revido-llc/kit\";"
+      }
+    },
+    "file-drop-zone": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "file-drop-zone",
+      "type": "registry:ui",
+      "title": "FileDropZone",
+      "description": "Accessible file drop and chooser with shared type and size validation.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/file-drop-zone.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/file-drop-zone\nimport { FileDropZone } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <FileDropZone label=\"CSV import\" accept={[\".csv\"]} multiple={false} onFiles={importFiles} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/file-drop-zone",
+        "import": "import { FileDropZone } from \"@revido-llc/kit\";"
+      }
+    },
+    "file-preview": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "file-preview",
+      "type": "registry:ui",
+      "title": "FilePreview",
+      "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "dialog",
+        "empty-state"
+      ],
+      "files": [
+        {
+          "path": "components/file-preview.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/file-preview\nimport { FilePreview } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <FilePreview src={objectUrl} name=\"photo.jpg\" type=\"image/jpeg\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "stable",
+        "docs": "/design/components/file-preview",
+        "import": "import { FilePreview } from \"@revido-llc/kit\";"
       }
     },
     "filter-bar": {
@@ -1483,6 +1846,33 @@
         "import": "import { Link } from \"@revido-llc/kit\";"
       }
     },
+    "list-row-button": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "list-row-button",
+      "type": "registry:ui",
+      "title": "ListRowButton",
+      "description": "A consistent list row opener with title, summary and metadata.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "button",
+        "message-preview"
+      ],
+      "files": [
+        {
+          "path": "components/list-row-button.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/list-row-button\nimport { ListRowButton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ListRowButton title=\"Customer enquiry\" description={excerpt} meta={time} onPress={open} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "navigation",
+        "status": "beta",
+        "docs": "/design/components/list-row-button",
+        "import": "import { ListRowButton } from \"@revido-llc/kit\";"
+      }
+    },
     "list-view": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "list-view",
@@ -1539,6 +1929,32 @@
         "import": "import { Menu } from \"@revido-llc/kit\";"
       }
     },
+    "message-preview": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "message-preview",
+      "type": "registry:ui",
+      "title": "MessagePreview",
+      "description": "A prepared message with editable prose and always-visible supporting content.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "notice"
+      ],
+      "files": [
+        {
+          "path": "components/message-preview.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message-preview\nimport { MessagePreview, Button } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <MessagePreview text=\"Prepared reply\" supporting=\"Service: € 208.00\" onOpen={open} openLabel=\"Edit reply\" actions={<Button onPress={send}>Send</Button>} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/message-preview",
+        "import": "import { MessagePreview } from \"@revido-llc/kit\";"
+      }
+    },
     "meter": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "meter",
@@ -1565,6 +1981,33 @@
         "status": "stable",
         "docs": "/design/components/meter",
         "import": "import { Meter } from \"@revido-llc/kit\";"
+      }
+    },
+    "multi-combo-box": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "multi-combo-box",
+      "type": "registry:ui",
+      "title": "MultiComboBox",
+      "description": "Searchable multiple selection with removable chips, async loading and record creation.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "combo-box",
+        "data-grid"
+      ],
+      "files": [
+        {
+          "path": "components/multi-combo-box.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/multi-combo-box\nimport { MultiComboBox } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <MultiComboBox label=\"Disciplines\" items={[{ id: \"design\", label: \"Design\", tone: \"primary\" }, { id: \"engineering\", label: \"Engineering\", tone: \"success\" }]} defaultSelectedKeys={[\"design\"]} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/multi-combo-box",
+        "import": "import { MultiComboBox } from \"@revido-llc/kit\";"
       }
     },
     "notice": {
@@ -2127,6 +2570,59 @@
         "status": "beta",
         "docs": "/design/components/resizable-group",
         "import": "import { ResizableGroup } from \"@revido-llc/kit\";"
+      }
+    },
+    "responsive-panel": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "responsive-panel",
+      "type": "registry:ui",
+      "title": "ResponsivePanel",
+      "description": "An inline detail or composer panel that becomes a focus-contained phone dialog.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "sheet"
+      ],
+      "files": [
+        {
+          "path": "components/responsive-panel.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/responsive-panel\nimport { ResponsivePanel } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ResponsivePanel label=\"Message editor\" active={open} onDismiss={close}>…</ResponsivePanel>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "/design/components/responsive-panel",
+        "import": "import { ResponsivePanel } from \"@revido-llc/kit\";"
+      }
+    },
+    "review-row": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "review-row",
+      "type": "registry:ui",
+      "title": "ReviewRow",
+      "description": "Source, prepared content and explicit action aligned in a responsive review row.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "message-preview",
+        "list-row-button"
+      ],
+      "files": [
+        {
+          "path": "components/review-row.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/review-row\nimport { ReviewRow } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow context={source} summary={preparedContent} review={explicitAction} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/review-row",
+        "import": "import { ReviewRow } from \"@revido-llc/kit\";"
       }
     },
     "search-field": {

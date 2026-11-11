@@ -46,7 +46,7 @@ numeric display format; timestamp/timezone conversion stays in the app.
 | `controlClassName` | `string` |  | Classes for the bordered field. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `displayFormat` | `DisplayFormat` | `"numeric"` | How the chosen date reads when the field isn't being edited. `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL). `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only). `day-month`: "26 Sep, 2026". Outline fields expose segments on focus; ghost controls open a popover containing the typeable segments. |
-| `emptyLabel` | `string` | `"Add date"` | Empty ghost trigger text; typing is available inside the popover. |
+| `emptyLabel` | `string` |  | Empty ghost trigger text; typing is available inside the popover. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onCommit` | `((value: DateValue) => void)` |  | Final value when ghost editing closes, including calendar selection and Clear. |
@@ -177,8 +177,7 @@ Press the value to open date fields above the calendar. Clear or Done closes the
     },
     "emptyLabel": {
       "type": "string",
-      "description": "Empty ghost trigger text; typing is available inside the popover.",
-      "default": "Add date"
+      "description": "Empty ghost trigger text; typing is available inside the popover."
     },
     "suffix": {
       "x-kit": "node",

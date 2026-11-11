@@ -118,3 +118,11 @@ describe("option presets", () => {
     expect(personOption({ id: "ada", name: "Ada Lovelace", src: "/ada.png" })).toEqual({ id: "ada", label: "Ada Lovelace", leading: { kind: "avatar", name: "Ada Lovelace", src: "/ada.png" } });
   });
 });
+
+
+describe("priorityOptions localization", () => {
+  it("accepts translated option labels without changing option ids", () => {
+    const result = priorityOptions({ "No priority": "Geen prioriteit", "Low": "Laag", "Medium": "Gemiddeld", "High": "Hoog", "Urgent": "Dringend" });
+    expect(result.map((option) => [option.id, option.label])).toEqual([["none", "Geen prioriteit"], ["low", "Laag"], ["medium", "Gemiddeld"], ["high", "Hoog"], ["urgent", "Dringend"]]);
+  });
+});

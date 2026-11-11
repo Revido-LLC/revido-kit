@@ -453,3 +453,8 @@ describe("Sidebar examples", () => {
     expect(setValues).toHaveBeenCalledWith({ collapsed: true });
   });
 });
+
+it("positions a count on the rail item without replacing its icon",()=>{
+ const {container}=render(<SidebarProvider collapsed><Sidebar><SidebarContent><SidebarItem icon={<span>Icon</span>} count={8}>Inbox, 8 ready</SidebarItem></SidebarContent></Sidebar></SidebarProvider>);
+ const count=container.querySelector('[data-slot="count-chip"]');expect(count).toHaveTextContent("8");expect(count).toHaveClass("absolute");expect(screen.getByRole("button",{name:"Inbox, 8 ready"})).toHaveTextContent("Icon");
+});

@@ -11,7 +11,7 @@ import * as kit from "./index";
  * so an export without examples is invisible to people and agents.
  */
 
-/** PascalCase exports that are not components with their own docs page. */
+/** Root/scoped infrastructure providers are documented in README.md and LOCALIZATION.md. */
 const NOT_DOCUMENTED = new Set(["KitProvider", "OverlayHost", "Slot"]);
 
 const REACT_WRAPPERS = new Set([Symbol.for("react.forward_ref"), Symbol.for("react.memo"), Symbol.for("react.lazy")]);

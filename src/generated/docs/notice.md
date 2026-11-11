@@ -24,7 +24,9 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `action` | `{ label: string; onPress?: (() => void); href?: string; }` |  |  |
+| `action` | `{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: "primary" \| "secondary" \| "outline" \| "ghost" \| "danger" \| "link"; }` |  |  |
+| `actionLayout` | `"surface" \| "separate"` | `"surface"` | Separate the action from the status text (e.g. Undo, Retry); default keeps the whole notice clickable. |
+| `showIcon` | `boolean` | `true` |  |
 | `tone` | `NoticeTone` | `"neutral"` |  |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
@@ -35,6 +37,12 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
 
 ```tsx
 <Notice tone="warning">Review discrepancy</Notice>
+```
+
+### Separate inline action
+
+```tsx
+<Notice actionLayout="separate" showIcon={false} action={{label:"Undo",onPress:cancel}}>Sending in 5 seconds</Notice>
 ```
 
 ### Review action
@@ -74,6 +82,7 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
       "type": "string",
       "enum": [
         "neutral",
+        "primary",
         "info",
         "success",
         "warning",
@@ -89,12 +98,46 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
         },
         "href": {
           "type": "string"
+        },
+        "autoFocus": {
+          "type": "boolean"
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "primary",
+                "secondary",
+                "outline",
+                "ghost",
+                "danger",
+                "link"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
         "label"
       ],
       "additionalProperties": false
+    },
+    "actionLayout": {
+      "type": "string",
+      "enum": [
+        "surface",
+        "separate"
+      ],
+      "description": "Separate the action from the status text (e.g. Undo, Retry); default keeps the whole notice clickable.",
+      "default": "surface"
+    },
+    "showIcon": {
+      "type": "boolean",
+      "default": true
     },
     "children": {
       "x-kit": "node"

@@ -35,7 +35,7 @@ Not for complex validation or mandatory additional fields: use a drawer form.
 | `label` (required) | `string` |  | Visible ghost-row action and accessible field label, e.g. "Add task". |
 | `className` | `string` |  |  |
 | `compact` | `boolean` | `false` |  |
-| `fullFormLabel` | `string` | `"Open full form"` |  |
+| `fullFormLabel` | `string` |  |  |
 | `hideTrigger` | `boolean` | `false` | A section can own the trigger while this component owns the draft. |
 | `isOpen` | `boolean` |  | Controlled editor state, for a collection's section-header add action. |
 | `onCreate` | `((name: string) => void \| Promise<void>)` |  | Creates by name. Reject to keep the draft for retry. |
@@ -97,8 +97,7 @@ Not for complex validation or mandatory additional fields: use a drawer form.
       "type": "string"
     },
     "fullFormLabel": {
-      "type": "string",
-      "default": "Open full form"
+      "type": "string"
     },
     "compact": {
       "type": "boolean",

@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { useCallback, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -250,9 +252,11 @@ export function ContextMenu<T extends object>({
   position,
   onClose,
   className,
-  "aria-label": ariaLabel = "Context menu",
+  "aria-label": ariaLabelMessageOverride,
   ...props
 }: ContextMenuProps<T>) {
+  const t = useKitMessages();
+  const ariaLabel = ariaLabelMessageOverride === undefined ? t("Context menu") : ariaLabelMessageOverride;
   const anchorRef = useRef<HTMLSpanElement>(null);
   if (!position) return null;
   return (

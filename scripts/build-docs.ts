@@ -525,6 +525,8 @@ function renderLlms(components: RegistryComponent[]): string {
     "",
     'Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). Next.js: `import { revidoFont } from "@revido-llc/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido-llc/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: packages/kit/README.md.',
     "",
+    'Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProvider; English defaults remain. Full catalog and existing label props: `@revido-llc/kit/docs/localization.md`.',
+    "",
     "## Foundations",
     "",
     ...FOUNDATIONS.map(([name, slug, desc]) => `- [${name}](${HUB}/foundations/${slug}): ${desc}`),
@@ -695,6 +697,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   };
 
   const files: Record<string, string> = {
+    "docs/localization.md": readFileSync(resolve(root, "LOCALIZATION.md"), "utf8"),
     "manifest-unsupported.md": `# Manifest extraction gaps\n\nReadiness allow-list (shrink only): ${READINESS_GAPS.join(", ")}.\n\n${manifest.components.filter((component) => component.unsupported.length).map((component) => `## ${component.name}\n\n${component.unsupported.map((prop) => `- \`${prop.prop}\` — ${prop.reason}`).join("\n")}`).join("\n\n")}\n`,
     // Agents consume this artifact over npm/MCP; compact JSON preserves every field within the byte budget.
     "manifest.json": `${JSON.stringify(manifest)}\n`,

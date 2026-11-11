@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronDown } from "lucide-react";
 import { useContext, useState, type ReactNode, type Ref } from "react";
 import {
@@ -110,7 +111,7 @@ export function ComboBox({
   defaultSelectedKey,
   onSelectionChange,
   isLoading = false,
-  emptyState = "No results",
+  emptyState: emptyStateMessageOverride,
   placeholder,
   size = "md",
   label,
@@ -124,6 +125,8 @@ export function ComboBox({
   onOpenChange,
   ...props
 }: ComboBoxProps) {
+  const t = useKitMessages();
+  const emptyState = emptyStateMessageOverride === undefined ? t("No results") : emptyStateMessageOverride;
   const { contains, startsWith } = useFilter({ sensitivity: "base" });
   const filtering = filter !== "none";
   const options = items.flatMap((entry) => "items" in entry ? entry.items : "options" in entry ? entry.options : [entry]);
@@ -177,7 +180,7 @@ export function ComboBox({
       >
         <SelectedLeading />
         <Input placeholder={placeholder} className={fieldInputClassName} />
-        {isLoading ? <Spinner size="sm" label="Loading" className="text-foreground-tertiary" /> : null}
+        {isLoading ? <Spinner size="sm" label={t("Loading")} className="text-foreground-tertiary" /> : null}
         <AriaButton
           className={cn(
             "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
@@ -193,7 +196,7 @@ export function ComboBox({
           className={listBoxClassName}
           renderEmptyState={() => (
             <div data-slot="combobox-empty" className="px-2 py-1.5 text-body text-foreground-tertiary">
-              {isLoading ? "Loading…" : emptyState}
+              {isLoading ? t("Loading…") : emptyState}
             </div>
           )}
         >

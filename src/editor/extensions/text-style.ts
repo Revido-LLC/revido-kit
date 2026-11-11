@@ -1,6 +1,6 @@
 import { Mark } from "@tiptap/core";
 import type { Mark as ProseMirrorMark } from "@tiptap/pm/model";
-import { TEXT_STYLE_PROPERTIES, elementTextStyle, isTextStyleAttribute, type TextStyleAttribute } from "../codec/text-style";
+import { TEXT_STYLE_PROPERTIES, elementTextStyle, isTextStyleAttribute, type TextStyleAttribute, type TextStyleAttrs } from "../codec/text-style";
 
 /** Values for `setTextStyle`; null clears that attribute. */
 export type TextStyleInput = Partial<Record<TextStyleAttribute, string | null>>;
@@ -26,15 +26,27 @@ const own = (element: HTMLElement) =>
 // Inline wrappers a style may come from. Like TipTap's mergeNestedSpanStyles (BUZ), a nested styled span keeps its
 // styled parent's values unless it sets its own; block elements never pass their style on.
 const INLINE = new Set(["SPAN", "FONT", "A", "B", "STRONG", "I", "EM", "U", "S", "STRIKE", "DEL", "CODE", "SUB", "SUP", "SMALL", "BIG"]);
-/** The element's own value, else the nearest inline ancestor's, read from the raw style text like `fromHtml`. */
-function inherited(element: HTMLElement, key: TextStyleAttribute): string | null {
-  for (let current: HTMLElement | null = element; current && INLINE.has(current.tagName); current = current.parentElement) {
-    const value = own(current)[key];
-    if (value) return value;
+// Each element's style, merged over its inline ancestors', is read once: a paste parses every span several times.
+const resolvedStyles = new WeakMap<HTMLElement, TextStyleAttrs>();
+function resolved(element: HTMLElement): TextStyleAttrs {
+  let style = resolvedStyles.get(element);
+  if (!style) {
+    // Walk up the inline ancestors without recursion, then merge outermost first so inner values win.
+    const chain: HTMLElement[] = [];
+    let current: HTMLElement | null = element;
+    while (current && INLINE.has(current.tagName) && !resolvedStyles.has(current)) { chain.push(current); current = current.parentElement; }
+    let merged: TextStyleAttrs = current && INLINE.has(current.tagName) ? resolvedStyles.get(current)! : {};
+    for (const node of chain.reverse()) {
+      merged = { ...merged, ...own(node) };
+      resolvedStyles.set(node, merged);
+    }
+    style = resolvedStyles.get(element) ?? {};
   }
-  return null;
+  return style;
 }
-const hasStyle = (element: HTMLElement) => (Object.keys(TEXT_STYLE_PROPERTIES) as TextStyleAttribute[]).some((key) => inherited(element, key));
+/** The element's own value, else the nearest inline ancestor's, read from the raw style text like `fromHtml`. */
+const inherited = (element: HTMLElement, key: TextStyleAttribute): string | null => resolved(element)[key] ?? null;
+const hasStyle = (element: HTMLElement) => Object.keys(resolved(element)).length > 0;
 const isEmpty = (mark: ProseMirrorMark) => Object.values(mark.attrs).every((value) => value == null);
 
 /**

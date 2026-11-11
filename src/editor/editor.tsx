@@ -96,8 +96,12 @@ function profilePastedSlice(slice: Slice, profile: ReturnType<typeof resolveEdit
   const clean = (fragment: Fragment): Fragment => {
     const nodes: ProseMirrorNode[] = [];
     fragment.forEach((node) => {
-      if (node.isText) nodes.push(node.mark(marks(node.marks)));
-      else nodes.push(node.type.create(dropAlign && node.attrs.textAlign ? { ...node.attrs, textAlign: null } : node.attrs, clean(node.content), marks(node.marks)));
+      if (node.isText) { nodes.push(node.mark(marks(node.marks))); return; }
+      // Paragraph `textAlign` and table-cell `align` both become CSS.
+      const attrs = dropAlign && (node.attrs.textAlign || node.attrs.align)
+        ? { ...node.attrs, ...("textAlign" in node.attrs ? { textAlign: null } : {}), ...("align" in node.attrs ? { align: null } : {}) }
+        : node.attrs;
+      nodes.push(node.type.create(attrs, clean(node.content), marks(node.marks)));
     });
     return Fragment.fromArray(nodes);
   };

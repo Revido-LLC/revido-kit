@@ -1,6 +1,6 @@
 import { applyEditorProfile, type EditorProfileInput } from "../profiles";
 import { isSafeRichUrl, validateRichDoc, type RichDoc, type RichMark, type RichNode } from "./schema";
-import { elementTextStyle, textStyleCss } from "./text-style";
+import { elementAlignment, elementTextStyle, textStyleCss } from "./text-style";
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const decode = (text: string) => text.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (raw, entity: string) => {
@@ -64,6 +64,8 @@ export function fromHtml(html: string): RichDoc {
       if (index > 0) stack.length = index;
       continue;
     }
+    // Doctype, XML declarations, CDATA and Outlook/Word conditionals (<![if …]>, <![endif]>) are never shown.
+    if (token[0] === "<" && (token[1] === "!" || token[1] === "?") && token.length > 2) continue;
     // The token ends with ">": read the name, then the rest without a lazy pattern (linear on long runs of spaces).
     const open = /^<([\w-]+)\b([\s\S]*)>$/.exec(token);
     if (!open) { stack.at(-1)!.children.push(decode(token)); continue; }
@@ -74,7 +76,8 @@ export function fromHtml(html: string): RichDoc {
     for (const match of open[2]!.matchAll(/(?:^|\s)([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g)) attrs[match[1]!.toLowerCase()] = decode(match[2] ?? match[3] ?? match[4] ?? "");
     const element = { tag, attrs, children: [] };
     stack.at(-1)!.children.push(element);
-    if (!["br", "hr", "img", "input", "meta", "link", "wbr"].includes(tag) && !open[2]!.trimEnd().endsWith("/")) {
+    // Only a tag ending "/>" closes itself (<b / > still opens).
+    if (!["br", "hr", "img", "input", "meta", "link", "wbr"].includes(tag) && !token.endsWith("/>")) {
       if (stack.length >= 100) throw new RangeError("HTML is too deeply nested");
       stack.push(element);
     }
@@ -119,7 +122,7 @@ export function fromHtml(html: string): RichDoc {
         const text = inline(node.children, [], true).map((part) => part.type === "hardBreak" ? "\n" : part.text ?? "").join("");
         out.push({ type: "codeBlock", ...(text ? { content: [{ type: "text", text }] } : {}) });
       } else if (node.tag === "p" || /^h[1-6]$/.test(node.tag)) {
-        const alignment = (/(?:^|;)\s*text-align\s*:\s*(left|center|right|justify)\s*(?:;|$)/i.exec(node.attrs.style ?? "")?.[1] ?? /^(left|center|right|justify)$/i.exec(node.attrs.align ?? "")?.[1])?.toLowerCase();
+        const alignment = elementAlignment(node.attrs);
         out.push({ type: "paragraph", ...(alignment ? { attrs: { textAlign: alignment } } : {}), content: inline(node.children) });
       } else for (const block of blocks(node.children)) out.push(block);
     }

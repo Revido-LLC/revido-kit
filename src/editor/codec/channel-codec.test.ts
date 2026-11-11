@@ -383,3 +383,28 @@ describe("fromHtml always returns what validateRichDoc accepts", () => {
     expect(() => fromHtml("<p>x</p>".repeat(50_001))).toThrow(new RangeError("HTML cannot be stored: Document has more than 100,000 nodes"));
   });
 });
+
+describe("fromHtml skips markup a browser never shows", () => {
+  it("skips doctype, XML declarations, CDATA and Outlook/Word conditionals", () => {
+    const doc = fromHtml('<!DOCTYPE html><?xml version="1.0"?><p>A<![if !supportLists]>·<![endif]>B<![CDATA[hidden]]>C</p>');
+    expect(plainText(doc)).toBe("A·BC");
+  });
+
+  it("opens an element written <b / >", () => {
+    expect(walk(fromHtml("<p><b / >bold</b></p>")).find((node) => node.text === "bold")?.marks).toEqual([{ type: "bold" }]);
+  });
+
+  it("ignores !important on alignment", () => {
+    expect(fromHtml('<p style="text-align: center !important">x</p>').content[0]?.attrs).toEqual({ textAlign: "center" });
+  });
+
+  it("skips many conditional and doctype tokens in linear time", () => {
+    const html = "<![if !supportLists]>x<![endif]>".repeat(30_000);
+    const start = performance.now();
+    expect(plainText(fromHtml(html))).toBe("x".repeat(30_000));
+    const plain = `<p>${"x".repeat(html.length)}</p>`;
+    const baseline = performance.now();
+    fromHtml(plain);
+    expect(baseline - start).toBeLessThan((performance.now() - baseline) * 4 + 200);
+  });
+});

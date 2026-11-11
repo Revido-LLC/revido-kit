@@ -238,8 +238,9 @@ export function dropUnsafePresentation<T>(doc: T): T {
   const visit = (value: unknown, depth: number): unknown => {
     if (typeof value !== "object" || value === null || depth > 100 || seen.has(value)) return value;
     seen.add(value);
+    // Depth counts nodes, not their content arrays, matching validateRichDoc's 100 node levels.
     if (Array.isArray(value)) {
-      const next = value.map((child) => visit(child, depth + 1));
+      const next = value.map((child) => visit(child, depth));
       return next.some((child, index) => child !== value[index]) ? next : value;
     }
     const node = value as Record<string, unknown>;

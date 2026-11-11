@@ -208,6 +208,25 @@ describe("Editor text style", () => {
     expect(validateRichDoc(instance().getJSON()).ok).toBe(true);
   });
 
+  it("normalizes a stored style or alignment deep in a document as deep as validation allows", () => {
+    let node: RichNode = { type: "paragraph", attrs: { textAlign: "start" }, content: [{ type: "text", text: "Deep", marks: [{ type: "textStyle", attrs: { color: "#FFF" } }] }] };
+    for (let i = 0; i < 95; i++) node = { type: "blockquote", content: [node] };
+    const stored = { type: "doc", content: [node] } as RichDoc;
+    expect(() => render(<Editor aria-label="Reply" value={stored} />)).not.toThrow();
+    expect(textbox()).toHaveTextContent("Deep");
+    expect(set(styleOf(instance().getJSON() as RichDoc, "Deep")!)).toEqual({ color: "#fff" });
+    const { container } = render(<EditorReadOnly value={stored} />);
+    expect(container).toHaveTextContent("Deep");
+  });
+
+  it("strips pasted table-cell alignment when the profile has no alignment", () => {
+    render(<Editor aria-label="Reply" profile={{ alignment: false }} />);
+    paste('<p>start</p><table><tr><td align="right">a</td><td style="text-align: center">b</td></tr></table><p>end</p>', "start a b end");
+    const cells = nodes(instance().getJSON() as RichDoc).filter((node) => node.type === "tableCell");
+    expect(cells).toHaveLength(2);
+    expect(cells.map((cell) => [cell.attrs?.textAlign ?? null, cell.attrs?.align ?? null])).toEqual([[null, null], [null, null]]);
+  });
+
   it("never crashes on stored attributes named like object members", () => {
     for (const json of ['{"toString":"x"}', '{"constructor":"x"}', '{"__proto__":"x"}', '{"color":"#fff","constructor":null}']) {
       const { unmount } = render(<Editor aria-label="Reply" profile="email" value={styled("Odd", JSON.parse(json))} />);
@@ -219,10 +238,13 @@ describe("Editor text style", () => {
 });
 
 describe("Editor text style toolbar", () => {
+  // The text style controls load on demand; wait for them before using the toolbar.
+  const controls = () => screen.findByRole("button", { name: "Text color" });
   // A Select trigger is named by its value and then its label; colour pickers by their label.
   const label = (name: string) => new RegExp(`(^|\\s)${name}$`);
-  it("offers font, size, text colour and highlight only when the profile allows text style", () => {
+  it("offers font, size, text colour and highlight only when the profile allows text style", async () => {
     const { rerender } = render(<Editor aria-label="Reply" toolbar profile="email" />);
+    await controls();
     const toolbar = () => screen.getByRole("toolbar", { name: "Editor formatting" });
     for (const name of ["Font", "Font size", "Text color", "Highlight color"]) expect(within(toolbar()).getAllByRole("button", { name: label(name) }).length).toBeGreaterThan(0);
     // An editor without a profile keeps text style but only an explicit textStyle profile adds the controls.
@@ -234,6 +256,7 @@ describe("Editor text style toolbar", () => {
 
   it("applies a preset font and size, shows the current value and clears it with Default", async () => {
     render(<Editor aria-label="Reply" toolbar profile="email" defaultMarkdown="Hello" />);
+    await controls();
     act(() => { instance().commands.selectAll(); });
     const toolbar = screen.getByRole("toolbar", { name: "Editor formatting" });
     const choose = async (control: string, option: string) => {
@@ -252,14 +275,16 @@ describe("Editor text style toolbar", () => {
     await waitFor(() => expect(set(styleOf(instance().getJSON() as RichDoc, "Hello")!)).toEqual({ fontSize: "18px" }));
   });
 
-  it("shows a pasted size that is not a preset", () => {
+  it("shows a pasted size that is not a preset", async () => {
     render(<Editor aria-label="Reply" toolbar profile="email" value={styled("Odd", { fontSize: "11pt" })} />);
+    await controls();
     act(() => { instance().commands.setTextSelection(2); });
     expect(within(screen.getByRole("toolbar", { name: "Editor formatting" })).getByRole("button", { name: label("Font size") })).toHaveTextContent("11pt");
   });
 
   it("sets text colour and highlight through the colour pickers", async () => {
     render(<Editor aria-label="Reply" toolbar profile="email" defaultMarkdown="Hello" />);
+    await controls();
     // The open picker hides the rest of the page from the accessibility tree; keep a handle on the editor.
     const editor = instance();
     act(() => { editor.commands.selectAll(); });
@@ -280,6 +305,7 @@ describe("Editor text style toolbar", () => {
 
   it("returns focus to the editor after a pick, and the next typed text at a collapsed caret gets the colour", async () => {
     render(<Editor aria-label="Reply" toolbar profile="email" defaultMarkdown="Hello" />);
+    await controls();
     const editor = instance();
     act(() => { editor.commands.focus("end"); });
     await waitFor(() => expect(editor.view.hasFocus()).toBe(true));
@@ -299,6 +325,7 @@ describe("Editor text style toolbar", () => {
 
   it("leaves focus on the picker's trigger when it closes without a pick", async () => {
     render(<Editor aria-label="Reply" toolbar profile="email" defaultMarkdown="Hello" />);
+    await controls();
     const editor = instance();
     act(() => { editor.commands.focus("end"); });
     // TipTap focuses on the next frame; let that land before moving focus to the trigger.
@@ -315,8 +342,9 @@ describe("Editor text style toolbar", () => {
     expect(styleOf(editor.getJSON() as RichDoc, "Hello")).toBeUndefined();
   });
 
-  it("disables every text style control with the editor", () => {
+  it("disables every text style control with the editor", async () => {
     render(<Editor aria-label="Reply" toolbar profile="email" isDisabled defaultMarkdown="Hello" />);
+    await controls();
     const toolbar = screen.getByRole("toolbar", { name: "Editor formatting" });
     for (const name of ["Text color", "Highlight color"]) expect(within(toolbar).getByRole("button", { name })).toBeDisabled();
     for (const name of ["Font", "Font size"]) expect(within(toolbar).getByRole("button", { name: label(name) })).toBeDisabled();

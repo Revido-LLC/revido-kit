@@ -22,8 +22,7 @@
         },
         "cancelLabel": {
           "x-kit": "node",
-          "description": "Cancel button label. Default \"Cancel\".",
-          "default": "Cancel"
+          "description": "Cancel button label. Default \"Cancel\"."
         },
         "danger": {
           "type": "boolean",
@@ -1201,6 +1200,814 @@
       "x-kit-aria": true,
       "description": "Card heading text (semibold). Pass an `<h2>`/`<h3>` via children when the page outline needs one."
     },
+    "ChatBubble": {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "description": "Stable identity shared with ChatThread.messageIds and quoted replies."
+        },
+        "sender": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string",
+          "description": "Time formatted by the consumer in the thread locale/timezone, e.g. 17:57."
+        },
+        "dateTime": {
+          "type": "string",
+          "description": "Machine-readable ISO timestamp for the time element."
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "in",
+            "out"
+          ]
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "single",
+            "first",
+            "middle",
+            "last"
+          ],
+          "default": "single"
+        },
+        "text": {
+          "type": "string",
+          "description": "Plain text: preserves line breaks and safely linkifies HTTP(S) URLs.",
+          "default": ""
+        },
+        "children": {
+          "x-kit": "node",
+          "description": "Rich body, e.g. EditorReadOnly. Supply text or aria-label as its accessible summary."
+        },
+        "bodyClassName": {
+          "type": "string",
+          "description": "Rich body composition hook; plain text has no paragraph margins or minimum height."
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "success",
+            "neutral"
+          ],
+          "description": "Semantic outgoing tone, independent of transport. Incoming bubbles stay neutral.",
+          "default": "primary"
+        },
+        "accent": {
+          "type": "boolean",
+          "description": "One inset accent for the currently relevant message; never adds a second border.",
+          "default": false
+        },
+        "header": {
+          "x-kit": "node"
+        },
+        "footer": {
+          "x-kit": "node"
+        },
+        "media": {
+          "x-kit": "node"
+        },
+        "highlighted": {
+          "type": "boolean",
+          "description": "Consumer clears this after a quoted-message jump to replay the flash."
+        },
+        "selected": {
+          "type": "boolean",
+          "description": "Visual selection state; consumers own multi-select behavior."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "sending",
+            "sent",
+            "delivered",
+            "read",
+            "failed"
+          ]
+        },
+        "edited": {
+          "type": "boolean"
+        },
+        "quote": {
+          "type": "object",
+          "properties": {
+            "messageId": {
+              "type": "string"
+            },
+            "sender": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "messageId",
+            "sender",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "reactions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "emoji": {
+                "type": "string"
+              },
+              "count": {
+                "type": "number"
+              },
+              "selected": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "emoji",
+              "count"
+            ],
+            "additionalProperties": false
+          },
+          "default": []
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "const": "image"
+                  },
+                  "src": {
+                    "type": "string"
+                  },
+                  "alt": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "src",
+                  "alt"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "const": "document"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "size": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "audio",
+                      "video"
+                    ]
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "children": {
+                    "x-kit": "node"
+                  },
+                  "unavailable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "label"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "const": "unavailable"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "description": "At most four images per bubble; documents and player slots follow the grid.",
+          "default": []
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "unsupported": {
+          "type": "boolean"
+        },
+        "actions": {
+          "x-kit": "node",
+          "description": "Reply/react/copy/menu controls. Positioned outside the bubble, never changes layout; name icon-only controls."
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "messageId",
+        "sender",
+        "time",
+        "direction"
+      ],
+      "description": "One accessible chat article with grouped corners, media, reply and delivery metadata.\nUse in ChatMessageGroup/ChatThread; rich documents use a children slot, not a second editor engine.\nDeleted/unsupported states suppress original content, attachments, quotes, reactions and actions."
+    },
+    "ChatComposerShell": {
+      "type": "object",
+      "properties": {
+        "top": {
+          "x-kit": "node",
+          "description": "Reply/edit preview above the composer controls."
+        },
+        "leading": {
+          "x-kit": "node"
+        },
+        "editor": {
+          "x-kit": "node"
+        },
+        "trailing": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "editor"
+      ],
+      "description": "Sticky, safe-area-aware composer layout. Owns no draft/send behavior; supply accessible attach/editor/send controls."
+    },
+    "ChatDaySeparator": {
+      "type": "object",
+      "properties": {
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "In-flow date row with a sticky opaque pill and a transparent, nonblocking band. Pass a groupChatMessages label, not unread state."
+    },
+    "ChatMessageActions": {
+      "type": "object",
+      "properties": {
+        "reactDisabled": {
+          "type": "boolean"
+        },
+        "reactDisabledReason": {
+          "type": "string"
+        },
+        "replyDisabled": {
+          "type": "boolean"
+        },
+        "replyDisabledReason": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "disabled": {
+                "type": "boolean"
+              },
+              "disabledReason": {
+                "type": "string"
+              },
+              "tone": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "danger"
+                ]
+              },
+              "shortcut": {
+                "type": "string"
+              },
+              "leading": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "icon"
+                      },
+                      "icon": {
+                        "type": "string",
+                        "enum": [
+                          "bell",
+                          "check",
+                          "chevron-down",
+                          "chevron-left",
+                          "chevron-right",
+                          "chevron-up",
+                          "circle-help",
+                          "clipboard",
+                          "file-text",
+                          "flag",
+                          "folder-kanban",
+                          "folder-open",
+                          "inbox",
+                          "info",
+                          "mail",
+                          "message-square",
+                          "minus",
+                          "octagon-alert",
+                          "pencil",
+                          "plus",
+                          "search",
+                          "settings",
+                          "sparkles",
+                          "trash-2",
+                          "user",
+                          "users",
+                          "x"
+                        ]
+                      },
+                      "tone": {
+                        "type": "string",
+                        "enum": [
+                          "danger",
+                          "default",
+                          "info",
+                          "primary",
+                          "secondary",
+                          "success",
+                          "tertiary",
+                          "warning"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "icon"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "status"
+                      },
+                      "category": {
+                        "type": "string",
+                        "enum": [
+                          "backlog",
+                          "blocked",
+                          "cancelled",
+                          "done",
+                          "in-progress",
+                          "in-review",
+                          "todo"
+                        ]
+                      },
+                      "color": {
+                        "type": "string"
+                      },
+                      "progress": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "category"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "avatar"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "src": {
+                        "type": "string"
+                      },
+                      "shape": {
+                        "type": "string",
+                        "enum": [
+                          "person",
+                          "company"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "color"
+                      },
+                      "color": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "color"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "priority"
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "low",
+                          "medium",
+                          "high",
+                          "urgent"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "level"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Consumer menu items: copy, edit, delete, forward, info, etc.",
+          "default": []
+        },
+        "replyShortcut": {
+          "type": "boolean",
+          "description": "Opt in to R on the focused bubble. Never intercepts nested controls/editors."
+        },
+        "reactLabel": {
+          "type": "string"
+        },
+        "replyLabel": {
+          "type": "string"
+        },
+        "moreLabel": {
+          "type": "string"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "Bubble hover/focus actions with quick reactions, replies, consumer menu items and touch long-press."
+    },
+    "ChatMessageGroup": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "in",
+            "out"
+          ]
+        },
+        "sender": {
+          "type": "string"
+        },
+        "avatarSrc": {
+          "type": "string"
+        },
+        "showSender": {
+          "type": "boolean",
+          "description": "Hide avatar and sender for 1:1 threads; article names remain available to assistive technology.",
+          "default": true
+        },
+        "originLabel": {
+          "x-kit": "node",
+          "description": "Consumer-owned attribution shown once above outgoing groups, e.g. You · via phone."
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "direction",
+        "sender"
+      ],
+      "description": "Consecutive bubbles, with an incoming avatar/name or outgoing origin once. System notices sit between groups."
+    },
+    "ChatReactionPicker": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Current reader's reaction; choosing it again calls onChange(null)."
+        },
+        "emojis": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Quick row; defaults to six common reactions.",
+          "default": [
+            "👍",
+            "❤️",
+            "😂",
+            "😮",
+            "😢",
+            "🙏"
+          ]
+        },
+        "emojiList": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "emoji": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              },
+              "nl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "emoji",
+              "en",
+              "nl"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Optional compact replacement dataset with accessible names in English/Dutch."
+        },
+        "className": {
+          "type": "string",
+          "description": "Classes for the popover surface (padding defaults to `p-3`)."
+        },
+        "isOpen": {
+          "type": "boolean"
+        },
+        "defaultOpen": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "description": "Anchored quick emoji reactions and a searchable compact English/Dutch emoji collection."
+    },
+    "ChatReplyPreview": {
+      "type": "object",
+      "properties": {
+        "variant": {
+          "type": "string",
+          "enum": [
+            "reply",
+            "edit"
+          ],
+          "default": "reply"
+        },
+        "sender": {
+          "type": "string",
+          "default": ""
+        },
+        "text": {
+          "type": "string"
+        },
+        "media": {
+          "type": "string",
+          "enum": [
+            "image",
+            "video",
+            "audio",
+            "document"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "description": "Overrides the catalog heading and cancel button name."
+        },
+        "cancelLabel": {
+          "type": "string"
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "text"
+      ],
+      "description": "Compact reply or editing context above a chat composer with a one-line snippet and cancellation."
+    },
+    "ChatSystemNotice": {
+      "type": "object",
+      "properties": {
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "A quiet event between sender groups; event sentences are consumer-owned and should be localized there."
+    },
+    "ChatThread": {
+      "type": "object",
+      "properties": {
+        "messageIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ordered stable IDs of all loaded messages (including system notices); update on prepend/append."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "direct",
+            "group"
+          ],
+          "description": "Direct threads hide incoming attribution for all nested groups.",
+          "default": "group"
+        },
+        "hasOlder": {
+          "type": "boolean",
+          "default": false
+        },
+        "loadingOlder": {
+          "type": "boolean",
+          "default": false
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "messageIds"
+      ],
+      "description": "Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling."
+    },
+    "ChatUnreadDivider": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "number"
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "count"
+      ],
+      "description": "Unread boundary. Count is a snapshot from the consumer's read cursor, independent of scrolling."
+    },
     "Checkbox": {
       "type": "object",
       "properties": {
@@ -1488,6 +2295,10 @@
         "className": {
           "type": "string",
           "description": "Classes for the swatch trigger."
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Disables the swatch trigger."
         }
       },
       "additionalProperties": false,
@@ -2007,8 +2818,7 @@
         },
         "label": {
           "type": "string",
-          "description": "Accessible name of the dialog and the search. Default \"Command palette\".",
-          "default": "Command palette"
+          "description": "Accessible name of the dialog and the search. Default \"Command palette\"."
         },
         "className": {
           "type": "string"
@@ -2363,6 +3173,10 @@
     "CommandLoading": {
       "type": "object",
       "properties": {
+        "label": {
+          "type": "string",
+          "description": "Accessible name for progress; defaults to the localized \"Loading…\" message."
+        },
         "children": {
           "x-kit": "node"
         },
@@ -2371,11 +3185,6 @@
         },
         "id": {
           "type": "string"
-        },
-        "label": {
-          "type": "string",
-          "description": "Accessible label for this loading progressbar. Not shown visibly.",
-          "default": "Loading…"
         }
       },
       "additionalProperties": false,
@@ -2398,6 +3207,116 @@
       "additionalProperties": false,
       "x-kit-aria": true,
       "description": "A hairline between groups."
+    },
+    "CommandTrigger": {
+      "type": "object",
+      "properties": {
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "primary",
+                "secondary",
+                "outline",
+                "ghost",
+                "danger",
+                "link"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "icon-xs",
+                "icon-sm",
+                "icon",
+                "icon-lg"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "asChild": {
+          "type": "boolean",
+          "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."
+        },
+        "href": {
+          "type": "string",
+          "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
+        },
+        "loading": {
+          "type": "boolean",
+          "description": "Shows a spinner, keeps the width, and blocks presses."
+        },
+        "disabledReason": {
+          "type": "string",
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+        },
+        "label": {
+          "type": "string"
+        },
+        "shortcut": {
+          "type": "string"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "form": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "submit",
+            "reset",
+            "button"
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "label"
+      ],
+      "description": "A visible, accessible front door to a command palette."
     },
     "CommentVisibilityBadge": {
       "type": "object",
@@ -2498,6 +3417,51 @@
       },
       "description": "A `Menu` opened at the pointer by right-click. Pair with `useContextMenu()`:\nspread `triggerProps` on the target and `menuProps` here.\n\nAlways mirror its actions in a visible \"more\" `Menu` — context menus are\nundiscoverable and absent on touch."
     },
+    "CountChip": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "number",
+          "description": "The count. Values above `max` show as `{max}+`."
+        },
+        "max": {
+          "type": "number",
+          "description": "Largest value shown exactly. Default 99.",
+          "default": 99
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "neutral",
+            "attention"
+          ],
+          "description": "`attention` is a solid primary pill for unread/needs-action counts; `neutral` for plain totals.",
+          "default": "neutral"
+        },
+        "overlay": {
+          "type": "boolean",
+          "description": "Sit on an icon's corner (nav rail, tab bar): smaller, with a ring that separates it from the icon.",
+          "default": false
+        },
+        "announce": {
+          "type": "boolean",
+          "description": "Keep the number in the accessible name (e.g. inside a tab). Otherwise it is decorative and the label carries it.",
+          "default": false
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "count"
+      ],
+      "description": "Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay."
+    },
     "CursorPagination": {
       "type": "object",
       "properties": {
@@ -2517,12 +3481,10 @@
           "description": "App-owned window summary; no total or page count is inferred."
         },
         "previousLabel": {
-          "type": "string",
-          "default": "Previous results"
+          "type": "string"
         },
         "nextLabel": {
-          "type": "string",
-          "default": "Next results"
+          "type": "string"
         },
         "children": {
           "x-kit": "node"
@@ -2541,6 +3503,541 @@
         "hasNext"
       ],
       "description": "Previous/next navigation for opaque cursor windows without a known total.\nThe app owns cursors, history and the summary. Use Pagination for counted\npages; this footer intentionally shows no page numbers or size picker."
+    },
+    "DataGrid": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "x-kit-unsupported": "Unresolved generic T requires an app binding."
+          }
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "header": {
+                    "type": "string"
+                  },
+                  "width": {
+                    "$ref": "#/definitions/shared1"
+                  },
+                  "minWidth": {
+                    "type": "number"
+                  },
+                  "maxWidth": {
+                    "type": "number"
+                  },
+                  "isDisabled": {
+                    "$ref": "#/definitions/shared2"
+                  },
+                  "isReadOnly": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "disabledReason": {
+                    "$ref": "#/definitions/shared4"
+                  },
+                  "readOnlyReason": {
+                    "$ref": "#/definitions/shared4"
+                  },
+                  "render": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "text",
+                      "longText",
+                      "date"
+                    ]
+                  },
+                  "getValue": {
+                    "$ref": "#/definitions/shared3"
+                  }
+                },
+                "required": [
+                  "id",
+                  "header",
+                  "kind",
+                  "getValue"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "header": {
+                    "type": "string"
+                  },
+                  "width": {
+                    "$ref": "#/definitions/shared1"
+                  },
+                  "minWidth": {
+                    "type": "number"
+                  },
+                  "maxWidth": {
+                    "type": "number"
+                  },
+                  "isDisabled": {
+                    "$ref": "#/definitions/shared2"
+                  },
+                  "isReadOnly": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "disabledReason": {
+                    "$ref": "#/definitions/shared4"
+                  },
+                  "readOnlyReason": {
+                    "$ref": "#/definitions/shared4"
+                  },
+                  "render": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "number",
+                      "currency",
+                      "percent"
+                    ]
+                  },
+                  "getValue": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "currency": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "header",
+                  "kind",
+                  "getValue"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "header": {
+                    "type": "string"
+                  },
+                  "width": {
+                    "$ref": "#/definitions/shared1"
+                  },
+                  "minWidth": {
+                    "type": "number"
+                  },
+                  "maxWidth": {
+                    "type": "number"
+                  },
+                  "isDisabled": {
+                    "$ref": "#/definitions/shared2"
+                  },
+                  "isReadOnly": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "disabledReason": {
+                    "$ref": "#/definitions/shared4"
+                  },
+                  "readOnlyReason": {
+                    "$ref": "#/definitions/shared4"
+                  },
+                  "render": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "const": "checkbox"
+                  },
+                  "getValue": {
+                    "$ref": "#/definitions/shared3"
+                  }
+                },
+                "required": [
+                  "id",
+                  "header",
+                  "kind",
+                  "getValue"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/shared5"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "const": "singleSelect"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                ]
+              },
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/shared5"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "const": "multiSelect"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "header": {
+                    "type": "string"
+                  },
+                  "width": {
+                    "$ref": "#/definitions/shared1"
+                  },
+                  "minWidth": {
+                    "type": "number"
+                  },
+                  "maxWidth": {
+                    "type": "number"
+                  },
+                  "isDisabled": {
+                    "$ref": "#/definitions/shared2"
+                  },
+                  "isReadOnly": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "disabledReason": {
+                    "$ref": "#/definitions/shared4"
+                  },
+                  "readOnlyReason": {
+                    "$ref": "#/definitions/shared4"
+                  },
+                  "render": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "const": "link"
+                  },
+                  "getValue": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "loadOptions": {
+                    "$ref": "#/definitions/shared3"
+                  }
+                },
+                "required": [
+                  "id",
+                  "header",
+                  "kind",
+                  "getValue",
+                  "loadOptions"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "header": {
+                    "type": "string"
+                  },
+                  "width": {
+                    "$ref": "#/definitions/shared1"
+                  },
+                  "minWidth": {
+                    "type": "number"
+                  },
+                  "maxWidth": {
+                    "type": "number"
+                  },
+                  "isDisabled": {
+                    "$ref": "#/definitions/shared2"
+                  },
+                  "isReadOnly": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "disabledReason": {
+                    "$ref": "#/definitions/shared4"
+                  },
+                  "readOnlyReason": {
+                    "$ref": "#/definitions/shared4"
+                  },
+                  "render": {
+                    "$ref": "#/definitions/shared3"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "readonly",
+                      "computed"
+                    ]
+                  },
+                  "getValue": {
+                    "$ref": "#/definitions/shared3"
+                  }
+                },
+                "required": [
+                  "id",
+                  "header",
+                  "kind",
+                  "getValue"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "isReadOnly": {
+          "type": "boolean",
+          "default": false
+        },
+        "readOnlyReason": {
+          "type": "string"
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "disabledReason": {
+          "type": "string"
+        },
+        "columnVisibility": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "description": "Omitted entries are visible. Controlled when provided."
+        },
+        "columnWidths": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Controlled pixel widths; use onColumnWidthsChange to persist them."
+        },
+        "frozenColumns": {
+          "type": "number",
+          "description": "Freeze the first N visible data columns (selection remains pinned too).",
+          "default": 0
+        },
+        "height": {
+          "type": "number",
+          "description": "Scroll viewport height in pixels.",
+          "default": 360
+        },
+        "rowHeight": {
+          "type": "number",
+          "description": "Fixed row height for windowing; must fit the compact field.",
+          "default": 44
+        },
+        "virtualize": {
+          "type": "boolean",
+          "description": "Windowing can be disabled for short tables.",
+          "default": true
+        },
+        "overscan": {
+          "type": "number",
+          "description": "Extra mounted rows above and below the viewport.",
+          "default": 5
+        },
+        "selectable": {
+          "type": "boolean",
+          "default": false
+        },
+        "selectedRowIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "loading": {
+          "type": "boolean",
+          "default": false
+        },
+        "emptyState": {
+          "x-kit": "node"
+        },
+        "showColumnControls": {
+          "type": "boolean",
+          "description": "Include a column visibility toolbar.",
+          "default": true
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "patternProperties": {
+        "^aria-(label)$": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "data",
+        "columns",
+        "aria-label"
+      ],
+      "definitions": {
+        "shared1": {
+          "type": "number",
+          "description": "Initial column width in pixels."
+        },
+        "shared2": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Per-record restrictions stay navigable and expose the reason to assistive technology."
+        },
+        "shared3": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        },
+        "shared4": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/definitions/shared3"
+            }
+          ]
+        },
+        "shared7": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "tone": {
+              "type": "string",
+              "enum": [
+                "danger",
+                "info",
+                "neutral",
+                "primary",
+                "success",
+                "warning"
+              ]
+            },
+            "description": {
+              "type": "string"
+            },
+            "keywords": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "isDisabled": {
+              "type": "boolean"
+            },
+            "disabledReason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label"
+          ],
+          "additionalProperties": false
+        },
+        "shared6": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/shared7"
+          }
+        },
+        "shared5": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "header": {
+              "type": "string"
+            },
+            "width": {
+              "$ref": "#/definitions/shared1"
+            },
+            "minWidth": {
+              "type": "number"
+            },
+            "maxWidth": {
+              "type": "number"
+            },
+            "isDisabled": {
+              "$ref": "#/definitions/shared2"
+            },
+            "isReadOnly": {
+              "$ref": "#/definitions/shared3"
+            },
+            "disabledReason": {
+              "$ref": "#/definitions/shared4"
+            },
+            "readOnlyReason": {
+              "$ref": "#/definitions/shared4"
+            },
+            "render": {
+              "$ref": "#/definitions/shared3"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "getValue": {
+              "$ref": "#/definitions/shared3"
+            },
+            "options": {
+              "$ref": "#/definitions/shared6"
+            }
+          },
+          "required": [
+            "id",
+            "header",
+            "kind",
+            "getValue",
+            "options"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "description": "Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves."
     },
     "DataTable": {
       "type": "object",
@@ -2849,8 +4346,7 @@
         },
         "emptyLabel": {
           "type": "string",
-          "description": "Empty ghost trigger text; typing is available inside the popover.",
-          "default": "Add date"
+          "description": "Empty ghost trigger text; typing is available inside the popover."
         },
         "suffix": {
           "x-kit": "node",
@@ -2960,8 +4456,7 @@
         },
         "emptyLabel": {
           "type": "string",
-          "description": "Empty ghost trigger text; typing is available inside the popover.",
-          "default": "Add dates"
+          "description": "Empty ghost trigger text; typing is available inside the popover."
         },
         "displayFormat": {
           "type": "string",
@@ -3223,8 +4718,7 @@
           "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
         },
         "children": {
-          "x-kit": "node",
-          "default": "Cancel"
+          "x-kit": "node"
         },
         "className": {
           "type": "string"
@@ -3451,8 +4945,7 @@
         },
         "layoutLabel": {
           "type": "string",
-          "description": "Label of the layout row when the choices aren't layouts (e.g. \"View\" for report types).",
-          "default": "Layout"
+          "description": "Label of the layout row when the choices aren't layouts (e.g. \"View\" for report types)."
         },
         "groupOptions": {
           "type": "array",
@@ -3588,8 +5081,7 @@
           "description": "The view's defaults: the button shows a dot when customised, and \"Reset\" returns here."
         },
         "label": {
-          "type": "string",
-          "default": "Display"
+          "type": "string"
         },
         "className": {
           "type": "string"
@@ -3895,6 +5387,35 @@
       },
       "description": "Everything about how a list looks in one control: layout (Board / List), grouping, ordering, visible properties and options; a dot marks a customised view."
     },
+    "DraftStatus": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "loading",
+            "saved",
+            "saving",
+            "offline",
+            "error",
+            "conflict"
+          ],
+          "description": "loading, saved, saving, offline, error or app-owned conflict."
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "status"
+      ],
+      "description": "Quiet localized draft persistence state and retry action alongside any controlled editor."
+    },
     "EditableTitle": {
       "type": "object",
       "properties": {
@@ -3911,8 +5432,7 @@
           "type": "string"
         },
         "placeholder": {
-          "type": "string",
-          "default": "Name…"
+          "type": "string"
         },
         "disabled": {
           "type": "boolean"
@@ -4149,9 +5669,85 @@
             "additionalProperties": false
           }
         },
+        "submitShortcut": {
+          "type": "string",
+          "enum": [
+            "enter",
+            "mod-enter",
+            "none"
+          ],
+          "description": "Explicit composer shortcut. Shift+Enter always inserts a newline; Mod+Shift+Enter also submits in mod-enter mode."
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "email",
+                "whatsapp",
+                "whatsapp-markup-literal"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "allowedMarks": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "allowedNodes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "inputRules": {
+                  "type": "boolean",
+                  "description": "Markdown-style typing rules. Defaults to true."
+                },
+                "pasteRules": {
+                  "type": "boolean",
+                  "description": "Automatic paste formatting. Defaults to inputRules."
+                },
+                "alignment": {
+                  "type": "boolean",
+                  "description": "Paragraph alignment controls and attributes. Defaults to true for custom profiles."
+                }
+              },
+              "additionalProperties": false
+            }
+          ],
+          "description": "Built-in channel or custom allowlists. Omit for the complete editor vocabulary."
+        },
+        "inputRules": {
+          "type": "boolean",
+          "description": "Override the profile's Markdown typing rules."
+        },
+        "toolbar": {
+          "type": "boolean",
+          "description": "Show a fixed, keyboard-accessible formatting toolbar. Default false."
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Disable editing and submission while retaining the textbox for assistive technology."
+        },
+        "textboxClassName": {
+          "type": "string",
+          "description": "Applied to the contenteditable textbox; className continues to style the surface."
+        },
+        "textboxAttributes": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Extra DOM attributes on the textbox; Kit owns role, label, multiline and disabled state."
+        },
         "submitOnModEnter": {
           "type": "boolean",
-          "description": "Composer integration: reserve Cmd/Ctrl+Enter for submission instead of a hard break. Default false."
+          "description": "Legacy option: also submit on Cmd/Ctrl+Enter. submitShortcut takes precedence. Default false."
         },
         "agent": {
           "type": "object",
@@ -4859,7 +6455,8 @@
                 "code",
                 "link",
                 "highlight",
-                "commentAnchor"
+                "commentAnchor",
+                "textStyle"
               ]
             },
             "attrs": {
@@ -4869,7 +6466,7 @@
           }
         }
       },
-      "description": "Selection formatting, project-configured references, inline media and / commands with canonical JSON and portable derived Markdown; no fixed toolbar."
+      "description": "Selection formatting, project-configured references, inline media and / commands with channel profiles, optional fixed toolbar, canonical JSON and portable transport codecs."
     },
     "EditorComposer": {
       "type": "object",
@@ -5133,9 +6730,85 @@
             "additionalProperties": false
           }
         },
+        "submitShortcut": {
+          "type": "string",
+          "enum": [
+            "enter",
+            "mod-enter",
+            "none"
+          ],
+          "description": "Explicit composer shortcut. Shift+Enter always inserts a newline; Mod+Shift+Enter also submits in mod-enter mode."
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "email",
+                "whatsapp",
+                "whatsapp-markup-literal"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "allowedMarks": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "allowedNodes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "inputRules": {
+                  "type": "boolean",
+                  "description": "Markdown-style typing rules. Defaults to true."
+                },
+                "pasteRules": {
+                  "type": "boolean",
+                  "description": "Automatic paste formatting. Defaults to inputRules."
+                },
+                "alignment": {
+                  "type": "boolean",
+                  "description": "Paragraph alignment controls and attributes. Defaults to true for custom profiles."
+                }
+              },
+              "additionalProperties": false
+            }
+          ],
+          "description": "Built-in channel or custom allowlists. Omit for the complete editor vocabulary."
+        },
+        "inputRules": {
+          "type": "boolean",
+          "description": "Override the profile's Markdown typing rules."
+        },
+        "toolbar": {
+          "type": "boolean",
+          "description": "Show a fixed, keyboard-accessible formatting toolbar. Default false."
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Disable editing and submission while retaining the textbox for assistive technology."
+        },
+        "textboxClassName": {
+          "type": "string",
+          "description": "Applied to the contenteditable textbox; className continues to style the surface."
+        },
+        "textboxAttributes": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Extra DOM attributes on the textbox; Kit owns role, label, multiline and disabled state."
+        },
         "submitOnModEnter": {
           "type": "boolean",
-          "description": "Composer integration: reserve Cmd/Ctrl+Enter for submission instead of a hard break. Default false."
+          "description": "Legacy option: also submit on Cmd/Ctrl+Enter. submitShortcut takes precedence. Default false."
         },
         "agent": {
           "type": "object",
@@ -5843,7 +7516,8 @@
                 "code",
                 "link",
                 "highlight",
-                "commentAnchor"
+                "commentAnchor",
+                "textStyle"
               ]
             },
             "attrs": {
@@ -6658,7 +8332,8 @@
                 "code",
                 "link",
                 "highlight",
-                "commentAnchor"
+                "commentAnchor",
+                "textStyle"
               ]
             },
             "attrs": {
@@ -6845,6 +8520,97 @@
       "additionalProperties": false,
       "x-kit-aria": true,
       "description": "The label, description and error rows every Kit form control shares: 12px medium label, 12px tertiary help, 12px destructive error."
+    },
+    "FileDropZone": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Visible and accessible label."
+        },
+        "accept": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "MIME types, wildcard MIME families, or extensions (for example image/*, .pdf).",
+          "default": []
+        },
+        "maxSize": {
+          "type": "number",
+          "description": "Maximum bytes per file."
+        },
+        "multiple": {
+          "type": "boolean",
+          "default": true
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "label"
+      ],
+      "description": "Accessible file drop and chooser with shared type and size validation."
+    },
+    "FilePreview": {
+      "type": "object",
+      "properties": {
+        "src": {
+          "type": "string",
+          "description": "Same-origin or object URL of the file (the app keeps authorization and fetching)."
+        },
+        "name": {
+          "type": "string",
+          "description": "File name, used for the accessible name and type fallback."
+        },
+        "type": {
+          "type": "string",
+          "description": "Media type; the extension is used when absent."
+        },
+        "blob": {
+          "x-kit-unsupported": "Blob is a runtime object, not a JSON object.",
+          "description": "The file's bytes, read by the app (Kit never fetches). Required for PDFs; text files read it when `text` is absent."
+        },
+        "text": {
+          "type": "string",
+          "description": "Text content for text files, when the app already read it."
+        },
+        "fallback": {
+          "x-kit": "node",
+          "description": "Shown for unsupported types and for files that fail to render (e.g. a download action)."
+        },
+        "maxPages": {
+          "type": "number",
+          "description": "PDF pages rendered at most; the rest are summarized. Default 40.",
+          "default": 40
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "src",
+        "name"
+      ],
+      "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text."
     },
     "FilterBar": {
       "type": "object",
@@ -7186,8 +8952,7 @@
         },
         "label": {
           "type": "string",
-          "description": "Trigger label. Default \"Filter\".",
-          "default": "Filter"
+          "description": "Trigger label. Default \"Filter\"."
         }
       },
       "additionalProperties": false,
@@ -7536,8 +9301,7 @@
           "type": "string"
         },
         "label": {
-          "type": "string",
-          "default": "Filter"
+          "type": "string"
         }
       },
       "additionalProperties": false,
@@ -8319,8 +10083,7 @@
           "type": "string"
         },
         "fullFormLabel": {
-          "type": "string",
-          "default": "Open full form"
+          "type": "string"
         },
         "compact": {
           "type": "boolean",
@@ -8622,8 +10385,7 @@
           "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
         },
         "label": {
-          "type": "string",
-          "default": "Card actions"
+          "type": "string"
         },
         "children": {
           "x-kit": "node"
@@ -8857,8 +10619,7 @@
           "type": "string"
         },
         "actionLabel": {
-          "type": "string",
-          "default": "Add item"
+          "type": "string"
         }
       },
       "additionalProperties": false,
@@ -9191,6 +10952,142 @@
         "title"
       ],
       "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots. Interactive controls inside `trailing` / `leading` should\nstop propagation so they don't activate the row."
+    },
+    "ListRowButton": {
+      "type": "object",
+      "properties": {
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "primary",
+                "secondary",
+                "outline",
+                "ghost",
+                "danger",
+                "link"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "icon-xs",
+                "icon-sm",
+                "icon",
+                "icon-lg"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "asChild": {
+          "type": "boolean",
+          "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."
+        },
+        "href": {
+          "type": "string",
+          "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
+        },
+        "loading": {
+          "type": "boolean",
+          "description": "Shows a spinner, keeps the width, and blocks presses."
+        },
+        "disabledReason": {
+          "type": "string",
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+        },
+        "title": {
+          "x-kit": "node"
+        },
+        "description": {
+          "x-kit": "node"
+        },
+        "meta": {
+          "x-kit": "node"
+        },
+        "leading": {
+          "x-kit": "node"
+        },
+        "trailing": {
+          "x-kit": "node"
+        },
+        "supporting": {
+          "x-kit": "node"
+        },
+        "density": {
+          "type": "string",
+          "enum": [
+            "compact",
+            "comfortable"
+          ],
+          "default": "compact"
+        },
+        "selected": {
+          "type": "boolean"
+        },
+        "unread": {
+          "type": "boolean"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "form": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "submit",
+            "reset",
+            "button"
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "title"
+      ],
+      "description": "A consistent list row opener with title, summary and metadata."
     },
     "ListRowGroup": {
       "type": "object",
@@ -9697,6 +11594,68 @@
       ],
       "description": "Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,\nSpace or ArrowDown. Use `isOpen`/`onOpenChange` to control it."
     },
+    "MessagePreview": {
+      "type": "object",
+      "properties": {
+        "heading": {
+          "x-kit": "node"
+        },
+        "text": {
+          "type": "string"
+        },
+        "supporting": {
+          "x-kit": "node",
+          "description": "Never clamped: prices, citations, or other content the person must see before acting."
+        },
+        "details": {
+          "x-kit": "node"
+        },
+        "actions": {
+          "x-kit": "node"
+        },
+        "notice": {
+          "x-kit": "node"
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "success",
+            "neutral"
+          ],
+          "default": "primary"
+        },
+        "density": {
+          "type": "string",
+          "enum": [
+            "compact",
+            "comfortable"
+          ],
+          "default": "comfortable"
+        },
+        "openLabel": {
+          "type": "string"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "text"
+      ],
+      "description": "A prepared message with editable prose and always-visible supporting content."
+    },
     "Meter": {
       "type": "object",
       "properties": {
@@ -9884,6 +11843,164 @@
       },
       "description": "Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns."
     },
+    "MultiComboBox": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "x-kit": "node",
+          "description": "Visible label. Omit only when an `aria-label` names the field."
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One short sentence of help under the control."
+        },
+        "errorMessage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+            }
+          ],
+          "description": "Error text shown while the field is invalid (or a function of the validation result)."
+        },
+        "className": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "tone": {
+                "type": "string",
+                "enum": [
+                  "danger",
+                  "info",
+                  "neutral",
+                  "primary",
+                  "success",
+                  "warning"
+                ]
+              },
+              "description": {
+                "type": "string"
+              },
+              "keywords": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "isDisabled": {
+                "type": "boolean"
+              },
+              "disabledReason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Include selected options here to preserve their labels across remote searches.",
+          "default": []
+        },
+        "selectedKeys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defaultSelectedKeys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "inputValue": {
+          "type": "string"
+        },
+        "loadOptions": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+          "description": "Server search. Stale requests are aborted and ignored, including after unmount."
+        },
+        "isLoading": {
+          "type": "boolean",
+          "default": false
+        },
+        "loadError": {
+          "type": "string",
+          "description": "External async error; pair with onRetry when the application owns fetching."
+        },
+        "createLabel": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "emptyState": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "form": {
+          "type": "string"
+        },
+        "isRequired": {
+          "type": "boolean"
+        },
+        "isDisabled": {
+          "type": "boolean"
+        },
+        "isReadOnly": {
+          "type": "boolean"
+        },
+        "selectedKey": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "defaultSelectedKey": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "Searchable multiple selection with removable chips, async loading and record creation."
+    },
     "Notice": {
       "type": "object",
       "properties": {
@@ -9891,6 +12008,7 @@
           "type": "string",
           "enum": [
             "neutral",
+            "primary",
             "info",
             "success",
             "warning",
@@ -9906,12 +12024,46 @@
             },
             "href": {
               "type": "string"
+            },
+            "autoFocus": {
+              "type": "boolean"
+            },
+            "variant": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "outline",
+                    "ghost",
+                    "danger",
+                    "link"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "required": [
             "label"
           ],
           "additionalProperties": false
+        },
+        "actionLayout": {
+          "type": "string",
+          "enum": [
+            "surface",
+            "separate"
+          ],
+          "description": "Separate the action from the status text (e.g. Undo, Retry); default keeps the whole notice clickable.",
+          "default": "surface"
+        },
+        "showIcon": {
+          "type": "boolean",
+          "default": true
         },
         "children": {
           "x-kit": "node"
@@ -10463,6 +12615,10 @@
           "type": "boolean",
           "default": false
         },
+        "inheritIconColor": {
+          "type": "boolean",
+          "description": "Match a selected control's foreground instead of the icon's default muted tone."
+        },
         "hasSubmenu": {
           "type": "boolean"
         },
@@ -10641,6 +12797,10 @@
               "additionalProperties": false
             }
           ]
+        },
+        "inheritColor": {
+          "type": "boolean",
+          "default": false
         }
       },
       "additionalProperties": false,
@@ -11166,8 +13326,7 @@
           "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
         },
         "children": {
-          "x-kit": "node",
-          "default": "Cancel"
+          "x-kit": "node"
         },
         "className": {
           "type": "string"
@@ -11537,12 +13696,10 @@
           "description": "A URL or a short reference such as a branch name."
         },
         "placeholder": {
-          "type": "string",
-          "default": "https://…"
+          "type": "string"
         },
         "emptyLabel": {
-          "type": "string",
-          "default": "Add link"
+          "type": "string"
         },
         "isDisabled": {
           "type": "boolean"
@@ -12478,7 +14635,7 @@
               }
             }
           ],
-          "description": "Quick ranges on the left (two columns above the month on phones). `true` uses `defaultRangePresets`\n(Today, Last 7/30 days, This/Last month, This quarter, Year to date);\npass your own list to translate or change them."
+          "description": "Quick ranges on the left (two columns above the month on phones). `true` uses `defaultRangePresets`\n(Today, Last 7/30 days, This/Last month, This quarter, Year to date);\nbuilt-in labels use the Kit message catalog; custom list labels remain app owned."
         },
         "id": {
           "type": "string"
@@ -13301,6 +15458,228 @@
       "x-kit-aria": true,
       "description": "One pane of a `ResizableGroup`. Give it a stable `id` (layouts are keyed by\nit) and sizes like `defaultSize=\"30%\"`, `minSize=\"240px\"`, `maxSize=\"50%\"`."
     },
+    "ResponsivePanel": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Open content becomes a modal on small screens; desktop remains in the document layout.",
+          "default": true
+        },
+        "modalBelow": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "sm",
+                "md"
+              ]
+            },
+            {
+              "type": "boolean",
+              "const": false
+            }
+          ],
+          "default": "sm"
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "label"
+      ],
+      "description": "An inline detail or composer panel that becomes a focus-contained phone dialog."
+    },
+    "ReviewRow": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "x-kit": "node"
+        },
+        "summary": {
+          "x-kit": "node"
+        },
+        "review": {
+          "x-kit": "node"
+        },
+        "selected": {
+          "type": "boolean"
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "context"
+      ],
+      "description": "Source, prepared content and explicit action aligned in a responsive review row."
+    },
+    "ReviewSummaryButton": {
+      "type": "object",
+      "properties": {
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "primary",
+                "secondary",
+                "outline",
+                "ghost",
+                "danger",
+                "link"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "xs",
+                "sm",
+                "md",
+                "lg",
+                "icon-xs",
+                "icon-sm",
+                "icon",
+                "icon-lg"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "asChild": {
+          "type": "boolean",
+          "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."
+        },
+        "href": {
+          "type": "string",
+          "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
+        },
+        "loading": {
+          "type": "boolean",
+          "description": "Shows a spinner, keeps the width, and blocks presses."
+        },
+        "disabledReason": {
+          "type": "string",
+          "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "form": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "submit",
+            "reset",
+            "button"
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "Multiline prepared content opener. A control-shaped focus/hover surface, separate from the commit action."
+    },
+    "ReviewValues": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "emphasis": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "items"
+      ],
+      "description": "Consumer-formatted values. No arithmetic, parsing, currencies or approval logic live here."
+    },
     "SearchField": {
       "type": "object",
       "properties": {
@@ -13598,9 +15977,19 @@
           "type": "string",
           "enum": [
             "sm",
-            "md"
+            "md",
+            "lg"
           ],
           "default": "md"
+        },
+        "emphasis": {
+          "type": "string",
+          "enum": [
+            "neutral",
+            "primary"
+          ],
+          "description": "Strong selection for a primary workspace view; neutral keeps the compact toolbar treatment.",
+          "default": "neutral"
         },
         "iconOnly": {
           "type": "boolean",
@@ -14508,8 +16897,7 @@
           "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
         },
         "children": {
-          "x-kit": "node",
-          "default": "Cancel"
+          "x-kit": "node"
         },
         "className": {
           "type": "string"
@@ -14736,6 +17124,10 @@
           "x-kit": "node",
           "description": "Trailing count or status, hidden in the rail."
         },
+        "count": {
+          "type": "number",
+          "description": "Needs-attention count; inline when expanded and positioned on the item corner in a rail."
+        },
         "tooltip": {
           "type": "string",
           "description": "Plain-text label for the rail tooltip when `children` isn't a string."
@@ -14839,8 +17231,7 @@
           "type": "string"
         },
         "label": {
-          "type": "string",
-          "default": "Open navigation"
+          "type": "string"
         }
       },
       "additionalProperties": false,
@@ -15221,8 +17612,7 @@
           "description": "The view's default order: the button shows the sort only when it differs, and \"Reset\" returns here."
         },
         "label": {
-          "type": "string",
-          "default": "Sort"
+          "type": "string"
         },
         "className": {
           "type": "string"
@@ -15251,8 +17641,7 @@
         },
         "label": {
           "type": "string",
-          "description": "Accessible name. Pass \"\" when a visible label already explains the wait.",
-          "default": "Loading"
+          "description": "Accessible name. Pass \"\" when a visible label already explains the wait."
         },
         "children": {
           "x-kit": "node"
@@ -15297,8 +17686,7 @@
         },
         "menuLabel": {
           "type": "string",
-          "description": "Accessible name of the chevron trigger and its menu. Default: \"More options\".",
-          "default": "More options"
+          "description": "Accessible name of the chevron trigger and its menu. Default: \"More options\"."
         },
         "variant": {
           "type": "string",
@@ -15329,13 +17717,11 @@
         },
         "successLabel": {
           "type": "string",
-          "description": "Completion label shown with a check and announced for 1.5 seconds. Default: \"Done\".",
-          "default": "Done"
+          "description": "Completion label shown with a check and announced for 1.5 seconds. Default: \"Done\"."
         },
         "errorMessage": {
           "type": "string",
-          "description": "Error announcement and Kit toast title. Default: \"Unable to complete the action. Try again.\"",
-          "default": "Unable to complete the action. Try again."
+          "description": "Error announcement and Kit toast title. Default: \"Unable to complete the action. Try again.\""
         },
         "isDisabled": {
           "type": "boolean",
@@ -17089,8 +19475,7 @@
         },
         "label": {
           "type": "string",
-          "description": "Accessible name. Default \"Loading\".",
-          "default": "Loading"
+          "description": "Accessible name. Default \"Loading\"."
         },
         "className": {
           "type": "string"
@@ -18342,7 +20727,8 @@
                   "code",
                   "link",
                   "highlight",
-                  "commentAnchor"
+                  "commentAnchor",
+                  "textStyle"
                 ]
               },
               "attrs": {
@@ -19055,7 +21441,8 @@
                   "code",
                   "link",
                   "highlight",
-                  "commentAnchor"
+                  "commentAnchor",
+                  "textStyle"
                 ]
               },
               "attrs": {
@@ -19758,7 +22145,8 @@
                   "code",
                   "link",
                   "highlight",
-                  "commentAnchor"
+                  "commentAnchor",
+                  "textStyle"
                 ]
               },
               "attrs": {

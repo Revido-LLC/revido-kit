@@ -1,0 +1,124 @@
+# CountChip
+
+> Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay.
+
+- Status: **stable**
+- Category: Data display
+- Import: `import { CountChip } from "@revido-llc/kit";`
+- Live docs: /design/components/count-chip
+
+One readable count style: tabs, nav items, section headers and icon badges. Zero renders nothing for overlays.
+Not for status labels (use Badge) or metrics (use StatCard).
+
+## When to use
+
+- Counts beside a label (tabs, nav, section headers).
+- Unread or needs-action totals on an icon (overlay).
+
+## When not to use
+
+- Status or category labels — use Badge.
+- Headline metrics — use StatCard.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `count` (required) | `number` |  | The count. Values above `max` show as `{max}+`. |
+| `announce` | `boolean` | `false` | Keep the number in the accessible name (e.g. inside a tab). Otherwise it is decorative and the label carries it. |
+| `max` | `number` | `99` | Largest value shown exactly. Default 99. |
+| `overlay` | `boolean` | `false` | Sit on an icon's corner (nav rail, tab bar): smaller, with a ring that separates it from the icon. |
+| `tone` | `"neutral" \| "attention"` | `"neutral"` | `attention` is a solid primary pill for unread/needs-action counts; `neutral` for plain totals. |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Tones
+
+```tsx
+<CountChip count={12} />
+<CountChip count={unread} tone="attention" />
+```
+
+### Icon overlay
+
+```tsx
+<span className="relative"><Icon as={Inbox} /><CountChip count={unread} tone="attention" overlay /></span>
+```
+
+## Tokens
+
+- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--primary-foreground` — Text on primary fills. (oklch(1 0 75))
+- `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 8%) / dark oklch(1 0 75 / 10%))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+
+## Related
+
+- [Badge](/design/components/badge.md)
+- [Tabs](/design/components/tabs.md)
+- [Sidebar](/design/components/sidebar.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "count": {
+      "type": "number",
+      "description": "The count. Values above `max` show as `{max}+`."
+    },
+    "max": {
+      "type": "number",
+      "description": "Largest value shown exactly. Default 99.",
+      "default": 99
+    },
+    "tone": {
+      "type": "string",
+      "enum": [
+        "neutral",
+        "attention"
+      ],
+      "description": "`attention` is a solid primary pill for unread/needs-action counts; `neutral` for plain totals.",
+      "default": "neutral"
+    },
+    "overlay": {
+      "type": "boolean",
+      "description": "Sit on an icon's corner (nav rail, tab bar): smaller, with a ring that separates it from the icon.",
+      "default": false
+    },
+    "announce": {
+      "type": "boolean",
+      "description": "Keep the number in the accessible name (e.g. inside a tab). Otherwise it is decorative and the label carries it.",
+      "default": false
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "count"
+  ]
+}
+```
+
+## Candidates
+
+- `count-chip/tones#count-chip` — Tones
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

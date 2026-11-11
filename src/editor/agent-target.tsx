@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../providers/kit-messages";
 import { useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { Editor } from "@tiptap/core";
 import { useAgentTarget } from "../agent/bridge";
@@ -16,6 +17,7 @@ export interface EditorAgentConfig extends EditorAgentOptions {
 }
 
 function MountedTarget({ controller, config }: { controller: EditorAgentController; config: EditorAgentConfig }) {
+  const t = useKitMessages();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<string | null>(null);
   const snapshot = useSyncExternalStore(controller.subscribe, controller.snapshot, controller.snapshot);
@@ -28,18 +30,18 @@ function MountedTarget({ controller, config }: { controller: EditorAgentControll
   const decide = async (id: string, accepted: boolean) => {
     setPending(id);
     const result = await (accepted ? controller.accept(id, config.reviewer) : controller.reject(id, config.reviewer));
-    setError(result.status === "failed" ? result.reason ?? "Could not apply this suggestion" : null);
+    setError(result.status === "failed" ? result.reason ?? t("Could not apply this suggestion") : null);
     setPending(null);
   };
   return <div data-slot="editor-agent" className="space-y-2">
-    {snapshot.writing ? <p role="status" className="text-xs text-foreground-tertiary">Rev is writing…</p> : null}
+    {snapshot.writing ? <p role="status" className="text-xs text-foreground-tertiary">{t("Rev is writing…")}</p> : null}
     {snapshot.proposals.map((proposal) => <div key={proposal.id} className="space-y-1 rounded-control border border-border bg-background-raised p-2">
       <div className="flex flex-wrap items-center justify-end gap-2 text-xs text-foreground-secondary">
-        <span className="mr-auto">{proposal.actor.name} suggests an edit</span>
-        <Button size="xs" variant="ghost" aria-label="Reject suggestion" disabled={!human || pending === proposal.id} onPress={() => { void decide(proposal.id, false); }}>Reject</Button>
-        <Button size="xs" variant="secondary" aria-label="Accept suggestion" disabled={!human || pending === proposal.id} loading={pending === proposal.id} onPress={() => { void decide(proposal.id, true); }}>Accept</Button>
+        <span className="mr-auto">{t("{actor} suggests an edit", { actor: proposal.actor.name })}</span>
+        <Button size="xs" variant="ghost" aria-label={t("Reject suggestion")} disabled={!human || pending === proposal.id} onPress={() => { void decide(proposal.id, false); }}>{t("Reject")}</Button>
+        <Button size="xs" variant="secondary" aria-label={t("Accept suggestion")} disabled={!human || pending === proposal.id} loading={pending === proposal.id} onPress={() => { void decide(proposal.id, true); }}>{t("Accept")}</Button>
       </div>
-      {proposal.note ? <p className="text-xs text-foreground-tertiary">{proposal.note}</p> : null}
+      {proposal.note ? <p className="text-xs text-foreground-tertiary">{proposal.note === "The original anchor is missing or ambiguous. This suggestion is appended at the end for review." ? t("The original anchor is missing or ambiguous. This suggestion is appended at the end for review.") : proposal.note}</p> : null}
     </div>)}
     {error ? <p role="alert" className="text-xs text-destructive">{error}</p> : null}
   </div>;

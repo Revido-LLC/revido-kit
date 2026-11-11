@@ -1,0 +1,200 @@
+# ChatThread
+
+> Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling.
+
+- Status: **beta**
+- Category: Data display
+- Import: `import { ChatThread, ChatBubble, ChatMessageGroup, ChatDaySeparator, ChatUnreadDivider, ChatSystemNotice, ChatComposerShell } from "@revido-llc/kit";`
+- Live docs: /design/components/chat-thread
+
+Scrollable chat log: follow the bottom, preserve a visible anchor on history/media changes,
+and announce only appended messages (history never re-announces). Set a height with className.
+Up/Down and Home/End move a roving focus between articles, leaving nested controls/editors alone.
+Loaded messages remain mounted, including above 300; see chat docs for the accessibility/media tradeoff.
+
+## When to use
+
+- Messaging and WhatsApp conversations with distinct incoming/outgoing messages.
+- Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.
+- Pass ordered messageIds (including notices) to ChatThread, and onLoadOlder + hasOlder for paged history. Give it a bounded height; place ChatComposerShell beside it in a flex column.
+- Use variant=direct on ChatThread to hide incoming attribution for every nested group. ChatBubble bodyClassName styles rich composition; plain text has no block margins or minimum height and reserves inline metadata space. Rich block children use a compact metadata row. ChatComposerShell.top accepts ChatReplyPreview. ChatBubble highlighted flashes quote jumps; selected is visual selection; onReactionClick makes static reaction chips interactive.
+- Default body preserves line breaks and linkifies HTTP(S); children accepts EditorReadOnly with fromWhatsAppMarkup. Supply text or aria-label as a rich-body summary.
+- All owned copy inherits KitProvider.messages; the pure grouping helper takes the same catalog. App-owned sender/origin/event/media labels and formatted times remain consumer-owned.
+- Loaded histories intentionally stay mounted, including above 300 items: dynamic media heights, quoted-message focus and a fully browsable screen-reader log require stable DOM anchors. Load history in pages with onLoadOlder. For exceptionally long archives, paginate conversations or provide a measured, accessible windowing adapter in the consumer; generic fixed-row virtualization loses these guarantees.
+- The log uses aria-live=off plus a separate polite arrival counter, so prepended history does not repeat. ResizeObserver follows late media loads and restores the visible anchor when reading older messages.
+
+## When not to use
+
+- Audit events: use Timeline.
+- Record comments and field activity: use RecordCommentStream.
+- Rich document editing: use Editor, not ChatComposerShell (layout only).
+
+## Keyboard
+
+- Tab — enter the log, current message and message controls.
+- Up/Down — previous/next message; Home/End — first/last loaded message. Nested editors and controls retain their own keys.
+- Enter/Space — jump to latest, retry, quoted replies, attachments and reactions. Jump returns focus to the latest message.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `messageIds` (required) | `readonly string[]` |  | Ordered stable IDs of all loaded messages (including system notices); update on prepend/append. |
+| `hasOlder` | `boolean` | `false` |  |
+| `loadingOlder` | `boolean` | `false` |  |
+| `onKeyDown` | `((event: KeyboardEvent<HTMLDivElement>) => void)` |  | Receives key events before the built-in message navigation; preventDefault to opt out. |
+| `onLoadOlder` | `(() => void \| Promise<void>)` |  | Load one page of earlier history. Rejections show a localized retry state. |
+| `variant` | `"direct" \| "group"` | `group` | Direct threads hide incoming attribution for all nested groups. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Bubble states
+
+Delivery states, accessible retry, unsupported content and unavailable media.
+
+```tsx
+<ChatThread messageIds={["m1"]} className="h-72">
+  <ChatBubble messageId="m1" sender="You" direction="out" time="17:57" text="The preview is ready." status="read" />
+</ChatThread>
+```
+
+### Mixed thread · English
+
+Realistic local interactions: load history, follow a quote, toggle a reaction, retry, open an attachment and send a draft. Scroll up to see yesterday and incoming image groups.
+
+```tsx
+<ChatThread messageIds={messages.map(m => m.id)} hasOlder={hasOlder} onLoadOlder={loadOlder}>
+  <ChatDaySeparator>Today</ChatDaySeparator>
+  <ChatMessageGroup sender="Jan" direction="in">
+    <ChatBubble messageId="m1" sender="Jan" time="17:57" direction="in" text="Ready to review." />
+  </ChatMessageGroup>
+</ChatThread>
+```
+
+### Mixed thread · Nederlands
+
+Complete Dutch catalog via KitProvider.messages, Dutch consumer copy and explicit Europe/Amsterdam grouping/timezone.
+
+```tsx
+<KitProvider locale="nl-NL" messages={{ "This message was deleted": "Dit bericht is verwijderd", "Retry sending message": "Bericht opnieuw verzenden" }}>
+  <ChatBubble messageId="m1" sender="Jan" time="17:57" direction="in" deleted />
+</KitProvider>
+```
+
+### Voice and video slots
+
+App-owned players, thumbnails and transcripts fit the same message surface; no network or media session is owned by the Kit.
+
+```tsx
+<ChatBubble messageId="voice" sender="Jan" time="18:01" direction="in" attachments={[{ id: "v1", kind: "audio", label: "Voice note", children: <audio controls src={authorizedUrl} /> }]} />
+```
+
+## Tokens
+
+- `--card` — shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
+- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--radius-dialog` — Dialogs and sheets. (0.625rem)
+
+## Related
+
+- [Avatar](/design/components/avatar.md)
+- [Editor](/design/components/editor.md)
+- [Timeline](/design/components/timeline.md)
+- [Badge](/design/components/badge.md)
+- [Tooltip](/design/components/tooltip.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "messageIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ordered stable IDs of all loaded messages (including system notices); update on prepend/append."
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "direct",
+        "group"
+      ],
+      "description": "Direct threads hide incoming attribution for all nested groups.",
+      "default": "group"
+    },
+    "hasOlder": {
+      "type": "boolean",
+      "default": false
+    },
+    "loadingOlder": {
+      "type": "boolean",
+      "default": false
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "messageIds"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onLoadOlder",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onKeyDown",
+    "payload": {
+      "x-kit-unsupported": "KeyboardEvent<HTMLDivElement> contains browser objects; bind the event in the app."
+    }
+  }
+]
+```
+
+## Candidates
+
+- `chat-thread/bubble-states` — Delivery states, accessible retry, unsupported content and unavailable media.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `onLoadOlder` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onKeyDown.payload` — KeyboardEvent<HTMLDivElement> contains browser objects; bind the event in the app.
+- `onKeyDown` — Event handlers are not settable props; use component events/actions with an app binding.

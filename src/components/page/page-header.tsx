@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { MoreHorizontal, Plus } from "lucide-react";
 import { Children, useId, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -93,6 +94,7 @@ function ActionButton({ action, primary }: { action: PageAction; primary?: boole
 }
 
 function CompactActions({ primary, secondary }: { primary?: PageAction; secondary: PageAction[] }) {
+  const t = useKitMessages();
   return (
     <>
       {primary ? (
@@ -111,7 +113,7 @@ function CompactActions({ primary, secondary }: { primary?: PageAction; secondar
       ) : null}
       {secondary.length > 0 ? (
         <MenuTrigger>
-          <Button size="icon-xs" variant="ghost" aria-label="More page actions">
+          <Button size="icon-xs" variant="ghost" aria-label={t("More page actions")}>
             <MoreHorizontal />
           </Button>
           <Menu placement="bottom start">

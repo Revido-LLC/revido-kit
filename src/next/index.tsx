@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import type { KitMessages } from "../lib/messages";
 import type { ReactNode } from "react";
 import { KitProvider } from "../providers/kit-provider";
 
@@ -13,16 +14,19 @@ import { KitProvider } from "../providers/kit-provider";
 export function NextKitProvider({
   children,
   locale,
+  messages,
   motion,
 }: {
   children: ReactNode;
   locale?: string;
+  /** See KitProviderProps.messages. */
+  messages?: KitMessages;
   /** See `KitProviderProps.motion`. Default `true`; `false` when the app has its own LazyMotion. */
   motion?: boolean;
 }) {
   const router = useRouter();
   return (
-    <KitProvider navigate={(href) => router.push(href)} locale={locale} motion={motion}>
+    <KitProvider navigate={(href) => router.push(href)} locale={locale} messages={messages} motion={motion}>
       {children}
     </KitProvider>
   );

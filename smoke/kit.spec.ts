@@ -162,3 +162,19 @@ test("Kit utilities: scroll-fade-x fades only where there is more to scroll; scr
   expect(await fadeEnd("fit-row")).toBe("0px");
   expect(await page.getByTestId("subtle-scroll").evaluate((el) => getComputedStyle(el).scrollbarWidth)).toBe("thin");
 });
+
+for (const width of [1440,820,390]) for (const theme of ["light","dark"]) {
+ test(`portable message review is readable and keyboard accessible at ${width}px in ${theme}`,async({page})=>{
+  await page.setViewportSize({width,height:1000});await page.locator("html").evaluate((el,theme)=>el.setAttribute("data-theme",theme),theme);
+  const panel=page.getByTestId("message-review");
+  await expect(panel.getByText("Service: € 208.00",{exact:true})).toBeVisible();
+  await expect(panel.getByRole("radio",{name:"Ready",exact:true})).toHaveAttribute("aria-checked","true");
+  const search=panel.getByRole("button",{name:"Search messages"});await search.focus();await page.keyboard.press("a");await expect(page.getByTestId("picked")).toHaveText("picked: a");
+  await panel.getByRole("button",{name:"Edit prepared reply"}).click();await expect(page.getByTestId("picked")).toHaveText("picked: edit");
+  await panel.getByRole("button",{name:"Undo prepared reply"}).click();await expect(page.getByTestId("picked")).toHaveText("picked: undo");
+  await panel.getByRole("button",{name:"Open portable composer",exact:true}).click();
+  if(width<640){ const dialog=page.getByRole("dialog",{name:"Portable composer"});await expect(dialog).toBeVisible();await expect(page.getByRole("textbox",{name:"Portable reply"})).toBeFocused();await page.keyboard.press("Shift+Tab");await expect(page.getByRole("button",{name:"Close portable composer"})).toBeFocused();await page.keyboard.press("Escape");await expect(dialog).toHaveCount(0);await expect(panel.getByRole("button",{name:"Open portable composer",exact:true})).toBeFocused(); }
+  else await panel.getByRole("button",{name:"Close portable composer"}).click();
+  const geometry=await panel.evaluate(el=>({scroll:el.scrollWidth,width:el.clientWidth}));expect(geometry.scroll).toBeLessThanOrEqual(geometry.width+1);
+ });
+}

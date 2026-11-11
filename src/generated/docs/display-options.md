@@ -18,6 +18,11 @@ defaults, and the panel then offers **Reset to default**.
 Controlled — persist `value` per view (URL / cookie / user settings). Pass it
 as the `ViewToolbar` `display` slot, right next to `FilterButton` (filtering).
 
+Localize Kit-owned accessible names, actions and announcements with
+`KitProvider messages` (or nested `KitProvider messages`). Existing
+label/empty-state props still take precedence. The complete catalog is in
+`@revido-llc/kit/docs/localization.md`.
+
 ## When to use
 
 - The single Display control of every list page's ViewToolbar, right next to Filter — layout, grouping and ordering live here, not in separate buttons.
@@ -45,8 +50,8 @@ as the `ViewToolbar` `display` slot, right next to `FilterButton` (filtering).
 | `className` | `string` |  |  |
 | `groupingRequired` | `boolean` | `false` | The view is always grouped: no "No grouping" choice. |
 | `groupOptions` | `readonly DisplayChoice[]` |  | Fields a list can be grouped by ("No grouping" is offered unless `groupingRequired`). |
-| `label` | `string` | `"Display"` |  |
-| `layoutLabel` | `string` | `"Layout"` | Label of the layout row when the choices aren't layouts (e.g. "View" for report types). |
+| `label` | `string` |  |  |
+| `layoutLabel` | `string` |  | Label of the layout row when the choices aren't layouts (e.g. "View" for report types). |
 | `layouts` | `readonly DisplayChoice[]` |  | Layouts of the same data (Board / List): the first setting row, with each layout's icon. |
 | `orderings` | `readonly DisplayChoice[]` |  | Fields a list can be ordered by; a button beside the select flips the direction. |
 | `properties` | `readonly DisplayChoice[]` | `[]` | Row / card properties the user can show or hide. |
@@ -54,6 +59,22 @@ as the `ViewToolbar` `display` slot, right next to `FilterButton` (filtering).
 | `toggles` | `readonly DisplayChoice[]` | `[]` | On/off view options, e.g. "Show archived". |
 
 ## Examples
+
+### Dutch localization
+
+Translate the popover name, customised trigger and panel copy as well as the visible label. A partial catalog keeps English defaults for omitted keys.
+
+```tsx
+<KitProvider locale="nl-NL" messages={{
+  "Display options": "Weergaveopties",
+  "{label}, customised": "{label}, aangepast",
+  "Grouping": "Groepering",
+  "No grouping": "Geen groepering",
+  "Reset to default": "Standaard herstellen",
+}}>
+  <DisplayOptions label="Weergave" value={display} defaultValue={defaults} onChange={setDisplay} />
+</KitProvider>
+```
 
 ### Layout, grouping, ordering and options
 
@@ -130,8 +151,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "layoutLabel": {
       "type": "string",
-      "description": "Label of the layout row when the choices aren't layouts (e.g. \"View\" for report types).",
-      "default": "Layout"
+      "description": "Label of the layout row when the choices aren't layouts (e.g. \"View\" for report types)."
     },
     "groupOptions": {
       "type": "array",
@@ -267,8 +287,7 @@ Static component anatomy; bind events in the consuming app.
       "description": "The view's defaults: the button shows a dot when customised, and \"Reset\" returns here."
     },
     "label": {
-      "type": "string",
-      "default": "Display"
+      "type": "string"
     },
     "className": {
       "type": "string"

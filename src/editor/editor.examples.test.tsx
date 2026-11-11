@@ -91,10 +91,11 @@ describe("Editor examples", () => {
     for (const example of examples)
       expect(example.code).toContain("@revido-llc/kit/editor");
   });
-  it("renders examples without application data or a permanent toolbar", () => {
+  it("renders examples without application data and opts into the email toolbar explicitly", () => {
     for (const example of examples) {
       render(example.render());
-      expect(screen.queryByRole("toolbar")).toBeNull();
+      if (example.name === "Email reply with fixed toolbar") expect(screen.getByRole("toolbar", { name: "Editor formatting" })).toBeInTheDocument();
+      else expect(screen.queryByRole("toolbar")).toBeNull();
       cleanup();
     }
   });

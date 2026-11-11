@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { Node } from "@tiptap/core";
 import {
   NodeViewWrapper,
@@ -10,6 +11,7 @@ import { Button } from "../../components/button/button";
 import { removeUpload, retryUpload } from "./upload-image";
 
 function UploadPlaceholder({ node, editor }: NodeViewProps) {
+  const t = useKitMessages();
   const attrs = node.attrs;
   const video = node.type.name === "videoUpload";
   return (
@@ -36,8 +38,7 @@ function UploadPlaceholder({ node, editor }: NodeViewProps) {
       {attrs.status === "error" ? (
         <span className="flex items-center gap-2">
           <span role="alert" className="text-xs text-destructive">
-            {video ? "Video" : "Image"} upload failed
-          </span>
+            {video ? t("Video upload failed") : t("Image upload failed")}</span>
           <Button
             variant="outline"
             size="xs"
@@ -45,26 +46,26 @@ function UploadPlaceholder({ node, editor }: NodeViewProps) {
               void retryUpload(editor, String(attrs.uploadId));
             }}
           >
-            Retry
+            {t("Retry")}
           </Button>
           <Button
             variant="ghost"
             size="xs"
             onPress={() => removeUpload(editor, String(attrs.uploadId))}
           >
-            Remove
+            {t("Remove")}
           </Button>
         </span>
       ) : (
         <span
           role="progressbar"
-          aria-label={`Uploading ${String(attrs.alt)}`}
+          aria-label={t("Uploading {label}", { label: String(attrs.alt) })}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Number(attrs.progress)}
           className="text-xs text-foreground-tertiary"
         >
-          Uploading {String(attrs.alt)} · {Number(attrs.progress)}%
+          {t("Uploading {label} · {progress}%", { label: String(attrs.alt), progress: Number(attrs.progress) })}
         </span>
       )}
     </NodeViewWrapper>

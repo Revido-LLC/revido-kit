@@ -29,15 +29,15 @@ export function PriorityIcon({ level }: { level: Extract<OptionLeading, { kind: 
 }
 
 /** The same decorative 16px leading box in lists, selected values and chips. */
-export function OptionLeadingContent({ leading }: { leading?: OptionLeading }) {
+export function OptionLeadingContent({ leading, inheritColor = false }: { leading?: OptionLeading; inheritColor?: boolean }) {
   if (!leading) return null;
   let visual: ReactNode;
   switch (leading.kind) {
     case "icon": {
       const tone = leading.tone ?? "tertiary";
       visual = typeof leading.icon === "string"
-        ? <Icon name={leading.icon as IconName} tone={tone} />
-        : <span className={cn("contents", TONES[tone])}>{leading.icon}</span>;
+        ? <Icon name={leading.icon as IconName} tone={tone} className={inheritColor ? "text-inherit" : undefined} />
+        : <span className={cn("contents", inheritColor ? "text-inherit" : TONES[tone])}>{leading.icon}</span>;
       break;
     }
     case "status": visual = <StatusIcon category={leading.category} color={leading.color} progress={leading.progress} size={16} />; break;
@@ -72,6 +72,8 @@ export interface OptionItemContentProps {
   labelClassName?: string;
   descriptionId?: string;
   hideLabel?: boolean;
+  /** Match a selected control's foreground instead of the icon's default muted tone. */
+  inheritIconColor?: boolean;
   hasSubmenu?: boolean;
   trailing?: ReactNode;
 }
@@ -83,7 +85,7 @@ export interface OptionItemContentProps {
  */
 export function OptionItemContent({
   label, description, meta, leading, shortcut, disabledReason, tone = "default", selectionMode = "none", isSelected = false,
-  presentation = "list", textSlots = false, labelClassName, descriptionId, hideLabel = false, hasSubmenu, trailing,
+  presentation = "list", textSlots = false, labelClassName, descriptionId, hideLabel = false, hasSubmenu, trailing, inheritIconColor,
 }: OptionItemContentProps) {
   const list = presentation === "list";
   const Label = textSlots ? Text : "span";
@@ -99,7 +101,7 @@ export function OptionItemContent({
   );
   return <span data-slot="option-item-content" data-tone={tone} className={cn("flex min-w-0 flex-1 items-center gap-2 text-start", tone === "danger" && "text-destructive")}>
     {multi ? selection("multiple") : null}
-    <OptionLeadingContent leading={leading} />
+    <OptionLeadingContent leading={leading} inheritColor={inheritIconColor} />
     {!hideLabel ? <span data-slot="option-text" className="flex min-w-0 flex-1 flex-col">
       <span className="flex min-w-0 items-center gap-2">
         <Label {...(textSlots ? { slot: "label" } : {})} data-slot="option-label" className={cn("min-w-0 truncate", hideLabel && "sr-only", labelClassName)}>{hideLabel ? null : label}</Label>

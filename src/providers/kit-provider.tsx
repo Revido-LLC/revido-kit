@@ -1,5 +1,7 @@
 "use client";
 
+import { KitMessagesProvider } from "./kit-messages";
+import type { KitMessages } from "../lib/messages";
 import { LucideProvider } from "lucide-react";
 import { LazyMotion, MotionConfig } from "motion/react";
 import type { ReactNode } from "react";
@@ -18,6 +20,8 @@ export interface KitProviderProps {
   useHref?: (href: string) => string;
   /** BCP 47 locale for dates, numbers and calendars (e.g. "nl-NL"). Defaults to the browser locale. */
   locale?: string;
+  /** Kit-owned visible and accessible copy; partial catalogs retain English defaults. */
+  messages?: KitMessages;
   /**
    * Sets up motion: `LazyMotion` with lazily loaded features, and
    * `MotionConfig reducedMotion="user"`. Sheet, Peek, Calendar and Disclosure
@@ -34,8 +38,8 @@ export interface KitProviderProps {
  * props and CSS size classes still win. Theming is pure CSS (tokens + `.dark`).
  * Also provides motion for the Kit's animated components (see `motion`).
  */
-export function KitProvider({ children, navigate, useHref, locale, motion = true }: KitProviderProps) {
-  let tree = children;
+export function KitProvider({ children, navigate, useHref, locale, messages, motion = true }: KitProviderProps) {
+  let tree = <KitMessagesProvider messages={messages}>{children}</KitMessagesProvider>;
   if (motion) {
     tree = (
       <LazyMotion features={loadMotionFeatures}>

@@ -48,7 +48,7 @@ export const { meta, examples } = defineExamples(
       "Choosing exactly one option — use RadioGroup or Select.",
     ],
     keyboard: ["Space — toggle", "Tab — move focus"],
-    tokens: ["primary", "primary-foreground", "input", "border-strong", "background-raised", "ring", "radius-sm"],
+    tokens: ["primary", "primary-foreground", "border-strong", "background", "ring", "radius-sm"],
     subcomponents: ["CheckboxGroup", "CheckboxIndicator", "checkboxBoxClassName"],
     related: ["Switch", "RadioGroup"],
     preview: () => (

@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronLeft } from "lucide-react";
 import { useCallback, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
@@ -36,6 +37,7 @@ export interface PageBarProps {
  * has bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-9`.
  */
 export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) {
+  const t = useKitMessages();
   const context = usePageContext();
   const active = useActivePage();
   const setActionsSlot = context?.setActionsSlot;
@@ -64,13 +66,13 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
           <div className="flex min-w-0 flex-1 items-center gap-1">
             {parent?.href ? (
               // Phones hide the trail; one back link to the parent replaces it (no ad-hoc "← Back to …" links in pages).
-              <Button variant="ghost" size="icon-sm" href={parent.href} aria-label={`Back to ${parentLabel ?? "previous page"}`} className="-ml-1 md:hidden">
+              <Button variant="ghost" size="icon-sm" href={parent.href} aria-label={t("Back to {label}", { label: parentLabel ?? t("previous page") })} className="-ml-1 md:hidden">
                 <ChevronLeft />
               </Button>
             ) : null}
             {ancestors.length > 0 ? (
               <>
-                <Breadcrumbs items={ancestors} endsAtCurrent={false} className="hidden md:block" aria-label="Breadcrumb" />
+                <Breadcrumbs items={ancestors} endsAtCurrent={false} className="hidden md:block" aria-label={t("Breadcrumb")} />
               </>
             ) : null}
             {title ? (

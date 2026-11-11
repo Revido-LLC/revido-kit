@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { useMemo, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
@@ -76,13 +78,15 @@ export function Amount({
   tone = "default",
   unit,
   fallback,
-  fallbackLabel = "Not available",
+  fallbackLabel: fallbackLabelMessageOverride,
   accessibleLabel,
   locale: localeOverride,
   className,
   ref,
   ...props
 }: AmountProps) {
+  const t = useKitMessages();
+  const fallbackLabel = fallbackLabelMessageOverride === undefined ? t("Not available") : fallbackLabelMessageOverride;
   const { locale: providerLocale } = useLocale();
   const locale = localeOverride ?? providerLocale;
   if (value == null) {

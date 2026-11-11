@@ -39,7 +39,7 @@ table (the table owns that).
 | `options` (required) | `readonly SortOption[]` |  |  |
 | `value` (required) | `SortValue` |  |  |
 | `className` | `string` |  |  |
-| `label` | `string` | `"Sort"` |  |
+| `label` | `string` |  |  |
 
 ## Examples
 
@@ -350,8 +350,7 @@ Static component anatomy; bind events in the consuming app.
       "description": "The view's default order: the button shows the sort only when it differs, and \"Reset\" returns here."
     },
     "label": {
-      "type": "string",
-      "default": "Sort"
+      "type": "string"
     },
     "className": {
       "type": "string"

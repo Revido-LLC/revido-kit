@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronDown, Minus } from "lucide-react";
 import { useContext, useId, useRef, useState, type ReactNode } from "react";
 import { Autocomplete, Collection, ListBox, useFilter } from "react-aria-components";
@@ -84,6 +85,7 @@ export type PropertySelectProps = PropertySelectBaseProps & (
  */
 // A generic constraint lets the docs see both modes while retaining their correlated value/callback types.
 export function PropertySelect<T extends PropertySelectProps>(props: T) {
+  const t = useKitMessages();
   const {
     label,
     icon,
@@ -172,7 +174,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
         });
         props.onChange(next);
       } : undefined}
-      renderEmptyState={() => <p className="px-2 py-3 text-xs text-foreground-tertiary">No options found.</p>}
+      renderEmptyState={() => <p className="px-2 py-3 text-xs text-foreground-tertiary">{t("No options found.")}</p>}
       className="max-h-72 min-w-45 overflow-auto p-1 outline-none"
     >
       {(option) => "options" in option ? <SelectSection id={option.key} title={option.label}><Collection items={option.options}>{renderOption}</Collection></SelectSection> : renderOption(option)}
@@ -218,7 +220,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
         triggerRef={triggerRef}
         isOpen={isOpen && !isDisabled}
         onOpenChange={setOpen}
-        aria-label={`Choose ${label.toLowerCase()}`}
+        aria-label={t("Choose {label}", { label: label.toLowerCase() })}
         className="p-0"
       >
         <div onKeyDownCapture={(event) => {
@@ -230,7 +232,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
         }}>
           {showSearch ? (
             <Autocomplete<(typeof flatEntries)[number]> filter={(text, query, node) => optionMatches(node.value ?? { label: text }, query, contains)}>
-              <SearchField aria-label={`Search ${label.toLowerCase()}`} placeholder="Search…" size="compact" autoFocus className="m-1" />
+              <SearchField aria-label={t("Search {label}", { label: label.toLowerCase() })} placeholder={t("Search…")} size="compact" autoFocus className="m-1" />
               {list}
             </Autocomplete>
           ) : list}

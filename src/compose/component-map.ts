@@ -1,4 +1,17 @@
+import { ReviewRow, ReviewSummaryButton, ReviewValues } from "../components/review-row/review-row";
+import { ResponsivePanel } from "../components/responsive-panel/responsive-panel";
+import { CommandTrigger } from "../components/command/command-trigger";
+import { MessagePreview } from "../components/message-preview/message-preview";
+import { ListRowButton } from "../components/list-view/list-row-button";
 import type { ElementType } from "react";
+import { ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatUnreadDivider } from "../components/chat/chat";
+import { ChatMessageActions } from "../components/chat/chat-message-actions";
+import { ChatReactionPicker } from "../components/chat/chat-reaction-picker";
+import { ChatReplyPreview } from "../components/chat/chat-reply-preview";
+import { ChatThread } from "../components/chat/chat-thread";
+import { DataGrid } from "../components/data-grid/data-grid";
+import { FileDropZone } from "../components/file-drop-zone/file-drop-zone";
+import { MultiComboBox } from "../components/multi-combobox/multi-combobox";
 import { AlertDialog } from "../components/alert-dialog/alert-dialog";
 import { AuthLayout } from "../components/auth-layout/auth-layout";
 import { Amount } from "../components/amount/amount";
@@ -24,8 +37,11 @@ import { DatePicker, DateRangePicker } from "../components/date-picker/date-pick
 import { Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "../components/dialog/dialog";
 import { Disclosure } from "../components/disclosure/disclosure";
 import { DisplayOptions } from "../components/display-options/display-options";
+import { DraftStatus } from "../components/draft-status/draft-status";
 import { EditableTitle } from "../components/editable-title/editable-title";
+import { CountChip } from "../components/count-chip/count-chip";
 import { EmptyState } from "../components/empty-state/empty-state";
+import { FilePreview } from "../components/file-preview/file-preview";
 import { FieldDescription, FieldError, FieldLabel } from "../components/field/field";
 import { FilterBar, FilterButton, FilterChips } from "../components/filter-bar/filter-bar";
 import { IconTile } from "../components/icon/icon-tile";
@@ -99,6 +115,7 @@ export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>
 
 /** Explicit Kit components; spec strings are keys in this map, never module paths. */
 export const componentMap: ComponentMap = Object.freeze({
+  DataGrid, FileDropZone, MultiComboBox,
   AlertDialog, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
   Badge, BarChart, Breadcrumbs, Breakdown, Button, Calendar, GroupedBarChart, StackedBarChart,
   Callout, Card, CardAction, CardContent, CardDescription,
@@ -108,7 +125,7 @@ export const componentMap: ComponentMap = Object.freeze({
   CommandItem, CommandList, CommandLoading, CommandSeparator, CommentVisibilityBadge, ContextMenu,
   DataTable, DatePicker, DateRangePicker, Dialog, DialogBody,
   DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
-  DialogTrigger, Disclosure, DisplayOptions, EditableTitle,
+  DialogTrigger, Disclosure, DisplayOptions, CountChip, DraftStatus, EditableTitle, FilePreview,
   EmptyState, FieldDescription,
   FieldError, FieldLabel, FilterBar, FilterButton, FilterChips,
   HoldToConfirmButton, Icon, IconTile, InlineAddRow, InlineStatus, Input, KanbanBoard,
@@ -133,6 +150,8 @@ export const componentMap: ComponentMap = Object.freeze({
   Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup,
   StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
   TabList, TabPanel, Tabs, TextField, Textarea,
+  CommandTrigger, MessagePreview, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
+  ChatMessageActions, ChatReactionPicker, ChatReplyPreview, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatThread, ChatUnreadDivider,
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,
 });

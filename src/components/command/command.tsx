@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { Command as Cmdk } from "cmdk";
 import { Search } from "lucide-react";
 import { createContext, useCallback, useContext, useId, useMemo, type ComponentProps, type ReactNode, type Ref } from "react";
@@ -69,8 +71,10 @@ export function CommandInput({ className, autoFocus, ...props }: CommandInputPro
       <Cmdk.Input
         autoFocus={autoFocus ?? inDialog}
         className={cn(
-          "h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none",
+          "h-full min-w-0 flex-1 appearance-none border-0! bg-transparent text-body text-foreground shadow-none! ring-0 outline-none!",
           "placeholder:text-foreground-tertiary disabled:opacity-50",
+          "focus:border-0! focus:shadow-none! focus:ring-0 focus:outline-none!",
+          "focus-visible:border-0! focus-visible:shadow-none! focus-visible:ring-0 focus-visible:outline-none!",
           className,
         )}
         {...props}
@@ -165,10 +169,15 @@ export function CommandItem({ className, leading, description, disabledReason, t
   );
 }
 
-export type CommandLoadingProps = ComponentProps<typeof Cmdk.Loading>;
+export interface CommandLoadingProps extends ComponentProps<typeof Cmdk.Loading> {
+  /** Accessible name for progress; defaults to the localized "Loading…" message. */
+  label?: string;
+}
 
 /** Shown while results load (async search). Renders as a progressbar; put it in the list. */
-export function CommandLoading({ className, label = "Loading…", children, ...props }: CommandLoadingProps) {
+export function CommandLoading({ className, label: labelMessageOverride, children, ...props }: CommandLoadingProps) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Loading…") : labelMessageOverride;
   return (
     <Cmdk.Loading
       data-slot="command-loading"
@@ -210,11 +219,13 @@ export function CommandDialog({
   isOpen,
   defaultOpen,
   onOpenChange,
-  label = "Command palette",
+  label: labelMessageOverride,
   children,
   className,
   ...props
 }: CommandDialogProps) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Command palette") : labelMessageOverride;
   return (
     <Dialog
       size="md"

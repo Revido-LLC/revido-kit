@@ -1,5 +1,7 @@
 "use client";
 
+import type { KitMessageKey } from "../../lib/messages";
+import { useKitMessages } from "../../providers/kit-messages";
 import {
   DateFormatter,
   endOfMonth,
@@ -95,6 +97,7 @@ function Caption({
 }
 
 function CalendarHeader({ view, setView }: { view: View; setView: (view: View) => void }) {
+  const t = useKitMessages();
   const { state } = useCalendarState();
   const { locale } = useLocale();
   const { start, end } = state.visibleRange;
@@ -125,12 +128,12 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
       {/* The accessible month/year heading the grid is labelled by. */}
       <Heading className="sr-only">{title}</Heading>
       {view === "month" ? (
-        <AriaButton slot={null} aria-label="Back to days" onPress={() => setView("day")} className={iconButtonClassName}>
+        <AriaButton slot={null} aria-label={t("Back to days")} onPress={() => setView("day")} className={iconButtonClassName}>
           <ChevronLeft aria-hidden className="size-4" strokeWidth={1.5} />
         </AriaButton>
       ) : null}
       {view === "day" ? (
-        <Caption label={`Choose month, ${month}`} expanded={false} onPress={() => setView("month")}>
+        <Caption label={t("Choose month, {month}", { month })} expanded={false} onPress={() => setView("month")}>
           <span className="whitespace-nowrap capitalize">
             {titleParts.map((part, index) => (
               <span key={index} className={part.type === "year" ? "font-normal tabular-nums text-foreground-tertiary" : undefined}>
@@ -141,7 +144,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
         </Caption>
       ) : (
         <Caption
-          label={view === "month" ? `Choose year, ${start.year}` : "Back to days"}
+          label={view === "month" ? t("Choose year, {year}", { year: start.year }) : t("Back to days")}
           expanded={view === "year"}
           onPress={() => setView(view === "month" ? "year" : "day")}
         >
@@ -162,7 +165,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
           <>
             <AriaButton
               slot={null}
-              aria-label={view === "month" ? "Previous year" : "Earlier years"}
+              aria-label={view === "month" ? t("Previous year") : t("Earlier years")}
               onPress={() => move(-1)}
               className={iconButtonClassName}
             >
@@ -170,7 +173,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
             </AriaButton>
             <AriaButton
               slot={null}
-              aria-label={view === "month" ? "Next year" : "Later years"}
+              aria-label={view === "month" ? t("Next year") : t("Later years")}
               onPress={() => move(1)}
               className={iconButtonClassName}
             >
@@ -377,6 +380,7 @@ const footerButtonClassName = cn(
 );
 
 function CalendarFooter({ hidden }: { hidden: boolean }) {
+  const t = useKitMessages();
   const { state, range } = useCalendarState();
   const { locale } = useLocale();
   const now = today(state.timeZone);
@@ -387,9 +391,9 @@ function CalendarFooter({ hidden }: { hidden: boolean }) {
     const value = range.value;
     if (value?.start && value.end) {
       const days = value.end.compare(value.start) + 1;
-      summary = `${days} ${days === 1 ? "day" : "days"}`;
+      summary = days === 1 ? t("{count} day", { count: days }) : t("{count} days", { count: days });
     } else if (range.anchorDate) {
-      summary = "Pick an end date";
+      summary = t("Pick an end date");
     }
   } else {
     const value = (state as AnyCalendarState).value;
@@ -414,7 +418,7 @@ function CalendarFooter({ hidden }: { hidden: boolean }) {
         }}
         className={footerButtonClassName}
       >
-        Today
+        {t("Today")}
       </AriaButton>
     </footer>
   );
@@ -450,12 +454,13 @@ export const defaultRangePresets: RangePreset[] = [
 ];
 
 function Presets({ presets }: { presets: RangePreset[] }) {
+  const t = useKitMessages();
   const { state, range } = useCalendarState();
   if (!range) return null;
   const now = today(state.timeZone);
   const value = range.value;
   return (
-    <div role="group" aria-label="Quick ranges" data-slot="calendar-presets" className="grid w-full shrink-0 grid-cols-2 gap-0.5 border-b border-border-subtle pb-2 sm:flex sm:w-36 sm:flex-col sm:border-r sm:border-b-0 sm:pr-2 sm:pb-0">
+    <div role="group" aria-label={t("Quick ranges")} data-slot="calendar-presets" className="grid w-full shrink-0 grid-cols-2 gap-0.5 border-b border-border-subtle pb-2 sm:flex sm:w-36 sm:flex-col sm:border-r sm:border-b-0 sm:pr-2 sm:pb-0">
       {presets.map((preset) => {
         const { start, end } = preset.range(now);
         const active = !!value?.start && !!value.end && value.start.compare(start) === 0 && value.end.compare(end) === 0;
@@ -625,7 +630,7 @@ export interface RangeCalendarProps<T extends DateValue>
   /**
    * Quick ranges on the left (two columns above the month on phones). `true` uses `defaultRangePresets`
    * (Today, Last 7/30 days, This/Last month, This quarter, Year to date);
-   * pass your own list to translate or change them.
+   * built-in labels use the Kit message catalog; custom list labels remain app owned.
    */
   presets?: boolean | RangePreset[];
 }
@@ -646,7 +651,8 @@ export function RangeCalendar<T extends DateValue>({
   presets,
   ...props
 }: RangeCalendarProps<T>) {
-  const presetList = presets === true ? defaultRangePresets : presets || undefined;
+  const t = useKitMessages();
+  const presetList = presets === true ? defaultRangePresets.map((preset) => ({ ...preset, label: t(preset.label as KitMessageKey) })) : presets || undefined;
   return (
     <AriaRangeCalendar<T>
       {...props}

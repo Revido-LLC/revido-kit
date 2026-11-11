@@ -14,6 +14,7 @@ describe("rewriteSpecifiers", () => {
       for (const name of ["consumer.js", "consumer.d.ts"]) {
         expect(rewriteSpecifiers(join(root, name), code)).toBe('export * from "./index.js"; export * from "./nested/index.js";');
       }
+      expect(rewriteSpecifiers(join(root, 'nested/consumer.d.ts'), 'type State = import("..").DraftSyncState;')).toBe('type State = import("../index.js").DraftSyncState;');
       expect(() => rewriteSpecifiers(join(root, "consumer.js"), 'import "./missing";')).toThrow("cannot resolve");
     } finally { rmSync(root, { recursive: true, force: true }); }
   });

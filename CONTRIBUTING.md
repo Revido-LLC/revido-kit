@@ -41,6 +41,7 @@ Register the folder once in `src/components/index.ts` (`export * from "./<name>"
   `src/motion.ts` (always respect reduced motion).
 - `className` merges last via `cn()` from `src/lib/cn.ts`. Accept `ref` as a prop
   (React 19); forward DOM props.
+- Localize Kit-owned copy with `useKitMessages()` from `src/providers/kit-messages.tsx`; add full English templates to `kitMessageKeys` in `src/lib/messages.ts`. Keep machine ids and keyboard event values untranslated. Existing consumer label props take precedence. Add accessible-name/announcement override tests and update `LOCALIZATION.md`.
 - Add `data-slot="<name>"` on the root (tests and app CSS hook onto it).
 - No `next/*`, no `@/` imports, no Supabase, no app code (a test enforces this).
   Routing goes through React Aria's RouterProvider (KitProvider).

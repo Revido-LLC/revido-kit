@@ -8,7 +8,7 @@
 - Live docs: /design/components/dialog
 
 Modal dialog: a focused task or decision that blocks the page until done.
-10px radius, popover surface, dimmed backdrop, zoom/fade in (reduced motion:
+10px radius, popover surface, dimmed backdrop, zoom/fade in and an instant close (reduced motion:
 none). CSS, not a motion spring: React Aria unmounts it the moment it closes,
 so the page is never left inert behind an exiting dialog. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
 `DialogBody` and `DialogFooter`; `DialogClose` closes it.

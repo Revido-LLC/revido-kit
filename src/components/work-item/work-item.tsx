@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { Pencil } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
@@ -28,6 +29,7 @@ export interface WorkItemListProps extends HTMLAttributes<HTMLDivElement> {
  * selectable collections and DataTable for sortable, multi-column data.
  */
 export function WorkItemList({ compact = false, children, className, ref, onKeyDown, onFocusCapture, ...props }: WorkItemListProps) {
+  const t = useKitMessages();
   const listRef = useRef<HTMLDivElement | null>(null);
   const focusedId = useRef<string | null>(null);
   const targets = useCallback(() => Array.from(listRef.current?.querySelectorAll<HTMLButtonElement>(OPEN_TARGET) ?? [])
@@ -126,6 +128,7 @@ export interface WorkItemRowProps<T extends WorkItem = WorkItem> extends Omit<HT
  * Use within WorkItemList for arrow navigation. Not for multi-select or table data.
  */
 export function WorkItemRow<T extends WorkItem>({ item, onOpen, onNameChange, identifier, leading, metadata, reviewer, actions, actionsAlwaysVisible = false, compact: density, children, className, onClick, ref, ...props }: WorkItemRowProps<T>) {
+  const t = useKitMessages();
   const rowRef = useRef<HTMLDivElement | null>(null);
   const renderedCategory = useWorkItemColumnLayout(rowRef);
   const inheritedDensity = useContext(DensityContext);
@@ -189,14 +192,14 @@ export function WorkItemRow<T extends WorkItem>({ item, onOpen, onNameChange, id
       setName(trimmed);
       close(restoreFocus);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Could not save the name. Try again.");
+      setError(cause instanceof Error ? cause.message : t("Could not save the name. Try again."));
     } finally {
       saving.current = false;
       setPending(false);
     }
   };
 
-  const trailing = workItemColumns(leading, metadata, actions, item);
+  const trailing = workItemColumns(leading, metadata, actions, item, t);
   if (renderedCategory === "done" || renderedCategory === "cancelled") trailing.progress = undefined;
   const visual = trailing.rest.leading.length > 0 ? trailing.rest.leading : null;
   const aligned = compact || Object.values(trailing.columns).some((value) => value != null) || trailing.progress !== undefined;
@@ -229,7 +232,7 @@ export function WorkItemRow<T extends WorkItem>({ item, onOpen, onNameChange, id
         {editing ? <div className="flex min-w-0 items-center gap-2">
           {identifierNode}
           <div ref={inputRoot} className="min-w-0 flex-1 overflow-hidden">
-            <TextField aria-label={`Rename ${name}`} value={draft} onChange={setDraft} isReadOnly={pending} aria-busy={pending || undefined} inputClassName="h-control-compact px-1.5 text-body" onBlur={() => { void save(false); }} onKeyDown={(event) => {
+            <TextField aria-label={t("Rename {name}", { name })} value={draft} onChange={setDraft} isReadOnly={pending} aria-busy={pending || undefined} inputClassName="h-control-compact px-1.5 text-body" onBlur={() => { void save(false); }} onKeyDown={(event) => {
               if (event.key === "Enter") { event.preventDefault(); void save(true); }
               else if (event.key === "Escape" && !saving.current) { event.preventDefault(); setDraft(name); close(true); }
             }} />
@@ -239,7 +242,7 @@ export function WorkItemRow<T extends WorkItem>({ item, onOpen, onNameChange, id
         }}>{title}</Button> : <div ref={summaryRef} data-slot="work-item-summary" tabIndex={onNameChange ? 0 : undefined} className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/35" onKeyDown={(event) => {
           if (event.key === "F2" && onNameChange) { event.preventDefault(); event.stopPropagation(); begin(); }
         }}>{title}</div>}
-        {!editing && onNameChange && <Button ref={pencilRef} variant="ghost" size="icon-xs" aria-label={`Rename ${name}`} className={cn("text-foreground-tertiary", REVEAL_RENAME)} onPress={begin}><Icon as={Pencil} size="xs" /></Button>}
+        {!editing && onNameChange && <Button ref={pencilRef} variant="ghost" size="icon-xs" aria-label={t("Rename {name}", { name })} className={cn("text-foreground-tertiary", REVEAL_RENAME)} onPress={begin}><Icon as={Pencil} size="xs" /></Button>}
         </div>
         {(aligned || extraMetadata != null) && <div data-slot="work-item-metadata" style={{ display: "contents" }} className="ml-auto flex min-w-0 shrink-0 items-center gap-2 overflow-hidden text-2xs tabular-nums text-foreground-tertiary">{extraMetadata != null && <div data-slot="work-item-extra-metadata" style={{ gridColumn: "3 / 5", gridRow: "var(--work-item-metadata-row)" }} className="flex min-w-0 items-center justify-end gap-2 overflow-hidden">{extraMetadata}</div>}{aligned && <WorkItemColumns value={trailing} />}</div>}
         {(reviewer != null || extraActions != null) && <div data-slot="work-item-extra-controls" style={{ gridColumn: 8, gridRow: "var(--work-item-metadata-row)" }} className="flex min-w-0 items-center gap-1">

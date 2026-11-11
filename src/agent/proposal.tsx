@@ -1,8 +1,10 @@
 "use client";
 
+import { useKitMessages } from "../providers/kit-messages";
 import { useRef, useState, type ReactNode } from "react";
 import { Button } from "../components/button/button";
 import { RecordDecisionBar } from "../components/record-drawer/record-actions";
+import type { KitMessageKey } from "../lib/messages";
 import type { AgentCommand } from "./types";
 
 /** A human decision that applications may persist to their own audit log. */
@@ -30,7 +32,7 @@ export interface ProposalProps {
   onDecision: (event: AgentProposalEvent) => Promise<void> | void;
 }
 
-const decisionFailureReasons: Record<string, string> = {
+const decisionFailureReasons: Record<string, KitMessageKey> = {
   target_changed: "This suggestion belongs to a different record or field.",
   target_unmounted: "This suggestion's target is no longer mounted.",
   stale: "This record changed. Review a new suggestion.",
@@ -44,6 +46,7 @@ const decisionFailureReasons: Record<string, string> = {
 };
 
 function useProposalDecision({ proposal, reviewer, onDecision }: ProposalProps) {
+  const t = useKitMessages();
   const busy = useRef(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -57,7 +60,7 @@ function useProposalDecision({ proposal, reviewer, onDecision }: ProposalProps) 
       await onDecision({ proposalId: proposal.id, commandId: proposal.commandId, decision, actor: reviewer, timestamp: new Date().toISOString() });
       return true;
     } catch (failure) {
-      setError(decisionFailureReasons[failure instanceof Error ? failure.message : ""] ?? "Try again.");
+      setError(t(decisionFailureReasons[failure instanceof Error ? failure.message : ""] ?? "Try again."));
       return false;
     } finally {
       busy.current = false;
@@ -69,24 +72,26 @@ function useProposalDecision({ proposal, reviewer, onDecision }: ProposalProps) 
 
 /** Ghost property value with explicit, auditable Accept/Reject decisions. The stored value stays unchanged until the app accepts. */
 export function PropertyProposal(props: ProposalProps) {
+  const t = useKitMessages();
   const { pending, error, human, decide } = useProposalDecision(props);
   return <div data-slot="property-proposal" className="space-y-1">
     <div role="status" className="flex flex-wrap items-center justify-end gap-2 rounded-control border border-primary/20 bg-primary-subtle px-2 py-1 text-xs text-foreground-secondary">
-      <span>{props.proposal.actor.name} suggests <span data-slot="agent-ghost-value" className="font-medium text-primary-text">{props.proposal.value ?? props.proposal.description}</span></span>
-      <Button variant="ghost" size="xs" aria-label="Reject suggestion" disabled={!human || pending} onPress={() => { void decide("rejected"); }}>Reject</Button>
-      <Button variant="secondary" size="xs" aria-label="Accept suggestion" disabled={!human || pending} loading={pending} onPress={() => { void decide("accepted"); }}>Accept</Button>
+      <span>{t("{actor} suggests", { actor: props.proposal.actor.name })} <span data-slot="agent-ghost-value" className="font-medium text-primary-text">{props.proposal.value ?? props.proposal.description}</span></span>
+      <Button variant="ghost" size="xs" aria-label={t("Reject suggestion")} disabled={!human || pending} onPress={() => { void decide("rejected"); }}>{t("Reject")}</Button>
+      <Button variant="secondary" size="xs" aria-label={t("Accept suggestion")} disabled={!human || pending} loading={pending} onPress={() => { void decide("accepted"); }}>{t("Accept")}</Button>
     </div>
-    {error ? <p role="alert" className="text-xs text-destructive">Couldn&apos;t save the decision. {error}</p> : null}
+    {error ? <p role="alert" className="text-xs text-destructive">{t("Couldn't save the decision. {error}", { error })}</p> : null}
   </div>;
 }
 
 /** Record-level suggestion rendered through the same decision bar used for human record workflows. */
 export function RecordProposal(props: ProposalProps) {
+  const t = useKitMessages();
   const { pending, error, human, decide } = useProposalDecision(props);
   const blocked = !human || pending;
   const complete = async (decision: AgentProposalEvent["decision"]) => { if (!await decide(decision)) throw new Error("Could not save the decision"); };
   return <div data-slot="record-proposal" className="space-y-1">
-    <RecordDecisionBar message={`${props.proposal.actor.name} suggests ${props.proposal.description}`} secondary={{ label: "Reject", isDisabled: blocked, disabledReason: !human ? "A person must review this suggestion" : undefined, onPress: () => complete("rejected") }} primary={{ label: "Accept", isDisabled: blocked, disabledReason: !human ? "A person must review this suggestion" : undefined, onPress: () => complete("accepted") }} />
-    {error ? <p role="alert" className="text-xs text-destructive">Couldn&apos;t save the decision. {error}</p> : null}
+    <RecordDecisionBar message={t("{actor} suggests {description}", { actor: props.proposal.actor.name, description: props.proposal.description })} secondary={{ label: t("Reject"), isDisabled: blocked, disabledReason: !human ? t("A person must review this suggestion") : undefined, onPress: () => complete("rejected") }} primary={{ label: t("Accept"), isDisabled: blocked, disabledReason: !human ? t("A person must review this suggestion") : undefined, onPress: () => complete("accepted") }} />
+    {error ? <p role="alert" className="text-xs text-destructive">{t("Couldn't save the decision. {error}", { error })}</p> : null}
   </div>;
 }

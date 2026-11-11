@@ -14,6 +14,9 @@ import {
   EditorReadOnly,
   fromMarkdown,
   type EditorProps,
+  type EditorHandle,
+  toHtml,
+  toWhatsAppMarkup,
   type ReferenceItem,
   type ReferenceSource,
 } from "./index";
@@ -235,16 +238,43 @@ function CompactCommentStates() {
     <div className="dark space-y-2 rounded-card bg-popover p-4 text-foreground"><p className="text-xs text-foreground-tertiary">Dark · same semantic surfaces</p><CommentExample compact label="Dark comment" /></div>
   </div>;
 }
+function ChannelReplyExample({ email = false }: { email?: boolean }) {
+  const editor = useRef<EditorHandle>(null);
+  const [value, setValue] = useState(fromMarkdown("Ready for **review**."));
+  const [sent, setSent] = useState(false);
+  return <div className="flex flex-col gap-3">
+    <EditorComposer ref={editor} aria-label={email ? "Email reply" : "WhatsApp reply"}
+      profile={email ? "email" : "whatsapp-markup-literal"} toolbar={email}
+      submitShortcut={email ? "mod-enter" : "none"} value={value}
+      textboxAttributes={{ "aria-describedby": email ? "email-shortcut" : "whatsapp-shortcut" }}
+      onChange={({ json }) => { setValue(json); setSent(false); }}
+      onSubmit={() => setSent(true)}
+      sendAction={{ onPress: () => setSent(true), label: "Send reply" }} />
+    <p id={email ? "email-shortcut" : "whatsapp-shortcut"} className="text-xs text-foreground-tertiary">{email ? "Cmd/Ctrl+Enter sends; Enter starts a new line." : "Enter starts a new line. Typed *asterisks* remain literal."}</p>
+    <Button size="sm" variant="outline" onPress={() => editor.current?.focus()}>Focus reply</Button>
+    <pre className="overflow-x-auto rounded-control bg-muted p-3 text-xs text-foreground-secondary">{email ? toHtml(value, { profile: "email" }) : toWhatsAppMarkup(value)}</pre>
+    {sent ? <p role="status" className="text-xs text-foreground-secondary">Reply sent</p> : null}
+  </div>;
+}
+
 const editorExamples = defineExamples(
   {
     component: "Editor",
     category: "forms",
     status: "beta",
     description:
-      "Selection formatting, project-configured references, inline media and / commands with canonical JSON and portable derived Markdown; no fixed toolbar.",
+      "Selection formatting, project-configured references, inline media and / commands with channel profiles, optional fixed toolbar, canonical JSON and portable transport codecs.",
     subcomponents: ["EditorComposer", "EditorReadOnly", "EditorProvider"],
     whenToUse: [
       "Record descriptions, documents, and comment composers.",
+      "Use profile=email for email formatting/alignment, profile=whatsapp for WhatsApp-supported formatting, or profile=whatsapp-markup-literal to preserve typed markup. Custom profiles accept allowedMarks/allowedNodes and inputRules; inputRules on Editor overrides the profile.",
+      "Profiles govern initial/controlled content, menus, shortcuts, rules and paste. A pasted fragment with unsupported content degrades entirely to plain text; text style and alignment the profile does not allow are stripped instead, keeping the rest of the paste. Changing profile normalizes the current draft; changing input rules preserves the engine, selection and undo history.",
+      "Use toolbar for fixed controls, textboxClassName/textboxAttributes for textbox hooks, ref for focus/blur/getText, isDisabled to block edits, and onPaste to intercept paste (return true or preventDefault).",
+      "Composer submitShortcut is enter, mod-enter or none; onSubmit receives the original KeyboardEvent. Omit to retain legacy submission. Shift+Enter adds a block; Mod+Shift+Enter also submits in mod-enter mode.",
+      "Import toHtml/fromHtml and toWhatsAppMarkup/fromWhatsAppMarkup from @revido-llc/kit/editor/codec on the server. HTML is a minimal sanitized email subset with safe hrefs. Codecs omit persistence IDs and unsupported formatting, so keep JSON as the source of truth.",
+      "Call fromHtml inside try/catch: it throws a RangeError for input over 1,000,000 characters, nesting deeper than 100 elements, or HTML whose document would fail validateRichDoc (over 100,000 nodes or 1,000,000 bytes of JSON). Links beyond 200 keep their text. It is a small subset reader, not a browser parser: do not use it as a server-side gate for untrusted HTML; validate with validateRichDoc.",
+      "Text style is the textStyle mark (color, backgroundColor, fontSize, fontFamily) plus paragraph textAlign. Without a profile the full schema applies and text style is kept; profile=email keeps it and adds font, size, text colour and highlight toolbar controls; WhatsApp and custom profiles that do not list textStyle strip pasted styles and keep the rest of the paste. Paste follows the browser and TipTap (span styles and <font> attributes, nested spans merged); fromHtml reads the styles of inline elements. Safe values are normalized (named colours to hex, sizes clamped to 8–72 px/pt, unsafe font names left out); validateRichDoc accepts only canonical values. safeTextColor, safeFontSize, safeFontFamily and FONT_SIZE_PRESETS/FONT_FAMILY_PRESETS come from /editor/codec; setTextStyle sets or clears (null) values.",
+      "WhatsApp codecs support backslash escapes for literal delimiters and block prefixes; transport normalizes marks and omits code language/alignment. They are a codec pair, not a full WhatsApp client parser. Inputs over 1,000,000 characters or 100 nested levels are refused.",
       "Configure reference sources once with EditorProvider; editor sources extend the provider and replace sources with the same id for a project.",
       "Use value JSON for saved records; defaultMarkdown loads legacy records. onChange emits both; servers re-derive Markdown from validated JSON.",
       "Paste, drop or pick inline images with onUploadImage; paste YouTube, Vimeo or Loom URLs on their own line, or use /video and onUploadVideo.",
@@ -265,7 +295,8 @@ const editorExamples = defineExamples(
       "/ after whitespace or at a block start — insert a block; unmatched commands close the menu",
       "@ — search configured sources; # / [[ — dedicated triggers when configured",
       "Arrow keys / Tab / Enter / Escape — navigate reference groups, choose or dismiss suggestions",
-      "Composer Enter — send; Shift+Enter — new line",
+      "Composer Enter — send by default; submitShortcut chooses Enter, Cmd/Ctrl+Enter or none; Shift+Enter — new line",
+      "Fixed toolbar arrows — move between controls; Tab — leave toolbar",
       "Resize handle ↑ / ↓ — 16px; Home / End — minimum / maximum",
     ],
     tokens: [
@@ -388,6 +419,18 @@ const editorExamples = defineExamples(
         />
       ),
       code: 'import { EditorProvider, EditorReadOnly } from "@revido-llc/kit/editor";\n<EditorProvider sources={projectSources}>\n  <EditorReadOnly value={record.description_json} markdown={record.description} />\n</EditorProvider>',
+    },
+    {
+      name: "Email reply with fixed toolbar",
+      description: "Email controls and paragraph alignment, a focus ref and Cmd/Ctrl+Enter submission. The preview is the sanitized transport HTML.",
+      render: () => <ChannelReplyExample email />,
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\nimport { toHtml, fromHtml, fromMarkdown } from "@revido-llc/kit/editor/codec";\n<EditorComposer aria-label="Email reply" profile="email" toolbar submitShortcut="mod-enter" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={(event) => send(toHtml(draft, { profile: "email" }), event.shiftKey)} />;\n// Restore a received message; fromHtml throws a RangeError for input over its limits.\nlet restored;\ntry { restored = fromHtml(html); } catch (error) { if (!(error instanceof RangeError)) throw error; restored = fromMarkdown(plainText); }',
+    },
+    {
+      name: "WhatsApp reply with literal typing",
+      description: "Supported WhatsApp formatting with automatic typing rules disabled. Enter remains available for newlines and Send is explicit.",
+      render: () => <ChannelReplyExample />,
+      code: 'import { EditorComposer, type EditorHandle } from "@revido-llc/kit/editor";\nimport { toWhatsAppMarkup, fromWhatsAppMarkup } from "@revido-llc/kit/editor/codec";\nconst editor = useRef<EditorHandle>(null);\n<EditorComposer ref={editor} aria-label="WhatsApp reply" profile="whatsapp-markup-literal" submitShortcut="none" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: () => send(toWhatsAppMarkup(draft)) }} />;\n// Restore transport markup with fromWhatsAppMarkup(text).',
     },
     {
       name: "Portable description",

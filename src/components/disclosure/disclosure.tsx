@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronDown, Inbox, Plus, type LucideIcon } from "lucide-react";
 import { m, useReducedMotion } from "motion/react";
 import { useId, useState, type ReactNode } from "react";
@@ -74,6 +75,7 @@ export function Disclosure({
   className,
   id,
 }: DisclosureProps) {
+  const t = useKitMessages();
   const reduceMotion = useReducedMotion();
   const compact = density === "compact";
   const reasonId = useId();
@@ -96,7 +98,7 @@ export function Disclosure({
     setExpansion({ expanded: isExpanded === undefined ? expanded : expansion.expanded, expandOnFirstItem: false });
     onExpandedChange?.(expanded);
   };
-  const emptyMessage = emptyState === undefined ? `No ${typeof title === "string" ? title.toLowerCase() : "items"} yet` : emptyState;
+  const emptyMessage = emptyState === undefined ? t("No {label} yet", { label: typeof title === "string" ? title.toLowerCase() : t("items") }) : emptyState;
   const renderAdd = () => addAction ? (
     <Tooltip content={addAction.isDisabled ? (addAction.disabledReason ?? addAction.label) : addAction.label} shortcut={addAction.shortcut}>
       <Button
@@ -140,7 +142,7 @@ export function Disclosure({
               >
                 <ChevronDown aria-hidden className={cn("shrink-0 -rotate-90 transition-transform duration-(--duration-base) ease-standard group-data-[expanded]/disclosure:rotate-0 motion-reduce:transition-none", compact ? "size-3.5" : "size-4")} />
                 <span className="text-start whitespace-normal">{title}</span>
-                {count !== undefined ? <Badge size="sm" tone="neutral" aria-label={`${count} items`} className="tabular-nums">{count}</Badge> : null}
+                {count !== undefined ? <Badge size="sm" tone="neutral" aria-label={t("{count} items", { count })} className="tabular-nums">{count}</Badge> : null}
               </AriaButton>
             </Heading>
             {actions || headerActions || addAction ? <div data-slot="disclosure-actions" className="flex shrink-0 items-center gap-1">

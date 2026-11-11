@@ -6,6 +6,8 @@ Import components from "@revido-llc/kit", tokens from "@revido-llc/kit/tokens". 
 
 Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). Next.js: `import { revidoFont } from "@revido-llc/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido-llc/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: packages/kit/README.md.
 
+Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProvider; English defaults remain. Full catalog and existing label props: `@revido-llc/kit/docs/localization.md`.
+
 ## Foundations
 
 - [Colors](/design/foundations/colors): Semantic colour roles for surfaces, text, lines, accent, feedback and charts — light and dark.
@@ -22,6 +24,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 ### Actions
 
 - [Button](/design/components/button.md): Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent.
+- [ChatMessageActions](/design/components/chat-message-actions.md) [beta]: Bubble hover/focus actions with quick reactions, replies, consumer menu items and touch long-press.
 - [InlineAddRow](/design/components/inline-add-row.md): Inline creation at the end of a related-item list, with retained drafts and an optional full form.
 - [SplitButton](/design/components/split-button.md) [beta]: Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.
 - [Toolbar](/design/components/toolbar.md): A row of controls that is one tab stop with arrow-key navigation — filter and display bars.
@@ -34,10 +37,12 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [ComboBox](/design/components/combo-box.md): Text input with a filtered option list, same rows as Select, an empty state and an async mode.
 - [DatePicker](/design/components/date-picker.md): Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods.
 - [EditableTitle](/design/components/editable-title.md): Inline record title — always-on input or click-to-edit for peek headers.
-- [Editor](/design/components/editor.md) [beta]: Selection formatting, project-configured references, inline media and / commands with canonical JSON and portable derived Markdown; no fixed toolbar. Import: `import { Editor, EditorComposer, EditorReadOnly, EditorProvider } from "@revido-llc/kit/editor";`
+- [Editor](/design/components/editor.md) [beta]: Selection formatting, project-configured references, inline media and / commands with channel profiles, optional fixed toolbar, canonical JSON and portable transport codecs. Import: `import { Editor, EditorComposer, EditorReadOnly, EditorProvider } from "@revido-llc/kit/editor";`
 - [FieldLabel](/design/components/field-label.md): The label, description and error rows every Kit form control shares: 12px medium label, 12px tertiary help, 12px destructive error.
+- [FileDropZone](/design/components/file-drop-zone.md) [beta]: Accessible file drop and chooser with shared type and size validation.
 - [Input](/design/components/input.md): Single-line native text input: 32px, 6px radius, cobalt focus halo. TextField wraps it with label and validation.
 - [Label](/design/components/label.md): Field label: 12px medium text, wired automatically inside React Aria fields.
+- [MultiComboBox](/design/components/multi-combo-box.md) [beta]: Searchable multiple selection with removable chips, async loading and record creation.
 - [NumberField](/design/components/number-field.md): Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.
 - [PropertyEditor](/design/components/property-editor.md): A compact rich-text rail value that expands on focus while keeping the editor and draft mounted.
 - [PropertyField](/design/components/property-field.md): Associated property label and value. Rail groups share a content-sized label column capped at 40% / 7rem, giving values the remaining width; long values wrap or expose their complete text.
@@ -59,15 +64,22 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [Badge](/design/components/badge.md): Pill-shaped label: a soft tint plus text for a category, count or state.
 - [BarChart](/design/components/bar-chart.md): Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table.
 - [Breakdown](/design/components/breakdown.md) [beta]: How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.
+- [ChatReplyPreview](/design/components/chat-reply-preview.md) [beta]: Compact reply or editing context above a chat composer with a one-line snippet and cancellation.
+- [ChatThread](/design/components/chat-thread.md) [beta]: Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling.
+- [CountChip](/design/components/count-chip.md): Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay.
+- [DataGrid](/design/components/data-grid.md) [beta]: Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves.
 - [DataTable](/design/components/data-table.md): Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.
+- [FilePreview](/design/components/file-preview.md): In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.
 - [GroupedBarChart](/design/components/grouped-bar-chart.md) [beta]: Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month).
 - [Icon](/design/components/icon.md): Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels.
 - [InlineStatus](/design/components/inline-status.md): Small tone-and-icon text inside captions, with optional source detail on focus or hover.
 - [Kbd](/design/components/kbd.md): Keycap for showing keyboard shortcuts; KbdGroup renders a platform-aware shortcut.
 - [ListView](/design/components/list-view.md): Work-item list (GridList) with 36px rows and trailing property slots.
+- [MessagePreview](/design/components/message-preview.md) [beta]: A prepared message with editable prose and always-visible supporting content.
 - [Meter](/design/components/meter.md): Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns.
 - [Option](/design/components/option.md): One semantic option model and renderer for labels, leading visuals, descriptions, shortcuts and selection across Kit controls.
 - [PropertyValue](/design/components/property-value.md): Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual.
+- [ReviewRow](/design/components/review-row.md) [beta]: Source, prepared content and explicit action aligned in a responsive review row.
 - [StackedBarChart](/design/components/stacked-bar-chart.md) [beta]: One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month).
 - [StatCard](/design/components/stat-card.md): Labelled metric on a Card — pipeline totals, forecast, overdue counts.
 - [StatGroup](/design/components/stat-group.md): Equal compact metric tiles on one surface, with values above labels and source hints.
@@ -78,6 +90,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 ### Feedback
 
 - [Callout](/design/components/callout.md): Inline contextual feedback: set tone, optional title, and description or children. Place follow-up controls in actions; nest Checklist with items for completion requirements.
+- [DraftStatus](/design/components/draft-status.md): Quiet localized draft persistence state and retry action alongside any controlled editor.
 - [EmptyState](/design/components/empty-state.md): Empty result: icon + one line + optional action for lists, boards and search.
 - [Notice](/design/components/notice.md): Compact regional icon-and-text notice with an optional action for record rails.
 - [ProgressPill](/design/components/progress-pill.md): Compact tabular percentage and progress track with detail available on hover or focus.
@@ -89,6 +102,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 ### Overlays
 
 - [AlertDialog](/design/components/alert-dialog.md): Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions.
+- [ChatReactionPicker](/design/components/chat-reaction-picker.md) [beta]: Anchored quick emoji reactions and a searchable compact English/Dutch emoji collection.
 - [Dialog](/design/components/dialog.md): Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.
 - [Menu](/design/components/menu.md): Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.
 - [Peek](/design/components/peek.md): Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset.
@@ -101,9 +115,11 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 
 - [Breadcrumbs](/design/components/breadcrumbs.md): Hierarchy trail with links or in-place parent actions; the middle of long trails collapses into a … menu.
 - [Command](/design/components/command.md): Searchable action list (cmdk) and the ⌘K palette (CommandDialog).
+- [CommandTrigger](/design/components/command-trigger.md) [beta]: A visible, accessible front door to a command palette.
 - [DisplayOptions](/design/components/display-options.md): Everything about how a list looks in one control: layout (Board / List), grouping, ordering, visible properties and options; a dot marks a customised view.
 - [FilterBar](/design/components/filter-bar.md): Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters.
 - [Link](/design/components/link.md): Inline text link through the Kit router; external URLs open in a new tab with ↗.
+- [ListRowButton](/design/components/list-row-button.md) [beta]: A consistent list row opener with title, summary and metadata.
 - [Pagination](/design/components/pagination.md): A shared table and list footer with a range, page numbers and container-aware compact navigation.
 - [SegmentedControl](/design/components/segmented-control.md): An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.
 - [Sidebar](/design/components/sidebar.md): App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.
@@ -128,6 +144,7 @@ empty body for inline creation. Main headings use text-body, rail headings text-
 Customize its message with emptyState and icon with emptyIcon; null suppresses
 it while an inline draft is open. Use headerActions for independent controls.
 - [ResizableGroup](/design/components/resizable-group.md) [beta]: Panels split by a 1px handle the user can drag or move with arrow keys; layout persisted by the app.
+- [ResponsivePanel](/design/components/responsive-panel.md) [beta]: An inline detail or composer panel that becomes a focus-contained phone dialog.
 - [Separator](/design/components/separator.md) [beta]: A 1px legible rule between groups of content, horizontal or vertical.
 - [ViewToolbar](/design/components/view-toolbar.md): The single row under a list page's title bar: search, Filter and Display together on the left; optional trailing extras on the right.
 

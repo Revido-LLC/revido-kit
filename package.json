@@ -1,7 +1,7 @@
 {
   "name": "@revido-llc/kit",
-  "version": "0.3.2",
-  "description": "Revido Kit \u2014 tokens, themes and React Aria components for Revido-built apps. Tailwind v4; Next.js adapter included.",
+  "version": "0.4.0",
+  "description": "Revido Kit — tokens, themes and React Aria components for Revido-built apps. Tailwind v4; Next.js adapter included.",
   "license": "MIT",
   "repository": {
     "type": "git",

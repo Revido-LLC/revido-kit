@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { Editor as TiptapEditor } from "@tiptap/core";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Editor } from "../editor";
 import { EditorReadOnly } from "../read-only";
 import { validateRichDoc, type RichDoc, type RichMark, type RichNode } from "../codec/schema";
+import { fromHtml } from "../codec/html";
+import type { EditorProfileInput } from "../profiles";
 
 beforeAll(() => {
   const rect = () => ({ x: 0, y: 0, top: 0, bottom: 16, left: 0, right: 120, width: 120, height: 16, toJSON: () => ({}) } as DOMRect);
@@ -44,17 +46,18 @@ describe("Editor text style", () => {
     render(<Editor aria-label="Reply" profile="email" onChange={onChange} />);
     paste('<p><span style="font-family: \'Times New Roman\', serif; font-size: 11pt; color: #1F497D">Signature</span> plain</p>', "Signature plain");
     const json = onChange.mock.lastCall?.[0].json as RichDoc;
-    // The browser reports a pasted hex colour as rgb(); both are canonical literal colours.
-    expect(set(styleOf(json, "Signature")!)).toEqual({ fontFamily: "Times New Roman, serif", fontSize: "11pt", color: "rgb(31, 73, 125)" });
+    expect(set(styleOf(json, "Signature")!)).toEqual({ fontFamily: "Times New Roman, serif", fontSize: "11pt", color: "#1f497d" });
     expect(styleOf(json, "plain")).toBeUndefined();
     expect(validateRichDoc(json).ok).toBe(true);
   });
 
   it("parses legacy font tags and ignores spans without a safe style", () => {
     render(<Editor aria-label="Reply" profile="email" />);
-    paste('<p><font face="Verdana" color="#008000">Old</font> <span style="font-size: 2em; color: red">Unsafe</span></p>', "Old Unsafe");
+    paste('<p><font face="Verdana" color="#008000">Old</font> <span style="font-size: 2em; color: currentColor">Unsafe</span></p>', "Old Unsafe");
     const json = instance().getJSON() as RichDoc;
     expect(set(styleOf(json, "Old")!)).toEqual({ fontFamily: "Verdana", color: "#008000" });
+    expect(styleOf(json, "Unsafe")).toBeUndefined();
+    expect(textbox().innerHTML).not.toMatch(/2em|currentColor/);
   });
 
   it("merges a nested pasted span with its styled parent, the inner value winning", () => {
@@ -63,8 +66,6 @@ describe("Editor text style", () => {
     const json = instance().getJSON() as RichDoc;
     expect(set(styleOf(json, "Ana")!)).toEqual({ fontFamily: "Calibri", fontSize: "11pt", color: "rgb(0, 0, 0)" });
     expect(set(styleOf(json, "Silva")!)).toEqual({ fontFamily: "Calibri", fontSize: "11pt", color: "rgb(192, 0, 0)" });
-    expect(styleOf(json, "Unsafe")).toBeUndefined();
-    expect(textbox().innerHTML).not.toMatch(/2em|red/);
   });
 
   it("keeps the style for text typed inside a styled run", () => {
@@ -82,6 +83,7 @@ describe("Editor text style", () => {
     expect(set(styleOf(instance().getJSON() as RichDoc, "Hello")!)).toEqual({ fontSize: "16px", fontFamily: "Calibri" });
     expect(instance().commands.setTextStyle({ fontSize: "2em" })).toBe(false);
     expect(instance().commands.setTextStyle({ fontFamily: "Arial; color: red" })).toBe(false);
+    expect(instance().commands.setTextStyle(JSON.parse('{"constructor":"x"}'))).toBe(false);
     expect(set(styleOf(instance().getJSON() as RichDoc, "Hello")!)).toEqual({ fontSize: "16px", fontFamily: "Calibri" });
     act(() => { instance().commands.setTextStyle({ fontSize: null }); });
     expect(set(styleOf(instance().getJSON() as RichDoc, "Hello")!)).toEqual({ fontFamily: "Calibri" });
@@ -90,32 +92,161 @@ describe("Editor text style", () => {
     expect(validateRichDoc(instance().getJSON()).ok).toBe(true);
   });
 
-  it("refuses text style in the WhatsApp profile, degrading a styled paste to plain text", () => {
-    render(<Editor aria-label="Reply" profile="whatsapp" />);
-    paste('<p><span style="font-size: 18px; color: #f00">Styled</span></p>', "Styled");
-    expect(textbox()).toHaveTextContent("Styled");
-    expect(textbox().querySelector("span[style]")).toBeNull();
-    expect(styleOf(instance().getJSON() as RichDoc, "Styled")).toBeUndefined();
+  it.each<[string, EditorProfileInput | undefined]>([
+    ["whatsapp", "whatsapp"],
+    ["whatsapp-markup-literal", "whatsapp-markup-literal"],
+    ["no profile", undefined],
+    ["a custom profile without textStyle", { allowedMarks: ["bold", "italic", "link"] }],
+  ])("refuses setTextStyle with %s", (_, profile) => {
+    render(<Editor aria-label="Reply" profile={profile} defaultMarkdown="Hello" />);
     act(() => { instance().commands.selectAll(); });
-    act(() => { instance().commands.setTextStyle({ fontSize: "18px" }); });
-    expect(styleOf(instance().getJSON() as RichDoc, "Styled")).toBeUndefined();
+    let result = true;
+    act(() => { result = instance().commands.setTextStyle({ fontSize: "18px" }); });
+    expect(result).toBe(false);
+    expect(styleOf(instance().getJSON() as RichDoc, "Hello")).toBeUndefined();
   });
 
-  it("drops stored text style when the value is shown with a WhatsApp profile", () => {
-    render(<Editor aria-label="Reply" profile="whatsapp" value={styled("Styled", { fontSize: "18px" }, { type: "bold" })} />);
+  const wrapper = '<p><span style="color: rgb(34, 34, 34); font-family: Arial, sans-serif; font-size: 14px"><strong>Bold</strong> and <em>italic</em></span></p><ul><li>One</li></ul>';
+  it.each<[string, EditorProfileInput | undefined]>([
+    ["whatsapp", "whatsapp"],
+    ["a custom profile without textStyle", { allowedMarks: ["bold", "italic", "link"] }],
+    ["no profile", undefined],
+  ])("strips the styled wrapper of a paste with %s and keeps its formatting and list", (_, profile) => {
+    render(<Editor aria-label="Reply" profile={profile} />);
+    paste(wrapper, "Bold and italic\nOne");
+    const json = instance().getJSON() as RichDoc;
+    const marks = nodes(json).flatMap((node) => node.marks?.map((mark) => mark.type) ?? []);
+    expect(marks).toEqual(expect.arrayContaining(["bold", "italic"]));
+    expect(marks).not.toContain("textStyle");
+    expect(nodes(json).some((node) => node.type === "bulletList")).toBe(true);
+    expect(textbox().querySelector("span[style]")).toBeNull();
+  });
+
+  it("drops a pasted alignment but keeps the paste when the profile has no alignment", () => {
+    render(<Editor aria-label="Reply" profile="whatsapp" />);
+    paste('<p style="text-align: center"><strong>Centered</strong></p>', "Centered");
+    const json = instance().getJSON() as RichDoc;
+    expect(nodes(json).flatMap((node) => node.marks?.map((mark) => mark.type) ?? [])).toContain("bold");
+    expect(nodes(json).every((node) => !node.attrs?.textAlign)).toBe(true);
+  });
+
+  it("drops stored text style when the value is shown with a WhatsApp profile or no profile", () => {
+    const { unmount } = render(<Editor aria-label="Reply" profile="whatsapp" value={styled("Styled", { fontSize: "18px" }, { type: "bold" })} />);
     expect(textbox().querySelector("span[style]")).toBeNull();
     expect(textbox().querySelector("strong")).toHaveTextContent("Styled");
+    unmount();
+    render(<Editor aria-label="Reply" value={styled("Styled", { color: "#000000" })} />);
+    expect(textbox().querySelector("span[style]")).toBeNull();
+    expect(styleOf(instance().getJSON() as RichDoc, "Styled")).toBeUndefined();
   });
 
-  it("shows, pastes and keeps paragraph alignment", () => {
+  it("shows, pastes and keeps paragraph alignment, including the align attribute", () => {
     const onChange = vi.fn();
     render(<Editor aria-label="Reply" profile="email" onChange={onChange} value={{ type: "doc", content: [{ type: "paragraph", attrs: { textAlign: "center" }, content: [{ type: "text", text: "Centered" }] }] }} />);
     expect(textbox().querySelector("p")).toHaveStyle({ textAlign: "center" });
     act(() => { instance().commands.setTextSelection(instance().state.doc.content.size - 1); });
-    paste('<p>Left</p><p style="text-align: right">Right</p>', "Left\nRight");
+    paste('<p>Left</p><p style="text-align: right">Right</p><p align="center">Legacy</p>', "Left\nRight\nLegacy");
     const json = onChange.mock.lastCall?.[0].json as RichDoc;
-    expect(json.content.map((node) => node.attrs?.textAlign ?? null)).toContain("right");
+    const aligned = json.content.map((node) => [node.content?.map((child) => child.text).join(""), node.attrs?.textAlign ?? null]);
+    expect(aligned).toContainEqual(["Right", "right"]);
+    expect(aligned).toContainEqual(["Legacy", "center"]);
     expect(validateRichDoc(json).ok).toBe(true);
+  });
+
+  it("never crashes on stored attributes named like object members", () => {
+    for (const json of ['{"toString":"x"}', '{"constructor":"x"}', '{"__proto__":"x"}', '{"color":"#fff","constructor":null}']) {
+      const { unmount } = render(<Editor aria-label="Reply" profile="email" value={styled("Odd", JSON.parse(json))} />);
+      expect(textbox()).toHaveTextContent("Odd");
+      expect(validateRichDoc(instance().getJSON()).ok).toBe(true);
+      unmount();
+    }
+  });
+});
+
+// The editor's paste and the server's fromHtml must read the same HTML the same way.
+describe("Editor paste and fromHtml parity", () => {
+  const runs = (doc: RichDoc) => doc.content.flatMap((block) => nodes({ type: "doc", content: [block] })
+    .filter((node) => node.type === "text" && node.text?.trim())
+    .map((node) => ({ text: node.text!.trim(), align: block.attrs?.textAlign ?? null, style: set(node.marks?.find((mark) => mark.type === "textStyle")?.attrs ?? {}) })));
+  it.each([
+    '<p><span style="color:#1F497D">Ana <b style="color: rgb(192,0,0)">Silva</b></span></p>',
+    '<p><a href="https://example.com" style="color:#0563C1">Site</a> after</p>',
+    '<p align="center">Legacy centered</p>',
+    '<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0,0,0)">Outlook web</div>',
+    '<div style="text-align:center">Block centered</div>',
+    '<div align="center"><span style="font-size: 7.5pt">Disclaimer</span></div>',
+    '<div style="color: navy"><p style="text-align: right">Right <span style="font-size: 14.6667px">sized</span></p></div>',
+    '<p><font face="Georgia" color="#008000">Gmail</font> <span style="font-family: \'Segoe UI\', \'Segoe UI Web (West European)\', sans-serif !important">Segoe</span></p>',
+  ])("reads %s identically", (html) => {
+    // Plain first and last paragraphs: ProseMirror merges the open ends of a paste into the paragraph at the caret.
+    const framed = `<p>start</p>${html}<p>end</p>`;
+    render(<Editor aria-label="Reply" profile="email" />);
+    paste(framed, "");
+    expect(runs(instance().getJSON() as RichDoc)).toEqual(runs(fromHtml(framed)));
+    expect(runs(fromHtml(framed)).length).toBeGreaterThan(2);
+  });
+
+  it("carries a table-cell font down to its text in the editor paste", () => {
+    render(<Editor aria-label="Reply" profile={{ allowedMarks: ["bold", "textStyle"], alignment: true }} />);
+    paste('<table><tbody><tr><td style="font-family:Georgia">Cell</td></tr></tbody></table>', "Cell");
+    expect(set(styleOf(instance().getJSON() as RichDoc, "Cell")!)).toEqual({ fontFamily: "Georgia" });
+  });
+});
+
+describe("Editor text style toolbar", () => {
+  // A Select trigger is named by its value and then its label; colour pickers by their label.
+  const label = (name: string) => new RegExp(`(^|\\s)${name}$`);
+  it("offers font, size, text colour and highlight only when the profile allows text style", () => {
+    const { rerender } = render(<Editor aria-label="Reply" toolbar profile="email" />);
+    const toolbar = () => screen.getByRole("toolbar", { name: "Editor formatting" });
+    for (const name of ["Font", "Font size", "Text color", "Highlight color"]) expect(within(toolbar()).getAllByRole("button", { name: label(name) }).length).toBeGreaterThan(0);
+    for (const profile of ["whatsapp", undefined] as const) {
+      rerender(<Editor aria-label="Reply" toolbar profile={profile} />);
+      for (const name of ["Font", "Font size", "Text color", "Highlight color"]) expect(within(toolbar()).queryByRole("button", { name: label(name) })).toBeNull();
+    }
+  });
+
+  it("applies a preset font and size, shows the current value and clears it with Default", async () => {
+    render(<Editor aria-label="Reply" toolbar profile="email" defaultMarkdown="Hello" />);
+    act(() => { instance().commands.selectAll(); });
+    const toolbar = screen.getByRole("toolbar", { name: "Editor formatting" });
+    const choose = async (control: string, option: string) => {
+      fireEvent.click(within(toolbar).getByRole("button", { name: label(control) }));
+      fireEvent.click(await screen.findByRole("option", { name: option }));
+    };
+    await choose("Font", "Georgia");
+    await waitFor(() => expect(set(styleOf(instance().getJSON() as RichDoc, "Hello")!)).toEqual({ fontFamily: "Georgia" }));
+    act(() => { instance().commands.selectAll(); });
+    await choose("Font size", "18");
+    await waitFor(() => expect(set(styleOf(instance().getJSON() as RichDoc, "Hello")!)).toEqual({ fontFamily: "Georgia", fontSize: "18px" }));
+    act(() => { instance().commands.selectAll(); });
+    expect(within(toolbar).getByRole("button", { name: label("Font size") })).toHaveTextContent("18");
+    expect(within(toolbar).getByRole("button", { name: label("Font") })).toHaveTextContent("Georgia");
+    await choose("Font", "Default");
+    await waitFor(() => expect(set(styleOf(instance().getJSON() as RichDoc, "Hello")!)).toEqual({ fontSize: "18px" }));
+  });
+
+  it("shows a pasted size that is not a preset", () => {
+    render(<Editor aria-label="Reply" toolbar profile="email" value={styled("Odd", { fontSize: "11pt" })} />);
+    act(() => { instance().commands.setTextSelection(2); });
+    expect(within(screen.getByRole("toolbar", { name: "Editor formatting" })).getByRole("button", { name: label("Font size") })).toHaveTextContent("11pt");
+  });
+
+  it("sets text colour and highlight through the colour pickers", async () => {
+    render(<Editor aria-label="Reply" toolbar profile="email" defaultMarkdown="Hello" />);
+    // The open picker hides the rest of the page from the accessibility tree; keep a handle on the editor.
+    const editor = instance();
+    act(() => { editor.commands.selectAll(); });
+    const toolbar = screen.getByRole("toolbar", { name: "Editor formatting" });
+    for (const [label, key, value] of [["Text color", "color", "#1F497D"], ["Highlight color", "backgroundColor", "#FFFF00"]] as const) {
+      fireEvent.click(within(toolbar).getByRole("button", { name: label }));
+      const hex = await screen.findByRole("textbox", { name: "Hex" });
+      fireEvent.change(hex, { target: { value } });
+      fireEvent.blur(hex);
+      await waitFor(() => expect(set(styleOf(editor.getJSON() as RichDoc, "Hello")!)[key]).toBe(value.toLowerCase()));
+      fireEvent.keyDown(hex, { key: "Escape" });
+      act(() => { editor.commands.selectAll(); });
+    }
   });
 });
 
@@ -136,8 +267,14 @@ describe("EditorReadOnly text style", () => {
     expect(container.querySelector("p")).toHaveStyle({ textAlign: "justify" });
   });
 
-  it("refuses an unsafe stored style instead of rendering it", () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    expect(() => render(<EditorReadOnly value={styled("Bad", { fontFamily: "x; background: url(https://e.com)" })} />)).toThrow(/Text style/);
+  it("drops an unsafe or unknown stored style instead of rendering it or crashing", () => {
+    for (const attrs of [{ fontFamily: "x; background: url(https://e.com)" }, JSON.parse('{"toString":"x"}'), JSON.parse('{"__proto__":"x"}'), JSON.parse('{"color":"#00f","constructor":null}')]) {
+      const { container, unmount } = render(<EditorReadOnly value={styled("Text", attrs)} />);
+      expect(container).toHaveTextContent("Text");
+      expect(container.innerHTML).not.toMatch(/url|background/);
+      unmount();
+    }
+    const { container } = render(<EditorReadOnly value={styled("Kept", JSON.parse('{"color":"#00f","constructor":null}'))} />);
+    expect((container.querySelector("span[style]") as HTMLElement).style.color).toBe("rgb(0, 0, 255)");
   });
 });

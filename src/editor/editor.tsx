@@ -24,6 +24,8 @@ import TaskList from "@tiptap/extension-task-list";
 import TaskItem from "@tiptap/extension-task-item";
 import Highlight from "@tiptap/extension-highlight";
 import { TextStyle } from "./extensions/text-style";
+import { dropUnsafeTextStyles } from "./codec/text-style";
+import { normalizePastedHtml } from "./paste-html";
 import Typography from "@tiptap/extension-typography";
 import CharacterCount from "@tiptap/extension-character-count";
 import { useContextMenu } from "../components/menu/menu";
@@ -85,6 +87,8 @@ import { editorAgentDecorations } from "./agent-controller";
  * or nested `KitProvider messages`. App-authored document content, references,
  * extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/localization.md`.
  */
+const pasteStyleOptions = (profile: ReturnType<typeof resolveEditorProfile>) => ({ textStyle: allowsMark(profile, "textStyle"), alignment: profile.alignment !== false });
+
 export function Editor(props: EditorProps) {
   const t = useKitMessages();
   const messagesRef = useRef(t);
@@ -130,7 +134,8 @@ export function Editor(props: EditorProps) {
     []
   );
   const content = useMemo(() => {
-    const doc = props.value ?? fromMarkdown(props.defaultMarkdown ?? "");
+    // A stored text style that cannot be shown safely is dropped rather than failing to render.
+    const doc = dropUnsafeTextStyles(props.value ?? fromMarkdown(props.defaultMarkdown ?? ""));
     const result = validateRichDoc(doc);
     if (!result.ok) throw new Error(result.reason);
     return result.doc;
@@ -191,7 +196,7 @@ export function Editor(props: EditorProps) {
         HTMLAttributes: { "data-type": "taskItem" },
       }),
       Highlight,
-      TextStyle,
+      TextStyle.configure({ isAllowed: () => allowsMark(resolveEditorProfile(latest.current.profile), "textStyle") }),
       Typography,
       CharacterCount,
       createReferences(() => latest.current.sources ?? []),
@@ -259,6 +264,8 @@ export function Editor(props: EditorProps) {
         "data-placeholder": placeholder,
         class: cn(richTextClassName, "min-h-16", props.textboxClassName),
       },
+      // Paste and drop parse the same normalized HTML: one style/alignment reading shared with the server's fromHtml.
+      transformPastedHTML: (html) => normalizePastedHtml(html, pasteStyleOptions(resolveEditorProfile(latest.current.profile))),
       handlePaste: (view, event) => {
         if (!view.editable) return true;
         if (latest.current.onPaste?.(event) === true || event.defaultPrevented) return true;
@@ -266,7 +273,8 @@ export function Editor(props: EditorProps) {
         const data = event.clipboardData;
         if (!data) return false;
         const filesDisallowed = Boolean(data.files?.length && !allowsNode(policy, "image"));
-        const html = data.getData?.("text/html");
+        const raw = data.getData?.("text/html");
+        const html = raw ? normalizePastedHtml(raw, pasteStyleOptions(policy)) : raw;
         const plain = data.getData?.("text/plain") ?? "";
         const plainNeedsDegradation = filesDisallowed || (!html && plain && ((policy.pasteRules ?? latest.current.inputRules ?? policy.inputRules) === false || hasDisallowedContent(fromMarkdown(plain), policy)));
         if (!html && !plainNeedsDegradation) return false;

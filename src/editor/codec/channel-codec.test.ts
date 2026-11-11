@@ -306,10 +306,10 @@ describe("email text style", () => {
   it("drops unsafe or unsupported pasted styles while keeping the text", () => {
     const doc = fromHtml('<p><span style="color: red; font-size: 2em; font-family: Arial;background:url(https://e.com/x)">Plain</span> <span style="font-family: expression(alert(1))">Safe</span> <font size="7" face="x;y">Old</font></p>');
     expect(validateRichDoc(doc).ok).toBe(true);
-    expect(styleOf(doc, "Plain")).toEqual({ fontFamily: "Arial" });
+    expect(styleOf(doc, "Plain")).toEqual({ color: "#ff0000", fontFamily: "Arial" });
     expect(walk(doc).flatMap((node) => node.marks ?? [])).toHaveLength(1);
     expect(plainText(doc)).toBe("Plain Safe Old");
-    expect(toHtml(doc)).not.toMatch(/url|expression|red|2em|x;y/);
+    expect(toHtml(doc)).not.toMatch(/url|expression|2em|x;y/);
   });
 
   it("drops every text style from the WhatsApp profiles and keeps the text", () => {
@@ -345,5 +345,42 @@ describe("email alignment", () => {
     const doc = documentWith({ ...paragraph(text("Centered")), attrs: { textAlign: "center" } });
     expect(toWhatsAppMarkup(doc)).toBe("Centered");
     expect(toHtml(doc, { profile: "whatsapp" })).toBe("<p>Centered</p>");
+  });
+});
+
+describe("fromHtml block styles", () => {
+  const styleOf = (doc: RichDoc, value: string) => walk(doc).find((node) => node.text?.includes(value))?.marks?.find((mark) => mark.type === "textStyle")?.attrs;
+
+  it("carries an Outlook on the web block style down to its text", () => {
+    const doc = fromHtml('<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">Kind regards,<br>Ana</div>');
+    expect(validateRichDoc(doc).ok).toBe(true);
+    expect(styleOf(doc, "Kind regards")).toEqual({ fontFamily: "Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif", fontSize: "12pt", color: "rgb(0, 0, 0)" });
+    expect(styleOf(doc, "Ana")).toEqual(styleOf(doc, "Kind regards"));
+  });
+
+  it("passes block alignment to the paragraphs inside, an inner alignment winning", () => {
+    const doc = fromHtml('<div style="text-align:center">Centered<p>Also</p><p style="text-align: right">Right</p></div><div align="center"><p>Legacy</p></div><p align="justify">Own</p>');
+    expect(doc.content.map((node) => [plainText({ type: "doc", content: [node] }), node.attrs?.textAlign ?? null])).toEqual([
+      ["Centered", "center"], ["Also", "center"], ["Right", "right"], ["Legacy", "center"], ["Own", "justify"],
+    ]);
+  });
+
+  it("passes table-cell styles down to the cell text", () => {
+    const doc = fromHtml('<table><tbody><tr><td style="font-family:Georgia; color: navy">Name</td><td><span style="font-size: 9pt">Title</span></td></tr></tbody></table>');
+    expect(styleOf(doc, "Name")).toEqual({ fontFamily: "Georgia", color: "#000080" });
+    expect(styleOf(doc, "Title")).toEqual({ fontSize: "9pt" });
+    expect(doc.content.map((node) => node.type)).toEqual(["paragraph", "paragraph"]);
+  });
+
+  it("keeps block styles in lists and lets an inline value override them", () => {
+    const doc = fromHtml('<ul style="color: #333"><li style="font-size: 10pt">One <span style="color: #f00">red</span></li></ul>');
+    expect(styleOf(doc, "One")).toEqual({ color: "#333", fontSize: "10pt" });
+    expect(styleOf(doc, "red")).toEqual({ color: "#f00", fontSize: "10pt" });
+  });
+
+  it("normalizes decimal, tiny and !important sizes, named colours and partly safe family lists", () => {
+    const doc = fromHtml(`<p><span style="font-size: 14.6667px; color: Navy !important; font-family: 'Segoe UI', 'Segoe UI Web (West European)', expression(x), sans-serif">A</span> <span style="font-size: 7.5pt">disclaimer</span></p>`);
+    expect(styleOf(doc, "A")).toEqual({ fontSize: "14.67px", color: "#000080", fontFamily: 'Segoe UI, "Segoe UI Web (West European)", sans-serif' });
+    expect(styleOf(doc, "disclaimer")).toEqual({ fontSize: "8pt" });
   });
 });

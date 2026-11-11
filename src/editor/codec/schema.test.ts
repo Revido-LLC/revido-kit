@@ -34,6 +34,10 @@ describe("validateRichDoc text style and alignment", () => {
     { fontSize: "14px" },
     { fontFamily: "Times New Roman, serif" },
     { color: "#000", backgroundColor: null, fontSize: "10pt", fontFamily: "Arial" },
+    // Safe values that display normalized: a named colour, a clamped size, a partly safe family list.
+    { color: "red" },
+    { fontSize: "100px" },
+    { fontFamily: "Arial, inherit" },
   ])("accepts the literal text style %j", (attrs) => {
     expect(validateRichDoc(styled(attrs)).ok).toBe(true);
   });
@@ -42,10 +46,10 @@ describe("validateRichDoc text style and alignment", () => {
     undefined,
     {},
     { color: null, backgroundColor: null, fontSize: null, fontFamily: null },
-    { color: "red" },
+    { color: "transparent" },
     { color: "url(https://example.com/x)" },
     { fontSize: "2em" },
-    { fontSize: "100px" },
+    { fontSize: "0px" },
     { fontFamily: "Arial; background: url(x)" },
     { fontFamily: "inherit" },
     { lineHeight: "2" },
@@ -59,6 +63,21 @@ describe("validateRichDoc text style and alignment", () => {
 
   it.each(["start", "middle", "center; color: red", 1, { value: "left" }])("refuses alignment %j", (textAlign) => {
     expect(validateRichDoc(aligned(textAlign))).toEqual({ ok: false, reason: "Invalid text alignment" });
+  });
+
+  it.each(['{"toString":"x"}', '{"constructor":"x"}', '{"__proto__":"x"}', '{"hasOwnProperty":1}', '{"color":"#fff","constructor":null}'])(
+    "returns a refusal, never a crash, for the inherited object key in %s", (json) => {
+      const doc = styled(JSON.parse(json));
+      expect(() => validateRichDoc(doc)).not.toThrow();
+      expect(validateRichDoc(doc)).toEqual({ ok: false, reason: "Text style requires a literal color, font size or font family" });
+    },
+  );
+
+  it("refuses an invalid table-cell alignment", () => {
+    const cell = (textAlign: unknown) => ({ type: "doc", content: [{ type: "table", content: [{ type: "tableRow", content: [{ type: "tableCell", attrs: { textAlign }, content: [{ type: "paragraph", content: [{ type: "text", text: "Cell" }] }] }] }] }] });
+    expect(validateRichDoc(cell("center")).ok).toBe(true);
+    expect(validateRichDoc(cell(null)).ok).toBe(true);
+    expect(validateRichDoc(cell("middle"))).toEqual({ ok: false, reason: "Invalid text alignment" });
   });
 
   it("keeps Markdown table column alignment valid", () => {

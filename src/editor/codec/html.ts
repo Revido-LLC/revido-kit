@@ -1,6 +1,6 @@
 import { applyEditorProfile, type EditorProfileInput } from "../profiles";
 import { isSafeRichUrl, type RichDoc, type RichMark, type RichNode } from "./schema";
-import { textStyleCss, textStyleFromCss, textStyleFromFont } from "./text-style";
+import { elementAlignment, elementTextStyle, textStyleCss } from "./text-style";
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const decode = (text: string) => text.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (raw, entity: string) => {
@@ -39,7 +39,7 @@ export function toHtml(doc: RichDoc, { profile = "email" }: { profile?: EditorPr
 }
 
 interface ElementNode { tag: string; attrs: Record<string, string>; children: (ElementNode | string)[] }
-const blockTags = new Set(["p", "div", "blockquote", "ul", "ol", "li", "pre", "h1", "h2", "h3", "h4", "h5", "h6", "table", "tr", "td", "th"]);
+const blockTags = new Set(["p", "div", "blockquote", "ul", "ol", "li", "pre", "h1", "h2", "h3", "h4", "h5", "h6", "table", "thead", "tbody", "tfoot", "tr", "td", "th"]);
 /** Parse the email HTML subset into canonical JSON. Scripts/styles, event handlers and unsupported attributes are discarded (inline styles keep only literal text styles and alignment); never executes HTML. */
 export function fromHtml(html: string): RichDoc {
   if (html.length > 1_000_000) throw new RangeError("HTML exceeds the 1,000,000-character limit");
@@ -67,6 +67,14 @@ export function fromHtml(html: string): RichDoc {
       stack.push(element);
     }
   }
+  // Block and inline elements pass their text style down (an inner value overrides the outer one, attribute by
+  // attribute) and block elements pass their alignment to the paragraphs inside them, like the editor's paste.
+  const styled = (marks: RichMark[], node: ElementNode): RichMark[] => {
+    const style = elementTextStyle(node.tag, node.attrs);
+    if (!Object.keys(style).length) return marks;
+    const outer = marks.find((m) => m.type === "textStyle");
+    return [...marks.filter((m) => m !== outer), { type: "textStyle", attrs: { ...outer?.attrs, ...style } }];
+  };
   const inline = (nodes: (ElementNode | string)[], marks: RichMark[] = [], pre = false): RichNode[] => nodes.flatMap((node): RichNode[] => {
     if (typeof node === "string") {
       const text = pre ? node : node.replace(/[\t\r\n ]+/g, " ");
@@ -76,37 +84,33 @@ export function fromHtml(html: string): RichDoc {
     if (node.tag === "img") return node.attrs.alt ? [{ type: "text", text: node.attrs.alt }] : [];
     const type = ({ strong: "bold", b: "bold", em: "italic", i: "italic", u: "underline", s: "strike", strike: "strike", del: "strike", code: "code" } as Record<string, string>)[node.tag];
     const mark = node.tag === "a" && isSafeRichUrl(node.attrs.href) ? { type: "link", attrs: { href: node.attrs.href } } : type ? { type } : null;
-    const next = mark && !marks.some((m) => m.type === mark.type) ? [...marks, mark] : marks;
-    // Literal text styles on any inline element; an inner value overrides the outer one, attribute by attribute.
-    const style = { ...(node.tag === "font" ? textStyleFromFont(node.attrs) : {}), ...textStyleFromCss(node.attrs.style) };
-    if (!Object.keys(style).length) return inline(node.children, next, pre);
-    const outer = next.find((m) => m.type === "textStyle");
-    return inline(node.children, [...next.filter((m) => m !== outer), { type: "textStyle", attrs: { ...outer?.attrs, ...style } }], pre);
+    return inline(node.children, styled(mark && !marks.some((m) => m.type === mark.type) ? [...marks, mark] : marks, node), pre);
   });
-  const blocks = (nodes: (ElementNode | string)[]): RichNode[] => {
+  type Context = { marks: RichMark[]; align: string | null };
+  const paragraph = (align: string | null, content: RichNode[]): RichNode => ({ type: "paragraph", ...(align ? { attrs: { textAlign: align } } : {}), content });
+  const blocks = (nodes: (ElementNode | string)[], context: Context = { marks: [], align: null }): RichNode[] => {
     const out: RichNode[] = [];
     let pending: (ElementNode | string)[] = [];
     const flush = () => {
-      if (pending.some((node) => typeof node !== "string" || node.trim())) out.push({ type: "paragraph", content: inline(pending) });
+      if (pending.some((node) => typeof node !== "string" || node.trim())) out.push(paragraph(context.align, inline(pending, context.marks)));
       pending = [];
     };
     for (const node of nodes) {
       if (typeof node === "string" || !blockTags.has(node.tag)) { pending.push(node); continue; }
       flush();
+      const inner: Context = { marks: styled(context.marks, node), align: elementAlignment(node.attrs) ?? context.align };
       if (node.tag === "ul" || node.tag === "ol") {
         const items = node.children.filter((child): child is ElementNode => typeof child !== "string" && child.tag === "li");
         if (items.length) out.push({ type: node.tag === "ul" ? "bulletList" : "orderedList", ...(node.tag === "ol" ? { attrs: { start: /^\d+$/.test(node.attrs.start ?? "") && Number(node.attrs.start) > 0 ? Number(node.attrs.start) : 1 } } : {}), content: items.map((item) => {
-          const content = blocks(item.children);
+          const content = blocks(item.children, { marks: styled(inner.marks, item), align: elementAlignment(item.attrs) ?? inner.align });
           return { type: "listItem", content: content[0]?.type === "paragraph" ? content : [{ type: "paragraph" }, ...content] };
         }) });
-      } else if (node.tag === "blockquote") { const content = blocks(node.children); out.push({ type: "blockquote", content: content.length ? content : [{ type: "paragraph" }] }); }
+      } else if (node.tag === "blockquote") { const content = blocks(node.children, inner); out.push({ type: "blockquote", content: content.length ? content : [{ type: "paragraph" }] }); }
       else if (node.tag === "pre") {
         const text = inline(node.children, [], true).map((part) => part.type === "hardBreak" ? "\n" : part.text ?? "").join("");
         out.push({ type: "codeBlock", ...(text ? { content: [{ type: "text", text }] } : {}) });
-      } else if (node.tag === "p" || /^h[1-6]$/.test(node.tag)) {
-        const alignment = (/(?:^|;)\s*text-align\s*:\s*(left|center|right|justify)\s*(?:;|$)/i.exec(node.attrs.style ?? "")?.[1] ?? /^(left|center|right|justify)$/i.exec(node.attrs.align ?? "")?.[1])?.toLowerCase();
-        out.push({ type: "paragraph", ...(alignment ? { attrs: { textAlign: alignment } } : {}), content: inline(node.children) });
-      } else out.push(...blocks(node.children));
+      } else if (node.tag === "p" || /^h[1-6]$/.test(node.tag)) out.push(paragraph(inner.align, inline(node.children, inner.marks)));
+      else out.push(...blocks(node.children, inner));
     }
     flush();
     return out;

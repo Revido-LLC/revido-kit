@@ -7,7 +7,11 @@ import { Bold, Italic, Underline, Strikethrough, Code, List, ListOrdered, Quote,
 import { Toolbar } from "../components/toolbar/toolbar";
 import { Button } from "../components/button/button";
 import { Tooltip } from "../components/tooltip/tooltip";
+import { Select } from "../components/select/select";
+import { ColorPicker } from "../components/color-picker/color-picker";
+import { parseColor } from "react-aria-components";
 import { allowsMark, allowsNode, type EditorProfile } from "./profiles";
+import { FONT_FAMILY_PRESETS, FONT_SIZE_PRESETS, safeTextColor } from "./codec/text-style";
 
 /** Shared mark actions keep selection, context and fixed controls on the same vocabulary. */
 export function markActions(editor: Editor, t: KitMessageFormatter = createKitMessageFormatter()) {
@@ -22,6 +26,36 @@ export function markActions(editor: Editor, t: KitMessageFormatter = createKitMe
 /** Paragraph alignment is an allowlisted attribute, never arbitrary CSS from a pasted document. */
 export function alignmentActions(editor: Editor, t: KitMessageFormatter = createKitMessageFormatter()) {
   return ([{ value: "left", icon: AlignLeft }, { value: "center", icon: AlignCenter }, { value: "right", icon: AlignRight }, { value: "justify", icon: AlignJustify }]).map(({ value, icon }) => ({ name: ({ left: t("Align left"), center: t("Align center"), right: t("Align right"), justify: t("Align justify") })[value as "left" | "center" | "right" | "justify"], icon, run: () => editor.chain().focus().updateAttributes("paragraph", { textAlign: value }).run(), active: editor.isActive("paragraph", { textAlign: value }) }));
+}
+const DEFAULT = "default";
+// BUZ's colour inputs start from black text and a white highlight.
+const hex = (value: unknown, fallback: string) => {
+  const color = safeTextColor(value);
+  try { return color ? parseColor(color).toString("hex") : fallback; } catch { return fallback; }
+};
+const options = (current: unknown, presets: readonly string[], label: string) => [
+  { id: DEFAULT, label },
+  ...(typeof current === "string" && current && !presets.includes(current) ? [{ id: current, label: current }] : []),
+  ...presets.map((value) => ({ id: value, label: value.replace(/px$/, "") })),
+];
+/**
+ * Font family, font size, text colour and highlight for profiles that allow the `textStyle` mark (the email
+ * profile). Values come from the presets or the colour picker and pass through the validated `setTextStyle`.
+ */
+export function TextStyleControls({ editor, isDisabled }: { editor: Editor; isDisabled?: boolean }) {
+  const t = useKitMessages();
+  const style = editor.getAttributes("textStyle") as Record<string, unknown>;
+  const pick = (key: "fontFamily" | "fontSize") => (value: unknown) => {
+    if (value == null) return;
+    editor.chain().focus().setTextStyle({ [key]: value === DEFAULT ? null : String(value) }).run();
+  };
+  return <>
+    <Select aria-label={t("Font")} size="compact" className="w-32" isDisabled={isDisabled} selectedKey={typeof style.fontFamily === "string" && style.fontFamily ? style.fontFamily : DEFAULT} items={options(style.fontFamily, FONT_FAMILY_PRESETS, t("Default"))} onSelectionChange={pick("fontFamily")} />
+    <Select aria-label={t("Font size")} size="compact" className="w-20" isDisabled={isDisabled} selectedKey={typeof style.fontSize === "string" && style.fontSize ? style.fontSize : DEFAULT} items={options(style.fontSize, FONT_SIZE_PRESETS, t("Default"))} onSelectionChange={pick("fontSize")} />
+    {/* Picking a colour keeps the picker open, so it does not move focus back to the text. */}
+    <ColorPicker aria-label={t("Text color")} className="size-7" value={hex(style.color, "#000000")} onChange={(color) => { if (!isDisabled) editor.chain().setTextStyle({ color }).run(); }} />
+    <ColorPicker aria-label={t("Highlight color")} className="size-7" value={hex(style.backgroundColor, "#FFFFFF")} onChange={(backgroundColor) => { if (!isDisabled) editor.chain().setTextStyle({ backgroundColor }).run(); }} />
+  </>;
 }
 /** Persistent formatting controls using Kit's React Aria roving-focus toolbar and tooltips. */
 export function FixedToolbar({ editor, profile, isDisabled, onLink }: { editor: Editor; profile: EditorProfile; isDisabled?: boolean; onLink: () => void }) {
@@ -40,6 +74,7 @@ export function FixedToolbar({ editor, profile, isDisabled, onLink }: { editor: 
     { name: t("Clear formatting"), icon: RemoveFormatting, run: () => editor.chain().focus().unsetAllMarks().clearNodes().updateAttributes("paragraph", { textAlign: null }).run() },
   ];
   return <Toolbar aria-label={t("Editor formatting")} data-slot="editor-toolbar" className="mb-2 flex-wrap border-b border-border-subtle pb-2">
+    {allowsMark(profile, "textStyle") ? <TextStyleControls editor={editor} isDisabled={isDisabled} /> : null}
     {controls.map((control) => <Tooltip key={control.name} content={control.name}><Button aria-label={control.name} aria-pressed={"active" in control ? control.active : undefined} disabled={isDisabled || ("disabled" in control && control.disabled)} variant="ghost" size="icon-sm" onPress={control.run}><control.icon aria-hidden /></Button></Tooltip>)}
   </Toolbar>;
 }

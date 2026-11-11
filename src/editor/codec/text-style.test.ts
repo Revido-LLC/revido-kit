@@ -213,4 +213,12 @@ describe("dropUnsafePresentation", () => {
     const cell = { type: "tableCell", attrs: { align: "left; background-image: url(https://attacker.example/pixel.gif)", colspan: 1 }, content: [] };
     expect(dropUnsafePresentation(cell)).toEqual({ ...cell, attrs: { align: null, colspan: 1 } });
   });
+
+  it("stops at the depth limit on arrays nested in arrays instead of overflowing the stack", () => {
+    let content: unknown = [];
+    for (let i = 0; i < 3_000; i++) content = [content];
+    const doc = { type: "doc", content };
+    expect(() => dropUnsafePresentation(doc)).not.toThrow();
+    expect(dropUnsafePresentation(doc)).toBe(doc);
+  });
 });

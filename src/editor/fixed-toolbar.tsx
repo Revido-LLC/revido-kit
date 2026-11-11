@@ -3,7 +3,7 @@
 import { createKitMessageFormatter, type KitMessageFormatter } from "../lib/messages";
 import { useKitMessages } from "../providers/kit-messages";
 import type { Editor } from "@tiptap/core";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ComponentType } from "react";
 import { Bold, Italic, Underline, Strikethrough, Code, List, ListOrdered, Quote, Link, Undo, Redo, RemoveFormatting, AlignLeft, AlignCenter, AlignRight, AlignJustify } from "lucide-react";
 import { Toolbar } from "../components/toolbar/toolbar";
 import { Button } from "../components/button/button";
@@ -26,7 +26,11 @@ export function alignmentActions(editor: Editor, t: KitMessageFormatter = create
 }
 // The font, size and colour controls load on demand: an editor without them never loads the colour, slider and select
 // stack they are built on.
-const TextStyleControls = lazy(() => import("./text-style-controls").then((module) => ({ default: module.TextStyleControls })));
+// If the chunk cannot load (an old tab after a deploy), the toolbar shows no text style controls rather than failing.
+type TextStyleControlsProps = { editor: Editor; isDisabled?: boolean };
+const TextStyleControls = lazy(() => import("./text-style-controls")
+  .then((module): { default: ComponentType<TextStyleControlsProps> } => ({ default: module.TextStyleControls }))
+  .catch(() => ({ default: () => null })));
 /** Persistent formatting controls using Kit's React Aria roving-focus toolbar and tooltips. */
 export function FixedToolbar({ editor, profile, isDisabled, onLink }: { editor: Editor; profile: EditorProfile; isDisabled?: boolean; onLink: () => void }) {
   const t = useKitMessages();

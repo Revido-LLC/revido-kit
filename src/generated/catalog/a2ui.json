@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.3.2:manifest:1",
+  "catalogId": "urn:revido-kit:0.4.0:manifest:1",
   "components": {
     "AlertDialog": {
       "type": "object",

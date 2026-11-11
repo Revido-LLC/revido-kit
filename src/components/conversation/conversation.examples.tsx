@@ -19,7 +19,7 @@ const RISKS: RiskRow[] = [
 ];
 const helper = createDataTableColumnHelper<RiskRow>();
 // Model-written links stay in-app only when they point at the app's own origin; everything else keeps its URL.
-const inAppHref = (url) => { const target = new URL(url); return target.origin === "https://portal.example" ? `${target.pathname}${target.search}${target.hash}` : undefined; };
+const inAppHref = (url: string) => { const target = new URL(url); return target.origin === "https://portal.example" ? `${target.pathname}${target.search}${target.hash}` : undefined; };
 const cell = (info: { getValue: () => unknown }) => <InlineRichText resolveHref={inAppHref}>{String(info.getValue() ?? "")}</InlineRichText>;
 const RISK_COLUMNS = helper.columns([
   helper.accessor("project", { header: "Project", cell }),

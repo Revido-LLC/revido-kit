@@ -1,3 +1,4 @@
+import { createKitMessageFormatter, type KitMessages } from "../../lib/messages";
 import type { ReactNode } from "react";
 import type { IconTone } from "../icon/icon";
 import type { IconName } from "../icon/icon-registry";
@@ -39,10 +40,11 @@ export function statusOption(id: string, label: string, category: StatusCategory
 }
 
 /** Standard priority choices, from no priority through urgent. */
-export function priorityOptions(): Option[] {
+export function priorityOptions(messages: KitMessages = {}): Option[] {
+  const t = createKitMessageFormatter(messages);
   return (["none", "low", "medium", "high", "urgent"] as const).map((level) => ({
     id: level,
-    label: level === "none" ? "No priority" : level[0]!.toUpperCase() + level.slice(1),
+    label: ({ none: t("No priority"), low: t("Low"), medium: t("Medium"), high: t("High"), urgent: t("Urgent") })[level],
     leading: { kind: "priority", level },
   }));
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import {
   createColumnHelper,
   createPaginatedRowModel,
@@ -260,6 +261,7 @@ export function DataTable<TData extends { id: string }>({
   footerDataAttributes,
   className,
 }: DataTableProps<TData>) {
+  const t = useKitMessages();
   // Collections are scoped to each table; stable type prefixes survive SSR/hydration.
   const auxiliaryRowPrefix = "kit-data-table";
   const rowKey = (id: string) => `${auxiliaryRowPrefix}:row:${id}`;
@@ -342,7 +344,7 @@ export function DataTable<TData extends { id: string }>({
 
   return (
     <div data-slot="data-table" aria-busy={loading || undefined} className={cn("flex min-w-0 flex-col gap-3", className)}>
-      {loading ? <span role="status" className="sr-only">Loading {ariaLabel}</span> : null}
+      {loading ? <span role="status" className="sr-only">{t("Loading {label}", { label: ariaLabel })}</span> : null}
       <div
         data-slot="data-table-scroll"
         onScroll={(event) => setScrolled(event.currentTarget.scrollLeft > 0)}
@@ -441,7 +443,7 @@ export function DataTable<TData extends { id: string }>({
             })}
           </TableHeader>
           <TableBody renderEmptyState={() => <div data-slot="data-table-empty" className="p-6">{emptyState ?? "No rows"}</div>}>
-            {loading ? Array.from({ length: Math.max(1, Math.floor(loadingRows)) }, (_, index) => <Row key={`loading-${index}`} id={`loading-${index}`} data-slot="data-table-loading-row" className="h-row" textValue="Loading" isDisabled>
+            {loading ? Array.from({ length: Math.max(1, Math.floor(loadingRows)) }, (_, index) => <Row key={`loading-${index}`} id={`loading-${index}`} data-slot="data-table-loading-row" className="h-row" textValue={t("Loading")} isDisabled>
               {selectable ? <Cell style={selectionStyle} className={cn("border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-4" /></Cell> : null}
               {headerGroup?.headers.map((header, cellIndex) => {
                 const end = columnAlign?.[header.column.id] === "end";
@@ -472,7 +474,7 @@ export function DataTable<TData extends { id: string }>({
               >
                 {selectable ? (
                   <Cell style={selectionStyle} className={cn("w-10 border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyBottom && "sticky bottom-0 z-20 bg-background", stickyFirstColumn && stickyBottom && "z-30")}>
-                    <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={`Select ${row.id}`}>
+                    <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={t("Select {row}", { row: row.id })}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span
                           className={checkboxBoxClassName({

@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { useRef, useState } from "react";
 import Image from "@tiptap/extension-image";
 import {
@@ -21,6 +22,7 @@ function InlineImageView({
   getPos,
   updateAttributes,
 }: NodeViewProps) {
+  const t = useKitMessages();
   const [open, setOpen] = useState(false);
   const media = useMediaSrc(String(node.attrs.src), "image");
   const [alt, setAlt] = useState(String(node.attrs.alt ?? ""));
@@ -67,22 +69,22 @@ function InlineImageView({
           ref={trigger}
           variant="ghost"
           size="xs"
-          aria-label="Edit image"
+          aria-label={t("Edit image")}
           onPress={() => {
             setAlt(String(node.attrs.alt ?? ""));
             setCaption(String(node.attrs.caption ?? ""));
             setOpen(true);
           }}
         >
-          Edit image
+          {t("Edit image")}
         </Button>
         <span
           role="slider"
-          aria-label="Image width"
+          aria-label={t("Image width")}
           aria-valuemin={64}
           aria-valuemax={4096}
           aria-valuenow={width}
-          aria-valuetext={`${width} pixels`}
+          aria-valuetext={t("{width} pixels", { width })}
           tabIndex={0}
           className="flex size-6 touch-none cursor-col-resize items-center justify-center rounded-control border border-border bg-background-raised text-xs text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35"
           onKeyDown={(event) => {
@@ -124,14 +126,14 @@ function InlineImageView({
         isOpen={open}
         onOpenChange={setOpen}
         triggerRef={trigger}
-        aria-label="Edit image"
+        aria-label={t("Edit image")}
       >
         <div className="flex flex-col gap-2">
-          <TextField label="Alt text" value={alt} onChange={setAlt} />
-          <TextField label="Caption" value={caption} onChange={setCaption} />
+          <TextField label={t("Alt text")} value={alt} onChange={setAlt} />
+          <TextField label={t("Caption")} value={caption} onChange={setCaption} />
           <div className="flex justify-end gap-1">
             <Button variant="ghost" size="xs" onPress={() => setOpen(false)}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button
               size="xs"
@@ -140,7 +142,7 @@ function InlineImageView({
                 setOpen(false);
               }}
             >
-              Save image
+              {t("Save image")}
             </Button>
           </div>
         </div>

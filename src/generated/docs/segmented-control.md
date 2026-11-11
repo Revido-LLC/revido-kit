@@ -37,9 +37,10 @@ between choices; Space and Enter select the focused choice.
 | `options` (required) | `readonly SegmentedControlOption<T>[]` |  |  |
 | `value` (required) | `T` |  |  |
 | `className` | `string` |  |  |
+| `emphasis` | `"neutral" \| "primary"` | `"neutral"` | Strong selection for a primary workspace view; neutral keeps the compact toolbar treatment. |
 | `hideLabelsBelow` | `"sm" \| "md"` |  | Hide the labels visually below this breakpoint (icons stay; the label stays the accessible name). For view switches in tight toolbars on small screens. Every option needs a `leading` visual. |
 | `iconOnly` | `boolean` | `false` |  |
-| `size` | `"sm" \| "md"` | `"md"` |  |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` |  |
 
 ## Examples
 
@@ -327,9 +328,19 @@ Static component anatomy; bind events in the consuming app.
       "type": "string",
       "enum": [
         "sm",
-        "md"
+        "md",
+        "lg"
       ],
       "default": "md"
+    },
+    "emphasis": {
+      "type": "string",
+      "enum": [
+        "neutral",
+        "primary"
+      ],
+      "description": "Strong selection for a primary workspace view; neutral keeps the compact toolbar treatment.",
+      "default": "neutral"
     },
     "iconOnly": {
       "type": "boolean",

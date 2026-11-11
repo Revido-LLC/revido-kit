@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import {
   Children,
   createContext,
@@ -210,6 +211,7 @@ export interface AvatarGroupProps extends ComponentProps<"div"> {
  * `className="*:ring-card"`.
  */
 export function AvatarGroup({ max, size = "md", shape, className, children, ...props }: AvatarGroupProps) {
+  const t = useKitMessages();
   const items = Children.toArray(children);
   const visible = max !== undefined ? items.slice(0, max) : items;
   const overflow = items.length - visible.length;
@@ -232,7 +234,7 @@ export function AvatarGroup({ max, size = "md", shape, className, children, ...p
             )}
           >
             <span aria-hidden>+{overflow}</span>
-            <span className="sr-only">{overflow} more</span>
+            <span className="sr-only">{t("{count} more", { count: overflow })}</span>
           </span>
         )}
       </div>

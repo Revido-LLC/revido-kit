@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AlertDialog } from "../alert-dialog/alert-dialog";
 import { useShortcut } from "../kbd/use-shortcut";
@@ -83,6 +84,7 @@ function RecordContent({ mode, embedded, children }: { mode: "view" | "create"; 
  * Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
  */
 export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenChange, recordType, size = "record", mode = "view", expanded: expandedProp, onExpandedChange, breadcrumb, recordId, title, actions, navigation, onBack, banner, propertyBar, comments, children, rail, footer, "aria-label": ariaLabel }: RecordDrawerProps) {
+  const t = useKitMessages();
   const edits = usePendingEdits();
   const flush = edits.flush;
   const submissions = useRef(0);
@@ -192,7 +194,7 @@ export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenC
               <div data-slot="record-main-content" className="space-y-4 px-6 py-4">{children}</div>
               {comments ? <div data-slot="record-comments" className="border-t border-border-subtle px-6 py-4">{comments}</div> : null}
             </div>
-            {rail ? <aside aria-label="Record properties" data-slot="record-rail" className="min-w-0 border-t border-border-subtle bg-background-canvas px-4 py-2 @[44rem]:overflow-y-auto @[44rem]:border-t-0 @[44rem]:border-l scrollbar-subtle">{rail}</aside> : null}
+            {rail ? <aside aria-label={t("Record properties")} data-slot="record-rail" className="min-w-0 border-t border-border-subtle bg-background-canvas px-4 py-2 @[44rem]:overflow-y-auto @[44rem]:border-t-0 @[44rem]:border-l scrollbar-subtle">{rail}</aside> : null}
           </div>
         </div>
         {footer ? <div data-slot="record-footer-slot" className="shrink-0 border-t border-border-subtle">{footer}</div> : null}
@@ -200,8 +202,8 @@ export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenC
     </div>
   );
   return <RecordEditsContext.Provider value={{ ...edits, requestLeave, beginSubmission }}>
-    {embedded ? (isOpen ? content : null) : <Peek isOpen={isOpen} onOpenChange={(open) => { if (open) onOpenChange(true); else close(); }} onExitComplete={onExitComplete} aria-label={ariaLabel ?? (typeof title === "string" ? title : "Record")} widthCookie={`kit-record-${recordType}-width`} defaultWidth={defaultWidth} expanded={expanded} onExpandedChange={setExpanded}>{content}</Peek>}
-    <AlertDialog isOpen={leavePrompt !== null} onOpenChange={(open) => { if (!open && !keepLeavePrompt.current) { setLeavePrompt(null); leaving.current = false; } }} onCancel={() => { keepLeavePrompt.current = false; setLeavePrompt(null); leaving.current = false; }} title={leavePrompt?.submitting ? "Action in progress" : "Discard changes?"} description={leavePrompt?.submitting ? "The action is still running. Leaving this record will not cancel it." : "Your changes couldn't be saved. Discard them to leave this record, or keep editing and try again."} danger={!leavePrompt?.submitting} confirmLabel={leavePrompt?.submitting ? "Leave anyway" : "Discard"} cancelLabel="Keep editing" onConfirm={async () => {
+    {embedded ? (isOpen ? content : null) : <Peek isOpen={isOpen} onOpenChange={(open) => { if (open) onOpenChange(true); else close(); }} onExitComplete={onExitComplete} aria-label={ariaLabel ?? (typeof title === "string" ? title : t("Record"))} widthCookie={`kit-record-${recordType}-width`} defaultWidth={defaultWidth} expanded={expanded} onExpandedChange={setExpanded}>{content}</Peek>}
+    <AlertDialog isOpen={leavePrompt !== null} onOpenChange={(open) => { if (!open && !keepLeavePrompt.current) { setLeavePrompt(null); leaving.current = false; } }} onCancel={() => { keepLeavePrompt.current = false; setLeavePrompt(null); leaving.current = false; }} title={leavePrompt?.submitting ? t("Action in progress") : t("Discard changes?")} description={leavePrompt?.submitting ? t("The action is still running. Leaving this record will not cancel it.") : t("Your changes couldn't be saved. Discard them to leave this record, or keep editing and try again.")} danger={!leavePrompt?.submitting} confirmLabel={leavePrompt?.submitting ? t("Leave anyway") : t("Discard")} cancelLabel={t("Keep editing")} onConfirm={async () => {
       if (!leavePrompt) return;
       keepLeavePrompt.current = false;
       if (leavePrompt.submitting && !await edits.flush()) {

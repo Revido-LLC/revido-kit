@@ -147,3 +147,8 @@ describe("SegmentedControl", () => {
     expect(within(screen.getByRole("radio", { name: "Board" })).getByText("Board").className).toContain("max-md:sr-only");
   });
 });
+
+it("supports a prominent primary view switch without changing radio semantics", () => {
+ const {container}=render(<SegmentedControl emphasis="primary" size="lg" aria-label="Views" value="board" onChange={vi.fn()} options={options} />);
+ expect(screen.getByRole("radiogroup",{name:"Views"})).toHaveAttribute("data-emphasis","primary"); expect(screen.getByRole("radio",{name:"Board"})).toHaveClass("h-9","selected:text-primary-foreground"); expect(container.firstElementChild).toHaveClass("border-border","rounded-control");
+});

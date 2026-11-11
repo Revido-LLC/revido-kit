@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronDown, Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import {
   Children,
@@ -22,6 +23,7 @@ import {
 import { Button as AriaButton, Focusable, Link as AriaLink } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
+import { CountChip } from "../count-chip/count-chip";
 import { Sheet } from "../sheet/sheet";
 import { SegmentIndicator, useSegmentIndicator } from "../tabs/segment-indicator";
 import { Tooltip } from "../tooltip/tooltip";
@@ -330,14 +332,16 @@ function ItemContent({
   label,
   badge,
   isActive,
-  trailing,
+  trailing, count,
 }: {
   icon?: ReactNode;
   label: ReactNode;
   badge?: ReactNode;
+  count?: number;
   isActive?: boolean;
   trailing?: ReactNode;
 }) {
+  const { isRail } = useSidebar();
   return (
     <>
       {icon ? (
@@ -352,6 +356,7 @@ function ItemContent({
         </span>
       ) : null}
       <span className="min-w-0 flex-1 truncate group-data-rail/sidebar:sr-only">{label}</span>
+      {count != null ? <CountChip count={count} tone="attention" overlay={isRail} /> : null}
       {badge != null ? (
         <span
           className={cn(
@@ -384,6 +389,8 @@ export interface SidebarItemProps {
   "aria-current"?: "page";
   /** Trailing count or status, hidden in the rail. */
   badge?: ReactNode;
+  /** Needs-attention count; inline when expanded and positioned on the item corner in a rail. */
+  count?: number;
   /** Plain-text label for the rail tooltip when `children` isn't a string. */
   tooltip?: string;
   /**
@@ -399,7 +406,7 @@ export interface SidebarItemProps {
  * shows the icon only, with the label as a right-hand tooltip and still in
  * the accessible name. Navigating closes a peeking sidebar.
  */
-export function SidebarItem({ icon, children, href, onPress, isActive, "aria-current": ariaCurrent, badge, tooltip, asChild, className }: SidebarItemProps) {
+export function SidebarItem({ icon, children, href, onPress, isActive, "aria-current": ariaCurrent, badge, count, tooltip, asChild, className }: SidebarItemProps) {
   const { isRail, isMobile, setPeeking, setMobileOpen } = useSidebar();
   const child = asChild && isValidElement<{ "aria-current"?: "page" }>(children) ? children : null;
   const active = isActive ?? (ariaCurrent === "page" || child?.props["aria-current"] === "page");
@@ -429,13 +436,13 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
             element.props.onClick?.(event);
             closeAfterPress();
           },
-          children: <ItemContent icon={icon} label={label} badge={badge} isActive={active} />,
+          children: <ItemContent icon={icon} label={label} badge={badge} count={count} isActive={active} />,
         } as Record<string, unknown>) as ComponentProps<typeof Focusable>["children"];
     trigger = <Focusable>{linkElement}</Focusable>;
     return withRailTooltip(trigger, tooltip ?? (typeof label === "string" ? label : undefined), isRail);
   }
 
-  const content = <ItemContent icon={icon} label={children} badge={badge} isActive={active} />;
+  const content = <ItemContent icon={icon} label={children} badge={badge} count={count} isActive={active} />;
   trigger = href ? (
     <AriaLink {...shared} href={href} onPress={closeAfterPress} className={cn(itemClass(active), className)}>
       {content}
@@ -585,15 +592,16 @@ export function SidebarSection({
 
 /** Collapse to the icon rail / expand to full width. Lives in `SidebarHeader`. */
 export function SidebarToggle({ className }: { className?: string }) {
+  const t = useKitMessages();
   const { collapsed, toggleCollapsed, isMobile, setMobileOpen } = useSidebar();
   if (isMobile) {
     return (
-      <Button variant="ghost" size="icon-sm" aria-label="Close navigation" onPress={() => setMobileOpen(false)} className={className}>
+      <Button variant="ghost" size="icon-sm" aria-label={t("Close navigation")} onPress={() => setMobileOpen(false)} className={className}>
         <X />
       </Button>
     );
   }
-  const label = collapsed ? "Expand sidebar" : "Collapse sidebar";
+  const label = collapsed ? t("Expand sidebar") : t("Collapse sidebar");
   return (
     <Tooltip content={label} placement="right">
       <Button
@@ -611,7 +619,9 @@ export function SidebarToggle({ className }: { className?: string }) {
 }
 
 /** Opens the sidebar's mobile sheet from an app header below the md breakpoint. */
-export function SidebarTrigger({ className, label = "Open navigation" }: { className?: string; label?: string }) {
+export function SidebarTrigger({ className, label: labelMessageOverride }: { className?: string; label?: string }) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Open navigation") : labelMessageOverride;
   const { mobileOpen, toggleMobile } = useSidebar();
   return (
     <Button variant="ghost" size="icon-sm" aria-label={label} aria-expanded={mobileOpen} onPress={toggleMobile} className={cn("md:hidden", className)}>

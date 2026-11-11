@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { CalendarDays } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import {
@@ -99,9 +100,10 @@ function GhostDateControl({ children, name, isOpen, isDisabled, onOpen, classNam
 }
 
 function DatePopoverActions({ empty, invalid, onClear, onDone }: { empty: boolean; invalid: boolean; onClear: () => void; onDone: () => void }) {
+  const t = useKitMessages();
   return <div className="flex items-center justify-between border-t border-border-subtle pt-2">
-    <Button variant="ghost" size="sm" disabled={empty} onPress={onClear}>Clear</Button>
-    <Button size="sm" disabled={invalid} onPress={onDone}>Done</Button>
+    <Button variant="ghost" size="sm" disabled={empty} onPress={onClear}>{t("Clear")}</Button>
+    <Button size="sm" disabled={invalid} onPress={onDone}>{t("Done")}</Button>
   </div>;
 }
 
@@ -165,7 +167,7 @@ export function DatePicker<T extends DateValue>({
   size = "md",
   displayFormat = "numeric",
   variant = "outline",
-  emptyLabel = "Add date",
+  emptyLabel: emptyLabelMessageOverride,
   suffix,
   onCommit,
   label,
@@ -173,6 +175,8 @@ export function DatePicker<T extends DateValue>({
   errorMessage,
   ...props
 }: DatePickerProps<T>) {
+  const t = useKitMessages();
+  const emptyLabel = emptyLabelMessageOverride === undefined ? t("Add date") : emptyLabelMessageOverride;
   const { locale } = useLocale();
   return (
     <AriaDatePicker<T> {...props} ref={ref} data-slot="date-picker" data-variant={variant} className={cn(fieldStyles.root, className)}>
@@ -245,12 +249,14 @@ export function DateRangePicker<T extends DateValue>({
   size = "md",
   displayFormat = "numeric",
   variant = "outline",
-  emptyLabel = "Add dates",
+  emptyLabel: emptyLabelMessageOverride,
   label,
   description,
   errorMessage,
   ...props
 }: DateRangePickerProps<T>) {
+  const t = useKitMessages();
+  const emptyLabel = emptyLabelMessageOverride === undefined ? t("Add dates") : emptyLabelMessageOverride;
   const { locale } = useLocale();
   const narrow = useMediaQuery("(max-width: 639px)");
   return (
@@ -290,8 +296,8 @@ export function DateRangePicker<T extends DateValue>({
             <Popover offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
               <Dialog className="space-y-3 outline-none">
                 {variant === "ghost" ? <div data-slot="date-popover-fields" className="space-y-2" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}>
-                  <div role="group" aria-label="Start date"><DateField slot="start"><FieldLabel>Start</FieldLabel><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div>
-                  <div role="group" aria-label="End date"><DateField slot="end"><FieldLabel>End</FieldLabel><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div>
+                  <div role="group" aria-label={t("Start date")}><DateField slot="start"><FieldLabel>{t("Start")}</FieldLabel><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div>
+                  <div role="group" aria-label={t("End date")}><DateField slot="end"><FieldLabel>{t("End")}</FieldLabel><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div>
                 </div> : null}
                 {/* One month keeps rail popovers within phone viewports; forms retain their two-month layout. */}
                 {variant === "ghost" ? <RangeCalendar /> : <RangeCalendar visibleMonths={narrow ? 1 : 2} presets />}

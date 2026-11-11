@@ -7,8 +7,9 @@
 - Import: `import { Checkbox, CheckboxGroup, CheckboxIndicator, checkboxBoxClassName } from "@revido-llc/kit";`
 - Live docs: /design/components/checkbox
 
-A checkbox: 16px box, 4px radius, cobalt fill with a check (or a dash when
-indeterminate), soft focus halo. Pass `children` for a clickable label.
+A checkbox: 16px box, 4px radius, a quiet resting border and a light check.
+Cobalt fill when checked (or a dash when indeterminate), soft focus halo.
+Pass `children` for a clickable label.
 
 Use for independent on/off choices in forms and multi-select in lists or
 tables. Not for settings that apply immediately (use Switch) or for picking
@@ -120,9 +121,8 @@ A literal starting point; bind selection and validation in the consuming app.
 
 - `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--primary-foreground` — Text on primary fills. (oklch(1 0 75))
-- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
 - `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
-- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
 - `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `radius-sm`
 

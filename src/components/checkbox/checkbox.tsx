@@ -33,14 +33,17 @@ export function checkboxBoxClassName({
 }: Pick<CheckboxRenderProps, "isSelected" | "isIndeterminate" | "isHovered" | "isFocusVisible" | "isInvalid" | "isDisabled">) {
   const filled = isSelected || isIndeterminate;
   return cn(
-    "inline-flex size-4 shrink-0 items-center justify-center rounded-sm border",
+    "inline-flex size-4 shrink-0 items-center justify-center rounded-sm border-[1.5px]",
     "transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard",
     filled
-      ? "border-primary bg-primary text-primary-foreground"
-      : cn("border-input bg-background-raised", isHovered && "border-border-strong bg-background-hover"),
+      ? "border-primary bg-primary text-primary-foreground shadow-none"
+      : cn(
+          "border-border-strong bg-background shadow-[0_1px_1px_oklch(0.2_0.02_75/0.06)]",
+          isHovered && "border-primary/70 bg-background-hover",
+        ),
     isFocusVisible && "ring-3 ring-ring/35",
-    isInvalid && !filled && "border-destructive",
-    isDisabled && "opacity-50",
+    isInvalid && !filled && "border-destructive shadow-none",
+    isDisabled && "opacity-50 shadow-none",
   );
 }
 
@@ -49,8 +52,8 @@ export function CheckboxIndicator({
   isSelected,
   isIndeterminate,
 }: Pick<CheckboxRenderProps, "isSelected" | "isIndeterminate">) {
-  if (isIndeterminate) return <Minus aria-hidden className="size-3" strokeWidth={3} />;
-  if (isSelected) return <Check aria-hidden className="size-3" strokeWidth={3} />;
+  if (isIndeterminate) return <Minus aria-hidden className="size-2.5" strokeWidth={2.5} />;
+  if (isSelected) return <Check aria-hidden className="size-2.5 -translate-y-px" strokeWidth={2.5} />;
   return null;
 }
 
@@ -85,8 +88,9 @@ export interface CheckboxProps
 }
 
 /**
- * A checkbox: 16px box, 4px radius, cobalt fill with a check (or a dash when
- * indeterminate), soft focus halo. Pass `children` for a clickable label.
+ * A checkbox: 16px box, 4px radius, a quiet resting border and a light check.
+ * Cobalt fill when checked (or a dash when indeterminate), soft focus halo.
+ * Pass `children` for a clickable label.
  *
  * Use for independent on/off choices in forms and multi-select in lists or
  * tables. Not for settings that apply immediately (use Switch) or for picking

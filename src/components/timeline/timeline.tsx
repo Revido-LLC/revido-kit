@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { Bot, Circle, type LucideIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useLocale } from "react-aria";
@@ -67,7 +69,7 @@ function previousDayKey(key: string) {
 }
 
 /** Shared activity row for Timeline and interleaved RecordCommentStream events; use as="div" outside a list. */
-export function TimelineItem({ event, as: Element = "li", now = new Date(), density = "compact", timeZone, timeFormat = "relative", timeUnavailableLabel = "Time unavailable" }: {
+export function TimelineItem({ event, as: Element = "li", now = new Date(), density = "compact", timeZone, timeFormat = "relative", timeUnavailableLabel: timeUnavailableLabelMessageOverride }: {
   event: TimelineEvent;
   as?: "li" | "div";
   now?: Date;
@@ -79,6 +81,8 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
   /** Shown instead of the time when `createdAt` is not a valid date. Pass a translation for non-English UIs. @default "Time unavailable" */
   timeUnavailableLabel?: string;
 }) {
+  const t = useKitMessages();
+  const timeUnavailableLabel = timeUnavailableLabelMessageOverride === undefined ? t("Time unavailable") : timeUnavailableLabelMessageOverride;
   const { locale } = useLocale();
   const tone = event.tone ?? "default";
   const leading = event.leading;
@@ -102,7 +106,7 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
 }
 
 /** A compact activity list grouped by day. Use for event history; editable conversations belong in RecordCommentStream. */
-export function Timeline({ items, now = new Date(), limit = 5, density = "compact", timeZone, timeFormat = "relative", "aria-label": label = "Activity", earlierLabel = "Earlier", showMoreLabel = (hidden) => `Show ${hidden} more`, showLessLabel = "Show less", timeUnavailableLabel, className }: {
+export function Timeline({ items, now = new Date(), limit = 5, density = "compact", timeZone, timeFormat = "relative", "aria-label": labelMessageOverride, earlierLabel: earlierLabelMessageOverride, showMoreLabel = (hidden) => `Show ${hidden} more`, showLessLabel: showLessLabelMessageOverride, timeUnavailableLabel, className }: {
   items: readonly TimelineEvent[];
   now?: Date;
   limit?: number;
@@ -122,6 +126,10 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
   timeUnavailableLabel?: string;
   className?: string;
 }) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Activity") : labelMessageOverride;
+  const earlierLabel = earlierLabelMessageOverride === undefined ? t("Earlier") : earlierLabelMessageOverride;
+  const showLessLabel = showLessLabelMessageOverride === undefined ? t("Show less") : showLessLabelMessageOverride;
   const { locale } = useLocale();
   const [expanded, setExpanded] = useState(false);
   const shown = expanded ? items : items.slice(0, limit);

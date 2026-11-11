@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-grid",
+  "type": "registry:ui",
+  "title": "DataGrid",
+  "description": "Editable, virtualized record grid with typed editors, keyboard navigation and optimistic saves.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "data-table",
+    "multi-combo-box",
+    "number-field",
+    "date-picker"
+  ],
+  "files": [
+    {
+      "path": "components/data-grid.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/data-grid\nimport { DataGrid } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DataGrid aria-label=\"Projects\" data={rows} columns={columns} frozenColumns={1} selectable onCellCommit={saveCell} onRowOpen={openDrawer} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/data-grid",
+    "import": "import { DataGrid } from \"@revido-llc/kit\";"
+  }
+}

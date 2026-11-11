@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ArrowDown, ChevronDown } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { GridListItem, ListLayout, Text, Virtualizer } from "react-aria-components";
@@ -43,27 +44,30 @@ export interface RecordCommentStreamProps {
 const VIRTUAL_LAYOUT_OPTIONS = { estimatedRowHeight: 96 };
 
 function NewDivider() {
-  return <div role="separator" aria-label="New" className="my-3 flex items-center gap-2 text-2xs font-medium text-primary-text"><span className="h-px flex-1 bg-primary/20" />New<span className="h-px flex-1 bg-primary/20" /></div>;
+  const t = useKitMessages();
+  return <div role="separator" aria-label={t("New")} className="my-3 flex items-center gap-2 text-2xs font-medium text-primary-text"><span className="h-px flex-1 bg-primary/20" />{t("New")}<span className="h-px flex-1 bg-primary/20" /></div>;
 }
 
 
 function StreamComment({ item, time }: { item: StreamItem; time: EventTimeOptions }) {
+  const t = useKitMessages();
   const [expanded, setExpanded] = useState(false);
   const replies = item.replies ?? [];
   const hidden = Math.max(0, replies.length - 2);
   return <div data-slot="record-stream-item" data-id={item.id} className="min-w-0 space-y-3 py-2">
     {item.kind === "event" ? <EventLine item={item} time={time} /> : item.render()}
     {replies.length ? <div className="ml-3 space-y-2 border-l border-border-subtle pl-3">
-      {!expanded && hidden > 0 ? <Button variant="ghost" size="xs" onPress={() => setExpanded(true)}>{hidden} more replies</Button> : null}
+      {!expanded && hidden > 0 ? <Button variant="ghost" size="xs" onPress={() => setExpanded(true)}>{t("{count} more replies", { count: hidden })}</Button> : null}
       {(expanded ? replies : replies.slice(-2)).map((reply) => <StreamComment key={reply.id} item={reply} time={time} />)}
     </div> : null}
   </div>;
 }
 
 function EventGroup({ items, time }: { items: StreamItem[]; time: EventTimeOptions }) {
+  const t = useKitMessages();
   const [expanded, setExpanded] = useState(false);
   return <div data-slot="record-stream-item" data-id={items[0]!.id} className="min-w-0 py-1">
-    <EventLine item={items[0]!} time={time}>{items.length > 1 ? <Button variant="link" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)} className="ml-1 h-auto p-0 font-normal text-foreground-tertiary">{expanded ? "Hide changes" : `and ${items.length - 1} more ${items.length === 2 ? "change" : "changes"}`}</Button> : null}</EventLine>
+    <EventLine item={items[0]!} time={time}>{items.length > 1 ? <Button variant="link" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)} className="ml-1 h-auto p-0 font-normal text-foreground-tertiary">{expanded ? t("Hide changes") : (items.length === 2 ? t("and {count} more change", { count: items.length - 1 }) : t("and {count} more changes", { count: items.length - 1 }))}</Button> : null}</EventLine>
     {expanded ? <div className="ml-7">{items.slice(1).map((item) => <EventLine key={item.id} item={item} time={time} />)}</div> : null}
   </div>;
 }
@@ -83,6 +87,7 @@ function eventGroups(items: StreamItem[]): StreamItem[][] {
 
 /** One chronological conversation after the record body: quiet interleaved events, expandable history, composer last. */
 export function RecordCommentStream({ items, composer, filter: controlledFilter, onFilterChange, pinned, virtualizeAfter = 100, timeUnavailableLabel, timeZone, timeFormat }: RecordCommentStreamProps) {
+  const t = useKitMessages();
   const time = useMemo(() => ({ timeZone, timeFormat, timeUnavailableLabel }), [timeZone, timeFormat, timeUnavailableLabel]);
   const [localFilter, setFilter] = useState<StreamFilter>("all");
   const filter = controlledFilter ?? localFilter;
@@ -118,40 +123,40 @@ export function RecordCommentStream({ items, composer, filter: controlledFilter,
   }, [latestElement, virtualized]);
 
   const history = virtualized ? <Virtualizer layout={ListLayout} layoutOptions={VIRTUAL_LAYOUT_OPTIONS} shouldObserveItemSize>
-    <ListView aria-label="Comments" selectionMode="none" items={rows} dependencies={[unreadId, lastId, time]} className="h-96 overflow-auto scrollbar-subtle">
-      {(row) => <GridListItem id={row.id} textValue={`${row.group[0]!.kind} ${row.group[0]!.createdAt}`} className="min-w-0 outline-none focus-visible:ring-3 focus-visible:ring-ring/35"><Text slot="description" elementType="div">{row.id === unreadId ? <NewDivider /> : null}<div ref={row.id === lastId ? trackLatest : undefined}>{row.group[0]!.kind === "event" ? <EventGroup items={row.group} time={time} /> : <StreamComment item={row.group[0]!} time={time} />}</div></Text></GridListItem>}
+    <ListView aria-label={t("Comments")} selectionMode="none" items={rows} dependencies={[unreadId, lastId, time, t]} className="h-96 overflow-auto scrollbar-subtle">
+      {(row) => <GridListItem id={row.id} textValue={t("{kind} {date}", { kind: row.group[0]!.kind === "event" ? t("event") : t("comment"), date: row.group[0]!.createdAt })} className="min-w-0 outline-none focus-visible:ring-3 focus-visible:ring-ring/35"><Text slot="description" elementType="div">{row.id === unreadId ? <NewDivider /> : null}<div ref={row.id === lastId ? trackLatest : undefined}>{row.group[0]!.kind === "event" ? <EventGroup items={row.group} time={time} /> : <StreamComment item={row.group[0]!} time={time} />}</div></Text></GridListItem>}
     </ListView>
   </Virtualizer> : grouped.map((group, index) => <div key={group[0]!.id}>
     {group[0]!.id === unreadId ? <NewDivider /> : null}
     {group[0]!.kind === "event" ? <EventGroup items={group} time={time} /> : <StreamComment item={group[0]!} time={time} />}
     {!expanded && hiddenCount > 0 && keepFirst && index === 0 ? <>
       {unreadHidden ? <NewDivider /> : null}
-      <Button variant="ghost" size="sm" onPress={() => setExpanded(true)}>Show {hiddenCount} earlier {hiddenCount === 1 ? "update" : "updates"}</Button>
+      <Button variant="ghost" size="sm" onPress={() => setExpanded(true)}>{hiddenCount === 1 ? t("Show {count} earlier update", { count: hiddenCount }) : t("Show {count} earlier updates", { count: hiddenCount })}</Button>
     </> : null}
   </div>);
 
-  return <section data-slot="record-comment-stream" aria-label="Record activity" className="space-y-4">
+  return <section data-slot="record-comment-stream" aria-label={t("Record activity")} className="space-y-4">
     <div data-slot="record-stream-header" className="flex items-center justify-between gap-2">
-      <h3 className="text-body font-medium text-foreground">Activity</h3>
-      <MenuTrigger><Button variant="ghost" size="xs" aria-label="Activity filter" className="text-foreground-tertiary">{{ all: "All", comments: "Comments", status: "Status", fields: "Fields" }[filter]}<ChevronDown /></Button>
-        <Menu aria-label="Activity filters" selectionMode="single" selectedKeys={[filter]} onSelectionChange={(keys) => {
+      <h3 className="text-body font-medium text-foreground">{t("Activity")}</h3>
+      <MenuTrigger><Button variant="ghost" size="xs" aria-label={t("Activity filter")} className="text-foreground-tertiary">{{ all: t("All"), comments: t("Comments"), status: t("Status"), fields: t("Fields") }[filter]}<ChevronDown /></Button>
+        <Menu aria-label={t("Activity filters")} selectionMode="single" selectedKeys={[filter]} onSelectionChange={(keys) => {
           if (keys === "all") return;
           const next = [...keys][0] as StreamFilter | undefined;
           if (next) { setFilter(next); onFilterChange?.(next); }
         }}>
-          {(["all", "comments", "status", "fields"] as const).map((key) => <MenuItem key={key} id={key}>{{ all: "All", comments: "Comments", status: "Status", fields: "Fields" }[key]}</MenuItem>)}
+          {(["all", "comments", "status", "fields"] as const).map((key) => <MenuItem key={key} id={key}>{{ all: t("All"), comments: t("Comments"), status: t("Status"), fields: t("Fields") }[key]}</MenuItem>)}
         </Menu>
       </MenuTrigger>
     </div>
-    <div ref={viewport} role="region" aria-label="Comment stream" className="relative min-w-0">
-      {!keepFirst && !expanded && hiddenCount > 0 ? <>{unreadHidden ? <NewDivider /> : null}<Button variant="ghost" size="sm" onPress={() => setExpanded(true)}>Show {hiddenCount} earlier {hiddenCount === 1 ? "update" : "updates"}</Button></> : null}
+    <div ref={viewport} role="region" aria-label={t("Comment stream")} className="relative min-w-0">
+      {!keepFirst && !expanded && hiddenCount > 0 ? <>{unreadHidden ? <NewDivider /> : null}<Button variant="ghost" size="sm" onPress={() => setExpanded(true)}>{hiddenCount === 1 ? t("Show {count} earlier update", { count: hiddenCount }) : t("Show {count} earlier updates", { count: hiddenCount })}</Button></> : null}
       {history}
       {!virtualized ? <div ref={trackLatest} data-slot="record-stream-end" className="h-px" /> : null}
       {(latestElement ? awayFromLatest : virtualized) ? <div className="sticky bottom-2 flex justify-center"><Button variant="secondary" size="sm" onPress={() => {
         const historyViewport = viewport.current?.querySelector('[data-slot="list-view"]');
         if (virtualized && historyViewport) historyViewport.scrollTop = historyViewport.scrollHeight;
         else latest.current?.scrollIntoView({ block: "end", behavior: "auto" });
-      }}><ArrowDown />Jump to latest</Button></div> : null}
+      }}><ArrowDown />{t("Jump to latest")}</Button></div> : null}
     </div>
     {composer ? <div data-slot="record-composer">{composer}</div> : null}
   </section>;

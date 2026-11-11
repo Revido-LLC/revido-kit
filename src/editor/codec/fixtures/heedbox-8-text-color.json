@@ -1,0 +1,353 @@
+{
+  "producer": "@revido-llc/kit 0.4.0-heedbox.8 (vendored tarball sha256 94b5c560…ba15) dist/editor/codec",
+  "cases": [
+    {
+      "source": "fromHtml",
+      "input": "<p><span style=\"color: #1F497D\">Ana Silva</span></p>",
+      "doc": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Ana Silva",
+                "marks": [
+                  {
+                    "type": "textStyle",
+                    "attrs": {
+                      "color": "#1f497d"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><span style=\"color: #1f497d\">Ana Silva</span></p>",
+      "whatsapp": "Ana Silva"
+    },
+    {
+      "source": "fromHtml",
+      "input": "<p><span style=\"color: rgb(192, 0, 0); background-color: rgba(255, 255, 0, 0.5)\">Sales</span> team</p>",
+      "doc": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sales",
+                "marks": [
+                  {
+                    "type": "textStyle",
+                    "attrs": {
+                      "color": "rgb(192, 0, 0)",
+                      "backgroundColor": "rgba(255, 255, 0, 0.5)"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " team"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><span style=\"color: rgb(192, 0, 0); background-color: rgba(255, 255, 0, 0.5)\">Sales</span> team</p>",
+      "whatsapp": "Sales team"
+    },
+    {
+      "source": "fromHtml",
+      "input": "<p><strong><span style=\"color: #0563c1\">Bold link colour</span></strong> <em style=\"background-color: #ff0\">marked</em></p>",
+      "doc": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Bold link colour",
+                "marks": [
+                  {
+                    "type": "bold"
+                  },
+                  {
+                    "type": "textStyle",
+                    "attrs": {
+                      "color": "#0563c1"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "marked",
+                "marks": [
+                  {
+                    "type": "italic"
+                  },
+                  {
+                    "type": "textStyle",
+                    "attrs": {
+                      "backgroundColor": "#ff0"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><strong><span style=\"color: #0563c1\">Bold link colour</span></strong> <em><span style=\"background-color: #ff0\">marked</span></em></p>",
+      "whatsapp": "*Bold link colour* _marked_"
+    },
+    {
+      "source": "fromHtml",
+      "input": "<p style=\"text-align: center\"><span style=\"color: #ABC\">Centered</span></p>",
+      "doc": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": "center"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Centered",
+                "marks": [
+                  {
+                    "type": "textStyle",
+                    "attrs": {
+                      "color": "#abc"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p style=\"text-align: center\"><span style=\"color: #abc\">Centered</span></p>",
+      "whatsapp": "Centered"
+    },
+    {
+      "source": "fromHtml",
+      "input": "<ul><li><p><span style=\"color: rgb(0, 128, 0)\">Item</span></p></li></ul>",
+      "doc": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Item",
+                        "marks": [
+                          {
+                            "type": "textStyle",
+                            "attrs": {
+                              "color": "rgb(0, 128, 0)"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<ul><li><p><span style=\"color: rgb(0, 128, 0)\">Item</span></p></li></ul>",
+      "whatsapp": "- Item"
+    },
+    {
+      "source": "fromHtml",
+      "input": "<p><a href=\"https://example.com\"><span style=\"color: #0563C1\">Site</span></a></p>",
+      "doc": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Site",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://example.com"
+                    }
+                  },
+                  {
+                    "type": "textStyle",
+                    "attrs": {
+                      "color": "#0563c1"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><a href=\"https://example.com\"><span style=\"color: #0563c1\">Site</span></a></p>",
+      "whatsapp": "Site"
+    },
+    {
+      "source": "fromHtml",
+      "input": "<p><span style=\"color: #f00\">outer <span style=\"background-color: #00f\">inner</span></span></p>",
+      "doc": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "outer ",
+                "marks": [
+                  {
+                    "type": "textStyle",
+                    "attrs": {
+                      "color": "#f00"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "inner",
+                "marks": [
+                  {
+                    "type": "textStyle",
+                    "attrs": {
+                      "color": "#f00",
+                      "backgroundColor": "#00f"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><span style=\"color: #f00\">outer </span><span style=\"color: #f00; background-color: #00f\">inner</span></p>",
+      "whatsapp": "outer inner"
+    },
+    {
+      "source": "editor",
+      "doc": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Editor red",
+                "marks": [
+                  {
+                    "type": "textStyle",
+                    "attrs": {
+                      "color": "#ff0000",
+                      "backgroundColor": null
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><span style=\"color: #ff0000\">Editor red</span></p>",
+      "whatsapp": "Editor red"
+    },
+    {
+      "source": "editor",
+      "doc": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "textAlign": "right"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Both",
+                "marks": [
+                  {
+                    "type": "textStyle",
+                    "attrs": {
+                      "color": "rgb(31, 73, 125)",
+                      "backgroundColor": "rgba(255, 255, 0, 0.5)"
+                    }
+                  },
+                  {
+                    "type": "bold"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p style=\"text-align: right\"><span style=\"color: rgb(31, 73, 125); background-color: rgba(255, 255, 0, 0.5)\"><strong>Both</strong></span></p>",
+      "whatsapp": "*Both*"
+    },
+    {
+      "source": "editor",
+      "doc": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Highlight only",
+                "marks": [
+                  {
+                    "type": "italic"
+                  },
+                  {
+                    "type": "textStyle",
+                    "attrs": {
+                      "color": null,
+                      "backgroundColor": "#ffff00"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><em><span style=\"background-color: #ffff00\">Highlight only</span></em></p>",
+      "whatsapp": "_Highlight only_"
+    }
+  ]
+}

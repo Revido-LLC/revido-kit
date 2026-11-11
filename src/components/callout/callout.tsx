@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { ChevronDown, CircleCheck, Info, OctagonAlert, TriangleAlert, X, type LucideIcon } from "lucide-react";
 import { Children, Fragment, isValidElement, useId, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
@@ -65,7 +67,11 @@ export function Callout(props: CalloutProps) {
   return <CalloutRegion key={props.persistenceKey} {...props} />;
 }
 
-function CalloutRegion({ tone = "neutral", icon, title, description, children, actions, onDismiss, dismissLabel = "Dismiss message", expandLabel = "Show details", collapseLabel = "Hide details", density = "default", collapsible = false, defaultExpanded = false, isExpanded, onExpandedChange, persistenceKey, summary, className, ref, ...props }: CalloutProps) {
+function CalloutRegion({ tone = "neutral", icon, title, description, children, actions, onDismiss, dismissLabel: dismissLabelMessageOverride, expandLabel: expandLabelMessageOverride, collapseLabel: collapseLabelMessageOverride, density = "default", collapsible = false, defaultExpanded = false, isExpanded, onExpandedChange, persistenceKey, summary, className, ref, ...props }: CalloutProps) {
+  const t = useKitMessages();
+  const dismissLabel = dismissLabelMessageOverride === undefined ? t("Dismiss message") : dismissLabelMessageOverride;
+  const expandLabel = expandLabelMessageOverride === undefined ? t("Show details") : expandLabelMessageOverride;
+  const collapseLabel = collapseLabelMessageOverride === undefined ? t("Hide details") : collapseLabelMessageOverride;
   const titleId = useId();
   const panelId = useId();
   const [localExpanded, setLocalExpanded] = useState(() => {

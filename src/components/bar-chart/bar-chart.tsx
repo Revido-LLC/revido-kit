@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import type { HTMLAttributes, Ref } from "react";
 import { useLocale } from "react-aria";
 import { Button as AriaButton } from "react-aria-components";
@@ -35,6 +36,7 @@ export function BarChart({
   ref,
   ...props
 }: BarChartProps) {
+  const t = useKitMessages();
   const { locale } = useLocale();
   const format = valueFormat ?? new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format;
   const name = ariaLabel ?? title ?? "Bar chart";
@@ -100,7 +102,7 @@ export function BarChart({
       {/* Keep the summary separate: role=img would hide focusable descendants. */}
       <div role="img" aria-label={`${name}. ${data.map(({ label, value }) => `${label}: ${format(value)}`).join("; ")}`} className="sr-only" />
       {maximum === 0 ? (
-        <p data-slot="bar-chart-empty" className="py-8 text-center text-body text-foreground-tertiary">No data to display</p>
+        <p data-slot="bar-chart-empty" className="py-8 text-center text-body text-foreground-tertiary">{t("No data to display")}</p>
       ) : vertical ? (
         <div className="flex gap-2">
           <div aria-hidden data-slot="bar-chart-axis" className="relative mt-5 h-40 w-12 shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary">
@@ -146,8 +148,8 @@ export function BarChart({
           </div>
         </div>
       )}
-      <table aria-label={`${name} data`} className="sr-only">
-        <thead><tr><th scope="col">Label</th><th scope="col">Value</th></tr></thead>
+      <table aria-label={t("{name} data", { name })} className="sr-only">
+        <thead><tr><th scope="col">{t("Label")}</th><th scope="col">{t("Value")}</th></tr></thead>
         <tbody>{data.map(({ label, value }, index) => <tr key={`${label}-${index}`}><th scope="row">{label}</th><td>{format(value)}</td></tr>)}</tbody>
       </table>
     </div>

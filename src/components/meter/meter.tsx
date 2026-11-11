@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { useMemo, useRef, useState, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref } from "react";
 import { Focusable, ProgressBar } from "react-aria-components";
 import { mergeProps, useFocusRing, useLocale, usePress } from "react-aria";
@@ -149,7 +150,9 @@ const sameKeys = (a: ReadonlySet<string>, b: ReadonlySet<string>) => a.size === 
  */
 const defaultValueOfLabel = (value: string, total: string) => `${value} of ${total}`;
 
-export function Meter({ label, value, max, target, markers, showMarkLabels = false, valueFormat, remainderLabel, projectedLabel = "projected", valueOfLabel = defaultValueOfLabel, valueText, segments, showLegend = true, details, trailing, size = "md", showHeader = true, tooltip = true, className, ref, ...domProps }: MeterProps) {
+export function Meter({ label, value, max, target, markers, showMarkLabels = false, valueFormat, remainderLabel, projectedLabel: projectedLabelMessageOverride, valueOfLabel = defaultValueOfLabel, valueText, segments, showLegend = true, details, trailing, size = "md", showHeader = true, tooltip = true, className, ref, ...domProps }: MeterProps) {
+  const t = useKitMessages();
+  const projectedLabel = projectedLabelMessageOverride === undefined ? t("projected") : projectedLabelMessageOverride;
   const { focusProps, isFocusVisible } = useFocusRing();
   const { pressProps, isPressed } = usePress({ isDisabled: !tooltip, preventFocusOnPress: true });
   const [isOpen, setOpen] = useState(false);
@@ -189,7 +192,7 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
   const emptyWidth = unlessRoundingError(scaleMax - total);
   // With a target, what is left to reach it (projected amounts are not achieved yet); without one, the unfilled track.
   const remainder = target ? unlessRoundingError(target.value - solidTotal) : emptyWidth;
-  const remainderName = remainderLabel ?? (target ? "Remaining" : "Not started");
+  const remainderName = remainderLabel ?? (target ? t("Remaining") : t("Not started"));
   const summary = valueText ?? `${share(value)}%`;
   const isProjected = (segment: MeterSegment) => segment.variant === "projected";
   const projectedName = (segment: MeterSegment) => `${segment.label} (${projectedLabel})`;

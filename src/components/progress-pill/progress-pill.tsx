@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { useRef, useState, type ReactNode } from "react";
 import { Focusable, ProgressBar } from "react-aria-components";
 import { useFocusRing } from "react-aria";
@@ -29,7 +31,9 @@ const FILLS = { primary: "bg-primary", success: "bg-success", warning: "bg-warni
  * Optional detail appears in a tooltip on hover or focus. Use for known
  * completion; omit when there is no scope, and use Spinner for pending actions.
  */
-export function ProgressPill({ value, label = "Progress", detail, valueText: customValueText, tooltip, tone = "primary", variant = "outline", className }: ProgressPillProps) {
+export function ProgressPill({ value, label: labelMessageOverride, detail, valueText: customValueText, tooltip, tone = "primary", variant = "outline", className }: ProgressPillProps) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Progress") : labelMessageOverride;
   const { focusProps, isFocusVisible } = useFocusRing();
   const [isOpen, setOpen] = useState(false);
   const focused = useRef(false);

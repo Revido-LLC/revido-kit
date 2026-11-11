@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../providers/kit-messages";
 import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { Send, Square } from "lucide-react";
@@ -44,11 +45,12 @@ export function EditorComposer({
   minHeight?: number;
   maxHeight?: number;
 }) {
+  const t = useKitMessages();
   const [focused, setFocused] = useState(false);
   const [draftHasContent, setDraftHasContent] = useState(Boolean(props.defaultMarkdown?.trim()));
   const compact = size === "compact";
   const hasDocument = props.value ? hasContent(props.value) : draftHasContent;
-  const canSend = (hasDraft || hasDocument) && !sendAction?.isDisabled;
+  const canSend = (hasDraft || hasDocument) && !sendAction?.isDisabled && !props.isDisabled;
   const expanded = !compact || focused || hasDraft || hasDocument;
   const send = stopAction ? <Button
     variant="secondary"
@@ -61,12 +63,13 @@ export function EditorComposer({
   </Button> : sendAction ? <Button
     variant={compact && !canSend ? "ghost" : "primary"}
     size={compact ? "icon-sm" : "sm"}
-    aria-label={sendAction.label ?? "Send comment"}
+    aria-label={sendAction.label ?? t("Send comment")}
+    disabled={props.isDisabled}
     aria-disabled={!canSend || sendAction.isDisabled || sendAction.loading || undefined}
     loading={sendAction.loading}
     className={compact && !canSend ? "bg-transparent text-foreground-tertiary aria-disabled:opacity-100" : undefined}
     onPress={() => { if (canSend && !sendAction.isDisabled && !sendAction.loading) sendAction.onPress(); }}
-  ><Send aria-hidden />{!compact ? "Send" : null}</Button> : footer?.right;
+  ><Send aria-hidden />{!compact ? (sendAction.label ?? t("Send")) : null}</Button> : footer?.right;
   const min = Number.isFinite(minHeight) ? Math.max(16, minHeight) : 64;
   const max = Number.isFinite(maxHeight)
     ? Math.max(min, maxHeight)
@@ -130,7 +133,7 @@ export function EditorComposer({
       ) : null}
       {expanded ? <div
         role="separator"
-        aria-label="Resize composer"
+        aria-label={t("Resize composer")}
         aria-orientation="horizontal"
         aria-valuemin={min}
         aria-valuemax={max}

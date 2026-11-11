@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { Search, X } from "lucide-react";
 import type { Ref } from "react";
 import {
@@ -45,7 +47,7 @@ export function SearchField({
   className,
   controlClassName,
   size = "md",
-  placeholder = "Search",
+  placeholder: placeholderMessageOverride,
   label,
   description,
   errorMessage,
@@ -53,6 +55,8 @@ export function SearchField({
   isInvalid,
   ...props
 }: SearchFieldProps) {
+  const t = useKitMessages();
+  const placeholder = placeholderMessageOverride === undefined ? t("Search") : placeholderMessageOverride;
   return (
     <AriaSearchField
       {...props}

@@ -18,7 +18,9 @@ export interface SegmentedControlProps<T extends string> {
   onChange: (value: T) => void;
   options: ReadonlyArray<SegmentedControlOption<T>>;
   "aria-label": string;
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
+  /** Strong selection for a primary workspace view; neutral keeps the compact toolbar treatment. */
+  emphasis?: "neutral" | "primary";
   iconOnly?: boolean;
   /**
    * Hide the labels visually below this breakpoint (icons stay; the label stays
@@ -45,6 +47,7 @@ export function SegmentedControl<T extends string>({
   options,
   "aria-label": ariaLabel,
   size = "md",
+  emphasis = "neutral",
   iconOnly = false,
   hideLabelsBelow,
   className,
@@ -56,6 +59,7 @@ export function SegmentedControl<T extends string>({
     <ToggleButtonGroup
       ref={trackRef}
       data-slot="segmented-control"
+      data-emphasis={emphasis}
       aria-label={ariaLabel}
       selectionMode="single"
       disallowEmptySelection
@@ -66,9 +70,9 @@ export function SegmentedControl<T extends string>({
       }}
       // `relative isolate` anchors the sliding pill; `data-pill` tells the options it now paints the raised surface.
       data-pill={box ? "" : undefined}
-      className={cn(segmentStyles.track, "group/segments relative isolate", className)}
+      className={cn(segmentStyles.track, "group/segments relative isolate", emphasis === "primary" && "gap-1 rounded-control border border-border p-1", className)}
     >
-      <SegmentIndicator box={box} animated={animated} slot="segmented-control-indicator" />
+      <SegmentIndicator box={box} animated={animated} slot="segmented-control-indicator" className={emphasis === "primary" ? "rounded-control bg-primary" : undefined} />
       {options.map((option) => {
         const button = (
           <ToggleButton
@@ -77,9 +81,9 @@ export function SegmentedControl<T extends string>({
             aria-label={iconOnly ? option.label : undefined}
             isDisabled={option.isDisabled}
             data-slot="segmented-control-option"
-            className={cn(...segmentStyles.segment, segmentStyles.sizes[size])}
+            className={cn(...segmentStyles.segment, size === "lg" ? "h-9 px-3 text-body" : segmentStyles.sizes[size], emphasis === "primary" && "rounded-control selected:bg-primary selected:text-primary-foreground selected:font-semibold")}
           >
-            <OptionItemContent presentation="value" label={option.label} leading={option.leading} hideLabel={iconOnly} labelClassName={hideLabelsBelow ? HIDDEN_LABEL[hideLabelsBelow] : undefined} />
+            <OptionItemContent inheritIconColor={emphasis === "primary"} presentation="value" label={option.label} leading={option.leading} hideLabel={iconOnly} labelClassName={hideLabelsBelow ? HIDDEN_LABEL[hideLabelsBelow] : undefined} />
           </ToggleButton>
         );
         return iconOnly ? <Tooltip key={option.value} content={option.label}>{button}</Tooltip> : button;

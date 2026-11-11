@@ -41,18 +41,18 @@ and Select for choosing a form value.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Ordinary Kit MenuItem, MenuSection and MenuSeparator children. |
 | `label` (required) | `string` |  | Visible and accessible name of the primary action. |
-| `errorMessage` | `string` | `"Unable to complete the action. Try again."` | Error announcement and Kit toast title. Default: "Unable to complete the action. Try again." |
+| `errorMessage` | `string` |  | Error announcement and Kit toast title. Default: "Unable to complete the action. Try again." |
 | `href` | `string` |  | Navigate through the Kit router instead of running an action. |
 | `icon` | `ReactNode` |  | Decorative leading icon. |
 | `isDisabled` | `boolean` | `false` | Disable both segments. |
 | `isPending` | `boolean` | `false` | Controlled pending state, in addition to pending promises. Keeps width and blocks presses. |
 | `menuDisabled` | `boolean` | `false` | Disable only the options menu, including ArrowDown from the primary action. |
-| `menuLabel` | `string` | `"More options"` | Accessible name of the chevron trigger and its menu. Default: "More options". |
+| `menuLabel` | `string` |  | Accessible name of the chevron trigger and its menu. Default: "More options". |
 | `onAction` | `((key: Key) => void \| Promise<void>)` |  | Optional menu action handler; returned promises share the primary action's feedback. |
 | `onPress` | `(() => void \| Promise<void>)` |  | Run the primary action. A returned promise drives pending, success and error feedback. |
 | `rel` | `string` |  | Link relationship when `href` is supplied. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg"` | `"md"` | Button height and typography. Default: `md` (32px). |
-| `successLabel` | `string` | `"Done"` | Completion label shown with a check and announced for 1.5 seconds. Default: "Done". |
+| `successLabel` | `string` |  | Completion label shown with a check and announced for 1.5 seconds. Default: "Done". |
 | `target` | `string` |  | Link target when `href` is supplied. |
 | `variant` | `"primary" \| "secondary" \| "outline" \| "ghost"` | `"primary"` | Button intent. Default: `primary`. |
 | `className` | `string` |  |  |
@@ -198,8 +198,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "menuLabel": {
       "type": "string",
-      "description": "Accessible name of the chevron trigger and its menu. Default: \"More options\".",
-      "default": "More options"
+      "description": "Accessible name of the chevron trigger and its menu. Default: \"More options\"."
     },
     "variant": {
       "type": "string",
@@ -230,13 +229,11 @@ Static component anatomy; bind events in the consuming app.
     },
     "successLabel": {
       "type": "string",
-      "description": "Completion label shown with a check and announced for 1.5 seconds. Default: \"Done\".",
-      "default": "Done"
+      "description": "Completion label shown with a check and announced for 1.5 seconds. Default: \"Done\"."
     },
     "errorMessage": {
       "type": "string",
-      "description": "Error announcement and Kit toast title. Default: \"Unable to complete the action. Try again.\"",
-      "default": "Unable to complete the action. Try again."
+      "description": "Error announcement and Kit toast title. Default: \"Unable to complete the action. Try again.\""
     },
     "isDisabled": {
       "type": "boolean",

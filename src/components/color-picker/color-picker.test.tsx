@@ -42,6 +42,17 @@ describe("ColorPicker", () => {
     expect(screen.getByRole("dialog", { name: "Brand color" })).toBeInTheDocument();
   });
 
+  it("can be disabled and reports opening and closing", () => {
+    const onOpenChange = vi.fn();
+    const { rerender } = render(<ColorPicker aria-label="Text color" value="#000000" onChange={() => {}} isDisabled />);
+    expect(screen.getByRole("button", { name: "Text color" })).toBeDisabled();
+    rerender(<ColorPicker aria-label="Text color" value="#000000" onChange={() => {}} onOpenChange={onOpenChange} />);
+    fireEvent.click(screen.getByRole("button", { name: "Text color" }));
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Hex" }), { key: "Escape" });
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+  });
+
   it("selects a preset through the swatch picker", () => {
     const onChange = vi.fn();
     render(<ControlledPicker onChange={onChange} />);

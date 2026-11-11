@@ -14,21 +14,31 @@ import * as buttonExamples from "../components/button/button.examples";
 import * as calendarExamples from "../components/calendar/calendar.examples";
 import * as calloutExamples from "../components/callout/callout.examples";
 import * as cardExamples from "../components/card/card.examples";
+import * as chatMessageActionsExamples from "../components/chat/chat-message-actions.examples";
+import * as chatReactionPickerExamples from "../components/chat/chat-reaction-picker.examples";
+import * as chatReplyPreviewExamples from "../components/chat/chat-reply-preview.examples";
+import * as chatThreadExamples from "../components/chat/chat.examples";
 import * as checkboxExamples from "../components/checkbox/checkbox.examples";
 import * as colorPickerExamples from "../components/color-picker/color-picker.examples";
 import * as comboBoxExamples from "../components/combobox/combobox.examples";
 import * as commandExamples from "../components/command/command.examples";
+import * as commandTriggerExamples from "../components/command/command-trigger.examples";
 import * as conversationExamples from "../components/conversation/conversation.examples";
 import * as conversationEmptyExamples from "../components/conversation-empty/conversation-empty.examples";
+import * as countChipExamples from "../components/count-chip/count-chip.examples";
+import * as dataGridExamples from "../components/data-grid/data-grid.examples";
 import * as dataTableExamples from "../components/data-table/data-table.examples";
 import * as datePickerExamples from "../components/date-picker/date-picker.examples";
 import * as dialogExamples from "../components/dialog/dialog.examples";
 import * as disclosureExamples from "../components/disclosure/disclosure.examples";
 import * as displayOptionsExamples from "../components/display-options/display-options.examples";
+import * as draftStatusExamples from "../components/draft-status/draft-status.examples";
 import * as editableTitleExamples from "../components/editable-title/editable-title.examples";
 import * as editorExamples from "../editor/editor.examples";
 import * as emptyStateExamples from "../components/empty-state/empty-state.examples";
 import * as fieldLabelExamples from "../components/field/field.examples";
+import * as fileDropZoneExamples from "../components/file-drop-zone/file-drop-zone.examples";
+import * as filePreviewExamples from "../components/file-preview/file-preview.examples";
 import * as filterBarExamples from "../components/filter-bar/filter-bar.examples";
 import * as groupedBarChartExamples from "../components/grouped-bar-chart/grouped-bar-chart.examples";
 import * as iconExamples from "../components/icon/icon.examples";
@@ -40,10 +50,13 @@ import * as kanbanBoardExamples from "../components/kanban/kanban.examples";
 import * as kbdExamples from "../components/kbd/kbd.examples";
 import * as labelExamples from "../components/label/label.examples";
 import * as linkExamples from "../components/link/link.examples";
+import * as listRowButtonExamples from "../components/list-view/list-row-button.examples";
 import * as listViewExamples from "../components/list-view/list-view.examples";
 import * as menuExamples from "../components/menu/menu.examples";
 import * as messageExamples from "../components/message/message.examples";
+import * as messagePreviewExamples from "../components/message-preview/message-preview.examples";
 import * as meterExamples from "../components/meter/meter.examples";
+import * as multiComboBoxExamples from "../components/multi-combobox/multi-combobox.examples";
 import * as noticeExamples from "../components/notice/notice.examples";
 import * as numberFieldExamples from "../components/number-field/number-field.examples";
 import * as optionExamples from "../components/option/option.examples";
@@ -65,6 +78,8 @@ import * as radioGroupExamples from "../components/radio-group/radio-group.examp
 import * as recordDrawerExamples from "../components/record-drawer/record-drawer.examples";
 import * as recordSectionExamples from "../components/record-drawer/record-section.examples";
 import * as resizableGroupExamples from "../components/resizable/resizable.examples";
+import * as responsivePanelExamples from "../components/responsive-panel/responsive-panel.examples";
+import * as reviewRowExamples from "../components/review-row/review-row.examples";
 import * as searchFieldExamples from "../components/search-field/search-field.examples";
 import * as segmentedControlExamples from "../components/segmented-control/segmented-control.examples";
 import * as selectExamples from "../components/select/select.examples";
@@ -118,21 +133,31 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "calendar": calendarExamples,
   "callout": calloutExamples,
   "card": cardExamples,
+  "chat-message-actions": chatMessageActionsExamples,
+  "chat-reaction-picker": chatReactionPickerExamples,
+  "chat-reply-preview": chatReplyPreviewExamples,
+  "chat-thread": chatThreadExamples,
   "checkbox": checkboxExamples,
   "color-picker": colorPickerExamples,
   "combo-box": comboBoxExamples,
   "command": commandExamples,
+  "command-trigger": commandTriggerExamples,
   "conversation": conversationExamples,
   "conversation-empty": conversationEmptyExamples,
+  "count-chip": countChipExamples,
+  "data-grid": dataGridExamples,
   "data-table": dataTableExamples,
   "date-picker": datePickerExamples,
   "dialog": dialogExamples,
   "disclosure": disclosureExamples,
   "display-options": displayOptionsExamples,
+  "draft-status": draftStatusExamples,
   "editable-title": editableTitleExamples,
   "editor": editorExamples,
   "empty-state": emptyStateExamples,
   "field-label": fieldLabelExamples,
+  "file-drop-zone": fileDropZoneExamples,
+  "file-preview": filePreviewExamples,
   "filter-bar": filterBarExamples,
   "grouped-bar-chart": groupedBarChartExamples,
   "icon": iconExamples,
@@ -144,10 +169,13 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "kbd": kbdExamples,
   "label": labelExamples,
   "link": linkExamples,
+  "list-row-button": listRowButtonExamples,
   "list-view": listViewExamples,
   "menu": menuExamples,
   "message": messageExamples,
+  "message-preview": messagePreviewExamples,
   "meter": meterExamples,
+  "multi-combo-box": multiComboBoxExamples,
   "notice": noticeExamples,
   "number-field": numberFieldExamples,
   "option": optionExamples,
@@ -169,6 +197,8 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "record-drawer": recordDrawerExamples,
   "record-section": recordSectionExamples,
   "resizable-group": resizableGroupExamples,
+  "responsive-panel": responsivePanelExamples,
+  "review-row": reviewRowExamples,
   "search-field": searchFieldExamples,
   "segmented-control": segmentedControlExamples,
   "select": selectExamples,

@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import {
   useCallback,
@@ -123,6 +124,7 @@ export function Peek({
   onExpandedChange,
   className,
 }: PeekProps) {
+  const t = useKitMessages();
   const state = usePeekState({ isOpen, defaultOpen, onOpenChange });
   const reduceMotion = useReducedMotion();
   const { describedBy, value } = useDescriptionWiring();
@@ -234,7 +236,7 @@ export function Peek({
                 <div
                   role="separator"
                   aria-orientation="vertical"
-                  aria-label="Resize peek"
+                  aria-label={t("Resize peek")}
                   data-slot="peek-resize"
                   tabIndex={0}
                   className={cn(

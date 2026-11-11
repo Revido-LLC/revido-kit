@@ -1,3 +1,4 @@
+import { createKitMessageFormatter, type KitMessageFormatter } from "../../lib/messages";
 import { Extension, type Editor } from "@tiptap/core";
 import { Plugin } from "@tiptap/pm/state";
 import { toast } from "../../components/toast/toast";
@@ -158,20 +159,21 @@ export async function uploadMediaFiles(
   files: File[],
   upload: MediaUploader | undefined,
   kind: UploadKind = "image",
-  position?: number
+  position?: number,
+  t: KitMessageFormatter = createKitMessageFormatter()
 ) {
   if (editor.isDestroyed || !editor.isEditable || !files.length) return;
   const valid = files.filter((file) => file.type.startsWith(`${kind}/`));
   if (valid.length !== files.length)
     toast.error(
-      kind === "image" ? "Choose an image file" : "Choose a video file"
+      kind === "image" ? t("Choose an image file") : t("Choose a video file")
     );
   if (!valid.length) return;
   if (!upload) {
     toast.error(
       kind === "image"
-        ? "Image upload isn't enabled here"
-        : "Video upload isn't enabled here"
+        ? t("Image upload isn't enabled here")
+        : t("Video upload isn't enabled here")
     );
     return;
   }
@@ -207,7 +209,7 @@ export function uploadImage(
   return uploadMediaFiles(editor, [file], upload);
 }
 /** Paste/drop files are always consumed to prevent browser base64 image insertion. */
-export function uploadImageExtension(get: () => EditorProps["onUploadImage"]) {
+export function uploadImageExtension(get: () => EditorProps["onUploadImage"], getMessages: () => KitMessageFormatter = () => createKitMessageFormatter()) {
   return Extension.create({
     name: "kit-upload-image",
     addProseMirrorPlugins() {
@@ -221,7 +223,8 @@ export function uploadImageExtension(get: () => EditorProps["onUploadImage"]) {
           Array.from(files),
           get(),
           "image",
-          position
+          position,
+          getMessages()
         );
         return true;
       };

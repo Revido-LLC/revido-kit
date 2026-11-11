@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronRight, Ellipsis } from "lucide-react";
 import { createContext, useContext, type ReactNode } from "react";
 import {
@@ -76,7 +77,9 @@ const CRUMB = cn(
 
 const SEPARATOR = "size-3.5 shrink-0 text-foreground-quaternary";
 
-export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": ariaLabel = "Breadcrumbs", endsAtCurrent = true }: BreadcrumbsProps) {
+export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": ariaLabelMessageOverride, endsAtCurrent = true }: BreadcrumbsProps) {
+  const t = useKitMessages();
+  const ariaLabel = ariaLabelMessageOverride === undefined ? t("Breadcrumbs") : ariaLabelMessageOverride;
   const currentAction = useContext(BreadcrumbCurrentActionContext);
   const keyed = items.map((item, index) => ({ ...item, id: keyOf(item, index) }));
   const entries: Entry[] =
@@ -91,7 +94,7 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
   const renderEntry = (entry: Entry) =>
     entry.kind === "overflow" ? (
       <MenuTrigger>
-        <AriaButton aria-label="Show hidden breadcrumbs" className={cn(CRUMB, "size-6 shrink-0 justify-center px-0")}>
+        <AriaButton aria-label={t("Show hidden breadcrumbs")} className={cn(CRUMB, "size-6 shrink-0 justify-center px-0")}>
           <Ellipsis className="size-4" />
         </AriaButton>
         <Menu items={entry.items}>

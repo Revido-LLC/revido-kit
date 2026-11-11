@@ -1,12 +1,22 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { KitProvider } from "../../providers/kit-provider";
 import { Page, PageContent } from "../page/page";
 import { KanbanBoard, KanbanCard, KanbanColumn, KanbanEmptyState } from "./kanban";
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe("KanbanBoard", () => {
+  it("keeps End navigation working when the visible End label is translated", () => {
+    const scrollTo = vi.fn();
+    render(<KitProvider motion={false} messages={{ "End": "Einde" }}><KanbanBoard aria-label="Board" /></KitProvider>);
+    const board = screen.getByRole("region", { name: "Board" });
+    Object.defineProperties(board, { clientWidth: { value: 400 }, scrollWidth: { value: 1200 }, scrollTo: { value: scrollTo } });
+    fireEvent.keyDown(board, { key: "End" });
+    expect(scrollTo).toHaveBeenCalledWith({ left: 800, behavior: "auto" });
+  });
+
   it("aligns padding and snap positions with the page gutter at both breakpoints", () => {
     render(<PageContent><Page bleed fill><KanbanBoard aria-label="Issues">
       <KanbanColumn name="Todo" count={0} />

@@ -36,7 +36,7 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 |---|---|---|---|
 | `description` (required) | `ReactNode` |  | What happens and whether it can be undone. Required. |
 | `title` (required) | `ReactNode` |  | The question or statement, e.g. "Delete this project?". Required. |
-| `cancelLabel` | `ReactNode` | `"Cancel"` | Cancel button label. Default "Cancel". |
+| `cancelLabel` | `ReactNode` |  | Cancel button label. Default "Cancel". |
 | `children` | `ReactNode` |  | Optional extra content (e.g. a list of affected items). |
 | `className` | `string` |  |  |
 | `closeOnConfirm` | `boolean` | `true` | Close after onConfirm resolves. Set false when the app closes only after a successful save. |
@@ -167,8 +167,7 @@ Both actions and Escape are disabled while saving. A handled failure stays open;
     },
     "cancelLabel": {
       "x-kit": "node",
-      "description": "Cancel button label. Default \"Cancel\".",
-      "default": "Cancel"
+      "description": "Cancel button label. Default \"Cancel\"."
     },
     "danger": {
       "type": "boolean",

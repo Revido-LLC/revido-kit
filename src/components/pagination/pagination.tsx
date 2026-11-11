@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, type HTMLAttributes, type Ref } from "react";
 import { cn } from "../../lib/cn";
@@ -58,7 +59,7 @@ export function Pagination({
   onPageSizeChange,
   onPaginationChange,
   pageSizeOptions,
-  itemLabel = "rows",
+  itemLabel: itemLabelMessageOverride,
   selectedCount = 0,
   onClearSelection,
   compact = false,
@@ -66,6 +67,8 @@ export function Pagination({
   ref,
   ...props
 }: PaginationProps) {
+  const t = useKitMessages();
+  const itemLabel = itemLabelMessageOverride === undefined ? t("rows") : itemLabelMessageOverride;
   const [internalPage, setInternalPage] = useState(defaultPage);
   const [internalPageSize, setInternalPageSize] = useState(10);
   const size = Math.max(1, pageSize ?? internalPageSize);
@@ -86,31 +89,31 @@ export function Pagination({
 
   return (
     <div {...props} ref={ref} data-slot="pagination" className={cn("@container/pagination w-full min-w-0", className)}>
-      <nav aria-label="Pagination" data-compact={compact || undefined} className="flex flex-nowrap items-center justify-between gap-2 text-xs tabular-nums">
+      <nav aria-label={t("Pagination")} data-compact={compact || undefined} className="flex flex-nowrap items-center justify-between gap-2 text-xs tabular-nums">
         <div data-slot="pagination-summary" className="flex min-w-0 items-center gap-1 text-foreground-tertiary">
           {selectedCount > 0 ? (
             <>
-              <span className="truncate" title={`${selectedCount} selected`}>{selectedCount} selected</span>
+              <span className="truncate" title={t("{count} selected", { count: selectedCount })}>{t("{count} selected", { count: selectedCount })}</span>
               {onClearSelection ? (
                 <>
                   <span aria-hidden>·</span>
-                  <Button variant="ghost" size="sm" aria-label="Clear selection" className="px-1 text-foreground-secondary" onPress={onClearSelection}>Clear</Button>
+                  <Button variant="ghost" size="sm" aria-label={t("Clear selection")} className="px-1 text-foreground-secondary" onPress={onClearSelection}>{t("Clear")}</Button>
                 </>
               ) : null}
             </>
           ) : (
-            <span className="truncate whitespace-nowrap" title={`${start}–${end} of ${total} ${itemLabel}`}>{start}–{end} of {total} {itemLabel}</span>
+            <span className="truncate whitespace-nowrap" title={t("{start}–{end} of {total} {itemLabel}", { start, end, total, itemLabel })}>{t("{start}–{end} of {total} {itemLabel}", { start, end, total, itemLabel })}</span>
           )}
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {!compact && pageSizeOptions && pageSizeOptions.length > 0 ? (
             <Select
-              aria-label="Rows per page"
+              aria-label={t("Rows per page")}
               size="compact"
               className="mr-2 w-auto @max-xl/pagination:hidden"
               triggerClassName="w-auto gap-1 border-transparent bg-transparent text-xs tabular-nums"
               selectedKey={size}
-              items={[...new Set([size, ...pageSizeOptions.filter((option) => option > 0)])].map((option) => ({ id: option, label: `Rows ${option}` }))}
+              items={[...new Set([size, ...pageSizeOptions.filter((option) => option > 0)])].map((option) => ({ id: option, label: t("Rows {count}", { count: option }) }))}
               onSelectionChange={(key) => {
                 const next = Number(key);
                 if (key === null || next <= 0 || next === size) return;
@@ -122,8 +125,8 @@ export function Pagination({
               }}
             />
           ) : null}
-          <Tooltip content="Previous page">
-            <Button variant="ghost" size="icon-sm" aria-label="Previous page" disabled={current === 1} aria-disabled={current === 1 || undefined} onPress={() => changePage(current - 1)}>
+          <Tooltip content={t("Previous page")}>
+            <Button variant="ghost" size="icon-sm" aria-label={t("Previous page")} disabled={current === 1} aria-disabled={current === 1 || undefined} onPress={() => changePage(current - 1)}>
               <ChevronLeft aria-hidden />
             </Button>
           </Tooltip>
@@ -136,7 +139,7 @@ export function Pagination({
                   key={entry}
                   variant="ghost"
                   size="sm"
-                  aria-label={`Page ${entry}`}
+                  aria-label={t("Page {page}", { page: entry })}
                   aria-current={entry === current ? "page" : undefined}
                   className={cn("min-w-control-compact px-2", entry === current && "bg-background-active text-foreground shadow-card")}
                   onPress={() => changePage(entry)}
@@ -144,9 +147,9 @@ export function Pagination({
               ))}
             </div>
           ) : null}
-          <span data-slot="pagination-compact" aria-label={`Page ${current} of ${count}`} className={cn("whitespace-nowrap px-1 text-foreground-secondary", !compact && "@xl/pagination:hidden")}>{current} / {count}</span>
-          <Tooltip content="Next page">
-            <Button variant="ghost" size="icon-sm" aria-label="Next page" disabled={current === count} aria-disabled={current === count || undefined} onPress={() => changePage(current + 1)}>
+          <span data-slot="pagination-compact" aria-label={t("Page {page} of {count}", { page: current, count })} className={cn("whitespace-nowrap px-1 text-foreground-secondary", !compact && "@xl/pagination:hidden")}>{current} / {count}</span>
+          <Tooltip content={t("Next page")}>
+            <Button variant="ghost" size="icon-sm" aria-label={t("Next page")} disabled={current === count} aria-disabled={current === count || undefined} onPress={() => changePage(current + 1)}>
               <ChevronRight aria-hidden />
             </Button>
           </Tooltip>

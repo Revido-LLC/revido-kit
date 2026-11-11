@@ -1,9 +1,11 @@
 "use client";
 
+import { useKitMessages } from "../providers/kit-messages";
 import { Fragment, createElement, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { Link } from "../components/link/link";
 import { fromMarkdown } from "./codec/from-markdown";
+import { dropUnsafePresentation, safeTextStyle } from "./codec/text-style";
 import {
   validateRichDoc,
   type RichDoc,
@@ -40,9 +42,11 @@ export function EditorReadOnly({
   sources?: ReferenceSource[];
   resolveMediaSrc?: MediaSrcResolver;
 }) {
+  const t = useKitMessages();
   const media = useMediaSession(resolveMediaSrc);
   const sources = useReferenceSources(configuredSources);
-  const result = validateRichDoc(value ?? fromMarkdown(markdown));
+  // Stored text style or alignment that cannot be shown safely is dropped rather than failing to render.
+  const result = validateRichDoc(dropUnsafePresentation(value ?? fromMarkdown(markdown)));
   if (!result.ok) throw new Error(result.reason);
   const anchor = (children: ReactNode, id: string) => (
     <mark
@@ -79,6 +83,10 @@ export function EditorReadOnly({
         return <code>{children}</code>;
       case "highlight":
         return <mark>{children}</mark>;
+      case "textStyle": {
+        const style = safeTextStyle(m.attrs);
+        return Object.keys(style).length ? <span style={style}>{children}</span> : children;
+      }
       case "commentAnchor":
         return anchor(children, String(m.attrs?.id ?? ""));
       case "link":
@@ -136,7 +144,7 @@ export function EditorReadOnly({
         break;
       }
       case "paragraph":
-        content = <p>{children}</p>;
+        content = <p style={["left", "center", "right", "justify"].includes(String(a.textAlign)) ? { textAlign: a.textAlign as "left" | "center" | "right" | "justify" } : undefined}>{children}</p>;
         break;
       case "heading":
         content = createElement(`h${Number(a.level ?? 1)}`, null, children);
@@ -162,7 +170,7 @@ export function EditorReadOnly({
             <span
               role="checkbox"
               aria-checked={Boolean(a.checked)}
-              aria-label={a.checked ? "Completed" : "Incomplete"}
+              aria-label={a.checked ? t("Completed") : t("Incomplete")}
               className="mt-0.5 shrink-0 text-foreground-tertiary"
             >
               {a.checked ? "☑" : "☐"}

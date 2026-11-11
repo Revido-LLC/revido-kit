@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { ChevronDown } from "lucide-react";
 import { useContext, useId, type ReactNode, type Ref } from "react";
 import {
@@ -208,13 +210,15 @@ export function Select({
   selectedKey,
   defaultSelectedKey,
   onSelectionChange,
-  placeholder = "Select…",
+  placeholder: placeholderMessageOverride,
   size = "md",
   label,
   description,
   errorMessage,
   ...props
 }: SelectProps) {
+  const t = useKitMessages();
+  const placeholder = placeholderMessageOverride === undefined ? t("Select…") : placeholderMessageOverride;
   return (
     <AriaSelect<SelectOption, "single">
       {...props}

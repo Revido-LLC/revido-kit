@@ -2,6 +2,7 @@
 
 import { LayoutGrid, List } from "lucide-react";
 import { useState } from "react";
+import { KitProvider } from "../../providers/kit-provider";
 import { defineExamples } from "../../lib/examples";
 import { ExampleMatrix } from "../../lib/example-matrix";
 import { ViewControlsDemo } from "../filter-bar/view-controls.demo";
@@ -67,6 +68,20 @@ export const { meta, examples } = defineExamples(
 />`,
   },
   [
+    {
+      name: "Dutch localization",
+      description: "Translate the popover name, customised trigger and panel copy as well as the visible label. A partial catalog keeps English defaults for omitted keys.",
+      render: () => <KitProvider motion={false} messages={{ "Display options": "Weergaveopties", "{label}, customised": "{label}, aangepast", "Grouping": "Groepering", "No grouping": "Geen groepering", "Show empty groups": "Lege groepen tonen", "Display properties": "Eigenschappen tonen", "Reset to default": "Standaard herstellen" }}><DisplayOptions label="Weergave" groupOptions={[{ id: "status", label: "Status" }]} value={{ groupBy: "status", properties: [] }} defaultValue={{ properties: [] }} onChange={() => {}} /></KitProvider>,
+      code: `<KitProvider locale="nl-NL" messages={{
+  "Display options": "Weergaveopties",
+  "{label}, customised": "{label}, aangepast",
+  "Grouping": "Groepering",
+  "No grouping": "Geen groepering",
+  "Reset to default": "Standaard herstellen",
+}}>
+  <DisplayOptions label="Weergave" value={display} defaultValue={defaults} onChange={setDisplay} />
+</KitProvider>`,
+    },
     {
       name: "Layout, grouping, ordering and options",
       description: "One Display control for a list page: Board / List across the top, then Grouping, Ordering (with direction), Properties and Options.",

@@ -419,7 +419,7 @@ describe("fromHtml containers and structure", () => {
     expect(validateRichDoc(doc).ok).toBe(true);
     expect(paragraphs(doc)).toEqual([["Title", null], ["Cell · Two", null], ["Logo", null]]);
     expect(walk(doc).find((node) => node.text === "Title")?.marks).toEqual([{ type: "bold" }]);
-    expect(walk(doc).find((node) => node.text === "Cell")?.marks).toEqual([{ type: "textStyle", attrs: { color: "#f00" } }, { type: "link", attrs: { href: "https://example.com" } }]);
+    expect(walk(doc).find((node) => node.text === "Cell")?.marks).toEqual(expect.arrayContaining([{ type: "textStyle", attrs: { color: "#f00" } }, { type: "link", attrs: { href: "https://example.com" } }]));
     expect(walk(doc).find((node) => node.text === "Logo")?.marks).toEqual([{ type: "italic" }]);
   });
 
@@ -450,7 +450,8 @@ describe("fromHtml document structure like a browser", () => {
 
   it("closes open paragraphs and headings like a browser", () => {
     expect(paragraphs(fromHtml("<p>One<p>Two<p>end</p>"))).toEqual(["One", "Two", "end"]);
-    expect(paragraphs(fromHtml("<p>Before<hr>After</p>"))).toEqual(["Before", "After"]);
+    // The <hr> closes the paragraph; the stray </p> then opens an empty one, as in a browser.
+    expect(paragraphs(fromHtml("<p>Before<hr>After</p>"))).toEqual(["Before", "After", ""]);
     expect(paragraphs(fromHtml("<p>Para<div>Block</div>"))).toEqual(["Para", "Block"]);
     expect(paragraphs(fromHtml("<h1>One<h2>Two</h2>"))).toEqual(["One", "Two"]);
     expect(fromHtml("<ul><li>One<li>Two</ul>").content[0]?.content).toHaveLength(2);

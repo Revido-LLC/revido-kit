@@ -243,7 +243,8 @@ export function validateRichDoc(
   ): string | null {
     if (!object(value) || typeof value.type !== "string")
       return "Node requires a type";
-    if (++count > 100000 || depth > 100 || seen.has(value))
+    if (++count > 100000) return "Document has more than 100,000 nodes";
+    if (depth > 100 || seen.has(value))
       return "Document is too deeply nested or cyclic";
     seen.add(value);
     const type = value.type;

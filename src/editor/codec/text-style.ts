@@ -224,11 +224,12 @@ export function elementAlignment(attrs: { style?: string | null; align?: string 
 }
 
 /**
- * A copy of `doc` whose `textStyle` marks keep only their safe attributes; a mark with none is removed. Display
- * surfaces use it so a stored style they cannot show safely is dropped instead of failing to render. Servers still
- * validate with `validateRichDoc`.
+ * A copy of `doc` without presentation it cannot show safely: `textStyle` marks keep only their safe attributes (a mark
+ * with none is removed) and an alignment outside left/center/right/justify becomes null. Display surfaces use it so a
+ * stored document renders instead of failing; servers still validate with `validateRichDoc`. Returns `doc` itself when
+ * nothing changes.
  */
-export function dropUnsafeTextStyles<T>(doc: T): T {
+export function dropUnsafePresentation<T>(doc: T): T {
   const seen = new WeakSet<object>();
   const visit = (value: unknown, depth: number): unknown => {
     if (typeof value !== "object" || value === null || depth > 100 || seen.has(value)) return value;
@@ -252,11 +253,19 @@ export function dropUnsafeTextStyles<T>(doc: T): T {
         changed = true;
       }
     }
+    let attrs = node.attrs;
+    if (typeof attrs === "object" && attrs !== null && own(attrs, "textAlign")) {
+      const align = (attrs as Record<string, unknown>).textAlign;
+      if (align != null && !(TEXT_ALIGNMENTS as readonly unknown[]).includes(align)) {
+        attrs = { ...attrs, textAlign: null };
+        changed = true;
+      }
+    }
     const content = Array.isArray(node.content) ? visit(node.content, depth + 1) : node.content;
     if (content !== node.content) changed = true;
     if (!changed) return value;
     const { marks: _marks, ...rest } = node;
-    return { ...rest, ...(Array.isArray(marks) && marks.length ? { marks } : {}), ...(content !== undefined ? { content } : {}) };
+    return { ...rest, ...(attrs !== undefined ? { attrs } : {}), ...(Array.isArray(marks) && marks.length ? { marks } : {}), ...(content !== undefined ? { content } : {}) };
   };
   return visit(doc, 0) as T;
 }

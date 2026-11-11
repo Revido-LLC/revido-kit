@@ -41,9 +41,15 @@ describe("linear-time text style and HTML parsing", () => {
     ["many head tags", "<head>".repeat(50_000)],
     ["many entities without semicolons", "&#x1".repeat(50_000)],
     ["unclosed paragraphs", "<p>x".repeat(2_000)],
-  ])("fromHtml reads %s quickly and returns a valid document", (_, html) => {
+    ["blocks nested to the depth limit around many paragraphs", `${"<div>".repeat(95)}${"<p>x</p>".repeat(2_000)}`],
+    ["inline wrappers nested to the depth limit around blocks", `${"<b>".repeat(95)}${"<p>x</p>".repeat(2_000)}`],
+    ["tables nested in cells", `${"<table><tr><td>".repeat(30)}x`],
+  ])("fromHtml reads %s in linear time and returns a valid document", (_, html) => {
+    // Large inputs are compared with plain text of the same length read the same way (best of two runs), so the bound
+    // holds under a loaded test runner: the old quadratic reader took seconds where this allows milliseconds.
+    const baseline = Math.min(timed(() => fromHtml(`<p>${"x".repeat(html.length)}</p>`)), timed(() => fromHtml(`<p>${"x".repeat(html.length)}</p>`)));
     let doc: ReturnType<typeof fromHtml> | undefined;
-    expect(timed(() => { doc = fromHtml(html); })).toBeLessThan(LIMIT_MS);
+    expect(Math.min(timed(() => { doc = fromHtml(html); }), timed(() => { doc = fromHtml(html); }))).toBeLessThan(baseline * 3 + LIMIT_MS);
     expect(validateRichDoc(doc).ok).toBe(true);
   });
 

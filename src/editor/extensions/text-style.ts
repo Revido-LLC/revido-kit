@@ -21,20 +21,11 @@ declare module "@tiptap/core" {
   }
 }
 
-// Inline wrappers a style may come from; block elements are handled by the paste normalization.
-const INLINE = new Set(["SPAN", "FONT", "A", "B", "STRONG", "I", "EM", "U", "S", "STRIKE", "DEL", "CODE", "SUB", "SUP", "SMALL", "BIG"]);
 const own = (element: HTMLElement) =>
   elementTextStyle(element.tagName, { style: element.getAttribute("style"), color: element.getAttribute("color"), face: element.getAttribute("face") });
-
-/** The element's own value, else the nearest inline ancestor's: an inner value overrides the outer one. Read from the raw style text, like `fromHtml`. */
-function inherited(element: HTMLElement, key: TextStyleAttribute): string | null {
-  for (let current: HTMLElement | null = element; current && INLINE.has(current.tagName); current = current.parentElement) {
-    const value = own(current)[key];
-    if (value) return value;
-  }
-  return null;
-}
-const hasStyle = (element: HTMLElement) => (Object.keys(TEXT_STYLE_PROPERTIES) as TextStyleAttribute[]).some((key) => inherited(element, key));
+// Pasted and dropped HTML is normalized first (paste-html.ts): every styled run is already wrapped in one span carrying
+// its full, inherited style, so each element's own style is read alone, from the raw style text like `fromHtml`.
+const hasStyle = (element: HTMLElement) => Object.keys(own(element)).length > 0;
 const isEmpty = (mark: ProseMirrorMark) => Object.values(mark.attrs).every((value) => value == null);
 
 /**
@@ -55,7 +46,7 @@ export const TextStyle = Mark.create<TextStyleOptions>({
         key,
         {
           default: null,
-          parseHTML: (element: HTMLElement) => inherited(element, key),
+          parseHTML: (element: HTMLElement) => own(element)[key] ?? null,
           renderHTML: (attrs: Record<string, unknown>) => {
             const value = safe(attrs[key]);
             return value ? { style: `${css}: ${value}` } : {};

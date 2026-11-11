@@ -90,6 +90,14 @@ describe("validateRichDoc text style and alignment", () => {
     expect(validateRichDoc(cell("middle"))).toEqual({ ok: false, reason: "Invalid text alignment" });
   });
 
+  it("names the node limit apart from nesting and cycles", () => {
+    const many = { type: "doc", content: Array.from({ length: 50_001 }, () => ({ type: "paragraph", content: [{ type: "text", text: "x" }] })) };
+    expect(validateRichDoc(many)).toEqual({ ok: false, reason: "Document has more than 100,000 nodes" });
+    let deep: Record<string, unknown> = { type: "paragraph" };
+    for (let i = 0; i < 101; i++) deep = { type: "blockquote", content: [deep] };
+    expect(validateRichDoc({ type: "doc", content: [deep] })).toEqual({ ok: false, reason: "Document is too deeply nested or cyclic" });
+  });
+
   it("keeps Markdown table column alignment valid", () => {
     const doc = fromMarkdown("| A | B |\n| :-: | --- |\n| 1 | 2 |");
     expect(validateRichDoc(doc).ok).toBe(true);

@@ -24,7 +24,7 @@ import TaskList from "@tiptap/extension-task-list";
 import TaskItem from "@tiptap/extension-task-item";
 import Highlight from "@tiptap/extension-highlight";
 import { TextStyle } from "./extensions/text-style";
-import { dropUnsafeTextStyles } from "./codec/text-style";
+import { TEXT_ALIGNMENTS, dropUnsafePresentation, elementAlignment } from "./codec/text-style";
 import { normalizePastedHtml } from "./paste-html";
 import Typography from "@tiptap/extension-typography";
 import CharacterCount from "@tiptap/extension-character-count";
@@ -81,6 +81,12 @@ import { BlockIds, withBlockIds } from "./extensions/block-ids";
 import { EditorAgentTarget } from "./agent-target";
 import { editorAgentDecorations } from "./agent-controller";
 
+// Cell alignment is read only as left/center/right/justify (from text-align or the align attribute), like paragraphs.
+const cellAlignment = {
+  default: null,
+  parseHTML: (element: HTMLElement) => elementAlignment({ style: element.getAttribute("style"), align: element.getAttribute("align") }),
+  renderHTML: (attrs: Record<string, unknown>) => (TEXT_ALIGNMENTS as readonly unknown[]).includes(attrs.textAlign) ? { style: `text-align: ${attrs.textAlign}` } : {},
+};
 const pasteStyleOptions = (profile: ReturnType<typeof resolveEditorProfile>) => ({
   textStyle: allowsMark(profile, "textStyle"),
   alignment: profile.alignment !== false,
@@ -138,8 +144,8 @@ export function Editor(props: EditorProps) {
     []
   );
   const content = useMemo(() => {
-    // A stored text style that cannot be shown safely is dropped rather than failing to render.
-    const doc = dropUnsafeTextStyles(props.value ?? fromMarkdown(props.defaultMarkdown ?? ""));
+    // Stored text style or alignment that cannot be shown safely is dropped rather than failing to render.
+    const doc = dropUnsafePresentation(props.value ?? fromMarkdown(props.defaultMarkdown ?? ""));
     const result = validateRichDoc(doc);
     if (!result.ok) throw new Error(result.reason);
     return result.doc;
@@ -184,12 +190,12 @@ export function Editor(props: EditorProps) {
       TableRow,
       TableCell.extend({
         addAttributes() {
-          return { ...this.parent?.(), textAlign: { default: null } };
+          return { ...this.parent?.(), textAlign: cellAlignment };
         },
       }),
       TableHeader.extend({
         addAttributes() {
-          return { ...this.parent?.(), textAlign: { default: null } };
+          return { ...this.parent?.(), textAlign: cellAlignment };
         },
       }),
       TaskList,
@@ -252,6 +258,16 @@ export function Editor(props: EditorProps) {
     ].map((extension) => withProfileRules(extension, () => latest.current)),
     [bridge, latest, setFormat, props.templateHeadings]
   );
+  // The paste check and ProseMirror's own parse read the same normalized HTML; normalize each paste once.
+  const pasteCache = useRef<{ raw: string; profile: EditorProps["profile"]; html: string } | null>(null);
+  const normalizePaste = (raw: string) => {
+    const { profile: current } = latest.current;
+    const cached = pasteCache.current;
+    if (cached && cached.raw === raw && cached.profile === current) return cached.html;
+    const html = normalizePastedHtml(raw, pasteStyleOptions(resolveEditorProfile(current)));
+    pasteCache.current = { raw, profile: current, html };
+    return html;
+  };
   const editor = useEditor({
     extensions,
     content: initialContent,
@@ -269,7 +285,8 @@ export function Editor(props: EditorProps) {
         class: cn(richTextClassName, "min-h-16", props.textboxClassName),
       },
       // Paste and drop parse the same normalized HTML: one style/alignment reading shared with the server's fromHtml.
-      transformPastedHTML: (html) => normalizePastedHtml(html, pasteStyleOptions(resolveEditorProfile(latest.current.profile))),
+      // A drop too deeply nested to read drops nothing rather than unreadable markup.
+      transformPastedHTML: (html) => { try { return normalizePaste(html); } catch { return ""; } },
       handlePaste: (view, event) => {
         if (!view.editable) return true;
         if (latest.current.onPaste?.(event) === true || event.defaultPrevented) return true;
@@ -278,9 +295,11 @@ export function Editor(props: EditorProps) {
         if (!data) return false;
         const filesDisallowed = Boolean(data.files?.length && !allowsNode(policy, "image"));
         const raw = data.getData?.("text/html");
-        const html = raw ? normalizePastedHtml(raw, pasteStyleOptions(policy)) : raw;
+        // HTML too deeply nested to read is pasted as its plain text.
+        let html: string | undefined, unreadable = false;
+        try { html = raw ? normalizePaste(raw) : raw; } catch { unreadable = true; }
         const plain = data.getData?.("text/plain") ?? "";
-        const plainNeedsDegradation = filesDisallowed || (!html && plain && ((policy.pasteRules ?? latest.current.inputRules ?? policy.inputRules) === false || hasDisallowedContent(fromMarkdown(plain), policy)));
+        const plainNeedsDegradation = unreadable || filesDisallowed || (!html && plain && ((policy.pasteRules ?? latest.current.inputRules ?? policy.inputRules) === false || hasDisallowedContent(fromMarkdown(plain), policy)));
         if (!html && !plainNeedsDegradation) return false;
         // Parse clipboard HTML in an inert document: a live-document element would
         // start loading <img onerror> etc. before any cleanup below runs.

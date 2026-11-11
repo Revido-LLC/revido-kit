@@ -5,7 +5,7 @@ import { Fragment, createElement, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { Link } from "../components/link/link";
 import { fromMarkdown } from "./codec/from-markdown";
-import { dropUnsafeTextStyles, safeTextStyle } from "./codec/text-style";
+import { dropUnsafePresentation, safeTextStyle } from "./codec/text-style";
 import {
   validateRichDoc,
   type RichDoc,
@@ -45,8 +45,8 @@ export function EditorReadOnly({
   const t = useKitMessages();
   const media = useMediaSession(resolveMediaSrc);
   const sources = useReferenceSources(configuredSources);
-  // A stored text style that cannot be shown safely is dropped rather than failing to render.
-  const result = validateRichDoc(dropUnsafeTextStyles(value ?? fromMarkdown(markdown)));
+  // Stored text style or alignment that cannot be shown safely is dropped rather than failing to render.
+  const result = validateRichDoc(dropUnsafePresentation(value ?? fromMarkdown(markdown)));
   if (!result.ok) throw new Error(result.reason);
   const anchor = (children: ReactNode, id: string) => (
     <mark

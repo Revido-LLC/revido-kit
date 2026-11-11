@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FONT_FAMILY_PRESETS, FONT_SIZE_PRESETS, safeFontFamily, safeFontSize, safeTextColor } from "./index";
-import { CSS_NAMED_COLORS, dropUnsafeTextStyles, elementAlignment, elementTextStyle, isValidTextStyleAttrs, textStyleCss, textStyleFromCss } from "./text-style";
+import { CSS_NAMED_COLORS, dropUnsafePresentation, elementAlignment, elementTextStyle, isValidTextStyleAttrs, textStyleCss, textStyleFromCss } from "./text-style";
 
 describe("safeTextColor", () => {
   it.each([
@@ -181,17 +181,31 @@ describe("textStyle attributes", () => {
   });
 });
 
-describe("dropUnsafeTextStyles", () => {
+describe("dropUnsafePresentation", () => {
   it("keeps the safe attributes of a mark, drops the rest and leaves valid documents untouched", () => {
     const valid = { type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "Ok", marks: [{ type: "textStyle", attrs: { color: "#fff", fontSize: null } }] }] }] };
-    expect(dropUnsafeTextStyles(valid)).toBe(valid);
+    expect(dropUnsafePresentation(valid)).toBe(valid);
     const unsafe = { type: "doc", content: [{ type: "paragraph", content: [
       { type: "text", text: "A", marks: [{ type: "bold" }, { type: "textStyle", attrs: JSON.parse('{"color":"#fff","constructor":"x","fontFamily":"x;y"}') }] },
       { type: "text", text: "B", marks: [{ type: "textStyle", attrs: { toString: "x" } }] },
     ] }] };
-    expect(dropUnsafeTextStyles(unsafe)).toEqual({ type: "doc", content: [{ type: "paragraph", content: [
+    expect(dropUnsafePresentation(unsafe)).toEqual({ type: "doc", content: [{ type: "paragraph", content: [
       { type: "text", text: "A", marks: [{ type: "bold" }, { type: "textStyle", attrs: { color: "#fff" } }] },
       { type: "text", text: "B" },
     ] }] });
+  });
+
+  it("drops alignment outside left, center, right and justify from any node, keeping valid alignment", () => {
+    const doc = { type: "doc", content: [
+      { type: "paragraph", attrs: { textAlign: "start", blockId: "b1" }, content: [{ type: "text", text: "Start" }] },
+      { type: "paragraph", attrs: { textAlign: "center" }, content: [{ type: "text", text: "Center" }] },
+      { type: "table", content: [{ type: "tableRow", content: [{ type: "tableCell", attrs: { textAlign: "middle", colspan: 1 }, content: [{ type: "paragraph", content: [{ type: "text", text: "Cell" }] }] }] }] },
+    ] };
+    expect(dropUnsafePresentation(doc)).toEqual({ type: "doc", content: [
+      { type: "paragraph", attrs: { textAlign: null, blockId: "b1" }, content: [{ type: "text", text: "Start" }] },
+      doc.content[1],
+      { type: "table", content: [{ type: "tableRow", content: [{ type: "tableCell", attrs: { textAlign: null, colspan: 1 }, content: [{ type: "paragraph", content: [{ type: "text", text: "Cell" }] }] }] }] },
+    ] });
+    expect(dropUnsafePresentation(doc.content[1])).toBe(doc.content[1]);
   });
 });

@@ -6,6 +6,7 @@ import { Editor } from "../editor";
 import { EditorReadOnly } from "../read-only";
 import { validateRichDoc, type RichDoc, type RichMark, type RichNode } from "../codec/schema";
 import { fromHtml } from "../codec/html";
+import { applyEditorProfile } from "../profiles";
 import type { EditorProfileInput } from "../profiles";
 
 beforeAll(() => {
@@ -194,6 +195,29 @@ describe("Editor text style", () => {
     expect(validateRichDoc(json).ok).toBe(true);
   });
 
+  it("reads table-cell alignment only as left, center, right or justify", () => {
+    const onChange = vi.fn();
+    render(<Editor aria-label="Reply" onChange={onChange} />);
+    paste('<p>start</p><table><tr><td textalign="start">a</td><td style="text-align: center">b</td><td align="right">c</td><th textalign="justify" style="text-align: middle">d</th></tr></table><p>end</p>', "a b c d");
+    const json = onChange.mock.lastCall?.[0].json as RichDoc;
+    expect(validateRichDoc(json).ok).toBe(true);
+    expect(nodes(json).filter((node) => node.type === "tableCell" || node.type === "tableHeader").map((node) => node.attrs?.textAlign ?? null)).toEqual([null, "center", "right", null]);
+    expect(() => render(<Editor aria-label="Again" value={json} />)).not.toThrow();
+  });
+
+  it("drops a stored alignment it cannot show instead of failing to render", () => {
+    const stored = { type: "doc", content: [
+      { type: "paragraph", attrs: { textAlign: "start" }, content: [{ type: "text", text: "Para" }] },
+      { type: "table", content: [{ type: "tableRow", content: [{ type: "tableCell", attrs: { textAlign: "middle" }, content: [{ type: "paragraph", content: [{ type: "text", text: "Cell" }] }] }] }] },
+    ] } as RichDoc;
+    expect(() => render(<Editor aria-label="Reply" value={stored} />)).not.toThrow();
+    expect(textbox()).toHaveTextContent("ParaCell");
+    expect(validateRichDoc(instance().getJSON()).ok).toBe(true);
+    const { container } = render(<EditorReadOnly value={stored} />);
+    expect(container).toHaveTextContent("Para");
+    expect(container.querySelector("p")?.getAttribute("style") ?? "").not.toContain("text-align");
+  });
+
   it("never crashes on stored attributes named like object members", () => {
     for (const json of ['{"toString":"x"}', '{"constructor":"x"}', '{"__proto__":"x"}', '{"color":"#fff","constructor":null}']) {
       const { unmount } = render(<Editor aria-label="Reply" profile="email" value={styled("Odd", JSON.parse(json))} />);
@@ -259,6 +283,48 @@ describe("Editor paste and fromHtml parity", () => {
     paste(framed, "");
     expect(runs(instance().getJSON() as RichDoc)).toEqual(runs(fromHtml(framed)));
     expect(runs(fromHtml(framed)).length).toBeGreaterThan(2);
+  });
+
+  // Malformed markup from real mail, read by both paths through the same parser and rules, for the email profile and
+  // the restricted WhatsApp profile (fromHtml's email subset narrowed to WhatsApp, as the editor narrows a paste).
+  const malformed = [
+    '<p>İSTANBUL İZMİR</p><!--[if gte mso 9]><xml><o:PixelsPerInch>96</o:PixelsPerInch></xml><![endif]--><p>Merhaba</p>',
+    `<p>${"İ".repeat(12)}</p><style>p { color: red }</style><p>after style</p>`,
+    `<p>${"İ".repeat(20)}</p><script>alert(1)</script><p>after script</p>`,
+    "<p>Hi <img alt=Rod's src=x.png> there</p><p>Bye</p>",
+    "<p data-x=it's>one</p><p>two</p>",
+    '<p>before</p><div title="5>World</div>',
+    "<table><tr><td>a<td>b<tr><td>c<td>d</table>",
+    `<table>${Array.from({ length: 42 }, (_, i) => `<tr><td>r${i}<td>v${i}`).join("")}</table>`,
+    "<ul><li>a</li><ul><li>b</li></ul><li>c</li></ul>",
+    "<ul><div>Item</div></ul>",
+    '<p>a</p><object data="x.swf"><p>fallback</p>',
+    "<p>a<!-->b</p><p>c<!--->d</p><p>e<!-- x --!>f</p>",
+    "<p>&rsquo;quoted&rdquo; &mdash; caf&eacute;</p>",
+    "<p>a</br>b</p><div>c</p>d</div>",
+    "<style/>p { color: red }</style><p>x</p><script/>alert(1)</script><p>y</p>",
+    "<pre>\ncode</pre><p>after</p>",
+    "<p>One<p>Two<p>Three",
+    '<b style="font-weight:normal;" id="docs-internal-guid-1"><p>Plain</p><p><b>Bold</b></p></b>',
+  ];
+  it.each(malformed)("reads malformed %s identically with the email profile", (html) => {
+    const framed = `<p>start</p>${html}<p>end</p>`;
+    render(<Editor aria-label="Reply" profile="email" />);
+    paste(framed, "");
+    expect(runs(instance().getJSON() as RichDoc)).toEqual(runs(fromHtml(framed)));
+  });
+  it.each([...malformed, '<p><span style="color: #f00">Red</span> <b>bold</b></p><table><tr><td>x<td>y</table><h2>Title</h2>'])("reads malformed %s identically with the WhatsApp profile", (html) => {
+    const framed = `<p>start</p>${html}<p>end</p>`;
+    render(<Editor aria-label="Reply" profile="whatsapp" />);
+    paste(framed, "");
+    expect(runs(instance().getJSON() as RichDoc)).toEqual(runs(applyEditorProfile(fromHtml(framed), "whatsapp")));
+  });
+  it("reads a link with an unquoted href ending in a slash identically", () => {
+    const html = "<p>start</p><p><a href=/path/>link</a></p><p>end</p>";
+    render(<Editor aria-label="Reply" profile="email" />);
+    paste(html, "");
+    expect(runs(instance().getJSON() as RichDoc)).toEqual(runs(fromHtml(html)));
+    expect(nodes(instance().getJSON() as RichDoc).find((node) => node.text === "link")?.marks).toEqual([{ type: "link", attrs: { href: "/path/", target: "_blank", rel: "noopener noreferrer nofollow", class: null, title: null } }].map((mark) => expect.objectContaining({ type: mark.type, attrs: expect.objectContaining({ href: "/path/" }) })));
   });
 
   it.each([
@@ -340,6 +406,9 @@ describe("Editor text style toolbar", () => {
       fireEvent.blur(hex);
       await waitFor(() => expect(set(styleOf(editor.getJSON() as RichDoc, "Hello")!)[key]).toBe(value.toLowerCase()));
       fireEvent.keyDown(hex, { key: "Escape" });
+      // Closing after a pick returns focus to the text; let that land before opening the next picker.
+      await waitFor(() => expect(screen.queryByRole("textbox", { name: "Hex" })).toBeNull());
+      await waitFor(() => expect(document.activeElement).toBe(editor.view.dom));
       act(() => { editor.commands.selectAll(); });
     }
   });

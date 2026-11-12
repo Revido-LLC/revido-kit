@@ -71,15 +71,24 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '24.15'
+          node-version: '24.15.0'
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
       - uses: actions/download-artifact@v4
         with:
           name: kit-release-${{ github.run_id }}
           path: ${{ runner.temp }}/kit-artifact
+      - name: Require a Node that npm 12.2.2 supports (^22.22.2 || ^24.15.0 || >=26)
+        run: |
+          node -e '
+            const [major, minor, patch] = process.versions.node.split(".").map(Number);
+            const ok = (major === 22 && (minor > 22 || (minor === 22 && patch >= 2))) || (major === 24 && minor >= 15) || major >= 26;
+            if (!ok) { console.error(`Node ${process.version} is outside npm 12.2.2 engines (^22.22.2 || ^24.15.0 || >=26)`); process.exit(1); }
+            console.log(`Node ${process.version} satisfies npm 12.2.2`);'
       - name: Install npm 12 for staged publishing
-        run: npm install --global npm@12.2.2
+        run: |
+          npm install --global npm@12.2.2
+          test "$(npm --version)" = 12.2.2
       - name: Verify artifact and stage immutable version
         env:
           EXPECTED_VERSION: ${{ inputs.version }}

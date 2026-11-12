@@ -71,7 +71,11 @@ test('public publication is an explicit protected OIDC job using an exact artifa
   assert.match(release,/npm stage publish .*--ignore-scripts.*--access public.*--tag next/);
   assert.doesNotMatch(release,/^\s*npm (publish|dist-tag) /m);
   assert.doesNotMatch(release,/^\s*npm [^\n#]*--provenance/m);
-  assert.match(release,/npm install --global npm@12\./);
+  assert.match(release,/npm install --global npm@12\.2\.2/);
+  // npm 12.2.2 engines: ^22.22.2 || ^24.15.0 || >=26. The publish job pins a matching Node and checks it before installing npm.
+  assert.match(release,/node-version: '24\.15\.0'/);
+  assert.match(release,/outside npm 12\.2\.2 engines/);
+  assert.match(release,/test "\$\(npm --version\)" = 12\.2\.2/);
   assert.match(release,/runs-on: boat-large/);
   assert.match(release,/runs-on: ubuntu-latest/);
 });

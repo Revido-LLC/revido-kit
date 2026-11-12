@@ -15,7 +15,7 @@ function menu(groups: NonNullable<SuggestionMenuState["groups"]>) {
     loading: groups.some((group) => group.loading), rect: null, choose: vi.fn(), dismiss: vi.fn() };
 }
 describe("ReferenceMenu", () => {
-  it("shows grouped results, custom rows, loading skeletons and individual empty states", () => {
+  it("shows grouped results, custom rows and loading skeletons, and leaves out an empty group", () => {
     const state = menu([
       { id: "user", label: "People", loading: false, items: [{ id: "user:u1", label: "Ana", render: <strong>Ana · Designer</strong> }] },
       { id: "doc", label: "Docs", loading: true, items: [] },
@@ -26,7 +26,7 @@ describe("ReferenceMenu", () => {
     expect(within(list).getByRole("group", { name: "People" })).toBeInTheDocument();
     expect(within(list).getByRole("option", { name: "Ana · Designer" })).toBeInTheDocument();
     expect(within(list).getByRole("group", { name: "Docs" }).querySelector('[data-slot="skeleton"]')).toBeInTheDocument();
-    expect(within(list).getByText("No Issues results")).toBeInTheDocument();
+    expect(within(list).queryByRole("group", { name: "Issues" })).toBeNull();
     expect(screen.queryByText("No results", { exact: true })).toBeNull();
     expect(list).toHaveAttribute("aria-busy", "true");
   });
@@ -37,15 +37,25 @@ describe("ReferenceMenu", () => {
     ]);
     render(<ReferenceMenu state={state} optionPrefix="reference" />);
     expect(screen.getByRole("status")).toHaveTextContent("No results");
-    expect(screen.getByText("No People results")).toBeInTheDocument();
-    expect(screen.getByText("No Docs results")).toBeInTheDocument();
+    expect(screen.queryByRole("group")).toBeNull();
   });
-  it("replaces a loading row with a distinct empty row when a source finishes", () => {
+  it("removes a loading group when its source finishes empty", () => {
     const state = menu([{ id: "user", label: "People", loading: true, items: [] }]);
     const view = render(<ReferenceMenu state={state} optionPrefix="reference" />);
     expect(screen.getByText("Loading People")).toBeInTheDocument();
     view.rerender(<ReferenceMenu state={{ ...state, loading: false, groups: [{ id: "user", label: "People", loading: false, items: [] }] }} optionPrefix="reference" />);
-    expect(screen.getByText("No People results")).toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: "People" })).toBeNull();
     expect(screen.queryByText("Loading People")).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent("No results");
+  });
+  it("draws an item's own leading visual once, with its description beside the label", () => {
+    const state = menu([{ id: "user", label: "People", loading: false, items: [
+      { id: "user:u1", label: "Ana Silva", description: "ana@example.com", leading: { kind: "avatar", name: "Ana Silva" } },
+    ] }]);
+    render(<ReferenceMenu state={state} optionPrefix="reference" />);
+    const option = screen.getByRole("option", { name: "Ana Silva" });
+    expect(within(option).getAllByText("ana@example.com")).toHaveLength(1);
+    expect(option).toHaveAccessibleDescription("ana@example.com");
+    expect(option.querySelector('[data-slot="avatar"]')).toBeInTheDocument();
   });
 });

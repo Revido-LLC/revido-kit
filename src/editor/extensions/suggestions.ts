@@ -6,6 +6,7 @@ import Suggestion, {
 } from "@tiptap/suggestion";
 import type { ReactNode } from "react";
 import type { EditorState } from "@tiptap/pm/state";
+import type { OptionLeading } from "../../components/option/option";
 
 export interface SuggestionItem {
   id: string;
@@ -14,6 +15,7 @@ export interface SuggestionItem {
   icon?: ReactNode;
   sourceId?: string;
   render?: ReactNode;
+  leading?: OptionLeading;
 }
 export interface ReferenceSuggestionGroup {
   id: string;

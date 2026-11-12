@@ -99,7 +99,7 @@ export function SuggestionMenu({
             }
             className={listBoxClassName}
             renderEmptyState={() => state.kind === "reference" && !state.loading ? (
-              <span className="block px-2 py-3 text-body text-foreground-tertiary">
+              <span role="status" className="block px-2 py-3 text-body text-foreground-tertiary">
                 No results
               </span>
             ) : null}

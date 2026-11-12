@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { RichDoc } from "./codec/schema";
 import type { TemplateHeading } from "./extensions/template-headings";
 import type { EditorAgentConfig } from "./agent-target";
+import type { OptionLeading } from "../components/option/option";
 /** The portable identity stored in a reference node. Application data stays in its source. */
 export interface ReferenceAttrs {
   type: string;
@@ -16,6 +17,8 @@ export interface ReferenceItem<T = unknown> {
   description?: string;
   meta?: T;
   avatar?: string;
+  /** Leading visual for the menu row, such as a person avatar or a status icon. */
+  leading?: OptionLeading;
 }
 /** A project-configurable reference source. Sources share @ unless given a dedicated trigger. */
 export interface ReferenceSource<T = unknown> {

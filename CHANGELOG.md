@@ -1,5 +1,11 @@
 # @revido-llc/kit
 
+## 0.4.1
+
+### Patch Changes
+
+- Releases are now staged through npm trusted publishing (`npm stage publish`, approved by the owner with 2FA). No package API or behaviour changes.
+
 ## 0.4.0
 
 ### Minor Changes

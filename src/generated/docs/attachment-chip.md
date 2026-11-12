@@ -30,8 +30,10 @@ an AttachmentList; use a larger file preview when the content itself matters.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `item` (required) | `AttachmentItem` |  | File represented by this chip. |
+| `onOpen` | `((item: AttachmentItem) => void)` |  | Open the file in an application-owned preview. |
 | `onRemove` | `(() => void)` |  | Remove this draft file. Omit for read-only messages. |
 | `onRetry` | `(() => void)` |  | Retry this failed upload. |
+| `openLabel` | `string` | `` `Open ${item.name}` `` | Accessible open name. Pass a translation for non-English UIs. |
 | `removeLabel` | `string` | `` `Remove ${item.name}` `` | Accessible remove name. Pass a translation for non-English UIs. |
 | `retryLabel` | `string` | `` `Retry ${item.name}` `` | Accessible retry name. Pass a translation for non-English UIs. |
 | `children` | `ReactNode` |  |  |
@@ -143,7 +145,7 @@ Read-only cards show file kinds and sizes below a sent message.
         },
         "previewUrl": {
           "type": "string",
-          "description": "Optional image preview URL for a sent message thumbnail."
+          "description": "Optional image preview URL for a sent card or composer chip."
         }
       },
       "required": [
@@ -154,6 +156,10 @@ Read-only cards show file kinds and sizes below a sent message.
       ],
       "additionalProperties": false,
       "description": "File represented by this chip."
+    },
+    "openLabel": {
+      "type": "string",
+      "description": "Accessible open name. Pass a translation for non-English UIs."
     },
     "removeLabel": {
       "type": "string",
@@ -200,6 +206,62 @@ Read-only cards show file kinds and sizes below a sent message.
       "properties": {},
       "additionalProperties": false
     }
+  },
+  {
+    "name": "onOpen",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable identity for list actions."
+        },
+        "name": {
+          "type": "string",
+          "description": "File name shown in the chip."
+        },
+        "type": {
+          "type": "string",
+          "description": "MIME type, used for the icon and the accessible description."
+        },
+        "size": {
+          "type": "number",
+          "description": "Bytes."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "uploading",
+            "ready",
+            "error"
+          ],
+          "description": "`uploading` shows progress; `error` shows `error` text and a retry if `onRetry` is given."
+        },
+        "progress": {
+          "type": "number",
+          "description": "0–100 while uploading."
+        },
+        "error": {
+          "type": "string",
+          "description": "Explanation of an upload failure."
+        },
+        "href": {
+          "type": "string",
+          "description": "Optional link to open or download the file (sent messages)."
+        },
+        "previewUrl": {
+          "type": "string",
+          "description": "Optional image preview URL for a sent card or composer chip."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "size"
+      ],
+      "additionalProperties": false
+    }
   }
 ]
 ```
@@ -213,4 +275,5 @@ Read-only cards show file kinds and sizes below a sent message.
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `onRemove` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.

@@ -30,19 +30,21 @@ use TypingIndicator before the assistant has begun a reply.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | The message content: text, tables, cards, work steps. Blocks stack with a small gap. |
-| `from` (required) | `"user" \| "assistant"` |  | Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left with a mark and a name. |
+| `from` (required) | `"user" \| "assistant"` |  | Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left. |
 | `actions` | `ReactNode` |  | Quiet actions under an assistant message, for example copy or retry buttons. Revealed on hover or keyboard focus, always visible on touch screens. Ignored for a user message. |
 | `attachments` | `readonly AttachmentItem[]` |  | Read-only files belonging to this turn. |
 | `attachmentsLabel` | `string` | `"Attachments"` | Accessible name for the sent file row. Pass a translation for non-English UIs. |
 | `attachmentTypeLabel` | `((item: AttachmentItem) => string)` | `derived from MIME type and extension` | File kind shown on sent cards. Pass a translation for non-English UIs. |
-| `author` | `string` | `"Assistant" for assistant, "You" for user` | Name shown above an assistant message and read to screen readers for a user message. Pass a translation for non-English UIs. |
+| `author` | `string` | `"Assistant" for assistant, "You" for user` | Name shown above a visible-identity assistant message and included in the article's accessible name. Pass a translation for non-English UIs. |
 | `avatar` | `ReactNode` | `` `<MessageMark />`. `null` removes the column. Ignored for a user message. `` | Mark in the leading column of an assistant message, for example `<Avatar />`. |
 | `cancelledLabel` | `string` | `"This response was cancelled. Any visible text is a saved partial response."` | Status line of a cancelled message. Pass a translation for non-English UIs. |
-| `continued` | `boolean` | `false` | Follows another message from the same author: the mark is hidden but keeps its column, and the name is only read by screen readers. |
+| `continued` | `boolean` | `false` | Follows another message from the same author: when identity is shown, the mark is hidden but keeps its column, and the name is only read by screen readers. |
 | `copyText` | `string \| (() => string)` |  | Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages. |
 | `failedLabel` | `string` | `"This response did not finish. Review what was saved before retrying."` | Status line of a failed message. Pass a translation for non-English UIs. |
+| `identity` | `"shown" \| "hidden"` | `"shown"` | Show the assistant mark and visible author, or start its body flush left. Ignored for user messages. |
 | `moreAttachmentsLabel` | `((count: number) => string)` | `` (count) => `+${count} more` `` | Label for files beyond the first four. Pass a translation for non-English UIs. |
 | `now` | `Date` | `new Date()` | The current time, for deciding "today" and for tests. |
+| `onOpenAttachment` | `((item: AttachmentItem) => void)` |  | Open a sent file in an application-owned preview. |
 | `origin` | `ReactNode` |  | Where the message came from when it was not written here, for example "From Slack". |
 | `sentAt` | `string` |  | ISO time the message was sent. No time is shown when it is missing or not a valid date. |
 | `status` | `MessageStatus` | `"complete"` | `streaming` marks the message busy; `cancelled` and `failed` add a status line under the content. |
@@ -56,7 +58,7 @@ use TypingIndicator before the assistant has begun a reply.
 The user text stays in its bubble; sent file cards follow below it.
 
 ```tsx
-<Message from="user" sentAt={message.sentAt} attachments={message.attachments}><p>Summarise the report and notes.</p></Message>
+<Message from="user" attachments={message.attachments} onOpenAttachment={setPreviewItem}><p>Summarise the report and notes.</p></Message>
 ```
 
 ### File-only turn
@@ -69,10 +71,10 @@ A file-only user turn shows cards and time without an empty bubble.
 
 ### Copy a reply
 
-Time, copy and a custom action share the row beneath the reply.
+A reply without its visible identity keeps time, copy and retry together beneath the text.
 
 ```tsx
-<Message from="assistant" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>
+<Message from="assistant" identity="hidden" author="Rev" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>
 ```
 
 ### Image thumbnail
@@ -131,7 +133,7 @@ A continuation keeps its column while a cancelled reply explains the saved parti
         "user",
         "assistant"
       ],
-      "description": "Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left with a mark and a name."
+      "description": "Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left."
     },
     "children": {
       "x-kit": "node",
@@ -139,8 +141,17 @@ A continuation keeps its column while a cancelled reply explains the saved parti
     },
     "author": {
       "type": "string",
-      "description": "Name shown above an assistant message and read to screen readers for a user message. Pass a translation for non-English UIs.",
+      "description": "Name shown above a visible-identity assistant message and included in the article's accessible name. Pass a translation for non-English UIs.",
       "default": "Assistant"
+    },
+    "identity": {
+      "type": "string",
+      "enum": [
+        "shown",
+        "hidden"
+      ],
+      "description": "Show the assistant mark and visible author, or start its body flush left. Ignored for user messages.",
+      "default": "shown"
     },
     "avatar": {
       "x-kit": "node",
@@ -164,7 +175,7 @@ A continuation keeps its column while a cancelled reply explains the saved parti
     },
     "continued": {
       "type": "boolean",
-      "description": "Follows another message from the same author: the mark is hidden but keeps its column, and the name is only read by screen readers.",
+      "description": "Follows another message from the same author: when identity is shown, the mark is hidden but keeps its column, and the name is only read by screen readers.",
       "default": false
     },
     "status": {
@@ -247,7 +258,7 @@ A continuation keeps its column while a cancelled reply explains the saved parti
           },
           "previewUrl": {
             "type": "string",
-            "description": "Optional image preview URL for a sent message thumbnail."
+            "description": "Optional image preview URL for a sent card or composer chip."
           }
         },
         "required": [
@@ -289,6 +300,69 @@ A continuation keeps its column while a cancelled reply explains the saved parti
 }
 ```
 
+### Events
+
+```json
+[
+  {
+    "name": "onOpenAttachment",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable identity for list actions."
+        },
+        "name": {
+          "type": "string",
+          "description": "File name shown in the chip."
+        },
+        "type": {
+          "type": "string",
+          "description": "MIME type, used for the icon and the accessible description."
+        },
+        "size": {
+          "type": "number",
+          "description": "Bytes."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "uploading",
+            "ready",
+            "error"
+          ],
+          "description": "`uploading` shows progress; `error` shows `error` text and a retry if `onRetry` is given."
+        },
+        "progress": {
+          "type": "number",
+          "description": "0–100 while uploading."
+        },
+        "error": {
+          "type": "string",
+          "description": "Explanation of an upload failure."
+        },
+        "href": {
+          "type": "string",
+          "description": "Optional link to open or download the file (sent messages)."
+        },
+        "previewUrl": {
+          "type": "string",
+          "description": "Optional image preview URL for a sent card or composer chip."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "size"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
+```
+
 ## Candidates
 
 - `message/conversation/with-an-outline` — The lines stay at the top right of the conversation and reveal the user's questions on hover.
@@ -299,5 +373,6 @@ A continuation keeps its column while a cancelled reply explains the saved parti
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `now` — Date is a runtime object, not a JSON object.
 - `copyText` — Function/render prop requires application code; it is not a literal or binding.
+- `onOpenAttachment` — Event handlers are not settable props; use component events/actions with an app binding.
 - `moreAttachmentsLabel` — Function/render prop requires application code; it is not a literal or binding.
 - `attachmentTypeLabel` — Function/render prop requires application code; it is not a literal or binding.

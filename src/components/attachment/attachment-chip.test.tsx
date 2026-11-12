@@ -7,6 +7,21 @@ afterEach(cleanup);
 const item = { id: "file-1", name: "quarterly-financial-report-final.pdf", type: "application/pdf", size: 12 * 1024 };
 
 describe("AttachmentChip", () => {
+  it("opens from the name while retry and remove stay independent", () => {
+    const onOpen = vi.fn();
+    const onRetry = vi.fn();
+    const onRemove = vi.fn();
+    render(<AttachmentChip item={{ ...item, status: "error", error: "Failed" }} onOpen={onOpen} onRetry={onRetry} onRemove={onRemove} />);
+    fireEvent.click(screen.getByRole("button", { name: `Retry ${item.name}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Remove ${item.name}` }));
+    expect(onOpen).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: `Open ${item.name}` }));
+    expect(onOpen).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ id: item.id }));
+  });
+  it("shows a small image thumbnail in place of the icon", () => {
+    render(<AttachmentChip item={{ ...item, name: "photo.png", type: "image/png", previewUrl: "/photo.png" }} />);
+    expect(screen.getByRole("img", { name: "photo.png" })).toHaveAttribute("src", "/photo.png");
+  });
   it("shows a ready file, middle-truncated name, size, and full-name tooltip target", () => {
     const { container } = render(<AttachmentChip item={item} />);
     const chip = container.querySelector('[data-slot="attachment-chip"]');

@@ -16,12 +16,14 @@ export type MessageStatus = "complete" | "streaming" | "cancelled" | "failed";
 export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
   /** Ref to the article root. */
   ref?: Ref<HTMLElement>;
-  /** Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left with a mark and a name. */
+  /** Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left. */
   from: "user" | "assistant";
   /** The message content: text, tables, cards, work steps. Blocks stack with a small gap. */
   children: ReactNode;
-  /** Name shown above an assistant message and read to screen readers for a user message. Pass a translation for non-English UIs. @default "Assistant" for assistant, "You" for user */
+  /** Name shown above a visible-identity assistant message and included in the article's accessible name. Pass a translation for non-English UIs. @default "Assistant" for assistant, "You" for user */
   author?: string;
+  /** Show the assistant mark and visible author, or start its body flush left. Ignored for user messages. @default "shown" */
+  identity?: "shown" | "hidden";
   /** Mark in the leading column of an assistant message, for example `<Avatar />`. @default `<MessageMark />`. `null` removes the column. Ignored for a user message. */
   avatar?: ReactNode;
   /** ISO time the message was sent. No time is shown when it is missing or not a valid date. */
@@ -32,7 +34,7 @@ export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "childre
   timeZone?: string;
   /** Where the message came from when it was not written here, for example "From Slack". */
   origin?: ReactNode;
-  /** Follows another message from the same author: the mark is hidden but keeps its column, and the name is only read by screen readers. @default false */
+  /** Follows another message from the same author: when identity is shown, the mark is hidden but keeps its column, and the name is only read by screen readers. @default false */
   continued?: boolean;
   /** `streaming` marks the message busy; `cancelled` and `failed` add a status line under the content. @default "complete" */
   status?: MessageStatus;
@@ -46,6 +48,8 @@ export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "childre
   copyText?: string | (() => string);
   /** Read-only files belonging to this turn. */
   attachments?: readonly AttachmentItem[];
+  /** Open a sent file in an application-owned preview. */
+  onOpenAttachment?: (item: AttachmentItem) => void;
   /** Accessible name for the sent file row. Pass a translation for non-English UIs. @default "Attachments" */
   attachmentsLabel?: string;
   /** Label for files beyond the first four. Pass a translation for non-English UIs. @default (count) => `+${count} more` */
@@ -158,6 +162,7 @@ export function Message({
   from,
   children,
   author = from === "assistant" ? "Assistant" : "You",
+  identity = "shown",
   avatar,
   sentAt,
   now = new Date(),
@@ -170,6 +175,7 @@ export function Message({
   actions,
   copyText,
   attachments,
+  onOpenAttachment,
   attachmentsLabel = "Attachments",
   moreAttachmentsLabel = (count) => `+${count} more`,
   attachmentTypeLabel,
@@ -185,7 +191,7 @@ export function Message({
     ? { timeZone, timeStyle: "short" }
     : { timeZone, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(date) : null;
   const time = validDate ? <time dateTime={sentAt} title={absolute ?? undefined}>{shownTime}</time> : null;
-  const files = attachments?.length ? <AttachmentList items={attachments} variant="card" maxVisible={4} aria-label={attachmentsLabel} moreLabel={moreAttachmentsLabel} typeLabel={attachmentTypeLabel} className={from === "assistant" ? "mt-1.5" : undefined} /> : null;
+  const files = attachments?.length ? <AttachmentList items={attachments} variant="card" maxVisible={4} onOpen={onOpenAttachment} aria-label={attachmentsLabel} moreLabel={moreAttachmentsLabel} typeLabel={attachmentTypeLabel} className={from === "assistant" ? "mt-1.5" : undefined} /> : null;
   const namedTime = shownTime ? `${author}, ${shownTime}` : author;
 
   if (from === "user") {
@@ -204,16 +210,16 @@ export function Message({
 
   return (
     <article ref={ref} data-slot="message" data-from="assistant" data-status={status} aria-label={namedTime} aria-busy={status === "streaming" || undefined} className={cn("group/message flex min-w-0 items-start gap-3", className)} {...props}>
-      {avatar !== null ? (
+      {identity === "shown" && avatar !== null ? (
         <span data-slot="message-avatar" className={cn("mt-0.5 hidden shrink-0 md:block", continued && "invisible")}>
           {avatar ?? <MessageMark />}
         </span>
       ) : null}
       <div className="min-w-0 flex-1">
-        <header data-slot="message-header" className={cn("mb-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs text-foreground-tertiary", continued && origin == null && "sr-only")}>
+        {identity === "shown" ? <header data-slot="message-header" className={cn("mb-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs text-foreground-tertiary", continued && origin == null && "sr-only")}>
           <span className={cn("font-medium text-foreground", continued && "sr-only")}>{author}</span>
           {origin != null ? <span data-slot="message-origin">{origin}</span> : null}
-        </header>
+        </header> : null}
         {hasBody(children) ? <div data-slot="message-body" className="flex min-w-0 flex-col gap-3 text-body leading-relaxed text-foreground">{children}</div> : null}
         {files}
         {status === "cancelled" ? (
@@ -225,7 +231,7 @@ export function Message({
             <AlertTriangle aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />{failedLabel}
           </p>
         ) : null}
-        <MessageMeta time={time} actions={(copyText != null && status !== "streaming") || actions != null ? <>{copyText != null && status !== "streaming" ? <MessageCopyButton text={copyText} /> : null}{actions}</> : null} />
+        <MessageMeta time={time} origin={identity === "hidden" ? origin : undefined} actions={(copyText != null && status !== "streaming") || actions != null ? <>{copyText != null && status !== "streaming" ? <MessageCopyButton text={copyText} /> : null}{actions}</> : null} />
       </div>
     </article>
   );

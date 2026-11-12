@@ -30,6 +30,12 @@
         "description": "Compact draft chips and sent file cards with type and size."
       },
       {
+        "name": "attachment-preview",
+        "type": "registry:ui",
+        "title": "AttachmentPreview",
+        "description": "A focused dialog that previews app-supplied file content from a conversation attachment."
+      },
+      {
         "name": "auth-layout",
         "type": "registry:ui",
         "title": "AuthLayout",
@@ -112,6 +118,12 @@
         "type": "registry:ui",
         "title": "Command",
         "description": "Searchable action list (cmdk) and the ⌘K palette (CommandDialog)."
+      },
+      {
+        "name": "context-meter",
+        "type": "registry:ui",
+        "title": "ContextMeter",
+        "description": "A small, labelled gauge for conversation context usage with warning and danger thresholds."
       },
       {
         "name": "conversation",
@@ -268,6 +280,12 @@
         "type": "registry:ui",
         "title": "Meter",
         "description": "Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns."
+      },
+      {
+        "name": "model-picker",
+        "type": "registry:ui",
+        "title": "ModelPicker",
+        "description": "A compact model choice with vendor groups, search and keyboard selection."
       },
       {
         "name": "notice",
@@ -673,6 +691,36 @@
         "import": "import { AttachmentChip } from \"@revido-llc/kit\";"
       }
     },
+    "attachment-preview": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "attachment-preview",
+      "type": "registry:ui",
+      "title": "AttachmentPreview",
+      "description": "A focused dialog that previews app-supplied file content from a conversation attachment.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "attachment-card",
+        "attachment-chip",
+        "dialog",
+        "skeleton",
+        "empty-state"
+      ],
+      "files": [
+        {
+          "path": "components/attachment-preview.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/attachment-preview\nimport { AttachmentPreview } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentPreview item={file} content={{ kind: \"text\", text: fileText }} onOpenChange={setOpen} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "overlays",
+        "status": "beta",
+        "docs": "/design/components/attachment-preview",
+        "import": "import { AttachmentPreview } from \"@revido-llc/kit\";"
+      }
+    },
     "auth-layout": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "auth-layout",
@@ -1057,6 +1105,34 @@
         "status": "stable",
         "docs": "/design/components/command",
         "import": "import { Command } from \"@revido-llc/kit\";"
+      }
+    },
+    "context-meter": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "context-meter",
+      "type": "registry:ui",
+      "title": "ContextMeter",
+      "description": "A small, labelled gauge for conversation context usage with warning and danger thresholds.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "meter",
+        "tooltip",
+        "model-picker"
+      ],
+      "files": [
+        {
+          "path": "components/context-meter.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/context-meter\nimport { ContextMeter } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ContextMeter value={12} label=\"21k left\" accessibleLabel=\"Context used\" tooltipText=\"3k used of 24k\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/context-meter",
+        "import": "import { ContextMeter } from \"@revido-llc/kit\";"
       }
     },
     "conversation": {
@@ -1755,7 +1831,7 @@
         {
           "path": "components/message.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message\nimport { Message } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" sentAt={message.sentAt} attachments={message.attachments}><p>Summarise the report and notes.</p></Message>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message\nimport { Message } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" attachments={message.attachments} onOpenAttachment={setPreviewItem}><p>Summarise the report and notes.</p></Message>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -1791,6 +1867,34 @@
         "status": "stable",
         "docs": "/design/components/meter",
         "import": "import { Meter } from \"@revido-llc/kit\";"
+      }
+    },
+    "model-picker": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "model-picker",
+      "type": "registry:ui",
+      "title": "ModelPicker",
+      "description": "A compact model choice with vendor groups, search and keyboard selection.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "popover",
+        "search-field",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/model-picker.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/model-picker\nimport { ModelPicker } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ModelPicker models={models} value={modelId} onChange={setModelId} defaultModel=\"sonnet\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/model-picker",
+        "import": "import { ModelPicker } from \"@revido-llc/kit\";"
       }
     },
     "notice": {

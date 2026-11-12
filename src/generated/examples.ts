@@ -6,6 +6,7 @@ import * as alertDialogExamples from "../components/alert-dialog/alert-dialog.ex
 import * as amountExamples from "../components/amount/amount.examples";
 import * as attachmentCardExamples from "../components/attachment/attachment-card.examples";
 import * as attachmentChipExamples from "../components/attachment/attachment.examples";
+import * as attachmentPreviewExamples from "../components/attachment/attachment-preview.examples";
 import * as authLayoutExamples from "../components/auth-layout/auth-layout.examples";
 import * as avatarExamples from "../components/avatar/avatar.examples";
 import * as badgeExamples from "../components/badge/badge.examples";
@@ -20,6 +21,7 @@ import * as checkboxExamples from "../components/checkbox/checkbox.examples";
 import * as colorPickerExamples from "../components/color-picker/color-picker.examples";
 import * as comboBoxExamples from "../components/combobox/combobox.examples";
 import * as commandExamples from "../components/command/command.examples";
+import * as contextMeterExamples from "../components/context-meter/context-meter.examples";
 import * as conversationExamples from "../components/conversation/conversation.examples";
 import * as conversationEmptyExamples from "../components/conversation-empty/conversation-empty.examples";
 import * as dataTableExamples from "../components/data-table/data-table.examples";
@@ -46,6 +48,7 @@ import * as listViewExamples from "../components/list-view/list-view.examples";
 import * as menuExamples from "../components/menu/menu.examples";
 import * as messageExamples from "../components/message/message.examples";
 import * as meterExamples from "../components/meter/meter.examples";
+import * as modelPickerExamples from "../components/model-picker/model-picker.examples";
 import * as noticeExamples from "../components/notice/notice.examples";
 import * as numberFieldExamples from "../components/number-field/number-field.examples";
 import * as optionExamples from "../components/option/option.examples";
@@ -112,6 +115,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "amount": amountExamples,
   "attachment-card": attachmentCardExamples,
   "attachment-chip": attachmentChipExamples,
+  "attachment-preview": attachmentPreviewExamples,
   "auth-layout": authLayoutExamples,
   "avatar": avatarExamples,
   "badge": badgeExamples,
@@ -126,6 +130,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "color-picker": colorPickerExamples,
   "combo-box": comboBoxExamples,
   "command": commandExamples,
+  "context-meter": contextMeterExamples,
   "conversation": conversationExamples,
   "conversation-empty": conversationEmptyExamples,
   "data-table": dataTableExamples,
@@ -152,6 +157,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "menu": menuExamples,
   "message": messageExamples,
   "meter": meterExamples,
+  "model-picker": modelPickerExamples,
   "notice": noticeExamples,
   "number-field": numberFieldExamples,
   "option": optionExamples,

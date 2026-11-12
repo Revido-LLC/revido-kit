@@ -19,6 +19,13 @@ function setClipboard(writeText?: (text: string) => Promise<void>) {
 const now = new Date("2026-11-11T12:00:00Z");
 
 describe("Message", () => {
+  it("passes opening sent attachments to the card", () => {
+    const onOpenAttachment = vi.fn();
+    const file = { id: "one", name: "notes.md", type: "text/markdown", size: 100 };
+    render(<Message from="user" attachments={[file]} onOpenAttachment={onOpenAttachment}>{null}</Message>);
+    fireEvent.click(screen.getByRole("button", { name: "Open notes.md" }));
+    expect(onOpenAttachment).toHaveBeenCalledExactlyOnceWith(file);
+  });
   it("places the user bubble, attachment list, and meta row in order", () => {
     const attachments = [{ id: "one", name: "report.pdf", type: "application/pdf", size: 1024, href: "/report.pdf" }];
     const { container } = render(<Message from="user" attachments={attachments} sentAt="2026-11-11T09:53:00Z" now={now} timeZone="UTC"><p>See attached.</p></Message>);
@@ -72,6 +79,37 @@ describe("Message", () => {
   it("accepts a custom assistant author", () => {
     render(<Message from="assistant" author="Rev"><p>Hello.</p></Message>);
     expect(screen.getByRole("article")).toHaveTextContent("Rev");
+  });
+
+  it("hides assistant identity without losing its accessible name or meta actions", () => {
+    const { container } = render(<Message from="assistant" identity="hidden" author="Rev" sentAt="2026-11-11T16:55:00Z" now={new Date("2026-11-11T17:00:00Z")} timeZone="UTC" origin="From Slack" copyText="Reply" actions={<button type="button">Retry</button>}><p>Reply</p></Message>);
+    const article = screen.getByRole("article", { name: "Rev, 4:55 PM" });
+    expect(article.querySelector('[data-slot="message-avatar"]')).toBeNull();
+    expect(article.querySelector('[data-slot="message-header"]')).toBeNull();
+    expect(screen.queryByText("Rev")).toBeNull();
+    expect(article.firstElementChild).toContainElement(container.querySelector('[data-slot="message-body"]'));
+    const meta = container.querySelector('[data-slot="message-meta"]') as HTMLElement;
+    expect(within(meta).getByText("From Slack")).toBeVisible();
+    expect(within(meta).getByRole("button", { name: "Copy" })).toBeInTheDocument();
+    expect(within(meta).getByRole("button", { name: "Retry" })).toBeInTheDocument();
+  });
+
+  it("keeps hidden continued replies flush left and preserves body, files, status, meta order", () => {
+    const { container } = render(<Message from="assistant" identity="hidden" continued status="failed" attachments={[{ id: "one", name: "notes.md", type: "text/markdown", size: 100 }]}><p>Partial.</p></Message>);
+    const article = screen.getByRole("article");
+    expect(article.querySelector('[data-slot="message-avatar"]')).toBeNull();
+    expect(article.querySelector('[data-slot="message-header"]')).toBeNull();
+    expect(Array.from(article.firstElementChild!.children).map((child) => child.getAttribute("data-slot"))).toEqual(["message-body", "attachment-list", "message-status", "message-meta"]);
+    expect(container.querySelector('[data-slot="message-status"]')).toHaveTextContent("This response did not finish.");
+  });
+
+  it("ignores hidden identity for user messages and keeps the shown assistant layout by default", () => {
+    const { rerender } = render(<Message from="user" identity="hidden" author="Rev"><p>Question</p></Message>);
+    expect(screen.getByRole("article")).toHaveAttribute("aria-label", "Rev");
+    expect(screen.getByText("Rev")).toHaveClass("sr-only");
+    rerender(<Message from="assistant" author="Rev"><p>Answer</p></Message>);
+    expect(screen.getByRole("article").querySelector('[data-slot="message-avatar"]')).toBeInTheDocument();
+    expect(screen.getByRole("article").querySelector('[data-slot="message-header"]')).toHaveTextContent("Rev");
   });
 
   it("omits the avatar column for null and renders a custom avatar inside it", () => {

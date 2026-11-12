@@ -1,0 +1,281 @@
+# ModelPicker
+
+> A compact model choice with vendor groups, search and keyboard selection.
+
+- Status: **beta**
+- Category: Forms
+- Import: `import { ModelPicker } from "@revido-llc/kit";`
+- Live docs: /design/components/model-picker
+
+Compact model choice for a conversation toolbar. Use when an application
+offers several models; a fixed model needs only a text label.
+
+## When to use
+
+- A conversation can switch between available AI models.
+
+## When not to use
+
+- Only one model is available; show its name as text.
+
+## Keyboard
+
+- Enter / Space — open
+- Arrow keys / type-ahead — find a model
+- Enter — select
+- Escape — close
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `models` (required) | `ModelOption[]` |  | Choices in display order. |
+| `onChange` (required) | `(id: string) => void` |  | Called with the selected model ID. |
+| `value` (required) | `string` |  | Selected model ID. |
+| `contextLabel` | `((amount: string) => string)` | `` (amount) => `${amount} context` `` | Formats the context line. Pass a translation for non-English UIs. |
+| `defaultLabel` | `string` | `"Default"` | Badge for the default model. Pass a translation for non-English UIs. |
+| `defaultModel` | `string` |  | Model ID marked as the default choice. |
+| `disabled` | `boolean` | `false` | Disables opening and selection. |
+| `emptyLabel` | `string` | `"No models match"` | Empty search result. Pass a translation for non-English UIs. |
+| `listLabel` | `string` | `"Models"` | Accessible name of the choice list. Pass a translation for non-English UIs. |
+| `loading` | `boolean` | `false` | Shows a skeleton inside the picker. |
+| `loadingLabel` | `string` | `"Loading models…"` | Loading status. Pass a translation for non-English UIs. |
+| `priceLabel` | `((input: string, output: string) => string)` | `` (input, output) => `$${input} / $${output} per M` `` | Formats the input/output prices. Pass a translation for non-English UIs. |
+| `searchLabel` | `string` | `"Search models"` | Search label and placeholder. Pass a translation for non-English UIs. |
+| `selectLabel` | `string` | `"Select model"` | Fallback when no value matches. Pass a translation for non-English UIs. |
+| `size` | `"sm" \| "md"` | `"sm"` | Small toolbar or standard trigger. |
+| `triggerLabel` | `((label: string) => string)` | `` (label) => `Model: ${label}` `` | Accessible trigger name. Pass a translation for non-English UIs. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+## Examples
+
+### Model choices
+
+Eight models across four vendors with search.
+
+```tsx
+<ModelPicker models={models} value={modelId} onChange={setModelId} defaultModel="sonnet" />
+```
+
+### Medium trigger
+
+The earlier 32px trigger remains available for roomier toolbars.
+
+```tsx
+<ModelPicker models={models} value={modelId} onChange={setModelId} size="md" />
+```
+
+### Different selection
+
+The selected model appears in the quiet trigger.
+
+```tsx
+<ModelPicker models={models} value="gemini" onChange={setModelId} />
+```
+
+### Loading
+
+A skeleton holds the menu while choices arrive.
+
+```tsx
+<ModelPicker models={models} value={modelId} onChange={setModelId} loading />
+```
+
+## Tokens
+
+- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+
+## Related
+
+- [Popover](/design/components/popover.md)
+- [SearchField](/design/components/search-field.md)
+- [Button](/design/components/button.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable application model ID."
+          },
+          "label": {
+            "type": "string",
+            "description": "Model name shown in the trigger and menu."
+          },
+          "vendor": {
+            "type": "string",
+            "description": "Vendor name used as the group heading."
+          },
+          "description": {
+            "type": "string",
+            "description": "Optional short explanation for the model."
+          },
+          "contextLength": {
+            "type": "number",
+            "description": "Maximum context window in tokens."
+          },
+          "pricing": {
+            "type": "object",
+            "properties": {
+              "inputPerMillion": {
+                "type": "number"
+              },
+              "outputPerMillion": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "inputPerMillion",
+              "outputPerMillion"
+            ],
+            "additionalProperties": false,
+            "description": "Prices in the application's display currency, per million tokens."
+          },
+          "badge": {
+            "type": "string",
+            "description": "Optional application-supplied badge text."
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "vendor"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Choices in display order."
+    },
+    "value": {
+      "type": "string",
+      "description": "Selected model ID."
+    },
+    "defaultModel": {
+      "type": "string",
+      "description": "Model ID marked as the default choice."
+    },
+    "loading": {
+      "type": "boolean",
+      "description": "Shows a skeleton inside the picker.",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Disables opening and selection.",
+      "default": false
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md"
+      ],
+      "description": "Small toolbar or standard trigger.",
+      "default": "sm"
+    },
+    "triggerLabel": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Accessible trigger name. Pass a translation for non-English UIs."
+    },
+    "selectLabel": {
+      "type": "string",
+      "description": "Fallback when no value matches. Pass a translation for non-English UIs.",
+      "default": "Select model"
+    },
+    "searchLabel": {
+      "type": "string",
+      "description": "Search label and placeholder. Pass a translation for non-English UIs.",
+      "default": "Search models"
+    },
+    "emptyLabel": {
+      "type": "string",
+      "description": "Empty search result. Pass a translation for non-English UIs.",
+      "default": "No models match"
+    },
+    "loadingLabel": {
+      "type": "string",
+      "description": "Loading status. Pass a translation for non-English UIs.",
+      "default": "Loading models…"
+    },
+    "defaultLabel": {
+      "type": "string",
+      "description": "Badge for the default model. Pass a translation for non-English UIs.",
+      "default": "Default"
+    },
+    "contextLabel": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Formats the context line. Pass a translation for non-English UIs."
+    },
+    "priceLabel": {
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Formats the input/output prices. Pass a translation for non-English UIs."
+    },
+    "listLabel": {
+      "type": "string",
+      "description": "Accessible name of the choice list. Pass a translation for non-English UIs.",
+      "default": "Models"
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "models",
+    "value"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onChange",
+    "payload": {
+      "type": "string"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `model-picker/model-choices` — Eight models across four vendors with search. (documented: Prop models is not a literal or binding.)
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `triggerLabel` — Function/render prop requires application code; it is not a literal or binding.
+- `contextLabel` — Function/render prop requires application code; it is not a literal or binding.
+- `priceLabel` — Function/render prop requires application code; it is not a literal or binding.

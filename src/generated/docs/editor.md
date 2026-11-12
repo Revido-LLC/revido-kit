@@ -160,7 +160,17 @@ import { Editor } from "@revido-llc/kit/editor";
 
 ```tsx
 import { EditorComposer } from "@revido-llc/kit/editor";
-<EditorComposer aria-label="Comment" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly />, right: <Send /> }} />
+<EditorComposer aria-label="Comment" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly /> }} />
+```
+
+### Chat composer with model and context
+
+A calm empty composer with model selection and a context ring in its toolbar.
+
+```tsx
+import { EditorComposer } from "@revido-llc/kit/editor";
+import { ModelPicker, ContextMeter } from "@revido-llc/kit";
+<EditorComposer aria-label="Message" onSubmit={send} attachAction={{ onFiles: addFiles }} footer={{ left: <ModelPicker models={models} value={modelId} onChange={setModelId} />, right: <ContextMeter value={usage} label="Context used" tooltipText={usageText} /> }} />
 ```
 
 ### Raised page composer
@@ -183,7 +193,7 @@ import { EditorComposer } from "@revido-llc/kit/editor";
 
 ### Compact record comment
 
-Rest, focus, retained draft and dark states. One centred 20px line on a subtle sunken surface; the ghost send becomes primary for content, and focus reveals tools beneath it.
+Rest, focus, retained draft and dark states in a compact side panel shell.
 
 ```tsx
 import { EditorComposer } from "@revido-llc/kit/editor";

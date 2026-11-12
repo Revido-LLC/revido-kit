@@ -29,6 +29,8 @@ A sent file card or image thumbnail. Use below message text; draft uploads use A
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `item` (required) | `AttachmentItem` |  | Sent file represented by this card or thumbnail. |
+| `onOpen` | `((item: AttachmentItem) => void)` |  | Open this file in an application-owned preview. |
+| `openLabel` | `string` | `` `Open ${item.name}` `` | Accessible action name. Pass a translation for non-English UIs. |
 | `typeLabel` | `string` | `derived from the MIME type and extension` | File kind shown alongside the size. Pass a translation for non-English UIs. |
 | `className` | `string` |  |  |
 
@@ -52,10 +54,18 @@ The card keeps the extension visible and reads the file kind before its size.
 
 ### Image thumbnail
 
-A preview URL shows a 96px named image instead of a file card.
+An image preview URL shows a named thumbnail instead of a file card.
 
 ```tsx
 <AttachmentCard item={{ id: "image", name: "sketch.svg", type: "image/svg+xml", size: 2048, previewUrl: file.previewUrl }} />
+```
+
+### Opening card
+
+A preview callback turns the whole card into a named button.
+
+```tsx
+<AttachmentCard item={file} onOpen={setPreviewItem} />
 ```
 
 ### Unlinked file
@@ -135,7 +145,7 @@ A sent file without a URL remains focusable text.
         },
         "previewUrl": {
           "type": "string",
-          "description": "Optional image preview URL for a sent message thumbnail."
+          "description": "Optional image preview URL for a sent card or composer chip."
         }
       },
       "required": [
@@ -150,6 +160,10 @@ A sent file without a URL remains focusable text.
     "typeLabel": {
       "type": "string",
       "description": "File kind shown alongside the size. Pass a translation for non-English UIs."
+    },
+    "openLabel": {
+      "type": "string",
+      "description": "Accessible action name. Pass a translation for non-English UIs."
     },
     "className": {
       "type": "string"
@@ -166,6 +180,69 @@ A sent file without a URL remains focusable text.
 }
 ```
 
+### Events
+
+```json
+[
+  {
+    "name": "onOpen",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable identity for list actions."
+        },
+        "name": {
+          "type": "string",
+          "description": "File name shown in the chip."
+        },
+        "type": {
+          "type": "string",
+          "description": "MIME type, used for the icon and the accessible description."
+        },
+        "size": {
+          "type": "number",
+          "description": "Bytes."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "uploading",
+            "ready",
+            "error"
+          ],
+          "description": "`uploading` shows progress; `error` shows `error` text and a retry if `onRetry` is given."
+        },
+        "progress": {
+          "type": "number",
+          "description": "0–100 while uploading."
+        },
+        "error": {
+          "type": "string",
+          "description": "Explanation of an upload failure."
+        },
+        "href": {
+          "type": "string",
+          "description": "Optional link to open or download the file (sent messages)."
+        },
+        "previewUrl": {
+          "type": "string",
+          "description": "Optional image preview URL for a sent card or composer chip."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "size"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
+```
+
 ## Candidates
 
 - `attachment-card/pdf-link` — A type tile, middle-truncated name, and size form one accessible download link.
@@ -175,4 +252,5 @@ A sent file without a URL remains focusable text.
 ## Unsupported props
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.

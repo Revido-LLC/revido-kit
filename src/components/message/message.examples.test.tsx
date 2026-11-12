@@ -20,7 +20,8 @@ describe("Message examples", () => {
   });
 
   it("renders its playground with default controls", () => {
-    const { container } = render(<>{meta.playground!({ from: meta.controls!.from.default, status: meta.controls!.status.default }, () => {})}</>);
+    const values = Object.fromEntries(Object.entries(meta.controls!).map(([key, control]) => [key, control.default]));
+    const { container } = render(<>{meta.playground!(values as never, () => {})}</>);
     expect(container.querySelector('[data-slot="message"]')).toBeInTheDocument();
   });
 

@@ -16,6 +16,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 ## AttachmentCard
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 
 ## AttachmentChip
@@ -23,6 +24,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `onRemove` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 
 ## AttachmentList
@@ -30,8 +32,20 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `onRemove` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
+- `openLabel` — Function/render prop requires application code; it is not a literal or binding.
 - `moreLabel` — Function/render prop requires application code; it is not a literal or binding.
 - `typeLabel` — Function/render prop requires application code; it is not a literal or binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
+## AttachmentPreview
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `content.onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onNavigate` — Event handlers are not settable props; use component events/actions with an app binding.
+- `positionLabel` — Function/render prop requires application code; it is not a literal or binding.
+- `sheetLabel` — Function/render prop requires application code; it is not a literal or binding.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 
 ## AuthLayout
@@ -217,6 +231,11 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `onSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `children` — Function/render prop requires application code; it is not a literal or binding.
 
+## ContextMeter
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
 ## Conversation
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
@@ -382,7 +401,9 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `stopAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
 - `attachments.onRemove` — Event handlers are not settable props; use component events/actions with an app binding.
 - `attachments.onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenAttachment` — Event handlers are not settable props; use component events/actions with an app binding.
 - `attachAction.onFiles` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `onChange.payload.json.content[].attrs.*` — unknown has no JSON value contract.
 - `onChange.payload.json.content[].content` — Recursive type requires a bounded app schema.
 - `onChange.payload.json.content[].marks[].attrs.*` — unknown has no JSON value contract.
@@ -641,6 +662,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `now` — Date is a runtime object, not a JSON object.
 - `copyText` — Function/render prop requires application code; it is not a literal or binding.
+- `onOpenAttachment` — Event handlers are not settable props; use component events/actions with an app binding.
 - `moreAttachmentsLabel` — Function/render prop requires application code; it is not a literal or binding.
 - `attachmentTypeLabel` — Function/render prop requires application code; it is not a literal or binding.
 
@@ -663,6 +685,15 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `valueFormat` — Function/render prop requires application code; it is not a literal or binding.
 - `valueOfLabel` — Function/render prop requires application code; it is not a literal or binding.
+
+## ModelPicker
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `triggerLabel` — Function/render prop requires application code; it is not a literal or binding.
+- `contextLabel` — Function/render prop requires application code; it is not a literal or binding.
+- `priceLabel` — Function/render prop requires application code; it is not a literal or binding.
 
 ## Notice
 

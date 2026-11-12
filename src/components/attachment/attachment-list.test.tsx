@@ -5,6 +5,13 @@ import { AttachmentList } from "./attachment-list";
 
 afterEach(cleanup);
 describe("AttachmentList", () => {
+  it("passes the open action to each card", () => {
+    const onOpen = vi.fn();
+    const items = [{ id: "one", name: "notes.md", type: "text/markdown", size: 5 }];
+    render(<AttachmentList items={items} variant="card" onOpen={onOpen} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open notes.md" }));
+    expect(onOpen).toHaveBeenCalledExactlyOnceWith(items[0]);
+  });
   it("renders nothing for an empty list", () => {
     const { container } = render(<AttachmentList items={[]} />);
     expect(container).toBeEmptyDOMElement();

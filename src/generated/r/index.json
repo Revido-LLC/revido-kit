@@ -28,6 +28,12 @@
       "description": "Compact draft chips and sent file cards with type and size."
     },
     {
+      "name": "attachment-preview",
+      "type": "registry:ui",
+      "title": "AttachmentPreview",
+      "description": "A focused dialog that previews app-supplied file content from a conversation attachment."
+    },
+    {
       "name": "auth-layout",
       "type": "registry:ui",
       "title": "AuthLayout",
@@ -110,6 +116,12 @@
       "type": "registry:ui",
       "title": "Command",
       "description": "Searchable action list (cmdk) and the ⌘K palette (CommandDialog)."
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:ui",
+      "title": "ContextMeter",
+      "description": "A small, labelled gauge for conversation context usage with warning and danger thresholds."
     },
     {
       "name": "conversation",
@@ -266,6 +278,12 @@
       "type": "registry:ui",
       "title": "Meter",
       "description": "Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns."
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:ui",
+      "title": "ModelPicker",
+      "description": "A compact model choice with vendor groups, search and keyboard selection."
     },
     {
       "name": "notice",

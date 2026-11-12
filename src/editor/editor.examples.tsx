@@ -1,11 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Send, Lock, Users, FileText, CircleDot, FolderKanban } from "lucide-react";
+import { Lock, Users, FileText, CircleDot, FolderKanban } from "lucide-react";
 import { Avatar } from "../components/avatar/avatar";
 import { Badge } from "../components/badge/badge";
 import { Button } from "../components/button/button";
 import { Switch } from "../components/switch/switch";
+import { ModelPicker } from "../components/model-picker/model-picker";
+import { ContextMeter } from "../components/context-meter/context-meter";
 import { defineExamples } from "../lib/examples";
 import {
   Editor,
@@ -204,7 +206,7 @@ function CommentExample({ compact = false, label = "Comment", initialDraft = "",
         sources={allSources}
         onUploadImage={uploadDemoImage}
         storageKey="kit-editor-example-height"
-        sendAction={compact ? { onPress: submit } : undefined}
+        sendAction={compact ? { onPress: submit, label: "Send comment" } : undefined}
         footer={{
           left: (
             <span className="flex items-center gap-1 text-xs text-foreground-tertiary">
@@ -212,12 +214,6 @@ function CommentExample({ compact = false, label = "Comment", initialDraft = "",
               Internal only
             </span>
           ),
-          right: !compact ? (
-            <Button size={compact ? "icon-sm" : "sm"} aria-label="Send comment" onPress={submit}>
-              <Send aria-hidden />
-              {!compact ? "Send" : null}
-            </Button>
-          ) : undefined,
         }}
       />
       {sent ? (
@@ -234,6 +230,14 @@ function CompactCommentStates() {
     <div className="space-y-2"><p className="text-xs text-foreground-tertiary">Draft · stays expanded after blur</p><CommentExample compact label="Draft comment" initialDraft="Ready for review" /></div>
     <div className="dark space-y-2 rounded-card bg-popover p-4 text-foreground"><p className="text-xs text-foreground-tertiary">Dark · same semantic surfaces</p><CommentExample compact label="Dark comment" /></div>
   </div>;
+}
+
+function ChatComposerExample() {
+  const [model, setModel] = useState("sonnet");
+  return <EditorComposer aria-label="Message" placeholder="Ask anything…" attachAction={{ onFiles: () => {}, multiple: true }} onSubmit={() => {}} footer={{
+    left: <ModelPicker models={[{ id: "sonnet", label: "Claude Sonnet", vendor: "Anthropic", contextLength: 200000 }, { id: "opus", label: "Claude Opus", vendor: "Anthropic", contextLength: 200000 }, { id: "gpt", label: "GPT", vendor: "OpenAI", contextLength: 128000 }]} value={model} onChange={setModel} defaultModel="sonnet" size="sm" />,
+    right: <ContextMeter value={42} label="Context used" tooltipText="~10k used of 24k" />,
+  }} />;
 }
 const editorExamples = defineExamples(
   {
@@ -370,7 +374,13 @@ const editorExamples = defineExamples(
     {
       name: "Comment composer",
       render: () => <CommentExample />,
-      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Comment" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly />, right: <Send /> }} />',
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Comment" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly /> }} />',
+    },
+    {
+      name: "Chat composer with model and context",
+      description: "A calm empty composer with model selection and a context ring in its toolbar.",
+      render: () => <ChatComposerExample />,
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\nimport { ModelPicker, ContextMeter } from "@revido-llc/kit";\n<EditorComposer aria-label="Message" onSubmit={send} attachAction={{ onFiles: addFiles }} footer={{ left: <ModelPicker models={models} value={modelId} onChange={setModelId} />, right: <ContextMeter value={usage} label="Context used" tooltipText={usageText} /> }} />',
     },
     {
       name: "Raised page composer",
@@ -386,7 +396,7 @@ const editorExamples = defineExamples(
     },
     {
       name: "Compact record comment",
-      description: "Rest, focus, retained draft and dark states. One centred 20px line on a subtle sunken surface; the ghost send becomes primary for content, and focus reveals tools beneath it.",
+      description: "Rest, focus, retained draft and dark states in a compact side panel shell.",
       render: () => <CompactCommentStates />,
       code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer size="compact" aria-label="Comment" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} sendAction={{ onPress: send, loading: sending }} storageKey="record-comment-height" footer={{ left: <InternalOnly /> }} />',
     },

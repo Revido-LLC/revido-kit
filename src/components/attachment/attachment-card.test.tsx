@@ -1,11 +1,27 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { AttachmentCard } from "./attachment-card";
 
 afterEach(cleanup);
 
 describe("AttachmentCard", () => {
+  it("opens a file through a named button only when onOpen is given", () => {
+    const item = { id: "one", name: "q4-notes.md", type: "text/markdown", size: 100, href: "/notes.md" };
+    const onOpen = vi.fn();
+    const { rerender } = render(<AttachmentCard item={item} onOpen={onOpen} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open q4-notes.md" }));
+    expect(onOpen).toHaveBeenCalledExactlyOnceWith(item);
+    rerender(<AttachmentCard item={{ ...item, href: undefined }} />);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("falls back to the file card when a thumbnail fails", () => {
+    const { container } = render(<AttachmentCard item={{ id: "photo", name: "broken.png", type: "image/png", size: 5, previewUrl: "/broken.png" }} />);
+    fireEvent.error(screen.getByRole("img", { name: "broken.png" }));
+    expect(container.querySelector('[data-slot="attachment-thumbnail"]')).toBeNull();
+    expect(container.querySelector('[data-slot="attachment-detail"]')).toHaveTextContent("Image · 5 B");
+  });
   it("preserves the extension in a middle-truncated name and shows type and size", () => {
     const { container } = render(<AttachmentCard item={{ id: "one", name: "very-long-name-for-a-document-name.md", type: "text/markdown", size: 100 }} />);
     const card = container.querySelector('[data-slot="attachment-card"]')!;

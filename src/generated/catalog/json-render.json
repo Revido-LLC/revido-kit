@@ -285,7 +285,7 @@
               },
               "previewUrl": {
                 "type": "string",
-                "description": "Optional image preview URL for a sent message thumbnail."
+                "description": "Optional image preview URL for a sent card or composer chip."
               }
             },
             "required": [
@@ -300,6 +300,10 @@
           "typeLabel": {
             "type": "string",
             "description": "File kind shown alongside the size. Pass a translation for non-English UIs."
+          },
+          "openLabel": {
+            "type": "string",
+            "description": "Accessible action name. Pass a translation for non-English UIs."
           },
           "className": {
             "type": "string"
@@ -316,7 +320,9 @@
       },
       "slots": [],
       "description": "A sent file card with a type and size, or a thumbnail when an image preview is available.",
-      "events": []
+      "events": [
+        "onOpen"
+      ]
     },
     "AttachmentChip": {
       "props": {
@@ -364,7 +370,7 @@
               },
               "previewUrl": {
                 "type": "string",
-                "description": "Optional image preview URL for a sent message thumbnail."
+                "description": "Optional image preview URL for a sent card or composer chip."
               }
             },
             "required": [
@@ -375,6 +381,10 @@
             ],
             "additionalProperties": false,
             "description": "File represented by this chip."
+          },
+          "openLabel": {
+            "type": "string",
+            "description": "Accessible open name. Pass a translation for non-English UIs."
           },
           "removeLabel": {
             "type": "string",
@@ -406,7 +416,8 @@
       "description": "Compact draft chips and sent file cards with type and size.",
       "events": [
         "onRemove",
-        "onRetry"
+        "onRetry",
+        "onOpen"
       ]
     },
     "AttachmentList": {
@@ -457,7 +468,7 @@
                 },
                 "previewUrl": {
                   "type": "string",
-                  "description": "Optional image preview URL for a sent message thumbnail."
+                  "description": "Optional image preview URL for a sent card or composer chip."
                 }
               },
               "required": [
@@ -469,6 +480,10 @@
               "additionalProperties": false
             },
             "description": "Files in display order. An empty list renders nothing."
+          },
+          "openLabel": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Accessible open name for each item. Pass a translation for non-English UIs."
           },
           "variant": {
             "type": "string",
@@ -518,7 +533,348 @@
       "description": "A wrapping row of draft chips or sent file cards. Use chips beneath a composer and cards below message text.",
       "events": [
         "onRemove",
-        "onRetry"
+        "onRetry",
+        "onOpen"
+      ]
+    },
+    "AttachmentPreview": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/shared1"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "File being previewed. `null` closes the dialog."
+          },
+          "content": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "loading"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "image"
+                  },
+                  "src": {
+                    "type": "string"
+                  },
+                  "alt": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "src"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "pdf"
+                  },
+                  "src": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "src"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "text"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "plain",
+                      "markdown"
+                    ]
+                  },
+                  "truncated": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "table"
+                  },
+                  "sheets": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "columns": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "columns",
+                        "rows"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "truncated": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "sheets"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "unavailable"
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "error"
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "message"
+                ],
+                "additionalProperties": false
+              }
+            ],
+            "description": "App-supplied file contents or loading/error state."
+          },
+          "downloadHref": {
+            "type": "string",
+            "description": "Download destination, when available."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/shared1"
+            },
+            "description": "Files in navigation order."
+          },
+          "typeLabel": {
+            "type": "string",
+            "description": "File type text. Pass a translation for non-English UIs."
+          },
+          "downloadLabel": {
+            "type": "string",
+            "description": "Download action text. Pass a translation for non-English UIs.",
+            "default": "Download"
+          },
+          "closeLabel": {
+            "type": "string",
+            "description": "Close action name. Pass a translation for non-English UIs.",
+            "default": "Close"
+          },
+          "openInNewTabLabel": {
+            "type": "string",
+            "description": "PDF fallback link. Pass a translation for non-English UIs.",
+            "default": "Open in new tab"
+          },
+          "loadingLabel": {
+            "type": "string",
+            "description": "Loading region name. Pass a translation for non-English UIs.",
+            "default": "Loading preview"
+          },
+          "unavailableLabel": {
+            "type": "string",
+            "description": "Unavailable heading. Pass a translation for non-English UIs.",
+            "default": "Preview unavailable"
+          },
+          "errorLabel": {
+            "type": "string",
+            "description": "Error heading. Pass a translation for non-English UIs.",
+            "default": "Could not preview this file"
+          },
+          "retryLabel": {
+            "type": "string",
+            "description": "Retry action text. Pass a translation for non-English UIs.",
+            "default": "Retry"
+          },
+          "truncatedLabel": {
+            "type": "string",
+            "description": "Truncation note. Pass a translation for non-English UIs.",
+            "default": "Showing the first part of this file."
+          },
+          "previousLabel": {
+            "type": "string",
+            "description": "Previous file action. Pass a translation for non-English UIs.",
+            "default": "Previous file"
+          },
+          "nextLabel": {
+            "type": "string",
+            "description": "Next file action. Pass a translation for non-English UIs.",
+            "default": "Next file"
+          },
+          "positionLabel": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Current position label. Pass a translation for non-English UIs."
+          },
+          "sheetLabel": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Sheet tab name for unnamed sheets. Pass a translation for non-English UIs."
+          },
+          "sheetsLabel": {
+            "type": "string",
+            "description": "Accessible sheet tab row name. Pass a translation for non-English UIs.",
+            "default": "Sheets"
+          },
+          "children": {
+            "x-kit": "node"
+          },
+          "className": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "item",
+          "content"
+        ],
+        "definitions": {
+          "shared2": {
+            "type": "string",
+            "enum": [
+              "uploading",
+              "ready",
+              "error"
+            ],
+            "description": "`uploading` shows progress; `error` shows `error` text and a retry if `onRetry` is given."
+          },
+          "shared1": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable identity for list actions."
+              },
+              "name": {
+                "type": "string",
+                "description": "File name shown in the chip."
+              },
+              "type": {
+                "type": "string",
+                "description": "MIME type, used for the icon and the accessible description."
+              },
+              "size": {
+                "type": "number",
+                "description": "Bytes."
+              },
+              "status": {
+                "$ref": "#/definitions/shared2"
+              },
+              "progress": {
+                "type": "number",
+                "description": "0–100 while uploading."
+              },
+              "error": {
+                "type": "string",
+                "description": "Explanation of an upload failure."
+              },
+              "href": {
+                "type": "string",
+                "description": "Optional link to open or download the file (sent messages)."
+              },
+              "previewUrl": {
+                "type": "string",
+                "description": "Optional image preview URL for a sent card or composer chip."
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "type",
+              "size"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "A focused dialog that previews app-supplied file content from a conversation attachment.",
+      "events": [
+        "onOpenChange",
+        "onNavigate"
       ]
     },
     "AuthLayout": {
@@ -3056,6 +3412,62 @@
         "onClose",
         "onSelectionChange"
       ]
+    },
+    "ContextMeter": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Percent of context used, from 0 to 100; null means unknown."
+          },
+          "label": {
+            "type": "string",
+            "description": "Optional short text beside the ring, such as \"21k left\"."
+          },
+          "accessibleLabel": {
+            "type": "string",
+            "description": "Screen reader name for the progressbar. Pass a translation for non-English UIs.",
+            "default": "Context used"
+          },
+          "tooltipText": {
+            "type": "string",
+            "description": "Text supplied by the application for the tooltip."
+          },
+          "loading": {
+            "type": "boolean",
+            "description": "Show a static track and estimating text while usage is being calculated.",
+            "default": false
+          },
+          "estimatingLabel": {
+            "type": "string",
+            "description": "Unknown-value text. Pass a translation for non-English UIs.",
+            "default": "Estimating…"
+          },
+          "className": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "value",
+          "tooltipText"
+        ]
+      },
+      "slots": [],
+      "description": "A small, labelled gauge for conversation context usage with warning and danger thresholds.",
+      "events": []
     },
     "Conversation": {
       "props": {
@@ -5859,7 +6271,8 @@
                 "x-kit": "node"
               }
             },
-            "additionalProperties": false
+            "additionalProperties": false,
+            "description": "Toolbar slots for model choice and context usage."
           },
           "sendAction": {
             "type": "object",
@@ -5875,7 +6288,7 @@
               }
             },
             "additionalProperties": false,
-            "description": "Kit-owned send affordance: quiet and focusable while empty, primary once a draft can be sent."
+            "description": "Send action. The button also calls `onSubmit` when this is omitted."
           },
           "stopAction": {
             "type": "object",
@@ -5888,7 +6301,7 @@
               }
             },
             "additionalProperties": false,
-            "description": "Replaces the send button while a response can be stopped: a quiet square button.\nTakes precedence over `sendAction` and `footer.right`. Remove it when there is nothing to stop."
+            "description": "Replaces the send button while a response can be stopped.\nTakes precedence over `sendAction`. Remove it when there is nothing to stop."
           },
           "attachments": {
             "type": "object",
@@ -5937,7 +6350,7 @@
                     },
                     "previewUrl": {
                       "type": "string",
-                      "description": "Optional image preview URL for a sent message thumbnail."
+                      "description": "Optional image preview URL for a sent card or composer chip."
                     }
                   },
                   "required": [
@@ -5955,7 +6368,7 @@
               "items"
             ],
             "additionalProperties": false,
-            "description": "Files attached to the draft, shown above the footer. Removing one calls `onRemove`."
+            "description": "Files attached to the draft, shown above the editor. Removing one calls `onRemove`."
           },
           "attachAction": {
             "type": "object",
@@ -5978,7 +6391,7 @@
               }
             },
             "additionalProperties": false,
-            "description": "Shows a Paperclip button in the footer that opens a file picker; `accept` is passed to the input."
+            "description": "Shows a Plus button in the footer that opens a file picker; `accept` is passed to the input."
           },
           "size": {
             "type": "string",
@@ -5986,7 +6399,7 @@
               "default",
               "compact"
             ],
-            "description": "Compact rests on one line with its send action inline; tools and resize appear while editing.",
+            "description": "Compact uses smaller padding and a 28px send button.",
             "default": "default"
           },
           "elevation": {
@@ -5995,24 +6408,42 @@
               "flat",
               "raised"
             ],
-            "description": "`raised` adds the Kit card shadow for a full-page chat composer floating over the conversation.",
+            "description": "`raised` deepens the resting shadow for a full-page composer.",
             "default": "flat"
           },
           "hasDraft": {
             "type": "boolean",
-            "description": "Keep tools visible for a draft outside the document, such as queued attachments.",
+            "description": "Keep the compact editor expanded for a draft outside the document.",
             "default": false
           },
           "storageKey": {
-            "type": "string"
+            "type": "string",
+            "description": "Persists a resized editor height under this key."
           },
           "minHeight": {
             "type": "number",
+            "description": "Minimum expanded editor height in CSS pixels.",
             "default": 64
           },
           "maxHeight": {
             "type": "number",
+            "description": "Maximum expanded editor height in CSS pixels.",
             "default": 480
+          },
+          "sendLabel": {
+            "type": "string",
+            "description": "Accessible send name. Pass a translation for non-English UIs.",
+            "default": "Send"
+          },
+          "dropLabel": {
+            "type": "string",
+            "description": "Polite drag overlay. Pass a translation for non-English UIs.",
+            "default": "Drop files to attach"
+          },
+          "resizeLabel": {
+            "type": "string",
+            "description": "Resize handle name. Pass a translation for non-English UIs.",
+            "default": "Resize composer"
           },
           "value": {
             "$schema": "http://json-schema.org/draft-07/schema#",
@@ -6942,8 +7373,9 @@
         }
       },
       "slots": [],
-      "description": "Comment editor with persisted resize. Compact comments expand for focus or a draft; documents use the default size.",
+      "description": "Roomy conversation input with persisted resize, attachments and toolbar slots. Use for messages and comments; use Editor for document editing.",
       "events": [
+        "onOpenAttachment",
         "onChange",
         "onUploadImage",
         "onUploadVideo",
@@ -11085,7 +11517,7 @@
               "user",
               "assistant"
             ],
-            "description": "Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left with a mark and a name."
+            "description": "Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left."
           },
           "children": {
             "x-kit": "node",
@@ -11093,8 +11525,17 @@
           },
           "author": {
             "type": "string",
-            "description": "Name shown above an assistant message and read to screen readers for a user message. Pass a translation for non-English UIs.",
+            "description": "Name shown above a visible-identity assistant message and included in the article's accessible name. Pass a translation for non-English UIs.",
             "default": "Assistant"
+          },
+          "identity": {
+            "type": "string",
+            "enum": [
+              "shown",
+              "hidden"
+            ],
+            "description": "Show the assistant mark and visible author, or start its body flush left. Ignored for user messages.",
+            "default": "shown"
           },
           "avatar": {
             "x-kit": "node",
@@ -11118,7 +11559,7 @@
           },
           "continued": {
             "type": "boolean",
-            "description": "Follows another message from the same author: the mark is hidden but keeps its column, and the name is only read by screen readers.",
+            "description": "Follows another message from the same author: when identity is shown, the mark is hidden but keeps its column, and the name is only read by screen readers.",
             "default": false
           },
           "status": {
@@ -11201,7 +11642,7 @@
                 },
                 "previewUrl": {
                   "type": "string",
-                  "description": "Optional image preview URL for a sent message thumbnail."
+                  "description": "Optional image preview URL for a sent card or composer chip."
                 }
               },
               "required": [
@@ -11248,7 +11689,9 @@
         "actions"
       ],
       "description": "A conversation turn with text, sent file cards, and a consistent time and actions row.",
-      "events": []
+      "events": [
+        "onOpenAttachment"
+      ]
     },
     "MessageCopyButton": {
       "props": {
@@ -11560,6 +12003,160 @@
       ],
       "description": "Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns.",
       "events": []
+    },
+    "ModelPicker": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Stable application model ID."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Model name shown in the trigger and menu."
+                },
+                "vendor": {
+                  "type": "string",
+                  "description": "Vendor name used as the group heading."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Optional short explanation for the model."
+                },
+                "contextLength": {
+                  "type": "number",
+                  "description": "Maximum context window in tokens."
+                },
+                "pricing": {
+                  "type": "object",
+                  "properties": {
+                    "inputPerMillion": {
+                      "type": "number"
+                    },
+                    "outputPerMillion": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "inputPerMillion",
+                    "outputPerMillion"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Prices in the application's display currency, per million tokens."
+                },
+                "badge": {
+                  "type": "string",
+                  "description": "Optional application-supplied badge text."
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "vendor"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Choices in display order."
+          },
+          "value": {
+            "type": "string",
+            "description": "Selected model ID."
+          },
+          "defaultModel": {
+            "type": "string",
+            "description": "Model ID marked as the default choice."
+          },
+          "loading": {
+            "type": "boolean",
+            "description": "Shows a skeleton inside the picker.",
+            "default": false
+          },
+          "disabled": {
+            "type": "boolean",
+            "description": "Disables opening and selection.",
+            "default": false
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md"
+            ],
+            "description": "Small toolbar or standard trigger.",
+            "default": "sm"
+          },
+          "triggerLabel": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Accessible trigger name. Pass a translation for non-English UIs."
+          },
+          "selectLabel": {
+            "type": "string",
+            "description": "Fallback when no value matches. Pass a translation for non-English UIs.",
+            "default": "Select model"
+          },
+          "searchLabel": {
+            "type": "string",
+            "description": "Search label and placeholder. Pass a translation for non-English UIs.",
+            "default": "Search models"
+          },
+          "emptyLabel": {
+            "type": "string",
+            "description": "Empty search result. Pass a translation for non-English UIs.",
+            "default": "No models match"
+          },
+          "loadingLabel": {
+            "type": "string",
+            "description": "Loading status. Pass a translation for non-English UIs.",
+            "default": "Loading models…"
+          },
+          "defaultLabel": {
+            "type": "string",
+            "description": "Badge for the default model. Pass a translation for non-English UIs.",
+            "default": "Default"
+          },
+          "contextLabel": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Formats the context line. Pass a translation for non-English UIs."
+          },
+          "priceLabel": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Formats the input/output prices. Pass a translation for non-English UIs."
+          },
+          "listLabel": {
+            "type": "string",
+            "description": "Accessible name of the choice list. Pass a translation for non-English UIs.",
+            "default": "Models"
+          },
+          "children": {
+            "x-kit": "node"
+          },
+          "className": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "models",
+          "value"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "A compact model choice with vendor groups, search and keyboard selection.",
+      "events": [
+        "onChange"
+      ]
     },
     "Notice": {
       "props": {
@@ -25773,6 +26370,85 @@
             "props": {
               "id": "open",
               "children": "Open"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "context-meter/room-to-work",
+      "description": "Primary arc with a visible track even at low usage.",
+      "spec": {
+        "kitVersion": "0.3.2",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ContextMeter",
+            "props": {
+              "value": 12,
+              "label": "21k left",
+              "accessibleLabel": "Context used",
+              "tooltipText": "3k used of 24k"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "context-meter/approaching-limit",
+      "description": "Warning begins at 80 percent.",
+      "spec": {
+        "kitVersion": "0.3.2",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ContextMeter",
+            "props": {
+              "value": 80,
+              "label": "5k left",
+              "accessibleLabel": "Context used",
+              "tooltipText": "19.2k used of 24k"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "context-meter/nearly-full",
+      "description": "Danger begins at 95 percent.",
+      "spec": {
+        "kitVersion": "0.3.2",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ContextMeter",
+            "props": {
+              "value": 96,
+              "label": "1k left",
+              "accessibleLabel": "Context used",
+              "tooltipText": "23k used of 24k"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "context-meter/estimating",
+      "description": "Unknown usage while the app calculates it.",
+      "spec": {
+        "kitVersion": "0.3.2",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ContextMeter",
+            "props": {
+              "value": null,
+              "loading": true,
+              "tooltipText": ""
             }
           }
         }

@@ -64,6 +64,8 @@ export * from "./disclosure";
 export * from "./property";
 export * from "./progress-pill";
 export * from "./meter";
+export * from "./context-meter";
+export * from "./model-picker";
 export * from "./icon";
 export * from "./split-button";
 export * from "./record-drawer";

@@ -3,6 +3,7 @@ import { AlertDialog } from "../components/alert-dialog/alert-dialog";
 import { AttachmentChip } from "../components/attachment/attachment-chip";
 import { AttachmentCard } from "../components/attachment/attachment-card";
 import { AttachmentList } from "../components/attachment/attachment-list";
+import { AttachmentPreview } from "../components/attachment/attachment-preview";
 import { AuthLayout } from "../components/auth-layout/auth-layout";
 import { Amount } from "../components/amount/amount";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../components/avatar/avatar";
@@ -47,6 +48,8 @@ import { Link } from "../components/link/link";
 import { ListRow, ListRowGroup, ListView } from "../components/list-view/list-view";
 import { ContextMenu, Menu, MenuItem, MenuSection, MenuSeparator, MenuTrigger, SubmenuTrigger } from "../components/menu/menu";
 import { Meter } from "../components/meter/meter";
+import { ContextMeter } from "../components/context-meter/context-meter";
+import { ModelPicker } from "../components/model-picker/model-picker";
 import { NumberField } from "../components/number-field/number-field";
 import { OptionItemContent, OptionLeadingContent, PriorityIcon } from "../components/option/option-item-content";
 import { PageBar } from "../components/page/page-bar";
@@ -110,7 +113,7 @@ export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>
 
 /** Explicit Kit components; spec strings are keys in this map, never module paths. */
 export const componentMap: ComponentMap = Object.freeze({
-  AlertDialog, AttachmentCard, AttachmentChip, AttachmentList, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
+  AlertDialog, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
   Badge, BarChart, Breadcrumbs, Breakdown, Button, Calendar, GroupedBarChart, StackedBarChart,
   Callout, Card, CardAction, CardContent, CardDescription,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,
@@ -127,7 +130,7 @@ export const componentMap: ComponentMap = Object.freeze({
   KanbanCardTags, KanbanCardTitle, KanbanColumn, KanbanEmptyState, Kbd,
   KbdGroup, Label, Link, ListRow, ListRowGroup,
   ListView, Menu, MenuItem, MenuSection, MenuSeparator,
-  MenuTrigger, Meter, Notice, NumberField, OptionItemContent, OptionLeadingContent, Page,
+  MenuTrigger, Meter, ContextMeter, ModelPicker, Notice, NumberField, OptionItemContent, OptionLeadingContent, Page,
   PageBar, PageContent, PageCount, PageHeader, PageInset,
   PageProvider, PageSummary, PageTitle, Pagination, CursorPagination, Peek,
   PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader,

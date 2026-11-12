@@ -38,6 +38,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [FieldLabel](/design/components/field-label.md): The label, description and error rows every Kit form control shares: 12px medium label, 12px tertiary help, 12px destructive error.
 - [Input](/design/components/input.md): Single-line native text input: 32px, 6px radius, cobalt focus halo. TextField wraps it with label and validation.
 - [Label](/design/components/label.md): Field label: 12px medium text, wired automatically inside React Aria fields.
+- [ModelPicker](/design/components/model-picker.md) [beta]: A compact model choice with vendor groups, search and keyboard selection.
 - [NumberField](/design/components/number-field.md): Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.
 - [PropertyEditor](/design/components/property-editor.md): A compact rich-text rail value that expands on focus while keeping the editor and draft mounted.
 - [PropertyField](/design/components/property-field.md): Associated property label and value. Rail groups share a content-sized label column capped at 40% / 7rem, giving values the remaining width; long values wrap or expose their complete text.
@@ -61,6 +62,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 - [Badge](/design/components/badge.md): Pill-shaped label: a soft tint plus text for a category, count or state.
 - [BarChart](/design/components/bar-chart.md): Single-series cobalt bars with a zero baseline, keyboard tooltips and an accessible data table.
 - [Breakdown](/design/components/breakdown.md) [beta]: How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.
+- [ContextMeter](/design/components/context-meter.md) [beta]: A small, labelled gauge for conversation context usage with warning and danger thresholds.
 - [Conversation](/design/components/conversation.md) [beta]: A scrolling live log that keeps the newest message in view while the reader is at the bottom.
 - [DataTable](/design/components/data-table.md): Keyboard-accessible data grid. Pass data rows with stable id values and columns built with createDataTableColumnHelper; enable selectable and pageSize as needed.
 - [GroupedBarChart](/design/components/grouped-bar-chart.md) [beta]: Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month).
@@ -98,6 +100,7 @@ Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). N
 ### Overlays
 
 - [AlertDialog](/design/components/alert-dialog.md): Confirmation dialog (role alertdialog) with a required title and description; `danger` for irreversible actions.
+- [AttachmentPreview](/design/components/attachment-preview.md) [beta]: A focused dialog that previews app-supplied file content from a conversation attachment.
 - [Dialog](/design/components/dialog.md): Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.
 - [Menu](/design/components/menu.md): Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.
 - [Peek](/design/components/peek.md): Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset.

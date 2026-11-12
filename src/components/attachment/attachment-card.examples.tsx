@@ -38,9 +38,15 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Image thumbnail",
-      description: "A preview URL shows a 96px named image instead of a file card.",
+      description: "An image preview URL shows a named thumbnail instead of a file card.",
       render: () => <AttachmentCard item={files.Image} />,
       code: '<AttachmentCard item={{ id: "image", name: "sketch.svg", type: "image/svg+xml", size: 2048, previewUrl: file.previewUrl }} />',
+    },
+    {
+      name: "Opening card",
+      description: "A preview callback turns the whole card into a named button.",
+      render: () => <AttachmentCard item={files.Markdown} onOpen={() => {}} />,
+      code: '<AttachmentCard item={file} onOpen={setPreviewItem} />',
     },
     {
       name: "Unlinked file",

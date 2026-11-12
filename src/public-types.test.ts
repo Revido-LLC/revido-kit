@@ -9,10 +9,11 @@ const RELEASE_TYPES = [
   "BreakdownLine", "BreakdownOperator", "BreakdownOperatorLabels", "BreakdownProps",
   "DataTableAlign", "DataTableFooterCell",
   "MeterMark", "MeterProps", "MeterSegment", "MeterTone",
+  "ContextMeterProps", "ModelOption", "ModelPickerProps",
   "TimelineEvent",
   "ConversationProps", "ConversationOutlineItem", "ConversationOutlineProps", "ConversationEmptyProps", "ConversationSuggestion",
   "MessageProps", "MessageMarkProps", "MessageStatus", "MessageCopyButtonProps",
-  "AttachmentItem", "AttachmentCardProps", "AttachmentChipProps", "AttachmentListProps",
+  "AttachmentItem", "AttachmentCardProps", "AttachmentChipProps", "AttachmentListProps", "AttachmentPreviewContent", "AttachmentPreviewProps",
   "TypingIndicatorProps", "WorkStep", "WorkStepsProps",
   "ProseProps", "InlineRichTextProps", "InlineRichTextToken",
 ];

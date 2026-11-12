@@ -25,19 +25,20 @@ export const { meta, examples } = defineExamples(
     tokens: ["muted", "background-raised", "border", "secondary", "foreground-tertiary", "warning", "radius-card", "radius-pill"],
     related: ["Conversation", "AttachmentCard", "Prose", "TypingIndicator", "WorkSteps", "Avatar"],
     subcomponents: ["MessageMark", "MessageCopyButton"],
-    preview: () => <Message from="assistant" sentAt={sentAt} now={now} timeZone="UTC"><p>I found three matching records.</p></Message>,
+    preview: () => <Message from="assistant" identity="hidden" author="Rev" sentAt={sentAt} now={now} timeZone="UTC"><p>I found three matching records.</p></Message>,
     controls: {
       from: { type: "select", options: ["assistant", "user"], default: "assistant" },
+      identity: { type: "select", options: ["shown", "hidden"], default: "shown" },
       status: { type: "select", options: ["complete", "streaming", "cancelled", "failed"], default: "complete" },
     },
-    playground: ({ from, status }) => <Message from={from as "assistant" | "user"} status={status as "complete" | "streaming" | "cancelled" | "failed"} sentAt={sentAt} now={now} timeZone="UTC"><p>I found three matching records.</p></Message>,
+    playground: ({ from, identity, status }) => <Message from={from as "assistant" | "user"} identity={identity as "shown" | "hidden"} status={status as "complete" | "streaming" | "cancelled" | "failed"} sentAt={sentAt} now={now} timeZone="UTC"><p>I found three matching records.</p></Message>,
   },
   [
     {
       name: "Text with two files",
       description: "The user text stays in its bubble; sent file cards follow below it.",
-      render: () => <Message from="user" sentAt={sentAt} now={now} timeZone="UTC" attachments={files}><p>Summarise the report and notes.</p></Message>,
-      code: '<Message from="user" sentAt={message.sentAt} attachments={message.attachments}><p>Summarise the report and notes.</p></Message>',
+      render: () => <Message from="user" sentAt={sentAt} now={now} timeZone="UTC" attachments={files} onOpenAttachment={() => {}}><p>Summarise the report and notes.</p></Message>,
+      code: '<Message from="user" attachments={message.attachments} onOpenAttachment={setPreviewItem}><p>Summarise the report and notes.</p></Message>',
     },
     {
       name: "File-only turn",
@@ -47,9 +48,9 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Copy a reply",
-      description: "Time, copy and a custom action share the row beneath the reply.",
-      render: () => <Message from="assistant" sentAt={sentAt} now={now} timeZone="UTC" copyText="I found three matching records." actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={() => {}}><RotateCcw /></Button>}><p>I found three matching records.</p></Message>,
-      code: '<Message from="assistant" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>',
+      description: "A reply without its visible identity keeps time, copy and retry together beneath the text.",
+      render: () => <Message from="assistant" identity="hidden" author="Rev" sentAt={sentAt} now={now} timeZone="UTC" copyText="I found three matching records." actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={() => {}}><RotateCcw /></Button>}><p>I found three matching records.</p></Message>,
+      code: '<Message from="assistant" identity="hidden" author="Rev" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>',
     },
     {
       name: "Image thumbnail",

@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../providers/kit-messages";
 import { SuggestionMenu } from "./suggestion-menu";
 import type { SuggestionMenuState } from "./extensions/suggestions";
 import { SelectItem, SelectSection } from "../components/select/select";
@@ -12,10 +13,11 @@ export function ReferenceMenu({
   state: SuggestionMenuState;
   optionPrefix: string;
 }) {
+  const t = useKitMessages();
   return (
     <SuggestionMenu
       state={state}
-      label="References"
+      label={t("References")}
       optionPrefix={optionPrefix}
     >
       {(state.groups ?? []).filter((group) => group.loading || group.items.length).map((group) => <SelectSection key={group.id} id={group.id} title={<span className="flex items-center gap-2">{group.icon ? <span aria-hidden className="flex shrink-0 [&_svg]:size-4">{group.icon}</span> : null}{group.label}</span>}>
@@ -29,8 +31,8 @@ export function ReferenceMenu({
             <span id={`${optionPrefix}-${index}`}>{item.render ?? item.label}</span>
           </SelectItem>;
         })}
-        {group.loading ? <SelectItem key={`${group.id}:loading`} id={`${group.id}:loading`} textValue={`Loading ${group.label}`} isDisabled>
-          <span className="sr-only">Loading {group.label}</span><Skeleton className="my-1 h-4 w-full" />
+        {group.loading ? <SelectItem key={`${group.id}:loading`} id={`${group.id}:loading`} textValue={t("Loading {label}", { label: group.label })} isDisabled>
+          <span className="sr-only">{t("Loading {label}", { label: group.label })}</span><Skeleton className="my-1 h-4 w-full" />
         </SelectItem> : null}
       </SelectSection>)}
     </SuggestionMenu>

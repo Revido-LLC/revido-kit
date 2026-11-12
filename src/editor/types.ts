@@ -1,5 +1,6 @@
 import type { Editor as TiptapEditor } from "@tiptap/core";
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
+import type { EditorProfileInput } from "./profiles";
 import type { RichDoc } from "./codec/schema";
 import type { TemplateHeading } from "./extensions/template-headings";
 import type { EditorAgentConfig } from "./agent-target";
@@ -60,7 +61,13 @@ export interface SlashCommand {
   section?: "Basic blocks" | "Lists" | "Other";
   run: (editor: TiptapEditor) => void;
 }
-/** Formatting is identical in all variants; variants only choose the surface. */
+/** Imperative textbox integration; the editor engine stays private. */
+export interface EditorHandle {
+  focus(): void;
+  blur(): void;
+  getText(): string;
+}
+/** Channel-aware rich text; variants choose the surface and profile chooses its vocabulary. */
 export interface EditorProps {
   value?: RichDoc;
   defaultMarkdown?: string;
@@ -86,8 +93,27 @@ export interface EditorProps {
   /** Overrides the provider's display resolver without changing saved media identities. */
   resolveMediaSrc?: MediaSrcResolver;
   extraSlashCommands?: SlashCommand[];
-  onSubmit?: () => void;
-  /** Composer integration: reserve Cmd/Ctrl+Enter for submission instead of a hard break. Default false. */
+  /** Keyboard submission receives the original key event, including shiftKey. */
+  onSubmit?: (event: KeyboardEvent) => void;
+  /** Explicit composer shortcut. Shift+Enter always inserts a newline; Mod+Shift+Enter also submits in mod-enter mode. */
+  submitShortcut?: "enter" | "mod-enter" | "none";
+  /** Built-in channel or custom allowlists. Omit for the complete editor vocabulary. */
+  profile?: EditorProfileInput;
+  /** Override the profile's Markdown typing rules. */
+  inputRules?: boolean;
+  /** Show a fixed, keyboard-accessible formatting toolbar. Default false. */
+  toolbar?: boolean;
+  /** Disable editing and submission while retaining the textbox for assistive technology. */
+  isDisabled?: boolean;
+  /** Ref methods target the editable textbox, not the outer surface. */
+  ref?: Ref<EditorHandle>;
+  /** Applied to the contenteditable textbox; className continues to style the surface. */
+  textboxClassName?: string;
+  /** Extra DOM attributes on the textbox; Kit owns role, label, multiline and disabled state. */
+  textboxAttributes?: Record<string, string>;
+  /** Return true or preventDefault to handle paste; otherwise the profile policy runs. */
+  onPaste?: (event: ClipboardEvent) => boolean | void;
+  /** Legacy option: also submit on Cmd/Ctrl+Enter. submitShortcut takes precedence. Default false. */
   submitOnModEnter?: boolean;
   /** Opt into the mounted agent bridge for this app-authorized record field. */
   agent?: EditorAgentConfig;

@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { PanelRightOpen, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
@@ -33,7 +34,9 @@ export interface InlineAddRowProps {
  * Name-only creation requires onCreate; without it the row opens the full form.
  * Not for complex validation or mandatory additional fields: use a drawer form.
  */
-export function InlineAddRow({ label, placeholder, onCreate, onOpenFullForm, fullFormLabel = "Open full form", compact = false, className, isOpen, onOpenChange, hideTrigger = false }: InlineAddRowProps) {
+export function InlineAddRow({ label, placeholder, onCreate, onOpenFullForm, fullFormLabel: fullFormLabelMessageOverride, compact = false, className, isOpen, onOpenChange, hideTrigger = false }: InlineAddRowProps) {
+  const t = useKitMessages();
+  const fullFormLabel = fullFormLabelMessageOverride === undefined ? t("Open full form") : fullFormLabelMessageOverride;
   const [open, setOpen] = useState(false);
   const editing = isOpen ?? open;
   const [draft, setDraft] = useState("");
@@ -61,7 +64,7 @@ export function InlineAddRow({ label, placeholder, onCreate, onOpenFullForm, ful
       setDraft("");
       rootRef.current?.querySelector("input")?.focus();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Could not create the item. Try again.");
+      setError(cause instanceof Error ? cause.message : t("Could not create the item. Try again."));
     } finally {
       saving.current = false;
       setPending(false);

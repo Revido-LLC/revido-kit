@@ -12,6 +12,7 @@ import { TextSelection } from "@tiptap/pm/state";
 import type { EditorView } from "@tiptap/pm/view";
 import type { Editor as TiptapEditor } from "@tiptap/core";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { KitProvider } from "../providers/kit-provider";
 import { Editor } from "./editor";
 import { Sheet } from "../components/sheet/sheet";
 import { fromMarkdown } from "./codec/from-markdown";
@@ -70,6 +71,13 @@ const press = (el: HTMLElement) => {
 };
 
 describe("Editor", () => {
+  it("localizes the fixed toolbar and formatting action names", async () => {
+    render(<KitProvider motion={false} messages={{ "Editor formatting": "Opmaakbalk", "Bold": "Vet", "Align left": "Links uitlijnen", "Undo": "Ongedaan maken", "Clear formatting": "Opmaak wissen" }}><Editor aria-label="Doc" toolbar /></KitProvider>);
+    const toolbar = within(await screen.findByRole("toolbar", { name: "Opmaakbalk" }));
+    for (const name of ["Vet", "Links uitlijnen", "Ongedaan maken", "Opmaak wissen"]) expect(toolbar.getByRole("button", { name })).toBeInTheDocument();
+    expect(toolbar.queryByRole("button", { name: "Bold" })).toBeNull();
+  });
+
   it("preserves create-template headings, spaces their prompts, and emits only authored edits", async () => {
     const onChange = vi.fn();
     render(<Editor aria-label="Template" defaultMarkdown={"## Problem\n\n## Context"}

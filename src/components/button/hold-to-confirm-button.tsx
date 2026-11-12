@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { useCallback, useEffect, useId, useRef, type ReactNode } from "react";
 import { type PressEvent } from "react-aria";
 import { cn } from "../../lib/cn";
@@ -60,6 +62,7 @@ export function HoldToConfirmButton({
   "aria-describedby": describedBy,
   ...props
 }: HoldToConfirmButtonProps) {
+  const t = useKitMessages();
   const hintId = useId();
   const fillRef = useRef<HTMLSpanElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -133,7 +136,7 @@ export function HoldToConfirmButton({
 
   useEffect(() => stopTimers, [stopTimers]);
 
-  const hint = holdHint ?? `Press and hold for ${formatSeconds(holdDurationMs)} seconds to confirm.`;
+  const hint = holdHint ?? t("Press and hold for {seconds} seconds to confirm.", { seconds: formatSeconds(holdDurationMs) });
 
   return (
     <>

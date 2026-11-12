@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../providers/kit-messages";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { PropertyProposal, RecordProposal, type AgentProposal, type AgentProposalEvent } from "./proposal";
 import type { AgentCommand, AgentResult } from "./types";
@@ -32,6 +33,7 @@ function identityOf({ instanceId, target }: AgentTargetProps): string {
 
 /** Shared proposal lifecycle for optional adapters: retain drafts, prevent stale acceptance and emit human audit events. */
 export function useAgentProposals(props: AgentTargetProps & Partial<Pick<AgentProposalTargetProps, "reviewer" | "onProposalDecision">>) {
+  const t = useKitMessages();
   const [pending, setPending] = useState<PendingProposal | null>(null);
   const current = useRef(props);
   useLayoutEffect(() => { current.current = props; });
@@ -72,7 +74,7 @@ export function useAgentProposals(props: AgentTargetProps & Partial<Pick<AgentPr
     setPending(null);
   }
   // An absent person leaves the proposal visible but cannot become an approval.
-  const reviewer = props.reviewer ?? { kind: "agent" as const, id: "unassigned", name: "Awaiting reviewer" };
+  const reviewer = props.reviewer ?? { kind: "agent" as const, id: "unassigned", name: t("Awaiting reviewer") };
   return {
     handle,
     propertyProposal: pending ? <PropertyProposal proposal={pending.proposal} reviewer={reviewer} onDecision={decide} /> : null,

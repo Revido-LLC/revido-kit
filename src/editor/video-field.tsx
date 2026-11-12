@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../providers/kit-messages";
 import { useState } from "react";
 import type { Editor } from "@tiptap/core";
 import { Button } from "../components/button/button";
@@ -14,6 +15,7 @@ export function VideoField({
   editor: Editor;
   onClose: () => void;
 }) {
+  const t = useKitMessages();
   const [url, setUrl] = useState("");
   const [invalid, setInvalid] = useState(false);
   const apply = () => {
@@ -43,7 +45,7 @@ export function VideoField({
       }}
     >
       <TextField
-        label="Video URL"
+        label={t("Video URL")}
         value={url}
         onChange={(value) => {
           setUrl(value);
@@ -51,15 +53,15 @@ export function VideoField({
         }}
         autoFocus
         isInvalid={invalid}
-        errorMessage="Use a YouTube, Vimeo, or Loom URL."
+        errorMessage={t("Use a YouTube, Vimeo, or Loom URL.")}
         placeholder="https://…"
       />
       <div className="flex justify-end gap-1">
         <Button variant="ghost" size="xs" onPress={onClose}>
-          Cancel
+          {t("Cancel")}
         </Button>
         <Button size="xs" onPress={apply}>
-          Embed video
+          {t("Embed video")}
         </Button>
       </div>
     </div>

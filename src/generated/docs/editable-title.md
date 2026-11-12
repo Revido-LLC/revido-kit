@@ -42,7 +42,7 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
 | `mode` | `EditableTitleMode` | `"clickToEdit"` | Always-visible input, or click-to-edit (shows a button until activated). |
 | `onBlur` | `(() => void)` |  |  |
 | `onKeyDown` | `((event: KeyboardEvent<HTMLTextAreaElement>) => void)` |  |  |
-| `placeholder` | `string` | `"Name…"` |  |
+| `placeholder` | `string` |  |  |
 
 ## Examples
 
@@ -95,8 +95,7 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
       "type": "string"
     },
     "placeholder": {
-      "type": "string",
-      "default": "Name…"
+      "type": "string"
     },
     "disabled": {
       "type": "boolean"

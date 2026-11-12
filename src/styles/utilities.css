@@ -64,3 +64,38 @@
     --kit-fade-end: 0px;
   }
 }
+
+/* Chat widths apply to the article, so text, media and metadata share one limit. */
+@utility chat-message-width {
+  max-width: 85%;
+  @media (min-width: 48rem) { max-width: 72%; }
+}
+
+@utility chat-composer-safe-area {
+  padding-block-end: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@layer components {
+  /* Logical adjoining corners communicate grouping without detached bubble tails. */
+  [data-slot="chat-message"][data-direction="in"] {
+    &[data-position="first"] > [data-slot="chat-bubble"],
+    &[data-position="middle"] > [data-slot="chat-bubble"] { border-end-start-radius: var(--radius-sm); }
+    &[data-position="middle"] > [data-slot="chat-bubble"],
+    &[data-position="last"] > [data-slot="chat-bubble"] { border-start-start-radius: var(--radius-sm); }
+  }
+  [data-slot="chat-message"][data-direction="out"] {
+    &[data-position="first"] > [data-slot="chat-bubble"],
+    &[data-position="middle"] > [data-slot="chat-bubble"] { border-end-end-radius: var(--radius-sm); }
+    &[data-position="middle"] > [data-slot="chat-bubble"],
+    &[data-position="last"] > [data-slot="chat-bubble"] { border-start-end-radius: var(--radius-sm); }
+  }
+}
+
+@utility chat-highlight {
+  animation: kit-chat-highlight 1.5s ease-out;
+  @media (prefers-reduced-motion: reduce) { animation: none; outline: 2px solid var(--primary); }
+}
+@keyframes kit-chat-highlight {
+  from { box-shadow: 0 0 0 3px var(--primary); }
+  to { box-shadow: 0 0 0 0 transparent; }
+}

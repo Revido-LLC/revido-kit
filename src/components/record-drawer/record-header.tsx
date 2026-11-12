@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ArrowLeft, ChevronDown, ChevronUp, Copy, Maximize2, Minimize2, MoreHorizontal, X } from "lucide-react";
 import { useContext, useEffect, useId, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
@@ -27,6 +28,7 @@ function HeaderAction({ action }: { action: RecordAction }) {
  * Never repeat the ID (breadcrumb owns it) or any property shown in the properties bar.
  */
 export function RecordHeader({ breadcrumb, recordId, title, actions = [], navigation, onBack, expanded, onExpandedChange, onClose, hasRail = false }: Pick<RecordDrawerProps, "breadcrumb" | "recordId" | "title" | "actions" | "navigation" | "onBack"> & { expanded: boolean; onExpandedChange: (expanded: boolean) => void; onClose: () => void; hasRail?: boolean }) {
+  const t = useKitMessages();
   const headerRef = useRef<HTMLDivElement>(null);
   const [narrow, setNarrow] = useState(false);
   const copyBusy = useRef(false);
@@ -46,18 +48,18 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
 
   return <div ref={headerRef} data-slot="record-header" className="@container shrink-0 border-b border-border-subtle">
     <div className="flex min-w-0 flex-wrap items-center gap-1 px-6 py-2">
-      {onBack ? <Tooltip content="Back"><Button variant="ghost" size="icon-sm" aria-label="Back" onPress={onBack}><ArrowLeft /></Button></Tooltip> : null}
+      {onBack ? <Tooltip content={t("Back")}><Button variant="ghost" size="icon-sm" aria-label={t("Back")} onPress={onBack}><ArrowLeft /></Button></Tooltip> : null}
       {breadcrumb || recordId ? <div data-slot="record-identity" className={cn("group/record-id flex min-w-0 flex-1 items-center gap-0.5 text-xs", narrow && "basis-full pb-1")}>
-        <BreadcrumbCurrentActionContext.Provider value={recordId ? <Tooltip content="Copy link"><Button data-slot="record-copy-link" variant="ghost" size="icon-xs" aria-label="Copy link" aria-disabled={copying || undefined} aria-description={copying ? "Copying link…" : undefined} className="shrink-0 opacity-100 group-hover/record-id:opacity-100 group-focus-within/record-id:opacity-100 [@media(hover:hover)]:opacity-0" onPress={async () => {
+        <BreadcrumbCurrentActionContext.Provider value={recordId ? <Tooltip content={t("Copy link")}><Button data-slot="record-copy-link" variant="ghost" size="icon-xs" aria-label={t("Copy link")} aria-disabled={copying || undefined} aria-description={copying ? t("Copying link…") : undefined} className="shrink-0 opacity-100 group-hover/record-id:opacity-100 group-focus-within/record-id:opacity-100 [@media(hover:hover)]:opacity-0" onPress={async () => {
           if (copyBusy.current) return;
           copyBusy.current = true;
           setCopying(true);
           try {
             // Resolve only on interaction: server-rendered callers can supply a pathname.
             await navigator.clipboard.writeText(new URL(recordId.copyValue, window.location.href).href);
-            toast.success(`Link to ${recordId.label} copied`);
+            toast.success(t("Link to {label} copied", { label: recordId.label }));
           } catch {
-            toast.error("Couldn't copy link");
+            toast.error(t("Couldn't copy link"));
           } finally {
             copyBusy.current = false;
             setCopying(false);
@@ -69,18 +71,18 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
       <div className="ml-auto flex shrink-0 items-center gap-0.5">
         {visible.map((action) => <HeaderAction key={action.id} action={action} />)}
         {overflow.length ? <MenuTrigger>
-          <Button variant="ghost" size="icon-sm" aria-label="More actions"><MoreHorizontal /></Button>
-          <Menu aria-label="Record actions" placement="bottom end">
+          <Button variant="ghost" size="icon-sm" aria-label={t("More actions")}><MoreHorizontal /></Button>
+          <Menu aria-label={t("Record actions")} placement="bottom end">
             {overflow.map((action) => <MenuItem key={action.id} id={action.id} leading={{ kind: "icon", icon: action.icon }} shortcut={action.shortcut} tone={action.tone} aria-disabled={action.isDisabled || undefined} description={action.disabledReason} onAction={() => { if (!action.isDisabled) action.onAction(); }}>{action.label}</MenuItem>)}
           </Menu>
         </MenuTrigger> : null}
         {navigation ? <div className="flex items-center gap-0.5 border-l border-border-subtle pl-1">
-          <span className="px-1 text-2xs whitespace-nowrap text-foreground-tertiary tabular-nums">{navigation.index + 1} of {navigation.total}</span>
-          <Tooltip content="Previous record" shortcut="K"><Button variant="ghost" size="icon-sm" aria-label="Previous record" disabled={navigation.index <= 0} onPress={navigation.onPrevious}><ChevronUp /></Button></Tooltip>
-          <Tooltip content="Next record" shortcut="J"><Button variant="ghost" size="icon-sm" aria-label="Next record" disabled={navigation.index >= navigation.total - 1} onPress={navigation.onNext}><ChevronDown /></Button></Tooltip>
+          <span className="px-1 text-2xs whitespace-nowrap text-foreground-tertiary tabular-nums">{t("{current} of {total}", { current: navigation.index + 1, total: navigation.total })}</span>
+          <Tooltip content={t("Previous record")} shortcut="K"><Button variant="ghost" size="icon-sm" aria-label={t("Previous record")} disabled={navigation.index <= 0} onPress={navigation.onPrevious}><ChevronUp /></Button></Tooltip>
+          <Tooltip content={t("Next record")} shortcut="J"><Button variant="ghost" size="icon-sm" aria-label={t("Next record")} disabled={navigation.index >= navigation.total - 1} onPress={navigation.onNext}><ChevronDown /></Button></Tooltip>
         </div> : null}
-        <Tooltip content={expanded ? "Collapse" : "Expand"} shortcut={expanded ? "Esc" : "↵"}><Button variant="ghost" size="icon-sm" aria-label={expanded ? "Collapse" : "Expand"} onPress={() => onExpandedChange(!expanded)}>{expanded ? <Minimize2 /> : <Maximize2 />}</Button></Tooltip>
-        <Tooltip content="Close" shortcut="Esc"><Button variant="ghost" size="icon-sm" aria-label="Close" onPress={onClose}><X /></Button></Tooltip>
+        <Tooltip content={expanded ? t("Collapse") : t("Expand")} shortcut={expanded ? "Esc" : "↵"}><Button variant="ghost" size="icon-sm" aria-label={expanded ? t("Collapse") : t("Expand")} onPress={() => onExpandedChange(!expanded)}>{expanded ? <Minimize2 /> : <Maximize2 />}</Button></Tooltip>
+        <Tooltip content={t("Close")} shortcut="Esc"><Button variant="ghost" size="icon-sm" aria-label={t("Close")} onPress={onClose}><X /></Button></Tooltip>
       </div>
     </div>
     <div data-slot="record-header-title" className={cn("min-w-0 px-6 pt-3 pb-5", hasRail && "@[44rem]:w-2/3")}>

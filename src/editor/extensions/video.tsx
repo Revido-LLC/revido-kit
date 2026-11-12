@@ -64,6 +64,9 @@ export const Video = Node.create({
 /** Only a complete URL pasted on its own line becomes an embed; inline URLs stay links. */
 export const VideoPaste = Extension.create({
   name: "kit-video-paste",
+  addOptions() {
+    return { allowVideo: () => true, allowLink: () => true };
+  },
   addProseMirrorPlugins() {
     return [
       new Plugin({
@@ -87,7 +90,7 @@ export const VideoPaste = Extension.create({
               (blank ||
                 ($from.parentOffset === 0 &&
                   $to.parentOffset === $from.parent.content.size));
-            const embed = ownLine ? parseVideoUrl(text) : null;
+            const embed = ownLine && this.options.allowVideo() ? parseVideoUrl(text) : null;
             if (embed)
               this.editor
                 .chain()
@@ -97,7 +100,7 @@ export const VideoPaste = Extension.create({
                   attrs: { src: text, provider: embed.provider },
                 })
                 .run();
-            else if (!$from.parent.type.spec.code)
+            else if (!$from.parent.type.spec.code && this.options.allowLink())
               this.editor
                 .chain()
                 .focus()

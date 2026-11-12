@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import {
   createContext,
   useContext,
@@ -108,7 +110,7 @@ export interface DialogProps {
 
 /**
  * Modal dialog: a focused task or decision that blocks the page until done.
- * 10px radius, popover surface, dimmed backdrop, zoom/fade in (reduced motion:
+ * 10px radius, popover surface, dimmed backdrop, zoom/fade in and an instant close (reduced motion:
  * none). CSS, not a motion spring: React Aria unmounts it the moment it closes,
  * so the page is never left inert behind an exiting dialog. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
  * `DialogBody` and `DialogFooter`; `DialogClose` closes it.
@@ -146,7 +148,10 @@ export function Dialog({
         "pointer-events-auto fixed inset-0 flex justify-center overflow-y-auto bg-overlay p-4",
         layer === "confirmation" ? "z-confirmation" : layer === "lightbox" ? "z-lightbox" : "z-dialog",
         placement === "top" ? "items-start pt-[15vh]" : "items-center",
-        "entering:animate-in entering:fade-in-0 exiting:animate-out exiting:fade-out-0",
+        // The enter animation is unconditional and there is no exit animation. React Aria keeps a closing overlay
+        // mounted until the animations running at close finish; a `data-entering`-keyed animation is cancelled when
+        // that attribute drops mid-close, its promise never resolves, and the invisible overlay blocked every click.
+        "animate-in fade-in-0",
         "duration-(--duration-base) ease-standard motion-reduce:animate-none",
         overlayClassName,
       )}
@@ -155,8 +160,7 @@ export function Dialog({
         className={cn(
           "pointer-events-auto flex max-h-full w-full outline-none",
           SIZES[size],
-          "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
-          "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",
+          "animate-in fade-in-0 zoom-in-95",
           "duration-(--duration-base) ease-emphasized motion-reduce:animate-none",
         )}
       >
@@ -247,7 +251,9 @@ export function DialogFooter({ className, ...props }: HTMLAttributes<HTMLDivElem
  * A Kit `Button` (secondary by default) that closes the surrounding Dialog,
  * Sheet or Popover. Its `onPress` still runs first.
  */
-export function DialogClose({ variant = "secondary", onPress, children = "Cancel", ...props }: ButtonProps) {
+export function DialogClose({ variant = "secondary", onPress, children: childrenMessageOverride, ...props }: ButtonProps) {
+  const t = useKitMessages();
+  const children = childrenMessageOverride === undefined ? t("Cancel") : childrenMessageOverride;
   const state = useContext(OverlayTriggerStateContext);
   return (
     <Button

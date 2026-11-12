@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { Info, Plus } from "lucide-react";
 import { cn } from "../../lib/cn";
@@ -23,6 +24,7 @@ export interface KanbanBoardProps extends ComponentProps<"div"> {
  * scrolling; drag/drop sensors and mutations belong to the consuming app.
  */
 export function KanbanBoard({ children, fill = true, className, onKeyDown, ref, ...props }: KanbanBoardProps) {
+  const t = useKitMessages();
   const boardRef = useRef<HTMLDivElement>(null);
   const gutter = usePageGutter();
   const [scrollable, setScrollable] = useState(false);
@@ -53,7 +55,7 @@ export function KanbanBoard({ children, fill = true, className, onKeyDown, ref, 
         if (ref) ref.current = node;
       }}
       role={props.role ?? "region"}
-      aria-label={props["aria-label"] ?? "Kanban board"}
+      aria-label={props["aria-label"] ?? t("Kanban board")}
       tabIndex={props.tabIndex ?? 0}
       data-slot="kanban-board"
       data-scrollable={scrollable || undefined}
@@ -150,13 +152,15 @@ export function KanbanColumn({ name, count, statusIcon = "todo", statusColor, se
 }
 
 /** Empty lane hint or creation action; drop feedback takes precedence over the action. */
-export function KanbanEmptyState({ isOver = false, message, onAction, actionLabel = "Add item" }: {
+export function KanbanEmptyState({ isOver = false, message, onAction, actionLabel: actionLabelMessageOverride }: {
   isOver?: boolean; message: string; onAction?: () => void; actionLabel?: string;
 }) {
+  const t = useKitMessages();
+  const actionLabel = actionLabelMessageOverride === undefined ? t("Add item") : actionLabelMessageOverride;
   if (!isOver && onAction) return <Button variant="ghost" size="sm" className="w-full justify-start text-foreground-tertiary" onPress={onAction}><Icon as={Plus} size="sm" />{actionLabel}</Button>;
   return <div data-slot="kanban-empty-state" role={isOver ? "status" : undefined}
     className={cn("flex min-h-24 items-center justify-center rounded-card border border-dashed text-body", isOver ? "border-primary/40 text-primary-text" : "border-border-strong text-foreground-tertiary")}>
-    {isOver ? "Drop here" : message}
+    {isOver ? t("Drop here") : message}
   </div>;
 }
 

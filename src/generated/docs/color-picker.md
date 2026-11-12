@@ -41,6 +41,8 @@ color descriptions and keyboard behavior for each channel.
 | `onChange` (required) | `(hex: string) => void` |  | Called with an uppercase six-digit hex string when a color is picked. |
 | `value` (required) | `string` |  | Current color as a hex string. |
 | `className` | `string` |  | Classes for the swatch trigger. |
+| `isDisabled` | `boolean` |  | Disables the swatch trigger. |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when the popover opens or closes, for example to return focus to the content being edited. |
 | `presets` | `string[]` |  | Optional hex colors offered as quick picks inside the popover. |
 
 ## Examples
@@ -111,6 +113,10 @@ Static component anatomy; bind events in the consuming app.
     "className": {
       "type": "string",
       "description": "Classes for the swatch trigger."
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "description": "Disables the swatch trigger."
     }
   },
   "additionalProperties": false,
@@ -136,6 +142,12 @@ Static component anatomy; bind events in the consuming app.
     "payload": {
       "type": "string"
     }
+  },
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
   }
 ]
 ```
@@ -147,4 +159,5 @@ Static component anatomy; bind events in the consuming app.
 ## Unsupported props
 
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.

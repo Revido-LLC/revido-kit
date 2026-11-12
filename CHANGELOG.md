@@ -1,5 +1,51 @@
 # @revido-llc/kit
 
+## 0.4.1
+
+### Patch Changes
+
+- Releases are now staged through npm trusted publishing (`npm stage publish`, approved by the owner with 2FA). No package API or behaviour changes.
+
+## 0.4.0
+
+### Minor Changes
+
+- ef096b5: Add a localized chat component family with DST-safe message grouping, anchored scrolling and keyboard navigation, rich bubbles, delivery receipts, quoted replies, reactions, media slots and a safe-area-aware composer shell.
+- ef096b5: Add accessible message actions with touch long-press, an anchored searchable reaction picker, and reply/edit composer previews. Tighten plain-text bubbles with inline metadata reservation, add direct-thread attribution, bubble highlight/selection states and reaction callbacks, and remove the sticky day separator's opaque band.
+- ef096b5: Add DataGrid with typed cell editors, virtualized keyboard navigation and optimistic save recovery, MultiComboBox with async multiple selection, and FileDropZone with accessible file validation.
+- ef096b5: Add email and WhatsApp editor profiles, configurable literal markup rules, safe HTML and WhatsApp codecs, composer ref/paste/disabled/submit hooks, and an accessible optional fixed formatting toolbar.
+- 287e3b8: Add literal text style to the editor: TipTap's `textStyle` mark with `color`, `backgroundColor`, `fontSize` and `fontFamily`, plus validated paragraph and table-cell alignment.
+
+  - **Upgrade servers before clients.** `fromHtml`, `toHtml` and the editor now produce and keep `textStyle` marks. Older `validateRichDoc` versions refuse documents containing them, so deploy this version wherever documents are validated before clients start sending them.
+  - **Behaviour change for editors without a profile (0.3.x consumers):** no profile still means the full schema, which now includes text style. Pasted colours, highlights, font sizes and font families are kept and stored. Pass a profile to restrict them: the WhatsApp profiles and custom profiles whose `allowedMarks` do not list `textStyle` strip text style from a paste (keeping the rest of it, such as marks and lists), drop stored text style and make `setTextStyle` return false. Profiles without alignment strip pasted alignment the same way. The `email` profile keeps text style.
+  - **Paste follows the browser and TipTap**, as BUZ's editor did: ProseMirror parses the clipboard HTML, and the `textStyle` mark reads `<span style>` and legacy `<font color face>` (a nested span keeps its styled parent's values unless it sets its own). Block styles are not carried down to the text, and tables, headings and images are not flattened: a fragment with content the profile cannot represent still degrades entirely to plain text. Paragraph alignment also reads the legacy `align` attribute.
+  - With `toolbar` and a profile that lists `textStyle` (the `email` profile), the fixed toolbar adds font and font size selects (BUZ's presets), text colour and highlight pickers. When a picker closes after a colour was picked, focus returns to the text, so typing continues in that colour; closing without a pick (Escape) leaves focus on the picker. The controls follow `isDisabled` and load on demand, so an editor without them does not load the colour, slider and select stack (about 35–40 KB gzip in a Vite build; esbuild keeps it in the shared chunk). If that chunk cannot load, the toolbar shows no text style controls rather than failing. Each change while dragging a colour is its own undo step, and a colour or highlight can only be removed with Clear formatting. `ColorPicker` gains `isDisabled` and `onOpenChange`.
+  - Style values are read with linear-time helpers and normalized: literal and CSS named colours (stored as hex), `px`/`pt` sizes clamped to 8–72 and rounded to two decimals, the safe names of a font-family list (within 10 names and 1,000 characters), `!important` ignored, Word/Outlook highlight (`background`, `mso-highlight`, colour values only) and the size and family of the `font` shorthand; the last of repeated declarations wins.
+  - `fromHtml` keeps the reader it had before and reads the styles of inline elements (`<span>`, `<font>`, `<b>`, `<a>`, …) into text style. Links beyond 200 keep their text, and every result passes `validateRichDoc` (otherwise it throws `RangeError("HTML cannot be stored: …")`; it also throws for input over 1,000,000 characters or nesting deeper than 100 elements). Three of its patterns that took quadratic time (long runs of unclosed tags, spaces inside a tag, long attribute names) were made linear. Like a browser, it skips `<!DOCTYPE>`, `<?xml?>`, `<![CDATA[…]]>` and Outlook/Word conditionals (`<![if …]>`, `<![endif]>`), and alignment ignores `!important`.
+  - `validateRichDoc` is a strict gate: text style attributes must be known (own keys only, so names such as `constructor` are refused without throwing) and already canonical; anything it would have to rewrite is refused. Paragraph and table alignment (`textAlign`, and TipTap's table-cell `align`, both rendered into CSS) must be `left`, `center`, `right` or `justify`; the editor reads and renders cell alignment only as those values. A document over 100,000 nodes is refused with its own reason ("Document has more than 100,000 nodes"). `Editor` and `EditorReadOnly` show a stored style in its safe, normalized form, or drop it or an invalid alignment, instead of failing to render.
+  - `/editor/codec` exports `safeTextColor`, `safeFontSize`, `safeFontFamily`, `FONT_SIZE_PRESETS` and `FONT_FAMILY_PRESETS`; the editor adds a validated `setTextStyle` command.
+  - Documents saved with the 0.4.0-heedbox.8 text colour validate unchanged when their values are canonical, which is what that version's codec and editor wrote, and keep their colours through edits in an editor without a profile. The editor normalizes any other stored value on load and saves the normalized value on the next change.
+
+  **Known gaps.** `fromHtml` is a small subset reader, not a browser HTML parser, and is not hardened for hostile or unusual HTML. Do not use it as a server-side gate for untrusted HTML; validate its output with `validateRichDoc`. Known differences from a browser: omitted or misnested end tags are not closed as a browser closes them (`<p>One<p>Two`, `<td>a<td>b` and `<li>a<li>b` nest, and deep nesting soon reaches the 100-element limit); a rule or block inside an inline wrapper or paragraph joins the text around it into one paragraph; only `&amp; &lt; &gt; &quot; &apos; &nbsp;` and numeric character references are decoded (`&rsquo;`, `&mdash;`, `&eacute;` stay as written); markup inside attribute values can be read as tags (`<img alt="<script>">` drops the rest of the input); `<head>`/`<title>` text and `<noscript>` content are shown; a list nested directly in a `<ul>` (Gmail) loses its items; CSS-only bold, italic and underline are not read; a coloured span around a link colours the link; `<!-->` swallows the text up to the next `-->` or the end of the input; Word's `<o:p>` and other namespaced tags (such as `<o:p></o:p>`) show as literal text; `display:none` preheader text, `<textarea>` and `<option>` text are shown; styled HTML near the 1,000,000-byte document size (about 600 KB of styled mail) throws `RangeError("HTML cannot be stored: …")` instead of being truncated. Paste follows the browser and TipTap, so Chrome's copied white backgrounds become highlights, as in BUZ. Styled HTML grows about 1.6 times as JSON, so roughly 600 KB of styled mail fits the 1,000,000-byte document limit. Reading HTML with a WHATWG parser shared with paste is planned as a follow-up.
+
+- ef096b5: Add reusable prepared-message presentation and a command-palette trigger; support primary segmented views, clean counter overlays, separate inline notice actions, and transport-independent chat tone/header/media/footer/accent slots. Preserve consumer-owned sending, pricing, draft state, and sanitized rich content.
+
+  Also fix packed draft-hook declaration imports under Node ESM and verify consumer smoke fixtures against the repository’s patched Next.js version.
+
+  Add ResponsivePanel for shared desktop/phone composer and detail presentation, with React Aria focus containment and restoration, and a ListRowButton counterpart to the selectable ListView family.
+
+  Add a container-responsive ReviewRow and consumer-formatted ReviewValues for source/prepared-content/explicit-action queues, preserving all values in narrow reading panes.
+
+- ef096b5: Add typed, scoped message overrides for Kit-owned accessible names, announcements and actions, including DisplayOptions, DataGrid, MultiComboBox, FileDropZone and editor controls. Preserve English defaults and existing consumer label props. Add localized priority/keyboard helpers and a customizable renderer fallback, with a complete localization catalog and Dutch examples.
+- 65c87a0: Expose individual component example modules for lazy-loading without importing the aggregate gallery or optional editor.
+- 91a6500: Prepare Revido Kit for public distribution under the MIT license.
+- ef096b5: Add transport-independent useDraftSync/createDraftSync with optimistic editor integration, initial-load write fencing, debounced coalescing, transient backoff, offline recovery, flush and app-owned version/conflict hooks. Add localized DraftStatus for saved, saving, offline and retry feedback, with English/Dutch examples.
+
+### Patch Changes
+
+- ef096b5: Give sticky chat date rows an opaque surface and breathing room, remove detached bubble tails in favor of logical grouped corners, and align outgoing retry actions beneath their bubbles.
+- 5a01cd3: Document `ReviewValues` and `ReviewSummaryButton` as `ReviewRow` subcomponents and register `ReviewSummaryButton` for composed pages.
+
 ## 0.3.2
 
 ### Patch Changes

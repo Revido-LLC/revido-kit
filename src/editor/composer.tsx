@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../providers/kit-messages";
 import { useMemo, useRef, useState, useSyncExternalStore, type ClipboardEvent, type DragEvent, type ReactNode, type Ref } from "react";
 import type { Editor as TiptapEditor } from "@tiptap/core";
 import { cn } from "../lib/cn";
@@ -34,10 +35,10 @@ export function EditorComposer({
   storageKey,
   minHeight = 64,
   maxHeight = 480,
-  sendLabel = "Send comment",
+  sendLabel,
   dropLabel = "Drop files to attach",
-  resizeLabel = "Resize composer",
-  ref,
+  resizeLabel,
+  containerRef,
   className,
   ...props
 }: EditorProps & {
@@ -92,9 +93,10 @@ export function EditorComposer({
   dropLabel?: string;
   /** Resize handle name. Pass a translation for non-English UIs. @default "Resize composer" */
   resizeLabel?: string;
-  /** Ref to the composer shell. */
-  ref?: Ref<HTMLDivElement>;
+  /** Ref to the composer shell element. `ref` itself reaches the editor handle. */
+  containerRef?: Ref<HTMLDivElement>;
 }) {
+  const t = useKitMessages();
   const [focused, setFocused] = useState(false);
   const [draggingFiles, setDraggingFiles] = useState(false);
   const [draftHasContent, setDraftHasContent] = useState(Boolean(props.defaultMarkdown?.trim()));
@@ -103,10 +105,10 @@ export function EditorComposer({
   const hasDocument = props.value ? hasContent(props.value) : draftHasContent;
   const hasAttachments = Boolean(attachments?.items.length);
   const hasReadyAttachment = attachments?.items.some((item) => !item.status || item.status === "ready") ?? false;
-  const canSend = (hasDocument || hasReadyAttachment) && !sendAction?.isDisabled && !props.readOnly;
+  const canSend = (hasDocument || hasReadyAttachment) && !sendAction?.isDisabled && !props.readOnly && !props.isDisabled;
   const expanded = !compact || focused || hasDraft || hasDocument || hasAttachments;
   const routeFiles = (files: FileList | File[] | null | undefined, root: HTMLDivElement, point?: { left: number; top: number }) => {
-    if (!attachAction || attachAction.isDisabled || props.readOnly || !files?.length) return false;
+    if (!attachAction || attachAction.isDisabled || props.readOnly || props.isDisabled || !files?.length) return false;
     const all = Array.from(files);
     const images = props.onUploadImage ? all.filter((file) => file.type.startsWith("image/")) : [];
     const videos = props.onUploadVideo ? all.filter((file) => file.type.startsWith("video/")) : [];
@@ -137,7 +139,8 @@ export function EditorComposer({
     // redesign), muted rather than primary, and presses are ignored.
     variant={canSend && !sendAction.loading ? "primary" : "ghost"}
     size={compact ? "icon-sm" : "icon"}
-    aria-label={sendAction.label ?? sendLabel}
+    aria-label={sendAction.label ?? sendLabel ?? t("Send comment")}
+    disabled={props.isDisabled}
     aria-disabled={!canSend || sendAction.loading || undefined}
     loading={sendAction.loading}
     onPress={() => { if (canSend && !sendAction.isDisabled && !sendAction.loading) sendAction.onPress(); }}
@@ -161,7 +164,7 @@ export function EditorComposer({
   const resize = store.resize;
   return (
     <div
-      ref={ref}
+      ref={containerRef}
       data-slot="editor-composer"
       data-size={size}
       data-expanded={expanded}
@@ -183,7 +186,7 @@ export function EditorComposer({
     >
       {expanded ? <div
         role="separator"
-        aria-label={resizeLabel}
+        aria-label={resizeLabel ?? t("Resize composer")}
         aria-orientation="horizontal"
         aria-valuemin={min}
         aria-valuemax={max}

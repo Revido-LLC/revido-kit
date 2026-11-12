@@ -16,6 +16,10 @@ const RELEASE_TYPES = [
   "AttachmentItem", "AttachmentCardProps", "AttachmentChipProps", "AttachmentListProps", "AttachmentPreviewContent", "AttachmentPreviewProps",
   "TypingIndicatorProps", "WorkStep", "WorkStepsProps",
   "ProseProps", "InlineRichTextProps", "InlineRichTextToken",
+  "ChatMessage", "ChatSenderGroup", "ChatDaySection", "GroupChatMessagesOptions",
+  "ChatThreadProps", "ChatBubbleProps", "ChatBubblePosition", "ChatDeliveryStatus",
+  "ChatMessageAction", "ChatMessageActionsProps", "ChatReactionPickerProps", "ChatReplyPreviewProps", "ChatEmoji",
+  "ChatQuote", "ChatReaction", "ChatAttachment", "ChatMessageGroupProps", "ChatComposerShellProps",
 ];
 
 describe("package root types", () => {

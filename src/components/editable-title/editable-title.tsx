@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { cn } from "../../lib/cn";
 import { inputStyles } from "../input/input";
@@ -36,13 +38,15 @@ export function EditableTitle({
   onChange,
   onBlur,
   onKeyDown,
-  placeholder = "Name…",
+  placeholder: placeholderMessageOverride,
   disabled,
   autoFocus,
   inputRef: externalRef,
   className,
   "aria-label": ariaLabel,
 }: EditableTitleProps) {
+  const t = useKitMessages();
+  const placeholder = placeholderMessageOverride === undefined ? t("Name…") : placeholderMessageOverride;
   const [editing, setEditing] = useState(mode === "input");
   const internalRef = useRef<HTMLTextAreaElement>(null);
 

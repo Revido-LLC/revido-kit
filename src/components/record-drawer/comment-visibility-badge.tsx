@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { Lock } from "lucide-react";
 import { useId } from "react";
 import { Button } from "react-aria-components";
@@ -15,13 +16,14 @@ export interface CommentVisibilityBadgeProps {
 
 /** One visibility treatment for comments and replies. Only authors receive the optional toggle; shared static comments need no badge. */
 export function CommentVisibilityBadge({ isInternal, inherited = false, onPress, isDisabled }: CommentVisibilityBadgeProps) {
+  const t = useKitMessages();
   const hintId = useId();
   const interactive = Boolean(onPress) && !inherited;
   if (!isInternal && !interactive) return null;
-  const label = isInternal ? "Internal" : "Shared";
-  const hint = inherited ? "Internal because the parent comment is internal" : interactive
-    ? isInternal ? "Internal — click to share with the client" : "Shared — click to make internal"
-    : "Internal — only the team can see this comment";
+  const label = isInternal ? t("Internal") : t("Shared");
+  const hint = inherited ? t("Internal because the parent comment is internal") : interactive
+    ? isInternal ? t("Internal — click to share with the client") : t("Shared — click to make internal")
+    : t("Internal — only the team can see this comment");
   const classes = "inline-flex h-5 shrink-0 items-center gap-1 rounded-pill px-1.5 text-2xs font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/35";
   const tone = isInternal ? "bg-warning-subtle text-warning" : "text-foreground-tertiary";
   const content = <><Lock aria-hidden className="size-3" />{label}</>;

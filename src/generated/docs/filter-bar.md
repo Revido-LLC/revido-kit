@@ -46,7 +46,7 @@ search (SearchField).
 | `value` (required) | `FilterValue` |  | Active filters (controlled). Keep it in the URL so views are shareable. |
 | `className` | `string` |  |  |
 | `isDisabled` | `boolean` | `false` | Disable every trigger, chip and open picker while a query/mutation is pending. |
-| `label` | `string` | `"Filter"` | Trigger label. Default "Filter". |
+| `label` | `string` |  | Trigger label. Default "Filter". |
 
 ## Examples
 
@@ -470,8 +470,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "label": {
       "type": "string",
-      "description": "Trigger label. Default \"Filter\".",
-      "default": "Filter"
+      "description": "Trigger label. Default \"Filter\"."
     }
   },
   "additionalProperties": false,

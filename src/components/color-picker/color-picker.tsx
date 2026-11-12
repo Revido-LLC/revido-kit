@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { useState, type Ref } from "react";
 import {
   ColorArea, ColorField, ColorPicker as AriaColorPicker, ColorSlider, ColorSwatch,
@@ -23,6 +24,10 @@ export interface ColorPickerProps {
   presets?: string[];
   /** Classes for the swatch trigger. */
   className?: string;
+  /** Disables the swatch trigger. */
+  isDisabled?: boolean;
+  /** Called when the popover opens or closes, for example to return focus to the content being edited. */
+  onOpenChange?: (isOpen: boolean) => void;
   ref?: Ref<HTMLButtonElement>;
 }
 
@@ -40,7 +45,8 @@ const thumbStyles = cn(
  * The controlled API accepts and emits hex strings; React Aria supplies the
  * color descriptions and keyboard behavior for each channel.
  */
-export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets, className, ref }: ColorPickerProps) {
+export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets, className, isDisabled, onOpenChange, ref }: ColorPickerProps) {
+  const t = useKitMessages();
   const parsed = parseColor(value).toFormat("hsb");
   const [channels, setChannels] = useState(parsed);
   // Hex cannot represent hue at zero saturation/brightness. Retain those
@@ -53,10 +59,11 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
         setChannels(next.toFormat("hsb"));
         onChange(next.toString("hex").toUpperCase());
       }}>
-        <PopoverTrigger>
+        <PopoverTrigger onOpenChange={onOpenChange}>
           <Button
             ref={ref}
             aria-label={ariaLabel}
+            disabled={isDisabled}
             variant="outline"
             size="icon"
             className={cn("overflow-hidden rounded-control p-0", className)}
@@ -66,7 +73,7 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
           <Popover aria-label={ariaLabel} className="w-64">
             <div className="space-y-3">
               <ColorArea
-                aria-label="Saturation and brightness"
+                aria-label={t("Saturation and brightness")}
                 colorSpace="hsb"
                 xChannel="saturation"
                 yChannel="brightness"
@@ -75,22 +82,22 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
                 <ColorThumb className={thumbStyles} />
               </ColorArea>
               <ColorSlider colorSpace="hsb" channel="hue" className="flex flex-col gap-2">
-                <Label>Hue</Label>
+                <Label>{t("Hue")}</Label>
                 <SliderTrack className="relative h-4 w-full rounded-pill border border-input">
                   <ColorThumb className={cn(thumbStyles, "top-1/2")} />
                 </SliderTrack>
               </ColorSlider>
               <ColorField className="flex flex-col gap-1.5">
-                <Label>Hex</Label>
+                <Label>{t("Hex")}</Label>
                 <AriaInput className={cn(inputStyles, singleLineStyles)} />
               </ColorField>
               {presets?.length ? (
-                <ColorSwatchPicker aria-label="Preset colors" className="flex flex-wrap gap-2">
+                <ColorSwatchPicker aria-label={t("Preset colors")} className="flex flex-wrap gap-2">
                   {presets.map((preset) => (
                     <ColorSwatchPickerItem
                       key={preset}
                       color={preset}
-                      aria-label={`Use ${preset}`}
+                      aria-label={t("Use {color}", { color: preset })}
                       className="size-6 cursor-pointer rounded-control border border-input p-0.5 outline-none selected:border-ring selected:ring-2 selected:ring-ring/35 focus-visible:ring-3 focus-visible:ring-ring/35"
                     >
                       <ColorSwatch className="size-full rounded-control" />

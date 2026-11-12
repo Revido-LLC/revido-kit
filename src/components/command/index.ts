@@ -18,3 +18,5 @@ export {
   type CommandProps,
   type CommandSeparatorProps,
 } from "./command";
+
+export { CommandTrigger, type CommandTriggerProps } from "./command-trigger";

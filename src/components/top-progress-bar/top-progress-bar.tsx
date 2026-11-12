@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
 
@@ -38,7 +40,9 @@ function prefersReducedMotion() {
  * `@revido-llc/kit/next` instead. Not for in-place loading (use Skeleton) or
  * button work (use Button `loading`).
  */
-export function TopProgressBar({ active, delay = 120, label = "Loading", className }: TopProgressBarProps) {
+export function TopProgressBar({ active, delay = 120, label: labelMessageOverride, className }: TopProgressBarProps) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Loading") : labelMessageOverride;
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState(0);
   const phaseRef = useRef<Phase>("idle");

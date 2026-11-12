@@ -66,7 +66,7 @@ describe("Kit package manifest", () => {
 
   it("ships built output, fonts, eslint and notices for public npm", () => {
     // CHANGELOG.md feeds the /design changelog page from the installed package.
-    expect(pkg.files).toEqual(["dist", "fonts", "eslint", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]);
+    expect(pkg.files).toEqual(["dist", "fonts", "eslint", "CHANGELOG.md", "CHAT.md", "LOCALIZATION.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]);
     expect(pkg.publishConfig.registry).toBe("https://registry.npmjs.org");
     expect(pkg.publishConfig.access).toBe("public");
     expect(pkg.name.startsWith("@revido-llc/")).toBe(true);

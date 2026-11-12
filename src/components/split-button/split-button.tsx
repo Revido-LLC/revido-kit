@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { Check, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { Button as AriaButton, Link as AriaLink, type Key } from "react-aria-components";
@@ -72,12 +73,12 @@ export function SplitButton({
   rel,
   children,
   onAction,
-  menuLabel = "More options",
+  menuLabel: menuLabelMessageOverride,
   variant = "primary",
   size = "md",
   isPending = false,
-  successLabel = "Done",
-  errorMessage = "Unable to complete the action. Try again.",
+  successLabel: successLabelMessageOverride,
+  errorMessage: errorMessageMessageOverride,
   isDisabled = false,
   menuDisabled = false,
   className,
@@ -85,6 +86,10 @@ export function SplitButton({
   ref,
   ...props
 }: SplitButtonProps) {
+  const t = useKitMessages();
+  const menuLabel = menuLabelMessageOverride === undefined ? t("More options") : menuLabelMessageOverride;
+  const successLabel = successLabelMessageOverride === undefined ? t("Done") : successLabelMessageOverride;
+  const errorMessage = errorMessageMessageOverride === undefined ? t("Unable to complete the action. Try again.") : errorMessageMessageOverride;
   const [status, setStatus] = useState<"idle" | "pending" | "success" | "error">("idle");
   const [menuOpen, setMenuOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -93,7 +98,7 @@ export function SplitButton({
   const mounted = useRef(true);
   const pending = isPending || status === "pending";
   const succeeded = status === "success" && !pending;
-  const completionLabel = successLabel || "Done";
+  const completionLabel = successLabel || t("Done");
 
   useEffect(() => {
     mounted.current = true;
@@ -165,7 +170,7 @@ export function SplitButton({
       data-variant={variant}
       data-size={size}
       role="group"
-      aria-label={`${label} actions`}
+      aria-label={t("{label} actions", { label })}
       {...props}
       className={cn(buttonVariants({ variant, size }), "gap-0 p-0", className)}
       onKeyDownCapture={(event) => {

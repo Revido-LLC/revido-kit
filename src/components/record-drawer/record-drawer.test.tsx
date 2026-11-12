@@ -210,7 +210,7 @@ describe("RecordDrawer", () => {
     expect(screen.getByRole("status").parentElement).toHaveAttribute("data-slot", "record-banner");
     expect(screen.getByRole("status").parentElement).toHaveClass("mx-6", "mt-3");
   });
-  it("moves every record action into the menu at phone width and gives breadcrumbs their own row", () => {
+  function renderMeasuredHeader(width: number) {
     let resize!: ResizeObserverCallback;
     vi.stubGlobal("ResizeObserver", class {
       constructor(private callback: ResizeObserverCallback) {}
@@ -219,7 +219,21 @@ describe("RecordDrawer", () => {
       disconnect() {}
     });
     render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="task" title="t" breadcrumb={<Breadcrumbs items={[{ label: "Acme" }, { label: "Client portal" }, { label: "Onboarding" }]} />} actions={[{ id: "copy", label: "Copy", icon: <span />, onAction: vi.fn() }]} >x</RecordDrawer>);
-    act(() => resize([{ contentRect: { width: 390 } } as ResizeObserverEntry], {} as ResizeObserver));
+    act(() => resize([{ contentRect: { width } } as ResizeObserverEntry], {} as ResizeObserver));
+  }
+  it("keeps one header row at the default drawer's minimum width", () => {
+    // clamp(560px, …) minus the drawer's 1px borders.
+    renderMeasuredHeader(558);
+    expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Breadcrumbs" }).parentElement).not.toHaveClass("basis-full");
+  });
+  it("stacks the header just below the narrow threshold", () => {
+    renderMeasuredHeader(479);
+    expect(screen.queryByRole("button", { name: "Copy" })).toBeNull();
+    expect(screen.getByRole("navigation", { name: "Breadcrumbs" }).parentElement).toHaveClass("basis-full");
+  });
+  it("moves every record action into the menu at phone width and gives breadcrumbs their own row", () => {
+    renderMeasuredHeader(390);
     expect(screen.queryByRole("button", { name: "Copy" })).toBeNull();
     const crumbs = screen.getByRole("navigation", { name: "Breadcrumbs" });
     expect(crumbs.parentElement).toHaveClass("basis-full");

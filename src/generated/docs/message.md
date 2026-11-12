@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { Message, MessageMark, MessageCopyButton } from "@revido-llc/kit";`
+- Import: `import { Message, MessageMark, MessageCopyButton, MessageEditButton } from "@revido-llc/kit";`
 - Live docs: /design/components/message
 
 One turn in a conversation. Use for assistant replies and quiet user bubbles;
@@ -24,6 +24,7 @@ use TypingIndicator before the assistant has begun a reply.
 
 - Tab — focus sent files and supplied actions.
 - Enter or Space — activate a focused action.
+- Enter in an inline editor — submit it, when the editor sends on Enter.
 
 ## Props
 
@@ -31,7 +32,7 @@ use TypingIndicator before the assistant has begun a reply.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | The message content: text, tables, cards, work steps. Blocks stack with a small gap. |
 | `from` (required) | `"user" \| "assistant"` |  | Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left. |
-| `actions` | `ReactNode` |  | Quiet actions under an assistant message, for example copy or retry buttons. Revealed on hover or keyboard focus, always visible on touch screens. Ignored for a user message. |
+| `actions` | `ReactNode` |  | Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus, always visible on touch screens. |
 | `attachments` | `readonly AttachmentItem[]` |  | Read-only files belonging to this turn. |
 | `attachmentsLabel` | `string` | `"Attachments"` | Accessible name for the sent file row. Pass a translation for non-English UIs. |
 | `attachmentTypeLabel` | `((item: AttachmentItem) => string)` | `derived from MIME type and extension` | File kind shown on sent cards. Pass a translation for non-English UIs. |
@@ -40,6 +41,7 @@ use TypingIndicator before the assistant has begun a reply.
 | `cancelledLabel` | `string` | `"This response was cancelled. Any visible text is a saved partial response."` | Status line of a cancelled message. Pass a translation for non-English UIs. |
 | `continued` | `boolean` | `false` | Follows another message from the same author: when identity is shown, the mark is hidden but keeps its column, and the name is only read by screen readers. |
 | `copyText` | `string \| (() => string)` |  | Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages. |
+| `editor` | `ReactNode` |  | Inline editor shown in place of a user message while it is being edited, for example an EditorComposer prefilled with the message. Ignored for an assistant message. |
 | `failedLabel` | `string` | `"This response did not finish. Review what was saved before retrying."` | Status line of a failed message. Pass a translation for non-English UIs. |
 | `identity` | `"shown" \| "hidden"` | `"shown"` | Show the assistant mark and visible author, or start its body flush left. Ignored for user messages. |
 | `moreAttachmentsLabel` | `((count: number) => string)` | `` (count) => `+${count} more` `` | Label for files beyond the first four. Pass a translation for non-English UIs. |
@@ -75,6 +77,14 @@ A reply without its visible identity keeps time, copy and retry together beneath
 
 ```tsx
 <Message from="assistant" identity="hidden" author="Rev" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>
+```
+
+### User message being edited
+
+An edit action under the user's own message swaps the bubble for a prefilled composer; Cancel restores it and Save and resend replaces the message.
+
+```tsx
+<Message from="user" actions={<MessageEditButton onPress={startEditing} />} editor={editing ? <EditorComposer aria-label="Edit message" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={resend} sendAction={{ onPress: resend, label: "Save and resend" }} footer={{ left: <Button variant="ghost" size="sm" onPress={cancel}>Cancel</Button> }} /> : undefined}><p>{message.text}</p></Message>
 ```
 
 ### Image thumbnail
@@ -119,7 +129,7 @@ A continuation keeps its column while a cancelled reply explains the saved parti
 - Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
 - Component entry: `@revido-llc/kit`
 
-- Slots: `children`, `avatar`, `origin`, `actions`
+- Slots: `children`, `avatar`, `origin`, `actions`, `editor`
 
 ### Props schema
 
@@ -201,7 +211,7 @@ A continuation keeps its column while a cancelled reply explains the saved parti
     },
     "actions": {
       "x-kit": "node",
-      "description": "Quiet actions under an assistant message, for example copy or retry buttons. Revealed on hover or keyboard focus, always visible on touch screens. Ignored for a user message."
+      "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus, always visible on touch screens."
     },
     "copyText": {
       "anyOf": [
@@ -213,6 +223,10 @@ A continuation keeps its column while a cancelled reply explains the saved parti
         }
       ],
       "description": "Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages."
+    },
+    "editor": {
+      "x-kit": "node",
+      "description": "Inline editor shown in place of a user message while it is being edited, for example an EditorComposer prefilled with the message. Ignored for an assistant message."
     },
     "attachments": {
       "type": "array",

@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, Ban, Check, Copy, Sparkles, type LucideIcon } from "lucide-react";
+import { AlertTriangle, Ban, Check, Copy, Pencil, Sparkles, type LucideIcon } from "lucide-react";
 import { Fragment, isValidElement, useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
@@ -42,10 +42,12 @@ export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "childre
   cancelledLabel?: string;
   /** Status line of a failed message. Pass a translation for non-English UIs. @default "This response did not finish. Review what was saved before retrying." */
   failedLabel?: string;
-  /** Quiet actions under an assistant message, for example copy or retry buttons. Revealed on hover or keyboard focus, always visible on touch screens. Ignored for a user message. */
+  /** Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus, always visible on touch screens. */
   actions?: ReactNode;
   /** Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages. */
   copyText?: string | (() => string);
+  /** Inline editor shown in place of a user message while it is being edited, for example an EditorComposer prefilled with the message. Ignored for an assistant message. */
+  editor?: ReactNode;
   /** Read-only files belonging to this turn. */
   attachments?: readonly AttachmentItem[];
   /** Open a sent file in an application-owned preview. */
@@ -71,6 +73,17 @@ export interface MessageCopyButtonProps extends Omit<HTMLAttributes<HTMLSpanElem
   failedLabel?: string;
   /** Called after each attempt, with the outcome. */
   onCopy?: (result: "copied" | "failed") => void;
+}
+
+export interface MessageEditButtonProps extends Omit<HTMLAttributes<HTMLSpanElement>, "onPress"> {
+  /** Ref to the root span. */
+  ref?: Ref<HTMLSpanElement>;
+  /** Called on press, typically to show the message's inline `editor`. */
+  onPress: () => void;
+  /** Accessible name and tooltip. Pass a translation for non-English UIs. @default "Edit" */
+  label?: string;
+  /** Blocks editing, for example while a reply is still streaming. */
+  isDisabled?: boolean;
 }
 
 export interface MessageMarkProps extends HTMLAttributes<HTMLSpanElement> {
@@ -155,6 +168,20 @@ export function MessageCopyButton({ text, label = "Copy", copiedLabel = "Copied"
 }
 
 /**
+ * A quiet edit action for a user message's actions row. Use it when the
+ * application can replace the message, for example to resend it with changes.
+ */
+export function MessageEditButton({ onPress, label = "Edit", isDisabled, className, ref, ...props }: MessageEditButtonProps) {
+  return <span ref={ref} {...props} data-slot="message-edit-button" className={cn("inline-flex items-center", className)}>
+    <Tooltip content={label}>
+      <Button variant="ghost" size="icon-sm" aria-label={label} disabled={isDisabled} onPress={onPress}>
+        <Pencil aria-hidden />
+      </Button>
+    </Tooltip>
+  </span>;
+}
+
+/**
  * One turn in a conversation. Use for assistant replies and quiet user bubbles;
  * use TypingIndicator before the assistant has begun a reply.
  */
@@ -174,6 +201,7 @@ export function Message({
   failedLabel = "This response did not finish. Review what was saved before retrying.",
   actions,
   copyText,
+  editor,
   attachments,
   onOpenAttachment,
   attachmentsLabel = "Attachments",
@@ -194,6 +222,14 @@ export function Message({
   const files = attachments?.length ? <AttachmentList items={attachments} variant="card" maxVisible={4} onOpen={onOpenAttachment} aria-label={attachmentsLabel} moreLabel={moreAttachmentsLabel} typeLabel={attachmentTypeLabel} className={from === "assistant" ? "mt-1.5" : undefined} /> : null;
   const namedTime = shownTime ? `${author}, ${shownTime}` : author;
 
+  if (from === "user" && editor != null) {
+    return (
+      <article ref={ref} data-slot="message" data-from="user" data-status={status} data-editing="true" aria-label={namedTime} className={cn("group/message flex min-w-0", className)} {...props}>
+        <div data-slot="message-editor" className="w-full min-w-0">{editor}</div>
+      </article>
+    );
+  }
+
   if (from === "user") {
     return (
       <article ref={ref} data-slot="message" data-from="user" data-status={status} aria-label={namedTime} className={cn("group/message flex min-w-0 justify-end", className)} {...props}>
@@ -202,7 +238,7 @@ export function Message({
             <div data-slot="message-body" className="flex min-w-0 flex-col gap-3 text-body leading-relaxed">{children}</div>
           </div> : null}
           {files}
-          <MessageMeta time={time} align="end" author={author} origin={origin} />
+          <MessageMeta time={time} align="end" author={author} origin={origin} actions={actions} />
         </div>
       </article>
     );

@@ -7126,7 +7126,8 @@
       ],
       "keyboard": [
         "Tab — focus sent files and supplied actions.",
-        "Enter or Space — activate a focused action."
+        "Enter or Space — activate a focused action.",
+        "Enter in an inline editor — submit it, when the editor sends on Enter."
       ],
       "tokens": [
         "muted",
@@ -7148,7 +7149,8 @@
       ],
       "subcomponents": [
         "MessageMark",
-        "MessageCopyButton"
+        "MessageCopyButton",
+        "MessageEditButton"
       ],
       "controls": {
         "from": {
@@ -7198,6 +7200,11 @@
           "code": "<Message from=\"assistant\" identity=\"hidden\" author=\"Rev\" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Retry\" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>"
         },
         {
+          "name": "User message being edited",
+          "description": "An edit action under the user's own message swaps the bubble for a prefilled composer; Cancel restores it and Save and resend replaces the message.",
+          "code": "<Message from=\"user\" actions={<MessageEditButton onPress={startEditing} />} editor={editing ? <EditorComposer aria-label=\"Edit message\" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={resend} sendAction={{ onPress: resend, label: \"Save and resend\" }} footer={{ left: <Button variant=\"ghost\" size=\"sm\" onPress={cancel}>Cancel</Button> }} /> : undefined}><p>{message.text}</p></Message>"
+        },
+        {
           "name": "Image thumbnail",
           "description": "A preview URL turns an image attachment into a rounded thumbnail.",
           "code": "<Message from=\"user\" attachments={[{ id: \"image\", name: \"sketch.svg\", type: \"image/svg+xml\", size: 2048, previewUrl: file.previewUrl }]}><p>What is in this sketch?</p></Message>"
@@ -7227,7 +7234,7 @@
           "name": "actions",
           "type": "ReactNode",
           "required": false,
-          "description": "Quiet actions under an assistant message, for example copy or retry buttons. Revealed on hover or keyboard focus, always visible on touch screens. Ignored for a user message.",
+          "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus, always visible on touch screens.",
           "source": "kit"
         },
         {
@@ -7290,6 +7297,13 @@
           "type": "string | (() => string)",
           "required": false,
           "description": "Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages.",
+          "source": "kit"
+        },
+        {
+          "name": "editor",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Inline editor shown in place of a user message while it is being edited, for example an EditorComposer prefilled with the message. Ignored for an assistant message.",
           "source": "kit"
         },
         {

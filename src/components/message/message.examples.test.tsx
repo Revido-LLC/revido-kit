@@ -14,6 +14,14 @@ describe("Message examples", () => {
     expect(container.querySelector('[data-slot="message-actions"]')).toContainElement(container.querySelector('[data-slot="message-copy-button"]'));
   });
 
+  it("demonstrates editing a user message in place", () => {
+    expect(meta.subcomponents).toContain("MessageEditButton");
+    const example = examples.find((entry) => entry.name === "User message being edited")!;
+    const { container } = render(<>{example.render()}</>);
+    expect(container.querySelector('[data-slot="message"]')).toHaveAttribute("data-editing", "true");
+    expect(container.querySelector('[data-slot="message-editor"] [role="textbox"]')).toBeInTheDocument();
+  });
+
   it("renders its preview", () => {
     const { container } = render(<>{meta.preview!()}</>);
     expect(container.querySelector('[data-slot="message"]')).toBeInTheDocument();

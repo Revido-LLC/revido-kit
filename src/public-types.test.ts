@@ -12,7 +12,7 @@ const RELEASE_TYPES = [
   "ContextMeterProps", "ModelOption", "ModelPickerProps",
   "TimelineEvent",
   "ConversationProps", "ConversationOutlineItem", "ConversationOutlineProps", "ConversationEmptyProps", "ConversationSuggestion",
-  "MessageProps", "MessageMarkProps", "MessageStatus", "MessageCopyButtonProps",
+  "MessageProps", "MessageMarkProps", "MessageStatus", "MessageCopyButtonProps", "MessageEditButtonProps",
   "AttachmentItem", "AttachmentCardProps", "AttachmentChipProps", "AttachmentListProps", "AttachmentPreviewContent", "AttachmentPreviewProps",
   "TypingIndicatorProps", "WorkStep", "WorkStepsProps",
   "ProseProps", "InlineRichTextProps", "InlineRichTextToken",

@@ -673,6 +673,12 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `text` — Function/render prop requires application code; it is not a literal or binding.
 - `onCopy` — Event handlers are not settable props; use component events/actions with an app binding.
 
+## MessageEditButton
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
 ## MessageMark
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

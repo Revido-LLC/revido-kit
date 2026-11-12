@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { createRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Message, MessageCopyButton, MessageMark } from "./message";
+import { Message, MessageCopyButton, MessageEditButton, MessageMark } from "./message";
 
 const clipboardDescriptor = Object.getOwnPropertyDescriptor(navigator, "clipboard");
 afterEach(() => {
@@ -208,7 +208,8 @@ describe("Message", () => {
     expect(container.querySelector("time")?.textContent).toMatch(/9:53/);
     expect(container.querySelector('[data-slot="message-mark"]')).toBeNull();
     expect(container.querySelector('[data-slot="message-avatar"]')).toBeNull();
-    expect(container.querySelector('[data-slot="message-actions"]')).toBeNull();
+    // User messages keep their actions (for example Edit) in the meta row.
+    expect(container.querySelector('[data-slot="message-meta"] [data-slot="message-actions"]')).toContainElement(screen.getByRole("button", { name: "Copy" }));
     expect(screen.queryByRole("status")).toBeNull();
     expect(article).not.toHaveAttribute("aria-busy");
     rerender(<Message from="user" author="Me"><p>Again.</p></Message>);
@@ -323,5 +324,49 @@ describe("MessageMark", () => {
     expect(ref.current).toHaveAttribute("aria-hidden", "true");
     expect(ref.current).toHaveClass("custom-mark");
     expect(container.querySelector("svg")).toHaveClass("lucide-inbox");
+  });
+});
+
+describe("MessageEditButton", () => {
+  it("calls onPress and is named Edit, or the given label", () => {
+    const onPress = vi.fn();
+    const { rerender } = render(<MessageEditButton onPress={onPress} />);
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    expect(onPress).toHaveBeenCalledOnce();
+    rerender(<MessageEditButton onPress={onPress} label="Modifier" />);
+    expect(screen.getByRole("button", { name: "Modifier" })).toBeInTheDocument();
+  });
+
+  it("does not call onPress while disabled", () => {
+    const onPress = vi.fn();
+    render(<MessageEditButton onPress={onPress} isDisabled />);
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    expect(onPress).not.toHaveBeenCalled();
+  });
+});
+
+describe("Message editing", () => {
+  it("shows user actions in the end-aligned meta row", () => {
+    const { container } = render(<Message from="user" sentAt="2026-11-11T09:53:00Z" now={now} timeZone="UTC" actions={<MessageEditButton onPress={() => {}} />}><p>Question</p></Message>);
+    const meta = container.querySelector('[data-slot="message-meta"]')!;
+    expect(meta.querySelector('[data-slot="message-actions"]')).toContainElement(screen.getByRole("button", { name: "Edit" }));
+    expect(meta).toHaveClass("justify-end");
+  });
+
+  it("replaces the bubble, files and meta of a user message with its editor", () => {
+    const attachments = [{ id: "one", name: "notes.md", type: "text/markdown", size: 100 }];
+    const { container } = render(<Message from="user" sentAt="2026-11-11T09:53:00Z" now={now} timeZone="UTC" attachments={attachments} actions={<MessageEditButton onPress={() => {}} />} editor={<textarea aria-label="Edit message" defaultValue="Question" />}><p>Question</p></Message>);
+    expect(screen.getByRole("article")).toHaveAttribute("data-editing", "true");
+    expect(screen.getByRole("textbox", { name: "Edit message" })).toBeInTheDocument();
+    expect(container.querySelector('[data-slot="message-editor"]')).toHaveClass("w-full");
+    for (const slot of ["message-bubble", "attachment-list", "message-meta", "message-actions"]) expect(container.querySelector(`[data-slot="${slot}"]`)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Edit" })).toBeNull();
+  });
+
+  it("ignores the editor on an assistant message", () => {
+    const { container } = render(<Message from="assistant" editor={<textarea aria-label="Edit message" />}><p>Reply</p></Message>);
+    expect(screen.queryByRole("textbox", { name: "Edit message" })).toBeNull();
+    expect(screen.getByRole("article")).not.toHaveAttribute("data-editing");
+    expect(container.querySelector('[data-slot="message-body"]')).toHaveTextContent("Reply");
   });
 });

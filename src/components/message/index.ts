@@ -1,1 +1,1 @@
-export { Message, MessageCopyButton, MessageMark, type MessageProps, type MessageCopyButtonProps, type MessageMarkProps, type MessageStatus } from "./message";
+export { Message, MessageCopyButton, MessageEditButton, MessageMark, type MessageProps, type MessageCopyButtonProps, type MessageEditButtonProps, type MessageMarkProps, type MessageStatus } from "./message";

@@ -10847,7 +10847,7 @@
         },
         "actions": {
           "x-kit": "node",
-          "description": "Quiet actions under an assistant message, for example copy or retry buttons. Revealed on hover or keyboard focus, always visible on touch screens. Ignored for a user message."
+          "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus, always visible on touch screens."
         },
         "copyText": {
           "anyOf": [
@@ -10859,6 +10859,10 @@
             }
           ],
           "description": "Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages."
+        },
+        "editor": {
+          "x-kit": "node",
+          "description": "Inline editor shown in place of a user message while it is being edited, for example an EditorComposer prefilled with the message. Ignored for an assistant message."
         },
         "attachments": {
           "type": "array",
@@ -10990,6 +10994,32 @@
         "text"
       ],
       "description": "A quiet copy action for an assistant message's actions row. Use it when the\napplication can supply the exact text to copy; do not use it for an unfinished reply."
+    },
+    "MessageEditButton": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Accessible name and tooltip. Pass a translation for non-English UIs.",
+          "default": "Edit"
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Blocks editing, for example while a reply is still streaming."
+        },
+        "children": {
+          "x-kit": "node"
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "description": "A quiet edit action for a user message's actions row. Use it when the\napplication can replace the message, for example to resend it with changes."
     },
     "MessageMark": {
       "type": "object",

@@ -71,14 +71,16 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '24.15'
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
       - uses: actions/download-artifact@v4
         with:
           name: kit-release-${{ github.run_id }}
           path: ${{ runner.temp }}/kit-artifact
-      - name: Verify artifact and publish immutable version
+      - name: Install npm 12 for staged publishing
+        run: npm install --global npm@12.2.2
+      - name: Verify artifact and stage immutable version
         env:
           EXPECTED_VERSION: ${{ inputs.version }}
         run: |
@@ -97,7 +99,7 @@ jobs:
             cat "$RUNNER_TEMP/npm-view-error" >&2
             exit 1
           fi
-          # Trusted publishing (OIDC, id-token: write) authenticates this step; no npm token is stored.
+          # Trusted publishing (OIDC, id-token: write) authenticates this step with stage-publish-only permission; no npm token is stored.
           # npm adds a provenance attestation by itself when the source repository is public;
           # an explicit --provenance fails with E422 while revido-kit is private.
-          npm publish "$ARTIFACT_PATH" --ignore-scripts --access public --tag next
+          npm stage publish "$ARTIFACT_PATH" --ignore-scripts --access public --tag next

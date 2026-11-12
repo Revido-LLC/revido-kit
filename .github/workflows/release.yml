@@ -97,4 +97,7 @@ jobs:
             cat "$RUNNER_TEMP/npm-view-error" >&2
             exit 1
           fi
-          npm publish "$ARTIFACT_PATH" --ignore-scripts --access public --tag next --provenance
+          # Trusted publishing (OIDC, id-token: write) authenticates this step; no npm token is stored.
+          # npm adds a provenance attestation by itself when the source repository is public;
+          # an explicit --provenance fails with E422 while revido-kit is private.
+          npm publish "$ARTIFACT_PATH" --ignore-scripts --access public --tag next

@@ -358,6 +358,12 @@
       "description": "Compact tabular percentage and progress track with detail available on hover or focus."
     },
     {
+      "name": "project-card",
+      "type": "registry:ui",
+      "title": "ProjectCard",
+      "description": "A project summary with optional status, context and metric."
+    },
+    {
       "name": "property-editor",
       "type": "registry:ui",
       "title": "PropertyEditor",

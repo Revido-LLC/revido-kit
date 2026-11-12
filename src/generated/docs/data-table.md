@@ -33,6 +33,7 @@
 | `data` (required) | `TData[]` |  | Row data. Each row needs a stable `id`. |
 | `className` | `string` |  |  |
 | `columnAlign` | `Readonly<Partial<Record<string, DataTableAlign>>>` | `"start"` | Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons and footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) — use it for numbers and amounts. |
+| `density` | `"compact" \| "comfortable"` | `"compact"` | Add room for multi-line data and embedded meters. |
 | `emptyState` | `ReactNode` |  | Empty placeholder when `data` is empty. |
 | `firstColumnWidth` | `` `${number}rem` \| `var(--${string})` `` |  | First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. |
 | `footer` | `readonly DataTableFooterCell[]` |  | A totals row in the same grid, aligned to columns. Cell spans must sum to the column count. With `stickyFooter` and `stickyFirstColumn`, the cells over the pinned columns (selection and first data column) stay in place while scrolling horizontally. One cell may span both pinned columns; a cell that spans past them is not pinned and scrolls with the rest of the row. |
@@ -63,6 +64,7 @@
 | `stickyFirstColumn` | `boolean` | `false` | Pin the first data column and any selection column during horizontal scroll. |
 | `stickyFooter` | `boolean` | `false` | Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName. |
 | `stickyHeader` | `boolean` | `false` | Pin headers inside the scroll area. Set a max height with scrollClassName. |
+| `striped` | `boolean` | `false` | Alternate subtle row backgrounds to aid scanning long tables. |
 | `total` | `number` |  | Total rows across all pages when manualPagination is enabled. |
 
 ## Examples
@@ -307,6 +309,20 @@ function updateUrl(patch) {
       "type": "string",
       "description": "Plural noun in the range summary.",
       "default": "rows"
+    },
+    "density": {
+      "type": "string",
+      "enum": [
+        "compact",
+        "comfortable"
+      ],
+      "description": "Add room for multi-line data and embedded meters.",
+      "default": "compact"
+    },
+    "striped": {
+      "type": "boolean",
+      "description": "Alternate subtle row backgrounds to aid scanning long tables.",
+      "default": false
     },
     "stickyFirstColumn": {
       "type": "boolean",

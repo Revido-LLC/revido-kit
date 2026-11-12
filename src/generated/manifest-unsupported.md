@@ -818,6 +818,10 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 
+## ProjectCard
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+
 ## PropertyEditor
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

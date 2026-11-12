@@ -78,6 +78,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 - [MessagePreview](/design/components/message-preview.md) [beta]: A prepared message with editable prose and always-visible supporting content.
 - [Meter](/design/components/meter.md): Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns.
 - [Option](/design/components/option.md): One semantic option model and renderer for labels, leading visuals, descriptions, shortcuts and selection across Kit controls.
+- [ProjectCard](/design/components/project-card.md) [beta]: A project summary with optional status, context and metric.
 - [PropertyValue](/design/components/property-value.md): Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual.
 - [ReviewRow](/design/components/review-row.md) [beta]: Source, prepared content and explicit action aligned in a responsive review row.
 - [StackedBarChart](/design/components/stacked-bar-chart.md) [beta]: One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month).

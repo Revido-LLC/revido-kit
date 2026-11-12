@@ -46,6 +46,11 @@ export const { meta, examples } = defineExamples(
   },
   [
     {
+      name: "Threshold with a percentage scale",
+      render: () => <Meter label="Operating margin" value={30} max={100} target={{ value: 12, label: "Hurdle" }} showMarkLabels showScaleLabels valueFormat={(value) => `${value}%`} />,
+      code: `<Meter label="Operating margin" value={30} max={100} target={{ value: 12, label: "Hurdle" }} showMarkLabels showScaleLabels />`,
+    },
+    {
       name: "Single and stacked",
       render: () => <div className="w-full space-y-4"><Meter label="Upload" value={65} valueText="13 of 20 files" /><Meter label="Features" value={6} max={26} segments={delivery} showLegend={false} /></div>,
       code: `<Meter label="Upload" value={65} valueText="13 of 20 files" />

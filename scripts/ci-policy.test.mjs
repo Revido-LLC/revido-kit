@@ -67,7 +67,11 @@ test('public publication is an explicit protected OIDC job using an exact artifa
   assert.match(release,/id-token: write/);
   assert.match(release,/actions\/download-artifact@v4/);
   assert.match(release,/release-artifact\.ts/);
-  assert.match(release,/npm publish .*--ignore-scripts.*--access public.*--tag next.*--provenance/);
+  // The trusted publisher allows `npm stage publish` only (the owner approves with 2FA); --provenance fails (E422) while the repo is private.
+  assert.match(release,/npm stage publish .*--ignore-scripts.*--access public.*--tag next/);
+  assert.doesNotMatch(release,/^\s*npm (publish|dist-tag) /m);
+  assert.doesNotMatch(release,/^\s*npm [^\n#]*--provenance/m);
+  assert.match(release,/npm install --global npm@12\./);
   assert.match(release,/runs-on: boat-large/);
   assert.match(release,/runs-on: ubuntu-latest/);
 });

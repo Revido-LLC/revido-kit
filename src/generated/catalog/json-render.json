@@ -832,6 +832,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -3581,6 +3582,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -5143,6 +5145,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -8977,6 +8980,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -10408,6 +10412,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -11779,6 +11784,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -12956,6 +12962,7 @@
                       "secondary",
                       "outline",
                       "ghost",
+                      "quiet",
                       "danger",
                       "link"
                     ]
@@ -14307,6 +14314,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -16885,6 +16893,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -18261,6 +18270,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -24721,6 +24731,24 @@
             "props": {
               "variant": "ghost",
               "children": "More"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "button/variants#quiet",
+      "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
+      "spec": {
+        "kitVersion": "0.5.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Button",
+            "props": {
+              "variant": "quiet",
+              "children": "Edit"
             }
           }
         }

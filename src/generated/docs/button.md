@@ -53,7 +53,7 @@ props merged in. That keeps it usable both inside React Aria triggers
 | `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` |  |
-| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "danger" \| "link"` | `"primary"` |  |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` | `"primary"` |  |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
 
@@ -71,6 +71,7 @@ Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tin
 <Button variant="secondary">Cancel</Button>
 <Button variant="outline">Export</Button>
 <Button variant="ghost">More</Button>
+<Button variant="quiet">Edit</Button>
 <Button variant="danger">Delete</Button>
 <Button variant="link">Learn more</Button>
 ```
@@ -202,6 +203,7 @@ Static component anatomy; bind events in the consuming app.
             "secondary",
             "outline",
             "ghost",
+            "quiet",
             "danger",
             "link"
           ]
@@ -335,6 +337,7 @@ Static component anatomy; bind events in the consuming app.
 - `button/variants#secondary` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
 - `button/variants#outline` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
 - `button/variants#ghost` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#quiet` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
 - `button/variants#danger` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
 - `button/variants#link` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
 - `button/sizes#sm` — md (32px) is the default; sm (28px) for toolbars and dense tables.

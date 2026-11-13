@@ -24,7 +24,7 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `action` | `{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: "primary" \| "secondary" \| "outline" \| "ghost" \| "danger" \| "link"; }` |  |  |
+| `action` | `{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: "primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "…` |  |  |
 | `actionLayout` | `"surface" \| "separate"` | `"surface"` | Separate the action from the status text (e.g. Undo, Retry); default keeps the whole notice clickable. |
 | `showIcon` | `boolean` | `true` |  |
 | `tone` | `NoticeTone` | `"neutral"` |  |
@@ -111,6 +111,7 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
                 "secondary",
                 "outline",
                 "ghost",
+                "quiet",
                 "danger",
                 "link"
               ]

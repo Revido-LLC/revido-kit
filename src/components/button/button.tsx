@@ -29,6 +29,7 @@ export const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-background-active",
         outline: "border border-input bg-background-raised text-foreground hover:bg-background-hover pressed:bg-background-active",
         ghost: "text-foreground hover:bg-background-hover pressed:bg-background-active",
+        quiet: "text-foreground-tertiary hover:bg-background-hover hover:text-foreground pressed:bg-background-active",
         danger: "bg-destructive-subtle text-destructive hover:bg-destructive/20",
         link: "h-auto rounded-none px-0 text-primary-text underline-offset-4 hover:underline",
       },
@@ -47,7 +48,7 @@ export const buttonVariants = cva(
       { variant: "link", className: "h-auto px-0" },
       // Toggle state: `aria-pressed="true"` holds the hover tint (and primary its hover fill).
       { variant: "primary", className: "aria-pressed:bg-primary-hover" },
-      { variant: ["secondary", "outline", "ghost"], className: "aria-pressed:bg-background-active aria-pressed:text-foreground" },
+      { variant: ["secondary", "outline", "ghost", "quiet"], className: "aria-pressed:bg-background-active aria-pressed:text-foreground" },
     ],
     defaultVariants: { variant: "primary", size: "md" },
   },
@@ -62,6 +63,7 @@ const EXPLAINED_DISABLED_HOVER: Record<ButtonVariant, string> = {
   secondary: "aria-disabled:hover:bg-secondary",
   outline: "aria-disabled:hover:bg-background-raised",
   ghost: "aria-disabled:hover:bg-transparent",
+  quiet: "aria-disabled:hover:bg-transparent aria-disabled:hover:text-foreground-tertiary",
   danger: "aria-disabled:hover:bg-destructive-subtle",
   link: "aria-disabled:hover:no-underline",
 };
@@ -70,6 +72,7 @@ const EXPLAINED_DISABLED_PRESSED_HOVER: Partial<Record<ButtonVariant, string>> =
   secondary: "aria-disabled:hover:bg-background-active",
   outline: "aria-disabled:hover:bg-background-active",
   ghost: "aria-disabled:hover:bg-background-active",
+  quiet: "aria-disabled:hover:bg-background-active",
 };
 
 type NativeButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onCopy">;

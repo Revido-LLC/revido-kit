@@ -18,8 +18,8 @@ describe("Button examples", () => {
   it("retains each variant and size as a working matrix cell", () => {
     render(<>{examples[0]!.render()}</>);
     const matrix = screen.getByRole("table", { name: "Button variants and sizes" });
-    expect(within(matrix).getAllByRole("cell")).toHaveLength(24);
-    for (const variant of ["primary", "secondary", "outline", "ghost", "danger", "link"]) {
+    expect(within(matrix).getAllByRole("cell")).toHaveLength(28);
+    for (const variant of ["primary", "secondary", "outline", "ghost", "quiet", "danger", "link"]) {
       const row = within(matrix).getByRole("rowheader", { name: variant }).parentElement!;
       const buttons = within(row).getAllByRole("button");
       expect(buttons).toHaveLength(4);

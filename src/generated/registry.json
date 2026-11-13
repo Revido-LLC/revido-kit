@@ -1135,6 +1135,7 @@
             "secondary",
             "outline",
             "ghost",
+            "quiet",
             "danger",
             "link"
           ],
@@ -1181,7 +1182,7 @@
         {
           "name": "Variants",
           "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
-          "code": "<Button size=\"xs\">Save</Button>\n<Button size=\"sm\">Save</Button>\n<Button>Save</Button>\n<Button size=\"lg\">Save</Button>\n<Button variant=\"secondary\">Cancel</Button>\n<Button variant=\"outline\">Export</Button>\n<Button variant=\"ghost\">More</Button>\n<Button variant=\"danger\">Delete</Button>\n<Button variant=\"link\">Learn more</Button>"
+          "code": "<Button size=\"xs\">Save</Button>\n<Button size=\"sm\">Save</Button>\n<Button>Save</Button>\n<Button size=\"lg\">Save</Button>\n<Button variant=\"secondary\">Cancel</Button>\n<Button variant=\"outline\">Export</Button>\n<Button variant=\"ghost\">More</Button>\n<Button variant=\"quiet\">Edit</Button>\n<Button variant=\"danger\">Delete</Button>\n<Button variant=\"link\">Learn more</Button>"
         },
         {
           "name": "Sizes",
@@ -1289,7 +1290,7 @@
         },
         {
           "name": "variant",
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"link\"",
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"quiet\" | \"danger\" | \"link\"",
           "required": false,
           "default": "\"primary\"",
           "source": "kit"
@@ -3330,7 +3331,7 @@
         },
         {
           "name": "variant",
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"link\"",
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"quiet\" | \"danger\" | \"link\"",
           "required": false,
           "source": "kit"
         },
@@ -5491,7 +5492,7 @@
         },
         {
           "name": "actionVariant",
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"link\"",
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"quiet\" | \"danger\" | \"link\"",
           "required": false,
           "default": "\"primary\"",
           "description": "Quiet secondary actions suit record sections; pages default to primary.",
@@ -7224,7 +7225,7 @@
         },
         {
           "name": "variant",
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"link\"",
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"quiet\" | \"danger\" | \"link\"",
           "required": false,
           "source": "kit"
         },
@@ -8412,7 +8413,7 @@
       "props": [
         {
           "name": "action",
-          "type": "{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"link\"; }",
+          "type": "{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"quiet\" | \"danger\" | \"…",
           "required": false,
           "source": "kit"
         },

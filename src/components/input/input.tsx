@@ -24,8 +24,12 @@ export const singleLineStyles = cn(
 );
 
 export type InputProps = Omit<ComponentProps<"input">, "size"> & {
-  /** `"md"` (32px, default) or `"compact"` (28px, `text-xs`), matching Select and SearchField. */
-  size?: FieldSize;
+  /**
+   * `"md"` (32px, default) or `"compact"` (28px, `text-xs`), matching Select and SearchField.
+   * Deprecated: a number is the native `size` attribute (width in characters); pass `size` as
+   * `"md" | "compact"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md.
+   */
+  size?: FieldSize | number;
 };
 
 /** Mirrors `fieldControlVariants.compact`; tailwind-merge swaps the md height, padding and text. */
@@ -41,12 +45,14 @@ const compactStyles = "h-control-compact px-2 text-xs";
  * TextField (label, description and validation wired by React Aria).
  */
 export function Input({ className, type, size = "md", ...props }: InputProps) {
+  const fieldSize: FieldSize = size === "compact" ? "compact" : "md";
   return (
     <input
       type={type}
+      size={typeof size === "number" ? size : undefined}
       data-slot="input"
-      data-size={size}
-      className={cn(inputStyles, singleLineStyles, size === "compact" && compactStyles, className)}
+      data-size={fieldSize}
+      className={cn(inputStyles, singleLineStyles, fieldSize === "compact" && compactStyles, className)}
       {...props}
     />
   );

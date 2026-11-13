@@ -57,9 +57,21 @@ describe("Input size", () => {
     expect(tokens).not.toContain("text-body");
   });
 
-  it("never forwards size as a native attribute", () => {
+  it("never forwards a Kit size as a native attribute", () => {
     render(<Input aria-label="Name" size="compact" />);
     expect(screen.getByRole("textbox").hasAttribute("size")).toBe(false);
+  });
+
+  it("forwards a numeric size to the native attribute and keeps md (deprecated compatibility)", () => {
+    render(<Input aria-label="Name" size={20} />);
+    const input = screen.getByRole("textbox");
+    expect(input.getAttribute("size")).toBe("20");
+    expect(input.getAttribute("data-size")).toBe("md");
+    const tokens = input.className.split(/\s+/);
+    expect(tokens).toContain("h-control");
+    expect(tokens).toContain("px-2.5");
+    expect(tokens).toContain("text-body");
+    expect(tokens).not.toContain("h-control-compact");
   });
 });
 

@@ -29,6 +29,12 @@ describe("Prose", () => {
     expect(prose).toHaveClass("[&_h1]:text-base");
     expect(prose).not.toHaveClass("[&_h1]:text-2xl", "[&_h2]:text-xl", "[&_h3]:text-lg");
   });
+  it.each(["default", "compact"] as const)("gives %s links a cobalt token and visible underline", (density) => {
+    const { container } = render(<Prose density={density}><p>Read the <a href="https://example.test">guide</a>.</p></Prose>);
+    const prose = container.querySelector('[data-slot="prose"]');
+    expect(prose).toHaveClass("[&_a]:text-primary-text", "[&_a]:underline");
+    expect(screen.getByRole("link", { name: "guide" })).toBeInTheDocument();
+  });
 
   it("uses full width by default and limits readable measure", () => {
     const { container, rerender } = render(<Prose><p>Answer</p></Prose>);

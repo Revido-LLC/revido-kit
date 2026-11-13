@@ -7,7 +7,7 @@ import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { DataTable, createDataTableColumnHelper } from "../data-table/data-table";
 import { InlineRichText } from "../inline-rich-text/inline-rich-text";
-import { Message } from "../message/message";
+import { Message, MessageMark } from "../message/message";
 import { Prose } from "../prose/prose";
 import { TypingIndicator } from "../typing-indicator/typing-indicator";
 import { WorkSteps } from "../work-steps/work-steps";
@@ -102,7 +102,7 @@ export const { meta, examples } = defineExamples(
       description: "A full reply: finished work steps, prose, a table with linked records, and quiet actions.",
       render: () => <Conversation className="h-128" footer={<EditorComposer aria-label="Ask Rev" size="compact" sendAction={{ label: "Send", onPress: () => {} }} />}>
         <Message from="user" sentAt="2026-11-11T09:49:00Z" now={new Date("2026-11-11T12:00:00Z")} timeZone="UTC">Which email can access the Portal?</Message>
-        <Message from="assistant" author="Rev" identity="inline"><Prose density="compact"><p>Sign in as <a href="mailto:admin@revido.local">admin@revido.local</a>.</p></Prose></Message>
+        <Message from="assistant" author="Rev" identity="inline" avatar={<MessageMark tone="brand" inline />}><Prose density="compact"><p>Sign in as <a href="mailto:admin@revido.local">admin@revido.local</a>.</p></Prose></Message>
         <Message from="user" sentAt="2026-11-11T09:49:00Z" now={new Date("2026-11-11T12:00:00Z")} timeZone="UTC">Prepare a cited owner brief across every project and deal I can access.</Message>
         <Reply />
       </Conversation>,
@@ -120,7 +120,7 @@ export const { meta, examples } = defineExamples(
       description: "The log is busy; the running work steps report what the assistant is doing.",
       render: () => <Conversation className="h-64" isBusy>
         <Message from="user">Which deals need me this week?</Message>
-        <Message from="assistant" author="Rev" status="streaming">
+        <Message from="assistant" author="Rev" identity="inline" avatar={<MessageMark tone="brand" inline busy />} status="streaming">
           <WorkSteps state="running" startedAt={Date.now() - 4000} steps={[{ label: "Listed 10 deals", status: "done" }, { label: "Reading 3 open deals", status: "running" }]} />
         </Message>
       </Conversation>,

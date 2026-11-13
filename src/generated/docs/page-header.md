@@ -90,9 +90,9 @@ At a 375-wide viewport, the Projects accessory stacks under its title and the �
 <PageBar crumbs={[{ label: "Projects", href: "/dash/projects" }, { label: project.name }]} trailing={<AppControls />} /><PageHeader title={project.name} accessory={<ProjectBadge />} overflowActions={projectActions} />
 ```
 
-### Your questions first in the single menu
+### Your questions last in the single menu
 
-At every width the submenu is first inside the page ⋯; the margin outline appears only when its container has room. Open the menu to inspect its order.
+The question list follows the page actions in ⋯. On phones it replaces the menu content with a Back row; on desktop it opens beside the menu.
 
 ```tsx
 <PageHeader title="Portal access overview" overflowMenuLeading={<ConversationOutlineMenu items={questions} scrollContainer={logRef} />} secondaryActions={[{ label: "Sources" }]} overflowActions={[{ label: "Export" }]} />
@@ -104,6 +104,14 @@ A combined navigation and header scene for checking keyboard order on the page a
 
 ```tsx
 <SidebarProvider><Sidebar aria-label="Rev navigation">…</Sidebar><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
+```
+
+### Rev page focus order
+
+A composed Kit page with the Rev sidebar, bar, outline, grouped answer and composer for recording keyboard order.
+
+```tsx
+<SidebarProvider><Sidebar /><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
 ```
 
 ## Tokens

@@ -133,7 +133,12 @@ describe("Message", () => {
     const { container, rerender } = render(<Message from="assistant" avatar={null}><p>First.</p></Message>);
     expect(container.querySelector('[data-slot="message-avatar"]')).toBeNull();
     rerender(<Message from="assistant" avatar={<span data-testid="custom-avatar">R</span>}><p>Second.</p></Message>);
-    expect(container.querySelector('[data-slot="message-avatar"]')).toContainElement(screen.getByTestId("custom-avatar"));
+    const avatars = screen.getAllByTestId("custom-avatar");
+    expect(avatars).toHaveLength(2);
+    expect(container.querySelector('[data-slot="message-avatar"]')).toContainElement(avatars[0]!);
+    expect(container.querySelector('[data-slot="message-inline-mark"]')).toContainElement(avatars[1]!);
+    expect(container.querySelector('[data-slot="message-avatar"]')).toHaveClass("md:block");
+    expect(container.querySelector('[data-slot="message-inline-mark"]')).toHaveClass("md:hidden");
     expect(container.querySelector('[data-slot="message-mark"]')).toBeNull();
   });
 

@@ -1,7 +1,7 @@
 "use client";
 
-import { AlertTriangle, Ban, Check, Copy, Pencil, Sparkles, type LucideIcon } from "lucide-react";
-import { Fragment, isValidElement, useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { AlertTriangle, Ban, Check, Copy, Pencil, Sparkles, type LucideIcon, type LucideProps } from "lucide-react";
+import { Fragment, forwardRef, isValidElement, useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
 import { cachedDateTimeFormat } from "../../lib/intl-formatters";
@@ -95,7 +95,7 @@ export interface MessageEditButtonProps extends Omit<HTMLAttributes<HTMLSpanElem
 export interface MessageMarkProps extends HTMLAttributes<HTMLSpanElement> {
   /** Ref to the mark root. */
   ref?: Ref<HTMLSpanElement>;
-  /** Leading glyph. @default the sparkles icon */
+  /** Leading glyph. The brand tone defaults to Rev's filled spark; neutral defaults to Sparkles. */
   icon?: LucideIcon | IconName;
   /** `brand` uses the Kit's primary tint for an assistant with a product identity. @default "neutral" */
   tone?: "neutral" | "brand";
@@ -124,7 +124,7 @@ function hasBody(node: ReactNode): boolean {
 }
 
 function MessageMeta({ time, actions, align = "start", author, origin, model, floating = false }: { time: ReactNode; actions?: ReactNode; align?: "start" | "end"; author?: string; origin?: ReactNode; model?: string; floating?: boolean }) {
-  return <div data-slot="message-meta" data-floating={floating || undefined} className={cn("flex min-h-6 items-center gap-2 text-xs text-foreground-tertiary", align === "end" && "justify-end", floating && "absolute end-0 top-0 z-10 rounded-control border border-border-subtle bg-popover px-1 shadow-popover opacity-0 transition-opacity duration-(--duration-fast) group-hover/message:opacity-100 group-focus-within/message:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none")}>
+  return <div data-slot="message-meta" data-floating={floating || undefined} className={cn("flex min-h-6 items-center gap-2 text-xs text-foreground-tertiary", align === "end" && "justify-end", floating && "absolute end-0 -top-8 z-10 rounded-control border border-border-subtle bg-popover px-1 shadow-popover opacity-0 transition-opacity duration-(--duration-fast) group-hover/message:opacity-100 group-focus-within/message:opacity-100 pointer-coarse:static pointer-coarse:mt-1 pointer-coarse:w-full pointer-coarse:border-0 pointer-coarse:bg-transparent pointer-coarse:px-0 pointer-coarse:shadow-none pointer-coarse:opacity-100 motion-reduce:transition-none")}>
     {origin != null ? <span data-slot="message-origin">{origin}</span> : null}
     {time}
     {model ? <span data-slot="message-model">{model}</span> : null}
@@ -137,7 +137,15 @@ function MessageMeta({ time, actions, align = "start", author, origin, model, fl
  * A quiet assistant mark for Message and TypingIndicator. Use it when no
  * custom avatar is needed; omit it when the author already has a visual mark.
  */
-export function MessageMark({ icon = Sparkles, tone = "neutral", busy = false, inline = false, className, ref, ...props }: MessageMarkProps) {
+const RevIcon = forwardRef<SVGSVGElement, LucideProps>(function RevIcon({ size = 24, color = "currentColor", ...props }, ref) {
+  return <svg ref={ref} {...props} data-rev-icon="" xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill={color} stroke="none" aria-hidden>
+    <path d="M10.5 5.5Q11.4 12.6 18.5 13.5Q11.4 14.4 10.5 21.5Q9.6 14.4 2.5 13.5Q9.6 12.6 10.5 5.5Z" />
+    <path d="M18.5 1.5Q18.95 4.55 22 5Q18.95 5.45 18.5 8.5Q18.05 5.45 15 5Q18.05 4.55 18.5 1.5Z" />
+  </svg>;
+}) as LucideIcon;
+
+export function MessageMark({ icon, tone = "neutral", busy = false, inline = false, className, ref, ...props }: MessageMarkProps) {
+  icon ??= tone === "brand" ? RevIcon : Sparkles;
   const Icon = typeof icon === "string" ? Object.hasOwn(iconRegistry, icon) ? iconRegistry[icon] : undefined : icon;
   return (
     <span ref={ref} aria-hidden data-slot="message-mark" data-tone={tone} data-busy={busy || undefined} className={cn("relative flex shrink-0 items-center justify-center rounded-pill", inline ? "size-5" : "size-7", tone === "brand" ? "bg-primary-subtle text-primary-text" : "bg-secondary text-secondary-foreground", className)} {...props}>
@@ -271,6 +279,7 @@ export function Message({
       <div className="min-w-0 flex-1">
         {identity === "shown" || identity === "inline" ? <header data-slot="message-header" className={cn("mb-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-foreground-tertiary", continued && origin == null && "sr-only")}>
           {identity === "inline" && !continued ? <span data-slot="message-inline-mark">{avatar ?? <MessageMark inline />}</span> : null}
+          {identity === "shown" && !continued && avatar !== null ? <span data-slot="message-inline-mark" className="md:hidden">{avatar ?? <MessageMark inline />}</span> : null}
           <span className={cn("font-medium text-foreground", continued && "sr-only")}>{author}</span>
           {origin != null ? <span data-slot="message-origin">{origin}</span> : null}
         </header> : null}

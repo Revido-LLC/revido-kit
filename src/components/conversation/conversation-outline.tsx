@@ -42,7 +42,7 @@ export interface ConversationOutlineControlProps {
   label?: string;
 }
 
-function jumpToQuestion(item: ConversationOutlineItem, scrollContainer: RefObject<HTMLElement | null>) {
+export function jumpToQuestion(item: ConversationOutlineItem, scrollContainer: RefObject<HTMLElement | null>) {
   const container = scrollContainer.current;
   const target = document.getElementById(item.targetId);
   if (!container || !target || !container.contains(target)) return;

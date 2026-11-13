@@ -42,6 +42,13 @@ describe("assistant turn groups", () => {
     const { container } = render(<MessageGroup modelNotice="Now answering with Claude Sonnet 5"><Message from="assistant">Answer</Message></MessageGroup>);
     expect(container.querySelector('[data-slot="message-group"]')?.firstElementChild).toHaveAttribute("data-slot", "chat-system-notice");
   });
+  it("shows the group time at the message text gutter", () => {
+    const { container } = render(<MessageGroup sentAt="2026-11-11T09:53:00Z" now={new Date("2026-11-11T12:00:00Z")} timeZone="UTC" model="DeepSeek Flash"><Message from="assistant" hideTimeRow>Answer</Message></MessageGroup>);
+    const meta = container.querySelector('[data-slot="message-group-meta"]');
+    expect(meta).toHaveClass("pl-10");
+    expect(meta?.querySelector("time")).toHaveAttribute("datetime", "2026-11-11T09:53:00Z");
+    expect(meta?.querySelector("time")).toHaveTextContent("9:53 AM");
+  });
   it("uses the Kit message catalog for its default group action", () => {
     render(<KitMessagesProvider messages={{ "Copy answer": "Kopjo përgjigjen" }}><MessageGroup copyTexts={["Answer"]}><Message from="assistant">Answer</Message></MessageGroup></KitMessagesProvider>);
     expect(screen.getByRole("button", { name: "Kopjo përgjigjen" })).toBeInTheDocument();

@@ -8,6 +8,7 @@ import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { Message, MessageEditButton, MessageMark } from "./message";
 import { MessageGroup } from "./message-group";
+import { Conversation } from "../conversation/conversation";
 
 const sentAt = "2026-11-11T09:53:00Z";
 const now = new Date("2026-11-11T12:00:00Z");
@@ -107,31 +108,31 @@ export const { meta, examples } = defineExamples(
     {
       name: "Grouped answer and model switch",
       description: "Copy answer joins the three messages in reading order; hover or focus a message for its own Copy and model. A model notice closes the first group before the next mark.",
-      render: () => <div className="flex max-w-xl flex-col gap-8">
-        <MessageGroup copyTexts={["I checked the projects.", "Health is largely unset.", "[Acme Mobile App](https://example.test/acme) is the only project in flight."]} model="DeepSeek Flash">
+      render: () => <Conversation className="h-96" width="readable" stickToBottom={false}>
+        <MessageGroup sentAt={sentAt} now={now} timeZone="UTC" copyTexts={["I checked the projects.", "Health is largely unset.", "[Acme Mobile App](https://example.test/acme) is the only project in flight."]} model="DeepSeek Flash">
           <Message from="assistant" author="Rev" avatar={<MessageMark tone="brand" />} meta="floating" model="DeepSeek Flash" hideTimeRow copyText="I checked the projects.">I checked the projects.</Message>
           <Message from="assistant" author="Rev" continued meta="floating" model="DeepSeek Flash" hideTimeRow copyText="Health is largely unset.">Health is largely unset.</Message>
           <Message from="assistant" author="Rev" continued meta="floating" model="DeepSeek Flash" hideTimeRow copyText="[Acme Mobile App](https://example.test/acme) is the only project in flight.">Acme Mobile App is the only project in flight.</Message>
         </MessageGroup>
-        <MessageGroup modelNotice="Now answering with Claude Sonnet 5" copyTexts={["The next check is ready."]} copyLabel="Copy" model="Claude Sonnet 5">
+        <MessageGroup sentAt={sentAt} now={now} timeZone="UTC" modelNotice="Now answering with Claude Sonnet 5" copyTexts={["The next check is ready."]} copyLabel="Copy" model="Claude Sonnet 5">
           <Message from="assistant" author="Rev" avatar={<MessageMark tone="brand" />} meta="floating" model="Claude Sonnet 5" hideTimeRow copyText="The next check is ready.">The next check is ready.</Message>
         </MessageGroup>
-      </div>,
+      </Conversation>,
       code: `<MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Rev" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>`,
     },
     {
       name: "Inherited inline identity and raised question",
       description: "The compact mark and From Slack remain visible in a panel, including on continued messages. Touch actions stay visible without intercepting text selection.",
-      render: () => <div className="flex max-w-sm flex-col gap-4"><Message from="user">What changed in the scope?</Message><Message from="assistant" author="Rev" identity="inline" avatar={<MessageMark tone="brand" inline />} origin="From Slack" meta="floating" copyText="The scope changed.">The scope changed.</Message><Message from="assistant" author="Rev" identity="inline" continued origin="From Slack" meta="floating" copyText="The owner approved it.">The owner approved it.</Message></div>,
+      render: () => <Conversation className="h-80" width="readable" density="compact"><Message from="user">What changed in the scope?</Message><Message from="assistant" author="Rev" identity="inline" avatar={<MessageMark tone="brand" inline />} origin="From Slack" meta="floating" copyText="The scope changed.">The scope changed.</Message><Message from="assistant" author="Rev" identity="inline" continued origin="From Slack" meta="floating" copyText="The owner approved it after reviewing the full scope and the team is ready to carry the changes into the next milestone.">The owner approved it after reviewing the full scope and the team is ready to carry the changes into the next milestone.</Message></Conversation>,
       code: `<Message from="assistant" identity="inline" origin="From Slack" meta="floating" copyText={message.copyText}>The scope changed.</Message>`,
     },
     {
       name: "Model switch inside one answer",
       description: "A model notice splits one uninterrupted answer into two copyable groups with their own model labels.",
-      render: () => <div className="flex max-w-xl flex-col gap-3">
-        <MessageGroup copyTexts={["I checked the module plan."]} model="DeepSeek Flash"><Message from="assistant" author="Rev" avatar={<MessageMark tone="brand" />} meta="floating" model="DeepSeek Flash" hideTimeRow copyText="I checked the module plan.">I checked the module plan.</Message></MessageGroup>
-        <MessageGroup modelNotice="Now answering with Claude Sonnet 5" copyTexts={["The owner should confirm the revised date."]} model="Claude Sonnet 5"><Message from="assistant" author="Rev" avatar={<MessageMark tone="brand" />} meta="floating" model="Claude Sonnet 5" hideTimeRow copyText="The owner should confirm the revised date.">The owner should confirm the revised date.</Message></MessageGroup>
-      </div>,
+      render: () => <Conversation className="h-80" width="readable" density="compact">
+        <MessageGroup sentAt={sentAt} now={now} timeZone="UTC" copyTexts={["I checked the module plan."]} model="DeepSeek Flash"><Message from="assistant" author="Rev" avatar={<MessageMark tone="brand" />} meta="floating" model="DeepSeek Flash" hideTimeRow copyText="I checked the module plan.">I checked the module plan.</Message></MessageGroup>
+        <MessageGroup sentAt={sentAt} now={now} timeZone="UTC" modelNotice="Now answering with Claude Sonnet 5" copyTexts={["The owner should confirm the revised date."]} model="Claude Sonnet 5"><Message from="assistant" author="Rev" avatar={<MessageMark tone="brand" />} meta="floating" model="Claude Sonnet 5" hideTimeRow copyText="The owner should confirm the revised date.">The owner should confirm the revised date.</Message></MessageGroup>
+      </Conversation>,
       code: `<MessageGroup model="DeepSeek Flash">{firstPart}</MessageGroup><MessageGroup modelNotice="Now answering with Claude Sonnet 5" model="Claude Sonnet 5">{nextPart}</MessageGroup>`,
     },
   ],

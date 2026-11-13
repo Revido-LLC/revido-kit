@@ -48,7 +48,7 @@ describe("PageBar", () => {
     expect(container.querySelectorAll('[data-slot="page-bar-title-actions"]')).toHaveLength(1);
     fireEvent.click(more);
     const menu = await screen.findByRole("menu");
-    expect(within(menu).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Your questions", "Sources", "Export"]);
+    expect(within(menu).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Sources", "Export", "Your questions"]);
   });
   it("exposes a complete title through a tooltip and keyboard focus without another action role", () => {
     render(<Shell crumbs={[{ label: "Acme Mobile App — delivery and implementation" }]}><PageHeader title="Acme Mobile App — delivery and implementation" /></Shell>);

@@ -69,7 +69,7 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | meter/meter | `Not started`; `Remaining`; `projected` |
 | multi-combobox/multi-combobox | `Could not load options`; `Create`; `Loading options`; `Loading…`; `No results`; `Options unavailable`; `Remove`; `Retry`; `Selected values`; `Show options` |
 | option/option | `High`; `Low`; `Medium`; `No priority`; `Urgent` |
-| page/page-bar | `Back to {label}`; `Breadcrumb`; `previous page` |
+| page/page-bar and page/page-header | `Back`; `Back to {label}`; `Breadcrumb`; `More page actions`; `Your questions`; `previous page` |
 | page/page-header | `More page actions` |
 | conversation/conversation-outline | `Your questions` |
 | message/message-group | `Copy answer` |

@@ -13171,6 +13171,28 @@
           "x-kit": "node",
           "description": "Notice before this group, only when the model changed from the preceding assistant message."
         },
+        "sentAt": {
+          "type": "string",
+          "description": "Time of the completed group, normally its final message."
+        },
+        "now": {
+          "x-kit-unsupported": "Date is a runtime object, not a JSON object.",
+          "description": "Current time for deterministic relative display."
+        },
+        "timeZone": {
+          "type": "string",
+          "description": "IANA time zone for the displayed time."
+        },
+        "identity": {
+          "type": "string",
+          "enum": [
+            "shown",
+            "hidden",
+            "inline"
+          ],
+          "description": "Match the child messages' leading identity gutter.",
+          "default": "shown"
+        },
         "className": {
           "type": "string"
         },
@@ -13231,7 +13253,7 @@
               "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
             }
           ],
-          "description": "Leading glyph."
+          "description": "Leading glyph. The brand tone defaults to Rev's filled spark; neutral defaults to Sparkles."
         },
         "tone": {
           "type": "string",
@@ -13264,7 +13286,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "A quiet assistant mark for Message and TypingIndicator. Use it when no\ncustom avatar is needed; omit it when the author already has a visual mark."
+      "description": "MessageMark is a part of Message."
     },
     "MessagePreview": {
       "type": "object",

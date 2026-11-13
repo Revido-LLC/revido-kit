@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type RefObject } from "react";
+import { useRef, useState, type RefObject } from "react";
 import { cn } from "../../lib/cn";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 
@@ -40,6 +40,7 @@ export function useSegmentIndicator(
 ) {
   const [box, setBox] = useState<Box | null>(null);
   const [animated, setAnimated] = useState(false);
+  const lastBox = useRef<Box | null>(null);
 
   useIsomorphicLayoutEffect(() => {
     const track = trackRef.current;
@@ -54,6 +55,8 @@ export function useSegmentIndicator(
     function measure() {
       const selected = track!.querySelector<HTMLElement>(`${segmentSelector}[data-selected="true"]`);
       if (!selected || selected.offsetWidth === 0 || selected.offsetHeight === 0) {
+        lastBox.current = null;
+        setAnimated(false);
         setBox((prev) => (prev === null ? prev : null));
         return;
       }
@@ -68,6 +71,10 @@ export function useSegmentIndicator(
         parent = parent.offsetParent as HTMLElement | null;
       }
       const next = { x, y, width: selected.offsetWidth, height: selected.offsetHeight };
+      const previous = lastBox.current;
+      if (!previous) setAnimated(false);
+      else if (previous.x !== next.x || previous.y !== next.y || previous.width !== next.width || previous.height !== next.height) setAnimated(true);
+      lastBox.current = next;
       setBox((prev) => (prev && prev.x === next.x && prev.y === next.y && prev.width === next.width && prev.height === next.height ? prev : next));
     }
     measure();
@@ -84,13 +91,6 @@ export function useSegmentIndicator(
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trackRef, segmentSelector, ...deps]);
-
-  const measured = box !== null;
-  useEffect(() => {
-    if (!measured) return;
-    const frame = requestAnimationFrame(() => setAnimated(true));
-    return () => cancelAnimationFrame(frame);
-  }, [measured]);
 
   return { box, animated };
 }

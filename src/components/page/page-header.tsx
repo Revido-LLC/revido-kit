@@ -1,15 +1,15 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import { MoreHorizontal, Plus } from "lucide-react";
-import { Children, isValidElement, useId, type ReactNode } from "react";
+import { ArrowLeft, MoreHorizontal, Plus } from "lucide-react";
+import { Children, isValidElement, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../../lib/cn";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Menu, MenuItem, MenuSeparator, MenuTrigger } from "../menu/menu";
 import { Tooltip } from "../tooltip/tooltip";
-import { ConversationOutlineMenu, renderConversationOutlineMenu, type ConversationOutlineControlProps } from "../conversation/conversation-outline";
+import { ConversationOutlineMenu, jumpToQuestion, renderConversationOutlineMenu, type ConversationOutlineControlProps } from "../conversation/conversation-outline";
 import {
   useActivePage,
   useIsDesktopBar,
@@ -102,20 +102,48 @@ function ActionButton({ action, primary }: { action: PageAction; primary?: boole
   );
 }
 
-function OverflowMenu({ secondary, overflow, leading, className }: { secondary: PageAction[]; overflow: PageAction[]; leading?: ReactNode; className?: string }) {
+function OverflowMenu({ secondary, overflow, leading, className, compact = false }: { secondary: PageAction[]; overflow: PageAction[]; leading?: ReactNode; className?: string; compact?: boolean }) {
   const t = useKitMessages();
+  const [open, setOpen] = useState(false);
+  const [questionsOpen, setQuestionsOpen] = useState(false);
+  const switchingView = useRef(false);
+  const outline = isValidElement<ConversationOutlineControlProps>(leading) && leading.type === ConversationOutlineMenu ? leading.props : null;
+  const outlineLabel = outline?.label ?? t("Your questions");
+  const switchView = (next: boolean) => {
+    switchingView.current = true;
+    setQuestionsOpen(next);
+    requestAnimationFrame(() => { switchingView.current = false; });
+  };
+  useEffect(() => {
+    if (!compact || !open || !questionsOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      switchView(false);
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-slot="page-questions-entry"]')?.focus());
+    };
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => document.removeEventListener("keydown", onKeyDown, true);
+  }, [compact, open, questionsOpen]);
   // React Aria's collection only sees direct menu nodes, so unwrap the Kit
   // outline control before giving it to Menu.
   const leadingNode = isValidElement<ConversationOutlineControlProps>(leading) && leading.type === ConversationOutlineMenu
     ? renderConversationOutlineMenu({ ...leading.props, label: leading.props.label ?? t("Your questions") })
     : leading;
   if (!secondary.length && !overflow.length && !leadingNode) return null;
-  return <span className={className}><MenuTrigger><Button size="icon-xs" variant="ghost" aria-label={t("More page actions")}><MoreHorizontal /></Button><Menu placement="bottom end" aria-label={t("More page actions")}>
-    {leadingNode}
-    {leadingNode && (secondary.length > 0 || overflow.length > 0) ? <MenuSeparator /> : null}
+  return <span className={className}><MenuTrigger isOpen={open} onOpenChange={(next) => { if (!next && switchingView.current) return; setOpen(next); if (!next) setQuestionsOpen(false); }}><Button size="icon-xs" variant="ghost" aria-label={t("More page actions")}><MoreHorizontal /></Button><Menu key={questionsOpen ? "questions" : "actions"} placement="bottom end" aria-label={questionsOpen ? outlineLabel : t("More page actions")}>
+    {compact && questionsOpen && outline ? <>
+      <MenuItem key="back" leading={{ kind: "icon", icon: <ArrowLeft /> }} onAction={() => { switchView(false); requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-slot="page-questions-entry"]')?.focus()); }}>{t("Back")}</MenuItem>
+      <MenuSeparator />
+      {outline.items.map((item) => <MenuItem key={item.targetId} onAction={() => { setOpen(false); setQuestionsOpen(false); jumpToQuestion(item, outline.scrollContainer); }}>{item.label}</MenuItem>)}
+    </> : <>
     {secondary.map((action) => <MenuItem key={`secondary-${action.label}`} leading={{ kind: "icon", icon: action.icon }} href={action.href} onAction={action.onPress} isDisabled={action.disabled} disabledReason={action.disabledReason}>{action.label}</MenuItem>)}
     {secondary.length > 0 && overflow.length > 0 ? <MenuSeparator /> : null}
     {overflow.map((action) => <MenuItem key={`overflow-${action.label}`} leading={{ kind: "icon", icon: action.icon }} href={action.href} onAction={action.onPress} isDisabled={action.disabled} disabledReason={action.disabledReason}>{action.label}</MenuItem>)}
+    {(secondary.length > 0 || overflow.length > 0) && leadingNode ? <MenuSeparator /> : null}
+    {compact && outline ? <MenuItem key="questions" data-slot="page-questions-entry" onAction={() => { switchView(true); requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-slot="menu"][aria-label="Your questions"] [data-slot="menu-item"]')?.focus()); }}>{outlineLabel}</MenuItem> : leadingNode}
+    </>}
   </Menu></MenuTrigger></span>;
 }
 
@@ -137,7 +165,7 @@ function CompactActions({ primary, secondary, overflow, leading }: { primary?: P
           </Button>
         </Tooltip>
       ) : null}
-      <OverflowMenu secondary={secondary} overflow={overflow} leading={leading} />
+      <OverflowMenu secondary={secondary} overflow={overflow} leading={leading} compact />
     </>
   );
 }

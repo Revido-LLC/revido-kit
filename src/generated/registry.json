@@ -10785,14 +10785,19 @@
           "code": "<PageBar crumbs={[{ label: \"Projects\", href: \"/dash/projects\" }, { label: project.name }]} trailing={<AppControls />} /><PageHeader title={project.name} accessory={<ProjectBadge />} overflowActions={projectActions} />"
         },
         {
-          "name": "Your questions first in the single menu",
-          "description": "At every width the submenu is first inside the page ⋯; the margin outline appears only when its container has room. Open the menu to inspect its order.",
+          "name": "Your questions last in the single menu",
+          "description": "The question list follows the page actions in ⋯. On phones it replaces the menu content with a Back row; on desktop it opens beside the menu.",
           "code": "<PageHeader title=\"Portal access overview\" overflowMenuLeading={<ConversationOutlineMenu items={questions} scrollContainer={logRef} />} secondaryActions={[{ label: \"Sources\" }]} overflowActions={[{ label: \"Export\" }]} />"
         },
         {
           "name": "Page header with sidebar",
           "description": "A combined navigation and header scene for checking keyboard order on the page and in the phone sheet.",
           "code": "<SidebarProvider><Sidebar aria-label=\"Rev navigation\">…</Sidebar><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
+        },
+        {
+          "name": "Rev page focus order",
+          "description": "A composed Kit page with the Rev sidebar, bar, outline, grouped answer and composer for recording keyboard order.",
+          "code": "<SidebarProvider><Sidebar /><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>"
         }
       ],
       "props": [
@@ -14872,6 +14877,11 @@
           "name": "Rev current, pinned, disabled and empty",
           "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
           "code": "<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
+        },
+        {
+          "name": "Rev empty recents",
+          "description": "The empty state appears only when there are no saved chats.",
+          "code": "<SidebarGroup label=\"Recents\"><p>Saved chats appear here.</p></SidebarGroup>"
         }
       ],
       "props": [

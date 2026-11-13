@@ -824,6 +824,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `copyText` — Function/render prop requires application code; it is not a literal or binding.
 - `copyTexts[]` — Function/render prop requires application code; it is not a literal or binding.
+- `now` — Date is a runtime object, not a JSON object.
 
 ## MessageMark
 

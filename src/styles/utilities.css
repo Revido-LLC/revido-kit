@@ -108,3 +108,15 @@
   0%, 100% { opacity: 0.45; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.12); }
 }
+
+/* Rich links must remain identifiable even when a host app resets bare anchors. */
+[data-slot="prose"][data-density] a {
+  color: var(--primary-text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.25em;
+}
+
+[data-slot="prose"][data-density] a:hover {
+  text-decoration-color: currentColor;
+}

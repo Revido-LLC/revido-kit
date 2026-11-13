@@ -104,6 +104,14 @@ A current chat, readable Pinned badge, disabled row with reason, View more and a
 <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
 ```
 
+### Rev empty recents
+
+The empty state appears only when there are no saved chats.
+
+```tsx
+<SidebarGroup label="Recents"><p>Saved chats appear here.</p></SidebarGroup>
+```
+
 ## Tokens
 
 - `--sidebar` — Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))

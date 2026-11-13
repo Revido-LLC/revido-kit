@@ -65,18 +65,43 @@ test('Rev page polish: phone overflow follows notifications and non-Rev accessor
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
-test('Rev page polish: the same overflow menu opens the questions submenu',async({page})=>{
-  await page.setViewportSize({width:375,height:812});
+for (const width of [320, 375]) test(`Rev page polish: questions replace the phone menu at ${width}`,async({page})=>{
+  await page.setViewportSize({width,height:812});
   await page.goto('/preview/page-header/3');
   await page.getByRole('button',{name:'More page actions'}).click();
   const menu=page.getByRole('menu',{name:'More page actions'});
   await expect(menu.getByRole('menuitem',{name:'Your questions'})).toBeVisible();
-  expect(await menu.getByRole('menuitem').allTextContents()).toEqual(['Your questions','Sources','Export']);
+  expect(await menu.getByRole('menuitem').allTextContents()).toEqual(['Sources','Export','Your questions']);
   await menu.getByRole('menuitem',{name:'Your questions'}).click();
-  await expect(page.getByRole('menu',{name:'Your questions'}).getByRole('menuitem',{name:'What changed in scope?'})).toBeVisible();
+  const questions=page.getByRole('menu',{name:'More page actions'});
+  await expect(questions.getByRole('menuitem',{name:'What changed in scope?'})).toBeVisible();
+  await expect(questions.getByRole('menuitem',{name:'Sources'})).toHaveCount(0);
+  await questions.getByRole('menuitem',{name:'Back'}).click();
+  await expect(menu.getByRole('menuitem',{name:'Your questions'})).toBeFocused();
+  await menu.getByRole('menuitem',{name:'Your questions'}).press('Enter');
+  await expect(questions.getByRole('menuitem',{name:'Who owns the handoff?'})).toBeVisible();
+  await questions.getByRole('menuitem',{name:'Who owns the handoff?'}).press('Escape');
+  await expect(menu.getByRole('menuitem',{name:'Your questions'})).toBeFocused();
 });
 
-test('Rev page polish: a touch action stays visible while answer text remains selectable',async({browser})=>{
+test('Rev page polish: compact and default links are visibly identified in both themes',async({page})=>{
+  for (const theme of ['light','dark']) {
+    await page.setViewportSize({width:1440,height:900});
+    await page.goto('/preview/prose/1');
+    if (theme === 'dark') await page.getByRole('button',{name:'Toggle theme'}).click();
+    const link=page.locator('[data-slot="example-canvas"] [data-slot="prose"] a');
+    const compact=await link.evaluate(node=>({color:getComputedStyle(node).color,decoration:getComputedStyle(node).textDecorationLine,body:getComputedStyle(node.parentElement!).color}));
+    expect(compact.color).not.toBe(compact.body);
+    expect(compact.decoration).toContain('underline');
+    await page.goto('/preview/prose/0');
+    const defaultLink=page.locator('[data-slot="example-canvas"] [data-slot="prose"] a');
+    const defaultStyle=await defaultLink.evaluate(node=>({color:getComputedStyle(node).color,decoration:getComputedStyle(node).textDecorationLine,body:getComputedStyle(node.parentElement!).color}));
+    expect(defaultStyle.color).not.toBe(defaultStyle.body);
+    expect(defaultStyle.decoration).toContain('underline');
+  }
+});
+
+test('Rev page polish: a touch action stays in flow while answer text remains selectable',async({browser})=>{
   const context=await browser.newContext({viewport:{width:375,height:812},hasTouch:true,isMobile:true});
   const page=await context.newPage();
   try{
@@ -88,8 +113,31 @@ test('Rev page polish: a touch action stays visible while answer text remains se
       const text=body.firstChild!;
       const range=document.createRange();range.setStart(text,0);range.setEnd(text,5);
       const selection=getSelection()!;selection.removeAllRanges();selection.addRange(range);
-      return {coarse:matchMedia('(pointer: coarse)').matches,actionOpacity:getComputedStyle(meta).opacity,touchAction:getComputedStyle(body).touchAction,selected:selection.toString(),slack:root.textContent!.includes('From Slack')};
+      return {coarse:matchMedia('(pointer: coarse)').matches,position:getComputedStyle(meta).position,metaTop:meta.getBoundingClientRect().top,bodyBottom:body.getBoundingClientRect().bottom,actionOpacity:getComputedStyle(meta).opacity,touchAction:getComputedStyle(body).touchAction,selected:selection.toString(),slack:root.textContent!.includes('From Slack')};
     });
-    expect(state).toEqual({coarse:true,actionOpacity:'1',touchAction:'auto',selected:'The s',slack:true});
+    expect(state.coarse).toBe(true);
+    expect(state.position).toBe('static');
+    expect(state.metaTop).toBeGreaterThanOrEqual(state.bodyBottom);
+    expect(state.actionOpacity).toBe('1');
+    expect(state.touchAction).toBe('auto');
+    expect(state.selected).toBe('The s');
+    expect(state.slack).toBe(true);
   }finally{await context.close();}
+});
+
+test('Rev page polish: grouped time uses the text gutter and desktop actions float above text',async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/preview/message/6');
+  const group=page.locator('[data-slot="example-canvas"] [data-slot="message-group"]').first();
+  const layout=await group.evaluate(root=>{
+    const body=root.querySelector('[data-slot="message-body"]')!;
+    const meta=root.querySelector('[data-slot="message-group-meta"]')!;
+    const action=root.querySelector('[data-slot="message-meta"]')!;
+    return {bodyLeft:body.getBoundingClientRect().left,metaLeft:meta.querySelector('time')!.getBoundingClientRect().left,groupTime:meta.querySelector('time')?.textContent,actionPosition:getComputedStyle(action).position,actionTop:action.getBoundingClientRect().top,logTop:root.closest('[data-slot="conversation-log"]')!.getBoundingClientRect().top,actionBottom:action.getBoundingClientRect().bottom,bodyTop:body.getBoundingClientRect().top};
+  });
+  expect(Math.abs(layout.bodyLeft-layout.metaLeft)).toBeLessThanOrEqual(1);
+  expect(layout.groupTime).toContain('9:53');
+  expect(layout.actionPosition).toBe('absolute');
+  expect(layout.actionTop).toBeGreaterThanOrEqual(layout.logTop);
+  expect(layout.actionBottom).toBeLessThanOrEqual(layout.bodyTop);
 });

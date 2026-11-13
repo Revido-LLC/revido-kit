@@ -752,6 +752,7 @@
                 "secondary",
                 "outline",
                 "ghost",
+                "quiet",
                 "danger",
                 "link"
               ]
@@ -1029,6 +1030,23 @@
             }
           ],
           "default": "default"
+        },
+        "padding": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "none",
+                "sm",
+                "md",
+                "lg"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "none"
         },
         "colors": {
           "type": "object",
@@ -3220,6 +3238,7 @@
                 "secondary",
                 "outline",
                 "ghost",
+                "quiet",
                 "danger",
                 "link"
               ]
@@ -4685,6 +4704,7 @@
                 "secondary",
                 "outline",
                 "ghost",
+                "quiet",
                 "danger",
                 "link"
               ]
@@ -8415,6 +8435,7 @@
                 "secondary",
                 "outline",
                 "ghost",
+                "quiet",
                 "danger",
                 "link"
               ]
@@ -9778,6 +9799,7 @@
                 "secondary",
                 "outline",
                 "ghost",
+                "quiet",
                 "danger",
                 "link"
               ]
@@ -10160,6 +10182,22 @@
     "Input": {
       "type": "object",
       "properties": {
+        "size": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "md",
+                "compact"
+              ]
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "description": "`\"md\"` (32px, default) or `\"compact\"` (28px, `text-xs`), matching Select and SearchField.\nDeprecated: a number is the native `size` attribute (width in characters); pass `size` as\n`\"md\" | \"compact\"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md.",
+          "default": "md"
+        },
         "children": {
           "x-kit": "node"
         },
@@ -10265,6 +10303,22 @@
               "enum": [
                 "default",
                 "interactive"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "padding": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "none",
+                "sm",
+                "md",
+                "lg"
               ]
             },
             {
@@ -10691,6 +10745,24 @@
           "type": "boolean",
           "description": "Radix compatibility: prefer `isRequired`."
         },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "default",
+            "muted"
+          ],
+          "description": "Text colour. `default` is secondary text; `muted` is the tertiary text\ntoken, which resolves to the same colour as the old `text-muted-foreground`\noverride in light and dark.",
+          "default": "default"
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md"
+          ],
+          "description": "Text size. `sm` is 12px (`text-xs`); `md` is body size (`text-body`).",
+          "default": "sm"
+        },
         "children": {
           "x-kit": "node"
         },
@@ -10979,6 +11051,7 @@
                 "secondary",
                 "outline",
                 "ghost",
+                "quiet",
                 "danger",
                 "link"
               ]
@@ -12056,6 +12129,7 @@
                     "secondary",
                     "outline",
                     "ghost",
+                    "quiet",
                     "danger",
                     "link"
                   ]
@@ -13298,6 +13372,7 @@
                 "secondary",
                 "outline",
                 "ghost",
+                "quiet",
                 "danger",
                 "link"
               ]
@@ -15629,6 +15704,7 @@
                 "secondary",
                 "outline",
                 "ghost",
+                "quiet",
                 "danger",
                 "link"
               ]
@@ -16933,6 +17009,7 @@
                 "secondary",
                 "outline",
                 "ghost",
+                "quiet",
                 "danger",
                 "link"
               ]
@@ -19619,6 +19696,22 @@
               "enum": [
                 "default",
                 "interactive"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "padding": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "none",
+                "sm",
+                "md",
+                "lg"
               ]
             },
             {

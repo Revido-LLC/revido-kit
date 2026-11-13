@@ -832,6 +832,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -1136,6 +1137,23 @@
               }
             ],
             "default": "default"
+          },
+          "padding": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "sm",
+                  "md",
+                  "lg"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "none"
           },
           "colors": {
             "type": "object",
@@ -3564,6 +3582,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -5126,6 +5145,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -8960,6 +8980,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -10391,6 +10412,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -10803,6 +10825,22 @@
       "props": {
         "type": "object",
         "properties": {
+          "size": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "md",
+                  "compact"
+                ]
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "description": "`\"md\"` (32px, default) or `\"compact\"` (28px, `text-xs`), matching Select and SearchField.\nDeprecated: a number is the native `size` attribute (width in characters); pass `size` as\n`\"md\" | \"compact\"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md.",
+            "default": "md"
+          },
           "children": {
             "x-kit": "node"
           },
@@ -10920,6 +10958,22 @@
                 "enum": [
                   "default",
                   "interactive"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "padding": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "sm",
+                  "md",
+                  "lg"
                 ]
               },
               {
@@ -11419,6 +11473,24 @@
             "type": "boolean",
             "description": "Radix compatibility: prefer `isRequired`."
           },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "default",
+              "muted"
+            ],
+            "description": "Text colour. `default` is secondary text; `muted` is the tertiary text\ntoken, which resolves to the same colour as the old `text-muted-foreground`\noverride in light and dark.",
+            "default": "default"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md"
+            ],
+            "description": "Text size. `sm` is 12px (`text-xs`); `md` is body size (`text-body`).",
+            "default": "sm"
+          },
           "children": {
             "x-kit": "node"
           },
@@ -11728,6 +11800,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -12905,6 +12978,7 @@
                       "secondary",
                       "outline",
                       "ghost",
+                      "quiet",
                       "danger",
                       "link"
                     ]
@@ -14256,6 +14330,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -16834,6 +16909,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -18210,6 +18286,7 @@
                   "secondary",
                   "outline",
                   "ghost",
+                  "quiet",
                   "danger",
                   "link"
                 ]
@@ -21180,6 +21257,22 @@
                 "enum": [
                   "default",
                   "interactive"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "padding": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "sm",
+                  "md",
+                  "lg"
                 ]
               },
               {
@@ -24654,6 +24747,24 @@
             "props": {
               "variant": "ghost",
               "children": "More"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "button/variants#quiet",
+      "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
+      "spec": {
+        "kitVersion": "0.5.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Button",
+            "props": {
+              "variant": "quiet",
+              "children": "Edit"
             }
           }
         }
@@ -29111,6 +29222,59 @@
             "type": "KbdGroup",
             "props": {
               "shortcut": "mod+k"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "label/tone-and-size#default-label",
+      "description": "`tone=\"muted\"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size=\"md\"` is body size. Use these instead of `className` overrides.",
+      "spec": {
+        "kitVersion": "0.5.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Label",
+            "props": {
+              "children": "Default label"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "label/tone-and-size#muted",
+      "description": "`tone=\"muted\"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size=\"md\"` is body size. Use these instead of `className` overrides.",
+      "spec": {
+        "kitVersion": "0.5.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Label",
+            "props": {
+              "tone": "muted",
+              "children": "Muted label"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "label/tone-and-size#md",
+      "description": "`tone=\"muted\"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size=\"md\"` is body size. Use these instead of `className` overrides.",
+      "spec": {
+        "kitVersion": "0.5.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Label",
+            "props": {
+              "size": "md",
+              "children": "Body-size label"
             }
           }
         }

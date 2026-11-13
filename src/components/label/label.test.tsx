@@ -42,4 +42,50 @@ describe("Label", () => {
     expect(label.className).toContain("text-sm");
     expect(label.className).not.toContain("text-xs");
   });
+
+  it("defaults to the secondary tone and sm size on both branches", () => {
+    render(
+      <>
+        <Label htmlFor="a">Native</Label>
+        <Label>Aria</Label>
+      </>,
+    );
+    for (const text of ["Native", "Aria"]) {
+      const label = screen.getByText(text);
+      expect(label.className).toContain("text-foreground-secondary");
+      expect(label.className).toContain("text-xs");
+      expect(label.getAttribute("data-tone")).toBe("default");
+      expect(label.getAttribute("data-size")).toBe("sm");
+    }
+  });
+
+  it("tone=muted swaps secondary for the tertiary text token on both branches", () => {
+    render(
+      <>
+        <Label htmlFor="a" tone="muted">Native</Label>
+        <Label tone="muted">Aria</Label>
+      </>,
+    );
+    for (const text of ["Native", "Aria"]) {
+      const label = screen.getByText(text);
+      expect(label.className).toContain("text-foreground-tertiary");
+      expect(label.className).not.toContain("text-foreground-secondary");
+      expect(label.getAttribute("data-tone")).toBe("muted");
+    }
+  });
+
+  it("size=md uses text-body instead of text-xs on both branches", () => {
+    render(
+      <>
+        <Label htmlFor="a" size="md">Native</Label>
+        <Label size="md">Aria</Label>
+      </>,
+    );
+    for (const text of ["Native", "Aria"]) {
+      const label = screen.getByText(text);
+      expect(label.className).toContain("text-body");
+      expect(label.className).not.toContain("text-xs");
+      expect(label.getAttribute("data-size")).toBe("md");
+    }
+  });
 });

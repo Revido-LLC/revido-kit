@@ -37,7 +37,7 @@ Visible, keyboard-accessible front door to a command palette. It owns no search 
 | `onSearchText` | `((text: string) => void)` |  | Type-to-search while focused. The consumer opens its palette with this initial text. |
 | `shortcut` | `string` |  |  |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` |  |  |
-| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "danger" \| "link"` |  |  |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  |  |
 | `className` | `string` |  |  |
 
 ## Examples
@@ -79,6 +79,7 @@ Visible, keyboard-accessible front door to a command palette. It owns no search 
             "secondary",
             "outline",
             "ghost",
+            "quiet",
             "danger",
             "link"
           ]

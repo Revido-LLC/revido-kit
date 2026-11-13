@@ -11,6 +11,7 @@ import { Button } from "../button/button";
 import { EditableTitle } from "../editable-title/editable-title";
 import { EmptyState } from "../empty-state/empty-state";
 import { Link } from "../link/link";
+import { ListRowButton } from "../list-view/list-row-button";
 import { ListRow, ListView } from "../list-view/list-view";
 import { personOption, priorityOptions, statusOption } from "../option/option";
 import { ProgressPill } from "../progress-pill/progress-pill";
@@ -45,12 +46,14 @@ function FixtureTitle({ value, onCommit, create, readOnly, guardRef }: { value: 
     if (readOnly || create || draft === value) return;
     return register("fixture-title", async () => onCommit(draft));
   }, [create, draft, onCommit, readOnly, register, value]);
-  return <EditableTitle mode={create ? "input" : "clickToEdit"} value={draft} onChange={(next) => { setDraft(next); if (create) onCommit(next); }} onBlur={() => { if (!readOnly) onCommit(draft); }} disabled={readOnly} autoFocus={create} placeholder="Name your feature…" aria-label={create ? "Record title" : "Edit record title"} className="w-full max-w-xl field-sizing-content line-clamp-none" />;
+  return <EditableTitle mode={create ? "input" : "clickToEdit"} value={draft} onChange={(next) => { setDraft(next); if (create) onCommit(next); }} onBlur={() => { if (!readOnly) onCommit(draft); }} disabled={readOnly} autoFocus={create} placeholder="Name your feature…" aria-label={create ? "Record title" : "Edit record title"}
+    // eslint-disable-next-line revido-kit/no-kit-restyle -- a record title shows in full in the drawer; EditableTitle has no unclamped option
+    className="w-full max-w-xl field-sizing-content line-clamp-none" />;
 }
 
 function FixtureComment({ name, date, children, internal }: { name: string; date: string; children: string; internal?: boolean }) {
   return <article className="flex gap-2">
-    <Avatar name={name} size="xs" className="size-5 shrink-0" />
+    <Avatar name={name} size="sm" className="shrink-0" />
     <div className="min-w-0 flex-1 space-y-1">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs"><span className="font-medium text-foreground">{name}</span><time className="text-foreground-tertiary">{date}</time><CommentVisibilityBadge isInternal={Boolean(internal)} /></div>
       <p className="text-body leading-relaxed text-foreground-secondary">{children}</p>
@@ -118,12 +121,11 @@ export function RecordDrawerShowcase({ size = "record", mode = "view", withRail 
       <div><h3 className="text-sm font-medium text-foreground">Onboarding · Client portal</h3><p className="mt-1 text-body text-foreground-tertiary">Three features for a calmer first visit.</p></div>
       <Button size="sm" onPress={() => setOpen(true)}>{openerLabel}</Button>
     </div>
-    <div className="overflow-hidden rounded-card border border-border-subtle bg-background-raised">
-      {RECORDS.map((item, i) => <Button key={item.id} variant="ghost" onPress={() => selectRecord(i)} className="h-auto w-full justify-start gap-3 rounded-none border-b border-border-subtle px-4 py-3 text-left whitespace-normal last:border-b-0">
-        <span className="text-foreground-tertiary">{item.status === "done" ? <Check /> : <CircleDot />}</span>
-        <span className="min-w-0 flex-1"><span className="block text-2xs font-normal text-foreground-tertiary tabular-nums">{item.id}</span><span className="line-clamp-2 text-body font-medium">{titles[item.id] ?? item.title}</span></span>
-        <Avatar name={PEOPLE.find((person) => person.id === item.assignee)!.label} size="sm" />
-      </Button>)}
+    <div className="divide-y divide-border-subtle overflow-hidden rounded-card border border-border-subtle bg-background-raised">
+      {RECORDS.map((item, i) => <ListRowButton key={item.id} onPress={() => selectRecord(i)}
+        leading={<span className="text-foreground-tertiary">{item.status === "done" ? <Check /> : <CircleDot />}</span>}
+        description={item.id} title={titles[item.id] ?? item.title}
+        trailing={<Avatar name={PEOPLE.find((person) => person.id === item.assignee)!.label} size="sm" />} />)}
     </div>
     {feedback ? <p role="status" className="text-xs text-foreground-secondary">{feedback}</p> : null}
     <RecordDrawer isOpen={open} onOpenChange={setOpen} recordType={`showcase-${size}`} size={size} mode={create ? "create" : "view"} aria-label={create ? "New feature" : title}
@@ -159,8 +161,8 @@ export function RecordDrawerShowcase({ size = "record", mode = "view", withRail 
           <PropertyField label="Created"><PropertyValue>Oct 9 · by Ana Costa</PropertyValue></PropertyField>
         </PropertyGrid></RecordSection>
         <RecordSection placement="rail" title="Links" actions={!readOnly ? <Button variant="ghost" size="icon-sm" aria-label="Add link" onPress={() => setFeedback("Link added in this preview")}><Plus /></Button> : undefined}><PropertyGrid>
-          <PropertyField label="Design"><PropertyValue><Link href="https://www.figma.com" className="text-xs">Welcome flow design</Link></PropertyValue></PropertyField>
-          <PropertyField label="Pull request"><PropertyValue><Link href="https://github.com" className="text-xs">Permission review</Link></PropertyValue></PropertyField>
+          <PropertyField label="Design"><PropertyValue><span className="text-xs"><Link href="https://www.figma.com">Welcome flow design</Link></span></PropertyValue></PropertyField>
+          <PropertyField label="Pull request"><PropertyValue><span className="text-xs"><Link href="https://github.com">Permission review</Link></span></PropertyValue></PropertyField>
         </PropertyGrid></RecordSection>
       </> : undefined}
       footer={create ? <RecordFooter primary={{ label: "Create feature", isDisabled: !newTitle.trim(), disabledReason: !newTitle.trim() ? "Give your feature a title to continue." : undefined, onPress: () => { setFeedback(`Created ${newTitle.trim()}`); setOpen(false); setNewTitle(""); } }} cancel={{ onPress: () => setOpen(false) }} /> : undefined}
@@ -212,7 +214,7 @@ export const { meta, examples } = defineExamples({
   isOpen={open} onOpenChange={setOpen} recordType="feature" size="${size}" mode="${readOnly ? "view" : mode}"
   aria-label={title}
   breadcrumb={<Breadcrumbs items={[{ label: "Acme", onAction: openClient }, { label: "Client portal", onAction: openProject }, { label: "ACME-42" }]} />}
-  title={<EditableTitle ${mode === "create" && !readOnly ? 'mode="input" ' : ""}${readOnly ? "disabled " : ""}value={title} onChange={setTitle} className="max-w-xl line-clamp-none" />}
+  title={<EditableTitle ${mode === "create" && !readOnly ? 'mode="input" ' : ""}${readOnly ? "disabled " : ""}value={title} onChange={setTitle} className="max-w-xl" />}
   propertyBar={${readOnly ? "readOnlyProperties" : "propertyChips"}}
   ${withComments ? `comments={<RecordCommentStream items={${readOnly ? "sharedComments" : "comments"}} composer={composer} />}` : ""}
   ${withRail ? 'rail={<RecordSection placement="rail" title="Details"><PropertyGrid><PropertyField label="Client"><PropertyValue>Acme</PropertyValue></PropertyField></PropertyGrid></RecordSection>}' : ""}

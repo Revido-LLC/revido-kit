@@ -7,7 +7,7 @@ import { defineExamples } from "../../lib/examples";
 import { Button } from "./button";
 import { HoldToConfirmButton } from "./hold-to-confirm-button";
 
-const VARIANTS = ["primary", "secondary", "outline", "ghost", "danger", "link"] as const;
+const VARIANTS = ["primary", "secondary", "outline", "ghost", "quiet", "danger", "link"] as const;
 const SIZES = ["xs", "sm", "md", "lg"] as const;
 const ICON_POSITIONS = ["none", "leading", "trailing", "only"] as const;
 /** Text size → the square icon-only size of the same height. */
@@ -112,6 +112,7 @@ export const { meta, examples } = defineExamples(
 <Button variant="secondary">Cancel</Button>
 <Button variant="outline">Export</Button>
 <Button variant="ghost">More</Button>
+<Button variant="quiet">Edit</Button>
 <Button variant="danger">Delete</Button>
 <Button variant="link">Learn more</Button>`,
     },

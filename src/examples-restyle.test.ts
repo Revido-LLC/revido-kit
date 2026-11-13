@@ -14,9 +14,10 @@ import noKitRestyle from "../eslint/no-kit-restyle.js";
 
 const ROOT = join(__dirname);
 const RULE = "revido-kit/no-kit-restyle";
-// Examples import the Kit through relative paths. The classifier then treats
-// every capitalised relative import as Kit; the rule only reports names it
-// knows (see COMPONENT_ALLOWANCES / findRestyle), so internal helpers pass.
+// Examples import the Kit through relative paths, so every named relative
+// import counts as Kit and findRestyle reports owned classes on any of them
+// (COMPONENT_ALLOWANCES only loosens known names). That includes relatively
+// imported docs helpers, which are held to the same contract.
 const IMPORT_SOURCES = ["./*", "../*"];
 
 /** Every name the Kit exports; a snippet tag outside it (an icon, an app component) is not Kit. */

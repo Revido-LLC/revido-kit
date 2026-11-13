@@ -10,8 +10,15 @@ export interface RestyleHint {
   component: string;
   /** Tested against the base utility (variants, `!` and `-` stripped). */
   match: RegExp;
+  /** When set, the class must also classify as this group. */
+  group?: RestyleGroup;
+  /** `"prop"` (default): a prop suggestion, rendered "Use ….". `"note"`: a full sentence, rendered as written. */
+  kind?: "prop" | "note";
   hint: string;
 }
+
+/** Import sources whose named imports are Kit components by default. */
+export declare const DEFAULT_KIT_SOURCES: string[];
 
 export declare function baseUtility(token: string): string;
 export declare function classifyClass(token: string): RestyleGroup | "placement" | null;
@@ -20,4 +27,4 @@ export declare const RESTYLE_HINTS: RestyleHint[];
 export declare function findRestyle(
   component: string,
   classes: string[],
-): { classes: string[]; hints: string[] } | null;
+): { classes: string[]; hints: string[]; notes: string[] } | null;

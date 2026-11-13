@@ -14,7 +14,7 @@ const tester = new RuleTester({
   },
 });
 
-const KIT = 'import { Button, Label, Card, Skeleton } from "@revido-llc/kit";\n';
+const KIT = 'import { Button, Input, Label, Card, Skeleton } from "@revido-llc/kit";\n';
 
 tester.run("no-kit-restyle", noKitRestyle as never, {
   valid: [
@@ -138,6 +138,19 @@ describe("no-kit-restyle messages", () => {
     expect(a).toContain("p-4, bg-card.");
     const [b] = messages(`${KIT}<Card className={\`p-4 \${x}\`} />`);
     expect(b).toContain("owns spacing: p-4.");
+  });
+  it("renders prop hints as one sentence and notes as their own sentences", () => {
+    const [h8] = messages(`${KIT}<Input className="h-8" />`);
+    expect(h8).toContain("`Input` owns size: h-8. h-8 is already the default height; remove it. Placement classes");
+    const [h9] = messages(`${KIT}<Input className="h-9" />`);
+    expect(h9).toContain("`Input` owns size: h-9. Input has no 36px size; remove h-9 for the default 32px. Placement classes");
+    const [button] = messages(`${KIT}<Button className="rounded-full h-7" />`);
+    expect(button).toContain(
+      '`Button` owns shape, size: rounded-full, h-7. Use size="sm" (or "icon-sm"). rounded-full is already the default shape; remove it. Placement classes',
+    );
+    const [label] = messages(`${KIT}<Label className="text-muted-foreground text-body" />`);
+    expect(label).toContain('`Label` owns color, type: text-muted-foreground, text-body. Use tone="muted"; size="md". Placement classes');
+    for (const msg of [h8, h9, button, label]) expect(msg).not.toMatch(/Use (?:h-|no |rounded-)/);
   });
   it("names the strict copy by its own id", () => {
     const [msg] = messages(`${KIT}<Card className="p-4" />`, "revido-kit/no-kit-restyle-strict");

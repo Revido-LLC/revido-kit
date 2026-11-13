@@ -3,9 +3,7 @@
 // type, spacing, size, shape). Placement classes are always fine. Only static
 // strings are checked; dynamic values are ignored.
 
-import { classifyClass, findRestyle } from "./restyle.js";
-
-const DEFAULT_SOURCES = ["@revido-llc/kit", "@revido-llc/kit/next"];
+import { classifyClass, DEFAULT_KIT_SOURCES, findRestyle } from "./restyle.js";
 
 function matchesSource(source, sources) {
   return sources.some((entry) =>
@@ -46,6 +44,12 @@ function collectClasses(node, out, seen = new Set()) {
   }
 }
 
+/** Prop suggestions as one "Use …." sentence, then each note as written. */
+function hintText({ hints, notes }) {
+  const sentences = [...(hints.length ? [`Use ${hints.join("; ")}.`] : []), ...notes];
+  return sentences.length ? `${sentences.join(" ")} ` : "";
+}
+
 /** @type {import("eslint").Rule.RuleModule} */
 const noKitRestyle = {
   meta: {
@@ -68,7 +72,7 @@ const noKitRestyle = {
   },
   create(context) {
     const options = context.options[0] ?? {};
-    const sources = options.importSources ?? DEFAULT_SOURCES;
+    const sources = options.importSources ?? DEFAULT_KIT_SOURCES;
     const only = options.only;
     const except = options.except ?? [];
     const rule = context.id || "revido-kit/no-kit-restyle";
@@ -115,7 +119,7 @@ const noKitRestyle = {
               component,
               groups: groups.join(", "),
               classes: found.classes.join(", "),
-              hint: found.hints.length ? `Use ${found.hints.join("; ")}. ` : "",
+              hint: hintText(found),
               rule,
             },
           });

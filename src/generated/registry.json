@@ -2345,7 +2345,7 @@
       "category": "data-display",
       "status": "beta",
       "description": "Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling.",
-      "docs": "Scrollable chat log: follow the bottom, preserve a visible anchor on history/media changes,\nand announce only appended messages (history never re-announces). Give it a height by wrapping it in a `flex flex-col` box of that height.\nUp/Down and Home/End move a roving focus between articles, leaving nested controls/editors alone.\nLoaded messages remain mounted, including above 300; see chat docs for the accessibility/media tradeoff.",
+      "docs": "Scrollable chat log: follow the bottom, preserve a visible anchor on history/media changes,\nand announce only appended messages (history never re-announces). Set a height with className.\nUp/Down and Home/End move a roving focus between articles, leaving nested controls/editors alone.\nLoaded messages remain mounted, including above 300; see chat docs for the accessibility/media tradeoff.",
       "whenToUse": [
         "Messaging and WhatsApp conversations with distinct incoming/outgoing messages.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
@@ -2400,7 +2400,7 @@
         {
           "name": "Bubble states",
           "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
-          "code": "<div className=\"flex h-72 flex-col\">\n  <ChatThread messageIds={[\"m1\"]}>\n    <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"The preview is ready.\" status=\"read\" />\n  </ChatThread>\n</div>"
+          "code": "<ChatThread messageIds={[\"m1\"]} className=\"h-72\">\n  <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"The preview is ready.\" status=\"read\" />\n</ChatThread>"
         },
         {
           "name": "Mixed thread · English",
@@ -6612,10 +6612,10 @@
       "props": [
         {
           "name": "size",
-          "type": "FieldSize",
+          "type": "FieldSize | number",
           "required": false,
           "default": "\"md\"",
-          "description": "`\"md\"` (32px, default) or `\"compact\"` (28px, `text-xs`), matching Select and SearchField.",
+          "description": "`\"md\"` (32px, default) or `\"compact\"` (28px, `text-xs`), matching Select and SearchField.\nDeprecated: a number is the native `size` attribute (width in characters); pass `size` as\n`\"md\" | \"compact\"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md.",
           "source": "kit"
         },
         {

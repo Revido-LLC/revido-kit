@@ -16,6 +16,7 @@ import {
   findRestyle,
   COMPONENT_ALLOWANCES,
   RESTYLE_HINTS,
+  DEFAULT_KIT_SOURCES,
 } from "../eslint/index.js";
 import { SYNTAX_RULES } from "../eslint/restrictions.js";
 
@@ -175,6 +176,7 @@ describe("kitEslint", () => {
       expect(Object.keys(plugin.rules).sort()).toEqual(["no-kit-restyle", "no-kit-restyle-strict"]);
       expect(plugin.rules["no-kit-restyle"]).toBe(plugin.rules["no-kit-restyle-strict"]);
       expect([classifyClass, findRestyle, COMPONENT_ALLOWANCES, RESTYLE_HINTS].every(Boolean)).toBe(true);
+      expect(DEFAULT_KIT_SOURCES).toEqual(DEFAULT_SOURCES);
     });
 
     it("splits strict components and appends extra import sources", () => {
@@ -248,6 +250,28 @@ describe("kitEslint", () => {
         ["revido-kit/no-kit-restyle-strict", 2],
         ["revido-kit/no-kit-restyle", 1],
       ]);
+    });
+
+    it("lets two kitEslint() blocks with overlapping files share the plugin", async () => {
+      expect(kitEslint()[0]!.plugins["revido-kit"]).toBe(kitEslint({ restyle: "error" })[0]!.plugins["revido-kit"]);
+      const eslint = new ESLint({
+        overrideConfigFile: true,
+        overrideConfig: [
+          ...kitEslint({ files: ["**/*.jsx"] }),
+          ...kitEslint({ files: ["**/*.jsx"], restyle: "error" }),
+          {
+            languageOptions: {
+              ecmaVersion: "latest",
+              sourceType: "module",
+              parserOptions: { ecmaFeatures: { jsx: true } },
+            },
+          },
+        ],
+      });
+      const code = 'import { Label } from "@revido-llc/kit";\nexport const x = <Label className="text-muted-foreground" />;\n';
+      const [result] = await eslint.lintText(code, { filePath: "x.jsx" });
+      const hits = result!.messages.filter((m) => m.ruleId === "revido-kit/no-kit-restyle");
+      expect(hits.map((m) => m.severity)).toEqual([2]);
     });
   });
 });

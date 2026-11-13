@@ -127,7 +127,7 @@ function ControlledExample() {
         Keyboard shortcuts
       </Button>
       <Dialog size="sm" isOpen={open} onOpenChange={setOpen} aria-label="Keyboard shortcuts">
-        <DialogBody><div className="pt-5">Press ? anywhere to open this list.</div></DialogBody>
+        <DialogBody className="pt-5">Press ? anywhere to open this list.</DialogBody>
         <DialogFooter>
           <DialogClose>Got it</DialogClose>
         </DialogFooter>

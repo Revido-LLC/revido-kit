@@ -143,6 +143,17 @@ The rules are the same ones the Revido ERP runs. Messages are written as fix
 instructions for people and coding agents; `eslint --fix` applies the safe
 rewrites.
 
+`revido-kit/no-kit-restyle` reports `className` classes that override what a Kit
+component owns (colour, type, spacing, size, shape) and names the prop to use.
+Options:
+
+- `restyle`: `"warn"` (default), `"error"` or `"off"`.
+- `strictRestyle`: components that always error (`revido-kit/no-kit-restyle-strict`),
+  even when `restyle` is `"off"`. When you add a component here, rename its disable
+  comments to `revido-kit/no-kit-restyle-strict`.
+- `kitImportSources`: extra import paths (re-export shims) whose components count as
+  Kit components; an entry ending in `*` is a prefix match.
+
 ## For coding agents
 
 Start with `@revido-llc/kit/llms.txt` and `@revido-llc/kit/docs/<component>.md`

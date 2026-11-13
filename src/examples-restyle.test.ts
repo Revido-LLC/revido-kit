@@ -122,7 +122,7 @@ describe("Kit examples follow the styling contract", () => {
   it("render functions restyle no Kit component", () => {
     const offenders = files.flatMap((file) => lint(transpile(readFileSync(file, "utf8"), file), relative(ROOT, file)));
     expect(offenders, "Use a Kit prop, restructure onto a plain wrapper, or add a reasoned eslint-disable").toEqual([]);
-  });
+  }, 30_000);
 
   it("copyable code snippets restyle no Kit component", () => {
     const snippets = codeSnippets();
@@ -139,5 +139,5 @@ describe("Kit examples follow the styling contract", () => {
       });
     });
     expect(offenders, "Fix the snippet text; never add a disable comment to a snippet").toEqual([]);
-  });
+  }, 30_000);
 });

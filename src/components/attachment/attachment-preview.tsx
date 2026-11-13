@@ -139,6 +139,21 @@ function markdownNodes(tokens: Token[]): ReactNode {
  * contents, URLs and navigation; use it when a card or chip needs a full preview.
  * For draft upload progress use AttachmentChip instead.
  */
+/**
+ * Only same-origin paths, http(s) and blob: URLs reach the PDF frame; javascript:, data: and other
+ * schemes never do. The frame can't be sandboxed (Chrome refuses to show PDFs in sandboxed frames),
+ * so callers must pass a source that really is a PDF: a server response with Content-Type
+ * application/pdf, or an object URL made from a Blob typed application/pdf.
+ */
+export function isEmbeddableSource(src: string): boolean {
+  if (src.startsWith("/") && !src.startsWith("//")) return true;
+  try {
+    return ["http:", "https:", "blob:"].includes(new URL(src).protocol);
+  } catch {
+    return false;
+  }
+}
+
 export function AttachmentPreview({ item, content, onOpenChange, downloadHref, items, onNavigate, typeLabel, downloadLabel = "Download", closeLabel = "Close", openInNewTabLabel = "Open in new tab", loadingLabel = "Loading preview", unavailableLabel = "Preview unavailable", errorLabel = "Could not preview this file", retryLabel = "Retry", truncatedLabel = "Showing the first part of this file.", previousLabel = "Previous file", nextLabel = "Next file", positionLabel = (index, total) => `${index} of ${total}`, sheetLabel = (index) => `Sheet ${index}`, sheetsLabel = "Sheets", className, ref, ...props }: AttachmentPreviewProps) {
   const { locale } = useLocale();
   const index = item && items ? items.findIndex((file) => file.id === item.id) : -1;
@@ -164,7 +179,8 @@ export function AttachmentPreview({ item, content, onOpenChange, downloadHref, i
   const Icon = attachmentIcon(item.type, item.name);
   const truncated = (content.kind === "text" || content.kind === "table") && content.truncated;
   const body = content.kind === "image" ? <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto"><img src={content.src} alt={content.alt ?? item.name} className="max-h-full max-w-full object-contain" /></div>
-    : content.kind === "pdf" ? <div className="flex min-h-0 flex-1 flex-col gap-2"><iframe title={item.name} src={content.src} className="min-h-0 w-full flex-1 rounded-card border border-border" /><AriaLink href={content.src} target="_blank" rel="noopener noreferrer" className="self-start text-xs text-primary-text underline outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{openInNewTabLabel}</AriaLink></div>
+    : content.kind === "pdf" && !isEmbeddableSource(content.src) ? <EmptyState icon={FileQuestion} title={unavailableLabel} density="compact" className="flex-1" />
+    : content.kind === "pdf" ? <div className="flex min-h-0 flex-1 flex-col gap-2"><iframe title={item.name} src={content.src} referrerPolicy="no-referrer" className="min-h-0 w-full flex-1 rounded-card border border-border" /><AriaLink href={content.src} target="_blank" rel="noopener noreferrer" className="self-start text-xs text-primary-text underline outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{openInNewTabLabel}</AriaLink></div>
     : content.kind === "text" ? content.format === "markdown" ? <Prose density="compact" className="min-h-0 flex-1 overflow-auto">{markdownNodes(marked.lexer(content.text))}</Prose> : <pre className="min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words font-mono text-xs text-foreground">{content.text}</pre>
     : content.kind === "table" ? content.sheets.length > 1 ? <Tabs key={item.id} defaultSelectedKey="0" className="min-h-0 flex-1"><TabList aria-label={sheetsLabel}>{content.sheets.map((sheet, sheetIndex) => <Tab key={sheetIndex} id={String(sheetIndex)}>{sheet.name ?? sheetLabel(sheetIndex + 1)}</Tab>)}</TabList>{content.sheets.map((sheet, sheetIndex) => <TabPanel key={sheetIndex} id={String(sheetIndex)} className="min-h-0 flex-1"><SheetTable sheet={sheet} /></TabPanel>)}</Tabs> : content.sheets[0] ? <SheetTable sheet={content.sheets[0]} /> : <EmptyState icon={FileQuestion} title={unavailableLabel} density="compact" />
     : content.kind === "loading" ? <div role="status" aria-label={loadingLabel} className="flex flex-1 flex-col gap-3"><Skeleton className="h-8 w-2/3" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-3/4" /></div>

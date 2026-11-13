@@ -26,6 +26,18 @@ describe("AttachmentPreview", () => {
     if (content.kind === "pdf") expect(document.querySelector("iframe")).toHaveAttribute("src", "/file.pdf");
     if (content.kind === "text") expect(screen.getByText("plain file").tagName).toBe("PRE");
   });
+  it.each(["javascript:alert(1)", "data:text/html,<script>alert(1)</script>", "//evil.example/a.pdf"])("never frames a PDF source with an unsafe scheme: %s", (src) => {
+    render(<AttachmentPreview {...base} content={{ kind: "pdf", src }} />);
+    expect(document.querySelector("iframe")).toBeNull();
+    expect(screen.getByText("Preview unavailable")).toBeInTheDocument();
+  });
+  it("frames same-origin, https and blob PDFs without sending a referrer", () => {
+    for (const src of ["/file.pdf", "https://files.example/a.pdf", "blob:https://app.example/1"]) {
+      const { unmount } = render(<AttachmentPreview {...base} content={{ kind: "pdf", src }} />);
+      expect(document.querySelector("iframe")).toHaveAttribute("referrerpolicy", "no-referrer");
+      unmount();
+    }
+  });
   it("renders Markdown as safe headings and shows the truncation note", () => {
     render(<AttachmentPreview {...base} content={{ kind: "text", text: "# Heading", format: "markdown", truncated: true }} />);
     expect(screen.getByRole("heading", { name: "Heading" })).toBeInTheDocument();

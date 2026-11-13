@@ -12893,7 +12893,7 @@
             "shown",
             "floating"
           ],
-          "description": "`floating` places meta at the top end without moving content. On touch, per-message actions remain visible for native text selection.",
+          "description": "`floating` places meta at the top end without moving content. On touch, a 500 ms hold opens Copy and model in a menu.",
           "default": "shown"
         },
         "hideTimeRow": {
@@ -12953,7 +12953,7 @@
         },
         "actions": {
           "x-kit": "node",
-          "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus, always visible on touch screens."
+          "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus; shown in the normal meta row on touch."
         },
         "copyText": {
           "anyOf": [

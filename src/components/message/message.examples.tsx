@@ -107,7 +107,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Grouped answer and model switch",
-      description: "Copy answer joins the three messages in reading order; hover or focus a message for its own Copy and model. A model notice closes the first group before the next mark.",
+      description: "Copy answer joins the three messages in reading order; hover, focus, or hold a message for 500 ms on touch for its own Copy and model. A model notice closes the first group before the next mark.",
       render: () => <Conversation className="h-96" width="readable" stickToBottom={false}>
         <MessageGroup sentAt={sentAt} now={now} timeZone="UTC" copyTexts={["I checked the projects.", "Health is largely unset.", "[Acme Mobile App](https://example.test/acme) is the only project in flight."]} model="DeepSeek Flash">
           <Message from="assistant" author="Rev" avatar={<MessageMark tone="brand" />} meta="floating" model="DeepSeek Flash" hideTimeRow copyText="I checked the projects.">I checked the projects.</Message>
@@ -122,7 +122,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Inherited inline identity and raised question",
-      description: "The compact mark and From Slack remain visible in a panel, including on continued messages. Touch actions stay visible without intercepting text selection.",
+      description: "The compact mark and From Slack remain visible in a panel, including on continued messages. On touch, hold a message for 500 ms to open its actions without affecting normal text selection.",
       render: () => <Conversation className="h-80" width="readable" density="compact"><Message from="user">What changed in the scope?</Message><Message from="assistant" author="Rev" identity="inline" avatar={<MessageMark tone="brand" inline />} origin="From Slack" meta="floating" copyText="The scope changed.">The scope changed.</Message><Message from="assistant" author="Rev" identity="inline" continued origin="From Slack" meta="floating" copyText="The owner approved it after reviewing the full scope and the team is ready to carry the changes into the next milestone.">The owner approved it after reviewing the full scope and the team is ready to carry the changes into the next milestone.</Message></Conversation>,
       code: `<Message from="assistant" identity="inline" origin="From Slack" meta="floating" copyText={message.copyText}>The scope changed.</Message>`,
     },

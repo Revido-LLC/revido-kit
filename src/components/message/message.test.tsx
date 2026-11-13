@@ -19,15 +19,97 @@ function setClipboard(writeText?: (text: string) => Promise<void>) {
 const now = new Date("2026-11-11T12:00:00Z");
 
 describe("Message", () => {
-  it("keeps native text selection available while showing a touch action in floating meta", () => {
+  it("keeps floating meta out of the touch layout and reveals it on keyboard focus", () => {
     const { container } = render(<Message from="assistant" identity="inline" author="Rev" origin="From Slack" meta="floating" hideTimeRow model="Claude Sonnet 5" copyText="A figure to select">A figure to select</Message>);
     const body = container.querySelector('[data-slot="message-body"]')!;
     const meta = container.querySelector('[data-slot="message-meta"]')!;
     expect(body).not.toHaveAttribute("onpointerdown");
     expect(meta).toHaveAttribute("data-floating", "true");
-    expect(meta).toHaveClass("pointer-coarse:opacity-100");
+    expect(meta).toHaveClass("absolute", "opacity-0", "pointer-fine:group-hover/message:opacity-100", "group-focus-within/message:opacity-100");
+    expect(meta).not.toHaveClass("pointer-coarse:opacity-100", "pointer-coarse:static");
     expect(screen.getByText("From Slack")).toBeVisible();
     expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
+  });
+
+  it("opens a message menu after a 500 ms touch hold and shares Copy feedback", async () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    setClipboard(writeText);
+    render(<Message from="assistant" meta="floating" hideTimeRow model="Claude Sonnet 5" copyText="This answer">This answer</Message>);
+    const article = screen.getByRole("article");
+    fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
+    act(() => { vi.advanceTimersByTime(499); });
+    expect(screen.queryByRole("menu")).toBeNull();
+    act(() => { vi.advanceTimersByTime(1); });
+    const menu = screen.getByRole("menu");
+    expect(within(menu).getByRole("menuitem", { name: "Copy" })).toBeInTheDocument();
+    expect(within(menu).getByRole("menuitem", { name: "Claude Sonnet 5" })).toHaveAttribute("aria-disabled", "true");
+    await act(async () => { fireEvent.click(within(menu).getByRole("menuitem", { name: "Copy" })); });
+    expect(writeText).toHaveBeenCalledExactlyOnceWith("This answer");
+    expect(screen.getByRole("status")).toHaveTextContent("Copied");
+  });
+
+  it("cancels a touch hold after moving more than 10 px or scrolling", () => {
+    vi.useFakeTimers();
+    render(<Message from="assistant" meta="floating" model="Claude Sonnet 5">This answer</Message>);
+    const article = screen.getByRole("article");
+    fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
+    fireEvent.pointerMove(article, { pointerType: "touch", pointerId: 1, clientX: 31, clientY: 30 });
+    act(() => { vi.advanceTimersByTime(500); });
+    expect(screen.queryByRole("menu")).toBeNull();
+    fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 2, clientX: 20, clientY: 30 });
+    fireEvent.scroll(window);
+    act(() => { vi.advanceTimersByTime(500); });
+    expect(screen.queryByRole("menu")).toBeNull();
+  });
+
+  it("cancels a touch hold on pointer release or cancellation", () => {
+    vi.useFakeTimers();
+    render(<Message from="assistant" meta="floating" model="Claude Sonnet 5">This answer</Message>);
+    const article = screen.getByRole("article");
+    fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
+    fireEvent.pointerUp(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
+    act(() => { vi.advanceTimersByTime(500); });
+    expect(screen.queryByRole("menu")).toBeNull();
+    fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 2, clientX: 20, clientY: 30 });
+    fireEvent.pointerCancel(article, { pointerType: "touch", pointerId: 2 });
+    act(() => { vi.advanceTimersByTime(500); });
+    expect(screen.queryByRole("menu")).toBeNull();
+  });
+
+  it("suppresses a native context menu only after the touch hold fires", () => {
+    vi.useFakeTimers();
+    render(<Message from="assistant" meta="floating" model="Claude Sonnet 5">This answer</Message>);
+    const article = screen.getByRole("article");
+    expect(fireEvent.contextMenu(article)).toBe(true);
+    fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
+    act(() => { vi.advanceTimersByTime(500); });
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    expect(fireEvent.contextMenu(article)).toBe(false);
+    expect(fireEvent.contextMenu(article)).toBe(true);
+  });
+
+  it("opens a model-only touch menu without inventing a Copy action", () => {
+    vi.useFakeTimers();
+    render(<Message from="assistant" meta="floating" model="DeepSeek Flash">This answer</Message>);
+    fireEvent.pointerDown(screen.getByRole("article"), { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
+    act(() => { vi.advanceTimersByTime(500); });
+    const menu = screen.getByRole("menu");
+    expect(within(menu).getByRole("menuitem", { name: "DeepSeek Flash" })).toHaveAttribute("aria-disabled", "true");
+    expect(within(menu).queryByRole("menuitem", { name: "Copy" })).toBeNull();
+  });
+
+  it("never opens a floating menu from a mouse hold or when there is no copy or model", () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<Message from="assistant" meta="floating" model="Claude Sonnet 5">This answer</Message>);
+    const article = screen.getByRole("article");
+    fireEvent.pointerDown(article, { pointerType: "mouse", pointerId: 1, clientX: 20, clientY: 30 });
+    act(() => { vi.advanceTimersByTime(500); });
+    expect(screen.queryByRole("menu")).toBeNull();
+    rerender(<Message from="assistant" meta="floating">This answer</Message>);
+    fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 2, clientX: 20, clientY: 30 });
+    act(() => { vi.advanceTimersByTime(500); });
+    expect(screen.queryByRole("menu")).toBeNull();
   });
 
   it("renders the brand mark, its busy ring and the compact inline form", () => {

@@ -32,7 +32,7 @@ use TypingIndicator before the assistant has begun a reply.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | The message content: text, tables, cards, work steps. Blocks stack with a small gap. |
 | `from` (required) | `"user" \| "assistant"` |  | Who wrote it. `user`: a raised right-aligned card. `assistant`: full width on the left. |
-| `actions` | `ReactNode` |  | Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus, always visible on touch screens. |
+| `actions` | `ReactNode` |  | Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus; shown in the normal meta row on touch. |
 | `attachments` | `readonly AttachmentItem[]` |  | Read-only files belonging to this turn. |
 | `attachmentsLabel` | `string` | `"Attachments"` | Accessible name for the sent file row. Pass a translation for non-English UIs. |
 | `attachmentTypeLabel` | `((item: AttachmentItem) => string)` | `derived from MIME type and extension` | File kind shown on sent cards. Pass a translation for non-English UIs. |
@@ -45,7 +45,7 @@ use TypingIndicator before the assistant has begun a reply.
 | `failedLabel` | `string` | `"This response did not finish. Review what was saved before retrying."` | Status line of a failed message. Pass a translation for non-English UIs. |
 | `hideTimeRow` | `boolean` | `false` | Suppress the repeated time in a grouped turn. Copy and model remain available. |
 | `identity` | `"shown" \| "hidden" \| "inline"` | `"shown"` | Show the assistant mark and visible author, or start its body flush left. Ignored for user messages. |
-| `meta` | `"shown" \| "floating"` | `"shown"` | `floating` places meta at the top end without moving content. On touch, per-message actions remain visible for native text selection. |
+| `meta` | `"shown" \| "floating"` | `"shown"` | `floating` places meta at the top end without moving content. On touch, a 500 ms hold opens Copy and model in a menu. |
 | `model` | `string` |  | Short display name of the model that wrote this message; keep the full name in the supplied action if needed. |
 | `moreAttachmentsLabel` | `((count: number) => string)` | `` (count) => `+${count} more` `` | Label for files beyond the first four. Pass a translation for non-English UIs. |
 | `now` | `Date` | `new Date()` | The current time, for deciding "today" and for tests. |
@@ -108,7 +108,7 @@ A continuation keeps its column while a cancelled reply explains the saved parti
 
 ### Grouped answer and model switch
 
-Copy answer joins the three messages in reading order; hover or focus a message for its own Copy and model. A model notice closes the first group before the next mark.
+Copy answer joins the three messages in reading order; hover, focus, or hold a message for 500 ms on touch for its own Copy and model. A model notice closes the first group before the next mark.
 
 ```tsx
 <MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Rev" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>
@@ -116,7 +116,7 @@ Copy answer joins the three messages in reading order; hover or focus a message 
 
 ### Inherited inline identity and raised question
 
-The compact mark and From Slack remain visible in a panel, including on continued messages. Touch actions stay visible without intercepting text selection.
+The compact mark and From Slack remain visible in a panel, including on continued messages. On touch, hold a message for 500 ms to open its actions without affecting normal text selection.
 
 ```tsx
 <Message from="assistant" identity="inline" origin="From Slack" meta="floating" copyText={message.copyText}>The scope changed.</Message>
@@ -199,7 +199,7 @@ A model notice splits one uninterrupted answer into two copyable groups with the
         "shown",
         "floating"
       ],
-      "description": "`floating` places meta at the top end without moving content. On touch, per-message actions remain visible for native text selection.",
+      "description": "`floating` places meta at the top end without moving content. On touch, a 500 ms hold opens Copy and model in a menu.",
       "default": "shown"
     },
     "hideTimeRow": {
@@ -259,7 +259,7 @@ A model notice splits one uninterrupted answer into two copyable groups with the
     },
     "actions": {
       "x-kit": "node",
-      "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus, always visible on touch screens."
+      "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus; shown in the normal meta row on touch."
     },
     "copyText": {
       "anyOf": [

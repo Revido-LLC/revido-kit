@@ -8964,12 +8964,12 @@
         },
         {
           "name": "Grouped answer and model switch",
-          "description": "Copy answer joins the three messages in reading order; hover or focus a message for its own Copy and model. A model notice closes the first group before the next mark.",
+          "description": "Copy answer joins the three messages in reading order; hover, focus, or hold a message for 500 ms on touch for its own Copy and model. A model notice closes the first group before the next mark.",
           "code": "<MessageGroup copyTexts={group.map(message => message.copyText)} model=\"DeepSeek Flash\"><Message from=\"assistant\" author=\"Rev\" meta=\"floating\" hideTimeRow copyText={message.copyText} model=\"DeepSeek Flash\">{message.body}</Message></MessageGroup>"
         },
         {
           "name": "Inherited inline identity and raised question",
-          "description": "The compact mark and From Slack remain visible in a panel, including on continued messages. Touch actions stay visible without intercepting text selection.",
+          "description": "The compact mark and From Slack remain visible in a panel, including on continued messages. On touch, hold a message for 500 ms to open its actions without affecting normal text selection.",
           "code": "<Message from=\"assistant\" identity=\"inline\" origin=\"From Slack\" meta=\"floating\" copyText={message.copyText}>The scope changed.</Message>"
         },
         {
@@ -8997,7 +8997,7 @@
           "name": "actions",
           "type": "ReactNode",
           "required": false,
-          "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus, always visible on touch screens.",
+          "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus; shown in the normal meta row on touch.",
           "source": "kit"
         },
         {
@@ -9098,7 +9098,7 @@
           "type": "\"shown\" | \"floating\"",
           "required": false,
           "default": "\"shown\"",
-          "description": "`floating` places meta at the top end without moving content. On touch, per-message actions remain visible for native text selection.",
+          "description": "`floating` places meta at the top end without moving content. On touch, a 500 ms hold opens Copy and model in a menu.",
           "source": "kit"
         },
         {

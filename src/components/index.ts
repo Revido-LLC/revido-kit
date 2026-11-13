@@ -42,6 +42,7 @@ export * from "./page";
 export * from "./pagination";
 export * from "./peek";
 export * from "./popover";
+export * from "./project-card";
 export * from "./radio-group";
 export * from "./resizable";
 export * from "./search-field";

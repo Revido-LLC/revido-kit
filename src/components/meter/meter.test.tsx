@@ -462,3 +462,17 @@ describe("Meter polish", () => {
     for (const segment of container.querySelectorAll<HTMLElement>("[data-meter-segment]")) expect(parseFloat(segment.style.width)).toBeGreaterThan(0);
   });
 });
+
+
+describe("Meter scale labels", () => {
+  it("shows formatted scale endpoints when requested", () => {
+    render(<Meter label="Margin" value={30} max={100} target={{ value: 12, label: "Hurdle" }} showScaleLabels valueFormat={(n) => `${n}%`} />);
+    expect(screen.getByText("0%")).toBeInTheDocument();
+    expect(screen.getByText("100%")).toBeInTheDocument();
+    expect(screen.getByRole("progressbar", { name: "Margin" })).toHaveAttribute("aria-valuemax", "100");
+  });
+  it("does not add scale labels by default", () => {
+    const { container } = render(<Meter label="Progress" value={30} />);
+    expect(container.querySelector('[data-slot="meter-scale-labels"]')).toBeNull();
+  });
+});

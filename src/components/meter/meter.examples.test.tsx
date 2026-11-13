@@ -8,7 +8,7 @@ afterEach(cleanup);
 describe("Meter examples", () => {
   it("documents the adopted component and required states", () => {
     expect(meta.status).toBe("stable");
-    expect(examples.map((example) => example.name)).toEqual(["Single and stacked", "With legend", "Target and markers", "Over target", "Sizes", "Empty", "Overflow guard"]);
+    expect(examples.map((example) => example.name)).toEqual(["Threshold with a percentage scale", "Single and stacked", "With legend", "Target and markers", "Over target", "Sizes", "Empty", "Overflow guard"]);
     render(meta.preview!());
     expect(screen.getByRole("progressbar", { name: "Features" })).toHaveAttribute("aria-valuemax", "26");
   });
@@ -22,7 +22,7 @@ describe("Meter examples", () => {
     expect(over.container.querySelector('[data-slot="meter"]')).toHaveAttribute("data-over-target");
     expect(screen.getByText("Milestone 2")).toBeInTheDocument();
   });
-  it.each(["Single and stacked", "With legend", "Target and markers", "Over target", "Sizes", "Empty", "Overflow guard"])("renders %s", (name) => {
+  it.each(["Threshold with a percentage scale", "Single and stacked", "With legend", "Target and markers", "Over target", "Sizes", "Empty", "Overflow guard"])("renders %s", (name) => {
     render(examples.find((example) => example.name === name)!.render());
     expect(screen.getAllByRole("progressbar").length).toBeGreaterThan(0);
     if (name === "Overflow guard") expect(screen.getByText(/rejected/i)).toBeInTheDocument();

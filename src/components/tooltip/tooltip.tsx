@@ -19,6 +19,8 @@ export interface TooltipProps {
   shortcut?: string | string[];
   /** Default `top`. */
   placement?: AriaTooltipProps["placement"];
+  /** Shift the tooltip along the trigger's cross axis, in CSS pixels. */
+  crossOffset?: number;
   /** Hover delay before opening, ms. Default 500 (keyboard focus opens immediately). */
   delay?: number;
   /** Delay before closing, ms. Default 0. */
@@ -44,6 +46,7 @@ export function Tooltip({
   content,
   shortcut,
   placement = "top",
+  crossOffset,
   delay = 500,
   closeDelay = 0,
   isDisabled,
@@ -66,6 +69,7 @@ export function Tooltip({
       <TooltipTarget>{child}</TooltipTarget>
       <AriaTooltip
         placement={placement}
+        crossOffset={crossOffset}
         offset={6}
         data-slot="tooltip"
         style={kitLayerStyle}

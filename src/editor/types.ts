@@ -25,7 +25,8 @@ export interface ReferenceItem<T = unknown> {
 export interface ReferenceSource<T = unknown> {
   id: string;
   label: string;
-  trigger?: string;
+  /** `false`: never offered in a menu; the source only resolves chips already saved with its id (for example a renamed type). */
+  trigger?: string | false;
   icon?: ReactNode;
   search: (query: string, ctx: { signal: AbortSignal }) => Promise<ReferenceItem<T>[]>;
   renderItem?(item: ReferenceItem<T>): ReactNode;
@@ -63,7 +64,8 @@ export interface SlashCommand {
 }
 /** Imperative textbox integration; the editor engine stays private. */
 export interface EditorHandle {
-  focus(): void;
+  /** Focus the editor; `"end"` puts the caret after the last content, as after inserting something. @default keeps the selection */
+  focus(position?: "start" | "end"): void;
   blur(): void;
   getText(): string;
 }

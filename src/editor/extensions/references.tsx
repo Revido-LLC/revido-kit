@@ -109,7 +109,7 @@ export function findReferenceMatch(state: EditorState, sources: ReferenceSource[
   if (!state.selection.empty || state.selection.$from.parent.type.spec.code) return null;
   const { $from } = state.selection;
   const text = $from.parent.textBetween(0, $from.parentOffset, "\uFFFC", "\uFFFC");
-  const triggers = [...new Set(sources.map((source) => source.trigger ?? "@"))].filter(Boolean).sort((a, b) => b.length - a.length);
+  const triggers = [...new Set(sources.map((source) => source.trigger ?? "@"))].filter((trigger): trigger is string => Boolean(trigger)).sort((a, b) => b.length - a.length);
   for (const trigger of triggers) {
     const index = text.lastIndexOf(trigger);
     if (index < 0 || (index > 0 && !/\s/.test(text[index - 1]!))) continue;

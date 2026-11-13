@@ -245,6 +245,14 @@ A title value; bind changes in the consuming app.
           },
           "isHidden": {
             "type": "boolean"
+          },
+          "placement": {
+            "type": "string",
+            "enum": [
+              "header",
+              "menu"
+            ],
+            "description": "`menu` keeps a secondary action in ⋯ at every width. By default the first two actions show as icons."
           }
         },
         "required": [

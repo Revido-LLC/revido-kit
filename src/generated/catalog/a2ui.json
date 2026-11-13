@@ -6469,7 +6469,16 @@
                 "type": "string"
               },
               "trigger": {
-                "type": "string"
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean",
+                    "const": false
+                  }
+                ],
+                "description": "`false`: never offered in a menu; the source only resolves chips already saved with its id (for example a renamed type)."
               },
               "icon": {
                 "x-kit": "node"
@@ -7570,6 +7579,10 @@
           "description": "Resize handle name. Pass a translation for non-English UIs.",
           "default": "Resize composer"
         },
+        "containerRef": {
+          "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+          "description": "Ref to the composer shell element. `ref` itself reaches the editor handle."
+        },
         "value": {
           "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
@@ -7661,7 +7674,16 @@
                 "type": "string"
               },
               "trigger": {
-                "type": "string"
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean",
+                    "const": false
+                  }
+                ],
+                "description": "`false`: never offered in a menu; the source only resolves chips already saved with its id (for example a renamed type)."
               },
               "icon": {
                 "x-kit": "node"
@@ -8590,7 +8612,16 @@
                 "type": "string"
               },
               "trigger": {
-                "type": "string"
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean",
+                    "const": false
+                  }
+                ],
+                "description": "`false`: never offered in a menu; the source only resolves chips already saved with its id (for example a renamed type)."
               },
               "icon": {
                 "x-kit": "node"
@@ -8720,7 +8751,16 @@
                 "type": "string"
               },
               "trigger": {
-                "type": "string"
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean",
+                    "const": false
+                  }
+                ],
+                "description": "`false`: never offered in a menu; the source only resolves chips already saved with its id (for example a renamed type)."
               },
               "icon": {
                 "x-kit": "node"
@@ -16717,6 +16757,14 @@
               },
               "isHidden": {
                 "type": "boolean"
+              },
+              "placement": {
+                "type": "string",
+                "enum": [
+                  "header",
+                  "menu"
+                ],
+                "description": "`menu` keeps a secondary action in ⋯ at every width. By default the first two actions show as icons."
               }
             },
             "required": [

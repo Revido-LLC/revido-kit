@@ -57,6 +57,16 @@ describe("Editor reference sources", () => {
     expect(search.find((source) => source.id === sourceId)?.search).toHaveBeenCalledWith("a", { signal: expect.any(AbortSignal) });
     for (const source of search.filter((source) => source.id !== sourceId)) expect(source.search).not.toHaveBeenCalled();
   });
+  it("a source with trigger false is never searched but still renders the chips saved with its id", async () => {
+    const hidden = { id: "legacy", label: "Legacy", trigger: false as const, search: vi.fn(async () => []), renderChip: () => "Legacy chip" };
+    const search = sources.map((source) => ({ ...source, search: vi.fn(source.search) }));
+    const value: RichDoc = { type: "doc", content: [{ type: "paragraph", content: [{ type: "reference", attrs: { type: "legacy", id: "u1", label: "Ana" } }] }] };
+    render(<Editor aria-label="Doc" sources={[...search, hidden]} value={value} />);
+    expect(await screen.findByText("Legacy chip")).toBeInTheDocument();
+    type("@a");
+    await screen.findAllByRole("option");
+    expect(hidden.search).not.toHaveBeenCalled();
+  });
   it("shares project defaults and updates the active registry without resetting text or selection", async () => {
     const user = vi.fn(sources[0]!.search);
     const projectDoc = vi.fn(async () => [{ id: "d2", label: "Project spec" }]);

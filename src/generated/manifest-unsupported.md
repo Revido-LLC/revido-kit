@@ -507,7 +507,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `attachments.onRetry` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onOpenAttachment` — Event handlers are not settable props; use component events/actions with an app binding.
 - `attachAction.onFiles` — Event handlers are not settable props; use component events/actions with an app binding.
-- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `containerRef` — React refs point to mounted objects; wire them in the app.
 - `onChange.payload.json.content[].attrs.*` — unknown has no JSON value contract.
 - `onChange.payload.json.content[].content` — Recursive type requires a bounded app schema.
 - `onChange.payload.json.content[].marks[].attrs.*` — unknown has no JSON value contract.
@@ -531,6 +531,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `extraSlashCommands[].run` — Function/render prop requires application code; it is not a literal or binding.
 - `onSubmit.payload` — KeyboardEvent contains browser objects; bind the event in the app.
 - `onSubmit` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `onPaste.payload` — ClipboardEvent contains browser objects; bind the event in the app.
 - `onPaste` — Event handlers are not settable props; use component events/actions with an app binding.
 - `agent.onComment` — Event handlers are not settable props; use component events/actions with an app binding.

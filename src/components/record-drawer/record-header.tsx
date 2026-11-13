@@ -43,13 +43,14 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
   }, []);
   const available = actions.filter((action) => !action.isHidden);
   const normal = available.filter((action) => action.tone !== "danger");
-  const visible = narrow ? [] : normal.slice(0, 2);
-  const overflow = [...normal.slice(visible.length), ...available.filter((action) => action.tone === "danger")];
+  const visible = narrow ? [] : normal.filter((action) => action.placement !== "menu").slice(0, 2);
+  const overflow = [...normal.filter((action) => !visible.includes(action)), ...available.filter((action) => action.tone === "danger")];
 
   return <div ref={headerRef} data-slot="record-header" className="@container shrink-0 border-b border-border-subtle">
-    <div className="flex min-w-0 flex-wrap items-center gap-1 px-6 py-2">
+    {/* One row at every width: the breadcrumb truncates, and at narrow widths the actions fold into the menu. */}
+    <div className="flex min-w-0 items-center gap-1 px-6 py-2">
       {onBack ? <Tooltip content={t("Back")}><Button variant="ghost" size="icon-sm" aria-label={t("Back")} onPress={onBack}><ArrowLeft /></Button></Tooltip> : null}
-      {breadcrumb || recordId ? <div data-slot="record-identity" className={cn("group/record-id flex min-w-0 flex-1 items-center gap-0.5 text-xs", narrow && "basis-full pb-1")}>
+      {breadcrumb || recordId ? <div data-slot="record-identity" className="group/record-id flex min-w-0 flex-1 items-center gap-0.5 overflow-hidden text-xs">
         <BreadcrumbCurrentActionContext.Provider value={recordId ? <Tooltip content={t("Copy link")}><Button data-slot="record-copy-link" variant="ghost" size="icon-xs" aria-label={t("Copy link")} aria-disabled={copying || undefined} aria-description={copying ? t("Copying link…") : undefined} className="shrink-0 opacity-100 group-hover/record-id:opacity-100 group-focus-within/record-id:opacity-100 [@media(hover:hover)]:opacity-0" onPress={async () => {
           if (copyBusy.current) return;
           copyBusy.current = true;

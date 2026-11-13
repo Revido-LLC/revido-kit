@@ -392,7 +392,7 @@ export function Editor(props: EditorProps) {
     },
   });
   useImperativeHandle(props.ref, () => ({
-    focus: () => { if (editor?.isEditable) editor.commands.focus(); },
+    focus: (position?: "start" | "end") => { if (editor?.isEditable) editor.commands.focus(position); },
     blur: () => { editor?.commands.blur(); },
     getText: () => editor?.getText() ?? "",
   }), [editor]);
@@ -409,9 +409,17 @@ export function Editor(props: EditorProps) {
     const allowedContent = applyEditorProfile(props.value || sourceChanged ? content : current, profile);
     const anchoredContent = withBlockIds(allowedContent, current);
     const incoming = JSON.stringify(editor.schema.nodeFromJSON(anchoredContent).toJSON());
-    if (canonical !== incoming)
-      editor.commands.setContent(anchoredContent, { emitUpdate: false });
     lastEmitted.current = incoming;
+    if (canonical !== incoming) {
+      // React node views (reference chips, media) render with flushSync, which
+      // React refuses while it is committing; apply the new value just after.
+      // Skip it if the document changed meanwhile, so typing is never lost.
+      queueMicrotask(() => {
+        if (editor.isDestroyed) return;
+        if (JSON.stringify(persistedDocument(editor.getJSON() as RichDoc)) !== canonical) return;
+        editor.commands.setContent(anchoredContent, { emitUpdate: false });
+      });
+    }
     const storedMarks = editor.state.storedMarks;
     const allowedMarks = storedMarks?.filter((mark) => allowsMark(profile, mark.type.name));
     if (storedMarks && allowedMarks && storedMarks.length !== allowedMarks.length)

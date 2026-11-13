@@ -415,7 +415,16 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
             "type": "string"
           },
           "trigger": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean",
+                "const": false
+              }
+            ],
+            "description": "`false`: never offered in a menu; the source only resolves chips already saved with its id (for example a renamed type)."
           },
           "icon": {
             "x-kit": "node"

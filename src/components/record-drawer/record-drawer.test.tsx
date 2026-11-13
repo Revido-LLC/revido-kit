@@ -210,7 +210,7 @@ describe("RecordDrawer", () => {
     expect(screen.getByRole("status").parentElement).toHaveAttribute("data-slot", "record-banner");
     expect(screen.getByRole("status").parentElement).toHaveClass("mx-6", "mt-3");
   });
-  it("moves every record action into the menu at phone width and gives breadcrumbs their own row", () => {
+  it("moves every record action into the menu at phone width and keeps the breadcrumbs on the same row", () => {
     let resize!: ResizeObserverCallback;
     vi.stubGlobal("ResizeObserver", class {
       constructor(private callback: ResizeObserverCallback) {}
@@ -222,7 +222,12 @@ describe("RecordDrawer", () => {
     act(() => resize([{ contentRect: { width: 390 } } as ResizeObserverEntry], {} as ResizeObserver));
     expect(screen.queryByRole("button", { name: "Copy" })).toBeNull();
     const crumbs = screen.getByRole("navigation", { name: "Breadcrumbs" });
-    expect(crumbs.parentElement).toHaveClass("basis-full");
+    expect(crumbs.parentElement).not.toHaveClass("basis-full");
+    expect(crumbs.parentElement).toHaveClass("min-w-0", "flex-1");
+    // Breadcrumb, actions and navigation share one row that never wraps.
+    const row = crumbs.parentElement!.parentElement!;
+    expect(row).not.toHaveClass("flex-wrap");
+    expect(row).toContainElement(screen.getByRole("button", { name: "More actions" }));
     press(screen.getByRole("button", { name: "More actions" }));
     expect(screen.getByRole("menuitem", { name: "Copy" })).toBeInTheDocument();
   });
@@ -283,6 +288,14 @@ describe("RecordDrawer", () => {
     const items = screen.getAllByRole("menuitem");
     expect(items.at(-1)).toHaveTextContent("Delete");
     expect(items.at(-1)).toHaveAttribute("data-tone", "danger");
+  });
+  it("keeps menu-placed actions in ⋯ in their given order, and never promotes others into their place", () => {
+    const a = (id: string, placement?: "menu") => ({ id, label: id, icon: <span />, onAction: vi.fn(), placement });
+    render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="feature" title="t" actions={[a("Convert to bug", "menu"), a("Save as template", "menu"), a("Duplicate", "menu")]} >x</RecordDrawer>);
+    expect(screen.queryByRole("button", { name: "Convert to bug" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Save as template" })).not.toBeInTheDocument();
+    press(screen.getByRole("button", { name: "More actions" }));
+    expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Convert to bug", "Save as template", "Duplicate"]);
   });
 
   it("navigates with j/k and the arrow buttons", async () => {

@@ -354,7 +354,7 @@ describe("Editor", () => {
     expect(screen.getByText("b")).toBeInTheDocument();
     expect(onChange).not.toHaveBeenCalled();
   });
-  it("JSON value takes precedence and controlled changes never echo", () => {
+  it("JSON value takes precedence and controlled changes never echo", async () => {
     const onChange = vi.fn();
     const { rerender } = render(
       <Editor
@@ -372,7 +372,9 @@ describe("Editor", () => {
         onChange={onChange}
       />
     );
-    expect(screen.getByText("updated")).toBeInTheDocument();
+    // A new value is applied just after React commits (reference chips render
+    // with flushSync, which React refuses during a commit).
+    expect(await screen.findByText("updated")).toBeInTheDocument();
     expect(onChange).not.toHaveBeenCalled();
   });
   it("loads emphasized inline code into a valid engine document without losing marks", () => {

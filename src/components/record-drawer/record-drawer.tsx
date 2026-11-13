@@ -25,6 +25,8 @@ export interface RecordAction {
   isDisabled?: boolean;
   disabledReason?: string;
   isHidden?: boolean;
+  /** `menu` keeps a secondary action in ⋯ at every width. By default the first two actions show as icons. */
+  placement?: "header" | "menu";
 }
 
 export interface RecordDrawerProps {

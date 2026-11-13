@@ -1030,6 +1030,23 @@
           ],
           "default": "default"
         },
+        "padding": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "none",
+                "sm",
+                "md",
+                "lg"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "none"
+        },
         "colors": {
           "type": "object",
           "properties": {
@@ -10265,6 +10282,22 @@
               "enum": [
                 "default",
                 "interactive"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "padding": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "none",
+                "sm",
+                "md",
+                "lg"
               ]
             },
             {
@@ -19619,6 +19652,22 @@
               "enum": [
                 "default",
                 "interactive"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "padding": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "none",
+                "sm",
+                "md",
+                "lg"
               ]
             },
             {

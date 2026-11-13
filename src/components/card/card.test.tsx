@@ -6,6 +6,18 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
 afterEach(cleanup);
 
 describe("Card", () => {
+  it.each([["sm", "p-3"], ["md", "p-4"], ["lg", "p-6"]] as const)("padding=%s applies %s", (padding, cls) => {
+    render(<Card padding={padding}>x</Card>);
+    const card = screen.getByText("x");
+    expect(card).toHaveClass(cls);
+    expect(card).toHaveAttribute("data-padding", padding);
+  });
+  it("has no padding class by default", () => {
+    render(<Card>x</Card>);
+    const card = screen.getByText("x");
+    expect(card.className).not.toMatch(/(^|\s)p-\d/);
+    expect(card).toHaveAttribute("data-padding", "none");
+  });
   it.each([2, 3] as const)("preserves a stored module edge at width %s", (width) => {
     render(<Card accent={{ color: "#4460e6", width }}>Module</Card>);
     const card = screen.getByText("Module");

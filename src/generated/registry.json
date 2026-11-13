@@ -1729,7 +1729,7 @@
       "category": "layout",
       "status": "stable",
       "description": "Surface that groups related content: 8px radius, border, soft shadow in light mode.",
-      "docs": "A surface that groups related content: 8px radius, card background, 1px\nborder, soft shadow in light mode. `variant=\"interactive\"` adds a hover\nborder for cards that open something (wrap or contain the link/button).\n\nCompose with CardHeader/CardTitle/CardDescription/CardAction/CardContent/\nCardFooter. The Card itself has no padding, so raw children (tables, lists,\n`p-4` tiles) sit flush. The parts own the rhythm — 24px (`p-6`) outer edge,\n16px between header and body: CardHeader `px-6 pt-6 pb-4`, CardContent\n`px-6 pb-6`, CardFooter `px-6 pb-6`. Don't add `py-*`/`gap-*` on the Card\nwhen using the parts (it double-pads); a Card with no CardHeader should give\nits first CardContent `pt-6`.\nDon't nest cards, and don't use one just to add a border around a list\n(use a plain bordered container).",
+      "docs": "A surface that groups related content: 8px radius, card background, 1px\nborder, soft shadow in light mode. `variant=\"interactive\"` adds a hover\nborder for cards that open something (wrap or contain the link/button).\n\nCompose with CardHeader/CardTitle/CardDescription/CardAction/CardContent/\nCardFooter. The Card itself has no padding, so raw children (tables, lists)\nsit flush; for a self-padded tile use `padding` (`sm` 12px, `md` 16px, `lg` 24px)\ninstead of a `p-*` class. The parts own the rhythm — 24px (`p-6`) outer edge,\n16px between header and body: CardHeader `px-6 pt-6 pb-4`, CardContent\n`px-6 pb-6`, CardFooter `px-6 pb-6`. Don't add `py-*`/`gap-*` on the Card\nwhen using the parts (it double-pads); a Card with no CardHeader should give\nits first CardContent `pt-6`.\nDon't nest cards, and don't use one just to add a border around a list\n(use a plain bordered container).",
       "whenToUse": [
         "Dashboard widgets, settings sections and summary panels.",
         "Kanban and grid items — `variant=\"interactive\"` when the card opens something."
@@ -1789,6 +1789,11 @@
           "code": "<Card variant=\"interactive\">\n  <CardHeader className=\"pb-6\">…</CardHeader>\n</Card>"
         },
         {
+          "name": "Padding",
+          "description": "`padding` (`sm` 12px, `md` 16px, `lg` 24px) pads a Card whose children are raw content, instead of a `p-*` class. Default `none` keeps tables and lists flush; don't combine with the Card parts, which own their padding.",
+          "code": "<Card padding=\"md\">\n  <span className=\"text-body text-foreground-secondary\">Raw content padded by the Card.</span>\n</Card>"
+        },
+        {
           "name": "Settings section",
           "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
           "code": "<Card>\n  <CardHeader>\n    <CardTitle>Defaults</CardTitle>\n    <CardDescription>Applied to new projects.</CardDescription>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-4\">\n    <TextField label=\"Default hourly rate (€)\" defaultValue=\"95\" />\n    <TextField label=\"Proposal validity (days)\" defaultValue=\"30\" />\n  </CardContent>\n  <CardFooter>\n    <Button variant=\"ghost\">Cancel</Button>\n    <Button>Save changes</Button>\n  </CardFooter>\n</Card>"
@@ -1822,6 +1827,13 @@
           "type": "{ background: string; foreground: string; }",
           "required": false,
           "description": "Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens.",
+          "source": "kit"
+        },
+        {
+          "name": "padding",
+          "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "default": "\"none\"",
           "source": "kit"
         },
         {

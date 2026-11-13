@@ -157,6 +157,18 @@ export const { meta, examples } = defineExamples(
 </Card>`,
     },
     {
+      name: "Padding",
+      description: "`padding` (`sm` 12px, `md` 16px, `lg` 24px) pads a Card whose children are raw content, instead of a `p-*` class. Default `none` keeps tables and lists flush; don't combine with the Card parts, which own their padding.",
+      render: () => (
+        <Card padding="md" className="w-full max-w-sm">
+          <span className="text-body text-foreground-secondary">Raw content padded by the Card.</span>
+        </Card>
+      ),
+      code: `<Card padding="md">
+  <span className="text-body text-foreground-secondary">Raw content padded by the Card.</span>
+</Card>`,
+    },
+    {
       name: "Settings section",
       description:
         "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",

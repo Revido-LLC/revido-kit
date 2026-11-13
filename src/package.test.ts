@@ -64,6 +64,12 @@ describe("Kit package manifest", () => {
     ]);
   });
 
+  it("ships the import-free restyle entry in both exports", () => {
+    const entry = { types: "./eslint/restyle.d.ts", default: "./eslint/restyle.js" };
+    expect(source["./eslint/restyle"]).toEqual(entry);
+    expect(published["./eslint/restyle"]).toEqual(entry);
+  });
+
   it("ships built output, fonts, eslint and notices for public npm", () => {
     // CHANGELOG.md feeds the /design changelog page from the installed package.
     expect(pkg.files).toEqual(["dist", "fonts", "eslint", "CHANGELOG.md", "CHAT.md", "LOCALIZATION.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]);

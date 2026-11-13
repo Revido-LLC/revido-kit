@@ -13,7 +13,11 @@ function matchesSource(source, sources) {
   );
 }
 
-/** Collect static class tokens from every string under a node. */
+/**
+ * Collect static class tokens from every string under a node. Every static
+ * string under the className value is collected on purpose (cn() args, object
+ * keys, conditionals).
+ */
 function collectClasses(node, out, seen = new Set()) {
   if (!node || typeof node.type !== "string" || seen.has(node)) return;
   seen.add(node);
@@ -23,8 +27,15 @@ function collectClasses(node, out, seen = new Set()) {
   }
   if (node.type === "TemplateElement") {
     const text = node.value.cooked ?? node.value.raw ?? "";
-    // Fragments next to an expression may be partial classes; keep whole words only
-    out.push(...text.split(/\s+/).filter(Boolean));
+    const quasis = node.parent?.quasis ?? [node];
+    const first = quasis[0] === node;
+    const last = quasis[quasis.length - 1] === node;
+    const tokens = text.split(/\s+/).filter(Boolean);
+    // Keep only tokens delimited by whitespace or a template edge: a fragment
+    // touching an expression (`p-${n}`, `${a}p-4`) is not a known class.
+    if (tokens.length && !first && !/^\s/.test(text)) tokens.shift();
+    if (tokens.length && !last && !/\s$/.test(text)) tokens.pop();
+    out.push(...tokens);
     return;
   }
   for (const key of Object.keys(node)) {
@@ -61,22 +72,28 @@ const noKitRestyle = {
     const only = options.only;
     const except = options.except ?? [];
     const rule = context.id || "revido-kit/no-kit-restyle";
-    /** local name -> imported name */
-    const tracked = new Map();
+    const sourceCode = context.sourceCode ?? context.getSourceCode();
+
+    /** Resolve a JSX tag name to its imported Kit name, or null. */
+    function resolveImported(node, name) {
+      let scope = sourceCode.getScope(node);
+      let variable = null;
+      for (; scope; scope = scope.upper) {
+        variable = scope.set.get(name);
+        if (variable) break;
+      }
+      const def = variable?.defs[0];
+      if (!def || def.type !== "ImportBinding" || def.node.type !== "ImportSpecifier") return null;
+      const decl = def.parent;
+      if (decl.importKind === "type" || def.node.importKind === "type") return null;
+      if (typeof decl.source.value !== "string" || !matchesSource(decl.source.value, sources)) return null;
+      return def.node.imported.name ?? def.node.imported.value;
+    }
 
     return {
-      ImportDeclaration(node) {
-        if (node.importKind === "type" || typeof node.source.value !== "string") return;
-        if (!matchesSource(node.source.value, sources)) return;
-        for (const spec of node.specifiers) {
-          if (spec.type !== "ImportSpecifier" || spec.importKind === "type") continue;
-          const imported = spec.imported.name ?? spec.imported.value;
-          tracked.set(spec.local.name, imported);
-        }
-      },
       JSXOpeningElement(node) {
         if (node.name.type !== "JSXIdentifier") return;
-        const component = tracked.get(node.name.name);
+        const component = resolveImported(node, node.name.name);
         if (!component) return;
         if (only && !only.includes(component)) return;
         if (except.includes(component)) return;

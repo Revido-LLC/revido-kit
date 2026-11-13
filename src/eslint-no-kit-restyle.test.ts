@@ -21,7 +21,11 @@ tester.run("no-kit-restyle", noKitRestyle as never, {
     { code: `${KIT}<Button className="mt-2 w-full" />` },
     { code: `import { Button } from "./my-button";\n<Button className="bg-red-500 p-4" />` },
     { code: `function Card(){}\n<Card className="p-4" />` },
-    { code: `import { Card as Foo } from "./x";\nconst Card = () => null;\n<Card className="p-4" />` },
+    { code: `${KIT}function f(){ const Card = () => null; return <Card className="p-4" />; }` },
+    { code: `${KIT}function f({ Card }){ return <Card className="p-4" />; }` },
+    { code: `${KIT}<Card className={\`p-\${n}\`} />` },
+    { code: `${KIT}<Card className={\`\${a}p-4\`} />` },
+    { code: `${KIT}<Card className={\`text-\${n}\`} />` },
     { code: `${KIT}<Button className={cls} />` },
     { code: `${KIT}<Button {...props} />` },
     { code: `${KIT}<Button className />` },
@@ -52,6 +56,14 @@ tester.run("no-kit-restyle", noKitRestyle as never, {
     },
     {
       code: `${KIT}<Card className={\`p-4 \${x}\`} />`,
+      errors: [{ messageId: "restyle" }],
+    },
+    {
+      code: `import { Card as Foo } from "@revido-llc/kit";\n<Foo className="p-4" />`,
+      errors: [{ messageId: "restyle" }],
+    },
+    {
+      code: `${KIT}function f(){ return <Card className="p-4" />; }`,
       errors: [{ messageId: "restyle" }],
     },
     {
@@ -116,6 +128,10 @@ describe("no-kit-restyle messages", () => {
     );
     expect(msg).toContain("`Button` owns");
     expect(msg).toContain('variant="quiet"');
+  });
+  it("reports an aliased Card with the Card hint", () => {
+    const [msg] = messages(`import { Card as Foo } from "@revido-llc/kit";\n<Foo className="p-4" />`);
+    expect(msg).toContain('`Card` owns spacing: p-4. Use padding="md".');
   });
   it("collects cn() args, object keys and template text", () => {
     const [a] = messages(`${KIT}<Card className={cn("mt-2", on && "p-4", { "bg-card": x })} />`);

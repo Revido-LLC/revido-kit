@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ESLint } from "eslint";
 import { describe, expect, it } from "vitest";
 import pkg from "../package.json";
 import {
@@ -11,6 +12,10 @@ import {
   designRestrictions,
   designRestrictionsWithoutScales,
   kitEslint,
+  classifyClass,
+  findRestyle,
+  COMPONENT_ALLOWANCES,
+  RESTYLE_HINTS,
 } from "../eslint/index.js";
 import { SYNTAX_RULES } from "../eslint/restrictions.js";
 
@@ -154,5 +159,60 @@ describe("kitEslint", () => {
       "error",
       { restrict: designRestrictionsWithoutScales },
     ]);
+  });
+
+  describe("no-kit-restyle", () => {
+    const DEFAULT_SOURCES = ["@revido-llc/kit", "@revido-llc/kit/next"];
+
+    it("enables the rule as a warning by default, with no strict entry", () => {
+      const rules = kitEslint()[0]!.rules;
+      expect(rules["revido-kit/no-kit-restyle"]).toEqual(["warn", { importSources: DEFAULT_SOURCES, except: [] }]);
+      expect(rules["revido-kit/no-kit-restyle-strict"]).toBeUndefined();
+    });
+
+    it("registers both rule names and re-exports the classifier", () => {
+      const plugin = kitEslint()[0]!.plugins["revido-kit"] as { rules: Record<string, unknown> };
+      expect(Object.keys(plugin.rules).sort()).toEqual(["no-kit-restyle", "no-kit-restyle-strict"]);
+      expect(plugin.rules["no-kit-restyle"]).toBe(plugin.rules["no-kit-restyle-strict"]);
+      expect([classifyClass, findRestyle, COMPONENT_ALLOWANCES, RESTYLE_HINTS].every(Boolean)).toBe(true);
+    });
+
+    it("splits strict components and appends extra import sources", () => {
+      const sources = [...DEFAULT_SOURCES, "@/components/ui/card"];
+      const rules = kitEslint({
+        restyle: "error",
+        strictRestyle: ["Card"],
+        kitImportSources: ["@/components/ui/card"],
+      })[0]!.rules;
+      expect(rules["revido-kit/no-kit-restyle"]).toEqual(["error", { importSources: sources, except: ["Card"] }]);
+      expect(rules["revido-kit/no-kit-restyle-strict"]).toEqual(["error", { importSources: sources, only: ["Card"] }]);
+    });
+
+    it("turns the rule off", () => {
+      const rules = kitEslint({ restyle: "off", strictRestyle: ["Card"] })[0]!.rules;
+      expect(rules["revido-kit/no-kit-restyle"]).toBe("off");
+      expect(rules["revido-kit/no-kit-restyle-strict"]).toBe("off");
+    });
+
+    it("reports a restyled Kit component end to end", async () => {
+      const eslint = new ESLint({
+        overrideConfigFile: true,
+        overrideConfig: [
+          ...kitEslint({ files: ["**/*.jsx"] }),
+          {
+            languageOptions: {
+              ecmaVersion: "latest",
+              sourceType: "module",
+              parserOptions: { ecmaFeatures: { jsx: true } },
+            },
+          },
+        ],
+      });
+      const code = 'import { Label } from "@revido-llc/kit";\nexport const x = <Label className="text-muted-foreground" />;\n';
+      const [result] = await eslint.lintText(code, { filePath: "x.jsx" });
+      const hits = result!.messages.filter((m) => m.ruleId === "revido-kit/no-kit-restyle");
+      expect(hits).toHaveLength(1);
+      expect(hits[0]!.severity).toBe(1);
+    });
   });
 });

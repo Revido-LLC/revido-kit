@@ -40,7 +40,7 @@ as "New deal" belong in the top bar, and this is not a keyboard `Toolbar`
 | `aria-label` (required) | `string` |  | Names the toolbar for assistive tech, e.g. "Deal filters". |
 | `actions` | `ReactNode` |  | Trailing extras on the same line, pushed to the right edge: toolbar-level actions that are not about the view itself (Export, Refresh, "Log time"). Never wraps. Omit it on most pages — page actions belong in `PageHeader`. |
 | `children` | `ReactNode` |  | Start: search and the Filter button. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `display` | `ReactNode` |  | The view control: one `DisplayOptions` (layout, grouping, ordering, properties, options). Sits right after the Filter button — Filter and Display are one cluster on the left — and never wraps apart from it. |
 | `filters` | `ReactNode` |  | Active filters (`FilterChips`): their own line under the toolbar, across its whole width. Renders nothing when empty. |
 
@@ -135,7 +135,8 @@ Static component anatomy; bind events in the consuming app.
       "description": "Active filters (`FilterChips`): their own line under the toolbar, across\nits whole width. Renders nothing when empty."
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

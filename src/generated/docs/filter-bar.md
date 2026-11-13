@@ -44,7 +44,7 @@ search (SearchField).
 | `fields` (required) | `readonly FilterField[]` |  |  |
 | `onChange` (required) | `(next: FilterValue) => void` |  |  |
 | `value` (required) | `FilterValue` |  | Active filters (controlled). Keep it in the URL so views are shareable. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `isDisabled` | `boolean` | `false` | Disable every trigger, chip and open picker while a query/mutation is pending. |
 | `label` | `string` |  | Trigger label. Default "Filter". |
 
@@ -466,7 +466,8 @@ Static component anatomy; bind events in the consuming app.
       "default": false
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "label": {
       "type": "string",

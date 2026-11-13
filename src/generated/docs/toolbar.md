@@ -39,7 +39,7 @@ switching views (use `SegmentedControl`) or a list page's search + filter row
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `children` | `ChildrenOrFunction<ToolbarRenderProps>` |  | The children of the component. A function may be provided to alter the children based on component state. |
 | `orientation` | `Orientation` | `'horizontal'` | The orientation of the entire toolbar. |
 | `render` | `DOMRenderFunction<"div", ToolbarRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
@@ -138,7 +138,8 @@ Static component anatomy; bind events in the consuming app.
   "type": "object",
   "properties": {
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "children": {
       "anyOf": [

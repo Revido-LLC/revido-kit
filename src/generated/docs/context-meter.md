@@ -29,7 +29,7 @@ model picker; larger progress summaries should use Meter.
 | `label` | `string` |  | Optional short text beside the ring, such as "21k left". |
 | `loading` | `boolean` | `false` | Show a static track and estimating text while usage is being calculated. |
 | `showLabel` | `"always" \| "from-warning"` | `"always"` | Show the compact text always, or only from the warning threshold (80%). |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -135,7 +135,8 @@ Unknown usage while the app calculates it.
       "default": "Estimating…"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

@@ -35,7 +35,7 @@ labelled status use StatusLabel; for non-status chips use Badge.
 | `progress` | `number` |  | Filled fraction (0–1) within an active category, in workflow position order. May also be inherited from --status-progress on a containing board lane. |
 | `size` | `number` | `14` | Pixel size (square). Default 14. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -134,7 +134,8 @@ In tight spots (a kanban card corner), give the icon a `label` so it is announce
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

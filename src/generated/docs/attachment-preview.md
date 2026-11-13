@@ -48,7 +48,7 @@
 | `typeLabel` | `string` | `derived from the MIME type and extension` | File type text. Pass a translation for non-English UIs. |
 | `unavailableLabel` | `string` | `"Preview unavailable"` | Unavailable heading. Pass a translation for non-English UIs. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -379,7 +379,8 @@ A skeleton becomes an actionable error when the application reports a failure.
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

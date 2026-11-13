@@ -21,7 +21,7 @@ export interface PopoverProps extends Omit<AriaPopoverProps, "children" | "class
   preview?: boolean;
   /** Accessible name for the popover dialog when its content has no heading. */
   "aria-label"?: string;
-  /** Classes for the popover surface (padding defaults to `p-3`). */
+  /** Classes for the popover surface, which already has its own padding. */
   className?: string;
 }
 

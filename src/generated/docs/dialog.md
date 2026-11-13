@@ -39,7 +39,7 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when the dialog has no `DialogTitle`. |
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  |  |
-| `className` | `string` |  | Classes for the dialog surface. |
+| `className` | `string` |  | Classes for the dialog surface. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `defaultOpen` | `boolean` |  |  |
 | `isDismissable` | `boolean` | `true` | Close when the backdrop is clicked. Default true. |
 | `isKeyboardDismissDisabled` | `boolean` |  | Disable closing with Escape. |
@@ -189,7 +189,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the dialog surface."
+      "description": "Classes for the dialog surface. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "overlayClassName": {
       "type": "string",

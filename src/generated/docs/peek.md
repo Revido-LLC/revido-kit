@@ -38,7 +38,7 @@ PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when there is no PeekTitle. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `defaultExpanded` | `boolean` | `false` |  |
 | `defaultOpen` | `boolean` |  |  |
 | `defaultWidth` | `number` | `DEFAULT_WIDTH_PX` | Initial width in px when no cookie is set. Default 480. |
@@ -126,7 +126,8 @@ Static component anatomy; bind events in the consuming app.
       "default": false
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

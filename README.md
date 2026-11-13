@@ -163,6 +163,14 @@ When the Revido MCP gateway is connected, use `search_kit`,
 components and tokens and check UI snippets. Run `validate_kit_snippet` (or the
 Kit ESLint preset) before finishing, and fix every issue.
 
+Use props for visual styling (colour, type, spacing, size, shape) and keep
+`className` for placement only (margin, width, position, flex/grid placement):
+Card `padding`, Label `tone`/`size`, Button `variant`, Input `size`. The
+`revido-kit/no-kit-restyle` rule warns by default; fix each warning by switching to the
+prop it names. Use `// eslint-disable-next-line revido-kit/no-kit-restyle -- <reason>`
+only when no prop fits. `validate_kit_snippet` does not check restyles, so run ESLint
+with `--max-warnings 0`.
+
 ## Compose pages from a manifest
 
 `@revido-llc/kit/compose` is optional. The core entry never imports it; ordinary

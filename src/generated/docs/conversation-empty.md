@@ -37,7 +37,7 @@ any messages exist; use EmptyState for an empty list or search result.
 | `suggestions` | `readonly ConversationSuggestion[]` |  | Starter prompts; show at most four. |
 | `suggestionsLabel` | `string` | `"Suggestions"` | Accessible name of the suggestion list. Pass a translation for non-English UIs. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -167,7 +167,8 @@ The empty greeting occupies the same readable Conversation column as its footer 
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

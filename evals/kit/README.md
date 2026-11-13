@@ -9,7 +9,7 @@ For each task × agent (`claude -p`, `codex exec`):
 
 1. Scratch Next app from `packages/kit/smoke/next` + packed Kit
 2. Agent implements the task against `AGENTS.md` / `revido-kit` skill
-3. Auto grade: `kitEslint` clean, `tsc` clean, axe (no serious), no raw colours /
+3. Auto grade: `kitEslint` clean with `--max-warnings 0` (restyle warnings count), `tsc` clean, axe (no serious), no raw colours /
    native controls, page renders in light + dark
 
 Scorecards land in `evals/kit/results/<date>.md`.

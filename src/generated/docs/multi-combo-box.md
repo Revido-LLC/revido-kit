@@ -35,7 +35,7 @@ label/empty-state props still take precedence. The complete catalog is in
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `createLabel` | `string` |  |  |
 | `defaultSelectedKeys` | `string[]` | `[]` |  |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
@@ -135,7 +135,8 @@ label/empty-state props still take precedence. The complete catalog is in
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "items": {
       "type": "array",

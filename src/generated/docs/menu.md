@@ -41,7 +41,7 @@ navigation lists (use links).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Classes for the popover surface. |
+| `className` | `string` |  | Classes for the popover surface. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `isOpen` | `boolean` |  | Controlled visibility when using a custom trigger instead of MenuTrigger. |
 | `offset` | `number` |  | Distance from the trigger in px. Default 6. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Visibility changes for a custom trigger (Escape, outside press, dismissal). |
@@ -205,7 +205,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the popover surface."
+      "description": "Classes for the popover surface. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

@@ -27,7 +27,7 @@ page and panel loading uses Skeleton (layout-shaped placeholders) instead.
 | `label` | `string` |  | Accessible name. Pass "" when a visible label already explains the wait. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | `sm` 14px (inside buttons), `md` 16px, `lg` 24px. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -100,7 +100,8 @@ When visible text explains the wait, pass `label=""` so screen readers do not he
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

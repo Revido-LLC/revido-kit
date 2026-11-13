@@ -32,7 +32,7 @@ Responsive presentation and focus containment, without owning data or save polic
 | `modalBelow` | `"sm" \| "md" \| false` | `"sm"` |  |
 | `onDismiss` | `(() => void)` |  |  |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -94,7 +94,8 @@ Responsive presentation and focus containment, without owning data or save polic
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

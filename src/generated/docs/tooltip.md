@@ -36,7 +36,7 @@ or interactive content — tooltips are invisible on touch; use a `Popover`.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | One trigger: Kit control, clipped text, native link, or a link component forwarding DOM props/ref. |
 | `content` (required) | `ReactNode` |  | Short label shown in the tooltip. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `closeDelay` | `number` | `0` | Delay before closing, ms. Default 0. |
 | `crossOffset` | `number` |  | Shift the tooltip along the trigger's cross axis, in CSS pixels. |
 | `defaultOpen` | `boolean` |  |  |
@@ -178,7 +178,8 @@ Text becomes focusable without an action role. Native or router links must forwa
       "type": "boolean"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

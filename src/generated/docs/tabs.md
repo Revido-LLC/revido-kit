@@ -44,7 +44,7 @@ move between tabs. Not for page navigation between routes — pass `href` on
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `size` | `TabsSize` | `"md"` | `md` (default) is 32px tall like a control; `sm` 28px for toolbars and panels. |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | `secondary` is second-level navigation beneath primary tabs; never the only tab row. |
 | `children` | `ChildrenOrFunction<TabsRenderProps>` |  | The children of the component. A function may be provided to alter the children based on component state. |
@@ -171,7 +171,8 @@ md matches a 32px control; sm (28px) for toolbars.
       "default": "primary"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

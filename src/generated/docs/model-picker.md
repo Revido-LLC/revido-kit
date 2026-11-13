@@ -47,7 +47,7 @@ offers several models; a fixed model needs only a text label.
 | `size` | `"sm" \| "md"` | `"sm"` | Small toolbar or standard trigger. |
 | `triggerLabel` | `((label: string) => string)` | `` (label) => `Model: ${label}` `` | Accessible trigger name. Pass a translation for non-English UIs. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -252,7 +252,8 @@ P6 draft, gated by inline chips and reasoning UI approval. The trigger uses the 
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

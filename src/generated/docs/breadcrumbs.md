@@ -29,7 +29,7 @@
 |---|---|---|---|
 | `items` (required) | `BreadcrumbItem[]` |  |  |
 | `aria-label` | `string` |  | Accessible name of the navigation landmark. Default "Breadcrumbs". |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `endsAtCurrent` | `boolean` | `true` | The last item is the current page (default). Pass false when the trail holds only ancestors and the page renders its own title (PageBar): every item stays a link and a chevron follows the last one. |
 | `maxItems` | `number` | `4` | Most items shown before the middle collapses into a "…" menu. Default 4: with more, it shows the first item, "…", and the last two. |
 
@@ -128,7 +128,8 @@ Open a parent in the current drawer through onAction, without changing the route
       "default": true
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

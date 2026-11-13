@@ -23,7 +23,7 @@ Quiet, polite autosave feedback. A failed transport never disables its editor.
 |---|---|---|---|
 | `status` (required) | `DraftSyncStatus` |  | loading, saved, saving, offline, error or app-owned conflict. |
 | `onRetry` | `(() => void)` |  | Show an accessible retry button for offline, error and conflict states. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -75,7 +75,8 @@ Quiet, polite autosave feedback. A failed transport never disables its editor.
       "description": "loading, saved, saving, offline, error or app-owned conflict."
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

@@ -35,7 +35,7 @@ Reply/edit strip for ChatComposerShell.top. Consumers own the draft and cancel b
 | `sender` | `string` | `""` |  |
 | `variant` | `"reply" \| "edit"` | `"reply"` |  |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -105,7 +105,8 @@ Reply/edit strip for ChatComposerShell.top. Consumers own the draft and cancel b
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

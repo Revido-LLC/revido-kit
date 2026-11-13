@@ -54,7 +54,7 @@ use TypingIndicator before the assistant has begun a reply.
 | `sentAt` | `string` |  | ISO time the message was sent. No time is shown when it is missing or not a valid date. |
 | `status` | `MessageStatus` | `"complete"` | `streaming` marks the message busy; `cancelled` and `failed` add a status line under the content. |
 | `timeZone` | `string` | `the browser zone` | IANA zone for the shown time. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -347,7 +347,8 @@ A model notice splits one uninterrupted answer into two copyable groups with the
       "description": "File kind shown on sent cards. Pass a translation for non-English UIs."
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

@@ -68,7 +68,8 @@
             "type": "boolean"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -220,7 +221,8 @@
             "description": "BCP 47 locale override; defaults to KitProvider locale."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -305,7 +307,8 @@
             "description": "Accessible action name. Pass a translation for non-English UIs."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -397,7 +400,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -509,7 +513,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -796,7 +801,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -908,7 +914,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -981,7 +988,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -1008,7 +1016,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -1054,7 +1063,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -1080,7 +1090,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -1160,7 +1171,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -1220,7 +1232,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -1280,7 +1293,8 @@
             "default": true
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -1425,7 +1439,8 @@
             }
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -1524,7 +1539,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -1581,7 +1597,8 @@
         "type": "object",
         "properties": {
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "errorMessage": {
             "type": "string",
@@ -1730,7 +1747,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -1791,6 +1809,7 @@
                 "type": "null"
               }
             ],
+            "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class.",
             "default": "none"
           },
           "colors": {
@@ -1834,7 +1853,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -1857,7 +1877,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -1880,7 +1901,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -1903,7 +1925,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -1926,7 +1949,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -1966,7 +1990,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -1989,7 +2014,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -2260,7 +2286,8 @@
             "description": "Reply/react/copy/menu controls. Positioned outside the bubble, never changes layout; name icon-only controls."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -2307,7 +2334,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -2336,7 +2364,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -2581,7 +2610,8 @@
             "type": "string"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -2628,7 +2658,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -2708,7 +2739,7 @@
           },
           "className": {
             "type": "string",
-            "description": "Classes for the popover surface (padding defaults to `p-3`)."
+            "description": "Classes for the popover surface, which already has its own padding. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "isOpen": {
             "type": "boolean"
@@ -2771,7 +2802,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -2799,7 +2831,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -2846,7 +2879,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -2878,7 +2912,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -2906,7 +2941,7 @@
           },
           "className": {
             "type": "string",
-            "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here."
+            "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "children": {
             "x-kit": "node",
@@ -2992,7 +3027,8 @@
         "type": "object",
         "properties": {
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "children": {
             "x-kit": "node",
@@ -3159,7 +3195,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -3217,7 +3254,7 @@
           },
           "className": {
             "type": "string",
-            "description": "Classes for the swatch trigger."
+            "description": "Classes for the swatch trigger. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "isDisabled": {
             "type": "boolean",
@@ -3249,7 +3286,7 @@
         "properties": {
           "className": {
             "type": "string",
-            "description": "Classes for the root (label + input + help)."
+            "description": "Classes for the root (label + input + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "controlClassName": {
             "type": "string",
@@ -3732,7 +3769,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -3770,7 +3808,8 @@
             "description": "Accessible name of the dialog and the search. Default \"Command palette\"."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -3799,7 +3838,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -3822,7 +3862,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -3867,7 +3908,8 @@
             ]
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -4115,7 +4157,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -4146,7 +4189,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -4173,7 +4217,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -4196,7 +4241,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -4277,7 +4323,8 @@
             "type": "string"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -4387,7 +4434,8 @@
             "description": "Where to open (from `useContextMenu().menuProps`); `null` = closed."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -4493,7 +4541,8 @@
             "default": "Estimating…"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -4586,7 +4635,8 @@
             "description": "Composer or other fixed conversation control, aligned to the message column."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -4685,7 +4735,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -4775,7 +4826,8 @@
             "description": "The scrolling element containing the targets. Conversation passes its log."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -4922,7 +4974,8 @@
             "default": false
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -4967,7 +5020,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -5383,7 +5437,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -5809,7 +5864,8 @@
             "description": "Domain metadata on the totals row."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "aria-label": {
             "type": "string"
@@ -5846,7 +5902,7 @@
         "properties": {
           "className": {
             "type": "string",
-            "description": "Classes for the root (label + field + help)."
+            "description": "Classes for the root (label + field + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "controlClassName": {
             "type": "string",
@@ -5969,7 +6025,8 @@
         "type": "object",
         "properties": {
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "controlClassName": {
             "type": "string"
@@ -6172,7 +6229,7 @@
           },
           "className": {
             "type": "string",
-            "description": "Classes for the dialog surface."
+            "description": "Classes for the dialog surface. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "overlayClassName": {
             "type": "string",
@@ -6203,7 +6260,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -6282,7 +6340,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -6342,7 +6401,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -6365,7 +6425,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -6388,7 +6449,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -6415,6 +6477,7 @@
           },
           "className": {
             "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
             "default": "react-aria-Heading"
           }
         },
@@ -6523,7 +6586,8 @@
             "description": "Content stays mounted while collapsed, preserving draft edits."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -6699,7 +6763,8 @@
             "type": "string"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -7024,7 +7089,8 @@
             "description": "loading, saved, saving, offline, error or app-owned conflict."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -7072,7 +7138,8 @@
             "description": "Optional external ref to the textarea."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -7462,7 +7529,8 @@
             "description": "Opt into the mounted agent bridge for this app-authorized record field."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -8677,7 +8745,8 @@
             "description": "Opt into the mounted agent bridge for this app-authorized record field."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -9452,7 +9521,8 @@
             "default": ""
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "commentAnchors": {
             "type": "object",
@@ -10272,7 +10342,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -10303,7 +10374,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -10334,6 +10406,7 @@
                 "$ref": "#/definitions/shared1"
               }
             ],
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
             "default": "react-aria-FieldError"
           },
           "children": {
@@ -10368,7 +10441,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -10418,7 +10492,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -10472,7 +10547,8 @@
             "default": 40
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -10828,7 +10904,8 @@
             "default": false
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "label": {
             "type": "string",
@@ -11184,7 +11261,8 @@
             "default": false
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "label": {
             "type": "string"
@@ -11539,7 +11617,8 @@
             "default": false
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -11636,7 +11715,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -11722,7 +11802,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -11795,7 +11876,8 @@
             "default": 400
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -11879,7 +11961,8 @@
             "description": "Accessible name for a standalone image. Omit beside visible text."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12017,7 +12100,8 @@
             "description": "Stored entity-identification colors, preserved through scoped CSS variables. Standard UI uses tone."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12052,7 +12136,8 @@
             "default": false
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "isOpen": {
             "type": "boolean",
@@ -12134,7 +12219,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12192,7 +12278,8 @@
             ]
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12260,7 +12347,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12307,7 +12395,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class."
           },
           "colors": {
             "type": "object",
@@ -12366,7 +12455,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12389,7 +12479,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12421,7 +12512,8 @@
             "description": "Extra inline items next to the id (creator badge, bug count…)."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -12462,7 +12554,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12541,7 +12634,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12564,7 +12658,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12587,7 +12682,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12693,7 +12789,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12747,7 +12844,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12774,7 +12872,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12823,7 +12922,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12862,7 +12962,8 @@
             "description": "Opens in a new tab with `rel=\"noopener noreferrer\"` and a ↗ icon.\nDefaults to true for absolute `http(s)://` hrefs."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -12894,7 +12995,8 @@
         "type": "object",
         "properties": {
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "title": {
             "x-kit": "node",
@@ -13210,7 +13312,8 @@
             "type": "boolean"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -13293,7 +13396,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -13317,7 +13421,8 @@
         "type": "object",
         "properties": {
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "children": {
             "anyOf": [
@@ -13431,7 +13536,7 @@
           },
           "className": {
             "type": "string",
-            "description": "Classes for the popover surface."
+            "description": "Classes for the popover surface. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -13679,7 +13784,8 @@
             "default": "default"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "href": {
             "type": "string"
@@ -13758,6 +13864,7 @@
           },
           "className": {
             "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
             "default": "react-aria-MenuSection"
           }
         },
@@ -13791,7 +13898,8 @@
         "type": "object",
         "properties": {
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false
@@ -14012,7 +14120,8 @@
             "description": "File kind shown on sent cards. Pass a translation for non-English UIs."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -14071,7 +14180,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -14108,7 +14218,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -14193,7 +14304,8 @@
             "default": "shown"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -14284,7 +14396,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -14349,7 +14462,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -14547,7 +14661,8 @@
             "default": true
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -14710,7 +14825,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -14755,7 +14871,8 @@
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "items": {
             "type": "array",
@@ -14972,7 +15089,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -15026,7 +15144,7 @@
           },
           "className": {
             "type": "string",
-            "description": "Classes for the root (label + control + help)."
+            "description": "Classes for the root (label + control + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "controlClassName": {
             "type": "string",
@@ -15764,7 +15882,8 @@
             "default": false
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -15823,7 +15942,8 @@
             "description": "After the page actions: app-wide controls (search, notifications, account)."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -15846,7 +15966,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -15979,7 +16100,8 @@
             "description": "Custom page actions that can't be a `PageAction` (a dropdown trigger).\nPrefer `primaryAction` / `secondaryActions`: custom actions need their own\nrow below `md`. View switches and filters belong in the `ViewToolbar`."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -16042,7 +16164,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -16115,7 +16238,8 @@
             }
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -16218,7 +16342,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -16271,7 +16396,8 @@
             "default": false
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -16300,7 +16426,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -16379,7 +16506,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -16439,7 +16567,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -16462,7 +16591,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -16485,7 +16615,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -16512,6 +16643,7 @@
           },
           "className": {
             "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
             "default": "react-aria-Heading"
           }
         },
@@ -16545,7 +16677,7 @@
           },
           "className": {
             "type": "string",
-            "description": "Classes for the popover surface (padding defaults to `p-3`)."
+            "description": "Classes for the popover surface, which already has its own padding. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "offset": {
             "type": "number",
@@ -16698,7 +16830,8 @@
             "default": "outline"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -16764,7 +16897,8 @@
             "default": "standard"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -16794,7 +16928,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -16879,7 +17014,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -17083,7 +17219,8 @@
             "description": "Always show search, including small people lists. Filters labels, email keywords and role metadata."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "selectionMode": {
             "anyOf": [
@@ -17692,7 +17829,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -17717,7 +17855,7 @@
           },
           "className": {
             "type": "string",
-            "description": "Classes for the root. Without `children` the root *is* the circle."
+            "description": "Classes for the root. Without `children` the root *is* the circle. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "children": {
             "x-kit": "node",
@@ -17774,7 +17912,8 @@
             "description": "Error text shown while the field is invalid (or a function of the validation result)."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "children": {
             "x-kit": "node",
@@ -17862,7 +18001,7 @@
           },
           "className": {
             "type": "string",
-            "description": "Classes for the root. Without `children` the root *is* the circle."
+            "description": "Classes for the root. Without `children` the root *is* the circle. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "children": {
             "x-kit": "node",
@@ -17900,7 +18039,8 @@
         "type": "object",
         "properties": {
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "errorMessage": {
             "type": "string",
@@ -18196,7 +18336,8 @@
             "default": "compact"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -19122,7 +19263,8 @@
             "type": "string"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -19571,7 +19713,8 @@
             "additionalProperties": false
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -19858,7 +20001,8 @@
             "default": "compact"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -19950,7 +20094,8 @@
             "description": "Content stays mounted while collapsed, preserving draft edits."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -19990,7 +20135,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -20016,7 +20162,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -20042,7 +20189,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -20092,7 +20240,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -20132,7 +20281,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -20216,7 +20366,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -20298,7 +20449,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -20341,7 +20493,7 @@
           },
           "className": {
             "type": "string",
-            "description": "Classes for the root (label + control + help)."
+            "description": "Classes for the root (label + control + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "controlClassName": {
             "type": "string",
@@ -20648,7 +20800,8 @@
             "description": "Hide the labels visually below this breakpoint (icons stay; the label stays\nthe accessible name). For view switches in tight toolbars on small screens.\nEvery option needs a `leading` visual."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -20695,7 +20848,7 @@
           },
           "className": {
             "type": "string",
-            "description": "Classes for the root (label + trigger + help)."
+            "description": "Classes for the root (label + trigger + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "triggerClassName": {
             "type": "string",
@@ -21142,7 +21295,8 @@
         "type": "object",
         "properties": {
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "children": {
             "x-kit": "node"
@@ -21388,7 +21542,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -21412,6 +21567,7 @@
           },
           "className": {
             "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
             "default": "react-aria-Separator"
           },
           "orientation": {
@@ -21488,7 +21644,8 @@
             "type": "boolean"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -21515,7 +21672,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -21594,7 +21752,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -21654,7 +21813,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -21677,7 +21837,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -21700,7 +21861,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -21727,6 +21889,7 @@
           },
           "className": {
             "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
             "default": "react-aria-Heading"
           }
         },
@@ -21747,7 +21910,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -21770,7 +21934,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -21793,7 +21958,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -21820,7 +21986,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -21844,7 +22011,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -21915,7 +22083,8 @@
             "description": "Render your own link (e.g. Next's `<Link>` for prefetching) with item\nstyles: `<SidebarItem asChild icon={…}><Link href=\"/x\">Projects</Link></SidebarItem>`."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -22002,7 +22171,8 @@
             "description": "Nested items (28px rows, 14px icons), shown indented under the header when expanded."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -22025,7 +22195,8 @@
         "type": "object",
         "properties": {
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false
@@ -22039,7 +22210,8 @@
         "type": "object",
         "properties": {
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "label": {
             "type": "string"
@@ -22081,7 +22253,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -22101,7 +22274,8 @@
         "type": "object",
         "properties": {
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "label": {
             "x-kit": "node",
@@ -22447,7 +22621,8 @@
             "type": "string"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -22485,7 +22660,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -22578,7 +22754,8 @@
             "default": false
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -22683,7 +22860,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -22775,7 +22953,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -22815,7 +22994,8 @@
             "description": "Navigate through the Kit router when set."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "isDisabled": {
             "type": "boolean"
@@ -22879,7 +23059,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -22934,7 +23115,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -22993,7 +23175,8 @@
             "description": "The status name, e.g. \"In review\"."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -23053,7 +23236,7 @@
           },
           "className": {
             "type": "string",
-            "description": "Classes for the root. Without `children` the root *is* the track."
+            "description": "Classes for the root. Without `children` the root *is* the track. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "children": {
             "x-kit": "node",
@@ -23283,7 +23466,8 @@
             "description": "Semantic leading visual, preserved when the tab moves into More."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "href": {
             "type": "string"
@@ -23332,7 +23516,8 @@
         "type": "object",
         "properties": {
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "overflow": {
             "type": "object",
@@ -23583,7 +23768,8 @@
         "type": "object",
         "properties": {
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "children": {
             "anyOf": [
@@ -23638,7 +23824,8 @@
             "default": "primary"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -23715,7 +23902,8 @@
             ]
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -23836,6 +24024,7 @@
                 "$ref": "#/definitions/shared1"
               }
             ],
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
             "default": "react-aria-TextField"
           }
         },
@@ -24057,7 +24246,8 @@
             "default": "Time unavailable"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -24293,7 +24483,8 @@
             "default": "bottom-center"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false
@@ -24307,7 +24498,8 @@
         "type": "object",
         "properties": {
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "children": {
             "anyOf": [
@@ -24343,7 +24535,8 @@
         "type": "object",
         "properties": {
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false
@@ -24431,7 +24624,8 @@
             "type": "boolean"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -24467,7 +24661,8 @@
             "description": "Accessible name. Default \"Loading\"."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -24510,7 +24705,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -24547,7 +24743,8 @@
             "description": "Active filters (`FilterChips`): their own line under the toolbar, across\nits whole width. Renders nothing when empty."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           }
         },
         "additionalProperties": false,
@@ -24602,7 +24799,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class."
           },
           "colors": {
             "type": "object",
@@ -24692,7 +24890,8 @@
             "description": "Footer right: assignee avatar."
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -24731,7 +24930,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -24947,7 +25147,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"
@@ -25054,7 +25255,8 @@
             "x-kit": "node"
           },
           "className": {
-            "type": "string"
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
           },
           "id": {
             "type": "string"

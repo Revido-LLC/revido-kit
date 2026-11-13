@@ -42,7 +42,7 @@ arrives at the end; use ConversationEmpty before the first message exists.
 | `scrollClassName` | `string` |  | Extra classes for the scrolling log element, for example padding or a background. |
 | `stickToBottom` | `boolean` | `true` | Keep the newest content in view while the reader is at the bottom. Never moves a reader who has scrolled up. |
 | `width` | `"readable" \| "full"` | `"readable"` | `readable` centres messages and footer in the 36rem conversation column; `full` uses the whole width (side panels). |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -210,7 +210,8 @@ Scroll the log upward to reveal the jump button, then return to the latest messa
       "description": "Composer or other fixed conversation control, aligned to the message column."
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

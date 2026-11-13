@@ -35,7 +35,7 @@ that need action (inline error or `AlertDialog`) or persistent state
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -105,7 +105,8 @@ Static component anatomy; bind events in the consuming app.
       "default": "bottom-center"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false

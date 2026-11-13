@@ -38,7 +38,7 @@ children, exactly like the old Radix wrapper.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  | `Radio` elements (or `RadioGroupItem` + your own `<label htmlFor>`). |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `defaultValue` | `string` |  | The initially selected value (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `disabled` | `boolean` |  | Radix compatibility: prefer `isDisabled`. |
@@ -149,7 +149,8 @@ Static component anatomy; bind events in the consuming app.
       "description": "Error text shown while the field is invalid (or a function of the validation result)."
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "children": {
       "x-kit": "node",

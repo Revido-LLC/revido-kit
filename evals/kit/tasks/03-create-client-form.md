@@ -9,4 +9,4 @@ show field errors via FormField / React Aria validation.
 - Primary action last (rightmost) in the footer
 - Soft-tint danger not used for primary submit
 - No native `<form>` controls outside Kit field components
-- `kitEslint` + `tsc` clean
+- `kitEslint` (`--max-warnings 0`, restyle warnings count) + `tsc` clean

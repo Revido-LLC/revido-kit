@@ -30,7 +30,7 @@ Actions should be real links or buttons supplied in the surrounding layout.
 | `size` | `"compact" \| "standard"` | `"standard"` | Compact is useful in metric grids; standard gives details more breathing room. |
 | `status` | `ReactNode` |  | A Badge or another concise status indicator, when explicitly known. |
 | `subtitle` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -120,7 +120,8 @@ Actions should be real links or buttons supplied in the surrounding layout.
       "default": "standard"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

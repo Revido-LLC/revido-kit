@@ -38,7 +38,7 @@ searchable lists (ComboBox), and not for actions (Menu).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  | Hand-written `SelectItem` / `SelectSection` children (when not using `items`). |
-| `className` | `string` |  | Classes for the root (label + trigger + help). |
+| `className` | `string` |  | Classes for the root (label + trigger + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `defaultSelectedKey` | `Key` |  | **Deprecated:** yes. The initially selected option id (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
@@ -154,7 +154,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + trigger + help)."
+      "description": "Classes for the root (label + trigger + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "triggerClassName": {
       "type": "string",

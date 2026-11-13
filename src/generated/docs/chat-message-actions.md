@@ -42,7 +42,7 @@ Bubble action toolbar. Put in ChatBubble.actions; touch long-press opens the sam
 | `replyDisabledReason` | `string` |  |  |
 | `replyLabel` | `string` |  |  |
 | `replyShortcut` | `boolean` |  | Opt in to R on the focused bubble. Never intercepts nested controls/editors. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -303,7 +303,8 @@ Bubble action toolbar. Put in ChatBubble.actions; touch long-press opens the sam
       "type": "string"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

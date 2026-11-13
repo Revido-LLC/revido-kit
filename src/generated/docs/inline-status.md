@@ -28,7 +28,7 @@ Use Badge for a standalone category, Notice for a problem requiring attention.
 | `tone` | `InlineStatusTone` | `"neutral"` |  |
 | `tooltip` | `string` |  |  |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -94,7 +94,8 @@ Use Badge for a standalone category, Notice for a problem requiring attention.
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

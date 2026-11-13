@@ -42,7 +42,7 @@ numeric display format; timestamp/timezone conversion stays in the app.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Classes for the root (label + field + help). |
+| `className` | `string` |  | Classes for the root (label + field + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered field. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `displayFormat` | `DisplayFormat` | `"numeric"` | How the chosen date reads when the field isn't being edited. `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL). `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only). `day-month`: "26 Sep, 2026". Outline fields expose segments on focus; ghost controls open a popover containing the typeable segments. |
@@ -151,7 +151,7 @@ Press the value to open date fields above the calendar. Clear or Done closes the
   "properties": {
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + field + help)."
+      "description": "Classes for the root (label + field + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "controlClassName": {
       "type": "string",

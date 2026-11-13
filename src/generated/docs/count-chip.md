@@ -29,7 +29,7 @@ Not for status labels (use Badge) or metrics (use StatCard).
 | `max` | `number` | `99` | Largest value shown exactly. Default 99. |
 | `overlay` | `boolean` | `false` | Sit on an icon's corner (nav rail, tab bar): smaller, with a ring that separates it from the icon. |
 | `tone` | `"neutral" \| "attention"` | `"neutral"` | `attention` is a solid primary pill for unread/needs-action counts; `neutral` for plain totals. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -100,7 +100,8 @@ Not for status labels (use Badge) or metrics (use StatCard).
       "default": false
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

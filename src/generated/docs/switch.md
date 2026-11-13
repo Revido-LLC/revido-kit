@@ -38,7 +38,7 @@ and exposes `data-state="checked|unchecked"` on the root.
 |---|---|---|---|
 | `checked` | `boolean` |  | Radix compatibility: prefer `isSelected`. |
 | `children` | `ReactNode` |  | Visible label rendered to the right of the track. |
-| `className` | `string` |  | Classes for the root. Without `children` the root *is* the track. |
+| `className` | `string` |  | Classes for the root. Without `children` the root *is* the track. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `defaultChecked` | `boolean` |  | Radix compatibility: prefer `defaultSelected`. |
 | `defaultSelected` | `boolean` |  | Whether the switch is on initially (uncontrolled). |
 | `description` | `ReactNode` |  | Help text under the label (only with `children`). |
@@ -127,7 +127,7 @@ Label on the left, switch on the right; the switch carries an aria-label.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the root. Without `children` the root *is* the track."
+      "description": "Classes for the root. Without `children` the root *is* the track. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "children": {
       "x-kit": "node",

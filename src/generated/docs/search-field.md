@@ -33,7 +33,7 @@ picking one record from a known set (use ComboBox) and not for the global
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Classes for the root (label + control + help). |
+| `className` | `string` |  | Classes for the root (label + control + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
@@ -132,7 +132,7 @@ picking one record from a known set (use ComboBox) and not for the global
     },
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + control + help)."
+      "description": "Classes for the root (label + control + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "controlClassName": {
       "type": "string",

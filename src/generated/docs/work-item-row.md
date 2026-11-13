@@ -52,7 +52,7 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
 | `onOpen` | `((item: T) => void)` |  | Omit for a read-only summary without record-button semantics. |
 | `reviewer` | `ReactNode` |  |  |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -314,7 +314,8 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

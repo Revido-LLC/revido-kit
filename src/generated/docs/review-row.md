@@ -30,7 +30,7 @@ Review a prepared action beside its source. Container width, not device width, d
 | `selected` | `boolean` |  |  |
 | `summary` | `ReactNode` |  |  |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -81,7 +81,8 @@ Review a prepared action beside its source. Container width, not device width, d
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

@@ -47,7 +47,7 @@ Buttons and the size Select support Tab, Enter / Space and arrow keys.
 | `pageSizeOptions` | `number[]` |  | Shows a Kit Select when supplied. |
 | `selectedCount` | `number` | `0` | Replaces the range with the selection count when greater than zero. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -161,7 +161,8 @@ Only the application knows cursor availability; no page count is inferred. Pendi
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

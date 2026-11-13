@@ -45,6 +45,7 @@ Register the folder once in `src/components/index.ts` (`export * from "./<name>"
 - Add `data-slot="<name>"` on the root (tests and app CSS hook onto it).
 - No `next/*`, no `@/` imports, no Supabase, no app code (a test enforces this).
   Routing goes through React Aria's RouterProvider (KitProvider).
+- If apps restyle a component with `className`, add a variant or prop and a hint in `eslint/restyle.js` instead; examples must pass `no-kit-restyle`.
 - Every exported component gets a JSDoc block: what it is, when to use, when not.
 
 ## Examples file contract (`src/lib/examples.ts`)

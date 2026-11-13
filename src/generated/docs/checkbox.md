@@ -42,7 +42,7 @@ and exposes `data-state="checked|unchecked|indeterminate"` on the root.
 |---|---|---|---|
 | `checked` | `CheckedState` |  | Radix compatibility: `true`, `false` or `"indeterminate"` (controlled). Prefer `isSelected`/`isIndeterminate`. |
 | `children` | `ReactNode` |  | Visible label rendered to the right of the box. |
-| `className` | `string` |  | Classes for the root. Without `children` the root *is* the box, so box classes go here. |
+| `className` | `string` |  | Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `defaultChecked` | `boolean` |  | Radix compatibility: prefer `defaultSelected`. |
 | `defaultSelected` | `boolean` |  | Whether the box is checked initially (uncontrolled). |
 | `description` | `ReactNode` |  | Help text under the label (only with `children`). |
@@ -151,7 +151,7 @@ A literal starting point; bind selection and validation in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here."
+      "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "children": {
       "x-kit": "node",

@@ -36,7 +36,7 @@ scrolling; drag/drop sensors and mutations belong to the consuming app.
 |---|---|---|---|
 | `fill` | `boolean` | `true` | Own scrolling within the available panel height. Default true. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -131,7 +131,8 @@ Static component anatomy; bind events in the consuming app.
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

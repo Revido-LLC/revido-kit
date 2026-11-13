@@ -6,6 +6,7 @@ const output = '/Users/rodrig/Documents/GitHub/revido-app/.claude/worktrees/pr-1
 const baseURL = process.env.REV_KIT_PREVIEW_URL ?? 'http://localhost:3100';
 const reportPath = join(output, 'report.json');
 const report = JSON.parse(await readFile(reportPath, 'utf8'));
+const phoneSheetsOnly = process.env.REV_CAPTURE_PHONE_SHEETS === '1';
 const newFrames = [];
 const failures = [];
 const measurements = {};
@@ -67,6 +68,15 @@ async function measureProse(page) {
   });
 }
 
+async function waitForPhoneSheet(page) {
+  await page.waitForFunction(() => {
+    const panel = document.querySelector('[data-slot="sheet-panel"]');
+    if (!panel) return false;
+    const rect = panel.getBoundingClientRect();
+    return Math.abs(rect.left) < 0.5 && panel.getAnimations().every(animation => animation.playState !== 'running');
+  });
+}
+
 async function capture(engine, { browser = 'chromium', slug, index, width, height = 900, theme = 'light', touch = false, subject, file, state, action, measure }) {
   const name = file ?? frameName(`${slug}-${index}-${state}`, width, theme, browser);
   if (process.env.REV_CAPTURE_ONLY && !name.includes(process.env.REV_CAPTURE_ONLY)) return;
@@ -90,7 +100,10 @@ async function capture(engine, { browser = 'chromium', slug, index, width, heigh
     await target.scrollIntoViewIfNeeded();
     if (action) await action(page);
     await target.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(120);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
     const bounds = await target.boundingBox();
     if (!bounds || bounds.width < 16 || bounds.height < 16 || bounds.x + bounds.width < 0 || bounds.y + bounds.height < 0 || bounds.x > width || bounds.y > height) throw new Error(`${name}: example subject is outside the viewport`);
     const root = await canvas.evaluate(node => ({ text: node.textContent?.trim() ?? '', children: node.children.length }));
@@ -104,7 +117,7 @@ async function capture(engine, { browser = 'chromium', slug, index, width, heigh
     const entry = { file: name, component: slug, example: index, state, width, height, theme, browser, touch, introducedInRunF, recapturedInRunF: true, pixels: canvasPixels, ...(extra ? { measurements: extra } : {}) };
     const existing = report.images.findIndex(image => image.file === name);
     report.images[existing < 0 ? report.images.length : existing] = entry;
-    newFrames.push({ file: name, status: introducedInRunF ? 'new' : 'recaptured' });
+    newFrames.push({ file: name, status: existing < 0 ? 'new' : 'recaptured' });
     return { page, extra };
   } catch (error) {
     console.error(`Capture failed: ${name}: ${String(error)}`);
@@ -117,16 +130,19 @@ async function capture(engine, { browser = 'chromium', slug, index, width, heigh
 const c = await chromium.launch();
 const w = await webkit.launch();
 try {
+  if (!phoneSheetsOnly) {
   for (const width of [1440, 768]) for (const theme of ['light', 'dark']) {
     await capture(c, { slug: 'sidebar', index: 4, width, theme, subject: '[data-slot="example-canvas"] [data-slot="sidebar"]', state: 'desktop-rev-sidebar', file: `chromium-sidebar-4-pinned-chat-view-more-and-empty-state-${width}-${theme}-normal.png` });
     await capture(c, { slug: 'sidebar', index: 5, width, theme, subject: '[data-slot="example-canvas"] [data-slot="sidebar"]', state: 'empty-desktop-sidebar' });
   }
   await capture(c, { slug: 'sidebar', index: 4, width: 1440, theme: 'light', subject: '[data-slot="example-canvas"] [data-slot="sidebar"]', state: 'sidebar-keyboard-focus', file: 'chromium-sidebar-4-keyboard-focus-1440-light-normal.png', action: async page => { await page.locator('[data-slot="sidebar"] [data-slot="sidebar-item"]').first().focus(); } });
-  for (const width of [320, 375]) for (const theme of ['light', 'dark']) {
-    await capture(c, { slug: 'sidebar', index: 4, width, height: 812, theme, touch: true, subject: '[data-slot="example-canvas"] button[aria-expanded]', state: 'coarse-phone-sheet', action: async page => { await page.locator('[data-slot="example-canvas"] button[aria-expanded]').first().click(); await page.locator('[data-slot="sidebar-panel"][data-mobile]').waitFor(); }, measure: async page => ({ coarse: await page.evaluate(() => matchMedia('(pointer: coarse)').matches), rowHeights: await page.locator('[data-slot="sidebar-panel"][data-mobile] [data-slot="sidebar-item"]').evaluateAll(rows => rows.map(row => Math.round(row.getBoundingClientRect().height))) }) });
-    await capture(c, { slug: 'sidebar', index: 5, width, height: 812, theme, touch: true, subject: '[data-slot="example-canvas"] button[aria-expanded]', state: 'empty-phone-sheet', action: async page => { await page.locator('[data-slot="example-canvas"] button[aria-expanded]').first().click(); await page.locator('[data-slot="sidebar-panel"][data-mobile]').waitFor(); } });
-    await capture(c, { slug: 'page-header', index: 3, width, height: 812, theme, subject: '[data-slot="example-canvas"] [data-slot="page-bar"]', state: 'questions-view', action: async page => { await page.getByRole('button', { name: 'More page actions' }).click(); await page.getByRole('menuitem', { name: 'Your questions' }).click(); await page.getByRole('menuitem', { name: 'Back' }).waitFor(); } });
   }
+  for (const width of [320, 375]) for (const theme of ['light', 'dark']) {
+    await capture(c, { slug: 'sidebar', index: 4, width, height: 812, theme, touch: true, subject: '[data-slot="example-canvas"] button[aria-expanded]', state: 'coarse-phone-sheet', action: async page => { await page.locator('[data-slot="example-canvas"] button[aria-expanded]').first().click(); await waitForPhoneSheet(page); }, measure: async page => ({ coarse: await page.evaluate(() => matchMedia('(pointer: coarse)').matches), sheetLeft: await page.locator('[data-slot="sheet-panel"]').evaluate(node => node.getBoundingClientRect().left), rowHeights: await page.locator('[data-slot="sidebar-panel"][data-mobile] [data-slot="sidebar-item"]').evaluateAll(rows => rows.map(row => Math.round(row.getBoundingClientRect().height))) }) });
+    await capture(c, { slug: 'sidebar', index: 5, width, height: 812, theme, touch: true, subject: '[data-slot="example-canvas"] button[aria-expanded]', state: 'empty-phone-sheet', action: async page => { await page.locator('[data-slot="example-canvas"] button[aria-expanded]').first().click(); await waitForPhoneSheet(page); }, measure: async page => ({ coarse: await page.evaluate(() => matchMedia('(pointer: coarse)').matches), sheetLeft: await page.locator('[data-slot="sheet-panel"]').evaluate(node => node.getBoundingClientRect().left) }) });
+    if (!phoneSheetsOnly) await capture(c, { slug: 'page-header', index: 3, width, height: 812, theme, subject: '[data-slot="example-canvas"] [data-slot="page-bar"]', state: 'questions-view', action: async page => { await page.getByRole('button', { name: 'More page actions' }).click(); await page.getByRole('menuitem', { name: 'Your questions' }).click(); await page.getByRole('menuitem', { name: 'Back' }).waitFor(); } });
+  }
+  if (!phoneSheetsOnly) {
   for (const theme of ['light', 'dark']) {
     await capture(c, { slug: 'page-header', index: 3, width: 1440, theme, subject: '[data-slot="example-canvas"] [data-slot="page-bar"]', state: 'questions-desktop', action: async page => { await page.getByRole('button', { name: 'More page actions' }).click(); const entry = page.getByRole('menuitem', { name: 'Your questions' }); await entry.focus(); await entry.press('ArrowRight'); await page.getByRole('menuitem', { name: 'What changed in scope?' }).waitFor(); } });
     await capture(c, { slug: 'message', index: 6, width: 1440, theme, subject: '[data-slot="example-canvas"] [data-slot="message-group"]', state: 'group-time-and-hover', action: async page => { await page.locator('[data-slot="message-group"] [data-slot="message"]').first().hover(); } });
@@ -168,21 +184,26 @@ try {
   });
   if (measurements.charactersPerLine.lineCount < 3) failures.push({ frame: 'characters-per-line', reason: 'Measured paragraph has fewer than three lines' });
   await context.close();
+  }
 } finally {
   await c.close();
   await w.close();
   report.generatedAt = new Date().toISOString();
   report.images = report.images.filter(image => image.file);
   report.imageCount = report.images.length;
-  report.newFrames = newFrames;
-  report.measurementsRunF = measurements;
-  report.measurementMethod.charactersPerLine = 'DOM Range positions of every character in a paragraph spanning at least three rendered lines; report the maximum line length and every line count.';
-  report.measurementSummary.charactersPerLineThreeLine = measurements.charactersPerLine;
-  const darkTable = report.images.find(image => image.file === 'chromium-run-f-prose-1-cobalt-underlined-link-1440-dark.png');
-  report.measurementSummary.darkTableHeaderLightnessStep = darkTable?.measurements?.tableHeader?.lightnessStep ?? null;
-  const focusFrame = report.images.find(image => image.state === 'full-page-focus-order');
-  if (focusFrame?.measurements?.tabOrder) report.tabOrder = focusFrame.measurements.tabOrder;
-  report.runF = { fixes: ['D05: coarse actions in flow and grouped time at the text gutter', 'D06: phone questions replace the overflow menu content with Back; questions last', 'D07: token-coloured underlined links in both Prose densities', 'D08: visible sidebar and focus frames, blank detection, and honest uncaptured list', 'N22–N27 and N30: fade, examples, identity, icons, empty copy, dark header, Slack icon'], frames: newFrames.length };
+  if (phoneSheetsOnly) {
+    report.runKF = { recapturedAt: report.generatedAt, item: 'N31', settlement: 'Sheet panel reached its final left edge and no panel animation remained running before capture.', frames: newFrames };
+  } else {
+    report.newFrames = newFrames;
+    report.measurementsRunF = measurements;
+    report.measurementMethod.charactersPerLine = 'DOM Range positions of every character in a paragraph spanning at least three rendered lines; report the maximum line length and every line count.';
+    report.measurementSummary.charactersPerLineThreeLine = measurements.charactersPerLine;
+    const darkTable = report.images.find(image => image.file === 'chromium-run-f-prose-1-cobalt-underlined-link-1440-dark.png');
+    report.measurementSummary.darkTableHeaderLightnessStep = darkTable?.measurements?.tableHeader?.lightnessStep ?? null;
+    const focusFrame = report.images.find(image => image.state === 'full-page-focus-order');
+    if (focusFrame?.measurements?.tabOrder) report.tabOrder = focusFrame.measurements.tabOrder;
+    report.runF = { fixes: ['D05: coarse actions in flow and grouped time at the text gutter', 'D06: phone questions replace the overflow menu content with Back; questions last', 'D07: token-coloured underlined links in both Prose densities', 'D08: visible sidebar and focus frames, blank detection, and honest uncaptured list', 'N22–N27 and N30: fade, examples, identity, icons, empty copy, dark header, Slack icon'], frames: newFrames.length };
+  }
   report.blankFrameCheck = 'Each capture requires a nonempty example DOM, a visible subject in the viewport, and nonuniform canvas and viewport PNG pixels (at least eight quantized colors and an 18-level brightness range).';
   report.uncaptured = [
     ...failures,

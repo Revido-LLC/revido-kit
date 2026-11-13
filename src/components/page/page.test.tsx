@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createRef, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
@@ -7,6 +7,7 @@ import { ConversationOutlineMenu } from "../conversation";
 import { Page, PageBar, PageContent, PageHeader, PageInset, PageProvider, PageSummary, PageTitle } from "./index";
 import { ViewToolbar } from "../view-toolbar/view-toolbar";
 import { Tabs, TabList, Tab, TabPanel } from "../tabs/tabs";
+import { KitProvider } from "../../providers/kit-provider";
 
 let desktop = true;
 const listeners = new Set<() => void>();
@@ -49,6 +50,18 @@ describe("PageBar", () => {
     fireEvent.click(more);
     const menu = await screen.findByRole("menu");
     expect(within(menu).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Sources", "Export", "Your questions"]);
+  });
+  it("focuses the compact questions view and return entry with translated labels", async () => {
+    desktop = false;
+    const logRef = createRef<HTMLDivElement>();
+    render(<KitProvider messages={{ "Your questions": "Pyetjet tuaja", "Back": "Kthehu" }}><Shell><PageHeader title="Rev" overflowMenuLeading={<ConversationOutlineMenu items={[{ targetId: "one", label: "Pyetja e parë" }, { targetId: "two", label: "Pyetja e dytë" }]} scrollContainer={logRef} />} /></Shell></KitProvider>);
+    fireEvent.click(screen.getByRole("button", { name: "More page actions" }));
+    const entry = await screen.findByRole("menuitem", { name: "Pyetjet tuaja" });
+    fireEvent.click(entry);
+    const back = await screen.findByRole("menuitem", { name: "Kthehu" });
+    await waitFor(() => expect(back).toHaveFocus());
+    fireEvent.click(back);
+    await waitFor(() => expect(screen.getByRole("menuitem", { name: "Pyetjet tuaja" })).toHaveFocus());
   });
   it("exposes a complete title through a tooltip and keyboard focus without another action role", () => {
     render(<Shell crumbs={[{ label: "Acme Mobile App — delivery and implementation" }]}><PageHeader title="Acme Mobile App — delivery and implementation" /></Shell>);

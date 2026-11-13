@@ -2,7 +2,7 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 
-import { useCallback, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useRef, useState, type MouseEvent, type ReactNode, type Ref } from "react";
 import { createPortal } from "react-dom";
 import {
   Header,
@@ -108,6 +108,7 @@ export function Menu<T extends object>({ placement, offset, className, triggerRe
 /* ------------------------------------------------------------------------- */
 
 export interface MenuItemProps<T extends object = object> extends Omit<AriaMenuItemProps<T>, "children" | "className"> {
+  ref?: Ref<HTMLDivElement>;
   children?: ReactNode;
   /** Semantic leading visual, also used in selected controls. */
   leading?: OptionLeading;

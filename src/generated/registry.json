@@ -6000,6 +6000,14 @@
           "type": "string",
           "required": false,
           "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "required": false,
+          "default": "\"default\"",
+          "description": "\\`compact\\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row.",
+          "source": "kit"
         }
       ]
     },

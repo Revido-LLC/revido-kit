@@ -7055,6 +7055,15 @@
             "description": "Always-visible input, or click-to-edit (shows a button until activated).",
             "default": "clickToEdit"
           },
+          "size": {
+            "type": "string",
+            "enum": [
+              "default",
+              "compact"
+            ],
+            "description": "\\`compact\\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row.",
+            "default": "default"
+          },
           "value": {
             "type": "string"
           },

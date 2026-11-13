@@ -14,6 +14,17 @@ describe("EditableTitle", () => {
     expect(screen.getByRole("textbox")).toHaveClass("text-2xl");
   });
 
+  it("uses the one-row header scale when compact, at rest and while editing", () => {
+    const view = render(<EditableTitle mode="clickToEdit" size="compact" value="Router" onChange={() => {}} />);
+    const resting = screen.getByRole("button", { name: "Edit Router" });
+    expect(resting).toHaveClass("text-lg");
+    expect(resting).not.toHaveClass("text-2xl");
+    fireEvent.click(resting);
+    expect(screen.getByRole("textbox")).toHaveClass("text-lg");
+    view.rerender(<EditableTitle mode="input" size="compact" value="Router" onChange={() => {}} />);
+    expect(screen.getByRole("textbox")).not.toHaveClass("text-2xl");
+  });
+
   it("shows a button in click-to-edit and switches to a textarea on click", () => {
     const onChange = vi.fn();
     render(<EditableTitle mode="clickToEdit" value="Alpha" onChange={onChange} />);

@@ -43,6 +43,7 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
 | `onBlur` | `(() => void)` |  |  |
 | `onKeyDown` | `((event: KeyboardEvent<HTMLTextAreaElement>) => void)` |  |  |
 | `placeholder` | `string` |  |  |
+| `size` | `"default" \| "compact"` | `"default"` | \`compact\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row. |
 
 ## Examples
 
@@ -90,6 +91,15 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
       ],
       "description": "Always-visible input, or click-to-edit (shows a button until activated).",
       "default": "clickToEdit"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "default",
+        "compact"
+      ],
+      "description": "\\`compact\\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row.",
+      "default": "default"
     },
     "value": {
       "type": "string"

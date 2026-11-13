@@ -11,6 +11,8 @@ export type EditableTitleMode = "input" | "clickToEdit";
 export interface EditableTitleProps {
   /** Always-visible input, or click-to-edit (shows a button until activated). */
   mode?: EditableTitleMode;
+  /** \`compact\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row. @default "default" */
+  size?: "default" | "compact";
   value: string;
   onChange: (value: string) => void;
   onBlur?: () => void;
@@ -34,6 +36,7 @@ export interface EditableTitleProps {
  */
 export function EditableTitle({
   mode = "clickToEdit",
+  size = "default",
   value,
   onChange,
   onBlur,
@@ -107,7 +110,8 @@ export function EditableTitle({
         onKeyDown={handleKeyDown}
         className={cn(
           inputStyles,
-          "min-h-0 resize-none border-transparent bg-transparent px-0 py-0 text-2xl font-semibold leading-tight shadow-none",
+          "min-h-0 resize-none border-transparent bg-transparent px-0 py-0 font-semibold leading-tight shadow-none",
+          size === "compact" ? "text-lg" : "text-2xl",
           "focus-visible:border-transparent focus-visible:ring-3 focus-visible:ring-ring/35",
           className,
         )}
@@ -126,7 +130,8 @@ export function EditableTitle({
         if (!disabled) setEditing(true);
       }}
       className={cn(
-        "w-full min-w-0 cursor-text rounded-control text-left text-2xl font-semibold leading-tight text-foreground outline-none",
+        "w-full min-w-0 cursor-text rounded-control text-left font-semibold leading-tight text-foreground outline-none",
+        size === "compact" ? "text-lg" : "text-2xl",
         "line-clamp-2 break-words transition-colors duration-(--duration-fast) ease-standard",
         "hover:text-primary-text focus-visible:ring-3 focus-visible:ring-ring/35",
         "disabled:cursor-not-allowed disabled:hover:text-foreground",

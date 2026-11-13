@@ -31,7 +31,7 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 |---|---|---|---|
 | `onChange` (required) | `(emoji: string \| null) => void` |  | Persist a reaction or remove it with null; close the popover in this callback if desired. |
 | `aria-label` | `string` |  | Accessible name for the popover dialog when its content has no heading. |
-| `className` | `string` |  | Classes for the popover surface (padding defaults to `p-3`). |
+| `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `emojiList` | `readonly ChatEmoji[]` | `chatEmoji` | Optional compact replacement dataset with accessible names in English/Dutch. |
 | `emojis` | `readonly string[]` | `["👍", "❤️", "😂", "😮", "😢", "🙏"]` | Quick row; defaults to six common reactions. |
 | `value` | `string` |  | Current reader's reaction; choosing it again calls onChange(null). |
@@ -142,7 +142,7 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
     },
     "className": {
       "type": "string",
-      "description": "Classes for the popover surface (padding defaults to `p-3`)."
+      "description": "Classes for the popover surface, which already has its own padding. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "isOpen": {
       "type": "boolean"

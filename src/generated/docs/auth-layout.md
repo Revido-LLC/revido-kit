@@ -33,7 +33,7 @@ authentication in the app. Use Page inside an authenticated app shell.
 | `footer` | `ReactNode` |  | Optional reassurance or legal links below the content. |
 | `header` | `ReactNode` |  | Product identity and utilities, such as a theme switch. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -114,7 +114,8 @@ The content column owns the gap even when chooser and error panels appear condit
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

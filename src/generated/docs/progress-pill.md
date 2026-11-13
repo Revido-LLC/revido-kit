@@ -30,7 +30,7 @@ completion; omit when there is no scope, and use Spinner for pending actions.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `value` (required) | `number` |  | Progress from 0 to 100; out-of-range values are clamped. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `detail` | `ReactNode` |  |  |
 | `label` | `string` | `"Progress"` | Accessible name. |
 | `tone` | `"primary" \| "success" \| "warning"` | `"primary"` |  |
@@ -131,7 +131,8 @@ completion; omit when there is no scope, and use Spinner for pending actions.
       "default": "outline"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

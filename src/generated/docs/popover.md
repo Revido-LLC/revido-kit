@@ -37,7 +37,7 @@ Put it inside a `DialogTrigger` after the trigger button (or pass
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name for the popover dialog when its content has no heading. |
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  |  |
-| `className` | `string` |  | Classes for the popover surface (padding defaults to `p-3`). |
+| `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `arrowBoundaryOffset` | `number` | `0` | The minimum distance the arrow's edge should be from the edge of the overlay element. |
 | `arrowRef` | `RefObject<Element>` |  | A ref for the popover arrow element. |
 | `boundaryElement` | `Element` | `document.body` | Element that that serves as the positioning boundary. |
@@ -135,7 +135,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the popover surface (padding defaults to `p-3`)."
+      "description": "Classes for the popover surface, which already has its own padding. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "offset": {
       "type": "number",

@@ -53,7 +53,7 @@ it while an inline draft is open. Use headerActions for independent controls.
 | `title` (required) | `ReactNode` |  |  |
 | `actions` | `ReactNode` |  | Independent header actions; pressing them never toggles the panel. |
 | `addAction` | `DisclosureAddAction` |  | Icon add action in the header; also the EmptyState button when empty. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `count` | `number` |  |  |
 | `defaultExpanded` | `boolean` |  | Defaults to open without a count, otherwise count > 0. Explicit values always win. |
 | `emptyIcon` | `LucideIcon` |  | Icon for the compact count-zero EmptyState. Defaults to Inbox. |
@@ -182,7 +182,8 @@ Rail placement keeps one muted line and only the header add action.
       "description": "Content stays mounted while collapsed, preserving draft edits."
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

@@ -125,6 +125,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -382,6 +383,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -484,6 +486,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -614,6 +617,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -762,6 +766,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -885,6 +890,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -963,6 +969,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -1083,6 +1090,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1305,6 +1313,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1431,6 +1440,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -1720,6 +1730,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1835,6 +1846,7 @@
           "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
           "required": false,
           "default": "\"none\"",
+          "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class.",
           "source": "kit"
         },
         {
@@ -1854,6 +1866,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1982,6 +1995,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -2046,7 +2060,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the popover surface (padding defaults to `p-3`).",
+          "description": "Classes for the popover surface, which already has its own padding. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -2335,6 +2349,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -2472,6 +2487,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -2584,7 +2600,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here.",
+          "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -2826,7 +2842,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the swatch trigger.",
+          "description": "Classes for the swatch trigger. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -2936,7 +2952,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + input + help).",
+          "description": "Classes for the root (label + input + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -3214,6 +3230,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -3339,6 +3356,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -3429,6 +3447,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -3676,6 +3695,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -3783,6 +3803,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -4148,7 +4169,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + field + help).",
+          "description": "Classes for the root (label + field + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -4428,7 +4449,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the dialog surface.",
+          "description": "Classes for the dialog surface. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -4622,6 +4643,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -4781,6 +4803,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -4906,6 +4929,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -4993,6 +5017,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -5231,6 +5256,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -5538,6 +5564,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -5648,6 +5675,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -5762,6 +5790,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -5868,6 +5897,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -5983,6 +6013,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -6133,6 +6164,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -6315,6 +6347,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -6385,6 +6418,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -6515,6 +6549,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -6628,6 +6663,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -6730,6 +6766,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -6797,6 +6834,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -6914,6 +6952,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -6986,6 +7025,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -7246,6 +7286,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -7317,6 +7358,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -7574,7 +7616,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the popover surface.",
+          "description": "Classes for the popover surface. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -7848,6 +7890,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -7975,6 +8018,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -8170,6 +8214,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -8462,6 +8507,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -8581,7 +8627,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + control + help).",
+          "description": "Classes for the root (label + control + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -9052,6 +9098,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -9253,6 +9300,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -9332,6 +9380,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -9481,7 +9530,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the popover surface (padding defaults to `p-3`).",
+          "description": "Classes for the popover surface, which already has its own padding. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -9737,6 +9786,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -9885,6 +9935,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -9943,6 +9994,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -10142,6 +10194,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -10653,6 +10706,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -11056,6 +11110,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -11556,6 +11611,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -11689,7 +11745,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "CSS class name.",
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -11769,6 +11825,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -11847,6 +11904,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -11919,7 +11977,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + control + help).",
+          "description": "Classes for the root (label + control + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -12230,6 +12288,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -12360,7 +12419,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + trigger + help).",
+          "description": "Classes for the root (label + trigger + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -12570,7 +12629,7 @@
           "type": "string",
           "required": false,
           "default": "'react-aria-Separator'",
-          "description": "The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the\nelement.",
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "react-aria"
         },
         {
@@ -12705,6 +12764,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -12862,6 +12922,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -12966,6 +13027,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -13044,6 +13106,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -13227,6 +13290,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -13323,6 +13387,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -13577,6 +13642,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -13713,6 +13779,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -13830,6 +13897,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -13913,6 +13981,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -14052,6 +14121,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -14137,7 +14207,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root. Without `children` the root *is* the track.",
+          "description": "Classes for the root. Without `children` the root *is* the track. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -14368,6 +14438,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -14485,6 +14556,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -14578,6 +14650,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -14726,6 +14799,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -14835,6 +14909,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -14951,6 +15026,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -15075,6 +15151,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -15173,6 +15250,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -15335,6 +15413,7 @@
           "name": "className",
           "type": "string",
           "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]

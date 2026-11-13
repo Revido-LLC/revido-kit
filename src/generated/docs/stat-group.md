@@ -36,7 +36,7 @@ use PropertyGrid for prose properties.
 |---|---|---|---|
 | `items` (required) | `readonly StatGroupItem[]` |  |  |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -144,7 +144,8 @@ Four numbers in a drawer: one row when the drawer is wide enough, two per row wh
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

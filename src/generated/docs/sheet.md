@@ -28,7 +28,7 @@
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when the sheet has no `SheetTitle`. |
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `defaultOpen` | `boolean` |  |  |
 | `isDismissable` | `boolean` |  | Close on a click outside (backdrop). Default true when modal, false when not. |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | Disable closing with Escape. |
@@ -183,7 +183,8 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
       "type": "boolean"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

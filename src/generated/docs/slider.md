@@ -37,7 +37,7 @@ Accepts the Radix props the ERP used (`value: number[]`, `defaultValue`,
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `defaultValue` | `SliderValue` |  |  |
 | `disabled` | `boolean` |  | Radix compatibility: prefer `isDisabled`. |
 | `label` | `ReactNode` |  | Visible label above the track. |
@@ -102,7 +102,8 @@ Pass an array for one thumb per entry.
   "type": "object",
   "properties": {
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "label": {
       "x-kit": "node",

@@ -20,6 +20,8 @@ export const cardVariants = cva(
 );
 
 export interface CardProps extends ComponentProps<"div">, VariantProps<typeof cardVariants> {
+  /** Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class. */
+  padding?: VariantProps<typeof cardVariants>["padding"];
   /** Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens. */
   colors?: { background: string; foreground: string };
   /** Stored entity-identification edge. Width 2 or 3 uses the existing border scale. */

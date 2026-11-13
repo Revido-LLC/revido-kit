@@ -40,7 +40,7 @@ color descriptions and keyboard behavior for each channel.
 | `aria-label` (required) | `string` |  | Accessible name for the swatch trigger and its popover. |
 | `onChange` (required) | `(hex: string) => void` |  | Called with an uppercase six-digit hex string when a color is picked. |
 | `value` (required) | `string` |  | Current color as a hex string. |
-| `className` | `string` |  | Classes for the swatch trigger. |
+| `className` | `string` |  | Classes for the swatch trigger. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `isDisabled` | `boolean` |  | Disables the swatch trigger. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when the popover opens or closes, for example to return focus to the content being edited. |
 | `presets` | `string[]` |  | Optional hex colors offered as quick picks inside the popover. |
@@ -112,7 +112,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the swatch trigger."
+      "description": "Classes for the swatch trigger. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "isDisabled": {
       "type": "boolean",

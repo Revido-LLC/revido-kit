@@ -55,7 +55,7 @@ extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/loca
 |---|---|---|---|
 | `aria-label` (required) | `string` |  |  |
 | `agent` | `EditorAgentConfig` |  | Opt into the mounted agent bridge for this app-authorized record field. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  |  |
 | `defaultMarkdown` | `string` |  |  |
 | `extraSlashCommands` | `SlashCommand[]` |  |  |
@@ -642,7 +642,8 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
       "description": "Opt into the mounted agent bridge for this app-authorized record field."
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

@@ -644,7 +644,6 @@
       "category": "overlays",
       "status": "beta",
       "description": "A focused dialog that previews app-supplied file content from a conversation attachment.",
-      "docs": "A focused file inspector for conversation attachments. The application supplies\ncontents, URLs and navigation; use it when a card or chip needs a full preview.\nFor draft upload progress use AttachmentChip instead.",
       "whenToUse": [
         "Open a sent file card or draft chip without leaving the conversation.",
         "Show app-supplied images, PDFs, text and spreadsheet data."

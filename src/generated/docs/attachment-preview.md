@@ -7,10 +7,6 @@
 - Import: `import { AttachmentPreview } from "@revido-llc/kit";`
 - Live docs: /design/components/attachment-preview
 
-A focused file inspector for conversation attachments. The application supplies
-contents, URLs and navigation; use it when a card or chip needs a full preview.
-For draft upload progress use AttachmentChip instead.
-
 ## When to use
 
 - Open a sent file card or draft chip without leaving the conversation.

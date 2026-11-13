@@ -1,5 +1,17 @@
 # @revido-llc/kit
 
+## 0.5.0
+
+### Minor Changes
+
+- ffb00e4: Add reusable project summaries and optional comfortable, striped data-table rows.
+
+### Patch Changes
+
+- ffb00e4: Allow meters to show formatted scale endpoints so threshold comparisons are easier to read.
+- ffb00e4: Anchor meter tooltips to the active segment while preserving the full-bar keyboard summary.
+- 33cdd19: `RecordDrawer` keeps its one-row header at the default drawer's smallest width (560px). The header now stacks the breadcrumb and moves every action into the menu only below 480px, so medium drawers on narrow viewports and small drawers still use the compact layout.
+
 ## 0.4.1
 
 ### Patch Changes

@@ -101,27 +101,35 @@ test('Rev page polish: compact and default links are visibly identified in both 
   }
 });
 
-test('Rev page polish: a touch action stays in flow while answer text remains selectable',async({browser})=>{
+test('Rev page polish: on touch, floating actions stay out of the text and a hold opens them, while answer text remains selectable',async({browser})=>{
   const context=await browser.newContext({viewport:{width:375,height:812},hasTouch:true,isMobile:true});
   const page=await context.newPage();
   try{
     await page.goto('/preview/message/7');
     await expect(page.getByText('The scope changed.',{exact:true})).toBeVisible();
-    const state=await page.locator('[data-slot="message"]').filter({hasText:'The scope changed.'}).evaluate(root=>{
+    const message=page.locator('[data-slot="message"]').filter({hasText:'The scope changed.'});
+    const state=await message.evaluate(root=>{
       const body=root.querySelector('[data-slot="message-body"]')!;
       const meta=root.querySelector('[data-slot="message-meta"]')!;
       const text=body.firstChild!;
       const range=document.createRange();range.setStart(text,0);range.setEnd(text,5);
       const selection=getSelection()!;selection.removeAllRanges();selection.addRange(range);
-      return {coarse:matchMedia('(pointer: coarse)').matches,position:getComputedStyle(meta).position,metaTop:meta.getBoundingClientRect().top,bodyBottom:body.getBoundingClientRect().bottom,actionOpacity:getComputedStyle(meta).opacity,touchAction:getComputedStyle(body).touchAction,selected:selection.toString(),slack:root.textContent!.includes('From Slack')};
+      return {coarse:matchMedia('(pointer: coarse)').matches,position:getComputedStyle(meta).position,actionOpacity:getComputedStyle(meta).opacity,touchAction:getComputedStyle(body).touchAction,selected:selection.toString(),slack:root.textContent!.includes('From Slack')};
     });
+    // Approved D04: per-message actions never add a row on touch; a 500 ms hold opens them in a menu.
     expect(state.coarse).toBe(true);
-    expect(state.position).toBe('static');
-    expect(state.metaTop).toBeGreaterThanOrEqual(state.bodyBottom);
-    expect(state.actionOpacity).toBe('1');
+    expect(state.position).toBe('absolute');
+    expect(state.actionOpacity).toBe('0');
     expect(state.touchAction).toBe('auto');
     expect(state.selected).toBe('The s');
     expect(state.slack).toBe(true);
+    await message.locator('[data-slot="message-body"]').evaluate(body=>{
+      const rect=body.getBoundingClientRect();
+      body.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:7,pointerType:'touch',isPrimary:true,clientX:rect.x+4,clientY:rect.y+4}));
+    });
+    const menu=page.getByRole('menu',{name:'Message actions'});
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole('menuitem',{name:'Copy'})).toBeVisible();
   }finally{await context.close();}
 });
 

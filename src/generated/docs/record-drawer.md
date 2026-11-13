@@ -7,7 +7,8 @@
 - Import: `import { RecordDrawer, RecordPropertyBarEnd, RecordSection, RecordDecisionBar, RecordFooter, RecordCommentStream, CommentVisibilityBadge, usePendingEdits, useRecordPendingEdits } from "@revido-llc/kit";`
 - Live docs: /design/components/record-drawer
 
-Non-modal record layout on Peek. Header: breadcrumb + title across both columns.
+Non-modal record layout on Peek. Without identity the title shares the toolbar;
+with a breadcrumb or record ID it occupies a separate row above the content.
 Below 44rem the main column precedes the rail. Wider containers align their
 tops and scroll independently; propertyBar belongs inside the main column.
 Never repeat the ID (breadcrumb owns it) or any property shown in the properties bar.
@@ -16,6 +17,7 @@ Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
 ## When to use
 
 - Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.
+- Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.
 - Property chips and progress wrap inline at the main column’s top. The canvas rail starts on that same line and scrolls independently.
 - Inspect and edit a work item while keeping the list or board usable.
 - Use mode=create for a new record and supply its title editor and footer action; register pending edits so navigation waits for saves.
@@ -75,7 +77,7 @@ Property bar, description and content sections, then one chronological comment a
 
 ### Create a feature
 
-The title receives focus. A clear footer explains when creation becomes available.
+The title receives focus. The footer places its reason beside the actions at wider widths and above them on narrow screens.
 
 ```tsx
 <RecordDrawer isOpen={open} onOpenChange={setOpen} mode="create" recordType="feature" title={<EditableTitle mode="input" value={title} onChange={setTitle} />} footer={<RecordFooter primary={{ label: "Create feature", onPress: create, isDisabled: !title.trim(), disabledReason: "Give the feature a title." }} cancel={{ onPress: close }} />}>{description}</RecordDrawer>
@@ -83,7 +85,7 @@ The title receives focus. A clear footer explains when creation becomes availabl
 
 ### Compact peek
 
-Rail groups stack beneath the main column; the title keeps two lines instead of truncating early.
+Rail groups stack beneath the main column; with a breadcrumb, the title keeps two lines instead of truncating early.
 
 ```tsx
 <RecordDrawer size="sm" isOpen={open} onOpenChange={setOpen} recordType="feature" title={title} rail={rail}>{description}</RecordDrawer>

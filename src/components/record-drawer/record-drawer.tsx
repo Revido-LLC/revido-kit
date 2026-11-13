@@ -72,14 +72,15 @@ function RecordContent({ mode, embedded, children }: { mode: "view" | "create"; 
   useLayoutEffect(() => {
     if (embedded) return;
     const dialog = ref.current?.closest<HTMLElement>('[role="dialog"]');
-    const title = mode === "create" ? ref.current?.querySelector<HTMLElement>('[data-slot="editable-title"]') : ref.current?.querySelector<HTMLElement>('[data-slot="record-header-title"] [tabindex="-1"]');
+    const title = mode === "create" ? ref.current?.querySelector<HTMLElement>('[data-slot="editable-title"]') : ref.current?.querySelector<HTMLElement>('[data-slot="record-header-title"] [tabindex="-1"], [data-slot="record-header-inline-title"] [tabindex="-1"]');
     (title ?? dialog)?.focus();
   }, [mode, embedded]);
   return <div ref={ref} className="flex h-full min-h-0 flex-col">{children}</div>;
 }
 
 /**
- * Non-modal record layout on Peek. Header: breadcrumb + title across both columns.
+ * Non-modal record layout on Peek. Without identity the title shares the toolbar;
+ * with a breadcrumb or record ID it occupies a separate row above the content.
  * Below 44rem the main column precedes the rail. Wider containers align their
  * tops and scroll independently; propertyBar belongs inside the main column.
  * Never repeat the ID (breadcrumb owns it) or any property shown in the properties bar.

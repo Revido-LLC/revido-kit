@@ -178,15 +178,59 @@ describe("RecordDrawer", () => {
   });
 
   it("bounds the header title to the main column only when a desktop rail is present", () => {
-    const { rerender } = render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding" rail={<p>Tracking</p>}>Description</RecordDrawer>);
+    const breadcrumb = <Breadcrumbs items={[{ label: "Acme" }, { label: "ACME-42" }]} />;
+    const { rerender } = render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding" breadcrumb={breadcrumb} rail={<p>Tracking</p>}>Description</RecordDrawer>);
     const header = screen.getByRole("dialog").querySelector('[data-slot="record-header"]')!;
     const title = screen.getByRole("heading", { name: "Onboarding" }).closest('[data-slot="record-header-title"]')!;
     expect(header).toHaveClass("@container");
     expect(title).toHaveClass("px-6", "@[44rem]:w-2/3");
-    rerender(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding">Description</RecordDrawer>);
+    rerender(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding" breadcrumb={breadcrumb}>Description</RecordDrawer>);
     const fullTitle = screen.getByRole("heading", { name: "Onboarding" }).closest('[data-slot="record-header-title"]')!;
     expect(fullTitle).toHaveClass("px-6");
     expect(fullTitle).not.toHaveClass("@[44rem]:w-2/3");
+  });
+
+  it("places a plain title in the toolbar with Close when there is no breadcrumb or record ID", () => {
+    render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="A long onboarding record">Description</RecordDrawer>);
+    const header = screen.getByRole("dialog").querySelector('[data-slot="record-header"]')!;
+    const heading = screen.getByRole("heading", { name: "A long onboarding record" });
+    const toolbar = header.querySelector('[data-slot="record-header-toolbar"]')!;
+    expect(toolbar).toContainElement(heading);
+    expect(toolbar).toContainElement(screen.getByRole("button", { name: "Close" }));
+    expect(toolbar).toHaveClass("py-3");
+    expect(heading.parentElement).toHaveClass("min-w-0", "flex-1");
+    expect(heading).toHaveClass("text-lg", "font-semibold", "leading-tight", "truncate");
+    expect(heading).toHaveAttribute("title", "A long onboarding record");
+    expect(header.querySelector('[data-slot="record-header-title"]')).toBeNull();
+  });
+
+  it("retains the separate title row with a breadcrumb", () => {
+    render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding" breadcrumb={<Breadcrumbs items={[{ label: "Acme" }, { label: "ACME-42" }]} />}>Description</RecordDrawer>);
+    const header = screen.getByRole("dialog").querySelector('[data-slot="record-header"]')!;
+    const toolbar = header.querySelector('[data-slot="record-header-toolbar"]')!;
+    const heading = screen.getByRole("heading", { name: "Onboarding" });
+    expect(toolbar).toContainElement(screen.getByRole("navigation", { name: "Breadcrumbs" }));
+    expect(toolbar).not.toContainElement(heading);
+    expect(toolbar).toHaveClass("py-2");
+    expect(heading.closest('[data-slot="record-header-title"]')).toBeInTheDocument();
+    expect(heading).toHaveClass("text-2xl");
+  });
+
+  it("renders a supplied icon and name title as given in the compact toolbar", () => {
+    render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title={<span data-testid="custom-title"><span aria-hidden="true">★</span> Onboarding</span>}>Description</RecordDrawer>);
+    const toolbar = screen.getByRole("dialog").querySelector('[data-slot="record-header-toolbar"]')!;
+    const title = screen.getByTestId("custom-title");
+    expect(toolbar).toContainElement(title);
+    expect(title.tagName).toBe("SPAN");
+    expect(title).not.toHaveClass("text-lg", "truncate");
+    expect(toolbar).toContainElement(screen.getByRole("button", { name: "Close" }));
+  });
+
+  it("keeps the separate title row for a record ID without a breadcrumb", () => {
+    render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding" recordId={{ label: "ACME-42", copyValue: "/records/ACME-42" }}>Description</RecordDrawer>);
+    const header = screen.getByRole("dialog").querySelector('[data-slot="record-header"]')!;
+    expect(header.querySelector('[data-slot="record-identity"]')).toHaveTextContent("ACME-42");
+    expect(screen.getByRole("heading", { name: "Onboarding" }).closest('[data-slot="record-header-title"]')).toBeInTheDocument();
   });
 
   it("gives plain rail content, section headers, bodies and empty states one rail gutter", () => {

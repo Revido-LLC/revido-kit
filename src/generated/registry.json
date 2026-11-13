@@ -13189,9 +13189,10 @@
       "category": "overlays",
       "status": "stable",
       "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots.",
-      "docs": "Non-modal record layout on Peek. Header: breadcrumb + title across both columns.\nBelow 44rem the main column precedes the rail. Wider containers align their\ntops and scroll independently; propertyBar belongs inside the main column.\nNever repeat the ID (breadcrumb owns it) or any property shown in the properties bar.\nPut unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.",
+      "docs": "Non-modal record layout on Peek. Without identity the title shares the toolbar;\nwith a breadcrumb or record ID it occupies a separate row above the content.\nBelow 44rem the main column precedes the rail. Wider containers align their\ntops and scroll independently; propertyBar belongs inside the main column.\nNever repeat the ID (breadcrumb owns it) or any property shown in the properties bar.\nPut unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.",
       "whenToUse": [
         "Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.",
+        "Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.",
         "Property chips and progress wrap inline at the main column’s top. The canvas rail starts on that same line and scrolls independently.",
         "Inspect and edit a work item while keeping the list or board usable.",
         "Use mode=create for a new record and supply its title editor and footer action; register pending edits so navigation waits for saves."
@@ -13275,12 +13276,12 @@
         },
         {
           "name": "Create a feature",
-          "description": "The title receives focus. A clear footer explains when creation becomes available.",
+          "description": "The title receives focus. The footer places its reason beside the actions at wider widths and above them on narrow screens.",
           "code": "<RecordDrawer isOpen={open} onOpenChange={setOpen} mode=\"create\" recordType=\"feature\" title={<EditableTitle mode=\"input\" value={title} onChange={setTitle} />} footer={<RecordFooter primary={{ label: \"Create feature\", onPress: create, isDisabled: !title.trim(), disabledReason: \"Give the feature a title.\" }} cancel={{ onPress: close }} />}>{description}</RecordDrawer>"
         },
         {
           "name": "Compact peek",
-          "description": "Rail groups stack beneath the main column; the title keeps two lines instead of truncating early.",
+          "description": "Rail groups stack beneath the main column; with a breadcrumb, the title keeps two lines instead of truncating early.",
           "code": "<RecordDrawer size=\"sm\" isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={title} rail={rail}>{description}</RecordDrawer>"
         },
         {

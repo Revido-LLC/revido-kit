@@ -50,12 +50,13 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
   const normal = available.filter((action) => action.tone !== "danger");
   const visible = narrow ? [] : normal.filter((action) => action.placement !== "menu").slice(0, 2);
   const overflow = [...normal.filter((action) => !visible.includes(action)), ...available.filter((action) => action.tone === "danger")];
+  const hasIdentity = Boolean(breadcrumb || recordId);
 
   return <div ref={headerRef} data-slot="record-header" className="@container shrink-0 border-b border-border-subtle">
-    {/* One row at every width: the breadcrumb truncates, and at narrow widths the actions fold into the menu. */}
-    <div className="flex min-w-0 items-center gap-1 px-6 py-2">
+    {/* The toolbar stays on one row: identity truncates, and narrow layouts fold actions into the menu. */}
+    <div data-slot="record-header-toolbar" className={cn("flex min-w-0 items-center gap-1 px-6", hasIdentity ? "py-2" : "py-3")}>
       {onBack ? <Tooltip content={t("Back")}><Button variant="ghost" size="icon-sm" aria-label={t("Back")} onPress={onBack}><ArrowLeft /></Button></Tooltip> : null}
-      {breadcrumb || recordId ? <div data-slot="record-identity" className="group/record-id flex min-w-0 flex-1 items-center gap-0.5 overflow-hidden text-xs">
+      {hasIdentity ? <div data-slot="record-identity" className="group/record-id flex min-w-0 flex-1 items-center gap-0.5 overflow-hidden text-xs">
         <BreadcrumbCurrentActionContext.Provider value={recordId ? <Tooltip content={t("Copy link")}><Button data-slot="record-copy-link" variant="ghost" size="icon-xs" aria-label={t("Copy link")} aria-disabled={copying || undefined} aria-description={copying ? t("Copying link…") : undefined} className="shrink-0 opacity-100 group-hover/record-id:opacity-100 group-focus-within/record-id:opacity-100 [@media(hover:hover)]:opacity-0" onPress={async () => {
           if (copyBusy.current) return;
           copyBusy.current = true;
@@ -73,7 +74,9 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
         }}><Copy /></Button></Tooltip> : null}>
           {breadcrumb ?? <RecordIdentity label={recordId?.label ?? ""} />}
         </BreadcrumbCurrentActionContext.Provider>
-      </div> : <div className="flex-1" />}
+      </div> : <div data-slot="record-header-inline-title" className="min-w-0 flex-1">
+        {typeof title === "string" ? <h2 title={title} className="truncate text-lg leading-tight font-semibold text-foreground">{title}</h2> : title}
+      </div>}
       <div className="ml-auto flex shrink-0 items-center gap-0.5">
         {visible.map((action) => <HeaderAction key={action.id} action={action} />)}
         {overflow.length ? <MenuTrigger>
@@ -91,9 +94,9 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
         <Tooltip content={t("Close")} shortcut="Esc"><Button variant="ghost" size="icon-sm" aria-label={t("Close")} onPress={onClose}><X /></Button></Tooltip>
       </div>
     </div>
-    <div data-slot="record-header-title" className={cn("min-w-0 px-6 pt-3 pb-5", hasRail && "@[44rem]:w-2/3")}>
+    {hasIdentity ? <div data-slot="record-header-title" className={cn("min-w-0 px-6 pt-3 pb-5", hasRail && "@[44rem]:w-2/3")}>
       {typeof title === "string" ? <h2 className="text-2xl leading-tight font-semibold break-words text-foreground">{title}</h2> : title}
-    </div>
+    </div> : null}
   </div>;
 }
 

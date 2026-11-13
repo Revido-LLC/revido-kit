@@ -122,6 +122,14 @@ The compact mark and From Slack remain visible in a panel, including on continue
 <Message from="assistant" identity="inline" origin="From Slack" meta="floating" copyText={message.copyText}>The scope changed.</Message>
 ```
 
+### Model switch inside one answer
+
+A model notice splits one uninterrupted answer into two copyable groups with their own model labels.
+
+```tsx
+<MessageGroup model="DeepSeek Flash">{firstPart}</MessageGroup><MessageGroup modelNotice="Now answering with Claude Sonnet 5" model="Claude Sonnet 5">{nextPart}</MessageGroup>
+```
+
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))

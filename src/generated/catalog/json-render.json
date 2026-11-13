@@ -24398,6 +24398,15 @@
             "description": "Use the busy brand mark until first words arrive.",
             "default": false
           },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "default",
+              "inline"
+            ],
+            "description": "Show the status as a compact, visible line within a thread.",
+            "default": "default"
+          },
           "children": {
             "x-kit": "node"
           },
@@ -37611,7 +37620,7 @@
     },
     {
       "id": "sidebar/rev-current-pinned-disabled-and-empty",
-      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.",
+      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
         "kitVersion": "0.5.0",
         "schemaVersion": 1,
@@ -37621,50 +37630,55 @@
             "type": "SidebarProvider",
             "props": {},
             "children": [
-              "element-1"
+              "element-1",
+              "element-2"
             ]
           },
           "element-1": {
+            "type": "SidebarTrigger",
+            "props": {}
+          },
+          "element-2": {
             "type": "Sidebar",
             "props": {},
             "children": [
-              "element-2",
               "element-3",
-              "element-7"
+              "element-4",
+              "element-8"
             ]
           },
-          "element-2": {
+          "element-3": {
             "type": "SidebarHeader",
             "props": {
               "children": "Rev"
             }
           },
-          "element-3": {
+          "element-4": {
             "type": "SidebarContent",
             "props": {},
-            "children": [
-              "element-4"
-            ]
-          },
-          "element-4": {
-            "type": "SidebarGroup",
-            "props": {
-              "label": "Rev"
-            },
             "children": [
               "element-5"
             ]
           },
           "element-5": {
-            "type": "SidebarSection",
+            "type": "SidebarGroup",
             "props": {
-              "label": "More"
+              "label": "Rev"
             },
             "children": [
               "element-6"
             ]
           },
           "element-6": {
+            "type": "SidebarSection",
+            "props": {
+              "label": "More"
+            },
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
             "type": "SidebarItem",
             "props": {
               "href": "/reports",
@@ -37673,20 +37687,15 @@
               "children": "Reports"
             }
           },
-          "element-7": {
+          "element-8": {
             "type": "SidebarFooter",
             "props": {},
             "children": [
-              "element-8",
               "element-9"
             ]
           },
-          "element-8": {
-            "type": "SidebarToggle",
-            "props": {}
-          },
           "element-9": {
-            "type": "SidebarTrigger",
+            "type": "SidebarToggle",
             "props": {}
           }
         }
@@ -37694,7 +37703,7 @@
     },
     {
       "id": "sidebar-content/rev-current-pinned-disabled-and-empty",
-      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.",
+      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
         "kitVersion": "0.5.0",
         "schemaVersion": 1,
@@ -37704,50 +37713,55 @@
             "type": "SidebarProvider",
             "props": {},
             "children": [
-              "element-1"
+              "element-1",
+              "element-2"
             ]
           },
           "element-1": {
+            "type": "SidebarTrigger",
+            "props": {}
+          },
+          "element-2": {
             "type": "Sidebar",
             "props": {},
             "children": [
-              "element-2",
               "element-3",
-              "element-7"
+              "element-4",
+              "element-8"
             ]
           },
-          "element-2": {
+          "element-3": {
             "type": "SidebarHeader",
             "props": {
               "children": "Rev"
             }
           },
-          "element-3": {
+          "element-4": {
             "type": "SidebarContent",
             "props": {},
-            "children": [
-              "element-4"
-            ]
-          },
-          "element-4": {
-            "type": "SidebarGroup",
-            "props": {
-              "label": "Rev"
-            },
             "children": [
               "element-5"
             ]
           },
           "element-5": {
-            "type": "SidebarSection",
+            "type": "SidebarGroup",
             "props": {
-              "label": "More"
+              "label": "Rev"
             },
             "children": [
               "element-6"
             ]
           },
           "element-6": {
+            "type": "SidebarSection",
+            "props": {
+              "label": "More"
+            },
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
             "type": "SidebarItem",
             "props": {
               "href": "/reports",
@@ -37756,20 +37770,15 @@
               "children": "Reports"
             }
           },
-          "element-7": {
+          "element-8": {
             "type": "SidebarFooter",
             "props": {},
             "children": [
-              "element-8",
               "element-9"
             ]
           },
-          "element-8": {
-            "type": "SidebarToggle",
-            "props": {}
-          },
           "element-9": {
-            "type": "SidebarTrigger",
+            "type": "SidebarToggle",
             "props": {}
           }
         }
@@ -37777,7 +37786,7 @@
     },
     {
       "id": "sidebar-footer/rev-current-pinned-disabled-and-empty",
-      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.",
+      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
         "kitVersion": "0.5.0",
         "schemaVersion": 1,
@@ -37787,50 +37796,55 @@
             "type": "SidebarProvider",
             "props": {},
             "children": [
-              "element-1"
+              "element-1",
+              "element-2"
             ]
           },
           "element-1": {
+            "type": "SidebarTrigger",
+            "props": {}
+          },
+          "element-2": {
             "type": "Sidebar",
             "props": {},
             "children": [
-              "element-2",
               "element-3",
-              "element-7"
+              "element-4",
+              "element-8"
             ]
           },
-          "element-2": {
+          "element-3": {
             "type": "SidebarHeader",
             "props": {
               "children": "Rev"
             }
           },
-          "element-3": {
+          "element-4": {
             "type": "SidebarContent",
             "props": {},
-            "children": [
-              "element-4"
-            ]
-          },
-          "element-4": {
-            "type": "SidebarGroup",
-            "props": {
-              "label": "Rev"
-            },
             "children": [
               "element-5"
             ]
           },
           "element-5": {
-            "type": "SidebarSection",
+            "type": "SidebarGroup",
             "props": {
-              "label": "More"
+              "label": "Rev"
             },
             "children": [
               "element-6"
             ]
           },
           "element-6": {
+            "type": "SidebarSection",
+            "props": {
+              "label": "More"
+            },
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
             "type": "SidebarItem",
             "props": {
               "href": "/reports",
@@ -37839,20 +37853,15 @@
               "children": "Reports"
             }
           },
-          "element-7": {
+          "element-8": {
             "type": "SidebarFooter",
             "props": {},
             "children": [
-              "element-8",
               "element-9"
             ]
           },
-          "element-8": {
-            "type": "SidebarToggle",
-            "props": {}
-          },
           "element-9": {
-            "type": "SidebarTrigger",
+            "type": "SidebarToggle",
             "props": {}
           }
         }
@@ -37860,7 +37869,7 @@
     },
     {
       "id": "sidebar-group/rev-current-pinned-disabled-and-empty",
-      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.",
+      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
         "kitVersion": "0.5.0",
         "schemaVersion": 1,
@@ -37870,50 +37879,55 @@
             "type": "SidebarProvider",
             "props": {},
             "children": [
-              "element-1"
+              "element-1",
+              "element-2"
             ]
           },
           "element-1": {
+            "type": "SidebarTrigger",
+            "props": {}
+          },
+          "element-2": {
             "type": "Sidebar",
             "props": {},
             "children": [
-              "element-2",
               "element-3",
-              "element-7"
+              "element-4",
+              "element-8"
             ]
           },
-          "element-2": {
+          "element-3": {
             "type": "SidebarHeader",
             "props": {
               "children": "Rev"
             }
           },
-          "element-3": {
+          "element-4": {
             "type": "SidebarContent",
             "props": {},
-            "children": [
-              "element-4"
-            ]
-          },
-          "element-4": {
-            "type": "SidebarGroup",
-            "props": {
-              "label": "Rev"
-            },
             "children": [
               "element-5"
             ]
           },
           "element-5": {
-            "type": "SidebarSection",
+            "type": "SidebarGroup",
             "props": {
-              "label": "More"
+              "label": "Rev"
             },
             "children": [
               "element-6"
             ]
           },
           "element-6": {
+            "type": "SidebarSection",
+            "props": {
+              "label": "More"
+            },
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
             "type": "SidebarItem",
             "props": {
               "href": "/reports",
@@ -37922,20 +37936,15 @@
               "children": "Reports"
             }
           },
-          "element-7": {
+          "element-8": {
             "type": "SidebarFooter",
             "props": {},
             "children": [
-              "element-8",
               "element-9"
             ]
           },
-          "element-8": {
-            "type": "SidebarToggle",
-            "props": {}
-          },
           "element-9": {
-            "type": "SidebarTrigger",
+            "type": "SidebarToggle",
             "props": {}
           }
         }
@@ -37943,7 +37952,7 @@
     },
     {
       "id": "sidebar-header/rev-current-pinned-disabled-and-empty",
-      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.",
+      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
         "kitVersion": "0.5.0",
         "schemaVersion": 1,
@@ -37953,50 +37962,55 @@
             "type": "SidebarProvider",
             "props": {},
             "children": [
-              "element-1"
+              "element-1",
+              "element-2"
             ]
           },
           "element-1": {
+            "type": "SidebarTrigger",
+            "props": {}
+          },
+          "element-2": {
             "type": "Sidebar",
             "props": {},
             "children": [
-              "element-2",
               "element-3",
-              "element-7"
+              "element-4",
+              "element-8"
             ]
           },
-          "element-2": {
+          "element-3": {
             "type": "SidebarHeader",
             "props": {
               "children": "Rev"
             }
           },
-          "element-3": {
+          "element-4": {
             "type": "SidebarContent",
             "props": {},
-            "children": [
-              "element-4"
-            ]
-          },
-          "element-4": {
-            "type": "SidebarGroup",
-            "props": {
-              "label": "Rev"
-            },
             "children": [
               "element-5"
             ]
           },
           "element-5": {
-            "type": "SidebarSection",
+            "type": "SidebarGroup",
             "props": {
-              "label": "More"
+              "label": "Rev"
             },
             "children": [
               "element-6"
             ]
           },
           "element-6": {
+            "type": "SidebarSection",
+            "props": {
+              "label": "More"
+            },
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
             "type": "SidebarItem",
             "props": {
               "href": "/reports",
@@ -38005,20 +38019,15 @@
               "children": "Reports"
             }
           },
-          "element-7": {
+          "element-8": {
             "type": "SidebarFooter",
             "props": {},
             "children": [
-              "element-8",
               "element-9"
             ]
           },
-          "element-8": {
-            "type": "SidebarToggle",
-            "props": {}
-          },
           "element-9": {
-            "type": "SidebarTrigger",
+            "type": "SidebarToggle",
             "props": {}
           }
         }
@@ -38026,7 +38035,7 @@
     },
     {
       "id": "sidebar-item/rev-current-pinned-disabled-and-empty",
-      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.",
+      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
         "kitVersion": "0.5.0",
         "schemaVersion": 1,
@@ -38036,50 +38045,55 @@
             "type": "SidebarProvider",
             "props": {},
             "children": [
-              "element-1"
+              "element-1",
+              "element-2"
             ]
           },
           "element-1": {
+            "type": "SidebarTrigger",
+            "props": {}
+          },
+          "element-2": {
             "type": "Sidebar",
             "props": {},
             "children": [
-              "element-2",
               "element-3",
-              "element-7"
+              "element-4",
+              "element-8"
             ]
           },
-          "element-2": {
+          "element-3": {
             "type": "SidebarHeader",
             "props": {
               "children": "Rev"
             }
           },
-          "element-3": {
+          "element-4": {
             "type": "SidebarContent",
             "props": {},
-            "children": [
-              "element-4"
-            ]
-          },
-          "element-4": {
-            "type": "SidebarGroup",
-            "props": {
-              "label": "Rev"
-            },
             "children": [
               "element-5"
             ]
           },
           "element-5": {
-            "type": "SidebarSection",
+            "type": "SidebarGroup",
             "props": {
-              "label": "More"
+              "label": "Rev"
             },
             "children": [
               "element-6"
             ]
           },
           "element-6": {
+            "type": "SidebarSection",
+            "props": {
+              "label": "More"
+            },
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
             "type": "SidebarItem",
             "props": {
               "href": "/reports",
@@ -38088,20 +38102,15 @@
               "children": "Reports"
             }
           },
-          "element-7": {
+          "element-8": {
             "type": "SidebarFooter",
             "props": {},
             "children": [
-              "element-8",
               "element-9"
             ]
           },
-          "element-8": {
-            "type": "SidebarToggle",
-            "props": {}
-          },
           "element-9": {
-            "type": "SidebarTrigger",
+            "type": "SidebarToggle",
             "props": {}
           }
         }
@@ -38109,7 +38118,7 @@
     },
     {
       "id": "sidebar-provider/rev-current-pinned-disabled-and-empty",
-      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.",
+      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
         "kitVersion": "0.5.0",
         "schemaVersion": 1,
@@ -38119,50 +38128,55 @@
             "type": "SidebarProvider",
             "props": {},
             "children": [
-              "element-1"
+              "element-1",
+              "element-2"
             ]
           },
           "element-1": {
+            "type": "SidebarTrigger",
+            "props": {}
+          },
+          "element-2": {
             "type": "Sidebar",
             "props": {},
             "children": [
-              "element-2",
               "element-3",
-              "element-7"
+              "element-4",
+              "element-8"
             ]
           },
-          "element-2": {
+          "element-3": {
             "type": "SidebarHeader",
             "props": {
               "children": "Rev"
             }
           },
-          "element-3": {
+          "element-4": {
             "type": "SidebarContent",
             "props": {},
-            "children": [
-              "element-4"
-            ]
-          },
-          "element-4": {
-            "type": "SidebarGroup",
-            "props": {
-              "label": "Rev"
-            },
             "children": [
               "element-5"
             ]
           },
           "element-5": {
-            "type": "SidebarSection",
+            "type": "SidebarGroup",
             "props": {
-              "label": "More"
+              "label": "Rev"
             },
             "children": [
               "element-6"
             ]
           },
           "element-6": {
+            "type": "SidebarSection",
+            "props": {
+              "label": "More"
+            },
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
             "type": "SidebarItem",
             "props": {
               "href": "/reports",
@@ -38171,20 +38185,15 @@
               "children": "Reports"
             }
           },
-          "element-7": {
+          "element-8": {
             "type": "SidebarFooter",
             "props": {},
             "children": [
-              "element-8",
               "element-9"
             ]
           },
-          "element-8": {
-            "type": "SidebarToggle",
-            "props": {}
-          },
           "element-9": {
-            "type": "SidebarTrigger",
+            "type": "SidebarToggle",
             "props": {}
           }
         }
@@ -38192,7 +38201,7 @@
     },
     {
       "id": "sidebar-section/rev-current-pinned-disabled-and-empty",
-      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.",
+      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
         "kitVersion": "0.5.0",
         "schemaVersion": 1,
@@ -38202,50 +38211,55 @@
             "type": "SidebarProvider",
             "props": {},
             "children": [
-              "element-1"
+              "element-1",
+              "element-2"
             ]
           },
           "element-1": {
+            "type": "SidebarTrigger",
+            "props": {}
+          },
+          "element-2": {
             "type": "Sidebar",
             "props": {},
             "children": [
-              "element-2",
               "element-3",
-              "element-7"
+              "element-4",
+              "element-8"
             ]
           },
-          "element-2": {
+          "element-3": {
             "type": "SidebarHeader",
             "props": {
               "children": "Rev"
             }
           },
-          "element-3": {
+          "element-4": {
             "type": "SidebarContent",
             "props": {},
-            "children": [
-              "element-4"
-            ]
-          },
-          "element-4": {
-            "type": "SidebarGroup",
-            "props": {
-              "label": "Rev"
-            },
             "children": [
               "element-5"
             ]
           },
           "element-5": {
-            "type": "SidebarSection",
+            "type": "SidebarGroup",
             "props": {
-              "label": "More"
+              "label": "Rev"
             },
             "children": [
               "element-6"
             ]
           },
           "element-6": {
+            "type": "SidebarSection",
+            "props": {
+              "label": "More"
+            },
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
             "type": "SidebarItem",
             "props": {
               "href": "/reports",
@@ -38254,20 +38268,15 @@
               "children": "Reports"
             }
           },
-          "element-7": {
+          "element-8": {
             "type": "SidebarFooter",
             "props": {},
             "children": [
-              "element-8",
               "element-9"
             ]
           },
-          "element-8": {
-            "type": "SidebarToggle",
-            "props": {}
-          },
           "element-9": {
-            "type": "SidebarTrigger",
+            "type": "SidebarToggle",
             "props": {}
           }
         }
@@ -38275,7 +38284,7 @@
     },
     {
       "id": "sidebar-toggle/rev-current-pinned-disabled-and-empty",
-      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.",
+      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
         "kitVersion": "0.5.0",
         "schemaVersion": 1,
@@ -38285,50 +38294,55 @@
             "type": "SidebarProvider",
             "props": {},
             "children": [
-              "element-1"
+              "element-1",
+              "element-2"
             ]
           },
           "element-1": {
+            "type": "SidebarTrigger",
+            "props": {}
+          },
+          "element-2": {
             "type": "Sidebar",
             "props": {},
             "children": [
-              "element-2",
               "element-3",
-              "element-7"
+              "element-4",
+              "element-8"
             ]
           },
-          "element-2": {
+          "element-3": {
             "type": "SidebarHeader",
             "props": {
               "children": "Rev"
             }
           },
-          "element-3": {
+          "element-4": {
             "type": "SidebarContent",
             "props": {},
-            "children": [
-              "element-4"
-            ]
-          },
-          "element-4": {
-            "type": "SidebarGroup",
-            "props": {
-              "label": "Rev"
-            },
             "children": [
               "element-5"
             ]
           },
           "element-5": {
-            "type": "SidebarSection",
+            "type": "SidebarGroup",
             "props": {
-              "label": "More"
+              "label": "Rev"
             },
             "children": [
               "element-6"
             ]
           },
           "element-6": {
+            "type": "SidebarSection",
+            "props": {
+              "label": "More"
+            },
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
             "type": "SidebarItem",
             "props": {
               "href": "/reports",
@@ -38337,20 +38351,15 @@
               "children": "Reports"
             }
           },
-          "element-7": {
+          "element-8": {
             "type": "SidebarFooter",
             "props": {},
             "children": [
-              "element-8",
               "element-9"
             ]
           },
-          "element-8": {
-            "type": "SidebarToggle",
-            "props": {}
-          },
           "element-9": {
-            "type": "SidebarTrigger",
+            "type": "SidebarToggle",
             "props": {}
           }
         }
@@ -38358,7 +38367,7 @@
     },
     {
       "id": "sidebar-trigger/rev-current-pinned-disabled-and-empty",
-      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.",
+      "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
       "spec": {
         "kitVersion": "0.5.0",
         "schemaVersion": 1,
@@ -38368,50 +38377,55 @@
             "type": "SidebarProvider",
             "props": {},
             "children": [
-              "element-1"
+              "element-1",
+              "element-2"
             ]
           },
           "element-1": {
+            "type": "SidebarTrigger",
+            "props": {}
+          },
+          "element-2": {
             "type": "Sidebar",
             "props": {},
             "children": [
-              "element-2",
               "element-3",
-              "element-7"
+              "element-4",
+              "element-8"
             ]
           },
-          "element-2": {
+          "element-3": {
             "type": "SidebarHeader",
             "props": {
               "children": "Rev"
             }
           },
-          "element-3": {
+          "element-4": {
             "type": "SidebarContent",
             "props": {},
-            "children": [
-              "element-4"
-            ]
-          },
-          "element-4": {
-            "type": "SidebarGroup",
-            "props": {
-              "label": "Rev"
-            },
             "children": [
               "element-5"
             ]
           },
           "element-5": {
-            "type": "SidebarSection",
+            "type": "SidebarGroup",
             "props": {
-              "label": "More"
+              "label": "Rev"
             },
             "children": [
               "element-6"
             ]
           },
           "element-6": {
+            "type": "SidebarSection",
+            "props": {
+              "label": "More"
+            },
+            "children": [
+              "element-7"
+            ]
+          },
+          "element-7": {
             "type": "SidebarItem",
             "props": {
               "href": "/reports",
@@ -38420,20 +38434,15 @@
               "children": "Reports"
             }
           },
-          "element-7": {
+          "element-8": {
             "type": "SidebarFooter",
             "props": {},
             "children": [
-              "element-8",
               "element-9"
             ]
           },
-          "element-8": {
-            "type": "SidebarToggle",
-            "props": {}
-          },
           "element-9": {
-            "type": "SidebarTrigger",
+            "type": "SidebarToggle",
             "props": {}
           }
         }
@@ -40163,6 +40172,25 @@
             "props": {
               "busy": true,
               "label": "Rev is responding"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "typing-indicator/inline-reply-in-a-comment",
+      "description": "A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.",
+      "spec": {
+        "kitVersion": "0.5.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "TypingIndicator",
+            "props": {
+              "variant": "inline",
+              "busy": true,
+              "label": "Rev is replying…"
             }
           }
         }

@@ -129,7 +129,7 @@ function MessageMeta({ time, actions, align = "start", author, origin, model, fl
     {time}
     {model ? <span data-slot="message-model">{model}</span> : null}
     {actions != null ? <div data-slot="message-actions" className={cn("flex items-center gap-0.5", !floating && "opacity-0 transition-opacity duration-(--duration-fast) group-hover/message:opacity-100 group-focus-within/message:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none")}>{actions}</div> : null}
-    {author != null ? <span className="sr-only">{author}</span> : null}
+    {author != null ? <span className="sr-only start-0">{author}</span> : null}
   </div>;
 }
 

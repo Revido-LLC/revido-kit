@@ -40,5 +40,11 @@ export const { meta, examples } = defineExamples(
       render: () => <div className="flex flex-col gap-4"><TypingIndicator busy label="Rev is responding" /><div className="[&_[data-slot=message-mark-ring]]:animate-none"><TypingIndicator busy label="Rev is responding, reduced motion" /></div></div>,
       code: `<TypingIndicator busy label="Rev is responding" />`,
     },
+    {
+      name: "Inline reply in a comment",
+      description: "A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.",
+      render: () => <TypingIndicator variant="inline" busy label="Rev is replying…" />,
+      code: `<TypingIndicator variant="inline" busy label="Rev is replying…" />`,
+    },
   ],
 );

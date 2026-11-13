@@ -98,6 +98,14 @@ At every width the submenu is first inside the page ⋯; the margin outline appe
 <PageHeader title="Portal access overview" overflowMenuLeading={<ConversationOutlineMenu items={questions} scrollContainer={logRef} />} secondaryActions={[{ label: "Sources" }]} overflowActions={[{ label: "Export" }]} />
 ```
 
+### Page header with sidebar
+
+A combined navigation and header scene for checking keyboard order on the page and in the phone sheet.
+
+```tsx
+<SidebarProvider><Sidebar aria-label="Rev navigation">…</Sidebar><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
+```
+
 ## Tokens
 
 - `--header-height` — Compact top bar height (breadcrumb + actions). (44px)

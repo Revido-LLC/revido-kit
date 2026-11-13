@@ -125,5 +125,14 @@ export const { meta, examples } = defineExamples(
       render: () => <div className="flex max-w-sm flex-col gap-4"><Message from="user">What changed in the scope?</Message><Message from="assistant" author="Rev" identity="inline" avatar={<MessageMark tone="brand" inline />} origin="From Slack" meta="floating" copyText="The scope changed.">The scope changed.</Message><Message from="assistant" author="Rev" identity="inline" continued origin="From Slack" meta="floating" copyText="The owner approved it.">The owner approved it.</Message></div>,
       code: `<Message from="assistant" identity="inline" origin="From Slack" meta="floating" copyText={message.copyText}>The scope changed.</Message>`,
     },
+    {
+      name: "Model switch inside one answer",
+      description: "A model notice splits one uninterrupted answer into two copyable groups with their own model labels.",
+      render: () => <div className="flex max-w-xl flex-col gap-3">
+        <MessageGroup copyTexts={["I checked the module plan."]} model="DeepSeek Flash"><Message from="assistant" author="Rev" avatar={<MessageMark tone="brand" />} meta="floating" model="DeepSeek Flash" hideTimeRow copyText="I checked the module plan.">I checked the module plan.</Message></MessageGroup>
+        <MessageGroup modelNotice="Now answering with Claude Sonnet 5" copyTexts={["The owner should confirm the revised date."]} model="Claude Sonnet 5"><Message from="assistant" author="Rev" avatar={<MessageMark tone="brand" />} meta="floating" model="Claude Sonnet 5" hideTimeRow copyText="The owner should confirm the revised date.">The owner should confirm the revised date.</Message></MessageGroup>
+      </div>,
+      code: `<MessageGroup model="DeepSeek Flash">{firstPart}</MessageGroup><MessageGroup modelNotice="Now answering with Claude Sonnet 5" model="Claude Sonnet 5">{nextPart}</MessageGroup>`,
+    },
   ],
 );

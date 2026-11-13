@@ -12,3 +12,4 @@
 
 .catalog-field{max-width:480px}
 .build-composer{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:640px;margin-top:24px}.build-composer textarea{width:100%}
+@media(max-width:360px){.nav-action{display:none}}

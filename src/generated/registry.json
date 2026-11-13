@@ -8971,6 +8971,11 @@
           "name": "Inherited inline identity and raised question",
           "description": "The compact mark and From Slack remain visible in a panel, including on continued messages. Touch actions stay visible without intercepting text selection.",
           "code": "<Message from=\"assistant\" identity=\"inline\" origin=\"From Slack\" meta=\"floating\" copyText={message.copyText}>The scope changed.</Message>"
+        },
+        {
+          "name": "Model switch inside one answer",
+          "description": "A model notice splits one uninterrupted answer into two copyable groups with their own model labels.",
+          "code": "<MessageGroup model=\"DeepSeek Flash\">{firstPart}</MessageGroup><MessageGroup modelNotice=\"Now answering with Claude Sonnet 5\" model=\"Claude Sonnet 5\">{nextPart}</MessageGroup>"
         }
       ],
       "props": [
@@ -10783,6 +10788,11 @@
           "name": "Your questions first in the single menu",
           "description": "At every width the submenu is first inside the page ⋯; the margin outline appears only when its container has room. Open the menu to inspect its order.",
           "code": "<PageHeader title=\"Portal access overview\" overflowMenuLeading={<ConversationOutlineMenu items={questions} scrollContainer={logRef} />} secondaryActions={[{ label: \"Sources\" }]} overflowActions={[{ label: \"Export\" }]} />"
+        },
+        {
+          "name": "Page header with sidebar",
+          "description": "A combined navigation and header scene for checking keyboard order on the page and in the phone sheet.",
+          "code": "<SidebarProvider><Sidebar aria-label=\"Rev navigation\">…</Sidebar><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
         }
       ],
       "props": [
@@ -14860,8 +14870,8 @@
         },
         {
           "name": "Rev current, pinned, disabled and empty",
-          "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.",
-          "code": "<SidebarProvider><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>"
+          "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
+          "code": "<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
         }
       ],
       "props": [
@@ -17165,6 +17175,11 @@
           "name": "Rev working and reduced motion",
           "description": "The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.",
           "code": "<TypingIndicator busy label=\"Rev is responding\" />"
+        },
+        {
+          "name": "Inline reply in a comment",
+          "description": "A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.",
+          "code": "<TypingIndicator variant=\"inline\" busy label=\"Rev is replying…\" />"
         }
       ],
       "props": [
@@ -17190,6 +17205,14 @@
           "required": false,
           "default": "\"Assistant is responding\"",
           "description": "Status text read by screen readers. Pass a translation for non-English UIs.",
+          "source": "kit"
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"inline\"",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Show the status as a compact, visible line within a thread.",
           "source": "kit"
         },
         {

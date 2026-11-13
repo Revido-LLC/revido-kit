@@ -98,10 +98,10 @@ Use asChild to render your router's link (e.g. Next's Link for prefetching) with
 
 ### Rev current, pinned, disabled and empty
 
-A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.
+A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
 
 ```tsx
-<SidebarProvider><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
 ```
 
 ## Tokens
@@ -152,7 +152,7 @@ A current chat, readable Pinned badge, disabled row with reason, View more and a
 
 ## Candidates
 
-- `sidebar/rev-current-pinned-disabled-and-empty` — A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.
+- `sidebar/rev-current-pinned-disabled-and-empty` — A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
 
 ## Unsupported props
 

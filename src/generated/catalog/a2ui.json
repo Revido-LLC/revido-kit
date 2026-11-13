@@ -22666,6 +22666,15 @@
           "description": "Use the busy brand mark until first words arrive.",
           "default": false
         },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "default",
+            "inline"
+          ],
+          "description": "Show the status as a compact, visible line within a thread.",
+          "default": "default"
+        },
         "children": {
           "x-kit": "node"
         },

@@ -19,7 +19,7 @@ import {
 
 /** Examples render in a fixed frame; in an app the sidebar fills the viewport height. */
 function Frame({ children }: { children: ReactNode }) {
-  return <div className="flex h-96 w-full min-w-120 overflow-hidden rounded-card border border-border bg-background-canvas">{children}</div>;
+  return <div className="flex h-96 w-full min-w-0 overflow-hidden rounded-card border border-border bg-background-canvas">{children}</div>;
 }
 
 function Brand() {
@@ -265,6 +265,11 @@ export const { meta, examples } = defineExamples(
 </SidebarItem>`,
     },
 
-    { name: "Rev current, pinned, disabled and empty", description: "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.", render: () => (<SidebarProvider><Sidebar aria-label="Rev"><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarItem icon={<Home />} isActive>Overview</SidebarItem><SidebarItem icon={<FolderKanban />} isDisabled disabledReason="Reports are paused while the workspace reconnects">Reports</SidebarItem></SidebarGroup><SidebarGroup label="Recents"><SidebarItem icon={<Pin />} badge={<Pin aria-hidden className="size-3" />} badgeLabel="Pinned" trailing={<span className="text-2xs">Today</span>} trailingLabel="Updated today" isActive>Portal access overview</SidebarItem><SidebarItem onPress={() => {}}>View more</SidebarItem><p className="px-2 text-xs text-foreground-tertiary">No other conversations yet</p></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>), code: `<SidebarProvider><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>` },
+    { name: "Rev current, pinned, disabled and empty", description: "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.", render: () => (
+      <SidebarProvider><div className="w-full">
+        <div className="flex h-12 items-center gap-2 border-b border-border px-2 md:hidden"><SidebarTrigger /><span className="text-body font-semibold">Rev</span></div>
+        <Sidebar aria-label="Rev"><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarItem icon={<Home />} isActive>Overview</SidebarItem><SidebarItem icon={<FolderKanban />} isDisabled disabledReason="Reports are paused while the workspace reconnects">Reports</SidebarItem></SidebarGroup><SidebarGroup label="Recents"><SidebarItem icon={<Pin />} badge={<Pin aria-hidden className="size-3" />} badgeLabel="Pinned" trailing={<span className="text-2xs">Today</span>} trailingLabel="Updated today" isActive>Portal access overview</SidebarItem><SidebarItem onPress={() => {}}>View more</SidebarItem><p className="px-2 text-xs text-foreground-tertiary">No other conversations yet</p></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar>
+      </div></SidebarProvider>
+    ), code: `<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>` },
   ],
 );

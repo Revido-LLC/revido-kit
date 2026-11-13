@@ -26,6 +26,7 @@ use WorkSteps once the assistant reports what it is doing.
 | `avatar` | `ReactNode` | `` `<MessageMark />`. `null` omits it. `` | Leading mark; lines up with `Message`'s avatar column. |
 | `busy` | `boolean` | `false` | Use the busy brand mark until first words arrive. |
 | `label` | `string` | `"Assistant is responding"` | Status text read by screen readers. Pass a translation for non-English UIs. |
+| `variant` | `"default" \| "inline"` | `"default"` | Show the status as a compact, visible line within a thread. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
 
@@ -61,6 +62,14 @@ The brand ring breathes while Rev waits; the same ring is static when the visito
 
 ```tsx
 <TypingIndicator busy label="Rev is responding" />
+```
+
+### Inline reply in a comment
+
+A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.
+
+```tsx
+<TypingIndicator variant="inline" busy label="Rev is replying…" />
 ```
 
 ## Tokens
@@ -106,6 +115,15 @@ The brand ring breathes while Rev waits; the same ring is static when the visito
       "description": "Use the busy brand mark until first words arrive.",
       "default": false
     },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "inline"
+      ],
+      "description": "Show the status as a compact, visible line within a thread.",
+      "default": "default"
+    },
     "children": {
       "x-kit": "node"
     },
@@ -127,6 +145,7 @@ The brand ring breathes while Rev waits; the same ring is static when the visito
 - `typing-indicator/without-the-mark` — Omit the leading mark when the surrounding layout already identifies the assistant.
 - `typing-indicator/custom-label` — Translate the status text for the UI locale.
 - `typing-indicator/rev-working-and-reduced-motion` — The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.
+- `typing-indicator/inline-reply-in-a-comment` — A compact status keeps Rev's mark, dots and visible words together at phone widths. Motion preferences still the mark and dots.
 
 ## Unsupported props
 

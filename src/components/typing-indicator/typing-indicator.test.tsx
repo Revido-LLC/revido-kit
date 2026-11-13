@@ -46,4 +46,18 @@ describe("TypingIndicator", () => {
     expect(ref.current).toBe(screen.getByTestId("typing"));
     expect(ref.current).toHaveClass("custom-typing");
   });
+
+  it("shows the inline label once in a polite status with a compact mark and decorative dots", () => {
+    const { container, rerender } = render(<TypingIndicator variant="inline" busy label="Rev is replying…" />);
+    const status = screen.getByRole("status");
+    expect(status).toHaveAttribute("aria-live", "polite");
+    expect(status).toHaveAttribute("data-variant", "inline");
+    expect(status).toHaveTextContent("Rev is replying…");
+    expect(status.querySelectorAll('[data-slot="message-mark"]')).toHaveLength(1);
+    expect(status.querySelector('[data-slot="message-mark"]')).toHaveClass("size-5");
+    expect(container.querySelectorAll(".motion-reduce\\:animate-none")).toHaveLength(3);
+    expect(status.querySelectorAll(':scope > [aria-hidden="true"]')).toHaveLength(2);
+    rerender(<TypingIndicator variant="inline" busy label="Rev is replying…" />);
+    expect(screen.getAllByText("Rev is replying…")).toHaveLength(1);
+  });
 });

@@ -40,7 +40,7 @@ export const { meta, examples } = defineExamples(
       description: "sm (14px) sits inside buttons; md (16px) inline; lg (24px) only in empty panels that wait on a single fetch.",
       render: () => (
         <ExampleMatrix label="Spinner sizes" rows={SIZES} columns={["Indicator"] as const}
-          renderCell={(size) => <Spinner size={size} label={`Loading ${size}`} className="text-foreground-tertiary" />} />
+          renderCell={(size) => <span className="inline-flex text-foreground-tertiary"><Spinner size={size} label={`Loading ${size}`} /></span>} />
       ),
       code: `<Spinner size="sm" />
 <Spinner />

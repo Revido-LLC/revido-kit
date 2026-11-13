@@ -74,15 +74,12 @@ For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the er
 <Input disabled />
 ```
 
-### With icon
+### Search
 
-Position an icon over the padding; prefer SearchField for real search.
+A search box wants SearchField: it brings the leading magnifier and the clear button. Don't position an icon over an Input.
 
 ```tsx
-<div className="relative">
-  <Search className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-foreground-tertiary" />
-  <Input className="pl-8" placeholder="Filter tasks" aria-label="Filter tasks" />
-</div>
+<SearchField aria-label="Filter tasks" placeholder="Filter tasks" />
 ```
 
 ## Tokens

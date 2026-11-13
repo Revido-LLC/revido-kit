@@ -26231,40 +26231,6 @@
       }
     },
     {
-      "id": "chat-bubble/bubble-states",
-      "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
-      "spec": {
-        "kitVersion": "0.5.0",
-        "schemaVersion": 1,
-        "root": "element-0",
-        "elements": {
-          "element-0": {
-            "type": "ChatThread",
-            "props": {
-              "messageIds": [
-                "m1"
-              ],
-              "className": "h-72"
-            },
-            "children": [
-              "element-1"
-            ]
-          },
-          "element-1": {
-            "type": "ChatBubble",
-            "props": {
-              "messageId": "m1",
-              "sender": "You",
-              "direction": "out",
-              "time": "17:57",
-              "text": "The preview is ready.",
-              "status": "read"
-            }
-          }
-        }
-      }
-    },
-    {
       "id": "chat-reply-preview/reply-and-media",
       "description": "Reply and media",
       "spec": {
@@ -26278,40 +26244,6 @@
               "sender": "Jan",
               "text": "The welcome screen preview",
               "media": "image"
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "chat-thread/bubble-states",
-      "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
-      "spec": {
-        "kitVersion": "0.5.0",
-        "schemaVersion": 1,
-        "root": "element-0",
-        "elements": {
-          "element-0": {
-            "type": "ChatThread",
-            "props": {
-              "messageIds": [
-                "m1"
-              ],
-              "className": "h-72"
-            },
-            "children": [
-              "element-1"
-            ]
-          },
-          "element-1": {
-            "type": "ChatBubble",
-            "props": {
-              "messageId": "m1",
-              "sender": "You",
-              "direction": "out",
-              "time": "17:57",
-              "text": "The preview is ready.",
-              "status": "read"
             }
           }
         }

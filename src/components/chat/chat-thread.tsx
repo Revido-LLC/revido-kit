@@ -28,7 +28,7 @@ const selector = "[data-chat-message]";
 
 /**
  * Scrollable chat log: follow the bottom, preserve a visible anchor on history/media changes,
- * and announce only appended messages (history never re-announces). Set a height with className.
+ * and announce only appended messages (history never re-announces). Give it a height by wrapping it in a `flex flex-col` box of that height.
  * Up/Down and Home/End move a roving focus between articles, leaving nested controls/editors alone.
  * Loaded messages remain mounted, including above 300; see chat docs for the accessibility/media tradeoff.
  */

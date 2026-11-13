@@ -2345,7 +2345,7 @@
       "category": "data-display",
       "status": "beta",
       "description": "Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling.",
-      "docs": "Scrollable chat log: follow the bottom, preserve a visible anchor on history/media changes,\nand announce only appended messages (history never re-announces). Set a height with className.\nUp/Down and Home/End move a roving focus between articles, leaving nested controls/editors alone.\nLoaded messages remain mounted, including above 300; see chat docs for the accessibility/media tradeoff.",
+      "docs": "Scrollable chat log: follow the bottom, preserve a visible anchor on history/media changes,\nand announce only appended messages (history never re-announces). Give it a height by wrapping it in a `flex flex-col` box of that height.\nUp/Down and Home/End move a roving focus between articles, leaving nested controls/editors alone.\nLoaded messages remain mounted, including above 300; see chat docs for the accessibility/media tradeoff.",
       "whenToUse": [
         "Messaging and WhatsApp conversations with distinct incoming/outgoing messages.",
         "Call groupChatMessages(messages, { locale, timeZone, now, messages }) for stable timestamp/tiebreak order and DST-safe day → sender groups; system direction always breaks a group. Extend ChatMessage with consumer fields.",
@@ -2400,7 +2400,7 @@
         {
           "name": "Bubble states",
           "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
-          "code": "<ChatThread messageIds={[\"m1\"]} className=\"h-72\">\n  <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"The preview is ready.\" status=\"read\" />\n</ChatThread>"
+          "code": "<div className=\"flex h-72 flex-col\">\n  <ChatThread messageIds={[\"m1\"]}>\n    <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"The preview is ready.\" status=\"read\" />\n  </ChatThread>\n</div>"
         },
         {
           "name": "Mixed thread · English",
@@ -5806,7 +5806,7 @@
         },
         {
           "name": "PDF in a dialog body",
-          "code": "<DialogBody className=\"flex h-[80vh] flex-col\">\n  <FilePreview src={pdfUrl} blob={pdfBlob} name=\"invoice.pdf\" type=\"application/pdf\" fallback={<Button href={pdfUrl} download>Download</Button>} />\n</DialogBody>"
+          "code": "<DialogBody>\n  <div className=\"flex h-[80vh] flex-col\">\n    <FilePreview src={pdfUrl} blob={pdfBlob} name=\"invoice.pdf\" type=\"application/pdf\" fallback={<Button href={pdfUrl} download>Download</Button>} />\n  </div>\n</DialogBody>"
         },
         {
           "name": "Unsupported type",
@@ -6604,9 +6604,9 @@
           "code": "<Input aria-invalid />\n<Input disabled />"
         },
         {
-          "name": "With icon",
-          "description": "Position an icon over the padding; prefer SearchField for real search.",
-          "code": "<div className=\"relative\">\n  <Search className=\"absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-foreground-tertiary\" />\n  <Input className=\"pl-8\" placeholder=\"Filter tasks\" aria-label=\"Filter tasks\" />\n</div>"
+          "name": "Search",
+          "description": "A search box wants SearchField: it brings the leading magnifier and the clear button. Don't position an icon over an Input.",
+          "code": "<SearchField aria-label=\"Filter tasks\" placeholder=\"Filter tasks\" />"
         }
       ],
       "props": [

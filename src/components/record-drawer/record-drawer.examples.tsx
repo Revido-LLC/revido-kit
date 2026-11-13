@@ -45,12 +45,14 @@ function FixtureTitle({ value, onCommit, create, readOnly, guardRef }: { value: 
     if (readOnly || create || draft === value) return;
     return register("fixture-title", async () => onCommit(draft));
   }, [create, draft, onCommit, readOnly, register, value]);
-  return <EditableTitle mode={create ? "input" : "clickToEdit"} value={draft} onChange={(next) => { setDraft(next); if (create) onCommit(next); }} onBlur={() => { if (!readOnly) onCommit(draft); }} disabled={readOnly} autoFocus={create} placeholder="Name your feature…" aria-label={create ? "Record title" : "Edit record title"} className="w-full max-w-xl field-sizing-content line-clamp-none" />;
+  return <EditableTitle mode={create ? "input" : "clickToEdit"} value={draft} onChange={(next) => { setDraft(next); if (create) onCommit(next); }} onBlur={() => { if (!readOnly) onCommit(draft); }} disabled={readOnly} autoFocus={create} placeholder="Name your feature…" aria-label={create ? "Record title" : "Edit record title"}
+    // eslint-disable-next-line revido-kit/no-kit-restyle -- a record title shows in full in the drawer; EditableTitle has no unclamped option
+    className="w-full max-w-xl field-sizing-content line-clamp-none" />;
 }
 
 function FixtureComment({ name, date, children, internal }: { name: string; date: string; children: string; internal?: boolean }) {
   return <article className="flex gap-2">
-    <Avatar name={name} size="xs" className="size-5 shrink-0" />
+    <Avatar name={name} size="sm" className="shrink-0" />
     <div className="min-w-0 flex-1 space-y-1">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs"><span className="font-medium text-foreground">{name}</span><time className="text-foreground-tertiary">{date}</time><CommentVisibilityBadge isInternal={Boolean(internal)} /></div>
       <p className="text-body leading-relaxed text-foreground-secondary">{children}</p>
@@ -119,6 +121,7 @@ export function RecordDrawerShowcase({ size = "record", mode = "view", withRail 
       <Button size="sm" onPress={() => setOpen(true)}>{openerLabel}</Button>
     </div>
     <div className="overflow-hidden rounded-card border border-border-subtle bg-background-raised">
+      {/* eslint-disable-next-line revido-kit/no-kit-restyle -- a full-width list row; no Kit row component opens a record drawer from a button */}
       {RECORDS.map((item, i) => <Button key={item.id} variant="ghost" onPress={() => selectRecord(i)} className="h-auto w-full justify-start gap-3 rounded-none border-b border-border-subtle px-4 py-3 text-left whitespace-normal last:border-b-0">
         <span className="text-foreground-tertiary">{item.status === "done" ? <Check /> : <CircleDot />}</span>
         <span className="min-w-0 flex-1"><span className="block text-2xs font-normal text-foreground-tertiary tabular-nums">{item.id}</span><span className="line-clamp-2 text-body font-medium">{titles[item.id] ?? item.title}</span></span>
@@ -159,8 +162,8 @@ export function RecordDrawerShowcase({ size = "record", mode = "view", withRail 
           <PropertyField label="Created"><PropertyValue>Oct 9 · by Ana Costa</PropertyValue></PropertyField>
         </PropertyGrid></RecordSection>
         <RecordSection placement="rail" title="Links" actions={!readOnly ? <Button variant="ghost" size="icon-sm" aria-label="Add link" onPress={() => setFeedback("Link added in this preview")}><Plus /></Button> : undefined}><PropertyGrid>
-          <PropertyField label="Design"><PropertyValue><Link href="https://www.figma.com" className="text-xs">Welcome flow design</Link></PropertyValue></PropertyField>
-          <PropertyField label="Pull request"><PropertyValue><Link href="https://github.com" className="text-xs">Permission review</Link></PropertyValue></PropertyField>
+          <PropertyField label="Design"><PropertyValue><span className="text-xs"><Link href="https://www.figma.com">Welcome flow design</Link></span></PropertyValue></PropertyField>
+          <PropertyField label="Pull request"><PropertyValue><span className="text-xs"><Link href="https://github.com">Permission review</Link></span></PropertyValue></PropertyField>
         </PropertyGrid></RecordSection>
       </> : undefined}
       footer={create ? <RecordFooter primary={{ label: "Create feature", isDisabled: !newTitle.trim(), disabledReason: !newTitle.trim() ? "Give your feature a title to continue." : undefined, onPress: () => { setFeedback(`Created ${newTitle.trim()}`); setOpen(false); setNewTitle(""); } }} cancel={{ onPress: () => setOpen(false) }} /> : undefined}

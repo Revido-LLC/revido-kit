@@ -1035,7 +1035,7 @@
         {
           "path": "components/chat-thread.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/chat-thread\nimport { ChatThread, ChatBubble } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ChatThread messageIds={[\"m1\"]} className=\"h-72\">\n      <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"The preview is ready.\" status=\"read\" />\n    </ChatThread>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/chat-thread\nimport { ChatThread, ChatBubble } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <div className=\"flex h-72 flex-col\">\n      <ChatThread messageIds={[\"m1\"]}>\n        <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"The preview is ready.\" status=\"read\" />\n      </ChatThread>\n    </div>\n  );\n}\n"
         }
       ],
       "meta": {

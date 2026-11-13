@@ -8,7 +8,7 @@
 - Live docs: /design/components/chat-thread
 
 Scrollable chat log: follow the bottom, preserve a visible anchor on history/media changes,
-and announce only appended messages (history never re-announces). Set a height with className.
+and announce only appended messages (history never re-announces). Give it a height by wrapping it in a `flex flex-col` box of that height.
 Up/Down and Home/End move a roving focus between articles, leaving nested controls/editors alone.
 Loaded messages remain mounted, including above 300; see chat docs for the accessibility/media tradeoff.
 
@@ -55,9 +55,11 @@ Loaded messages remain mounted, including above 300; see chat docs for the acces
 Delivery states, accessible retry, unsupported content and unavailable media.
 
 ```tsx
-<ChatThread messageIds={["m1"]} className="h-72">
-  <ChatBubble messageId="m1" sender="You" direction="out" time="17:57" text="The preview is ready." status="read" />
-</ChatThread>
+<div className="flex h-72 flex-col">
+  <ChatThread messageIds={["m1"]}>
+    <ChatBubble messageId="m1" sender="You" direction="out" time="17:57" text="The preview is ready." status="read" />
+  </ChatThread>
+</div>
 ```
 
 ### Mixed thread · English
@@ -113,7 +115,7 @@ App-owned players, thumbnails and transcripts fit the same message surface; no n
 
 ## Agent readiness
 
-- Readiness: **composable**
+- Readiness: **documented**
 - Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
 - Component entry: `@revido-llc/kit`
 
@@ -190,7 +192,7 @@ App-owned players, thumbnails and transcripts fit the same message surface; no n
 
 ## Candidates
 
-- `chat-thread/bubble-states` — Delivery states, accessible retry, unsupported content and unavailable media.
+- `chat-thread/bubble-states` — Delivery states, accessible retry, unsupported content and unavailable media. (documented: Element div is outside the Kit catalog.)
 
 ## Unsupported props
 

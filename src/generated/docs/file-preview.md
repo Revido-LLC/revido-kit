@@ -50,8 +50,10 @@ put it inside a `Dialog` body or a pane. Not for editing files or for thumbnails
 ### PDF in a dialog body
 
 ```tsx
-<DialogBody className="flex h-[80vh] flex-col">
-  <FilePreview src={pdfUrl} blob={pdfBlob} name="invoice.pdf" type="application/pdf" fallback={<Button href={pdfUrl} download>Download</Button>} />
+<DialogBody>
+  <div className="flex h-[80vh] flex-col">
+    <FilePreview src={pdfUrl} blob={pdfBlob} name="invoice.pdf" type="application/pdf" fallback={<Button href={pdfUrl} download>Download</Button>} />
+  </div>
 </DialogBody>
 ```
 

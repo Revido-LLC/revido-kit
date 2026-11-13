@@ -35,7 +35,7 @@ export const { meta, examples } = defineExamples(
           <CardTitle>Pipeline</CardTitle>
           <CardDescription>Open deals</CardDescription>
         </CardHeader>
-        <CardContent className="text-2xl font-semibold tabular-nums">€48,000</CardContent>
+        <CardContent><div className="text-2xl font-semibold tabular-nums">€48,000</div></CardContent>
       </Card>
     ),
     controls: {
@@ -48,7 +48,7 @@ export const { meta, examples } = defineExamples(
           <CardTitle>{title}</CardTitle>
           <CardDescription>Invoiced, excl. VAT</CardDescription>
         </CardHeader>
-        <CardContent className="text-2xl font-semibold tabular-nums">€ 48.250</CardContent>
+        <CardContent><div className="text-2xl font-semibold tabular-nums">€ 48.250</div></CardContent>
       </Card>
     ),
   },
@@ -209,8 +209,10 @@ export const { meta, examples } = defineExamples(
         "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
       render: () => (
         <Card className="w-full max-w-sm">
-          <CardContent className="pt-6 text-body text-foreground-secondary">
-            Untitled body: first CardContent needs <code className="text-xs">pt-6</code>.
+          <CardContent className="pt-6">
+            <p className="text-body text-foreground-secondary">
+              Untitled body: first CardContent needs <code className="text-xs">pt-6</code>.
+            </p>
           </CardContent>
         </Card>
       ),

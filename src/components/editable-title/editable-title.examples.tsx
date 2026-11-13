@@ -24,6 +24,7 @@ function AlwaysInputDemo() {
 
 function PreviewTitle() {
   const [value, setValue] = useState("Acme rollout");
+  // eslint-disable-next-line revido-kit/no-kit-restyle -- the gallery thumbnail needs a smaller title; EditableTitle has no size prop
   return <EditableTitle value={value} onChange={setValue} placeholder="Project name" className="text-lg" />;
 }
 

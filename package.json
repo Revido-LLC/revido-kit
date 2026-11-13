@@ -46,6 +46,10 @@
       "types": "./eslint/restrictions.d.ts",
       "default": "./eslint/restrictions.js"
     },
+    "./eslint/restyle": {
+      "types": "./eslint/restyle.d.ts",
+      "default": "./eslint/restyle.js"
+    },
     "./editor": "./src/editor/index.ts",
     "./editor/codec": "./src/editor/codec/index.ts",
     "./manifest": "./src/manifest/index.ts",
@@ -102,6 +106,10 @@
       "./eslint/restrictions": {
         "types": "./eslint/restrictions.d.ts",
         "default": "./eslint/restrictions.js"
+      },
+      "./eslint/restyle": {
+        "types": "./eslint/restyle.d.ts",
+        "default": "./eslint/restyle.js"
       },
       "./package.json": "./package.json",
       "./editor": {

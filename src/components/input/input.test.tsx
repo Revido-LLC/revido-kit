@@ -33,6 +33,48 @@ describe("Input", () => {
   });
 });
 
+describe("Input size", () => {
+  it("defaults to md with h-control and data-size", () => {
+    render(<Input aria-label="Name" />);
+    const input = screen.getByRole("textbox");
+    expect(input.getAttribute("data-size")).toBe("md");
+    expect(input.className).toContain("h-control");
+    expect(input.className).not.toContain("h-control-compact");
+    expect(input.className).toContain("px-2.5");
+    expect(input.className).toContain("text-body");
+  });
+
+  it("compact swaps to the compact height, padding and text like Select", () => {
+    render(<Input aria-label="Name" size="compact" />);
+    const input = screen.getByRole("textbox");
+    expect(input.getAttribute("data-size")).toBe("compact");
+    const tokens = input.className.split(/\s+/);
+    expect(tokens).toContain("h-control-compact");
+    expect(tokens).not.toContain("h-control");
+    expect(tokens).toContain("px-2");
+    expect(tokens).not.toContain("px-2.5");
+    expect(tokens).toContain("text-xs");
+    expect(tokens).not.toContain("text-body");
+  });
+
+  it("never forwards a Kit size as a native attribute", () => {
+    render(<Input aria-label="Name" size="compact" />);
+    expect(screen.getByRole("textbox").hasAttribute("size")).toBe(false);
+  });
+
+  it("forwards a numeric size to the native attribute and keeps md (deprecated compatibility)", () => {
+    render(<Input aria-label="Name" size={20} />);
+    const input = screen.getByRole("textbox");
+    expect(input.getAttribute("size")).toBe("20");
+    expect(input.getAttribute("data-size")).toBe("md");
+    const tokens = input.className.split(/\s+/);
+    expect(tokens).toContain("h-control");
+    expect(tokens).toContain("px-2.5");
+    expect(tokens).toContain("text-body");
+    expect(tokens).not.toContain("h-control-compact");
+  });
+});
+
 describe("TextField", () => {
   it("wires label and description to the input", () => {
     render(<TextField label="Project name" description="Visible to the client." />);

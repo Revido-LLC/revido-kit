@@ -81,31 +81,31 @@ export const { meta, examples } = defineExamples(
     keyboard: ["Tab — focus the log, then scroll with the arrow keys", "Tab — focus outline lines; Enter / Space — jump to a user message; Escape — close the outline list", "Enter / Space — jump to latest when the button has focus"],
     tokens: ["conversation-width", "background", "shadow-popover", "radius-pill", "border-strong", "primary", "popover"],
     related: ["Message", "TypingIndicator", "WorkSteps", "ConversationEmpty", "Prose", "InlineRichText"],
-    preview: () => <Conversation className="h-40" width="full" density="compact">
+    preview: () => <div className="flex h-40 flex-col"><Conversation width="full" density="compact">
       <Message from="user">What changed in the project?</Message>
       <Message from="assistant" author="Rev">The timeline moved one week and the review is booked.</Message>
-    </Conversation>,
+    </Conversation></div>,
     controls: {
       width: { type: "select", options: ["readable", "full"], default: "readable" },
       density: { type: "select", options: ["default", "compact"], default: "default" },
       isBusy: { type: "boolean", default: false },
     },
-    playground: ({ width, density, isBusy }) => <Conversation className="h-64" width={width as "readable" | "full"} density={density as "default" | "compact"} isBusy={isBusy}>
+    playground: ({ width, density, isBusy }) => <div className="flex h-64 flex-col"><Conversation width={width as "readable" | "full"} density={density as "default" | "compact"} isBusy={isBusy}>
       <Message from="user">Can you summarize the project?</Message>
       <Message from="assistant" author="Rev">The team completed the review and is preparing the next milestone.</Message>
       {isBusy ? <TypingIndicator /> : null}
-    </Conversation>,
+    </Conversation></div>,
   },
   [
     {
       name: "Assistant reply with a table",
       description: "A full reply: finished work steps, prose, a table with linked records, and quiet actions.",
-      render: () => <Conversation className="h-128" footer={<EditorComposer aria-label="Ask Rev" size="compact" sendAction={{ label: "Send", onPress: () => {} }} />}>
+      render: () => <div className="flex h-128 flex-col"><Conversation footer={<EditorComposer aria-label="Ask Rev" size="compact" sendAction={{ label: "Send", onPress: () => {} }} />}>
         <Message from="user" sentAt="2026-11-11T09:49:00Z" now={new Date("2026-11-11T12:00:00Z")} timeZone="UTC">Which email can access the Portal?</Message>
         <Message from="assistant" author="Rev" identity="inline" avatar={<MessageMark tone="brand" inline />}><Prose density="compact"><p>Sign in as <a href="mailto:admin@revido.local">admin@revido.local</a>.</p></Prose></Message>
         <Message from="user" sentAt="2026-11-11T09:49:00Z" now={new Date("2026-11-11T12:00:00Z")} timeZone="UTC">Prepare a cited owner brief across every project and deal I can access.</Message>
         <Reply />
-      </Conversation>,
+      </Conversation></div>,
       code: `<Conversation>
   <Message from="user" sentAt={sentAt}>Prepare a cited owner brief.</Message>
   <Message from="assistant" author="Rev" sentAt={repliedAt} actions={<Button variant="ghost" size="icon-sm" aria-label="Copy"><Copy aria-hidden /></Button>}>
@@ -118,12 +118,12 @@ export const { meta, examples } = defineExamples(
     {
       name: "While a reply is running",
       description: "The log is busy; the running work steps report what the assistant is doing.",
-      render: () => <Conversation className="h-64" isBusy>
+      render: () => <div className="flex h-64 flex-col"><Conversation isBusy>
         <Message from="user">Which deals need me this week?</Message>
         <Message from="assistant" author="Rev" identity="inline" avatar={<MessageMark tone="brand" inline busy />} status="streaming">
           <WorkSteps state="running" startedAt={Date.now() - 4000} steps={[{ label: "Listed 10 deals", status: "done" }, { label: "Reading 3 open deals", status: "running" }]} />
         </Message>
-      </Conversation>,
+      </Conversation></div>,
       code: `<Conversation isBusy>
   <Message from="user">Which deals need me this week?</Message>
   <Message from="assistant" author="Rev" status="streaming">
@@ -134,14 +134,14 @@ export const { meta, examples } = defineExamples(
     {
       name: "With an outline",
       description: "The lines stay at the top right of the conversation and reveal the user's questions on hover.",
-      render: () => <Conversation className="h-64" outline={OUTLINE_ITEMS}>
+      render: () => <div className="flex h-64 flex-col"><Conversation outline={OUTLINE_ITEMS}>
         <Message id={OUTLINE_QUESTIONS[0].id} from="user">{OUTLINE_QUESTIONS[0].text}</Message>
         <Message from="assistant" author="Rev">The review moved to Friday, and the team added an accessibility check before release.</Message>
         <Message id={OUTLINE_QUESTIONS[1].id} from="user">{OUTLINE_QUESTIONS[1].text}</Message>
         <Message from="assistant" author="Rev">The supplier handoff is waiting on a final document. The team has a fallback ready.</Message>
         <Message id={OUTLINE_QUESTIONS[2].id} from="user">{OUTLINE_QUESTIONS[2].text}</Message>
         <Message from="assistant" author="Rev">Confirm the handoff owner, then review the updated schedule with the client.</Message>
-      </Conversation>,
+      </Conversation></div>,
       code: `<Conversation outline={[{ targetId: "scope", label: "What changed?" }, { targetId: "next", label: "What next?" }]}>
   <Message id="scope" from="user">What changed?</Message>
   <Message from="assistant">The review moved to Friday.</Message>
@@ -160,8 +160,8 @@ export const { meta, examples } = defineExamples(
     {
       name: "Scrolled up",
       description: "Scroll the log upward to reveal the jump button, then return to the latest message.",
-      render: () => <Conversation className="h-64">{Array.from({ length: 12 }, (_, index) => <Message key={index} from={index % 2 ? "assistant" : "user"} author={index % 2 ? "Rev" : undefined}>Message {index + 1}</Message>)}</Conversation>,
-      code: `<Conversation className="h-64">{messages.map((message) => <Message key={message.id} from={message.from}>{message.text}</Message>)}</Conversation>`,
+      render: () => <div className="flex h-64 flex-col"><Conversation>{Array.from({ length: 12 }, (_, index) => <Message key={index} from={index % 2 ? "assistant" : "user"} author={index % 2 ? "Rev" : undefined}>Message {index + 1}</Message>)}</Conversation></div>,
+      code: `<div className="flex h-64 flex-col"><Conversation>{messages.map((message) => <Message key={message.id} from={message.from}>{message.text}</Message>)}</Conversation></div>`,
     },
   ],
 );

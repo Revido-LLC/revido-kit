@@ -120,7 +120,7 @@ function BleedPageExample() {
                 </section>
               ))}
             </div>
-            <PageInset className="text-xs text-foreground-tertiary">Custom footer aligned with the toolbar.</PageInset>
+            <PageInset><div className="text-xs text-foreground-tertiary">Custom footer aligned with the toolbar.</div></PageInset>
           </Page>
         </PageContent>
       </PageProvider>

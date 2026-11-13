@@ -13,7 +13,7 @@ function BoardExample() {
   const [selected, setSelected] = useState(false);
   return <div className="flex h-80 w-full flex-col rounded-card border border-border bg-background">
     <PageContent><Page bleed fill>
-      <PageInset className="text-body font-medium">Project delivery</PageInset>
+      <PageInset><div className="text-body font-medium">Project delivery</div></PageInset>
       <KanbanBoard aria-label="Project delivery">
         <KanbanColumn name="Todo" count={1} secondaryCount={{ value: 3, label: "3 features in Todo modules" }} addAction={{ label: "Add to Todo" }}>
           <WorkItemKanbanCard displayId="ACME-12" title="Client portal" priority={<Badge tone="warning" size="sm">High</Badge>}

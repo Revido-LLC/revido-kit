@@ -48,6 +48,21 @@ export const { meta, examples } = defineExamples(
 <TextField label="Company" isRequired />`,
     },
     {
+      name: "Tone and size",
+      description:
+        "`tone=\"muted\"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size=\"md\"` is body size. Use these instead of `className` overrides.",
+      render: () => (
+        <div className="flex flex-col gap-3">
+          <Label>Default label</Label>
+          <Label tone="muted">Muted label</Label>
+          <Label size="md">Body-size label</Label>
+        </div>
+      ),
+      code: `<Label>Default label</Label>
+<Label tone="muted">Muted label</Label>
+<Label size="md">Body-size label</Label>`,
+    },
+    {
       name: "With an input",
       description: "Bare Input + Label pair, linked with `htmlFor`/`id`.",
       render: () => (

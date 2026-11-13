@@ -9,7 +9,7 @@
 
 Single-line text input: a native `<input>` with every input prop and `ref`,
 so it works with react-hook-form `register`, `name`/form posts and Radix
-wrappers. 32px tall, 6px radius, cobalt focus halo; set `aria-invalid` for
+wrappers. 32px tall (`size="compact"`: 28px), 6px radius, cobalt focus halo; set `aria-invalid` for
 the error border.
 
 Pair it with Label (`htmlFor`) in existing forms. New forms should prefer
@@ -35,6 +35,7 @@ TextField (label, description and validation wired by React Aria).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `size` | `FieldSize \| number` | `"md"` | `"md"` (32px, default) or `"compact"` (28px, `text-xs`), matching Select and SearchField. Deprecated: a number is the native `size` attribute (width in characters); pass `size` as `"md" \| "compact"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
 
@@ -58,6 +59,14 @@ For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the er
 <Input id="client" {...register("client")} />
 ```
 
+### Compact
+
+`size="compact"` is 28px for dense toolbars and filter rows; prefer it over `className="h-7"`.
+
+```tsx
+<Input size="compact" placeholder="Filter tasks" aria-label="Filter tasks" />
+```
+
 ### States
 
 ```tsx
@@ -65,15 +74,12 @@ For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the er
 <Input disabled />
 ```
 
-### With icon
+### Search
 
-Position an icon over the padding; prefer SearchField for real search.
+A search box wants SearchField: it brings the leading magnifier and the clear button. Don't position an icon over an Input.
 
 ```tsx
-<div className="relative">
-  <Search className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-foreground-tertiary" />
-  <Input className="pl-8" placeholder="Filter tasks" aria-label="Filter tasks" />
-</div>
+<SearchField aria-label="Filter tasks" placeholder="Filter tasks" />
 ```
 
 ## Tokens
@@ -108,6 +114,22 @@ Position an icon over the padding; prefer SearchField for real search.
 {
   "type": "object",
   "properties": {
+    "size": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "md",
+            "compact"
+          ]
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "description": "`\"md\"` (32px, default) or `\"compact\"` (28px, `text-xs`), matching Select and SearchField.\nDeprecated: a number is the native `size` attribute (width in characters); pass `size` as\n`\"md\" | \"compact\"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md.",
+      "default": "md"
+    },
     "children": {
       "x-kit": "node"
     },

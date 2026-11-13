@@ -12,8 +12,9 @@ border, soft shadow in light mode. `variant="interactive"` adds a hover
 border for cards that open something (wrap or contain the link/button).
 
 Compose with CardHeader/CardTitle/CardDescription/CardAction/CardContent/
-CardFooter. The Card itself has no padding, so raw children (tables, lists,
-`p-4` tiles) sit flush. The parts own the rhythm — 24px (`p-6`) outer edge,
+CardFooter. The Card itself has no padding, so raw children (tables, lists)
+sit flush; for a self-padded tile use `padding` (`sm` 12px, `md` 16px, `lg` 24px)
+instead of a `p-*` class. The parts own the rhythm — 24px (`p-6`) outer edge,
 16px between header and body: CardHeader `px-6 pt-6 pb-4`, CardContent
 `px-6 pb-6`, CardFooter `px-6 pb-6`. Don't add `py-*`/`gap-*` on the Card
 when using the parts (it double-pads); a Card with no CardHeader should give
@@ -38,6 +39,7 @@ Don't nest cards, and don't use one just to add a border around a list
 |---|---|---|---|
 | `accent` | `{ color: string; width?: 2 \| 3; }` |  | Stored entity-identification edge. Width 2 or 3 uses the existing border scale. |
 | `colors` | `{ background: string; foreground: string; }` |  | Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens. |
+| `padding` | `"none" \| "sm" \| "md" \| "lg"` | `"none"` |  |
 | `variant` | `"default" \| "interactive"` | `"default"` |  |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
@@ -96,6 +98,16 @@ Hover strengthens the border; put the link or button inside.
 ```tsx
 <Card variant="interactive">
   <CardHeader className="pb-6">…</CardHeader>
+</Card>
+```
+
+### Padding
+
+`padding` (`sm` 12px, `md` 16px, `lg` 24px) pads a Card whose children are raw content, instead of a `p-*` class. Default `none` keeps tables and lists flush; don't combine with the Card parts, which own their padding.
+
+```tsx
+<Card padding="md">
+  <span className="text-body text-foreground-secondary">Raw content padded by the Card.</span>
 </Card>
 ```
 
@@ -193,6 +205,23 @@ Only the preview banner uses the stored business fill and contrasting text. Ordi
         }
       ],
       "default": "default"
+    },
+    "padding": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "none",
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "none"
     },
     "colors": {
       "type": "object",

@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
+import type { FieldSize } from "../field/field";
 
 /**
  * Shared field-surface classes for every text-like control (Input, Textarea,
@@ -22,17 +23,37 @@ export const singleLineStyles = cn(
   "file:mr-2 file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-body file:font-medium file:text-foreground",
 );
 
-export type InputProps = ComponentProps<"input">;
+export type InputProps = Omit<ComponentProps<"input">, "size"> & {
+  /**
+   * `"md"` (32px, default) or `"compact"` (28px, `text-xs`), matching Select and SearchField.
+   * Deprecated: a number is the native `size` attribute (width in characters); pass `size` as
+   * `"md" | "compact"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md.
+   */
+  size?: FieldSize | number;
+};
+
+/** Mirrors `fieldControlVariants.compact`; tailwind-merge swaps the md height, padding and text. */
+const compactStyles = "h-control-compact px-2 text-xs";
 
 /**
  * Single-line text input: a native `<input>` with every input prop and `ref`,
  * so it works with react-hook-form `register`, `name`/form posts and Radix
- * wrappers. 32px tall, 6px radius, cobalt focus halo; set `aria-invalid` for
+ * wrappers. 32px tall (`size="compact"`: 28px), 6px radius, cobalt focus halo; set `aria-invalid` for
  * the error border.
  *
  * Pair it with Label (`htmlFor`) in existing forms. New forms should prefer
  * TextField (label, description and validation wired by React Aria).
  */
-export function Input({ className, type, ...props }: InputProps) {
-  return <input type={type} data-slot="input" className={cn(inputStyles, singleLineStyles, className)} {...props} />;
+export function Input({ className, type, size = "md", ...props }: InputProps) {
+  const fieldSize: FieldSize = size === "compact" ? "compact" : "md";
+  return (
+    <input
+      type={type}
+      size={typeof size === "number" ? size : undefined}
+      data-slot="input"
+      data-size={fieldSize}
+      className={cn(inputStyles, singleLineStyles, fieldSize === "compact" && compactStyles, className)}
+      {...props}
+    />
+  );
 }

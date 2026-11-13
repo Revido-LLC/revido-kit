@@ -44,7 +44,7 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
 | `supporting` | `ReactNode` |  |  |
 | `trailing` | `ReactNode` |  |  |
 | `unread` | `boolean` |  |  |
-| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "danger" \| "link"` |  |  |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  |  |
 | `className` | `string` |  |  |
 
 ## Examples
@@ -88,6 +88,7 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
             "secondary",
             "outline",
             "ghost",
+            "quiet",
             "danger",
             "link"
           ]

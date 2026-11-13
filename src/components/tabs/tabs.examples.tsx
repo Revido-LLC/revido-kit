@@ -112,11 +112,11 @@ export const { meta, examples } = defineExamples(
               Files
             </Tab>
           </TabList>
-          <TabPanel id="overview" className="text-foreground-secondary">
-            Stage, value and owner.
+          <TabPanel id="overview">
+            <p className="text-foreground-secondary">Stage, value and owner.</p>
           </TabPanel>
-          <TabPanel id="activity" className="text-foreground-secondary">
-            Emails, calls and notes.
+          <TabPanel id="activity">
+            <p className="text-foreground-secondary">Emails, calls and notes.</p>
           </TabPanel>
           <TabPanel id="files">Files</TabPanel>
         </Tabs>

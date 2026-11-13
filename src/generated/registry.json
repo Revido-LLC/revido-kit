@@ -1632,6 +1632,7 @@
             "secondary",
             "outline",
             "ghost",
+            "quiet",
             "danger",
             "link"
           ],
@@ -1678,7 +1679,7 @@
         {
           "name": "Variants",
           "description": "Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.",
-          "code": "<Button size=\"xs\">Save</Button>\n<Button size=\"sm\">Save</Button>\n<Button>Save</Button>\n<Button size=\"lg\">Save</Button>\n<Button variant=\"secondary\">Cancel</Button>\n<Button variant=\"outline\">Export</Button>\n<Button variant=\"ghost\">More</Button>\n<Button variant=\"danger\">Delete</Button>\n<Button variant=\"link\">Learn more</Button>"
+          "code": "<Button size=\"xs\">Save</Button>\n<Button size=\"sm\">Save</Button>\n<Button>Save</Button>\n<Button size=\"lg\">Save</Button>\n<Button variant=\"secondary\">Cancel</Button>\n<Button variant=\"outline\">Export</Button>\n<Button variant=\"ghost\">More</Button>\n<Button variant=\"quiet\">Edit</Button>\n<Button variant=\"danger\">Delete</Button>\n<Button variant=\"link\">Learn more</Button>"
         },
         {
           "name": "Sizes",
@@ -1786,7 +1787,7 @@
         },
         {
           "name": "variant",
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"link\"",
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"quiet\" | \"danger\" | \"link\"",
           "required": false,
           "default": "\"primary\"",
           "source": "kit"
@@ -2226,7 +2227,7 @@
       "category": "layout",
       "status": "stable",
       "description": "Surface that groups related content: 8px radius, border, soft shadow in light mode.",
-      "docs": "A surface that groups related content: 8px radius, card background, 1px\nborder, soft shadow in light mode. `variant=\"interactive\"` adds a hover\nborder for cards that open something (wrap or contain the link/button).\n\nCompose with CardHeader/CardTitle/CardDescription/CardAction/CardContent/\nCardFooter. The Card itself has no padding, so raw children (tables, lists,\n`p-4` tiles) sit flush. The parts own the rhythm — 24px (`p-6`) outer edge,\n16px between header and body: CardHeader `px-6 pt-6 pb-4`, CardContent\n`px-6 pb-6`, CardFooter `px-6 pb-6`. Don't add `py-*`/`gap-*` on the Card\nwhen using the parts (it double-pads); a Card with no CardHeader should give\nits first CardContent `pt-6`.\nDon't nest cards, and don't use one just to add a border around a list\n(use a plain bordered container).",
+      "docs": "A surface that groups related content: 8px radius, card background, 1px\nborder, soft shadow in light mode. `variant=\"interactive\"` adds a hover\nborder for cards that open something (wrap or contain the link/button).\n\nCompose with CardHeader/CardTitle/CardDescription/CardAction/CardContent/\nCardFooter. The Card itself has no padding, so raw children (tables, lists)\nsit flush; for a self-padded tile use `padding` (`sm` 12px, `md` 16px, `lg` 24px)\ninstead of a `p-*` class. The parts own the rhythm — 24px (`p-6`) outer edge,\n16px between header and body: CardHeader `px-6 pt-6 pb-4`, CardContent\n`px-6 pb-6`, CardFooter `px-6 pb-6`. Don't add `py-*`/`gap-*` on the Card\nwhen using the parts (it double-pads); a Card with no CardHeader should give\nits first CardContent `pt-6`.\nDon't nest cards, and don't use one just to add a border around a list\n(use a plain bordered container).",
       "whenToUse": [
         "Dashboard widgets, settings sections and summary panels.",
         "Kanban and grid items — `variant=\"interactive\"` when the card opens something."
@@ -2286,6 +2287,11 @@
           "code": "<Card variant=\"interactive\">\n  <CardHeader className=\"pb-6\">…</CardHeader>\n</Card>"
         },
         {
+          "name": "Padding",
+          "description": "`padding` (`sm` 12px, `md` 16px, `lg` 24px) pads a Card whose children are raw content, instead of a `p-*` class. Default `none` keeps tables and lists flush; don't combine with the Card parts, which own their padding.",
+          "code": "<Card padding=\"md\">\n  <span className=\"text-body text-foreground-secondary\">Raw content padded by the Card.</span>\n</Card>"
+        },
+        {
           "name": "Settings section",
           "description": "Header, form body and a footer action row. Footer actions sit 24px below the body and 24px above the card edge; with `border-t` the footer gets 24px above the actions too.",
           "code": "<Card>\n  <CardHeader>\n    <CardTitle>Defaults</CardTitle>\n    <CardDescription>Applied to new projects.</CardDescription>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-4\">\n    <TextField label=\"Default hourly rate (€)\" defaultValue=\"95\" />\n    <TextField label=\"Proposal validity (days)\" defaultValue=\"30\" />\n  </CardContent>\n  <CardFooter>\n    <Button variant=\"ghost\">Cancel</Button>\n    <Button>Save changes</Button>\n  </CardFooter>\n</Card>"
@@ -2319,6 +2325,13 @@
           "type": "{ background: string; foreground: string; }",
           "required": false,
           "description": "Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens.",
+          "source": "kit"
+        },
+        {
+          "name": "padding",
+          "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "default": "\"none\"",
           "source": "kit"
         },
         {
@@ -3822,7 +3835,7 @@
         },
         {
           "name": "variant",
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"link\"",
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"quiet\" | \"danger\" | \"link\"",
           "required": false,
           "source": "kit"
         },
@@ -4051,7 +4064,7 @@
         {
           "name": "Scrolled up",
           "description": "Scroll the log upward to reveal the jump button, then return to the latest message.",
-          "code": "<Conversation className=\"h-64\">{messages.map((message) => <Message key={message.id} from={message.from}>{message.text}</Message>)}</Conversation>"
+          "code": "<div className=\"flex h-64 flex-col\"><Conversation>{messages.map((message) => <Message key={message.id} from={message.from}>{message.text}</Message>)}</Conversation></div>"
         }
       ],
       "props": [
@@ -6470,7 +6483,7 @@
         },
         {
           "name": "actionVariant",
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"link\"",
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"quiet\" | \"danger\" | \"link\"",
           "required": false,
           "default": "\"primary\"",
           "description": "Quiet secondary actions suit record sections; pages default to primary.",
@@ -6784,7 +6797,7 @@
         },
         {
           "name": "PDF in a dialog body",
-          "code": "<DialogBody className=\"flex h-[80vh] flex-col\">\n  <FilePreview src={pdfUrl} blob={pdfBlob} name=\"invoice.pdf\" type=\"application/pdf\" fallback={<Button href={pdfUrl} download>Download</Button>} />\n</DialogBody>"
+          "code": "<DialogBody>\n  <div className=\"flex h-[80vh] flex-col\">\n    <FilePreview src={pdfUrl} blob={pdfBlob} name=\"invoice.pdf\" type=\"application/pdf\" fallback={<Button href={pdfUrl} download>Download</Button>} />\n  </div>\n</DialogBody>"
         },
         {
           "name": "Unsupported type",
@@ -7680,7 +7693,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Single-line native text input: 32px, 6px radius, cobalt focus halo. TextField wraps it with label and validation.",
-      "docs": "Single-line text input: a native `<input>` with every input prop and `ref`,\nso it works with react-hook-form `register`, `name`/form posts and Radix\nwrappers. 32px tall, 6px radius, cobalt focus halo; set `aria-invalid` for\nthe error border.\n\nPair it with Label (`htmlFor`) in existing forms. New forms should prefer\nTextField (label, description and validation wired by React Aria).",
+      "docs": "Single-line text input: a native `<input>` with every input prop and `ref`,\nso it works with react-hook-form `register`, `name`/form posts and Radix\nwrappers. 32px tall (`size=\"compact\"`: 28px), 6px radius, cobalt focus halo; set `aria-invalid` for\nthe error border.\n\nPair it with Label (`htmlFor`) in existing forms. New forms should prefer\nTextField (label, description and validation wired by React Aria).",
       "whenToUse": [
         "New forms: TextField (label, description, error wired by React Aria).",
         "Existing react-hook-form / native forms: bare Input + Label with `htmlFor`."
@@ -7750,16 +7763,29 @@
           "code": "<Label htmlFor=\"client\">Client</Label>\n<Input id=\"client\" {...register(\"client\")} />"
         },
         {
+          "name": "Compact",
+          "description": "`size=\"compact\"` is 28px for dense toolbars and filter rows; prefer it over `className=\"h-7\"`.",
+          "code": "<Input size=\"compact\" placeholder=\"Filter tasks\" aria-label=\"Filter tasks\" />"
+        },
+        {
           "name": "States",
           "code": "<Input aria-invalid />\n<Input disabled />"
         },
         {
-          "name": "With icon",
-          "description": "Position an icon over the padding; prefer SearchField for real search.",
-          "code": "<div className=\"relative\">\n  <Search className=\"absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-foreground-tertiary\" />\n  <Input className=\"pl-8\" placeholder=\"Filter tasks\" aria-label=\"Filter tasks\" />\n</div>"
+          "name": "Search",
+          "description": "A search box wants SearchField: it brings the leading magnifier and the clear button. Don't position an icon over an Input.",
+          "code": "<SearchField aria-label=\"Filter tasks\" placeholder=\"Filter tasks\" />"
         }
       ],
       "props": [
+        {
+          "name": "size",
+          "type": "FieldSize | number",
+          "required": false,
+          "default": "\"md\"",
+          "description": "`\"md\"` (32px, default) or `\"compact\"` (28px, `text-xs`), matching Select and SearchField.\nDeprecated: a number is the native `size` attribute (width in characters); pass `size` as\n`\"md\" | \"compact\"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md.",
+          "source": "kit"
+        },
         {
           "name": "children",
           "type": "ReactNode",
@@ -7949,7 +7975,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Field label: 12px medium text, wired automatically inside React Aria fields.",
-      "docs": "Field label (12px, medium, secondary text). Inside a React Aria field\n(TextField, Select, …) it is wired automatically; on its own it is a plain\n`<label>` — pass `htmlFor`, as with the old shadcn Label.\n\nAn explicit `htmlFor` always wins: the label renders as a native `<label>`\nand ignores any surrounding React Aria label slot, so a `<Label htmlFor>`\nnext to a `RadioGroupItem` stays linked to that item, not to the group.\n\nPass `isRequired` to show the required `*` marker.\n\nNot for headings or section titles; use text styles for those.",
+      "docs": "Field label (12px, medium, secondary text by default; `tone=\"muted\"` for tertiary text, `size=\"md\"` for body size). Inside a React Aria field\n(TextField, Select, …) it is wired automatically; on its own it is a plain\n`<label>` — pass `htmlFor`, as with the old shadcn Label.\n\nAn explicit `htmlFor` always wins: the label renders as a native `<label>`\nand ignores any surrounding React Aria label slot, so a `<Label htmlFor>`\nnext to a `RadioGroupItem` stays linked to that item, not to the group.\n\nPass `isRequired` to show the required `*` marker.\n\nNot for headings or section titles; use text styles for those.",
       "whenToUse": [
         "Naming a form control — every input needs a visible label or an aria-label.",
         "Inside TextField/Select etc. (wired automatically), or with `htmlFor` next to a bare Input."
@@ -7987,6 +8013,11 @@
           "code": "<Label htmlFor=\"email\" isRequired>Email</Label>\n<Input id=\"email\" type=\"email\" required />\n\n{/* Kit fields show the marker from their own isRequired */}\n<TextField label=\"Company\" isRequired />"
         },
         {
+          "name": "Tone and size",
+          "description": "`tone=\"muted\"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size=\"md\"` is body size. Use these instead of `className` overrides.",
+          "code": "<Label>Default label</Label>\n<Label tone=\"muted\">Muted label</Label>\n<Label size=\"md\">Body-size label</Label>"
+        },
+        {
           "name": "With an input",
           "description": "Bare Input + Label pair, linked with `htmlFor`/`id`.",
           "code": "<Label htmlFor=\"email\">Email</Label>\n<Input id=\"email\" type=\"email\" />"
@@ -8010,6 +8041,22 @@
           "type": "boolean",
           "required": false,
           "description": "Radix compatibility: prefer `isRequired`.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "required": false,
+          "default": "\"sm\"",
+          "description": "Text size. `sm` is 12px (`text-xs`); `md` is body size (`text-body`).",
+          "source": "kit"
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"muted\"",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Text colour. `default` is secondary text; `muted` is the tertiary text\ntoken, which resolves to the same colour as the old `text-muted-foreground`\noverride in light and dark.",
           "source": "kit"
         },
         {
@@ -8365,7 +8412,7 @@
         },
         {
           "name": "variant",
-          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"link\"",
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"quiet\" | \"danger\" | \"link\"",
           "required": false,
           "source": "kit"
         },
@@ -10084,7 +10131,7 @@
       "props": [
         {
           "name": "action",
-          "type": "{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"link\"; }",
+          "type": "{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"quiet\" | \"danger\" | \"…",
           "required": false,
           "source": "kit"
         },

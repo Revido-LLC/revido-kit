@@ -36,10 +36,10 @@ function OutlineBar() {
   const questions = [{ targetId: "outline-scope", label: "What changed in scope?" }, { targetId: "outline-owner", label: "Who owns the handoff?" }];
   return <PageProvider><PageBar crumbs={[{ label: "Portal access overview" }]} trailing={<Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell aria-hidden /></Button>} />
     <PageHeader title="Portal access overview" overflowMenuLeading={<ConversationOutlineMenu items={questions} scrollContainer={logRef} />} secondaryActions={[{ label: "Sources" }]} overflowActions={[{ label: "Export" }]} />
-    <Conversation className="h-64" logRef={logRef} outline={questions}>
+    <div className="flex h-64 flex-col"><Conversation logRef={logRef} outline={questions}>
       <Message id="outline-scope" from="user">What changed in scope?</Message><Message from="assistant">The review moved to Friday.</Message>
       <Message id="outline-owner" from="user">Who owns the handoff?</Message><Message from="assistant">The operations lead owns it.</Message>
-    </Conversation>
+    </Conversation></div>
   </PageProvider>;
 }
 

@@ -188,10 +188,21 @@ describe("kitEslint", () => {
       expect(rules["revido-kit/no-kit-restyle-strict"]).toEqual(["error", { importSources: sources, only: ["Card"] }]);
     });
 
-    it("turns the rule off", () => {
+    it("keeps strict components at error regardless of restyle severity", () => {
+      const sources = DEFAULT_SOURCES;
+      const rules = kitEslint({ strictRestyle: ["Card"] })[0]!.rules;
+      expect(rules["revido-kit/no-kit-restyle"]).toEqual(["warn", { importSources: sources, except: ["Card"] }]);
+      expect(rules["revido-kit/no-kit-restyle-strict"]).toEqual(["error", { importSources: sources, only: ["Card"] }]);
+    });
+
+    it("turns off only the normal rule", () => {
       const rules = kitEslint({ restyle: "off", strictRestyle: ["Card"] })[0]!.rules;
       expect(rules["revido-kit/no-kit-restyle"]).toBe("off");
-      expect(rules["revido-kit/no-kit-restyle-strict"]).toBe("off");
+      expect(rules["revido-kit/no-kit-restyle-strict"]).toEqual([
+        "error",
+        { importSources: DEFAULT_SOURCES, only: ["Card"] },
+      ]);
+      expect(kitEslint({ restyle: "off" })[0]!.rules["revido-kit/no-kit-restyle-strict"]).toBeUndefined();
     });
 
     it("reports a restyled Kit component end to end", async () => {
@@ -213,6 +224,30 @@ describe("kitEslint", () => {
       const hits = result!.messages.filter((m) => m.ruleId === "revido-kit/no-kit-restyle");
       expect(hits).toHaveLength(1);
       expect(hits[0]!.severity).toBe(1);
+    });
+
+    it("reports strict components as errors and others as warnings end to end", async () => {
+      const eslint = new ESLint({
+        overrideConfigFile: true,
+        overrideConfig: [
+          ...kitEslint({ files: ["**/*.jsx"], strictRestyle: ["Card"] }),
+          {
+            languageOptions: {
+              ecmaVersion: "latest",
+              sourceType: "module",
+              parserOptions: { ecmaFeatures: { jsx: true } },
+            },
+          },
+        ],
+      });
+      const code =
+        'import { Card, Label } from "@revido-llc/kit";\nexport const x = <div><Card className="p-4" /><Label className="text-muted-foreground" /></div>;\n';
+      const [result] = await eslint.lintText(code, { filePath: "x.jsx" });
+      const msgs = result!.messages.filter((m) => m.ruleId?.startsWith("revido-kit/"));
+      expect(msgs.map((m) => [m.ruleId, m.severity])).toEqual([
+        ["revido-kit/no-kit-restyle-strict", 2],
+        ["revido-kit/no-kit-restyle", 1],
+      ]);
     });
   });
 });

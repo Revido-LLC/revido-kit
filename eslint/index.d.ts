@@ -11,9 +11,9 @@ export interface KitEslintOptions {
   uiImportHint?: string;
   /** Where fix instructions point for token docs. */
   docsHint?: string;
-  /** Severity of no-kit-restyle (default "warn"). */
+  /** Severity of no-kit-restyle (default "warn"); "off" does not disable strictRestyle components. */
   restyle?: "warn" | "error" | "off";
-  /** Kit components held to the strict restyle contract. */
+  /** Kit components held to the strict restyle contract; always "error", even when restyle is "off". */
   strictRestyle?: string[];
   /** Extra import sources whose components count as Kit components. */
   kitImportSources?: string[];

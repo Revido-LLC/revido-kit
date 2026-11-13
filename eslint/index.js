@@ -15,8 +15,8 @@ const DEFAULT_KIT_SOURCES = ["@revido-llc/kit", "@revido-llc/kit/next"];
  * @property {string} [tailwindEntry] Tailwind CSS entry point for class checks.
  * @property {string} [uiImportHint] Import path named in fix instructions.
  * @property {string} [docsHint] Where fix instructions point for token docs.
- * @property {"warn" | "error" | "off"} [restyle] Severity of no-kit-restyle (default "warn").
- * @property {string[]} [strictRestyle] Kit components held to the strict restyle contract.
+ * @property {"warn" | "error" | "off"} [restyle] Severity of no-kit-restyle (default "warn"); "off" does not disable strictRestyle components.
+ * @property {string[]} [strictRestyle] Kit components held to the strict restyle contract; always "error", even when restyle is "off".
  * @property {string[]} [kitImportSources] Extra import sources whose components count as Kit components.
  */
 
@@ -51,17 +51,10 @@ export function kitEslint(options = {}) {
     },
     ...(tailwindEntry ? { settings: { "better-tailwindcss": { entryPoint: tailwindEntry } } } : {}),
     rules: {
-      ...(restyle === "off"
-        ? {
-            "revido-kit/no-kit-restyle": "off",
-            ...(strictRestyle.length ? { "revido-kit/no-kit-restyle-strict": "off" } : {}),
-          }
-        : {
-            "revido-kit/no-kit-restyle": [restyle, { importSources, except: strictRestyle }],
-            ...(strictRestyle.length
-              ? { "revido-kit/no-kit-restyle-strict": [restyle, { importSources, only: strictRestyle }] }
-              : {}),
-          }),
+      "revido-kit/no-kit-restyle": restyle === "off" ? "off" : [restyle, { importSources, except: strictRestyle }],
+      ...(strictRestyle.length
+        ? { "revido-kit/no-kit-restyle-strict": ["error", { importSources, only: strictRestyle }] }
+        : {}),
       ...(tailwindEntry
         ? {
             "better-tailwindcss/no-restricted-classes": ["error", { restrict }],

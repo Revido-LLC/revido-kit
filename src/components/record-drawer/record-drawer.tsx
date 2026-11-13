@@ -72,7 +72,7 @@ function RecordContent({ mode, embedded, children }: { mode: "view" | "create"; 
   useLayoutEffect(() => {
     if (embedded) return;
     const dialog = ref.current?.closest<HTMLElement>('[role="dialog"]');
-    const title = mode === "create" ? ref.current?.querySelector<HTMLElement>('[data-slot="editable-title"]') : null;
+    const title = mode === "create" ? ref.current?.querySelector<HTMLElement>('[data-slot="editable-title"]') : ref.current?.querySelector<HTMLElement>('[data-slot="record-header-title"] [tabindex="-1"]');
     (title ?? dialog)?.focus();
   }, [mode, embedded]);
   return <div ref={ref} className="flex h-full min-h-0 flex-col">{children}</div>;

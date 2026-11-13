@@ -28,6 +28,7 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
 |---|---|---|---|
 | `title` (required) | `ReactNode` |  |  |
 | `asChild` | `boolean` |  | Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. |
+| `data-slot` | `string` |  |  |
 | `density` | `"compact" \| "comfortable"` | `"compact"` |  |
 | `description` | `ReactNode` |  |  |
 | `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
@@ -131,6 +132,9 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
     "disabledReason": {
       "type": "string",
       "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+    },
+    "data-slot": {
+      "type": "string"
     },
     "title": {
       "x-kit": "node"

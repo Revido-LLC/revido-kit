@@ -262,6 +262,12 @@
       "description": "Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month)."
     },
     {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "HoverCard",
+      "description": "A non-modal, hoverable rich preview beside a trigger."
+    },
+    {
       "name": "icon",
       "type": "registry:ui",
       "title": "Icon",
@@ -482,6 +488,12 @@
       "type": "registry:ui",
       "title": "RecordDrawer",
       "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots."
+    },
+    {
+      "name": "record-row",
+      "type": "registry:ui",
+      "title": "RecordRow",
+      "description": "A two-line record opener with a visible type word and full accessible name."
     },
     {
       "name": "record-section",

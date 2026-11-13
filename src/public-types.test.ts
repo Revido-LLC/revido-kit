@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 // Types a consumer needs to type its own data for the components added in this release. A type that is
 // exported from a component file but not from the package root cannot be imported by apps.
 const RELEASE_TYPES = [
+  "HoverCardProps", "RecordRowProps", "RecordCardProps", "RecordPreviewProps", "RecordListProps", "RecordPeekProps", "RecordProviderProps", "RecordContextValue", "RecordHistory", "RecordSummary", "RecordRef", "RecordResult", "RecordDetail", "RecordDetailResult", "RecordSectionData", "RecordType",
   "AmountFormat", "AmountFormatOptions", "AmountProps", "AmountTone",
   "BreakdownLine", "BreakdownOperator", "BreakdownOperatorLabels", "BreakdownProps",
   "DataTableAlign", "DataTableFooterCell",

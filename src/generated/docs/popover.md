@@ -8,8 +8,8 @@
 - Live docs: /design/components/popover
 
 Floating, non-blocking panel anchored to a trigger: quick edits, pickers,
-small forms, previews. Contents are wrapped in a dialog, so focus moves in and
-Escape / outside click close it.
+small forms, previews. Interactive contents are wrapped in a dialog, so focus
+moves in. `preview` uses React Aria's preview mode and keeps trigger focus.
 
 Put it inside a `DialogTrigger` after the trigger button (or pass
 `triggerRef` + `isOpen`). Not for lists of actions (use `Menu`), hints (use
@@ -38,6 +38,7 @@ Put it inside a `DialogTrigger` after the trigger button (or pass
 | `aria-label` | `string` |  | Accessible name for the popover dialog when its content has no heading. |
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  |  |
 | `className` | `string` |  | Classes for the popover surface (padding defaults to `p-3`). |
+| `preview` | `boolean` | `false` | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
 | `arrowBoundaryOffset` | `number` | `0` | The minimum distance the arrow's edge should be from the edge of the overlay element. |
 | `arrowRef` | `RefObject<Element>` |  | A ref for the popover arrow element. |
 | `boundaryElement` | `Element` | `document.body` | Element that that serves as the positioning boundary. |
@@ -132,6 +133,11 @@ Static component anatomy; bind events in the consuming app.
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
       ]
+    },
+    "preview": {
+      "type": "boolean",
+      "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself.",
+      "default": false
     },
     "className": {
       "type": "string",

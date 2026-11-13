@@ -17,6 +17,8 @@ export { kitLayerStyle, popoverSurface } from "../../lib/overlay";
 
 export interface PopoverProps extends Omit<AriaPopoverProps, "children" | "className"> {
   children?: ReactNode | ((opts: DialogRenderProps) => ReactNode);
+  /** Non-interactive preview: keep trigger focus and let React Aria label the popover itself. */
+  preview?: boolean;
   /** Accessible name for the popover dialog when its content has no heading. */
   "aria-label"?: string;
   /** Classes for the popover surface (padding defaults to `p-3`). */
@@ -25,8 +27,8 @@ export interface PopoverProps extends Omit<AriaPopoverProps, "children" | "class
 
 /**
  * Floating, non-blocking panel anchored to a trigger: quick edits, pickers,
- * small forms, previews. Contents are wrapped in a dialog, so focus moves in and
- * Escape / outside click close it.
+ * small forms, previews. Interactive contents are wrapped in a dialog, so focus
+ * moves in. `preview` uses React Aria's preview mode and keeps trigger focus.
  *
  * Put it inside a `DialogTrigger` after the trigger button (or pass
  * `triggerRef` + `isOpen`). Not for lists of actions (use `Menu`), hints (use
@@ -38,6 +40,8 @@ export function Popover({
   offset = 6,
   placement = "bottom start",
   "aria-label": ariaLabel,
+  preview = false,
+  trigger,
   style,
   ...props
 }: PopoverProps) {
@@ -46,13 +50,13 @@ export function Popover({
       offset={offset}
       placement={placement}
       data-slot="popover"
+      aria-label={preview ? ariaLabel : undefined}
       className={cn(popoverSurface, "max-w-96 p-3", className)}
       style={(values) => ({ ...kitLayerStyle, ...(typeof style === "function" ? style(values) : style) })}
       {...props}
+      trigger={preview ? "PreviewTrigger" : trigger}
     >
-      <AriaDialog aria-label={ariaLabel} className="outline-none">
-        {children}
-      </AriaDialog>
+      {preview ? <div className="outline-none">{typeof children === "function" ? children({ close: () => props.onOpenChange?.(false) }) : children}</div> : <AriaDialog aria-label={ariaLabel} className="outline-none">{children}</AriaDialog>}
     </AriaPopover>
   );
 }

@@ -75,6 +75,8 @@ export * from "./multi-combobox";
 export * from "./icon";
 export * from "./split-button";
 export * from "./record-drawer";
+export * from "./records";
+export * from "./hover-card";
 export * from "./option";
 export * from "./callout";
 export * from "./kanban";

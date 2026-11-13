@@ -45,6 +45,7 @@ import * as fileDropZoneExamples from "../components/file-drop-zone/file-drop-zo
 import * as filePreviewExamples from "../components/file-preview/file-preview.examples";
 import * as filterBarExamples from "../components/filter-bar/filter-bar.examples";
 import * as groupedBarChartExamples from "../components/grouped-bar-chart/grouped-bar-chart.examples";
+import * as hoverCardExamples from "../components/hover-card/hover-card.examples";
 import * as iconExamples from "../components/icon/icon.examples";
 import * as inlineAddRowExamples from "../components/inline-add-row/inline-add-row.examples";
 import * as inlineRichTextExamples from "../components/inline-rich-text/inline-rich-text.examples";
@@ -82,6 +83,7 @@ import * as propertyValueExamples from "../components/property/property-value.ex
 import * as proseExamples from "../components/prose/prose.examples";
 import * as radioGroupExamples from "../components/radio-group/radio-group.examples";
 import * as recordDrawerExamples from "../components/record-drawer/record-drawer.examples";
+import * as recordRowExamples from "../components/records/records.examples";
 import * as recordSectionExamples from "../components/record-drawer/record-section.examples";
 import * as resizableGroupExamples from "../components/resizable/resizable.examples";
 import * as responsivePanelExamples from "../components/responsive-panel/responsive-panel.examples";
@@ -170,6 +172,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "file-preview": filePreviewExamples,
   "filter-bar": filterBarExamples,
   "grouped-bar-chart": groupedBarChartExamples,
+  "hover-card": hoverCardExamples,
   "icon": iconExamples,
   "inline-add-row": inlineAddRowExamples,
   "inline-rich-text": inlineRichTextExamples,
@@ -207,6 +210,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "prose": proseExamples,
   "radio-group": radioGroupExamples,
   "record-drawer": recordDrawerExamples,
+  "record-row": recordRowExamples,
   "record-section": recordSectionExamples,
   "resizable-group": resizableGroupExamples,
   "responsive-panel": responsivePanelExamples,

@@ -34,6 +34,7 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 | `className` | `string` |  | Classes for the popover surface (padding defaults to `p-3`). |
 | `emojiList` | `readonly ChatEmoji[]` | `chatEmoji` | Optional compact replacement dataset with accessible names in English/Dutch. |
 | `emojis` | `readonly string[]` | `["👍", "❤️", "😂", "😮", "😢", "🙏"]` | Quick row; defaults to six common reactions. |
+| `preview` | `boolean` |  | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
 | `value` | `string` |  | Current reader's reaction; choosing it again calls onChange(null). |
 | `arrowBoundaryOffset` | `number` | `0` | The minimum distance the arrow's edge should be from the edge of the overlay element. |
 | `arrowRef` | `RefObject<Element>` |  | A ref for the popover arrow element. |
@@ -139,6 +140,10 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
         "additionalProperties": false
       },
       "description": "Optional compact replacement dataset with accessible names in English/Dutch."
+    },
+    "preview": {
+      "type": "boolean",
+      "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself."
     },
     "className": {
       "type": "string",

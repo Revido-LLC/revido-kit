@@ -3,6 +3,8 @@ import { ResponsivePanel } from "../components/responsive-panel/responsive-panel
 import { CommandTrigger } from "../components/command/command-trigger";
 import { MessagePreview } from "../components/message-preview/message-preview";
 import { ListRowButton } from "../components/list-view/list-row-button";
+import { HoverCard } from "../components/hover-card/hover-card";
+import { RecordCard, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow } from "../components/records";
 import type { ElementType } from "react";
 import { ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatUnreadDivider } from "../components/chat/chat";
 import { ChatMessageActions } from "../components/chat/chat-message-actions";
@@ -166,6 +168,7 @@ export const componentMap: ComponentMap = Object.freeze({
   StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
   TabList, TabPanel, Tabs, TextField, Textarea,
   CommandTrigger, MessagePreview, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
+  HoverCard, RecordCard, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow,
   ChatMessageActions, ChatReactionPicker, ChatReplyPreview, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatThread, ChatUnreadDivider,
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,

@@ -400,11 +400,11 @@ describe("fromHtml skips markup a browser never shows", () => {
 
   it("skips many conditional and doctype tokens in linear time", () => {
     const html = "<![if !supportLists]>x<![endif]>".repeat(30_000);
-    const start = performance.now();
     expect(plainText(fromHtml(html))).toBe("x".repeat(30_000));
     const plain = `<p>${"x".repeat(html.length)}</p>`;
-    const baseline = performance.now();
-    fromHtml(plain);
-    expect(baseline - start).toBeLessThan((performance.now() - baseline) * 4 + 200);
-  });
+    // Sample both inputs several times: one scheduler or GC pause must not fail a complexity bound.
+    const time = (input: string) => { const start = performance.now(); fromHtml(input); return performance.now() - start; };
+    const best = (input: string) => Math.min(time(input), time(input), time(input));
+    expect(best(html)).toBeLessThan(best(plain) * 4 + 200);
+  }, 30_000);
 });

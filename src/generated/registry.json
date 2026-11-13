@@ -2550,6 +2550,13 @@
           "source": "kit"
         },
         {
+          "name": "preview",
+          "type": "boolean",
+          "required": false,
+          "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself.",
+          "source": "kit"
+        },
+        {
           "name": "value",
           "type": "string",
           "required": false,
@@ -7086,6 +7093,91 @@
       ]
     },
     {
+      "slug": "hover-card",
+      "component": "HoverCard",
+      "category": "overlays",
+      "status": "beta",
+      "description": "A non-modal, hoverable rich preview beside a trigger.",
+      "docs": "Non-modal rich preview anchored beside a link or button; no controls belong in a record preview.",
+      "whenToUse": [
+        "Show a read-only record preview from a mention or row.",
+        "Preserve rich Gantt and calendar hover content."
+      ],
+      "whenNotToUse": [
+        "Use Popover for interactive controls and Tooltip for a short label."
+      ],
+      "keyboard": [
+        "Focus opens the preview.",
+        "Escape closes it without moving trigger focus."
+      ],
+      "tokens": [
+        "popover",
+        "border",
+        "shadow-popover"
+      ],
+      "related": [
+        "Popover",
+        "RecordPreview",
+        "Tooltip"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/hover-card/hover-card.examples.tsx",
+      "examples": [
+        {
+          "name": "Mention preview",
+          "code": "<HoverCard trigger={<a href={href}>@Performance Optimization</a>} mention loaded={loaded}><RecordPreview summary={summary} /></HoverCard>"
+        },
+        {
+          "name": "Rich timeline hover",
+          "code": "<HoverCard trigger={<button>Milestone</button>}><MilestoneDetails /></HoverCard>"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "trigger",
+          "type": "ReactElement<unknown, JSXElementConstructor<any> | string>",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "required": false,
+          "default": "400",
+          "source": "kit"
+        },
+        {
+          "name": "loaded",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "source": "kit"
+        },
+        {
+          "name": "mention",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "icon",
       "component": "Icon",
       "category": "data-display",
@@ -8143,6 +8235,12 @@
           "type": "boolean",
           "required": false,
           "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`.",
+          "source": "kit"
+        },
+        {
+          "name": "data-slot",
+          "type": "string",
+          "required": false,
           "source": "kit"
         },
         {
@@ -10892,7 +10990,7 @@
       "category": "overlays",
       "status": "stable",
       "description": "Floating panel anchored to a trigger for quick edits, pickers and previews.",
-      "docs": "Floating, non-blocking panel anchored to a trigger: quick edits, pickers,\nsmall forms, previews. Contents are wrapped in a dialog, so focus moves in and\nEscape / outside click close it.\n\nPut it inside a `DialogTrigger` after the trigger button (or pass\n`triggerRef` + `isOpen`). Not for lists of actions (use `Menu`), hints (use\n`Tooltip`) or blocking tasks (use `Dialog`).",
+      "docs": "Floating, non-blocking panel anchored to a trigger: quick edits, pickers,\nsmall forms, previews. Interactive contents are wrapped in a dialog, so focus\nmoves in. `preview` uses React Aria's preview mode and keeps trigger focus.\n\nPut it inside a `DialogTrigger` after the trigger button (or pass\n`triggerRef` + `isOpen`). Not for lists of actions (use `Menu`), hints (use\n`Tooltip`) or blocking tasks (use `Dialog`).",
       "whenToUse": [
         "Inline editing of one property (assignee, due date, estimate).",
         "Small forms and previews tied to a control."
@@ -10972,6 +11070,14 @@
           "type": "string",
           "required": false,
           "description": "Classes for the popover surface (padding defaults to `p-3`).",
+          "source": "kit"
+        },
+        {
+          "name": "preview",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself.",
           "source": "kit"
         },
         {
@@ -13055,6 +13161,93 @@
           "type": "\"record\" | \"md\" | \"sm\"",
           "required": false,
           "default": "\"record\"",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "record-row",
+      "component": "RecordRow",
+      "category": "data-display",
+      "status": "beta",
+      "description": "A two-line record opener with a visible type word and full accessible name.",
+      "docs": "Two-line record opener for Rev lists. Use a plain ListRow for selectable work lists.",
+      "whenToUse": [
+        "Show mixed record summaries in a Rev reply or read-only record section."
+      ],
+      "whenNotToUse": [
+        "Use ListRow for selectable work lists and KanbanCard for board lanes."
+      ],
+      "keyboard": [
+        "Enter opens the record panel.",
+        "Cmd/Ctrl+Enter follows a real page link.",
+        "Arrow keys move through a RecordList."
+      ],
+      "tokens": [
+        "background-hover",
+        "foreground-secondary",
+        "radius-control"
+      ],
+      "related": [
+        "ListRow",
+        "WorkItemRow",
+        "KanbanCard",
+        "RecordDrawer",
+        "HoverCard"
+      ],
+      "subcomponents": [
+        "RecordCard",
+        "RecordPreview",
+        "RecordList",
+        "RecordPeek",
+        "RecordProvider"
+      ],
+      "controls": {},
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/records/records.examples.tsx",
+      "examples": [
+        {
+          "name": "Compact rows and card",
+          "code": "<RecordRow summary={summary} density=\"compact\" onOpen={openRecord} />"
+        },
+        {
+          "name": "Preview body",
+          "code": "<RecordPreview summary={summary} />"
+        },
+        {
+          "name": "Loaded list",
+          "code": "<RecordList refs={refs} results={results} />"
+        },
+        {
+          "name": "Unavailable contact",
+          "code": "<RecordRow summary={contactWithoutHref} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "summary",
+          "type": "RecordSummary",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "density",
+          "type": "\"compact\" | \"default\"",
+          "required": false,
+          "default": "\"compact\"",
+          "source": "kit"
+        },
+        {
+          "name": "onOpen",
+          "type": "((summary: RecordSummary) => void)",
+          "required": false,
           "source": "kit"
         }
       ]

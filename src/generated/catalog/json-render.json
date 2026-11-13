@@ -2684,6 +2684,10 @@
             },
             "description": "Optional compact replacement dataset with accessible names in English/Dutch."
           },
+          "preview": {
+            "type": "boolean",
+            "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself."
+          },
           "className": {
             "type": "string",
             "description": "Classes for the popover surface (padding defaults to `p-3`)."
@@ -11640,6 +11644,45 @@
         "onConfirm"
       ]
     },
+    "HoverCard": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "trigger": {
+            "x-kit": "node"
+          },
+          "children": {
+            "x-kit": "node"
+          },
+          "mention": {
+            "type": "boolean",
+            "default": false
+          },
+          "loaded": {
+            "type": "boolean",
+            "default": true
+          },
+          "delay": {
+            "type": "number",
+            "default": 400
+          },
+          "className": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "trigger",
+          "children"
+        ]
+      },
+      "slots": [
+        "trigger",
+        "default"
+      ],
+      "description": "A non-modal, hoverable rich preview beside a trigger.",
+      "events": []
+    },
     "Icon": {
       "props": {
         "type": "object",
@@ -12951,6 +12994,9 @@
           "disabledReason": {
             "type": "string",
             "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+          },
+          "data-slot": {
+            "type": "string"
           },
           "title": {
             "x-kit": "node"
@@ -16140,6 +16186,11 @@
               }
             ]
           },
+          "preview": {
+            "type": "boolean",
+            "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself.",
+            "default": false
+          },
           "className": {
             "type": "string",
             "description": "Classes for the popover surface (padding defaults to `p-3`)."
@@ -17607,6 +17658,219 @@
       "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click).\nOptional quick-range presets and several months side by side; the footer\nshows the length in days. Same keyboard and locale behaviour as Calendar.\nIn forms use DateRangePicker.",
       "events": []
     },
+    "RecordCard": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "person",
+                  "client",
+                  "deal",
+                  "proposal",
+                  "project",
+                  "feature",
+                  "module",
+                  "task",
+                  "bug",
+                  "meeting",
+                  "doc"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string",
+                "description": "Canonical page link. Omit when the reader has no page to open."
+              },
+              "title": {
+                "type": "string"
+              },
+              "identifier": {
+                "type": "string"
+              },
+              "typeLabel": {
+                "type": "string",
+                "const": "Contact",
+                "description": "Contact is a person record presented as a client contact."
+              },
+              "leading": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "status"
+                      },
+                      "category": {
+                        "type": "string",
+                        "enum": [
+                          "todo",
+                          "in-progress",
+                          "done",
+                          "cancelled"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "category"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "avatar"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "src": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "icon"
+                      },
+                      "icon": {
+                        "type": "string",
+                        "enum": [
+                          "bell",
+                          "check",
+                          "chevron-down",
+                          "chevron-left",
+                          "chevron-right",
+                          "chevron-up",
+                          "circle-help",
+                          "clipboard",
+                          "file-text",
+                          "flag",
+                          "folder-kanban",
+                          "folder-open",
+                          "inbox",
+                          "info",
+                          "mail",
+                          "message-square",
+                          "minus",
+                          "octagon-alert",
+                          "pencil",
+                          "plus",
+                          "search",
+                          "settings",
+                          "sparkles",
+                          "trash-2",
+                          "user",
+                          "users",
+                          "x"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "icon"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "status": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "category"
+                ],
+                "additionalProperties": false
+              },
+              "context": {
+                "type": "string"
+              },
+              "metric": {
+                "$ref": "#/definitions/shared1"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/shared1"
+                }
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "title",
+              "leading",
+              "fields"
+            ],
+            "additionalProperties": false
+          },
+          "density": {
+            "type": "string",
+            "enum": [
+              "compact",
+              "default"
+            ],
+            "default": "compact"
+          },
+          "className": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "summary"
+        ],
+        "definitions": {
+          "shared1": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "slots": [],
+      "description": "Single-record answer with up to three summary fields. Boards should keep KanbanCard.",
+      "events": [
+        "onOpen"
+      ]
+    },
     "RecordCommentStream": {
       "props": {
         "type": "object",
@@ -18263,6 +18527,726 @@
       "description": "Record create/edit footer: leading danger action, then cancel and primary. Stacks on phones.",
       "events": []
     },
+    "RecordList": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "$ref": "#/definitions/shared1"
+                },
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "ok"
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "$ref": "#/definitions/shared1"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "href": {
+                          "type": "string",
+                          "description": "Canonical page link. Omit when the reader has no page to open."
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "identifier": {
+                          "type": "string"
+                        },
+                        "typeLabel": {
+                          "type": "string",
+                          "const": "Contact",
+                          "description": "Contact is a person record presented as a client contact."
+                        },
+                        "leading": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "status"
+                                },
+                                "category": {
+                                  "type": "string",
+                                  "enum": [
+                                    "todo",
+                                    "in-progress",
+                                    "done",
+                                    "cancelled"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "category"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "avatar"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "src": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "icon"
+                                },
+                                "icon": {
+                                  "type": "string",
+                                  "enum": [
+                                    "bell",
+                                    "check",
+                                    "chevron-down",
+                                    "chevron-left",
+                                    "chevron-right",
+                                    "chevron-up",
+                                    "circle-help",
+                                    "clipboard",
+                                    "file-text",
+                                    "flag",
+                                    "folder-kanban",
+                                    "folder-open",
+                                    "inbox",
+                                    "info",
+                                    "mail",
+                                    "message-square",
+                                    "minus",
+                                    "octagon-alert",
+                                    "pencil",
+                                    "plus",
+                                    "search",
+                                    "settings",
+                                    "sparkles",
+                                    "trash-2",
+                                    "user",
+                                    "users",
+                                    "x"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "icon"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "status": {
+                          "type": "object",
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "category": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "label",
+                            "category"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "context": {
+                          "type": "string"
+                        },
+                        "metric": {
+                          "$ref": "#/definitions/shared2"
+                        },
+                        "fields": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/definitions/shared2"
+                          }
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id",
+                        "title",
+                        "leading",
+                        "fields"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "summary"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "unavailable"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "error"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "description": "Preloaded results in the same order as refs. When omitted, RecordProvider loads them."
+          },
+          "density": {
+            "type": "string",
+            "enum": [
+              "compact",
+              "default"
+            ],
+            "default": "compact"
+          },
+          "label": {
+            "type": "string"
+          },
+          "className": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "refs"
+        ],
+        "definitions": {
+          "shared1": {
+            "type": "string",
+            "enum": [
+              "person",
+              "client",
+              "deal",
+              "proposal",
+              "project",
+              "feature",
+              "module",
+              "task",
+              "bug",
+              "meeting",
+              "doc"
+            ]
+          },
+          "shared2": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "slots": [],
+      "description": "Reply surface: ordered mixed records, final-size loading rows, retry, and in-place expansion.",
+      "events": [
+        "onOpen"
+      ]
+    },
+    "RecordPeek": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "person",
+                      "client",
+                      "deal",
+                      "proposal",
+                      "project",
+                      "feature",
+                      "module",
+                      "task",
+                      "bug",
+                      "meeting",
+                      "doc"
+                    ]
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "href": {
+                    "type": "string",
+                    "description": "Canonical page link. Omit when the reader has no page to open."
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "identifier": {
+                    "type": "string"
+                  },
+                  "typeLabel": {
+                    "type": "string",
+                    "const": "Contact",
+                    "description": "Contact is a person record presented as a client contact."
+                  },
+                  "leading": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "status"
+                          },
+                          "category": {
+                            "type": "string",
+                            "enum": [
+                              "todo",
+                              "in-progress",
+                              "done",
+                              "cancelled"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "category"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "avatar"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "src": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "icon"
+                          },
+                          "icon": {
+                            "type": "string",
+                            "enum": [
+                              "bell",
+                              "check",
+                              "chevron-down",
+                              "chevron-left",
+                              "chevron-right",
+                              "chevron-up",
+                              "circle-help",
+                              "clipboard",
+                              "file-text",
+                              "flag",
+                              "folder-kanban",
+                              "folder-open",
+                              "inbox",
+                              "info",
+                              "mail",
+                              "message-square",
+                              "minus",
+                              "octagon-alert",
+                              "pencil",
+                              "plus",
+                              "search",
+                              "settings",
+                              "sparkles",
+                              "trash-2",
+                              "user",
+                              "users",
+                              "x"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "icon"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "status": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "category": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "category"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "context": {
+                    "type": "string"
+                  },
+                  "metric": {
+                    "$ref": "#/definitions/shared1"
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/shared1"
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "id",
+                  "title",
+                  "leading",
+                  "fields"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "loadDetail": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          },
+          "returnToWorkspace": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "summary",
+          "loadDetail"
+        ],
+        "definitions": {
+          "shared1": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "slots": [],
+      "description": "Read-only record panel on RecordDrawer; host drawer handover uses returnToWorkspace.",
+      "events": [
+        "onClose",
+        "onOpenPage",
+        "onAskRev",
+        "onOpenWorkspaceIssue"
+      ]
+    },
+    "RecordPreview": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "person",
+                  "client",
+                  "deal",
+                  "proposal",
+                  "project",
+                  "feature",
+                  "module",
+                  "task",
+                  "bug",
+                  "meeting",
+                  "doc"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string",
+                "description": "Canonical page link. Omit when the reader has no page to open."
+              },
+              "title": {
+                "type": "string"
+              },
+              "identifier": {
+                "type": "string"
+              },
+              "typeLabel": {
+                "type": "string",
+                "const": "Contact",
+                "description": "Contact is a person record presented as a client contact."
+              },
+              "leading": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "status"
+                      },
+                      "category": {
+                        "type": "string",
+                        "enum": [
+                          "todo",
+                          "in-progress",
+                          "done",
+                          "cancelled"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "category"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "avatar"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "src": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "icon"
+                      },
+                      "icon": {
+                        "type": "string",
+                        "enum": [
+                          "bell",
+                          "check",
+                          "chevron-down",
+                          "chevron-left",
+                          "chevron-right",
+                          "chevron-up",
+                          "circle-help",
+                          "clipboard",
+                          "file-text",
+                          "flag",
+                          "folder-kanban",
+                          "folder-open",
+                          "inbox",
+                          "info",
+                          "mail",
+                          "message-square",
+                          "minus",
+                          "octagon-alert",
+                          "pencil",
+                          "plus",
+                          "search",
+                          "settings",
+                          "sparkles",
+                          "trash-2",
+                          "user",
+                          "users",
+                          "x"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "icon"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "status": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "category"
+                ],
+                "additionalProperties": false
+              },
+              "context": {
+                "type": "string"
+              },
+              "metric": {
+                "$ref": "#/definitions/shared1"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/shared1"
+                }
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "title",
+              "leading",
+              "fields"
+            ],
+            "additionalProperties": false
+          },
+          "className": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "summary"
+        ],
+        "definitions": {
+          "shared1": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "slots": [],
+      "description": "Read-only preview body; every fact here must also be available in the record panel.",
+      "events": []
+    },
     "RecordPropertyBarEnd": {
       "props": {
         "type": "object",
@@ -18281,6 +19265,273 @@
       ],
       "description": "Inline property-bar group for progress or a compact summary, immediately after the chips.",
       "events": []
+    },
+    "RecordProvider": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "x-kit": "node"
+          },
+          "loadSummaries": {
+            "$ref": "#/definitions/shared1"
+          },
+          "loadDetail": {
+            "$ref": "#/definitions/shared1"
+          },
+          "canAskRev": {
+            "type": "boolean",
+            "description": "Whether the current reader can use Rev; controls the panel action.",
+            "default": true
+          },
+          "returnToWorkspace": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": false,
+            "description": "Used when a workspace's editable drawer hands its place to a read-only record."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "children",
+          "loadSummaries",
+          "loadDetail"
+        ],
+        "definitions": {
+          "shared1": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+          }
+        }
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "Supplies Kit record surfaces with app-owned loading and actions, and hosts one read-only peek.",
+      "events": [
+        "onOpenPage",
+        "onAskRev",
+        "onOpenWorkspaceIssue"
+      ]
+    },
+    "RecordRow": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "person",
+                  "client",
+                  "deal",
+                  "proposal",
+                  "project",
+                  "feature",
+                  "module",
+                  "task",
+                  "bug",
+                  "meeting",
+                  "doc"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string",
+                "description": "Canonical page link. Omit when the reader has no page to open."
+              },
+              "title": {
+                "type": "string"
+              },
+              "identifier": {
+                "type": "string"
+              },
+              "typeLabel": {
+                "type": "string",
+                "const": "Contact",
+                "description": "Contact is a person record presented as a client contact."
+              },
+              "leading": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "status"
+                      },
+                      "category": {
+                        "type": "string",
+                        "enum": [
+                          "todo",
+                          "in-progress",
+                          "done",
+                          "cancelled"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "category"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "avatar"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "src": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "icon"
+                      },
+                      "icon": {
+                        "type": "string",
+                        "enum": [
+                          "bell",
+                          "check",
+                          "chevron-down",
+                          "chevron-left",
+                          "chevron-right",
+                          "chevron-up",
+                          "circle-help",
+                          "clipboard",
+                          "file-text",
+                          "flag",
+                          "folder-kanban",
+                          "folder-open",
+                          "inbox",
+                          "info",
+                          "mail",
+                          "message-square",
+                          "minus",
+                          "octagon-alert",
+                          "pencil",
+                          "plus",
+                          "search",
+                          "settings",
+                          "sparkles",
+                          "trash-2",
+                          "user",
+                          "users",
+                          "x"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "icon"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "status": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "category"
+                ],
+                "additionalProperties": false
+              },
+              "context": {
+                "type": "string"
+              },
+              "metric": {
+                "$ref": "#/definitions/shared1"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/shared1"
+                }
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "title",
+              "leading",
+              "fields"
+            ],
+            "additionalProperties": false
+          },
+          "density": {
+            "type": "string",
+            "enum": [
+              "compact",
+              "default"
+            ],
+            "default": "compact"
+          },
+          "className": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "summary"
+        ],
+        "definitions": {
+          "shared1": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "slots": [],
+      "description": "A two-line record opener with a visible type word and full accessible name.",
+      "events": [
+        "onOpen"
+      ]
     },
     "RecordSection": {
       "props": {

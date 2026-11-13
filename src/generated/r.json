@@ -264,6 +264,12 @@
         "description": "Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month)."
       },
       {
+        "name": "hover-card",
+        "type": "registry:ui",
+        "title": "HoverCard",
+        "description": "A non-modal, hoverable rich preview beside a trigger."
+      },
+      {
         "name": "icon",
         "type": "registry:ui",
         "title": "Icon",
@@ -484,6 +490,12 @@
         "type": "registry:ui",
         "title": "RecordDrawer",
         "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots."
+      },
+      {
+        "name": "record-row",
+        "type": "registry:ui",
+        "title": "RecordRow",
+        "description": "A two-line record opener with a visible type word and full accessible name."
       },
       {
         "name": "record-section",
@@ -1874,6 +1886,33 @@
         "import": "import { GroupedBarChart } from \"@revido-llc/kit\";"
       }
     },
+    "hover-card": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "HoverCard",
+      "description": "A non-modal, hoverable rich preview beside a trigger.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "popover",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/hover-card.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/hover-card\nimport { HoverCard, RecordPreview } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <HoverCard trigger={<a href={href}>@Performance Optimization</a>} mention loaded={loaded}><RecordPreview summary={summary} /></HoverCard>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "overlays",
+        "status": "beta",
+        "docs": "/design/components/hover-card",
+        "import": "import { HoverCard } from \"@revido-llc/kit\";"
+      }
+    },
     "icon": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "icon",
@@ -2908,6 +2947,34 @@
         "status": "stable",
         "docs": "/design/components/record-drawer",
         "import": "import { RecordDrawer } from \"@revido-llc/kit\";"
+      }
+    },
+    "record-row": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "record-row",
+      "type": "registry:ui",
+      "title": "RecordRow",
+      "description": "A two-line record opener with a visible type word and full accessible name.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "work-item-row",
+        "record-drawer",
+        "hover-card"
+      ],
+      "files": [
+        {
+          "path": "components/record-row.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-row\nimport { RecordRow } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordRow summary={summary} density=\"compact\" onOpen={openRecord} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/record-row",
+        "import": "import { RecordRow } from \"@revido-llc/kit\";"
       }
     },
     "record-section": {

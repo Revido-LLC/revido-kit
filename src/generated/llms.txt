@@ -88,6 +88,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 - [ProjectCard](/design/components/project-card.md) [beta]: A project summary with optional status, context and metric.
 - [PropertyValue](/design/components/property-value.md): Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual.
 - [Prose](/design/components/prose.md) [beta]: Typography for rendered rich text in documents and conversation replies.
+- [RecordRow](/design/components/record-row.md) [beta]: A two-line record opener with a visible type word and full accessible name.
 - [ReviewRow](/design/components/review-row.md) [beta]: Source, prepared content and explicit action aligned in a responsive review row.
 - [StackedBarChart](/design/components/stacked-bar-chart.md) [beta]: One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month).
 - [StatCard](/design/components/stat-card.md): Labelled metric on a Card — pipeline totals, forecast, overdue counts.
@@ -117,6 +118,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 - [AttachmentPreview](/design/components/attachment-preview.md) [beta]: A focused dialog that previews app-supplied file content from a conversation attachment.
 - [ChatReactionPicker](/design/components/chat-reaction-picker.md) [beta]: Anchored quick emoji reactions and a searchable compact English/Dutch emoji collection.
 - [Dialog](/design/components/dialog.md): Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in.
+- [HoverCard](/design/components/hover-card.md) [beta]: A non-modal, hoverable rich preview beside a trigger.
 - [Menu](/design/components/menu.md): Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection.
 - [Peek](/design/components/peek.md): Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset.
 - [Popover](/design/components/popover.md): Floating panel anchored to a trigger for quick edits, pickers and previews.

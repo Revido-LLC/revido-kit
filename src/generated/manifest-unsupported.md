@@ -988,6 +988,13 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `defaultValue.start` — Unresolved generic T requires an app binding.
 - `defaultValue.end` — Unresolved generic T requires an app binding.
 
+## RecordCard
+
+- `summary.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onOpen.payload.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+
 ## RecordCommentStream
 
 - `items[].replies` — Recursive type requires a bounded app schema.
@@ -1016,6 +1023,50 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `primary.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
 - `cancel.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
 - `leading.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## RecordList
+
+- `results[].summary.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onOpen.payload.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## RecordPeek
+
+- `summary.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onClose` — Event handlers are not settable props; use component events/actions with an app binding.
+- `loadDetail` — Function/render prop requires application code; it is not a literal or binding.
+- `onOpenPage.payload.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onOpenPage` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onAskRev.payload.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onAskRev` — Event handlers are not settable props; use component events/actions with an app binding.
+- `returnToWorkspace.onBack` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenWorkspaceIssue.summary.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onOpenWorkspaceIssue.back` — Function/render prop requires application code; it is not a literal or binding.
+- `onOpenWorkspaceIssue` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## RecordPreview
+
+- `summary.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+
+## RecordProvider
+
+- `loadSummaries` — Function/render prop requires application code; it is not a literal or binding.
+- `loadDetail` — Function/render prop requires application code; it is not a literal or binding.
+- `onOpenPage.payload.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onOpenPage` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onAskRev.payload.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onAskRev` — Event handlers are not settable props; use component events/actions with an app binding.
+- `returnToWorkspace.onBack` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenWorkspaceIssue.summary.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onOpenWorkspaceIssue.back` — Function/render prop requires application code; it is not a literal or binding.
+- `onOpenWorkspaceIssue` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## RecordRow
+
+- `summary.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onOpen.payload.fields[].key` — DOM escape hatches and mounted references are not settable manifest props.
+- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
 
 ## RecordSection
 

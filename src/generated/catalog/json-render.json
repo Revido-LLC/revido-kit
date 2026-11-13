@@ -10825,6 +10825,15 @@
       "props": {
         "type": "object",
         "properties": {
+          "size": {
+            "type": "string",
+            "enum": [
+              "md",
+              "compact"
+            ],
+            "description": "`\"md\"` (32px, default) or `\"compact\"` (28px, `text-xs`), matching Select and SearchField.",
+            "default": "md"
+          },
           "children": {
             "x-kit": "node"
           },

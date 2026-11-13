@@ -9,7 +9,7 @@
 
 Single-line text input: a native `<input>` with every input prop and `ref`,
 so it works with react-hook-form `register`, `name`/form posts and Radix
-wrappers. 32px tall, 6px radius, cobalt focus halo; set `aria-invalid` for
+wrappers. 32px tall (`size="compact"`: 28px), 6px radius, cobalt focus halo; set `aria-invalid` for
 the error border.
 
 Pair it with Label (`htmlFor`) in existing forms. New forms should prefer
@@ -35,6 +35,7 @@ TextField (label, description and validation wired by React Aria).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `size` | `FieldSize` | `"md"` | `"md"` (32px, default) or `"compact"` (28px, `text-xs`), matching Select and SearchField. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
 
@@ -56,6 +57,14 @@ For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the er
 ```tsx
 <Label htmlFor="client">Client</Label>
 <Input id="client" {...register("client")} />
+```
+
+### Compact
+
+`size="compact"` is 28px for dense toolbars and filter rows; prefer it over `className="h-7"`.
+
+```tsx
+<Input size="compact" placeholder="Filter tasks" aria-label="Filter tasks" />
 ```
 
 ### States
@@ -108,6 +117,15 @@ Position an icon over the padding; prefer SearchField for real search.
 {
   "type": "object",
   "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "md",
+        "compact"
+      ],
+      "description": "`\"md\"` (32px, default) or `\"compact\"` (28px, `text-xs`), matching Select and SearchField.",
+      "default": "md"
+    },
     "children": {
       "x-kit": "node"
     },

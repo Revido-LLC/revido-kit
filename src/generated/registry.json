@@ -6525,7 +6525,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Single-line native text input: 32px, 6px radius, cobalt focus halo. TextField wraps it with label and validation.",
-      "docs": "Single-line text input: a native `<input>` with every input prop and `ref`,\nso it works with react-hook-form `register`, `name`/form posts and Radix\nwrappers. 32px tall, 6px radius, cobalt focus halo; set `aria-invalid` for\nthe error border.\n\nPair it with Label (`htmlFor`) in existing forms. New forms should prefer\nTextField (label, description and validation wired by React Aria).",
+      "docs": "Single-line text input: a native `<input>` with every input prop and `ref`,\nso it works with react-hook-form `register`, `name`/form posts and Radix\nwrappers. 32px tall (`size=\"compact\"`: 28px), 6px radius, cobalt focus halo; set `aria-invalid` for\nthe error border.\n\nPair it with Label (`htmlFor`) in existing forms. New forms should prefer\nTextField (label, description and validation wired by React Aria).",
       "whenToUse": [
         "New forms: TextField (label, description, error wired by React Aria).",
         "Existing react-hook-form / native forms: bare Input + Label with `htmlFor`."
@@ -6595,6 +6595,11 @@
           "code": "<Label htmlFor=\"client\">Client</Label>\n<Input id=\"client\" {...register(\"client\")} />"
         },
         {
+          "name": "Compact",
+          "description": "`size=\"compact\"` is 28px for dense toolbars and filter rows; prefer it over `className=\"h-7\"`.",
+          "code": "<Input size=\"compact\" placeholder=\"Filter tasks\" aria-label=\"Filter tasks\" />"
+        },
+        {
           "name": "States",
           "code": "<Input aria-invalid />\n<Input disabled />"
         },
@@ -6605,6 +6610,14 @@
         }
       ],
       "props": [
+        {
+          "name": "size",
+          "type": "FieldSize",
+          "required": false,
+          "default": "\"md\"",
+          "description": "`\"md\"` (32px, default) or `\"compact\"` (28px, `text-xs`), matching Select and SearchField.",
+          "source": "kit"
+        },
         {
           "name": "children",
           "type": "ReactNode",

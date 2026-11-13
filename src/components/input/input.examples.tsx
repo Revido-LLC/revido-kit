@@ -72,6 +72,17 @@ export const { meta, examples } = defineExamples(
 <Input id="client" {...register("client")} />`,
     },
     {
+      name: "Compact",
+      description: "`size=\"compact\"` is 28px for dense toolbars and filter rows; prefer it over `className=\"h-7\"`.",
+      render: () => (
+        <div className="flex w-72 flex-col gap-2">
+          <Input aria-label="Default" placeholder="Default (32px)" />
+          <Input size="compact" aria-label="Compact" placeholder="Compact (28px)" />
+        </div>
+      ),
+      code: `<Input size="compact" placeholder="Filter tasks" aria-label="Filter tasks" />`,
+    },
+    {
       name: "States",
       render: () => (
         <ExampleMatrix label="Input states" rows={["Placeholder", "Invalid", "Disabled"] as const} columns={["Input"] as const}

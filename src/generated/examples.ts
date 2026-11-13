@@ -70,6 +70,7 @@ import * as paginationExamples from "../components/pagination/pagination.example
 import * as peekExamples from "../components/peek/peek.examples";
 import * as popoverExamples from "../components/popover/popover.examples";
 import * as progressPillExamples from "../components/progress-pill/progress-pill.examples";
+import * as projectCardExamples from "../components/project-card/project-card.examples";
 import * as propertyEditorExamples from "../components/property/property-editor.examples";
 import * as propertyFieldExamples from "../components/property/property-field.examples";
 import * as propertyGridExamples from "../components/property/property-grid.examples";
@@ -194,6 +195,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "peek": peekExamples,
   "popover": popoverExamples,
   "progress-pill": progressPillExamples,
+  "project-card": projectCardExamples,
   "property-editor": propertyEditorExamples,
   "property-field": propertyFieldExamples,
   "property-grid": propertyGridExamples,

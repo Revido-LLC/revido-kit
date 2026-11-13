@@ -41,6 +41,7 @@
 | `showHeader` | `boolean` | `true` | Show the label and summary above the track. |
 | `showLegend` | `boolean` | `true` | Show a neutral-text legend with token swatches. |
 | `showMarkLabels` | `boolean` | `false` | Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend. A label that would overlap another at the current width is hidden (target first, then scale order); its tick stays, and every mark is still named in the tooltip, the legend (when shown) and accessible text. |
+| `showScaleLabels` | `boolean` | `false` | Show the formatted zero and maximum under the scale. Useful for percentages and thresholds. |
 | `size` | `"sm" \| "md"` | `"md"` | Fill thickness: sm = 4px, md = 8px. Hover targets remain 16px tall. |
 | `target` | `MeterMark` |  | Goal line. Percentages in the summary, tooltip and breakdown are measured against it, so they can exceed 100%. |
 | `tooltip` | `boolean` | `true` | Hover, keyboard and tap breakdown. |
@@ -50,6 +51,12 @@
 | `valueText` | `string` |  | Summary shared by the visible header and assistive technology. |
 
 ## Examples
+
+### Threshold with a percentage scale
+
+```tsx
+<Meter label="Operating margin" value={30} max={100} target={{ value: 12, label: "Hurdle" }} showMarkLabels showScaleLabels />
+```
 
 ### Single and stacked
 
@@ -214,6 +221,11 @@ Values above max and overflowing segment totals are rejected with RangeError; va
       "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, the legend (when shown) and accessible text.",
       "default": false
     },
+    "showScaleLabels": {
+      "type": "boolean",
+      "description": "Show the formatted zero and maximum under the scale. Useful for percentages and thresholds.",
+      "default": false
+    },
     "valueFormat": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
       "description": "Formats every number in the tooltip, legend and accessible text."
@@ -338,6 +350,7 @@ Values above max and overflowing segment totals are rejected with RangeError; va
 
 ## Candidates
 
+- `meter/threshold-with-a-percentage-scale` — Threshold with a percentage scale
 - `meter/single-and-stacked#upload` — Single and stacked
 - `meter/single-and-stacked#features` — Single and stacked
 - `meter/with-legend#delivery` — A legend with token swatches under the track. valueFormat (here euros) formats every number; build it from the Kit locale inside a component, e.g. `const euros = useAmountFormatter({ format: { style: "currency", currency: "EUR", maximumFractionDigits: 0 } })`.

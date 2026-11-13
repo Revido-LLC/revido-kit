@@ -4719,6 +4719,14 @@
           "source": "kit"
         },
         {
+          "name": "density",
+          "type": "\"compact\" | \"comfortable\"",
+          "required": false,
+          "default": "\"compact\"",
+          "description": "Add room for multi-line data and embedded meters.",
+          "source": "kit"
+        },
+        {
           "name": "emptyState",
           "type": "ReactNode",
           "required": false,
@@ -4936,6 +4944,14 @@
           "required": false,
           "default": "false",
           "description": "Pin headers inside the scroll area. Set a max height with scrollClassName.",
+          "source": "kit"
+        },
+        {
+          "name": "striped",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Alternate subtle row backgrounds to aid scanning long tables.",
           "source": "kit"
         },
         {
@@ -9187,6 +9203,10 @@
       "source": "src/components/meter/meter.examples.tsx",
       "examples": [
         {
+          "name": "Threshold with a percentage scale",
+          "code": "<Meter label=\"Operating margin\" value={30} max={100} target={{ value: 12, label: \"Hurdle\" }} showMarkLabels showScaleLabels />"
+        },
+        {
           "name": "Single and stacked",
           "code": "<Meter label=\"Upload\" value={65} valueText=\"13 of 20 files\" />\n<Meter label=\"Features\" value={6} max={26} segments={[\n  { id: \"deployed\", label: \"Deployed\", value: 4, tone: \"success\" },\n  { id: \"claimed\", label: \"Claimed\", value: 2, tone: \"warning\" },\n  { id: \"in-progress\", label: \"In progress\", value: 15, tone: \"info\" },\n]} showLegend={false} />"
         },
@@ -9303,6 +9323,14 @@
           "required": false,
           "default": "false",
           "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, the legend (when shown) and accessible text.",
+          "source": "kit"
+        },
+        {
+          "name": "showScaleLabels",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Show the formatted zero and maximum under the scale. Useful for percentages and thresholds.",
           "source": "kit"
         },
         {
@@ -11244,6 +11272,111 @@
           "default": "\"outline\"",
           "description": "Bordered bar chip, or a chip-less ghost track inside a rail value.",
           "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "project-card",
+      "component": "ProjectCard",
+      "category": "data-display",
+      "status": "beta",
+      "description": "A project summary with optional status, context and metric.",
+      "docs": "Summarise a project in an overview or list. Supply explicit status rather than\ninferring health, and use a normal Card for content unrelated to a project.\nActions should be real links or buttons supplied in the surrounding layout.",
+      "whenToUse": [
+        "Show project summaries or metrics in a grid."
+      ],
+      "whenNotToUse": [
+        "For a generic metric, use StatCard; for unrelated content use Card."
+      ],
+      "keyboard": [],
+      "tokens": [
+        "card",
+        "border",
+        "radius-card"
+      ],
+      "related": [
+        "Card",
+        "StatCard",
+        "Badge"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "size": {
+          "type": "select",
+          "options": [
+            "compact",
+            "standard"
+          ],
+          "default": "standard"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/project-card/project-card.examples.tsx",
+      "examples": [
+        {
+          "name": "Project metrics",
+          "code": "<ProjectCard size=\"compact\" title=\"Client portal\" metric={{ label: \"Labour cost\", value: \"$6,043\" }} />"
+        },
+        {
+          "name": "Project context",
+          "code": "<ProjectCard title=\"Website\" subtitle=\"Revido\" status={<Badge tone=\"success\">On track</Badge>}>Delivery team: 4 people</ProjectCard>"
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Secondary context such as team members or a progress indicator.",
+          "source": "kit"
+        },
+        {
+          "name": "leading",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional project icon, avatar or colour marker supplied by the caller.",
+          "source": "kit"
+        },
+        {
+          "name": "metric",
+          "type": "{ label: ReactNode; value: ReactNode; detail?: ReactNode; }",
+          "required": false,
+          "description": "Descriptive label and formatted value; no currency assumptions are made.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"compact\" | \"standard\"",
+          "required": false,
+          "default": "\"standard\"",
+          "description": "Compact is useful in metric grids; standard gives details more breathing room.",
+          "source": "kit"
+        },
+        {
+          "name": "status",
+          "type": "ReactNode",
+          "required": false,
+          "description": "A Badge or another concise status indicator, when explicitly known.",
+          "source": "kit"
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "dom"
         }
       ]
     },
@@ -16420,6 +16553,13 @@
           "required": false,
           "default": "0",
           "description": "Delay before closing, ms. Default 0.",
+          "source": "kit"
+        },
+        {
+          "name": "crossOffset",
+          "type": "number",
+          "required": false,
+          "description": "Shift the tooltip along the trigger's cross axis, in CSS pixels.",
           "source": "kit"
         },
         {

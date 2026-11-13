@@ -414,6 +414,12 @@
         "description": "Compact tabular percentage and progress track with detail available on hover or focus."
       },
       {
+        "name": "project-card",
+        "type": "registry:ui",
+        "title": "ProjectCard",
+        "description": "A project summary with optional status, context and metric."
+      },
+      {
         "name": "property-editor",
         "type": "registry:ui",
         "title": "PropertyEditor",
@@ -2275,7 +2281,7 @@
         {
           "path": "components/meter.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/meter\nimport { Meter } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Meter label=\"Upload\" value={65} valueText=\"13 of 20 files\" />\n    <Meter label=\"Features\" value={6} max={26} segments={[\n      { id: \"deployed\", label: \"Deployed\", value: 4, tone: \"success\" },\n      { id: \"claimed\", label: \"Claimed\", value: 2, tone: \"warning\" },\n      { id: \"in-progress\", label: \"In progress\", value: 15, tone: \"info\" },\n    ]} showLegend={false} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/meter\nimport { Meter } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Meter label=\"Operating margin\" value={30} max={100} target={{ value: 12, label: \"Hurdle\" }} showMarkLabels showScaleLabels />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2566,6 +2572,34 @@
         "status": "stable",
         "docs": "/design/components/progress-pill",
         "import": "import { ProgressPill } from \"@revido-llc/kit\";"
+      }
+    },
+    "project-card": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "project-card",
+      "type": "registry:ui",
+      "title": "ProjectCard",
+      "description": "A project summary with optional status, context and metric.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "card",
+        "stat-card",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "components/project-card.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/project-card\nimport { ProjectCard } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ProjectCard size=\"compact\" title=\"Client portal\" metric={{ label: \"Labour cost\", value: \"$6,043\" }} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/project-card",
+        "import": "import { ProjectCard } from \"@revido-llc/kit\";"
       }
     },
     "property-editor": {

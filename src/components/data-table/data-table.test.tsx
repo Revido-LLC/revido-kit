@@ -22,6 +22,16 @@ const DATA: Row[] = [
 ];
 
 describe("DataTable", () => {
+  it("supports readable striped rows without losing sticky cells", () => {
+    render(<DataTable aria-label="People" data={DATA} columns={columns} density="comfortable" striped stickyFirstColumn selectable />);
+    const first = screen.getByRole("rowheader", { name: "Ada" });
+    const second = screen.getByRole("rowheader", { name: "Grace" });
+    expect(first.closest("tr")).toHaveClass("h-12");
+    expect(first.closest("tr")).not.toHaveAttribute("data-striped");
+    expect(second.closest("tr")).toHaveAttribute("data-striped", "true");
+    expect(second).toHaveClass("sticky", "before:bg-muted/30");
+    expect(within(second.closest("tr")!).getByRole("checkbox")).toBeEnabled();
+  });
   it("forwards row press modifiers and the row element without changing row-only actions", () => {
     const onRowPress = vi.fn();
     render(<DataTable aria-label="People" data={DATA} columns={columns} onRowPress={onRowPress} />);

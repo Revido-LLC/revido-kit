@@ -5558,6 +5558,20 @@
             "description": "Plural noun in the range summary.",
             "default": "rows"
           },
+          "density": {
+            "type": "string",
+            "enum": [
+              "compact",
+              "comfortable"
+            ],
+            "description": "Add room for multi-line data and embedded meters.",
+            "default": "compact"
+          },
+          "striped": {
+            "type": "boolean",
+            "description": "Alternate subtle row backgrounds to aid scanning long tables.",
+            "default": false
+          },
           "stickyFirstColumn": {
             "type": "boolean",
             "description": "Pin the first data column and any selection column during horizontal scroll.",
@@ -14072,6 +14086,11 @@
             "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, the legend (when shown) and accessible text.",
             "default": false
           },
+          "showScaleLabels": {
+            "type": "boolean",
+            "description": "Show the formatted zero and maximum under the scale. Useful for percentages and thresholds.",
+            "default": false
+          },
           "valueFormat": {
             "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
             "description": "Formats every number in the tooltip, legend and accessible text."
@@ -16288,6 +16307,80 @@
         "detail"
       ],
       "description": "Compact tabular percentage and progress track with detail available on hover or focus.",
+      "events": []
+    },
+    "ProjectCard": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "x-kit": "node"
+          },
+          "subtitle": {
+            "x-kit": "node"
+          },
+          "status": {
+            "x-kit": "node",
+            "description": "A Badge or another concise status indicator, when explicitly known."
+          },
+          "leading": {
+            "x-kit": "node",
+            "description": "Optional project icon, avatar or colour marker supplied by the caller."
+          },
+          "metric": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "x-kit": "node"
+              },
+              "value": {
+                "x-kit": "node"
+              },
+              "detail": {
+                "x-kit": "node"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false,
+            "description": "Descriptive label and formatted value; no currency assumptions are made."
+          },
+          "children": {
+            "x-kit": "node",
+            "description": "Secondary context such as team members or a progress indicator."
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "compact",
+              "standard"
+            ],
+            "description": "Compact is useful in metric grids; standard gives details more breathing room.",
+            "default": "standard"
+          },
+          "className": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "title"
+        ]
+      },
+      "slots": [
+        "title",
+        "subtitle",
+        "status",
+        "leading",
+        "default"
+      ],
+      "description": "A project summary with optional status, context and metric.",
       "events": []
     },
     "PropertyEditor": {
@@ -22683,6 +22776,10 @@
             ],
             "description": "Default `top`.",
             "default": "top"
+          },
+          "crossOffset": {
+            "type": "number",
+            "description": "Shift the tooltip along the trigger's cross axis, in CSS pixels."
           },
           "delay": {
             "type": "number",
@@ -31841,6 +31938,31 @@
       }
     },
     {
+      "id": "meter/threshold-with-a-percentage-scale",
+      "description": "Threshold with a percentage scale",
+      "spec": {
+        "kitVersion": "0.4.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "Meter",
+            "props": {
+              "label": "Operating margin",
+              "value": 30,
+              "max": 100,
+              "target": {
+                "value": 12,
+                "label": "Hurdle"
+              },
+              "showMarkLabels": true,
+              "showScaleLabels": true
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "meter/single-and-stacked#upload",
       "description": "Single and stacked",
       "spec": {
@@ -33406,6 +33528,28 @@
               "value": 42,
               "valueText": "42% of planned SP",
               "tooltip": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "project-card/project-metrics",
+      "description": "Project metrics",
+      "spec": {
+        "kitVersion": "0.4.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "ProjectCard",
+            "props": {
+              "size": "compact",
+              "title": "Client portal",
+              "metric": {
+                "label": "Labour cost",
+                "value": "$6,043"
+              }
             }
           }
         }

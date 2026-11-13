@@ -67,6 +67,7 @@ import { Meter } from "../components/meter/meter";
 import { ContextMeter } from "../components/context-meter/context-meter";
 import { ModelPicker } from "../components/model-picker/model-picker";
 import { NumberField } from "../components/number-field/number-field";
+import { ProjectCard } from "../components/project-card/project-card";
 import { OptionItemContent, OptionLeadingContent, PriorityIcon } from "../components/option/option-item-content";
 import { PageBar } from "../components/page/page-bar";
 import { PageProvider } from "../components/page/page-context";
@@ -161,7 +162,7 @@ export const componentMap: ComponentMap = Object.freeze({
   SheetDescription, SheetFooter, SheetHeader, SheetTitle, Sidebar,
   SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem,
   SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, Skeleton,
-  Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup,
+  Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,
   StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
   TabList, TabPanel, Tabs, TextField, Textarea,
   CommandTrigger, MessagePreview, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,

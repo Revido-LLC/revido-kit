@@ -7,6 +7,7 @@ import { mergeProps, useFocusRing, useLocale, usePress } from "react-aria";
 import { cn } from "../../lib/cn";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 import { Tooltip } from "../tooltip/tooltip";
+import { meterTooltipOffset } from "./meter-tooltip-offset";
 
 /** Fixed semantic or chart token for a segment; assign by meaning, never by index. */
 export type MeterTone = "neutral" | "primary" | "success" | "warning" | "danger" | "info" | "chart-1" | "chart-2" | "chart-3" | "chart-4" | "chart-5";
@@ -58,6 +59,8 @@ export interface MeterProps extends Omit<HTMLAttributes<HTMLDivElement>, "childr
    * and every mark is still named in the tooltip, the legend (when shown) and accessible text. @default false
    */
   showMarkLabels?: boolean;
+  /** Show the formatted zero and maximum under the scale. Useful for percentages and thresholds. @default false */
+  showScaleLabels?: boolean;
   /** Formats every number in the tooltip, legend and accessible text. @default KitProvider locale number format, up to 6 fraction digits */
   valueFormat?: (value: number) => string;
   /** Name of the unfilled part; "Remaining" when `target` is set. @default "Not started" */
@@ -150,13 +153,15 @@ const sameKeys = (a: ReadonlySet<string>, b: ReadonlySet<string>) => a.size === 
  */
 const defaultValueOfLabel = (value: string, total: string) => `${value} of ${total}`;
 
-export function Meter({ label, value, max, target, markers, showMarkLabels = false, valueFormat, remainderLabel, projectedLabel: projectedLabelMessageOverride, valueOfLabel = defaultValueOfLabel, valueText, segments, showLegend = true, details, trailing, size = "md", showHeader = true, tooltip = true, className, ref, ...domProps }: MeterProps) {
+export function Meter({ label, value, max, target, markers, showMarkLabels = false, showScaleLabels = false, valueFormat, remainderLabel, projectedLabel: projectedLabelMessageOverride, valueOfLabel = defaultValueOfLabel, valueText, segments, showLegend = true, details, trailing, size = "md", showHeader = true, tooltip = true, className, ref, ...domProps }: MeterProps) {
   const t = useKitMessages();
   const projectedLabel = projectedLabelMessageOverride === undefined ? t("projected") : projectedLabelMessageOverride;
   const { focusProps, isFocusVisible } = useFocusRing();
   const { pressProps, isPressed } = usePress({ isDisabled: !tooltip, preventFocusOnPress: true });
   const [isOpen, setOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const [barWidth, setBarWidth] = useState(0);
   const focused = useRef(false);
   const hovered = useRef(false);
   const tapped = useRef<string | null>(null);
@@ -213,8 +218,19 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
   ];
   const active = targets.find((segment) => segment.key === activeId);
   const content = active ? active.tip : accessibleText;
+  const tooltipOffset = meterTooltipOffset(targets, activeId, scaleMax, barWidth);
   const cancelTouch = () => { tapped.current = null; tapOpen.current = undefined; touchInteraction.current = false; setActiveId(null); setOpen(tooltip && focused.current); };
   const thickness = size === "sm" ? "h-1" : "h-2";
+  useIsomorphicLayoutEffect(() => {
+    const element = barRef.current;
+    if (!element) return;
+    const measure = () => setBarWidth(element.getBoundingClientRect().width);
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [tooltip]);
   useIsomorphicLayoutEffect(() => {
     const container = markLabels.current;
     if (!container) { setCollidingLabels(NO_COLLISIONS); return; }
@@ -230,7 +246,7 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
     for (const labelElement of container.querySelectorAll("[data-meter-mark-label]")) observer.observe(labelElement);
     return () => observer.disconnect();
   }, [showMarkLabels, markLayout, scaleMax]);
-  const bar = <ProgressBar
+  const bar = <ProgressBar ref={barRef}
     value={value} minValue={0} maxValue={scaleMax} valueLabel={accessibleText} aria-label={label}
     data-slot="meter-bar"
     render={(domProps) => <div {...mergeProps(domProps, focusProps, pressProps, {
@@ -299,7 +315,7 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
       <span className="min-w-0 wrap-anywhere whitespace-normal text-foreground-tertiary">{label}</span>
       <span className="min-w-0 wrap-anywhere whitespace-normal tabular-nums text-foreground">{summary}</span>
     </div>}
-    {tooltip ? <Tooltip content={content} className="pointer-events-none wrap-anywhere" isOpen={isOpen} onOpenChange={(open) => { if (!open || !touchInteraction.current) setOpen(open); }}><Focusable>{bar}</Focusable></Tooltip> : bar}
+    {tooltip ? <Tooltip content={content} crossOffset={tooltipOffset} className="pointer-events-none wrap-anywhere" isOpen={isOpen} onOpenChange={(open) => { if (!open || !touchInteraction.current) setOpen(open); }}><Focusable>{bar}</Focusable></Tooltip> : bar}
     {showMarkLabels && marks.length > 0 && <div ref={markLabels} aria-hidden data-slot="meter-mark-labels" className="relative h-4 text-2xs">
       {marks.map((mark) => {
         const at = mark.value / scaleMax * 100;
@@ -310,6 +326,7 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
           className={cn("absolute top-0 whitespace-nowrap tabular-nums", mark === target ? "text-foreground" : "text-foreground-tertiary", at >= 90 ? "-translate-x-full" : at > 10 && "-translate-x-1/2", collides && "invisible")} style={{ left: `${at}%` }}>{mark.label}</span>;
       })}
     </div>}
+    {showScaleLabels && <div aria-hidden data-slot="meter-scale-labels" className="flex justify-between text-2xs tabular-nums text-foreground-tertiary"><span>{number(0)}</span><span>{number(scaleMax)}</span></div>}
     {segments && showLegend && <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-foreground-tertiary">
       {parts.map((segment) => <li key={segment.id} className="inline-flex min-w-0 items-center gap-1.5">
         <span aria-hidden className={cn("size-2 shrink-0 rounded-pill", isProjected(segment) ? PROJECTED_FILLS[segment.tone] : FILLS[segment.tone])} />

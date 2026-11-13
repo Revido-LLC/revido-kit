@@ -38,6 +38,7 @@ or interactive content — tooltips are invisible on touch; use a `Popover`.
 | `content` (required) | `ReactNode` |  | Short label shown in the tooltip. |
 | `className` | `string` |  |  |
 | `closeDelay` | `number` | `0` | Delay before closing, ms. Default 0. |
+| `crossOffset` | `number` |  | Shift the tooltip along the trigger's cross axis, in CSS pixels. |
 | `defaultOpen` | `boolean` |  |  |
 | `delay` | `number` | `500` | Hover delay before opening, ms. Default 500 (keyboard focus opens immediately). |
 | `isDisabled` | `boolean` |  |  |
@@ -152,6 +153,10 @@ Text becomes focusable without an action role. Native or router links must forwa
       ],
       "description": "Default `top`.",
       "default": "top"
+    },
+    "crossOffset": {
+      "type": "number",
+      "description": "Shift the tooltip along the trigger's cross axis, in CSS pixels."
     },
     "delay": {
       "type": "number",

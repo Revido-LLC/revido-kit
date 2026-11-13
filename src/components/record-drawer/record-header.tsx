@@ -11,6 +11,11 @@ import { toast } from "../toast/toast";
 import { Tooltip } from "../tooltip/tooltip";
 import type { RecordAction, RecordDrawerProps } from "./record-drawer";
 
+// Narrow layout: breadcrumb takes its own row and every action moves into the menu.
+// Below the default drawer's smallest header (560px drawer minus its 2px border) so
+// it always keeps one row; at or above the sm drawer's max (480px) so sm always stacks.
+const NARROW_HEADER_WIDTH = 480;
+
 function HeaderAction({ action }: { action: RecordAction }) {
   const reasonId = useId();
   return <>
@@ -36,7 +41,7 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
   useEffect(() => {
     if (!headerRef.current || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(([entry]) => {
-      if (entry && entry.contentRect.width > 0) setNarrow(entry.contentRect.width < 560);
+      if (entry && entry.contentRect.width > 0) setNarrow(entry.contentRect.width < NARROW_HEADER_WIDTH);
     });
     observer.observe(headerRef.current);
     return () => observer.disconnect();

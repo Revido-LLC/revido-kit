@@ -32,7 +32,7 @@ use TypingIndicator before the assistant has begun a reply.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | The message content: text, tables, cards, work steps. Blocks stack with a small gap. |
 | `from` (required) | `"user" \| "assistant"` |  | Who wrote it. `user`: a raised right-aligned card. `assistant`: full width on the left. |
-| `actions` | `ReactNode` |  | Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus; shown in the normal meta row on touch. |
+| `actions` | `ReactNode` |  | Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus; shown in the normal meta row on touch, including with `meta="floating"` (which disables the touch hold menu). |
 | `attachments` | `readonly AttachmentItem[]` |  | Read-only files belonging to this turn. |
 | `attachmentsLabel` | `string` | `"Attachments"` | Accessible name for the sent file row. Pass a translation for non-English UIs. |
 | `attachmentTypeLabel` | `((item: AttachmentItem) => string)` | `derived from MIME type and extension` | File kind shown on sent cards. Pass a translation for non-English UIs. |
@@ -45,7 +45,7 @@ use TypingIndicator before the assistant has begun a reply.
 | `failedLabel` | `string` | `"This response did not finish. Review what was saved before retrying."` | Status line of a failed message. Pass a translation for non-English UIs. |
 | `hideTimeRow` | `boolean` | `false` | Suppress the repeated time in a grouped turn. Copy and model remain available. |
 | `identity` | `"shown" \| "hidden" \| "inline"` | `"shown"` | Show the assistant mark and visible author, or start its body flush left. Ignored for user messages. |
-| `meta` | `"shown" \| "floating"` | `"shown"` | `floating` places meta at the top end without moving content. On touch, a 500 ms hold opens Copy and model in a menu. |
+| `meta` | `"shown" \| "floating"` | `"shown"` | `floating` places meta at the top end without moving content. On touch, a 500 ms hold opens Copy and model in a menu unless `actions` is supplied; then the meta row stays in normal flow so custom actions remain reachable. |
 | `model` | `string` |  | Short display name of the model that wrote this message; keep the full name in the supplied action if needed. |
 | `moreAttachmentsLabel` | `((count: number) => string)` | `` (count) => `+${count} more` `` | Label for files beyond the first four. Pass a translation for non-English UIs. |
 | `now` | `Date` | `new Date()` | The current time, for deciding "today" and for tests. |
@@ -199,7 +199,7 @@ A model notice splits one uninterrupted answer into two copyable groups with the
         "shown",
         "floating"
       ],
-      "description": "`floating` places meta at the top end without moving content. On touch, a 500 ms hold opens Copy and model in a menu.",
+      "description": "`floating` places meta at the top end without moving content. On touch, a 500 ms hold opens Copy and model in a menu unless `actions` is supplied; then the meta row stays in normal flow so custom actions remain reachable.",
       "default": "shown"
     },
     "hideTimeRow": {
@@ -259,7 +259,7 @@ A model notice splits one uninterrupted answer into two copyable groups with the
     },
     "actions": {
       "x-kit": "node",
-      "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus; shown in the normal meta row on touch."
+      "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus; shown in the normal meta row on touch, including with `meta=\"floating\"` (which disables the touch hold menu)."
     },
     "copyText": {
       "anyOf": [

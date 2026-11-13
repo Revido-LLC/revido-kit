@@ -8997,7 +8997,7 @@
           "name": "actions",
           "type": "ReactNode",
           "required": false,
-          "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus; shown in the normal meta row on touch.",
+          "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus; shown in the normal meta row on touch, including with `meta=\"floating\"` (which disables the touch hold menu).",
           "source": "kit"
         },
         {
@@ -9098,7 +9098,7 @@
           "type": "\"shown\" | \"floating\"",
           "required": false,
           "default": "\"shown\"",
-          "description": "`floating` places meta at the top end without moving content. On touch, a 500 ms hold opens Copy and model in a menu.",
+          "description": "`floating` places meta at the top end without moving content. On touch, a 500 ms hold opens Copy and model in a menu unless `actions` is supplied; then the meta row stays in normal flow so custom actions remain reachable.",
           "source": "kit"
         },
         {

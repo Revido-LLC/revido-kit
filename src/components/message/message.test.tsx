@@ -8,6 +8,7 @@ const clipboardDescriptor = Object.getOwnPropertyDescriptor(navigator, "clipboar
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
+  vi.restoreAllMocks();
   if (clipboardDescriptor) Object.defineProperty(navigator, "clipboard", clipboardDescriptor);
   else Reflect.deleteProperty(navigator, "clipboard");
 });
@@ -29,6 +30,39 @@ describe("Message", () => {
     expect(meta).not.toHaveClass("pointer-coarse:opacity-100", "pointer-coarse:static");
     expect(screen.getByText("From Slack")).toBeVisible();
     expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
+  });
+
+  it("registers window hold listeners only during a touch hold and removes them on release", () => {
+    const addListener = vi.spyOn(window, "addEventListener");
+    const removeListener = vi.spyOn(window, "removeEventListener");
+    render(<Message from="assistant" meta="floating" model="Claude Sonnet 5">This answer</Message>);
+    const holdEvents = ["pointermove", "pointerup", "pointercancel", "scroll"];
+    const holdCalls = (spy: typeof addListener) => spy.mock.calls.filter(([type]) => holdEvents.includes(type));
+    expect(holdCalls(addListener)).toEqual([]);
+
+    const article = screen.getByRole("article");
+    fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
+    expect(holdCalls(addListener).map(([type]) => type)).toEqual(holdEvents);
+    fireEvent.pointerUp(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
+    expect(holdCalls(removeListener)).toEqual(holdCalls(addListener));
+  });
+
+  it("keeps floating custom actions in the touch meta row without a long-press menu", () => {
+    vi.useFakeTimers();
+    const { container } = render(<Message from="assistant" meta="floating" model="Claude Sonnet 5" copyText="This answer" actions={<button type="button">Retry</button>}>This answer</Message>);
+    const meta = container.querySelector('[data-slot="message-meta"]')!;
+    expect(meta).toHaveClass("pointer-coarse:static", "pointer-coarse:opacity-100", "pointer-coarse:pointer-events-auto");
+    expect(within(meta as HTMLElement).getByRole("button", { name: "Retry" })).toBeInTheDocument();
+    expect(within(meta as HTMLElement).getByRole("button", { name: "Copy" })).toBeInTheDocument();
+    fireEvent.pointerDown(screen.getByRole("article"), { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
+    act(() => { vi.advanceTimersByTime(500); });
+    expect(screen.queryByRole("menu")).toBeNull();
+  });
+
+  it("keeps an actions-only floating message reachable on touch", () => {
+    const { container } = render(<Message from="assistant" meta="floating" actions={<button type="button">Retry</button>}>This answer</Message>);
+    expect(container.querySelector('[data-slot="message-meta"]')).toHaveClass("pointer-coarse:static", "pointer-coarse:opacity-100");
+    expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
   });
 
   it("opens a message menu after a 500 ms touch hold and shares Copy feedback", async () => {
@@ -60,6 +94,18 @@ describe("Message", () => {
     fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 2, clientX: 20, clientY: 30 });
     fireEvent.scroll(window);
     act(() => { vi.advanceTimersByTime(500); });
+    expect(screen.queryByRole("menu")).toBeNull();
+  });
+
+  it("removes hold listeners when the menu opens and closes the menu on scroll", () => {
+    vi.useFakeTimers();
+    const removeListener = vi.spyOn(window, "removeEventListener");
+    render(<Message from="assistant" meta="floating" model="Claude Sonnet 5">This answer</Message>);
+    fireEvent.pointerDown(screen.getByRole("article"), { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
+    act(() => { vi.advanceTimersByTime(500); });
+    expect(removeListener.mock.calls.map(([type]) => type)).toEqual(expect.arrayContaining(["pointermove", "pointerup", "pointercancel", "scroll"]));
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    fireEvent.scroll(window);
     expect(screen.queryByRole("menu")).toBeNull();
   });
 

@@ -148,6 +148,17 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 - [Disclosure](/design/components/disclosure.md): Collapsible record section with a count chip, independent add and header actions, and placement-based emptiness; empty lists start collapsed.
 - [KanbanBoard](/design/components/kanban-board.md): Horizontally scrolling workflow lanes. Nest KanbanColumn with name/count and WorkItemKanbanCard with title inside KanbanBoard; use Page bleed fill when the board owns page scrolling.
 - [Page](/design/components/page.md): The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.
+- [PageHeader](/design/components/page-header.md) [beta]: Declares the page: its title, count and page actions.
+
+Inside a `PageProvider` + `PageBar` shell it renders nothing of its own: the
+title becomes the bar's h1; from `md` the actions are labelled buttons on the
+right of the bar (secondary first, primary last); below `md` the primary
+action becomes a "+" after app controls and the secondary ones join the far-end ⋯ menu —
+no extra row. Only custom `children` actions still take a row below `md`.
+The innermost PageHeader wins (a layout's header under a page's header).
+
+Without a PageProvider (simple apps, client portals) it renders a classic
+header: h1 + count on the left, actions on the right.
 - [PropertyGrid](/design/components/property-grid.md): One or two tightly spaced columns of record property fields with spanning rows.
 - [RecordSection](/design/components/record-section.md): Collapsible child lists or compact property groups in a RecordDrawer.
 Lists pass count (including zero) and addAction for a consistent header and

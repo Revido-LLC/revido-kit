@@ -329,6 +329,14 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `scrollContainer` — React refs point to mounted objects; wire them in the app.
 
+## ConversationOutlineButton
+
+- `scrollContainer` — React refs point to mounted objects; wire them in the app.
+
+## ConversationOutlineMenu
+
+- `scrollContainer` — React refs point to mounted objects; wire them in the app.
+
 ## CountChip
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
@@ -810,6 +818,13 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 - `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
 
+## MessageGroup
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `copyText` — Function/render prop requires application code; it is not a literal or binding.
+- `copyTexts[]` — Function/render prop requires application code; it is not a literal or binding.
+
 ## MessageMark
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
@@ -873,6 +888,13 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 
 - `primaryAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
 - `secondaryActions[].onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `overflowActions[].onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+
+## PageHeader
+
+- `primaryAction.onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `secondaryActions[].onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `overflowActions[].onPress` — Event handlers are not settable props; use component events/actions with an app binding.
 
 ## Pagination
 

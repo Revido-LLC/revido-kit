@@ -1,2 +1,2 @@
 export { Conversation, type ConversationProps } from "./conversation";
-export { ConversationOutline, type ConversationOutlineItem, type ConversationOutlineProps } from "./conversation-outline";
+export { ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, type ConversationOutlineItem, type ConversationOutlineProps, type ConversationOutlineControlProps } from "./conversation-outline";

@@ -9,7 +9,7 @@ export const { meta, examples } = defineExamples(
     description: "An assistant mark and three quiet dots before the first words of a reply.",
     whenToUse: ["Show that the assistant is preparing a reply before any message text appears."],
     whenNotToUse: ["Once the assistant reports what it is doing, use WorkSteps.", "For page loading, use Skeleton."],
-    tokens: ["muted", "secondary", "foreground-tertiary", "radius-pill"],
+    tokens: ["muted", "primary-subtle", "primary-text", "duration-ambient", "foreground-tertiary", "radius-pill"],
     related: ["Message", "WorkSteps", "Spinner"],
     preview: () => <TypingIndicator />,
     controls: { label: { type: "text", default: "Assistant is responding" } },
@@ -33,6 +33,12 @@ export const { meta, examples } = defineExamples(
       description: "Translate the status text for the UI locale.",
       render: () => <TypingIndicator label="Assistent antwoordt" />,
       code: `<TypingIndicator label="Assistent antwoordt" />`,
+    },
+    {
+      name: "Rev working and reduced motion",
+      description: "The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.",
+      render: () => <div className="flex flex-col gap-4"><TypingIndicator busy label="Rev is responding" /><div className="[&_[data-slot=message-mark-ring]]:animate-none"><TypingIndicator busy label="Rev is responding, reduced motion" /></div></div>,
+      code: `<TypingIndicator busy label="Rev is responding" />`,
     },
   ],
 );

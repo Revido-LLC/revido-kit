@@ -394,6 +394,12 @@
       "description": "The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content."
     },
     {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "PageHeader",
+      "description": "Page title, accessory and actions registered in the shell bar; the overflow draft keeps one menu at every width."
+    },
+    {
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",

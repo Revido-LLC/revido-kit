@@ -24,6 +24,8 @@ export const kitMessageKeys = [
   "Reply",
   "More message actions",
   "Message actions",
+  "Copy answer",
+  "Your questions",
   "Editing message",
   "Replying to {sender}",
   "Photo",

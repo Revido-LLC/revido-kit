@@ -25,6 +25,7 @@ The Kit does not parse Markdown or sanitise HTML. Pass React children, or HTML y
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `density` | `"default" \| "compact"` | `"default"` | `default` is document scale, the same as the Kit editor. `compact` is conversation scale: headings step down so a reply never outshouts the page title. |
+| `lead` | `boolean` | `false` | Enlarge the first direct child paragraph of a final answer. Apply only when the consuming transcript identifies that message as its final answer. |
 | `measure` | `"full" \| "readable"` | `"full"` | `readable` limits line length to about 65 characters; use it for assistant replies on wide pages. `full` keeps the available width. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
@@ -41,7 +42,7 @@ Document scale for headings, links, inline code, lists and quotations.
 
 ### Conversation reply
 
-Compact headings keep a reply subordinate to the page title.
+A final answer starts with a lead, then a heading, list and framed five-column module table in the conversation body.
 
 ```tsx
 <Prose density="compact"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Ada</td></tr></tbody></table></Prose>
@@ -63,13 +64,21 @@ Use DOM HTML props only with content sanitised before it reaches Prose.
 <Prose dangerouslySetInnerHTML={{ __html: sanitisedHtml }} />
 ```
 
+### Wide six-column reply table
+
+A six-column table wraps cells inside the body frame; the page itself does not gain horizontal scroll.
+
+```tsx
+<Prose density="compact" measure="full"><p>Six signals for the current module review:</p><table>{rows}</table></Prose>
+```
+
 ## Tokens
 
 - `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
-- `--muted` — Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
+- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--radius-card` — Cards and panels. (0.5rem)
 
 ## Related
@@ -109,6 +118,11 @@ Use DOM HTML props only with content sanitised before it reaches Prose.
       ],
       "description": "`readable` limits line length to about 65 characters; use it for assistant replies on wide pages. `full` keeps the available width.",
       "default": "full"
+    },
+    "lead": {
+      "type": "boolean",
+      "description": "Enlarge the first direct child paragraph of a final answer. Apply only when the consuming transcript identifies that message as its final answer.",
+      "default": false
     },
     "children": {
       "x-kit": "node"

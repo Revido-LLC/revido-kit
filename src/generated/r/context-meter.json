@@ -16,7 +16,7 @@
     {
       "path": "components/context-meter.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/context-meter\nimport { ContextMeter } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ContextMeter value={12} label=\"21k left\" accessibleLabel=\"Context used\" tooltipText=\"3k used of 24k\" />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/context-meter\nimport { ContextMeter } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ContextMeter value={12} label=\"21k left\" showLabel=\"from-warning\" accessibleLabel=\"Context used\" tooltipText=\"3k used of 24k\" />\n  );\n}\n"
     }
   ],
   "meta": {

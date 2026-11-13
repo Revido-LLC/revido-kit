@@ -65,6 +65,14 @@ Use a short greeting when prompts would repeat nearby actions.
 <ConversationEmpty title="Start a conversation" description="Ask about the work on your desk." />
 ```
 
+### New Rev chat with composer
+
+The empty greeting occupies the same readable Conversation column as its footer composer in a new chat.
+
+```tsx
+<Conversation footer={<EditorComposer aria-label="Ask Rev" sendAction={{ label: "Send", onPress: send }} />}><ConversationEmpty title="What can I help you move forward?" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>
+```
+
 ## Tokens
 
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))

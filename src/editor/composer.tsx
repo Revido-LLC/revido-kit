@@ -194,7 +194,7 @@ export function EditorComposer({
         tabIndex={0}
         data-slot="editor-composer-resize"
         // The composer sits at the bottom and grows upward, so the grip is on its top edge.
-        className="absolute inset-x-0 -top-1.5 z-10 mx-auto flex h-3 w-16 touch-none cursor-row-resize items-center justify-center rounded-pill outline-none focus-visible:ring-3 focus-visible:ring-ring/35"
+        className="absolute inset-x-0 -top-1.5 z-10 mx-auto flex h-3 w-16 touch-none cursor-row-resize items-center justify-center rounded-pill opacity-0 transition-opacity duration-(--duration-fast) hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/35 pointer-coarse:opacity-100 motion-reduce:transition-none"
         onKeyDown={(event) => {
           const next =
             event.key === "ArrowUp"

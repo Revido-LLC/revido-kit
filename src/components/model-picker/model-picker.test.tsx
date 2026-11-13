@@ -17,11 +17,15 @@ const models: ModelOption[] = [
 ];
 
 describe("ModelPicker", () => {
+  it("shows a short name but keeps the full catalog label as its accessible name", () => {
+    render(<ModelPicker models={[{ id: "a", label: "DeepSeek V4.1 Flash 1017", shortLabel: "DeepSeek Flash", vendor: "DeepSeek" }]} value="a" onChange={vi.fn()} />);
+    expect(screen.getByRole("button", { name: "Model: DeepSeek V4.1 Flash 1017" })).toHaveTextContent("DeepSeek Flash");
+  });
   it("uses the smaller trigger by default while keeping its accessible name", () => {
     render(<ModelPicker models={models} value="a" onChange={vi.fn()} />);
     const trigger = screen.getByRole("button", { name: "Model: Sonnet" });
     expect(trigger).toHaveAttribute("data-size", "sm");
-    expect(trigger).toHaveClass("h-control-compact", "text-xs", "px-1.5", "gap-0.5", "text-foreground-tertiary", "hover:text-foreground", "max-w-40");
+    expect(trigger).toHaveClass("h-control-compact", "text-xs", "px-1.5", "gap-0.5", "text-foreground-tertiary", "hover:text-foreground", "max-w-48");
     expect(trigger.querySelector("svg")).toHaveClass("size-3");
   });
   it("keeps the previous medium trigger styling when size is md", () => {

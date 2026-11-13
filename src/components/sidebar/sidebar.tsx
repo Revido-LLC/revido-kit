@@ -319,7 +319,7 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
 
 const itemClass = (isActive: boolean | undefined) =>
   cn(
-    "group/item relative z-10 flex h-control w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-control px-2 text-left text-body font-medium",
+    "group/item relative z-10 flex h-control w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-control px-2 text-left text-body font-medium pointer-coarse:min-h-11",
     "outline-none transition-[color] duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/35",
     "group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
     isActive
@@ -331,21 +331,25 @@ function ItemContent({
   icon,
   label,
   badge,
+  badgeLabel,
   isActive,
-  trailing, count,
+  trailing, trailingLabel, count,
 }: {
   icon?: ReactNode;
   label: ReactNode;
   badge?: ReactNode;
+  badgeLabel?: string;
   count?: number;
   isActive?: boolean;
   trailing?: ReactNode;
+  trailingLabel?: string;
 }) {
   const { isRail } = useSidebar();
   return (
     <>
       {icon ? (
         <span
+          aria-label={badgeLabel}
           aria-hidden
           className={cn(
             "flex size-4 shrink-0 items-center justify-center [&_svg]:size-4",
@@ -369,7 +373,7 @@ function ItemContent({
           {badge}
         </span>
       ) : null}
-      {trailing}
+      {trailing ? <span data-slot="sidebar-item-trailing" aria-label={trailingLabel} className="shrink-0 group-data-rail/sidebar:hidden">{trailing}</span> : null}
     </>
   );
 }
@@ -389,6 +393,14 @@ export interface SidebarItemProps {
   "aria-current"?: "page";
   /** Trailing count or status, hidden in the rail. */
   badge?: ReactNode;
+  /** Accessible text for an icon-only badge, such as "Pinned". */
+  badgeLabel?: string;
+  /** Non-interactive trailing visual. Give it a label when it conveys information. */
+  trailing?: ReactNode;
+  trailingLabel?: string;
+  /** Disable navigation or the action while retaining its reason. */
+  isDisabled?: boolean;
+  disabledReason?: string;
   /** Needs-attention count; inline when expanded and positioned on the item corner in a rail. */
   count?: number;
   /** Plain-text label for the rail tooltip when `children` isn't a string. */
@@ -406,9 +418,9 @@ export interface SidebarItemProps {
  * shows the icon only, with the label as a right-hand tooltip and still in
  * the accessible name. Navigating closes a peeking sidebar.
  */
-export function SidebarItem({ icon, children, href, onPress, isActive, "aria-current": ariaCurrent, badge, count, tooltip, asChild, className }: SidebarItemProps) {
+export function SidebarItem({ icon, children, href, onPress, isActive, "aria-current": ariaCurrent, badge, badgeLabel, trailing, trailingLabel, count, tooltip, isDisabled = false, disabledReason, asChild, className }: SidebarItemProps) {
   const { isRail, isMobile, setPeeking, setMobileOpen } = useSidebar();
-  const child = asChild && isValidElement<{ "aria-current"?: "page" }>(children) ? children : null;
+  const child = asChild && isValidElement<{ "aria-current"?: "page"; children?: ReactNode }>(children) ? children : null;
   const active = isActive ?? (ariaCurrent === "page" || child?.props["aria-current"] === "page");
   const closeAfterPress = () => {
     setPeeking(false);
@@ -419,7 +431,14 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
     "data-active": active || undefined,
     "data-selected": active ? "true" : undefined,
     "aria-current": active ? ("page" as const) : undefined,
+    "aria-description": isDisabled ? disabledReason : undefined,
+    "aria-disabled": isDisabled || undefined,
   };
+
+  if (isDisabled && disabledReason) {
+    const label = child?.props.children ?? children;
+    return <Button {...shared} variant="ghost" size="sm" disabled disabledReason={disabledReason} className={cn(itemClass(active), "cursor-not-allowed text-foreground-tertiary", className)}><ItemContent icon={icon} label={label} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} isActive={active} /></Button>;
+  }
 
   let trigger: ReactElement;
   if (asChild) {
@@ -433,39 +452,41 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
           ...shared,
           className: cn(itemClass(active), className, element.props.className),
           onClick: (event: unknown) => {
+            if (isDisabled) { (event as MouseEvent).preventDefault(); return; }
             element.props.onClick?.(event);
             closeAfterPress();
           },
-          children: <ItemContent icon={icon} label={label} badge={badge} count={count} isActive={active} />,
+          children: <ItemContent icon={icon} label={label} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} isActive={active} />,
         } as Record<string, unknown>) as ComponentProps<typeof Focusable>["children"];
     trigger = <Focusable>{linkElement}</Focusable>;
-    return withRailTooltip(trigger, tooltip ?? (typeof label === "string" ? label : undefined), isRail);
+    return withRailTooltip(trigger, tooltip ?? (typeof label === "string" ? label : undefined), isRail, isDisabled ? disabledReason : undefined);
   }
 
-  const content = <ItemContent icon={icon} label={children} badge={badge} count={count} isActive={active} />;
+  const content = <ItemContent icon={icon} label={children} badge={badge} badgeLabel={badgeLabel} trailing={trailing} trailingLabel={trailingLabel} count={count} isActive={active} />;
   trigger = href ? (
-    <AriaLink {...shared} href={href} onPress={closeAfterPress} className={cn(itemClass(active), className)}>
+    <AriaLink {...shared} href={href} isDisabled={isDisabled} onPress={closeAfterPress} className={cn(itemClass(active), isDisabled && "cursor-not-allowed text-foreground-tertiary", className)}>
       {content}
     </AriaLink>
   ) : (
     <AriaButton
       {...shared}
+      isDisabled={isDisabled}
       onPress={() => {
         onPress?.();
         closeAfterPress();
       }}
-      className={cn(itemClass(active), className)}
+      className={cn(itemClass(active), isDisabled && "cursor-not-allowed text-foreground-tertiary", className)}
     >
       {content}
     </AriaButton>
   );
-  return withRailTooltip(trigger, tooltip ?? (typeof children === "string" ? children : undefined), isRail);
+  return withRailTooltip(trigger, tooltip ?? (typeof children === "string" ? children : undefined), isRail, isDisabled ? disabledReason : undefined);
 }
 
-function withRailTooltip(trigger: ReactElement, label: string | undefined, isRail: boolean) {
-  if (!label) return trigger;
+function withRailTooltip(trigger: ReactElement, label: string | undefined, isRail: boolean, disabledReason?: string) {
+  if (!label && !disabledReason) return trigger;
   return (
-    <Tooltip content={label} placement="right" delay={300} isDisabled={!isRail}>
+    <Tooltip content={disabledReason ?? label} placement="right" delay={300} isDisabled={!isRail && !disabledReason}>
       {trigger}
     </Tooltip>
   );

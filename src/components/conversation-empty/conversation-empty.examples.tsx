@@ -1,6 +1,8 @@
 "use client";
 
 import { defineExamples } from "../../lib/examples";
+import { EditorComposer } from "../../editor/composer";
+import { Conversation } from "../conversation/conversation";
 import { ConversationEmpty, type ConversationSuggestion } from "./conversation-empty";
 
 const suggestions: readonly ConversationSuggestion[] = [
@@ -46,6 +48,12 @@ export const { meta, examples } = defineExamples(
       description: "Use a short greeting when prompts would repeat nearby actions.",
       render: () => <ConversationEmpty title="Start a conversation" description="Ask about the work on your desk." />,
       code: `<ConversationEmpty title="Start a conversation" description="Ask about the work on your desk." />`,
+    },
+    {
+      name: "New Rev chat with composer",
+      description: "The empty greeting occupies the same readable Conversation column as its footer composer in a new chat.",
+      render: () => <Conversation className="h-96" footer={<EditorComposer aria-label="Ask Rev" size="compact" sendAction={{ label: "Send", onPress: () => {} }} />}><ConversationEmpty title="What can I help you move forward?" description="Ask about your projects and clients." suggestions={suggestions} onSuggestion={() => {}} /></Conversation>,
+      code: `<Conversation footer={<EditorComposer aria-label="Ask Rev" sendAction={{ label: "Send", onPress: send }} />}><ConversationEmpty title="What can I help you move forward?" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>`,
     },
   ],
 );

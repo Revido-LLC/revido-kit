@@ -116,10 +116,11 @@ import { Toaster } from "../components/toast/toast";
 import { Toolbar, ToolbarSeparator } from "../components/toolbar/toolbar";
 import { Tooltip } from "../components/tooltip/tooltip";
 import { Conversation } from "../components/conversation/conversation";
-import { ConversationOutline } from "../components/conversation/conversation-outline";
+import { ConversationOutline, ConversationOutlineButton, ConversationOutlineMenu } from "../components/conversation/conversation-outline";
 import { ConversationEmpty } from "../components/conversation-empty/conversation-empty";
 import { InlineRichText } from "../components/inline-rich-text/inline-rich-text";
 import { Message, MessageCopyButton, MessageEditButton, MessageMark } from "../components/message/message";
+import { MessageGroup } from "../components/message/message-group";
 import { Prose } from "../components/prose/prose";
 import { TypingIndicator } from "../components/typing-indicator/typing-indicator";
 import { WorkSteps } from "../components/work-steps/work-steps";
@@ -172,5 +173,5 @@ export const componentMap: ComponentMap = Object.freeze({
   ChatMessageActions, ChatReactionPicker, ChatReplyPreview, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatThread, ChatUnreadDivider,
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,
-  Conversation, ConversationOutline, ConversationEmpty, InlineRichText, Message, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps,
+  Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps,
 });

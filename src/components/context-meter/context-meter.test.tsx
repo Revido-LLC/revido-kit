@@ -6,6 +6,13 @@ import { ContextMeter } from "./context-meter";
 afterEach(cleanup);
 
 describe("ContextMeter", () => {
+  it("keeps the ring visible and reveals the label only from warning when requested", () => {
+    const { rerender } = render(<ContextMeter value={79} label="21k left" showLabel="from-warning" tooltipText="79% used" />);
+    expect(screen.queryByText("21k left")).toBeNull();
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "79");
+    rerender(<ContextMeter value={85} label="~21k left" showLabel="from-warning" tooltipText="85% used" />);
+    expect(screen.getByText("~21k left")).toHaveClass("text-warning");
+  });
   it("draws a visible full track and a clockwise value arc from 12 o'clock", () => {
     const { container } = render(<ContextMeter value={12} label="21k left" accessibleLabel="Context used" tooltipText="3k used of 24k" />);
     expect(screen.getByRole("progressbar", { name: "Context used" })).toHaveAttribute("aria-valuenow", "12");

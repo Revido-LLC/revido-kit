@@ -2,7 +2,12 @@
 
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type HTMLAttributes, type Ref, type RefObject } from "react";
 import { useButton } from "react-aria";
+import { ListOrdered } from "lucide-react";
 import { cn } from "../../lib/cn";
+import { useKitMessages } from "../../providers/kit-messages";
+import { Button } from "../button/button";
+import { Menu, MenuItem, SubmenuTrigger } from "../menu/menu";
+import { Popover, PopoverTrigger } from "../popover/popover";
 
 function OutlineAction({ onPress, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { onPress: () => void }) {
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -26,6 +31,53 @@ export interface ConversationOutlineProps extends Omit<HTMLAttributes<HTMLElemen
   scrollContainer: RefObject<HTMLElement | null>;
   /** Accessible name. Pass a translation for non-English UIs. @default "Your messages" */
   "aria-label"?: string;
+}
+
+export interface ConversationOutlineControlProps {
+  /** The same questions passed to Conversation's outline. */
+  items: readonly ConversationOutlineItem[];
+  /** Scrolling log containing the question targets. */
+  scrollContainer: RefObject<HTMLElement | null>;
+  /** Accessible control name. @default "Your questions" */
+  label?: string;
+}
+
+function jumpToQuestion(item: ConversationOutlineItem, scrollContainer: RefObject<HTMLElement | null>) {
+  const container = scrollContainer.current;
+  const target = document.getElementById(item.targetId);
+  if (!container || !target || !container.contains(target)) return;
+  const behavior = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  if (typeof container.scrollTo === "function") container.scrollTo({ top: target.offsetTop - 12, behavior });
+  else container.scrollTop = target.offsetTop - 12;
+  if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+}
+
+/** Direct React Aria collection nodes for use inside a Kit Menu. */
+export function renderConversationOutlineMenu({ items, scrollContainer, label }: ConversationOutlineControlProps & { label: string }) {
+  if (items.length < 2) return null;
+  return <SubmenuTrigger><MenuItem>{label}</MenuItem><Menu aria-label={label}>{items.map((item) => <MenuItem key={item.targetId} onAction={() => jumpToQuestion(item, scrollContainer)}>{item.label}</MenuItem>)}</Menu></SubmenuTrigger>;
+}
+
+/**
+ * Your questions as a submenu inside the page's single overflow Menu. Use it
+ * through PageHeader's `overflowMenuLeading` even when the gutter lines show;
+ * omit it when the transcript has fewer than two user questions.
+ */
+export function ConversationOutlineMenu(props: ConversationOutlineControlProps) {
+  const t = useKitMessages();
+  return renderConversationOutlineMenu({ ...props, label: props.label ?? t("Your questions") });
+}
+
+/**
+ * Header control for a floating or docked panel with no outline gutter. Use it
+ * before the panel's other actions; use the page overflow submenu on a page.
+ */
+export function ConversationOutlineButton({ items, scrollContainer, label }: ConversationOutlineControlProps) {
+  const t = useKitMessages();
+  const name = label ?? t("Your questions");
+  if (items.length < 2) return null;
+  return <PopoverTrigger><Button size="icon-sm" variant="ghost" aria-label={name}><ListOrdered aria-hidden /></Button><Popover aria-label={name} className="max-h-96 w-72 overflow-y-auto p-1">{({ close }) => <div className="flex flex-col">{items.map((item) => <Button key={item.targetId} variant="ghost" size="sm" className="justify-start truncate text-foreground-secondary" onPress={() => { close(); requestAnimationFrame(() => jumpToQuestion(item, scrollContainer)); }}>{item.label}</Button>)}</div>}</Popover></PopoverTrigger>;
 }
 
 /**
@@ -105,13 +157,7 @@ export function ConversationOutline({
   if (items.length < 2) return null;
 
   const navigate = (item: ConversationOutlineItem) => {
-    const container = scrollContainer.current;
-    const target = document.getElementById(item.targetId);
-    if (!container || !target || !container.contains(target)) return;
-    const behavior = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-    container.scrollTo({ top: target.offsetTop - 12, behavior });
-    if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
-    target.focus({ preventScroll: true });
+    jumpToQuestion(item, scrollContainer);
     cancelClose();
     setOpen(false);
     setHovered(null);

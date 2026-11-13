@@ -71,6 +71,8 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | option/option | `High`; `Low`; `Medium`; `No priority`; `Urgent` |
 | page/page-bar | `Back to {label}`; `Breadcrumb`; `previous page` |
 | page/page-header | `More page actions` |
+| conversation/conversation-outline | `Your questions` |
+| message/message-group | `Copy answer` |
 | pagination/cursor-pagination | `Next results`; `Pagination`; `Previous results` |
 | pagination/pagination | `Clear`; `Clear selection`; `Next page`; `Page {page}`; `Page {page} of {count}`; `Pagination`; `Previous page`; `Rows per page`; `Rows {count}`; `rows`; `{count} selected`; `{start}–{end} of {total} {itemLabel}` |
 | peek/peek | `Resize peek` |

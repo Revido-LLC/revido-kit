@@ -67,6 +67,7 @@ import * as noticeExamples from "../components/notice/notice.examples";
 import * as numberFieldExamples from "../components/number-field/number-field.examples";
 import * as optionExamples from "../components/option/option.examples";
 import * as pageExamples from "../components/page/page.examples";
+import * as pageHeaderExamples from "../components/page/page-header.examples";
 import * as paginationExamples from "../components/pagination/pagination.examples";
 import * as peekExamples from "../components/peek/peek.examples";
 import * as popoverExamples from "../components/popover/popover.examples";
@@ -194,6 +195,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "number-field": numberFieldExamples,
   "option": optionExamples,
   "page": pageExamples,
+  "page-header": pageHeaderExamples,
   "pagination": paginationExamples,
   "peek": peekExamples,
   "popover": popoverExamples,

@@ -2,13 +2,14 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import { MoreHorizontal, Plus } from "lucide-react";
-import { Children, useId, type ReactNode } from "react";
+import { Children, isValidElement, useId, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../../lib/cn";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
-import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
+import { Menu, MenuItem, MenuSeparator, MenuTrigger } from "../menu/menu";
 import { Tooltip } from "../tooltip/tooltip";
+import { ConversationOutlineMenu, renderConversationOutlineMenu, type ConversationOutlineControlProps } from "../conversation/conversation-outline";
 import {
   useActivePage,
   useIsDesktopBar,
@@ -47,6 +48,8 @@ export interface PageAction {
   /** Navigates instead of pressing (Kit router). */
   href?: string;
   disabled?: boolean;
+  /** Why a disabled action cannot run; shown in the control tooltip and description. */
+  disabledReason?: string;
 }
 
 export interface PageHeaderProps {
@@ -69,12 +72,18 @@ export interface PageHeaderProps {
   description?: ReactNode;
   /**
    * The page's main action ("New deal"). A labelled button on the right of the
-   * bar from `md` (where the sidebar shows); below `md` a "+" icon button right after the title (tooltip
+   * bar from `md` (where the sidebar shows); below `md` a "+" icon button after app controls (tooltip
    * and accessible name = label). Never an extra row.
    */
   primaryAction?: PageAction;
-  /** Other page actions ("Export", "Automations"): buttons from `md`, a ⋯ menu after the title below. */
+  /** Other page actions ("Export", "Automations"): buttons from `secondaryActionsFrom`, otherwise in the far-end ⋯ menu. */
   secondaryActions?: PageAction[];
+  /** Actions kept inside one ⋯ menu at every width. */
+  overflowActions?: PageAction[];
+  /** Menu items before structured actions in the same ⋯, for example ConversationOutlineMenu. */
+  overflowMenuLeading?: ReactNode;
+  /** Width at which secondary actions become labelled buttons. @default "md" */
+  secondaryActionsFrom?: "md" | "lg";
   /**
    * Custom page actions that can't be a `PageAction` (a dropdown trigger).
    * Prefer `primaryAction` / `secondaryActions`: custom actions need their own
@@ -86,15 +95,31 @@ export interface PageHeaderProps {
 
 function ActionButton({ action, primary }: { action: PageAction; primary?: boolean }) {
   return (
-    <Button size="sm" variant={primary ? "primary" : "secondary"} href={action.href} onPress={action.onPress} disabled={action.disabled}>
+    <Button size="sm" variant={primary ? "primary" : "secondary"} href={action.href} onPress={action.onPress} disabled={action.disabled} disabledReason={action.disabledReason}>
       {action.icon ?? (primary ? <Plus /> : null)}
       {action.label}
     </Button>
   );
 }
 
-function CompactActions({ primary, secondary }: { primary?: PageAction; secondary: PageAction[] }) {
+function OverflowMenu({ secondary, overflow, leading, className }: { secondary: PageAction[]; overflow: PageAction[]; leading?: ReactNode; className?: string }) {
   const t = useKitMessages();
+  // React Aria's collection only sees direct menu nodes, so unwrap the Kit
+  // outline control before giving it to Menu.
+  const leadingNode = isValidElement<ConversationOutlineControlProps>(leading) && leading.type === ConversationOutlineMenu
+    ? renderConversationOutlineMenu({ ...leading.props, label: leading.props.label ?? t("Your questions") })
+    : leading;
+  if (!secondary.length && !overflow.length && !leadingNode) return null;
+  return <span className={className}><MenuTrigger><Button size="icon-xs" variant="ghost" aria-label={t("More page actions")}><MoreHorizontal /></Button><Menu placement="bottom end" aria-label={t("More page actions")}>
+    {leadingNode}
+    {leadingNode && (secondary.length > 0 || overflow.length > 0) ? <MenuSeparator /> : null}
+    {secondary.map((action) => <MenuItem key={`secondary-${action.label}`} leading={{ kind: "icon", icon: action.icon }} href={action.href} onAction={action.onPress} isDisabled={action.disabled} disabledReason={action.disabledReason}>{action.label}</MenuItem>)}
+    {secondary.length > 0 && overflow.length > 0 ? <MenuSeparator /> : null}
+    {overflow.map((action) => <MenuItem key={`overflow-${action.label}`} leading={{ kind: "icon", icon: action.icon }} href={action.href} onAction={action.onPress} isDisabled={action.disabled} disabledReason={action.disabledReason}>{action.label}</MenuItem>)}
+  </Menu></MenuTrigger></span>;
+}
+
+function CompactActions({ primary, secondary, overflow, leading }: { primary?: PageAction; secondary: PageAction[]; overflow: PageAction[]; leading?: ReactNode }) {
   return (
     <>
       {primary ? (
@@ -106,25 +131,13 @@ function CompactActions({ primary, secondary }: { primary?: PageAction; secondar
             href={primary.href}
             onPress={primary.onPress}
             disabled={primary.disabled}
+            disabledReason={primary.disabledReason}
           >
             {primary.icon ?? <Plus />}
           </Button>
         </Tooltip>
       ) : null}
-      {secondary.length > 0 ? (
-        <MenuTrigger>
-          <Button size="icon-xs" variant="ghost" aria-label={t("More page actions")}>
-            <MoreHorizontal />
-          </Button>
-          <Menu placement="bottom start">
-            {secondary.map((action) => (
-              <MenuItem key={action.label} leading={{ kind: "icon", icon: action.icon }} href={action.href} onAction={action.onPress} isDisabled={action.disabled}>
-                {action.label}
-              </MenuItem>
-            ))}
-          </Menu>
-        </MenuTrigger>
-      ) : null}
+      <OverflowMenu secondary={secondary} overflow={overflow} leading={leading} />
     </>
   );
 }
@@ -135,7 +148,7 @@ function CompactActions({ primary, secondary }: { primary?: PageAction; secondar
  * Inside a `PageProvider` + `PageBar` shell it renders nothing of its own: the
  * title becomes the bar's h1; from `md` the actions are labelled buttons on the
  * right of the bar (secondary first, primary last); below `md` the primary
- * action becomes a "+" right after the title and the secondary ones a ⋯ menu —
+ * action becomes a "+" after app controls and the secondary ones join the far-end ⋯ menu —
  * no extra row. Only custom `children` actions still take a row below `md`.
  * The innermost PageHeader wins (a layout's header under a page's header).
  *
@@ -150,6 +163,9 @@ export function PageHeader({
   description,
   primaryAction,
   secondaryActions = [],
+  overflowActions = [],
+  overflowMenuLeading,
+  secondaryActionsFrom = "md",
   children,
   className,
 }: PageHeaderProps) {
@@ -160,14 +176,14 @@ export function PageHeader({
   const mounted = useMounted();
   const isDesktop = useIsDesktopBar();
   const hasCustom = Children.toArray(children).length > 0;
-  const hasStructured = Boolean(primaryAction) || secondaryActions.length > 0;
+  const hasStructured = Boolean(primaryAction) || secondaryActions.length > 0 || overflowActions.length > 0 || Boolean(overflowMenuLeading);
 
   const fullActions = (
     <>
       {children}
-      {secondaryActions.map((action) => (
-        <ActionButton key={action.label} action={action} />
-      ))}
+      {secondaryActions.map((action) => <span key={action.label} className={secondaryActionsFrom === "lg" ? "hidden lg:inline-flex" : "inline-flex"}><ActionButton action={action} /></span>)}
+      {secondaryActionsFrom === "lg" ? <OverflowMenu secondary={secondaryActions} overflow={overflowActions} leading={overflowMenuLeading} className="hidden md:inline-flex lg:hidden" /> : null}
+      <OverflowMenu secondary={[]} overflow={overflowActions} leading={overflowMenuLeading} className={secondaryActionsFrom === "lg" ? "hidden lg:inline-flex" : "inline-flex"} />
       {primaryAction ? <ActionButton action={primaryAction} primary /> : null}
     </>
   );
@@ -180,7 +196,7 @@ export function PageHeader({
     return (
       <>
         {hasStructured && context.titleActionsSlot
-          ? createPortal(<CompactActions primary={primaryAction} secondary={secondaryActions} />, context.titleActionsSlot)
+          ? createPortal(<CompactActions primary={primaryAction} secondary={secondaryActions} overflow={overflowActions} leading={overflowMenuLeading} />, context.titleActionsSlot)
           : null}
         {hasCustom ? <CustomRow className={className}>{children}</CustomRow> : null}
       </>

@@ -4,10 +4,10 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { Message, MessageMark, MessageCopyButton, MessageEditButton } from "@revido-llc/kit";`
+- Import: `import { Message, MessageMark, MessageCopyButton, MessageEditButton, MessageGroup } from "@revido-llc/kit";`
 - Live docs: /design/components/message
 
-One turn in a conversation. Use for assistant replies and quiet user bubbles;
+One turn in a conversation. Use for assistant replies and raised user cards;
 use TypingIndicator before the assistant has begun a reply.
 
 ## When to use
@@ -31,7 +31,7 @@ use TypingIndicator before the assistant has begun a reply.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | The message content: text, tables, cards, work steps. Blocks stack with a small gap. |
-| `from` (required) | `"user" \| "assistant"` |  | Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left. |
+| `from` (required) | `"user" \| "assistant"` |  | Who wrote it. `user`: a raised right-aligned card. `assistant`: full width on the left. |
 | `actions` | `ReactNode` |  | Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus, always visible on touch screens. |
 | `attachments` | `readonly AttachmentItem[]` |  | Read-only files belonging to this turn. |
 | `attachmentsLabel` | `string` | `"Attachments"` | Accessible name for the sent file row. Pass a translation for non-English UIs. |
@@ -43,7 +43,10 @@ use TypingIndicator before the assistant has begun a reply.
 | `copyText` | `string \| (() => string)` |  | Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages. |
 | `editor` | `ReactNode` |  | Inline editor shown in place of a user message while it is being edited, for example an EditorComposer prefilled with the message. Ignored for an assistant message. |
 | `failedLabel` | `string` | `"This response did not finish. Review what was saved before retrying."` | Status line of a failed message. Pass a translation for non-English UIs. |
-| `identity` | `"shown" \| "hidden"` | `"shown"` | Show the assistant mark and visible author, or start its body flush left. Ignored for user messages. |
+| `hideTimeRow` | `boolean` | `false` | Suppress the repeated time in a grouped turn. Copy and model remain available. |
+| `identity` | `"shown" \| "hidden" \| "inline"` | `"shown"` | Show the assistant mark and visible author, or start its body flush left. Ignored for user messages. |
+| `meta` | `"shown" \| "floating"` | `"shown"` | `floating` places meta at the top end without moving content. On touch, per-message actions remain visible for native text selection. |
+| `model` | `string` |  | Short display name of the model that wrote this message; keep the full name in the supplied action if needed. |
 | `moreAttachmentsLabel` | `((count: number) => string)` | `` (count) => `+${count} more` `` | Label for files beyond the first four. Pass a translation for non-English UIs. |
 | `now` | `Date` | `new Date()` | The current time, for deciding "today" and for tests. |
 | `onOpenAttachment` | `((item: AttachmentItem) => void)` |  | Open a sent file in an application-owned preview. |
@@ -103,12 +106,30 @@ A continuation keeps its column while a cancelled reply explains the saved parti
 <Message from="assistant" continued status="cancelled" sentAt={reply.sentAt}><p>{reply.partialText}</p></Message>
 ```
 
+### Grouped answer and model switch
+
+Copy answer joins the three messages in reading order; hover or focus a message for its own Copy and model. A model notice closes the first group before the next mark.
+
+```tsx
+<MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Rev" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>
+```
+
+### Inherited inline identity and raised question
+
+The compact mark and From Slack remain visible in a panel, including on continued messages. Touch actions stay visible without intercepting text selection.
+
+```tsx
+<Message from="assistant" identity="inline" origin="From Slack" meta="floating" copyText={message.copyText}>The scope changed.</Message>
+```
+
 ## Tokens
 
-- `--muted` — Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
-- `--secondary` — Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
+- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--shadow-card` — Card elevation. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark none)
+- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
+- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--duration-ambient` — Quiet, repeating brand activity when motion is permitted. (1.6s)
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--warning` — warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
 - `--radius-card` — Cards and panels. (0.5rem)
@@ -143,7 +164,7 @@ A continuation keeps its column while a cancelled reply explains the saved parti
         "user",
         "assistant"
       ],
-      "description": "Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left."
+      "description": "Who wrote it. `user`: a raised right-aligned card. `assistant`: full width on the left."
     },
     "children": {
       "x-kit": "node",
@@ -158,10 +179,29 @@ A continuation keeps its column while a cancelled reply explains the saved parti
       "type": "string",
       "enum": [
         "shown",
-        "hidden"
+        "hidden",
+        "inline"
       ],
       "description": "Show the assistant mark and visible author, or start its body flush left. Ignored for user messages.",
       "default": "shown"
+    },
+    "meta": {
+      "type": "string",
+      "enum": [
+        "shown",
+        "floating"
+      ],
+      "description": "`floating` places meta at the top end without moving content. On touch, per-message actions remain visible for native text selection.",
+      "default": "shown"
+    },
+    "hideTimeRow": {
+      "type": "boolean",
+      "description": "Suppress the repeated time in a grouped turn. Copy and model remain available.",
+      "default": false
+    },
+    "model": {
+      "type": "string",
+      "description": "Short display name of the model that wrote this message; keep the full name in the supplied action if needed."
     },
     "avatar": {
       "x-kit": "node",

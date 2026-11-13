@@ -24,6 +24,7 @@ use WorkSteps once the assistant reports what it is doing.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `avatar` | `ReactNode` | `` `<MessageMark />`. `null` omits it. `` | Leading mark; lines up with `Message`'s avatar column. |
+| `busy` | `boolean` | `false` | Use the busy brand mark until first words arrive. |
 | `label` | `string` | `"Assistant is responding"` | Status text read by screen readers. Pass a translation for non-English UIs. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  |  |
@@ -54,10 +55,20 @@ Translate the status text for the UI locale.
 <TypingIndicator label="Assistent antwoordt" />
 ```
 
+### Rev working and reduced motion
+
+The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.
+
+```tsx
+<TypingIndicator busy label="Rev is responding" />
+```
+
 ## Tokens
 
 - `--muted` — Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
-- `--secondary` — Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
+- `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
+- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--duration-ambient` — Quiet, repeating brand activity when motion is permitted. (1.6s)
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
@@ -90,6 +101,11 @@ Translate the status text for the UI locale.
       "x-kit": "node",
       "description": "Leading mark; lines up with `Message`'s avatar column."
     },
+    "busy": {
+      "type": "boolean",
+      "description": "Use the busy brand mark until first words arrive.",
+      "default": false
+    },
     "children": {
       "x-kit": "node"
     },
@@ -110,6 +126,7 @@ Translate the status text for the UI locale.
 - `typing-indicator/waiting-for-a-reply` — The default mark lines up with assistant messages in the transcript.
 - `typing-indicator/without-the-mark` — Omit the leading mark when the surrounding layout already identifies the assistant.
 - `typing-indicator/custom-label` — Translate the status text for the UI locale.
+- `typing-indicator/rev-working-and-reduced-motion` — The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.
 
 ## Unsupported props
 

@@ -15,6 +15,8 @@ export interface ModelOption {
   id: string;
   /** Model name shown in the trigger and menu. */
   label: string;
+  /** Short name for the trigger and grouped conversation meta; the full label stays in the menu and accessible name. */
+  shortLabel?: string;
   /** Vendor name used as the group heading. */
   vendor: string;
   /** Optional short explanation for the model. */
@@ -83,8 +85,8 @@ export function ModelPicker({ models, value, onChange, defaultModel, loading = f
   const context = (length: number) => number.format(length >= 1_000_000 ? length / 1_000_000 : length / 1_000) + (length >= 1_000_000 ? "M" : "k");
   return <div ref={ref} data-slot="model-picker" className={cn("inline-flex min-w-0", className)} {...props}>
     <PopoverTrigger isOpen={open} onOpenChange={(next) => { setOpen(next); if (!next) setQuery(""); }}>
-      <Button variant="ghost" size={size} disabled={disabled} aria-label={triggerLabel(selected?.label ?? selectLabel)} className={cn("min-w-0", size === "sm" ? "max-w-40 gap-0.5 px-1.5 text-xs text-foreground-tertiary hover:text-foreground" : "max-w-full gap-1 px-2 text-sm text-foreground-secondary")}>
-        <span className="min-w-0 truncate">{selected?.label ?? selectLabel}</span><ChevronDown aria-hidden className={cn("shrink-0", size === "sm" ? "size-3" : "size-3.5")} />
+      <Button variant="ghost" size={size} disabled={disabled} aria-label={triggerLabel(selected?.label ?? selectLabel)} className={cn("min-w-0", size === "sm" ? "max-w-48 gap-0.5 px-1.5 text-xs text-foreground-tertiary hover:text-foreground" : "max-w-full gap-1 px-2 text-sm text-foreground-secondary")}>
+        <span className="min-w-0 truncate">{selected?.shortLabel ?? selected?.label ?? selectLabel}</span><ChevronDown aria-hidden className={cn("shrink-0", size === "sm" ? "size-3" : "size-3.5")} />
       </Button>
       <Popover aria-label={listLabel} className="w-80 p-1.5">
         <div onKeyDownCapture={(event) => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setOpen(false); } }}>

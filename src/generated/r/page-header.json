@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header",
+  "type": "registry:ui",
+  "title": "PageHeader",
+  "description": "Page title, accessory and actions registered in the shell bar; the overflow draft keeps one menu at every width.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "badge",
+    "menu",
+    "conversation"
+  ],
+  "files": [
+    {
+      "path": "components/page-header.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/page-header\nimport { PageHeader } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PageHeader title={title} accessory={<>{audienceBadge}{context}{saveState}</>} secondaryActionsFrom=\"lg\" secondaryActions={[{ label: \"Sources\", onPress: openSources }]} overflowActions={[{ label: \"Export\", onPress: exportChat }]} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "beta",
+    "docs": "/design/components/page-header",
+    "import": "import { PageHeader } from \"@revido-llc/kit\";"
+  }
+}

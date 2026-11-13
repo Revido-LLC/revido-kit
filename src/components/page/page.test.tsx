@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { useState } from "react";
+import { createRef, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
+import { ConversationOutlineMenu } from "../conversation";
 import { Page, PageBar, PageContent, PageHeader, PageInset, PageProvider, PageSummary, PageTitle } from "./index";
 import { ViewToolbar } from "../view-toolbar/view-toolbar";
 import { Tabs, TabList, Tab, TabPanel } from "../tabs/tabs";
@@ -36,6 +37,19 @@ function Shell({ children, crumbs = [{ label: "Deals", href: "/deals" }] }: { ch
 }
 
 describe("PageBar", () => {
+  it("puts the compact overflow after the app's trailing controls and keeps one menu", async () => {
+    desktop = false;
+    const logRef = createRef<HTMLDivElement>();
+    const { container } = render(<Shell><PageHeader title="Rev" overflowMenuLeading={<ConversationOutlineMenu items={[{ targetId: "one", label: "First question" }, { targetId: "two", label: "Second question" }]} scrollContainer={logRef} />} secondaryActions={[{ label: "Sources" }]} overflowActions={[{ label: "Export" }]} /></Shell>);
+    const bar = screen.getByRole("banner");
+    const account = within(bar).getByRole("button", { name: "Account" });
+    const more = within(bar).getByRole("button", { name: "More page actions" });
+    expect(account.compareDocumentPosition(more) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(container.querySelectorAll('[data-slot="page-bar-title-actions"]')).toHaveLength(1);
+    fireEvent.click(more);
+    const menu = await screen.findByRole("menu");
+    expect(within(menu).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Your questions", "Sources", "Export"]);
+  });
   it("exposes a complete title through a tooltip and keyboard focus without another action role", () => {
     render(<Shell crumbs={[{ label: "Acme Mobile App — delivery and implementation" }]}><PageHeader title="Acme Mobile App — delivery and implementation" /></Shell>);
     const title = screen.getByRole("heading", { level: 1 });

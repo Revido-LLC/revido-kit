@@ -13,6 +13,7 @@ offers several models; a fixed model needs only a text label.
 ## When to use
 
 - A conversation can switch between available AI models.
+- Draft P6: use server catalog shortLabel values after inline chips and reasoning UI receive approval.
 
 ## When not to use
 
@@ -82,6 +83,14 @@ A skeleton holds the menu while choices arrive.
 <ModelPicker models={models} value={modelId} onChange={setModelId} loading />
 ```
 
+### Short name in composer
+
+P6 draft, gated by inline chips and reasoning UI approval. The trigger uses the server catalog shortLabel, the menu and accessible name keep the full label; the context label appears from warning.
+
+```tsx
+<EditorComposer footer={{ left: <ModelPicker models={modelsFromServer} value={modelId} onChange={setModelId} />, right: <ContextMeter value={usage} label={remaining} showLabel="from-warning" tooltipText={usageText} /> }} />
+```
+
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
@@ -122,6 +131,10 @@ A skeleton holds the menu while choices arrive.
           "label": {
             "type": "string",
             "description": "Model name shown in the trigger and menu."
+          },
+          "shortLabel": {
+            "type": "string",
+            "description": "Short name for the trigger and grouped conversation meta; the full label stays in the menu and accessible name."
           },
           "vendor": {
             "type": "string",

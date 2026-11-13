@@ -28,16 +28,17 @@ model picker; larger progress summaries should use Meter.
 | `estimatingLabel` | `string` | `"Estimating…"` | Unknown-value text. Pass a translation for non-English UIs. |
 | `label` | `string` |  | Optional short text beside the ring, such as "21k left". |
 | `loading` | `boolean` | `false` | Show a static track and estimating text while usage is being calculated. |
+| `showLabel` | `"always" \| "from-warning"` | `"always"` | Show the compact text always, or only from the warning threshold (80%). |
 | `className` | `string` |  |  |
 
 ## Examples
 
 ### Room to work
 
-Primary arc with a visible track even at low usage.
+Primary arc with a visible track; P6 hides the text below the warning threshold.
 
 ```tsx
-<ContextMeter value={12} label="21k left" accessibleLabel="Context used" tooltipText="3k used of 24k" />
+<ContextMeter value={12} label="21k left" showLabel="from-warning" accessibleLabel="Context used" tooltipText="3k used of 24k" />
 ```
 
 ### Approaching limit
@@ -105,6 +106,15 @@ Unknown usage while the app calculates it.
       "type": "string",
       "description": "Optional short text beside the ring, such as \"21k left\"."
     },
+    "showLabel": {
+      "type": "string",
+      "enum": [
+        "always",
+        "from-warning"
+      ],
+      "description": "Show the compact text always, or only from the warning threshold (80%).",
+      "default": "always"
+    },
     "accessibleLabel": {
       "type": "string",
       "description": "Screen reader name for the progressbar. Pass a translation for non-English UIs.",
@@ -142,7 +152,7 @@ Unknown usage while the app calculates it.
 
 ## Candidates
 
-- `context-meter/room-to-work` — Primary arc with a visible track even at low usage.
+- `context-meter/room-to-work` — Primary arc with a visible track; P6 hides the text below the warning threshold.
 - `context-meter/approaching-limit` — Warning begins at 80 percent.
 - `context-meter/nearly-full` — Danger begins at 95 percent.
 - `context-meter/estimating` — Unknown usage while the app calculates it.

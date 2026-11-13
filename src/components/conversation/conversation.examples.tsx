@@ -1,6 +1,8 @@
 "use client";
 
 import { Copy, RotateCcw } from "lucide-react";
+import { useRef } from "react";
+import { EditorComposer } from "../../editor/composer";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { DataTable, createDataTableColumnHelper } from "../data-table/data-table";
@@ -10,6 +12,7 @@ import { Prose } from "../prose/prose";
 import { TypingIndicator } from "../typing-indicator/typing-indicator";
 import { WorkSteps } from "../work-steps/work-steps";
 import { Conversation } from "./conversation";
+import { ConversationOutlineButton } from "./conversation-outline";
 
 interface RiskRow { id: string; project: string; health: string; risk: string; owner: string }
 const RISKS: RiskRow[] = [
@@ -33,6 +36,13 @@ const OUTLINE_QUESTIONS = [
   { id: "outline-next", text: "What should we do next?" },
 ] as const;
 const OUTLINE_ITEMS = OUTLINE_QUESTIONS.map(({ id, text }) => ({ targetId: id, label: text }));
+
+function PanelOutlineScene() {
+  const logRef = useRef<HTMLDivElement>(null);
+  return <div className="dark flex h-80 w-80 flex-col rounded-dialog border border-border-subtle bg-background text-foreground shadow-dialog"><header className="flex justify-end border-b border-border-subtle p-2"><ConversationOutlineButton items={OUTLINE_ITEMS} scrollContainer={logRef} /></header><Conversation logRef={logRef} width="full" density="compact" footer={<EditorComposer aria-label="Ask Rev" size="compact" sendAction={{ label: "Send", onPress: () => {} }} />} outline={OUTLINE_ITEMS}>
+    {OUTLINE_QUESTIONS.map((question) => <Message key={question.id} id={question.id} from="user">{question.text}</Message>)}
+  </Conversation></div>;
+}
 
 const Reply = () => (
   <Message
@@ -62,14 +72,14 @@ const Reply = () => (
 export const { meta, examples } = defineExamples(
   {
     component: "Conversation",
-    subcomponents: ["ConversationOutline"],
+    subcomponents: ["ConversationOutline", "ConversationOutlineMenu", "ConversationOutlineButton"],
     category: "data-display",
     status: "beta",
     description: "A scrolling live log that keeps the newest message in view while the reader is at the bottom.",
     whenToUse: ["Show the messages of one conversation in order, newest last.", "Keep streamed replies visible without moving a reader who has scrolled up."],
     whenNotToUse: ["Use ConversationEmpty before a thread has messages.", "Use Timeline for dated activity that is not a conversation."],
     keyboard: ["Tab — focus the log, then scroll with the arrow keys", "Tab — focus outline lines; Enter / Space — jump to a user message; Escape — close the outline list", "Enter / Space — jump to latest when the button has focus"],
-    tokens: ["ring", "shadow-popover", "radius-pill", "border-strong", "primary", "popover"],
+    tokens: ["conversation-width", "background", "shadow-popover", "radius-pill", "border-strong", "primary", "popover"],
     related: ["Message", "TypingIndicator", "WorkSteps", "ConversationEmpty", "Prose", "InlineRichText"],
     preview: () => <Conversation className="h-40" width="full" density="compact">
       <Message from="user">What changed in the project?</Message>
@@ -90,7 +100,9 @@ export const { meta, examples } = defineExamples(
     {
       name: "Assistant reply with a table",
       description: "A full reply: finished work steps, prose, a table with linked records, and quiet actions.",
-      render: () => <Conversation className="h-128">
+      render: () => <Conversation className="h-128" footer={<EditorComposer aria-label="Ask Rev" size="compact" sendAction={{ label: "Send", onPress: () => {} }} />}>
+        <Message from="user" sentAt="2026-11-11T09:49:00Z" now={new Date("2026-11-11T12:00:00Z")} timeZone="UTC">Which email can access the Portal?</Message>
+        <Message from="assistant" author="Rev" identity="inline"><Prose density="compact"><p>Sign in as <a href="mailto:admin@revido.local">admin@revido.local</a>.</p></Prose></Message>
         <Message from="user" sentAt="2026-11-11T09:49:00Z" now={new Date("2026-11-11T12:00:00Z")} timeZone="UTC">Prepare a cited owner brief across every project and deal I can access.</Message>
         <Reply />
       </Conversation>,
@@ -139,10 +151,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Side panel",
       description: "Full-width messages and compact spacing inside a narrow panel.",
-      render: () => <div className="flex h-64 w-80 flex-col rounded-card border border-border-subtle"><Conversation width="full" density="compact">
-        <Message from="user">Any blockers?</Message>
-        <Message from="assistant" author="Rev" avatar={null}>Waiting on one document from the client.</Message>
-      </Conversation></div>,
+      render: () => <PanelOutlineScene />,
       code: `<Conversation width="full" density="compact">
   <Message from="user">Any blockers?</Message>
   <Message from="assistant" author="Rev" avatar={null}>Waiting on one document from the client.</Message>

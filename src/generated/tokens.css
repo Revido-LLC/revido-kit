@@ -179,12 +179,14 @@
   --duration-fast: 120ms;
   --duration-base: 180ms;
   --duration-slow: 260ms;
+  --duration-ambient: 1.6s;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --sidebar-width: 220px;
   --sidebar-width-collapsed: 48px;
   --header-height: 44px;
+  --conversation-width: 36rem;
   --drawer-width-sm: clamp(340px, 35vw, 500px);
   --drawer-width-md: clamp(420px, 40vw, 680px);
   --drawer-width-lg: clamp(480px, 45vw, 860px);

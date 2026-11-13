@@ -1,0 +1,49 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { Message } from "./message";
+import { MessageGroup, groupConversationTurns } from "./message-group";
+import { KitMessagesProvider } from "../../providers/kit-messages";
+
+afterEach(cleanup);
+
+describe("assistant turn groups", () => {
+  it("splits at users, model changes inside a turn, and inherited versus live messages", () => {
+    const groups = groupConversationTurns([
+      { id: "u1", from: "user" as const },
+      { id: "a1", from: "assistant" as const, model: "sonnet" },
+      { id: "a2", from: "assistant" as const, model: "sonnet" },
+      { id: "a3", from: "assistant" as const, model: "flash" },
+      { id: "a4", from: "assistant" as const, model: "flash", inherited: true },
+      { id: "u2", from: "user" as const },
+      { id: "a5", from: "assistant" as const, model: "flash" },
+    ]);
+    expect(groups.map((group) => group.items.map((item) => item.id))).toEqual([["u1"], ["a1", "a2"], ["a3"], ["a4"], ["u2"], ["a5"]]);
+    expect(groups.map((group) => group.modelChanged)).toEqual([false, false, true, false, false, false]);
+  });
+
+  it("copies three messages in reading order while retaining each message's own Copy and model", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    render(<MessageGroup copyTexts={["First", () => "[Acme Mobile App](https://example.test/acme)", "Final"]} model="Claude Sonnet 5">
+      <Message from="assistant" author="Rev" model="Claude Sonnet 5" meta="floating" hideTimeRow copyText="First">First</Message>
+      <Message from="assistant" author="Rev" model="Claude Sonnet 5" meta="floating" hideTimeRow continued copyText="[Acme Mobile App](https://example.test/acme)">Acme Mobile App</Message>
+      <Message from="assistant" author="Rev" model="Claude Sonnet 5" meta="floating" hideTimeRow continued copyText="Final">Final</Message>
+    </MessageGroup>);
+    expect(screen.getAllByRole("button", { name: "Copy" })).toHaveLength(3);
+    fireEvent.click(screen.getByRole("button", { name: "Copy answer" }));
+    expect(writeText).toHaveBeenCalledWith("First\n\n[Acme Mobile App](https://example.test/acme)\n\nFinal");
+    fireEvent.click(screen.getAllByRole("button", { name: "Copy" })[1]!);
+    expect(writeText).toHaveBeenLastCalledWith("[Acme Mobile App](https://example.test/acme)");
+    expect(screen.getAllByText("Claude Sonnet 5")).toHaveLength(4);
+  });
+
+  it("puts the model notice before a new group", () => {
+    const { container } = render(<MessageGroup modelNotice="Now answering with Claude Sonnet 5"><Message from="assistant">Answer</Message></MessageGroup>);
+    expect(container.querySelector('[data-slot="message-group"]')?.firstElementChild).toHaveAttribute("data-slot", "chat-system-notice");
+  });
+  it("uses the Kit message catalog for its default group action", () => {
+    render(<KitMessagesProvider messages={{ "Copy answer": "Kopjo përgjigjen" }}><MessageGroup copyTexts={["Answer"]}><Message from="assistant">Answer</Message></MessageGroup></KitMessagesProvider>);
+    expect(screen.getByRole("button", { name: "Kopjo përgjigjen" })).toBeInTheDocument();
+  });
+});

@@ -3879,8 +3879,8 @@
       "examples": [
         {
           "name": "Room to work",
-          "description": "Primary arc with a visible track even at low usage.",
-          "code": "<ContextMeter value={12} label=\"21k left\" accessibleLabel=\"Context used\" tooltipText=\"3k used of 24k\" />"
+          "description": "Primary arc with a visible track; P6 hides the text below the warning threshold.",
+          "code": "<ContextMeter value={12} label=\"21k left\" showLabel=\"from-warning\" accessibleLabel=\"Context used\" tooltipText=\"3k used of 24k\" />"
         },
         {
           "name": "Approaching limit",
@@ -3945,6 +3945,14 @@
           "source": "kit"
         },
         {
+          "name": "showLabel",
+          "type": "\"always\" | \"from-warning\"",
+          "required": false,
+          "default": "\"always\"",
+          "description": "Show the compact text always, or only from the warning threshold (80%).",
+          "source": "kit"
+        },
+        {
           "name": "className",
           "type": "string",
           "required": false,
@@ -3973,7 +3981,8 @@
         "Enter / Space — jump to latest when the button has focus"
       ],
       "tokens": [
-        "ring",
+        "conversation-width",
+        "background",
         "shadow-popover",
         "radius-pill",
         "border-strong",
@@ -3989,7 +3998,9 @@
         "InlineRichText"
       ],
       "subcomponents": [
-        "ConversationOutline"
+        "ConversationOutline",
+        "ConversationOutlineMenu",
+        "ConversationOutlineButton"
       ],
       "controls": {
         "width": {
@@ -4068,6 +4079,13 @@
           "source": "kit"
         },
         {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Composer or other fixed conversation control, aligned to the message column.",
+          "source": "kit"
+        },
+        {
           "name": "isBusy",
           "type": "boolean",
           "required": false,
@@ -4124,7 +4142,7 @@
           "type": "\"readable\" | \"full\"",
           "required": false,
           "default": "\"readable\"",
-          "description": "`readable` centres messages in a column of at most 56rem; `full` uses the whole width (side panels).",
+          "description": "`readable` centres messages and footer in the 36rem conversation column; `full` uses the whole width (side panels).",
           "source": "kit"
         },
         {
@@ -4200,6 +4218,11 @@
           "name": "Without suggestions",
           "description": "Use a short greeting when prompts would repeat nearby actions.",
           "code": "<ConversationEmpty title=\"Start a conversation\" description=\"Ask about the work on your desk.\" />"
+        },
+        {
+          "name": "New Rev chat with composer",
+          "description": "The empty greeting occupies the same readable Conversation column as its footer composer in a new chat.",
+          "code": "<Conversation footer={<EditorComposer aria-label=\"Ask Rev\" sendAction={{ label: \"Send\", onPress: send }} />}><ConversationEmpty title=\"What can I help you move forward?\" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>"
         }
       ],
       "props": [
@@ -8837,7 +8860,7 @@
       "category": "data-display",
       "status": "beta",
       "description": "A conversation turn with text, sent file cards, and a consistent time and actions row.",
-      "docs": "One turn in a conversation. Use for assistant replies and quiet user bubbles;\nuse TypingIndicator before the assistant has begun a reply.",
+      "docs": "One turn in a conversation. Use for assistant replies and raised user cards;\nuse TypingIndicator before the assistant has begun a reply.",
       "whenToUse": [
         "Show a user turn or assistant reply in a conversation transcript.",
         "Keep sent files below the text and place the time in one quiet row."
@@ -8852,10 +8875,12 @@
         "Enter in an inline editor — submit it, when the editor sends on Enter."
       ],
       "tokens": [
-        "muted",
         "background-raised",
-        "border",
-        "secondary",
+        "border-subtle",
+        "shadow-card",
+        "primary-subtle",
+        "primary-text",
+        "duration-ambient",
         "foreground-tertiary",
         "warning",
         "radius-card",
@@ -8872,7 +8897,8 @@
       "subcomponents": [
         "MessageMark",
         "MessageCopyButton",
-        "MessageEditButton"
+        "MessageEditButton",
+        "MessageGroup"
       ],
       "controls": {
         "from": {
@@ -8935,6 +8961,16 @@
           "name": "Continued and stopped",
           "description": "A continuation keeps its column while a cancelled reply explains the saved partial text.",
           "code": "<Message from=\"assistant\" continued status=\"cancelled\" sentAt={reply.sentAt}><p>{reply.partialText}</p></Message>"
+        },
+        {
+          "name": "Grouped answer and model switch",
+          "description": "Copy answer joins the three messages in reading order; hover or focus a message for its own Copy and model. A model notice closes the first group before the next mark.",
+          "code": "<MessageGroup copyTexts={group.map(message => message.copyText)} model=\"DeepSeek Flash\"><Message from=\"assistant\" author=\"Rev\" meta=\"floating\" hideTimeRow copyText={message.copyText} model=\"DeepSeek Flash\">{message.body}</Message></MessageGroup>"
+        },
+        {
+          "name": "Inherited inline identity and raised question",
+          "description": "The compact mark and From Slack remain visible in a panel, including on continued messages. Touch actions stay visible without intercepting text selection.",
+          "code": "<Message from=\"assistant\" identity=\"inline\" origin=\"From Slack\" meta=\"floating\" copyText={message.copyText}>The scope changed.</Message>"
         }
       ],
       "props": [
@@ -8949,7 +8985,7 @@
           "name": "from",
           "type": "\"user\" | \"assistant\"",
           "required": true,
-          "description": "Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left.",
+          "description": "Who wrote it. `user`: a raised right-aligned card. `assistant`: full width on the left.",
           "source": "kit"
         },
         {
@@ -9037,11 +9073,34 @@
           "source": "kit"
         },
         {
+          "name": "hideTimeRow",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Suppress the repeated time in a grouped turn. Copy and model remain available.",
+          "source": "kit"
+        },
+        {
           "name": "identity",
-          "type": "\"shown\" | \"hidden\"",
+          "type": "\"shown\" | \"hidden\" | \"inline\"",
           "required": false,
           "default": "\"shown\"",
           "description": "Show the assistant mark and visible author, or start its body flush left. Ignored for user messages.",
+          "source": "kit"
+        },
+        {
+          "name": "meta",
+          "type": "\"shown\" | \"floating\"",
+          "required": false,
+          "default": "\"shown\"",
+          "description": "`floating` places meta at the top end without moving content. On touch, per-message actions remain visible for native text selection.",
+          "source": "kit"
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "description": "Short display name of the model that wrote this message; keep the full name in the supplied action if needed.",
           "source": "kit"
         },
         {
@@ -9492,7 +9551,8 @@
       "description": "A compact model choice with vendor groups, search and keyboard selection.",
       "docs": "Compact model choice for a conversation toolbar. Use when an application\noffers several models; a fixed model needs only a text label.",
       "whenToUse": [
-        "A conversation can switch between available AI models."
+        "A conversation can switch between available AI models.",
+        "Draft P6: use server catalog shortLabel values after inline chips and reasoning UI receive approval."
       ],
       "whenNotToUse": [
         "Only one model is available; show its name as text."
@@ -9553,6 +9613,11 @@
           "name": "Loading",
           "description": "A skeleton holds the menu while choices arrive.",
           "code": "<ModelPicker models={models} value={modelId} onChange={setModelId} loading />"
+        },
+        {
+          "name": "Short name in composer",
+          "description": "P6 draft, gated by inline chips and reasoning UI approval. The trigger uses the server catalog shortLabel, the menu and accessible name keep the full label; the context label appears from warning.",
+          "code": "<EditorComposer footer={{ left: <ModelPicker models={modelsFromServer} value={modelId} onChange={setModelId} />, right: <ContextMeter value={usage} label={remaining} showLabel=\"from-warning\" tooltipText={usageText} /> }} />"
         }
       ],
       "props": [
@@ -10588,7 +10653,7 @@
       "examples": [
         {
           "name": "List page",
-          "description": "PageBar + Page: the title and count become the bar's h1; page actions are labelled buttons in the bar wherever the sidebar shows (md+) and collapse to a '+' (primary) and a ⋯ menu next to the title on phones. Layout, grouping and ordering live in one Display control in the ViewToolbar; metrics in PageSummary.",
+          "description": "PageBar + Page: the title and count become the bar's h1; page actions are labelled buttons in the bar wherever the sidebar shows (md+) and collapse to a '+' (primary) and a far-end ⋯ menu after app controls on phones. Layout, grouping and ordering live in one Display control in the ViewToolbar; metrics in PageSummary.",
           "code": "// app shell, once\n<PageProvider>\n  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />\n  <PageContent>{children}</PageContent>\n</PageProvider>\n\n// a page\n<Page>\n  <PageHeader\n    title=\"Deals\"\n    count={deals.length}\n    secondaryActions={[{ label: \"Export\", icon: <Download />, onPress: exportCsv }]}\n    primaryAction={{ label: \"New deal\", onPress: openNewDeal }}\n  />\n  <ViewToolbar aria-label=\"Deal filters\" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>\n    <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} />\n    <FilterButton fields={fields} value={filters} onChange={setFilters} />\n  </ViewToolbar>\n  <PageSummary items={[{ value: \"€48,000\", label: \"pipeline\" }, { value: \"€21,300\", label: \"forecast\", tone: \"primary\" }]} />\n  <DealList deals={deals} />\n</Page>"
         },
         {
@@ -10656,6 +10721,155 @@
           "required": false,
           "default": "\"full\"",
           "description": "`full` (default): use all available width inside the shell gutter.\n`narrow`: forms, settings, documents — centered, readable width.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
+      "slug": "page-header",
+      "component": "PageHeader",
+      "category": "layout",
+      "status": "beta",
+      "description": "Page title, accessory and actions registered in the shell bar; the overflow draft keeps one menu at every width.",
+      "docs": "Declares the page: its title, count and page actions.\n\nInside a `PageProvider` + `PageBar` shell it renders nothing of its own: the\ntitle becomes the bar's h1; from `md` the actions are labelled buttons on the\nright of the bar (secondary first, primary last); below `md` the primary\naction becomes a \"+\" after app controls and the secondary ones join the far-end ⋯ menu —\nno extra row. Only custom `children` actions still take a row below `md`.\nThe innermost PageHeader wins (a layout's header under a page's header).\n\nWithout a PageProvider (simple apps, client portals) it renders a classic\nheader: h1 + count on the left, actions on the right.",
+      "whenToUse": [
+        "A page needs its title and actions in the shared PageBar.",
+        "Use overflowActions for actions that belong in one menu at every width."
+      ],
+      "whenNotToUse": [
+        "A second body heading that repeats the bar title.",
+        "View switches and filters; put those in ViewToolbar."
+      ],
+      "keyboard": [
+        "Tab through the bar after the sidebar trigger, then the accessory and actions.",
+        "Enter or Space opens the single overflow menu; Escape returns to its trigger."
+      ],
+      "tokens": [
+        "header-height",
+        "background",
+        "foreground-tertiary",
+        "warning",
+        "border-subtle"
+      ],
+      "related": [
+        "PageBar",
+        "SidebarItem",
+        "Badge",
+        "Menu",
+        "Conversation"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/components/page/page-header.examples.tsx",
+      "examples": [
+        {
+          "name": "Save states",
+          "description": "Saved, saving, not saved yet and save failed with Retry. Resize the preview to 320 or 375 to inspect title stacking and the far-right ⋯.",
+          "code": "<PageHeader title={title} accessory={<>{audienceBadge}{context}{saveState}</>} secondaryActionsFrom=\"lg\" secondaryActions={[{ label: \"Sources\", onPress: openSources }]} overflowActions={[{ label: \"Export\", onPress: exportChat }]} />"
+        },
+        {
+          "name": "Audience states",
+          "description": "Only you, Slack transcript and Shared project keep the audience visible at every width; project scope follows the badge.",
+          "code": "<PageHeader title={title} accessory={<><Badge>{audience}</Badge><span>{scope}</span></>} overflowActions={actions} />"
+        },
+        {
+          "name": "Non-Rev project baseline",
+          "description": "At a 375-wide viewport, the Projects accessory stacks under its title and the ⋯ follows Notifications; other routes keep their own search and account controls.",
+          "code": "<PageBar crumbs={[{ label: \"Projects\", href: \"/dash/projects\" }, { label: project.name }]} trailing={<AppControls />} /><PageHeader title={project.name} accessory={<ProjectBadge />} overflowActions={projectActions} />"
+        },
+        {
+          "name": "Your questions first in the single menu",
+          "description": "At every width the submenu is first inside the page ⋯; the margin outline appears only when its container has room. Open the menu to inspect its order.",
+          "code": "<PageHeader title=\"Portal access overview\" overflowMenuLeading={<ConversationOutlineMenu items={questions} scrollContainer={logRef} />} secondaryActions={[{ label: \"Sources\" }]} overflowActions={[{ label: \"Export\" }]} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "The page title. Inside a `PageBar` it becomes the bar's h1 (last breadcrumb).",
+          "source": "kit"
+        },
+        {
+          "name": "accessory",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Small extra after the title (status badge, star). Keep it short.",
+          "source": "kit"
+        },
+        {
+          "name": "ancestors",
+          "type": "{ label: string; href?: string; }[]",
+          "required": false,
+          "description": "The trail before the title when the route can't name it (folders, parent\nrecords): replaces the PageBar's route-derived ancestors.",
+          "source": "kit"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Custom page actions that can't be a `PageAction` (a dropdown trigger).\nPrefer `primaryAction` / `secondaryActions`: custom actions need their own\nrow below `md`. View switches and filters belong in the `ViewToolbar`.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "description": "Item count of a list page — the standard count badge after the title. Never repeat it in the body.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "One line under the title — only shown without a PageBar (standalone\nheader). Inside an app shell the bar has no description line: put\nessential context in the page body.",
+          "source": "kit"
+        },
+        {
+          "name": "overflowActions",
+          "type": "PageAction[]",
+          "required": false,
+          "default": "[]",
+          "description": "Actions kept inside one ⋯ menu at every width.",
+          "source": "kit"
+        },
+        {
+          "name": "overflowMenuLeading",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Menu items before structured actions in the same ⋯, for example ConversationOutlineMenu.",
+          "source": "kit"
+        },
+        {
+          "name": "primaryAction",
+          "type": "PageAction",
+          "required": false,
+          "description": "The page's main action (\"New deal\"). A labelled button on the right of the\nbar from `md` (where the sidebar shows); below `md` a \"+\" icon button after app controls (tooltip\nand accessible name = label). Never an extra row.",
+          "source": "kit"
+        },
+        {
+          "name": "secondaryActions",
+          "type": "PageAction[]",
+          "required": false,
+          "default": "[]",
+          "description": "Other page actions (\"Export\", \"Automations\"): buttons from `secondaryActionsFrom`, otherwise in the far-end ⋯ menu.",
+          "source": "kit"
+        },
+        {
+          "name": "secondaryActionsFrom",
+          "type": "\"md\" | \"lg\"",
+          "required": false,
+          "default": "\"md\"",
+          "description": "Width at which secondary actions become labelled buttons.",
           "source": "kit"
         }
       ]
@@ -12583,8 +12797,8 @@
         "foreground",
         "foreground-secondary",
         "primary-text",
-        "muted",
-        "border",
+        "background-sunken",
+        "border-subtle",
         "radius-card"
       ],
       "related": [
@@ -12622,7 +12836,7 @@
         },
         {
           "name": "Conversation reply",
-          "description": "Compact headings keep a reply subordinate to the page title.",
+          "description": "A final answer starts with a lead, then a heading, list and framed five-column module table in the conversation body.",
           "code": "<Prose density=\"compact\"><h2>Delivery status</h2><p>The work is on track.</p><ul><li>Design approved</li><li>QA scheduled</li></ul><table><tbody><tr><th>Item</th><th>Owner</th></tr><tr><td>Review</td><td>Ada</td></tr></tbody></table></Prose>"
         },
         {
@@ -12634,6 +12848,11 @@
           "name": "Already-sanitised HTML",
           "description": "Use DOM HTML props only with content sanitised before it reaches Prose.",
           "code": "<Prose dangerouslySetInnerHTML={{ __html: sanitisedHtml }} />"
+        },
+        {
+          "name": "Wide six-column reply table",
+          "description": "A six-column table wraps cells inside the body frame; the page itself does not gain horizontal scroll.",
+          "code": "<Prose density=\"compact\" measure=\"full\"><p>Six signals for the current module review:</p><table>{rows}</table></Prose>"
         }
       ],
       "props": [
@@ -12643,6 +12862,14 @@
           "required": false,
           "default": "\"default\"",
           "description": "`default` is document scale, the same as the Kit editor. `compact` is conversation scale: headings step down so a reply never outshouts the page title.",
+          "source": "kit"
+        },
+        {
+          "name": "lead",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Enlarge the first direct child paragraph of a final answer. Apply only when the consuming transcript identifies that message as its final answer.",
           "source": "kit"
         },
         {
@@ -14632,9 +14859,9 @@
           "code": "// Link = your router's link component (Next, React Router, …)\n<SidebarItem asChild icon={<FolderKanban />} isActive={pathname.startsWith(\"/projects\")}>\n  <Link href=\"/projects\">Projects</Link>\n</SidebarItem>"
         },
         {
-          "name": "Literal anatomy",
-          "description": "Static component anatomy; bind events in the consuming app.",
-          "code": "<SidebarProvider><Sidebar><SidebarHeader>Workspace</SidebarHeader><SidebarContent><SidebarGroup label=\"Work\"><SidebarSection label=\"Drafts\"><SidebarItem href=\"/drafts\">All drafts</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>"
+          "name": "Rev current, pinned, disabled and empty",
+          "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.",
+          "code": "<SidebarProvider><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>"
         }
       ],
       "props": [
@@ -16897,7 +17124,9 @@
       "keyboard": [],
       "tokens": [
         "muted",
-        "secondary",
+        "primary-subtle",
+        "primary-text",
+        "duration-ambient",
         "foreground-tertiary",
         "radius-pill"
       ],
@@ -16931,6 +17160,11 @@
           "name": "Custom label",
           "description": "Translate the status text for the UI locale.",
           "code": "<TypingIndicator label=\"Assistent antwoordt\" />"
+        },
+        {
+          "name": "Rev working and reduced motion",
+          "description": "The brand ring breathes while Rev waits; the same ring is static when the visitor prefers reduced motion.",
+          "code": "<TypingIndicator busy label=\"Rev is responding\" />"
         }
       ],
       "props": [
@@ -16940,6 +17174,14 @@
           "required": false,
           "default": "`<MessageMark />`. `null` omits it.",
           "description": "Leading mark; lines up with `Message`'s avatar column.",
+          "source": "kit"
+        },
+        {
+          "name": "busy",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Use the busy brand mark until first words arrive.",
           "source": "kit"
         },
         {

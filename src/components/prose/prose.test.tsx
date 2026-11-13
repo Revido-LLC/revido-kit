@@ -7,6 +7,12 @@ import { Prose } from "./prose";
 afterEach(cleanup);
 
 describe("Prose", () => {
+  it("uses the 536px conversation body without a text cap and enlarges only the first direct paragraph", () => {
+    const { container } = render(<div className="w-[536px]"><Prose density="compact" lead><p>Final answer</p><p>Detail</p><table><tbody><tr><td>Module</td><td>Status</td><td>Estimate</td><td>Actual</td><td>Note</td></tr></tbody></table></Prose></div>);
+    const prose = container.querySelector('[data-slot="prose"]')!;
+    expect(prose).toHaveClass("[&>p:first-child]:text-base", "[&_table]:table-fixed", "[&_table]:border-separate", "[&_td]:break-words");
+    expect(prose).not.toHaveClass("max-w-prose");
+  });
   it("uses document scale by default and renders children", () => {
     const { container } = render(<Prose><h1>Release notes</h1><p>Changes</p></Prose>);
     const prose = container.querySelector('[data-slot="prose"]');

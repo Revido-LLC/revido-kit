@@ -9,6 +9,8 @@ export interface ContextMeterProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   value: number | null;
   /** Optional short text beside the ring, such as "21k left". */
   label?: string;
+  /** Show the compact text always, or only from the warning threshold (80%). @default "always" */
+  showLabel?: "always" | "from-warning";
   /** Screen reader name for the progressbar. Pass a translation for non-English UIs. @default "Context used" */
   accessibleLabel?: string;
   /** Text supplied by the application for the tooltip. */
@@ -25,7 +27,7 @@ const circumference = 2 * Math.PI * 7;
  * Small context usage ring for a conversation toolbar. Use alongside the
  * model picker; larger progress summaries should use Meter.
  */
-export function ContextMeter({ value, label, accessibleLabel = "Context used", tooltipText, loading = false, estimatingLabel = "Estimating…", className, ref, ...props }: ContextMeterProps) {
+export function ContextMeter({ value, label, showLabel = "always", accessibleLabel = "Context used", tooltipText, loading = false, estimatingLabel = "Estimating…", className, ref, ...props }: ContextMeterProps) {
   const amount = loading || value == null ? null : Math.max(0, Math.min(100, value));
   const tone = amount != null && amount >= 95 ? "danger" : amount != null && amount >= 80 ? "warning" : "primary";
   return <Tooltip content={loading ? estimatingLabel : tooltipText}>
@@ -34,7 +36,7 @@ export function ContextMeter({ value, label, accessibleLabel = "Context used", t
         <circle data-slot="context-meter-track" cx="9" cy="9" r="7" fill="none" strokeWidth="2" className="stroke-border-strong" />
         {amount != null && <path data-slot="context-meter-value" d="M 9 2 A 7 7 0 1 1 9 16 A 7 7 0 1 1 9 2" fill="none" strokeWidth="2" strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - amount / 100)} className={tone === "danger" ? "stroke-destructive" : tone === "warning" ? "stroke-warning" : "stroke-primary"} />}
       </svg>
-      {(loading || label) && <span data-slot="context-meter-label" className={cn("text-xs tabular-nums", loading ? "text-foreground-tertiary" : tone === "danger" ? "text-destructive" : tone === "warning" ? "text-warning" : "text-foreground-tertiary")}>{loading ? estimatingLabel : label}</span>}
+      {(loading || (label && (showLabel === "always" || (amount != null && amount >= 80)))) && <span data-slot="context-meter-label" className={cn("text-xs tabular-nums", loading ? "text-foreground-tertiary" : tone === "danger" ? "text-destructive" : tone === "warning" ? "text-warning" : "text-foreground-tertiary")}>{loading ? estimatingLabel : label}</span>}
     </div>
   </Tooltip>;
 }

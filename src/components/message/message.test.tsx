@@ -19,6 +19,23 @@ function setClipboard(writeText?: (text: string) => Promise<void>) {
 const now = new Date("2026-11-11T12:00:00Z");
 
 describe("Message", () => {
+  it("keeps native text selection available while showing a touch action in floating meta", () => {
+    const { container } = render(<Message from="assistant" identity="inline" author="Rev" origin="From Slack" meta="floating" hideTimeRow model="Claude Sonnet 5" copyText="A figure to select">A figure to select</Message>);
+    const body = container.querySelector('[data-slot="message-body"]')!;
+    const meta = container.querySelector('[data-slot="message-meta"]')!;
+    expect(body).not.toHaveAttribute("onpointerdown");
+    expect(meta).toHaveAttribute("data-floating", "true");
+    expect(meta).toHaveClass("pointer-coarse:opacity-100");
+    expect(screen.getByText("From Slack")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
+  });
+
+  it("renders the brand mark, its busy ring and the compact inline form", () => {
+    const { container } = render(<MessageMark tone="brand" busy inline />);
+    const mark = container.querySelector('[data-slot="message-mark"]')!;
+    expect(mark).toHaveClass("size-5", "bg-primary-subtle", "text-primary-text");
+    expect(mark.querySelector('[data-slot="message-mark-ring"]')).toHaveClass("animate-mark-breathe");
+  });
   it("passes opening sent attachments to the card", () => {
     const onOpenAttachment = vi.fn();
     const file = { id: "one", name: "notes.md", type: "text/markdown", size: 100 };

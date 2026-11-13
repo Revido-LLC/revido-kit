@@ -105,7 +105,11 @@ test("dark mode switches the tokens", async ({ page }) => {
 test("notification count surfaces are opaque and readable in both themes", async ({ page }) => {
   for (const dark of [false, true]) {
     await page.evaluate((value) => document.documentElement.classList.toggle("dark", value), dark);
-    const results = await page.getByTestId("notification-counts").locator('[data-slot="badge"]').evaluateAll((badges) => {
+    // Badge uses transition-colors. Poll until the new theme has settled so
+    // a frame mixing an old surface and new text does not fail contrast.
+    let results: { tone: string | null; alpha: number; contrast: number }[] = [];
+    await expect.poll(async () => {
+      results = await page.getByTestId("notification-counts").locator('[data-slot="badge"]').evaluateAll((badges) => {
       const canvas = document.createElement("canvas");
       canvas.width = canvas.height = 1;
       const context = canvas.getContext("2d")!;
@@ -126,7 +130,9 @@ test("notification count surfaces are opaque and readable in both themes", async
         const background = luminance(fill);
         return { tone: badge.getAttribute("data-tone"), alpha: fill[3], contrast: (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05) };
       });
-    });
+      });
+      return results.length === 6 && results.every((result) => result.alpha === 255 && result.contrast >= 4.5);
+    }).toBe(true);
     expect(results).toHaveLength(6);
     for (const result of results) {
       expect(result.alpha, `${dark ? "dark" : "light"} ${result.tone}`).toBe(255);

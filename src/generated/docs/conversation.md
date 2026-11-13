@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { Conversation, ConversationOutline } from "@revido-llc/kit";`
+- Import: `import { Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton } from "@revido-llc/kit";`
 - Live docs: /design/components/conversation
 
 Scrolling live log for one conversation. Use for a thread whose newest message
@@ -33,6 +33,7 @@ arrives at the end; use ConversationEmpty before the first message exists.
 | `children` (required) | `ReactNode` |  | Messages and their companions (typing indicator, work steps, empty state), newest last. |
 | `aria-label` | `string` | `"Conversation"` | Accessible name of the message log. Pass a translation for non-English UIs. |
 | `density` | `"default" \| "compact"` | `"default"` | Space between messages: `default` for a page, `compact` for a side panel. |
+| `footer` | `ReactNode` |  | Composer or other fixed conversation control, aligned to the message column. |
 | `isBusy` | `boolean` | `false` | A reply is being produced. Sets `aria-busy` on the log so a screen reader announces the reply once, when it settles. |
 | `jumpToLatestLabel` | `string` | `"Jump to latest"` | Text of the button that returns to the newest message, shown only while the reader has scrolled up. Pass a translation for non-English UIs. |
 | `logRef` | `Ref<HTMLDivElement>` |  | Ref to the scrolling log element, for apps that restore a saved scroll position or load earlier messages. |
@@ -40,7 +41,7 @@ arrives at the end; use ConversationEmpty before the first message exists.
 | `outline` | `readonly ConversationOutlineItem[]` |  | Your messages, oldest first, for the outline in the top-right corner. Shown when there are at least two. |
 | `scrollClassName` | `string` |  | Extra classes for the scrolling log element, for example padding or a background. |
 | `stickToBottom` | `boolean` | `true` | Keep the newest content in view while the reader is at the bottom. Never moves a reader who has scrolled up. |
-| `width` | `"readable" \| "full"` | `"readable"` | `readable` centres messages in a column of at most 56rem; `full` uses the whole width (side panels). |
+| `width` | `"readable" \| "full"` | `"readable"` | `readable` centres messages and footer in the 36rem conversation column; `full` uses the whole width (side panels). |
 | `className` | `string` |  |  |
 
 ## Examples
@@ -106,7 +107,8 @@ Scroll the log upward to reveal the jump button, then return to the latest messa
 
 ## Tokens
 
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--conversation-width` — Readable conversation column, shared by messages and composer. (36rem)
+- `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 - `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
@@ -128,7 +130,7 @@ Scroll the log upward to reveal the jump button, then return to the latest messa
 - Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
 - Component entry: `@revido-llc/kit`
 
-- Slots: `children`
+- Slots: `children`, `footer`
 
 ### Props schema
 
@@ -151,7 +153,7 @@ Scroll the log upward to reveal the jump button, then return to the latest messa
         "readable",
         "full"
       ],
-      "description": "`readable` centres messages in a column of at most 56rem; `full` uses the whole width (side panels).",
+      "description": "`readable` centres messages and footer in the 36rem conversation column; `full` uses the whole width (side panels).",
       "default": "readable"
     },
     "density": {
@@ -202,6 +204,10 @@ Scroll the log upward to reveal the jump button, then return to the latest messa
         "additionalProperties": false
       },
       "description": "Your messages, oldest first, for the outline in the top-right corner. Shown when there are at least two."
+    },
+    "footer": {
+      "x-kit": "node",
+      "description": "Composer or other fixed conversation control, aligned to the message column."
     },
     "className": {
       "type": "string"

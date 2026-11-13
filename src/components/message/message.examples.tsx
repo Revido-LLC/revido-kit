@@ -6,7 +6,8 @@ import { EditorComposer } from "../../editor/composer";
 import { fromMarkdown } from "../../editor/codec/from-markdown";
 import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
-import { Message, MessageEditButton } from "./message";
+import { Message, MessageEditButton, MessageMark } from "./message";
+import { MessageGroup } from "./message-group";
 
 const sentAt = "2026-11-11T09:53:00Z";
 const now = new Date("2026-11-11T12:00:00Z");
@@ -55,9 +56,9 @@ export const { meta, examples } = defineExamples(
     whenToUse: ["Show a user turn or assistant reply in a conversation transcript.", "Keep sent files below the text and place the time in one quiet row."],
     whenNotToUse: ["Before the first words of a reply, use TypingIndicator.", "For a standalone notice outside a conversation, use Callout."],
     keyboard: ["Tab — focus sent files and supplied actions.", "Enter or Space — activate a focused action.", "Enter in an inline editor — submit it, when the editor sends on Enter."],
-    tokens: ["muted", "background-raised", "border", "secondary", "foreground-tertiary", "warning", "radius-card", "radius-pill"],
+    tokens: ["background-raised", "border-subtle", "shadow-card", "primary-subtle", "primary-text", "duration-ambient", "foreground-tertiary", "warning", "radius-card", "radius-pill"],
     related: ["Conversation", "AttachmentCard", "Prose", "TypingIndicator", "WorkSteps", "Avatar"],
-    subcomponents: ["MessageMark", "MessageCopyButton", "MessageEditButton"],
+    subcomponents: ["MessageMark", "MessageCopyButton", "MessageEditButton", "MessageGroup"],
     preview: () => <Message from="assistant" identity="hidden" author="Rev" sentAt={sentAt} now={now} timeZone="UTC"><p>I found three matching records.</p></Message>,
     controls: {
       from: { type: "select", options: ["assistant", "user"], default: "assistant" },
@@ -102,6 +103,27 @@ export const { meta, examples } = defineExamples(
       description: "A continuation keeps its column while a cancelled reply explains the saved partial text.",
       render: () => <div className="flex flex-col gap-4"><Message from="assistant" sentAt={sentAt} now={now} timeZone="UTC"><p>Here is the summary.</p></Message><Message from="assistant" continued status="cancelled" sentAt={sentAt} now={now} timeZone="UTC"><p>The oldest item is due tomorrow.</p></Message></div>,
       code: '<Message from="assistant" continued status="cancelled" sentAt={reply.sentAt}><p>{reply.partialText}</p></Message>',
+    },
+    {
+      name: "Grouped answer and model switch",
+      description: "Copy answer joins the three messages in reading order; hover or focus a message for its own Copy and model. A model notice closes the first group before the next mark.",
+      render: () => <div className="flex max-w-xl flex-col gap-8">
+        <MessageGroup copyTexts={["I checked the projects.", "Health is largely unset.", "[Acme Mobile App](https://example.test/acme) is the only project in flight."]} model="DeepSeek Flash">
+          <Message from="assistant" author="Rev" avatar={<MessageMark tone="brand" />} meta="floating" model="DeepSeek Flash" hideTimeRow copyText="I checked the projects.">I checked the projects.</Message>
+          <Message from="assistant" author="Rev" continued meta="floating" model="DeepSeek Flash" hideTimeRow copyText="Health is largely unset.">Health is largely unset.</Message>
+          <Message from="assistant" author="Rev" continued meta="floating" model="DeepSeek Flash" hideTimeRow copyText="[Acme Mobile App](https://example.test/acme) is the only project in flight.">Acme Mobile App is the only project in flight.</Message>
+        </MessageGroup>
+        <MessageGroup modelNotice="Now answering with Claude Sonnet 5" copyTexts={["The next check is ready."]} copyLabel="Copy" model="Claude Sonnet 5">
+          <Message from="assistant" author="Rev" avatar={<MessageMark tone="brand" />} meta="floating" model="Claude Sonnet 5" hideTimeRow copyText="The next check is ready.">The next check is ready.</Message>
+        </MessageGroup>
+      </div>,
+      code: `<MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Rev" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>`,
+    },
+    {
+      name: "Inherited inline identity and raised question",
+      description: "The compact mark and From Slack remain visible in a panel, including on continued messages. Touch actions stay visible without intercepting text selection.",
+      render: () => <div className="flex max-w-sm flex-col gap-4"><Message from="user">What changed in the scope?</Message><Message from="assistant" author="Rev" identity="inline" avatar={<MessageMark tone="brand" inline />} origin="From Slack" meta="floating" copyText="The scope changed.">The scope changed.</Message><Message from="assistant" author="Rev" identity="inline" continued origin="From Slack" meta="floating" copyText="The owner approved it.">The owner approved it.</Message></div>,
+      code: `<Message from="assistant" identity="inline" origin="From Slack" meta="floating" copyText={message.copyText}>The scope changed.</Message>`,
     },
   ],
 );

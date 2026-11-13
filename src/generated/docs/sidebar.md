@@ -96,12 +96,12 @@ Use asChild to render your router's link (e.g. Next's Link for prefetching) with
 </SidebarItem>
 ```
 
-### Literal anatomy
+### Rev current, pinned, disabled and empty
 
-Static component anatomy; bind events in the consuming app.
+A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.
 
 ```tsx
-<SidebarProvider><Sidebar><SidebarHeader>Workspace</SidebarHeader><SidebarContent><SidebarGroup label="Work"><SidebarSection label="Drafts"><SidebarItem href="/drafts">All drafts</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>
+<SidebarProvider><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>
 ```
 
 ## Tokens
@@ -152,7 +152,7 @@ Static component anatomy; bind events in the consuming app.
 
 ## Candidates
 
-- `sidebar/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `sidebar/rev-current-pinned-disabled-and-empty` — A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Coarse pointer rows grow to the Kit touch target.
 
 ## Unsupported props
 

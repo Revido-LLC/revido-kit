@@ -15,7 +15,7 @@ export interface ConversationProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   "aria-label"?: string;
   /** A reply is being produced. Sets `aria-busy` on the log so a screen reader announces the reply once, when it settles. @default false */
   isBusy?: boolean;
-  /** `readable` centres messages in a column of at most 56rem; `full` uses the whole width (side panels). @default "readable" */
+  /** `readable` centres messages and footer in the 36rem conversation column; `full` uses the whole width (side panels). @default "readable" */
   width?: "readable" | "full";
   /** Space between messages: `default` for a page, `compact` for a side panel. @default "default" */
   density?: "default" | "compact";
@@ -31,6 +31,8 @@ export interface ConversationProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   onLogScroll?: (event: UIEvent<HTMLDivElement>) => void;
   /** Your messages, oldest first, for the outline in the top-right corner. Shown when there are at least two. */
   outline?: readonly ConversationOutlineItem[];
+  /** Composer or other fixed conversation control, aligned to the message column. */
+  footer?: ReactNode;
 }
 
 /**
@@ -49,6 +51,7 @@ export function Conversation({
   logRef: forwardedLogRef,
   onLogScroll,
   outline,
+  footer,
   className,
   ref,
   ...props
@@ -112,14 +115,19 @@ export function Conversation({
   };
 
   return (
-    <div ref={ref} data-slot="conversation" data-width={width} data-density={density} className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col", className)} {...props}>
+    <div ref={ref} data-slot="conversation" data-width={width} data-density={density} className={cn("@container/conversation relative flex min-h-0 min-w-0 flex-1 flex-col", className)} {...props}>
+      {outline && outline.length >= 2 ? <ConversationOutline items={outline} scrollContainer={logRef} className="absolute end-3 top-3 z-10 hidden @[42rem]/conversation:flex" /> : null}
       <div ref={setLogRef} data-slot="conversation-log" role="log" tabIndex={0} aria-label={label} aria-busy={isBusy} aria-live="polite" aria-relevant="additions" aria-atomic="false" onScroll={handleScroll} className={cn("min-h-0 flex-1 overflow-y-auto scrollbar-subtle px-4 py-6 outline-none md:px-6 focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/35", scrollClassName)}>
-        <div ref={contentRef} data-slot="conversation-content" className={cn("mx-auto flex w-full min-w-0 flex-col", width === "readable" && "max-w-4xl", density === "compact" ? "gap-4" : "gap-6")}>
+        <div ref={contentRef} data-slot="conversation-content" className={cn("mx-auto flex w-full min-w-0 flex-col", width === "readable" && "max-w-(--conversation-width)", density === "compact" ? "gap-4" : "gap-8")}>
           {children}
         </div>
       </div>
-      {outline && outline.length >= 2 ? <ConversationOutline items={outline} scrollContainer={logRef} className="absolute right-3 top-3 z-10 hidden md:flex" /> : null}
-      {showJump ? (
+      {footer ? <div data-slot="conversation-footer" className="relative shrink-0 bg-background px-4 pb-4 md:px-6 md:pb-6">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-full h-6 bg-linear-to-t from-background to-transparent" />
+        <div className={cn("relative mx-auto w-full min-w-0", width === "readable" && "max-w-(--conversation-width)")}>{footer}</div>
+        {showJump ? <div className="pointer-events-none absolute inset-x-0 bottom-full flex justify-center"><Button size="sm" variant="secondary" className="pointer-events-auto rounded-pill shadow-popover" onPress={jumpToLatest}><ArrowDown aria-hidden />{jumpToLatestLabel}</Button></div> : null}
+      </div> : null}
+      {showJump && !footer ? (
         <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center">
           <Button size="sm" variant="secondary" className="pointer-events-auto rounded-pill shadow-popover" onPress={jumpToLatest}>
             <ArrowDown aria-hidden />{jumpToLatestLabel}

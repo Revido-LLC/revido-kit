@@ -4042,6 +4042,15 @@
           "type": "string",
           "description": "Optional short text beside the ring, such as \"21k left\"."
         },
+        "showLabel": {
+          "type": "string",
+          "enum": [
+            "always",
+            "from-warning"
+          ],
+          "description": "Show the compact text always, or only from the warning threshold (80%).",
+          "default": "always"
+        },
         "accessibleLabel": {
           "type": "string",
           "description": "Screen reader name for the progressbar. Pass a translation for non-English UIs.",
@@ -4094,7 +4103,7 @@
             "readable",
             "full"
           ],
-          "description": "`readable` centres messages in a column of at most 56rem; `full` uses the whole width (side panels).",
+          "description": "`readable` centres messages and footer in the 36rem conversation column; `full` uses the whole width (side panels).",
           "default": "readable"
         },
         "density": {
@@ -4145,6 +4154,10 @@
             "additionalProperties": false
           },
           "description": "Your messages, oldest first, for the outline in the top-right corner. Shown when there are at least two."
+        },
+        "footer": {
+          "x-kit": "node",
+          "description": "Composer or other fixed conversation control, aligned to the message column."
         },
         "className": {
           "type": "string"
@@ -4335,6 +4348,90 @@
         "scrollContainer"
       ],
       "description": "Compact navigation for the user turns in a conversation. Use beside a long\nscrolling log; omit it when there are fewer than two user messages."
+    },
+    "ConversationOutlineButton": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "targetId": {
+                "type": "string",
+                "description": "DOM id of the element to scroll to, for example the user's message article."
+              },
+              "label": {
+                "type": "string",
+                "description": "One-line message text. Long text is truncated with an ellipsis by CSS."
+              }
+            },
+            "required": [
+              "targetId",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The same questions passed to Conversation's outline."
+        },
+        "scrollContainer": {
+          "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+          "description": "Scrolling log containing the question targets."
+        },
+        "label": {
+          "type": "string",
+          "description": "Accessible control name.",
+          "default": "Your questions"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "scrollContainer"
+      ],
+      "description": "Header control for a floating or docked panel with no outline gutter. Use it\nbefore the panel's other actions; use the page overflow submenu on a page."
+    },
+    "ConversationOutlineMenu": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "targetId": {
+                "type": "string",
+                "description": "DOM id of the element to scroll to, for example the user's message article."
+              },
+              "label": {
+                "type": "string",
+                "description": "One-line message text. Long text is truncated with an ellipsis by CSS."
+              }
+            },
+            "required": [
+              "targetId",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The same questions passed to Conversation's outline."
+        },
+        "scrollContainer": {
+          "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+          "description": "Scrolling log containing the question targets."
+        },
+        "label": {
+          "type": "string",
+          "description": "Accessible control name.",
+          "default": "Your questions"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "scrollContainer"
+      ],
+      "description": "Your questions as a submenu inside the page's single overflow Menu. Use it\nthrough PageHeader's `overflowMenuLeading` even when the gutter lines show;\nomit it when the transcript has fewer than two user questions."
     },
     "CountChip": {
       "type": "object",
@@ -12769,7 +12866,7 @@
             "user",
             "assistant"
           ],
-          "description": "Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left."
+          "description": "Who wrote it. `user`: a raised right-aligned card. `assistant`: full width on the left."
         },
         "children": {
           "x-kit": "node",
@@ -12784,10 +12881,29 @@
           "type": "string",
           "enum": [
             "shown",
-            "hidden"
+            "hidden",
+            "inline"
           ],
           "description": "Show the assistant mark and visible author, or start its body flush left. Ignored for user messages.",
           "default": "shown"
+        },
+        "meta": {
+          "type": "string",
+          "enum": [
+            "shown",
+            "floating"
+          ],
+          "description": "`floating` places meta at the top end without moving content. On touch, per-message actions remain visible for native text selection.",
+          "default": "shown"
+        },
+        "hideTimeRow": {
+          "type": "boolean",
+          "description": "Suppress the repeated time in a grouped turn. Copy and model remain available.",
+          "default": false
+        },
+        "model": {
+          "type": "string",
+          "description": "Short display name of the model that wrote this message; keep the full name in the supplied action if needed."
         },
         "avatar": {
           "x-kit": "node",
@@ -13011,6 +13127,69 @@
       "x-kit-aria": true,
       "description": "A quiet edit action for a user message's actions row. Use it when the\napplication can replace the message, for example to resend it with changes."
     },
+    "MessageGroup": {
+      "type": "object",
+      "properties": {
+        "children": {
+          "x-kit": "node"
+        },
+        "copyText": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/definitions/shared1"
+            }
+          ],
+          "description": "Markdown for the whole group, in reading order; record labels are resolved by the application."
+        },
+        "copyTexts": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/definitions/shared1"
+              }
+            ]
+          },
+          "description": "Text of each message in reading order, already resolved to the application's record labels. Cards and work steps can be omitted."
+        },
+        "copyLabel": {
+          "type": "string",
+          "description": "Use \"Copy\" for a single-message group.",
+          "default": "Copy answer"
+        },
+        "model": {
+          "type": "string",
+          "description": "Short model name for this group. Each child Message keeps its own model in its actions."
+        },
+        "modelNotice": {
+          "x-kit": "node",
+          "description": "Notice before this group, only when the model changed from the preceding assistant message."
+        },
+        "className": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-kit-aria": true,
+      "required": [
+        "children"
+      ],
+      "definitions": {
+        "shared1": {
+          "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+        }
+      },
+      "description": "One assistant answer group with a whole-turn Copy action and model label.\nUse it around consecutive Rev messages from one model; start a new group\nafter a user turn or model notice. Do not wrap a user message in it."
+    },
     "MessageMark": {
       "type": "object",
       "properties": {
@@ -13053,6 +13232,25 @@
             }
           ],
           "description": "Leading glyph."
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "neutral",
+            "brand"
+          ],
+          "description": "`brand` uses the Kit's primary tint for an assistant with a product identity.",
+          "default": "neutral"
+        },
+        "busy": {
+          "type": "boolean",
+          "description": "A breathing ring while the assistant is waiting; static under reduced motion.",
+          "default": false
+        },
+        "inline": {
+          "type": "boolean",
+          "description": "Compact mark for an inline author line.",
+          "default": false
         },
         "children": {
           "x-kit": "node"
@@ -13337,6 +13535,10 @@
               "label": {
                 "type": "string",
                 "description": "Model name shown in the trigger and menu."
+              },
+              "shortLabel": {
+                "type": "string",
+                "description": "Short name for the trigger and grouped conversation meta; the full label stays in the menu and accessible name."
               },
               "vendor": {
                 "type": "string",
@@ -14517,7 +14719,7 @@
       "required": [
         "crumbs"
       ],
-      "description": "The app shell's 44px top bar: breadcrumb trail ending in the page title (the\npage's only h1), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar`, so trailing controls can compact themselves while a page\nhas bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-9`."
+      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's only h1), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar`, so trailing controls can compact themselves while a page\nhas bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-9`."
     },
     "PageContent": {
       "type": "object",
@@ -14600,45 +14802,49 @@
               "$ref": "#/definitions/shared1"
             },
             "href": {
-              "type": "string",
-              "description": "Navigates instead of pressing (Kit router)."
+              "$ref": "#/definitions/shared2"
             },
             "disabled": {
               "type": "boolean"
+            },
+            "disabledReason": {
+              "$ref": "#/definitions/shared3"
             }
           },
           "required": [
             "label"
           ],
           "additionalProperties": false,
-          "description": "The page's main action (\"New deal\"). A labelled button on the right of the\nbar from `md` (where the sidebar shows); below `md` a \"+\" icon button right after the title (tooltip\nand accessible name = label). Never an extra row."
+          "description": "The page's main action (\"New deal\"). A labelled button on the right of the\nbar from `md` (where the sidebar shows); below `md` a \"+\" icon button after app controls (tooltip\nand accessible name = label). Never an extra row."
         },
         "secondaryActions": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "label": {
-                "type": "string"
-              },
-              "icon": {
-                "$ref": "#/definitions/shared1"
-              },
-              "href": {
-                "type": "string",
-                "description": "Navigates instead of pressing (Kit router)."
-              },
-              "disabled": {
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "label"
-            ],
-            "additionalProperties": false
+            "$ref": "#/definitions/shared4"
           },
-          "description": "Other page actions (\"Export\", \"Automations\"): buttons from `md`, a ⋯ menu after the title below.",
+          "description": "Other page actions (\"Export\", \"Automations\"): buttons from `secondaryActionsFrom`, otherwise in the far-end ⋯ menu.",
           "default": []
+        },
+        "overflowActions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/shared4"
+          },
+          "description": "Actions kept inside one ⋯ menu at every width.",
+          "default": []
+        },
+        "overflowMenuLeading": {
+          "x-kit": "node",
+          "description": "Menu items before structured actions in the same ⋯, for example ConversationOutlineMenu."
+        },
+        "secondaryActionsFrom": {
+          "type": "string",
+          "enum": [
+            "md",
+            "lg"
+          ],
+          "description": "Width at which secondary actions become labelled buttons.",
+          "default": "md"
         },
         "children": {
           "x-kit": "node",
@@ -14656,9 +14862,41 @@
         "shared1": {
           "x-kit": "node",
           "description": "The primary action defaults to \"+\" — also its compact form below `md`."
+        },
+        "shared2": {
+          "type": "string",
+          "description": "Navigates instead of pressing (Kit router)."
+        },
+        "shared3": {
+          "type": "string",
+          "description": "Why a disabled action cannot run; shown in the control tooltip and description."
+        },
+        "shared4": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "icon": {
+              "$ref": "#/definitions/shared1"
+            },
+            "href": {
+              "$ref": "#/definitions/shared2"
+            },
+            "disabled": {
+              "type": "boolean"
+            },
+            "disabledReason": {
+              "$ref": "#/definitions/shared3"
+            }
+          },
+          "required": [
+            "label"
+          ],
+          "additionalProperties": false
         }
       },
-      "description": "Declares the page: its title, count and page actions.\n\nInside a `PageProvider` + `PageBar` shell it renders nothing of its own: the\ntitle becomes the bar's h1; from `md` the actions are labelled buttons on the\nright of the bar (secondary first, primary last); below `md` the primary\naction becomes a \"+\" right after the title and the secondary ones a ⋯ menu —\nno extra row. Only custom `children` actions still take a row below `md`.\nThe innermost PageHeader wins (a layout's header under a page's header).\n\nWithout a PageProvider (simple apps, client portals) it renders a classic\nheader: h1 + count on the left, actions on the right."
+      "description": "Page title, accessory and actions registered in the shell bar; the overflow draft keeps one menu at every width."
     },
     "PageInset": {
       "type": "object",
@@ -16130,6 +16368,11 @@
           ],
           "description": "`readable` limits line length to about 65 characters; use it for assistant replies on wide pages. `full` keeps the available width.",
           "default": "full"
+        },
+        "lead": {
+          "type": "boolean",
+          "description": "Enlarge the first direct child paragraph of a final answer. Apply only when the consuming transcript identifies that message as its final answer.",
+          "default": false
         },
         "children": {
           "x-kit": "node"
@@ -20020,6 +20263,25 @@
           "x-kit": "node",
           "description": "Trailing count or status, hidden in the rail."
         },
+        "badgeLabel": {
+          "type": "string",
+          "description": "Accessible text for an icon-only badge, such as \"Pinned\"."
+        },
+        "trailing": {
+          "x-kit": "node",
+          "description": "Non-interactive trailing visual. Give it a label when it conveys information."
+        },
+        "trailingLabel": {
+          "type": "string"
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "description": "Disable navigation or the action while retaining its reason.",
+          "default": false
+        },
+        "disabledReason": {
+          "type": "string"
+        },
         "count": {
           "type": "number",
           "description": "Needs-attention count; inline when expanded and positioned on the item corner in a rail."
@@ -22398,6 +22660,11 @@
         "avatar": {
           "x-kit": "node",
           "description": "Leading mark; lines up with `Message`'s avatar column."
+        },
+        "busy": {
+          "type": "boolean",
+          "description": "Use the busy brand mark until first words arrive.",
+          "default": false
         },
         "children": {
           "x-kit": "node"

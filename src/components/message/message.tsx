@@ -16,14 +16,20 @@ export type MessageStatus = "complete" | "streaming" | "cancelled" | "failed";
 export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
   /** Ref to the article root. */
   ref?: Ref<HTMLElement>;
-  /** Who wrote it. `user`: a quiet right-aligned bubble. `assistant`: full width on the left. */
+  /** Who wrote it. `user`: a raised right-aligned card. `assistant`: full width on the left. */
   from: "user" | "assistant";
   /** The message content: text, tables, cards, work steps. Blocks stack with a small gap. */
   children: ReactNode;
   /** Name shown above a visible-identity assistant message and included in the article's accessible name. Pass a translation for non-English UIs. @default "Assistant" for assistant, "You" for user */
   author?: string;
   /** Show the assistant mark and visible author, or start its body flush left. Ignored for user messages. @default "shown" */
-  identity?: "shown" | "hidden";
+  identity?: "shown" | "hidden" | "inline";
+  /** `floating` places meta at the top end without moving content. On touch, per-message actions remain visible for native text selection. @default "shown" */
+  meta?: "shown" | "floating";
+  /** Suppress the repeated time in a grouped turn. Copy and model remain available. @default false */
+  hideTimeRow?: boolean;
+  /** Short display name of the model that wrote this message; keep the full name in the supplied action if needed. */
+  model?: string;
   /** Mark in the leading column of an assistant message, for example `<Avatar />`. @default `<MessageMark />`. `null` removes the column. Ignored for a user message. */
   avatar?: ReactNode;
   /** ISO time the message was sent. No time is shown when it is missing or not a valid date. */
@@ -91,6 +97,12 @@ export interface MessageMarkProps extends HTMLAttributes<HTMLSpanElement> {
   ref?: Ref<HTMLSpanElement>;
   /** Leading glyph. @default the sparkles icon */
   icon?: LucideIcon | IconName;
+  /** `brand` uses the Kit's primary tint for an assistant with a product identity. @default "neutral" */
+  tone?: "neutral" | "brand";
+  /** A breathing ring while the assistant is waiting; static under reduced motion. */
+  busy?: boolean;
+  /** Compact mark for an inline author line. @default false */
+  inline?: boolean;
 }
 
 // Day keys only need to be stable and comparable, so use fixed Gregorian dates and Latin digits.
@@ -111,11 +123,12 @@ function hasBody(node: ReactNode): boolean {
   return true;
 }
 
-function MessageMeta({ time, actions, align = "start", author, origin }: { time: ReactNode; actions?: ReactNode; align?: "start" | "end"; author?: string; origin?: ReactNode }) {
-  return <div data-slot="message-meta" className={cn("flex min-h-6 items-center gap-2 text-xs text-foreground-tertiary", align === "end" && "justify-end")}>
+function MessageMeta({ time, actions, align = "start", author, origin, model, floating = false }: { time: ReactNode; actions?: ReactNode; align?: "start" | "end"; author?: string; origin?: ReactNode; model?: string; floating?: boolean }) {
+  return <div data-slot="message-meta" data-floating={floating || undefined} className={cn("flex min-h-6 items-center gap-2 text-xs text-foreground-tertiary", align === "end" && "justify-end", floating && "absolute end-0 top-0 z-10 rounded-control border border-border-subtle bg-popover px-1 shadow-popover opacity-0 transition-opacity duration-(--duration-fast) group-hover/message:opacity-100 group-focus-within/message:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none")}>
     {origin != null ? <span data-slot="message-origin">{origin}</span> : null}
     {time}
-    {actions != null ? <div data-slot="message-actions" className="flex items-center gap-0.5 opacity-0 transition-opacity duration-(--duration-fast) group-hover/message:opacity-100 group-focus-within/message:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">{actions}</div> : null}
+    {model ? <span data-slot="message-model">{model}</span> : null}
+    {actions != null ? <div data-slot="message-actions" className={cn("flex items-center gap-0.5", !floating && "opacity-0 transition-opacity duration-(--duration-fast) group-hover/message:opacity-100 group-focus-within/message:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none")}>{actions}</div> : null}
     {author != null ? <span className="sr-only">{author}</span> : null}
   </div>;
 }
@@ -124,11 +137,12 @@ function MessageMeta({ time, actions, align = "start", author, origin }: { time:
  * A quiet assistant mark for Message and TypingIndicator. Use it when no
  * custom avatar is needed; omit it when the author already has a visual mark.
  */
-export function MessageMark({ icon = Sparkles, className, ref, ...props }: MessageMarkProps) {
+export function MessageMark({ icon = Sparkles, tone = "neutral", busy = false, inline = false, className, ref, ...props }: MessageMarkProps) {
   const Icon = typeof icon === "string" ? Object.hasOwn(iconRegistry, icon) ? iconRegistry[icon] : undefined : icon;
   return (
-    <span ref={ref} aria-hidden data-slot="message-mark" className={cn("flex size-7 shrink-0 items-center justify-center rounded-pill bg-secondary text-secondary-foreground", className)} {...props}>
-      {Icon ? <Icon className="size-3.5" strokeWidth={1.5} /> : null}
+    <span ref={ref} aria-hidden data-slot="message-mark" data-tone={tone} data-busy={busy || undefined} className={cn("relative flex shrink-0 items-center justify-center rounded-pill", inline ? "size-5" : "size-7", tone === "brand" ? "bg-primary-subtle text-primary-text" : "bg-secondary text-secondary-foreground", className)} {...props}>
+      {busy ? <span data-slot="message-mark-ring" className="animate-mark-breathe absolute inset-0 rounded-pill ring-2 ring-primary/40" /> : null}
+      {Icon ? <Icon className={inline ? "size-3" : "size-3.5"} strokeWidth={1.5} /> : null}
     </span>
   );
 }
@@ -182,7 +196,7 @@ export function MessageEditButton({ onPress, label = "Edit", isDisabled, classNa
 }
 
 /**
- * One turn in a conversation. Use for assistant replies and quiet user bubbles;
+ * One turn in a conversation. Use for assistant replies and raised user cards;
  * use TypingIndicator before the assistant has begun a reply.
  */
 export function Message({
@@ -190,6 +204,9 @@ export function Message({
   children,
   author = from === "assistant" ? "Assistant" : "You",
   identity = "shown",
+  meta = "shown",
+  hideTimeRow = false,
+  model,
   avatar,
   sentAt,
   now = new Date(),
@@ -218,7 +235,7 @@ export function Message({
   const shownTime = validDate ? cachedDateTimeFormat(locale, dayKey(date, timeZone) === dayKey(now, timeZone)
     ? { timeZone, timeStyle: "short" }
     : { timeZone, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(date) : null;
-  const time = validDate ? <time dateTime={sentAt} title={absolute ?? undefined}>{shownTime}</time> : null;
+  const time = validDate && !hideTimeRow ? <time dateTime={sentAt} title={absolute ?? undefined}>{shownTime}</time> : null;
   const files = attachments?.length ? <AttachmentList items={attachments} variant="card" maxVisible={4} onOpen={onOpenAttachment} aria-label={attachmentsLabel} moreLabel={moreAttachmentsLabel} typeLabel={attachmentTypeLabel} className={from === "assistant" ? "mt-1.5" : undefined} /> : null;
   const namedTime = shownTime ? `${author}, ${shownTime}` : author;
 
@@ -233,26 +250,27 @@ export function Message({
   if (from === "user") {
     return (
       <article ref={ref} data-slot="message" data-from="user" data-status={status} aria-label={namedTime} className={cn("group/message flex min-w-0 justify-end", className)} {...props}>
-        <div className="flex min-w-0 max-w-2xl flex-col items-end gap-1.5">
-          {hasBody(children) ? <div data-slot="message-bubble" className="min-w-0 max-w-full rounded-card bg-muted px-3 py-2 text-foreground">
+        <div className="flex min-w-0 max-w-[85%] flex-col items-end gap-1.5">
+          {hasBody(children) ? <div data-slot="message-bubble" className="min-w-0 max-w-full rounded-card border border-border-subtle bg-background-raised px-3 py-2 text-foreground shadow-card">
             <div data-slot="message-body" className="flex min-w-0 flex-col gap-3 text-body leading-relaxed">{children}</div>
           </div> : null}
           {files}
-          <MessageMeta time={time} align="end" author={author} origin={origin} actions={actions} />
+          <MessageMeta time={time} align="end" author={author} origin={origin} actions={actions} model={model} />
         </div>
       </article>
     );
   }
 
   return (
-    <article ref={ref} data-slot="message" data-from="assistant" data-status={status} aria-label={namedTime} aria-busy={status === "streaming" || undefined} className={cn("group/message flex min-w-0 items-start gap-3", className)} {...props}>
+    <article ref={ref} data-slot="message" data-from="assistant" data-status={status} aria-label={namedTime} aria-busy={status === "streaming" || undefined} className={cn("group/message relative flex min-w-0 items-start gap-3", className)} {...props}>
       {identity === "shown" && avatar !== null ? (
         <span data-slot="message-avatar" className={cn("mt-0.5 hidden shrink-0 md:block", continued && "invisible")}>
           {avatar ?? <MessageMark />}
         </span>
       ) : null}
       <div className="min-w-0 flex-1">
-        {identity === "shown" ? <header data-slot="message-header" className={cn("mb-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs text-foreground-tertiary", continued && origin == null && "sr-only")}>
+        {identity === "shown" || identity === "inline" ? <header data-slot="message-header" className={cn("mb-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-foreground-tertiary", continued && origin == null && "sr-only")}>
+          {identity === "inline" && !continued ? <span data-slot="message-inline-mark">{avatar ?? <MessageMark inline />}</span> : null}
           <span className={cn("font-medium text-foreground", continued && "sr-only")}>{author}</span>
           {origin != null ? <span data-slot="message-origin">{origin}</span> : null}
         </header> : null}
@@ -267,7 +285,7 @@ export function Message({
             <AlertTriangle aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />{failedLabel}
           </p>
         ) : null}
-        <MessageMeta time={time} origin={identity === "hidden" ? origin : undefined} actions={(copyText != null && status !== "streaming") || actions != null ? <>{copyText != null && status !== "streaming" ? <MessageCopyButton text={copyText} /> : null}{actions}</> : null} />
+        <MessageMeta time={time} origin={identity === "hidden" ? origin : undefined} model={model} floating={meta === "floating"} actions={(copyText != null && status !== "streaming") || actions != null ? <>{copyText != null && status !== "streaming" ? <MessageCopyButton text={copyText} /> : null}{actions}</> : null} />
       </div>
     </article>
   );

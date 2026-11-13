@@ -396,6 +396,12 @@
         "description": "The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content."
       },
       {
+        "name": "page-header",
+        "type": "registry:ui",
+        "title": "PageHeader",
+        "description": "Page title, accessory and actions registered in the shell bar; the overflow draft keeps one menu at every width."
+      },
+      {
         "name": "pagination",
         "type": "registry:ui",
         "title": "Pagination",
@@ -1369,7 +1375,7 @@
         {
           "path": "components/context-meter.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/context-meter\nimport { ContextMeter } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ContextMeter value={12} label=\"21k left\" accessibleLabel=\"Context used\" tooltipText=\"3k used of 24k\" />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/context-meter\nimport { ContextMeter } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ContextMeter value={12} label=\"21k left\" showLabel=\"from-warning\" accessibleLabel=\"Context used\" tooltipText=\"3k used of 24k\" />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2499,6 +2505,34 @@
         "status": "stable",
         "docs": "/design/components/page",
         "import": "import { Page } from \"@revido-llc/kit\";"
+      }
+    },
+    "page-header": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "PageHeader",
+      "description": "Page title, accessory and actions registered in the shell bar; the overflow draft keeps one menu at every width.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "badge",
+        "menu",
+        "conversation"
+      ],
+      "files": [
+        {
+          "path": "components/page-header.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/page-header\nimport { PageHeader } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PageHeader title={title} accessory={<>{audienceBadge}{context}{saveState}</>} secondaryActionsFrom=\"lg\" secondaryActions={[{ label: \"Sources\", onPress: openSources }]} overflowActions={[{ label: \"Export\", onPress: exportChat }]} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "layout",
+        "status": "beta",
+        "docs": "/design/components/page-header",
+        "import": "import { PageHeader } from \"@revido-llc/kit\";"
       }
     },
     "pagination": {

@@ -25,7 +25,7 @@ export interface PageBarProps {
 }
 
 /**
- * The app shell's 44px top bar: breadcrumb trail ending in the page title (the
+ * The app shell's compact top bar: breadcrumb trail ending in the page title (the
  * page's only h1), the page's count, the page's actions (from `PageHeader`, on
  * `md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail
  * collapses to a back link to the parent and the title.
@@ -57,9 +57,9 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
     <header
       role="banner"
       data-slot="page-bar"
-      className={cn("group/page-bar relative z-30 h-(--header-height) shrink-0 border-b border-border-subtle bg-background", className)}
+      className={cn("@container/page-bar group/page-bar relative z-30 min-h-(--header-height) shrink-0 border-b border-border-subtle bg-background", className)}
     >
-      <div className="flex h-full items-center justify-between gap-3 px-4 md:px-6">
+      <div className="flex min-h-(--header-height) items-center justify-between gap-3 px-4 py-1 md:px-6">
         {/* The title keeps at least min-w-32; only the page actions shrink (they scroll). */}
         <div className="flex min-w-32 flex-1 items-center gap-2">
           {leading}
@@ -76,14 +76,14 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
               </>
             ) : null}
             {title ? (
-              <div className="flex min-w-0 items-center gap-2">
-                <Tooltip content={title}><h1 aria-current="page" title={title} className="truncate text-body font-medium text-foreground">
+              <div data-slot="page-bar-title-block" className="flex min-w-0 items-center gap-2 @max-[40rem]/page-bar:flex-col @max-[40rem]/page-bar:items-start @max-[40rem]/page-bar:gap-0.5">
+                <Tooltip content={title}><h1 aria-current="page" title={title} className="max-w-full truncate text-body font-medium text-foreground">
                   {title}
                 </h1></Tooltip>
-                {active?.count !== undefined ? <PageCount count={active.count} title={active.title} /> : null}
-                {active?.accessory}
-                {/* Below md (no sidebar): the primary action as "+" and the others in a ⋯ menu — no extra row. */}
-                <div ref={titleSlotRef} data-slot="page-bar-title-actions" className="flex shrink-0 items-center gap-0.5 empty:hidden md:hidden" />
+                {active?.count !== undefined || active?.accessory ? <div data-slot="page-bar-accessory" className="flex min-w-0 flex-wrap items-center gap-2">
+                  {active?.count !== undefined ? <PageCount count={active.count} title={active.title} /> : null}
+                  {active?.accessory}
+                </div> : null}
               </div>
             ) : null}
           </div>
@@ -95,6 +95,8 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
             className="hidden min-w-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x empty:hidden md:flex md:border-r md:border-border-subtle md:pr-3 [&::-webkit-scrollbar]:hidden"
           />
           {trailing}
+          {/* Compact page actions follow app controls, so the one ⋯ is at the far end on phones. */}
+          <div ref={titleSlotRef} data-slot="page-bar-title-actions" className="flex shrink-0 items-center gap-0.5 empty:hidden md:hidden" />
         </div>
       </div>
     </header>

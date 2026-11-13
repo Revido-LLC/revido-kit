@@ -7,7 +7,7 @@
 - Import: `import { Label } from "@revido-llc/kit";`
 - Live docs: /design/components/label
 
-Field label (12px, medium, secondary text). Inside a React Aria field
+Field label (12px, medium, secondary text by default; `tone="muted"` for tertiary text, `size="md"` for body size). Inside a React Aria field
 (TextField, Select, …) it is wired automatically; on its own it is a plain
 `<label>` — pass `htmlFor`, as with the old shadcn Label.
 
@@ -35,6 +35,8 @@ Not for headings or section titles; use text styles for those.
 |---|---|---|---|
 | `isRequired` | `boolean` |  | Marks the field as required: appends a destructive `*`. Visual only — set `isRequired` on the control (TextField, Select, …) for `aria-required` and validation; TextField forwards its own `isRequired` here. |
 | `required` | `boolean` |  | Radix compatibility: prefer `isRequired`. |
+| `size` | `"sm" \| "md"` | `"sm"` | Text size. `sm` is 12px (`text-xs`); `md` is body size (`text-body`). |
+| `tone` | `"default" \| "muted"` | `"default"` | Text colour. `default` is secondary text; `muted` is the tertiary text token, which resolves to the same colour as the old `text-muted-foreground` override in light and dark. |
 | `elementType` | `string` |  |  |
 | `render` | `DOMRenderFunction<"label", undefined>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `children` | `ReactNode` |  |  |
@@ -52,6 +54,16 @@ Not for headings or section titles; use text styles for those.
 
 {/* Kit fields show the marker from their own isRequired */}
 <TextField label="Company" isRequired />
+```
+
+### Tone and size
+
+`tone="muted"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size="md"` is body size. Use these instead of `className` overrides.
+
+```tsx
+<Label>Default label</Label>
+<Label tone="muted">Muted label</Label>
+<Label size="md">Body-size label</Label>
 ```
 
 ### With an input
@@ -102,6 +114,24 @@ Static component anatomy; bind events in the consuming app.
       "type": "boolean",
       "description": "Radix compatibility: prefer `isRequired`."
     },
+    "tone": {
+      "type": "string",
+      "enum": [
+        "default",
+        "muted"
+      ],
+      "description": "Text colour. `default` is secondary text; `muted` is the tertiary text\ntoken, which resolves to the same colour as the old `text-muted-foreground`\noverride in light and dark.",
+      "default": "default"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md"
+      ],
+      "description": "Text size. `sm` is 12px (`text-xs`); `md` is body size (`text-body`).",
+      "default": "sm"
+    },
     "children": {
       "x-kit": "node"
     },
@@ -122,6 +152,9 @@ Static component anatomy; bind events in the consuming app.
 
 ## Candidates
 
+- `label/tone-and-size#default-label` — `tone="muted"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size="md"` is body size. Use these instead of `className` overrides.
+- `label/tone-and-size#muted` — `tone="muted"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size="md"` is body size. Use these instead of `className` overrides.
+- `label/tone-and-size#md` — `tone="muted"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size="md"` is body size. Use these instead of `className` overrides.
 - `label/literal-anatomy` — Static component anatomy; bind events in the consuming app.
 
 ## Unsupported props

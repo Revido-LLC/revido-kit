@@ -6793,7 +6793,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Field label: 12px medium text, wired automatically inside React Aria fields.",
-      "docs": "Field label (12px, medium, secondary text). Inside a React Aria field\n(TextField, Select, …) it is wired automatically; on its own it is a plain\n`<label>` — pass `htmlFor`, as with the old shadcn Label.\n\nAn explicit `htmlFor` always wins: the label renders as a native `<label>`\nand ignores any surrounding React Aria label slot, so a `<Label htmlFor>`\nnext to a `RadioGroupItem` stays linked to that item, not to the group.\n\nPass `isRequired` to show the required `*` marker.\n\nNot for headings or section titles; use text styles for those.",
+      "docs": "Field label (12px, medium, secondary text by default; `tone=\"muted\"` for tertiary text, `size=\"md\"` for body size). Inside a React Aria field\n(TextField, Select, …) it is wired automatically; on its own it is a plain\n`<label>` — pass `htmlFor`, as with the old shadcn Label.\n\nAn explicit `htmlFor` always wins: the label renders as a native `<label>`\nand ignores any surrounding React Aria label slot, so a `<Label htmlFor>`\nnext to a `RadioGroupItem` stays linked to that item, not to the group.\n\nPass `isRequired` to show the required `*` marker.\n\nNot for headings or section titles; use text styles for those.",
       "whenToUse": [
         "Naming a form control — every input needs a visible label or an aria-label.",
         "Inside TextField/Select etc. (wired automatically), or with `htmlFor` next to a bare Input."
@@ -6831,6 +6831,11 @@
           "code": "<Label htmlFor=\"email\" isRequired>Email</Label>\n<Input id=\"email\" type=\"email\" required />\n\n{/* Kit fields show the marker from their own isRequired */}\n<TextField label=\"Company\" isRequired />"
         },
         {
+          "name": "Tone and size",
+          "description": "`tone=\"muted\"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size=\"md\"` is body size. Use these instead of `className` overrides.",
+          "code": "<Label>Default label</Label>\n<Label tone=\"muted\">Muted label</Label>\n<Label size=\"md\">Body-size label</Label>"
+        },
+        {
           "name": "With an input",
           "description": "Bare Input + Label pair, linked with `htmlFor`/`id`.",
           "code": "<Label htmlFor=\"email\">Email</Label>\n<Input id=\"email\" type=\"email\" />"
@@ -6854,6 +6859,22 @@
           "type": "boolean",
           "required": false,
           "description": "Radix compatibility: prefer `isRequired`.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "required": false,
+          "default": "\"sm\"",
+          "description": "Text size. `sm` is 12px (`text-xs`); `md` is body size (`text-body`).",
+          "source": "kit"
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"muted\"",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Text colour. `default` is secondary text; `muted` is the tertiary text\ntoken, which resolves to the same colour as the old `text-muted-foreground`\noverride in light and dark.",
           "source": "kit"
         },
         {

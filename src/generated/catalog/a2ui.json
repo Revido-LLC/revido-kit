@@ -10724,6 +10724,24 @@
           "type": "boolean",
           "description": "Radix compatibility: prefer `isRequired`."
         },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "default",
+            "muted"
+          ],
+          "description": "Text colour. `default` is secondary text; `muted` is the tertiary text\ntoken, which resolves to the same colour as the old `text-muted-foreground`\noverride in light and dark.",
+          "default": "default"
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md"
+          ],
+          "description": "Text size. `sm` is 12px (`text-xs`); `md` is body size (`text-body`).",
+          "default": "sm"
+        },
         "children": {
           "x-kit": "node"
         },

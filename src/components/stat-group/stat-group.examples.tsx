@@ -26,7 +26,7 @@ function TrackingRailExample({ disabled = false }: { disabled?: boolean }) {
     <PropertyRailContext.Provider value={true}><PropertyGrid>
       <PropertyField label="Dates"><DateRangePicker aria-label="Dates" variant="ghost" isDisabled={disabled} defaultValue={{ start: parseDate("2026-10-01"), end: parseDate("2026-10-03") }} /></PropertyField>
       <PropertyField label="QA due"><DatePicker aria-label="QA due date" variant="ghost" isDisabled={disabled} defaultValue={parseDate("2026-10-04")}
-        suffix={<Tooltip content="Automatically set to the planned end date plus one day."><Button variant="quiet" size="xs" aria-label="Automatic QA due date" className="shrink-0">Auto</Button></Tooltip>} /></PropertyField>
+        suffix={<Tooltip content="Automatically set to the planned end date plus one day."><Button variant="quiet" size="xs" aria-label="Automatic QA due date">Auto</Button></Tooltip>} /></PropertyField>
     </PropertyGrid></PropertyRailContext.Provider>
   </div>;
 }

@@ -54,24 +54,29 @@ function transpile(source: string, fileName: string): string {
   }).outputText;
 }
 
-/** The static `code` strings of every example object in a file. */
-function codeSnippets(file: string, source: string): { name: string; code: string }[] {
-  const sf = ts.createSourceFile(file, source, ts.ScriptTarget.ESNext, true, ts.ScriptKind.TSX);
-  const out: { name: string; code: string }[] = [];
-  const prop = (obj: ts.ObjectLiteralExpression, key: string) =>
-    obj.properties.find((p): p is ts.PropertyAssignment => ts.isPropertyAssignment(p) && ts.isIdentifier(p.name) && p.name.text === key);
-  const visit = (node: ts.Node) => {
-    if (ts.isObjectLiteralExpression(node)) {
-      const code = prop(node, "code")?.initializer;
-      if (code && (ts.isStringLiteral(code) || ts.isNoSubstitutionTemplateLiteral(code))) {
-        const name = prop(node, "name")?.initializer;
-        out.push({ name: name && ts.isStringLiteralLike(name) ? name.text : `snippet@${sf.getLineAndCharacterOfPosition(node.pos).line + 1}`, code: code.text });
-      }
+type Controls = Record<string, { default: unknown }>;
+interface ExamplesModule {
+  meta: { component: string; controls?: Controls; playgroundCode?: (values: never) => string };
+  examples: { name: string; code: string }[];
+}
+
+const MODULES = (import.meta as unknown as { glob: (pattern: string, options: { eager: true }) => Record<string, ExamplesModule> }).glob("./**/*.examples.tsx", { eager: true });
+
+/**
+ * The evaluated copyable strings of every examples module: each example's
+ * `code` (computed ones included, e.g. `snippet(...)` or `${…}` templates) and
+ * the `playgroundCode` output for the control defaults.
+ */
+function codeSnippets(): { file: string; name: string; code: string }[] {
+  return Object.entries(MODULES).flatMap(([file, mod]) => {
+    const out = mod.examples.map((example) => ({ file, name: example.name, code: example.code }));
+    const { controls, playgroundCode } = mod.meta;
+    if (playgroundCode) {
+      const defaults = Object.fromEntries(Object.entries(controls ?? {}).map(([key, control]) => [key, control.default]));
+      out.push({ file, name: "playground", code: playgroundCode(defaults as never) });
     }
-    ts.forEachChild(node, visit);
-  };
-  visit(sf);
-  return out;
+    return out;
+  });
 }
 
 /**
@@ -120,16 +125,19 @@ describe("Kit examples follow the styling contract", () => {
   });
 
   it("copyable code snippets restyle no Kit component", () => {
-    const offenders = files.flatMap((file) =>
-      codeSnippets(file, readFileSync(file, "utf8")).flatMap(({ name, code }) => {
-        const elements = snippetElements(code);
-        const source = wrapSnippet(elements);
-        const first = source.startsWith("import") ? 2 : 1;
-        return linter.verify(source, config, { filename: "snippet.jsx" }).map((m) => {
-          const element = elements[m.line - first];
-          return `${relative(ROOT, file)} "${name}" (snippet line ${element?.line}): ${m.message}\n    <${element?.tag} className=${element?.className}>`;
-        });
-      }));
+    const snippets = codeSnippets();
+    // Guard against passing vacuously if the glob or extraction breaks.
+    expect(Object.keys(MODULES).length).toBe(files.length);
+    expect(snippets.length).toBeGreaterThan(400);
+    const offenders = snippets.flatMap(({ file, name, code }) => {
+      const elements = snippetElements(code);
+      const source = wrapSnippet(elements);
+      const first = source.startsWith("import") ? 2 : 1;
+      return linter.verify(source, config, { filename: "snippet.jsx" }).map((m) => {
+        const element = elements[m.line - first];
+        return `${file} "${name}" (snippet line ${element?.line}): ${m.message}\n    <${element?.tag} className=${element?.className}>`;
+      });
+    });
     expect(offenders, "Fix the snippet text; never add a disable comment to a snippet").toEqual([]);
   });
 });

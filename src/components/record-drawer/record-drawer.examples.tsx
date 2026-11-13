@@ -11,6 +11,7 @@ import { Button } from "../button/button";
 import { EditableTitle } from "../editable-title/editable-title";
 import { EmptyState } from "../empty-state/empty-state";
 import { Link } from "../link/link";
+import { ListRowButton } from "../list-view/list-row-button";
 import { ListRow, ListView } from "../list-view/list-view";
 import { personOption, priorityOptions, statusOption } from "../option/option";
 import { ProgressPill } from "../progress-pill/progress-pill";
@@ -120,13 +121,11 @@ export function RecordDrawerShowcase({ size = "record", mode = "view", withRail 
       <div><h3 className="text-sm font-medium text-foreground">Onboarding · Client portal</h3><p className="mt-1 text-body text-foreground-tertiary">Three features for a calmer first visit.</p></div>
       <Button size="sm" onPress={() => setOpen(true)}>{openerLabel}</Button>
     </div>
-    <div className="overflow-hidden rounded-card border border-border-subtle bg-background-raised">
-      {/* eslint-disable-next-line revido-kit/no-kit-restyle -- a full-width list row; no Kit row component opens a record drawer from a button */}
-      {RECORDS.map((item, i) => <Button key={item.id} variant="ghost" onPress={() => selectRecord(i)} className="h-auto w-full justify-start gap-3 rounded-none border-b border-border-subtle px-4 py-3 text-left whitespace-normal last:border-b-0">
-        <span className="text-foreground-tertiary">{item.status === "done" ? <Check /> : <CircleDot />}</span>
-        <span className="min-w-0 flex-1"><span className="block text-2xs font-normal text-foreground-tertiary tabular-nums">{item.id}</span><span className="line-clamp-2 text-body font-medium">{titles[item.id] ?? item.title}</span></span>
-        <Avatar name={PEOPLE.find((person) => person.id === item.assignee)!.label} size="sm" />
-      </Button>)}
+    <div className="divide-y divide-border-subtle overflow-hidden rounded-card border border-border-subtle bg-background-raised">
+      {RECORDS.map((item, i) => <ListRowButton key={item.id} onPress={() => selectRecord(i)}
+        leading={<span className="text-foreground-tertiary">{item.status === "done" ? <Check /> : <CircleDot />}</span>}
+        description={item.id} title={titles[item.id] ?? item.title}
+        trailing={<Avatar name={PEOPLE.find((person) => person.id === item.assignee)!.label} size="sm" />} />)}
     </div>
     {feedback ? <p role="status" className="text-xs text-foreground-secondary">{feedback}</p> : null}
     <RecordDrawer isOpen={open} onOpenChange={setOpen} recordType={`showcase-${size}`} size={size} mode={create ? "create" : "view"} aria-label={create ? "New feature" : title}
@@ -215,7 +214,7 @@ export const { meta, examples } = defineExamples({
   isOpen={open} onOpenChange={setOpen} recordType="feature" size="${size}" mode="${readOnly ? "view" : mode}"
   aria-label={title}
   breadcrumb={<Breadcrumbs items={[{ label: "Acme", onAction: openClient }, { label: "Client portal", onAction: openProject }, { label: "ACME-42" }]} />}
-  title={<EditableTitle ${mode === "create" && !readOnly ? 'mode="input" ' : ""}${readOnly ? "disabled " : ""}value={title} onChange={setTitle} className="max-w-xl line-clamp-none" />}
+  title={<EditableTitle ${mode === "create" && !readOnly ? 'mode="input" ' : ""}${readOnly ? "disabled " : ""}value={title} onChange={setTitle} className="max-w-xl" />}
   propertyBar={${readOnly ? "readOnlyProperties" : "propertyChips"}}
   ${withComments ? `comments={<RecordCommentStream items={${readOnly ? "sharedComments" : "comments"}} composer={composer} />}` : ""}
   ${withRail ? 'rail={<RecordSection placement="rail" title="Details"><PropertyGrid><PropertyField label="Client"><PropertyValue>Acme</PropertyValue></PropertyField></PropertyGrid></RecordSection>}' : ""}

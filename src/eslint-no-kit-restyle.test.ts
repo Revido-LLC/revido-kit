@@ -1,0 +1,130 @@
+import { Linter, RuleTester } from "eslint";
+import { describe, expect, it } from "vitest";
+import noKitRestyle from "../eslint/no-kit-restyle.js";
+
+RuleTester.describe = describe;
+RuleTester.it = it;
+RuleTester.itOnly = it.only;
+
+const tester = new RuleTester({
+  languageOptions: {
+    ecmaVersion: "latest",
+    sourceType: "module",
+    parserOptions: { ecmaFeatures: { jsx: true } },
+  },
+});
+
+const KIT = 'import { Button, Label, Card, Skeleton } from "@revido-llc/kit";\n';
+
+tester.run("no-kit-restyle", noKitRestyle as never, {
+  valid: [
+    { code: `${KIT}<Button className="mt-2 w-full" />` },
+    { code: `import { Button } from "./my-button";\n<Button className="bg-red-500 p-4" />` },
+    { code: `function Card(){}\n<Card className="p-4" />` },
+    { code: `import { Card as Foo } from "./x";\nconst Card = () => null;\n<Card className="p-4" />` },
+    { code: `${KIT}<Button className={cls} />` },
+    { code: `${KIT}<Button {...props} />` },
+    { code: `${KIT}<Button className />` },
+    { code: `${KIT}<Button className={undefined} />` },
+    { code: `${KIT}<Button className={cn(a, b.c, fn(1))} />` },
+    { code: `${KIT}<Button className={\`\${x}\`} />` },
+    { code: `${KIT}<Skeleton className="h-4 w-32" />` },
+    { code: `${KIT}<Card className="p-4" />`, options: [{ only: ["Label"] }] },
+    { code: `${KIT}<Card className="p-4" />`, options: [{ except: ["Card"] }] },
+    { code: `import { Card } from "@revido-llc/kit/next";\n<Card className="mt-2" />` },
+    { code: `import Card from "@revido-llc/kit";\n<Card className="p-4" />` },
+    { code: `import * as K from "@revido-llc/kit";\n<K.Card className="p-4" />` },
+    { code: `import { Card } from "@revido-llc/kit";\n<div className="p-4" />` },
+    { code: `import { Card } from "../card/card";\n<Card className="p-4" />` },
+  ],
+  invalid: [
+    {
+      code: `${KIT}<Label className="text-muted-foreground text-body" />`,
+      errors: [{ messageId: "restyle" }],
+    },
+    {
+      code: `import { Button as KitButton } from "@revido-llc/kit";\n<KitButton className="text-muted-foreground hover:text-foreground" />`,
+      errors: [{ messageId: "restyle" }],
+    },
+    {
+      code: `${KIT}<Card className={cn("mt-2", on && "p-4", { "bg-card": x })} />`,
+      errors: [{ messageId: "restyle" }],
+    },
+    {
+      code: `${KIT}<Card className={\`p-4 \${x}\`} />`,
+      errors: [{ messageId: "restyle" }],
+    },
+    {
+      code: `${KIT}<Card className={x ? "p-4" : "mt-2"} />`,
+      errors: [{ messageId: "restyle" }],
+    },
+    {
+      code: `${KIT}<Card {...props} className="p-4" />`,
+      errors: [{ messageId: "restyle" }],
+    },
+    {
+      code: `import { Card } from "@/components/ui/card";\n<Card className="p-4" />`,
+      options: [{ importSources: ["@/components/ui/card"] }],
+      errors: [{ messageId: "restyle" }],
+    },
+    {
+      code: `import { Card } from "../card/card";\n<Card className="p-4" />`,
+      options: [{ importSources: ["../*"] }],
+      errors: [{ messageId: "restyle" }],
+    },
+    {
+      code: `import { Card } from "@revido-llc/kit/next";\n<Card className="p-4" />`,
+      errors: [{ messageId: "restyle" }],
+    },
+    {
+      code: `${KIT}<Card className="p-4" />`,
+      options: [{ only: ["Card"], except: [] }],
+      errors: [{ messageId: "restyle" }],
+    },
+    {
+      code: `${KIT}<><Card className="p-4" /><Label className="text-body" /></>`,
+      errors: [{ messageId: "restyle" }, { messageId: "restyle" }],
+    },
+  ],
+});
+
+function messages(code: string, id = "revido-kit/no-kit-restyle") {
+  const [plugin, name] = id.split("/") as [string, string];
+  return new Linter()
+    .verify(code, {
+      plugins: { [plugin]: { rules: { [name]: noKitRestyle as never } } },
+      rules: { [id]: "error" },
+      languageOptions: {
+        ecmaVersion: "latest",
+        sourceType: "module",
+        parserOptions: { ecmaFeatures: { jsx: true } },
+      },
+    })
+    .map((m) => m.message);
+}
+
+describe("no-kit-restyle messages", () => {
+  it("names groups, classes, hints and the rule id", () => {
+    const [msg] = messages(`${KIT}<Label className="text-muted-foreground text-body" />`);
+    expect(msg).toContain("`Label` owns color, type: text-muted-foreground, text-body.");
+    expect(msg).toContain('Use tone="muted"; size="md".');
+    expect(msg).toContain("// eslint-disable-next-line revido-kit/no-kit-restyle -- reason");
+  });
+  it("uses the imported name and its hints for an alias", () => {
+    const [msg] = messages(
+      `import { Button as KitButton } from "@revido-llc/kit";\n<KitButton className="text-muted-foreground hover:text-foreground" />`,
+    );
+    expect(msg).toContain("`Button` owns");
+    expect(msg).toContain('variant="quiet"');
+  });
+  it("collects cn() args, object keys and template text", () => {
+    const [a] = messages(`${KIT}<Card className={cn("mt-2", on && "p-4", { "bg-card": x })} />`);
+    expect(a).toContain("p-4, bg-card.");
+    const [b] = messages(`${KIT}<Card className={\`p-4 \${x}\`} />`);
+    expect(b).toContain("owns spacing: p-4.");
+  });
+  it("names the strict copy by its own id", () => {
+    const [msg] = messages(`${KIT}<Card className="p-4" />`, "revido-kit/no-kit-restyle-strict");
+    expect(msg).toContain("eslint-disable-next-line revido-kit/no-kit-restyle-strict -- reason");
+  });
+});

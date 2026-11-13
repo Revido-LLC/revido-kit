@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { RecordCard, RecordList, RecordPreview, RecordProvider, RecordRow, useRecordHistory } from "./index";
+import { RecordCard, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow, useRecordHistory } from "./index";
 import type { RecordRef, RecordSummary } from "./types";
 import { KitProvider } from "../../providers/kit-provider";
 afterEach(cleanup);
@@ -12,9 +12,9 @@ const results = refs.map((ref) => ({ status: "ok" as const, summary: { ...summar
 describe("Record surfaces", () => {
   it("renders real links, panel semantics and an unduplicated screen-reader description", () => {
     const open = vi.fn();
-    render(<RecordRow summary={{ ...summary, href: "#deal" }} onOpen={open} />);
+    render(<RecordRow summary={{ ...summary, href: "/deals/d1" }} onOpen={open} />);
     const link = screen.getByRole("link", { name: "Acme Mobile App, ACME-D1, Won" });
-    expect(link).toHaveAttribute("href", "#deal");
+    expect(link).toHaveAttribute("href", "/deals/d1");
     expect(link).toHaveAttribute("aria-haspopup", "dialog");
     expect(link).toHaveAttribute("aria-description", "Deal. Acme Corp. €12,000.");
     expect(link).not.toHaveAttribute("aria-describedby");
@@ -149,3 +149,22 @@ describe("Record surfaces", () => {
     render(<Fixture />); fireEvent.click(screen.getByText("Fill")); expect(screen.getByText(/^d1,d2/)).toBeInTheDocument(); fireEvent.click(screen.getByText("Back")); expect(screen.getByText(/d9$/)).toBeInTheDocument();
   });
 });
+
+describe("unsafe record links", () => {
+  const unsafe = { ...summary, href: "javascript:alert(1)" };
+  it("renders a row and a card with an unsafe href as buttons, never links", () => {
+    const { container } = render(<KitProvider><RecordRow summary={unsafe} onOpen={vi.fn()} /><RecordCard summary={unsafe} onOpen={vi.fn()} /></KitProvider>);
+    expect(container.querySelector("a")).toBeNull();
+    expect(screen.getAllByRole("button", { name: /Acme Mobile App/ })).toHaveLength(2);
+  });
+  it("offers Open page and Copy link only for a safe href", async () => {
+    const loadDetail = vi.fn(async () => ({ status: "ok" as const, detail: { ...summary, sections: [] } }));
+    const view = render(<KitProvider><RecordPeek summary={unsafe} onClose={vi.fn()} loadDetail={loadDetail} /></KitProvider>);
+    await waitFor(() => expect(loadDetail).toHaveBeenCalled());
+    expect(screen.queryByRole("button", { name: "Open page" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Copy link" })).toBeNull();
+    view.rerender(<KitProvider><RecordPeek summary={summary} onClose={vi.fn()} loadDetail={loadDetail} /></KitProvider>);
+    expect(await screen.findByRole("button", { name: "Open page" })).toBeInTheDocument();
+  });
+});
+

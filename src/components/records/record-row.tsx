@@ -1,5 +1,6 @@
 "use client";
 import { type KeyboardEvent, type MouseEvent, type Ref } from "react";
+import { isSafeHref } from "../../lib/safe-href";
 import { cn } from "../../lib/cn";
 import { ListRowButton } from "../list-view/list-row-button";
 import { OptionLeadingContent } from "../option/option-item-content";
@@ -35,6 +36,8 @@ export function RecordRow({ summary, density = "compact", onOpen, className, ref
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => { if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); event.currentTarget.focus(); open(); } };
   const handleKeyDown = (event: KeyboardEvent<HTMLAnchorElement>) => { if (event.key === "Enter" && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) { event.preventDefault(); open(); } };
   const classes = cn("@container flex min-h-11 w-full min-w-0 items-center gap-2 rounded-control px-3 py-2 text-start text-body text-foreground outline-none hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35", density === "default" && "py-3", className);
-  if (!summary.href) return <ListRowButton ref={ref as Ref<HTMLButtonElement>} data-slot="record-row" title={<RecordRowVisual summary={summary} />} aria-label={name} aria-description={desc} aria-haspopup="dialog" onPress={open} className={cn(classes, "gap-0 [&>span]:w-full")} />;
-  return <a ref={ref as Ref<HTMLAnchorElement>} data-slot="record-row" data-density={density} href={summary.href} aria-label={name} aria-description={desc} aria-haspopup="dialog" className={classes} onClick={handleClick} onKeyDown={handleKeyDown}><RecordRowVisual summary={summary} /></a>;
+  // A link only when it is safe; anything else behaves exactly like no link.
+  const href = isSafeHref(summary.href) ? summary.href : undefined;
+  if (!href) return <ListRowButton ref={ref as Ref<HTMLButtonElement>} data-slot="record-row" title={<RecordRowVisual summary={summary} />} aria-label={name} aria-description={desc} aria-haspopup="dialog" onPress={open} className={cn(classes, "gap-0 [&>span]:w-full")} />;
+  return <a ref={ref as Ref<HTMLAnchorElement>} data-slot="record-row" data-density={density} href={href} aria-label={name} aria-description={desc} aria-haspopup="dialog" className={classes} onClick={handleClick} onKeyDown={handleKeyDown}><RecordRowVisual summary={summary} /></a>;
 }

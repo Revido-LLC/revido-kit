@@ -1,5 +1,6 @@
 "use client";
 import { type KeyboardEvent, type MouseEvent, type Ref } from "react";
+import { isSafeHref } from "../../lib/safe-href";
 import { cn } from "../../lib/cn";
 import { Button } from "../button/button";
 import { KanbanCard } from "../kanban/kanban-card";
@@ -26,9 +27,11 @@ export function RecordCard({ summary, density = "compact", onOpen, className, re
   const classes = cn("flex h-auto min-h-11 w-full flex-col items-stretch justify-start gap-1.5 rounded-card p-3 text-start text-body font-normal whitespace-normal text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/35", density === "default" && "py-4");
   const click = (event: MouseEvent<HTMLAnchorElement>) => { if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); event.currentTarget.focus(); open(); } };
   const keydown = (event: KeyboardEvent<HTMLAnchorElement>) => { if (event.key === "Enter" && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) { event.preventDefault(); open(); } };
+  // A link only when it is safe; anything else behaves exactly like no link.
+  const href = isSafeHref(summary.href) ? summary.href : undefined;
   return <KanbanCard data-slot="record-card" className={cn("gap-0 p-0", className)}>
-    {summary.href
-      ? <a ref={ref as Ref<HTMLAnchorElement>} href={summary.href} aria-label={title} aria-description={description} aria-haspopup="dialog" data-density={density} className={classes} onClick={click} onKeyDown={keydown}>{content}</a>
+    {href
+      ? <a ref={ref as Ref<HTMLAnchorElement>} href={href} aria-label={title} aria-description={description} aria-haspopup="dialog" data-density={density} className={classes} onClick={click} onKeyDown={keydown}>{content}</a>
       : <Button ref={ref as Ref<HTMLButtonElement>} variant="ghost" aria-label={title} aria-description={description} aria-haspopup="dialog" data-density={density} className={classes} onPress={open}>{content}</Button>}
   </KanbanCard>;
 }

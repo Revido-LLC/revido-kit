@@ -1,4 +1,5 @@
 import { Link, type LinkProps } from "../link/link";
+import { isSafeHref } from "../../lib/safe-href";
 
 export type InlineRichTextToken =
   | { type: "text"; text: string }
@@ -69,8 +70,7 @@ export interface InlineRichTextProps {
 
 /** Accept a resolved href only as an in-app path (one leading slash) or an http(s) URL; otherwise keep the URL as written. */
 function safeHref(resolved: string | undefined, url: string): string {
-  if (resolved === undefined) return url;
-  return /^\/(?![/\\])/.test(resolved) || /^https?:\/\//i.test(resolved) ? resolved : url;
+  return isSafeHref(resolved) ? resolved : url;
 }
 
 function plainTextLength(tokens: InlineRichTextToken[]): number {

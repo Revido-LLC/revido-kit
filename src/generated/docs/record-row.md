@@ -28,7 +28,7 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `summary` (required) | `RecordSummary` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `density` | `"compact" \| "default"` | `"compact"` |  |
 | `onOpen` | `((summary: RecordSummary) => void)` |  |  |
 
@@ -261,7 +261,8 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
       "default": "compact"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

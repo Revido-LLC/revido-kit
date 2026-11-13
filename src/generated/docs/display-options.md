@@ -47,7 +47,7 @@ label/empty-state props still take precedence. The complete catalog is in
 | `defaultValue` (required) | `DisplayValue` |  | The view's defaults: the button shows a dot when customised, and "Reset" returns here. |
 | `onChange` (required) | `(next: DisplayValue) => void` |  |  |
 | `value` (required) | `DisplayValue` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `groupingRequired` | `boolean` | `false` | The view is always grouped: no "No grouping" choice. |
 | `groupOptions` | `readonly DisplayChoice[]` |  | Fields a list can be grouped by ("No grouping" is offered unless `groupingRequired`). |
 | `label` | `string` |  |  |
@@ -290,7 +290,8 @@ Static component anatomy; bind events in the consuming app.
       "type": "string"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

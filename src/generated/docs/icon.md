@@ -31,7 +31,7 @@ This is a display primitive with no keyboard interaction.
 | `name` | `"bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-text" \| "flag" \| "folder-kanban" \| …` |  | Registered Lucide kebab name for JSON composition. Supply name or as. |
 | `size` | `"lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"md"` | Optical size; md (16px) by default. Strokes are 1.25 / 1.5 / 1.75px. |
 | `tone` | `"danger" \| "default" \| "info" \| "primary" \| "secondary" \| "success" \| "tertiary" \| "warning"` | `"default"` | Semantic text colour; default uses foreground. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -183,7 +183,8 @@ An empty inbox, a settings row and a notification keep their meaning in nearby t
       "description": "Accessible name for a standalone image. Omit beside visible text."
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

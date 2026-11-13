@@ -28,7 +28,7 @@ The Kit does not parse Markdown or sanitise HTML. Pass React children, or HTML y
 | `lead` | `boolean` | `false` | Enlarge the first direct child paragraph of a final answer. Apply only when the consuming transcript identifies that message as its final answer. |
 | `measure` | `"full" \| "readable"` | `"full"` | `readable` limits line length to about 65 characters; use it for assistant replies on wide pages. `full` keeps the available width. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -128,7 +128,8 @@ A six-column table wraps cells inside the body frame; the page itself does not g
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

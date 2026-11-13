@@ -36,7 +36,7 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
 | `value` (required) | `string` |  |  |
 | `aria-label` | `string` |  | Accessible name when the visible value is empty. |
 | `autoFocus` | `boolean` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `disabled` | `boolean` |  |  |
 | `inputRef` | `Ref<HTMLTextAreaElement>` |  | Optional external ref to the textarea. |
 | `mode` | `EditableTitleMode` | `"clickToEdit"` | Always-visible input, or click-to-edit (shows a button until activated). |
@@ -118,7 +118,8 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
       "description": "Optional external ref to the textarea."
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

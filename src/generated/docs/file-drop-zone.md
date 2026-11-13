@@ -40,7 +40,7 @@ label/empty-state props still take precedence. The complete catalog is in
 | `maxSize` | `number` |  | Maximum bytes per file. |
 | `multiple` | `boolean` | `true` |  |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -117,7 +117,8 @@ label/empty-state props still take precedence. The complete catalog is in
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

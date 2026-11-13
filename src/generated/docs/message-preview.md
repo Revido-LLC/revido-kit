@@ -38,7 +38,7 @@ Prepared message presentation. Consumers own provenance, pricing, drafts and eve
 | `supporting` | `ReactNode` |  | Never clamped: prices, citations, or other content the person must see before acting. |
 | `tone` | `"primary" \| "success" \| "neutral"` | `"primary"` |  |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -125,7 +125,8 @@ Prepared message presentation. Consumers own provenance, pricing, drafts and eve
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

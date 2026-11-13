@@ -9,4 +9,4 @@ Escape to close.
 - Uses Kit Sheet (not Radix Dialog-as-sheet)
 - `useShortcut` / overlay keyboard dismiss works
 - No `z-[N]` overrides
-- `kitEslint` + `tsc` clean
+- `kitEslint` (`--max-warnings 0`, restyle warnings count) + `tsc` clean

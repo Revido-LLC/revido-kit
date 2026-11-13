@@ -32,7 +32,7 @@ A sent file card or image thumbnail. Use below message text; draft uploads use A
 | `onOpen` | `((item: AttachmentItem) => void)` |  | Open this file in an application-owned preview. |
 | `openLabel` | `string` | `` `Open ${item.name}` `` | Accessible action name. Pass a translation for non-English UIs. |
 | `typeLabel` | `string` | `derived from the MIME type and extension` | File kind shown alongside the size. Pass a translation for non-English UIs. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -166,7 +166,8 @@ A sent file without a URL remains focusable text.
       "description": "Accessible action name. Pass a translation for non-English UIs."
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

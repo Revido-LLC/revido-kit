@@ -33,7 +33,7 @@ Not for complex validation or mandatory additional fields: use a drawer form.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `label` (required) | `string` |  | Visible ghost-row action and accessible field label, e.g. "Add task". |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `compact` | `boolean` | `false` |  |
 | `fullFormLabel` | `string` |  |  |
 | `hideTrigger` | `boolean` | `false` | A section can own the trigger while this component owns the draft. |
@@ -104,7 +104,8 @@ Not for complex validation or mandatory additional fields: use a drawer form.
       "default": false
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "isOpen": {
       "type": "boolean",

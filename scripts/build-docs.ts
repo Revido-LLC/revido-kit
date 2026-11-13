@@ -18,6 +18,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
 import type { Control, Example, ExamplesMeta } from "../src/lib/examples";
+import { classNameDescription } from "./class-name-doc";
 import { memberComparator, sortPropsBySource, sortUnionText, sourceDeclarations } from "./manifest/source-order";
 import { literalValue, propsToJsonSchema, throwsText, type PropsSchemaResult } from "./manifest/props-schema";
 import { buildManifest, renderCatalogs } from "./manifest/build-manifest";
@@ -299,7 +300,7 @@ export function extractComponentTypes(names: string[], onExpansion?: (component:
           type: cleanType(typeText, optional),
           required: !optional,
           default: tagText(prop, checker, "default") ?? defaults.get(prop.name),
-          description: docText(prop, checker),
+          description: prop.name === "className" ? classNameDescription(docText(prop, checker), source === "kit") : docText(prop, checker),
           ...(deprecated ? { deprecated } : {}),
           ...(throws ? { throws } : {}),
           source,
@@ -521,7 +522,7 @@ function renderLlms(components: RegistryComponent[]): string {
     "",
     "> Themable React Aria component system for the Revido ERP and the client apps Revido builds. Cobalt on warm grays, Inter, 11px text floor, WCAG 2.2 AA in light and dark.",
     "",
-    'Import components from "@revido-llc/kit", tokens from "@revido-llc/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). Every component page below is Markdown with props, examples and tokens; the live hub is team-only at /design.',
+    'Import components from "@revido-llc/kit", tokens from "@revido-llc/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). On Kit components, use props for colour, type, spacing, size and shape — Card `padding`, Label `tone`/`size`, Button `variant`, Input `size` — and keep `className` for placement (margin, width, position, flex/grid placement). `revido-kit/no-kit-restyle` (in `kitEslint()`) reports other classes and names the prop to use; treat its warnings as errors in generated code. Every component page below is Markdown with props, examples and tokens; the live hub is team-only at /design.',
     "",
     'Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). Next.js: `import { revidoFont } from "@revido-llc/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido-llc/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: packages/kit/README.md.',
     "",

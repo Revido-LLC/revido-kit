@@ -37,7 +37,7 @@ projects). For short fixed lists use Select; for free text use TextField.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `items` (required) | `SelectItems` |  | Options and/or sections (same shape as Select). |
-| `className` | `string` |  | Classes for the root (label + input + help). |
+| `className` | `string` |  | Classes for the root (label + input + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `defaultSelectedKey` | `Key` |  | **Deprecated:** yes. The initially selected option id (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
@@ -126,7 +126,7 @@ Static component anatomy; bind events in the consuming app.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + input + help)."
+      "description": "Classes for the root (label + input + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "controlClassName": {
       "type": "string",

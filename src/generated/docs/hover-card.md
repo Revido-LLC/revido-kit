@@ -29,7 +29,7 @@ Non-modal rich preview anchored beside a link or button; no controls belong in a
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  |  |
 | `trigger` (required) | `ReactElement<unknown, JSXElementConstructor<any> \| string>` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `delay` | `number` | `400` |  |
 | `loaded` | `boolean` | `true` |  |
 | `mention` | `boolean` | `false` |  |
@@ -93,7 +93,8 @@ Non-modal rich preview anchored beside a link or button; no controls belong in a
       "default": 400
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

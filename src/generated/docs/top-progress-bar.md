@@ -30,7 +30,7 @@ button work (use Button `loading`).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `active` (required) | `boolean` |  | True while work (usually a navigation) is in progress. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `delay` | `number` | `120` | Wait this long (ms) before showing, so fast work shows nothing. Default 120. |
 | `label` | `string` |  | Accessible name. Default "Loading". |
 
@@ -91,7 +91,8 @@ Static component anatomy; bind events in the consuming app.
       "description": "Accessible name. Default \"Loading\"."
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

@@ -40,7 +40,7 @@ body is inset or reaches the panel edge (scrolling surfaces preserve it).
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  |  |
 | `bleed` | `boolean` | `false` | Boards, tables and split views may reach the horizontal panel edges. Direct PageHeader, ViewToolbar and PageSummary children retain the gutter; use PageInset for custom chrome or a readable pane. Ignored with narrow or after another Page / Tabs has consumed the nearest gutter. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `fill` | `boolean` | `false` | Fill the panel height and let the content scroll inside (boards, split views). Default: the page grows and the shell scrolls. |
 | `width` | `"full" \| "narrow"` | `"full"` | `full` (default): use all available width inside the shell gutter. `narrow`: forms, settings, documents — centered, readable width. |
 
@@ -183,7 +183,8 @@ A narrow record frame preserves the full title on pointer hover and keyboard foc
       "default": false
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

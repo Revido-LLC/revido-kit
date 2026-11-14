@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle, Ban, Check, Copy, Pencil, Sparkles, type LucideIcon, type LucideProps } from "lucide-react";
-import { Fragment, forwardRef, isValidElement, useCallback, useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { Fragment, forwardRef, isValidElement, useEffect, useRef, useState, type HTMLAttributes, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
 import { useLocale, useObjectRef } from "react-aria";
 import { cn } from "../../lib/cn";
 import { cachedDateTimeFormat } from "../../lib/intl-formatters";
@@ -9,7 +9,6 @@ import { Button } from "../button/button";
 import { AttachmentList } from "../attachment/attachment-list";
 import type { AttachmentItem } from "../attachment/attachment-chip";
 import { iconRegistry, type IconName } from "../icon/icon-registry";
-import { Menu, MenuItem } from "../menu/menu";
 import { Tooltip } from "../tooltip/tooltip";
 
 export type MessageStatus = "complete" | "streaming" | "cancelled" | "failed";
@@ -25,7 +24,7 @@ export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "childre
   author?: string;
   /** Show the assistant mark and visible author, or start its body flush left. Ignored for user messages. @default "shown" */
   identity?: "shown" | "hidden" | "inline";
-  /** `floating` places meta at the top end without moving content. On touch, a 500 ms hold opens Copy and model in a menu unless `actions` is supplied; then the meta row stays in normal flow so custom actions remain reachable. @default "shown" */
+  /** Kept for compatibility. Time and actions float for both values. @default "shown" */
   meta?: "shown" | "floating";
   /** Suppress the repeated time in a grouped turn. Copy and model remain available. @default false */
   hideTimeRow?: boolean;
@@ -49,7 +48,7 @@ export interface MessageProps extends Omit<HTMLAttributes<HTMLElement>, "childre
   cancelledLabel?: string;
   /** Status line of a failed message. Pass a translation for non-English UIs. @default "This response did not finish. Review what was saved before retrying." */
   failedLabel?: string;
-  /** Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus; shown in the normal meta row on touch, including with `meta="floating"` (which disables the touch hold menu). */
+  /** Quiet actions in the floating toolbar, for example retry under an assistant reply or `MessageEditButton` under a user message. Revealed on hover, keyboard focus, or touch tap. */
   actions?: ReactNode;
   /** Text for a built-in copy action, evaluated on press when passed as a function. Shown before `actions` for an assistant message; ignored for user and streaming messages. */
   copyText?: string | (() => string);
@@ -124,12 +123,12 @@ function hasBody(node: ReactNode): boolean {
   return true;
 }
 
-function MessageMeta({ time, actions, align = "start", author, origin, model, floating = false, touchInline = false }: { time: ReactNode; actions?: ReactNode; align?: "start" | "end"; author?: string; origin?: ReactNode; model?: string; floating?: boolean; touchInline?: boolean }) {
-  return <div data-slot="message-meta" data-floating={floating || undefined} className={cn("flex min-h-6 items-center gap-2 text-xs text-foreground-tertiary", align === "end" && "justify-end", floating && "pointer-events-none absolute end-0 -top-8 z-10 rounded-control border border-border-subtle bg-popover px-1 shadow-popover opacity-0 transition-opacity duration-(--duration-fast) pointer-fine:group-hover/message:pointer-events-auto pointer-fine:group-hover/message:opacity-100 group-focus-within/message:pointer-events-auto group-focus-within/message:opacity-100 motion-reduce:transition-none", floating && touchInline && "pointer-coarse:pointer-events-auto pointer-coarse:static pointer-coarse:mt-1 pointer-coarse:w-full pointer-coarse:border-0 pointer-coarse:bg-transparent pointer-coarse:px-0 pointer-coarse:shadow-none pointer-coarse:opacity-100")}>
+function MessageMeta({ time, actions, align = "start", author, origin, model, touchOpen }: { time: ReactNode; actions?: ReactNode; align?: "start" | "end"; author?: string; origin?: ReactNode; model?: string; touchOpen: boolean }) {
+  return <div data-slot="message-meta" data-floating="true" data-touch-open={touchOpen || undefined} role="toolbar" aria-label="Message actions" className={cn("pointer-events-none absolute bottom-0 z-10 flex min-h-7 max-w-full translate-y-[calc(100%-0.25rem)] items-center gap-1 rounded-control border border-border-subtle bg-popover px-1 text-xs text-foreground-tertiary shadow-popover opacity-0 transition-opacity duration-(--duration-fast) pointer-fine:group-hover/message:pointer-events-auto pointer-fine:group-hover/message:opacity-100 group-focus-within/message:pointer-events-auto group-focus-within/message:opacity-100 motion-reduce:transition-none", align === "end" ? "end-0" : "start-0", touchOpen && "pointer-coarse:pointer-events-auto pointer-coarse:opacity-100")}>
     {origin != null ? <span data-slot="message-origin">{origin}</span> : null}
     {time}
     {model ? <span data-slot="message-model">{model}</span> : null}
-    {actions != null ? <div data-slot="message-actions" className={cn("flex items-center gap-0.5", !floating && "opacity-0 transition-opacity duration-(--duration-fast) group-hover/message:opacity-100 group-focus-within/message:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none")}>{actions}</div> : null}
+    {actions != null ? <div data-slot="message-actions" className="flex items-center gap-0.5">{actions}</div> : null}
     {author != null ? <span className="sr-only start-0">{author}</span> : null}
   </div>;
 }
@@ -184,7 +183,7 @@ type CopyAction = ReturnType<typeof useMessageCopy>;
 function MessageCopyControl({ action, className, ref, ...props }: Omit<MessageCopyButtonProps, "text" | "label" | "copiedLabel" | "failedLabel" | "onCopy"> & { action: CopyAction }) {
   return <span ref={ref} {...props} data-slot="message-copy-button" className={cn("inline-flex items-center", className)}>
     <Tooltip content={action.currentLabel}>
-      <Button variant="ghost" size="icon-sm" aria-label={action.currentLabel} onPress={action.copy}>
+      <Button variant="ghost" size="icon-xs" aria-label={action.currentLabel} onPress={action.copy}>
         {action.result === "copied" ? <Check aria-hidden /> : <Copy aria-hidden />}
       </Button>
     </Tooltip>
@@ -208,7 +207,7 @@ export function MessageCopyButton({ text, label = "Copy", copiedLabel = "Copied"
 export function MessageEditButton({ onPress, label = "Edit", isDisabled, className, ref, ...props }: MessageEditButtonProps) {
   return <span ref={ref} {...props} data-slot="message-edit-button" className={cn("inline-flex items-center", className)}>
     <Tooltip content={label}>
-      <Button variant="ghost" size="icon-sm" aria-label={label} disabled={isDisabled} onPress={onPress}>
+      <Button variant="ghost" size="icon-xs" aria-label={label} disabled={isDisabled} onPress={onPress}>
         <Pencil aria-hidden />
       </Button>
     </Tooltip>
@@ -224,7 +223,7 @@ export function Message({
   children,
   author = from === "assistant" ? "Assistant" : "You",
   identity = "shown",
-  meta = "shown",
+  meta: _meta = "shown",
   hideTimeRow = false,
   model,
   avatar,
@@ -251,39 +250,35 @@ export function Message({
   const { locale } = useLocale();
   const articleRef = useObjectRef(ref);
   const copyAction = useMessageCopy(copyText ?? "");
-  const [touchMenuOpen, setTouchMenuOpen] = useState(false);
-  const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const holdStart = useRef<{ pointerId: number; x: number; y: number } | null>(null);
-  const removeHoldListeners = useRef<(() => void) | null>(null);
-  const longPressFired = useRef(false);
-  const canCopy = from === "assistant" && copyText != null && status !== "streaming";
-  const hasTouchMenu = from === "assistant" && meta === "floating" && actions == null && (canCopy || !!model);
-  const cancelHold = useCallback(() => {
-    if (holdTimer.current !== null) clearTimeout(holdTimer.current);
-    holdTimer.current = null;
-    holdStart.current = null;
-    removeHoldListeners.current?.();
-    removeHoldListeners.current = null;
-  }, []);
-  useEffect(() => () => cancelHold(), [cancelHold]);
-  useEffect(() => {
-    if (!touchMenuOpen) return;
-    const onScroll = () => {
-      longPressFired.current = false;
-      setTouchMenuOpen(false);
-    };
-    window.addEventListener("scroll", onScroll, true);
-    return () => window.removeEventListener("scroll", onScroll, true);
-  }, [touchMenuOpen]);
-  useEffect(() => {
-    if (!hasTouchMenu) {
-      cancelHold();
-      longPressFired.current = false;
-      setTouchMenuOpen(false);
-    }
-  }, [cancelHold, hasTouchMenu]);
+  const [touchOpen, setTouchOpen] = useState(false);
+  const touchStart = useRef<{ pointerId: number; x: number; y: number } | null>(null);
   const date = sentAt ? new Date(sentAt) : null;
   const validDate = date !== null && Number.isFinite(date.getTime());
+  const canCopy = from === "assistant" && copyText != null && status === "complete";
+  const canShowToolbar = status !== "streaming" && ((validDate && !hideTimeRow) || actions != null || canCopy || !!model || (from === "user" && origin != null) || (from === "assistant" && identity === "hidden" && origin != null));
+  useEffect(() => {
+    if (!touchOpen) return;
+    const closeOutside = (event: PointerEvent) => {
+      if (articleRef.current?.contains(event.target as Node)) return;
+      setTouchOpen(false);
+      if (articleRef.current?.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, [articleRef, touchOpen]);
+  useEffect(() => { if (status === "streaming") setTouchOpen(false); }, [status]);
+  const onPointerDown = (event: ReactPointerEvent<HTMLElement>) => {
+    props.onPointerDown?.(event);
+    touchStart.current = null;
+    if (!canShowToolbar || event.defaultPrevented || event.pointerType !== "touch" || !(event.target instanceof Element) || event.target.closest("button,a,input,textarea,select,[contenteditable],[role=button],[data-slot=message-meta]")) return;
+    touchStart.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+  };
+  const onPointerUp = (event: ReactPointerEvent<HTMLElement>) => {
+    props.onPointerUp?.(event);
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (start && event.pointerId === start.pointerId && Math.hypot(event.clientX - start.x, event.clientY - start.y) <= 10) setTouchOpen((open) => !open);
+  };
   const absolute = validDate ? cachedDateTimeFormat(locale, { timeZone, dateStyle: "medium", timeStyle: "short" }).format(date) : null;
   const shownTime = validDate ? cachedDateTimeFormat(locale, dayKey(date, timeZone) === dayKey(now, timeZone)
     ? { timeZone, timeStyle: "short" }
@@ -302,67 +297,26 @@ export function Message({
 
   if (from === "user") {
     return (
-      <article ref={articleRef} data-slot="message" data-from="user" data-status={status} aria-label={namedTime} className={cn("group/message flex min-w-0 justify-end", className)} {...props}>
-        <div className="flex min-w-0 max-w-[85%] flex-col items-end gap-1.5">
+      <article ref={articleRef} data-slot="message" data-from="user" data-status={status} aria-label={namedTime} className={cn("group/message relative flex min-w-0 justify-end rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring/35", className)} {...props} tabIndex={props.tabIndex ?? (canShowToolbar ? 0 : undefined)} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={(event) => { props.onPointerCancel?.(event); touchStart.current = null; }}>
+        <div className="relative flex min-w-0 max-w-[85%] flex-col items-end gap-1.5">
           {hasBody(children) ? <div data-slot="message-bubble" className="min-w-0 max-w-full rounded-card border border-border-subtle bg-muted px-3 py-2 text-foreground">
             <div data-slot="message-body" className="flex min-w-0 flex-col gap-3 text-body leading-relaxed">{children}</div>
           </div> : null}
           {files}
-          <MessageMeta time={time} align="end" author={author} origin={origin} actions={actions} model={model} />
+          {canShowToolbar ? <MessageMeta time={time} align="end" author={author} origin={origin} actions={actions} model={model} touchOpen={touchOpen} /> : null}
         </div>
       </article>
     );
   }
 
   return (
-    <article ref={articleRef} data-slot="message" data-from="assistant" data-status={status} aria-label={namedTime} aria-busy={status === "streaming" || undefined} className={cn("group/message relative flex min-w-0 items-start gap-3", className)} {...props}
-      onPointerDown={(event) => {
-        props.onPointerDown?.(event);
-        if (!hasTouchMenu || event.pointerType !== "touch" || event.defaultPrevented || !articleRef.current?.contains(event.target as Node)) return;
-        cancelHold();
-        longPressFired.current = false;
-        holdStart.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
-        const onMove = (move: PointerEvent) => {
-          const start = holdStart.current;
-          if (start && move.pointerId === start.pointerId && Math.hypot(move.clientX - start.x, move.clientY - start.y) > 10) cancelHold();
-        };
-        const onEnd = (end: PointerEvent) => {
-          if (end.pointerId === holdStart.current?.pointerId) cancelHold();
-        };
-        const onScroll = () => {
-          cancelHold();
-          longPressFired.current = false;
-          setTouchMenuOpen(false);
-        };
-        window.addEventListener("pointermove", onMove);
-        window.addEventListener("pointerup", onEnd);
-        window.addEventListener("pointercancel", onEnd);
-        window.addEventListener("scroll", onScroll, true);
-        removeHoldListeners.current = () => {
-          window.removeEventListener("pointermove", onMove);
-          window.removeEventListener("pointerup", onEnd);
-          window.removeEventListener("pointercancel", onEnd);
-          window.removeEventListener("scroll", onScroll, true);
-        };
-        holdTimer.current = setTimeout(() => {
-          cancelHold();
-          longPressFired.current = true;
-          setTouchMenuOpen(true);
-        }, 500);
-      }}
-      onContextMenu={(event) => {
-        props.onContextMenu?.(event);
-        if (longPressFired.current) {
-          event.preventDefault();
-          longPressFired.current = false;
-        }
-      }}>
+    <article ref={articleRef} data-slot="message" data-from="assistant" data-status={status} aria-label={namedTime} aria-busy={status === "streaming" || undefined} className={cn("group/message relative flex min-w-0 items-start gap-3 rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring/35", className)} {...props} tabIndex={props.tabIndex ?? (canShowToolbar ? 0 : undefined)} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={(event) => { props.onPointerCancel?.(event); touchStart.current = null; }}>
       {identity === "shown" && avatar !== null ? (
         <span data-slot="message-avatar" className={cn("mt-0.5 hidden shrink-0 md:block", continued && "invisible")}>
           {avatar ?? <MessageMark />}
         </span>
       ) : null}
-      <div className="min-w-0 flex-1">
+      <div className="relative min-w-0 flex-1">
         {identity === "shown" || identity === "inline" ? <header data-slot="message-header" className={cn("mb-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-foreground-tertiary", continued && origin == null && "sr-only")}>
           {identity === "inline" && !continued ? <span data-slot="message-inline-mark">{avatar ?? <MessageMark inline />}</span> : null}
           {identity === "shown" && !continued && avatar !== null ? <span data-slot="message-inline-mark" className="md:hidden">{avatar ?? <MessageMark inline />}</span> : null}
@@ -380,12 +334,8 @@ export function Message({
             <AlertTriangle aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />{failedLabel}
           </p>
         ) : null}
-        <MessageMeta time={time} origin={identity === "hidden" ? origin : undefined} model={model} floating={meta === "floating"} touchInline={meta === "floating" && actions != null} actions={canCopy || actions != null ? <>{canCopy ? <MessageCopyControl action={copyAction} /> : null}{actions}</> : null} />
+        {canShowToolbar ? <MessageMeta time={time} origin={identity === "hidden" ? origin : undefined} model={model} touchOpen={touchOpen} actions={canCopy || actions != null ? <>{canCopy ? <MessageCopyControl action={copyAction} /> : null}{actions}</> : null} /> : null}
       </div>
-      {hasTouchMenu ? <Menu triggerRef={articleRef} isOpen={touchMenuOpen} onOpenChange={(open) => { setTouchMenuOpen(open); if (!open) longPressFired.current = false; }} placement="top end" aria-label="Message actions">
-        {canCopy ? <MenuItem id="copy" leading={{ kind: "icon", icon: <Copy /> }} onAction={() => { setTouchMenuOpen(false); longPressFired.current = false; void copyAction.copy(); }}>{copyAction.currentLabel}</MenuItem> : null}
-        {model ? <MenuItem id="model" isDisabled>{model}</MenuItem> : null}
-      </Menu> : null}
     </article>
   );
 }

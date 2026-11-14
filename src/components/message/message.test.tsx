@@ -20,142 +20,74 @@ function setClipboard(writeText?: (text: string) => Promise<void>) {
 const now = new Date("2026-11-11T12:00:00Z");
 
 describe("Message", () => {
-  it("keeps floating meta out of the touch layout and reveals it on keyboard focus", () => {
-    const { container } = render(<Message from="assistant" identity="inline" author="Rev" origin="From Slack" meta="floating" hideTimeRow model="Claude Sonnet 5" copyText="A figure to select">A figure to select</Message>);
-    const body = container.querySelector('[data-slot="message-body"]')!;
+  it.each(["user", "assistant"] as const)("floats %s time and actions without a footer row", (from) => {
+    const { container } = render(<Message from={from} sentAt="2026-11-11T09:53:00Z" now={now} timeZone="UTC" actions={<button type="button">Action</button>}>Body</Message>);
+    const article = screen.getByRole("article", { name: `${from === "user" ? "You" : "Assistant"}, 9:53 AM` });
     const meta = container.querySelector('[data-slot="message-meta"]')!;
-    expect(body).not.toHaveAttribute("onpointerdown");
     expect(meta).toHaveAttribute("data-floating", "true");
-    expect(meta).toHaveClass("absolute", "opacity-0", "pointer-fine:group-hover/message:opacity-100", "group-focus-within/message:opacity-100");
-    expect(meta).not.toHaveClass("pointer-coarse:opacity-100", "pointer-coarse:static");
-    expect(screen.getByText("From Slack")).toBeVisible();
-    expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
+    expect(meta).toHaveClass("absolute", "bottom-0", "opacity-0", "pointer-fine:group-hover/message:opacity-100", "group-focus-within/message:opacity-100", "motion-reduce:transition-none");
+    expect(meta).not.toHaveClass("static", "pointer-coarse:static");
+    expect(meta.parentElement).toHaveClass("relative");
+    expect(meta.querySelector("time")).toHaveTextContent("9:53 AM");
+    expect(within(meta as HTMLElement).getByRole("button", { name: "Action" })).toBeInTheDocument();
+    expect(article).toHaveAttribute("data-slot", "message");
+    expect(article).toHaveAttribute("tabindex", "0");
   });
 
-  it("registers window hold listeners only during a touch hold and removes them on release", () => {
-    const addListener = vi.spyOn(window, "addEventListener");
-    const removeListener = vi.spyOn(window, "removeEventListener");
-    render(<Message from="assistant" meta="floating" model="Claude Sonnet 5">This answer</Message>);
-    const holdEvents = ["pointermove", "pointerup", "pointercancel", "scroll"];
-    const holdCalls = (spy: typeof addListener) => spy.mock.calls.filter(([type]) => holdEvents.includes(type));
-    expect(holdCalls(addListener)).toEqual([]);
-
-    const article = screen.getByRole("article");
-    fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
-    expect(holdCalls(addListener).map(([type]) => type)).toEqual(holdEvents);
-    fireEvent.pointerUp(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
-    expect(holdCalls(removeListener)).toEqual(holdCalls(addListener));
-  });
-
-  it("keeps floating custom actions in the touch meta row without a long-press menu", () => {
-    vi.useFakeTimers();
-    const { container } = render(<Message from="assistant" meta="floating" model="Claude Sonnet 5" copyText="This answer" actions={<button type="button">Retry</button>}>This answer</Message>);
-    const meta = container.querySelector('[data-slot="message-meta"]')!;
-    expect(meta).toHaveClass("pointer-coarse:static", "pointer-coarse:opacity-100", "pointer-coarse:pointer-events-auto");
-    expect(within(meta as HTMLElement).getByRole("button", { name: "Retry" })).toBeInTheDocument();
-    expect(within(meta as HTMLElement).getByRole("button", { name: "Copy" })).toBeInTheDocument();
-    fireEvent.pointerDown(screen.getByRole("article"), { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
-    act(() => { vi.advanceTimersByTime(500); });
-    expect(screen.queryByRole("menu")).toBeNull();
-  });
-
-  it("keeps an actions-only floating message reachable on touch", () => {
-    const { container } = render(<Message from="assistant" meta="floating" actions={<button type="button">Retry</button>}>This answer</Message>);
-    expect(container.querySelector('[data-slot="message-meta"]')).toHaveClass("pointer-coarse:static", "pointer-coarse:opacity-100");
-    expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
-  });
-
-  it("opens a message menu after a 500 ms touch hold and shares Copy feedback", async () => {
-    vi.useFakeTimers();
+  it("keeps a completed reply's compact Copy and model controls callable", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     setClipboard(writeText);
-    render(<Message from="assistant" meta="floating" hideTimeRow model="Claude Sonnet 5" copyText="This answer">This answer</Message>);
-    const article = screen.getByRole("article");
-    fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
-    act(() => { vi.advanceTimersByTime(499); });
-    expect(screen.queryByRole("menu")).toBeNull();
-    act(() => { vi.advanceTimersByTime(1); });
-    const menu = screen.getByRole("menu");
-    expect(within(menu).getByRole("menuitem", { name: "Copy" })).toBeInTheDocument();
-    expect(within(menu).getByRole("menuitem", { name: "Claude Sonnet 5" })).toHaveAttribute("aria-disabled", "true");
-    await act(async () => { fireEvent.click(within(menu).getByRole("menuitem", { name: "Copy" })); });
+    const { container } = render(<Message from="assistant" copyText="This answer" model="Claude Sonnet 5" actions={<button type="button">Retry</button>}>This answer</Message>);
+    const meta = container.querySelector('[data-slot="message-meta"]')!;
+    expect(meta).toHaveTextContent("Claude Sonnet 5");
+    expect(within(meta as HTMLElement).getByRole("button", { name: "Copy" })).toHaveAttribute("data-size", "icon-xs");
+    expect(within(meta as HTMLElement).getByRole("button", { name: "Retry" })).toBeInTheDocument();
+    await act(async () => { fireEvent.click(within(meta as HTMLElement).getByRole("button", { name: "Copy" })); });
     expect(writeText).toHaveBeenCalledExactlyOnceWith("This answer");
-    expect(screen.getByRole("status")).toHaveTextContent("Copied");
   });
 
-  it("cancels a touch hold after moving more than 10 px or scrolling", () => {
-    vi.useFakeTimers();
-    render(<Message from="assistant" meta="floating" model="Claude Sonnet 5">This answer</Message>);
+  it.each(["user", "assistant"] as const)("toggles the %s toolbar by touch and closes it outside", (from) => {
+    const { container } = render(<><Message from={from} actions={<button type="button">Action</button>}>Body</Message><button type="button">Outside</button></>);
     const article = screen.getByRole("article");
+    const meta = container.querySelector('[data-slot="message-meta"]')!;
+    const tap = () => {
+      fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
+      fireEvent.pointerUp(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
+    };
+    expect(meta).not.toHaveAttribute("data-touch-open");
+    tap();
+    expect(meta).toHaveAttribute("data-touch-open", "true");
+    expect(meta).toHaveClass("pointer-coarse:opacity-100");
+    tap();
+    expect(meta).not.toHaveAttribute("data-touch-open");
+    tap();
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Outside" }), { pointerType: "touch" });
+    expect(meta).not.toHaveAttribute("data-touch-open");
+  });
+
+  it("does not toggle the toolbar for a touch scroll or control tap", () => {
+    const { container } = render(<Message from="user" actions={<MessageEditButton onPress={() => {}} />}>Question</Message>);
+    const article = screen.getByRole("article");
+    const meta = container.querySelector('[data-slot="message-meta"]')!;
     fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
-    fireEvent.pointerMove(article, { pointerType: "touch", pointerId: 1, clientX: 31, clientY: 30 });
-    act(() => { vi.advanceTimersByTime(500); });
-    expect(screen.queryByRole("menu")).toBeNull();
-    fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 2, clientX: 20, clientY: 30 });
-    fireEvent.scroll(window);
-    act(() => { vi.advanceTimersByTime(500); });
-    expect(screen.queryByRole("menu")).toBeNull();
+    fireEvent.pointerUp(article, { pointerType: "touch", pointerId: 1, clientX: 40, clientY: 30 });
+    expect(meta).not.toHaveAttribute("data-touch-open");
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Edit" }), { pointerType: "touch", pointerId: 2 });
+    fireEvent.pointerUp(screen.getByRole("button", { name: "Edit" }), { pointerType: "touch", pointerId: 2 });
+    expect(meta).not.toHaveAttribute("data-touch-open");
   });
 
-  it("removes hold listeners when the menu opens and closes the menu on scroll", () => {
-    vi.useFakeTimers();
-    const removeListener = vi.spyOn(window, "removeEventListener");
-    render(<Message from="assistant" meta="floating" model="Claude Sonnet 5">This answer</Message>);
-    fireEvent.pointerDown(screen.getByRole("article"), { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
-    act(() => { vi.advanceTimersByTime(500); });
-    expect(removeListener.mock.calls.map(([type]) => type)).toEqual(expect.arrayContaining(["pointermove", "pointerup", "pointercancel", "scroll"]));
-    expect(screen.getByRole("menu")).toBeInTheDocument();
-    fireEvent.scroll(window);
-    expect(screen.queryByRole("menu")).toBeNull();
+  it("does not render a toolbar while streaming", () => {
+    const { container } = render(<Message from="assistant" status="streaming" sentAt="2026-11-11T09:53:00Z" copyText="Partial" actions={<button>Retry</button>} model="Claude Sonnet 5">Partial</Message>);
+    expect(container.querySelector('[data-slot="message-meta"]')).toBeNull();
+    expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
+    expect(screen.getByRole("article")).not.toHaveAttribute("tabindex");
   });
 
-  it("cancels a touch hold on pointer release or cancellation", () => {
-    vi.useFakeTimers();
-    render(<Message from="assistant" meta="floating" model="Claude Sonnet 5">This answer</Message>);
-    const article = screen.getByRole("article");
-    fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
-    fireEvent.pointerUp(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
-    act(() => { vi.advanceTimersByTime(500); });
-    expect(screen.queryByRole("menu")).toBeNull();
-    fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 2, clientX: 20, clientY: 30 });
-    fireEvent.pointerCancel(article, { pointerType: "touch", pointerId: 2 });
-    act(() => { vi.advanceTimersByTime(500); });
-    expect(screen.queryByRole("menu")).toBeNull();
-  });
-
-  it("suppresses a native context menu only after the touch hold fires", () => {
-    vi.useFakeTimers();
-    render(<Message from="assistant" meta="floating" model="Claude Sonnet 5">This answer</Message>);
-    const article = screen.getByRole("article");
-    expect(fireEvent.contextMenu(article)).toBe(true);
-    fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
-    act(() => { vi.advanceTimersByTime(500); });
-    expect(screen.getByRole("menu")).toBeInTheDocument();
-    expect(fireEvent.contextMenu(article)).toBe(false);
-    expect(fireEvent.contextMenu(article)).toBe(true);
-  });
-
-  it("opens a model-only touch menu without inventing a Copy action", () => {
-    vi.useFakeTimers();
-    render(<Message from="assistant" meta="floating" model="DeepSeek Flash">This answer</Message>);
-    fireEvent.pointerDown(screen.getByRole("article"), { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
-    act(() => { vi.advanceTimersByTime(500); });
-    const menu = screen.getByRole("menu");
-    expect(within(menu).getByRole("menuitem", { name: "DeepSeek Flash" })).toHaveAttribute("aria-disabled", "true");
-    expect(within(menu).queryByRole("menuitem", { name: "Copy" })).toBeNull();
-  });
-
-  it("never opens a floating menu from a mouse hold or when there is no copy or model", () => {
-    vi.useFakeTimers();
-    const { rerender } = render(<Message from="assistant" meta="floating" model="Claude Sonnet 5">This answer</Message>);
-    const article = screen.getByRole("article");
-    fireEvent.pointerDown(article, { pointerType: "mouse", pointerId: 1, clientX: 20, clientY: 30 });
-    act(() => { vi.advanceTimersByTime(500); });
-    expect(screen.queryByRole("menu")).toBeNull();
-    rerender(<Message from="assistant" meta="floating">This answer</Message>);
-    fireEvent.pointerDown(article, { pointerType: "touch", pointerId: 2, clientX: 20, clientY: 30 });
-    act(() => { vi.advanceTimersByTime(500); });
-    expect(screen.queryByRole("menu")).toBeNull();
+  it("does not create an empty toolbar when a grouped message suppresses its time", () => {
+    const { container } = render(<Message from="assistant" hideTimeRow sentAt="2026-11-11T09:53:00Z" timeZone="UTC">Body</Message>);
+    expect(container.querySelector('[data-slot="message-meta"]')).toBeNull();
+    expect(screen.getByRole("article")).toHaveAttribute("aria-label", expect.stringMatching(/^Assistant, .*9:53/));
   });
 
   it("renders the brand mark, its busy ring and the compact inline form", () => {
@@ -171,7 +103,7 @@ describe("Message", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open notes.md" }));
     expect(onOpenAttachment).toHaveBeenCalledExactlyOnceWith(file);
   });
-  it("places the user bubble, attachment list, and meta row in order", () => {
+  it("places the user bubble and attachment list before its overlaid toolbar", () => {
     const attachments = [{ id: "one", name: "report.pdf", type: "application/pdf", size: 1024, href: "/report.pdf" }];
     const { container } = render(<Message from="user" attachments={attachments} sentAt="2026-11-11T09:53:00Z" now={now} timeZone="UTC"><p>See attached.</p></Message>);
     const article = screen.getByRole("article");
@@ -194,7 +126,7 @@ describe("Message", () => {
     expect(container.querySelector('[data-slot="message-meta"] time')).toBeInTheDocument();
   });
 
-  it("places the assistant time and actions together after its body and attachments", () => {
+  it("keeps the assistant toolbar after its body and attachments in DOM order", () => {
     const { container } = render(<Message from="assistant" sentAt="2026-11-11T09:53:00Z" now={now} timeZone="UTC" copyText="Reply" actions={<button type="button">Retry</button>} attachments={[{ id: "one", name: "notes.md", type: "text/markdown", size: 100 }]}><p>Reply</p></Message>);
     expect(container.querySelector('[data-slot="message-header"] time')).toBeNull();
     const content = container.querySelector('[data-slot="message-header"]')!.parentElement!;
@@ -244,14 +176,14 @@ describe("Message", () => {
     const article = screen.getByRole("article");
     expect(article.querySelector('[data-slot="message-avatar"]')).toBeNull();
     expect(article.querySelector('[data-slot="message-header"]')).toBeNull();
-    expect(Array.from(article.firstElementChild!.children).map((child) => child.getAttribute("data-slot"))).toEqual(["message-body", "attachment-list", "message-status", "message-meta"]);
+    expect(Array.from(article.firstElementChild!.children).map((child) => child.getAttribute("data-slot"))).toEqual(["message-body", "attachment-list", "message-status"]);
     expect(container.querySelector('[data-slot="message-status"]')).toHaveTextContent("This response did not finish.");
   });
 
   it("ignores hidden identity for user messages and keeps the shown assistant layout by default", () => {
     const { rerender } = render(<Message from="user" identity="hidden" author="Rev"><p>Question</p></Message>);
     expect(screen.getByRole("article")).toHaveAttribute("aria-label", "Rev");
-    expect(screen.getByText("Rev")).toHaveClass("sr-only");
+    expect(screen.queryByText("Rev")).toBeNull();
     rerender(<Message from="assistant" author="Rev"><p>Answer</p></Message>);
     expect(screen.getByRole("article").querySelector('[data-slot="message-avatar"]')).toBeInTheDocument();
     expect(screen.getByRole("article").querySelector('[data-slot="message-header"]')).toHaveTextContent("Rev");
@@ -365,7 +297,7 @@ describe("Message", () => {
     expect(screen.queryByRole("status")).toBeNull();
     expect(article).not.toHaveAttribute("aria-busy");
     rerender(<Message from="user" author="Me"><p>Again.</p></Message>);
-    expect(screen.getByText("Me")).toHaveClass("sr-only");
+    expect(screen.getByRole("article")).toHaveAttribute("aria-label", "Me");
   });
 
   it("forwards the root ref, className and DOM attributes", () => {
@@ -381,7 +313,7 @@ describe("MessageCopyButton", () => {
     const { container } = render(<MessageCopyButton text="Reply" />);
     const button = screen.getByRole("button", { name: "Copy" });
     expect(button).toHaveAttribute("data-variant", "ghost");
-    expect(button).toHaveAttribute("data-size", "icon-sm");
+    expect(button).toHaveAttribute("data-size", "icon-xs");
     expect(container.querySelector('[data-slot="message-copy-button"]')).toContainElement(button);
     expect(screen.getByRole("status")).toHaveAttribute("aria-live", "polite");
     expect(screen.getByRole("status")).toBeEmptyDOMElement();
@@ -502,7 +434,7 @@ describe("Message editing", () => {
     const { container } = render(<Message from="user" sentAt="2026-11-11T09:53:00Z" now={now} timeZone="UTC" actions={<MessageEditButton onPress={() => {}} />}><p>Question</p></Message>);
     const meta = container.querySelector('[data-slot="message-meta"]')!;
     expect(meta.querySelector('[data-slot="message-actions"]')).toContainElement(screen.getByRole("button", { name: "Edit" }));
-    expect(meta).toHaveClass("justify-end");
+    expect(meta).toHaveClass("end-0");
   });
 
   it("replaces the bubble, files and meta of a user message with its editor", () => {

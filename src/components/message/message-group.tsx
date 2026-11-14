@@ -1,12 +1,12 @@
 "use client";
 
-import type { HTMLAttributes, ReactNode, Ref } from "react";
+import { Children, isValidElement, useEffect, useRef, useState, type HTMLAttributes, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
 import { cachedDateTimeFormat } from "../../lib/intl-formatters";
 import { useLocale } from "react-aria";
 import { useKitMessages } from "../../providers/kit-messages";
 import { ChatSystemNotice } from "../chat/chat";
-import { MessageCopyButton } from "./message";
+import { Message, MessageCopyButton, type MessageProps } from "./message";
 
 export interface ConversationTurnMessage {
   id: string;
@@ -59,7 +59,7 @@ export interface MessageGroupProps extends HTMLAttributes<HTMLDivElement> {
   now?: Date;
   /** IANA time zone for the displayed time. */
   timeZone?: string;
-  /** Match the child messages' leading identity gutter. @default "shown" */
+  /** Kept for compatibility with existing group layouts. @default "shown" */
   identity?: "shown" | "hidden" | "inline";
 }
 
@@ -68,19 +68,45 @@ export interface MessageGroupProps extends HTMLAttributes<HTMLDivElement> {
  * Use it around consecutive Rev messages from one model; start a new group
  * after a user turn or model notice. Do not wrap a user message in it.
  */
-export function MessageGroup({ children, copyText, copyTexts, copyLabel, model, modelNotice, sentAt, now = new Date(), timeZone, identity = "shown", className, ref, ...props }: MessageGroupProps) {
+export function MessageGroup({ children, copyText, copyTexts, copyLabel, model, modelNotice, sentAt, now = new Date(), timeZone, identity: _identity = "shown", className, ref, ...props }: MessageGroupProps) {
   const t = useKitMessages();
   const { locale } = useLocale();
+  const groupRef = useRef<HTMLDivElement>(null);
+  const [touchOpen, setTouchOpen] = useState(false);
+  const touchStart = useRef<{ pointerId: number; x: number; y: number } | null>(null);
+  useEffect(() => {
+    if (!touchOpen) return;
+    const closeOutside = (event: PointerEvent) => { if (!groupRef.current?.contains(event.target as Node)) setTouchOpen(false); };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, [touchOpen]);
   const date = sentAt ? new Date(sentAt) : null;
   const validDate = date !== null && Number.isFinite(date.getTime());
   const day = cachedDateTimeFormat("en-US", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
   const sameDay = validDate && day.format(date) === day.format(now);
   const shownTime = validDate ? cachedDateTimeFormat(locale, sameDay ? { timeZone, timeStyle: "short" } : { timeZone, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(date) : null;
   const groupCopy = copyText ?? (copyTexts ? () => copyTexts.map((part) => typeof part === "function" ? part() : part).filter(Boolean).join("\n\n") : undefined);
-  return <div ref={ref} data-slot="message-group" className={cn("flex min-w-0 flex-col gap-3", className)} {...props}>
+  const streaming = Children.toArray(children).some((child) => isValidElement<MessageProps>(child) && child.type === Message && child.props.status === "streaming");
+  const setRef = (node: HTMLDivElement | null) => {
+    groupRef.current = node;
+    if (typeof ref === "function") ref(node);
+    else if (ref) ref.current = node;
+  };
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    props.onPointerDown?.(event);
+    touchStart.current = null;
+    if (!streaming && event.pointerType === "touch" && event.target instanceof Element && !event.target.closest("button,a,input,textarea,select,[contenteditable],[role=button],[data-slot=message-group-meta]")) touchStart.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+  };
+  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    props.onPointerUp?.(event);
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (start && event.pointerId === start.pointerId && Math.hypot(event.clientX - start.x, event.clientY - start.y) <= 10) setTouchOpen((open) => !open);
+  };
+  return <div ref={setRef} data-slot="message-group" className={cn("group/message-group relative flex min-w-0 flex-col gap-6", className)} {...props} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={(event) => { props.onPointerCancel?.(event); touchStart.current = null; }}>
     {modelNotice ? <ChatSystemNotice>{modelNotice}</ChatSystemNotice> : null}
     {children}
-    {groupCopy != null || model || shownTime ? <div data-slot="message-group-meta" className={cn("flex items-center gap-2 text-xs text-foreground-tertiary pointer-coarse:min-h-11", identity === "shown" && "pl-10")}>
+    {!streaming && (groupCopy != null || model || shownTime) ? <div data-slot="message-group-meta" data-floating="true" data-touch-open={touchOpen || undefined} role="toolbar" aria-label="Answer actions" className={cn("pointer-events-none absolute end-0 top-0 z-10 flex min-h-7 max-w-full -translate-y-[calc(100%-0.25rem)] items-center gap-2 rounded-control border border-border-subtle bg-popover px-1 text-xs text-foreground-tertiary shadow-popover opacity-0 transition-opacity duration-(--duration-fast) pointer-fine:group-hover/message-group:pointer-events-auto pointer-fine:group-hover/message-group:opacity-100 group-focus-within/message-group:pointer-events-auto group-focus-within/message-group:opacity-100 motion-reduce:transition-none", touchOpen && "pointer-coarse:pointer-events-auto pointer-coarse:opacity-100")}>
       {shownTime ? <time dateTime={sentAt}>{shownTime}</time> : null}
       {groupCopy != null ? <MessageCopyButton text={groupCopy} label={copyLabel ?? t("Copy answer")} /> : null}
       {model ? <span>{model}</span> : null}

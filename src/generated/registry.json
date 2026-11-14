@@ -8992,27 +8992,30 @@
       "component": "Message",
       "category": "data-display",
       "status": "beta",
-      "description": "A conversation turn with text, sent file cards, and a consistent time and actions row.",
+      "description": "A conversation turn with text, sent file cards, and time and actions floating at its bottom edge.",
       "docs": "One turn in a conversation. Use for assistant replies and raised user cards;\nuse TypingIndicator before the assistant has begun a reply.",
       "whenToUse": [
         "Show a user turn or assistant reply in a conversation transcript.",
-        "Keep sent files below the text and place the time in one quiet row."
+        "Keep sent files below the text and reveal time and actions on hover, focus, or touch tap."
       ],
       "whenNotToUse": [
         "Before the first words of a reply, use TypingIndicator.",
         "For a standalone notice outside a conversation, use Callout."
       ],
       "keyboard": [
-        "Tab — focus sent files and supplied actions.",
+        "Tab — focus sent files and reveal the floating actions.",
         "Enter or Space — activate a focused action.",
         "Enter in an inline editor — submit it, when the editor sends on Enter."
       ],
       "tokens": [
         "muted",
         "border-subtle",
+        "popover",
+        "shadow-popover",
+        "radius-control",
+        "duration-fast",
         "primary-subtle",
         "primary-text",
-        "duration-ambient",
         "foreground-tertiary",
         "warning",
         "radius-card",
@@ -9065,8 +9068,9 @@
       "source": "src/components/message/message.examples.tsx",
       "examples": [
         {
-          "name": "Quiet user bubble in both themes",
-          "code": "<Message from=\"user\"><p>Can you find the latest proposal?</p></Message>"
+          "name": "User and assistant in both themes",
+          "description": "Hover, focus, or tap either message to reveal its floating time and actions.",
+          "code": "<Message from=\"user\" sentAt={sentAt} actions={<MessageEditButton onPress={edit} />}>Can you find the latest proposal?</Message><Message from=\"assistant\" sentAt={sentAt} copyText={reply.text} model=\"Claude Sonnet 5\">{reply.text}</Message>"
         },
         {
           "name": "Text with two files",
@@ -9075,12 +9079,12 @@
         },
         {
           "name": "File-only turn",
-          "description": "A file-only user turn shows cards and time without an empty bubble.",
+          "description": "A file-only user turn shows cards and floating time without an empty bubble.",
           "code": "<Message from=\"user\" sentAt={message.sentAt} attachments={message.attachments}>{null}</Message>"
         },
         {
           "name": "Copy a reply",
-          "description": "A reply without its visible identity keeps time, copy and retry together beneath the text.",
+          "description": "A reply without its visible identity reveals time, copy and retry together beneath the text.",
           "code": "<Message from=\"assistant\" identity=\"hidden\" author=\"Rev\" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Retry\" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>"
         },
         {
@@ -9100,12 +9104,12 @@
         },
         {
           "name": "Grouped answer and model switch",
-          "description": "Copy answer joins the three messages in reading order; hover, focus, or hold a message for 500 ms on touch for its own Copy and model. A model notice closes the first group before the next mark.",
+          "description": "Copy answer joins the three messages in reading order; hover, focus, or tap a message for its own Copy and model. A model notice closes the first group before the next mark.",
           "code": "<MessageGroup copyTexts={group.map(message => message.copyText)} model=\"DeepSeek Flash\"><Message from=\"assistant\" author=\"Rev\" meta=\"floating\" hideTimeRow copyText={message.copyText} model=\"DeepSeek Flash\">{message.body}</Message></MessageGroup>"
         },
         {
           "name": "Inherited inline identity and raised question",
-          "description": "The compact mark and From Slack remain visible in a panel, including on continued messages. On touch, hold a message for 500 ms to open its actions without affecting normal text selection.",
+          "description": "The compact mark and From Slack remain visible in a panel, including on continued messages. On touch, tap a message to toggle its actions.",
           "code": "<Message from=\"assistant\" identity=\"inline\" origin=\"From Slack\" meta=\"floating\" copyText={message.copyText}>The scope changed.</Message>"
         },
         {
@@ -9133,7 +9137,7 @@
           "name": "actions",
           "type": "ReactNode",
           "required": false,
-          "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus; shown in the normal meta row on touch, including with `meta=\"floating\"` (which disables the touch hold menu).",
+          "description": "Quiet actions in the floating toolbar, for example retry under an assistant reply or `MessageEditButton` under a user message. Revealed on hover, keyboard focus, or touch tap.",
           "source": "kit"
         },
         {
@@ -9234,7 +9238,7 @@
           "type": "\"shown\" | \"floating\"",
           "required": false,
           "default": "\"shown\"",
-          "description": "`floating` places meta at the top end without moving content. On touch, a 500 ms hold opens Copy and model in a menu unless `actions` is supplied; then the meta row stays in normal flow so custom actions remain reachable.",
+          "description": "Kept for compatibility. Time and actions float for both values.",
           "source": "kit"
         },
         {

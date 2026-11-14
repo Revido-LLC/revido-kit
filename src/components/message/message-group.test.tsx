@@ -42,12 +42,29 @@ describe("assistant turn groups", () => {
     const { container } = render(<MessageGroup modelNotice="Now answering with Claude Sonnet 5"><Message from="assistant">Answer</Message></MessageGroup>);
     expect(container.querySelector('[data-slot="message-group"]')?.firstElementChild).toHaveAttribute("data-slot", "chat-system-notice");
   });
-  it("shows the group time at the message text gutter", () => {
+  it("floats the group time and actions without reserving a footer row", () => {
     const { container } = render(<MessageGroup sentAt="2026-11-11T09:53:00Z" now={new Date("2026-11-11T12:00:00Z")} timeZone="UTC" model="DeepSeek Flash"><Message from="assistant" hideTimeRow>Answer</Message></MessageGroup>);
     const meta = container.querySelector('[data-slot="message-group-meta"]');
-    expect(meta).toHaveClass("pl-10");
+    expect(meta).toHaveClass("absolute", "top-0", "opacity-0", "group-focus-within/message-group:opacity-100");
+    expect(meta).not.toHaveClass("pointer-coarse:static");
+    expect(container.querySelector('[data-slot="message-group"]')).toHaveClass("gap-6");
     expect(meta?.querySelector("time")).toHaveAttribute("datetime", "2026-11-11T09:53:00Z");
     expect(meta?.querySelector("time")).toHaveTextContent("9:53 AM");
+  });
+  it("toggles the group toolbar on touch and closes it outside", () => {
+    const { container } = render(<><MessageGroup copyTexts={["Answer"]}><Message from="assistant">Answer</Message></MessageGroup><button>Outside</button></>);
+    const group = container.querySelector('[data-slot="message-group"]')!;
+    const meta = container.querySelector('[data-slot="message-group-meta"]')!;
+    fireEvent.pointerDown(group, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
+    fireEvent.pointerUp(group, { pointerType: "touch", pointerId: 1, clientX: 20, clientY: 30 });
+    expect(meta).toHaveAttribute("data-touch-open", "true");
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Outside" }), { pointerType: "touch" });
+    expect(meta).not.toHaveAttribute("data-touch-open");
+  });
+  it("hides group actions while a reply is streaming", () => {
+    const { container } = render(<MessageGroup copyTexts={["Partial"]} model="Claude Sonnet 5"><Message from="assistant" status="streaming">Partial</Message></MessageGroup>);
+    expect(container.querySelector('[data-slot="message-group-meta"]')).toBeNull();
+    expect(container.querySelector('[data-slot="message-meta"]')).toBeNull();
   });
   it("uses the Kit message catalog for its default group action", () => {
     render(<KitMessagesProvider messages={{ "Copy answer": "Kopjo përgjigjen" }}><MessageGroup copyTexts={["Answer"]}><Message from="assistant">Answer</Message></MessageGroup></KitMessagesProvider>);

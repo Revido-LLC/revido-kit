@@ -343,7 +343,7 @@
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
-      "description": "A conversation turn with text, sent file cards, and a consistent time and actions row."
+      "description": "A conversation turn with text, sent file cards, and time and actions floating at its bottom edge."
     },
     {
       "name": "message-preview",

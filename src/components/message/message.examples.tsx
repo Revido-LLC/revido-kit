@@ -53,11 +53,11 @@ export const { meta, examples } = defineExamples(
     component: "Message",
     category: "data-display",
     status: "beta",
-    description: "A conversation turn with text, sent file cards, and a consistent time and actions row.",
-    whenToUse: ["Show a user turn or assistant reply in a conversation transcript.", "Keep sent files below the text and place the time in one quiet row."],
+    description: "A conversation turn with text, sent file cards, and time and actions floating at its bottom edge.",
+    whenToUse: ["Show a user turn or assistant reply in a conversation transcript.", "Keep sent files below the text and reveal time and actions on hover, focus, or touch tap."],
     whenNotToUse: ["Before the first words of a reply, use TypingIndicator.", "For a standalone notice outside a conversation, use Callout."],
-    keyboard: ["Tab — focus sent files and supplied actions.", "Enter or Space — activate a focused action.", "Enter in an inline editor — submit it, when the editor sends on Enter."],
-    tokens: ["muted", "border-subtle", "primary-subtle", "primary-text", "duration-ambient", "foreground-tertiary", "warning", "radius-card", "radius-pill"],
+    keyboard: ["Tab — focus sent files and reveal the floating actions.", "Enter or Space — activate a focused action.", "Enter in an inline editor — submit it, when the editor sends on Enter."],
+    tokens: ["muted", "border-subtle", "popover", "shadow-popover", "radius-control", "duration-fast", "primary-subtle", "primary-text", "foreground-tertiary", "warning", "radius-card", "radius-pill"],
     related: ["Conversation", "AttachmentCard", "Prose", "TypingIndicator", "WorkSteps", "Avatar"],
     subcomponents: ["MessageMark", "MessageCopyButton", "MessageEditButton", "MessageGroup"],
     preview: () => <Message from="assistant" identity="hidden" author="Rev" sentAt={sentAt} now={now} timeZone="UTC"><p>I found three matching records.</p></Message>,
@@ -69,7 +69,7 @@ export const { meta, examples } = defineExamples(
     playground: ({ from, identity, status }) => <Message from={from as "assistant" | "user"} identity={identity as "shown" | "hidden"} status={status as "complete" | "streaming" | "cancelled" | "failed"} sentAt={sentAt} now={now} timeZone="UTC"><p>I found three matching records.</p></Message>,
   },
   [
-    { name: "Quiet user bubble in both themes", render: () => <div className="space-y-3"><div className="rounded-card bg-background p-3"><Message from="user"><p>Can you find the latest proposal?</p></Message></div><div className="dark rounded-card bg-background p-3 text-foreground"><Message from="user"><p>Can you find the latest proposal?</p></Message></div></div>, code: '<Message from="user"><p>Can you find the latest proposal?</p></Message>' },
+    { name: "User and assistant in both themes", description: "Hover, focus, or tap either message to reveal its floating time and actions.", render: () => <div className="space-y-6">{["", "dark"].map((theme) => <div key={theme} className={`${theme} flex flex-col gap-6 rounded-card bg-background p-3 text-foreground`}><Message from="user" sentAt={sentAt} now={now} timeZone="UTC" actions={<MessageEditButton onPress={() => {}} />}><p>Can you find the latest proposal?</p></Message><Message from="assistant" sentAt={sentAt} now={now} timeZone="UTC" copyText="I found the latest proposal." model="Claude Sonnet 5"><p>I found the latest proposal.</p></Message></div>)}</div>, code: '<Message from="user" sentAt={sentAt} actions={<MessageEditButton onPress={edit} />}>Can you find the latest proposal?</Message><Message from="assistant" sentAt={sentAt} copyText={reply.text} model="Claude Sonnet 5">{reply.text}</Message>' },
     {
       name: "Text with two files",
       description: "The user text stays in its bubble; sent file cards follow below it.",
@@ -78,14 +78,14 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "File-only turn",
-      description: "A file-only user turn shows cards and time without an empty bubble.",
+      description: "A file-only user turn shows cards and floating time without an empty bubble.",
       render: () => <Message from="user" sentAt={sentAt} now={now} timeZone="UTC" attachments={files}>{null}</Message>,
       code: '<Message from="user" sentAt={message.sentAt} attachments={message.attachments}>{null}</Message>',
     },
     {
       name: "Copy a reply",
-      description: "A reply without its visible identity keeps time, copy and retry together beneath the text.",
-      render: () => <Message from="assistant" identity="hidden" author="Rev" sentAt={sentAt} now={now} timeZone="UTC" copyText="I found three matching records." actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={() => {}}><RotateCcw /></Button>}><p>I found three matching records.</p></Message>,
+      description: "A reply without its visible identity reveals time, copy and retry together beneath the text.",
+      render: () => <Message from="assistant" identity="hidden" author="Rev" sentAt={sentAt} now={now} timeZone="UTC" copyText="I found three matching records." actions={<Button variant="ghost" size="icon-xs" aria-label="Retry" onPress={() => {}}><RotateCcw /></Button>}><p>I found three matching records.</p></Message>,
       code: '<Message from="assistant" identity="hidden" author="Rev" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>',
     },
     {
@@ -108,7 +108,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Grouped answer and model switch",
-      description: "Copy answer joins the three messages in reading order; hover, focus, or hold a message for 500 ms on touch for its own Copy and model. A model notice closes the first group before the next mark.",
+      description: "Copy answer joins the three messages in reading order; hover, focus, or tap a message for its own Copy and model. A model notice closes the first group before the next mark.",
       render: () => <div className="flex h-96 flex-col"><Conversation width="readable" stickToBottom={false}>
         <MessageGroup sentAt={sentAt} now={now} timeZone="UTC" copyTexts={["I checked the projects.", "Health is largely unset.", "[Acme Mobile App](https://example.test/acme) is the only project in flight."]} model="DeepSeek Flash">
           <Message from="assistant" author="Rev" avatar={<MessageMark tone="brand" />} meta="floating" model="DeepSeek Flash" hideTimeRow copyText="I checked the projects.">I checked the projects.</Message>
@@ -123,7 +123,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Inherited inline identity and raised question",
-      description: "The compact mark and From Slack remain visible in a panel, including on continued messages. On touch, hold a message for 500 ms to open its actions without affecting normal text selection.",
+      description: "The compact mark and From Slack remain visible in a panel, including on continued messages. On touch, tap a message to toggle its actions.",
       render: () => <div className="flex h-80 flex-col"><Conversation width="readable" density="compact"><Message from="user">What changed in the scope?</Message><Message from="assistant" author="Rev" identity="inline" avatar={<MessageMark tone="brand" inline />} origin="From Slack" meta="floating" copyText="The scope changed.">The scope changed.</Message><Message from="assistant" author="Rev" identity="inline" continued origin="From Slack" meta="floating" copyText="The owner approved it after reviewing the full scope and the team is ready to carry the changes into the next milestone.">The owner approved it after reviewing the full scope and the team is ready to carry the changes into the next milestone.</Message></Conversation></div>,
       code: `<Message from="assistant" identity="inline" origin="From Slack" meta="floating" copyText={message.copyText}>The scope changed.</Message>`,
     },

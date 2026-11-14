@@ -1,6 +1,6 @@
 # Message
 
-> A conversation turn with text, sent file cards, and a consistent time and actions row.
+> A conversation turn with text, sent file cards, and time and actions floating at its bottom edge.
 
 - Status: **beta**
 - Category: Data display
@@ -13,7 +13,7 @@ use TypingIndicator before the assistant has begun a reply.
 ## When to use
 
 - Show a user turn or assistant reply in a conversation transcript.
-- Keep sent files below the text and place the time in one quiet row.
+- Keep sent files below the text and reveal time and actions on hover, focus, or touch tap.
 
 ## When not to use
 
@@ -22,7 +22,7 @@ use TypingIndicator before the assistant has begun a reply.
 
 ## Keyboard
 
-- Tab — focus sent files and supplied actions.
+- Tab — focus sent files and reveal the floating actions.
 - Enter or Space — activate a focused action.
 - Enter in an inline editor — submit it, when the editor sends on Enter.
 
@@ -32,7 +32,7 @@ use TypingIndicator before the assistant has begun a reply.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | The message content: text, tables, cards, work steps. Blocks stack with a small gap. |
 | `from` (required) | `"user" \| "assistant"` |  | Who wrote it. `user`: a raised right-aligned card. `assistant`: full width on the left. |
-| `actions` | `ReactNode` |  | Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus; shown in the normal meta row on touch, including with `meta="floating"` (which disables the touch hold menu). |
+| `actions` | `ReactNode` |  | Quiet actions in the floating toolbar, for example retry under an assistant reply or `MessageEditButton` under a user message. Revealed on hover, keyboard focus, or touch tap. |
 | `attachments` | `readonly AttachmentItem[]` |  | Read-only files belonging to this turn. |
 | `attachmentsLabel` | `string` | `"Attachments"` | Accessible name for the sent file row. Pass a translation for non-English UIs. |
 | `attachmentTypeLabel` | `((item: AttachmentItem) => string)` | `derived from MIME type and extension` | File kind shown on sent cards. Pass a translation for non-English UIs. |
@@ -45,7 +45,7 @@ use TypingIndicator before the assistant has begun a reply.
 | `failedLabel` | `string` | `"This response did not finish. Review what was saved before retrying."` | Status line of a failed message. Pass a translation for non-English UIs. |
 | `hideTimeRow` | `boolean` | `false` | Suppress the repeated time in a grouped turn. Copy and model remain available. |
 | `identity` | `"shown" \| "hidden" \| "inline"` | `"shown"` | Show the assistant mark and visible author, or start its body flush left. Ignored for user messages. |
-| `meta` | `"shown" \| "floating"` | `"shown"` | `floating` places meta at the top end without moving content. On touch, a 500 ms hold opens Copy and model in a menu unless `actions` is supplied; then the meta row stays in normal flow so custom actions remain reachable. |
+| `meta` | `"shown" \| "floating"` | `"shown"` | Kept for compatibility. Time and actions float for both values. |
 | `model` | `string` |  | Short display name of the model that wrote this message; keep the full name in the supplied action if needed. |
 | `moreAttachmentsLabel` | `((count: number) => string)` | `` (count) => `+${count} more` `` | Label for files beyond the first four. Pass a translation for non-English UIs. |
 | `now` | `Date` | `new Date()` | The current time, for deciding "today" and for tests. |
@@ -58,10 +58,12 @@ use TypingIndicator before the assistant has begun a reply.
 
 ## Examples
 
-### Quiet user bubble in both themes
+### User and assistant in both themes
+
+Hover, focus, or tap either message to reveal its floating time and actions.
 
 ```tsx
-<Message from="user"><p>Can you find the latest proposal?</p></Message>
+<Message from="user" sentAt={sentAt} actions={<MessageEditButton onPress={edit} />}>Can you find the latest proposal?</Message><Message from="assistant" sentAt={sentAt} copyText={reply.text} model="Claude Sonnet 5">{reply.text}</Message>
 ```
 
 ### Text with two files
@@ -74,7 +76,7 @@ The user text stays in its bubble; sent file cards follow below it.
 
 ### File-only turn
 
-A file-only user turn shows cards and time without an empty bubble.
+A file-only user turn shows cards and floating time without an empty bubble.
 
 ```tsx
 <Message from="user" sentAt={message.sentAt} attachments={message.attachments}>{null}</Message>
@@ -82,7 +84,7 @@ A file-only user turn shows cards and time without an empty bubble.
 
 ### Copy a reply
 
-A reply without its visible identity keeps time, copy and retry together beneath the text.
+A reply without its visible identity reveals time, copy and retry together beneath the text.
 
 ```tsx
 <Message from="assistant" identity="hidden" author="Rev" sentAt={reply.sentAt} copyText={reply.text} actions={<Button variant="ghost" size="icon-sm" aria-label="Retry" onPress={retry}><RotateCcw /></Button>}><p>{reply.text}</p></Message>
@@ -114,7 +116,7 @@ A continuation keeps its column while a cancelled reply explains the saved parti
 
 ### Grouped answer and model switch
 
-Copy answer joins the three messages in reading order; hover, focus, or hold a message for 500 ms on touch for its own Copy and model. A model notice closes the first group before the next mark.
+Copy answer joins the three messages in reading order; hover, focus, or tap a message for its own Copy and model. A model notice closes the first group before the next mark.
 
 ```tsx
 <MessageGroup copyTexts={group.map(message => message.copyText)} model="DeepSeek Flash"><Message from="assistant" author="Rev" meta="floating" hideTimeRow copyText={message.copyText} model="DeepSeek Flash">{message.body}</Message></MessageGroup>
@@ -122,7 +124,7 @@ Copy answer joins the three messages in reading order; hover, focus, or hold a m
 
 ### Inherited inline identity and raised question
 
-The compact mark and From Slack remain visible in a panel, including on continued messages. On touch, hold a message for 500 ms to open its actions without affecting normal text selection.
+The compact mark and From Slack remain visible in a panel, including on continued messages. On touch, tap a message to toggle its actions.
 
 ```tsx
 <Message from="assistant" identity="inline" origin="From Slack" meta="floating" copyText={message.copyText}>The scope changed.</Message>
@@ -140,9 +142,12 @@ A model notice splits one uninterrupted answer into two copyable groups with the
 
 - `--muted` — Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--duration-fast` — Hover, press, small fades. (120ms)
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
 - `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
-- `--duration-ambient` — Quiet, repeating brand activity when motion is permitted. (1.6s)
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--warning` — warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
 - `--radius-card` — Cards and panels. (0.5rem)
@@ -204,7 +209,7 @@ A model notice splits one uninterrupted answer into two copyable groups with the
         "shown",
         "floating"
       ],
-      "description": "`floating` places meta at the top end without moving content. On touch, a 500 ms hold opens Copy and model in a menu unless `actions` is supplied; then the meta row stays in normal flow so custom actions remain reachable.",
+      "description": "Kept for compatibility. Time and actions float for both values.",
       "default": "shown"
     },
     "hideTimeRow": {
@@ -264,7 +269,7 @@ A model notice splits one uninterrupted answer into two copyable groups with the
     },
     "actions": {
       "x-kit": "node",
-      "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus; shown in the normal meta row on touch, including with `meta=\"floating\"` (which disables the touch hold menu)."
+      "description": "Quiet actions in the floating toolbar, for example retry under an assistant reply or `MessageEditButton` under a user message. Revealed on hover, keyboard focus, or touch tap."
     },
     "copyText": {
       "anyOf": [

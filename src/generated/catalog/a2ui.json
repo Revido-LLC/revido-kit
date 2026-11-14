@@ -13093,7 +13093,7 @@
             "shown",
             "floating"
           ],
-          "description": "`floating` places meta at the top end without moving content. On touch, a 500 ms hold opens Copy and model in a menu unless `actions` is supplied; then the meta row stays in normal flow so custom actions remain reachable.",
+          "description": "Kept for compatibility. Time and actions float for both values.",
           "default": "shown"
         },
         "hideTimeRow": {
@@ -13153,7 +13153,7 @@
         },
         "actions": {
           "x-kit": "node",
-          "description": "Quiet actions in the message's meta row, for example copy or retry under an assistant reply, or `MessageEditButton` under a user message. Revealed on hover or keyboard focus; shown in the normal meta row on touch, including with `meta=\"floating\"` (which disables the touch hold menu)."
+          "description": "Quiet actions in the floating toolbar, for example retry under an assistant reply or `MessageEditButton` under a user message. Revealed on hover, keyboard focus, or touch tap."
         },
         "copyText": {
           "anyOf": [
@@ -13254,7 +13254,7 @@
         "from",
         "children"
       ],
-      "description": "A conversation turn with text, sent file cards, and a consistent time and actions row."
+      "description": "A conversation turn with text, sent file cards, and time and actions floating at its bottom edge."
     },
     "MessageCopyButton": {
       "type": "object",
@@ -13393,7 +13393,7 @@
             "hidden",
             "inline"
           ],
-          "description": "Match the child messages' leading identity gutter.",
+          "description": "Kept for compatibility with existing group layouts.",
           "default": "shown"
         },
         "className": {

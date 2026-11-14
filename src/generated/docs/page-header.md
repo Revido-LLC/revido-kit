@@ -53,6 +53,7 @@ header: h1 + count on the left, actions on the right.
 |---|---|---|---|
 | `title` (required) | `string` |  | The page title. Inside a `PageBar` it becomes the bar's h1 (last breadcrumb). |
 | `accessory` | `ReactNode` |  | Small extra after the title (status badge, star). Keep it short. |
+| `accessoryPlacement` | `"below" \| "inline"` | `"below"` | Keep the title and accessory on one row at every width; the title truncates. |
 | `ancestors` | `{ label: string; href?: string; }[]` |  | The trail before the title when the route can't name it (folders, parent records): replaces the PageBar's route-derived ancestors. |
 | `children` | `ReactNode` |  | Custom page actions that can't be a `PageAction` (a dropdown trigger). Prefer `primaryAction` / `secondaryActions`: custom actions need their own row below `md`. View switches and filters belong in the `ViewToolbar`. |
 | `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
@@ -68,10 +69,26 @@ header: h1 + count on the left, actions on the right.
 
 ### Save states
 
-Saved, saving, not saved yet and save failed with Retry. Resize the preview to 320 or 375 to inspect title stacking and the far-right ⋯.
+Saved, saving, not saved yet and save failed with Retry. Resize the preview to 320 or 375 to inspect default title stacking and the far-right ⋯.
 
 ```tsx
 <PageHeader title={title} accessory={<>{audienceBadge}{context}{saveState}</>} secondaryActionsFrom="lg" secondaryActions={[{ label: "Sources", onPress: openSources }]} overflowActions={[{ label: "Export", onPress: exportChat }]} />
+```
+
+### Inline accessory at 320px
+
+The title truncates beside the badge in one row at 320px; focus or hover the title to read it in full.
+
+```tsx
+<div style={{ width: 320 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement="inline" accessory={<Badge>Only you</Badge>} /></PageProvider></div>
+```
+
+### Inline accessory at 375px
+
+The same title and badge stay on one row at 375px.
+
+```tsx
+<div style={{ width: 375 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement="inline" accessory={<Badge>Only you</Badge>} /></PageProvider></div>
 ```
 
 ### Audience states
@@ -155,6 +172,15 @@ A composed Kit page with the Rev sidebar, bar, outline, grouped answer and compo
     "accessory": {
       "x-kit": "node",
       "description": "Small extra after the title (status badge, star). Keep it short."
+    },
+    "accessoryPlacement": {
+      "type": "string",
+      "enum": [
+        "below",
+        "inline"
+      ],
+      "description": "Keep the title and accessory on one row at every width; the title truncates.",
+      "default": "below"
     },
     "ancestors": {
       "type": "array",

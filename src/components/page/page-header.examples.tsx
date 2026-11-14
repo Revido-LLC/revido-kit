@@ -31,6 +31,14 @@ function Bar({ save, audience, title = "Portal access overview" }: { save: SaveS
   </PageProvider></div>;
 }
 
+function InlineBar({ width }: { width: 320 | 375 }) {
+  const title = "Acme Mobile App — delivery and implementation";
+  return <div style={{ width }} className="max-w-full rounded-card border border-border-subtle bg-background text-foreground"><PageProvider>
+    <PageBar crumbs={[{ label: title }]} leading={<Button variant="ghost" size="icon-sm" aria-label="Open sidebar">☰</Button>} trailing={<Button variant="ghost" size="icon-sm" aria-label="Notifications"><Bell aria-hidden /></Button>} />
+    <PageHeader title={title} accessoryPlacement="inline" accessory={<Badge size="sm" tone="neutral" variant="soft">Only you</Badge>} overflowActions={[{ label: "Export" }]} />
+  </PageProvider></div>;
+}
+
 function OutlineBar() {
   const logRef = useRef<HTMLDivElement>(null);
   const questions = [{ targetId: "outline-scope", label: "What changed in scope?" }, { targetId: "outline-owner", label: "Who owns the handoff?" }];
@@ -79,7 +87,9 @@ export const { meta, examples } = defineExamples(
     preview: () => <Bar save="saved" audience="Only you" />,
   },
   [
-    { name: "Save states", description: "Saved, saving, not saved yet and save failed with Retry. Resize the preview to 320 or 375 to inspect title stacking and the far-right ⋯.", render: () => <div className="flex w-full flex-col gap-3"><Bar save="saved" audience="Only you" /><Bar save="saving" audience="Only you" /><Bar save="not-saved" audience="Only you" /><Bar save="failed" audience="Only you" /></div>, code: `<PageHeader title={title} accessory={<>{audienceBadge}{context}{saveState}</>} secondaryActionsFrom="lg" secondaryActions={[{ label: "Sources", onPress: openSources }]} overflowActions={[{ label: "Export", onPress: exportChat }]} />` },
+    { name: "Save states", description: "Saved, saving, not saved yet and save failed with Retry. Resize the preview to 320 or 375 to inspect default title stacking and the far-right ⋯.", render: () => <div className="flex w-full flex-col gap-3"><Bar save="saved" audience="Only you" /><Bar save="saving" audience="Only you" /><Bar save="not-saved" audience="Only you" /><Bar save="failed" audience="Only you" /></div>, code: `<PageHeader title={title} accessory={<>{audienceBadge}{context}{saveState}</>} secondaryActionsFrom="lg" secondaryActions={[{ label: "Sources", onPress: openSources }]} overflowActions={[{ label: "Export", onPress: exportChat }]} />` },
+    { name: "Inline accessory at 320px", description: "The title truncates beside the badge in one row at 320px; focus or hover the title to read it in full.", render: () => <InlineBar width={320} />, code: `<div style={{ width: 320 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement="inline" accessory={<Badge>Only you</Badge>} /></PageProvider></div>` },
+    { name: "Inline accessory at 375px", description: "The same title and badge stay on one row at 375px.", render: () => <InlineBar width={375} />, code: `<div style={{ width: 375 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement="inline" accessory={<Badge>Only you</Badge>} /></PageProvider></div>` },
     { name: "Audience states", description: "Only you, Slack transcript and Shared project keep the audience visible at every width; project scope follows the badge.", render: () => <div className="flex w-full flex-col gap-3"><Bar save="saved" audience="Only you" /><Bar save="saved" audience="Slack transcript" /><Bar save="saved" audience="Shared project" /></div>, code: `<PageHeader title={title} accessory={<><Badge>{audience}</Badge><span>{scope}</span></>} overflowActions={actions} />` },
     { name: "Non-Rev project baseline", description: "At a 375-wide viewport, the Projects accessory stacks under its title and the ⋯ follows Notifications; other routes keep their own search and account controls.", render: () => <Bar title="Acme Mobile App — delivery and implementation" save="saved" audience="Shared project" />, code: `<PageBar crumbs={[{ label: "Projects", href: "/dash/projects" }, { label: project.name }]} trailing={<AppControls />} /><PageHeader title={project.name} accessory={<ProjectBadge />} overflowActions={projectActions} />` },
     { name: "Your questions last in the single menu", description: "The question list follows the page actions in ⋯. On phones it replaces the menu content with a Back row; on desktop it opens beside the menu.", render: () => <OutlineBar />, code: `<PageHeader title="Portal access overview" overflowMenuLeading={<ConversationOutlineMenu items={questions} scrollContainer={logRef} />} secondaryActions={[{ label: "Sources" }]} overflowActions={[{ label: "Export" }]} />` },

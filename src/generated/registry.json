@@ -10918,8 +10918,18 @@
       "examples": [
         {
           "name": "Save states",
-          "description": "Saved, saving, not saved yet and save failed with Retry. Resize the preview to 320 or 375 to inspect title stacking and the far-right ⋯.",
+          "description": "Saved, saving, not saved yet and save failed with Retry. Resize the preview to 320 or 375 to inspect default title stacking and the far-right ⋯.",
           "code": "<PageHeader title={title} accessory={<>{audienceBadge}{context}{saveState}</>} secondaryActionsFrom=\"lg\" secondaryActions={[{ label: \"Sources\", onPress: openSources }]} overflowActions={[{ label: \"Export\", onPress: exportChat }]} />"
+        },
+        {
+          "name": "Inline accessory at 320px",
+          "description": "The title truncates beside the badge in one row at 320px; focus or hover the title to read it in full.",
+          "code": "<div style={{ width: 320 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement=\"inline\" accessory={<Badge>Only you</Badge>} /></PageProvider></div>"
+        },
+        {
+          "name": "Inline accessory at 375px",
+          "description": "The same title and badge stay on one row at 375px.",
+          "code": "<div style={{ width: 375 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement=\"inline\" accessory={<Badge>Only you</Badge>} /></PageProvider></div>"
         },
         {
           "name": "Audience states",
@@ -10960,6 +10970,14 @@
           "type": "ReactNode",
           "required": false,
           "description": "Small extra after the title (status badge, star). Keep it short.",
+          "source": "kit"
+        },
+        {
+          "name": "accessoryPlacement",
+          "type": "\"below\" | \"inline\"",
+          "required": false,
+          "default": "\"below\"",
+          "description": "Keep the title and accessory on one row at every width; the title truncates.",
           "source": "kit"
         },
         {

@@ -212,6 +212,10 @@ Read-only, 320px record preview body for HoverCard.
         "context": {
           "type": "string"
         },
+        "contextLabel": {
+          "type": "string",
+          "description": "Label for context in record details; defaults to the relationship named by the record type."
+        },
         "metric": {
           "$ref": "#/definitions/shared2"
         },

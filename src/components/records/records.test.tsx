@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { RecordCard, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow, useRecordHistory } from "./index";
+import { RecordChip } from "./record-chip";
 import type { RecordRef, RecordSummary } from "./types";
 import { KitProvider } from "../../providers/kit-provider";
 afterEach(cleanup);
@@ -50,6 +51,25 @@ describe("Record surfaces", () => {
       expect(screen.getAllByText(word).length).toBeGreaterThan(0);
       view.unmount();
     }
+  });
+  it("uses the same type glyph in rows, chips, and previews, with initials for people", () => {
+    const glyphs = { client: "building-2", deal: "handshake", proposal: "file-text", project: "folder-kanban", feature: "sparkles", module: "folder-open", task: "check", bug: "octagon-alert", meeting: "video", doc: "file-text" } as const;
+    for (const type of ["person", ...Object.keys(glyphs)] as RecordSummary["type"][]) {
+      const record = { ...summary, type };
+      const { container, unmount } = render(<><RecordRow summary={record} /><RecordChip type={type} label={record.title} /><RecordPreview summary={record} /></>);
+      for (const slot of ["record-row", "record-chip", "record-preview"]) {
+        const surface = container.querySelector(`[data-slot="${slot}"]`)!;
+        if (type === "person") expect(surface.querySelector('[aria-hidden="true"]')).toHaveTextContent("AM");
+        else expect(surface.querySelector(`svg.lucide-${glyphs[type as keyof typeof glyphs]}`)).toBeInTheDocument();
+      }
+      unmount();
+    }
+  });
+  it("uses the supplied person avatar in both rows and chips", () => {
+    const record: RecordSummary = { ...summary, type: "person", leading: { kind: "avatar", name: "Ana Costa", src: "/ana.png" } };
+    const { container } = render(<><RecordRow summary={record} /><RecordChip type="person" label={record.title} avatarUrl="/ana.png" /></>);
+    expect(container.querySelector('[data-slot="record-row"] img')).toHaveAttribute("src", "/ana.png");
+    expect(container.querySelector('[data-slot="record-chip"] img')).toHaveAttribute("src", "/ana.png");
   });
   it("renders loading, unavailable and failed records separately", () => {
     const { rerender, container } = render(<RecordList refs={refs.slice(0, 2)} />);

@@ -3,8 +3,7 @@ import { type KeyboardEvent, type MouseEvent, type Ref } from "react";
 import { isSafeHref } from "../../lib/safe-href";
 import { cn } from "../../lib/cn";
 import { ListRowButton } from "../list-view/list-row-button";
-import { OptionLeadingContent } from "../option/option-item-content";
-import type { OptionLeading } from "../option/option";
+import { RecordTypeIcon } from "./record-type-icon";
 import { useRecordProvider } from "./record-provider";
 import { recordTypeLabel, type RecordSummary } from "./types";
 
@@ -15,16 +14,9 @@ export interface RecordRowProps {
   className?: string;
   ref?: Ref<HTMLAnchorElement | HTMLButtonElement>;
 }
-export function recordLeading(summary: RecordSummary): OptionLeading {
-  if (summary.leading.kind === "icon") {
-    const icons = { person: "user", client: "users", deal: "flag", proposal: "file-text", project: "folder-kanban", feature: "sparkles", module: "folder-open", task: "check", bug: "octagon-alert", meeting: "users", doc: "file-text" } as const;
-    return { kind: "icon", icon: icons[summary.leading.icon] };
-  }
-  return summary.leading;
-}
 export function RecordRowVisual({ summary }: { summary: RecordSummary }) {
   const type = recordTypeLabel(summary);
-  return <><span aria-hidden className="shrink-0 self-start pt-0.5"><OptionLeadingContent leading={recordLeading(summary)} /></span><span className="flex min-w-0 flex-1 flex-col gap-0.5"><span className="flex min-w-0 items-center gap-2"><span className="min-w-0 flex-1 truncate font-medium">{summary.title}</span>{summary.identifier ? <span className="hidden shrink-0 font-mono text-2xs text-foreground-secondary @[22rem]:inline">{summary.identifier}</span> : null}{summary.status ? <span className="max-w-28 shrink-0 truncate text-xs text-foreground-secondary" title={summary.status.label}>{summary.status.label.slice(0, 14)}</span> : null}{summary.metric ? <span className="max-w-32 shrink-0 truncate text-end text-xs tabular-nums">{summary.metric.value}</span> : null}</span><span aria-hidden className="flex min-w-0 gap-1 text-xs text-foreground-secondary"><span className="shrink-0">{type}</span>{summary.context ? <span className="truncate">· {summary.context}</span> : null}</span></span></>;
+  return <><span aria-hidden className="shrink-0 self-start pt-0.5"><RecordTypeIcon type={summary.type} label={summary.title} avatarUrl={summary.leading.kind === "avatar" ? summary.leading.src : undefined} /></span><span className="flex min-w-0 flex-1 flex-col gap-0.5"><span className="flex min-w-0 items-center gap-2"><span className="min-w-0 flex-1 truncate font-medium">{summary.title}</span>{summary.identifier ? <span className="hidden shrink-0 font-mono text-2xs text-foreground-secondary @[22rem]:inline">{summary.identifier}</span> : null}{summary.status ? <span className="max-w-28 shrink-0 truncate text-xs text-foreground-secondary" title={summary.status.label}>{summary.status.label.slice(0, 14)}</span> : null}{summary.metric ? <span className="max-w-32 shrink-0 truncate text-end text-xs tabular-nums">{summary.metric.value}</span> : null}</span><span aria-hidden className="flex min-w-0 gap-1 text-xs text-foreground-secondary"><span className="shrink-0">{type}</span>{summary.context ? <span className="truncate">· {summary.context}</span> : null}</span></span></>;
 }
 function description(summary: RecordSummary) { return [recordTypeLabel(summary), summary.context, summary.metric?.value].filter(Boolean).join(". ") + "."; }
 /** Two-line record opener for Rev lists. Use a plain ListRow for selectable work lists. */

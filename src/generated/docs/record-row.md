@@ -233,6 +233,10 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
         "context": {
           "type": "string"
         },
+        "contextLabel": {
+          "type": "string",
+          "description": "Label for context in record details; defaults to the relationship named by the record type."
+        },
         "metric": {
           "$ref": "#/definitions/shared1"
         },
@@ -428,6 +432,10 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
         },
         "context": {
           "type": "string"
+        },
+        "contextLabel": {
+          "type": "string",
+          "description": "Label for context in record details; defaults to the relationship named by the record type."
         },
         "metric": {
           "type": "object",

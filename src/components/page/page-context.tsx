@@ -18,6 +18,8 @@ export interface PageRegistration {
   title: string;
   count?: number;
   accessory?: ReactNode;
+  /** Keep title and accessory on one row, including in compact page bars. @default "below" */
+  accessoryPlacement?: "below" | "inline";
   /** Replaces the route-derived ancestors in the bar (real names instead of ids or slugs). */
   ancestors?: Array<{ label: string; href?: string }>;
 }
@@ -75,6 +77,7 @@ export function PageProvider({ children }: { children: ReactNode }) {
         (existing.title === entry.title &&
           existing.count === entry.count &&
           existing.accessory === entry.accessory &&
+          existing.accessoryPlacement === entry.accessoryPlacement &&
           sameTrail(existing.ancestors, entry.ancestors))
       ) {
         return current;
@@ -103,19 +106,19 @@ export function usePageRegistration(entry: PageRegistration) {
   const register = context?.register;
   const update = context?.update;
   const unregister = context?.unregister;
-  const { id, title, count, accessory, ancestors } = entry;
+  const { id, title, count, accessory, accessoryPlacement, ancestors } = entry;
 
   useLayoutEffect(() => {
     if (!register || !unregister) return;
-    register({ id, title, count, accessory, ancestors });
+    register({ id, title, count, accessory, accessoryPlacement, ancestors });
     return () => unregister(id);
     // Registration order is mount order; later changes only update the entry.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, register, unregister]);
 
   useLayoutEffect(() => {
-    update?.({ id, title, count, accessory, ancestors });
-  }, [id, title, count, accessory, ancestors, update]);
+    update?.({ id, title, count, accessory, accessoryPlacement, ancestors });
+  }, [id, title, count, accessory, accessoryPlacement, ancestors, update]);
 }
 
 /** The registration that currently owns the bar (innermost page header). */

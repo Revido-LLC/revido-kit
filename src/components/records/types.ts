@@ -11,6 +11,8 @@ export interface RecordSummary extends RecordRef {
   leading: { kind: "status"; category: "todo" | "in-progress" | "done" | "cancelled" } | { kind: "avatar"; name: string; src?: string } | { kind: "icon"; icon: RecordType };
   status?: { label: string; category: string };
   context?: string;
+  /** Label for context in record details; defaults to the relationship named by the record type. */
+  contextLabel?: string;
   metric?: { label: string; value: string };
   fields: Array<{ key: string; label: string; value: string }>;
 }
@@ -19,4 +21,6 @@ export interface RecordSectionData { key: string; title: string; fields?: Record
 export interface RecordDetail { sections: RecordSectionData[] }
 export type RecordDetailResult = { status: "ok"; detail: RecordDetail } | { status: "unavailable" } | { status: "error" };
 export const recordTypeLabel = (summary: RecordSummary): string => summary.typeLabel ?? ({ person: "Person", client: "Client", deal: "Deal", proposal: "Proposal", project: "Project", feature: "Feature", module: "Module", task: "Task", bug: "Bug", meeting: "Meeting", doc: "Doc" } as const)[summary.type];
+const contextLabels: Record<RecordType, string | undefined> = { person: undefined, client: "Main contact", deal: "Client", proposal: "Client", project: "Client", feature: "Project", module: "Project", task: "Project", bug: "Project", meeting: "Client", doc: "Category" };
+export const recordContextLabel = (summary: RecordSummary): string | undefined => summary.contextLabel ?? contextLabels[summary.type];
 export const recordKey = (record: RecordRef) => `${record.type}:${record.id}`;

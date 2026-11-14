@@ -62,10 +62,10 @@ describe("Conversation", () => {
   it("switches between readable and full widths and default and compact spacing", () => {
     const { container, rerender } = render(<Conversation>Message</Conversation>);
     const content = container.querySelector('[data-slot="conversation-content"]');
-    expect(content).toHaveClass("max-w-(--conversation-width)", "gap-7");
+    expect(content).toHaveClass("max-w-(--conversation-width)", "gap-10");
     rerender(<Conversation width="full" density="compact">Message</Conversation>);
-    expect(content).not.toHaveClass("max-w-(--conversation-width)", "gap-7");
-    expect(content).toHaveClass("gap-6");
+    expect(content).not.toHaveClass("max-w-(--conversation-width)", "gap-10");
+    expect(content).toHaveClass("gap-9");
   });
 
   it("offers a translated jump button after scrolling up and returns to the latest message", () => {

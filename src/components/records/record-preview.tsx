@@ -5,7 +5,7 @@ import { PropertyGrid } from "../property/property-field";
 import { PropertyValue } from "../property/property-value";
 import { STATUS_CATEGORIES, StatusIcon, type StatusCategory } from "../status-icon/status-icon";
 import { RecordTypeIcon } from "./record-type-icon";
-import { recordTypeLabel, type RecordSummary, type RecordType } from "./types";
+import { recordContextLabel, recordTypeLabel, type RecordSummary, type RecordType } from "./types";
 
 export interface RecordPreviewProps {
   /** Existing record views may pass their complete summary. */
@@ -30,8 +30,9 @@ const statusCategory: Record<NonNullable<NonNullable<RecordPreviewProps["status"
 export function RecordPreview({ summary, type = summary?.type, displayId = summary?.identifier, title = summary?.title, status, properties, href = summary?.href, loading = false, error, className, id }: RecordPreviewProps) {
   const resolvedStatus = status ?? (summary?.status ? { label: summary.status.label, tone: "neutral" as const } : undefined);
   const summaryCategory = summary?.status && STATUS_CATEGORIES.find((category) => category === summary.status?.category);
+  const contextLabel = summary && recordContextLabel(summary);
   const rows = properties ?? (summary ? [
-    ...(summary.context ? [{ label: "Context", value: summary.context }] : []),
+    ...(summary.context && contextLabel ? [{ label: contextLabel, value: summary.context }] : []),
     ...(summary.metric ? [{ label: summary.metric.label, value: summary.metric.value }] : []),
     ...summary.fields.filter((field) => field.value).map((field) => ({ label: field.label, value: field.value })),
   ] : []);

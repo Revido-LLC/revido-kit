@@ -38,6 +38,20 @@ function Shell({ children, crumbs = [{ label: "Deals", href: "/deals" }] }: { ch
 }
 
 describe("PageBar", () => {
+  it("keeps the default accessory below at compact widths and places inline accessories on one row", () => {
+    const title = "Acme Mobile App — delivery and implementation";
+    const { container, rerender } = render(<Shell><PageHeader title={title} accessory={<span>Only you</span>} /></Shell>);
+    const block = container.querySelector('[data-slot="page-bar-title-block"]')!;
+    const accessory = container.querySelector('[data-slot="page-bar-accessory"]')!;
+    expect(block).toHaveClass("@max-[40rem]/page-bar:flex-col");
+    expect(accessory).toHaveClass("flex-wrap");
+    rerender(<Shell><PageHeader title={title} accessory={<span>Only you</span>} accessoryPlacement="inline" /></Shell>);
+    expect(block).toHaveClass("flex-nowrap", "flex-1");
+    expect(block).not.toHaveClass("@max-[40rem]/page-bar:flex-col");
+    expect(accessory).toHaveClass("shrink-0", "flex-nowrap", "whitespace-nowrap");
+    expect(screen.getByRole("heading", { name: title })).toHaveClass("truncate", "min-w-0", "flex-1");
+    expect(screen.getByRole("heading", { name: title })).toHaveAttribute("title", title);
+  });
   it("puts the compact overflow after the app's trailing controls and keeps one menu", async () => {
     desktop = false;
     const logRef = createRef<HTMLDivElement>();
@@ -242,6 +256,16 @@ describe("PageTitle", () => {
 });
 
 describe("PageHeader without a PageProvider", () => {
+  it("keeps inline title and accessory on one row while the default can wrap", () => {
+    const { container, rerender } = render(<PageHeader title="Long project title" accessory={<span>Active</span>} />);
+    expect(container.querySelector('[data-slot="page-header"] h1')?.parentElement).toHaveClass("flex-wrap");
+    rerender(<PageHeader title="Long project title" accessory={<span>Active</span>} accessoryPlacement="inline" />);
+    const heading = screen.getByRole("heading", { name: "Long project title" });
+    expect(heading.parentElement).toHaveClass("flex-nowrap");
+    expect(heading).toHaveClass("truncate", "min-w-0");
+    expect(heading).toHaveAttribute("title", "Long project title");
+    expect(screen.getByText("Active").parentElement).toHaveClass("shrink-0", "whitespace-nowrap");
+  });
   it("renders a classic header: h1, count and actions", () => {
     render(
       <PageHeader title="Proposals" count={3}>

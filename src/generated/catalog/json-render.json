@@ -16037,6 +16037,15 @@
             "x-kit": "node",
             "description": "Small extra after the title (status badge, star). Keep it short."
           },
+          "accessoryPlacement": {
+            "type": "string",
+            "enum": [
+              "below",
+              "inline"
+            ],
+            "description": "Keep the title and accessory on one row at every width; the title truncates.",
+            "default": "below"
+          },
           "ancestors": {
             "type": "array",
             "items": {
@@ -16282,6 +16291,15 @@
           },
           "accessory": {
             "x-kit": "node"
+          },
+          "accessoryPlacement": {
+            "type": "string",
+            "enum": [
+              "below",
+              "inline"
+            ],
+            "description": "Keep title and accessory on one row, including in compact page bars.",
+            "default": "below"
           },
           "ancestors": {
             "type": "array",
@@ -18327,6 +18345,10 @@
               "context": {
                 "type": "string"
               },
+              "contextLabel": {
+                "type": "string",
+                "description": "Label for context in record details; defaults to the relationship named by the record type."
+              },
               "metric": {
                 "$ref": "#/definitions/shared1"
               },
@@ -19270,6 +19292,10 @@
                         "context": {
                           "type": "string"
                         },
+                        "contextLabel": {
+                          "type": "string",
+                          "description": "Label for context in record details; defaults to the relationship named by the record type."
+                        },
                         "metric": {
                           "$ref": "#/definitions/shared2"
                         },
@@ -19542,6 +19568,10 @@
                   "context": {
                     "type": "string"
                   },
+                  "contextLabel": {
+                    "type": "string",
+                    "description": "Label for context in record details; defaults to the relationship named by the record type."
+                  },
                   "metric": {
                     "$ref": "#/definitions/shared1"
                   },
@@ -19754,6 +19784,10 @@
               },
               "context": {
                 "type": "string"
+              },
+              "contextLabel": {
+                "type": "string",
+                "description": "Label for context in record details; defaults to the relationship named by the record type."
               },
               "metric": {
                 "$ref": "#/definitions/shared2"
@@ -20108,6 +20142,10 @@
               },
               "context": {
                 "type": "string"
+              },
+              "contextLabel": {
+                "type": "string",
+                "description": "Label for context in record details; defaults to the relationship named by the record type."
               },
               "metric": {
                 "$ref": "#/definitions/shared1"

@@ -59,6 +59,8 @@ export interface PageHeaderProps {
   count?: number;
   /** Small extra after the title (status badge, star). Keep it short. */
   accessory?: ReactNode;
+  /** Keep the title and accessory on one row at every width; the title truncates. @default "below" */
+  accessoryPlacement?: "below" | "inline";
   /**
    * The trail before the title when the route can't name it (folders, parent
    * records): replaces the PageBar's route-derived ancestors.
@@ -189,6 +191,7 @@ export function PageHeader({
   title,
   count,
   accessory,
+  accessoryPlacement = "below",
   ancestors,
   description,
   primaryAction,
@@ -201,7 +204,7 @@ export function PageHeader({
 }: PageHeaderProps) {
   const id = useId();
   const context = usePageContext();
-  usePageRegistration({ id, title, count, accessory, ancestors });
+  usePageRegistration({ id, title, count, accessory, accessoryPlacement, ancestors });
   const active = useActivePage();
   const mounted = useMounted();
   const isDesktop = useIsDesktopBar();
@@ -236,10 +239,10 @@ export function PageHeader({
   return (
     <div data-slot="page-header" className={cn("flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between", className)}>
       <div className="flex min-w-0 flex-col gap-1">
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <h1 className="break-words text-xl font-semibold text-foreground">{title}</h1>
+        <div className={cn("flex min-w-0 items-center gap-2", accessoryPlacement === "inline" ? "flex-nowrap" : "flex-wrap")}>
+          <h1 title={accessoryPlacement === "inline" ? title : undefined} className={cn("text-xl font-semibold text-foreground", accessoryPlacement === "inline" ? "min-w-0 truncate" : "break-words")}>{title}</h1>
           {count !== undefined ? <PageCount count={count} title={title} /> : null}
-          {accessory}
+          {accessoryPlacement === "inline" && accessory ? <span className="flex shrink-0 items-center gap-2 whitespace-nowrap">{accessory}</span> : accessory}
         </div>
         {description ? <p className="text-body text-foreground-secondary">{description}</p> : null}
       </div>

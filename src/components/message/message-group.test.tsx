@@ -45,7 +45,7 @@ describe("assistant turn groups", () => {
   it("floats the group time and actions without reserving a footer row", () => {
     const { container } = render(<MessageGroup sentAt="2026-11-11T09:53:00Z" now={new Date("2026-11-11T12:00:00Z")} timeZone="UTC" model="DeepSeek Flash"><Message from="assistant" hideTimeRow>Answer</Message></MessageGroup>);
     const meta = container.querySelector('[data-slot="message-group-meta"]');
-    expect(meta).toHaveClass("absolute", "top-0", "opacity-0", "group-focus-within/message-group:opacity-100");
+    expect(meta).toHaveClass("absolute", "bottom-0", "opacity-0", "group-focus-within/message-group:opacity-100");
     expect(meta).not.toHaveClass("pointer-coarse:static");
     expect(container.querySelector('[data-slot="message-group"]')).toHaveClass("gap-6");
     expect(meta?.querySelector("time")).toHaveAttribute("datetime", "2026-11-11T09:53:00Z");
@@ -69,5 +69,11 @@ describe("assistant turn groups", () => {
   it("uses the Kit message catalog for its default group action", () => {
     render(<KitMessagesProvider messages={{ "Copy answer": "Kopjo përgjigjen" }}><MessageGroup copyTexts={["Answer"]}><Message from="assistant">Answer</Message></MessageGroup></KitMessagesProvider>);
     expect(screen.getByRole("button", { name: "Kopjo përgjigjen" })).toBeInTheDocument();
+  });
+  it("floats the turn's actions at the bottom start of the answer, not above it", () => {
+    const { container } = render(<MessageGroup model="Claude Sonnet 5" sentAt="2026-11-14T12:58:00Z"><Message from="assistant">Answer</Message></MessageGroup>);
+    const meta = container.querySelector('[data-slot="message-group-meta"]')!;
+    expect(meta).toHaveClass("start-0", "bottom-0");
+    expect(meta).not.toHaveClass("top-0", "end-0");
   });
 });

@@ -1,0 +1,40 @@
+"use client";
+
+import type { MouseEvent, ReactNode } from "react";
+import { isSafeHref } from "../../lib/safe-href";
+import { HoverCard } from "../hover-card/hover-card";
+import { RecordTypeIcon } from "./record-type-icon";
+import { recordChipClassName } from "./record-chip-style";
+import type { RecordType } from "./types";
+
+export type RecordChipType = RecordType;
+export interface RecordChipProps {
+  /** One of the 11 supported record types. */
+  type: RecordChipType;
+  /** Resolved display label, or the saved label while loading. Omit the mention prefix. */
+  label: string;
+  displayId?: string;
+  href?: string;
+  onOpen?: (event: { type: RecordChipType }) => void;
+  loading?: boolean;
+  preview?: ReactNode;
+  avatarUrl?: string;
+}
+
+/** Read-only inline record reference for message and document prose. */
+export function RecordChip({ type, label, displayId, href, onOpen, loading = false, preview, avatarUrl }: RecordChipProps) {
+  const safeHref = isSafeHref(href) ? href : undefined;
+  const visibleId = type === "person" || type === "meeting" || type === "doc" ? undefined : displayId;
+  const name = [visibleId, label, type].filter(Boolean).join(", ");
+  const classes = recordChipClassName;
+  const content = <><RecordTypeIcon type={type} label={label} avatarUrl={avatarUrl} />{visibleId ? <span className="shrink-0 font-mono text-xs text-foreground-secondary">{visibleId}</span> : null}<span data-slot="record-chip-label" data-loading={loading || undefined} className="min-w-0 truncate data-[loading]:animate-pulse data-[loading]:opacity-60 motion-reduce:animate-none">{label}</span></>;
+  const handleClick = (event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (onOpen) { event.preventDefault(); onOpen({ type }); }
+  };
+  const trigger = safeHref
+    ? <a href={safeHref} aria-label={name} data-slot="record-chip" data-type={type} className={classes} onClick={handleClick}>{content}</a>
+    : onOpen ? <button type="button" aria-label={name} data-slot="record-chip" data-type={type} className={classes} onClick={handleClick}>{content}</button>
+    : <span aria-label={name} data-slot="record-chip" data-type={type} className={classes}>{content}</span>;
+  return preview ? <HoverCard trigger={trigger} mention loaded={!loading} delay={400}>{preview}</HoverCard> : trigger;
+}

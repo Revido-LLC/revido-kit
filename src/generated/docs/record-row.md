@@ -4,7 +4,7 @@
 
 - Status: **beta**
 - Category: Data display
-- Import: `import { RecordRow, RecordCard, RecordPreview, RecordList, RecordPeek, RecordProvider } from "@revido-llc/kit";`
+- Import: `import { RecordRow, RecordCard, RecordList, RecordPeek, RecordProvider } from "@revido-llc/kit";`
 - Live docs: /design/components/record-row
 
 Two-line record opener for Rev lists. Use a plain ListRow for selectable work lists.

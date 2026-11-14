@@ -71,6 +71,7 @@ describe("OptionItemContent", () => {
     const { container } = render(<OptionItemContent label="In progress" description="Work has started" leading={{ kind: "status", category: "in-progress" }} shortcut="S" selectionMode="single" isSelected />);
     const content = container.querySelector('[data-slot="option-item-content"]')!;
     expect(content).toHaveClass("text-start");
+    expect(content).toHaveClass("items-start");
     expect([...content.children].map((child) => child.getAttribute("data-slot"))).toEqual(["option-leading", "option-text", "option-shortcut", "option-selection"]);
     expect(screen.getByText("In progress")).toHaveClass("truncate");
     expect(screen.getByText("Work has started")).toHaveClass("text-foreground-tertiary");

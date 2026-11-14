@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "record-chip",
+  "type": "registry:ui",
+  "title": "RecordChip",
+  "description": "An inline, read-only record tag for chat prose with an optional hover preview.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "record-preview",
+    "hover-card"
+  ],
+  "files": [
+    {
+      "path": "components/record-chip.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-chip\nimport { RecordChip } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordChip type=\"feature\" displayId=\"HBR-WEB-1\" label=\"Navigation\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/record-chip",
+    "import": "import { RecordChip } from \"@revido-llc/kit\";"
+  }
+}

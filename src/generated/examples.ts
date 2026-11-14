@@ -83,7 +83,9 @@ import * as propertyToggleExamples from "../components/property/property-toggle.
 import * as propertyValueExamples from "../components/property/property-value.examples";
 import * as proseExamples from "../components/prose/prose.examples";
 import * as radioGroupExamples from "../components/radio-group/radio-group.examples";
+import * as recordChipExamples from "../components/records/record-chip.examples";
 import * as recordDrawerExamples from "../components/record-drawer/record-drawer.examples";
+import * as recordPreviewExamples from "../components/records/record-preview.examples";
 import * as recordRowExamples from "../components/records/records.examples";
 import * as recordSectionExamples from "../components/record-drawer/record-section.examples";
 import * as resizableGroupExamples from "../components/resizable/resizable.examples";
@@ -211,7 +213,9 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "property-value": propertyValueExamples,
   "prose": proseExamples,
   "radio-group": radioGroupExamples,
+  "record-chip": recordChipExamples,
   "record-drawer": recordDrawerExamples,
+  "record-preview": recordPreviewExamples,
   "record-row": recordRowExamples,
   "record-section": recordSectionExamples,
   "resizable-group": resizableGroupExamples,

@@ -1,10 +1,47 @@
+import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
-import { OptionLeadingContent } from "../option/option-item-content";
+import { isSafeHref } from "../../lib/safe-href";
+import { PropertyGrid } from "../property/property-field";
 import { PropertyValue } from "../property/property-value";
-import { recordLeading } from "./record-row";
-import { recordTypeLabel, type RecordSummary } from "./types";
-export interface RecordPreviewProps { summary: RecordSummary; className?: string; id?: string }
-/** Read-only preview body; every fact here must also be available in the record panel. */
-export function RecordPreview({ summary, className, id }: RecordPreviewProps) {
-  return <div id={id} data-slot="record-preview" className={cn("w-80 max-w-full space-y-2 text-body", className)}><div className="flex items-center gap-2 font-medium"><OptionLeadingContent leading={recordLeading(summary)} /><span>{summary.title}</span></div><div className="flex flex-wrap gap-x-1 text-xs text-foreground-secondary"><span>{recordTypeLabel(summary)}</span>{summary.identifier ? <span>· {summary.identifier}</span> : null}{summary.status ? <span>· {summary.status.label}</span> : null}</div>{summary.context ? <div className="text-xs text-foreground-secondary">{summary.context}</div> : null}<div className="grid grid-cols-[auto_1fr] items-center gap-x-3 border-t border-border-subtle pt-2">{summary.metric ? <><span className="text-xs text-foreground-secondary">{summary.metric.label}</span><PropertyValue>{summary.metric.value}</PropertyValue></> : null}{summary.fields.filter((field) => field.value).slice(0, 8).map((field) => <div key={field.key} className="col-span-2 grid grid-cols-subgrid items-center"><span className="text-xs text-foreground-secondary">{field.label}</span><PropertyValue>{field.value}</PropertyValue></div>)}</div></div>;
+import { STATUS_CATEGORIES, StatusIcon, type StatusCategory } from "../status-icon/status-icon";
+import { RecordTypeIcon } from "./record-type-icon";
+import { recordTypeLabel, type RecordSummary, type RecordType } from "./types";
+
+export interface RecordPreviewProps {
+  /** Existing record views may pass their complete summary. */
+  summary?: RecordSummary;
+  type?: RecordType;
+  displayId?: string;
+  title?: string;
+  status?: { label: string; tone?: "neutral" | "success" | "warning" | "danger" | "info" };
+  properties?: { label: string; value: ReactNode }[];
+  href?: string;
+  loading?: boolean;
+  error?: string;
+  className?: string;
+  id?: string;
+}
+
+const statusCategory: Record<NonNullable<NonNullable<RecordPreviewProps["status"]>["tone"]>, StatusCategory> = {
+  neutral: "todo", success: "done", warning: "in-progress", danger: "blocked", info: "in-review",
+};
+
+/** Read-only, 320px record preview body for HoverCard. */
+export function RecordPreview({ summary, type = summary?.type, displayId = summary?.identifier, title = summary?.title, status, properties, href = summary?.href, loading = false, error, className, id }: RecordPreviewProps) {
+  const resolvedStatus = status ?? (summary?.status ? { label: summary.status.label, tone: "neutral" as const } : undefined);
+  const summaryCategory = summary?.status && STATUS_CATEGORIES.find((category) => category === summary.status?.category);
+  const rows = properties ?? (summary ? [
+    ...(summary.context ? [{ label: "Context", value: summary.context }] : []),
+    ...(summary.metric ? [{ label: summary.metric.label, value: summary.metric.value }] : []),
+    ...summary.fields.filter((field) => field.value).map((field) => ({ label: field.label, value: field.value })),
+  ] : []);
+  if (loading) return <div id={id} data-slot="record-preview" aria-busy="true" className={cn("w-80 max-w-full space-y-3 p-3", className)}><div className="h-5 w-4/5 animate-pulse rounded-control bg-muted motion-reduce:animate-none" /><div className="h-4 w-2/5 animate-pulse rounded-control bg-muted motion-reduce:animate-none" /><div className="h-16 animate-pulse rounded-control bg-muted motion-reduce:animate-none" /></div>;
+  if (error) return <div id={id} data-slot="record-preview" role="status" className={cn("w-80 max-w-full truncate p-3 text-sm text-foreground-secondary", className)} title={error}>{error}</div>;
+  if (!type || !title) return null;
+  const header = <><span className="mt-0.5"><RecordTypeIcon type={type} label={title} avatarUrl={summary?.leading.kind === "avatar" ? summary.leading.src : undefined} /></span><span className="min-w-0 flex-1"><span className="flex flex-wrap items-baseline gap-x-1.5">{displayId ? <span className="font-mono text-xs text-foreground-secondary">{displayId}</span> : null}<span className="min-w-0 font-medium text-foreground">{title}</span></span></span></>;
+  return <div id={id} data-slot="record-preview" className={cn("w-80 max-w-full space-y-2 p-3 text-body text-foreground", className)}>
+    {isSafeHref(href) ? <a href={href} aria-label={[displayId, title].filter(Boolean).join(" ")} className="flex items-start gap-2 rounded-control outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/35">{header}</a> : <div className="flex items-start gap-2">{header}</div>}
+    <div className="flex items-center gap-1.5 text-xs text-foreground-secondary"><span>{summary ? recordTypeLabel(summary) : type[0]!.toUpperCase() + type.slice(1)}</span>{resolvedStatus ? <span data-slot="record-preview-status" className="flex items-center gap-1.5">· <StatusIcon category={status ? statusCategory[resolvedStatus.tone ?? "neutral"] : summaryCategory ?? "todo"} size={14} /><span>{resolvedStatus.label}</span></span> : null}</div>
+    {rows.length ? <PropertyGrid className="border-t border-border-subtle pt-2">{rows.slice(0, 5).map((row, index) => <div key={`${row.label}-${index}`} className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-2 text-xs"><span className="truncate text-foreground-tertiary" title={row.label}>{row.label}</span><PropertyValue>{row.value}</PropertyValue></div>)}</PropertyGrid> : null}
+  </div>;
 }

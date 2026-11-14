@@ -1019,6 +1019,10 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.
 
+## RecordChip
+
+- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
+
 ## RecordCommentStream
 
 - `items[].replies` — Recursive type requires a bounded app schema.

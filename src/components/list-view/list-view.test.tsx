@@ -45,6 +45,8 @@ describe("ListView", () => {
     expect(twoLine.className).toMatch(/\bmin-h-row\b/);
     expect(twoLine.className).toMatch(/\bpy-2\b/);
     expect(twoLine.className).not.toMatch(/(^|\s)h-row(\s|$)/);
+    expect(twoLine.querySelector('[data-slot="option-item-content"]')).toHaveClass("items-start");
+    expect(oneLine.querySelector('[data-slot="option-item-content"]')).toHaveClass("items-center");
     expect(oneLine.getAttribute("data-lines")).toBe("1");
   });
 

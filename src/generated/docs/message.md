@@ -58,6 +58,12 @@ use TypingIndicator before the assistant has begun a reply.
 
 ## Examples
 
+### Quiet user bubble in both themes
+
+```tsx
+<Message from="user"><p>Can you find the latest proposal?</p></Message>
+```
+
 ### Text with two files
 
 The user text stays in its bubble; sent file cards follow below it.
@@ -132,9 +138,8 @@ A model notice splits one uninterrupted answer into two copyable groups with the
 
 ## Tokens
 
-- `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--muted` — Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--shadow-card` — Card elevation. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark none)
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
 - `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--duration-ambient` — Quiet, repeating brand activity when motion is permitted. (1.6s)

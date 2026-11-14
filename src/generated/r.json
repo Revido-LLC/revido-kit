@@ -492,10 +492,22 @@
         "description": "Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot."
       },
       {
+        "name": "record-chip",
+        "type": "registry:ui",
+        "title": "RecordChip",
+        "description": "An inline, read-only record tag for chat prose with an optional hover preview."
+      },
+      {
         "name": "record-drawer",
         "type": "registry:ui",
         "title": "RecordDrawer",
         "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots."
+      },
+      {
+        "name": "record-preview",
+        "type": "registry:ui",
+        "title": "RecordPreview",
+        "description": "A read-only 320px record summary body for a HoverCard."
       },
       {
         "name": "record-row",
@@ -1903,6 +1915,7 @@
       ],
       "registryDependencies": [
         "popover",
+        "record-preview",
         "tooltip"
       ],
       "files": [
@@ -2213,7 +2226,7 @@
         {
           "path": "components/list-view.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/list-view\nimport { ListView, ListRow, StatusLabel } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Tasks\" items={tasks} selectionMode=\"single\">\n      {(item) => (\n        <ListRow\n          id={item.id}\n          title={item.title}\n          trailing={<StatusLabel category={item.category}>{item.category}</StatusLabel>}\n        />\n      )}\n    </ListView>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/list-view\nimport { ListView, ListRow } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2272,7 +2285,7 @@
         {
           "path": "components/message.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message\nimport { Message } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" attachments={message.attachments} onOpenAttachment={setPreviewItem}><p>Summarise the report and notes.</p></Message>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message\nimport { Message } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\"><p>Can you find the latest proposal?</p></Message>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -2953,6 +2966,33 @@
         "import": "import { RadioGroup } from \"@revido-llc/kit\";"
       }
     },
+    "record-chip": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "record-chip",
+      "type": "registry:ui",
+      "title": "RecordChip",
+      "description": "An inline, read-only record tag for chat prose with an optional hover preview.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "record-preview",
+        "hover-card"
+      ],
+      "files": [
+        {
+          "path": "components/record-chip.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-chip\nimport { RecordChip } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordChip type=\"feature\" displayId=\"HBR-WEB-1\" label=\"Navigation\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/record-chip",
+        "import": "import { RecordChip } from \"@revido-llc/kit\";"
+      }
+    },
     "record-drawer": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "record-drawer",
@@ -2981,6 +3021,34 @@
         "status": "stable",
         "docs": "/design/components/record-drawer",
         "import": "import { RecordDrawer } from \"@revido-llc/kit\";"
+      }
+    },
+    "record-preview": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "record-preview",
+      "type": "registry:ui",
+      "title": "RecordPreview",
+      "description": "A read-only 320px record summary body for a HoverCard.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "record-chip",
+        "hover-card",
+        "property-grid"
+      ],
+      "files": [
+        {
+          "path": "components/record-preview.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-preview\nimport { RecordPreview } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/record-preview",
+        "import": "import { RecordPreview } from \"@revido-llc/kit\";"
       }
     },
     "record-row": {

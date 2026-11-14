@@ -304,7 +304,7 @@ export function Message({
     return (
       <article ref={articleRef} data-slot="message" data-from="user" data-status={status} aria-label={namedTime} className={cn("group/message flex min-w-0 justify-end", className)} {...props}>
         <div className="flex min-w-0 max-w-[85%] flex-col items-end gap-1.5">
-          {hasBody(children) ? <div data-slot="message-bubble" className="min-w-0 max-w-full rounded-card border border-border-subtle bg-background-raised px-3 py-2 text-foreground shadow-card">
+          {hasBody(children) ? <div data-slot="message-bubble" className="min-w-0 max-w-full rounded-card border border-border-subtle bg-muted px-3 py-2 text-foreground">
             <div data-slot="message-body" className="flex min-w-0 flex-col gap-3 text-body leading-relaxed">{children}</div>
           </div> : null}
           {files}

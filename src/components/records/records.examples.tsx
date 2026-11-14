@@ -20,7 +20,7 @@ export const { meta, examples } = defineExamples({
   whenToUse: ["Show mixed record summaries in a Rev reply or read-only record section."], whenNotToUse: ["Use ListRow for selectable work lists and KanbanCard for board lanes."],
   keyboard: ["Enter opens the record panel.", "Cmd/Ctrl+Enter follows a real page link.", "Arrow keys move through a RecordList."],
   tokens: ["background-hover", "foreground-secondary", "radius-control"], related: ["ListRow", "WorkItemRow", "KanbanCard", "RecordDrawer", "HoverCard"],
-  subcomponents: ["RecordCard", "RecordPreview", "RecordList", "RecordPeek", "RecordProvider"],
+  subcomponents: ["RecordCard", "RecordList", "RecordPeek", "RecordProvider"],
   preview: () => <div className="max-w-72"><RecordRow summary={records[0]!} /><RecordRow summary={records[1]!} /></div>,
   playground: () => <Demo />,
 }, [

@@ -490,10 +490,22 @@
       "description": "Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot."
     },
     {
+      "name": "record-chip",
+      "type": "registry:ui",
+      "title": "RecordChip",
+      "description": "An inline, read-only record tag for chat prose with an optional hover preview."
+    },
+    {
       "name": "record-drawer",
       "type": "registry:ui",
       "title": "RecordDrawer",
       "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots."
+    },
+    {
+      "name": "record-preview",
+      "type": "registry:ui",
+      "title": "RecordPreview",
+      "description": "A read-only 320px record summary body for a HoverCard."
     },
     {
       "name": "record-row",

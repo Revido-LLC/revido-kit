@@ -57,7 +57,7 @@ Non-modal rich preview anchored beside a link or button; no controls belong in a
 ## Related
 
 - [Popover](/design/components/popover.md)
-- RecordPreview (not in the Kit yet)
+- [RecordPreview](/design/components/record-preview.md)
 - [Tooltip](/design/components/tooltip.md)
 
 ## Agent readiness

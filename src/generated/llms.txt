@@ -88,6 +88,8 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 - [ProjectCard](/design/components/project-card.md) [beta]: A project summary with optional status, context and metric.
 - [PropertyValue](/design/components/property-value.md): Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual.
 - [Prose](/design/components/prose.md) [beta]: Typography for rendered rich text in documents and conversation replies.
+- [RecordChip](/design/components/record-chip.md) [beta]: An inline, read-only record tag for chat prose with an optional hover preview.
+- [RecordPreview](/design/components/record-preview.md) [beta]: A read-only 320px record summary body for a HoverCard.
 - [RecordRow](/design/components/record-row.md) [beta]: A two-line record opener with a visible type word and full accessible name.
 - [ReviewRow](/design/components/review-row.md) [beta]: Source, prepared content and explicit action aligned in a responsive review row.
 - [StackedBarChart](/design/components/stacked-bar-chart.md) [beta]: One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month).

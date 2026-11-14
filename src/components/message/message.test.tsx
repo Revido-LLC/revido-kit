@@ -355,6 +355,8 @@ describe("Message", () => {
     expect(article).toHaveAttribute("data-from", "user");
     expect(screen.getByText("You")).toHaveClass("sr-only");
     expect(container.querySelector('[data-slot="message-bubble"]')).toContainElement(screen.getByText("Find the record."));
+    expect(container.querySelector('[data-slot="message-bubble"]')).toHaveClass("bg-muted", "text-foreground", "border-border-subtle");
+    expect(container.querySelector('[data-slot="message-bubble"]')).not.toHaveClass("shadow-card");
     expect(container.querySelector("time")?.textContent).toMatch(/9:53/);
     expect(container.querySelector('[data-slot="message-mark"]')).toBeNull();
     expect(container.querySelector('[data-slot="message-avatar"]')).toBeNull();

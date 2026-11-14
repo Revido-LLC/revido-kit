@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "popover",
+    "record-preview",
     "tooltip"
   ],
   "files": [

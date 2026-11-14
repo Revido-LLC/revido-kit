@@ -99,7 +99,8 @@ export function OptionItemContent({
       {isSelected ? <Check className={mode === "multiple" ? "size-3" : "size-4"} /> : null}
     </span>
   );
-  return <span data-slot="option-item-content" data-tone={tone} className={cn("flex min-w-0 flex-1 items-center gap-2 text-start", tone === "danger" && "text-destructive")}>
+  const twoLines = list && (description != null || disabledReason != null);
+  return <span data-slot="option-item-content" data-tone={tone} className={cn("flex min-w-0 flex-1 gap-2 text-start", twoLines ? "items-start [&>[data-slot=option-leading]]:mt-0.5 [&>[data-slot=option-selection]]:mt-0.5" : "items-center", tone === "danger" && "text-destructive")}>
     {multi ? selection("multiple") : null}
     <OptionLeadingContent leading={leading} inheritColor={inheritIconColor} />
     {!hideLabel ? <span data-slot="option-text" className="flex min-w-0 flex-1 flex-col">

@@ -17131,6 +17131,54 @@
       },
       "description": "Single-record answer with up to three summary fields. Boards should keep KanbanCard."
     },
+    "RecordChip": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "person",
+            "client",
+            "deal",
+            "proposal",
+            "project",
+            "feature",
+            "module",
+            "task",
+            "bug",
+            "meeting",
+            "doc"
+          ],
+          "description": "One of the 11 supported record types."
+        },
+        "label": {
+          "type": "string",
+          "description": "Resolved display label, or the saved label while loading. Omit the mention prefix."
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "loading": {
+          "type": "boolean",
+          "default": false
+        },
+        "preview": {
+          "x-kit": "node"
+        },
+        "avatarUrl": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "label"
+      ],
+      "description": "An inline, read-only record tag for chat prose with an optional hover preview."
+    },
     "RecordCommentStream": {
       "type": "object",
       "properties": {
@@ -18256,20 +18304,7 @@
           "type": "object",
           "properties": {
             "type": {
-              "type": "string",
-              "enum": [
-                "person",
-                "client",
-                "deal",
-                "proposal",
-                "project",
-                "feature",
-                "module",
-                "task",
-                "bug",
-                "meeting",
-                "doc"
-              ]
+              "$ref": "#/definitions/shared1"
             },
             "id": {
               "type": "string"
@@ -18402,12 +18437,12 @@
               "type": "string"
             },
             "metric": {
-              "$ref": "#/definitions/shared1"
+              "$ref": "#/definitions/shared2"
             },
             "fields": {
               "type": "array",
               "items": {
-                "$ref": "#/definitions/shared1"
+                "$ref": "#/definitions/shared2"
               }
             }
           },
@@ -18418,7 +18453,68 @@
             "leading",
             "fields"
           ],
+          "additionalProperties": false,
+          "description": "Existing record views may pass their complete summary."
+        },
+        "type": {
+          "$ref": "#/definitions/shared1"
+        },
+        "displayId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "tone": {
+              "type": "string",
+              "enum": [
+                "neutral",
+                "success",
+                "warning",
+                "danger",
+                "info"
+              ]
+            }
+          },
+          "required": [
+            "label"
+          ],
           "additionalProperties": false
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "x-kit": "node"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "href": {
+          "type": "string"
+        },
+        "loading": {
+          "type": "boolean",
+          "default": false
+        },
+        "error": {
+          "type": "string"
         },
         "className": {
           "type": "string",
@@ -18429,11 +18525,24 @@
         }
       },
       "additionalProperties": false,
-      "required": [
-        "summary"
-      ],
       "definitions": {
         "shared1": {
+          "type": "string",
+          "enum": [
+            "person",
+            "client",
+            "deal",
+            "proposal",
+            "project",
+            "feature",
+            "module",
+            "task",
+            "bug",
+            "meeting",
+            "doc"
+          ]
+        },
+        "shared2": {
           "type": "object",
           "properties": {
             "label": {
@@ -18450,7 +18559,7 @@
           "additionalProperties": false
         }
       },
-      "description": "Read-only preview body; every fact here must also be available in the record panel."
+      "description": "A read-only 320px record summary body for a HoverCard."
     },
     "RecordPropertyBarEnd": {
       "type": "object",

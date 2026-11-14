@@ -37,9 +37,10 @@ describe("Record surfaces", () => {
   });
   it("keeps the compact card a single control and preview free of controls", () => {
     const { container } = render(<><RecordCard summary={summary} /><RecordCard summary={{ ...summary, href: undefined }} /><RecordPreview summary={summary} /></>);
-    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(screen.getAllByRole("link")).toHaveLength(2);
     expect(screen.getAllByRole("button")).toHaveLength(1);
     expect(container.querySelector('[data-slot="record-preview"] button')).toBeNull();
+    expect(container.querySelector('[data-slot="record-preview-status"] svg')).toHaveAttribute("data-category", "done");
     expect(screen.getAllByText("Owner").length).toBeGreaterThan(0);
   });
   it("shows every contract type word, including Contact, across rows and previews", () => {

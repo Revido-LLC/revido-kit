@@ -6112,6 +6112,8 @@
         "foreground-tertiary",
         "background-raised",
         "background-sunken",
+        "muted",
+        "background-hover",
         "primary-subtle",
         "primary-text",
         "border",
@@ -8545,6 +8547,11 @@
       "source": "src/components/list-view/list-view.examples.tsx",
       "examples": [
         {
+          "name": "Icon beside first line",
+          "description": "A two-line row keeps its leading icon beside the title.",
+          "code": "<ListView aria-label=\"Projects\"><ListRow id=\"mobile\" title=\"Mobile app\" subtitle=\"Acme · In progress\" leading={{ kind: \"icon\", icon: \"folder-kanban\" }} /></ListView>"
+        },
+        {
           "name": "With property slots",
           "code": "<ListView aria-label=\"Tasks\" items={tasks} selectionMode=\"single\">\n  {(item) => (\n    <ListRow\n      id={item.id}\n      title={item.title}\n      trailing={<StatusLabel category={item.category}>{item.category}</StatusLabel>}\n    />\n  )}\n</ListView>"
         },
@@ -9001,9 +9008,8 @@
         "Enter in an inline editor — submit it, when the editor sends on Enter."
       ],
       "tokens": [
-        "background-raised",
+        "muted",
         "border-subtle",
-        "shadow-card",
         "primary-subtle",
         "primary-text",
         "duration-ambient",
@@ -9058,6 +9064,10 @@
       "hasPreview": true,
       "source": "src/components/message/message.examples.tsx",
       "examples": [
+        {
+          "name": "Quiet user bubble in both themes",
+          "code": "<Message from=\"user\"><p>Can you find the latest proposal?</p></Message>"
+        },
         {
           "name": "Text with two files",
           "description": "The user text stays in its bubble; sent file cards follow below it.",
@@ -13280,6 +13290,114 @@
       ]
     },
     {
+      "slug": "record-chip",
+      "component": "RecordChip",
+      "category": "data-display",
+      "status": "beta",
+      "description": "An inline, read-only record tag for chat prose with an optional hover preview.",
+      "docs": "Read-only inline record reference for message and document prose.",
+      "whenToUse": [
+        "Name a known, available record or person inside a message."
+      ],
+      "whenNotToUse": [
+        "Unavailable records: render the saved label as plain text.",
+        "Composer references: use ReferenceChip."
+      ],
+      "keyboard": [
+        "Tab focuses a linked chip.",
+        "Focus opens its preview; Escape closes it.",
+        "Cmd/Ctrl-click follows its page link."
+      ],
+      "tokens": [
+        "muted",
+        "border-subtle",
+        "border",
+        "background-hover",
+        "foreground"
+      ],
+      "related": [
+        "RecordPreview",
+        "HoverCard",
+        "ReferenceChip"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/records/record-chip.examples.tsx",
+      "examples": [
+        {
+          "name": "Every record type",
+          "code": "<RecordChip type=\"feature\" displayId=\"HBR-WEB-1\" label=\"Navigation\" />"
+        },
+        {
+          "name": "Preview and loading",
+          "code": "<RecordChip type=\"feature\" label=\"Navigation\" preview={<RecordPreview type=\"feature\" title=\"Navigation\" />} />"
+        },
+        {
+          "name": "Long label in prose",
+          "code": "<p>Please review <RecordChip type=\"proposal\" displayId=\"ACME-P2\" label={proposal.title} /> before Friday.</p>"
+        },
+        {
+          "name": "Light and dark",
+          "code": "<RecordChip type=\"task\" label=\"Review scope\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Resolved display label, or the saved label while loading. Omit the mention prefix.",
+          "source": "kit"
+        },
+        {
+          "name": "type",
+          "type": "RecordType",
+          "required": true,
+          "description": "One of the 11 supported record types.",
+          "source": "kit"
+        },
+        {
+          "name": "avatarUrl",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "displayId",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "source": "kit"
+        },
+        {
+          "name": "onOpen",
+          "type": "((event: { type: RecordType; }) => void)",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "preview",
+          "type": "ReactNode",
+          "required": false,
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "record-drawer",
       "component": "RecordDrawer",
       "category": "overlays",
@@ -13552,6 +13670,124 @@
       ]
     },
     {
+      "slug": "record-preview",
+      "component": "RecordPreview",
+      "category": "data-display",
+      "status": "beta",
+      "description": "A read-only 320px record summary body for a HoverCard.",
+      "docs": "Read-only, 320px record preview body for HoverCard.",
+      "whenToUse": [
+        "Give an inline record chip a short, non-interactive preview."
+      ],
+      "whenNotToUse": [
+        "Use RecordPeek for full record detail and actions."
+      ],
+      "keyboard": [
+        "The containing HoverCard opens on focus and closes on Escape."
+      ],
+      "tokens": [
+        "foreground",
+        "foreground-secondary",
+        "border-subtle",
+        "muted"
+      ],
+      "related": [
+        "RecordChip",
+        "HoverCard",
+        "PropertyGrid"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/records/record-preview.examples.tsx",
+      "examples": [
+        {
+          "name": "Loaded",
+          "code": "<RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} />"
+        },
+        {
+          "name": "Loading and error",
+          "code": "<RecordPreview loading />"
+        }
+      ],
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "displayId",
+          "type": "string",
+          "required": false,
+          "default": "summary?.identifier",
+          "source": "kit"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "default": "summary?.href",
+          "source": "kit"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "source": "kit"
+        },
+        {
+          "name": "properties",
+          "type": "{ label: string; value: ReactNode; }[]",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "status",
+          "type": "{ label: string; tone?: \"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"; }",
+          "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "summary",
+          "type": "RecordSummary",
+          "required": false,
+          "description": "Existing record views may pass their complete summary.",
+          "source": "kit"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "default": "summary?.title",
+          "source": "kit"
+        },
+        {
+          "name": "type",
+          "type": "RecordType",
+          "required": false,
+          "default": "summary?.type",
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "record-row",
       "component": "RecordRow",
       "category": "data-display",
@@ -13583,7 +13819,6 @@
       ],
       "subcomponents": [
         "RecordCard",
-        "RecordPreview",
         "RecordList",
         "RecordPeek",
         "RecordProvider"

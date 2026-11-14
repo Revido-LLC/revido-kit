@@ -60,6 +60,14 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 
 ## Examples
 
+### Icon beside first line
+
+A two-line row keeps its leading icon beside the title.
+
+```tsx
+<ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>
+```
+
 ### With property slots
 
 ```tsx
@@ -205,6 +213,7 @@ Static component anatomy; bind events in the consuming app.
 
 ## Candidates
 
+- `list-view/icon-beside-first-line` — A two-line row keeps its leading icon beside the title.
 - `list-view/literal-anatomy` — Static component anatomy; bind events in the consuming app.
 
 ## Unsupported props

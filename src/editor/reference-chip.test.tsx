@@ -10,6 +10,7 @@ describe("ReferenceChip", () => {
   it("renders a project-specific chip and safe read-only link", () => {
     render(<ReferenceChip attrs={{ type: "user", id: "u1", label: "Ana" }} sources={[{ ...user, renderChip: (attrs) => <strong>{attrs.label} · Designer</strong>, href: (attrs) => `/people/${attrs.id}` }]} />);
     expect(screen.getByRole("link", { name: "Ana · Designer" })).toHaveAttribute("href", "/people/u1");
+    expect(screen.getByRole("link", { name: "Ana · Designer" })).toHaveClass("bg-muted", "border-border-subtle", "text-foreground");
   });
   it("uses a neutral stored-label fallback for unknown types and refuses executable hrefs", () => {
     const { container } = render(<ReferenceChip attrs={{ type: "unknown", id: "x1", label: "Archived record" }} sources={[]} />);

@@ -305,7 +305,7 @@ const editorExamples = defineExamples(
     ],
     tokens: [
       "foreground", "foreground-secondary", "foreground-tertiary",
-      "background-raised", "background-sunken", "primary-subtle", "primary-text", "border", "border-subtle", "radius-control",
+      "background-raised", "background-sunken", "muted", "background-hover", "primary-subtle", "primary-text", "border", "border-subtle", "radius-control",
       "warning-subtle", "radius-card", "shadow-popover",
     ],
     related: ["Popover", "Toolbar", "TextField", "Menu", "Avatar", "Badge", "Switch"],

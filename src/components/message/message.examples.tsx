@@ -57,7 +57,7 @@ export const { meta, examples } = defineExamples(
     whenToUse: ["Show a user turn or assistant reply in a conversation transcript.", "Keep sent files below the text and place the time in one quiet row."],
     whenNotToUse: ["Before the first words of a reply, use TypingIndicator.", "For a standalone notice outside a conversation, use Callout."],
     keyboard: ["Tab — focus sent files and supplied actions.", "Enter or Space — activate a focused action.", "Enter in an inline editor — submit it, when the editor sends on Enter."],
-    tokens: ["background-raised", "border-subtle", "shadow-card", "primary-subtle", "primary-text", "duration-ambient", "foreground-tertiary", "warning", "radius-card", "radius-pill"],
+    tokens: ["muted", "border-subtle", "primary-subtle", "primary-text", "duration-ambient", "foreground-tertiary", "warning", "radius-card", "radius-pill"],
     related: ["Conversation", "AttachmentCard", "Prose", "TypingIndicator", "WorkSteps", "Avatar"],
     subcomponents: ["MessageMark", "MessageCopyButton", "MessageEditButton", "MessageGroup"],
     preview: () => <Message from="assistant" identity="hidden" author="Rev" sentAt={sentAt} now={now} timeZone="UTC"><p>I found three matching records.</p></Message>,
@@ -69,6 +69,7 @@ export const { meta, examples } = defineExamples(
     playground: ({ from, identity, status }) => <Message from={from as "assistant" | "user"} identity={identity as "shown" | "hidden"} status={status as "complete" | "streaming" | "cancelled" | "failed"} sentAt={sentAt} now={now} timeZone="UTC"><p>I found three matching records.</p></Message>,
   },
   [
+    { name: "Quiet user bubble in both themes", render: () => <div className="space-y-3"><div className="rounded-card bg-background p-3"><Message from="user"><p>Can you find the latest proposal?</p></Message></div><div className="dark rounded-card bg-background p-3 text-foreground"><Message from="user"><p>Can you find the latest proposal?</p></Message></div></div>, code: '<Message from="user"><p>Can you find the latest proposal?</p></Message>' },
     {
       name: "Text with two files",
       description: "The user text stays in its bubble; sent file cards follow below it.",

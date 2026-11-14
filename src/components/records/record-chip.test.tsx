@@ -47,4 +47,15 @@ describe("RecordChip", () => {
     expect(container.querySelector("a")).toBeNull();
     expect(container.querySelector('[data-slot="record-chip"]')).toHaveAttribute("aria-haspopup", "dialog");
   });
+  it("a chip with a preview but no link is still reachable by keyboard", () => {
+    render(<RecordChip type="person" label="Sales User" preview={<RecordPreview type="person" title="Sales User" />} />);
+    const chip = screen.getByRole("button", { name: /Sales User/ });
+    expect(chip).toHaveAttribute("type", "button");
+    expect(chip.tabIndex).toBe(0);
+  });
+
+  it("a chip with neither link nor preview stays plain text", () => {
+    const { container } = render(<RecordChip type="person" label="Sales User" />);
+    expect(container.querySelector("button, a")).toBeNull();
+  });
 });

@@ -2,7 +2,7 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type Ref } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { cn } from "../../lib/cn";
 import { inputStyles } from "../input/input";
 
@@ -13,6 +13,10 @@ export interface EditableTitleProps {
   mode?: EditableTitleMode;
   /** \`compact\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row. @default "default" */
   size?: "default" | "compact";
+  /** Maximum visible lines while a focused input grows; longer text scrolls. Input mode only. @default 1 */
+  maxRows?: number;
+  /** Show a one-line ellipsis while blurred; focus reveals the full editable value. @default false */
+  truncate?: boolean;
   value: string;
   onChange: (value: string) => void;
   onBlur?: () => void;
@@ -37,6 +41,8 @@ export interface EditableTitleProps {
 export function EditableTitle({
   mode = "clickToEdit",
   size = "default",
+  maxRows = 1,
+  truncate = false,
   value,
   onChange,
   onBlur,
@@ -51,6 +57,7 @@ export function EditableTitle({
   const t = useKitMessages();
   const placeholder = placeholderMessageOverride === undefined ? t("Name…") : placeholderMessageOverride;
   const [editing, setEditing] = useState(mode === "input");
+  const [focused, setFocused] = useState(false);
   const internalRef = useRef<HTMLTextAreaElement>(null);
 
   const setRefs = useCallback(
@@ -75,7 +82,32 @@ export function EditableTitle({
     }
   }, [editing, mode]);
 
+  useLayoutEffect(() => {
+    const input = internalRef.current;
+    const rowLimit = Number.isFinite(maxRows) ? Math.max(1, Math.floor(maxRows)) : 1;
+    if (!input || mode !== "input" || !focused || rowLimit <= 1) return;
+
+    const styles = window.getComputedStyle(input);
+    const fontSize = Number.parseFloat(styles.fontSize) || 24;
+    const lineHeight = styles.lineHeight.endsWith("px")
+      ? Number.parseFloat(styles.lineHeight)
+      : (Number.parseFloat(styles.lineHeight) || 1.25) * fontSize;
+    const padding = (Number.parseFloat(styles.paddingTop) || 0) + (Number.parseFloat(styles.paddingBottom) || 0);
+    const borders = (Number.parseFloat(styles.borderTopWidth) || 0) + (Number.parseFloat(styles.borderBottomWidth) || 0);
+    const maxContentHeight = lineHeight * rowLimit + padding;
+
+    input.style.height = "auto";
+    const contentHeight = input.scrollHeight;
+    input.style.height = `${Math.min(contentHeight, maxContentHeight) + borders}px`;
+    input.style.overflowY = contentHeight > maxContentHeight ? "auto" : "hidden";
+  }, [focused, maxRows, mode, value]);
+
   const handleBlur = () => {
+    setFocused(false);
+    if (truncate && mode === "input" && internalRef.current) {
+      internalRef.current.style.height = "";
+      internalRef.current.style.overflowY = "";
+    }
     if (mode === "clickToEdit") setEditing(false);
     onBlur?.();
   };
@@ -94,28 +126,52 @@ export function EditableTitle({
   };
 
   if (mode === "input" || editing) {
-    return (
+    const showEllipsis = mode === "input" && truncate && !focused && Boolean(value);
+    const input = (
       <textarea
         ref={setRefs}
         data-slot="editable-title"
         data-mode={mode}
         rows={1}
         value={value}
+        title={truncate && value ? value : undefined}
         disabled={disabled}
         autoFocus={autoFocus || mode === "clickToEdit"}
         placeholder={placeholder}
         aria-label={ariaLabel ?? placeholder}
         onChange={(event) => onChange(event.target.value)}
+        onFocus={() => setFocused(true)}
         onBlur={handleBlur}
         onKeyDown={handleKeyDown}
         className={cn(
           inputStyles,
           "min-h-0 resize-none border-transparent bg-transparent px-0 py-0 font-semibold leading-tight shadow-none",
           size === "compact" ? "text-lg" : "text-2xl",
+          showEllipsis && "text-transparent whitespace-nowrap overflow-hidden",
           "focus-visible:border-transparent focus-visible:ring-3 focus-visible:ring-ring/35",
-          className,
+          !truncate && className,
         )}
       />
+    );
+    if (!truncate || mode !== "input") return input;
+
+    return (
+      <span className={cn("relative block w-full min-w-0", className)}>
+        {input}
+        {showEllipsis && (
+          <span
+            data-slot="editable-title-ellipsis"
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-x-0 top-0 block truncate font-semibold leading-tight text-foreground",
+              size === "compact" ? "text-lg" : "text-2xl",
+              disabled && "opacity-50",
+            )}
+          >
+            {value}
+          </span>
+        )}
+      </span>
     );
   }
 
@@ -125,6 +181,7 @@ export function EditableTitle({
       data-slot="editable-title"
       data-mode={mode}
       disabled={disabled}
+      title={truncate && value ? value : undefined}
       aria-label={ariaLabel ?? (value ? `Edit ${value}` : placeholder)}
       onClick={() => {
         if (!disabled) setEditing(true);
@@ -132,7 +189,8 @@ export function EditableTitle({
       className={cn(
         "w-full min-w-0 cursor-text rounded-control text-left font-semibold leading-tight text-foreground outline-none",
         size === "compact" ? "text-lg" : "text-2xl",
-        "line-clamp-2 break-words transition-colors duration-(--duration-fast) ease-standard",
+        truncate ? "truncate" : "line-clamp-2 break-words",
+        "transition-colors duration-(--duration-fast) ease-standard",
         "hover:text-primary-text focus-visible:ring-3 focus-visible:ring-ring/35",
         "disabled:cursor-not-allowed disabled:hover:text-foreground",
         className,

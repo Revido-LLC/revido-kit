@@ -5916,6 +5916,7 @@
       "docs": "Inline record title editor for peek headers and create forms.\n\n`mode=\"input\"` keeps the field always editable (create / expanded).\n`mode=\"clickToEdit\"` shows the title as text until clicked (compact peek).\nEnter commits (blurs); Escape cancels edit mode in click-to-edit.",
       "whenToUse": [
         "Record names in peek / sheet headers.",
+        "Long names in one-row headers — use compact input with truncate and maxRows.",
         "Create forms where the name is the primary field."
       ],
       "whenNotToUse": [
@@ -5958,6 +5959,11 @@
         {
           "name": "Always input",
           "code": "<EditableTitle mode=\"input\" value={name} onChange={setName} autoFocus />"
+        },
+        {
+          "name": "Long name in a one-row header",
+          "description": "The resting title uses one ellipsized line; focus reveals the full name and grows to two lines before scrolling.",
+          "code": "<EditableTitle mode=\"input\" size=\"compact\" maxRows={2} truncate value={name} onChange={setName} />"
         }
       ],
       "props": [
@@ -6007,6 +6013,14 @@
           "source": "kit"
         },
         {
+          "name": "maxRows",
+          "type": "number",
+          "required": false,
+          "default": "1",
+          "description": "Maximum visible lines while a focused input grows; longer text scrolls. Input mode only.",
+          "source": "kit"
+        },
+        {
           "name": "mode",
           "type": "EditableTitleMode",
           "required": false,
@@ -6038,6 +6052,14 @@
           "required": false,
           "default": "\"default\"",
           "description": "\\`compact\\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row.",
+          "source": "kit"
+        },
+        {
+          "name": "truncate",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Show a one-line ellipsis while blurred; focus reveals the full editable value.",
           "source": "kit"
         }
       ]

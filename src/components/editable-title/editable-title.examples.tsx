@@ -22,6 +22,15 @@ function AlwaysInputDemo() {
   );
 }
 
+function CompactHeaderDemo() {
+  const [value, setValue] = useState("[Synthetic demo] Private REV-104 estimate investigation");
+  return (
+    <div className="w-64">
+      <EditableTitle mode="input" size="compact" maxRows={2} truncate value={value} onChange={setValue} aria-label="Record name" />
+    </div>
+  );
+}
+
 function PreviewTitle() {
   const [value, setValue] = useState("Acme rollout");
   // eslint-disable-next-line revido-kit/no-kit-restyle -- the gallery thumbnail needs a smaller title; EditableTitle has no size prop
@@ -36,6 +45,7 @@ export const { meta, examples } = defineExamples(
     description: "Inline record title — always-on input or click-to-edit for peek headers.",
     whenToUse: [
       "Record names in peek / sheet headers.",
+      "Long names in one-row headers — use compact input with truncate and maxRows.",
       "Create forms where the name is the primary field.",
     ],
     whenNotToUse: [
@@ -76,6 +86,12 @@ export const { meta, examples } = defineExamples(
       name: "Always input",
       render: () => <AlwaysInputDemo />,
       code: `<EditableTitle mode="input" value={name} onChange={setName} autoFocus />`,
+    },
+    {
+      name: "Long name in a one-row header",
+      description: "The resting title uses one ellipsized line; focus reveals the full name and grows to two lines before scrolling.",
+      render: () => <CompactHeaderDemo />,
+      code: `<EditableTitle mode="input" size="compact" maxRows={2} truncate value={name} onChange={setName} />`,
     },
   ],
 );

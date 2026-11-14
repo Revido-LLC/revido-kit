@@ -16,6 +16,7 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
 ## When to use
 
 - Record names in peek / sheet headers.
+- Long names in one-row headers — use compact input with truncate and maxRows.
 - Create forms where the name is the primary field.
 
 ## When not to use
@@ -39,11 +40,13 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
 | `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `disabled` | `boolean` |  |  |
 | `inputRef` | `Ref<HTMLTextAreaElement>` |  | Optional external ref to the textarea. |
+| `maxRows` | `number` | `1` | Maximum visible lines while a focused input grows; longer text scrolls. Input mode only. |
 | `mode` | `EditableTitleMode` | `"clickToEdit"` | Always-visible input, or click-to-edit (shows a button until activated). |
 | `onBlur` | `(() => void)` |  |  |
 | `onKeyDown` | `((event: KeyboardEvent<HTMLTextAreaElement>) => void)` |  |  |
 | `placeholder` | `string` |  |  |
 | `size` | `"default" \| "compact"` | `"default"` | \`compact\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row. |
+| `truncate` | `boolean` | `false` | Show a one-line ellipsis while blurred; focus reveals the full editable value. |
 
 ## Examples
 
@@ -57,6 +60,14 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
 
 ```tsx
 <EditableTitle mode="input" value={name} onChange={setName} autoFocus />
+```
+
+### Long name in a one-row header
+
+The resting title uses one ellipsized line; focus reveals the full name and grows to two lines before scrolling.
+
+```tsx
+<EditableTitle mode="input" size="compact" maxRows={2} truncate value={name} onChange={setName} />
 ```
 
 ## Tokens
@@ -100,6 +111,16 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
       ],
       "description": "\\`compact\\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row.",
       "default": "default"
+    },
+    "maxRows": {
+      "type": "number",
+      "description": "Maximum visible lines while a focused input grows; longer text scrolls. Input mode only.",
+      "default": 1
+    },
+    "truncate": {
+      "type": "boolean",
+      "description": "Show a one-line ellipsis while blurred; focus reveals the full editable value.",
+      "default": false
     },
     "value": {
       "type": "string"

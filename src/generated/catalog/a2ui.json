@@ -6553,6 +6553,16 @@
           "description": "\\`compact\\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row.",
           "default": "default"
         },
+        "maxRows": {
+          "type": "number",
+          "description": "Maximum visible lines while a focused input grows; longer text scrolls. Input mode only.",
+          "default": 1
+        },
+        "truncate": {
+          "type": "boolean",
+          "description": "Show a one-line ellipsis while blurred; focus reveals the full editable value.",
+          "default": false
+        },
         "value": {
           "type": "string"
         },

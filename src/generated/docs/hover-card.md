@@ -33,6 +33,7 @@ Non-modal rich preview anchored beside a link or button; no controls belong in a
 | `delay` | `number` | `400` |  |
 | `loaded` | `boolean` | `true` |  |
 | `mention` | `boolean` | `false` |  |
+| `triggerOpensDialog` | `boolean` | `true` |  |
 
 ## Examples
 
@@ -83,6 +84,10 @@ Non-modal rich preview anchored beside a link or button; no controls belong in a
     "mention": {
       "type": "boolean",
       "default": false
+    },
+    "triggerOpensDialog": {
+      "type": "boolean",
+      "default": true
     },
     "loaded": {
       "type": "boolean",

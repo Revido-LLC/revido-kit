@@ -35,6 +35,6 @@ export function RecordChip({ type, label, displayId, href, onOpen, loading = fal
   const trigger = safeHref
     ? <a href={safeHref} aria-label={name} data-slot="record-chip" data-type={type} className={classes} onClick={handleClick}>{content}</a>
     : onOpen || preview ? <button type="button" aria-label={name} data-slot="record-chip" data-type={type} className={classes} onClick={onOpen ? handleClick : undefined}>{content}</button>
-    : <span aria-label={name} data-slot="record-chip" data-type={type} className={classes}>{content}</span>;
-  return preview ? <HoverCard trigger={trigger} mention loaded={!loading} delay={400}>{preview}</HoverCard> : trigger;
+    : <span data-slot="record-chip" data-type={type} className={classes}>{content}<span className="sr-only">, {type}</span></span>;
+  return preview ? <HoverCard trigger={trigger} mention triggerOpensDialog={false} loaded={!loading} delay={400}>{preview}</HoverCard> : trigger;
 }

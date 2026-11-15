@@ -8,6 +8,7 @@ describe("HoverCard", () => {
     vi.useFakeTimers();
     render(<HoverCard trigger={<a href="/record">Mention</a>} mention><p>Rich preview</p></HoverCard>);
     const trigger = screen.getByRole("link", { name: "Mention" });
+    expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
     fireEvent.pointerEnter(trigger, { pointerType: "mouse" });
     expect(screen.queryByText("Rich preview")).toBeNull();
     await act(async () => { vi.advanceTimersByTime(400); });
@@ -32,6 +33,15 @@ describe("HoverCard", () => {
     expect(trigger).toHaveAttribute("aria-describedby");
     fireEvent.keyDown(trigger, { key: "Escape" });
     expect(screen.queryByText("Loaded preview")).toBeNull();
+  });
+  it("can describe a page-opening mention without claiming that its click opens a dialog", async () => {
+    vi.useFakeTimers();
+    render(<HoverCard trigger={<a href="/record">Mention</a>} mention triggerOpensDialog={false}><p>Loaded preview</p></HoverCard>);
+    const trigger = screen.getByRole("link", { name: "Mention" });
+    expect(trigger).not.toHaveAttribute("aria-haspopup");
+    fireEvent.focus(trigger);
+    await act(async () => { vi.advanceTimersByTime(0); });
+    expect(trigger).toHaveAttribute("aria-describedby");
   });
   it("does not open a hover on touch or describe a row", async () => {
     vi.useFakeTimers();

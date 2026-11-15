@@ -24,6 +24,8 @@ describe("Message", () => {
     const { container } = render(<Message from={from} sentAt="2026-11-11T09:53:00Z" now={now} timeZone="UTC" actions={<button type="button">Action</button>}>Body</Message>);
     const article = screen.getByRole("article", { name: `${from === "user" ? "You" : "Assistant"}, 9:53 AM` });
     const meta = container.querySelector('[data-slot="message-meta"]')!;
+    expect(meta).toHaveAttribute("role", "group");
+    expect(meta).toHaveAttribute("aria-label", "Message actions");
     expect(meta).toHaveAttribute("data-floating", "true");
     expect(meta).toHaveClass("absolute", "bottom-0", "translate-y-[calc(100%+0.25rem)]", "opacity-0", "pointer-fine:group-hover/message:opacity-100", "group-focus-within/message:opacity-100", "motion-reduce:transition-none");
     expect(meta).not.toHaveClass("static", "pointer-coarse:static");

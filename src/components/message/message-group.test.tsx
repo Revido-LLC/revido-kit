@@ -45,6 +45,8 @@ describe("assistant turn groups", () => {
   it("floats the group time and actions without reserving a footer row", () => {
     const { container } = render(<MessageGroup sentAt="2026-11-11T09:53:00Z" now={new Date("2026-11-11T12:00:00Z")} timeZone="UTC" model="DeepSeek Flash"><Message from="assistant" hideTimeRow>Answer</Message></MessageGroup>);
     const meta = container.querySelector('[data-slot="message-group-meta"]');
+    expect(meta).toHaveAttribute("role", "group");
+    expect(meta).toHaveAttribute("aria-label", "Answer actions");
     expect(meta).toHaveClass("absolute", "bottom-0", "translate-y-[calc(100%+0.25rem)]", "opacity-0", "group-focus-within/message-group:opacity-100");
     expect(meta).not.toHaveClass("pointer-coarse:static");
     expect(container.querySelector('[data-slot="message-group"]')).toHaveClass("gap-9");

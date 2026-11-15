@@ -42,10 +42,20 @@ describe("RecordChip", () => {
     expect(container.querySelector('[data-slot="record-chip-label"]')).toHaveTextContent("Ana Costa");
     expect(container.querySelector('[data-slot="record-chip-label"]')).not.toHaveAttribute("data-loading");
   });
-  it("rejects unsafe links and wraps previews with mention semantics", () => {
-    const { container } = render(<RecordChip type="feature" label="Navigation" href="javascript:alert(1)" preview={<RecordPreview type="feature" title="Navigation" />} />);
+  it("rejects unsafe links and keeps preview chips free of dialog semantics", () => {
+    const preview = <RecordPreview type="feature" title="Navigation" />;
+    const { container, rerender } = render(<RecordChip type="feature" label="Navigation" href="javascript:alert(1)" preview={preview} />);
     expect(container.querySelector("a")).toBeNull();
-    expect(container.querySelector('[data-slot="record-chip"]')).toHaveAttribute("aria-haspopup", "dialog");
+    expect(container.querySelector('[data-slot="record-chip"]')).not.toHaveAttribute("aria-haspopup");
+    rerender(<RecordChip type="feature" label="Navigation" href="/features/navigation" preview={preview} />);
+    expect(screen.getByRole("link", { name: "Navigation, feature" })).not.toHaveAttribute("aria-haspopup");
+  });
+  it("names a loading text chip through its content, without aria-label on a span", () => {
+    const { container } = render(<RecordChip type="client" label="Acme" loading />);
+    const chip = container.querySelector('[data-slot="record-chip"]');
+    expect(chip?.tagName).toBe("SPAN");
+    expect(chip).not.toHaveAttribute("aria-label");
+    expect(chip).toHaveTextContent("Acme, client");
   });
   it("a chip with a preview but no link is still reachable by keyboard", () => {
     render(<RecordChip type="person" label="Sales User" preview={<RecordPreview type="person" title="Sales User" />} />);

@@ -21,6 +21,6 @@ export interface RecordSectionData { key: string; title: string; fields?: Record
 export interface RecordDetail { sections: RecordSectionData[] }
 export type RecordDetailResult = { status: "ok"; detail: RecordDetail } | { status: "unavailable" } | { status: "error" };
 export const recordTypeLabel = (summary: RecordSummary): string => summary.typeLabel ?? ({ person: "Person", client: "Client", deal: "Deal", proposal: "Proposal", project: "Project", feature: "Feature", module: "Module", task: "Task", bug: "Bug", meeting: "Meeting", doc: "Doc" } as const)[summary.type];
-const contextLabels: Record<RecordType, string | undefined> = { person: undefined, client: "Main contact", deal: "Client", proposal: "Client", project: "Client", feature: "Project", module: "Project", task: "Project", bug: "Project", meeting: "Client", doc: "Category" };
-export const recordContextLabel = (summary: RecordSummary): string | undefined => summary.contextLabel ?? contextLabels[summary.type];
+const contextLabels: Record<RecordType, string> = { person: "Role", client: "Main contact", deal: "Client", proposal: "Client", project: "Client", feature: "Project", module: "Project", task: "Assignee", bug: "Project", meeting: "Client", doc: "Folder" };
+export const recordContextLabel = (summary: RecordSummary): string => summary.contextLabel ?? (summary.typeLabel === "Contact" ? "Client" : contextLabels[summary.type]);
 export const recordKey = (record: RecordRef) => `${record.type}:${record.id}`;

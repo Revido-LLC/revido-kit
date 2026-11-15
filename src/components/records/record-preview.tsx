@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { isSafeHref } from "../../lib/safe-href";
 import { PropertyGrid } from "../property/property-field";
-import { PropertyValue } from "../property/property-value";
 import { STATUS_CATEGORIES, StatusIcon, type StatusCategory } from "../status-icon/status-icon";
 import { RecordTypeIcon } from "./record-type-icon";
 import { recordContextLabel, recordTypeLabel, type RecordSummary, type RecordType } from "./types";
@@ -43,6 +42,6 @@ export function RecordPreview({ summary, type = summary?.type, displayId = summa
   return <div id={id} data-slot="record-preview" className={cn("w-80 max-w-full space-y-2 p-3 text-body text-foreground", className)}>
     {isSafeHref(href) ? <a href={href} aria-label={[displayId, title].filter(Boolean).join(" ")} className="flex items-start gap-2 rounded-control outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/35">{header}</a> : <div className="flex items-start gap-2">{header}</div>}
     <div className="flex items-center gap-1.5 text-xs text-foreground-secondary"><span>{summary ? recordTypeLabel(summary) : type[0]!.toUpperCase() + type.slice(1)}</span>{resolvedStatus ? <span data-slot="record-preview-status" className="flex items-center gap-1.5">· <StatusIcon category={status ? statusCategory[resolvedStatus.tone ?? "neutral"] : summaryCategory ?? "todo"} size={14} /><span>{resolvedStatus.label}</span></span> : null}</div>
-    {rows.length ? <PropertyGrid className="border-t border-border-subtle pt-2">{rows.slice(0, 5).map((row, index) => <div key={`${row.label}-${index}`} className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-2 text-xs"><span className="truncate text-foreground-tertiary" title={row.label}>{row.label}</span><PropertyValue>{row.value}</PropertyValue></div>)}</PropertyGrid> : null}
+    {rows.length ? <PropertyGrid className="border-t border-border-subtle pt-2">{rows.slice(0, 5).map((row, index) => <div key={`${row.label}-${index}`} className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-2 text-xs"><span className="truncate text-foreground-tertiary" title={row.label}>{row.label}</span><span data-slot="record-preview-value" className="min-w-0 break-words text-foreground-secondary tabular-nums">{row.value}</span></div>)}</PropertyGrid> : null}
   </div>;
 }

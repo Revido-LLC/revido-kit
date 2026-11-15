@@ -46,6 +46,12 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
 <RecordPreview summary={summary} />
 ```
 
+### Long meeting title and metric
+
+```tsx
+<RecordRow summary={longMeeting} />
+```
+
 ### Loaded list
 
 ```tsx

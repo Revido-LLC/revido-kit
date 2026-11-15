@@ -7281,6 +7281,13 @@
           "required": false,
           "default": "false",
           "source": "kit"
+        },
+        {
+          "name": "triggerOpensDialog",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "source": "kit"
         }
       ]
     },
@@ -13857,6 +13864,10 @@
         {
           "name": "Preview body",
           "code": "<RecordPreview summary={summary} />"
+        },
+        {
+          "name": "Long meeting title and metric",
+          "code": "<RecordRow summary={longMeeting} />"
         },
         {
           "name": "Loaded list",

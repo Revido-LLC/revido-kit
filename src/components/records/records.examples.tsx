@@ -14,6 +14,7 @@ const records: RecordSummary[] = [
   { type: "deal", id: "d1", href: "/deals/d1", title: "Acme Mobile App", identifier: "ACME-D1", leading: { kind: "status", category: "done" }, status: { label: "Won", category: "done" }, context: "Acme Corp", metric: { label: "Value", value: "€12,000" }, fields: [{ key: "close", label: "Close date", value: "Nov 30, 2026" }, { key: "owner", label: "Owner", value: "Sales User" }] },
   { type: "person", id: "c1", typeLabel: "Contact", title: "Client Admin", leading: { kind: "avatar", name: "Client Admin" }, context: "Acme Corp", metric: { label: "Email", value: "client@acme.local" }, fields: [{ key: "role", label: "Role", value: "Client Admin" }] },
 ];
+const longMeeting: RecordSummary = { type: "meeting", id: "m1", href: "/meetings/m1", title: "Quarterly planning and delivery review for the international platform migration and all related client workstreams across every team", leading: { kind: "icon", icon: "meeting" }, context: "Acme Corp · Mobile app", metric: { label: "Date", value: "Nov 13, 2026 · 60 min" }, fields: [] };
 function Demo() { const [note, setNote] = useState(""); return <div className="max-w-lg space-y-3"><RecordRow summary={records[0]!} onOpen={(record) => setNote(`Opened ${record.title}`)} /><RecordRow summary={records[2]!} onOpen={(record) => setNote(`Opened ${record.title}`)} /><RecordCard summary={records[1]!} onOpen={(record) => setNote(`Opened ${record.title}`)} />{note ? <p role="status">{note}</p> : null}</div>; }
 export const { meta, examples } = defineExamples({
   component: "RecordRow", category: "data-display", status: "beta", description: "A two-line record opener with a visible type word and full accessible name.",
@@ -26,6 +27,7 @@ export const { meta, examples } = defineExamples({
 }, [
   { name: "Compact rows and card", render: () => <Demo />, code: '<RecordRow summary={summary} density="compact" onOpen={openRecord} />' },
   { name: "Preview body", render: () => <RecordPreview summary={records[1]!} />, code: '<RecordPreview summary={summary} />' },
+  { name: "Long meeting title and metric", render: () => <div className="w-full"><RecordRow summary={longMeeting} /></div>, code: '<RecordRow summary={longMeeting} />' },
   { name: "Loaded list", render: () => <RecordList refs={records.map(({ type, id }) => ({ type, id }))} results={records.map((summary) => ({ status: "ok", summary }))} />, code: '<RecordList refs={refs} results={results} />' },
   { name: "Unavailable contact", render: () => <div className="max-w-sm"><RecordRow summary={records[2]!} /></div>, code: '<RecordRow summary={contactWithoutHref} />' },
 ]);

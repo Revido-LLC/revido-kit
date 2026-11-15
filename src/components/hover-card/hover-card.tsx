@@ -2,9 +2,9 @@
 import { cloneElement, useEffect, useId, useRef, useState, type FocusEvent, type PointerEvent, type ReactElement, type ReactNode } from "react";
 import { Popover } from "../popover/popover";
 import { useKitMessages } from "../../providers/kit-messages";
-export interface HoverCardProps { trigger: ReactElement; children: ReactNode; /** Marks a mention whose loaded preview may describe its trigger. */ mention?: boolean; loaded?: boolean; /** Use 400 ms for record previews. */ delay?: number; className?: string }
+export interface HoverCardProps { trigger: ReactElement; children: ReactNode; /** Marks a mention whose loaded preview may describe its trigger. */ mention?: boolean; /** Whether activating a mention trigger opens a dialog. @default true */ triggerOpensDialog?: boolean; loaded?: boolean; /** Use 400 ms for record previews. */ delay?: number; className?: string }
 /** Non-modal rich preview anchored beside a link or button; no controls belong in a record preview. */
-export function HoverCard({ trigger, children, mention = false, loaded = true, delay = 400, className }: HoverCardProps) {
+export function HoverCard({ trigger, children, mention = false, triggerOpensDialog = true, loaded = true, delay = 400, className }: HoverCardProps) {
   const t = useKitMessages();
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -20,7 +20,7 @@ export function HoverCard({ trigger, children, mention = false, loaded = true, d
   const props = (trigger as ReactElement<Record<string, unknown>>).props;
   const child = cloneElement(trigger as ReactElement<Record<string, unknown>>, {
     ref: triggerRef,
-    ...(mention ? { "aria-haspopup": "dialog" } : {}),
+    ...(mention && triggerOpensDialog ? { "aria-haspopup": "dialog" } : {}),
     ...(mention && loaded && open ? { "aria-describedby": [props["aria-describedby"], id].filter(Boolean).join(" ") } : {}),
     onPointerEnter: (event: PointerEvent<HTMLElement>) => { (props.onPointerEnter as ((event: PointerEvent<HTMLElement>) => void) | undefined)?.(event); if (event.pointerType !== "touch") openSoon(delay); },
     onPointerDown: (event: PointerEvent<HTMLElement>) => { (props.onPointerDown as ((event: PointerEvent<HTMLElement>) => void) | undefined)?.(event); if (event.pointerType === "touch") { touchFocus.current = true; clear(touchTimer); touchTimer.current = setTimeout(() => { touchFocus.current = false; }, 600); } },

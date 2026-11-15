@@ -11886,6 +11886,10 @@
             "type": "boolean",
             "default": false
           },
+          "triggerOpensDialog": {
+            "type": "boolean",
+            "default": true
+          },
           "loaded": {
             "type": "boolean",
             "default": true

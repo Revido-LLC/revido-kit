@@ -22,6 +22,7 @@ import * as chatReactionPickerExamples from "../components/chat/chat-reaction-pi
 import * as chatReplyPreviewExamples from "../components/chat/chat-reply-preview.examples";
 import * as chatThreadExamples from "../components/chat/chat.examples";
 import * as checkboxExamples from "../components/checkbox/checkbox.examples";
+import * as citationMarkerExamples from "../components/citation-marker/citation-marker.examples";
 import * as colorPickerExamples from "../components/color-picker/color-picker.examples";
 import * as comboBoxExamples from "../components/combobox/combobox.examples";
 import * as commandExamples from "../components/command/command.examples";
@@ -109,6 +110,7 @@ import * as statusIconExamples from "../components/status-icon/status-icon.examp
 import * as switchExamples from "../components/switch/switch.examples";
 import * as tabsExamples from "../components/tabs/tabs.examples";
 import * as textareaExamples from "../components/textarea/textarea.examples";
+import * as tierStepperExamples from "../components/tier-stepper/tier-stepper.examples";
 import * as timelineExamples from "../components/timeline/timeline.examples";
 import * as toasterExamples from "../components/toast/toast.examples";
 import * as toolbarExamples from "../components/toolbar/toolbar.examples";
@@ -152,6 +154,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "chat-reply-preview": chatReplyPreviewExamples,
   "chat-thread": chatThreadExamples,
   "checkbox": checkboxExamples,
+  "citation-marker": citationMarkerExamples,
   "color-picker": colorPickerExamples,
   "combo-box": comboBoxExamples,
   "command": commandExamples,
@@ -239,6 +242,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "switch": switchExamples,
   "tabs": tabsExamples,
   "textarea": textareaExamples,
+  "tier-stepper": tierStepperExamples,
   "timeline": timelineExamples,
   "toaster": toasterExamples,
   "toolbar": toolbarExamples,

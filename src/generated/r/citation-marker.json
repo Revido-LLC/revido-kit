@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "citation-marker",
+  "type": "registry:ui",
+  "title": "CitationMarker",
+  "description": "A numbered source button with a quoted HoverCard preview and an open action.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "hover-card",
+    "sheet"
+  ],
+  "files": [
+    {
+      "path": "components/citation-marker.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/citation-marker\nimport { CitationMarker } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <CitationMarker number={1} title=\"ACME-APP-7\" passage=\"This feature took eight story points.\" onOpen={openSource} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/citation-marker",
+    "import": "import { CitationMarker } from \"@revido-llc/kit\";"
+  }
+}

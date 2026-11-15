@@ -126,6 +126,12 @@
         "description": "16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values."
       },
       {
+        "name": "citation-marker",
+        "type": "registry:ui",
+        "title": "CitationMarker",
+        "description": "A numbered source button with a quoted HoverCard preview and an open action."
+      },
+      {
         "name": "color-picker",
         "type": "registry:ui",
         "title": "ColorPicker",
@@ -567,7 +573,7 @@
         "name": "sheet",
         "type": "registry:ui",
         "title": "Sheet",
-        "description": "Side panel that springs in from an edge; modal by default, non-modal for the peek panel."
+        "description": "Side or bottom panel with a scrolling body, pinned footer and optional swipe close guard."
       },
       {
         "name": "sidebar",
@@ -646,6 +652,12 @@
         "type": "registry:ui",
         "title": "Textarea",
         "description": "Multi-line native text input styled like Input; grows with its content."
+      },
+      {
+        "name": "tier-stepper",
+        "type": "registry:ui",
+        "title": "TierStepper",
+        "description": "A labelled spinbutton for an ordered set of named tiers, with visible reasons at its limits."
       },
       {
         "name": "timeline",
@@ -1257,6 +1269,33 @@
         "status": "stable",
         "docs": "/design/components/checkbox",
         "import": "import { Checkbox } from \"@revido-llc/kit\";"
+      }
+    },
+    "citation-marker": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "citation-marker",
+      "type": "registry:ui",
+      "title": "CitationMarker",
+      "description": "A numbered source button with a quoted HoverCard preview and an open action.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "hover-card",
+        "sheet"
+      ],
+      "files": [
+        {
+          "path": "components/citation-marker.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/citation-marker\nimport { CitationMarker } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <CitationMarker number={1} title=\"ACME-APP-7\" passage=\"This feature took eight story points.\" onOpen={openSource} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "beta",
+        "docs": "/design/components/citation-marker",
+        "import": "import { CitationMarker } from \"@revido-llc/kit\";"
       }
     },
     "color-picker": {
@@ -3301,7 +3340,7 @@
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "Side panel that springs in from an edge; modal by default, non-modal for the peek panel.",
+      "description": "Side or bottom panel with a scrolling body, pinned footer and optional swipe close guard.",
       "dependencies": [
         "@revido-llc/kit"
       ],
@@ -3313,7 +3352,7 @@
         {
           "path": "components/sheet.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sheet\nimport { Sheet, DialogTrigger, Button, SheetHeader, SheetTitle, SheetDescription, SheetBody, TextField, SheetFooter, SheetClose } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button>New client</Button>\n      <Sheet>\n        <SheetHeader>\n          <SheetTitle>New client</SheetTitle>\n          <SheetDescription>You can add contacts after creating it.</SheetDescription>\n        </SheetHeader>\n        <SheetBody><TextField label=\"Name\" isRequired /></SheetBody>\n        <SheetFooter>\n          <SheetClose />\n          <Button type=\"submit\">Create client</Button>\n        </SheetFooter>\n      </Sheet>\n    </DialogTrigger>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sheet\nimport { Sheet, SheetHeader, SheetTitle, SheetBody, SheetFooter } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3676,6 +3715,33 @@
         "status": "stable",
         "docs": "/design/components/textarea",
         "import": "import { Textarea } from \"@revido-llc/kit\";"
+      }
+    },
+    "tier-stepper": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tier-stepper",
+      "type": "registry:ui",
+      "title": "TierStepper",
+      "description": "A labelled spinbutton for an ordered set of named tiers, with visible reasons at its limits.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "number-field",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "components/tier-stepper.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/tier-stepper\nimport { TierStepper } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <TierStepper label=\"Size\" size=\"lg\" options={sizeTiers} value={size} onChange={setSize}\n      minReason=\"Tiny is the smallest size.\" maxReason=\"Huge is the largest size.\"\n      description=\"was Medium · Changed\" />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/tier-stepper",
+        "import": "import { TierStepper } from \"@revido-llc/kit\";"
       }
     },
     "timeline": {

@@ -2940,6 +2940,35 @@
       ],
       "description": "Slim segmented progress for an existing header; use with getChecklistSummary(items)."
     },
+    "CitationMarker": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string"
+        },
+        "passage": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string",
+          "description": "Optional source location included in the accessible name."
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "title",
+        "passage"
+      ],
+      "description": "A numbered source button with a quoted HoverCard preview and an open action."
+    },
     "ColorPicker": {
       "type": "object",
       "properties": {
@@ -20559,6 +20588,21 @@
         "defaultOpen": {
           "type": "boolean"
         },
+        "maxHeight": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Maximum height of a bottom sheet. Defaults to `95vh`.",
+          "default": "95vh"
+        },
         "className": {
           "type": "string",
           "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
@@ -20571,7 +20615,7 @@
           "type": "string"
         }
       },
-      "description": "Side panel that springs in from an edge; modal by default, non-modal for the peek panel."
+      "description": "Side or bottom panel with a scrolling body, pinned footer and optional swipe close guard."
     },
     "SheetBody": {
       "type": "object",
@@ -22705,6 +22749,85 @@
         }
       },
       "description": "A complete text field: Label + Input (or TextArea) + description +\nFieldError, wired for accessibility and validation by React Aria.\n\nUse it for new forms. Use the bare Input only when an existing form library\nowns the label and error rendering."
+    },
+    "TierStepper": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "minReason": {
+          "type": "string",
+          "description": "Text shown when decrement is unavailable."
+        },
+        "maxReason": {
+          "type": "string",
+          "description": "Text shown when increment is unavailable."
+        },
+        "description": {
+          "type": "string",
+          "description": "Supporting text, such as `was Medium · Changed`, read with the spinbutton."
+        },
+        "size": {
+          "type": "string",
+          "const": "lg",
+          "description": "The decision-page control size.",
+          "default": "lg"
+        },
+        "isDisabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "className": {
+          "type": "string",
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "options",
+        "value",
+        "minReason",
+        "maxReason"
+      ],
+      "description": "A labelled spinbutton for an ordered set of named tiers, with visible reasons at its limits."
     },
     "Timeline": {
       "type": "object",

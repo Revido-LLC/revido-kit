@@ -4,6 +4,8 @@ import { CommandTrigger } from "../components/command/command-trigger";
 import { MessagePreview } from "../components/message-preview/message-preview";
 import { ListRowButton } from "../components/list-view/list-row-button";
 import { HoverCard } from "../components/hover-card/hover-card";
+import { CitationMarker } from "../components/citation-marker/citation-marker";
+import { TierStepper } from "../components/tier-stepper/tier-stepper";
 import { RecordCard, RecordChip, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow } from "../components/records";
 import type { ElementType } from "react";
 import { ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatUnreadDivider } from "../components/chat/chat";
@@ -136,7 +138,7 @@ export const componentMap: ComponentMap = Object.freeze({
   DataGrid, FileDropZone, MultiComboBox,
   AlertDialog, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
   Badge, BarChart, Breadcrumbs, Breakdown, Button, Calendar, GroupedBarChart, StackedBarChart,
-  Callout, Card, CardAction, CardContent, CardDescription,
+  Callout, Card, CardAction, CardContent, CardDescription, CitationMarker,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,
   CheckboxIndicator, Checklist, ChecklistProgress, ColorPicker, ComboBox,
   Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput,
@@ -167,7 +169,7 @@ export const componentMap: ComponentMap = Object.freeze({
   SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, Skeleton,
   Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,
   StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
-  TabList, TabPanel, Tabs, TextField, Textarea,
+  TabList, TabPanel, Tabs, TextField, Textarea, TierStepper,
   CommandTrigger, MessagePreview, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
   HoverCard, RecordCard, RecordChip, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow,
   ChatMessageActions, ChatReactionPicker, ChatReplyPreview, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatThread, ChatUnreadDivider,

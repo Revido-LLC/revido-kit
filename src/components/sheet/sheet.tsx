@@ -5,7 +5,9 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type HTMLAttributes,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
   type RefObject,
 } from "react";
@@ -38,7 +40,7 @@ const MotionModal = m.create(Modal);
 const SIDES = {
   right: "inset-y-0 right-0 h-full max-w-full border-l",
   left: "inset-y-0 left-0 h-full max-w-full border-r",
-  bottom: "inset-x-0 bottom-0 max-h-[85vh] w-full rounded-t-dialog border-t",
+  bottom: "inset-x-0 bottom-0 w-full rounded-t-dialog border-t",
 } as const;
 
 const WIDTHS = {
@@ -78,6 +80,10 @@ export interface SheetProps {
   isOpen?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
+  /** Maximum height of a bottom sheet. Defaults to `95vh`. */
+  maxHeight?: CSSProperties["maxHeight"];
+  /** Called after a downward grabber swipe. Return `false` to keep the sheet open. */
+  onRequestClose?: () => boolean | void;
   /** Accessible name when the sheet has no `SheetTitle`. */
   "aria-label"?: string;
   className?: string;
@@ -105,6 +111,8 @@ export function Sheet({
   isOpen,
   defaultOpen,
   onOpenChange,
+  maxHeight = "95vh",
+  onRequestClose,
   className,
   "aria-label": ariaLabel,
 }: SheetProps) {
@@ -122,6 +130,10 @@ export function Sheet({
     side !== "bottom" && WIDTHS[size],
     className,
   );
+  const panelStyle = side === "bottom" ? { maxHeight } : undefined;
+  const requestSwipeClose = () => {
+    if (onRequestClose?.() !== false) state.close();
+  };
 
   const content = (
     <DialogDescriptionProvider value={value}>
@@ -135,7 +147,10 @@ export function Sheet({
         data-side={side}
         className="flex h-full min-h-0 flex-col outline-none"
       >
-        {children}
+        {(opts) => <>
+          {side === "bottom" ? <SheetGrabber onSwipeDown={requestSwipeClose} /> : null}
+          {typeof children === "function" ? children(opts) : children}
+        </>}
       </AriaDialog>
     </DialogDescriptionProvider>
   );
@@ -155,6 +170,7 @@ export function Sheet({
                 key="sheet"
                 data-slot="sheet-panel"
                 className={cn("z-drawer", panelClass)}
+                style={panelStyle}
                 initial={OFFSCREEN[side]}
                 animate={{ x: 0, y: 0 }}
                 exit={OFFSCREEN[side]}
@@ -189,6 +205,7 @@ export function Sheet({
           <MotionModal
             data-slot="sheet-panel"
             className={panelClass}
+            style={panelStyle}
             initial={OFFSCREEN[side]}
             animate={{ x: 0, y: 0 }}
             exit={OFFSCREEN[side]}
@@ -199,6 +216,34 @@ export function Sheet({
         </MotionModalOverlay>
       ) : null}
     </AnimatePresence>
+  );
+}
+
+function SheetGrabber({ onSwipeDown }: { onSwipeDown: () => void }) {
+  const start = useRef<{ pointerId: number; x: number; y: number } | null>(null);
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    start.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  };
+  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const origin = start.current;
+    start.current = null;
+    if (!origin || origin.pointerId !== event.pointerId) return;
+    const dx = event.clientX - origin.x;
+    const dy = event.clientY - origin.y;
+    if (dy >= 72 && dy > Math.abs(dx) * 1.5) onSwipeDown();
+  };
+  return (
+    <div
+      data-slot="sheet-grabber"
+      aria-hidden="true"
+      className="flex h-7 shrink-0 touch-none items-center justify-center"
+      onPointerDown={onPointerDown}
+      onPointerUp={onPointerUp}
+      onPointerCancel={() => { start.current = null; }}
+    >
+      <span className="h-1 w-9 rounded-full bg-foreground-tertiary" />
+    </div>
   );
 }
 
@@ -261,8 +306,8 @@ export const SheetDescription = DialogDescription;
 /** Scrollable content area. Same as `DialogBody`. */
 export const SheetBody = DialogBody;
 /** Action row pinned to the bottom. Same as `DialogFooter`, with a top border. */
-export function SheetFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <DialogFooter className={cn("mt-auto border-t border-border-subtle pt-3 pb-3", className)} {...props} />;
+export function SheetFooter({ className, role, "aria-label": ariaLabel, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return <DialogFooter data-slot="sheet-footer" role={role ?? (ariaLabel ? "region" : undefined)} aria-label={ariaLabel} className={cn("mt-auto shrink-0 border-t border-border-subtle pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]", className)} {...props} />;
 }
 /** Closes the sheet. Same as `DialogClose`. */
 export const SheetClose = DialogClose;

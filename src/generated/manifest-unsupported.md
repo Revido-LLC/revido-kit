@@ -222,6 +222,10 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `summary` — Function/render prop requires application code; it is not a literal or binding.
 - `onShowAll` — Event handlers are not settable props; use component events/actions with an app binding.
 
+## CitationMarker
+
+- `onOpen` — Event handlers are not settable props; use component events/actions with an app binding.
+
 ## ColorPicker
 
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
@@ -1181,6 +1185,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 
 - `children` — Function/render prop requires application code; it is not a literal or binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onRequestClose` — Event handlers are not settable props; use component events/actions with an app binding.
 
 ## SheetBody
 
@@ -1354,6 +1359,10 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 - `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
 - `className` — Function/render prop requires application code; it is not a literal or binding.
+
+## TierStepper
+
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
 
 ## Timeline
 

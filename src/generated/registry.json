@@ -3261,6 +3261,86 @@
       ]
     },
     {
+      "slug": "citation-marker",
+      "component": "CitationMarker",
+      "category": "data-display",
+      "status": "beta",
+      "description": "A numbered source button with a quoted HoverCard preview and an open action.",
+      "docs": "Numbered source marker with a read-only preview and a source-open action.",
+      "whenToUse": [
+        "Show a numbered source beside a decision reason or agent contribution."
+      ],
+      "whenNotToUse": [
+        "Uncited claims — label them as an assumption."
+      ],
+      "keyboard": [
+        "Focus — preview source",
+        "Enter / Space — open source",
+        "Escape — close preview"
+      ],
+      "tokens": [
+        "primary-text",
+        "popover",
+        "border",
+        "ring"
+      ],
+      "related": [
+        "HoverCard",
+        "Sheet"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/components/citation-marker/citation-marker.examples.tsx",
+      "examples": [
+        {
+          "name": "Cited reason",
+          "code": "<CitationMarker number={1} title=\"ACME-APP-7\" passage=\"This feature took eight story points.\" onOpen={openSource} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "number",
+          "type": "number",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "onOpen",
+          "type": "(number: number) => void",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "passage",
+          "type": "string",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "locator",
+          "type": "string",
+          "required": false,
+          "description": "Optional source location included in the accessible name.",
+          "source": "kit"
+        }
+      ]
+    },
+    {
       "slug": "color-picker",
       "component": "ColorPicker",
       "category": "forms",
@@ -15076,7 +15156,7 @@
       "component": "Sheet",
       "category": "overlays",
       "status": "stable",
-      "description": "Side panel that springs in from an edge; modal by default, non-modal for the peek panel.",
+      "description": "Side or bottom panel with a scrolling body, pinned footer and optional swipe close guard.",
       "whenToUse": [
         "Record details or edits next to the list the user came from.",
         "Create / edit forms (the default home for forms), long forms, filters and settings that need more room than a dialog."
@@ -15087,7 +15167,8 @@
       ],
       "keyboard": [
         "Escape — close",
-        "Tab — cycle focus (trapped when modal)"
+        "Tab — cycle focus (trapped when modal)",
+        "Swipe down on the bottom grabber — request close"
       ],
       "tokens": [
         "popover",
@@ -15141,6 +15222,11 @@
       "hasPreview": true,
       "source": "src/components/sheet/sheet.examples.tsx",
       "examples": [
+        {
+          "name": "Decision phone sheet",
+          "description": "The bottom sheet stops at 95vh; a grabber requests close, and the footer remains visible above the safe area while the body scrolls.",
+          "code": "<Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n  <SheetBody>…</SheetBody>\n  <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n</Sheet>"
+        },
         {
           "name": "Form drawer",
           "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.",
@@ -15211,6 +15297,14 @@
           "source": "kit"
         },
         {
+          "name": "maxHeight",
+          "type": "MaxHeight<number | string>",
+          "required": false,
+          "default": "\"95vh\"",
+          "description": "Maximum height of a bottom sheet. Defaults to `95vh`.",
+          "source": "kit"
+        },
+        {
           "name": "modal",
           "type": "boolean",
           "required": false,
@@ -15222,6 +15316,13 @@
           "name": "onOpenChange",
           "type": "((isOpen: boolean) => void)",
           "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "onRequestClose",
+          "type": "(() => boolean | void)",
+          "required": false,
+          "description": "Called after a downward grabber swipe. Return `false` to keep the sheet open.",
           "source": "kit"
         },
         {
@@ -16978,6 +17079,115 @@
           "required": false,
           "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
+        }
+      ]
+    },
+    {
+      "slug": "tier-stepper",
+      "component": "TierStepper",
+      "category": "forms",
+      "status": "beta",
+      "description": "A labelled spinbutton for an ordered set of named tiers, with visible reasons at its limits.",
+      "docs": "An ordered, labelled tier control with a single keyboard stop.",
+      "whenToUse": [
+        "Size and complexity tiers in a decision estimate."
+      ],
+      "whenNotToUse": [
+        "Numeric quantities or currency — use NumberField.",
+        "Unordered choices — use Select."
+      ],
+      "keyboard": [
+        "Arrow Up / Right — next tier",
+        "Arrow Down / Left — previous tier",
+        "Home / End — first / last tier"
+      ],
+      "tokens": [
+        "border",
+        "foreground",
+        "ring"
+      ],
+      "related": [
+        "NumberField",
+        "Switch"
+      ],
+      "subcomponents": [],
+      "controls": {},
+      "hasPlayground": false,
+      "hasPreview": true,
+      "source": "src/components/tier-stepper/tier-stepper.examples.tsx",
+      "examples": [
+        {
+          "name": "Estimate size",
+          "code": "<TierStepper label=\"Size\" size=\"lg\" options={sizeTiers} value={size} onChange={setSize}\n  minReason=\"Tiny is the smallest size.\" maxReason=\"Huge is the largest size.\"\n  description=\"was Medium · Changed\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "maxReason",
+          "type": "string",
+          "required": true,
+          "description": "Text shown when increment is unavailable.",
+          "source": "kit"
+        },
+        {
+          "name": "minReason",
+          "type": "string",
+          "required": true,
+          "description": "Text shown when decrement is unavailable.",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: Value) => void",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "options",
+          "type": "readonly TierOption<Value>[]",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "Value",
+          "required": true,
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Supporting text, such as `was Medium · Changed`, read with the spinbutton.",
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"lg\"",
+          "required": false,
+          "default": "\"lg\"",
+          "description": "The decision-page control size.",
+          "source": "kit"
         }
       ]
     },

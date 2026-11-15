@@ -57,6 +57,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 - [Slider](/design/components/slider.md): Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range.
 - [Switch](/design/components/switch.md): 32×18 pill toggle that turns cobalt when on, for settings that apply immediately.
 - [Textarea](/design/components/textarea.md): Multi-line native text input styled like Input; grows with its content.
+- [TierStepper](/design/components/tier-stepper.md) [beta]: A labelled spinbutton for an ordered set of named tiers, with visible reasons at its limits.
 
 ### Data display
 
@@ -69,6 +70,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 - [Breakdown](/design/components/breakdown.md) [beta]: How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.
 - [ChatReplyPreview](/design/components/chat-reply-preview.md) [beta]: Compact reply or editing context above a chat composer with a one-line snippet and cancellation.
 - [ChatThread](/design/components/chat-thread.md) [beta]: Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling.
+- [CitationMarker](/design/components/citation-marker.md) [beta]: A numbered source button with a quoted HoverCard preview and an open action.
 - [ContextMeter](/design/components/context-meter.md) [beta]: A small, labelled gauge for conversation context usage with warning and danger thresholds.
 - [Conversation](/design/components/conversation.md) [beta]: A scrolling live log that keeps the newest message in view while the reader is at the bottom.
 - [CountChip](/design/components/count-chip.md): Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay.
@@ -125,7 +127,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 - [Peek](/design/components/peek.md): Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset.
 - [Popover](/design/components/popover.md): Floating panel anchored to a trigger for quick edits, pickers and previews.
 - [RecordDrawer](/design/components/record-drawer.md): Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots.
-- [Sheet](/design/components/sheet.md): Side panel that springs in from an edge; modal by default, non-modal for the peek panel.
+- [Sheet](/design/components/sheet.md): Side or bottom panel with a scrolling body, pinned footer and optional swipe close guard.
 - [Tooltip](/design/components/tooltip.md): Short hint for an icon-only control, optionally with its keyboard shortcut.
 
 ### Navigation

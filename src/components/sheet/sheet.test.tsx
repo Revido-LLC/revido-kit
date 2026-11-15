@@ -42,6 +42,40 @@ function Example(props: { modal?: boolean; side?: "left" | "right" | "bottom" })
 }
 
 describe("Sheet", () => {
+  it("shows a bottom grabber, uses 95vh by default, and lets a consumer veto swipe close", async () => {
+    const onRequestClose = vi.fn(() => false);
+    const onOpenChange = vi.fn();
+    render(<Motion><Sheet side="bottom" isOpen onOpenChange={onOpenChange} onRequestClose={onRequestClose} aria-label="Decision"><SheetBody>Decision body</SheetBody></Sheet></Motion>);
+    const panel = document.querySelector('[data-slot="sheet-panel"]') as HTMLElement;
+    expect(panel.style.maxHeight).toBe("95vh");
+    const grabber = document.querySelector('[data-slot="sheet-grabber"]')!;
+    fireEvent.pointerDown(grabber, { pointerId: 1, clientX: 100, clientY: 40 });
+    fireEvent.pointerUp(grabber, { pointerId: 1, clientX: 100, clientY: 140 });
+    expect(onRequestClose).toHaveBeenCalledOnce();
+    expect(onOpenChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("dialog", { name: "Decision" })).toBeInTheDocument();
+  });
+
+  it("requests close after a downward swipe and accepts a custom maximum", () => {
+    const onRequestClose = vi.fn(() => true);
+    const onOpenChange = vi.fn();
+    render(<Motion><Sheet side="bottom" isOpen onOpenChange={onOpenChange} onRequestClose={onRequestClose} maxHeight="70vh" aria-label="Decision">Body</Sheet></Motion>);
+    expect((document.querySelector('[data-slot="sheet-panel"]') as HTMLElement).style.maxHeight).toBe("70vh");
+    const grabber = document.querySelector('[data-slot="sheet-grabber"]')!;
+    fireEvent.pointerDown(grabber, { pointerId: 1, clientX: 100, clientY: 40 });
+    fireEvent.pointerUp(grabber, { pointerId: 1, clientX: 100, clientY: 140 });
+    expect(onRequestClose).toHaveBeenCalledOnce();
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("keeps its footer outside the scrolling body with safe area padding", () => {
+    render(<Motion><Sheet side="bottom" defaultOpen aria-label="Decision"><SheetBody>Decision body</SheetBody><SheetFooter>Approve</SheetFooter></Sheet></Motion>);
+    const body = document.querySelector('[data-slot="dialog-body"]')!;
+    const footer = document.querySelector('[data-slot="sheet-footer"]')!;
+    expect(body).toHaveClass("overflow-y-auto");
+    expect(body.contains(footer)).toBe(false);
+    expect(footer).toHaveClass("shrink-0", "pb-[calc(0.75rem+env(safe-area-inset-bottom))]");
+  });
   it.each([["left", "border-r"], ["right", "border-l"], ["bottom", "border-t"]] as const)("uses the shared border and drawer layer on the %s side", (side, border) => {
     render(<Example side={side} />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));

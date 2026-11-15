@@ -1,6 +1,6 @@
 # Sheet
 
-> Side panel that springs in from an edge; modal by default, non-modal for the peek panel.
+> Side or bottom panel with a scrolling body, pinned footer and optional swipe close guard.
 
 - Status: **stable**
 - Category: Overlays
@@ -21,6 +21,7 @@
 
 - Escape — close
 - Tab — cycle focus (trapped when modal)
+- Swipe down on the bottom grabber — request close
 
 ## Props
 
@@ -33,12 +34,26 @@
 | `isDismissable` | `boolean` |  | Close on a click outside (backdrop). Default true when modal, false when not. |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
+| `maxHeight` | `MaxHeight<number \| string>` | `"95vh"` | Maximum height of a bottom sheet. Defaults to `95vh`. |
 | `modal` | `boolean` | `true` | `true` (default): blocks the page with a backdrop and traps focus. `false`: a non-modal panel — the page stays usable, focus is not trapped, Escape inside the panel still closes it. Prefer `Peek` for record peeks (resize + cookie width + Enter expand). |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
+| `onRequestClose` | `(() => boolean \| void)` |  | Called after a downward grabber swipe. Return `false` to keep the sheet open. |
 | `side` | `"bottom" \| "left" \| "right"` | `"right"` | Edge it slides in from. Default `right`. |
 | `size` | `"lg" \| "md" \| "sm" \| "xl"` | `"md"` | Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`. |
 
 ## Examples
+
+### Decision phone sheet
+
+The bottom sheet stops at 95vh; a grabber requests close, and the footer remains visible above the safe area while the body scrolls.
+
+```tsx
+<Sheet side="bottom" maxHeight="95vh" onRequestClose={() => !hasUnsavedEdits}>
+  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>
+  <SheetBody>…</SheetBody>
+  <SheetFooter aria-label="Decide">…</SheetFooter>
+</Sheet>
+```
 
 ### Form drawer
 
@@ -182,6 +197,21 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
     "defaultOpen": {
       "type": "boolean"
     },
+    "maxHeight": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Maximum height of a bottom sheet. Defaults to `95vh`.",
+      "default": "95vh"
+    },
     "className": {
       "type": "string",
       "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
@@ -206,6 +236,14 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
     "payload": {
       "type": "boolean"
     }
+  },
+  {
+    "name": "onRequestClose",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
   }
 ]
 ```
@@ -220,3 +258,4 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
 
 - `children` — Function/render prop requires application code; it is not a literal or binding.
 - `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onRequestClose` — Event handlers are not settable props; use component events/actions with an app binding.

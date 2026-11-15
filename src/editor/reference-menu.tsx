@@ -4,7 +4,7 @@ import { SuggestionMenu, type MenuPlacement } from "./suggestion-menu";
 import type { SuggestionMenuState } from "./extensions/suggestions";
 import { SelectItem, SelectSection } from "../components/select/select";
 import { cn } from "../lib/cn";
-import type { RefObject } from "react";
+import type { ComponentPropsWithRef, RefObject } from "react";
 
 /** Keeps app-defined source groups, while the trigger chooses its own heading and states. */
 export function ReferenceMenu({ state, optionPrefix, placement = "auto", anchorRef }: {
@@ -23,7 +23,8 @@ export function ReferenceMenu({ state, optionPrefix, placement = "auto", anchorR
     </SelectSection>)}
     {state.items.filter((item) => item.id.startsWith("__")).map((item) => {
       const index = state.items.indexOf(item);
-      return <SelectItem key={item.id} id={item.id} textValue={item.label} render={(props) => "href" in props ? <a {...props} id={`${optionPrefix}-${index}`} /> : <div {...props} id={`${optionPrefix}-${index}`} />} className={cn("pointer-coarse:min-h-11", index === state.index && "bg-background-hover")}>{item.label}</SelectItem>;
+      const emptyHref = item.id === "__empty" ? state.emptyAction?.href : undefined;
+      return <SelectItem key={item.id} id={item.id} href={emptyHref} textValue={item.label} render={(props) => emptyHref ? <a {...props as ComponentPropsWithRef<"a">} id={`${optionPrefix}-${index}`} href={emptyHref} target="_blank" rel="noopener noreferrer" aria-labelledby={undefined} aria-label={`${item.label}, opens in a new tab`} onClick={(event) => { event.preventDefault(); (props as ComponentPropsWithRef<"a">).onClick?.(event); }} /> : "href" in props ? <a {...props} id={`${optionPrefix}-${index}`} /> : <div {...props} id={`${optionPrefix}-${index}`} />} className={cn("pointer-coarse:min-h-11", index === state.index && "bg-background-hover")}>{emptyHref ? <span className="inline-flex items-center gap-1">{item.label}<span aria-hidden="true">↗</span></span> : item.label}</SelectItem>;
     })}
   </SuggestionMenu>;
 }

@@ -14,7 +14,7 @@ beforeAll(() => {
   document.elementFromPoint ??= () => document.body;
   window.scrollBy = () => {};
 });
-afterEach(() => { cleanup(); vi.useRealTimers(); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); Reflect.deleteProperty(HTMLElement.prototype, "scrollTo"); vi.useRealTimers(); });
 const filters = [
   { id: "people", label: "People", sourceIds: ["person"], typeWords: ["person", "people"] },
   { id: "clients", label: "Clients", sourceIds: ["client"], typeWords: ["client", "clients"] },
@@ -76,6 +76,32 @@ describe("composer triggers", () => {
     expect(screen.getByText("Pick an option, or press Escape to send as text")).toBeInTheDocument();
     key("ArrowRight", { ctrlKey: true, shiftKey: true });
     await waitFor(() => expect(screen.getByRole("button", { name: "Proposals" })).toHaveAttribute("aria-pressed", "true"));
+  });
+  it("hides a partially visible filter word and offers a keyboard-accessible More control", async () => {
+    const nativeRect = HTMLElement.prototype.getBoundingClientRect;
+    const clientWidth = Object.getOwnPropertyDescriptor(Element.prototype, "clientWidth")!.get!;
+    const scrollWidth = Object.getOwnPropertyDescriptor(Element.prototype, "scrollWidth")!.get!;
+    vi.spyOn(Element.prototype, "clientWidth", "get").mockImplementation(function (this: Element) {
+      return this.classList.contains("overflow-x-auto") ? 320 : clientWidth.call(this);
+    });
+    vi.spyOn(Element.prototype, "scrollWidth", "get").mockImplementation(function (this: Element) {
+      return this.classList.contains("overflow-x-auto") ? 600 : scrollWidth.call(this);
+    });
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      if (this.classList.contains("overflow-x-auto")) return new DOMRect(0, 0, 320, 32);
+      const index = ["all", "people", "clients", "projects", "deals", "proposals", "work", "meetings", "docs"].indexOf(this.dataset.filterId ?? "");
+      return index < 0 ? nativeRect.call(this) : new DOMRect(index * 65, 0, 60, 30);
+    });
+    const scrollTo = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, "scrollTo", { configurable: true, value: scrollTo });
+    setup(); type("@");
+    await screen.findByRole("option", { name: "Ana" });
+    const deals = screen.getByRole("button", { name: "Deals", hidden: true });
+    await waitFor(() => expect(deals).toHaveClass("invisible"));
+    const more = screen.getByRole("button", { name: "More filters" });
+    more.focus(); expect(more).toHaveFocus();
+    fireEvent.click(more);
+    expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: "smooth" }));
   });
   it("uses the type word and falls back to All for Deal Room", async () => {
     setup(); type("@deal acme");
@@ -188,11 +214,16 @@ describe("composer triggers", () => {
   });
   it("offers an admin empty action after a bare trigger, while a non-admin empty catalogue closes", async () => {
     const action = vi.fn();
-    setup({ sources: [{ id: "agent", label: "Agents", trigger: "$", search: async () => [] }], triggerMenus: { ...menus, "$": { ...menus["$"]!, emptyAction: { label: "No agents available in Rev yet · Set up agents", onAction: action } } } });
+    setup({ sources: [{ id: "agent", label: "Agents", trigger: "$", search: async () => [] }], triggerMenus: { ...menus, "$": { ...menus["$"]!, emptyAction: { label: "No agents available in Rev yet · Set up agents", href: "/dash/admin/rev/agents", onAction: action } } } });
     type("$");
-    await screen.findByRole("option", { name: "No agents available in Rev yet · Set up agents" });
+    const emptyLink = await screen.findByRole("option", { name: "No agents available in Rev yet · Set up agents, opens in a new tab" });
+    expect(emptyLink.tagName).toBe("A");
+    expect(emptyLink).toHaveAttribute("href", "/dash/admin/rev/agents");
+    expect(emptyLink).toHaveAttribute("target", "_blank");
+    expect(emptyLink).toHaveTextContent("↗");
     key("Enter"); expect(action).not.toHaveBeenCalled();
     key("ArrowDown"); key("Enter"); expect(action).toHaveBeenCalledOnce();
+    fireEvent.click(emptyLink); expect(action).toHaveBeenCalledTimes(2);
     cleanup();
     setup({ sources: [{ id: "agent", label: "Agents", trigger: "$", search: async () => [] }] });
     type("$");

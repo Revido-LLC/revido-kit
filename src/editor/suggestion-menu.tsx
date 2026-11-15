@@ -3,6 +3,7 @@
 import { createPortal } from "react-dom";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { ListBox } from "react-aria-components";
+import { ChevronRight } from "lucide-react";
 import { SelectItem } from "../components/select/select";
 import { kitLayerStyle, popoverSurface } from "../lib/overlay";
 import { cn } from "../lib/cn";
@@ -42,6 +43,21 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
   const filterScroll = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState<SuggestionLayout | null>(null);
   const [fade, setFade] = useState(false);
+  const [partialFilters, setPartialFilters] = useState<string[]>([]);
+  const measureFilterOverflow = () => {
+    const row = filterScroll.current;
+    if (!row) return;
+    const hasMore = row.scrollWidth - row.clientWidth - row.scrollLeft > 1;
+    const bounds = row.getBoundingClientRect();
+    const right = bounds.right - (hasMore ? 56 : 0);
+    const partial = [...row.querySelectorAll<HTMLElement>("[data-filter-id]")]
+      .filter((button) => {
+        const box = button.getBoundingClientRect();
+        return box.left < bounds.left - 1 || box.right > right + 1;
+      }).map((button) => button.dataset.filterId!);
+    setFade(hasMore);
+    setPartialFilters(partial);
+  };
   const viewport = () => {
     const visual = window.visualViewport;
     return visual ? { left: visual.offsetLeft, top: visual.offsetTop, width: visual.width, height: visual.height } : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
@@ -111,13 +127,17 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
     if (!row || !selected) return;
     if (selected.offsetLeft < row.scrollLeft) row.scrollLeft = selected.offsetLeft;
     else if (selected.offsetLeft + selected.offsetWidth > row.scrollLeft + row.clientWidth) row.scrollLeft = selected.offsetLeft + selected.offsetWidth - row.clientWidth;
-    setFade(row.scrollWidth - row.clientWidth - row.scrollLeft > 1);
+    measureFilterOverflow();
   }, [state.filterId, layout?.width]);
   const typeWords = filters.flatMap((filter) => filter.typeWords ?? []).join(", ");
   const filterRow = filters.length ? <div role="group" aria-label="Filter by type" aria-description={`Or type a type word and a space, like ${filters.some((filter) => filter.id === "deals") ? "deal acme" : "doc onboarding"}. Type words: ${typeWords}. Control, Shift and the arrow keys change the filter.`} className="relative shrink-0 border-b border-border-subtle">
-    <div ref={filterScroll} onScroll={(event) => { const row = event.currentTarget; setFade(row.scrollWidth - row.clientWidth - row.scrollLeft > 1); }} className="flex gap-1 overflow-x-auto whitespace-nowrap p-1.5 pr-5 scrollbar-subtle">
-      {[{ id: "all", label: "All" }, ...filters].map((filter) => <button key={filter.id} type="button" aria-pressed={(state.filterId ?? "all") === filter.id} onPointerDown={(event) => event.preventDefault()} onClick={() => state.setFilter?.(filter.id)} className="shrink-0 rounded-control px-2 py-1 text-xs aria-pressed:bg-background-active aria-pressed:font-semibold hover:bg-background-hover">{filter.label}</button>)}
-    </div>{fade ? <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-5 bg-linear-to-l from-popover to-transparent" /> : null}
+    <div ref={filterScroll} onScroll={measureFilterOverflow} className="flex gap-1 overflow-x-auto whitespace-nowrap p-1.5 pr-16 scrollbar-subtle">
+      {[{ id: "all", label: "All" }, ...filters].map((filter) => <button key={filter.id} type="button" data-filter-id={filter.id} aria-pressed={(state.filterId ?? "all") === filter.id} onPointerDown={(event) => event.preventDefault()} onClick={() => state.setFilter?.(filter.id)} className={cn("shrink-0 rounded-control px-2 py-1 text-xs aria-pressed:bg-background-active aria-pressed:font-semibold hover:bg-background-hover", partialFilters.includes(filter.id) && "invisible")}>{filter.label}</button>)}
+    </div>{fade ? <button type="button" aria-label="More filters" onPointerDown={(event) => event.preventDefault()}
+      onClick={() => { const row = filterScroll.current; if (!row) return;
+        const next = [...row.querySelectorAll<HTMLElement>("[data-filter-id]")].find((button) => button.offsetLeft + button.offsetWidth > row.scrollLeft + row.clientWidth - 56);
+        row.scrollTo({ left: next ? next.offsetLeft - 6 : row.scrollLeft + row.clientWidth / 2, behavior: "smooth" }); }}
+      className="absolute inset-y-0 right-0 inline-flex w-14 items-center justify-center gap-0.5 bg-linear-to-l from-popover from-75% to-popover/90 text-xs font-medium text-foreground-secondary hover:text-foreground focus-visible:outline focus-visible:outline-ring">More <ChevronRight className="size-3" aria-hidden="true" /></button> : null}
   </div> : null;
   const loading = state.loading && !state.items.length;
   const results = <ListBox id={id} aria-label={label} render={(props) => <div {...props} aria-busy={state.loading || undefined} />} selectionMode="none" className={cn("min-h-0 p-1 outline-none", short ? "overflow-visible" : "flex-[0_1_auto] overflow-y-auto")} onAction={(key) => state.choose(state.items.findIndex((item) => item.id === key))}>

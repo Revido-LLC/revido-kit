@@ -40,7 +40,7 @@ export interface SuggestionMenuState {
   label?: string;
   loadingLabel?: string;
   errorLabel?: string;
-  emptyAction?: { label: string; onAction: () => void };
+  emptyAction?: { label: string; href?: string; onAction: () => void };
   footer?: ReactNode;
   filters?: { id: string; label: string; sourceIds: string[]; typeWords?: string[] }[];
   filterId?: string;

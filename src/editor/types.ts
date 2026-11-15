@@ -48,7 +48,7 @@ export interface ReferenceTriggerMenu {
   loadingLabel?: string;
   errorLabel?: string;
   /** A selectable row for an empty catalogue, such as an admin setup link. */
-  emptyAction?: { label: string; onAction: () => void };
+  emptyAction?: { label: string; href?: string; onAction: () => void };
   footer?: ReactNode;
   filters?: ReferenceFilter[];
 }

@@ -494,6 +494,9 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
             "properties": {
               "label": {
                 "type": "string"
+              },
+              "href": {
+                "type": "string"
               }
             },
             "required": [

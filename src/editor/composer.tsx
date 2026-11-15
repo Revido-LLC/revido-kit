@@ -45,7 +45,7 @@ export function EditorComposer({
   /** Toolbar slots for model choice and context usage. */
   footer?: { left?: ReactNode; right?: ReactNode };
   /** Send action. The button also calls `onSubmit` when this is omitted. */
-  sendAction?: { /** Called on press. */ onPress: () => void; /** Blocks sending. */ isDisabled?: boolean; /** Shows pending state. */ loading?: boolean; /** Accessible name. Pass a translation for non-English UIs. @default "Send" */ label?: string };
+  sendAction?: { /** Called on press. */ onPress: () => void; /** Blocks sending. */ isDisabled?: boolean; /** Shows pending state. */ loading?: boolean; /** Accessible name. Pass a translation for non-English UIs. @default "Send" */ label?: string; /** ID of an inline notice that explains why Send is blocked. */ describedBy?: string };
   /**
    * Replaces the send button while a response can be stopped.
    * Takes precedence over `sendAction`. Remove it when there is nothing to stop.
@@ -141,6 +141,7 @@ export function EditorComposer({
     variant={canSend && !sendAction.loading ? "primary" : "ghost"}
     size={compact ? "icon-sm" : "icon"}
     aria-label={sendAction.label ?? sendLabel ?? t("Send comment")}
+    aria-describedby={sendAction.describedBy}
     disabled={props.isDisabled}
     aria-disabled={!canSend || sendAction.loading || undefined}
     loading={sendAction.loading}

@@ -71,6 +71,10 @@ describe("EditorComposer", () => {
     fireEvent.click(send);
     expect(onSubmit).toHaveBeenCalledTimes(2);
   });
+  it("describes Send with the app's blocking notice", () => {
+    render(<><p id="send-blocker">Remove the private chip to send.</p><EditorComposer aria-label="Message" defaultMarkdown="Draft" sendAction={{ onPress: vi.fn(), isDisabled: true, label: "Send", describedBy: "send-blocker" }} /></>);
+    expect(screen.getByRole("button", { name: "Send" })).toHaveAttribute("aria-describedby", "send-blocker");
+  });
   it("uses the supplied send action and a smaller circle in compact mode", () => {
     const onPress = vi.fn();
     render(<EditorComposer size="compact" aria-label="Message" defaultMarkdown="Hello" sendAction={{ onPress, label: "Post" }} />);

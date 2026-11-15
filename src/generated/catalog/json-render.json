@@ -7373,6 +7373,9 @@
                   "properties": {
                     "label": {
                       "type": "string"
+                    },
+                    "href": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -8365,6 +8368,9 @@
               },
               "label": {
                 "type": "string"
+              },
+              "describedBy": {
+                "type": "string"
               }
             },
             "additionalProperties": false,
@@ -8682,6 +8688,9 @@
                   "type": "object",
                   "properties": {
                     "label": {
+                      "type": "string"
+                    },
+                    "href": {
                       "type": "string"
                     }
                   },

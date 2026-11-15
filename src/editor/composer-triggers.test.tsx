@@ -214,6 +214,13 @@ describe("visible viewport placement", () => {
     expect(suggestionLayout(caret, viewport, "bottom")).toMatchObject({ side: "bottom", height: 8, width: 84 });
     expect(suggestionLayout(caret, viewport, "auto").side).toBe("top");
   });
+  it("uses the content height when it is smaller than the available maximum", () => {
+    const caret = { left: 30, top: 600, bottom: 624 };
+    const viewport = { left: 0, top: 0, width: 800, height: 900 };
+    const layout = suggestionLayout(caret, viewport, "auto", 54);
+    expect(layout).toMatchObject({ side: "top", height: 54, top: 542 });
+    expect(suggestionLayout(caret, viewport, "auto", 400).height).toBe(320);
+  });
   it.each([
     [800, 867, 735, 759, "top", 320], [375, 812, 680, 704, "top", 320],
     [375, 420, 288, 312, "top", 280], [1440, 900, 331, 355, "bottom", 320],

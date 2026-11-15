@@ -12,14 +12,14 @@ export type MenuPlacement = "auto" | "top" | "bottom";
 export interface SuggestionLayout { top: number; left: number; width: number; height: number; side: "top" | "bottom" }
 
 /** Coordinates are CSS pixels in the visual viewport used by the on-screen keyboard. */
-export function suggestionLayout(caret: Pick<DOMRect, "left" | "top" | "bottom">, viewport: { left: number; top: number; width: number; height: number }, placement: MenuPlacement): SuggestionLayout {
+export function suggestionLayout(caret: Pick<DOMRect, "left" | "top" | "bottom">, viewport: { left: number; top: number; width: number; height: number }, placement: MenuPlacement, contentHeight = Infinity): SuggestionLayout {
   const top = viewport.top;
   const bottom = top + viewport.height;
   const above = Math.max(0, caret.top - top);
   const below = Math.max(0, bottom - caret.bottom);
   const side = placement === "auto" ? (above >= below ? "top" : "bottom") : placement;
   const room = side === "top" ? above : below;
-  const height = Math.max(0, Math.min(320, room - 8));
+  const height = Math.max(0, Math.min(320, room - 8, contentHeight));
   const width = Math.max(0, Math.min(320, viewport.width - 16));
   const left = Math.max(viewport.left + 8, Math.min(caret.left, viewport.left + viewport.width - width - 8));
   // The caret gap applies when there is room after the required viewport inset.
@@ -41,13 +41,35 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
   const filterScroll = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState<SuggestionLayout | null>(null);
   const [fade, setFade] = useState(false);
+  const viewport = () => {
+    const visual = window.visualViewport;
+    return visual ? { left: visual.offsetLeft, top: visual.offsetTop, width: visual.width, height: visual.height } : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+  };
+  const position = () => {
+    const menu = menuRef.current;
+    const caret = state.rect?.();
+    if (!menu || !caret) return;
+    const panel = state.editor.view.dom.closest('[data-slot="sheet-panel"]');
+    const hostTop = panel?.getBoundingClientRect().top ?? 0;
+    const height = menu.getBoundingClientRect().height;
+    menu.style.top = `${suggestionLayout(caret, viewport(), placement, height).top - hostTop}px`;
+  };
   const measure = () => {
     const caret = state.rect?.();
     if (!caret) return;
-    const visual = window.visualViewport;
-    setLayout(suggestionLayout(caret, visual ? { left: visual.offsetLeft, top: visual.offsetTop, width: visual.width, height: visual.height } : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight }, placement));
+    const next = suggestionLayout(caret, viewport(), placement);
+    setLayout((previous) => previous && previous.top === next.top && previous.left === next.left && previous.width === next.width && previous.height === next.height && previous.side === next.side ? previous : next);
+    position();
   };
   useLayoutEffect(measure, [state, placement]);
+  // The list sizes itself under the cap; place the actual box before paint.
+  useLayoutEffect(position);
+  useEffect(() => {
+    if (!menuRef.current || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(position);
+    observer.observe(menuRef.current);
+    return () => observer.disconnect();
+  }, [state, placement, Boolean(layout)]);
   useEffect(() => {
     const visual = window.visualViewport;
     visual?.addEventListener("resize", measure);
@@ -97,11 +119,11 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
     </div>{fade ? <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-5 bg-linear-to-l from-popover to-transparent" /> : null}
   </div> : null;
   const loading = state.loading && !state.items.length;
-  const results = <ListBox id={id} aria-label={label} render={(props) => <div {...props} aria-busy={state.loading || undefined} />} selectionMode="none" className={cn("min-h-0 p-1 outline-none", short ? "overflow-visible" : "flex-1 overflow-y-auto")} onAction={(key) => state.choose(state.items.findIndex((item) => item.id === key))}>
+  const results = <ListBox id={id} aria-label={label} render={(props) => <div {...props} aria-busy={state.loading || undefined} />} selectionMode="none" className={cn("min-h-0 p-1 outline-none", short ? "overflow-visible" : "flex-[0_1_auto] overflow-y-auto")} onAction={(key) => state.choose(state.items.findIndex((item) => item.id === key))}>
     {children ?? state.items.map((item, index) => <SelectItem key={item.id} id={item.id} textValue={item.label} description={item.description} leading={item.leading ?? (item.icon ? { kind: "icon", icon: item.icon } : undefined)} render={(props) => "href" in props ? <a {...props} id={`${optionPrefix}-${index}`} aria-labelledby={undefined} aria-label={[item.label, item.description].filter(Boolean).join(", ")} /> : <div {...props} id={`${optionPrefix}-${index}`} aria-labelledby={undefined} aria-label={[item.label, item.description].filter(Boolean).join(", ")} />} className={cn("min-w-0 pointer-coarse:min-h-11", index === state.index && "bg-background-hover")}><span className="block min-w-0 truncate" title={item.label}>{item.render ?? item.label}</span></SelectItem>)}
   </ListBox>;
-  return !portalHost || !layout ? null : createPortal(<div ref={menuRef} data-slot="editor-suggestion-menu" data-side={layout.side} data-short={short || undefined} aria-label={label} className={cn(popoverSurface, "fixed z-popover flex flex-col overflow-hidden rounded-control border border-border-subtle bg-popover text-popover-foreground shadow-popover transition-none", className)} style={{ ...kitLayerStyle, top: layout.top - hostRect.top, left: layout.left - hostRect.left, width: layout.width, height: layout.height }}>
-    {short ? <div className="min-h-0 flex-1 overflow-y-auto">{filterRow}{results}</div> : <><div className="shrink-0 px-2 pt-2 text-xs font-semibold">{label}</div>{filterRow}{results}</>}
+  return !portalHost || !layout ? null : createPortal(<div ref={menuRef} data-slot="editor-suggestion-menu" data-side={layout.side} data-short={short || undefined} aria-label={label} className={cn(popoverSurface, "fixed z-popover flex flex-col overflow-hidden rounded-control border border-border-subtle bg-popover text-popover-foreground shadow-popover transition-none", className)} style={{ ...kitLayerStyle, top: layout.top - hostRect.top, left: layout.left - hostRect.left, width: layout.width, maxHeight: layout.height }}>
+    {short ? <div className="min-h-0 flex-[0_1_auto] overflow-y-auto">{filterRow}{results}</div> : <><div className="shrink-0 px-2 pt-2 text-xs font-semibold">{label}</div>{filterRow}{results}</>}
     {loading ? <div role="status" className="px-2 py-2 text-sm text-foreground-tertiary">{state.loadingLabel ?? "Searching…"}</div> : null}
     {state.noMatch ? <div role="status" className="px-2 py-2 text-sm text-foreground-tertiary">{state.query ? `No ${filters.find((filter) => filter.id === state.filterId)?.label.toLowerCase() ?? "results"} match "${state.query}"` : `No ${filters.find((filter) => filter.id === state.filterId)?.label.toLowerCase() ?? "results"} yet`}</div> : null}
     {state.trigger === "@" && !state.query && filters.length ? <div className="px-2 py-1 text-xs text-foreground-tertiary">Tip: type {filters.some((filter) => filter.id === "deals") ? "deal acme to search deals only" : "doc onboarding to search docs only"}</div> : null}

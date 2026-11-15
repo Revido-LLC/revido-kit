@@ -8,11 +8,12 @@ import "./style.css";
 const params = new URLSearchParams(location.search);
 document.documentElement.classList.toggle("dark", params.get("theme") === "dark");
 const rtl = params.has("rtl");
+const oneAgentStatus = params.get("status") === "agents";
 document.documentElement.dir = rtl ? "rtl" : "ltr";
 const placementSources = [
   { id: "person", label: "People", search: async () => Array.from({ length: 15 }, (_, index) => ({ id: `p${index}`, label: `Person ${index} with a long full name that should truncate in the menu`, description: `Full summary for Person ${index} that also needs truncation` })) },
   { id: "deal", label: "Deals", search: async () => [{ id: "acme", label: "Acme retainer" }] },
-  { id: "agent", label: "Agents", trigger: "$", search: async () => Array.from({ length: 15 }, (_, index) => ({ id: `a${index}`, label: `Agent ${index}` })) },
+  { id: "agent", label: "Agents", trigger: "$", search: async () => oneAgentStatus ? [] : Array.from({ length: 15 }, (_, index) => ({ id: `a${index}`, label: `Agent ${index}` })) },
   { id: "skill", label: "Skills", trigger: "/", search: async () => Array.from({ length: 15 }, (_, index) => ({ id: `s${index}`, label: `Skill ${index}` })) },
 ];
 function PlacementFixture() {
@@ -30,7 +31,7 @@ function PlacementFixture() {
         { id: "work", label: "Work", sourceIds: ["task", "feature"], typeWords: ["work", "task", "tasks", "feature", "features"] },
         { id: "meetings", label: "Meetings", sourceIds: ["meeting"], typeWords: ["meeting", "meetings"] },
         { id: "docs", label: "Docs", sourceIds: ["doc"], typeWords: ["doc", "docs"] },
-      ] }, "$": { label: "Agents" }, "/": { label: "Skills" } }} />
+      ] }, "$": { label: "Agents", ...(oneAgentStatus ? { emptyAction: { label: "No agents available in Rev yet · Set up agents", onAction: () => {} } } : {}) }, "/": { label: "Skills" } }} />
     </div>
   </main>;
 }

@@ -25,6 +25,7 @@ for (const row of rows) for (const theme of ["light", "dark"] as const) for (con
     const menu = page.locator('[data-slot="editor-suggestion-menu"]');
     await expect(menu).toBeVisible();
     await expect(menu).toHaveAttribute("data-side", row.side);
+    await expect.poll(() => menu.getByRole("option").count()).toBeGreaterThanOrEqual(15);
     const geometry = await page.evaluate(() => {
       const textbox = document.querySelector('[role="textbox"]') as HTMLElement & { editor: { view: { coordsAtPos: (position: number) => { top: number; bottom: number }; }; state: { selection: { to: number } } } };
       const caret = textbox.editor.view.coordsAtPos(textbox.editor.state.selection.to);
@@ -67,6 +68,28 @@ test("moves an open menu when the keyboard changes the visual viewport", async (
   await expect(textbox).toHaveAttribute("aria-activedescendant", active!);
 });
 
+test("a one-row agent status menu fits its content above the caret", async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 867 });
+  await page.goto("/?composer-placement=conversation&status=agents");
+  const textbox = page.getByRole("textbox", { name: "Rev message" });
+  await textbox.click();
+  await page.keyboard.insertText("$");
+  const menu = page.locator('[data-slot="editor-suggestion-menu"]');
+  const status = page.getByRole("option", { name: "No agents available in Rev yet · Set up agents" });
+  await expect(status).toBeVisible();
+  await expect(menu).toHaveAttribute("data-side", "top");
+  await expect.poll(async () => (await menu.boundingBox())?.height).toBeLessThan(100);
+  const menuBox = (await menu.boundingBox())!;
+  const rowBox = (await status.boundingBox())!;
+  expect(menuBox.height).toBeGreaterThanOrEqual(rowBox.height);
+  expect(menuBox.height - rowBox.height).toBeLessThan(40);
+  const caretTop = await textbox.evaluate((element) => {
+    const editor = (element as HTMLElement & { editor: { view: { coordsAtPos: (position: number) => { top: number } }; state: { selection: { to: number } } } }).editor;
+    return editor.view.coordsAtPos(editor.state.selection.to).top;
+  });
+  expect(menuBox.y + menuBox.height).toBeLessThanOrEqual(caretTop);
+});
+
 test("coarse pointer rows are 44px and long names keep their full accessible name", async ({ browser }) => {
   const context = await browser.newContext({ hasTouch: true, viewport: { width: 375, height: 812 } });
   const page = await context.newPage();
@@ -90,7 +113,9 @@ test("the narrow @ filter row fades until scrolled and reveals a type-word selec
   await strip.evaluate((element) => { element.scrollLeft = element.scrollWidth; });
   await expect(filters.locator('span[aria-hidden="true"]')).toHaveCount(0);
   await textbox.press("Escape");
+  await expect(page.locator('[data-slot="editor-suggestion-menu"]')).toHaveCount(0);
   await textbox.fill("");
+  await expect(textbox).toBeEmpty();
   await page.keyboard.insertText("@deal acme");
   const deals = filters.getByRole("button", { name: "Deals" });
   await expect(deals).toHaveAttribute("aria-pressed", "true");

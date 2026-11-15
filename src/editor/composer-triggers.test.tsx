@@ -210,8 +210,8 @@ describe("visible viewport placement", () => {
   it("honours explicit sides and keeps less than one row of room without a height floor", () => {
     const caret = { left: 30, top: 20, bottom: 44 };
     const viewport = { left: 0, top: 0, width: 100, height: 60 };
-    expect(suggestionLayout(caret, viewport, "top")).toMatchObject({ side: "top", height: 12, width: 84 });
-    expect(suggestionLayout(caret, viewport, "bottom")).toMatchObject({ side: "bottom", height: 8, width: 84 });
+    expect(suggestionLayout(caret, viewport, "top")).toMatchObject({ side: "top", height: 8, width: 84 });
+    expect(suggestionLayout(caret, viewport, "bottom")).toMatchObject({ side: "bottom", height: 4, width: 84 });
     expect(suggestionLayout(caret, viewport, "auto").side).toBe("top");
   });
   it("uses the content height when it is smaller than the available maximum", () => {
@@ -221,10 +221,30 @@ describe("visible viewport placement", () => {
     expect(layout).toMatchObject({ side: "top", height: 54, top: 542 });
     expect(suggestionLayout(caret, viewport, "auto", 400).height).toBe(320);
   });
+  it("clears the composer shell above and keeps the caret anchor below", () => {
+    const caret = { left: 30, top: 310, bottom: 334 };
+    const viewport = { left: 0, top: 0, width: 375, height: 500 };
+    const anchor = { top: 286 };
+    const above = suggestionLayout(caret, viewport, "top", Infinity, anchor);
+    expect(above).toMatchObject({ height: 274, top: 8 });
+    expect(above.top + above.height).toBe(anchor.top - 4);
+    const below = suggestionLayout(caret, viewport, "bottom", Infinity, anchor);
+    expect(below.top).toBe(caret.bottom + 4);
+  });
+  it("reserves the viewport inset and four-pixel gap when room limits height", () => {
+    const caret = { left: 30, top: 100, bottom: 124 };
+    const viewport = { left: 0, top: 0, width: 375, height: 140 };
+    const above = suggestionLayout(caret, viewport, "top");
+    const below = suggestionLayout(caret, viewport, "bottom");
+    expect(above.top).toBe(8);
+    expect(caret.top - (above.top + above.height)).toBe(4);
+    expect(below.top).toBe(caret.bottom + 4);
+    expect(viewport.height - (below.top + below.height)).toBe(8);
+  });
   it.each([
     [800, 867, 735, 759, "top", 320], [375, 812, 680, 704, "top", 320],
-    [375, 420, 288, 312, "top", 280], [1440, 900, 331, 355, "bottom", 320],
-    [812, 170, 38, 62, "bottom", 100],
+    [375, 420, 288, 312, "top", 276], [1440, 900, 331, 355, "bottom", 320],
+    [812, 170, 38, 62, "bottom", 96],
   ] as const)("places a caret at %ix%i and y=%i", (width, height, caretTop, caretBottom, side, menuHeight) => {
     const layout = suggestionLayout({ left: width - 12, top: caretTop, bottom: caretBottom }, { left: 0, top: 0, width, height }, "auto");
     expect(layout.side).toBe(side);

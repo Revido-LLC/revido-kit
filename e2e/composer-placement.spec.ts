@@ -1,11 +1,15 @@
 import { test, expect } from "@playwright/test";
 
-const rows = [
-  { name: "bottom docked at 800×867", width: 800, height: 867, visual: 867, surface: "conversation", side: "top" },
-  { name: "bottom docked at 375×812", width: 375, height: 812, visual: 812, surface: "conversation", side: "top" },
-  { name: "keyboard open from 812 to 420", width: 375, height: 812, visual: 420, surface: "conversation", side: "top" },
-  { name: "Rev Home near the top", width: 1440, height: 900, visual: 900, surface: "home", side: "bottom" },
-] as const;
+const sizes = [[1440, 900], [1440, 600], [800, 867], [375, 812], [375, 500], [812, 375]] as const;
+const rows: { name: string; width: number; height: number; visual: number; surface: string; side: "top" | "bottom" }[] = [
+  ...sizes.flatMap(([width, height]) => (["conversation", "panel"] as const).map((surface) => ({ name: `${surface} ${width}×${height}`, width, height, visual: height, surface, side: "top" as const }))),
+  ...(["conversation", "panel"] as const).map((surface) => ({ name: `${surface} keyboard 812→420`, width: 375, height: 812, visual: 420, surface, side: "top" as const })),
+  ...(["conversation", "panel"] as const).map((surface) => ({ name: `${surface} landscape keyboard 375→170`, width: 812, height: 375, visual: 170, surface, side: "bottom" as const })),
+  { name: "Rev Home 1440×900", width: 1440, height: 900, visual: 900, surface: "home", side: "bottom" },
+  { name: "Rev Home 375×812", width: 375, height: 812, visual: 812, surface: "home", side: "bottom" },
+  { name: "Rev Home 375×500", width: 375, height: 500, visual: 500, surface: "home", side: "top" },
+  { name: "Rev Home 812×375", width: 812, height: 375, visual: 375, surface: "home", side: "top" },
+];
 
 for (const row of rows) for (const theme of ["light", "dark"] as const) for (const trigger of ["@", "$", "/"] as const) {
   test(`${row.name}, ${theme}, ${trigger}`, async ({ page }) => {
@@ -31,17 +35,19 @@ for (const row of rows) for (const theme of ["light", "dark"] as const) for (con
       const caret = textbox.editor.view.coordsAtPos(textbox.editor.state.selection.to);
       const menu = document.querySelector('[data-slot="editor-suggestion-menu"]')!.getBoundingClientRect();
       const viewport = window.visualViewport!;
-      return { caret, menu: { top: menu.top, bottom: menu.bottom, left: menu.left, right: menu.right, width: menu.width, height: menu.height }, viewport: { top: viewport.offsetTop, bottom: viewport.offsetTop + viewport.height, left: viewport.offsetLeft, right: viewport.offsetLeft + viewport.width, width: viewport.width } };
+      const shell = document.querySelector('[data-slot="editor-composer"]')!.getBoundingClientRect();
+      return { caret, shell: { top: shell.top }, menu: { top: menu.top, bottom: menu.bottom, left: menu.left, right: menu.right, width: menu.width, height: menu.height }, viewport: { top: viewport.offsetTop, bottom: viewport.offsetTop + viewport.height, left: viewport.offsetLeft, right: viewport.offsetLeft + viewport.width, width: viewport.width } };
     });
-    const room = row.side === "top" ? geometry.caret.top - geometry.viewport.top : geometry.viewport.bottom - geometry.caret.bottom;
-    expect(geometry.menu.height).toBeCloseTo(Math.max(0, Math.min(320, room - 8)), 0);
+    const aboveEdge = Math.min(geometry.caret.top, geometry.shell.top);
+    const room = row.side === "top" ? aboveEdge - geometry.viewport.top : geometry.viewport.bottom - geometry.caret.bottom;
+    expect(geometry.menu.height).toBeCloseTo(Math.max(0, Math.min(320, room - 12)), 0);
     expect(geometry.menu.width).toBeCloseTo(Math.min(320, geometry.viewport.width - 16), 0);
     expect(geometry.menu.left).toBeGreaterThanOrEqual(geometry.viewport.left + 7.5);
     expect(geometry.menu.right).toBeLessThanOrEqual(geometry.viewport.right - 7.5);
     expect(geometry.menu.top).toBeGreaterThanOrEqual(geometry.viewport.top + 7.5);
     expect(geometry.menu.bottom).toBeLessThanOrEqual(geometry.viewport.bottom - 7.5);
-    if (row.side === "top") expect(geometry.menu.bottom).toBeLessThanOrEqual(geometry.caret.top);
-    else expect(geometry.menu.top).toBeGreaterThanOrEqual(geometry.caret.bottom);
+    if (row.side === "top") expect(aboveEdge - geometry.menu.bottom).toBeGreaterThanOrEqual(3.5);
+    else expect(geometry.menu.top - geometry.caret.bottom).toBeGreaterThanOrEqual(3.5);
   });
 }
 
@@ -87,7 +93,23 @@ test("a one-row agent status menu fits its content above the caret", async ({ pa
     const editor = (element as HTMLElement & { editor: { view: { coordsAtPos: (position: number) => { top: number } }; state: { selection: { to: number } } } }).editor;
     return editor.view.coordsAtPos(editor.state.selection.to).top;
   });
-  expect(menuBox.y + menuBox.height).toBeLessThanOrEqual(caretTop);
+  expect(caretTop - (menuBox.y + menuBox.height)).toBeGreaterThanOrEqual(4);
+});
+
+test("skill footer action is a visible, keyboard-focused new-tab link", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/?composer-placement=conversation");
+  const textbox = page.getByRole("textbox", { name: "Rev message" });
+  await textbox.click();
+  await page.keyboard.insertText("/");
+  const link = page.getByRole("link", { name: "Manage skills (opens in a new tab)" });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute("target", "_blank");
+  await expect(link).toHaveCSS("text-decoration-line", "underline");
+  await link.focus();
+  await expect(link).toBeFocused();
+  await expect(link).toHaveCSS("outline-style", "none");
+  await expect(link).toHaveCSS("box-shadow", /.+/);
 });
 
 test("coarse pointer rows are 44px and long names keep their full accessible name", async ({ browser }) => {

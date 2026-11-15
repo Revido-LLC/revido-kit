@@ -10,15 +10,18 @@ import { SelectSection } from "../components/select/select";
 import { Kbd } from "../components/kbd/kbd";
 import { Icon } from "../components/icon/icon";
 import { cn } from "../lib/cn";
+import type { RefObject } from "react";
 /** Block choices appear only after /, keeping the resting editor free of chrome. */
 export function SlashMenu({
   state,
   optionPrefix,
   placement = "auto",
+  anchorRef,
 }: {
   state: SuggestionMenuState;
   optionPrefix: string;
   placement?: MenuPlacement;
+  anchorRef?: RefObject<HTMLElement | null>;
 }) {
   const t = useKitMessages();
   const commands = state.items as SlashCommand[];
@@ -29,6 +32,7 @@ export function SlashMenu({
       label={t("Insert block")}
       optionPrefix={optionPrefix}
       placement={placement}
+      anchorRef={anchorRef}
       className="w-80"
     >
       {sections.map((section) => {

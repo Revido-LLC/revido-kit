@@ -1,9 +1,11 @@
 import { createRoot } from "react-dom/client";
+import { useRef } from "react";
 import { KitProvider } from "../../src/providers/kit-provider";
 import { ChatActionsExample } from "../../src/components/chat/chat-message-actions.examples";
 import { ChatBubble, ChatDaySeparator, ChatMessageGroup } from "../../src/components/chat/chat";
 import { ChatThread } from "../../src/components/chat/chat-thread";
 import { EditorComposer } from "../../src/editor/composer";
+import { Link } from "../../src/components/link/link";
 import "./style.css";
 const params = new URLSearchParams(location.search);
 document.documentElement.classList.toggle("dark", params.get("theme") === "dark");
@@ -17,12 +19,13 @@ const placementSources = [
   { id: "skill", label: "Skills", trigger: "/", search: async () => Array.from({ length: 15 }, (_, index) => ({ id: `s${index}`, label: `Skill ${index}` })) },
 ];
 function PlacementFixture() {
+  const composerRef = useRef<HTMLDivElement>(null);
   const surface = params.get("composer-placement");
   const visualHeight = Number(params.get("visual-height") || window.innerHeight);
   const top = surface === "home" ? 300 : visualHeight - (surface === "panel" ? 110 : 132);
   return <main data-surface={surface} className="min-h-screen bg-background text-foreground">
     <div style={{ position: "absolute", top, left: surface === "panel" ? Math.max(12, window.innerWidth - 500) : 16, width: surface === "panel" ? Math.min(480, window.innerWidth - 24) : Math.min(720, window.innerWidth - 32) }}>
-      <EditorComposer aria-label="Rev message" menuPlacement="auto" slashCommands={false} sources={placementSources} triggerMenus={{ "@": { label: "People and records", filters: [
+      <EditorComposer containerRef={composerRef} menuAnchorRef={composerRef} aria-label="Rev message" menuPlacement="auto" slashCommands={false} sources={placementSources} triggerMenus={{ "@": { label: "People and records", filters: [
         { id: "people", label: "People", sourceIds: ["person"], typeWords: ["person", "people"] },
         { id: "clients", label: "Clients", sourceIds: ["client"], typeWords: ["client", "clients"] },
         { id: "projects", label: "Projects", sourceIds: ["project"], typeWords: ["project", "projects"] },
@@ -31,7 +34,7 @@ function PlacementFixture() {
         { id: "work", label: "Work", sourceIds: ["task", "feature"], typeWords: ["work", "task", "tasks", "feature", "features"] },
         { id: "meetings", label: "Meetings", sourceIds: ["meeting"], typeWords: ["meeting", "meetings"] },
         { id: "docs", label: "Docs", sourceIds: ["doc"], typeWords: ["doc", "docs"] },
-      ] }, "$": { label: "Agents", ...(oneAgentStatus ? { emptyAction: { label: "No agents available in Rev yet · Set up agents", onAction: () => {} } } : {}) }, "/": { label: "Skills" } }} />
+      ] }, "$": { label: "Agents", ...(oneAgentStatus ? { emptyAction: { label: "No agents available in Rev yet · Set up agents", onAction: () => {} } } : {}) }, "/": { label: "Skills", footer: <div className="px-2 py-1 text-xs text-foreground-tertiary">8 skills aren't in Rev's index · <Link href="/manage-skills" target="_blank" external>Manage skills</Link></div> } }} />
     </div>
   </main>;
 }

@@ -6408,6 +6408,13 @@
           "source": "kit"
         },
         {
+          "name": "menuAnchorRef",
+          "type": "RefObject<HTMLElement>",
+          "required": false,
+          "description": "Composer shell used as the top edge when a suggestion menu opens above it.",
+          "source": "kit"
+        },
+        {
           "name": "menuPlacement",
           "type": "\"auto\" | \"top\" | \"bottom\"",
           "required": false,

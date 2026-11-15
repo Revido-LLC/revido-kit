@@ -101,6 +101,7 @@ export function EditorComposer({
   const [draggingFiles, setDraggingFiles] = useState(false);
   const [draftHasContent, setDraftHasContent] = useState(Boolean(props.defaultMarkdown?.trim()));
   const fileInput = useRef<HTMLInputElement>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
   const compact = size === "compact";
   const hasDocument = props.value ? hasContent(props.value) : draftHasContent;
   const hasAttachments = Boolean(attachments?.items.length);
@@ -164,7 +165,11 @@ export function EditorComposer({
   const resize = store.resize;
   return (
     <div
-      ref={containerRef}
+      ref={(node) => {
+        shellRef.current = node;
+        if (typeof containerRef === "function") containerRef(node);
+        else if (containerRef) containerRef.current = node;
+      }}
       data-slot="editor-composer"
       data-size={size}
       data-expanded={expanded}
@@ -239,6 +244,7 @@ export function EditorComposer({
         >
           <Editor
             {...props}
+            menuAnchorRef={props.menuAnchorRef ?? shellRef}
             onChange={(value) => {
               setDraftHasContent(hasContent(value.json));
               props.onChange?.(value);

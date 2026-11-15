@@ -500,9 +500,9 @@ export function Editor(props: EditorProps) {
       ) : null}
       {!disabled && menu ? (
         menu.kind === "slash" ? (
-          <SlashMenu state={menu} optionPrefix={optionPrefix} placement={props.menuPlacement} />
+          <SlashMenu state={menu} optionPrefix={optionPrefix} placement={props.menuPlacement} anchorRef={props.menuAnchorRef} />
         ) : (
-          <ReferenceMenu state={menu} optionPrefix={optionPrefix} placement={props.menuPlacement} />
+          <ReferenceMenu state={menu} optionPrefix={optionPrefix} placement={props.menuPlacement} anchorRef={props.menuAnchorRef} />
         )
       ) : null}
       {menuAnnouncement ? <span role="status" aria-live="polite" className="sr-only">{menuAnnouncement}</span> : null}

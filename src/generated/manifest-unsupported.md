@@ -493,6 +493,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
 - `triggerMenus.*.emptyAction.onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `menuAnchorRef` — React refs point to mounted objects; wire them in the app.
 - `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
 - `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onUploadImage.file` — File is a runtime object, not a JSON object.
@@ -533,6 +534,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
 - `triggerMenus.*.emptyAction.onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `menuAnchorRef` — React refs point to mounted objects; wire them in the app.
 - `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
 - `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onUploadImage.file` — File is a runtime object, not a JSON object.

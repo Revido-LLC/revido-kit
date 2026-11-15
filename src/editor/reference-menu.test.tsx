@@ -21,7 +21,7 @@ describe("ReferenceMenu", () => {
       { id: "doc", label: "Docs", loading: true, items: [] },
       { id: "issue", label: "Issues", loading: false, items: [] },
     ]);
-    render(<ReferenceMenu state={state} optionPrefix="reference" />);
+    render(<ReferenceMenu state={{ ...state, trigger: "@" }} optionPrefix="reference" />);
     const list = screen.getByRole("listbox", { name: "References" });
     expect(within(list).getByRole("group", { name: "People" })).toBeInTheDocument();
     expect(within(list).getByRole("option", { name: "Ana" })).toBeInTheDocument();
@@ -56,5 +56,17 @@ describe("ReferenceMenu", () => {
     expect(within(option).getAllByText("ana@example.com")).toHaveLength(1);
     expect(option).toHaveAccessibleDescription("ana@example.com");
     expect(option.querySelector('[data-slot="avatar"]')).toBeInTheDocument();
+  });
+  it.each([["$", "Agents"], ["/", "Skills"]])("names a single-source %s list once", (trigger, label) => {
+    const state = menu([{ id: label.toLowerCase(), label, loading: false, items: [{ id: "one", label: "Example" }] }]);
+    render(<ReferenceMenu state={{ ...state, trigger, label }} optionPrefix="reference" />);
+    expect(screen.getByRole("listbox", { name: label })).toBeInTheDocument();
+    expect(screen.getAllByText(label)).toHaveLength(1);
+    expect(screen.queryByRole("group", { name: label })).toBeNull();
+  });
+  it("keeps @ type headings even with only one result group", () => {
+    const state = menu([{ id: "people", label: "People", loading: false, items: [{ id: "one", label: "Ana" }] }]);
+    render(<ReferenceMenu state={{ ...state, trigger: "@", label: "People and records" }} optionPrefix="reference" />);
+    expect(screen.getByRole("group", { name: "People" })).toBeInTheDocument();
   });
 });

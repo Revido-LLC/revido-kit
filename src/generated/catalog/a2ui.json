@@ -6843,6 +6843,10 @@
           ],
           "default": "auto"
         },
+        "menuAnchorRef": {
+          "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+          "description": "Composer shell used as the top edge when a suggestion menu opens above it."
+        },
         "slashCommands": {
           "type": "boolean",
           "description": "Keep the built-in formatting / menu in editors that use it.",
@@ -8138,6 +8142,10 @@
             "bottom"
           ],
           "default": "auto"
+        },
+        "menuAnchorRef": {
+          "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+          "description": "Composer shell used as the top edge when a suggestion menu opens above it."
         },
         "slashCommands": {
           "type": "boolean",

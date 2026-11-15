@@ -62,6 +62,7 @@ extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/loca
 | `extraSlashCommands` | `SlashCommand[]` |  |  |
 | `inputRules` | `boolean` |  | Override the profile's Markdown typing rules. |
 | `isDisabled` | `boolean` |  | Disable editing and submission while retaining the textbox for assistive technology. |
+| `menuAnchorRef` | `RefObject<HTMLElement>` |  | Composer shell used as the top edge when a suggestion menu opens above it. |
 | `menuPlacement` | `"auto" \| "top" \| "bottom"` | `"auto"` |  |
 | `onChange` | `((value: { json: RichDoc; markdown: string; }) => void)` |  |  |
 | `onPaste` | `((event: ClipboardEvent) => boolean \| void)` |  | Return true or preventDefault to handle paste; otherwise the profile policy runs. |
@@ -553,6 +554,10 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
         "bottom"
       ],
       "default": "auto"
+    },
+    "menuAnchorRef": {
+      "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+      "description": "Composer shell used as the top edge when a suggestion menu opens above it."
     },
     "slashCommands": {
       "type": "boolean",
@@ -3829,6 +3834,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
 - `triggerMenus.*.emptyAction.onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `menuAnchorRef` — React refs point to mounted objects; wire them in the app.
 - `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
 - `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onUploadImage.file` — File is a runtime object, not a JSON object.

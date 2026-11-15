@@ -1,7 +1,7 @@
 "use client";
 
 import { createPortal } from "react-dom";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { ListBox } from "react-aria-components";
 import { SelectItem } from "../components/select/select";
 import { kitLayerStyle, popoverSurface } from "../lib/overlay";
@@ -12,22 +12,22 @@ export type MenuPlacement = "auto" | "top" | "bottom";
 export interface SuggestionLayout { top: number; left: number; width: number; height: number; side: "top" | "bottom" }
 
 /** Coordinates are CSS pixels in the visual viewport used by the on-screen keyboard. */
-export function suggestionLayout(caret: Pick<DOMRect, "left" | "top" | "bottom">, viewport: { left: number; top: number; width: number; height: number }, placement: MenuPlacement, contentHeight = Infinity): SuggestionLayout {
+export function suggestionLayout(caret: Pick<DOMRect, "left" | "top" | "bottom">, viewport: { left: number; top: number; width: number; height: number }, placement: MenuPlacement, contentHeight = Infinity, anchor?: Pick<DOMRect, "top">): SuggestionLayout {
   const top = viewport.top;
   const bottom = top + viewport.height;
-  const above = Math.max(0, caret.top - top);
+  const aboveEdge = Math.min(caret.top, anchor?.top ?? caret.top);
+  const above = Math.max(0, aboveEdge - top);
   const below = Math.max(0, bottom - caret.bottom);
   const side = placement === "auto" ? (above >= below ? "top" : "bottom") : placement;
   const room = side === "top" ? above : below;
-  const height = Math.max(0, Math.min(320, room - 8, contentHeight));
+  const height = Math.max(0, Math.min(320, room - 12, contentHeight));
   const width = Math.max(0, Math.min(320, viewport.width - 16));
   const left = Math.max(viewport.left + 8, Math.min(caret.left, viewport.left + viewport.width - width - 8));
-  // The caret gap applies when there is room after the required viewport inset.
-  const y = side === "top" ? Math.max(top + 8, caret.top - height - 4) : Math.min(bottom - height - 8, caret.bottom + 4);
+  const y = side === "top" ? Math.max(top + 8, aboveEdge - height - 4) : Math.min(bottom - height - 8, caret.bottom + 4);
   return { top: y, left, width, height, side };
 }
 
-export function SuggestionMenu({ state, label, optionPrefix, children, className, footer, placement = "auto" }: {
+export function SuggestionMenu({ state, label, optionPrefix, children, className, footer, placement = "auto", anchorRef }: {
   state: SuggestionMenuState;
   label: string;
   optionPrefix: string;
@@ -35,6 +35,7 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
   className?: string;
   footer?: ReactNode;
   placement?: MenuPlacement;
+  anchorRef?: RefObject<HTMLElement | null>;
 }) {
   const id = useId();
   const menuRef = useRef<HTMLDivElement>(null);
@@ -52,16 +53,16 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
     const panel = state.editor.view.dom.closest('[data-slot="sheet-panel"]');
     const hostTop = panel?.getBoundingClientRect().top ?? 0;
     const height = menu.getBoundingClientRect().height;
-    menu.style.top = `${suggestionLayout(caret, viewport(), placement, height).top - hostTop}px`;
+    menu.style.top = `${suggestionLayout(caret, viewport(), placement, height, anchorRef?.current?.getBoundingClientRect()).top - hostTop}px`;
   };
   const measure = () => {
     const caret = state.rect?.();
     if (!caret) return;
-    const next = suggestionLayout(caret, viewport(), placement);
+    const next = suggestionLayout(caret, viewport(), placement, Infinity, anchorRef?.current?.getBoundingClientRect());
     setLayout((previous) => previous && previous.top === next.top && previous.left === next.left && previous.width === next.width && previous.height === next.height && previous.side === next.side ? previous : next);
     position();
   };
-  useLayoutEffect(measure, [state, placement]);
+  useLayoutEffect(measure, [state, placement, anchorRef]);
   // The list sizes itself under the cap; place the actual box before paint.
   useLayoutEffect(position);
   useEffect(() => {
@@ -69,7 +70,7 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
     const observer = new ResizeObserver(position);
     observer.observe(menuRef.current);
     return () => observer.disconnect();
-  }, [state, placement, Boolean(layout)]);
+  }, [state, placement, anchorRef, Boolean(layout)]);
   useEffect(() => {
     const visual = window.visualViewport;
     visual?.addEventListener("resize", measure);
@@ -77,7 +78,7 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
     window.addEventListener("resize", measure);
     window.addEventListener("scroll", measure, true);
     return () => { visual?.removeEventListener("resize", measure); visual?.removeEventListener("scroll", measure); window.removeEventListener("resize", measure); window.removeEventListener("scroll", measure, true); };
-  }, [state, placement]);
+  }, [state, placement, anchorRef]);
   useEffect(() => {
     const textbox = state.editor.view.dom;
     textbox.focus();
@@ -128,6 +129,6 @@ export function SuggestionMenu({ state, label, optionPrefix, children, className
     {state.noMatch ? <div role="status" className="px-2 py-2 text-sm text-foreground-tertiary">{state.query ? `No ${filters.find((filter) => filter.id === state.filterId)?.label.toLowerCase() ?? "results"} match "${state.query}"` : `No ${filters.find((filter) => filter.id === state.filterId)?.label.toLowerCase() ?? "results"} yet`}</div> : null}
     {state.trigger === "@" && !state.query && filters.length ? <div className="px-2 py-1 text-xs text-foreground-tertiary">Tip: type {filters.some((filter) => filter.id === "deals") ? "deal acme to search deals only" : "doc onboarding to search docs only"}</div> : null}
     {state.announcement ? <div role="status" aria-live="polite" className={state.announcement.startsWith("Pick an option") ? "px-2 py-1 text-xs text-foreground-tertiary" : "sr-only"}>{state.announcement}</div> : null}
-    {state.trigger === "/" && !state.items.some((item) => !item.id.startsWith("__")) ? null : footer ?? state.footer}
+    {state.trigger === "/" && !state.items.some((item) => !item.id.startsWith("__")) ? null : <div className="[&_a]:rounded-control [&_a]:text-foreground-secondary [&_a]:underline [&_a]:underline-offset-2 [&_a]:outline-none [&_a:hover]:text-foreground [&_a:focus-visible]:ring-3 [&_a:focus-visible]:ring-ring/35">{footer ?? state.footer}</div>}
   </div>, portalHost);
 }

@@ -1,5 +1,5 @@
 import type { Editor as TiptapEditor } from "@tiptap/core";
-import type { ReactNode, Ref } from "react";
+import type { ReactNode, Ref, RefObject } from "react";
 import type { EditorProfileInput } from "./profiles";
 import type { RichDoc } from "./codec/schema";
 import type { TemplateHeading } from "./extensions/template-headings";
@@ -103,6 +103,8 @@ export interface EditorProps {
   triggerMenus?: Record<string, ReferenceTriggerMenu>;
   /** @default "auto" */
   menuPlacement?: "auto" | "top" | "bottom";
+  /** Composer shell used as the top edge when a suggestion menu opens above it. */
+  menuAnchorRef?: RefObject<HTMLElement | null>;
   /** Keep the built-in formatting / menu in editors that use it. @default true */
   slashCommands?: boolean;
   commentAnchors?: {

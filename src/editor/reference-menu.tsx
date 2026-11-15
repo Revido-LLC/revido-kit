@@ -4,15 +4,18 @@ import { SuggestionMenu, type MenuPlacement } from "./suggestion-menu";
 import type { SuggestionMenuState } from "./extensions/suggestions";
 import { SelectItem, SelectSection } from "../components/select/select";
 import { cn } from "../lib/cn";
+import type { RefObject } from "react";
 
 /** Keeps app-defined source groups, while the trigger chooses its own heading and states. */
-export function ReferenceMenu({ state, optionPrefix, placement = "auto" }: {
+export function ReferenceMenu({ state, optionPrefix, placement = "auto", anchorRef }: {
   state: SuggestionMenuState;
   optionPrefix: string;
   placement?: MenuPlacement;
+  anchorRef?: RefObject<HTMLElement | null>;
 }) {
-  return <SuggestionMenu state={state} label={state.label ?? "References"} optionPrefix={optionPrefix} placement={placement}>
-    {(state.groups ?? []).filter((group) => group.items.length).map((group) => <SelectSection key={group.id} id={group.id} title={<span className="flex items-center gap-2">{group.icon ? <span aria-hidden>{group.icon}</span> : null}{group.label}</span>}>
+  const groups = (state.groups ?? []).filter((group) => group.items.length);
+  return <SuggestionMenu state={state} label={state.label ?? "References"} optionPrefix={optionPrefix} placement={placement} anchorRef={anchorRef}>
+    {groups.map((group) => <SelectSection key={group.id} id={group.id} title={state.trigger !== "@" && groups.length === 1 ? undefined : <span className="flex items-center gap-2">{group.icon ? <span aria-hidden>{group.icon}</span> : null}{group.label}</span>}>
       {group.items.map((item) => {
         const index = state.items.indexOf(item);
         return <SelectItem key={item.id} id={item.id} textValue={item.label} description={item.description} leading={item.leading ?? (!item.render && item.icon ? { kind: "icon", icon: item.icon } : undefined)} render={(props) => "href" in props ? <a {...props} id={`${optionPrefix}-${index}`} aria-labelledby={undefined} aria-label={[item.label, item.description].filter(Boolean).join(", ")} /> : <div {...props} id={`${optionPrefix}-${index}`} aria-labelledby={undefined} aria-label={[item.label, item.description].filter(Boolean).join(", ")} />} className={cn("min-w-0 pointer-coarse:min-h-11", index === state.index && "bg-background-hover")}><span className="block min-w-0 truncate" title={item.label}>{item.render ?? item.label}</span></SelectItem>;

@@ -483,10 +483,12 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `onChange.payload.json.content[].marks[].attrs.*` — unknown has no JSON value contract.
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
+- `triggerMenus.*.emptyAction.onAction` — Event handlers are not settable props; use component events/actions with an app binding.
 - `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
 - `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onUploadImage.file` — File is a runtime object, not a JSON object.
@@ -521,10 +523,12 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `onChange.payload.json.content[].marks[].attrs.*` — unknown has no JSON value contract.
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
+- `triggerMenus.*.emptyAction.onAction` — Event handlers are not settable props; use component events/actions with an app binding.
 - `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
 - `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onUploadImage.file` — File is a runtime object, not a JSON object.
@@ -548,6 +552,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 ## EditorProvider
 
 - `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
@@ -559,6 +564,7 @@ Readiness allow-list (shrink only): KitProvider, OverlayHost, Slot.
 - `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
 - `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
 - `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.

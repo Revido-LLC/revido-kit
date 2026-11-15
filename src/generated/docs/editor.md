@@ -38,12 +38,13 @@ extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/loca
 
 ## Keyboard
 
-- ⌘B / ⌘I / ⌘U / ⌘⇧X — formatting
+- ⌘B / ⌘I / ⌘U / ⌘⇧S — formatting
 - ⌘K — inline link field
 - ⌘E — code
 - ⌥F10 — focus the format bar
 - / after whitespace or at a block start — insert a block; unmatched commands close the menu
 - @ — search configured sources; # / [[ — dedicated triggers when configured
+- @ type words and Ctrl+Shift+← / → — filter reference results when configured
 - Arrow keys / Tab / Enter / Escape — navigate reference groups, choose or dismiss suggestions
 - Composer Enter — send by default; submitShortcut chooses Enter, Cmd/Ctrl+Enter or none; Shift+Enter — new line
 - Fixed toolbar arrows — move between controls; Tab — leave toolbar
@@ -61,6 +62,7 @@ extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/loca
 | `extraSlashCommands` | `SlashCommand[]` |  |  |
 | `inputRules` | `boolean` |  | Override the profile's Markdown typing rules. |
 | `isDisabled` | `boolean` |  | Disable editing and submission while retaining the textbox for assistive technology. |
+| `menuPlacement` | `"auto" \| "top" \| "bottom"` | `"auto"` |  |
 | `onChange` | `((value: { json: RichDoc; markdown: string; }) => void)` |  |  |
 | `onPaste` | `((event: ClipboardEvent) => boolean \| void)` |  | Return true or preventDefault to handle paste; otherwise the profile policy runs. |
 | `onSubmit` | `((event: KeyboardEvent) => void)` |  | Keyboard submission receives the original key event, including shiftKey. |
@@ -70,6 +72,7 @@ extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/loca
 | `profile` | `EditorProfileInput` |  | Built-in channel or custom allowlists. Omit for the complete editor vocabulary. |
 | `readOnly` | `boolean` |  |  |
 | `resolveMediaSrc` | `MediaSrcResolver` |  | Overrides the provider's display resolver without changing saved media identities. |
+| `slashCommands` | `boolean` | `true` | Keep the built-in formatting / menu in editors that use it. |
 | `sources` | `ReferenceSource<unknown>[]` |  | Extends EditorProvider sources, overriding an existing source with the same id. |
 | `submitOnModEnter` | `boolean` |  | Legacy option: also submit on Cmd/Ctrl+Enter. submitShortcut takes precedence. Default false. |
 | `submitShortcut` | `"enter" \| "mod-enter" \| "none"` |  | Explicit composer shortcut. Shift+Enter always inserts a newline; Mod+Shift+Enter also submits in mod-enter mode. |
@@ -77,6 +80,7 @@ extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/loca
 | `textboxAttributes` | `Record<string, string>` |  | Extra DOM attributes on the textbox; Kit owns role, label, multiline and disabled state. |
 | `textboxClassName` | `string` |  | Applied to the contenteditable textbox; className continues to style the surface. |
 | `toolbar` | `boolean` |  | Show a fixed, keyboard-accessible formatting toolbar. Default false. |
+| `triggerMenus` | `Record<string, ReferenceTriggerMenu>` |  | Menu copy and optional type filters, keyed by trigger character. |
 | `value` | `RichDoc` |  |  |
 | `variant` | `"inline" \| "document" \| "composer"` |  |  |
 
@@ -103,6 +107,15 @@ const usersSource: ReferenceSource = {
   href: (item) => `/people/${item.id}`,
 };
 <Editor aria-label="Description" sources={[usersSource, docsSource, issuesSource, projectsSource]} />
+```
+
+### Composer triggers
+
+A Rev-style composer with typed @ filters, $ agents and / skills. Slash formatting is disabled only here.
+
+```tsx
+import { EditorComposer } from "@revido-llc/kit/editor";
+<EditorComposer aria-label="Rev message" menuPlacement="auto" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ "@": { label: "People and records", filters }, "$": { label: "Agents" }, "/": { label: "Skills" } }} />
 ```
 
 ### Per-project setup
@@ -434,6 +447,10 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
           "search": {
             "$ref": "#/definitions/shared3"
           },
+          "canOpen": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Override the menu's opening rule for this source."
+          },
           "renderItem": {
             "$ref": "#/definitions/shared3"
           },
@@ -455,6 +472,92 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
         "additionalProperties": false
       },
       "description": "Extends EditorProvider sources, overriding an existing source with the same id."
+    },
+    "triggerMenus": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "loadingLabel": {
+            "type": "string"
+          },
+          "errorLabel": {
+            "type": "string"
+          },
+          "emptyAction": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label"
+            ],
+            "additionalProperties": false,
+            "description": "A selectable row for an empty catalogue, such as an admin setup link."
+          },
+          "footer": {
+            "x-kit": "node"
+          },
+          "filters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "sourceIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Source ids included in this filter. An aggregate source receives these as ctx.types."
+                },
+                "typeWords": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "sourceIds"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Menu copy and optional type filters, keyed by trigger character."
+    },
+    "menuPlacement": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "top",
+        "bottom"
+      ],
+      "default": "auto"
+    },
+    "slashCommands": {
+      "type": "boolean",
+      "description": "Keep the built-in formatting / menu in editors that use it.",
+      "default": true
     },
     "commentAnchors": {
       "type": "object",
@@ -3720,10 +3823,12 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - `onChange.payload.json.content[].marks[].attrs.*` — unknown has no JSON value contract.
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
+- `triggerMenus.*.emptyAction.onAction` — Event handlers are not settable props; use component events/actions with an app binding.
 - `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
 - `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onUploadImage.file` — File is a runtime object, not a JSON object.

@@ -1,0 +1,230 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import type { Editor as TiptapEditor } from "@tiptap/core";
+import { Fragment, Slice } from "@tiptap/pm/model";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { Editor } from "./editor";
+import type { EditorProps, ReferenceSource, ReferenceTriggerMenu } from "./types";
+import { suggestionLayout } from "./suggestion-menu";
+
+beforeAll(() => {
+  const rect = () => new DOMRect(120, 600, 1, 24);
+  Range.prototype.getBoundingClientRect = rect;
+  Range.prototype.getClientRects = () => [rect()] as unknown as DOMRectList;
+  document.elementFromPoint ??= () => document.body;
+  window.scrollBy = () => {};
+});
+afterEach(() => { cleanup(); vi.useRealTimers(); });
+const filters = [
+  { id: "people", label: "People", sourceIds: ["person"], typeWords: ["person", "people"] },
+  { id: "clients", label: "Clients", sourceIds: ["client"], typeWords: ["client", "clients"] },
+  { id: "projects", label: "Projects", sourceIds: ["project"], typeWords: ["project", "projects"] },
+  { id: "deals", label: "Deals", sourceIds: ["deal"], typeWords: ["deal", "deals"] },
+  { id: "proposals", label: "Proposals", sourceIds: ["proposal"], typeWords: ["proposal", "proposals"] },
+  { id: "work", label: "Work", sourceIds: ["task", "feature"], typeWords: ["work", "task", "tasks", "feature", "features"] },
+  { id: "meetings", label: "Meetings", sourceIds: ["meeting"], typeWords: ["meeting", "meetings"] },
+  { id: "docs", label: "Docs", sourceIds: ["doc"], typeWords: ["doc", "docs"] },
+];
+const menus: Record<string, ReferenceTriggerMenu> = {
+  "@": { label: "People and records", filters },
+  "$": { label: "Agents", loadingLabel: "Loading agents…", errorLabel: "Couldn't load agents. Try again." },
+  "/": { label: "Skills", loadingLabel: "Loading skills…", errorLabel: "Couldn't load skills. Try again." },
+};
+const sources: ReferenceSource[] = [
+  { id: "person", label: "People", search: async (query) => "ana".includes(query.toLowerCase()) ? [{ id: "ana", label: "Ana" }] : [] },
+  { id: "deal", label: "Deals", search: async (query) => "acme retainer".includes(query.toLowerCase()) ? [{ id: "retainer", label: "Acme retainer" }] : [] },
+  { id: "doc", label: "Docs", search: async (query) => "deal room".includes(query.toLowerCase()) ? [{ id: "room", label: "Deal Room" }] : [] },
+  { id: "agent", label: "Agents", trigger: "$", search: async (query) => "developer advocate".includes(query.toLowerCase()) ? [{ id: "dev", label: "Developer advocate" }] : [] },
+  { id: "skill", label: "Skills", trigger: "/", search: async (query) => "fibonacci sizing".includes(query.toLowerCase()) ? [{ id: "fib", label: "Fibonacci sizing" }] : [] },
+];
+function textbox() { return screen.getByRole("textbox", { name: "Message" }); }
+function editor() { return (textbox() as HTMLElement & { editor: TiptapEditor }).editor; }
+function type(value: string) { act(() => { const e = editor(); e.view.focus(); e.view.dispatch(e.state.tr.insertText(value)); }); }
+function key(value: string, more: Record<string, unknown> = {}) { fireEvent.keyDown(textbox(), { key: value, ...more }); }
+function setup(extra: Partial<EditorProps> = {}) {
+  const onSubmit = vi.fn();
+  render(<Editor {...{ "aria-label": "Message", variant: "composer", slashCommands: false, sources, triggerMenus: menus, onSubmit, ...extra }} />);
+  return onSubmit;
+}
+
+describe("composer triggers", () => {
+  it.each([["@", "People and records"], ["$", "Agents"], ["/", "Skills"]])("opens %s with its own heading and no initial highlight", async (trigger, label) => {
+    const submit = setup(); type(trigger);
+    await screen.findByRole("listbox", { name: label });
+    await screen.findAllByRole("option");
+    expect(textbox()).not.toHaveAttribute("aria-activedescendant");
+    key("Enter");
+    expect(submit).not.toHaveBeenCalled();
+    expect(screen.getByText("Pick an option, or press Escape to send as text")).toBeInTheDocument();
+    key("ArrowDown");
+    expect(textbox()).toHaveAttribute("aria-activedescendant");
+    const active = document.getElementById(textbox().getAttribute("aria-activedescendant")!);
+    expect(active).toHaveClass("bg-background-hover");
+    expect(active?.querySelector('[data-slot="option-selection"]')).toBeNull();
+  });
+  it("keeps @ filters fixed, changes them by click and Ctrl+Shift+arrows, and clears the highlight", async () => {
+    setup(); type("@acme");
+    await screen.findByRole("option", { name: "Acme retainer" });
+    expect(screen.getByRole("group", { name: "Filter by type" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /^(All|People|Clients|Projects|Deals|Proposals|Work|Meetings|Docs)$/ })).toHaveLength(9);
+    key("ArrowDown");
+    fireEvent.click(screen.getByRole("button", { name: "Deals" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Deals" })).toHaveAttribute("aria-pressed", "true"));
+    expect(textbox()).not.toHaveAttribute("aria-activedescendant");
+    expect(editor().getText()).toBe("@acme");
+    key("Enter");
+    expect(screen.getByText("Pick an option, or press Escape to send as text")).toBeInTheDocument();
+    key("ArrowRight", { ctrlKey: true, shiftKey: true });
+    await waitFor(() => expect(screen.getByRole("button", { name: "Proposals" })).toHaveAttribute("aria-pressed", "true"));
+  });
+  it("uses the type word and falls back to All for Deal Room", async () => {
+    setup(); type("@deal acme");
+    await screen.findByRole("option", { name: "Acme retainer" });
+    expect(screen.getByRole("button", { name: "Deals" })).toHaveAttribute("aria-pressed", "true");
+    expect(textbox()).not.toHaveAttribute("aria-activedescendant");
+    key("ArrowDown"); key("Enter");
+    expect(editor().getJSON().content?.[0]?.content?.[0]).toMatchObject({ type: "reference", attrs: { type: "deal", id: "retainer" } });
+  });
+  it("falls back from a type word to All when a name begins with that word", async () => {
+    setup(); type("@deal room");
+    await screen.findByRole("option", { name: "Deal Room" });
+    expect(screen.getByRole("button", { name: "All" })).toHaveAttribute("aria-pressed", "true");
+    expect(textbox()).not.toHaveAttribute("aria-activedescendant");
+  });
+  it("Backspace over the type-word space restores All", async () => {
+    setup(); type("@deal ");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Deals" })).toHaveAttribute("aria-pressed", "true"));
+    act(() => { const e = editor(); e.view.dispatch(e.state.tr.delete(e.state.selection.from - 1, e.state.selection.from)); });
+    await waitFor(() => expect(screen.getByRole("button", { name: "All" })).toHaveAttribute("aria-pressed", "true"));
+    expect(editor().getText()).toBe("@deal");
+  });
+  it("closes a typed no-match, then Enter submits the unchanged text", async () => {
+    const submit = setup(); type("@zzq");
+    await waitFor(() => expect(screen.queryByRole("listbox", { name: "People and records" })).toBeNull());
+    expect(screen.getByRole("status")).toHaveTextContent("No matches");
+    key("Enter"); expect(submit).toHaveBeenCalledOnce(); expect(editor().getText()).toBe("@zzq");
+  });
+  it.each(["budget $20", "/dash/admin", "and/or", "rod@revido.io", "/2026"])("sends ordinary text %s on Enter", async (value) => {
+    const submit = setup(); type(value);
+    await new Promise((resolve) => setTimeout(resolve, 180));
+    expect(screen.queryByRole("listbox")).toBeNull();
+    key("Enter"); expect(submit).toHaveBeenCalledOnce();
+    expect(editor().getText()).toBe(value);
+  });
+  it.each(["/admin", "/dash"])("keeps a matching skill menu open for path-like text %s until Escape", async (value) => {
+    const submit = setup({ sources: [{ id: "skill", label: "Skills", trigger: "/", search: async () => [{ id: "admin", label: "Admin skill", description: "Used for admin paths" }] }] });
+    type(value);
+    await screen.findByRole("option", { name: "Admin skill, Used for admin paths" });
+    key("Enter"); expect(submit).not.toHaveBeenCalled();
+    expect(screen.getByText("Pick an option, or press Escape to send as text")).toBeInTheDocument();
+    key("Escape"); key("Enter"); expect(submit).toHaveBeenCalledOnce();
+    expect(editor().getText()).toBe(value);
+  });
+  it("keeps a bare $ after prose open until Escape", async () => {
+    const submit = setup(); type("costs in $");
+    await screen.findByRole("option", { name: "Developer advocate" });
+    key("Enter"); expect(submit).not.toHaveBeenCalled();
+    key("Escape"); key("Enter"); expect(submit).toHaveBeenCalledOnce();
+  });
+  it("blocks Enter inside debounce, then sends after a settled no-match", async () => {
+    const submit = setup(); type("@sa");
+    key("Enter"); expect(submit).not.toHaveBeenCalled();
+    expect(screen.getByText("Pick an option, or press Escape to send as text")).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("listbox", { name: "People and records" })).toBeNull());
+    key("Enter"); expect(submit).toHaveBeenCalledOnce();
+  });
+  it.each([["$dev", "Agents", "agent", "dev"], ["/fib", "Skills", "skill", "fib"]])("picks %s only after an arrow key", async (value, label, kind, id) => {
+    const submit = setup(); type(value);
+    await screen.findByRole("listbox", { name: label });
+    await screen.findAllByRole("option");
+    key("Enter"); expect(submit).not.toHaveBeenCalled();
+    key("ArrowDown"); key("Enter");
+    expect(editor().getJSON().content?.[0]?.content?.[0]).toMatchObject({ type: "reference", attrs: { type: kind, id } });
+  });
+  it("keeps a chosen filter's no-match open with T40 and blocks Enter", async () => {
+    const submit = setup(); type("@ana"); await screen.findByRole("option", { name: "Ana" });
+    fireEvent.click(screen.getByRole("button", { name: "Deals" }));
+    await screen.findByText('No deals match "ana"');
+    key("Enter"); expect(submit).not.toHaveBeenCalled();
+    key("Escape"); key("Enter"); expect(submit).toHaveBeenCalledOnce();
+  });
+  it("blocks Enter during the 150 ms search and offers Retry after a failed source", async () => {
+    const submit = setup({ sources: [{ id: "agent", label: "Agents", trigger: "$", search: async () => { throw new Error("offline"); } }] });
+    type("$dev"); key("Enter"); expect(submit).not.toHaveBeenCalled();
+    expect(screen.getByText("Loading agents…")).toBeInTheDocument();
+    await screen.findByRole("option", { name: "Couldn't load agents. Try again." });
+    key("Enter"); expect(submit).not.toHaveBeenCalled();
+    key("ArrowDown"); key("Enter"); expect(submit).not.toHaveBeenCalled();
+  });
+  it.each([["@an", "a", "People and records"], ["$de", "v", "Agents"], ["/fib", "o", "Skills"]])("leaves pasted %s as text even when typing continues", async (pasted, suffix, label) => {
+    setup();
+    act(() => { const e = editor(); e.view.dispatch(e.state.tr.insertText(pasted).setMeta("paste", true)); });
+    expect(screen.queryByRole("listbox", { name: label })).toBeNull();
+    type(suffix); await new Promise((resolve) => setTimeout(resolve, 180));
+    expect(screen.queryByRole("listbox", { name: label })).toBeNull();
+  });
+  it("keeps a trigger pasted in the second paragraph inert after further typing", async () => {
+    setup();
+    act(() => {
+      const e = editor();
+      const paragraph = e.state.schema.nodes.paragraph!;
+      const slice = new Slice(Fragment.fromArray([paragraph.create(null, e.state.schema.text("First line")), paragraph.create(null, e.state.schema.text("/fib"))]), 0, 0);
+      e.view.dispatch(e.state.tr.replaceSelection(slice).setMeta("paste", true));
+      e.commands.focus("end");
+    });
+    type("o");
+    await new Promise((resolve) => setTimeout(resolve, 180));
+    expect(screen.queryByRole("listbox", { name: "Skills" })).toBeNull();
+  });
+  it("does not open a trigger menu during IME composition", () => {
+    setup();
+    act(() => {
+      const e = editor();
+      Object.defineProperty(e.view, "composing", { configurable: true, value: true });
+      e.view.dispatch(e.state.tr.insertText("$dev"));
+      expect(screen.queryByRole("listbox", { name: "Agents" })).toBeNull();
+      Object.defineProperty(e.view, "composing", { configurable: true, value: false });
+    });
+  });
+  it("offers an admin empty action after a bare trigger, while a non-admin empty catalogue closes", async () => {
+    const action = vi.fn();
+    setup({ sources: [{ id: "agent", label: "Agents", trigger: "$", search: async () => [] }], triggerMenus: { ...menus, "$": { ...menus["$"]!, emptyAction: { label: "No agents available in Rev yet · Set up agents", onAction: action } } } });
+    type("$");
+    await screen.findByRole("option", { name: "No agents available in Rev yet · Set up agents" });
+    key("Enter"); expect(action).not.toHaveBeenCalled();
+    key("ArrowDown"); key("Enter"); expect(action).toHaveBeenCalledOnce();
+    cleanup();
+    setup({ sources: [{ id: "agent", label: "Agents", trigger: "$", search: async () => [] }] });
+    type("$");
+    await waitFor(() => expect(screen.queryByRole("listbox", { name: "Agents" })).toBeNull());
+  });
+  it("keeps built-in slash commands by default and disables them on demand", async () => {
+    setup(); type("/hea"); await waitFor(() => expect(screen.queryByRole("listbox", { name: "Insert block" })).toBeNull());
+    cleanup();
+    render(<Editor aria-label="Message" variant="composer" />);
+    type("/hea"); await screen.findByRole("listbox", { name: "Insert block" });
+  });
+});
+
+describe("visible viewport placement", () => {
+  it("honours explicit sides and keeps less than one row of room without a height floor", () => {
+    const caret = { left: 30, top: 20, bottom: 44 };
+    const viewport = { left: 0, top: 0, width: 100, height: 60 };
+    expect(suggestionLayout(caret, viewport, "top")).toMatchObject({ side: "top", height: 12, width: 84 });
+    expect(suggestionLayout(caret, viewport, "bottom")).toMatchObject({ side: "bottom", height: 8, width: 84 });
+    expect(suggestionLayout(caret, viewport, "auto").side).toBe("top");
+  });
+  it.each([
+    [800, 867, 735, 759, "top", 320], [375, 812, 680, 704, "top", 320],
+    [375, 420, 288, 312, "top", 280], [1440, 900, 331, 355, "bottom", 320],
+    [812, 170, 38, 62, "bottom", 100],
+  ] as const)("places a caret at %ix%i and y=%i", (width, height, caretTop, caretBottom, side, menuHeight) => {
+    const layout = suggestionLayout({ left: width - 12, top: caretTop, bottom: caretBottom }, { left: 0, top: 0, width, height }, "auto");
+    expect(layout.side).toBe(side);
+    expect(layout.height).toBe(menuHeight);
+    expect(layout.width).toBe(Math.min(320, width - 16));
+    expect(layout.left).toBeLessThanOrEqual(width - layout.width - 8);
+    expect(layout.top).toBeGreaterThanOrEqual(8);
+    expect(layout.top + layout.height).toBeLessThanOrEqual(height - 8);
+  });
+});

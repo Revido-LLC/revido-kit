@@ -6,7 +6,7 @@ import { NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from "@tip
 import { useSyncExternalStore } from "react";
 import { isSafeRichUrl } from "../codec/schema";
 import { ReferenceChip } from "../reference-chip";
-import type { ReferenceAttrs, ReferenceSource } from "../types";
+import type { ReferenceAttrs, ReferenceSource, ReferenceTriggerMenu } from "../types";
 import type { ReferenceSuggestionGroup, SuggestionBridge, SuggestionItem } from "./suggestions";
 import { suggestionKeyDown } from "./suggestions";
 
@@ -68,7 +68,7 @@ export interface ReferenceSuggestionItem extends SuggestionItem {
 export class ReferenceSearch {
   private controller?: AbortController;
   private timer?: ReturnType<typeof setTimeout>;
-  start(query: string, sources: ReferenceSource[], publish: (groups: ReferenceSuggestionGroup[]) => void) {
+  start(query: string, sources: ReferenceSource[], publish: (groups: ReferenceSuggestionGroup[]) => void, types?: string[]) {
     this.cancel();
     const controller = new AbortController();
     this.controller = controller;
@@ -77,7 +77,7 @@ export class ReferenceSearch {
     this.timer = setTimeout(() => {
       sources.forEach((source, index) => {
         // Defer invocation too: synchronous consumer failures behave like rejected searches.
-        void Promise.resolve().then(() => source.search(query, { signal: controller.signal })).then((results) => {
+        void Promise.resolve().then(() => source.search(query, { signal: controller.signal, ...(types ? { types } : {}) })).then((results) => {
           if (controller.signal.aborted) return;
           const items: ReferenceSuggestionItem[] = results.map((item) => ({
             id: `${encodeURIComponent(source.id)}:${encodeURIComponent(item.id)}`, label: item.label,
@@ -89,7 +89,7 @@ export class ReferenceSearch {
           publish(groups);
         }).catch(() => {
           if (controller.signal.aborted) return;
-          groups = groups.map((group, groupIndex) => groupIndex === index ? { ...group, loading: false, items: [] } : group);
+          groups = groups.map((group, groupIndex) => groupIndex === index ? { ...group, loading: false, error: true, items: [] } : group);
           publish(groups);
         });
       });
@@ -105,8 +105,8 @@ export class ReferenceSearch {
 
 interface ReferenceMatch { trigger: string; query: string; range: Range }
 /** Match configured triggers only at a block boundary or after whitespace. */
-export function findReferenceMatch(state: EditorState, sources: ReferenceSource[]): ReferenceMatch | null {
-  if (!state.selection.empty || state.selection.$from.parent.type.spec.code) return null;
+export function findReferenceMatch(state: EditorState, sources: ReferenceSource[], menus: Record<string, ReferenceTriggerMenu> = {}): ReferenceMatch | null {
+  if (!state.selection.empty || state.selection.$from.parent.type.spec.code || state.selection.$from.marks().some((mark) => mark.type.name === "code")) return null;
   const { $from } = state.selection;
   const text = $from.parent.textBetween(0, $from.parentOffset, "\uFFFC", "\uFFFC");
   const triggers = [...new Set(sources.map((source) => source.trigger ?? "@"))].filter((trigger): trigger is string => Boolean(trigger)).sort((a, b) => b.length - a.length);
@@ -114,31 +114,61 @@ export function findReferenceMatch(state: EditorState, sources: ReferenceSource[
     const index = text.lastIndexOf(trigger);
     if (index < 0 || (index > 0 && !/\s/.test(text[index - 1]!))) continue;
     const query = text.slice(index + trigger.length);
-    if (/\s|\uFFFC/.test(query) || query.includes(trigger)) continue;
+    if (query.includes("\uFFFC")) continue;
+    const typeWords = menus[trigger]?.filters?.flatMap((filter) => filter.typeWords ?? []) ?? [];
+    const typeWord = query.match(/^([^\s]+) ([^\s]*)$/);
+    const allowedSpace = trigger === "@" && typeWord && typeWords.some((word) => word.toLowerCase() === typeWord[1]!.toLowerCase());
+    if ((/\s/.test(query) && !allowedSpace) || query.includes(trigger)) continue;
+    if ((trigger === "$" || trigger === "/") && (query && !/^\p{L}/u.test(query))) continue;
+    if (trigger === "/" && /[/.]/.test(query)) continue;
+    if (sources.filter((source) => (source.trigger ?? "@") === trigger).some((source) => source.canOpen?.(query[0] ?? "") === false)) continue;
     return { trigger, query, range: { from: $from.start() + index, to: $from.pos } };
   }
   return null;
 }
 
-interface ReferencePluginState { match: ReferenceMatch | null; dismissed: number | null }
+interface ReferencePluginState { match: ReferenceMatch | null; dismissed: number | null; pasted: number[] }
 const referenceKey = new PluginKey<ReferencePluginState>("kit-reference");
 
 /** One dynamic registry plugin supports shared @ and dedicated app/project triggers. */
-export function createReferenceSuggestions(options: { bridge: SuggestionBridge; sources: () => ReferenceSource[] }) {
+export function createReferenceSuggestions(options: { bridge: SuggestionBridge; sources: () => ReferenceSource[]; menus?: () => Record<string, ReferenceTriggerMenu> }) {
   return Extension.create({
     name: "kit-reference-search",
     addProseMirrorPlugins() {
       const editor = this.editor;
       const search = new ReferenceSearch();
       let lastSources = options.sources();
+      let activeFilter = "all";
+      let manualFilter = false;
+      let activeStart: number | null = null;
+      let lastQuery = "";
+      let announcement = "";
       return [new Plugin<ReferencePluginState>({
         key: referenceKey,
         state: {
-          init: () => ({ match: null, dismissed: null }),
+          init: () => ({ match: null, dismissed: null, pasted: [] }),
           apply: (transaction, previous, _old, state) => {
-            if (transaction.getMeta(referenceKey)?.dismiss) return { match: null, dismissed: previous.match?.range.from ?? null };
-            const match = editor.isEditable ? findReferenceMatch(state, options.sources()) : null;
-            return { match: match?.range.from === previous.dismissed ? null : match, dismissed: match ? previous.dismissed : null };
+            const pasted = previous.pasted.map((position) => transaction.mapping.mapResult(position)).filter((result) => !result.deleted).map((result) => result.pos);
+            if (transaction.getMeta("paste") || transaction.getMeta("uiEvent") === "paste") {
+              transaction.steps.forEach((step, stepIndex) => {
+                const map = step.getMap();
+                map.forEach((_oldStart, _oldEnd, newStart, newEnd) => {
+                  const remaining = transaction.mapping.slice(stepIndex + 1);
+                  const start = remaining.map(newStart, -1);
+                  const end = remaining.map(newEnd, 1);
+                  state.doc.nodesBetween(start, end, (node, position) => {
+                    if (!node.isText) return;
+                    [...(node.text ?? "").matchAll(/[@$/]/g)].forEach((found) => {
+                      const triggerPosition = position + found.index;
+                      if (triggerPosition >= start && triggerPosition < end) pasted.push(triggerPosition);
+                    });
+                  });
+                });
+              });
+            }
+            if (transaction.getMeta(referenceKey)?.dismiss) return { match: null, dismissed: previous.match?.range.from ?? null, pasted };
+            const match = editor.isEditable ? findReferenceMatch(state, options.sources(), options.menus?.()) : null;
+            return { match: match?.range.from === previous.dismissed || (match && pasted.includes(match.range.from)) ? null : match, dismissed: match ? previous.dismissed : null, pasted };
           },
         },
         props: { handleKeyDown: (_, event) => options.bridge.current?.kind === "reference" ? suggestionKeyDown(options.bridge, event) : false },
@@ -155,30 +185,70 @@ export function createReferenceSuggestions(options: { bridge: SuggestionBridge; 
               if (options.bridge.current?.kind === "reference") options.bridge.publish(null);
               return;
             }
+            if (view.composing) return;
+            if (activeStart !== match.range.from) { activeStart = match.range.from; activeFilter = "all"; manualFilter = false; lastQuery = ""; }
+            const menu = options.menus?.()[match.trigger];
+            const filters = menu?.filters ?? [];
+            const word = match.query.match(/^([^\s]+) ([^\s]*)$/);
+            const wordFilter = word && filters.find((filter) => filter.typeWords?.some((entry) => entry.toLowerCase() === word[1]!.toLowerCase()));
+            if (manualFilter && /^\S+ $/.test(lastQuery) && match.query === lastQuery.slice(0, -1)) { manualFilter = false; activeFilter = "all"; }
+            if (!manualFilter && activeFilter !== (wordFilter?.id ?? "all")) { activeFilter = wordFilter?.id ?? "all"; options.bridge.publish(null); }
+            lastQuery = match.query;
             const dismiss = () => {
               search.cancel();
               options.bridge.publish(null);
               view.dispatch(view.state.tr.setMeta(referenceKey, { dismiss: true }));
             };
-            search.start(match.query, sources.filter((source) => (source.trigger ?? "@") === match.trigger), (groups) => {
+            const runSearch = (filterId = activeFilter, fallback = false) => {
+            const selected = filters.find((filter) => filter.id === filterId);
+            const query = wordFilter && filterId === wordFilter.id && !manualFilter ? word![2]! : match.query;
+            const matchingSources = sources.filter((source) => (source.trigger ?? "@") === match.trigger && (!selected || selected.sourceIds.includes(source.id) || sources.filter((entry) => (entry.trigger ?? "@") === match.trigger).length === 1));
+            search.start(query, matchingSources, (groups) => {
               const items = groups.flatMap((group) => group.items) as ReferenceSuggestionItem[];
-              const selectedId = options.bridge.current?.kind === "reference" ? options.bridge.current.items[options.bridge.current.index]?.id : undefined;
-              const index = Math.max(0, items.findIndex((item) => item.id === selectedId));
-              options.bridge.publish({ editor, kind: "reference", groups, items, index,
-                loading: groups.some((group) => group.loading),
+              const loading = groups.some((group) => group.loading);
+              const error = groups.some((group) => group.error);
+              if (!loading && !error && !items.length && wordFilter && filterId === wordFilter.id && !manualFilter && !fallback) {
+                activeFilter = "all";
+                runSearch("all", true);
+                return;
+              }
+              if (!loading && !error && !items.length && !manualFilter && !menu?.emptyAction) {
+                announcement = "No matches";
+                options.bridge.announce?.(announcement);
+                options.bridge.publish(null);
+                return;
+              }
+              const errorText = menu?.errorLabel ?? (match.trigger === "$" ? "Couldn't load agents. Try again." : match.trigger === "/" ? "Couldn't load skills. Try again." : "Couldn't search. Try again.");
+              const extra = error ? { id: "__retry", label: errorText } : !loading && !items.length && menu?.emptyAction && !match.query && !manualFilter ? { id: "__empty", label: menu.emptyAction.label } : null;
+              const visibleItems = extra ? [...items, extra] : items;
+              const selectedId = options.bridge.current?.kind === "reference" && options.bridge.current.trigger === match.trigger ? options.bridge.current.items[options.bridge.current.index]?.id : undefined;
+              const index = selectedId ? visibleItems.findIndex((item) => item.id === selectedId) : -1;
+              if (!loading) announcement = `${manualFilter ? `${filters.find((entry) => entry.id === filterId)?.label ?? "All"}: ` : ""}${items.length} ${items.length === 1 ? "result" : "results"}`;
+              options.bridge.publish({ editor, kind: "reference", trigger: match.trigger, query: match.query, groups, items: visibleItems, index,
+                loading, label: menu?.label ?? (match.trigger === "$" ? "Agents" : match.trigger === "/" ? "Skills" : "References"),
+                loadingLabel: menu?.loadingLabel ?? (match.trigger === "$" ? "Loading agents…" : match.trigger === "/" ? "Loading skills…" : "Searching…"),
+                errorLabel: errorText, emptyAction: menu?.emptyAction, footer: menu?.footer,
+                filters, filterId: activeFilter, noMatch: !loading && !error && !items.length && manualFilter,
+                announcement, announce: (message) => { announcement = message; if (options.bridge.current) options.bridge.publish({ ...options.bridge.current, announcement: message });
+                  setTimeout(() => { if (options.bridge.current?.announcement === message) options.bridge.publish({ ...options.bridge.current, announcement: "" }); }, 3000); },
+                setFilter: (id) => { activeFilter = id; manualFilter = true; announcement = ""; options.bridge.publish(null); runSearch(id); },
                 rect: () => {
                   const rect = view.coordsAtPos(match.range.to);
                   return new DOMRect(rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top);
                 },
                 dismiss,
                 choose: (itemIndex) => {
-                  const item = items[itemIndex];
+                  const item = visibleItems[itemIndex];
                   if (!item) return;
+                  if (item.id === "__retry") { runSearch(filterId); return; }
+                  if (item.id === "__empty") { menu?.emptyAction?.onAction(); return; }
                   dismiss();
-                  editor.chain().focus().insertContentAt(match.range, [{ type: "reference", attrs: item.attrs }, { type: "text", text: " " }]).run();
+                  editor.chain().focus().insertContentAt(match.range, [{ type: "reference", attrs: (item as ReferenceSuggestionItem).attrs }, { type: "text", text: " " }]).run();
                 },
               });
-            });
+            }, selected?.sourceIds);
+            };
+            runSearch();
           },
           destroy: () => { search.cancel(); if (options.bridge.current?.kind === "reference") options.bridge.publish(null); },
         }),

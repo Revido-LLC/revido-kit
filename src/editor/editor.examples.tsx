@@ -292,12 +292,13 @@ const editorExamples = defineExamples(
       "Persisting private signed URLs or local previews: upload callbacks return a durable src, with an optional signed displaySrc for immediate preview.",
     ],
     keyboard: [
-      "⌘B / ⌘I / ⌘U / ⌘⇧X — formatting",
+      "⌘B / ⌘I / ⌘U / ⌘⇧S — formatting",
       "⌘K — inline link field",
       "⌘E — code",
       "⌥F10 — focus the format bar",
       "/ after whitespace or at a block start — insert a block; unmatched commands close the menu",
       "@ — search configured sources; # / [[ — dedicated triggers when configured",
+      "@ type words and Ctrl+Shift+← / → — filter reference results when configured",
       "Arrow keys / Tab / Enter / Escape — navigate reference groups, choose or dismiss suggestions",
       "Composer Enter — send by default; submitShortcut chooses Enter, Cmd/Ctrl+Enter or none; Shift+Enter — new line",
       "Fixed toolbar arrows — move between controls; Tab — leave toolbar",
@@ -349,6 +350,31 @@ const editorExamples = defineExamples(
         </div>
       ),
       code: 'import { Editor, type ReferenceSource } from "@revido-llc/kit/editor";\nconst usersSource: ReferenceSource = {\n  id: "user", label: "People",\n  search: (query, { signal }) => api.searchPeople(query, { signal }),\n  renderItem: (item) => <PersonRow person={item} />,\n  renderChip: (item) => <PersonChip name={item.label} />,\n  href: (item) => `/people/${item.id}`,\n};\n<Editor aria-label="Description" sources={[usersSource, docsSource, issuesSource, projectsSource]} />',
+    },
+    {
+      name: "Composer triggers",
+      description: "A Rev-style composer with typed @ filters, $ agents and / skills. Slash formatting is disabled only here.",
+      render: () => <EditorComposer aria-label="Rev message" menuPlacement="auto" slashCommands={false} placeholder="Ask Rev… @ $ /" sources={[
+        { ...usersSource, id: "person" },
+        { ...docsSource, id: "doc" },
+        { id: "deal", label: "Deals", search: searchFixture([{ id: "acme", label: "Acme retainer", description: "Proposal sent" }]) },
+        { id: "agent", label: "Agents", trigger: "$", search: searchFixture([{ id: "developer", label: "Developer advocate", description: "Rev agent · Delivery risk and effort" }]) },
+        { id: "skill", label: "Skills", trigger: "/", search: searchFixture([{ id: "fibonacci", label: "Fibonacci sizing", description: "Skill · Size features" }]) },
+      ]} triggerMenus={{
+        "@": { label: "People and records", filters: [
+          { id: "people", label: "People", sourceIds: ["person"], typeWords: ["person", "people"] },
+          { id: "clients", label: "Clients", sourceIds: ["client"], typeWords: ["client", "clients"] },
+          { id: "projects", label: "Projects", sourceIds: ["project"], typeWords: ["project", "projects"] },
+          { id: "deals", label: "Deals", sourceIds: ["deal"], typeWords: ["deal", "deals"] },
+          { id: "proposals", label: "Proposals", sourceIds: ["proposal"], typeWords: ["proposal", "proposals"] },
+          { id: "work", label: "Work", sourceIds: ["task", "feature"], typeWords: ["work", "task", "tasks", "feature", "features"] },
+          { id: "meetings", label: "Meetings", sourceIds: ["meeting"], typeWords: ["meeting", "meetings"] },
+          { id: "docs", label: "Docs", sourceIds: ["doc"], typeWords: ["doc", "docs"] },
+        ] },
+        "$": { label: "Agents", loadingLabel: "Loading agents…", errorLabel: "Couldn't load agents. Try again." },
+        "/": { label: "Skills", loadingLabel: "Loading skills…", errorLabel: "Couldn't load skills. Try again.", footer: <div className="px-2 py-1 text-xs text-foreground-tertiary">To format, select text.</div> },
+      }} />,
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Rev message" menuPlacement="auto" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ "@": { label: "People and records", filters }, "$": { label: "Agents" }, "/": { label: "Skills" } }} />',
     },
     {
       name: "Per-project setup",

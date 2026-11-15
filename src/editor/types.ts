@@ -28,11 +28,29 @@ export interface ReferenceSource<T = unknown> {
   /** `false`: never offered in a menu; the source only resolves chips already saved with its id (for example a renamed type). */
   trigger?: string | false;
   icon?: ReactNode;
-  search: (query: string, ctx: { signal: AbortSignal }) => Promise<ReferenceItem<T>[]>;
+  search: (query: string, ctx: { signal: AbortSignal; types?: string[] }) => Promise<ReferenceItem<T>[]>;
+  /** Override the menu's opening rule for this source. */
+  canOpen?: (nextChar: string) => boolean;
   renderItem?(item: ReferenceItem<T>): ReactNode;
   renderChip?: (item: ReferenceAttrs) => ReactNode;
   href?: (item: ReferenceAttrs) => string | undefined;
   toMarkdown?: (item: ReferenceAttrs) => string;
+}
+export interface ReferenceFilter {
+  id: string;
+  label: string;
+  /** Source ids included in this filter. An aggregate source receives these as ctx.types. */
+  sourceIds: string[];
+  typeWords?: string[];
+}
+export interface ReferenceTriggerMenu {
+  label: string;
+  loadingLabel?: string;
+  errorLabel?: string;
+  /** A selectable row for an empty catalogue, such as an admin setup link. */
+  emptyAction?: { label: string; onAction: () => void };
+  footer?: ReactNode;
+  filters?: ReferenceFilter[];
 }
 /** A remotely stored inline image or uploaded video; local preview URLs are never saved. */
 export interface UploadedMedia {
@@ -81,6 +99,12 @@ export interface EditorProps {
   templateHeadings?: readonly TemplateHeading[] | null;
   /** Extends EditorProvider sources, overriding an existing source with the same id. */
   sources?: ReferenceSource[];
+  /** Menu copy and optional type filters, keyed by trigger character. */
+  triggerMenus?: Record<string, ReferenceTriggerMenu>;
+  /** @default "auto" */
+  menuPlacement?: "auto" | "top" | "bottom";
+  /** Keep the built-in formatting / menu in editors that use it. @default true */
+  slashCommands?: boolean;
   commentAnchors?: {
     anchors: { id: string; from: number; to: number }[];
     onCommentSelection?: (anchor: {

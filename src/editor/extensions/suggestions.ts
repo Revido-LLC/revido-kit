@@ -22,6 +22,7 @@ export interface ReferenceSuggestionGroup {
   label: string;
   icon?: ReactNode;
   loading: boolean;
+  error?: boolean;
   items: SuggestionItem[];
 }
 export interface SuggestionMenuState {
@@ -34,10 +35,24 @@ export interface SuggestionMenuState {
   dismiss: () => void;
   groups?: ReferenceSuggestionGroup[];
   loading?: boolean;
+  trigger?: string;
+  query?: string;
+  label?: string;
+  loadingLabel?: string;
+  errorLabel?: string;
+  emptyAction?: { label: string; onAction: () => void };
+  footer?: ReactNode;
+  filters?: { id: string; label: string; sourceIds: string[]; typeWords?: string[] }[];
+  filterId?: string;
+  setFilter?: (id: string) => void;
+  announcement?: string;
+  announce?: (message: string) => void;
+  noMatch?: boolean;
 }
 export interface SuggestionBridge {
   current: SuggestionMenuState | null;
   publish: (state: SuggestionMenuState | null) => void;
+  announce?: (message: string) => void;
 }
 /** The editor keeps DOM focus; ListBox exposes the highlighted result via aria-activedescendant. */
 export function suggestionKeyDown(
@@ -53,24 +68,32 @@ export function suggestionKeyDown(
   if (event.key === "ArrowDown" || event.key === "ArrowUp") {
     const count = state.items.length;
     const index = count
-      ? (state.index + (event.key === "ArrowDown" ? 1 : count - 1)) % count
-      : 0;
+      ? state.index < 0 ? (event.key === "ArrowDown" ? 0 : count - 1) : (state.index + (event.key === "ArrowDown" ? 1 : count - 1)) % count
+      : -1;
     bridge.publish({ ...state, index });
     return true;
   }
-  if (event.key === "Tab" && state.kind === "reference") {
+  if (event.key === "Tab" && state.kind === "reference" && (!state.trigger || state.trigger === "@")) {
     const starts = state.items.flatMap((item, index) =>
       index === 0 || item.sourceId !== state.items[index - 1]?.sourceId ? [index] : []
     );
     const current = starts.reduce((last, index, groupIndex) => index <= state.index ? groupIndex : last, 0);
     const index = starts.length
-      ? starts[(current + (event.shiftKey ? starts.length - 1 : 1)) % starts.length]!
-      : 0;
+      ? state.index < 0 ? starts[event.shiftKey ? starts.length - 1 : 0]! : starts[(current + (event.shiftKey ? starts.length - 1 : 1)) % starts.length]!
+      : -1;
     bridge.publish({ ...state, index });
     return true;
   }
+  if (state.kind === "reference" && state.trigger === "@" && event.ctrlKey && event.shiftKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+    const filters = [{ id: "all" }, ...(state.filters ?? [])];
+    const current = filters.findIndex((filter) => filter.id === (state.filterId ?? "all"));
+    const next = (current + (event.key === "ArrowRight" ? 1 : filters.length - 1)) % filters.length;
+    state.setFilter?.(filters[next]!.id);
+    return true;
+  }
   if (event.key === "Enter") {
-    if (state.items.length) state.choose(state.index);
+    if (state.index >= 0) state.choose(state.index);
+    else state.announce?.("Pick an option, or press Escape to send as text");
     return true;
   }
   return false;
@@ -116,7 +139,7 @@ export function createSuggestion<T extends SuggestionItem>(options: {
           editor: props.editor,
           kind: options.kind,
           items: props.items,
-          index: 0,
+          index: -1,
           rect: props.clientRect,
           choose,
           dismiss: () => {

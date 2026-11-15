@@ -328,6 +328,8 @@ describe("EditorComposer submitShortcut", () => {
     await screen.findByRole("option", { name: "Quote" });
     fireEvent.keyDown(textbox(), { key: "Enter" });
     expect(onSubmit).not.toHaveBeenCalled();
+    fireEvent.keyDown(textbox(), { key: "ArrowDown" });
+    fireEvent.keyDown(textbox(), { key: "Enter" });
     expect(textbox().querySelector("blockquote")).toBeInTheDocument();
   });
 });

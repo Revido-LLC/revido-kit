@@ -6707,6 +6707,10 @@
               "search": {
                 "$ref": "#/definitions/shared3"
               },
+              "canOpen": {
+                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "description": "Override the menu's opening rule for this source."
+              },
               "renderItem": {
                 "$ref": "#/definitions/shared3"
               },
@@ -6728,6 +6732,92 @@
             "additionalProperties": false
           },
           "description": "Extends EditorProvider sources, overriding an existing source with the same id."
+        },
+        "triggerMenus": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "loadingLabel": {
+                "type": "string"
+              },
+              "errorLabel": {
+                "type": "string"
+              },
+              "emptyAction": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label"
+                ],
+                "additionalProperties": false,
+                "description": "A selectable row for an empty catalogue, such as an admin setup link."
+              },
+              "footer": {
+                "x-kit": "node"
+              },
+              "filters": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "sourceIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Source ids included in this filter. An aggregate source receives these as ctx.types."
+                    },
+                    "typeWords": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "label",
+                    "sourceIds"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Menu copy and optional type filters, keyed by trigger character."
+        },
+        "menuPlacement": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "top",
+            "bottom"
+          ],
+          "default": "auto"
+        },
+        "slashCommands": {
+          "type": "boolean",
+          "description": "Keep the built-in formatting / menu in editors that use it.",
+          "default": true
         },
         "commentAnchors": {
           "type": "object",
@@ -7913,6 +8003,10 @@
               "search": {
                 "$ref": "#/definitions/shared3"
               },
+              "canOpen": {
+                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "description": "Override the menu's opening rule for this source."
+              },
               "renderItem": {
                 "$ref": "#/definitions/shared3"
               },
@@ -7934,6 +8028,92 @@
             "additionalProperties": false
           },
           "description": "Extends EditorProvider sources, overriding an existing source with the same id."
+        },
+        "triggerMenus": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "loadingLabel": {
+                "type": "string"
+              },
+              "errorLabel": {
+                "type": "string"
+              },
+              "emptyAction": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label"
+                ],
+                "additionalProperties": false,
+                "description": "A selectable row for an empty catalogue, such as an admin setup link."
+              },
+              "footer": {
+                "x-kit": "node"
+              },
+              "filters": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "sourceIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Source ids included in this filter. An aggregate source receives these as ctx.types."
+                    },
+                    "typeWords": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "label",
+                    "sourceIds"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Menu copy and optional type filters, keyed by trigger character."
+        },
+        "menuPlacement": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "top",
+            "bottom"
+          ],
+          "default": "auto"
+        },
+        "slashCommands": {
+          "type": "boolean",
+          "description": "Keep the built-in formatting / menu in editors that use it.",
+          "default": true
         },
         "commentAnchors": {
           "type": "object",
@@ -8852,6 +9032,10 @@
               "search": {
                 "$ref": "#/definitions/shared1"
               },
+              "canOpen": {
+                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "description": "Override the menu's opening rule for this source."
+              },
               "renderItem": {
                 "$ref": "#/definitions/shared1"
               },
@@ -8991,6 +9175,10 @@
               },
               "search": {
                 "$ref": "#/definitions/shared3"
+              },
+              "canOpen": {
+                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+                "description": "Override the menu's opening rule for this source."
               },
               "renderItem": {
                 "$ref": "#/definitions/shared3"

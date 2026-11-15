@@ -1,40 +1,26 @@
 "use client";
 
-import { useKitMessages } from "../providers/kit-messages";
-import { SuggestionMenu } from "./suggestion-menu";
+import { SuggestionMenu, type MenuPlacement } from "./suggestion-menu";
 import type { SuggestionMenuState } from "./extensions/suggestions";
 import { SelectItem, SelectSection } from "../components/select/select";
-import { Skeleton } from "../components/skeleton/skeleton";
-/** Reference results keep app-defined groups visible while loading; a group with no results is left out. */
-export function ReferenceMenu({
-  state,
-  optionPrefix,
-}: {
+import { cn } from "../lib/cn";
+
+/** Keeps app-defined source groups, while the trigger chooses its own heading and states. */
+export function ReferenceMenu({ state, optionPrefix, placement = "auto" }: {
   state: SuggestionMenuState;
   optionPrefix: string;
+  placement?: MenuPlacement;
 }) {
-  const t = useKitMessages();
-  return (
-    <SuggestionMenu
-      state={state}
-      label={t("References")}
-      optionPrefix={optionPrefix}
-    >
-      {(state.groups ?? []).filter((group) => group.loading || group.items.length).map((group) => <SelectSection key={group.id} id={group.id} title={<span className="flex items-center gap-2">{group.icon ? <span aria-hidden className="flex shrink-0 [&_svg]:size-4">{group.icon}</span> : null}{group.label}</span>}>
-        {group.items.map((item) => {
-          const index = state.items.indexOf(item);
-          const descriptionId = `${optionPrefix}-${index}-description`;
-          return <SelectItem key={item.id} id={item.id} textValue={item.label}
-            description={item.description ? <span id={descriptionId}>{item.description}</span> : undefined}
-            render={(props) => "href" in props ? <a {...props} aria-describedby={item.description ? descriptionId : undefined} /> : <div {...props} aria-describedby={item.description ? descriptionId : undefined} />}
-            leading={item.leading ?? (!item.render && item.icon ? { kind: "icon", icon: item.icon } : undefined)} className={index === state.index ? "bg-background-hover" : undefined}>
-            <span id={`${optionPrefix}-${index}`}>{item.render ?? item.label}</span>
-          </SelectItem>;
-        })}
-        {group.loading ? <SelectItem key={`${group.id}:loading`} id={`${group.id}:loading`} textValue={t("Loading {label}", { label: group.label })} isDisabled>
-          <span className="sr-only">{t("Loading {label}", { label: group.label })}</span><Skeleton className="my-1 h-4 w-full" />
-        </SelectItem> : null}
-      </SelectSection>)}
-    </SuggestionMenu>
-  );
+  return <SuggestionMenu state={state} label={state.label ?? "References"} optionPrefix={optionPrefix} placement={placement}>
+    {(state.groups ?? []).filter((group) => group.items.length).map((group) => <SelectSection key={group.id} id={group.id} title={<span className="flex items-center gap-2">{group.icon ? <span aria-hidden>{group.icon}</span> : null}{group.label}</span>}>
+      {group.items.map((item) => {
+        const index = state.items.indexOf(item);
+        return <SelectItem key={item.id} id={item.id} textValue={item.label} description={item.description} leading={item.leading ?? (!item.render && item.icon ? { kind: "icon", icon: item.icon } : undefined)} render={(props) => "href" in props ? <a {...props} id={`${optionPrefix}-${index}`} aria-labelledby={undefined} aria-label={[item.label, item.description].filter(Boolean).join(", ")} /> : <div {...props} id={`${optionPrefix}-${index}`} aria-labelledby={undefined} aria-label={[item.label, item.description].filter(Boolean).join(", ")} />} className={cn("min-w-0 pointer-coarse:min-h-11", index === state.index && "bg-background-hover")}><span className="block min-w-0 truncate" title={item.label}>{item.render ?? item.label}</span></SelectItem>;
+      })}
+    </SelectSection>)}
+    {state.items.filter((item) => item.id.startsWith("__")).map((item) => {
+      const index = state.items.indexOf(item);
+      return <SelectItem key={item.id} id={item.id} textValue={item.label} render={(props) => "href" in props ? <a {...props} id={`${optionPrefix}-${index}`} /> : <div {...props} id={`${optionPrefix}-${index}`} />} className={cn("pointer-coarse:min-h-11", index === state.index && "bg-background-hover")}>{item.label}</SelectItem>;
+    })}
+  </SuggestionMenu>;
 }

@@ -141,6 +141,7 @@ export function Editor(props: EditorProps) {
   const [videoField, setVideoField] = useState(false);
   const lastEmitted = useRef<string | null>(null);
   const [menu, setMenu] = useState<SuggestionMenuState | null>(null);
+  const [menuAnnouncement, setMenuAnnouncement] = useState("");
   const [format, setFormat] = useState<{
     focus: boolean;
     link: boolean;
@@ -153,8 +154,10 @@ export function Editor(props: EditorProps) {
       current: null,
       publish(state) {
         this.current = state;
+        if (state) setMenuAnnouncement("");
         setMenu(state);
       },
+      announce(message) { setMenuAnnouncement(message); },
     }),
     []
   );
@@ -228,6 +231,7 @@ export function Editor(props: EditorProps) {
       createReferenceSuggestions({
         bridge,
         sources: () => latest.current.sources ?? [],
+        menus: () => latest.current.triggerMenus ?? {},
       }),
       CommentAnchor,
       commentAnchorExtension(() => latest.current.commentAnchors),
@@ -249,6 +253,7 @@ export function Editor(props: EditorProps) {
         kind: "slash",
         char: "/",
         bridge,
+        enabled: () => latest.current.slashCommands !== false,
         items: (query) =>
           slashCommands(
             latest.current.extraSlashCommands,
@@ -318,7 +323,7 @@ export function Editor(props: EditorProps) {
         const text = data.getData?.("text/plain") || richText(json) || container.textContent || "";
         if (!text) return true;
         const nodes = text.replace(/\r\n?/g, "\n").split("\n").map((line) => view.state.schema.nodes.paragraph!.create(null, line ? view.state.schema.text(line, []) : undefined));
-        view.dispatch(view.state.tr.replaceSelection(new Slice(Fragment.fromArray(nodes), 1, 1)).setStoredMarks([]));
+        view.dispatch(view.state.tr.replaceSelection(new Slice(Fragment.fromArray(nodes), 1, 1)).setStoredMarks([]).setMeta("paste", true));
         return true;
       },
       handleKeyDown: (view, event) => {
@@ -495,11 +500,12 @@ export function Editor(props: EditorProps) {
       ) : null}
       {!disabled && menu ? (
         menu.kind === "slash" ? (
-          <SlashMenu state={menu} optionPrefix={optionPrefix} />
+          <SlashMenu state={menu} optionPrefix={optionPrefix} placement={props.menuPlacement} />
         ) : (
-          <ReferenceMenu state={menu} optionPrefix={optionPrefix} />
+          <ReferenceMenu state={menu} optionPrefix={optionPrefix} placement={props.menuPlacement} />
         )
       ) : null}
+      {menuAnnouncement ? <span role="status" aria-live="polite" className="sr-only">{menuAnnouncement}</span> : null}
       {!disabled && editor ? (
         <ContextFormatMenu
           editor={editor}

@@ -6095,12 +6095,13 @@
         "Persisting private signed URLs or local previews: upload callbacks return a durable src, with an optional signed displaySrc for immediate preview."
       ],
       "keyboard": [
-        "⌘B / ⌘I / ⌘U / ⌘⇧X — formatting",
+        "⌘B / ⌘I / ⌘U / ⌘⇧S — formatting",
         "⌘K — inline link field",
         "⌘E — code",
         "⌥F10 — focus the format bar",
         "/ after whitespace or at a block start — insert a block; unmatched commands close the menu",
         "@ — search configured sources; # / [[ — dedicated triggers when configured",
+        "@ type words and Ctrl+Shift+← / → — filter reference results when configured",
         "Arrow keys / Tab / Enter / Escape — navigate reference groups, choose or dismiss suggestions",
         "Composer Enter — send by default; submitShortcut chooses Enter, Cmd/Ctrl+Enter or none; Shift+Enter — new line",
         "Fixed toolbar arrows — move between controls; Tab — leave toolbar",
@@ -6166,6 +6167,12 @@
           "name": "References",
           "description": "One @ search groups People, Docs, Issues and Projects. Each source controls its search row, inline chip and link target.",
           "code": "import { Editor, type ReferenceSource } from \"@revido-llc/kit/editor\";\nconst usersSource: ReferenceSource = {\n  id: \"user\", label: \"People\",\n  search: (query, { signal }) => api.searchPeople(query, { signal }),\n  renderItem: (item) => <PersonRow person={item} />,\n  renderChip: (item) => <PersonChip name={item.label} />,\n  href: (item) => `/people/${item.id}`,\n};\n<Editor aria-label=\"Description\" sources={[usersSource, docsSource, issuesSource, projectsSource]} />",
+          "layout": "fill"
+        },
+        {
+          "name": "Composer triggers",
+          "description": "A Rev-style composer with typed @ filters, $ agents and / skills. Slash formatting is disabled only here.",
+          "code": "import { EditorComposer } from \"@revido-llc/kit/editor\";\n<EditorComposer aria-label=\"Rev message\" menuPlacement=\"auto\" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ \"@\": { label: \"People and records\", filters }, \"$\": { label: \"Agents\" }, \"/\": { label: \"Skills\" } }} />",
           "layout": "fill"
         },
         {
@@ -6321,6 +6328,13 @@
           "source": "kit"
         },
         {
+          "name": "menuPlacement",
+          "type": "\"auto\" | \"top\" | \"bottom\"",
+          "required": false,
+          "default": "\"auto\"",
+          "source": "kit"
+        },
+        {
           "name": "onChange",
           "type": "((value: { json: RichDoc; markdown: string; }) => void)",
           "required": false,
@@ -6379,6 +6393,14 @@
           "source": "kit"
         },
         {
+          "name": "slashCommands",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Keep the built-in formatting / menu in editors that use it.",
+          "source": "kit"
+        },
+        {
           "name": "sources",
           "type": "ReferenceSource<unknown>[]",
           "required": false,
@@ -6425,6 +6447,13 @@
           "type": "boolean",
           "required": false,
           "description": "Show a fixed, keyboard-accessible formatting toolbar. Default false.",
+          "source": "kit"
+        },
+        {
+          "name": "triggerMenus",
+          "type": "Record<string, ReferenceTriggerMenu>",
+          "required": false,
+          "description": "Menu copy and optional type filters, keyed by trigger character.",
           "source": "kit"
         },
         {

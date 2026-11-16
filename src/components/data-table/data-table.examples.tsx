@@ -131,7 +131,7 @@ export const { meta, examples } = defineExamples(
     whenToUse: [
       "Admin lists, reports and dense tabular data.",
       "Sortable / paginated / selectable rows of records.",
-      "Numeric reports: right-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.",
+      "Numeric reports: end-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.",
     ],
     whenNotToUse: [
       "Work-item lists with inline property pickers — use ListView.",
@@ -186,7 +186,7 @@ const columns = helper.columns([
     },
     {
       name: "Sticky totals, row presses and loading",
-      description: "Names, headers and the totals row stay visible while scrolling; the amount column is right-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.",
+      description: "Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.",
       render: () => <div className="flex w-full max-w-sm flex-col gap-4">
         <PressTotalsDemo />
         <DataTable aria-label="Loading people" data={[]} columns={previewColumns} loading loadingRows={3} />

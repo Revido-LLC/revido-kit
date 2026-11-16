@@ -85,7 +85,7 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
             {overflow.map((action) => <MenuItem key={action.id} id={action.id} leading={{ kind: "icon", icon: action.icon }} shortcut={action.shortcut} tone={action.tone} aria-disabled={action.isDisabled || undefined} description={action.disabledReason} onAction={() => { if (!action.isDisabled) action.onAction(); }}>{action.label}</MenuItem>)}
           </Menu>
         </MenuTrigger> : null}
-        {navigation ? <div className="flex items-center gap-0.5 border-l border-border-subtle pl-1">
+        {navigation ? <div className="flex items-center gap-0.5 border-s border-border-subtle ps-1">
           <span className="px-1 text-2xs whitespace-nowrap text-foreground-tertiary tabular-nums">{t("{current} of {total}", { current: navigation.index + 1, total: navigation.total })}</span>
           <Tooltip content={t("Previous record")} shortcut="K"><Button variant="ghost" size="icon-sm" aria-label={t("Previous record")} disabled={navigation.index <= 0} onPress={navigation.onPrevious}><ChevronUp /></Button></Tooltip>
           <Tooltip content={t("Next record")} shortcut="J"><Button variant="ghost" size="icon-sm" aria-label={t("Next record")} disabled={navigation.index >= navigation.total - 1} onPress={navigation.onNext}><ChevronDown /></Button></Tooltip>

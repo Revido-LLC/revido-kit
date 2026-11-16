@@ -60,7 +60,7 @@ const [active, setActive] = useState("home");
 
 ### Icon rail
 
-48px rail: icons only, labels as right-hand tooltips (and still in the accessible name). Click Admin to peek.
+48px rail: icons only, labels as inline-end tooltips (and still in the accessible name). Click Admin to peek.
 
 ```tsx
 <SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>

@@ -24794,7 +24794,7 @@
         ]
       },
       "slots": [],
-      "description": "Compact activity events with day groups, small semantic markers, actor sentences, an optional right-aligned value per row and exact timestamps on focus or hover.",
+      "description": "Compact activity events with day groups, small semantic markers, actor sentences, an optional end-aligned value per row and exact timestamps on focus or hover.",
       "events": []
     },
     "TimelineItem": {
@@ -31731,7 +31731,7 @@
     },
     {
       "id": "conversation/with-an-outline",
-      "description": "The lines stay at the top right of the conversation and reveal the user's questions on hover.",
+      "description": "The lines stay at the top end of the conversation and reveal the user's questions on hover.",
       "spec": {
         "kitVersion": "0.6.1",
         "schemaVersion": 1,
@@ -34415,7 +34415,7 @@
     },
     {
       "id": "message/conversation/with-an-outline",
-      "description": "The lines stay at the top right of the conversation and reveal the user's questions on hover.",
+      "description": "The lines stay at the top end of the conversation and reveal the user's questions on hover.",
       "spec": {
         "kitVersion": "0.6.1",
         "schemaVersion": 1,
@@ -37488,7 +37488,7 @@
     },
     {
       "id": "sheet/form-drawer",
-      "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.",
+      "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
         "kitVersion": "0.6.1",
         "schemaVersion": 1,
@@ -37689,7 +37689,7 @@
     },
     {
       "id": "sheet-body/form-drawer",
-      "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.",
+      "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
         "kitVersion": "0.6.1",
         "schemaVersion": 1,
@@ -37856,7 +37856,7 @@
     },
     {
       "id": "sheet-close/form-drawer",
-      "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.",
+      "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
         "kitVersion": "0.6.1",
         "schemaVersion": 1,
@@ -38023,7 +38023,7 @@
     },
     {
       "id": "sheet-description/form-drawer",
-      "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.",
+      "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
         "kitVersion": "0.6.1",
         "schemaVersion": 1,
@@ -38190,7 +38190,7 @@
     },
     {
       "id": "sheet-footer/form-drawer",
-      "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.",
+      "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
         "kitVersion": "0.6.1",
         "schemaVersion": 1,
@@ -38357,7 +38357,7 @@
     },
     {
       "id": "sheet-header/form-drawer",
-      "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.",
+      "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
         "kitVersion": "0.6.1",
         "schemaVersion": 1,
@@ -38524,7 +38524,7 @@
     },
     {
       "id": "sheet-title/form-drawer",
-      "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.",
+      "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       "spec": {
         "kitVersion": "0.6.1",
         "schemaVersion": 1,

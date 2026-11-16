@@ -72,7 +72,7 @@ Soft fills are opaque, so the bell cannot show through an overlapping count. The
 ```tsx
 <Button variant="ghost" size="icon-sm" className="relative" aria-label="Notifications (62 unread)">
   <Bell aria-hidden />
-  <Badge size="sm" tone="primary" className="absolute -top-1 -right-1" aria-hidden="true">62</Badge>
+  <Badge size="sm" tone="primary" className="absolute -top-1 -end-1" aria-hidden="true">62</Badge>
 </Button>
 ```
 

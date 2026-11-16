@@ -199,7 +199,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Icon rail",
-      description: "48px rail: icons only, labels as right-hand tooltips (and still in the accessible name). Click Admin to peek.",
+      description: "48px rail: icons only, labels as inline-end tooltips (and still in the accessible name). Click Admin to peek.",
       render: () => (
         <Frame>
           <RailNav />

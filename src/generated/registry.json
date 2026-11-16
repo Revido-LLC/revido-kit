@@ -1225,7 +1225,7 @@
         {
           "name": "Notification counts",
           "description": "Soft fills are opaque, so the bell cannot show through an overlapping count. The button announces the unread count; the badge is decorative.",
-          "code": "<Button variant=\"ghost\" size=\"icon-sm\" className=\"relative\" aria-label=\"Notifications (62 unread)\">\n  <Bell aria-hidden />\n  <Badge size=\"sm\" tone=\"primary\" className=\"absolute -top-1 -right-1\" aria-hidden=\"true\">62</Badge>\n</Button>"
+          "code": "<Button variant=\"ghost\" size=\"icon-sm\" className=\"relative\" aria-label=\"Notifications (62 unread)\">\n  <Bell aria-hidden />\n  <Badge size=\"sm\" tone=\"primary\" className=\"absolute -top-1 -end-1\" aria-hidden=\"true\">62</Badge>\n</Button>"
         },
         {
           "name": "In a row",
@@ -4156,7 +4156,7 @@
         },
         {
           "name": "With an outline",
-          "description": "The lines stay at the top right of the conversation and reveal the user's questions on hover.",
+          "description": "The lines stay at the top end of the conversation and reveal the user's questions on hover.",
           "code": "<Conversation outline={[{ targetId: \"scope\", label: \"What changed?\" }, { targetId: \"next\", label: \"What next?\" }]}>\n  <Message id=\"scope\" from=\"user\">What changed?</Message>\n  <Message from=\"assistant\">The review moved to Friday.</Message>\n  <Message id=\"next\" from=\"user\">What next?</Message>\n</Conversation>"
         },
         {
@@ -4758,7 +4758,7 @@
       "whenToUse": [
         "Admin lists, reports and dense tabular data.",
         "Sortable / paginated / selectable rows of records.",
-        "Numeric reports: right-align amount columns with columnAlign and pin the totals row with footer + stickyFooter."
+        "Numeric reports: end-align amount columns with columnAlign and pin the totals row with footer + stickyFooter."
       ],
       "whenNotToUse": [
         "Work-item lists with inline property pickers — use ListView.",
@@ -4817,7 +4817,7 @@
         },
         {
           "name": "Sticky totals, row presses and loading",
-          "description": "Names, headers and the totals row stay visible while scrolling; the amount column is right-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.",
+          "description": "Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.",
           "code": "<DataTable aria-label=\"Entries\" data={entries} columns={columns} stickyHeader scrollClassName=\"max-h-80\" stickyFirstColumn hidePagination\n  columnAlign={{ amount: \"end\" }} footer={[{ content: \"All entries\" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title=\"No people found\" />} />"
         },
         {
@@ -11542,8 +11542,8 @@
             "bottom start",
             "bottom",
             "top",
-            "right",
-            "left"
+            "end",
+            "start"
           ],
           "default": "bottom start"
         }
@@ -15236,7 +15236,7 @@
         },
         {
           "name": "Form drawer",
-          "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.",
+          "description": "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
           "code": "<DialogTrigger>\n  <Button>New client</Button>\n  <Sheet>\n    <SheetHeader>\n      <SheetTitle>New client</SheetTitle>\n      <SheetDescription>You can add contacts after creating it.</SheetDescription>\n    </SheetHeader>\n    <SheetBody><TextField label=\"Name\" isRequired /></SheetBody>\n    <SheetFooter>\n      <SheetClose />\n      <Button type=\"submit\">Create client</Button>\n    </SheetFooter>\n  </Sheet>\n</DialogTrigger>"
         },
         {
@@ -15415,7 +15415,7 @@
         },
         {
           "name": "Icon rail",
-          "description": "48px rail: icons only, labels as right-hand tooltips (and still in the accessible name). Click Admin to peek.",
+          "description": "48px rail: icons only, labels as inline-end tooltips (and still in the accessible name). Click Admin to peek.",
           "code": "<SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>\n  <Sidebar aria-label=\"Main\">…</Sidebar>\n</SidebarProvider>"
         },
         {
@@ -17204,7 +17204,7 @@
       "component": "Timeline",
       "category": "data-display",
       "status": "stable",
-      "description": "Compact activity events with day groups, small semantic markers, actor sentences, an optional right-aligned value per row and exact timestamps on focus or hover.",
+      "description": "Compact activity events with day groups, small semantic markers, actor sentences, an optional end-aligned value per row and exact timestamps on focus or hover.",
       "docs": "A compact activity list grouped by day. Use for event history; editable conversations belong in RecordCommentStream.",
       "whenToUse": [
         "Status changes, audit logs and activity dialogs.",
@@ -17252,7 +17252,7 @@
         },
         {
           "name": "Dated values per row",
-          "description": "One right-aligned value per row; day groups and times in an explicit zone.",
+          "description": "One end-aligned value per row; day groups and times in an explicit zone.",
           "code": "<Timeline items={entries} limit={entries.length} timeZone=\"Europe/Amsterdam\" timeFormat=\"time\" />"
         },
         {
@@ -17619,8 +17619,8 @@
           "options": [
             "top",
             "bottom",
-            "left",
-            "right"
+            "start",
+            "end"
           ],
           "default": "top"
         }
@@ -17932,7 +17932,7 @@
       "whenToUse": [
         "Every list or board page — the view switch then sits in the same place everywhere.",
         "Search, Filter and one DisplayOptions (layout, grouping, ordering) as one cluster on the left, with active chips on their own line below.",
-        "A toolbar-level extra such as Export goes in `actions` and stays on the right edge."
+        "A toolbar-level extra such as Export goes in `actions` and stays on the end edge."
       ],
       "whenNotToUse": [
         "Page actions like “New deal” — they belong in the top bar.",
@@ -17957,7 +17957,7 @@
       "examples": [
         {
           "name": "List page toolbar",
-          "description": "Resize the window: active filter chips get their own full-width line; Filter and Display stay side by side on the left (Display is icon only below sm).",
+          "description": "Resize the window: active filter chips get their own full-width line; Filter and Display stay side by side on the start (Display is icon only below sm).",
           "code": "<ViewToolbar\n  aria-label=\"Deal filters\"\n  filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}\n  display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}\n>\n  <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} className=\"min-w-32 flex-1 basis-48 sm:max-w-sm\" />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n</ViewToolbar>"
         },
         {
@@ -17966,7 +17966,7 @@
         },
         {
           "name": "With a trailing extra",
-          "description": "`actions` is for toolbar-level extras (Export, Refresh) — they stay on the right while Filter and Display stay together on the left.",
+          "description": "`actions` is for toolbar-level extras (Export, Refresh) — they stay on the end while Filter and Display stay together on the left.",
           "code": "<ViewToolbar\n  aria-label=\"Task filters\"\n  display={<DisplayOptions layouts={layouts} value={display} defaultValue={defaults} onChange={setDisplay} />}\n  actions={<Button size=\"sm\" variant=\"ghost\"><Download /> Export</Button>}\n>\n  <SearchField aria-label=\"Search tasks\" value={query} onChange={setQuery} />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n</ViewToolbar>"
         },
         {

@@ -58,7 +58,7 @@ The bottom sheet stops at 95vh; a grabber requests close, and the footer remains
 
 ### Form drawer
 
-Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.
+Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 
 ```tsx
 <DialogTrigger>
@@ -251,7 +251,7 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
 
 ## Candidates
 
-- `sheet/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.
+- `sheet/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet/sides` — Right is the default; bottom suits mobile-first flows.
 - `sheet/edit-record` — Edit record
 

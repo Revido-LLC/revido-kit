@@ -38,7 +38,7 @@ export function Notice({ tone = "neutral", action, actionLayout = "surface", sho
   const actionable = action?.onPress != null || Boolean(action?.href);
   const content = <>
     {showIcon ? <Icon as={treatment.icon} size="sm" tone={treatment.iconTone} className="shrink-0" /> : null}
-    <span className="min-w-0 flex-1 text-left">{children}</span>
+    <span className="min-w-0 flex-1 text-start">{children}</span>
     {actionable ? <span className="shrink-0 font-medium">{action!.label}</span> : null}
   </>;
   return <div {...props} ref={ref} role={tone === "danger" ? "alert" : "status"} data-slot="notice" data-tone={tone} className={cn("min-w-0 rounded-control text-xs", treatment.classes, (!actionable || actionLayout === "separate") && "flex flex-wrap items-center gap-2 px-3 py-2", className)}>

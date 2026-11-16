@@ -83,11 +83,11 @@ export function NumberField({
   return (
     <AriaNumberField {...props} ref={ref} data-slot="number-field" className={cn(fieldStyles.root, className)}>
       {label ? <FieldLabel>{label}</FieldLabel> : null}
-      <Group className={cn(fieldControlVariants({ size }), showStepper && "pr-1", controlClassName)}>
+      <Group className={cn(fieldControlVariants({ size }), showStepper && "pe-1", controlClassName)}>
         <Input
           placeholder={placeholder}
           inputMode={keyboard}
-          className={cn(fieldInputClassName, "tabular-nums", align === "end" && "text-right")}
+          className={cn(fieldInputClassName, "tabular-nums", align === "end" && "text-end")}
         />
         {showStepper ? (
           <span className="flex shrink-0 items-center gap-0.5">

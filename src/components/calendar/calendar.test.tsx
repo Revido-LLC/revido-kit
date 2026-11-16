@@ -269,8 +269,8 @@ describe("RangeCalendar", () => {
     const rows = screen.getAllByRole("row").slice(1);
     for (const row of rows) {
       const dates = row.querySelectorAll('[data-slot="calendar-cell"]');
-      if (dates[0]?.hasAttribute("data-selected")) expect(dates[0]).toHaveClass("rounded-l-pill");
-      if (dates[6]?.hasAttribute("data-selected")) expect(dates[6]).toHaveClass("rounded-r-pill");
+      if (dates[0]?.hasAttribute("data-selected")) expect(dates[0]).toHaveClass("rounded-s-pill");
+      if (dates[6]?.hasAttribute("data-selected")) expect(dates[6]).toHaveClass("rounded-e-pill");
     }
   });
 
@@ -288,8 +288,8 @@ describe("RangeCalendar", () => {
 
   it("caps the range at month boundaries without tinting outside-month dates", () => {
     render(<RangeCalendar aria-label="Period" visibleMonths={2} defaultValue={{ start: parseDate("2026-10-28"), end: parseDate("2026-11-04") }} />);
-    expect(screen.getByRole("button", { name: /October 31, 2026/ })).toHaveClass("rounded-r-pill");
-    expect(screen.getByRole("button", { name: /November 1, 2026/ })).toHaveClass("rounded-l-pill");
+    expect(screen.getByRole("button", { name: /October 31, 2026/ })).toHaveClass("rounded-e-pill");
+    expect(screen.getByRole("button", { name: /November 1, 2026/ })).toHaveClass("rounded-s-pill");
     for (const cell of document.querySelectorAll('[data-slot="calendar-cell"][data-outside-month]')) {
       expect(cell).toHaveClass("invisible");
       expect(cell).not.toHaveClass("bg-primary-subtle");

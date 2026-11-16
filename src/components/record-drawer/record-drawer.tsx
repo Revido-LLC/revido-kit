@@ -222,7 +222,7 @@ export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenC
               <div data-slot="record-main-content" className="flex flex-col gap-4 py-4">{insetContent(children, "main")}</div>
               {comments ? <div data-slot="record-comments" className="border-t border-border-subtle px-6 py-4">{comments}</div> : null}
             </div>
-            {rail ? <aside aria-label={t("Record properties")} data-slot="record-rail" className="min-w-0 border-t border-border-subtle bg-background-canvas py-2 @[44rem]:overflow-y-auto @[44rem]:border-t-0 @[44rem]:border-l scrollbar-subtle">{insetContent(rail, "rail")}</aside> : null}
+            {rail ? <aside aria-label={t("Record properties")} data-slot="record-rail" className="min-w-0 border-t border-border-subtle bg-background-canvas py-2 @[44rem]:overflow-y-auto @[44rem]:border-t-0 @[44rem]:border-s scrollbar-subtle">{insetContent(rail, "rail")}</aside> : null}
           </div>
         </div>
         {footer ? <div data-slot="record-footer-slot" className="shrink-0 border-t border-border-subtle">{footer}</div> : null}

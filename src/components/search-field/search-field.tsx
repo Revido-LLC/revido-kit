@@ -70,7 +70,7 @@ export function SearchField({
       <Group
         isDisabled={isDisabled}
         isInvalid={isInvalid}
-        className={cn(fieldControlVariants({ size }), "pr-1", controlClassName)}
+        className={cn(fieldControlVariants({ size }), "pe-1", controlClassName)}
       >
         <Search aria-hidden className="text-foreground-tertiary" />
         <Input placeholder={placeholder} className={fieldInputClassName} />

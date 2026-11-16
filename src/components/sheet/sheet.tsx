@@ -38,8 +38,12 @@ const MotionModalOverlay = m.create(ModalOverlay);
 const MotionModal = m.create(Modal);
 
 const SIDES = {
-  right: "inset-y-0 right-0 h-full max-w-full border-l",
-  left: "inset-y-0 left-0 h-full max-w-full border-r",
+  right:
+  // direction-exception: sheet side names describe physical screen edges
+  "inset-y-0 right-0 h-full max-w-full border-l",
+  left:
+  // direction-exception: sheet side names describe physical screen edges
+  "inset-y-0 left-0 h-full max-w-full border-r",
   bottom: "inset-x-0 bottom-0 w-full rounded-t-dialog border-t",
 } as const;
 

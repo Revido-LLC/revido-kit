@@ -56,7 +56,7 @@ function StreamComment({ item, time }: { item: StreamItem; time: EventTimeOption
   const hidden = Math.max(0, replies.length - 2);
   return <div data-slot="record-stream-item" data-id={item.id} className="min-w-0 flex flex-col gap-3 py-2">
     {item.kind === "event" ? <EventLine item={item} time={time} /> : item.render()}
-    {replies.length ? <div className="flex flex-col gap-2 border-l border-border-subtle pl-6">
+    {replies.length ? <div className="flex flex-col gap-2 border-s border-border-subtle ps-6">
       {!expanded && hidden > 0 ? <Button variant="ghost" size="xs" onPress={() => setExpanded(true)}>{t("{count} more replies", { count: hidden })}</Button> : null}
       {(expanded ? replies : replies.slice(-2)).map((reply) => <StreamComment key={reply.id} item={reply} time={time} />)}
     </div> : null}

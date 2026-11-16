@@ -236,7 +236,7 @@ export function Select({
         data-slot="select-trigger"
         className={cn(
           fieldControlVariants({ size }),
-          "cursor-pointer justify-between text-left",
+          "cursor-pointer justify-between text-start",
           "focus:border-ring focus:ring-3 focus:ring-ring/35 pressed:bg-background-hover",
           "group-data-[open]/select:border-ring group-data-[invalid]/select:border-destructive",
           triggerClassName,

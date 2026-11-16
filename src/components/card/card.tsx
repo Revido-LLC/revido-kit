@@ -61,7 +61,7 @@ export function Card({ className, variant, padding, colors, accent, style, ...pr
       data-slot="card"
       data-variant={variant ?? "default"}
       data-padding={padding ?? "none"}
-      className={cn(cardVariants({ variant, padding }), colors && brandClasses, accent && ["border-l-(--card-accent)", accent.width === 3 ? "border-l-3" : "border-l-2"], className)}
+      className={cn(cardVariants({ variant, padding }), colors && brandClasses, accent && ["border-s-(--card-accent)", accent.width === 3 ? "border-s-3" : "border-s-2"], className)}
       style={{ ...brandStyle(colors, style), ...(accent ? { "--card-accent": accent.color } : {}) } as CSSProperties}
       {...props}
     />

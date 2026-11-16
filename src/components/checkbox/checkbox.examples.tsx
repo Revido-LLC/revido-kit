@@ -21,7 +21,7 @@ function SelectAll() {
       >
         All tasks
       </Checkbox>
-      <div className="flex flex-col gap-2 pl-6">
+      <div className="flex flex-col gap-2 ps-6">
         {Object.keys(rows).map((key) => (
           <Checkbox key={key} isSelected={rows[key]} onChange={(next) => setRows({ ...rows, [key]: next })}>
             Task {key.toUpperCase()}

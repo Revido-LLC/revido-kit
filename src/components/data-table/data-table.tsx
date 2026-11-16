@@ -38,7 +38,7 @@ import { Skeleton } from "../skeleton/skeleton";
 const selectionWidth = "2.5rem";
 // The opaque base blocks scrolled content; the overlay preserves translucent row states.
 const stickyCellClassName = "sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected";
-const stickyShadowClassName = "after:pointer-events-none after:absolute after:inset-y-0 after:-right-2 after:w-2 after:bg-linear-to-r after:from-border-strong/30 after:to-transparent";
+const stickyShadowClassName = "after:pointer-events-none after:absolute after:inset-y-0 after:-end-2 after:w-2 after:bg-linear-to-r after:from-border-strong/30 after:to-transparent";
 
 const features = tableFeatures({
   rowSortingFeature,
@@ -194,12 +194,12 @@ function footerCells(cells: readonly DataTableFooterCell[], columnCount: number)
   return [...cells.slice(0, -1), { ...last, colSpan: (last.colSpan ?? 1) + columnCount - covered }];
 }
 
-/** A footer cell with its resolved alignment and, when pinned, its sticky left offset. */
+/** A footer cell with its resolved alignment and, when pinned, its sticky inline-start offset. */
 interface FooterCellLayout {
   cell: DataTableFooterCell;
   align: DataTableAlign;
   /** Set when the cell starts in a pinned column (selection or first data column). */
-  left?: number | string;
+  insetInlineStart?: number | string;
   /** The cell's right edge is the pinned column's edge, where the scroll divider belongs. */
   edgeOfPinnedColumns: boolean;
 }
@@ -219,7 +219,7 @@ function footerLayout(cells: readonly DataTableFooterCell[], columnIds: readonly
     const align = cell.align ?? (columnId === undefined ? undefined : columnAlign?.[columnId]) ?? "start";
     // A cell that reaches past the pinned columns would drag unpinned columns over the scroll area: leave it unpinned.
     const pinned = pinFirstColumns && start <= firstDataColumn && start + span <= firstDataColumn + 1;
-    const layout = { cell, align, left: pinned ? (start === 0 ? 0 : selectionWidth) : undefined, edgeOfPinnedColumns: pinned && start + span > firstDataColumn };
+    const layout = { cell, align, insetInlineStart: pinned ? (start === 0 ? 0 : selectionWidth) : undefined, edgeOfPinnedColumns: pinned && start + span > firstDataColumn };
     start += span;
     return layout;
   });
@@ -299,13 +299,13 @@ export function DataTable<TData extends { id: string }>({
   };
   const width = firstColumnWidth ?? (stickyFirstColumn ? "14rem" : undefined);
   const firstColumnStyle = {
-    left: stickyFirstColumn ? (selectable ? selectionWidth : 0) : undefined,
+    insetInlineStart: stickyFirstColumn ? (selectable ? selectionWidth : 0) : undefined,
     width,
     minWidth: width,
     maxWidth: width,
   };
   const selectionStyle = stickyFirstColumn
-    ? { left: 0, width: selectionWidth, minWidth: selectionWidth, maxWidth: selectionWidth }
+    ? { insetInlineStart: 0, width: selectionWidth, minWidth: selectionWidth, maxWidth: selectionWidth }
     : undefined;
   const showShadow = stickyFirstColumn && scrolled;
   const selectedCount = selectable ? Object.values(rowSelection).filter(Boolean).length : 0;
@@ -385,7 +385,7 @@ export function DataTable<TData extends { id: string }>({
             {selectable ? (
               <Column
                 style={selectionStyle}
-                className={cn("h-row w-10 border-b border-border px-2 bg-muted", stickyFirstColumn && "sticky left-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
+                className={cn("h-row w-10 border-b border-border px-2 bg-muted", stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
               >
                 <AriaCheckbox slot="selection" isDisabled={loading} className="flex items-center justify-center">
                   {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
@@ -538,16 +538,16 @@ export function DataTable<TData extends { id: string }>({
           </TableBody>
           {footerRow ? <TableFooter data-slot="data-table-footer">
             <Row {...footerDataAttributes} id={`${auxiliaryRowPrefix}-footer`} isDisabled>
-              {footerRow.map(({ cell, align, left, edgeOfPinnedColumns }, index) => <Cell
+              {footerRow.map(({ cell, align, insetInlineStart, edgeOfPinnedColumns }, index) => <Cell
                 key={`footer-${index}`}
                 colSpan={cell.colSpan}
-                style={left === undefined ? undefined : { left }}
+                style={insetInlineStart === undefined ? undefined : { insetInlineStart }}
                 data-sticky-shadow={(edgeOfPinnedColumns && showShadow) || undefined}
                 className={cn(
                   "border-t border-border bg-muted px-3 py-2 text-xs font-medium text-foreground",
                   align === "end" && endAlignClassName,
                   stickyFooter && "sticky bottom-0 z-sticky",
-                  left !== undefined && "z-sticky-corner",
+                  insetInlineStart !== undefined && "z-sticky-corner",
                   edgeOfPinnedColumns && showShadow && stickyShadowClassName,
                 )}
               >{cell.content}</Cell>)}

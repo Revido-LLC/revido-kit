@@ -107,7 +107,7 @@ export function workItemColumns(leading: ReactNode | OptionLeading, metadata: Re
 export function WorkItemColumns({ value }: { value: ReturnType<typeof workItemColumns> }) {
   const t = useKitMessages();
   const { columns, progress, progressLabel } = value;
-  return <div data-slot="work-item-columns" className="contents text-right text-2xs tabular-nums text-foreground-tertiary">
+  return <div data-slot="work-item-columns" className="contents text-end text-2xs tabular-nums text-foreground-tertiary">
     <div data-work-item-column="estimate" style={{ gridColumn: 3, gridRow: "var(--work-item-metadata-row)" }} className="flex w-16 shrink-0 items-center justify-end whitespace-nowrap">{columns.estimate}</div>
     <div data-work-item-column="progress" style={{ gridColumn: 4, gridRow: "var(--work-item-metadata-row)" }} className="flex w-7 shrink-0 items-center justify-end">
       {progress !== undefined ? <Tooltip content={t("Progress · {progress}%", { progress })}><Focusable><span tabIndex={0} role="progressbar" aria-label={progressLabel} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} className="text-2xs tabular-nums text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{progress}%</span></Focusable></Tooltip> : null}

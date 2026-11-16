@@ -66,7 +66,7 @@ export function ConversationEmpty({
           {visibleSuggestions.map((suggestion) => {
             const SuggestionIcon = suggestion.icon == null ? ArrowUpRight : typeof suggestion.icon === "string" ? Object.hasOwn(iconRegistry, suggestion.icon) ? iconRegistry[suggestion.icon] : undefined : suggestion.icon;
             return <li key={suggestion.id ?? suggestion.label} className="max-w-full">
-              <Button variant="ghost" className="h-auto max-w-full justify-start whitespace-normal py-1.5 text-left" onPress={() => onSuggestion?.(suggestion)}>
+              <Button variant="ghost" className="h-auto max-w-full justify-start whitespace-normal py-1.5 text-start" onPress={() => onSuggestion?.(suggestion)}>
                 {SuggestionIcon ? <SuggestionIcon aria-hidden /> : null}{suggestion.label}
               </Button>
             </li>;

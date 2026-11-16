@@ -206,8 +206,10 @@ export function Peek({
   const transition = reduceMotion ? { duration: 0 } : springs.panel;
   const style = {
     top: PEEK_INSET,
+    // direction-exception: Peek is anchored to the physical right screen edge
     right: PEEK_INSET,
     bottom: PEEK_INSET,
+    // direction-exception: expanding Peek reaches the physical left screen edge
     left: expanded ? PEEK_INSET : undefined,
     width: expanded ? undefined : `${width}px`,
     maxWidth: expanded ? undefined : `calc(100% - 2 * ${PEEK_INSET})`,
@@ -229,6 +231,8 @@ export function Peek({
               className={cn(
                 "fixed z-modal flex max-w-full flex-col overflow-hidden bg-popover text-body text-popover-foreground shadow-dialog outline-none",
                 "border border-border md:rounded-card",
+
+                // direction-exception: peek resizes from the physical left edge
                 "max-md:border-l max-md:border-y-0 max-md:border-r-0 max-md:rounded-none",
                 className,
               )}
@@ -246,6 +250,8 @@ export function Peek({
                   data-slot="peek-resize"
                   tabIndex={0}
                   className={cn(
+
+                    // direction-exception: peek resizes from the physical left edge
                     "absolute top-0 left-0 z-raised h-full w-1.5 -translate-x-1/2 cursor-col-resize outline-none",
                     "hover:bg-primary/40 focus-visible:bg-primary focus-visible:ring-3 focus-visible:ring-ring/35",
                   )}

@@ -38,9 +38,9 @@ export function PropertyNumber({ label, value, onChange, suffix, min, max, step,
         step={step}
         isDisabled={isDisabled}
         size="compact"
-        controlClassName={cn(controlId ? "border-transparent bg-transparent shadow-none hover:bg-background-hover hover:border-transparent" : "border-input bg-transparent hover:border-border-strong", suffix && "pr-8")}
+        controlClassName={cn(controlId ? "border-transparent bg-transparent shadow-none hover:bg-background-hover hover:border-transparent" : "border-input bg-transparent hover:border-border-strong", suffix && "pe-8")}
       />
-      {suffix ? <span aria-hidden className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-2xs text-foreground-tertiary">{suffix}</span> : null}
+      {suffix ? <span aria-hidden className="pointer-events-none absolute inset-y-0 end-2 flex items-center text-2xs text-foreground-tertiary">{suffix}</span> : null}
     </div>
   );
   return locale ? <I18nProvider locale={locale}>{field}</I18nProvider> : field;

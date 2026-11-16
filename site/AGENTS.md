@@ -22,3 +22,12 @@ Use only named Kit layers: `z-raised`, `z-sticky`, `z-sticky-header`,
 `z-tooltip`. Modal backdrops use the overlay layer; modal panels use the
 modal layer. Floating children portal into their parent panel. Numeric `z-*`
 and inline numeric `zIndex` are forbidden in components and examples.
+
+## Kit direction
+
+Use logical `ps`/`pe`, `ms`/`me`, `start-*`/`end-*`, `border-s`/`border-e`,
+`rounded-s`/`rounded-e`, `text-start`/`text-end`, and `scroll-ps`/`scroll-pe`.
+Inline styles use `insetInlineStart`/`insetInlineEnd`. Physical left/right
+belongs only to physical coordinates such as chart axes and named screen
+edges; put `// direction-exception: <reason>` immediately before each use.
+Render representative components under `dir="rtl"` when changing layout.

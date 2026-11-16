@@ -129,7 +129,7 @@ export function ViewControlsDemo({ initialFilters = {}, initialSort = DEFAULT_SO
   };
 
   return (
-    <div className="w-full min-w-120 overflow-hidden rounded-card border border-border bg-background text-left">
+    <div className="w-full min-w-120 overflow-hidden rounded-card border border-border bg-background text-start">
       <div className="flex h-row items-center gap-1 border-b border-border-subtle px-2">
         <Toolbar aria-label="View controls" className="min-w-0 flex-1">
           <FilterButton fields={DEMO_FIELDS} value={filters} onChange={setFilters} />
@@ -176,7 +176,7 @@ export function ViewControlsDemo({ initialFilters = {}, initialSort = DEFAULT_SO
                 {display.groupBy !== "status" ? <StatusIcon category={t.status} /> : null}
                 <span className="min-w-0 flex-1 truncate text-foreground">{t.title}</span>
                 {show("priority") ? <Badge tone={PRIORITY_TONE[t.priority]}>{formatPriorityLabel(t.priority)}</Badge> : null}
-                {show("points") ? <span className="w-10 shrink-0 text-right text-xs text-foreground-tertiary tabular-nums">{t.points} SP</span> : null}
+                {show("points") ? <span className="w-10 shrink-0 text-end text-xs text-foreground-tertiary tabular-nums">{t.points} SP</span> : null}
                 {show("assignee") && display.groupBy !== "assignee" ? <Avatar name={t.assignee} size="sm" /> : null}
               </div>
             ))}

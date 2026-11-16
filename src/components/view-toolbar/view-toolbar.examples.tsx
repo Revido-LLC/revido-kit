@@ -62,7 +62,7 @@ export const { meta, examples } = defineExamples(
     whenToUse: [
       "Every list or board page — the view switch then sits in the same place everywhere.",
       "Search, Filter and one DisplayOptions (layout, grouping, ordering) as one cluster on the left, with active chips on their own line below.",
-      "A toolbar-level extra such as Export goes in `actions` and stays on the right edge.",
+      "A toolbar-level extra such as Export goes in `actions` and stays on the end edge.",
     ],
     whenNotToUse: [
       "Page actions like “New deal” — they belong in the top bar.",
@@ -75,7 +75,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "List page toolbar",
-      description: "Resize the window: active filter chips get their own full-width line; Filter and Display stay side by side on the left (Display is icon only below sm).",
+      description: "Resize the window: active filter chips get their own full-width line; Filter and Display stay side by side on the start (Display is icon only below sm).",
       render: () => <ListToolbar withChips />,
       code: `<ViewToolbar
   aria-label="Deal filters"
@@ -96,7 +96,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "With a trailing extra",
-      description: "`actions` is for toolbar-level extras (Export, Refresh) — they stay on the right while Filter and Display stay together on the left.",
+      description: "`actions` is for toolbar-level extras (Export, Refresh) — they stay on the end while Filter and Display stay together on the left.",
       render: () => <ListToolbar withExport />,
       code: `<ViewToolbar
   aria-label="Task filters"

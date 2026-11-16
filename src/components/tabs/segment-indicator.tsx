@@ -116,6 +116,8 @@ export function SegmentIndicator({ box, animated, slot, className }: SegmentIndi
       aria-hidden="true"
       data-slot={slot}
       className={cn(
+
+        // direction-exception: indicator uses measured physical coordinates
         "pointer-events-none absolute top-0 left-0 rounded-pill bg-background-raised shadow-card",
         animated && "transition-[transform,width,height] duration-(--duration-base) ease-emphasized motion-reduce:transition-none",
         className,

@@ -1,6 +1,6 @@
 # Timeline
 
-> Compact activity events with day groups, small semantic markers, actor sentences, an optional right-aligned value per row and exact timestamps on focus or hover.
+> Compact activity events with day groups, small semantic markers, actor sentences, an optional end-aligned value per row and exact timestamps on focus or hover.
 
 - Status: **stable**
 - Category: Data display
@@ -58,7 +58,7 @@ A compact activity list grouped by day. Use for event history; editable conversa
 
 ### Dated values per row
 
-One right-aligned value per row; day groups and times in an explicit zone.
+One end-aligned value per row; day groups and times in an explicit zone.
 
 ```tsx
 <Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="time" />

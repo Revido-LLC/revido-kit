@@ -76,7 +76,7 @@ The log is busy; the running work steps report what the assistant is doing.
 
 ### With an outline
 
-The lines stay at the top right of the conversation and reveal the user's questions on hover.
+The lines stay at the top end of the conversation and reveal the user's questions on hover.
 
 ```tsx
 <Conversation outline={[{ targetId: "scope", label: "What changed?" }, { targetId: "next", label: "What next?" }]}>
@@ -245,7 +245,7 @@ Scroll the log upward to reveal the jump button, then return to the latest messa
 
 ## Candidates
 
-- `conversation/with-an-outline` — The lines stay at the top right of the conversation and reveal the user's questions on hover.
+- `conversation/with-an-outline` — The lines stay at the top end of the conversation and reveal the user's questions on hover.
 - `conversation/side-panel` — Full-width messages and compact spacing inside a narrow panel.
 
 ## Unsupported props

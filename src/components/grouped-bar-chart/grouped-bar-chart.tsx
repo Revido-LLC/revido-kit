@@ -119,8 +119,12 @@ export function GroupedBarChart({
             className={cn(
               "pointer-events-none absolute",
               vertical
-                ? "bottom-0 left-0 h-full w-full rounded-t-sm"
-                : "top-1/2 left-0 h-3 -translate-y-1/2 rounded-r-sm",
+                ?
+                // direction-exception: chart x axis uses physical coordinates
+                "bottom-0 left-0 h-full w-full rounded-t-sm"
+                :
+                // direction-exception: chart x axis uses physical coordinates
+                "top-1/2 left-0 h-3 -translate-y-1/2 rounded-r-sm",
               categoryHighlighted ? tone.solid : tone.muted,
             )}
             style={vertical ? { height: percentage } : { width: percentage }}
@@ -211,12 +215,18 @@ export function GroupedBarChart({
           <div
             aria-hidden
             data-slot="grouped-bar-chart-axis"
-            className="relative h-40 w-12 shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
+            className={
+              // direction-exception: chart x axis uses physical coordinates
+              "relative h-40 w-12 shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
+            }
           >
             {[...ticks].reverse().map((tick, index) => (
               <span
                 key={index}
-                className="absolute right-0 -translate-y-1/2"
+                className={
+                  // direction-exception: chart x axis uses physical coordinates
+                  "absolute right-0 -translate-y-1/2"
+                }
                 style={{ top: `${index * 25}%` }}
               >
                 {format(tick)}
@@ -249,20 +259,34 @@ export function GroupedBarChart({
           </div>
         </div>
       ) : (
-        <div className="pr-10">
+        <div className={
+          // direction-exception: chart x axis uses physical coordinates
+          "pr-10"
+        }>
           <div className="relative">
-            <div aria-hidden className="pointer-events-none absolute inset-0 left-28">
+            <div aria-hidden className={
+              // direction-exception: chart x axis uses physical coordinates
+              "pointer-events-none absolute inset-0 left-28"
+            }>
               {ticks.slice(1).map((_, index) => (
                 <div
                   key={index}
                   data-slot="grouped-bar-chart-gridline"
-                  className="absolute inset-y-0 border-l border-border-subtle"
-                  style={{ left: `${(index + 1) * 25}%` }}
+                  className={
+                    // direction-exception: chart x axis uses physical coordinates
+                    "absolute inset-y-0 border-l border-border-subtle"
+                  }
+                  style={{
+                    // direction-exception: chart gridlines use a physical x axis
+                    left: `${(index + 1) * 25}%` }}
                 />
               ))}
               <div
                 data-slot="grouped-bar-chart-baseline"
-                className="absolute inset-y-0 left-0 border-l border-border-subtle"
+                className={
+                  // direction-exception: chart x axis uses physical coordinates
+                  "absolute inset-y-0 left-0 border-l border-border-subtle"
+                }
               />
             </div>
             <div className="relative flex flex-col gap-2">
@@ -271,7 +295,10 @@ export function GroupedBarChart({
           </div>
           <div
             aria-hidden
-            className="flex justify-between pl-28 pt-2 text-2xs tabular-nums text-foreground-tertiary"
+            className={
+              // direction-exception: chart x axis uses physical coordinates
+              "flex justify-between pl-28 pt-2 text-2xs tabular-nums text-foreground-tertiary"
+            }
           >
             {ticks.map((tick, index) => (
               <span key={index}>{format(tick)}</span>

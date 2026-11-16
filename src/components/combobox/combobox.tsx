@@ -177,7 +177,7 @@ export function ComboBox({
       <Group
         isDisabled={isDisabled}
         isInvalid={isInvalid}
-        className={cn(fieldControlVariants({ size }), "pr-1", controlClassName)}
+        className={cn(fieldControlVariants({ size }), "pe-1", controlClassName)}
       >
         <SelectedLeading />
         <Input placeholder={placeholder} className={fieldInputClassName} />

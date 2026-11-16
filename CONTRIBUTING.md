@@ -46,6 +46,11 @@ Register the folder once in `src/components/index.ts` (`export * from "./<name>"
   `z-modal`; toasts use `z-toast` and tooltips `z-tooltip`. Floating children
   mount inside their parent modal panel. Never use numeric `z-*` or inline
   numeric `zIndex`.
+- **Use logical direction**: write `ps`/`pe`, `ms`/`me`, `start-*`/`end-*`,
+  `border-s`/`border-e`, `rounded-s`/`rounded-e`, `text-start`/`text-end`,
+  and `scroll-ps`/`scroll-pe`. Use `insetInlineStart`/`insetInlineEnd` in
+  inline styles. Physical left/right is reserved for real viewport or chart
+  coordinates, with an adjacent `// direction-exception: <reason>` comment.
 - **Motion**: menus/popovers use CSS (`entering:animate-in exiting:animate-out
   fade-in-0 zoom-in-95` from tw-animate-css, `duration-(--duration-base)`).
   Sheets, dialogs and the peek panel may use `motion/react` with `springs` from

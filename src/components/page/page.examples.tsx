@@ -35,7 +35,7 @@ function ListPageExample() {
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState<FilterValue>({});
   return (
-    <div className="w-full overflow-hidden rounded-card border border-border bg-background text-left">
+    <div className="w-full overflow-hidden rounded-card border border-border bg-background text-start">
       <PageProvider>
         <PageBar crumbs={[{ label: "Revenue", href: "#" }, { label: "Deals" }]} trailing={<Badge size="sm">app controls</Badge>} />
         <PageContent>
@@ -89,7 +89,7 @@ function ListPageExample() {
 
 function NarrowPageExample() {
   return (
-    <div className="w-full overflow-hidden rounded-card border border-border bg-background text-left">
+    <div className="w-full overflow-hidden rounded-card border border-border bg-background text-start">
       <PageProvider>
         <PageBar crumbs={[{ label: "Settings", href: "#" }, { label: "Profile" }]} />
         <PageContent>
@@ -106,7 +106,7 @@ function NarrowPageExample() {
 
 function BleedPageExample() {
   return (
-    <div className="flex h-80 w-full flex-col overflow-hidden rounded-card border border-border bg-background text-left">
+    <div className="flex h-80 w-full flex-col overflow-hidden rounded-card border border-border bg-background text-start">
       <PageProvider>
         <PageBar crumbs={[{ label: "Projects", href: "#" }, { label: "Delivery" }]} />
         <PageContent>

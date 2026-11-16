@@ -145,7 +145,7 @@ export function Switch({
           )
         }
       </SwitchButton>
-      {description && hasLabel ? <FieldDescription className={size === "sm" ? "pl-8" : "pl-10"}>{description}</FieldDescription> : null}
+      {description && hasLabel ? <FieldDescription className={size === "sm" ? "ps-8" : "ps-10"}>{description}</FieldDescription> : null}
     </SwitchField>
   );
 }

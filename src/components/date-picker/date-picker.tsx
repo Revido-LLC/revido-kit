@@ -92,7 +92,7 @@ function GhostDateControl({ children, name, isOpen, isDisabled, onOpen, classNam
       className={cn("inline-flex h-control-compact max-w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-control bg-transparent px-2 text-xs text-foreground outline-none",
         "hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
         "disabled:cursor-not-allowed disabled:opacity-50", isOpen && "bg-background-selected hover:bg-background-selected", className)}>
-      <span data-slot="date-display" className="min-w-0 truncate text-left">{children}</span>
+      <span data-slot="date-display" className="min-w-0 truncate text-start">{children}</span>
       <CalendarDays aria-hidden className="size-3.5 shrink-0 text-foreground-tertiary" />
     </AriaButton></Tooltip>
     {suffix}
@@ -189,7 +189,7 @@ export function DatePicker<T extends DateValue>({
             {label ? <FieldLabel>{label}</FieldLabel> : null}
             {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} onOpen={() => state.setOpen(true)} className={controlClassName} suffix={suffix}>
               {state.value ? formatDisplayDate(state.value, displayFormat === "numeric" ? "day-month" : displayFormat, locale) : <span className="text-foreground-tertiary">{emptyLabel}</span>}
-            </GhostDateControl> : <Group className={cn(fieldControlVariants({ size }), "w-auto pr-1", controlClassName)}>
+            </GhostDateControl> : <Group className={cn(fieldControlVariants({ size }), "w-auto pe-1", controlClassName)}>
               <div className="grid min-w-0">
                 <Segments className={cn("[grid-area:1/1]", showDisplay && "opacity-0")} />
                 {showDisplay ? (
@@ -277,7 +277,7 @@ export function DateRangePicker<T extends DateValue>({
             {label ? <FieldLabel>{label}</FieldLabel> : null}
             {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} onOpen={() => state.setOpen(true)} className={controlClassName}>
               {state.value?.start && state.value.end ? <>{formatDisplayDate(state.value.start, displayFormat === "numeric" ? "day-month" : displayFormat, locale)} – {formatDisplayDate(state.value.end, displayFormat === "numeric" ? "day-month" : displayFormat, locale)}</> : <span className="text-foreground-tertiary">{emptyLabel}</span>}
-            </GhostDateControl> : <Group className={cn(fieldControlVariants({ size }), "w-auto pr-1", controlClassName)}>
+            </GhostDateControl> : <Group className={cn(fieldControlVariants({ size }), "w-auto pe-1", controlClassName)}>
               <div className="grid min-w-0">
                 <div className={cn("flex min-w-0 items-center [grid-area:1/1]", showDisplay && "opacity-0")}>
                   <Segments slot="start" />

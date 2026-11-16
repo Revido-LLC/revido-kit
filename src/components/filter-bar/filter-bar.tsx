@@ -285,7 +285,7 @@ function FieldPicker({
           setHighlighted(v);
           if (v.startsWith("field:")) setActiveId(v.slice("field:".length));
         }}
-        className={cn("w-56 shrink-0 border-r border-border-subtle bg-transparent max-sm:w-full max-sm:border-r-0", drilled && "max-sm:hidden")}
+        className={cn("w-56 shrink-0 border-e border-border-subtle bg-transparent max-sm:w-full max-sm:border-e-0", drilled && "max-sm:hidden")}
       >
         <CommandInput
           disabled={isDisabled}

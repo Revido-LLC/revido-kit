@@ -291,10 +291,10 @@ function cellClassName(state: CalendarCellRenderProps, date: CalendarDate, { ran
     "group/cell relative flex size-9 cursor-pointer items-center justify-center outline-none",
     inBand && !isSelectionStart && !isSelectionEnd && "bg-primary-subtle",
     // Range ends: the band starts/stops at the middle of the cell, behind the cobalt cap.
-    inBand && isSelectionStart && "bg-linear-to-r from-transparent from-50% to-primary-subtle to-50%",
-    inBand && isSelectionEnd && "bg-linear-to-l from-transparent from-50% to-primary-subtle to-50%",
-    inBand && rowStart && "rounded-l-pill",
-    inBand && rowEnd && "rounded-r-pill",
+    inBand && isSelectionStart && "bg-linear-to-r rtl:bg-linear-to-l from-transparent from-50% to-primary-subtle to-50%",
+    inBand && isSelectionEnd && "bg-linear-to-l rtl:bg-linear-to-r from-transparent from-50% to-primary-subtle to-50%",
+    inBand && rowStart && "rounded-s-pill",
+    inBand && rowEnd && "rounded-e-pill",
     isOutsideMonth && (multiMonth ? "invisible" : "pointer-events-none"),
     (isDisabled || isUnavailable) && "cursor-not-allowed",
   );
@@ -460,7 +460,7 @@ function Presets({ presets }: { presets: RangePreset[] }) {
   const now = today(state.timeZone);
   const value = range.value;
   return (
-    <div role="group" aria-label={t("Quick ranges")} data-slot="calendar-presets" className="grid w-full shrink-0 grid-cols-2 gap-0.5 border-b border-border-subtle pb-2 sm:flex sm:w-36 sm:flex-col sm:border-r sm:border-b-0 sm:pr-2 sm:pb-0">
+    <div role="group" aria-label={t("Quick ranges")} data-slot="calendar-presets" className="grid w-full shrink-0 grid-cols-2 gap-0.5 border-b border-border-subtle pb-2 sm:flex sm:w-36 sm:flex-col sm:border-e sm:border-b-0 sm:pe-2 sm:pb-0">
       {presets.map((preset) => {
         const { start, end } = preset.range(now);
         const active = !!value?.start && !!value.end && value.start.compare(start) === 0 && value.end.compare(end) === 0;
@@ -475,7 +475,7 @@ function Presets({ presets }: { presets: RangePreset[] }) {
               range.setFocusedDate(start);
             }}
             className={cn(
-              "inline-flex h-control-compact w-full cursor-pointer items-center rounded-control px-2 text-left text-body outline-none",
+              "inline-flex h-control-compact w-full cursor-pointer items-center rounded-control px-2 text-start text-body outline-none",
               "transition-colors duration-(--duration-fast) ease-standard focus-visible:ring-3 focus-visible:ring-ring/35",
               "disabled:cursor-not-allowed disabled:opacity-40",
               active

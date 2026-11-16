@@ -121,8 +121,14 @@ export function StackedBarChart({
                 "pointer-events-none absolute",
                 vertical
                   ? cn("inset-x-0 bottom-0 top-0", !first && "bottom-px")
-                  : cn("top-1/2 left-0 right-0 h-3 -translate-y-1/2", !first && "left-px"),
-                item.id === lastVisible && (vertical ? "rounded-t-sm" : "rounded-r-sm"),
+                  : cn(
+                  // direction-exception: chart x axis uses physical coordinates
+                  "top-1/2 left-0 right-0 h-3 -translate-y-1/2", !first &&
+                  // direction-exception: chart x axis uses physical coordinates
+                  "left-px"),
+                item.id === lastVisible && (vertical ? "rounded-t-sm" :
+                // direction-exception: chart x axis uses physical coordinates
+                "rounded-r-sm"),
                 // Dim with opacity, not the paler `muted` tone: a light part of a
                 // stack would disappear against the page.
                 tone.solid,
@@ -167,7 +173,10 @@ export function StackedBarChart({
                   {segments(category)}
                 </div>
                 <div
-                  className="absolute left-1/2 -translate-x-1/2"
+                  className={
+                    // direction-exception: chart x axis uses physical coordinates
+                    "absolute left-1/2 -translate-x-1/2"
+                  }
                   style={{ bottom: `calc(${(totalOf(category) / axisMaximum) * 100}% + 0.25rem)` }}
                 >
                   {totalLabel(category)}
@@ -199,7 +208,10 @@ export function StackedBarChart({
               <span className="truncate">{category.label}</span>
             </div>
             {/* The total follows the last segment; pr-14 keeps room for it when a bar spans the axis. */}
-            <div className="flex min-w-0 flex-1 items-center pr-14">
+            <div className={
+              // direction-exception: chart x axis uses physical coordinates
+              "flex min-w-0 flex-1 items-center pr-14"
+            }>
               {segments(category)}
               <span className="shrink-0 ps-2">{totalLabel(category)}</span>
             </div>
@@ -241,12 +253,18 @@ export function StackedBarChart({
           <div
             aria-hidden
             data-slot="stacked-bar-chart-axis"
-            className="relative h-40 w-12 shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
+            className={
+              // direction-exception: chart x axis uses physical coordinates
+              "relative h-40 w-12 shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
+            }
           >
             {[...ticks].reverse().map((tick, index) => (
               <span
                 key={index}
-                className="absolute right-0 -translate-y-1/2"
+                className={
+                  // direction-exception: chart x axis uses physical coordinates
+                  "absolute right-0 -translate-y-1/2"
+                }
                 style={{ top: `${index * 25}%` }}
               >
                 {format(tick)}
@@ -281,18 +299,29 @@ export function StackedBarChart({
       ) : (
         <div>
           <div className="relative">
-            <div aria-hidden className="pointer-events-none absolute inset-y-0 left-30 right-14">
+            <div aria-hidden className={
+              // direction-exception: chart x axis uses physical coordinates
+              "pointer-events-none absolute inset-y-0 left-30 right-14"
+            }>
               {ticks.slice(1).map((_, index) => (
                 <div
                   key={index}
                   data-slot="stacked-bar-chart-gridline"
-                  className="absolute inset-y-0 border-l border-border-subtle"
-                  style={{ left: `${(index + 1) * 25}%` }}
+                  className={
+                    // direction-exception: chart x axis uses physical coordinates
+                    "absolute inset-y-0 border-l border-border-subtle"
+                  }
+                  style={{
+                    // direction-exception: chart gridlines use a physical x axis
+                    left: `${(index + 1) * 25}%` }}
                 />
               ))}
               <div
                 data-slot="stacked-bar-chart-baseline"
-                className="absolute inset-y-0 left-0 border-l border-border-subtle"
+                className={
+                  // direction-exception: chart x axis uses physical coordinates
+                  "absolute inset-y-0 left-0 border-l border-border-subtle"
+                }
               />
             </div>
             <div className="relative flex flex-col gap-0.5">
@@ -301,7 +330,10 @@ export function StackedBarChart({
           </div>
           <div
             aria-hidden
-            className="flex justify-between pl-30 pr-14 pt-2 text-2xs tabular-nums text-foreground-tertiary"
+            className={
+              // direction-exception: chart x axis uses physical coordinates
+              "flex justify-between pl-30 pr-14 pt-2 text-2xs tabular-nums text-foreground-tertiary"
+            }
           >
             {ticks.map((tick, index) => (
               <span key={index}>{format(tick)}</span>

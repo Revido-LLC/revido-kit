@@ -25,7 +25,7 @@ as "New deal" belong in the top bar, and this is not a keyboard `Toolbar`
 
 - Every list or board page — the view switch then sits in the same place everywhere.
 - Search, Filter and one DisplayOptions (layout, grouping, ordering) as one cluster on the left, with active chips on their own line below.
-- A toolbar-level extra such as Export goes in `actions` and stays on the right edge.
+- A toolbar-level extra such as Export goes in `actions` and stays on the end edge.
 
 ## When not to use
 
@@ -48,7 +48,7 @@ as "New deal" belong in the top bar, and this is not a keyboard `Toolbar`
 
 ### List page toolbar
 
-Resize the window: active filter chips get their own full-width line; Filter and Display stay side by side on the left (Display is icon only below sm).
+Resize the window: active filter chips get their own full-width line; Filter and Display stay side by side on the start (Display is icon only below sm).
 
 ```tsx
 <ViewToolbar
@@ -72,7 +72,7 @@ Resize the window: active filter chips get their own full-width line; Filter and
 
 ### With a trailing extra
 
-`actions` is for toolbar-level extras (Export, Refresh) — they stay on the right while Filter and Display stay together on the left.
+`actions` is for toolbar-level extras (Export, Refresh) — they stay on the end while Filter and Display stay together on the left.
 
 ```tsx
 <ViewToolbar

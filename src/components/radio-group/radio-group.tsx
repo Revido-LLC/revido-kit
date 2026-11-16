@@ -180,7 +180,7 @@ export function Radio({ ref, className, children, disabled, isDisabled, descript
           )
         }
       </RadioButton>
-      {description && hasLabel ? <FieldDescription className="pl-6">{description}</FieldDescription> : null}
+      {description && hasLabel ? <FieldDescription className="ps-6">{description}</FieldDescription> : null}
     </RadioField>
   );
 }

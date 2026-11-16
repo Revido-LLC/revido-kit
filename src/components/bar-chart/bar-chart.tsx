@@ -74,7 +74,11 @@ export function BarChart({
             data-highlighted={emphasized || undefined}
             className={cn(
               "pointer-events-none absolute",
-              vertical ? "bottom-0 left-1/2 w-full max-w-8 -translate-x-1/2 rounded-t-sm" : "top-1/2 left-0 h-3 -translate-y-1/2 rounded-r-sm",
+              vertical ?
+              // direction-exception: chart x axis uses physical coordinates
+              "bottom-0 left-1/2 w-full max-w-8 -translate-x-1/2 rounded-t-sm" :
+              // direction-exception: chart x axis uses physical coordinates
+              "top-1/2 left-0 h-3 -translate-y-1/2 rounded-r-sm",
               emphasized ? "bg-chart-1" : "bg-chart-1/45",
             )}
             style={vertical ? { height: percentage } : { width: percentage }}
@@ -85,7 +89,11 @@ export function BarChart({
               data-slot="bar-chart-value"
               className={cn(
                 "pointer-events-none absolute whitespace-nowrap text-2xs tabular-nums text-foreground-tertiary",
-                vertical ? "left-1/2 -translate-x-1/2 -translate-y-1" : "top-1/2 left-[calc(100%+0.5rem)] -translate-y-1/2",
+                vertical ?
+                // direction-exception: chart x axis uses physical coordinates
+                "left-1/2 -translate-x-1/2 -translate-y-1" :
+                // direction-exception: chart x axis uses physical coordinates
+                "top-1/2 left-[calc(100%+0.5rem)] -translate-y-1/2",
               )}
               style={vertical ? { bottom: percentage } : undefined}
             >
@@ -105,8 +113,14 @@ export function BarChart({
         <p data-slot="bar-chart-empty" className="py-8 text-center text-body text-foreground-tertiary">{t("No data to display")}</p>
       ) : vertical ? (
         <div className="flex gap-2 pt-5">
-          <div aria-hidden data-slot="bar-chart-axis" className="relative h-40 w-12 shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary">
-            {[...ticks].reverse().map((tick, index) => <span key={index} className="absolute right-0 -translate-y-1/2" style={{ top: `${index * 25}%` }}>{format(tick)}</span>)}
+          <div aria-hidden data-slot="bar-chart-axis" className={
+            // direction-exception: chart x axis uses physical coordinates
+            "relative h-40 w-12 shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
+          }>
+            {[...ticks].reverse().map((tick, index) => <span key={index} className={
+              // direction-exception: chart x axis uses physical coordinates
+              "absolute right-0 -translate-y-1/2"
+            } style={{ top: `${index * 25}%` }}>{format(tick)}</span>)}
           </div>
           <div data-slot="bar-chart-scroll" className="min-w-0 flex-1 overflow-x-auto pb-1">
             <div className="relative min-w-max">
@@ -132,11 +146,22 @@ export function BarChart({
           <div aria-hidden className="flex w-28 shrink-0 flex-col gap-0.5">
             {data.map(({ label }, index) => <div key={`${label}-${index}`} title={label} className="flex h-control items-center text-xs text-foreground-tertiary"><span className="truncate">{label}</span></div>)}
           </div>
-          <div className="flex min-w-0 flex-1 flex-col gap-2 pr-10">
+          <div className={
+            // direction-exception: chart x axis uses physical coordinates
+            "flex min-w-0 flex-1 flex-col gap-2 pr-10"
+          }>
             <div className="relative">
               <div aria-hidden className="pointer-events-none absolute inset-0">
-                {ticks.slice(1).map((_, index) => <div key={index} data-slot="bar-chart-gridline" className="absolute inset-y-0 border-l border-border-subtle" style={{ left: `${(index + 1) * 25}%` }} />)}
-                <div data-slot="bar-chart-baseline" className="absolute inset-y-0 left-0 border-l border-border-subtle" />
+                {ticks.slice(1).map((_, index) => <div key={index} data-slot="bar-chart-gridline" className={
+                  // direction-exception: chart x axis uses physical coordinates
+                  "absolute inset-y-0 border-l border-border-subtle"
+                } style={{
+                    // direction-exception: chart gridlines use a physical x axis
+                    left: `${(index + 1) * 25}%` }} />)}
+                <div data-slot="bar-chart-baseline" className={
+                  // direction-exception: chart x axis uses physical coordinates
+                  "absolute inset-y-0 left-0 border-l border-border-subtle"
+                } />
               </div>
               <div className="relative flex flex-col gap-0.5">
                 {data.map((item, index) => <div key={`${item.label}-${index}`}>{bar(item, index)}</div>)}

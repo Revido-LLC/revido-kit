@@ -133,7 +133,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "With an outline",
-      description: "The lines stay at the top right of the conversation and reveal the user's questions on hover.",
+      description: "The lines stay at the top end of the conversation and reveal the user's questions on hover.",
       render: () => <div className="flex h-64 flex-col"><Conversation outline={OUTLINE_ITEMS}>
         <Message id={OUTLINE_QUESTIONS[0].id} from="user">{OUTLINE_QUESTIONS[0].text}</Message>
         <Message from="assistant" author="Rev">The review moved to Friday, and the team added an accessibility check before release.</Message>

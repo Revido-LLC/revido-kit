@@ -11,7 +11,7 @@
 
 - Admin lists, reports and dense tabular data.
 - Sortable / paginated / selectable rows of records.
-- Numeric reports: right-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.
+- Numeric reports: end-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.
 
 ## When not to use
 
@@ -98,7 +98,7 @@ const columns = helper.columns([
 
 ### Sticky totals, row presses and loading
 
-Names, headers and the totals row stay visible while scrolling; the amount column is right-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.
+Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.
 
 ```tsx
 <DataTable aria-label="Entries" data={entries} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn hidePagination

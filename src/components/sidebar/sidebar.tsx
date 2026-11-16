@@ -212,10 +212,10 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
           closeTimer.current = setTimeout(() => setPeeking(false), 200);
         }}
         className={cn(
-          "group/sidebar absolute inset-y-0 left-0 flex flex-col overflow-hidden bg-sidebar text-sidebar-foreground",
+          "group/sidebar absolute inset-y-0 start-0 flex flex-col overflow-hidden bg-sidebar text-sidebar-foreground",
           "transition-[width,box-shadow] duration-(--duration-base) ease-standard motion-reduce:transition-none",
           peeking
-            ? "z-modal w-(--sidebar-width) rounded-r-card border-r border-border bg-popover shadow-popover"
+            ? "z-modal w-(--sidebar-width) rounded-e-card border-e border-border bg-popover shadow-popover"
             : "w-full",
         )}
       >
@@ -319,7 +319,7 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
 
 const itemClass = (isActive: boolean | undefined) =>
   cn(
-    "group/item relative z-raised flex h-control w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-control px-2 text-left text-body font-medium pointer-coarse:min-h-11",
+    "group/item relative z-raised flex h-control w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-control px-2 text-start text-body font-medium pointer-coarse:min-h-11",
     "outline-none transition-[color] duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/35",
     "group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
     isActive
@@ -486,7 +486,7 @@ export function SidebarItem({ icon, children, href, onPress, isActive, "aria-cur
 function withRailTooltip(trigger: ReactElement, label: string | undefined, isRail: boolean, disabledReason?: string) {
   if (!label && !disabledReason) return trigger;
   return (
-    <Tooltip content={disabledReason ?? label} placement="right" delay={300} isDisabled={!isRail && !disabledReason}>
+    <Tooltip content={disabledReason ?? label} placement="end" delay={300} isDisabled={!isRail && !disabledReason}>
       {trigger}
     </Tooltip>
   );
@@ -624,7 +624,7 @@ export function SidebarToggle({ className }: { className?: string }) {
   }
   const label = collapsed ? t("Expand sidebar") : t("Collapse sidebar");
   return (
-    <Tooltip content={label} placement="right">
+    <Tooltip content={label} placement="end">
       <Button
         variant="ghost"
         size="icon-sm"

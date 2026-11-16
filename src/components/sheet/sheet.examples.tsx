@@ -81,7 +81,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Form drawer",
       description:
-        "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.",
+        "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       render: () => (
         <DialogTrigger>
           <Button>New client</Button>

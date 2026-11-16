@@ -5,7 +5,7 @@ import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { Tooltip } from "./tooltip";
 
-const PLACEMENTS = ["top", "bottom", "left", "right"] as const;
+const PLACEMENTS = ["top", "bottom", "start", "end"] as const;
 
 export const { meta, examples } = defineExamples(
   {

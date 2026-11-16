@@ -52,7 +52,7 @@ function StepIcon({ status }: { status: WorkStep["status"] }) {
 }
 
 function StepList({ steps, id }: { steps: readonly WorkStep[]; id: string }) {
-  return <ol id={id} data-slot="work-steps-list" className="flex flex-col gap-1 border-l border-border-subtle pl-3">
+  return <ol id={id} data-slot="work-steps-list" className="flex flex-col gap-1 border-s border-border-subtle ps-3">
     {steps.map((step, index) => (
       <li key={index} data-status={step.status} className={cn("flex items-center gap-2 text-xs", step.status === "running" ? "text-foreground" : "text-foreground-tertiary")}>
         <span className="flex size-3.5 shrink-0 items-center justify-center"><StepIcon status={step.status} /></span>
@@ -113,7 +113,7 @@ export function WorkSteps({
   const duration = durationMs !== undefined && Number.isFinite(durationMs) ? formatWorkDuration(durationMs) : null;
   const failed = steps.filter((step) => step.status === "error").length;
   return <div ref={ref} data-slot="work-steps" data-state="finished" className={cn("flex flex-col gap-1.5", className)} {...props}>
-    <Button variant="ghost" size="xs" aria-expanded={open} aria-controls={open ? listId : undefined} onPress={() => setOpen((value) => !value)} className="relative -left-1.5 w-fit gap-1 text-foreground-tertiary">
+    <Button variant="ghost" size="xs" aria-expanded={open} aria-controls={open ? listId : undefined} onPress={() => setOpen((value) => !value)} className="relative -start-1.5 w-fit gap-1 text-foreground-tertiary">
       <ChevronRight aria-hidden className={cn("size-3.5 transition-transform duration-(--duration-fast) motion-reduce:transition-none", open && "rotate-90")} strokeWidth={1.5} />
       {summaryLabel({ duration, count: steps.length })}
       {failed > 0 ? <> <span className="text-warning">({notCompletedLabel(failed)})</span></> : null}

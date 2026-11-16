@@ -173,7 +173,7 @@ export function Checkbox({
           )
         }
       </CheckboxButton>
-      {description && hasLabel ? <FieldDescription className="pl-6">{description}</FieldDescription> : null}
+      {description && hasLabel ? <FieldDescription className="ps-6">{description}</FieldDescription> : null}
     </CheckboxField>
   );
 }

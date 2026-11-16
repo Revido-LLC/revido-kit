@@ -160,7 +160,7 @@ export function SplitButton({
     "aria-label": succeeded ? completionLabel : label,
     "aria-busy": pending || undefined,
     onPress: () => void runAction(onPress),
-    className: cn(buttonVariants({ variant, size }), "h-full rounded-r-none border-0"),
+    className: cn(buttonVariants({ variant, size }), "h-full rounded-e-none border-0"),
   };
 
   return (
@@ -200,7 +200,7 @@ export function SplitButton({
           aria-label={menuLabel}
           aria-haspopup="menu"
           isDisabled={isDisabled || menuDisabled}
-          className={cn(buttonVariants({ variant, size: ICON_SIZES[size] }), "h-full rounded-l-none border-0 border-l", DIVIDERS[variant])}
+          className={cn(buttonVariants({ variant, size: ICON_SIZES[size] }), "h-full rounded-s-none border-0 border-s", DIVIDERS[variant])}
         >
           <ChevronDown aria-hidden />
         </AriaButton>

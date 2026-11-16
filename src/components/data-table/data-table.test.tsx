@@ -74,7 +74,7 @@ describe("DataTable", () => {
     render(<DataTable aria-label="People" data={DATA} columns={columns} stickyHeader stickyFirstColumn stickyBottomRowId="3" />);
     const total = screen.getByRole("rowheader", { name: "Alan" });
     expect(total).toHaveClass("sticky", "bottom-0", "z-sticky-corner", "bg-background");
-    expect(total).toHaveStyle({ left: "0px" });
+    expect(total).toHaveStyle({ insetInlineStart: "0px" });
     expect(screen.getByRole("gridcell", { name: "Research" })).toHaveClass("sticky", "bottom-0", "z-sticky", "bg-background");
     expect(screen.getByRole("rowheader", { name: "Ada" })).not.toHaveClass("bottom-0");
   });
@@ -243,9 +243,9 @@ describe("DataTable", () => {
     const header = screen.getByRole("columnheader", { name: /Name/ });
     const cell = screen.getByRole("rowheader", { name: "Ada" });
     expect(header).toHaveClass("sticky", "bg-muted");
-    expect(header).toHaveStyle({ left: "0px", width: "12rem", minWidth: "12rem" });
+    expect(header).toHaveStyle({ insetInlineStart: "0px", width: "12rem", minWidth: "12rem" });
     expect(cell).toHaveClass("sticky", "bg-background");
-    expect(cell).toHaveStyle({ left: "0px" });
+    expect(cell).toHaveStyle({ insetInlineStart: "0px" });
     expect(screen.getByText("Ada")).toHaveClass("truncate");
     expect(screen.getByText("Ada")).toHaveAttribute("title", "Ada");
     expect(screen.getByText("Ada")).toHaveStyle({ maxWidth: "calc(12rem - 1.5rem)" });
@@ -263,11 +263,11 @@ describe("DataTable", () => {
     const selectionHeader = screen.getAllByRole("columnheader")[0];
     const selectionCell = screen.getByLabelText("Select 1").closest("td");
     expect(selectionHeader).toHaveClass("sticky");
-    expect(selectionHeader).toHaveStyle({ left: "0px", width: "2.5rem" });
+    expect(selectionHeader).toHaveStyle({ insetInlineStart: "0px", width: "2.5rem" });
     expect(selectionCell).toHaveClass("sticky");
-    expect(selectionCell).toHaveStyle({ left: "0px" });
-    expect(screen.getByRole("columnheader", { name: /Name/ })).toHaveStyle({ left: "2.5rem" });
-    expect(screen.getByRole("rowheader", { name: "Ada" })).toHaveStyle({ left: "2.5rem" });
+    expect(selectionCell).toHaveStyle({ insetInlineStart: "0px" });
+    expect(screen.getByRole("columnheader", { name: /Name/ })).toHaveStyle({ insetInlineStart: "2.5rem" });
+    expect(screen.getByRole("rowheader", { name: "Ada" })).toHaveStyle({ insetInlineStart: "2.5rem" });
   });
 
   it("shows the trailing divider only while horizontally scrolled", () => {
@@ -420,7 +420,7 @@ describe("DataTable", () => {
       const view = render(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} stickyFirstColumn stickyFooter footer={[{ content: "Total" }, { content: "5" }]} />);
       const [first, second] = view.container.querySelectorAll('[data-slot="data-table-footer"] td');
       expect(first).toHaveClass("sticky", "bottom-0", "z-sticky-corner");
-      expect(first).toHaveStyle({ left: "0px" });
+      expect(first).toHaveStyle({ insetInlineStart: "0px" });
       expect(second).toHaveClass("sticky", "bottom-0", "z-sticky");
       expect(second).not.toHaveClass("z-sticky-corner");
       view.rerender(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} stickyFooter footer={[{ content: "Total" }, { content: "5" }]} />);
@@ -460,7 +460,7 @@ describe("DataTable", () => {
         "div: isolate overflow-auto rounded-card border border-border scrollbar-subtle",
         "table: w-full border-separate border-spacing-0 bg-background text-body",
         "thead: bg-muted",
-        "th: h-row w-10 border-b border-border px-2 bg-muted left-0 sticky top-0 z-sticky-corner",
+        "th: h-row w-10 border-b border-border px-2 bg-muted start-0 sticky top-0 z-sticky-corner",
         "label: flex items-center justify-center",
         "span: inline-flex size-4 shrink-0 items-center justify-center rounded-sm border-[1.5px] transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-border-strong bg-background shadow-[0_1px_1px_oklch(0.2_0.02_75/0.06)]",
         "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-sticky-corner",
@@ -496,7 +496,7 @@ describe("DataTable", () => {
         "div: isolate overflow-auto rounded-card border border-border scrollbar-subtle",
         "table: w-full border-separate border-spacing-0 bg-background text-body",
         "thead: bg-muted",
-        "th: h-row w-10 border-b border-border px-2 bg-muted left-0 sticky top-0 z-sticky-corner",
+        "th: h-row w-10 border-b border-border px-2 bg-muted start-0 sticky top-0 z-sticky-corner",
         "label: flex items-center justify-center",
         "span: inline-flex size-4 shrink-0 items-center justify-center rounded-sm border-[1.5px] transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-border-strong bg-background opacity-50 shadow-none",
         "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-sticky-corner",
@@ -523,21 +523,21 @@ describe("DataTable", () => {
       const view = render(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} selectable stickyFirstColumn stickyFooter footer={[{ content: "" }, { content: "Total" }, { content: "5" }]} />);
       const [selection, first, rest] = view.container.querySelectorAll<HTMLElement>('[data-slot="data-table-footer"] td');
       expect(selection).toHaveClass("sticky", "bottom-0", "z-sticky-corner");
-      expect(selection).toHaveStyle({ left: "0px" });
+      expect(selection).toHaveStyle({ insetInlineStart: "0px" });
       expect(first).toHaveClass("sticky", "bottom-0", "z-sticky-corner");
-      expect(first).toHaveStyle({ left: "2.5rem" });
+      expect(first).toHaveStyle({ insetInlineStart: "2.5rem" });
       expect(rest).toHaveClass("sticky", "bottom-0", "z-sticky");
       expect(rest).not.toHaveClass("z-sticky-corner");
-      expect(rest!.style.left).toBe("");
+      expect(rest!.style.insetInlineStart).toBe("");
     });
 
     it("pins one spanning footer cell over the selection and first data column", () => {
       const view = render(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} selectable stickyFirstColumn stickyFooter footer={[{ content: "Total", colSpan: 2 }, { content: "5" }]} />);
       const [label, rest] = view.container.querySelectorAll<HTMLElement>('[data-slot="data-table-footer"] td');
       expect(label).toHaveClass("z-sticky-corner");
-      expect(label).toHaveStyle({ left: "0px" });
+      expect(label).toHaveStyle({ insetInlineStart: "0px" });
       expect(rest).not.toHaveClass("z-sticky-corner");
-      expect(rest!.style.left).toBe("");
+      expect(rest!.style.insetInlineStart).toBe("");
     });
 
     it("pins a footer cell only when it fits within the pinned columns", () => {
@@ -546,7 +546,7 @@ describe("DataTable", () => {
       const wideCell = wide.container.querySelector<HTMLElement>('[data-slot="data-table-footer"] td')!;
       expect(wideCell).toHaveClass("sticky", "bottom-0");
       expect(wideCell).not.toHaveClass("z-sticky-corner");
-      expect(wideCell.style.left).toBe("");
+      expect(wideCell.style.insetInlineStart).toBe("");
       fireEvent.scroll(wide.container.querySelector('[data-slot="data-table-scroll"]')!, { target: { scrollLeft: 80 } });
       expect(wideCell).not.toHaveAttribute("data-sticky-shadow");
       wide.unmount();
@@ -556,13 +556,13 @@ describe("DataTable", () => {
       const spanning = render(<DataTable aria-label="T" data={MONEY} columns={threeColumns} stickyFirstColumn stickyFooter footer={[{ content: "Total", colSpan: 2 }, { content: "5" }]} />);
       const [spanningCell] = spanning.container.querySelectorAll<HTMLElement>('[data-slot="data-table-footer"] td');
       expect(spanningCell).not.toHaveClass("z-sticky-corner");
-      expect(spanningCell!.style.left).toBe("");
+      expect(spanningCell!.style.insetInlineStart).toBe("");
       spanning.unmount();
 
       const single = render(<DataTable aria-label="T" data={MONEY} columns={threeColumns} stickyFirstColumn stickyFooter footer={[{ content: "Total" }, { content: "5" }, { content: "6" }]} />);
       const [singleCell] = single.container.querySelectorAll<HTMLElement>('[data-slot="data-table-footer"] td');
       expect(singleCell).toHaveClass("z-sticky-corner");
-      expect(singleCell).toHaveStyle({ left: "0px" });
+      expect(singleCell).toHaveStyle({ insetInlineStart: "0px" });
     });
 
     it("shows the trailing divider on the pinned footer cell while horizontally scrolled", () => {

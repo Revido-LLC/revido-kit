@@ -82,7 +82,7 @@ function middleName(name: string) {
 function SheetTable({ sheet }: { sheet: { columns: string[]; rows: string[][] } }) {
   return <div className="min-h-0 flex-1 overflow-auto rounded-card border border-border">
     {/* A static file preview uses native table semantics; DataTable adds record selection and sorting. */}
-    <table className="w-full border-collapse text-left text-xs text-foreground">
+    <table className="w-full border-collapse text-start text-xs text-foreground">
       <thead className="sticky top-0 bg-background-raised"><tr>{sheet.columns.map((column, index) => <th key={index} scope="col" className="border-b border-border px-3 py-2 font-medium">{column}</th>)}</tr></thead>
       <tbody>{sheet.rows.map((row, index) => <tr key={index}>{sheet.columns.map((_, column) => <td key={column} className="border-b border-border-subtle px-3 py-2">{row[column] ?? ""}</td>)}</tr>)}</tbody>
     </table>

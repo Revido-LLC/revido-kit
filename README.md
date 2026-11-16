@@ -182,6 +182,12 @@ Use Kit's semantic stacking layers: `z-raised`, `z-sticky`,
 `z-modal`, and nested menus/popovers mount inside the panel. Avoid numeric
 z-index utilities and inline numeric `zIndex`.
 
+Use logical direction classes for reading order: `ps`/`pe`, `ms`/`me`,
+`start-*`/`end-*`, `border-s`/`border-e`, `rounded-s`/`rounded-e`,
+`text-start`/`text-end`, and `scroll-ps`/`scroll-pe`. Use logical inline
+properties such as `insetInlineStart`. Physical left/right is for chart axes
+and fixed screen edges only, with a `// direction-exception: <reason>` comment.
+
 ## Compose pages from a manifest
 
 `@revido-llc/kit/compose` is optional. The core entry never imports it; ordinary

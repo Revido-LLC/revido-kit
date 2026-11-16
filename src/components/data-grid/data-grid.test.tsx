@@ -225,8 +225,8 @@ describe("DataGrid", () => {
   it("hides columns, resizes with keyboard bounds, and freezes the leading columns", () => {
     const onColumnWidthsChange = vi.fn();
     const { container } = setup({ frozenColumns: 2, onColumnWidthsChange });
-    expect(cells()[0]).toHaveStyle({ position: "sticky", left: "0px" });
-    expect(cells()[1]).toHaveStyle({ position: "sticky", left: "180px" });
+    expect(cells()[0]).toHaveStyle({ position: "sticky", insetInlineStart: "0px" });
+    expect(cells()[1]).toHaveStyle({ position: "sticky", insetInlineStart: "180px" });
     const resize = screen.getByRole("separator", { name: "Resize Name" });
     fireEvent.keyDown(resize, { key: "ArrowRight" });
     expect(resize).toHaveAttribute("aria-valuenow", "190");

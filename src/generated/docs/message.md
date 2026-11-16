@@ -438,7 +438,7 @@ A model notice splits one uninterrupted answer into two copyable groups with the
 
 ## Candidates
 
-- `message/conversation/with-an-outline` — The lines stay at the top right of the conversation and reveal the user's questions on hover.
+- `message/conversation/with-an-outline` — The lines stay at the top end of the conversation and reveal the user's questions on hover.
 
 ## Unsupported props
 

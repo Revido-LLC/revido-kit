@@ -291,7 +291,7 @@ export function TabList<T extends object>({ className, children, items, overflow
         ) : null}
       </AriaTabList>
       {!showMore ? (
-        <span ref={measureRef} aria-hidden="true" data-slot="tab-overflow-measure" className={cn(...segmentStyles.segment, variant === "secondary" && secondaryTabStyles, segmentStyles.sizes[size], "pointer-events-none invisible absolute top-0 left-0")}>
+        <span ref={measureRef} aria-hidden="true" data-slot="tab-overflow-measure" className={cn(...segmentStyles.segment, variant === "secondary" && secondaryTabStyles, segmentStyles.sizes[size], "pointer-events-none invisible absolute top-0 start-0")}>
           {moreLabel}<ChevronDown />
         </span>
       ) : null}

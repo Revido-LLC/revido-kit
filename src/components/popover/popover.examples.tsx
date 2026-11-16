@@ -6,7 +6,7 @@ import { ExampleMatrix } from "../../lib/example-matrix";
 import { Button } from "../button/button";
 import { Popover, PopoverTrigger } from "./popover";
 
-const PLACEMENTS = ["bottom start", "bottom", "top", "right", "left"] as const;
+const PLACEMENTS = ["bottom start", "bottom", "top", "end", "start"] as const;
 
 export const { meta, examples } = defineExamples(
   {

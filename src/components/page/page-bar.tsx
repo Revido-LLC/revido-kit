@@ -66,7 +66,7 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
           <div className="flex min-w-0 flex-1 items-center gap-1">
             {parent?.href ? (
               // Phones hide the trail; one back link to the parent replaces it (no ad-hoc "← Back to …" links in pages).
-              <Button variant="ghost" size="icon-sm" href={parent.href} aria-label={t("Back to {label}", { label: parentLabel ?? t("previous page") })} className="relative -left-1 md:hidden">
+              <Button variant="ghost" size="icon-sm" href={parent.href} aria-label={t("Back to {label}", { label: parentLabel ?? t("previous page") })} className="relative -start-1 md:hidden">
                 <ChevronLeft />
               </Button>
             ) : null}
@@ -92,7 +92,7 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
           <div
             ref={slotRef}
             data-slot="page-bar-actions"
-            className="hidden min-w-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x empty:hidden md:flex md:border-r md:border-border-subtle md:pr-3 [&::-webkit-scrollbar]:hidden"
+            className="hidden min-w-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x empty:hidden md:flex md:border-e md:border-border-subtle md:pe-3 [&::-webkit-scrollbar]:hidden"
           />
           {trailing}
           {/* Compact page actions follow app controls, so the one ⋯ is at the far end on phones. */}

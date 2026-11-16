@@ -188,7 +188,7 @@ function GridCell({ active, cellRef, activate, className, children, ...props }: 
   const { focusProps } = useFocusRing();
   return <div {...mergeProps(pressProps, focusProps, props)} ref={cellRef} role="gridcell" tabIndex={active ? 0 : -1}
     aria-selected={active} data-slot="data-grid-cell" data-active={active || undefined}
-    className={cn("relative flex min-w-0 items-center border-r border-b border-border-subtle bg-background px-2 text-body outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
+    className={cn("relative flex min-w-0 items-center border-e border-b border-border-subtle bg-background px-2 text-body outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
       active && "z-raised ring-2 ring-inset ring-ring", className)}>{children}</div>;
 }
 
@@ -258,7 +258,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
   const totalWidth = selectionWidth + visible.reduce((sum, column) => sum + width(column), 0) + (onRowOpen ? 72 : 0);
   const template = [selectable ? "40px" : "", ...visible.map((column) => `${width(column)}px`), onRowOpen ? "72px" : ""].filter(Boolean).join(" ");
   const layout = { gridTemplateColumns: template, width: totalWidth };
-  const pinned = (index: number): CSSProperties => index < frozenColumns ? { position: "sticky", left: selectionWidth + visible.slice(0, index).reduce((sum, column) => sum + width(column), 0), zIndex: "var(--layer-sticky)" } : {};
+  const pinned = (index: number): CSSProperties => index < frozenColumns ? { position: "sticky", insetInlineStart: selectionWidth + visible.slice(0, index).reduce((sum, column) => sum + width(column), 0), zIndex: "var(--layer-sticky)" } : {};
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   useEffect(() => {
     setSaves((previous) => {
@@ -385,12 +385,12 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
       <div role="grid" aria-label={label} aria-describedby={`${id}-instructions`} aria-rowcount={loading ? 6 : Math.max(2, rows.length + 1)} aria-colcount={Math.max(1, visible.length + (selectable ? 1 : 0) + (onRowOpen ? 1 : 0))}
         aria-readonly={isReadOnly || undefined} aria-disabled={isDisabled || undefined} aria-busy={loading || undefined} aria-multiselectable={selectable || undefined} style={{ minWidth: totalWidth }}>
         <div role="row" aria-rowindex={1} className="sticky top-0 z-sticky-header grid bg-muted" style={{ ...layout, height: safeRowHeight }}>
-          {selectable ? <div role="columnheader" aria-colindex={1} className="sticky left-0 z-sticky-corner flex items-center justify-center border-b border-border bg-muted">
+          {selectable ? <div role="columnheader" aria-colindex={1} className="sticky start-0 z-sticky-corner flex items-center justify-center border-b border-border bg-muted">
             <Checkbox aria-label={t("Select all rows")} isDisabled={isDisabled || loading || !rows.length} isSelected={!!rows.length && rows.every((row) => selected.includes(row.id))}
               isIndeterminate={rows.some((row) => selected.includes(row.id)) && !rows.every((row) => selected.includes(row.id))}
               onChange={(checked) => changeSelection(checked ? [...new Set([...selected, ...rows.map((row) => row.id)])] : selected.filter((id) => !rows.some((row) => row.id === id)))} />
           </div> : null}
-          {visible.map((column, index) => <div key={column.id} role="columnheader" aria-colindex={index + 1 + (selectable ? 1 : 0)} style={pinned(index)} className="relative flex items-center border-r border-b border-border bg-muted px-2 text-xs font-medium text-foreground-secondary">
+          {visible.map((column, index) => <div key={column.id} role="columnheader" aria-colindex={index + 1 + (selectable ? 1 : 0)} style={pinned(index)} className="relative flex items-center border-e border-b border-border bg-muted px-2 text-xs font-medium text-foreground-secondary">
             <span className="truncate">{column.header}</span>
             <ColumnResize label={column.header} value={width(column)} min={column.minWidth ?? 96} max={column.maxWidth ?? 640} isDisabled={isDisabled} onResize={(next) => resize(column, next)} />
           </div>)}
@@ -403,7 +403,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
             {windowRows.map((row, offset) => <Fragment key={row.id}>
               {row.index > (offset ? windowRows[offset - 1]!.index + 1 : 0) ? <div aria-hidden style={{ height: (row.index - (offset ? windowRows[offset - 1]!.index + 1 : 0)) * safeRowHeight }} /> : null}
               <div role="row" aria-rowindex={row.index + 2} aria-selected={selectable ? selected.includes(row.id) : undefined} className="grid" style={{ ...layout, ...(virtualize ? { height: safeRowHeight } : { minHeight: safeRowHeight }) }}>
-              {selectable ? <div role="gridcell" aria-colindex={1} className="sticky left-0 z-sticky flex items-center justify-center border-b border-border-subtle bg-background">
+              {selectable ? <div role="gridcell" aria-colindex={1} className="sticky start-0 z-sticky flex items-center justify-center border-b border-border-subtle bg-background">
                 <Checkbox aria-label={t("Select row {row}", { row: row.id })} isDisabled={isDisabled} isSelected={selected.includes(row.id)} onChange={(checked) => changeSelection(checked ? [...selected, row.id] : selected.filter((id) => id !== row.id))} />
               </div> : null}
               {visible.map((column, index) => {
@@ -458,7 +458,7 @@ function ColumnResize({ label, value, min, max, isDisabled, onResize }: { label:
   const drag = useRef<{ x: number; value: number }>(null);
   const { focusProps } = useFocusRing();
   return <div {...focusProps} role="separator" aria-label={t("Resize {label}", { label })} aria-orientation="vertical" aria-valuenow={value} aria-valuemin={min} aria-valuemax={max} aria-disabled={isDisabled || undefined}
-    tabIndex={isDisabled ? -1 : 0} data-slot="data-grid-resizer" className="absolute inset-y-0 right-0 w-2 cursor-col-resize touch-none outline-none hover:bg-border-strong focus-visible:ring-3 focus-visible:ring-ring/35"
+    tabIndex={isDisabled ? -1 : 0} data-slot="data-grid-resizer" className="absolute inset-y-0 end-0 w-2 cursor-col-resize touch-none outline-none hover:bg-border-strong focus-visible:ring-3 focus-visible:ring-ring/35"
     onKeyDown={(event) => { if (isDisabled) return; if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); onResize(value + (event.key === "ArrowRight" ? 1 : -1) * (event.shiftKey ? 40 : 10)); } }}
     onPointerDown={(event) => { if (isDisabled) return; event.preventDefault(); event.currentTarget.focus(); drag.current = { x: event.clientX, value }; event.currentTarget.setPointerCapture?.(event.pointerId); }}
     onPointerMove={(event) => { if (drag.current) onResize(drag.current.value + event.clientX - drag.current.x); }}

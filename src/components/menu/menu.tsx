@@ -271,7 +271,11 @@ export function ContextMenu<T extends object>({
           aria-hidden
           data-slot="context-menu-anchor"
           className="pointer-events-none fixed size-0"
-          style={{ left: position.x, top: position.y }}
+          style={{
+            // direction-exception: pointer x is a physical viewport coordinate
+            left: position.x,
+            top: position.y,
+          }}
         />,
         document.body,
       )}

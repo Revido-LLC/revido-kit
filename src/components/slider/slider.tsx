@@ -123,19 +123,23 @@ export function Slider({
               <div
                 className={cn(
                   "absolute rounded-pill bg-background-active",
-                  vertical ? "inset-y-0 left-1/2 w-1.5 -translate-x-1/2" : "inset-x-0 top-1/2 h-1.5 -translate-y-1/2",
+                  vertical ?
+                  // direction-exception: slider track center uses physical coordinates
+                  "inset-y-0 left-1/2 w-1.5 -translate-x-1/2" : "inset-x-0 top-1/2 h-1.5 -translate-y-1/2",
                 )}
               />
               <div
                 data-slot="slider-range"
                 className={cn(
                   "absolute rounded-pill bg-primary",
-                  vertical ? "left-1/2 w-1.5 -translate-x-1/2" : "top-1/2 h-1.5 -translate-y-1/2",
+                  vertical ?
+                  // direction-exception: slider track center uses physical coordinates
+                  "left-1/2 w-1.5 -translate-x-1/2" : "top-1/2 h-1.5 -translate-y-1/2",
                 )}
                 style={
                   vertical
                     ? { bottom: `${start}%`, height: `${end - start}%` }
-                    : { left: `${start}%`, width: `${end - start}%` }
+                    : { insetInlineStart: `${start}%`, width: `${end - start}%` }
                 }
               />
               {state.values.map((_, index) => (
@@ -148,7 +152,9 @@ export function Slider({
                     "transition-[box-shadow] duration-(--duration-fast) ease-standard",
                     "hover:ring-3 hover:ring-ring/20 focus-visible:ring-3 focus-visible:ring-ring/35 dragging:ring-3 dragging:ring-ring/35",
                     // The track is as thick as the thumb, so the thumb sits centred at offset 0.
-                    vertical ? "left-1/2" : "top-1/2",
+                    vertical ?
+                    // direction-exception: slider track center uses physical coordinates
+                    "left-1/2" : "top-1/2",
                   )}
                 />
               ))}

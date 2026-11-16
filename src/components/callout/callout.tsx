@@ -93,7 +93,8 @@ function CalloutRegion({ tone = "neutral", icon, title, description, children, a
   }
   const treatment = TONES[tone];
   const glyph = icon === undefined ? treatment.icon : icon;
-  const inlineDescription = !title && !children && !collapsible;
+  // Without a title there is no heading row to hang the body under, so the whole body sits beside the icon.
+  const inlineBody = !title && !collapsible;
   const headerSummary = typeof summary === "function" ? summary({ isExpanded: expanded, setExpanded }) : summary;
   return (
     <div
@@ -111,7 +112,7 @@ function CalloutRegion({ tone = "neutral", icon, title, description, children, a
         {/* The title claims basis-32 before a summary or controls share its line, so in a narrow callout they
             wrap below instead of squeezing it to a few characters; min-w-0 still lets it shrink when alone. */}
         {title ? <div id={titleId} className="min-w-0 grow basis-32 break-words py-1 font-medium text-foreground @sm/callout:min-w-40">{title}</div> : null}
-        {inlineDescription && description ? <div className="min-w-0 grow basis-32 break-words py-1 @sm/callout:min-w-40">{description}</div> : null}
+        {inlineBody && (description || children) ? <div className="min-w-0 grow basis-32 space-y-2 break-words py-1 @sm/callout:min-w-40">{description && children ? <div>{description}</div> : description}{children}</div> : null}
         {/* empty:hidden covers a summary component that renders null at runtime. */}
         {!rendersNothing(headerSummary) ? <div data-slot="callout-summary" className="flex min-h-7 min-w-0 flex-wrap items-center gap-x-2 gap-y-1 empty:hidden">{headerSummary}</div> : null}
         {actions || collapsible || onDismiss ? (
@@ -122,13 +123,12 @@ function CalloutRegion({ tone = "neutral", icon, title, description, children, a
           </div>
         ) : null}
       </div>
-      <div id={panelId}>
+      {inlineBody ? null : <div id={panelId}>
         {!collapsible || expanded ? <div className="min-w-0 space-y-2">
-          {description && !inlineDescription ? <div>{description}</div> : null}
+          {description ? <div>{description}</div> : null}
           {children ? <div className={cn(collapsible && "mt-2 border-t border-border-subtle pt-2")}>{children}</div> : null}
-
         </div> : null}
-      </div>
+      </div>}
     </div>
   );
 }

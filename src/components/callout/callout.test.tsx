@@ -48,6 +48,17 @@ describe("Callout", () => {
     expect(message.querySelector(".lucide-bell")).not.toBeNull();
   });
 
+  it.each([
+    ["children", <Callout key="c" tone="info" density="compact">PO decisions move the item to QA Review.</Callout>],
+    ["description and children", <Callout key="d" tone="info" description="First line." >Second line.</Callout>],
+  ])("puts a title-free %s body beside the icon, not below it", (_label, element) => {
+    render(element);
+    const header = screen.getByRole("status").querySelector('[data-slot="callout-header"]')!;
+    expect(header.querySelector(".lucide-info")).not.toBeNull();
+    expect(header).toHaveTextContent(header.textContent!.includes("First") ? "First line.Second line." : "PO decisions move the item to QA Review.");
+    expect(screen.getByRole("status").querySelector('[data-slot="callout-header"] ~ div')?.textContent ?? "").toBe("");
+  });
+
   it("wraps long titles instead of truncating", () => {
     render(<Callout tone="info" density="compact" title={"Classify this report. ".repeat(8)} actions={<Button>Act</Button>} />);
     const title = document.querySelector('[data-slot="callout-header"] [id]')!;

@@ -6,7 +6,7 @@ test('component references expose usage, keyboard and API details from the Kit',
   await expect(page.getByRole('heading', { name: 'Keyboard interaction' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Props', exact: true })).toBeVisible();
   await expect(page.getByRole('rowheader', { name: 'onPress', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Dialog ↗', exact: true })).toHaveAttribute('href', '/components/dialog');
+  await expect(page.getByRole('link', { name: 'Dialog', exact: true })).toHaveAttribute('href', '/components/dialog');
 });
 
 test('component imports honor subpaths and type-only exports', async ({ page }) => {

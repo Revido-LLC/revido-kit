@@ -34,7 +34,7 @@ header: h1 + count on the left, actions on the right.
 - Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.
 - Lists: PageHeader count + ViewToolbar (search, filters, view switch) + optional PageSummary.
 - Forms, settings, documents: <Page width="narrow">.
-- Boards, tables, split views: <Page bleed fill>. Kit headers/toolbars/summaries keep the gutter; custom chrome uses PageInset.
+- Boards and split views: <Page bleed fill> with the edge surface wrapped in <PageEdge> (Kanban boards mark themselves). Every other child — headers, toolbars, tables, cards, custom rows — keeps the gutter automatically.
 
 ## When not to use
 

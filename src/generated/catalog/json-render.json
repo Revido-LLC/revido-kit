@@ -16136,7 +16136,7 @@
           },
           "bleed": {
             "type": "boolean",
-            "description": "Boards, tables and split views may reach the horizontal panel edges.\nDirect PageHeader, ViewToolbar and PageSummary children retain the gutter;\nuse PageInset for custom chrome or a readable pane. Ignored with narrow\nor after another Page / Tabs has consumed the nearest gutter.",
+            "description": "Lets edge surfaces inside — a board, split view or editor wrapped in PageEdge,\nor a Kanban board — break out to the horizontal panel edges. The page itself\nkeeps the shell padding, so headers, tables, cards and custom rows need no\nspacing of their own. Ignored with narrow or after another Page / Tabs has\nconsumed the nearest gutter.",
             "default": false
           },
           "fill": {
@@ -16263,6 +16263,29 @@
       },
       "slots": [],
       "description": "A list page's item count after its title — the same badge on every page.",
+      "events": []
+    },
+    "PageEdge": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "x-kit": "node"
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "children"
+        ]
+      },
+      "slots": [
+        "default"
+      ],
+      "description": "An edge surface inside a bleeding Page — a board, split view or full-width editor —\nthat breaks out of the page padding to reach the panel edges. Nothing else does: the\npage keeps one padding for every other child. Outside a bleeding Page it is a plain\nwrapper. Kanban boards break out on their own; use PageInset inside for a readable pane.",
       "events": []
     },
     "PageHeader": {
@@ -16448,7 +16471,7 @@
       "slots": [
         "default"
       ],
-      "description": "The shared horizontal gutter (16px, 24px from md) inside a bleeding Page:\ncustom toolbars, section content, or a readable split-view pane. Adds no\nvertical padding; the Page's gap-4 supplies the rhythm. Ordinary pages\nalready inherit this inset from PageContent and don't need PageInset.",
+      "description": "Gives the page padding (16px, 24px from md) back inside an edge surface: a\nreadable split-view pane or a row inside a PageEdge. Adds no vertical padding.\nNever use it as a direct child of a Page — the page already has the padding.",
       "events": []
     },
     "PageProvider": {

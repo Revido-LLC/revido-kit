@@ -12,7 +12,7 @@ import { DisplayOptions, type DisplayChoice, type DisplayValue } from "../displa
 import { StatusIcon } from "../status-icon/status-icon";
 import { TextField } from "../input/text-field";
 import { ViewToolbar } from "../view-toolbar/view-toolbar";
-import { Page, PageContent, PageInset, PageSummary } from "./page";
+import { Page, PageContent, PageEdge, PageInset, PageSummary } from "./page";
 import { PageBar } from "./page-bar";
 import { PageHeader } from "./page-header";
 import { PageProvider } from "./page-context";
@@ -113,14 +113,14 @@ function BleedPageExample() {
           <Page bleed fill>
             <PageHeader title="Delivery" primaryAction={{ label: "New task" }} />
             <ViewToolbar aria-label="Delivery filters"><SearchField aria-label="Search tasks" placeholder="Search tasks…" /></ViewToolbar>
-            <div className="scrollbar-subtle flex min-h-0 flex-1 gap-4 overflow-x-auto">
+            <PageEdge><div className="scrollbar-subtle flex min-h-0 flex-1 gap-4 overflow-x-auto">
               {["Planned", "In progress", "Done"].map((status) => (
                 <section key={status} className="w-64 shrink-0 rounded-card border border-border-subtle bg-background-raised p-4">
                   <h2 className="text-body font-medium">{status}</h2>
                 </section>
               ))}
-            </div>
-            <PageInset><div className="text-xs text-foreground-tertiary">Custom footer aligned with the toolbar.</div></PageInset>
+            </div></PageEdge>
+            <div className="text-xs text-foreground-tertiary">A custom footer row needs no spacing of its own.</div>
           </Page>
         </PageContent>
       </PageProvider>
@@ -144,7 +144,7 @@ export const { meta, examples } = defineExamples(
       </div>
     ),
     component: "Page",
-    subcomponents: ["PageBar", "PageHeader", "PageTitle", "PageProvider", "PageContent", "PageInset", "PageSummary", "PageCount"],
+    subcomponents: ["PageBar", "PageHeader", "PageTitle", "PageProvider", "PageContent", "PageEdge", "PageInset", "PageSummary", "PageCount"],
     category: "layout",
     status: "stable",
     description: "The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.",
@@ -152,7 +152,7 @@ export const { meta, examples } = defineExamples(
       "Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
       "Lists: PageHeader count + ViewToolbar (search, filters, view switch) + optional PageSummary.",
       "Forms, settings, documents: <Page width=\"narrow\">.",
-      "Boards, tables, split views: <Page bleed fill>. Kit headers/toolbars/summaries keep the gutter; custom chrome uses PageInset.",
+      "Boards and split views: <Page bleed fill> with the edge surface wrapped in <PageEdge> (Kanban boards mark themselves). Every other child — headers, toolbars, tables, cards, custom rows — keeps the gutter automatically.",
     ],
     whenNotToUse: [
       "A second h1 in the body — the bar's title is the page's only h1.",
@@ -199,14 +199,14 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Full-bleed board",
-      description: "The board scrolls to the panel edges while the toolbar stays aligned with the PageBar. Use PageInset only for custom chrome or panes inside a bleed view; ordinary pages inherit the shell gutter.",
+      description: "The page keeps one padding. Only the PageEdge board breaks out to the panel edges; every other row — even custom ones — stays aligned with the PageBar without spacing of its own.",
       render: () => <BleedPageExample />,
       code: `<PageContent>
   <Page bleed fill>
     <PageHeader title="Delivery" primaryAction={{ label: "New task" }} />
     <ViewToolbar aria-label="Delivery filters"><SearchField aria-label="Search tasks" /></ViewToolbar>
-    <Board />
-    <PageInset>Custom footer</PageInset>
+    <PageEdge><Board /></PageEdge>
+    <p>Any other row keeps the gutter</p>
   </Page>
 </PageContent>`,
     },

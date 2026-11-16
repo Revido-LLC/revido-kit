@@ -4,7 +4,8 @@ import { createRef, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
 import { ConversationOutlineMenu } from "../conversation";
-import { Page, PageBar, PageContent, PageHeader, PageInset, PageProvider, PageSummary, PageTitle } from "./index";
+import { Page, PageBar, PageContent, PageEdge, PageHeader, PageInset, PageProvider, PageSummary, PageTitle } from "./index";
+import { KanbanBoard } from "../kanban/kanban";
 import { ViewToolbar } from "../view-toolbar/view-toolbar";
 import { Tabs, TabList, Tab, TabPanel } from "../tabs/tabs";
 import { KitProvider } from "../../providers/kit-provider";
@@ -310,7 +311,7 @@ describe("Page", () => {
       <PageInset><Page bleed data-testid="restored">An actual new gutter</Page></PageInset>
     </Page></PageContent>);
     expect(screen.getByTestId("consumed")).not.toHaveAttribute("data-bleed");
-    expect(screen.getByTestId("consumed")).toHaveAttribute("data-gutter", "edge");
+    expect(screen.getByTestId("consumed")).toHaveAttribute("data-gutter", "inset");
     expect(screen.getByTestId("restored")).toHaveAttribute("data-bleed", "true");
   });
 
@@ -339,24 +340,47 @@ describe("Page", () => {
     expect(container.querySelector('[data-slot="page"]')!.className).toContain("max-w-3xl");
   });
 
-  it("lets a board reach both edges while its toolbar and summary keep the gutter", () => {
+  it("keeps the page padding and lets only edge surfaces break out of it", () => {
     const { container } = render(
       <PageContent>
         <Page bleed fill>
-          <PageHeader title="Deals" />
-          <ViewToolbar aria-label="Deal filters">Filters</ViewToolbar>
-          <PageSummary items={[{ value: 2, label: "overdue" }]} />
-          <section aria-label="Board">Columns</section>
+          <PageHeader title="Team" />
+          <ViewToolbar aria-label="Member filters">Filters</ViewToolbar>
+          <div data-testid="custom-stats">9 of 9 members</div>
+          <section aria-label="Members">Table card</section>
+          <PageEdge><section aria-label="Board">Columns</section></PageEdge>
+          <div data-testid="wraps-board"><KanbanBoard aria-label="Lanes">{null}</KanbanBoard></div>
         </Page>
       </PageContent>,
     );
     const page = container.querySelector('[data-slot="page"]')!;
     expect(page).toHaveAttribute("data-bleed", "true");
-    expect(page).toHaveClass("-mx-4", "md:-mx-6", "w-auto", "h-full", "min-h-0", "flex-1");
-    for (const slot of ["page-header", "view-toolbar", "page-summary"]) {
-      expect(page).toHaveClass(`[&>[data-slot=${slot}]]:mx-4`, `md:[&>[data-slot=${slot}]]:mx-6`);
+    expect(page).toHaveClass("h-full", "min-h-0", "flex-1");
+    // One padding, owned by PageContent: the page does not cancel it and adds no per-child spacing.
+    expect(container.querySelector('[data-slot="page-content"]')).toHaveClass("p-4", "md:p-6");
+    expect(page.className).not.toMatch(/(^|\s)(-mx-|md:-mx-|\[&>)/);
+    for (const el of [screen.getByTestId("custom-stats"), screen.getByRole("region", { name: "Members" })]) {
+      expect(el.className).toBe("");
     }
-    expect(screen.getByRole("region", { name: "Board" })).not.toHaveClass("px-4", "md:px-6");
+    // Only edge surfaces break out, each by exactly the page padding.
+    const edge = container.querySelector('[data-slot="page-edge"]')!;
+    expect(edge).toHaveAttribute("data-page-edge");
+    expect(edge).toHaveClass("-mx-4", "md:-mx-6");
+    const board = container.querySelector('[data-slot="kanban-board"]')!;
+    expect(board).toHaveAttribute("data-page-edge");
+    expect(board).toHaveClass("-mx-4", "md:-mx-6", "px-4", "md:px-6");
+  });
+
+  it("makes PageEdge a plain wrapper outside a bleeding page", () => {
+    const { container } = render(<PageContent><Page><PageEdge>Board</PageEdge></Page></PageContent>);
+    const edge = container.querySelector('[data-slot="page-edge"]')!;
+    expect(edge).not.toHaveAttribute("data-page-edge");
+    expect(edge).not.toHaveClass("-mx-4");
+  });
+
+  it("does not mark an inset Kanban as an edge surface", () => {
+    const { container } = render(<PageContent><Page><KanbanBoard aria-label="Lanes">{null}</KanbanBoard></Page></PageContent>);
+    expect(container.querySelector('[data-slot="kanban-board"]')).not.toHaveAttribute("data-page-edge");
   });
 
   it("keeps narrow documents inset even if bleed is requested", () => {

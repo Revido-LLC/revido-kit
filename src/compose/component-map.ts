@@ -76,7 +76,7 @@ import { OptionItemContent, OptionLeadingContent, PriorityIcon } from "../compon
 import { PageBar } from "../components/page/page-bar";
 import { PageProvider } from "../components/page/page-context";
 import { PageCount, PageHeader, PageTitle } from "../components/page/page-header";
-import { Page, PageContent, PageInset, PageSummary } from "../components/page/page";
+import { Page, PageContent, PageEdge, PageInset, PageSummary } from "../components/page/page";
 import { Pagination } from "../components/pagination/pagination";
 import { CursorPagination } from "../components/pagination/cursor-pagination";
 import { Peek, PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader, PeekTitle } from "../components/peek/peek";
@@ -154,7 +154,7 @@ export const componentMap: ComponentMap = Object.freeze({
   KbdGroup, Label, Link, ListRow, ListRowGroup,
   ListView, Menu, MenuItem, MenuSection, MenuSeparator,
   MenuTrigger, Meter, ContextMeter, ModelPicker, Notice, NumberField, OptionItemContent, OptionLeadingContent, Page,
-  PageBar, PageContent, PageCount, PageHeader, PageInset,
+  PageBar, PageContent, PageCount, PageEdge, PageHeader, PageInset,
   PageProvider, PageSummary, PageTitle, Pagination, CursorPagination, Peek,
   PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader,
   PeekTitle, Popover, PopoverTrigger, PriorityIcon, ProgressPill,

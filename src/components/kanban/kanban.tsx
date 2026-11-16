@@ -27,6 +27,8 @@ export function KanbanBoard({ children, fill = true, className, onKeyDown, ref, 
   const t = useKitMessages();
   const boardRef = useRef<HTMLDivElement>(null);
   const gutter = usePageGutter();
+  const breakout = gutter?.edge ?? false;
+  const laneGutter = breakout || !gutter?.inset;
   const [scrollable, setScrollable] = useState(false);
 
   useEffect(() => {
@@ -59,10 +61,13 @@ export function KanbanBoard({ children, fill = true, className, onKeyDown, ref, 
       tabIndex={props.tabIndex ?? 0}
       data-slot="kanban-board"
       data-scrollable={scrollable || undefined}
-      data-gutter={gutter?.inset ? "inset" : "edge"}
+      data-gutter={laneGutter ? "edge" : "inset"}
+      data-page-edge={breakout ? "" : undefined}
       className={cn(
         "relative flex min-h-0 min-w-0 flex-1 items-stretch gap-3 overflow-x-auto py-1 scrollbar-subtle snap-x snap-proximity outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
-        gutter?.inset ? "px-0 scroll-px-0" : "px-4 md:px-6 scroll-px-4 md:scroll-px-6",
+        laneGutter ? "px-4 md:px-6 scroll-px-4 md:scroll-px-6" : "px-0 scroll-px-0",
+        // In a bleeding Page the board breaks out of the page padding and keeps a lane gutter instead.
+        breakout && "-mx-4 md:-mx-6",
         scrollable && "scroll-fade-x",
         className,
       )}

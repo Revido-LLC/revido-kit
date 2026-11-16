@@ -5,7 +5,7 @@ import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { ExampleMatrix } from "../../lib/example-matrix";
 import { Badge } from "../badge/badge";
-import { Page, PageContent, PageInset } from "../page/page";
+import { Page, PageContent } from "../page/page";
 import { KanbanBoard, KanbanColumn, KanbanEmptyState } from "./kanban";
 import { KanbanCard, KanbanCardTitle, WorkItemKanbanCard } from "./kanban-card";
 
@@ -13,7 +13,7 @@ function BoardExample() {
   const [selected, setSelected] = useState(false);
   return <div className="flex h-80 w-full flex-col rounded-card border border-border bg-background">
     <PageContent><Page bleed fill>
-      <PageInset><div className="text-body font-medium">Project delivery</div></PageInset>
+      <div className="text-body font-medium">Project delivery</div>
       <KanbanBoard aria-label="Project delivery">
         <KanbanColumn name="Todo" count={1} secondaryCount={{ value: 3, label: "3 features in Todo modules" }} addAction={{ label: "Add to Todo" }}>
           <WorkItemKanbanCard displayId="ACME-12" title="Client portal" priority={<Badge tone="warning" size="sm">High</Badge>}

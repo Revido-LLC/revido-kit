@@ -4,20 +4,21 @@
 
 - Status: **stable**
 - Category: Layout
-- Import: `import { Page, PageBar, PageHeader, PageTitle, PageProvider, PageContent, PageInset, PageSummary, PageCount } from "@revido-llc/kit";`
+- Import: `import { Page, PageBar, PageHeader, PageTitle, PageProvider, PageContent, PageEdge, PageInset, PageSummary, PageCount } from "@revido-llc/kit";`
 - Live docs: /design/components/page
 
 Every page's body, in this order: `PageHeader` (title, count, page actions)
 → `ViewToolbar` (lists: search, Filter and Display together) → `PageSummary`
 (optional metrics) → content. One vertical rhythm (gap-4) and one width
 rule for the whole app; PageContent owns the 16px / md:24px gutter. Pages
-never add outer padding, containers or a title. Use width="narrow" for
-forms/settings/docs, and bleed for edge-to-edge boards/tables/split views.
-Bleed consumes only the nearest PageContent/PageInset gutter. Every Page
-and Tabs/TabPanel is a boundary: nested bleeding pages never pull content
-across a potentially clipping ancestor. PageInset explicitly supplies a
-fresh gutter. Put bleed on the Page outside Tabs, not inside its panel.
-Without a gutter provider bleed contributes no negative margin.
+never add outer padding, containers or a title, and their children never
+add side spacing: the padding belongs to the page, once. Use width="narrow"
+for forms/settings/docs, and bleed when a board, split view or editor must
+reach the panel edges — wrap that surface in PageEdge (Kanban boards break out
+on their own); everything else stays inside the padding. Every Page and
+Tabs/TabPanel is a boundary: nested bleeding pages never pull content across
+a potentially clipping ancestor. Put bleed on the Page outside Tabs, not
+inside its panel. Without a gutter provider nothing breaks out.
 `data-bleed` reports an effective escape; `data-gutter` reports whether the
 body is inset or reaches the panel edge (scrolling surfaces preserve it).
 
@@ -26,7 +27,7 @@ body is inset or reaches the panel edge (scrolling surfaces preserve it).
 - Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.
 - Lists: PageHeader count + ViewToolbar (search, filters, view switch) + optional PageSummary.
 - Forms, settings, documents: <Page width="narrow">.
-- Boards, tables, split views: <Page bleed fill>. Kit headers/toolbars/summaries keep the gutter; custom chrome uses PageInset.
+- Boards and split views: <Page bleed fill> with the edge surface wrapped in <PageEdge> (Kanban boards mark themselves). Every other child — headers, toolbars, tables, cards, custom rows — keeps the gutter automatically.
 
 ## When not to use
 
@@ -39,7 +40,7 @@ body is inset or reaches the panel edge (scrolling surfaces preserve it).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  |  |
-| `bleed` | `boolean` | `false` | Boards, tables and split views may reach the horizontal panel edges. Direct PageHeader, ViewToolbar and PageSummary children retain the gutter; use PageInset for custom chrome or a readable pane. Ignored with narrow or after another Page / Tabs has consumed the nearest gutter. |
+| `bleed` | `boolean` | `false` | Lets edge surfaces inside — a board, split view or editor wrapped in PageEdge, or a Kanban board — break out to the horizontal panel edges. The page itself keeps the shell padding, so headers, tables, cards and custom rows need no spacing of their own. Ignored with narrow or after another Page / Tabs has consumed the nearest gutter. |
 | `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
 | `fill` | `boolean` | `false` | Fill the panel height and let the content scroll inside (boards, split views). Default: the page grows and the shell scrolls. |
 | `width` | `"full" \| "narrow"` | `"full"` | `full` (default): use all available width inside the shell gutter. `narrow`: forms, settings, documents — centered, readable width. |
@@ -85,15 +86,15 @@ PageBar + Page: the title and count become the bar's h1; page actions are labell
 
 ### Full-bleed board
 
-The board scrolls to the panel edges while the toolbar stays aligned with the PageBar. Use PageInset only for custom chrome or panes inside a bleed view; ordinary pages inherit the shell gutter.
+The page keeps one padding. Only the PageEdge board breaks out to the panel edges; every other row — even custom ones — stays aligned with the PageBar without spacing of its own.
 
 ```tsx
 <PageContent>
   <Page bleed fill>
     <PageHeader title="Delivery" primaryAction={{ label: "New task" }} />
     <ViewToolbar aria-label="Delivery filters"><SearchField aria-label="Search tasks" /></ViewToolbar>
-    <Board />
-    <PageInset>Custom footer</PageInset>
+    <PageEdge><Board /></PageEdge>
+    <p>Any other row keeps the gutter</p>
   </Page>
 </PageContent>
 ```
@@ -174,7 +175,7 @@ A narrow record frame preserves the full title on pointer hover and keyboard foc
     },
     "bleed": {
       "type": "boolean",
-      "description": "Boards, tables and split views may reach the horizontal panel edges.\nDirect PageHeader, ViewToolbar and PageSummary children retain the gutter;\nuse PageInset for custom chrome or a readable pane. Ignored with narrow\nor after another Page / Tabs has consumed the nearest gutter.",
+      "description": "Lets edge surfaces inside — a board, split view or editor wrapped in PageEdge,\nor a Kanban board — break out to the horizontal panel edges. The page itself\nkeeps the shell padding, so headers, tables, cards and custom rows need no\nspacing of their own. Ignored with narrow or after another Page / Tabs has\nconsumed the nearest gutter.",
       "default": false
     },
     "fill": {

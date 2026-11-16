@@ -2,10 +2,10 @@
 
 import {useEffect, useState} from 'react';
 import {
-  Avatar, Badge, Button, ChatComposerShell, DataTable, Icon, Label, Link, SegmentedControl, StatCard,
+  Avatar, Badge, Button, DataTable, Icon, Label, Link, SegmentedControl, StatCard,
   Tab, TabList, TabPanel, Tabs, Textarea, createDataTableColumnHelper,
 } from '@revido-llc/kit';
-import {ArrowUpRight, ChevronDown, CircleDashed, LayoutGrid, ListTodo, Monitor, Settings, Smartphone, Sparkles, Users} from 'lucide-react';
+import {ArrowUpRight, ChevronDown, CircleDashed, LayoutGrid, ListTodo, Monitor, Settings, Smartphone, Users} from 'lucide-react';
 import {StudioSlot, useStudio} from '../features/studio/provider';
 import {positioning} from '../features/home/positioning';
 import styles from './home.module.css';
@@ -55,11 +55,10 @@ export default function Home() {
     </div>
     <div className="composer">
       <Label htmlFor="prompt" className={styles.promptLabel}>What page do you want to build?</Label>
-      <ChatComposerShell className={styles.promptRow}
-        leading={<Icon as={Sparkles} tone="primary" />}
-        editor={<Textarea id="prompt" aria-label="Page prompt" value={prompt} onChange={event=>updatePrompt(event.target.value)} placeholder="A client dashboard with project progress, invoices, and recent activity" />}
-        trailing={<Button size="icon" aria-label="Generate a page" disabled={!generationAvailable} onPress={submit} title={generationAvailable ? undefined : 'The page composer is being connected'}><Icon as={ArrowUpRight} /></Button>}
-      />
+      <div className="prompt-row">
+        <Textarea id="prompt" value={prompt} onChange={event=>updatePrompt(event.target.value)} placeholder="A client dashboard with project progress, invoices, and recent activity"/>
+        <Button disabled={!generationAvailable} onPress={submit} title={generationAvailable ? undefined : 'The page composer is being connected'}>{positioning.submit} <Icon as={ArrowUpRight} size="sm" /></Button>
+      </div>
       <div className="composer-foot"><span>Try an example</span>{examples.map(item=><Button key={item} variant="outline" size="xs" onPress={()=>updatePrompt(`Create a ${item.toLowerCase()}`)}>{item} <Icon as={ArrowUpRight} size="xs" /></Button>)}</div>
       {studioError && <p className="availability" role="alert">{studioError}</p>}
       {!generationAvailable && <p className="availability">Page generation is being connected. Explore the curated example below.</p>}

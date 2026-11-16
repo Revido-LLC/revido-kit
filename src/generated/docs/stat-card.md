@@ -33,7 +33,7 @@ of cards lines up; for a pressable whole card use `Card variant="interactive"`.
 | `icon` | `ComponentType<{ className?: string; "aria-hidden"?: boolean; }>` |  | Optional leading icon next to the label. |
 | `valueClassName` | `string` |  | Extra classes on the value (e.g. `text-success`). |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -153,7 +153,7 @@ of cards lines up; for a pressable whole card use `Card variant="interactive"`.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

@@ -19,6 +19,7 @@ palette. Not for choosing a form value (use ComboBox) or short action lists
 
 - The global ⌘K palette (open it with `useShortcut("mod+k")`).
 - "Jump to" and "move to" pickers over many targets.
+- Groups own their horizontal inset so separators span the list width without margins.
 
 ## When not to use
 
@@ -38,7 +39,7 @@ palette. Not for choosing a form value (use ComboBox) or short action lists
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -153,7 +154,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

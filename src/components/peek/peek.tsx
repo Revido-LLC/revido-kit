@@ -287,7 +287,7 @@ export function PeekFooter({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return <DialogFooter className={cn("mt-auto border-t border-border-subtle pt-3 pb-3", className)} {...props} />;
+  return <DialogFooter className={cn("border-t border-border-subtle pt-3 pb-3", className)} {...props} />;
 }
 export const PeekClose = DialogClose;
 

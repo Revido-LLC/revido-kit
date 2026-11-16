@@ -310,7 +310,7 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
     {markers?.map((mark) => <span key={markKey(mark)} aria-hidden data-meter-marker={markKey(mark)} className={cn("pointer-events-none absolute top-1/2 w-px -translate-x-1/2 -translate-y-1/2 bg-foreground-tertiary ring-1 ring-background", size === "sm" ? "h-2" : "h-3")} style={{ left: `${mark.value / scaleMax * 100}%` }} />)}
   </ProgressBar>;
 
-  return <div {...domProps} ref={ref} data-slot="meter" data-over-target={target && value > target.value || undefined} className={cn("min-w-0 space-y-1.5", className)}>
+  return <div {...domProps} ref={ref} data-slot="meter" data-over-target={target && value > target.value || undefined} className={cn("min-w-0 flex flex-col gap-1.5", className)}>
     {showHeader && <div className="flex min-w-0 flex-wrap items-start justify-between gap-x-2 gap-y-1 text-xs">
       <span className="min-w-0 wrap-anywhere whitespace-normal text-foreground-tertiary">{label}</span>
       <span className="min-w-0 wrap-anywhere whitespace-normal tabular-nums text-foreground">{summary}</span>

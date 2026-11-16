@@ -54,7 +54,7 @@ function CalendarButton() {
   return (
     <AriaButton
       className={cn(
-        "ml-auto inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
+        "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
         "hover:bg-background-hover hover:text-foreground pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
         "disabled:cursor-not-allowed",
       )}
@@ -202,7 +202,7 @@ export function DatePicker<T extends DateValue>({
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
             <Popover offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
-              <Dialog className="space-y-3 outline-none">
+              <Dialog className="flex flex-col gap-3 outline-none">
                 {variant === "ghost" ? <div data-slot="date-popover-fields" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}><DateField><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div> : null}
                 <Calendar />
                 {variant === "ghost" ? <DatePopoverActions empty={state.value == null} invalid={state.isInvalid} onClear={() => { state.setValue(null); state.setOpen(false); }} onDone={() => state.setOpen(false)} /> : null}
@@ -294,8 +294,8 @@ export function DateRangePicker<T extends DateValue>({
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
             <Popover offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
-              <Dialog className="space-y-3 outline-none">
-                {variant === "ghost" ? <div data-slot="date-popover-fields" className="space-y-2" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}>
+              <Dialog className="flex flex-col gap-3 outline-none">
+                {variant === "ghost" ? <div data-slot="date-popover-fields" className="flex flex-col gap-2" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}>
                   <div role="group" aria-label={t("Start date")}><DateField slot="start"><FieldLabel>{t("Start")}</FieldLabel><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div>
                   <div role="group" aria-label={t("End date")}><DateField slot="end"><FieldLabel>{t("End")}</FieldLabel><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div>
                 </div> : null}

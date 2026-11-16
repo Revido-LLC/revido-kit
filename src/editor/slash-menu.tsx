@@ -71,7 +71,7 @@ export function SlashMenu({
                       {item.hint ?? t("Insert {label}", { label: item.label.toLowerCase() })}
                     </Text>
                   </span>
-                  {item.shortcut ? <Kbd aria-hidden className="ml-auto">{item.shortcut}</Kbd> : null}
+                  {item.shortcut ? <Kbd aria-hidden>{item.shortcut}</Kbd> : null}
                 </ListBoxItem>
               );
             })}

@@ -34,7 +34,7 @@ An ordered, labelled tier control with a single keyboard stop.
 | `onChange` (required) | `(value: Value) => void` |  |  |
 | `options` (required) | `readonly TierOption<Value>[]` |  |  |
 | `value` (required) | `Value` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `description` | `string` |  | Supporting text, such as `was Medium · Changed`, read with the spinbutton. |
 | `isDisabled` | `boolean` | `false` |  |
 | `size` | `"lg"` | `"lg"` | The decision-page control size. |
@@ -135,7 +135,7 @@ An ordered, labelled tier control with a single keyboard stop.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

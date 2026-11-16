@@ -54,7 +54,7 @@ export function StatCardAction({
   const classes = cn(
     buttonVariants({ variant: "ghost", size: "xs" }),
     // Sit flush under the metric; cobalt label signals “opens something”.
-    "-ml-2.5 text-primary-text hover:text-primary-text",
+    "relative -left-2.5 text-primary-text hover:text-primary-text",
     className,
   );
 
@@ -123,7 +123,7 @@ export function StatCard({
         </div>
       ) : null}
       {action != null ? (
-        <div data-slot="stat-card-action-row" className="mt-auto flex pt-2">
+        <div data-slot="stat-card-action-row" className="flex grow items-end pt-2">
           {action}
         </div>
       ) : null}

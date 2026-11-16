@@ -284,7 +284,7 @@ export function Message({
     ? { timeZone, timeStyle: "short" }
     : { timeZone, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(date) : null;
   const time = validDate && !hideTimeRow ? <time dateTime={sentAt} title={absolute ?? undefined}>{shownTime}</time> : null;
-  const files = attachments?.length ? <AttachmentList items={attachments} variant="card" maxVisible={4} onOpen={onOpenAttachment} aria-label={attachmentsLabel} moreLabel={moreAttachmentsLabel} typeLabel={attachmentTypeLabel} className={from === "assistant" ? "mt-1.5" : undefined} /> : null;
+  const files = attachments?.length ? <AttachmentList items={attachments} variant="card" maxVisible={4} onOpen={onOpenAttachment} aria-label={attachmentsLabel} moreLabel={moreAttachmentsLabel} typeLabel={attachmentTypeLabel}  /> : null;
   const namedTime = shownTime ? `${author}, ${shownTime}` : author;
 
   if (from === "user" && editor != null) {
@@ -312,12 +312,12 @@ export function Message({
   return (
     <article ref={articleRef} data-slot="message" data-from="assistant" data-status={status} aria-label={namedTime} aria-busy={status === "streaming" || undefined} className={cn("group/message relative flex min-w-0 items-start gap-3 rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring/35", className)} {...props} tabIndex={props.tabIndex ?? (canShowToolbar ? 0 : undefined)} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={(event) => { props.onPointerCancel?.(event); touchStart.current = null; }}>
       {identity === "shown" && avatar !== null ? (
-        <span data-slot="message-avatar" className={cn("mt-0.5 hidden shrink-0 md:block", continued && "invisible")}>
+        <span data-slot="message-avatar" className={cn("hidden h-8 shrink-0 items-center md:flex", continued && "invisible")}>
           {avatar ?? <MessageMark />}
         </span>
       ) : null}
-      <div className="relative min-w-0 flex-1">
-        {identity === "shown" || identity === "inline" ? <header data-slot="message-header" className={cn("mb-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-foreground-tertiary", continued && origin == null && "sr-only")}>
+      <div className="relative flex min-w-0 flex-1 flex-col gap-1">
+        {identity === "shown" || identity === "inline" ? <header data-slot="message-header" className={cn("flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-foreground-tertiary", continued && origin == null && "sr-only")}>
           {identity === "inline" && !continued ? <span data-slot="message-inline-mark">{avatar ?? <MessageMark inline />}</span> : null}
           {identity === "shown" && !continued && avatar !== null ? <span data-slot="message-inline-mark" className="md:hidden">{avatar ?? <MessageMark inline />}</span> : null}
           <span className={cn("font-medium text-foreground", continued && "sr-only")}>{author}</span>
@@ -326,11 +326,11 @@ export function Message({
         {hasBody(children) ? <div data-slot="message-body" className="flex min-w-0 flex-col gap-3 text-body leading-relaxed text-foreground">{children}</div> : null}
         {files}
         {status === "cancelled" ? (
-          <p role="status" data-slot="message-status" className="mt-2 flex items-center gap-1.5 text-xs text-foreground-tertiary">
+          <p role="status" data-slot="message-status" className="flex items-center gap-1.5 text-xs text-foreground-tertiary">
             <Ban aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />{cancelledLabel}
           </p>
         ) : status === "failed" ? (
-          <p role="status" data-slot="message-status" className="mt-2 flex items-center gap-1.5 text-xs text-warning">
+          <p role="status" data-slot="message-status" className="flex items-center gap-1.5 text-xs text-warning">
             <AlertTriangle aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />{failedLabel}
           </p>
         ) : null}

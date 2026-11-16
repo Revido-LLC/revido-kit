@@ -66,7 +66,7 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
           <div className="flex min-w-0 flex-1 items-center gap-1">
             {parent?.href ? (
               // Phones hide the trail; one back link to the parent replaces it (no ad-hoc "← Back to …" links in pages).
-              <Button variant="ghost" size="icon-sm" href={parent.href} aria-label={t("Back to {label}", { label: parentLabel ?? t("previous page") })} className="-ml-1 md:hidden">
+              <Button variant="ghost" size="icon-sm" href={parent.href} aria-label={t("Back to {label}", { label: parentLabel ?? t("previous page") })} className="relative -left-1 md:hidden">
                 <ChevronLeft />
               </Button>
             ) : null}

@@ -32,7 +32,7 @@ state with colour alone — the label must carry the meaning.
 | `tone` | `"danger" \| "info" \| "neutral" \| "primary" \| "success" \| "warning"` |  | Colour role. Defaults to `neutral`. |
 | `variant` | `"dot" \| "outline" \| "soft"` |  | `soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot + neutral label). |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -170,7 +170,7 @@ A proposal row: title, client and a state badge.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

@@ -7,3 +7,10 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Kit spacing
+
+For Kit components and example render code, space siblings with a flex/grid
+`gap-*`. Use container padding for region insets. Do not use margin utilities or
+`space-x-*` / `space-y-*`. Only the marked `PageEdge` and `KanbanBoard` edge
+breakouts use negative margins because padding cannot widen a child.

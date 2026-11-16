@@ -54,12 +54,12 @@ export function ChecklistProgress({ done, total }: ChecklistSummary) {
 
 function ChecklistRows({ items, label }: { items: readonly ChecklistItem[]; label: string }) {
   const t = useKitMessages();
-  return <ul aria-label={label} className="space-y-1.5">
+  return <ul aria-label={label} className="flex flex-col gap-1.5">
     {items.map((item) => {
       const state = STATES[item.state];
       const actionLabel = item.actionLabel ?? (item.href ? t("Open") : t("Add"));
       return <li key={item.id} data-state={item.state} className="group/checklist-row flex min-w-0 items-start gap-2">
-        <Icon as={state.icon} tone={state.tone} label={t(state.label)} className="mt-0.5" />
+        <span className="flex h-[1lh] shrink-0 items-center"><Icon as={state.icon} tone={state.tone} label={t(state.label)} /></span>
         <div className="min-w-0 flex-1">
           <span className="text-foreground-secondary">{item.label}</span>
           {item.description ? <p tabIndex={0} title={item.description} className="truncate rounded-control text-xs text-foreground-tertiary outline-none focus:whitespace-normal focus-visible:ring-3 focus-visible:ring-ring/35 pointer-fine:group-hover/checklist-row:whitespace-normal">{item.description}</p> : null}
@@ -93,7 +93,7 @@ export function Checklist({ items, variant = "list", grouped = false, summary, m
       </ul>
     </div>;
   }
-  return <div ref={ref} data-slot="checklist" {...props} className={cn("space-y-2 text-body", className)}>
+  return <div ref={ref} data-slot="checklist" {...props} className={cn("flex flex-col gap-2 text-body", className)}>
     {grouped || summary ? <div className="flex items-center justify-between gap-2"><h3 className="text-xs font-medium text-foreground-secondary">{grouped ? t("To do") : ariaLabel}</h3>{summary?.(getChecklistSummary(items))}</div> : null}
     {grouped ? <>
       {todo.length > 0 ? <ChecklistRows items={todo} label={t("To do")} /> : null}

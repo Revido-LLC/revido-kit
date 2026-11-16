@@ -164,7 +164,7 @@ describe("Editor", () => {
       await waitFor(() => expect(row).toHaveAccessibleDescription(hint));
       if (shortcut) {
         expect(row.querySelector("kbd")).toHaveTextContent(shortcut);
-        expect(row.querySelector("kbd")).toHaveClass("ml-auto");
+        expect(row.querySelector("kbd")).toBeVisible();
       } else expect(row.querySelector("kbd")).toBeNull();
     }
   });

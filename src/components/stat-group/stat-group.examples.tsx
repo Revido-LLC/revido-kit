@@ -13,7 +13,7 @@ import { Tooltip } from "../tooltip/tooltip";
 import { StatGroup } from "./stat-group";
 
 function TrackingRailExample({ disabled = false }: { disabled?: boolean }) {
-  return <div data-testid={disabled ? "tracking-rail-disabled" : "tracking-rail-enabled"} className="w-69 max-w-full space-y-3 rounded-card border border-border-subtle bg-background-raised p-4">
+  return <div data-testid={disabled ? "tracking-rail-disabled" : "tracking-rail-enabled"} className="w-69 max-w-full flex flex-col gap-3 rounded-card border border-border-subtle bg-background-raised p-4">
     <Notice tone="warning">Review discrepancy</Notice>
     <StatGroup aria-label="Story point measurements" items={[
       { label: "Estimate", value: "4–7", unit: "SP", hint: "Sum of the task estimates. Edit the tasks to change it." },

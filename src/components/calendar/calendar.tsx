@@ -151,7 +151,7 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
           <span className="tabular-nums">{start.year}</span>
         </Caption>
       )}
-      <div className="ml-auto flex items-center gap-0.5">
+      <div className="flex items-center gap-0.5">
         {view === "day" ? (
           <>
             <AriaButton slot="previous" className={iconButtonClassName}>
@@ -221,7 +221,7 @@ function MonthPicker({ onDone }: { onDone: () => void }) {
   return (
     <CalendarMonthPicker format="short">
       {({ items, value, onChange, "aria-label": label }) => (
-        <div role="group" aria-label={label} data-slot="calendar-months" className="mx-auto grid size-full max-w-72 grid-cols-3 content-center gap-1">
+        <div role="group" aria-label={label} data-slot="calendar-months" className="grid size-full max-w-72 grid-cols-3 content-center gap-1">
           {items.map((item) => (
             <AriaButton
               key={item.id}
@@ -250,7 +250,7 @@ function YearPicker({ onDone }: { onDone: () => void }) {
   return (
     <CalendarYearPicker visibleYears={YEARS_PER_PAGE}>
       {({ items, value, onChange, "aria-label": label }) => (
-        <div role="group" aria-label={label} data-slot="calendar-years" className="mx-auto grid size-full max-w-72 grid-cols-4 content-center gap-1">
+        <div role="group" aria-label={label} data-slot="calendar-years" className="grid size-full max-w-72 grid-cols-4 content-center gap-1">
           {items.map((item) => (
             <AriaButton
               key={item.id}
@@ -553,12 +553,12 @@ function CalendarBody({
             ))}
           </m.div>
           {view === "month" ? (
-            <div className="absolute inset-0">
+            <div className="absolute inset-0 flex justify-center">
               <MonthPicker onDone={() => setView("day")} />
             </div>
           ) : null}
           {view === "year" ? (
-            <div className="absolute inset-0">
+            <div className="absolute inset-0 flex justify-center">
               <YearPicker onDone={() => setView("month")} />
             </div>
           ) : null}

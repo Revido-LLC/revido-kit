@@ -252,7 +252,7 @@ describe("RecordDrawer", () => {
   it("aligns banners with the title and property gutter", () => {
     render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="feature" title="t" banner={<p role="status">Waiting for QA</p>}>x</RecordDrawer>);
     expect(screen.getByRole("status").parentElement).toHaveAttribute("data-slot", "record-banner");
-    expect(screen.getByRole("status").parentElement).toHaveClass("mx-6", "mt-3");
+    expect(screen.getByRole("status").parentElement).toHaveClass("px-6", "pt-3");
   });
   function renderMeasuredHeader(width: number) {
     let resize!: ResizeObserverCallback;
@@ -444,7 +444,7 @@ describe("RecordPropertyBarEnd", () => {
   it("keeps progress inline after property chips instead of pushing it to the far edge", () => {
     const { container } = render(<RecordPropertyBarEnd>Progress</RecordPropertyBarEnd>);
     expect(container.firstElementChild).toHaveClass("inline-flex", "items-center");
-    expect(container.firstElementChild).not.toHaveClass("ml-auto");
+    expect(container.firstElementChild).toHaveClass("gap-1.5");
   });
 });
 

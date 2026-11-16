@@ -6,7 +6,7 @@ import { CitationMarker } from "./citation-marker";
 
 function CitationExample() {
   const [opened, setOpened] = useState<number | null>(null);
-  return <div className="space-y-2 text-body">
+  return <div className="flex flex-col gap-2 text-body">
     <p>Three similar features took 7–8 points <CitationMarker number={1} title="ACME-APP-7" passage="This feature took eight story points." onOpen={setOpened} />.</p>
     {opened !== null ? <p role="status">Open source {opened}</p> : null}
   </div>;

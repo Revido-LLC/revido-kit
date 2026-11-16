@@ -45,7 +45,7 @@ const VIRTUAL_LAYOUT_OPTIONS = { estimatedRowHeight: 96 };
 
 function NewDivider() {
   const t = useKitMessages();
-  return <div role="separator" aria-label={t("New")} className="my-3 flex items-center gap-2 text-2xs font-medium text-primary-text"><span className="h-px flex-1 bg-primary/20" />{t("New")}<span className="h-px flex-1 bg-primary/20" /></div>;
+  return <div role="separator" aria-label={t("New")} className="flex items-center gap-2 text-2xs font-medium text-primary-text"><span className="h-px flex-1 bg-primary/20" />{t("New")}<span className="h-px flex-1 bg-primary/20" /></div>;
 }
 
 
@@ -54,9 +54,9 @@ function StreamComment({ item, time }: { item: StreamItem; time: EventTimeOption
   const [expanded, setExpanded] = useState(false);
   const replies = item.replies ?? [];
   const hidden = Math.max(0, replies.length - 2);
-  return <div data-slot="record-stream-item" data-id={item.id} className="min-w-0 space-y-3 py-2">
+  return <div data-slot="record-stream-item" data-id={item.id} className="min-w-0 flex flex-col gap-3 py-2">
     {item.kind === "event" ? <EventLine item={item} time={time} /> : item.render()}
-    {replies.length ? <div className="ml-3 space-y-2 border-l border-border-subtle pl-3">
+    {replies.length ? <div className="flex flex-col gap-2 border-l border-border-subtle pl-6">
       {!expanded && hidden > 0 ? <Button variant="ghost" size="xs" onPress={() => setExpanded(true)}>{t("{count} more replies", { count: hidden })}</Button> : null}
       {(expanded ? replies : replies.slice(-2)).map((reply) => <StreamComment key={reply.id} item={reply} time={time} />)}
     </div> : null}
@@ -67,8 +67,8 @@ function EventGroup({ items, time }: { items: StreamItem[]; time: EventTimeOptio
   const t = useKitMessages();
   const [expanded, setExpanded] = useState(false);
   return <div data-slot="record-stream-item" data-id={items[0]!.id} className="min-w-0 py-1">
-    <EventLine item={items[0]!} time={time}>{items.length > 1 ? <Button variant="link" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)} className="ml-1 h-auto p-0 font-normal text-foreground-tertiary">{expanded ? t("Hide changes") : (items.length === 2 ? t("and {count} more change", { count: items.length - 1 }) : t("and {count} more changes", { count: items.length - 1 }))}</Button> : null}</EventLine>
-    {expanded ? <div className="ml-7">{items.slice(1).map((item) => <EventLine key={item.id} item={item} time={time} />)}</div> : null}
+    <EventLine item={items[0]!} time={time}>{items.length > 1 ? <Button variant="link" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)} className="h-auto p-0 font-normal text-foreground-tertiary">{expanded ? t("Hide changes") : (items.length === 2 ? t("and {count} more change", { count: items.length - 1 }) : t("and {count} more changes", { count: items.length - 1 }))}</Button> : null}</EventLine>
+    {expanded ? <div className="ps-7">{items.slice(1).map((item) => <EventLine key={item.id} item={item} time={time} />)}</div> : null}
   </div>;
 }
 
@@ -135,7 +135,7 @@ export function RecordCommentStream({ items, composer, filter: controlledFilter,
     </> : null}
   </div>);
 
-  return <section data-slot="record-comment-stream" aria-label={t("Record activity")} className="space-y-4">
+  return <section data-slot="record-comment-stream" aria-label={t("Record activity")} className="flex flex-col gap-4">
     <div data-slot="record-stream-header" className="flex items-center justify-between gap-2">
       <h3 className="text-body font-medium text-foreground">{t("Activity")}</h3>
       <MenuTrigger><Button variant="ghost" size="xs" aria-label={t("Activity filter")} className="text-foreground-tertiary">{{ all: t("All"), comments: t("Comments"), status: t("Status"), fields: t("Fields") }[filter]}<ChevronDown /></Button>

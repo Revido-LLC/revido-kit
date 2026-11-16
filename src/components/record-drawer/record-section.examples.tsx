@@ -8,7 +8,7 @@ import { RecordSection } from "./record-section";
 function ListExample({ placement = "main", empty = false, defaultExpanded }: { placement?: "main" | "rail"; empty?: boolean; defaultExpanded?: boolean }) {
   const [count, setCount] = useState(empty ? 0 : 2);
   return <RecordSection title="Tasks" count={count} emptyIcon={ListChecks} placement={placement} defaultExpanded={defaultExpanded} addAction={{ label: "Add task", onPress: () => setCount((value) => value + 1), shortcut: "T" }}>
-    {count ? <ul className="space-y-1 text-body text-foreground-secondary">{Array.from({ length: count }, (_, index) => <li key={index}>Task {index + 1}</li>)}</ul> : null}
+    {count ? <ul className="flex flex-col gap-1 text-body text-foreground-secondary">{Array.from({ length: count }, (_, index) => <li key={index}>Task {index + 1}</li>)}</ul> : null}
   </RecordSection>;
 }
 
@@ -16,7 +16,7 @@ export const { meta, examples } = defineExamples(
   {
     component: "RecordSection", category: "layout", status: "stable",
     description: "Collapsible RecordDrawer list or rail group with count, independent add action, and placement-based emptiness; empty lists start collapsed.",
-    whenToUse: ["Record child lists: always pass count, including zero, and use addAction for creation.", "Property rail groups: placement rail supplies compact gutters; omit count for groups of fields."],
+    whenToUse: ["Record child lists: always pass count, including zero, and use addAction for creation.", "Property rail groups: placement rail supplies compact gutters; omit count for groups of fields.", "Use gaps between sibling sections and container padding for insets; RecordSection never needs an outer margin."],
     whenNotToUse: ["Switching views — use Tabs.", "Standalone groups outside a record — use Disclosure."],
     keyboard: ["Enter / Space — toggle the heading or activate an independent add button", "Tab — move between the heading and actions"],
     tokens: ["border-subtle", "foreground-tertiary", "ring"], related: ["RecordDrawer", "Disclosure", "PropertyField"],

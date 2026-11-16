@@ -81,7 +81,7 @@ describe("Callout", () => {
     const { rerender } = render(<Callout tone="info" collapsible onDismiss={() => {}} title="Bug or new scope?" actions={<Button>Act</Button>} />);
     const controls = () => document.querySelector('[data-slot="callout-controls"]')!;
     expect(document.querySelector('[data-slot="callout-header"]')!.className).toMatch(/flex-wrap/);
-    expect(controls()).toHaveClass("ml-auto", "shrink-0", "@max-sm/callout:basis-full", "flex-wrap", "justify-end");
+    expect(controls()).toHaveClass("shrink-0", "@max-sm/callout:basis-full", "flex-wrap", "justify-end");
     rerender(<Callout tone="info" collapsible onDismiss={() => {}} title="Bug or new scope?" />);
     expect(controls().className).not.toMatch(/basis-full/);
     rerender(<Callout tone="info" onDismiss={() => {}} title="Bug or new scope?" />);
@@ -95,7 +95,7 @@ describe("Callout", () => {
     expect(header).toHaveClass("items-start");
     expect(header.querySelector(".lucide-info")!.parentElement).toHaveClass("h-7", "items-center");
     expect(header.querySelector("[id]")).toHaveClass("py-1", "@sm/callout:min-w-40");
-    expect(screen.getByRole("button", { name: "Dismiss message" })).toHaveClass("mt-0.5");
+    expect(screen.getByRole("button", { name: "Dismiss message" }).parentElement).toHaveClass("h-7", "items-center");
     expect(header.className + header.innerHTML).not.toMatch(/\[\d+px\]/);
   });
   it("lets an unbroken inline description break instead of overflowing", () => {

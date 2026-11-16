@@ -454,7 +454,7 @@ export function DataTable<TData extends { id: string }>({
               {selectable ? <Cell style={selectionStyle} className={cn("border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-4" /></Cell> : null}
               {headerGroup?.headers.map((header, cellIndex) => {
                 const end = columnAlign?.[header.column.id] === "end";
-                return <Cell key={header.id} style={cellIndex === 0 ? firstColumnStyle : undefined} className={cn("border-b border-border-subtle px-3", end && "text-end", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-3.5 w-full min-w-16", end && "ms-auto w-2/3")} /></Cell>;
+                return <Cell key={header.id} style={cellIndex === 0 ? firstColumnStyle : undefined} className={cn("border-b border-border-subtle px-3", end && "text-end", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-3.5 w-full min-w-16", end && "inline-block w-2/3")} /></Cell>;
               })}
             </Row>) : rows.flatMap((row, rowIndex) => {
               const groupHeader = renderGroupHeader?.(row.original, rows[rowIndex - 1]?.original);

@@ -52,7 +52,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Single and stacked",
-      render: () => <div className="w-full space-y-4"><Meter label="Upload" value={65} valueText="13 of 20 files" /><Meter label="Features" value={6} max={26} segments={delivery} showLegend={false} /></div>,
+      render: () => <div className="w-full flex flex-col gap-4"><Meter label="Upload" value={65} valueText="13 of 20 files" /><Meter label="Features" value={6} max={26} segments={delivery} showLegend={false} /></div>,
       code: `<Meter label="Upload" value={65} valueText="13 of 20 files" />
 <Meter label="Features" value={6} max={26} segments={[
   { id: "deployed", label: "Deployed", value: 4, tone: "success" },
@@ -63,7 +63,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "With legend",
       description: "A legend with token swatches under the track. valueFormat (here euros) formats every number; build it from the Kit locale inside a component, e.g. `const euros = useAmountFormatter({ format: { style: \"currency\", currency: \"EUR\", maximumFractionDigits: 0 } })`.",
-      render: () => <div className="w-full space-y-4">
+      render: () => <div className="w-full flex flex-col gap-4">
         <Meter label="Features" value={6} max={26} segments={delivery} details="Colors keep their delivery meaning in every row." trailing="26 total" />
         <BalanceMeter />
       </div>,
@@ -92,7 +92,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Sizes",
-      render: () => <div className="w-full space-y-4"><Meter label="Small · 4px" value={40} size="sm" /><Meter label="Medium · 8px" value={40} size="md" /></div>,
+      render: () => <div className="w-full flex flex-col gap-4"><Meter label="Small · 4px" value={40} size="sm" /><Meter label="Medium · 8px" value={40} size="md" /></div>,
       code: `<Meter label="Small" value={40} size="sm" />
 <Meter label="Medium" value={40} size="md" />`,
     },
@@ -104,7 +104,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Overflow guard",
       description: "Values above max and overflowing segment totals are rejected with RangeError; validate data before rendering.",
-      render: () => <div className="w-full space-y-2"><Meter label="Complete" value={100} /><p className="text-xs text-foreground-tertiary">Overflow is rejected: value 101 with max 100 throws RangeError.</p></div>,
+      render: () => <div className="w-full flex flex-col gap-2"><Meter label="Complete" value={100} /><p className="text-xs text-foreground-tertiary">Overflow is rejected: value 101 with max 100 throws RangeError.</p></div>,
       code: `<Meter label="Complete" value={100} max={100} />`,
     },
   ],

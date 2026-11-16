@@ -23,7 +23,7 @@ Quiet, polite autosave feedback. A failed transport never disables its editor.
 |---|---|---|---|
 | `status` (required) | `DraftSyncStatus` |  | loading, saved, saving, offline, error or app-owned conflict. |
 | `onRetry` | `(() => void)` |  | Show an accessible retry button for offline, error and conflict states. |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -76,7 +76,7 @@ Quiet, polite autosave feedback. A failed transport never disables its editor.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

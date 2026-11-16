@@ -19,6 +19,7 @@ Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
 - Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.
 - Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.
 - Property chips and progress wrap inline at the main column’s top. The canvas rail starts on that same line and scrolls independently.
+- The drawer groups ordinary content into padded regions; RecordSection owns its header and body insets. Use gaps between siblings and no outer margins.
 - Inspect and edit a work item while keeping the list or board usable.
 - Use mode=create for a new record and supply its title editor and footer action; register pending edits so navigation waits for saves.
 

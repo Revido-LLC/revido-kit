@@ -18,7 +18,7 @@ function UploadPlaceholder({ node, editor }: NodeViewProps) {
     <NodeViewWrapper
       as={video ? "div" : "span"}
       contentEditable={false}
-      className="my-2 inline-flex max-w-full flex-col gap-2 rounded-card border border-border bg-background-raised p-2 align-middle"
+      className="inline-flex max-w-full flex-col gap-2 rounded-card border border-border bg-background-raised p-2 align-middle"
     >
       {attrs.src && !video ? (
         <img

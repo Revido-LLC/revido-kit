@@ -38,7 +38,7 @@ Replaces the ERP's FormattedNumberInput.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `align` | `"start" \| "end"` | `"start"` | Right-align the number (amount columns). |
-| `className` | `string` |  | Classes for the root (label + control + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root (label + control + help). Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
@@ -158,7 +158,7 @@ Formats and parses in the user's locale; the value stays a plain number.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + control + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Classes for the root (label + control + help). Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     },
     "controlClassName": {
       "type": "string",

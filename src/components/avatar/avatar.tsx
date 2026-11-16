@@ -4,6 +4,7 @@ import { useKitMessages } from "../../providers/kit-messages";
 import {
   Children,
   createContext,
+  isValidElement,
   useContext,
   useEffect,
   useState,
@@ -28,6 +29,7 @@ const SIZE: Record<AvatarSize, string> = {
   lg: "size-8 text-xs",
   xl: "size-10 text-sm",
 };
+const OVERLAP_WIDTH: Record<AvatarSize, string> = { xs: "w-2.5", sm: "w-3.5", md: "w-4.5", lg: "w-6.5", xl: "w-8.5" };
 
 const SHAPE: Record<AvatarShape, Record<AvatarSize, string>> = {
   person: { xs: "rounded-pill", sm: "rounded-pill", md: "rounded-pill", lg: "rounded-pill", xl: "rounded-pill" },
@@ -220,10 +222,13 @@ export function AvatarGroup({ max, size = "md", shape, className, children, ...p
     <AvatarGroupContext.Provider value={{ size, shape }}>
       <div
         data-slot="avatar-group"
-        className={cn("flex items-center -space-x-1.5 *:ring-2 *:ring-background", className)}
+        className={cn("flex items-center [&_[data-slot=avatar]]:ring-2 [&_[data-slot=avatar]]:ring-background [&_[data-slot=avatar-overflow]]:ring-2 [&_[data-slot=avatar-overflow]]:ring-background", className)}
         {...props}
       >
-        {visible}
+        {visible.map((child, index) => {
+          const childSize = isValidElement<AvatarProps>(child) && child.type === Avatar ? child.props.size ?? size : size;
+          return <span key={isValidElement(child) ? child.key ?? index : index} className={cn("relative inline-flex shrink-0", index < visible.length - 1 || overflow > 0 ? OVERLAP_WIDTH[childSize] : undefined)}>{child}</span>;
+        })}
         {overflow > 0 && (
           <span
             data-slot="avatar-overflow"

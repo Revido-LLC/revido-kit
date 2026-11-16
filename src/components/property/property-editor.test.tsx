@@ -12,7 +12,7 @@ describe("PropertyEditor", () => {
     const { container } = render(<PropertyField label="Steps"><PropertyEditor><TextField aria-label="Steps" multiline defaultValue="Open the portal" /></PropertyEditor></PropertyField>);
     const surface = container.querySelector('[data-slot="property-editor"]');
     expect(surface).toHaveClass("min-h-control-compact", "max-h-control-compact", "focus-within:max-h-16", "overflow-y-auto");
-    expect(surface).toHaveClass("[&_.tiptap]:py-1.5", "[&_[data-slot=editor]_p]:leading-4!", "[&_[data-slot=editor]_ul]:my-0!", "[&_[data-slot=editor]_ol]:my-0!");
+    expect(surface).toHaveClass("[&_.tiptap]:py-1.5", "[&_.tiptap]:gap-0", "[&_[data-slot=editor]_p]:leading-4!");
     const input = screen.getByRole("textbox", { name: "Steps" });
     act(() => input.focus());
     expect(input).toHaveFocus();

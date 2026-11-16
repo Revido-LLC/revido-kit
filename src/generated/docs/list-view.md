@@ -35,7 +35,7 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` (required) | `ReactNode \| ((item: T) => ReactNode)` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `density` | `"default" \| "compact"` | `"default"` | Dense 36px rows (default) matching DESIGN.md list density. |
 | `autoFocus` | `boolean \| FocusStrategy` |  | Whether to auto focus the gridlist or an option. |
 | `defaultSelectedKeys` | `"all" \| Iterable<Key>` |  | The initial selected keys in the collection (uncontrolled). |
@@ -128,7 +128,7 @@ Static component anatomy; bind events in the consuming app.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     },
     "children": {
       "anyOf": [

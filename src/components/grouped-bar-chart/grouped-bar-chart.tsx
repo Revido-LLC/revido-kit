@@ -137,7 +137,7 @@ export function GroupedBarChart({
         key={`${category.label}-${index}`}
         data-slot="grouped-bar-chart-category"
         data-highlighted={categoryHighlighted || undefined}
-        className={vertical ? "flex min-w-14 flex-1 flex-col items-center" : undefined}
+        className={vertical ? "flex min-w-14 flex-1 flex-col items-center gap-2" : undefined}
       >
         {vertical ? (
           <>
@@ -150,7 +150,7 @@ export function GroupedBarChart({
               aria-hidden
               data-slot="grouped-bar-chart-category-label"
               className={cn(
-                "mt-2 w-full truncate text-center text-2xs",
+                "w-full truncate text-center text-2xs",
                 categoryHighlighted ? "font-medium text-foreground" : "text-foreground-tertiary",
               )}
               title={category.label}
@@ -184,11 +184,11 @@ export function GroupedBarChart({
       ref={ref}
       data-slot="grouped-bar-chart"
       data-orientation={orientation}
-      className={cn("min-w-0", className)}
+      className={cn("flex min-w-0 flex-col gap-3", className)}
       {...props}
     >
       <div role="img" aria-label={`${name}. ${summary}`} className="sr-only" />
-      <div className="mb-3 flex flex-wrap gap-4 text-body text-foreground-secondary">
+      <div className="flex flex-wrap gap-4 text-body text-foreground-secondary">
         {series.map((item, index) => {
           const tone = CHART_TONE_CLASS[chartToneFor(item.tone, index)];
           return (
@@ -207,11 +207,11 @@ export function GroupedBarChart({
           No data to display
         </p>
       ) : vertical ? (
-        <div className="flex gap-2">
+        <div className="flex gap-2 pt-5">
           <div
             aria-hidden
             data-slot="grouped-bar-chart-axis"
-            className="relative mt-5 h-40 w-12 shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
+            className="relative h-40 w-12 shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
           >
             {[...ticks].reverse().map((tick, index) => (
               <span
@@ -225,7 +225,7 @@ export function GroupedBarChart({
           </div>
           <div
             data-slot="grouped-bar-chart-scroll"
-            className="min-w-0 flex-1 overflow-x-auto pt-5 pb-1"
+            className="min-w-0 flex-1 overflow-x-auto pb-1"
           >
             <div className="relative min-w-max">
               <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40">
@@ -271,7 +271,7 @@ export function GroupedBarChart({
           </div>
           <div
             aria-hidden
-            className="mt-2 ml-28 flex justify-between text-2xs tabular-nums text-foreground-tertiary"
+            className="flex justify-between pl-28 pt-2 text-2xs tabular-nums text-foreground-tertiary"
           >
             {ticks.map((tick, index) => (
               <span key={index}>{format(tick)}</span>

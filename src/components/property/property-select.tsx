@@ -232,7 +232,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
         }}>
           {showSearch ? (
             <Autocomplete<(typeof flatEntries)[number]> filter={(text, query, node) => optionMatches(node.value ?? { label: text }, query, contains)}>
-              <SearchField aria-label={t("Search {label}", { label: label.toLowerCase() })} placeholder={t("Search…")} size="compact" autoFocus className="m-1" />
+              <SearchField aria-label={t("Search {label}", { label: label.toLowerCase() })} placeholder={t("Search…")} size="compact" autoFocus className="" />
               {list}
             </Autocomplete>
           ) : list}

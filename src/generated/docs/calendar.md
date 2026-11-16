@@ -39,7 +39,7 @@ DatePicker, which opens this in a popover. Values are
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `errorMessage` | `string` |  | Shown under the grid while the value is invalid. |
 | `showFooter` | `boolean` | `true` | The "Today" button and selection summary under the grid. Default true. |
 | `visibleMonths` | `1 \| 2 \| 3` | `1` | Months shown side by side (1–3). Default 1. |
@@ -133,7 +133,7 @@ A literal starting point; bind selection and validation in the consuming app.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     },
     "errorMessage": {
       "type": "string",

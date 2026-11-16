@@ -290,7 +290,7 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
       data-slot="sidebar-group"
       aria-labelledby={label ? labelId : undefined}
       // The first group needs no rule above it in the rail.
-      className={cn("flex flex-col first:[&>[data-slot=sidebar-group-rule]]:hidden", className)}
+      className={cn("flex flex-col gap-3 px-2 first:[&>[data-slot=sidebar-group-rule]]:hidden", className)}
       {...props}
     >
       {label ? (
@@ -304,7 +304,7 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
           <div
             aria-hidden
             data-slot="sidebar-group-rule"
-            className="mx-2 mb-3 hidden h-px bg-sidebar-border group-data-rail/sidebar:block"
+            className="hidden h-px bg-sidebar-border group-data-rail/sidebar:block"
           />
         </>
       ) : null}
@@ -364,7 +364,7 @@ function ItemContent({
       {badge != null ? (
         <span
           className={cn(
-            "ml-auto shrink-0 group-data-rail/sidebar:hidden",
+            "shrink-0 group-data-rail/sidebar:hidden",
             typeof badge === "string" || typeof badge === "number"
               ? "text-xs text-foreground-tertiary tabular-nums"
               : undefined,
@@ -600,7 +600,7 @@ export function SidebarSection({
           id={panelId}
           data-slot="sidebar-section-items"
           className={cn(
-            "ml-6.5 flex flex-col gap-0.5",
+            "flex flex-col gap-0.5",
             "[&_[data-slot=sidebar-item]]:h-control-compact [&_[data-slot=sidebar-item]]:text-xs [&_[data-slot=sidebar-item]_svg]:size-3.5",
           )}
         >

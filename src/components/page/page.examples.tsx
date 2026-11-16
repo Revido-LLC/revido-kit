@@ -157,7 +157,7 @@ export const { meta, examples } = defineExamples(
     whenNotToUse: [
       "A second h1 in the body — the bar's title is the page's only h1.",
       "Repeating the item count in the body (it's the count badge) or putting view switches in PageHeader (they go in ViewToolbar).",
-      "Route-owned padding or containers: PageContent owns the single 16px / md:24px inset, and Page owns gap-4.",
+      "Route-owned padding or containers: PageContent owns the single 16px / md:24px inset, and Page owns gap-4. Use gaps between siblings, then container padding; only PageEdge and edge Kanban boards use breakout margins.",
     ],
     tokens: ["header-height", "border-border-subtle", "background"],
     related: ["ViewToolbar", "Breadcrumbs", "SegmentedControl", "Sidebar"],

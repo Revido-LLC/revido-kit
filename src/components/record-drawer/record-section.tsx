@@ -20,5 +20,5 @@ export interface RecordSectionProps extends Omit<DisclosureProps, "density"> {
  * it while an inline draft is open. Use headerActions for independent controls.
  */
 export function RecordSection({ placement = "main", className, ...props }: RecordSectionProps) {
-  return <PropertyRailContext.Provider value={placement === "rail"}><Disclosure density={placement === "rail" ? "compact" : "default"} className={cn("border-t border-border-subtle", placement === "main" ? "-mx-6" : "-mx-4 first:border-t-0", className)} {...props} /></PropertyRailContext.Provider>;
+  return <PropertyRailContext.Provider value={placement === "rail"}><Disclosure density={placement === "rail" ? "compact" : "default"} className={cn("border-t border-border-subtle", placement === "rail" && "first:border-t-0", className)} {...props} /></PropertyRailContext.Provider>;
 }

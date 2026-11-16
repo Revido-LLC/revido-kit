@@ -28,7 +28,7 @@ describe("SplitButton", () => {
   it("renders two separately focusable parts within one pill and forwards root props", () => {
     const ref = createRef<HTMLDivElement>();
     render(
-      <SplitButton ref={ref} label="Save" icon={<Copy />} className="my-2" data-testid="save-actions">
+      <SplitButton ref={ref} label="Save" icon={<Copy />} className="self-start" data-testid="save-actions">
         <MenuItem>Save and close</MenuItem>
       </SplitButton>,
     );
@@ -37,7 +37,7 @@ describe("SplitButton", () => {
     const trigger = screen.getByRole("button", { name: "More options" });
     expect(group).toBe(screen.getByTestId("save-actions"));
     expect(ref.current).toBe(group);
-    expect(group).toHaveClass("inline-flex", "rounded-pill", "gap-0", "my-2");
+    expect(group).toHaveClass("inline-flex", "rounded-pill", "gap-0", "self-start");
     expect(primary.parentElement).toBe(group);
     expect(trigger.parentElement).toBe(group);
     expect(primary).toHaveClass("rounded-r-none", "h-full");

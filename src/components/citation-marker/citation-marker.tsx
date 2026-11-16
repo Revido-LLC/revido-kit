@@ -31,7 +31,7 @@ export function CitationMarker({ number, title, passage, locator, onOpen, classN
         </button>
       }
     >
-      <div className="max-w-80 space-y-2 p-2 text-body">
+      <div className="max-w-80 flex flex-col gap-2 p-2 text-body">
         <strong className="block text-foreground">{title}</strong>
         <blockquote className="border-l-2 border-border pl-3 text-foreground-secondary">{passage}</blockquote>
       </div>

@@ -35,6 +35,7 @@ export const { meta, examples } = defineExamples(
       "Row and record actions behind a \"more\" button.",
       "Display options (group by, visible properties) with selection.",
       "Right-click menus via ContextMenu — always mirrored in a visible menu.",
+      "Menu sections own item insets; separators span the menu width without margins.",
     ],
     whenNotToUse: [
       "Choosing a form value — use Select or ComboBox.",

@@ -16,8 +16,8 @@ export function ChatActionsExample() {
   const [mode, setMode] = useState<"reply" | "edit" | null>("reply");
   const [selected, setSelected] = useState(false);
   const [highlighted, setHighlighted] = useState(false);
-  return <div ref={root} className="mx-auto flex w-full max-w-xl flex-col gap-6 rounded-dialog border border-border bg-background-canvas pt-12">
-    <div className="space-y-4 px-4 pb-6">
+  return <div className="flex w-full justify-center"><div ref={root} className="flex w-full max-w-xl flex-col gap-6 rounded-dialog border border-border bg-background-canvas pt-12">
+    <div className="flex flex-col gap-4 px-4 pb-6">
       <ChatBubble ref={anchor} messageId="actions-demo" sender="Jan" time="17:57" direction="in" text="See you tomorrow 👋" highlighted={highlighted} selected={selected} onReactionClick={() => setReaction(null)} reactions={reaction ? [{ emoji: reaction, count: 1, selected: true }] : []} actions={<ChatMessageActions onReact={() => setPicker(true)} onReply={() => setMode("reply")} replyShortcut onEditShortcut={() => setMode("edit")} items={[
         { id: "edit", label: "Edit", shortcut: "E", onPress: () => setMode("edit") },
         { id: "select", label: "Select", onPress: () => setSelected(!selected) },
@@ -28,7 +28,7 @@ export function ChatActionsExample() {
     </div>
     <ChatComposerShell top={mode ? <ChatReplyPreview variant={mode} sender="Jan" text="See you tomorrow 👋" onCancel={() => setMode(null)} /> : undefined} editor={<Input aria-label="Message" placeholder="Write a message…" />} />
     <ChatReactionPicker triggerRef={anchor} isOpen={picker} onOpenChange={setPicker} value={reaction} onChange={(value) => { setReaction(value); setPicker(false); }} placement="top start" />
-  </div>;
+  </div></div>;
 }
 export const { meta, examples } = defineExamples({
   component: "ChatMessageActions", category: "actions", status: "beta",

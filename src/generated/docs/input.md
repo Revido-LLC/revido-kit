@@ -37,7 +37,7 @@ TextField (label, description and validation wired by React Aria).
 |---|---|---|---|
 | `size` | `FieldSize \| number` | `"md"` | `"md"` (32px, default) or `"compact"` (28px, `text-xs`), matching Select and SearchField. Deprecated: a number is the native `size` attribute (width in characters); pass `size` as `"md" \| "compact"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -154,7 +154,7 @@ A search box wants SearchField: it brings the leading magnifier and the clear bu
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

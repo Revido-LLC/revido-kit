@@ -91,15 +91,15 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
   const absolute = validDate ? cachedDateTimeFormat(locale, { timeZone, dateStyle: "medium", timeStyle: "short" }).format(date) : timeUnavailableLabel;
   const shownTime = validDate ? (timeFormat === "time" ? cachedDateTimeFormat(locale, { timeZone, timeStyle: "short" }).format(date) : relativeTime(date, now, locale)) : absolute;
   return <Element role={Element === "li" ? "listitem" : undefined} data-slot="timeline-item" data-tone={tone} className={cn("relative flex min-w-0 gap-2 border-l pl-3 text-body", density === "compact" ? "py-2" : "py-3", tone === "warning" ? "border-warning/25" : tone === "danger" ? "border-destructive/25" : "border-border-subtle")}>
-    <span data-slot="timeline-marker" className={cn("mt-0.5 inline-flex size-4 shrink-0 items-center justify-center", tone === "warning" ? "text-warning" : tone === "danger" ? "text-destructive" : "text-foreground-tertiary")}>
+    <span data-slot="timeline-marker" className={cn("inline-flex h-[1lh] w-4 shrink-0 items-center justify-center", tone === "warning" ? "text-warning" : tone === "danger" ? "text-destructive" : "text-foreground-tertiary")}>
       {leading?.kind === "avatar" ? <Avatar name={leading.name} src={leading.src} size="xs" className="size-4" /> : leading?.kind === "status" ? <StatusIcon category={leading.category} className="size-4 text-current" /> : <Icon as={leading?.kind === "bot" ? Bot : leading?.kind === "icon" ? leading.icon : Circle} className="text-current" />}
     </span>
-    <div className="min-w-0 flex-1 space-y-0.5">
+    <div className="min-w-0 flex-1 flex flex-col gap-0.5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1 text-foreground">{event.actor ? <><span className="font-medium">{event.actor}</span>{" "}</> : null}{event.action}</div>
         {event.trailing != null && event.trailing !== false ? <span data-slot="timeline-trailing" className="shrink-0 whitespace-nowrap tabular-nums text-body text-foreground">{event.trailing}</span> : null}
       </div>
-      {event.details ? <div data-slot="timeline-details" className="space-y-1 text-xs text-foreground-secondary">{event.details}</div> : null}
+      {event.details ? <div data-slot="timeline-details" className="flex flex-col gap-1 text-xs text-foreground-secondary">{event.details}</div> : null}
       {validDate ? <Tooltip content={absolute}><Button variant="link" size="xs" className="h-auto p-0 font-normal text-foreground-tertiary"><time dateTime={event.createdAt} title={absolute} className="inline-block rounded-control text-xs text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{shownTime}</time></Button></Tooltip> : <span className="text-xs text-foreground-tertiary">{absolute}</span>}
     </div>
   </Element>;
@@ -146,9 +146,9 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
     const last = groups.at(-1);
     if (last?.key === key) last.events.push(event); else groups.push({ key, title, events: [event] });
   }
-  return <div role="list" data-slot="timeline" aria-label={label} className={cn("min-w-0 space-y-3", className)}>
+  return <div role="list" data-slot="timeline" aria-label={label} className={cn("min-w-0 flex flex-col gap-3", className)}>
     {groups.map((group, index) => <section role="group" key={`${group.key}:${index}`} aria-label={group.title}>
-      <h4 className="mb-1 text-xs font-medium text-foreground-tertiary">{group.title}</h4>
+      <h4 className=" text-xs font-medium text-foreground-tertiary">{group.title}</h4>
       <ol role="presentation">{group.events.map((event) => <TimelineItem key={event.id} event={event} now={now} density={density} timeZone={timeZone} timeFormat={timeFormat} timeUnavailableLabel={timeUnavailableLabel} />)}</ol>
     </section>)}
     {hidden > 0 ? <Button variant="ghost" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)}>{expanded ? showLessLabel : showMoreLabel(hidden)}</Button> : null}

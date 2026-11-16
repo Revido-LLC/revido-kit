@@ -110,7 +110,7 @@ export function Pagination({
             <Select
               aria-label={t("Rows per page")}
               size="compact"
-              className="mr-2 w-auto @max-xl/pagination:hidden"
+              className="w-auto @max-xl/pagination:hidden"
               triggerClassName="w-auto gap-1 border-transparent bg-transparent text-xs tabular-nums"
               selectedKey={size}
               items={[...new Set([size, ...pageSizeOptions.filter((option) => option > 0)])].map((option) => ({ id: option, label: t("Rows {count}", { count: option }) }))}

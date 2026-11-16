@@ -125,7 +125,7 @@ describe("TimelineItem", () => {
     const row = container.querySelector('[data-slot="timeline-item"]')!;
     expect(row).toHaveAttribute("data-tone", "warning");
     expect(row.className).not.toMatch(/bg-(warning|destructive)|rounded-card/);
-    expect(row.querySelector('[data-slot="timeline-marker"]')).toHaveClass("size-4", "text-warning");
+    expect(row.querySelector('[data-slot="timeline-marker"]')).toHaveClass("h-[1lh]", "w-4", "text-warning");
     expect(screen.getByRole("link", { name: "Fix preview" })).toHaveAttribute("href", "/fix");
     expect(screen.getByText("Ada")).toHaveClass("font-medium");
   });

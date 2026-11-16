@@ -357,7 +357,7 @@ export function TabPanel({ className, children, ...props }: TabPanelProps) {
   return (
     <AriaTabPanel
       data-slot="tab-panel"
-      className={cn("min-w-0 rounded-card outline-none focus-visible:ring-3 focus-visible:ring-ring/35", className)}
+      className={cn("flex min-w-0 flex-col rounded-card outline-none focus-visible:ring-3 focus-visible:ring-ring/35", className)}
       {...props}
     >
       {typeof children === "function"

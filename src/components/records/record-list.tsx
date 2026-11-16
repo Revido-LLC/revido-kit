@@ -77,7 +77,7 @@ export function RecordList({ refs, results, onOpen, density = "compact", label, 
     targets[Math.min(targets.length - 1, Math.max(0, index + (event.key === "ArrowDown" ? 1 : -1)))]?.focus();
   };
 
-  if (!current && !failed) return <div aria-busy="true" data-slot="record-list" className={className}>{refs.map((ref) => <div key={recordKey(ref)} data-slot="record-row-skeleton" className="min-h-11 space-y-1.5 px-3 py-2"><div className="h-4 w-3/4 animate-pulse rounded-control bg-background-hover" /><div className="h-3 w-1/2 animate-pulse rounded-control bg-background-hover" /></div>)}</div>;
+  if (!current && !failed) return <div aria-busy="true" data-slot="record-list" className={className}>{refs.map((ref) => <div key={recordKey(ref)} data-slot="record-row-skeleton" className="min-h-11 flex flex-col gap-1.5 px-3 py-2"><div className="h-4 w-3/4 animate-pulse rounded-control bg-background-hover" /><div className="h-3 w-1/2 animate-pulse rounded-control bg-background-hover" /></div>)}</div>;
   if (failed) return <div data-slot="record-list-error" role="status"><span>{t(refs.length === 1 ? "Couldn't load this record" : "Couldn't load these records")}</span><Button variant="ghost" onPress={() => void retry(false)} disabled={retrying}>{retrying ? t("Retrying…") : t("Retry")}</Button></div>;
 
   const values = current ?? [];

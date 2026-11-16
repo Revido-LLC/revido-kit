@@ -1,11 +1,12 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Children, Fragment, isValidElement, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AlertDialog } from "../alert-dialog/alert-dialog";
 import { useShortcut } from "../kbd/use-shortcut";
 import { Peek } from "../peek/peek";
 import { RecordHeader } from "./record-header";
+import { RecordSection } from "./record-section";
 import { RecordEditsContext, usePendingEdits } from "./use-pending-edits";
 
 export interface RecordNavigation {
@@ -13,6 +14,30 @@ export interface RecordNavigation {
   total: number;
   onPrevious: () => void;
   onNext: () => void;
+}
+
+/** Group ordinary drawer content into padded regions; RecordSection already pads its own header and body. */
+function insetContent(children: ReactNode, placement: "main" | "rail") {
+  const flat: ReactNode[] = [];
+  const flatten = (nodes: ReactNode) => {
+    for (const child of Children.toArray(nodes)) {
+      if (isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment) flatten(child.props.children);
+      else flat.push(child);
+    }
+  };
+  flatten(children);
+  const output: ReactNode[] = [];
+  let run: ReactNode[] = [];
+  const flush = () => {
+    if (run.length) output.push(<div key={`inset-${output.length}`} data-slot="record-inset" className={placement === "main" ? "flex flex-col gap-4 px-6" : "px-4"}>{run}</div>);
+    run = [];
+  };
+  for (const child of flat) {
+    if (isValidElement(child) && child.type === RecordSection) { flush(); output.push(child); }
+    else run.push(child);
+  }
+  flush();
+  return output;
 }
 
 export interface RecordAction {
@@ -189,15 +214,15 @@ export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenC
     }}>
       <RecordContent mode={mode} embedded={embedded}>
         <RecordHeader hasRail={Boolean(rail)} breadcrumb={breadcrumb} recordId={recordId} title={title} actions={actions} navigation={navigation ? { ...navigation, onPrevious: () => { void requestLeave(navigation.onPrevious); }, onNext: () => { void requestLeave(navigation.onNext); } } : undefined} onBack={onBack ? () => { void requestLeave(onBack); } : undefined} expanded={expanded} onExpandedChange={setExpanded} onClose={close} />
-        {banner ? <div data-slot="record-banner" className="mx-6 mt-3 shrink-0 space-y-2 empty:hidden">{banner}</div> : null}
+        {banner ? <div data-slot="record-banner" className="shrink-0 flex flex-col gap-2 px-6 pt-3 empty:hidden">{banner}</div> : null}
         <div data-slot="record-body" className="@container min-h-0 flex-1 overflow-y-auto scrollbar-subtle">
           <div className={rail ? "grid min-h-full @[44rem]:h-full @[44rem]:min-h-0 @[44rem]:grid-cols-3" : "min-h-full"}>
             <div data-slot="record-main" className="min-w-0 @[44rem]:col-span-2 @[44rem]:overflow-y-auto scrollbar-subtle">
               {propertyBar ? <div data-slot="record-property-bar" className="flex flex-wrap items-center gap-1.5 border-b border-border-subtle px-6 py-2">{propertyBar}</div> : null}
-              <div data-slot="record-main-content" className="space-y-4 px-6 py-4">{children}</div>
+              <div data-slot="record-main-content" className="flex flex-col gap-4 py-4">{insetContent(children, "main")}</div>
               {comments ? <div data-slot="record-comments" className="border-t border-border-subtle px-6 py-4">{comments}</div> : null}
             </div>
-            {rail ? <aside aria-label={t("Record properties")} data-slot="record-rail" className="min-w-0 border-t border-border-subtle bg-background-canvas px-4 py-2 @[44rem]:overflow-y-auto @[44rem]:border-t-0 @[44rem]:border-l scrollbar-subtle">{rail}</aside> : null}
+            {rail ? <aside aria-label={t("Record properties")} data-slot="record-rail" className="min-w-0 border-t border-border-subtle bg-background-canvas py-2 @[44rem]:overflow-y-auto @[44rem]:border-t-0 @[44rem]:border-l scrollbar-subtle">{insetContent(rail, "rail")}</aside> : null}
           </div>
         </div>
         {footer ? <div data-slot="record-footer-slot" className="shrink-0 border-t border-border-subtle">{footer}</div> : null}

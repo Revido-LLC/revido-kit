@@ -74,8 +74,8 @@ export const { meta, examples } = defineExamples(
       name: "Workflow positions",
       description: "Fifteen workflow statuses, with hue and fill advancing within active categories. Foreground-mixed ink remains legible on each popover surface.",
       render: () => <div className="flex flex-col gap-4">{["Light", "Dark"].map((mode) => (
-        <div key={mode} role="group" aria-label={`${mode} workflow statuses`} className={`${mode.toLowerCase()} rounded-card border border-border bg-background-raised p-4`}>
-          <p className="mb-3 text-xs text-foreground-tertiary">{mode}</p>
+        <div key={mode} role="group" aria-label={`${mode} workflow statuses`} className={`${mode.toLowerCase()} flex flex-col gap-3 rounded-card border border-border bg-background-raised p-4`}>
+          <p className="text-xs text-foreground-tertiary">{mode}</p>
           <div className="flex flex-wrap items-center gap-4">{WORKFLOW.map(([code, name, category, progress, fallback]) => (
             <StatusLabel key={code} category={category} progress={progress} color={`var(--status-${code}, var(--${fallback}))`}>{name}</StatusLabel>
           ))}</div>

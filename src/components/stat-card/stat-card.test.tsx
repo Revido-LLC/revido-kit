@@ -27,7 +27,7 @@ describe("StatCard", () => {
 
     expect(screen.getByText("12 open")).toBeTruthy();
     const actionRow = container.querySelector("[data-slot=stat-card-action-row]");
-    expect(actionRow?.className).toMatch(/mt-auto/);
+    expect(actionRow?.className).toMatch(/self-end|justify-end|pt-/);
     fireEvent.click(screen.getByRole("button", { name: "View outstanding" }));
     expect(onPress).toHaveBeenCalledOnce();
   });

@@ -76,7 +76,7 @@ describe("BarChart", () => {
     const axis = container.querySelector('[data-slot="bar-chart-axis"]')!;
     expect(Array.from(axis.children, (tick) => tick.textContent)).toEqual(["8", "6", "4", "2", "0"]);
     expect(Array.from(axis.children, (tick) => (tick as HTMLElement).style.top)).toEqual(["0%", "25%", "50%", "75%", "100%"]);
-    expect(container.querySelector('[data-slot="bar-chart-scroll"]')).toHaveClass("pt-5");
+    expect(container.querySelector('[data-slot="bar-chart-scroll"]')?.parentElement).toHaveClass("pt-5");
     const bars = container.querySelectorAll<HTMLElement>('[data-slot="bar-chart-bar"]');
     expect(bars[1]?.style.height).toBe("62.5%");
     expect(screen.getByRole("button", { name: "Building: 5" })).toBeInTheDocument();

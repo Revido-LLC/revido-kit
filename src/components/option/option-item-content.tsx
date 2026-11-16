@@ -51,7 +51,7 @@ export function OptionLeadingContent({ leading, inheritColor = false }: { leadin
 function OptionShortcut({ shortcut }: { shortcut: string }) {
   const ref = useRef<HTMLElement>(null);
   const [props, mergedRef] = useContextProps({ children: shortcut }, ref, KeyboardContext);
-  return <Kbd {...props} ref={mergedRef} data-slot="option-shortcut" className="ml-auto" />;
+  return <Kbd {...props} ref={mergedRef} data-slot="option-shortcut" className="" />;
 }
 
 export interface OptionItemContentProps {
@@ -100,7 +100,7 @@ export function OptionItemContent({
     </span>
   );
   const twoLines = list && (description != null || disabledReason != null);
-  return <span data-slot="option-item-content" data-tone={tone} className={cn("flex min-w-0 flex-1 gap-2 text-start", twoLines ? "items-start [&>[data-slot=option-leading]]:mt-0.5 [&>[data-slot=option-selection]]:mt-0.5" : "items-center", tone === "danger" && "text-destructive")}>
+  return <span data-slot="option-item-content" data-tone={tone} className={cn("flex min-w-0 flex-1 gap-2 text-start", twoLines ? "items-start [&>[data-slot=option-leading]]:h-5 [&>[data-slot=option-selection]]:h-5" : "items-center", tone === "danger" && "text-destructive")}>
     {multi ? selection("multiple") : null}
     <OptionLeadingContent leading={leading} inheritColor={inheritIconColor} />
     {!hideLabel ? <span data-slot="option-text" className="flex min-w-0 flex-1 flex-col">
@@ -117,6 +117,6 @@ export function OptionItemContent({
     {list && shortcut ? <OptionShortcut shortcut={shortcut} /> : null}
     {list ? trailing : null}
     {list && selectionMode === "single" ? selection("single") : null}
-    {hasSubmenu ? <ChevronRight aria-hidden className="ml-auto size-4 shrink-0 text-foreground-tertiary" /> : null}
+    {hasSubmenu ? <ChevronRight aria-hidden className="size-4 shrink-0 text-foreground-tertiary" /> : null}
   </span>;
 }

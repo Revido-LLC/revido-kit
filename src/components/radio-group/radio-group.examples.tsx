@@ -96,7 +96,7 @@ export const { meta, examples } = defineExamples(
             { value: "existing", title: "Add to existing project" },
           ].map((option) => (
             <div key={option.value} className="flex items-start gap-3 rounded-card border border-border p-3">
-              <RadioGroupItem value={option.value} id={`dest-${option.value}`} className="mt-0.5" />
+              <div className="flex h-[1lh] items-center"><RadioGroupItem value={option.value} id={`dest-${option.value}`} /></div>
               <label htmlFor={`dest-${option.value}`} className="flex-1 text-body text-foreground">
                 {option.title}
               </label>

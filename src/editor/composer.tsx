@@ -200,7 +200,7 @@ export function EditorComposer({
         tabIndex={0}
         data-slot="editor-composer-resize"
         // The composer sits at the bottom and grows upward, so the grip is on its top edge.
-        className="absolute inset-x-0 -top-1.5 z-10 mx-auto flex h-3 w-16 touch-none cursor-row-resize items-center justify-center rounded-pill opacity-0 transition-opacity duration-(--duration-fast) hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/35 pointer-coarse:opacity-100 motion-reduce:transition-none"
+        className="absolute top-0 left-1/2 z-10 flex h-3 w-16 -translate-x-1/2 -translate-y-1/2 touch-none cursor-row-resize items-center justify-center rounded-pill opacity-0 transition-opacity duration-(--duration-fast) hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/35 pointer-coarse:opacity-100 motion-reduce:transition-none"
         onKeyDown={(event) => {
           const next =
             event.key === "ArrowUp"
@@ -253,7 +253,7 @@ export function EditorComposer({
             variant="composer"
             submitOnModEnter={compact || props.submitOnModEnter}
             // Explicit overrides also beat consumers' unlayered legacy ProseMirror rules.
-            className={cn("rounded-none border-0 bg-transparent p-0", compact && "[&_.tiptap]:leading-5 [&_.tiptap_p]:leading-5! [&_.tiptap>p:first-child]:mt-0! [&_.tiptap>p:last-child]:mb-0!", compact && !expanded ? "[&_.tiptap]:min-h-5 [&_.tiptap_p]:m-0!" : "[&_.tiptap]:min-h-8")}
+            className={cn("rounded-none border-0 bg-transparent p-0", compact && "[&_.tiptap]:gap-0 [&_.tiptap]:leading-5 [&_.tiptap_p]:leading-5!", compact && !expanded ? "[&_.tiptap]:min-h-5" : "[&_.tiptap]:min-h-8")}
           />
         </div>
         {compact && send ? <span data-slot="editor-composer-send" className="shrink-0">{send}</span> : null}
@@ -264,7 +264,7 @@ export function EditorComposer({
           className="flex items-center gap-1"
         >
           <div className="flex min-w-0 items-center gap-1">{attachAction ? <><input ref={fileInput} type="file" className="hidden" tabIndex={-1} accept={attachAction.accept} multiple={attachAction.multiple} aria-label={attachAction.label ?? "Attach file"} disabled={attachAction.isDisabled} onChange={(event) => { const files = Array.from(event.currentTarget.files ?? []); if (files.length && !attachAction.isDisabled) attachAction.onFiles(files); event.currentTarget.value = ""; }} /><Tooltip content={attachAction.label ?? "Attach file"}><Button variant="ghost" size="icon-sm" aria-label={attachAction.label ?? "Attach file"} disabled={attachAction.isDisabled} onPress={() => fileInput.current?.click()} className="rounded-pill"><Plus aria-hidden /></Button></Tooltip></> : null}{footer?.left}</div>
-          <div className="ml-auto flex shrink-0 items-center gap-1">{footer?.right}{!compact && send ? <span data-slot="editor-composer-send">{send}</span> : null}</div>
+          <div className="flex flex-1 shrink-0 items-center justify-end gap-1">{footer?.right}{!compact && send ? <span data-slot="editor-composer-send">{send}</span> : null}</div>
         </div>
       ) : null}
     </div>

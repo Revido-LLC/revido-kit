@@ -125,7 +125,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -383,7 +383,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -497,7 +497,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -637,7 +637,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -883,7 +883,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -986,7 +986,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1117,7 +1117,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1266,7 +1266,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1390,7 +1390,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1469,7 +1469,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -1590,7 +1590,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1601,7 +1601,7 @@
       "category": "actions",
       "status": "stable",
       "description": "Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent.",
-      "docs": "The action primitive: pill-shaped, 32px by default, cobalt `primary`,\nsoft-tint `danger`.\n\nToggle: pass `aria-pressed` (true/false) for an on/off button such as a panel\ntoggle; the pressed state is styled and announced. Don't pair it with\n`aria-expanded` on the same button.\n\nDisabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and\ntouch users can learn why an action is unavailable, instead of a dead native `disabled` button.\nIt then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:\nwrap it (for example in a `<span className=\"inline-flex\">`) where a parent styles or counts its direct\nchildren (`:last-child`, `divide-*`, `space-x-*`) or expects a single child element.\n\nRenders a native `<button>` driven by React Aria's `useButton`, with DOM\nprops merged in. That keeps it usable both inside React Aria triggers\n(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.",
+      "docs": "The action primitive: pill-shaped, 32px by default, cobalt `primary`,\nsoft-tint `danger`.\n\nToggle: pass `aria-pressed` (true/false) for an on/off button such as a panel\ntoggle; the pressed state is styled and announced. Don't pair it with\n`aria-expanded` on the same button.\n\nDisabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and\ntouch users can learn why an action is unavailable, instead of a dead native `disabled` button.\nIt then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:\nwrap it (for example in a `<span className=\"inline-flex\">`) where a parent styles or counts its direct\nchildren (`:last-child`, `divide-*`, sibling spacing selectors) or expects a single child element.\n\nRenders a native `<button>` driven by React Aria's `useButton`, with DOM\nprops merged in. That keeps it usable both inside React Aria triggers\n(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.",
       "whenToUse": [
         "The main action of a view or dialog (one primary per area).",
         "Secondary actions next to a primary one (secondary, outline or ghost).",
@@ -1813,7 +1813,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -1940,7 +1940,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -2230,7 +2230,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -2292,7 +2292,7 @@
       "examples": [
         {
           "name": "Anatomy",
-          "description": "Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card.",
+          "description": "Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card. Space content siblings with flex/grid gaps, then container padding; cards have no outer margins.",
           "code": "<Card className=\"w-full max-w-sm\">\n  <CardHeader>\n    <CardTitle>Open proposals</CardTitle>\n    <CardDescription>Sent in the last 30 days</CardDescription>\n    <CardAction>\n      <MenuTrigger>\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n          <MoreHorizontal />\n        </Button>\n        <Menu placement=\"bottom end\" aria-label=\"Proposal actions\">\n          <MenuItem id=\"edit\" leading={{ kind: \"icon\", icon: <Pencil /> }}>Edit</MenuItem>\n          <MenuItem id=\"duplicate\" leading={{ kind: \"icon\", icon: <Copy /> }}>Duplicate</MenuItem>\n          <MenuSeparator />\n          <MenuItem id=\"delete\" leading={{ kind: \"icon\", icon: <Trash2 /> }} tone=\"danger\">Delete</MenuItem>\n        </Menu>\n      </MenuTrigger>\n    </CardAction>\n  </CardHeader>\n  <CardContent className=\"flex flex-col gap-3\">\n    <div className=\"flex items-baseline gap-2\">\n      <span className=\"text-2xl font-semibold tabular-nums\">€ 62.000</span>\n      <Badge variant=\"soft\" tone=\"success\">+12% vs last month</Badge>\n    </div>\n    <div className=\"flex items-center justify-between\">\n      <AvatarGroup max={3} size=\"sm\">\n        <Avatar name=\"Ana Silva\" />\n        <Avatar name=\"Bram de Vries\" />\n        <Avatar name=\"Chloé Martin\" />\n        <Avatar name=\"Daan Jansen\" />\n      </AvatarGroup>\n      <span className=\"text-xs text-foreground-tertiary\">4 awaiting a reply</span>\n    </div>\n  </CardContent>\n  <CardFooter>\n    <Button size=\"sm\" variant=\"ghost\">Dismiss</Button>\n    <Button size=\"sm\">Review</Button>\n  </CardFooter>\n</Card>"
         },
         {
@@ -2366,7 +2366,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -2495,7 +2495,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -2560,7 +2560,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the popover surface, which already has its own padding. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Classes for the popover surface, which already has its own padding. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -2856,7 +2856,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -2994,7 +2994,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -3107,7 +3107,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root. Without `children` the root *is* the box, so box classes go here. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -3328,7 +3328,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -3429,7 +3429,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the swatch trigger. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Classes for the swatch trigger. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -3539,7 +3539,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + input + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root (label + input + help). Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -3735,7 +3735,8 @@
       "docs": "A searchable list of actions (cmdk): type to filter, arrows to move, Enter\nto run. The building block of the ⌘K palette and inline \"jump to\" pickers.\n\nCompose `CommandInput`, `CommandList`, `CommandGroup`, `CommandItem`,\n`CommandEmpty`, `CommandSeparator`; use `CommandDialog` for the modal\npalette. Not for choosing a form value (use ComboBox) or short action lists\n(use `Menu`).",
       "whenToUse": [
         "The global ⌘K palette (open it with `useShortcut(\"mod+k\")`).",
-        "\"Jump to\" and \"move to\" pickers over many targets."
+        "\"Jump to\" and \"move to\" pickers over many targets.",
+        "Groups own their horizontal inset so separators span the list width without margins."
       ],
       "whenNotToUse": [
         "Choosing a form value — use ComboBox.",
@@ -3817,7 +3818,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -3943,7 +3944,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -4070,7 +4071,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -4264,7 +4265,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -4404,7 +4405,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -4495,7 +4496,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -4743,7 +4744,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -4856,7 +4857,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -5222,7 +5223,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + field + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root (label + field + help). Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -5408,7 +5409,8 @@
       "docs": "Modal dialog: a focused task or decision that blocks the page until done.\n10px radius, popover surface, dimmed backdrop, zoom/fade in and an instant close (reduced motion:\nnone). CSS, not a motion spring: React Aria unmounts it the moment it closes,\nso the page is never left inert behind an exiting dialog. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,\n`DialogBody` and `DialogFooter`; `DialogClose` closes it.\n\nPut it inside a `DialogTrigger` next to its trigger button, or control it with\n`isOpen`/`onOpenChange`. Not for confirmations (use `AlertDialog`), side panels\n(use `Sheet`) or light contextual content (use `Popover`).",
       "whenToUse": [
         "A short blocking decision or one-field task that must finish (or be cancelled) before returning to the page: rename, pick an option.",
-        "Content that needs the user's full attention."
+        "Content that needs the user's full attention.",
+        "DialogBody uses a column gap for sibling content and owns its inset with padding; nested narrow Pages center themselves."
       ],
       "whenNotToUse": [
         "Confirming a destructive action — use AlertDialog.",
@@ -5502,7 +5504,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the dialog surface. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Classes for the dialog surface. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -5696,7 +5698,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -5856,7 +5858,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -5982,7 +5984,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -6076,7 +6078,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -6372,7 +6374,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -6709,7 +6711,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -6820,7 +6822,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -6935,7 +6937,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -7042,7 +7044,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -7158,7 +7160,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -7309,7 +7311,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -7374,7 +7376,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -7585,7 +7587,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -7656,7 +7658,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -7879,7 +7881,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -7993,7 +7995,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -8096,7 +8098,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -8164,7 +8166,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -8282,7 +8284,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -8355,7 +8357,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -8622,7 +8624,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -8699,7 +8701,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -8869,7 +8871,8 @@
       "whenToUse": [
         "Row and record actions behind a \"more\" button.",
         "Display options (group by, visible properties) with selection.",
-        "Right-click menus via ContextMenu — always mirrored in a visible menu."
+        "Right-click menus via ContextMenu — always mirrored in a visible menu.",
+        "Menu sections own item insets; separators span the menu width without margins."
       ],
       "whenNotToUse": [
         "Choosing a form value — use Select or ComboBox.",
@@ -8957,7 +8960,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the popover surface. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Classes for the popover surface. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -9428,7 +9431,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -9554,7 +9557,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -9682,7 +9685,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -10026,7 +10029,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -10095,7 +10098,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -10388,7 +10391,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -10508,7 +10511,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + control + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root (label + control + help). Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -10896,7 +10899,7 @@
       "whenNotToUse": [
         "A second h1 in the body — the bar's title is the page's only h1.",
         "Repeating the item count in the body (it's the count badge) or putting view switches in PageHeader (they go in ViewToolbar).",
-        "Route-owned padding or containers: PageContent owns the single 16px / md:24px inset, and Page owns gap-4."
+        "Route-owned padding or containers: PageContent owns the single 16px / md:24px inset, and Page owns gap-4. Use gaps between siblings, then container padding; only PageEdge and edge Kanban boards use breakout margins."
       ],
       "keyboard": [],
       "tokens": [
@@ -10980,7 +10983,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -11122,7 +11125,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -11360,7 +11363,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -11440,7 +11443,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -11590,7 +11593,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the popover surface, which already has its own padding. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Classes for the popover surface, which already has its own padding. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -11854,7 +11857,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -12003,7 +12006,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -12062,7 +12065,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -12262,7 +12265,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -12774,7 +12777,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -13098,7 +13101,8 @@
       "description": "Typography for rendered rich text in documents and conversation replies.",
       "docs": "Typography for rendered rich text in answers, documents and release notes. Use\nfor multi-element content; a single line needs no Prose, and editable text uses the Kit editor.\nThe Kit does not parse Markdown or sanitise HTML. Pass React children, or HTML you have already sanitised through `dangerouslySetInnerHTML`.",
       "whenToUse": [
-        "An assistant answer, document body or release note has headings, lists and other HTML elements."
+        "An assistant answer, document body or release note has headings, lists and other HTML elements.",
+        "Prose owns its vertical rhythm with a flex gap; headings and blocks use padding for extra space, so child elements need no margins."
       ],
       "whenNotToUse": [
         "Editable text uses the Kit editor (`@revido-llc/kit/editor`).",
@@ -13202,7 +13206,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -13295,7 +13299,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -13554,6 +13558,7 @@
         "Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.",
         "Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.",
         "Property chips and progress wrap inline at the main column’s top. The canvas rail starts on that same line and scrolls independently.",
+        "The drawer groups ordinary content into padded regions; RecordSection owns its header and body insets. Use gaps between siblings and no outer margins.",
         "Inspect and edit a work item while keeping the list or board usable.",
         "Use mode=create for a new record and supply its title editor and footer action; register pending edits so navigation waits for saves."
       ],
@@ -13862,7 +13867,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -14006,7 +14011,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -14033,7 +14038,8 @@
       "docs": "Collapsible child lists or compact property groups in a RecordDrawer.\nLists pass count (including zero) and addAction for a consistent header and\nan inline empty message in the rail, or a stacked compact EmptyState in the main\ncolumn, selected automatically from placement. Empty lists start collapsed;\nuntouched empty lists expand on their first item, while caller defaults and\nuser toggles win. The add action is always visible in the header and opens an\nempty body for inline creation. Main headings use text-body, rail headings text-xs.\nCustomize its message with emptyState and icon with emptyIcon; null suppresses\nit while an inline draft is open. Use headerActions for independent controls.",
       "whenToUse": [
         "Record child lists: always pass count, including zero, and use addAction for creation.",
-        "Property rail groups: placement rail supplies compact gutters; omit count for groups of fields."
+        "Property rail groups: placement rail supplies compact gutters; omit count for groups of fields.",
+        "Use gaps between sibling sections and container padding for insets; RecordSection never needs an outer margin."
       ],
       "whenNotToUse": [
         "Switching views — use Tabs.",
@@ -14114,7 +14120,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -14248,7 +14254,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -14328,7 +14334,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -14407,7 +14413,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -14480,7 +14486,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + control + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root (label + control + help). Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -14791,7 +14797,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -14922,7 +14928,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root (label + trigger + help). Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root (label + trigger + help). Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -15132,7 +15138,7 @@
           "type": "string",
           "required": false,
           "default": "'react-aria-Separator'",
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "react-aria"
         },
         {
@@ -15167,7 +15173,8 @@
       "description": "Side or bottom panel with a scrolling body, pinned footer and optional swipe close guard.",
       "whenToUse": [
         "Record details or edits next to the list the user came from.",
-        "Create / edit forms (the default home for forms), long forms, filters and settings that need more room than a dialog."
+        "Create / edit forms (the default home for forms), long forms, filters and settings that need more room than a dialog.",
+        "SheetBody owns its padding and column gap; let the body space children and center nested narrow Pages."
       ],
       "whenNotToUse": [
         "Short blocking decisions or confirmations — use Dialog / AlertDialog.",
@@ -15273,7 +15280,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -15451,7 +15458,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -15556,7 +15563,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -15635,7 +15642,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -15819,7 +15826,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -15916,7 +15923,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -16171,7 +16178,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -16308,7 +16315,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -16426,7 +16433,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -16510,7 +16517,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -16650,7 +16657,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -16736,7 +16743,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Classes for the root. Without `children` the root *is* the track. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Classes for the root. Without `children` the root *is* the track. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -16893,6 +16900,7 @@
       "whenToUse": [
         "Up to ~7 primary sections; the rest go in More.",
         "Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.",
+        "TabPanel is a flex column so nested narrow Pages can center; use gaps for sibling spacing and container padding for insets.",
         "Use variant=\"secondary\" for second-level navigation beneath primary tabs, such as a month or sub-section switch.",
         "Use TabList overflow items for secondary sections when more than seven choices cannot fit."
       ],
@@ -16967,7 +16975,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -17085,7 +17093,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -17172,7 +17180,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -17288,7 +17296,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -17437,7 +17445,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -17547,7 +17555,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -17664,7 +17672,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -17789,7 +17797,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -17917,7 +17925,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -18001,7 +18009,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "kit"
         },
         {
@@ -18164,7 +18172,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]
@@ -18325,7 +18333,7 @@
           "name": "className",
           "type": "string",
           "required": false,
-          "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+          "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
           "source": "dom"
         }
       ]

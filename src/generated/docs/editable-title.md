@@ -37,7 +37,7 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
 | `value` (required) | `string` |  |  |
 | `aria-label` | `string` |  | Accessible name when the visible value is empty. |
 | `autoFocus` | `boolean` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `disabled` | `boolean` |  |  |
 | `inputRef` | `Ref<HTMLTextAreaElement>` |  | Optional external ref to the textarea. |
 | `maxRows` | `number` | `1` | Maximum visible lines while a focused input grows; longer text scrolls. Input mode only. |
@@ -140,7 +140,7 @@ The resting title uses one ellipsized line; focus reveals the full name and grow
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

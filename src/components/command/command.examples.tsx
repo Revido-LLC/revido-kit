@@ -66,7 +66,7 @@ export const { meta, examples } = defineExamples(
     category: "navigation",
     status: "stable",
     description: "Searchable action list (cmdk) and the ⌘K palette (CommandDialog).",
-    whenToUse: ["The global ⌘K palette (open it with `useShortcut(\"mod+k\")`).", "\"Jump to\" and \"move to\" pickers over many targets."],
+    whenToUse: ["The global ⌘K palette (open it with `useShortcut(\"mod+k\")`).", "\"Jump to\" and \"move to\" pickers over many targets.", "Groups own their horizontal inset so separators span the list width without margins."],
     whenNotToUse: ["Choosing a form value — use ComboBox.", "A handful of actions — use Menu."],
     keyboard: [
       "Type — filter (items also match their keywords)",

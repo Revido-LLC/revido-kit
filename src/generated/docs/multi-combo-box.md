@@ -35,7 +35,7 @@ label/empty-state props still take precedence. The complete catalog is in
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `createLabel` | `string` |  |  |
 | `defaultSelectedKeys` | `string[]` | `[]` |  |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
@@ -136,7 +136,7 @@ label/empty-state props still take precedence. The complete catalog is in
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     },
     "items": {
       "type": "array",

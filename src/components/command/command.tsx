@@ -90,7 +90,7 @@ export function CommandList({ className, ...props }: CommandListProps) {
   return (
     <Cmdk.List
       data-slot="command-list"
-      className={cn("max-h-80 scroll-py-1 overflow-x-hidden overflow-y-auto p-1", className)}
+      className={cn("max-h-80 scroll-py-1 overflow-x-hidden overflow-y-auto py-1", className)}
       {...props}
     />
   );
@@ -119,7 +119,7 @@ export function CommandGroup({ className, ref, ...props }: CommandGroupProps) {
       ref={confinedRef}
       data-slot="command-group"
       className={cn(
-        "not-first:mt-1",
+        "px-1 not-first:pt-1 [&_[data-slot=command-item]]:px-2",
         "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pt-1.5 [&_[cmdk-group-heading]]:pb-1",
         "[&_[cmdk-group-heading]]:text-2xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wide",
         "[&_[cmdk-group-heading]]:text-foreground-tertiary [&_[cmdk-group-heading]]:uppercase",
@@ -157,7 +157,7 @@ export function CommandItem({ className, leading, description, disabledReason, t
         if (inDialog && closeOnSelect) overlay?.close();
       }}
       className={cn(
-        "flex min-h-row cursor-pointer select-none items-center gap-2 rounded-sm px-2 text-body text-foreground outline-none",
+        "flex min-h-row cursor-pointer select-none items-center gap-2 rounded-sm px-3 text-body text-foreground outline-none",
         "data-[selected=true]:bg-background-hover data-[disabled=true]:cursor-not-allowed data-[disabled=true]:text-foreground-quaternary",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
@@ -195,7 +195,7 @@ export type CommandSeparatorProps = ComponentProps<typeof Cmdk.Separator>;
 /** A hairline between groups. */
 export function CommandSeparator({ className, ...props }: CommandSeparatorProps) {
   return (
-    <Cmdk.Separator data-slot="command-separator" className={cn("-mx-1 my-1 h-px bg-border-subtle", className)} {...props} />
+    <Cmdk.Separator data-slot="command-separator" className={cn("relative h-[calc(0.5rem+1px)] before:absolute before:inset-x-0 before:top-1 before:h-px before:bg-border-subtle", className)} {...props} />
   );
 }
 

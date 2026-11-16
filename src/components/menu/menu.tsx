@@ -27,7 +27,7 @@ import { OptionItemContent } from "../option/option-item-content";
 import type { OptionLeading } from "../option/option";
 import { kitLayerStyle, popoverSurface } from "../../lib/overlay";
 
-const menuListClass = "max-h-[inherit] min-w-45 overflow-auto p-1 outline-none";
+const menuListClass = "max-h-[inherit] min-w-45 overflow-auto py-1 outline-none";
 
 /* ------------------------------------------------------------------------- */
 /* Trigger                                                                    */
@@ -145,7 +145,7 @@ export function MenuItem<T extends object>({
       data-tone={tone}
       textValue={textValue ?? (typeof children === "string" ? children : undefined)}
       className={cn(
-        "group flex min-h-control-compact cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1",
+        "group flex min-h-control-compact cursor-pointer select-none items-center gap-2 rounded-sm px-3 py-1",
         "text-body text-foreground outline-none",
         "hover:bg-background-hover focus:bg-background-hover open:bg-background-hover",
         "disabled:cursor-not-allowed disabled:text-foreground-quaternary",
@@ -173,7 +173,7 @@ export interface MenuSectionProps<T extends object = object>
 /** Groups related items under an optional heading. Selection can be set per section. */
 export function MenuSection<T extends object>({ title, children, className, ...props }: MenuSectionProps<T>) {
   return (
-    <AriaMenuSection data-slot="menu-section" className={cn("not-first:mt-1", className)} {...props}>
+    <AriaMenuSection data-slot="menu-section" className={cn("px-1 not-first:pt-1 [&_[data-slot=menu-item]]:px-2", className)} {...props}>
       {title ? (
         <Header className="px-2 pt-1.5 pb-1 text-2xs font-medium tracking-wide text-foreground-tertiary uppercase">
           {title}
@@ -186,7 +186,7 @@ export function MenuSection<T extends object>({ title, children, className, ...p
 
 /** A hairline between groups of items. */
 export function MenuSeparator({ className }: { className?: string }) {
-  return <Separator data-slot="menu-separator" className={cn("-mx-1 my-1 h-px border-none bg-border-subtle", className)} />;
+  return <Separator data-slot="menu-separator" className={cn("relative h-[calc(0.5rem+1px)] border-none before:absolute before:inset-x-0 before:top-1 before:h-px before:bg-border-subtle", className)} />;
 }
 
 /* ------------------------------------------------------------------------- */

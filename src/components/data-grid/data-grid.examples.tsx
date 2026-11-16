@@ -29,7 +29,7 @@ function Records({ loading = false, readonly = false, large = false, failure = f
   const [data, setData] = useState(() => Array.from({ length: large ? 10_000 : 4 }, (_, index) => makeRow(index)));
   const [open, setOpen] = useState("");
   const [rejected, setRejected] = useState(false);
-  return <div className="w-full space-y-2"><DataGrid aria-label="Projects" data={data} columns={columns} frozenColumns={1} selectable loading={loading}
+  return <div className="w-full flex flex-col gap-2"><DataGrid aria-label="Projects" data={data} columns={columns} frozenColumns={1} selectable loading={loading}
     isReadOnly={readonly} readOnlyReason="This view is locked" height={280} onRowOpen={(row) => setOpen(row.name)}
     onCellCommit={async ({ rowId, columnId, value }) => {
       if (failure && !rejected) { setRejected(true); throw new Error("Connection interrupted. Retry this change."); }
@@ -50,7 +50,7 @@ export const { meta, examples } = defineExamples({
 }, [
   { name: "All column kinds", render: () => <Records />,
     code: `<DataGrid aria-label="Projects" data={rows} columns={columns} frozenColumns={1} selectable onCellCommit={saveCell} onRowOpen={openDrawer} />` },
-  { name: "Read only and loading", render: () => <div className="w-full space-y-4"><Records readonly /><Records loading /></div>,
+  { name: "Read only and loading", render: () => <div className="w-full flex flex-col gap-4"><Records readonly /><Records loading /></div>,
     code: `<DataGrid aria-label="Projects" data={rows} columns={columns} isReadOnly readOnlyReason="This view is locked" onCellCommit={saveCell} />` },
   { name: "Rollback and retry", description: "Edit a cell. The first save is rejected; Retry succeeds and retains the attempted value.", render: () => <Records failure />,
     code: `<DataGrid aria-label="Projects" data={rows} columns={columns} onCellCommit={saveCell} />` },

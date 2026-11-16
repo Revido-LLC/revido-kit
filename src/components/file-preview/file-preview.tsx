@@ -80,8 +80,8 @@ function TextBody({ blob, name, text, onError }: { blob?: Blob; name: string; te
     void blob.slice(0, 200_000).text().then(value => { if (live) setContent(value); }).catch(() => { if (live) onError(); });
     return () => { live = false; };
   }, [blob, text, onError]);
-  if (content === undefined) return <div className="space-y-2 p-4"><Skeleton className="h-3 w-3/4" /><Skeleton className="h-3 w-2/3" /><Skeleton className="h-3 w-1/2" /></div>;
-  return <pre tabIndex={0} aria-label={name} className="m-0 min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words bg-background p-4 font-mono text-xs text-foreground outline-none scrollbar-subtle focus-visible:ring-3 focus-visible:ring-ring/35">{content}</pre>;
+  if (content === undefined) return <div className="flex flex-col gap-2 p-4"><Skeleton className="h-3 w-3/4" /><Skeleton className="h-3 w-2/3" /><Skeleton className="h-3 w-1/2" /></div>;
+  return <pre tabIndex={0} aria-label={name} className="min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words bg-background p-4 font-mono text-xs text-foreground outline-none scrollbar-subtle focus-visible:ring-3 focus-visible:ring-ring/35">{content}</pre>;
 }
 
 type PdfDocument = { numPages: number; getPage(n: number): Promise<PdfPage> };
@@ -175,8 +175,8 @@ function PdfPages({ blob, name, maxPages, onError }: { blob?: Blob; name: string
       <Button variant="ghost" size="icon-sm" aria-label={t("Zoom in")} disabled={!doc || zoom === ZOOMS.length - 1} onPress={() => setZoom(value => Math.min(ZOOMS.length - 1, value + 1))}><Plus /></Button>
       <Button variant="ghost" size="icon-sm" aria-label={t("Fit to width")} disabled={!doc || zoom === 2} onPress={() => setZoom(2)}><ScanLine /></Button>
     </div>
-    <div ref={scroller} tabIndex={0} aria-label={name} className="min-h-0 min-w-0 flex-1 overflow-auto outline-none scrollbar-subtle focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/35">
-      {!doc ? <div className="mx-auto flex max-w-xl flex-col gap-3 p-4"><Skeleton className="aspect-[1/1.3] w-full rounded-control" /></div> : null}
+    <div ref={scroller} tabIndex={0} aria-label={name} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-auto outline-none scrollbar-subtle focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/35">
+      {!doc ? <div className="self-center flex max-w-xl flex-col gap-3 p-4"><Skeleton className="aspect-[1/1.3] w-full rounded-control" /></div> : null}
       <div ref={pagesRef} className={cn("flex flex-col gap-3 p-4", ZOOMS[zoom]! <= 1 ? "items-center" : "items-start")} />
       {doc && total > maxPages ? <p className="px-4 pb-4 text-center text-xs text-foreground-tertiary">{t("Showing {shown} of {total} pages. Download the file to see the rest.", { shown: maxPages, total })}</p> : null}
     </div>

@@ -153,10 +153,10 @@ export const { meta, examples } = defineExamples(
       name: "In a row",
       description: "A proposal row: title, client and a state badge.",
       render: () => (
-        <div className="flex h-row items-center gap-3 text-body">
+        <div className="grid h-row grid-cols-[auto_1fr_auto] items-center gap-3 text-body">
           <span className="font-medium text-foreground">Website redesign</span>
           <span className="text-foreground-tertiary">Acme B.V.</span>
-          <Badge size="sm" tone="info" className="ml-auto">
+          <Badge size="sm" tone="info">
             Sent
           </Badge>
         </div>

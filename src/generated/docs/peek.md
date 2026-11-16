@@ -38,7 +38,7 @@ PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when there is no PeekTitle. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `defaultExpanded` | `boolean` | `false` |  |
 | `defaultOpen` | `boolean` |  |  |
 | `defaultWidth` | `number` | `DEFAULT_WIDTH_PX` | Initial width in px when no cookie is set. Default 480. |
@@ -127,7 +127,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

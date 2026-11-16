@@ -142,7 +142,7 @@ function OptionList({
   const multiple = field.multiple !== false;
   if (field.renderValueControl) {
     return (
-      <fieldset disabled={isDisabled} data-slot="filter-value-control" className={cn("m-0 flex min-w-0 flex-col gap-2 border-0 p-3 shadow-none outline-none", fill && "h-full min-h-0")}>
+      <fieldset disabled={isDisabled} data-slot="filter-value-control" className={cn("flex min-w-0 flex-col gap-2 border-0 p-3 shadow-none outline-none", fill && "h-full min-h-0")}>
         <span className="text-xs font-medium text-foreground-tertiary">{field.label}</span>
         {field.renderValueControl({
           value: selected[0] ?? "",
@@ -196,7 +196,7 @@ function OptionList({
                 tone={option.tone}
                 selectionMode={multiple ? "multiple" : "single"}
                 isSelected={isSelected}
-                trailing={option.count !== undefined ? <span className="ml-auto text-xs text-foreground-tertiary tabular-nums">{option.count}</span> : undefined}
+                trailing={option.count !== undefined ? <span className="self-end text-xs text-foreground-tertiary tabular-nums">{option.count}</span> : undefined}
               >
                 {option.label}
               </CommandItem>
@@ -324,13 +324,13 @@ function FieldPicker({
                     <span className="flex w-full min-w-0 items-center gap-2">
                       <span className="truncate" title={field.label}>{field.label}</span>
                       {isFieldActive(field, clause) ? (
-                        <span className="ml-auto rounded-pill bg-primary-subtle px-1.5 text-2xs leading-4 text-primary-text tabular-nums">
+                        <span className="rounded-pill bg-primary-subtle px-1.5 text-2xs leading-4 text-primary-text tabular-nums">
                           {clause.values.length}
                         </span>
                       ) : null}
                       <ChevronRight
                         aria-hidden
-                        className={cn("size-3.5 shrink-0 text-foreground-tertiary", !isFieldActive(field, clause) && "ml-auto")}
+                        className={cn("size-3.5 shrink-0 text-foreground-tertiary", !isFieldActive(field, clause) && "self-end")}
                       />
                     </span>
                   </CommandItem>
@@ -379,7 +379,7 @@ function FieldPicker({
             setDrilled(false);
             fieldsInput.current?.focus();
           }}
-          className="m-1 self-start text-foreground-tertiary sm:hidden"
+          className="self-start text-foreground-tertiary sm:hidden"
         >
           <ArrowLeft /> {t("All filters")}</Button>
         {active ? (
@@ -412,7 +412,7 @@ function FieldPicker({
         </Button>
         {active && isFieldActive(active, value[active.id]) ? (
           <>
-            <span className="ml-auto tabular-nums">
+            <span className="self-end tabular-nums">
               {t("{count} selected in {label}", { count: value[active.id]!.values.length, label: active.label })}
             </span>
             <Button variant="ghost" size="xs" disabled={isDisabled} onPress={() => clear(active)}>

@@ -85,7 +85,7 @@ export function BarChart({
               data-slot="bar-chart-value"
               className={cn(
                 "pointer-events-none absolute whitespace-nowrap text-2xs tabular-nums text-foreground-tertiary",
-                vertical ? "left-1/2 mb-1 -translate-x-1/2" : "top-1/2 left-full ml-2 -translate-y-1/2",
+                vertical ? "left-1/2 -translate-x-1/2 -translate-y-1" : "top-1/2 left-[calc(100%+0.5rem)] -translate-y-1/2",
               )}
               style={vertical ? { bottom: percentage } : undefined}
             >
@@ -104,11 +104,11 @@ export function BarChart({
       {maximum === 0 ? (
         <p data-slot="bar-chart-empty" className="py-8 text-center text-body text-foreground-tertiary">{t("No data to display")}</p>
       ) : vertical ? (
-        <div className="flex gap-2">
-          <div aria-hidden data-slot="bar-chart-axis" className="relative mt-5 h-40 w-12 shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary">
+        <div className="flex gap-2 pt-5">
+          <div aria-hidden data-slot="bar-chart-axis" className="relative h-40 w-12 shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary">
             {[...ticks].reverse().map((tick, index) => <span key={index} className="absolute right-0 -translate-y-1/2" style={{ top: `${index * 25}%` }}>{format(tick)}</span>)}
           </div>
-          <div data-slot="bar-chart-scroll" className="min-w-0 flex-1 overflow-x-auto pt-5 pb-1">
+          <div data-slot="bar-chart-scroll" className="min-w-0 flex-1 overflow-x-auto pb-1">
             <div className="relative min-w-max">
               <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40">
                 {ticks.slice(1).map((_, index) => (
@@ -118,9 +118,9 @@ export function BarChart({
               </div>
               <div className="relative flex gap-0.5">
                 {data.map((item, index) => (
-                  <div key={`${item.label}-${index}`} className="min-w-8 flex-1">
+                  <div key={`${item.label}-${index}`} className="flex min-w-8 flex-1 flex-col gap-2">
                     <div className="h-40">{bar(item, index)}</div>
-                    <div aria-hidden className="mt-2 max-w-24 truncate text-center text-2xs text-foreground-tertiary" title={item.label}>{item.label}</div>
+                    <div aria-hidden className="max-w-24 truncate text-center text-2xs text-foreground-tertiary" title={item.label}>{item.label}</div>
                   </div>
                 ))}
               </div>
@@ -132,7 +132,7 @@ export function BarChart({
           <div aria-hidden className="flex w-28 shrink-0 flex-col gap-0.5">
             {data.map(({ label }, index) => <div key={`${label}-${index}`} title={label} className="flex h-control items-center text-xs text-foreground-tertiary"><span className="truncate">{label}</span></div>)}
           </div>
-          <div className="min-w-0 flex-1 pr-10">
+          <div className="flex min-w-0 flex-1 flex-col gap-2 pr-10">
             <div className="relative">
               <div aria-hidden className="pointer-events-none absolute inset-0">
                 {ticks.slice(1).map((_, index) => <div key={index} data-slot="bar-chart-gridline" className="absolute inset-y-0 border-l border-border-subtle" style={{ left: `${(index + 1) * 25}%` }} />)}
@@ -142,7 +142,7 @@ export function BarChart({
                 {data.map((item, index) => <div key={`${item.label}-${index}`}>{bar(item, index)}</div>)}
               </div>
             </div>
-            <div aria-hidden className="mt-2 flex justify-between text-2xs tabular-nums text-foreground-tertiary">
+            <div aria-hidden className="flex justify-between text-2xs tabular-nums text-foreground-tertiary">
               {ticks.map((tick, index) => <span key={index}>{format(tick)}</span>)}
             </div>
           </div>

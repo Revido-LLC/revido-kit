@@ -22,6 +22,7 @@ move between tabs. Not for page navigation between routes — pass `href` on
 
 - Up to ~7 primary sections; the rest go in More.
 - Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.
+- TabPanel is a flex column so nested narrow Pages can center; use gaps for sibling spacing and container padding for insets.
 - Use variant="secondary" for second-level navigation beneath primary tabs, such as a month or sub-section switch.
 - Use TabList overflow items for secondary sections when more than seven choices cannot fit.
 
@@ -44,7 +45,7 @@ move between tabs. Not for page navigation between routes — pass `href` on
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `size` | `TabsSize` | `"md"` | `md` (default) is 32px tall like a control; `sm` 28px for toolbars and panels. |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | `secondary` is second-level navigation beneath primary tabs; never the only tab row. |
 | `children` | `ChildrenOrFunction<TabsRenderProps>` |  | The children of the component. A function may be provided to alter the children based on component state. |
@@ -172,7 +173,7 @@ md matches a 32px control; sm (28px) for toolbars.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

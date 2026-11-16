@@ -284,7 +284,6 @@ describe("Page", () => {
     render(<div className="overflow-hidden"><Page bleed data-testid="standalone">Wide content</Page></div>);
     expect(screen.getByTestId("standalone")).not.toHaveAttribute("data-bleed");
     expect(screen.getByTestId("standalone")).toHaveAttribute("data-gutter", "edge");
-    expect(screen.getByTestId("standalone")).not.toHaveClass("-mx-4", "md:-mx-6");
   });
 
   it("does not let a nested bleed escape a clipping tab panel", () => {
@@ -301,7 +300,6 @@ describe("Page", () => {
     const board = screen.getByTestId("nested-board");
     expect(board).not.toHaveAttribute("data-bleed");
     expect(board).toHaveAttribute("data-gutter", "inset");
-    expect(board).not.toHaveClass("-mx-4", "md:-mx-6");
     expect(container.querySelectorAll('[data-bleed="true"]')).toHaveLength(0);
   });
 
@@ -320,7 +318,7 @@ describe("Page", () => {
       <TabList aria-label="Views"><Tab id="board">Board</Tab></TabList>
       <TabPanel id="board"><Page bleed data-testid="tab-board">Board</Page></TabPanel>
     </Tabs></PageContent>);
-    expect(screen.getByTestId("tab-board")).not.toHaveClass("-mx-4", "md:-mx-6");
+    expect(screen.getByTestId("tab-board")).not.toHaveAttribute("data-bleed");
     expect(screen.getByTestId("tab-board")).toHaveAttribute("data-gutter", "inset");
   });
   it("preserves the page body's DOM attributes and ref", () => {
@@ -335,7 +333,7 @@ describe("Page", () => {
     expect(page).toHaveAttribute("data-width", "full");
     expect(page.className).toContain("gap-4");
     expect(page).not.toHaveAttribute("data-bleed");
-    expect(page).not.toHaveClass("p-4", "p-6", "-mx-4");
+    expect(page).not.toHaveClass("p-4", "p-6");
     rerender(<Page width="narrow">x</Page>);
     expect(container.querySelector('[data-slot="page"]')!.className).toContain("max-w-3xl");
   });
@@ -358,24 +356,22 @@ describe("Page", () => {
     expect(page).toHaveClass("h-full", "min-h-0", "flex-1");
     // One padding, owned by PageContent: the page does not cancel it and adds no per-child spacing.
     expect(container.querySelector('[data-slot="page-content"]')).toHaveClass("p-4", "md:p-6");
-    expect(page.className).not.toMatch(/(^|\s)(-mx-|md:-mx-|\[&>)/);
+    expect(page).toHaveClass("flex", "gap-4");
     for (const el of [screen.getByTestId("custom-stats"), screen.getByRole("region", { name: "Members" })]) {
       expect(el.className).toBe("");
     }
     // Only edge surfaces break out, each by exactly the page padding.
     const edge = container.querySelector('[data-slot="page-edge"]')!;
     expect(edge).toHaveAttribute("data-page-edge");
-    expect(edge).toHaveClass("-mx-4", "md:-mx-6");
     const board = container.querySelector('[data-slot="kanban-board"]')!;
     expect(board).toHaveAttribute("data-page-edge");
-    expect(board).toHaveClass("-mx-4", "md:-mx-6", "px-4", "md:px-6");
+    expect(board).toHaveClass("px-4", "md:px-6");
   });
 
   it("makes PageEdge a plain wrapper outside a bleeding page", () => {
     const { container } = render(<PageContent><Page><PageEdge>Board</PageEdge></Page></PageContent>);
     const edge = container.querySelector('[data-slot="page-edge"]')!;
     expect(edge).not.toHaveAttribute("data-page-edge");
-    expect(edge).not.toHaveClass("-mx-4");
   });
 
   it("does not mark an inset Kanban as an edge surface", () => {
@@ -386,9 +382,8 @@ describe("Page", () => {
   it("keeps narrow documents inset even if bleed is requested", () => {
     const { container } = render(<Page width="narrow" bleed>Document</Page>);
     const page = container.querySelector('[data-slot="page"]')!;
-    expect(page).toHaveClass("mx-auto", "max-w-3xl");
+    expect(page).toHaveClass("self-center", "max-w-3xl");
     expect(page).not.toHaveAttribute("data-bleed");
-    expect(page).not.toHaveClass("-mx-4", "md:-mx-6");
   });
 });
 

@@ -120,8 +120,8 @@ export function StackedBarChart({
               className={cn(
                 "pointer-events-none absolute",
                 vertical
-                  ? cn("inset-x-0 bottom-0 top-0", !first && "mb-px")
-                  : cn("inset-y-0 left-0 right-0 my-auto h-3", !first && "ml-px"),
+                  ? cn("inset-x-0 bottom-0 top-0", !first && "bottom-px")
+                  : cn("top-1/2 left-0 right-0 h-3 -translate-y-1/2", !first && "left-px"),
                 item.id === lastVisible && (vertical ? "rounded-t-sm" : "rounded-r-sm"),
                 // Dim with opacity, not the paler `muted` tone: a light part of a
                 // stack would disappear against the page.
@@ -157,7 +157,7 @@ export function StackedBarChart({
         key={`${category.label}-${index}`}
         data-slot="stacked-bar-chart-category"
         data-highlighted={categoryHighlighted || undefined}
-        className={vertical ? "flex min-w-14 flex-1 flex-col items-center" : undefined}
+        className={vertical ? "flex min-w-14 flex-1 flex-col items-center gap-2" : undefined}
       >
         {vertical ? (
           <>
@@ -178,7 +178,7 @@ export function StackedBarChart({
               aria-hidden
               data-slot="stacked-bar-chart-category-label"
               className={cn(
-                "mt-2 w-full truncate text-center text-2xs",
+                "w-full truncate text-center text-2xs",
                 categoryHighlighted ? "font-medium text-foreground" : "text-foreground-tertiary",
               )}
               title={category.label}
@@ -201,7 +201,7 @@ export function StackedBarChart({
             {/* The total follows the last segment; pr-14 keeps room for it when a bar spans the axis. */}
             <div className="flex min-w-0 flex-1 items-center pr-14">
               {segments(category)}
-              <span className="ml-2 shrink-0">{totalLabel(category)}</span>
+              <span className="shrink-0 ps-2">{totalLabel(category)}</span>
             </div>
           </div>
         )}
@@ -214,11 +214,11 @@ export function StackedBarChart({
       ref={ref}
       data-slot="stacked-bar-chart"
       data-orientation={orientation}
-      className={cn("min-w-0", className)}
+      className={cn("flex min-w-0 flex-col gap-3", className)}
       {...props}
     >
       <div role="img" aria-label={`${name}. ${summary}`} className="sr-only" />
-      <div className="mb-3 flex flex-wrap gap-4 text-body text-foreground-secondary">
+      <div className="flex flex-wrap gap-4 text-body text-foreground-secondary">
         {series.map((item, index) => (
           <span key={item.id} className="inline-flex items-center gap-1.5">
             <span
@@ -237,11 +237,11 @@ export function StackedBarChart({
           No data to display
         </p>
       ) : vertical ? (
-        <div className="flex gap-2">
+        <div className="flex gap-2 pt-5">
           <div
             aria-hidden
             data-slot="stacked-bar-chart-axis"
-            className="relative mt-5 h-40 w-12 shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
+            className="relative h-40 w-12 shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
           >
             {[...ticks].reverse().map((tick, index) => (
               <span
@@ -255,7 +255,7 @@ export function StackedBarChart({
           </div>
           <div
             data-slot="stacked-bar-chart-scroll"
-            className="min-w-0 flex-1 overflow-x-auto pt-5 pb-1"
+            className="min-w-0 flex-1 overflow-x-auto pb-1"
           >
             <div className="relative min-w-max">
               <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40">
@@ -301,7 +301,7 @@ export function StackedBarChart({
           </div>
           <div
             aria-hidden
-            className="mt-2 ml-30 mr-14 flex justify-between text-2xs tabular-nums text-foreground-tertiary"
+            className="flex justify-between pl-30 pr-14 pt-2 text-2xs tabular-nums text-foreground-tertiary"
           >
             {ticks.map((tick, index) => (
               <span key={index}>{format(tick)}</span>

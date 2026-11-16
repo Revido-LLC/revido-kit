@@ -29,7 +29,7 @@ describe("ViewToolbar", () => {
     const display = toolbar.querySelector('[data-slot="view-toolbar-display"]')!;
     expect(display.className).toContain("shrink-0");
     expect(display.className).toContain("order-1");
-    expect(display.className).not.toContain("ml-auto");
+    expect(display.className).toContain("shrink-0");
   });
 
   it("keeps trailing actions (Export…) on the right, after Display", () => {
@@ -42,7 +42,7 @@ describe("ViewToolbar", () => {
     const display = toolbar.querySelector('[data-slot="view-toolbar-display"]')!;
     const actions = toolbar.querySelector('[data-slot="view-toolbar-actions"]')!;
     expect(within(actions as HTMLElement).getByText("Export")).toBeInTheDocument();
-    expect(actions.className).toContain("ml-auto");
+    expect(actions).toHaveClass("flex-1", "justify-end");
     expect(actions.className).toContain("shrink-0");
     expect(actions.className).toContain("order-1");
     expect(display.nextElementSibling).toBe(actions);

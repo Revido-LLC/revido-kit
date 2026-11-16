@@ -31,7 +31,7 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 |---|---|---|---|
 | `onChange` (required) | `(emoji: string \| null) => void` |  | Persist a reaction or remove it with null; close the popover in this callback if desired. |
 | `aria-label` | `string` |  | Accessible name for the popover dialog when its content has no heading. |
-| `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `emojiList` | `readonly ChatEmoji[]` | `chatEmoji` | Optional compact replacement dataset with accessible names in English/Dutch. |
 | `emojis` | `readonly string[]` | `["👍", "❤️", "😂", "😮", "😢", "🙏"]` | Quick row; defaults to six common reactions. |
 | `preview` | `boolean` |  | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
@@ -147,7 +147,7 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
     },
     "className": {
       "type": "string",
-      "description": "Classes for the popover surface, which already has its own padding. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Classes for the popover surface, which already has its own padding. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     },
     "isOpen": {
       "type": "boolean"

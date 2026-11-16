@@ -145,7 +145,7 @@ export function Sheet({
         ref={modal ? markModal : undefined}
         data-slot="sheet"
         data-side={side}
-        className="flex h-full min-h-0 flex-col outline-none"
+        className="flex h-full min-h-0 flex-col justify-between outline-none"
       >
         {(opts) => <>
           {side === "bottom" ? <SheetGrabber onSwipeDown={requestSwipeClose} /> : null}
@@ -307,7 +307,7 @@ export const SheetDescription = DialogDescription;
 export const SheetBody = DialogBody;
 /** Action row pinned to the bottom. Same as `DialogFooter`, with a top border. */
 export function SheetFooter({ className, role, "aria-label": ariaLabel, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <DialogFooter data-slot="sheet-footer" role={role ?? (ariaLabel ? "region" : undefined)} aria-label={ariaLabel} className={cn("mt-auto shrink-0 border-t border-border-subtle pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]", className)} {...props} />;
+  return <DialogFooter data-slot="sheet-footer" role={role ?? (ariaLabel ? "region" : undefined)} aria-label={ariaLabel} className={cn("shrink-0 border-t border-border-subtle pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]", className)} {...props} />;
 }
 /** Closes the sheet. Same as `DialogClose`. */
 export const SheetClose = DialogClose;

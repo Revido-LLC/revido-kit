@@ -18,7 +18,7 @@ Disabled with a reason: `disabled` plus `disabledReason` keeps the button focusa
 touch users can learn why an action is unavailable, instead of a dead native `disabled` button.
 It then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:
 wrap it (for example in a `<span className="inline-flex">`) where a parent styles or counts its direct
-children (`:last-child`, `divide-*`, `space-x-*`) or expects a single child element.
+children (`:last-child`, `divide-*`, sibling spacing selectors) or expects a single child element.
 
 Renders a native `<button>` driven by React Aria's `useButton`, with DOM
 props merged in. That keeps it usable both inside React Aria triggers
@@ -55,7 +55,7 @@ props merged in. That keeps it usable both inside React Aria triggers
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` |  |
 | `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` | `"primary"` |  |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -258,7 +258,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

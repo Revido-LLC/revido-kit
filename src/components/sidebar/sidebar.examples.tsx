@@ -34,7 +34,7 @@ function Brand() {
             R
           </span>
           <span className="truncate text-body font-semibold">Acme</span>
-          <SidebarToggle className="ml-auto" />
+          <span className="flex-1" /><SidebarToggle />
         </>
       )}
     </SidebarHeader>
@@ -172,7 +172,7 @@ export const { meta, examples } = defineExamples(
     playgroundCode: ({ collapsed }) => `// In the rail, show only the toggle so it can always expand again (const { isRail } = useSidebar()).
 <SidebarProvider${collapsed ? " defaultCollapsed" : ""}>
   <Sidebar aria-label="Main">
-    <SidebarHeader>{isRail ? <SidebarToggle /> : <>{logo}<SidebarToggle className="ml-auto" /></>}</SidebarHeader>
+    <SidebarHeader>{isRail ? <SidebarToggle /> : <>{logo}<span className="flex-1" /><SidebarToggle /></>}</SidebarHeader>
     <SidebarContent>
       <SidebarGroup label="Workspace">
         <SidebarItem href="/home" icon={<Home />} isActive>Home</SidebarItem>

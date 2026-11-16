@@ -228,10 +228,10 @@ function CommentExample({ compact = false, label = "Comment", initialDraft = "",
 
 function CompactCommentStates() {
   return <div className="grid gap-6">
-    <div className="space-y-2"><p className="text-xs text-foreground-tertiary">Rest · one line</p><CommentExample compact label="Resting comment" /></div>
-    <div className="space-y-2"><p className="text-xs text-foreground-tertiary">Focus · reveal tools</p><CommentExample compact label="Focus comment" focusControl /></div>
-    <div className="space-y-2"><p className="text-xs text-foreground-tertiary">Draft · stays expanded after blur</p><CommentExample compact label="Draft comment" initialDraft="Ready for review" /></div>
-    <div className="dark space-y-2 rounded-card bg-popover p-4 text-foreground"><p className="text-xs text-foreground-tertiary">Dark · same semantic surfaces</p><CommentExample compact label="Dark comment" /></div>
+    <div className="flex flex-col gap-2"><p className="text-xs text-foreground-tertiary">Rest · one line</p><CommentExample compact label="Resting comment" /></div>
+    <div className="flex flex-col gap-2"><p className="text-xs text-foreground-tertiary">Focus · reveal tools</p><CommentExample compact label="Focus comment" focusControl /></div>
+    <div className="flex flex-col gap-2"><p className="text-xs text-foreground-tertiary">Draft · stays expanded after blur</p><CommentExample compact label="Draft comment" initialDraft="Ready for review" /></div>
+    <div className="dark flex flex-col gap-2 rounded-card bg-popover p-4 text-foreground"><p className="text-xs text-foreground-tertiary">Dark · same semantic surfaces</p><CommentExample compact label="Dark comment" /></div>
   </div>;
 }
 

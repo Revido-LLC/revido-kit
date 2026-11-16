@@ -54,7 +54,7 @@ function FixtureTitle({ value, onCommit, create, readOnly, guardRef }: { value: 
 function FixtureComment({ name, date, children, internal }: { name: string; date: string; children: string; internal?: boolean }) {
   return <article className="flex gap-2">
     <Avatar name={name} size="sm" className="shrink-0" />
-    <div className="min-w-0 flex-1 space-y-1">
+    <div className="min-w-0 flex-1 flex flex-col gap-1">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs"><span className="font-medium text-foreground">{name}</span><time className="text-foreground-tertiary">{date}</time><CommentVisibilityBadge isInternal={Boolean(internal)} /></div>
       <p className="text-body leading-relaxed text-foreground-secondary">{children}</p>
     </div>
@@ -116,9 +116,9 @@ export function RecordDrawerShowcase({ size = "record", mode = "view", withRail 
 
   const comments: StreamItem[] = [...contextComments, ...(posted[recordKey] ?? []).filter((comment) => !readOnly || !comment.internal).map((comment, i) => ({ id: `posted-${i}`, kind: "comment" as const, createdAt: "2026-10-12", render: () => <FixtureComment name="You" date="Just now" internal={comment.internal}>{comment.body}</FixtureComment> }))];
 
-  return <div className="w-full space-y-4">
+  return <div className="w-full flex flex-col gap-4">
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <div><h3 className="text-sm font-medium text-foreground">Onboarding · Client portal</h3><p className="mt-1 text-body text-foreground-tertiary">Three features for a calmer first visit.</p></div>
+      <div className="flex flex-col gap-1"><h3 className="text-sm font-medium text-foreground">Onboarding · Client portal</h3><p className="text-body text-foreground-tertiary">Three features for a calmer first visit.</p></div>
       <Button size="sm" onPress={() => setOpen(true)}>{openerLabel}</Button>
     </div>
     <div className="divide-y divide-border-subtle overflow-hidden rounded-card border border-border-subtle bg-background-raised">
@@ -167,7 +167,7 @@ export function RecordDrawerShowcase({ size = "record", mode = "view", withRail 
       </> : undefined}
       footer={create ? <RecordFooter primary={{ label: "Create feature", isDisabled: !newTitle.trim(), disabledReason: !newTitle.trim() ? "Give your feature a title to continue." : undefined, onPress: () => { setFeedback(`Created ${newTitle.trim()}`); setOpen(false); setNewTitle(""); } }} cancel={{ onPress: () => setOpen(false) }} /> : undefined}
     >
-      <section className="space-y-2"><h3 className="text-sm font-medium text-foreground">Description</h3><p className="text-body leading-relaxed text-foreground-secondary">{create ? "Describe the outcome and what a successful first visit should feel like." : record.description}</p>{!create ? <p className="text-body leading-relaxed text-foreground-secondary">Keep permissions clear, make invitations easy to recover, and check every step on a narrow screen.</p> : null}</section>
+      <section className="flex flex-col gap-2"><h3 className="text-sm font-medium text-foreground">Description</h3><p className="text-body leading-relaxed text-foreground-secondary">{create ? "Describe the outcome and what a successful first visit should feel like." : record.description}</p>{!create ? <p className="text-body leading-relaxed text-foreground-secondary">Keep permissions clear, make invitations easy to recover, and check every step on a narrow screen.</p> : null}</section>
       <RecordSection title="Tasks" count={tasks.length} actions={!readOnly ? <Button variant="ghost" size="sm" aria-label="Add task" onPress={addTask}><Plus /><span className="hidden @md:inline">Add task</span></Button> : undefined}>
         {tasks.length ? <ListView aria-label="Feature tasks" selectionMode="none" items={tasks.map((task, i) => ({ id: `task-${i}`, title: task, done: !create && i < 2 }))}>
           {(task) => <ListRow id={task.id} title={task.title} leading={statusOption(task.id, task.done ? "Done" : "Not started", task.done ? "done" : "todo").leading} trailing={<Avatar name={task.done ? "Ada Lovelace" : "Grace Hopper"} size="xs" />} />}
@@ -198,7 +198,7 @@ export const { meta, examples } = defineExamples({
   preview: () => <RecordDrawerPreview />,
   component: "RecordDrawer", category: "overlays", status: "stable",
   description: "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots.",
-  whenToUse: ["Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.", "Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.", "Property chips and progress wrap inline at the main column’s top. The canvas rail starts on that same line and scrolls independently.", "Inspect and edit a work item while keeping the list or board usable.", "Use mode=create for a new record and supply its title editor and footer action; register pending edits so navigation waits for saves."],
+  whenToUse: ["Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.", "Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.", "Property chips and progress wrap inline at the main column’s top. The canvas rail starts on that same line and scrolls independently.", "The drawer groups ordinary content into padded regions; RecordSection owns its header and body insets. Use gaps between siblings and no outer margins.", "Inspect and edit a work item while keeping the list or board usable.", "Use mode=create for a new record and supply its title editor and footer action; register pending edits so navigation waits for saves."],
   whenNotToUse: ["Full-width property bands or pushing progress to the far edge — keep summaries inline after chips.", "Rail values without PropertyField rows, uppercase labels or bordered chips.", "Never repeat the ID (breadcrumb owns it) or any property shown in the properties bar.", "Unrelated modal forms: use Sheet.", "Long documents without record properties: use a document page."],
   keyboard: ["J / K or ↓ / ↑ — next / previous record, after saving edits.", "Enter or ⌘Enter — expand; Escape — collapse, then close.", "Tab — properties and actions; editing fields keep their own keys."],
   tokens: ["record-drawer-width", "record-drawer-width-md", "record-drawer-width-sm", "background-canvas", "border-subtle", "foreground-secondary"],

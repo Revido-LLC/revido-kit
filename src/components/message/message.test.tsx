@@ -199,7 +199,7 @@ describe("Message", () => {
     expect(avatars).toHaveLength(2);
     expect(container.querySelector('[data-slot="message-avatar"]')).toContainElement(avatars[0]!);
     expect(container.querySelector('[data-slot="message-inline-mark"]')).toContainElement(avatars[1]!);
-    expect(container.querySelector('[data-slot="message-avatar"]')).toHaveClass("md:block");
+    expect(container.querySelector('[data-slot="message-avatar"]')).toHaveClass("md:flex", "h-8", "items-center");
     expect(container.querySelector('[data-slot="message-inline-mark"]')).toHaveClass("md:hidden");
     expect(container.querySelector('[data-slot="message-mark"]')).toBeNull();
   });

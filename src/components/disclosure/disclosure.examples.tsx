@@ -10,7 +10,7 @@ const DENSITIES = ["default", "compact"] as const;
 function TaskList({ density = "default", initialCount = 3, withAdd = true }: { density?: "default" | "compact"; initialCount?: number; withAdd?: boolean }) {
   const [count, setCount] = useState(initialCount);
   return <Disclosure title="Tasks" count={count} density={density} addAction={withAdd ? { label: "Add task", onPress: () => setCount((current) => current + 1), shortcut: "T" } : undefined}>
-    {count > 0 ? <ul className="space-y-1 text-body text-foreground-secondary">{Array.from({ length: count }, (_, index) => <li key={index}>Task {index + 1}</li>)}</ul> : null}
+    {count > 0 ? <ul className="flex flex-col gap-1 text-body text-foreground-secondary">{Array.from({ length: count }, (_, index) => <li key={index}>Task {index + 1}</li>)}</ul> : null}
   </Disclosure>;
 }
 

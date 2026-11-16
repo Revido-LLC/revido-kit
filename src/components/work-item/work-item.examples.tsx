@@ -19,7 +19,7 @@ function TasksDemo({ compact = true, actionsAlwaysVisible = true }: { compact?: 
   const [status, setStatus] = useState<string | null>("started");
   const [priority, setPriority] = useState<string | null>("high");
   const [assignee, setAssignee] = useState<string | null>("ana");
-  return <div className="w-full space-y-2">
+  return <div className="w-full flex flex-col gap-2">
     <WorkItemList aria-label="Feature tasks" compact={compact}>
       {items.map((item, index) => <WorkItemRow key={item.id} item={item} identifier={item.id} onOpen={() => setOpened(item.name)} onNameChange={(id, name) => setItems((current) => current.map((row) => row.id === id ? { ...row, name } : row))}
         leading={<PropertySelect label="Status" presentation="icon" size="xs" value={status} onChange={setStatus} options={[{ id: "started", label: "Started", leading: { kind: "status", category: "in-progress", progress: 0.25 } }, { id: "done", label: "Done", leading: { kind: "status", category: "done" } }]} />}
@@ -52,7 +52,7 @@ export const { meta, examples } = defineExamples(
     playground: (props) => <TasksDemo {...props} />,
   },
   [
-    { name: "Densities", render: () => <div className="space-y-4"><TasksDemo compact /><TasksDemo compact={false} /></div>, code: `<WorkItemList aria-label="Tasks" compact>
+    { name: "Densities", render: () => <div className="flex flex-col gap-4"><TasksDemo compact /><TasksDemo compact={false} /></div>, code: `<WorkItemList aria-label="Tasks" compact>
   <WorkItemRow item={task} identifier={task.display_id} onOpen={openTask}
     onNameChange={renameTask} leading={<PropertySelect label="Status" presentation="icon" size="xs" {...statusProps} />}
     metadata={<ProgressPill variant="ghost" value={40} />} actions={quickIconControls} actionsAlwaysVisible />

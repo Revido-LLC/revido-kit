@@ -37,7 +37,7 @@ an AttachmentList; use a larger file preview when the content itself matters.
 | `removeLabel` | `string` | `` `Remove ${item.name}` `` | Accessible remove name. Pass a translation for non-English UIs. |
 | `retryLabel` | `string` | `` `Retry ${item.name}` `` | Accessible retry name. Pass a translation for non-English UIs. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -174,7 +174,7 @@ Read-only cards show file kinds and sizes below a sent message.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

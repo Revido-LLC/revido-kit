@@ -46,7 +46,7 @@ Loaded messages remain mounted, including above 300; see chat docs for the acces
 | `onLoadOlder` | `(() => void \| Promise<void>)` |  | Load one page of earlier history. Rejections show a localized retry state. |
 | `variant` | `"direct" \| "group"` | `group` | Direct threads hide incoming attribution for all nested groups. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -154,7 +154,7 @@ App-owned players, thumbnails and transcripts fit the same message surface; no n
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

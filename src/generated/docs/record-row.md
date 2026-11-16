@@ -28,7 +28,7 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `summary` (required) | `RecordSummary` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `density` | `"compact" \| "default"` | `"compact"` |  |
 | `onOpen` | `((summary: RecordSummary) => void)` |  |  |
 
@@ -272,7 +272,7 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

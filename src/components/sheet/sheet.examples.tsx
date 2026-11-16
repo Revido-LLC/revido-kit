@@ -30,6 +30,7 @@ export const { meta, examples } = defineExamples(
     whenToUse: [
       "Record details or edits next to the list the user came from.",
       "Create / edit forms (the default home for forms), long forms, filters and settings that need more room than a dialog.",
+      "SheetBody owns its padding and column gap; let the body space children and center nested narrow Pages.",
     ],
     whenNotToUse: [
       "Short blocking decisions or confirmations — use Dialog / AlertDialog.",

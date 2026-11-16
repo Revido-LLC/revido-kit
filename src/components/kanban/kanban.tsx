@@ -67,6 +67,7 @@ export function KanbanBoard({ children, fill = true, className, onKeyDown, ref, 
         "relative flex min-h-0 min-w-0 flex-1 items-stretch gap-3 overflow-x-auto py-1 scrollbar-subtle snap-x snap-proximity outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
         laneGutter ? "px-4 md:px-6 scroll-px-4 md:scroll-px-6" : "px-0 scroll-px-0",
         // In a bleeding Page the board breaks out of the page padding and keeps a lane gutter instead.
+        // spacing-exception: breakout — padding cannot widen a child
         breakout && "-mx-4 md:-mx-6",
         scrollable && "scroll-fade-x",
         className,
@@ -140,7 +141,7 @@ export function KanbanColumn({ name, count, statusIcon = "todo", statusColor, se
         <span className="truncate font-medium text-foreground">{name}</span>
         <span className="text-xs tabular-nums text-foreground-tertiary">{count}</span>
         {tooltip ? <Tooltip content={tooltip} placement="bottom"><Button variant="ghost" size="icon-xs" aria-label={tooltip}><Icon as={Info} size="sm" tone="tertiary" /></Button></Tooltip> : null}
-        <div className="ml-auto flex items-center gap-1">
+        <div className="flex flex-1 items-center justify-end gap-1">
           {secondaryCount ? <Tooltip content={secondaryCount.label} placement="bottom">
             <Button variant="ghost" size="xs" aria-label={secondaryCount.label} className="text-xs tabular-nums text-foreground-tertiary">({secondaryCount.value})</Button>
           </Tooltip> : null}

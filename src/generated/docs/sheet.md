@@ -11,6 +11,7 @@
 
 - Record details or edits next to the list the user came from.
 - Create / edit forms (the default home for forms), long forms, filters and settings that need more room than a dialog.
+- SheetBody owns its padding and column gap; let the body space children and center nested narrow Pages.
 
 ## When not to use
 
@@ -29,7 +30,7 @@
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when the sheet has no `SheetTitle`. |
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `defaultOpen` | `boolean` |  |  |
 | `isDismissable` | `boolean` |  | Close on a click outside (backdrop). Default true when modal, false when not. |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | Disable closing with Escape. |
@@ -214,7 +215,7 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

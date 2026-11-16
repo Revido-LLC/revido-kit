@@ -28,6 +28,12 @@ Register the folder once in `src/components/index.ts` (`export * from "./<name>"
   (10px), `rounded-pill`, `shadow-popover`, `h-control` (32), `h-control-compact` (28),
   `text-body` (13), `text-xs`, `text-2xs` (11 = floor). No palette colours, no hex,
   no arbitrary px values, no `dark:` variants (tokens already switch per mode).
+- **Space with gaps, then container padding.** Use `flex` or `grid` with `gap-*`
+  between siblings. If a region needs an inset, put padding on the region that
+  owns it. Never put an outer margin on a component root or use `space-x-*` /
+  `space-y-*`. The only margin utilities in Kit are the marked edge breakouts
+  in `PageEdge` and `KanbanBoard`, where padding cannot make a child wider than
+  its padded parent. This applies to example render code and rich text too.
 - **States via React Aria render-prop data attributes** with the
   `tailwindcss-react-aria-components` variants: `hover:`, `focus:`, `pressed:`,
   `focus-visible:`, `selected:`, `disabled:`, `invalid:`, `open:`, `entering:`,

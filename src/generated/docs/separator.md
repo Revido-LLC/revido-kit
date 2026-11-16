@@ -28,7 +28,7 @@ surfaces do that.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` | `'react-aria-Separator'` | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` | `'react-aria-Separator'` | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `elementType` | `string` |  | The HTML element type that will be used to render the separator. |
 | `orientation` | `Orientation` | `'horizontal'` | The orientation of the separator. |
 | `render` | `DOMRenderFunction<"div" \| "hr", undefined>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
@@ -72,7 +72,7 @@ surfaces do that.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape.",
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.",
       "default": "react-aria-Separator"
     },
     "orientation": {

@@ -77,7 +77,7 @@ export function RecordHeader({ breadcrumb, recordId, title, actions = [], naviga
       </div> : <div data-slot="record-header-inline-title" className="min-w-0 flex-1">
         {typeof title === "string" ? <h2 title={title} className="truncate text-lg leading-tight font-semibold text-foreground">{title}</h2> : title}
       </div>}
-      <div className="ml-auto flex shrink-0 items-center gap-0.5">
+      <div className="flex shrink-0 items-center gap-0.5">
         {visible.map((action) => <HeaderAction key={action.id} action={action} />)}
         {overflow.length ? <MenuTrigger>
           <Button variant="ghost" size="icon-sm" aria-label={t("More actions")}><MoreHorizontal /></Button>

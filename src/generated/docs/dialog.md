@@ -21,6 +21,7 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 
 - A short blocking decision or one-field task that must finish (or be cancelled) before returning to the page: rename, pick an option.
 - Content that needs the user's full attention.
+- DialogBody uses a column gap for sibling content and owns its inset with padding; nested narrow Pages center themselves.
 
 ## When not to use
 
@@ -39,7 +40,7 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when the dialog has no `DialogTitle`. |
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  |  |
-| `className` | `string` |  | Classes for the dialog surface. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the dialog surface. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `defaultOpen` | `boolean` |  |  |
 | `isDismissable` | `boolean` | `true` | Close when the backdrop is clicked. Default true. |
 | `isKeyboardDismissDisabled` | `boolean` |  | Disable closing with Escape. |
@@ -189,7 +190,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the dialog surface. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Classes for the dialog surface. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     },
     "overlayClassName": {
       "type": "string",

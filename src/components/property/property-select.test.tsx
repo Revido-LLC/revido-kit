@@ -25,7 +25,7 @@ const open = (button: HTMLElement) => {
 
 describe("PropertySelect", () => {
   it("keeps wrapped rail pickers and their error messages on the shared grid tracks", () => {
-    const { container } = render(<PropertyRailContext.Provider value><PropertyGrid><div className="space-y-1"><PropertySelect label="Reviewer" layout="field" value={null} options={[]} allowNone noneLabel="Unassigned" onChange={vi.fn()} /><p role="alert">Couldn&apos;t save the reviewer.</p></div></PropertyGrid></PropertyRailContext.Provider>);
+    const { container } = render(<PropertyRailContext.Provider value><PropertyGrid><div className="flex flex-col gap-1"><PropertySelect label="Reviewer" layout="field" value={null} options={[]} allowNone noneLabel="Unassigned" onChange={vi.fn()} /><p role="alert">Couldn&apos;t save the reviewer.</p></div></PropertyGrid></PropertyRailContext.Provider>);
     const grid = container.querySelector('[data-slot="property-grid"]')!;
     expect(grid).toHaveClass("[&>div:has(>[data-slot=property-select])]:grid", "[&>div:has(>[data-slot=property-select])]:grid-cols-subgrid", "[&>div:has(>[data-slot=property-select])>p]:col-span-full");
     expect(screen.getByRole("button", { name: "Reviewer: Unassigned" })).toHaveAttribute("title", "Reviewer: Unassigned");

@@ -284,7 +284,7 @@ describe("EditorComposer", () => {
     const handle = screen.getByRole("separator", { name: "Resize composer" });
     // The grip comes before the editor and footer, on the top border.
     expect(root.firstElementChild).toBe(handle);
-    expect(handle).toHaveClass("-top-1.5");
+    expect(handle).toHaveClass("top-0", "-translate-y-1/2");
     fireEvent.pointerDown(handle, { clientY: 300, pointerId: 1 });
     fireEvent.pointerMove(handle, { clientY: 260, pointerId: 1 });
     fireEvent.pointerUp(handle, { pointerId: 1 });

@@ -55,7 +55,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Anatomy",
-      description: "Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card.",
+      description: "Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card. Space content siblings with flex/grid gaps, then container padding; cards have no outer margins.",
       render: () => (
         <Card className="w-full max-w-sm">
           <CardHeader>

@@ -30,7 +30,7 @@ completion; omit when there is no scope, and use Spinner for pending actions.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `value` (required) | `number` |  | Progress from 0 to 100; out-of-range values are clamped. |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `detail` | `ReactNode` |  |  |
 | `label` | `string` | `"Progress"` | Accessible name. |
 | `tone` | `"primary" \| "success" \| "warning"` | `"primary"` |  |
@@ -132,7 +132,7 @@ completion; omit when there is no scope, and use Spinner for pending actions.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

@@ -71,7 +71,7 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
             <ColorSwatch aria-hidden className="size-full" />
           </Button>
           <Popover aria-label={ariaLabel} className="w-64">
-            <div className="space-y-3">
+            <div className="flex flex-col gap-3">
               <ColorArea
                 aria-label={t("Saturation and brightness")}
                 colorSpace="hsb"

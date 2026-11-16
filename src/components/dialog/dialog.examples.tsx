@@ -26,6 +26,7 @@ export const { meta, examples } = defineExamples(
     whenToUse: [
       "A short blocking decision or one-field task that must finish (or be cancelled) before returning to the page: rename, pick an option.",
       "Content that needs the user's full attention.",
+      "DialogBody uses a column gap for sibling content and owns its inset with padding; nested narrow Pages center themselves.",
     ],
     whenNotToUse: [
       "Confirming a destructive action — use AlertDialog.",

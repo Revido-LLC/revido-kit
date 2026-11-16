@@ -41,7 +41,7 @@ function InlineImageView({
       contentEditable={false}
       data-slot="editor-image"
       className={cn(
-        "relative my-2 inline-flex max-w-full flex-col gap-1 rounded-card align-middle",
+        "relative inline-flex max-w-full flex-col gap-1 rounded-card align-middle",
         selected && "ring-3 ring-ring/35"
       )}
       style={node.attrs.width ? { width: Number(node.attrs.width) } : undefined}

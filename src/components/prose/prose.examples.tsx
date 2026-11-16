@@ -7,7 +7,7 @@ export const { meta, examples } = defineExamples(
     category: "data-display",
     status: "beta",
     description: "Typography for rendered rich text in documents and conversation replies.",
-    whenToUse: ["An assistant answer, document body or release note has headings, lists and other HTML elements."],
+    whenToUse: ["An assistant answer, document body or release note has headings, lists and other HTML elements.", "Prose owns its vertical rhythm with a flex gap; headings and blocks use padding for extra space, so child elements need no margins."],
     whenNotToUse: ["Editable text uses the Kit editor (`@revido-llc/kit/editor`).", "A single line of text needs no Prose."],
     tokens: ["foreground", "foreground-secondary", "primary-text", "background-sunken", "border-subtle", "radius-card"],
     related: ["Message", "InlineRichText", "Link"],

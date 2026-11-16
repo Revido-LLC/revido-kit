@@ -17,7 +17,7 @@ export function VideoMedia({ attrs }: { attrs: Record<string, unknown> }) {
         aria-label={title}
         controls
         preload="metadata"
-        className="my-2 aspect-video w-full rounded-card"
+        className="aspect-video w-full rounded-card"
       />
     );
   const embed = parseVideoUrl(media.src);
@@ -32,7 +32,7 @@ export function VideoMedia({ attrs }: { attrs: Record<string, unknown> }) {
       allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
       referrerPolicy="strict-origin-when-cross-origin"
       allowFullScreen
-      className="my-2 aspect-video w-full rounded-card border-0"
+      className="aspect-video w-full rounded-card border-0"
     />
   );
 }

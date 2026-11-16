@@ -8,7 +8,7 @@ import {
   ChatSystemNotice, ChatUnreadDivider,
 } from "./chat";
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 const buildBubble = (overrides: Partial<ComponentProps<typeof ChatBubble>> = {}): ComponentProps<typeof ChatBubble> => ({
   messageId: "message-1", sender: "Jan", time: "17:57", direction: "in", text: "The preview is ready.", ...overrides,
 });
@@ -61,7 +61,7 @@ describe("ChatBubble", () => {
 
   it("aligns outgoing retry with the inline end of its bubble, including RTL", () => {
     render(<div dir="rtl"><ChatBubble {...buildBubble({ direction: "out", status: "failed", onRetry: vi.fn() })} /></div>);
-    expect(screen.getByRole("button", { name: "Retry sending message" })).toHaveClass("flex", "ms-auto");
+    expect(screen.getByRole("button", { name: "Retry sending message" })).toHaveClass("flex", "self-end");
   });
 
   it("preserves text and line breaks, links web URLs and leaves script-looking input as text", () => {
@@ -111,14 +111,28 @@ describe("ChatBubble", () => {
     expect(screen.getByLabelText("🎉, 1 reactions")).toBeInTheDocument();
   });
 
-  it("keeps wrapped reactions in normal flow so the next bubble cannot overlap them", () => {
+  it("reserves wrapped reaction height minus the eight-pixel overlap", () => {
+    let height = 24;
+    let resize!: ResizeObserverCallback;
+    vi.stubGlobal("ResizeObserver", class {
+      constructor(callback: ResizeObserverCallback) { resize = callback; }
+      observe() {}
+      disconnect() {}
+    });
+    const original = Element.prototype.getBoundingClientRect;
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+      return this.getAttribute("data-slot") === "chat-reactions" ? { height } as DOMRect : original.call(this);
+    });
     const { container } = render(<ChatBubble {...buildBubble({ reactions: [
       { emoji: "👍", count: 5 }, { emoji: "🎉", count: 4 }, { emoji: "❤️", count: 3 }, { emoji: "🙌", count: 2 },
     ] })} />);
-    const row = container.querySelector('[data-slot="chat-reactions"]');
-    expect(row).not.toHaveClass("absolute");
-    expect(row).toHaveClass("relative", "flex-wrap");
-    expect(screen.getByRole("article")).not.toHaveClass("mb-4");
+    const space = container.querySelector('[data-slot="chat-reaction-space"]')!;
+    expect(space).toHaveClass("relative");
+    expect(space).toHaveStyle({ paddingBottom: "16px" });
+    height = 48;
+    act(() => resize([], {} as ResizeObserver));
+    expect(space).toHaveStyle({ paddingBottom: "40px" });
+    expect(container.querySelector('[data-slot="chat-reactions"]')).toHaveClass("flex-wrap");
   });
 
   it("opens images and documents through named actions and exposes file size", () => {

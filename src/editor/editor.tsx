@@ -470,14 +470,14 @@ export function Editor(props: EditorProps) {
       data-variant={variant}
       className={cn(
         "relative min-w-0",
-        variant === "document" && "mx-auto w-full max-w-3xl",
+        variant === "document" && "w-full max-w-3xl self-center",
         variant === "composer" &&
           "rounded-card border border-border bg-background-raised p-3",
         props.className
       )}
       {...(!disabled ? context.triggerProps : {})}
     >
-      {props.toolbar && !readOnly && editor ? <FixedToolbar editor={editor} profile={profile} isDisabled={props.isDisabled} onLink={() => setFormat({ focus: false, link: true })} /> : null}
+      {props.toolbar && !readOnly && editor ? <div className="pb-2"><FixedToolbar editor={editor} profile={profile} isDisabled={props.isDisabled} onLink={() => setFormat({ focus: false, link: true })} /></div> : null}
       {readOnly ? (
         <EditorReadOnly
           value={applyEditorProfile(content, profile)}
@@ -569,7 +569,7 @@ export function Editor(props: EditorProps) {
         />
       ) : null}
       {variant === "document" && editor && !readOnly ? (
-        <p className="mt-3 text-xs text-foreground-tertiary" aria-live="off">
+        <p className="pt-3 text-xs text-foreground-tertiary" aria-live="off">
           {t("{count} words", { count: editor.storage.characterCount.words() })}
         </p>
       ) : null}

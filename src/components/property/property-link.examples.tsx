@@ -21,6 +21,6 @@ export const { meta, examples } = defineExamples({
   preview: () => <Demo initial="https://preview.example.com/build/42" />,
 }, [
   { name: "URL value", render: () => <Demo initial="https://preview.example.com/build/42" />, code: '<PropertyField label="Preview link"><PropertyLink label="Preview link" value={url} onChange={setUrl} /></PropertyField>' },
-  { name: "Empty and disabled", render: () => <div className="space-y-2"><Demo /><Demo disabled /></div>, code: '<PropertyLink label="Preview link" value="" onChange={setUrl} isDisabled />' },
+  { name: "Empty and disabled", render: () => <div className="flex flex-col gap-2"><Demo /><Demo disabled /></div>, code: '<PropertyLink label="Preview link" value="" onChange={setUrl} isDisabled />' },
   { name: "Branch reference", render: () => <Demo initial="feature/property-rail" />, code: '<PropertyLink label="Branch/PR link" value={branch} onChange={setBranch} />' },
 ]);

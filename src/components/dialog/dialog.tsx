@@ -172,7 +172,7 @@ export function Dialog({
             data-slot="dialog"
             data-size={size}
             className={cn(
-              "relative flex min-h-0 w-full flex-col overflow-hidden rounded-dialog border border-border",
+              "relative flex min-h-0 w-full flex-col justify-between overflow-hidden rounded-dialog border border-border",
               "pointer-events-auto bg-popover text-body text-popover-foreground shadow-dialog outline-none",
               className,
             )}

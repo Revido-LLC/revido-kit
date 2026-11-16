@@ -12,7 +12,7 @@ export const { meta, examples } = defineExamples({
   related: ["Callout", "InlineStatus"],
   preview: () => <Notice tone="warning">Review discrepancy</Notice>,
 }, [
-  { name: "Tones", render: () => <div className="space-y-2">{(["neutral", "primary", "info", "success", "warning", "danger"] as const).map(tone => <Notice key={tone} tone={tone}>{tone === "warning" ? "Review discrepancy" : `${tone} notice`}</Notice>)}</div>, code: `<Notice tone="warning">Review discrepancy</Notice>` },
+  { name: "Tones", render: () => <div className="flex flex-col gap-2">{(["neutral", "primary", "info", "success", "warning", "danger"] as const).map(tone => <Notice key={tone} tone={tone}>{tone === "warning" ? "Review discrepancy" : `${tone} notice`}</Notice>)}</div>, code: `<Notice tone="warning">Review discrepancy</Notice>` },
   { name: "Separate inline action", render: () => <Notice tone="primary" actionLayout="separate" showIcon={false} action={{label:"Undo",onPress:()=>{}}}>Sending in 5 seconds</Notice>, code: `<Notice actionLayout="separate" showIcon={false} action={{label:"Undo",onPress:cancel}}>Sending in 5 seconds</Notice>` },
   { name: "Review action", render: () => <Notice tone="warning" action={{ label: "Review", href: "#review" }}>Review discrepancy</Notice>, code: `<Notice tone="warning" action={{ label: "Review", onPress: openReview }}>Review discrepancy</Notice>` },
 ]);

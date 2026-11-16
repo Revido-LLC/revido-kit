@@ -182,7 +182,7 @@ export function ChatThread({ messageIds, variant = "group", onLoadOlder, hasOlde
       capture();
       onScroll?.(event);
     }}>
-      <div ref={contentRef} data-slot="chat-thread-content" className="min-h-full space-y-4 px-4 py-3 md:px-6">
+      <div ref={contentRef} data-slot="chat-thread-content" className="min-h-full flex flex-col gap-4 px-4 py-3 md:px-6">
         {(hasOlder && onLoadOlder) || loading ? <div className="flex justify-center py-2"><Button variant="ghost" size="sm" onPress={() => { void loadOlder(); }} loading={loading}>{loading ? t("Loading older messages…") : loadError ? t("Could not load older messages. Try again.") : t("Load older messages")}</Button></div> : null}
         {children}
       </div>

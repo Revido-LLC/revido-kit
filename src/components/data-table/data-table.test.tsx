@@ -377,9 +377,9 @@ describe("DataTable", () => {
       view.rerender(<DataTable aria-label="T" data={MONEY} columns={moneyColumns} columnAlign={{ amount: "end" }} loading loadingRows={1} />);
       const [nameCell, amountCell] = view.container.querySelectorAll('[data-slot="data-table-loading-row"] td');
       expect(amountCell).toHaveClass("text-end");
-      expect(amountCell!.firstElementChild).toHaveClass("ms-auto");
+      expect(amountCell!.firstElementChild).toHaveClass("inline-block", "w-2/3");
       expect(nameCell).not.toHaveClass("text-end");
-      expect(nameCell!.firstElementChild).not.toHaveClass("ms-auto");
+      expect(nameCell!.firstElementChild).toHaveClass("w-full");
       // No physical left/right alignment anywhere, so right-to-left pages mirror correctly.
       expect(view.container.innerHTML).not.toMatch(/\b(text-left|text-right|ml-auto|mr-auto)\b/);
     });

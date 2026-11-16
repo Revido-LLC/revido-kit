@@ -57,7 +57,7 @@ export function Page({ children, width = "full", bleed = false, fill = false, cl
       // The page keeps the shell padding; only edge surfaces (PageEdge, Kanban) break out of it.
       className={cn(
         "flex w-full min-w-0 flex-col gap-4",
-        width === "narrow" && "mx-auto max-w-3xl",
+        width === "narrow" && "max-w-3xl self-center",
         fill && "h-full min-h-0 flex-1",
         className,
       )}
@@ -76,6 +76,7 @@ export function Page({ children, width = "full", bleed = false, fill = false, cl
 export function PageEdge({ children, className }: { children: ReactNode; className?: string }) {
   const breakout = usePageGutter()?.edge ?? false;
   return (
+    // spacing-exception: breakout — padding cannot widen a child
     <div data-slot="page-edge" data-page-edge={breakout ? "" : undefined} className={cn("min-w-0", breakout && "-mx-4 md:-mx-6", className)}>
       <PageGutterProvider available={false} inset={false}>{children}</PageGutterProvider>
     </div>

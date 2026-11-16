@@ -69,6 +69,8 @@ and exposes `data-state="checked|unchecked|indeterminate"` on the root.
 
 ### States
 
+Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.
+
 ```tsx
 <Checkbox>Unchecked</Checkbox>
 <Checkbox defaultSelected>Checked</Checkbox>
@@ -77,6 +79,8 @@ and exposes `data-state="checked|unchecked|indeterminate"` on the root.
 ```
 
 ### With description
+
+Shows with description with Checkbox. Use it for independent yes/no answers in a form that is submitted later.
 
 ```tsx
 <Checkbox description="The client sees this item on the proposal.">Visible to client</Checkbox>
@@ -119,11 +123,11 @@ A literal starting point; bind selection and validation in the consuming app.
 
 ## Tokens
 
-- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
-- `--primary-foreground` — Text on primary fills. (oklch(1 0 75))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--primary-foreground` — Role: contrasting text on the brand action fill tier. Text on primary fills. (oklch(1 0 75))
 - `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
-- `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `radius-sm`
 
 ## Related
@@ -245,11 +249,11 @@ A literal starting point; bind selection and validation in the consuming app.
 
 ## Candidates
 
-- `checkbox/states#unchecked` — States
-- `checkbox/states#checked` — States
-- `checkbox/states#indeterminate` — States
-- `checkbox/states#disabled` — States
-- `checkbox/with-description` — With description
+- `checkbox/states#unchecked` — Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.
+- `checkbox/states#checked` — Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.
+- `checkbox/states#indeterminate` — Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.
+- `checkbox/states#disabled` — Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.
+- `checkbox/with-description` — Shows with description with Checkbox. Use it for independent yes/no answers in a form that is submitted later.
 - `checkbox/group` — One labelled set; `value` is the array of checked values.
 - `checkbox/literal-anatomy` — Static component anatomy; bind events in the consuming app.
 

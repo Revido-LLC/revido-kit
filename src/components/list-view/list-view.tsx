@@ -15,6 +15,7 @@ import type { OptionLeading } from "../option/option";
 export interface ListViewProps<T extends object>
   extends Omit<GridListProps<T>, "className" | "layout" | "children"> {
   className?: string;
+  /** Content rendered inside the list view; provide it when composing its body or slots. */
   children: GridListProps<T>["children"];
   /** Dense 36px rows (default) matching DESIGN.md list density. */
   density?: "default" | "compact";
@@ -59,6 +60,7 @@ export interface ListRowProps extends Omit<GridListItemProps, "className" | "chi
   trailing?: ReactNode;
   /** Semantic leading visual (status, priority, avatar, icon). */
   leading?: OptionLeading;
+  /** Content rendered inside the list row; provide it when composing its body or slots. */
   children?: ReactNode;
 }
 

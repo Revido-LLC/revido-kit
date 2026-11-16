@@ -17,12 +17,16 @@ A CSS-only entrance. Server-rendered content becomes visible without hydration.
 
 - Hover affordances or content whose visibility depends on interaction.
 
+## Keyboard
+
+- Reveal adds no focus stop; interactive children retain their own keyboard behavior.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `as` | `ElementType` | `"div"` |  |
-| `children` | `ReactNode` |  |  |
+| `as` | `ElementType` | `"div"` | Element type rendered by reveal; choose it when semantic HTML needs a different tag. |
+| `children` | `ReactNode` |  | Content rendered inside the reveal; provide it when composing its body or slots. |
 | `delay` | `string` |  | CSS entrance delay; use with `animate-enter-stagger` on a parent for a sequence. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -286,10 +290,12 @@ The stagger variable sets a small delay between CSS entrances.
           "$ref": "#/definitions/shared1"
         }
       ],
+      "description": "Element type rendered by reveal; choose it when semantic HTML needs a different tag.",
       "default": "div"
     },
     "children": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Content rendered inside the reveal; provide it when composing its body or slots."
     },
     "delay": {
       "type": "string",

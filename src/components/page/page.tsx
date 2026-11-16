@@ -5,6 +5,7 @@ import { cn } from "../../lib/cn";
 import { PageGutterProvider, usePageGutter } from "./page-gutter";
 
 export interface PageProps extends ComponentProps<"div"> {
+  /** Content rendered inside the page; provide it when composing its body or slots. */
   children: ReactNode;
   /**
    * `full` (default): use all available width inside the shell gutter.
@@ -74,7 +75,9 @@ export function Page({ children, width = "full", bleed = false, fill = false, cl
  * page keeps one padding for every other child. Outside a bleeding Page it is a plain
  * wrapper. Kanban boards break out on their own; use PageInset inside for a readable pane.
  */
-export function PageEdge({ children, className }: { children: ReactNode; className?: string }) {
+export function PageEdge({ children, className }: {
+  /** Content rendered inside the page edge; provide it when composing its body or slots. */
+  children: ReactNode; className?: string }) {
   const breakout = usePageGutter()?.edge ?? false;
   return (
     // spacing-exception: breakout — padding cannot widen a child
@@ -89,7 +92,9 @@ export function PageEdge({ children, className }: { children: ReactNode; classNa
  * readable split-view pane or a row inside a PageEdge. Adds no vertical padding.
  * Never use it as a direct child of a Page — the page already has the padding.
  */
-export function PageInset({ children, className }: { children: ReactNode; className?: string }) {
+export function PageInset({ children, className }: {
+  /** Content rendered inside the page inset; provide it when composing its body or slots. */
+  children: ReactNode; className?: string }) {
   return <div data-slot="page-inset" className={cn("min-w-0 px-4 md:px-6", className)}><PageGutterProvider available inset>{children}</PageGutterProvider></div>;
 }
 
@@ -98,7 +103,9 @@ export function PageInset({ children, className }: { children: ReactNode; classN
  * `<Page>` — one inset (16px, 24px from md) for the whole app. Pages never add
  * their own outer padding or scroll container.
  */
-export function PageContent({ children, className }: { children: ReactNode; className?: string }) {
+export function PageContent({ children, className }: {
+  /** Content rendered inside the page content; provide it when composing its body or slots. */
+  children: ReactNode; className?: string }) {
   return (
     <div
       data-slot="page-content"
@@ -131,7 +138,9 @@ const VALUE_TONE = {
  * "€48k pipeline · €21k forecast · 2 overdue". Not the item count (that's the
  * count badge next to the title) and not for KPIs that need a card.
  */
-export function PageSummary({ items, className }: { items: PageSummaryItem[]; className?: string }) {
+export function PageSummary({ items, className }: {
+  /** Items rendered by the page summary; provide them when configuring its content. */
+  items: PageSummaryItem[]; className?: string }) {
   if (items.length === 0) return null;
   return (
     <dl data-slot="page-summary" className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-foreground-tertiary", className)}>

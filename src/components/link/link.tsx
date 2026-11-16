@@ -28,6 +28,7 @@ const UNDERLINE = [
 const INTERACTION = `${UNDERLINE} pressed:opacity-70`;
 
 export interface LinkProps extends Omit<AriaLinkProps, "className" | "children"> {
+  /** Content rendered inside the link; provide it when composing its body or slots. */
   children?: ReactNode;
   /** `default` cobalt text; `subtle` secondary text for dense UI and metadata. */
   variant?: keyof typeof VARIANTS;

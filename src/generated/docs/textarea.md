@@ -31,8 +31,8 @@ For new forms with a label and validation, use `<TextField multiline>`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `size` | `ControlSize` | `"md"` |  |
-| `variant` | `ControlVariant` | `"default"` |  |
+| `size` | `ControlSize` | `"md"` | Control size for the textarea; choose a compact size in dense layouts or a larger size for touch targets. |
+| `variant` | `ControlVariant` | `"default"` | Visual treatment for the textarea; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -40,12 +40,16 @@ For new forms with a label and validation, use `<TextField multiline>`.
 
 ### Default
 
+Shows Textarea with its default props. Use it for notes, descriptions and comments — free text longer than one line.
+
 ```tsx
 <Label htmlFor="notes">Notes</Label>
 <Textarea id="notes" placeholder="Add a note…" />
 ```
 
 ### States
+
+Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.
 
 ```tsx
 <Textarea aria-invalid />
@@ -55,15 +59,15 @@ For new forms with a label and validation, use `<TextField multiline>`.
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
-- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
 
 - [Input](/design/components/input.md)
-- TextField (not in the Kit yet)
+- [TextField](/design/components/text-field.md)
 
 ## Agent readiness
 
@@ -87,6 +91,7 @@ For new forms with a label and validation, use `<TextField multiline>`.
         "lg",
         "compact"
       ],
+      "description": "Control size for the textarea; choose a compact size in dense layouts or a larger size for touch targets.",
       "default": "md"
     },
     "variant": {
@@ -96,6 +101,7 @@ For new forms with a label and validation, use `<TextField multiline>`.
         "subtle",
         "ghost"
       ],
+      "description": "Visual treatment for the textarea; choose the variant that matches its context and emphasis.",
       "default": "default"
     },
     "children": {
@@ -173,8 +179,8 @@ For new forms with a label and validation, use `<TextField multiline>`.
 
 ## Candidates
 
-- `textarea/states#textarea` — States
-- `textarea/states#textarea-2` — States
+- `textarea/states#textarea` — Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.
+- `textarea/states#textarea-2` — Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.
 
 ## Unsupported props
 

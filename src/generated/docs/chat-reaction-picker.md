@@ -64,11 +64,15 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 
 ### Quick reactions
 
+Shows quick reactions with ChatReactionPicker. Use it to pass bubble triggerRef, isOpen and onOpenChange, or compose inside PopoverTrigger.
+
 ```tsx
 <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>
 ```
 
 ### Custom quick row
+
+Shows custom quick row with ChatReactionPicker. Use it to pass bubble triggerRef, isOpen and onOpenChange, or compose inside PopoverTrigger.
 
 ```tsx
 <ChatReactionPicker triggerRef={bubbleRef} isOpen={open} onOpenChange={setOpen} emojis={["🎉", "🙌", "🚀", "✅", "👀", "❤️"]} value={reaction} onChange={setReaction} />
@@ -78,7 +82,7 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 
 - [ChatMessageActions](/design/components/chat-message-actions.md)
 - [Popover](/design/components/popover.md)
-- ChatBubble (not in the Kit yet)
+- [ChatBubble](/design/components/chat-bubble.md)
 
 ## Agent readiness
 
@@ -208,7 +212,7 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 
 ## Candidates
 
-- `chat-reaction-picker/quick-reactions` — Quick reactions (documented: Prop value is not a literal or binding.)
+- `chat-reaction-picker/quick-reactions` — Shows quick reactions with ChatReactionPicker. Use it to pass bubble triggerRef, isOpen and onOpenChange, or compose inside PopoverTrigger. (documented: Prop value is not a literal or binding.)
 
 ## Unsupported props
 

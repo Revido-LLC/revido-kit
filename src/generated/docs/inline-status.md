@@ -20,13 +20,17 @@ Use Badge for a standalone category, Notice for a problem requiring attention.
 - Standalone categories — use Badge.
 - Problems requiring attention — use Notice.
 
+## Keyboard
+
+- The status adds no focus stop; its text or tooltip is read with the surrounding content.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `icon` | `LucideIcon` |  |  |
-| `tone` | `InlineStatusTone` | `"neutral"` |  |
-| `tooltip` | `string` |  |  |
+| `icon` | `LucideIcon` |  | Icon shown by inline status; choose it when the item needs a recognizable visual cue. |
+| `tone` | `InlineStatusTone` | `"neutral"` | Semantic colour treatment for the inline status; choose it to convey status or action intent. |
+| `tooltip` | `string` |  | Accessible explanatory tooltip for inline status; provide it when its label alone is unclear. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -34,11 +38,15 @@ Use Badge for a standalone category, Notice for a problem requiring attention.
 
 ### Tones
 
+Compares the semantic tones of InlineStatus. Use it for measurement coverage and quiet status inside a Meter caption.
+
 ```tsx
 <InlineStatus tone="success">Measurements complete</InlineStatus>
 ```
 
 ### Meter caption
+
+Shows meter caption with InlineStatus. Use it for measurement coverage and quiet status inside a Meter caption.
 
 ```tsx
 <Meter label="Planned progress" value={11} size="sm" showHeader={false} details="11% of items complete" trailing={<InlineStatus tone="warning" tooltip="Eight items are missing measurements.">Partial · 8 missing</InlineStatus>} />
@@ -47,10 +55,10 @@ Use Badge for a standalone category, Notice for a problem requiring attention.
 ## Tokens
 
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--warning` — warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
-- `--success` — success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
-- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
-- `--info` — info text, icons and solid fills (AA on surfaces). (oklch(0.52 0.1309 245) / dark oklch(0.79 0.1141 245))
+- `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
+- `--success` — Role: success feedback tier. success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--info` — Role: informational feedback tier. info text, icons and solid fills (AA on surfaces). (oklch(0.52 0.1309 245) / dark oklch(0.79 0.1141 245))
 
 ## Related
 
@@ -82,13 +90,16 @@ Use Badge for a standalone category, Notice for a problem requiring attention.
         "danger",
         "info"
       ],
+      "description": "Semantic colour treatment for the inline status; choose it to convey status or action intent.",
       "default": "neutral"
     },
     "icon": {
-      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+      "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+      "description": "Icon shown by inline status; choose it when the item needs a recognizable visual cue."
     },
     "tooltip": {
-      "type": "string"
+      "type": "string",
+      "description": "Accessible explanatory tooltip for inline status; provide it when its label alone is unclear."
     },
     "children": {
       "x-kit": "node"
@@ -108,7 +119,7 @@ Use Badge for a standalone category, Notice for a problem requiring attention.
 
 ## Candidates
 
-- `inline-status/tones` — Tones
+- `inline-status/tones` — Compares the semantic tones of InlineStatus. Use it for measurement coverage and quiet status inside a Meter caption.
 
 ## Unsupported props
 

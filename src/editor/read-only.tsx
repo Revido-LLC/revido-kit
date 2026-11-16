@@ -35,11 +35,16 @@ export function EditorReadOnly({
   sources: configuredSources,
   resolveMediaSrc,
 }: {
+  /** Controlled value displayed by the editor read only; provide it when the application owns the current value. */
   value?: RichDoc;
+  /** Markdown document rendered by editor read only; provide it when rich JSON content is unavailable. */
   markdown?: string;
   className?: string;
+  /** Comment ranges shown in editor read only; provide them when readers can inspect anchored feedback. */
   commentAnchors?: EditorProps["commentAnchors"];
+  /** Reference sources available to editor read only; provide them when mentions or linked records can be inserted. */
   sources?: ReferenceSource[];
+  /** Resolver for private media URLs in editor read only; provide it when stored paths need signed display URLs. */
   resolveMediaSrc?: MediaSrcResolver;
 }) {
   const t = useKitMessages();

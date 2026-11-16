@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-error",
+  "type": "registry:ui",
+  "title": "FieldError",
+  "description": "Validation message for a field (12px, destructive).",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "label",
+    "text-field",
+    "select",
+    "number-field"
+  ],
+  "files": [
+    {
+      "path": "components/field-error.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/field-error\nimport { FieldError, TextField, FieldLabel, Input, FieldDescription } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <TextField className={fieldStyles.root} isInvalid>\n      <FieldLabel>Invoice reference</FieldLabel>\n      <div className={fieldControlVariants()}><Input className={fieldInputClassName} /></div>\n      <FieldDescription>Shown on the PDF.</FieldDescription>\n      <FieldError>Enter a full reference.</FieldError>\n    </TextField>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/field-error",
+    "import": "import { FieldError } from \"@revido-llc/kit\";"
+  }
+}

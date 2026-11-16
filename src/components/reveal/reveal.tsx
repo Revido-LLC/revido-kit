@@ -2,7 +2,9 @@ import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "reac
 import { cn } from "../../lib/cn";
 
 export interface RevealProps extends HTMLAttributes<HTMLElement> {
+  /** Element type rendered by reveal; choose it when semantic HTML needs a different tag. */
   as?: ElementType;
+  /** Content rendered inside the reveal; provide it when composing its body or slots. */
   children?: ReactNode;
   /** CSS entrance delay; use with `animate-enter-stagger` on a parent for a sequence. */
   delay?: string;

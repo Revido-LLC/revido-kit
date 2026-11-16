@@ -4,9 +4,13 @@ import { Button, type ButtonProps } from "../button/button";
 import { cn } from "../../lib/cn";
 
 export interface ReviewRowProps extends ComponentProps<"div"> {
+  /** Context column of review row; provide it when reviewers need the source of a change. */
   context: ReactNode;
+  /** Summary data rendered by review row; provide it when the record has been loaded. */
   summary?: ReactNode;
+  /** Review content shown by review row; provide it for the proposed change being inspected. */
   review?: ReactNode;
+  /** Whether review row represents the current selection; set it from selection state. */
   selected?: boolean;
 }
 /** Review a prepared action beside its source. Container width, not device width, determines the layout. */
@@ -22,6 +26,7 @@ export function ReviewRow({ context, summary, review, selected, className, ...pr
 }
 
 export interface ReviewValuesProps extends ComponentProps<"dl"> {
+  /** Items rendered by the review values; provide them when configuring its content. */
   items: readonly { label: string; value: string; emphasis?: boolean }[];
 }
 /** Consumer-formatted values. No arithmetic, parsing, currencies or approval logic live here. */

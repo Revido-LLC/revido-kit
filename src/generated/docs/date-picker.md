@@ -92,11 +92,15 @@ Shown when the field isn't being edited; focus it to type.
 
 ### Range
 
+Shows range with DatePicker. Use it for dates in forms and filters (due date, invoice date).
+
 ```tsx
 <DateRangePicker label="Reporting period" value={range} onChange={setRange} />
 ```
 
 ### Compact and invalid
+
+Shows compact and invalid with DatePicker. Use it for dates in forms and filters (due date, invoice date).
 
 ```tsx
 <DatePicker aria-label="Start" size="compact" />
@@ -123,9 +127,9 @@ Press the value to open date fields above the calendar. Clear or Done closes the
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
-- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
-- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
@@ -133,7 +137,7 @@ Press the value to open date fields above the calendar. Clear or Done closes the
 ## Related
 
 - [Calendar](/design/components/calendar.md)
-- RangeCalendar (not in the Kit yet)
+- [RangeCalendar](/design/components/range-calendar.md)
 
 ## Agent readiness
 
@@ -298,7 +302,7 @@ Press the value to open date fields above the calendar. Clear or Done closes the
 
 ## Candidates
 
-- `date-picker/compact-and-invalid#compact` — Compact and invalid
+- `date-picker/compact-and-invalid#compact` — Shows compact and invalid with DatePicker. Use it for dates in forms and filters (due date, invoice date).
 
 ## Unsupported props
 

@@ -24,6 +24,10 @@ surfaces do that.
 - Page-level structure — use spacing and surfaces.
 - Around every list row — rows have their own dividers.
 
+## Keyboard
+
+- The separator adds no focus stop or keyboard action.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -37,11 +41,15 @@ surfaces do that.
 
 ### Horizontal
 
+Shows horizontal with Separator. Use it for between sections inside a card, panel or menu.
+
 ```tsx
 <Separator />
 ```
 
 ### Vertical in a toolbar
+
+Shows vertical in a toolbar with Separator. Use it for between sections inside a card, panel or menu.
 
 ```tsx
 <Separator orientation="vertical" />
@@ -92,8 +100,8 @@ surfaces do that.
 
 ## Candidates
 
-- `separator/horizontal` — Horizontal
-- `separator/vertical-in-a-toolbar` — Vertical in a toolbar
+- `separator/horizontal` — Shows horizontal with Separator. Use it for between sections inside a card, panel or menu.
+- `separator/vertical-in-a-toolbar` — Shows vertical in a toolbar with Separator. Use it for between sections inside a card, panel or menu.
 
 ## Unsupported props
 

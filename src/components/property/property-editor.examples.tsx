@@ -21,6 +21,8 @@ export const { meta, examples } = defineExamples({
   tokens: ["size-control-compact", "foreground-secondary", "background-hover"],
   related: ["PropertyField", "Editor", "Dialog"],
 }, [
-  { name: "Editable rich-text value", render: () => <Demo />, code: 'import { PropertyField, PropertyEditor } from "@revido-llc/kit";\nimport { Editor } from "@revido-llc/kit/editor";\n<PropertyField label="Steps"><PropertyEditor><Editor aria-label="Steps to replicate" defaultMarkdown={steps} onChange={onChange} /></PropertyEditor></PropertyField>' },
-  { name: "Read-only preview", render: () => <Demo readOnly />, code: '<PropertyEditor><Editor aria-label="Steps to replicate" defaultMarkdown={steps} readOnly /></PropertyEditor>' },
+  { name: "Editable rich-text value",
+  description: "Shows editable rich-text value with PropertyEditor. Use it for steps or short rich-text notes in a PropertyField row.", render: () => <Demo />, code: 'import { PropertyField, PropertyEditor } from "@revido-llc/kit";\nimport { Editor } from "@revido-llc/kit/editor";\n<PropertyField label="Steps"><PropertyEditor><Editor aria-label="Steps to replicate" defaultMarkdown={steps} onChange={onChange} /></PropertyEditor></PropertyField>' },
+  { name: "Read-only preview",
+  description: "Shows read-only preview with PropertyEditor. Use it for steps or short rich-text notes in a PropertyField row.", render: () => <Demo readOnly />, code: '<PropertyEditor><Editor aria-label="Steps to replicate" defaultMarkdown={steps} readOnly /></PropertyEditor>' },
 ]);

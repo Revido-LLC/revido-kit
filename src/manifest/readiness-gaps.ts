@@ -1,2 +1,2 @@
-/** Existing infrastructure without examples. Remove entries as gaps are filled; never add new ones. */
-export const READINESS_GAPS = ["KitProvider", "OverlayHost", "Slot"] as const;
+/** All exported runtime components must have a manifest entry. */
+export const READINESS_GAPS = [] as const;

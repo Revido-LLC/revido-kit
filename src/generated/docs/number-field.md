@@ -47,7 +47,7 @@ Replaces the ERP's FormattedNumberInput.
 | `placeholder` | `string` |  | Placeholder shown while empty. |
 | `showStepper` | `boolean` | `false` | Show − / + buttons. Off by default; arrow keys and the wheel still step. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px for tables and toolbars. |
-| `variant` | `ControlVariant` | `"default"` |  |
+| `variant` | `ControlVariant` | `"default"` | Visual treatment for the number field; choose the variant that matches its context and emphasis. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `decrementAriaLabel` | `string` |  | A custom aria-label for the decrement button. If not provided, the localized string "Decrement" is used. |
 | `defaultValue` | `number` |  | The default value (uncontrolled). |
@@ -81,17 +81,23 @@ Formats and parses in the user's locale; the value stays a plain number.
 
 ### Quantity with stepper
 
+Shows quantity with stepper with NumberField. Use it for money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.
+
 ```tsx
 <NumberField label="Seats" showStepper minValue={1} maxValue={50} />
 ```
 
 ### Percentage and validation
 
+Shows percentage and validation with NumberField. Use it for money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.
+
 ```tsx
 <NumberField label="Discount" formatOptions={{ style: "percent" }} />
 ```
 
 ### Compact
+
+Shows compact with NumberField. Use it for money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.
 
 ```tsx
 <NumberField aria-label="Estimate" size="compact" />
@@ -100,8 +106,8 @@ Formats and parses in the user's locale; the value stays a plain number.
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
 
@@ -183,6 +189,7 @@ Formats and parses in the user's locale; the value stays a plain number.
         "subtle",
         "ghost"
       ],
+      "description": "Visual treatment for the number field; choose the variant that matches its context and emphasis.",
       "default": "default"
     },
     "showStepper": {
@@ -235,7 +242,7 @@ Formats and parses in the user's locale; the value stays a plain number.
 
 ## Candidates
 
-- `number-field/compact` — Compact
+- `number-field/compact` — Shows compact with NumberField. Use it for money (`formatOptions={{ style: "currency", currency: "EUR" }}`), hours, quantities, percentages.
 
 ## Unsupported props
 

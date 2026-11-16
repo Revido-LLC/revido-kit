@@ -77,14 +77,14 @@ Read-only cards show file kinds and sizes below a sent message.
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `danger`
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
 
-- AttachmentList (not in the Kit yet)
-- EditorComposer (not in the Kit yet)
+- [AttachmentList](/design/components/attachment-list.md)
+- [EditorComposer](/design/components/editor-composer.md)
 - [Message](/design/components/message.md)
 - [Button](/design/components/button.md)
 - [Tooltip](/design/components/tooltip.md)

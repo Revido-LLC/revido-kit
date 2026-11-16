@@ -32,6 +32,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Default",
+      description: "Shows Textarea with its default props. Use it for notes, descriptions and comments — free text longer than one line.",
       render: () => (
         <div className="flex w-(--size-step-80) flex-col gap-1.5">
           <Label htmlFor="example-notes">Notes</Label>
@@ -43,6 +44,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "States",
+      description: "Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.",
       render: () => (
         <ExampleMatrix label="Textarea states" rows={["Invalid", "Disabled"] as const} columns={["Note"] as const}
           renderCell={(state) => <Textarea className="w-(--size-step-64)" aria-label={state} aria-invalid={state === "Invalid" || undefined} disabled={state === "Disabled"} placeholder={state} />} />

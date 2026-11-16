@@ -41,9 +41,11 @@ export const { meta, examples } = defineExamples({
   keyboard: ["Tab — focus a metric and show its source hint", "Enter / Space — toggle the hint", "Escape — dismiss the hint"],
   preview: () => <StatGroup items={[{ label: "Estimate", value: "4–7 SP" }, { label: "Recorded", value: "3 SP" }, { label: "Completed", value: "2 SP" }]} />,
 }, [
-  { name: "Tracking strip", render: () => <StatGroup items={[{ label: "Estimate", value: "4–7 SP", hint: "Sum of the task estimates. Edit the tasks to change it." }, { label: "Recorded", value: "3 SP", hint: "All recorded delivery measurements." }, { label: "Completed", value: "2 SP", hint: "Recorded measurements from completed delivery work." }]} />,
+  { name: "Tracking strip",
+  description: "Shows tracking strip with StatGroup. Use it for record rails and compact tracking summaries with two or three related numbers.", render: () => <StatGroup items={[{ label: "Estimate", value: "4–7 SP", hint: "Sum of the task estimates. Edit the tasks to change it." }, { label: "Recorded", value: "3 SP", hint: "All recorded delivery measurements." }, { label: "Completed", value: "2 SP", hint: "Recorded measurements from completed delivery work." }]} />,
     code: `<StatGroup items={[{ label: "Estimate", value: "4–7 SP", hint: "Sum of task estimates." }, { label: "Recorded", value: "3 SP" }, { label: "Completed", value: "2 SP" }]} />` },
-  { name: "Empty and editable", render: () => <StatGroup items={[{ label: "Estimate", value: null }, { label: "Recorded", value: <Button variant="ghost" size="xs">0 SP</Button> }]} />,
+  { name: "Empty and editable",
+  description: "Shows empty and editable with StatGroup. Use it for record rails and compact tracking summaries with two or three related numbers.", render: () => <StatGroup items={[{ label: "Estimate", value: null }, { label: "Recorded", value: <Button variant="ghost" size="xs">0 SP</Button> }]} />,
     code: `<StatGroup items={[{ label: "Estimate", value: null }, { label: "Recorded", value: <Button variant="ghost" size="xs" onPress={editActual}>0 SP</Button> }]} />` },
   { name: "Tracking rail states", description: "A local fixture for pointer and keyboard checks; edits only affect this example.",
     render: () => <div className="flex flex-wrap gap-6"><TrackingRailExample /><TrackingRailExample disabled /></div>,

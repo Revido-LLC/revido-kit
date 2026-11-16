@@ -32,6 +32,7 @@ interface PropertySelectBaseProps {
   /** Offer a neutral None choice. Clearing returns null (single) or [] (multiple). @default false */
   allowNone?: boolean;
   /** @default "None" */
+  /** Text for the none control in the property select; customize it for the surrounding action. */
   noneLabel?: string;
   /** Empty text when allowNone is off. @default "Select…" */
   placeholder?: string;
@@ -45,6 +46,7 @@ interface PropertySelectBaseProps {
   presentation?: "value" | "icon";
   /** xs is 24px; sm is the existing 28px chip. @default "sm" */
   size?: ControlSize | "xs";
+  /** Visual treatment for the property select; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
   /** Show search when the option count exceeds this value. @default 7 */
   searchThreshold?: number;

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-group",
+  "type": "registry:ui",
+  "title": "AvatarGroup",
+  "description": "Overlapping stack of Avatars with a `+N` overflow chip.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "components/avatar-group.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/avatar-group\nimport { AvatarGroup, Avatar } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <AvatarGroup max={4} size=\"md\">\n      {assignees.map((a) => <Avatar key={a.id} name={a.name} src={a.avatarUrl} />)}\n    </AvatarGroup>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/avatar-group",
+    "import": "import { AvatarGroup } from \"@revido-llc/kit\";"
+  }
+}

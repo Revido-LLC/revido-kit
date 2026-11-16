@@ -8,7 +8,8 @@
     "@revido-llc/kit"
   ],
   "registryDependencies": [
-    "input"
+    "input",
+    "text-field"
   ],
   "files": [
     {

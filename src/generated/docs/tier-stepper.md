@@ -28,20 +28,22 @@ An ordered, labelled tier control with a single keyboard stop.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` (required) | `string` |  |  |
+| `label` (required) | `string` |  | Accessible name for the tier stepper; provide it when the control needs a clear label. |
 | `maxReason` (required) | `string` |  | Text shown when increment is unavailable. |
 | `minReason` (required) | `string` |  | Text shown when decrement is unavailable. |
-| `onChange` (required) | `(value: Value) => void` |  |  |
-| `options` (required) | `readonly TierOption<Value>[]` |  |  |
-| `value` (required) | `Value` |  |  |
+| `onChange` (required) | `(value: Value) => void` |  | Receive changes from the tier stepper; use it to update controlled application state. |
+| `options` (required) | `readonly TierOption<Value>[]` |  | Options rendered by the tier stepper; provide them when configuring its content. |
+| `value` (required) | `Value` |  | Controlled value displayed by the tier stepper; provide it when the application owns the current value. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `description` | `string` |  | Supporting text, such as `was Medium · Changed`, read with the spinbutton. |
-| `isDisabled` | `boolean` | `false` |  |
+| `isDisabled` | `boolean` | `false` | Disable interaction with the tier stepper; use it when the action is unavailable. |
 | `size` | `"lg"` | `"lg"` | The decision-page control size. |
 
 ## Examples
 
 ### Estimate size
+
+Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate.
 
 ```tsx
 <TierStepper label="Size" size="lg" options={sizeTiers} value={size} onChange={setSize}
@@ -51,9 +53,9 @@ An ordered, labelled tier control with a single keyboard stop.
 
 ## Tokens
 
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
-- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
@@ -73,7 +75,8 @@ An ordered, labelled tier control with a single keyboard stop.
   "type": "object",
   "properties": {
     "label": {
-      "type": "string"
+      "type": "string",
+      "description": "Accessible name for the tier stepper; provide it when the control needs a clear label."
     },
     "options": {
       "type": "array",
@@ -99,7 +102,8 @@ An ordered, labelled tier control with a single keyboard stop.
           "label"
         ],
         "additionalProperties": false
-      }
+      },
+      "description": "Options rendered by the tier stepper; provide them when configuring its content."
     },
     "value": {
       "anyOf": [
@@ -109,7 +113,8 @@ An ordered, labelled tier control with a single keyboard stop.
         {
           "type": "number"
         }
-      ]
+      ],
+      "description": "Controlled value displayed by the tier stepper; provide it when the application owns the current value."
     },
     "minReason": {
       "type": "string",
@@ -131,6 +136,7 @@ An ordered, labelled tier control with a single keyboard stop.
     },
     "isDisabled": {
       "type": "boolean",
+      "description": "Disable interaction with the tier stepper; use it when the action is unavailable.",
       "default": false
     },
     "className": {
@@ -171,7 +177,7 @@ An ordered, labelled tier control with a single keyboard stop.
 
 ## Candidates
 
-- `tier-stepper/estimate-size` — Estimate size (documented: Prop options is not a literal or binding.)
+- `tier-stepper/estimate-size` — Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate. (documented: Prop options is not a literal or binding.)
 
 ## Unsupported props
 

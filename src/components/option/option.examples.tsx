@@ -93,6 +93,7 @@ export const { meta, examples } = defineExamples(
       </div>
     ),
     component: "Option",
+    keyboard: ["This data model has no keyboard handler; the owning picker handles option navigation and selection."],
     category: "data-display",
     status: "stable",
     description: "One semantic option model and renderer for labels, leading visuals, descriptions, shortcuts and selection across Kit controls.",

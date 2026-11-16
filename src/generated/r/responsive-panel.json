@@ -8,7 +8,8 @@
     "@revido-llc/kit"
   ],
   "registryDependencies": [
-    "sheet"
+    "sheet",
+    "chat-composer-shell"
   ],
   "files": [
     {

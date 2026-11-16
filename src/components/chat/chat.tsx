@@ -58,12 +58,15 @@ export interface ChatBubbleProps extends Omit<HTMLAttributes<HTMLElement>, "chil
   ref?: Ref<HTMLElement>;
   /** Stable identity shared with ChatThread.messageIds and quoted replies. */
   messageId: string;
+  /** Sender name shown by chat bubble; provide it when a message needs attribution. */
   sender: string;
   /** Time formatted by the consumer in the thread locale/timezone, e.g. 17:57. */
   time: string;
   /** Machine-readable ISO timestamp for the time element. */
   dateTime?: string;
+  /** Incoming or outgoing alignment for chat bubble; set it from the message author. */
   direction: "in" | "out";
+  /** Grouping position of chat bubble; set it for the first, middle or last bubble in a sender run. */
   position?: ChatBubblePosition;
   /** Plain text: preserves line breaks and safely linkifies HTTP(S) URLs. */
   text?: string;
@@ -75,8 +78,11 @@ export interface ChatBubbleProps extends Omit<HTMLAttributes<HTMLElement>, "chil
   tone?: "primary" | "success" | "neutral";
   /** One inset accent for the currently relevant message; never adds a second border. */
   accent?: boolean;
+  /** Content above the body of chat bubble; provide it when the message needs a heading or context. */
   header?: ReactNode;
+  /** Content below the body of chat bubble; provide it for timestamps or actions. */
   footer?: ReactNode;
+  /** Media attachment type shown by chat bubble; provide it when the message includes an attachment. */
   media?: ReactNode;
   /** Consumer clears this after a quoted-message jump to replay the flash. */
   highlighted?: boolean;
@@ -84,15 +90,23 @@ export interface ChatBubbleProps extends Omit<HTMLAttributes<HTMLElement>, "chil
   selected?: boolean;
   /** Fallback callback for reaction chips without their own onPress. */
   onReactionClick?: (reaction: ChatReaction) => void;
+  /** Current status shown by chat bubble; provide it when users need to see the item lifecycle. */
   status?: ChatDeliveryStatus;
+  /** Mark chat bubble as edited; enable it after a message revision. */
   edited?: boolean;
+  /** Handle retry from the chat bubble; provide it when the application needs to respond to that interaction. */
   onRetry?: () => void;
+  /** Quoted message preview in chat bubble; provide it when the message replies to another item. */
   quote?: ChatQuote;
+  /** Handle quote Click from the chat bubble; provide it when the application needs to respond to that interaction. */
   onQuoteClick?: (messageId: string) => void;
+  /** Reaction data shown by chat bubble; provide it when users have reacted to the message. */
   reactions?: readonly ChatReaction[];
   /** At most four images per bubble; documents and player slots follow the grid. */
   attachments?: readonly ChatAttachment[];
+  /** Show the deleted-message treatment in chat bubble; enable it when content has been removed. */
   deleted?: boolean;
+  /** Fallback content for an unsupported message in chat bubble; provide it when the message format cannot be rendered. */
   unsupported?: boolean;
   /** Reply/react/copy/menu controls. Positioned outside the bubble, never changes layout; name icon-only controls. */
   actions?: ReactNode;
@@ -191,8 +205,11 @@ export function ChatBubble({ messageId, sender, time, dateTime, direction, posit
 
 export interface ChatMessageGroupProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>;
+  /** Incoming or outgoing alignment for chat message group; set it from the message author. */
   direction: "in" | "out";
+  /** Sender name shown by chat message group; provide it when a message needs attribution. */
   sender: string;
+  /** Sender avatar URL in chat message group; provide it when a sender image is available. */
   avatarSrc?: string;
   /** Hide avatar and sender for 1:1 threads; article names remain available to assistive technology. @default true */
   showSender?: boolean;
@@ -220,7 +237,9 @@ export function ChatDaySeparator({ children, className, ref, ...props }: Compone
   return <div {...props} ref={ref} data-slot="chat-day-separator" className={cn("pointer-events-none sticky top-0 z-sticky flex justify-center py-1.5", className)}><Badge size="sm" className="border-border-subtle bg-background-raised px-3 text-foreground-secondary shadow-card">{children}</Badge></div>;
 }
 /** Unread boundary. Count is a snapshot from the consumer's read cursor, independent of scrolling. */
-export function ChatUnreadDivider({ count, className, children, ref, ...props }: ComponentProps<"div"> & { count: number }) {
+export function ChatUnreadDivider({ count, className, children, ref, ...props }: ComponentProps<"div"> & {
+  /** Numeric total shown by chat unread divider; provide it when users need the size of the associated set. */
+  count: number }) {
   const t = useKitMessages();
   const label = count === 1 ? t("1 new message") : t("{count} new messages", { count });
   return <div {...props} ref={ref} data-slot="chat-unread-divider" role="separator" aria-label={props["aria-label"] ?? label} className={cn("flex items-center gap-3 py-3 text-xs font-medium text-primary-text before:h-px before:flex-1 before:bg-primary/25 after:h-px after:flex-1 after:bg-primary/25", className)}>{children ?? label}</div>;
@@ -232,8 +251,11 @@ export function ChatSystemNotice({ children, className, ref, ...props }: Compone
 export interface ChatComposerShellProps extends Omit<ComponentProps<"div">, "children"> {
   /** Reply/edit preview above the composer controls. */
   top?: ReactNode;
+  /** Content placed before the main label in chat composer shell; use it for an icon, avatar or other identifier. */
   leading?: ReactNode;
+  /** Editor node placed in chat composer shell; provide it when composing a new message. */
   editor: ReactNode;
+  /** Content placed after the main label in chat composer shell; use it for metadata or a secondary control. */
   trailing?: ReactNode;
 }
 /** Sticky, safe-area-aware composer layout. Owns no draft/send behavior; supply accessible attach/editor/send controls. */

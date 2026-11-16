@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kanban-column",
+  "type": "registry:ui",
+  "title": "KanbanColumn",
+  "description": "A status lane with a labelled header and independently scrolling body.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "page",
+    "status-icon",
+    "tooltip",
+    "card"
+  ],
+  "files": [
+    {
+      "path": "components/kanban-column.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/kanban-column\nimport { KanbanColumn, Page, KanbanBoard, WorkItemKanbanCard } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Page bleed fill>\n      <KanbanBoard aria-label=\"Project delivery\">\n        <KanbanColumn name=\"Todo\" count={items.length} addAction={{ label: \"Add to Todo\", onPress: addItem }}>\n          {items.map(item => <WorkItemKanbanCard key={item.id} title={item.name} />)}\n        </KanbanColumn>\n      </KanbanBoard>\n    </Page>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "stable",
+    "docs": "/design/components/kanban-column",
+    "import": "import { KanbanColumn } from \"@revido-llc/kit\";"
+  }
+}

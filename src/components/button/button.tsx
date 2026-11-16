@@ -25,6 +25,7 @@ export const buttonVariants = cva(
   ],
   {
     variants: {
+      /** Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions. */
       variant: {
         primary: "bg-primary text-primary-foreground hover:bg-primary-hover pressed:bg-primary-hover pressed:brightness-90",
         secondary: "bg-secondary text-secondary-foreground hover:bg-background-active",
@@ -34,6 +35,7 @@ export const buttonVariants = cva(
         danger: "bg-destructive-subtle text-destructive hover:bg-destructive/20",
         link: "h-auto rounded-none px-0 text-primary-text underline-offset-4 hover:underline",
       },
+      /** Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. */
       size: {
         xs: "h-(--size-step-6) px-2.5 text-xs",
         sm: `${controlHeight.sm} px-3 text-xs ${controlIconSize.sm}`,

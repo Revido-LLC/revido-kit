@@ -103,6 +103,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "With panels",
+      description: "Shows with panels with Tabs. Use it for up to ~7 primary sections; the rest go in More.",
       render: () => (
         <Tabs defaultSelectedKey="overview">
           <TabList aria-label="Deal">

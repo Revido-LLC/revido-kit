@@ -77,6 +77,7 @@ export const { meta, examples } = defineExamples(
     { name: "Icon beside first line", description: "A two-line row keeps its leading icon beside the title.", render: () => <ListView aria-label="Projects" className="max-w-sm"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>, code: '<ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>' },
     {
       name: "With property slots",
+      description: "Shows with property slots with ListView. Use it for issue / task / lead lists with inline status and assignee.",
       render: () => <BasicDemo />,
       code: `<ListView aria-label="Tasks" items={tasks} selectionMode="single">
   {(item) => (
@@ -90,6 +91,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Grouped",
+      description: "Shows grouped with ListView. Use it for issue / task / lead lists with inline status and assignee.",
       render: () => (
         <div className="flex w-full max-w-lg flex-col gap-3">
           <ListRowGroup label="In progress" count={1} />

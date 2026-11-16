@@ -9,6 +9,7 @@ export const cardVariants = cva(
   `flex flex-col rounded-card border border-border ${surfaceTier.raised} text-card-foreground shadow-card`,
   {
     variants: {
+      /** Surface interaction treatment; use interactive when the card contains or opens a link or button. */
       variant: {
         default: "",
         interactive:

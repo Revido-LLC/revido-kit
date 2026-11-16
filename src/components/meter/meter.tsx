@@ -40,7 +40,9 @@ export interface MeterMark {
 /** Known progress on a positive scale, with optional named segments and supporting context. */
 export interface MeterProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   ref?: Ref<HTMLDivElement>;
+  /** Accessible name for the meter; provide it when the control needs a clear label. */
   label: string;
+  /** Controlled value displayed by the meter; provide it when the application owns the current value. */
   value: number;
   /**
    * Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to
@@ -74,10 +76,13 @@ export interface MeterProps extends Omit<HTMLAttributes<HTMLDivElement>, "childr
   valueOfLabel?: (value: string, total: string) => string;
   /** Summary shared by the visible header and assistive technology. */
   valueText?: string;
+  /** Segments rendered by the meter; provide them when configuring its content. */
   segments?: readonly MeterSegment[];
   /** Show a neutral-text legend with token swatches. @default true */
   showLegend?: boolean;
+  /** Secondary details displayed by meter; provide them when the main text needs more context. */
   details?: ReactNode;
+  /** Content placed after the main label in meter; use it for metadata or a secondary control. */
   trailing?: ReactNode;
   /** Fill thickness: sm = 4px, md = 8px. Hover targets remain 16px tall. @default "md" */
   size?: "sm" | "md";

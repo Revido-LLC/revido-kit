@@ -1,0 +1,133 @@
+# StatCardAction
+
+> Compact ghost button for a StatCard footer.
+
+- Status: **stable**
+- Category: Data display
+- Import: `import { StatCardAction } from "@revido-llc/kit";`
+- Live docs: /design/components/stat-card-action
+
+Compact ghost button for a StatCard footer. Uses the same pill chrome as
+`Button variant="ghost" size="xs"` so it reads as a control, not body text.
+Prefer this over `Button variant="link"` inside metric cards.
+
+## When to use
+
+- Use StatCardAction in StatCard.
+
+## When not to use
+
+- Use StatCard for the full pattern.
+
+## Keyboard
+
+- The metric card itself is not a focus stop. Tab reaches StatCardAction when present; Enter or Space activates its button, and Enter follows its link.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` (required) | `ReactNode` |  | Content rendered inside the stat card action; provide it when composing its body or slots. |
+| `aria-label` | `string` |  | Accessible name for the stat card action; provide it when the control needs a clear label. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `href` | `string` |  | Navigate through the Kit router when set. |
+| `isDisabled` | `boolean` |  | Disable interaction with the stat card action; use it when the action is unavailable. |
+| `onPress` | `(() => void)` |  | In-app press handler (filter, switch tab, open a related list). |
+
+## Examples
+
+### Aligned footer actions
+
+Shows StatCardAction in the StatCard pattern. Use it when composing that part of StatCard.
+
+```tsx
+<StatCard
+  label="Receivables"
+  value="$73.5k"
+  detail="12 open"
+  action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}
+/>
+```
+
+## Tokens
+
+- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--radius-card` — Cards and panels. (0.5rem)
+- `--shadow-card` — Card elevation. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark none)
+
+## Related
+
+- [Card](/design/components/card.md)
+- [PageSummary](/design/components/page-summary.md)
+- [Badge](/design/components/badge.md)
+- [Button](/design/components/button.md)
+- [StatCardAction](/design/components/stat-card-action.md)
+
+## Agent readiness
+
+- Readiness: **documented**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node",
+      "description": "Content rendered inside the stat card action; provide it when composing its body or slots."
+    },
+    "href": {
+      "type": "string",
+      "description": "Navigate through the Kit router when set."
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "description": "Disable interaction with the stat card action; use it when the action is unavailable."
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "patternProperties": {
+    "^aria-(label)$": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "children"
+  ]
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onPress",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  }
+]
+```
+
+## Candidates
+
+- `stat-card-action/metrics-row#pipeline` — Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines. (documented: Parent example does not contain StatCardAction.)
+
+## Unsupported props
+
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.

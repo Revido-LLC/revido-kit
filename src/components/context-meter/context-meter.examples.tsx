@@ -3,7 +3,8 @@ import { ContextMeter } from "./context-meter";
 
 export const { meta, examples } = defineExamples(
   {
-    component: "ContextMeter", category: "data-display", status: "beta",
+    component: "ContextMeter",
+    keyboard: ["The meter adds no keyboard action; its labelled value is exposed to assistive technology."], category: "data-display", status: "beta",
     description: "A small, labelled gauge for conversation context usage with warning and danger thresholds.",
     whenToUse: ["Show remaining context beside a chat model choice."],
     whenNotToUse: ["A full progress summary is needed; use Meter."],

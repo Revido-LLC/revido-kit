@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu",
+  "type": "registry:ui",
+  "title": "ContextMenu",
+  "description": "A `Menu` opened at the pointer by right-click.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "button",
+    "command",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "components/context-menu.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/context-menu\nimport { ContextMenu, MenuItem } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    const menu = useContextMenu();\n    <div {...menu.triggerProps}>…</div>\n    <ContextMenu {...menu.menuProps} onAction={run}>\n      <MenuItem id=\"open\">Open</MenuItem>\n    </ContextMenu>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "stable",
+    "docs": "/design/components/context-menu",
+    "import": "import { ContextMenu } from \"@revido-llc/kit\";"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-tile",
+  "type": "registry:ui",
+  "title": "IconTile",
+  "description": "A tinted Lucide marker for empty states, settings, notifications and entities.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "button",
+    "empty-state",
+    "status-icon"
+  ],
+  "files": [
+    {
+      "path": "components/icon-tile.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/icon-tile\nimport { IconTile } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <IconTile as={Inbox} tone=\"primary\" />\n    <IconTile as={Check} tone=\"success\" shape=\"circle\" variant=\"solid\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/icon-tile",
+    "import": "import { IconTile } from \"@revido-llc/kit\";"
+  }
+}

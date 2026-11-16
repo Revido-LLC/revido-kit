@@ -70,9 +70,13 @@ function previousDayKey(key: string) {
 
 /** Shared activity row for Timeline and interleaved RecordCommentStream events; use as="div" outside a list. */
 export function TimelineItem({ event, as: Element = "li", now = new Date(), density = "compact", timeZone, timeFormat = "relative", timeUnavailableLabel: timeUnavailableLabelMessageOverride }: {
+  /** Timeline event rendered by timeline item; provide it when showing activity history. */
   event: TimelineEvent;
+  /** Element type rendered by timeline item; choose it when semantic HTML needs a different tag. */
   as?: "li" | "div";
+  /** Reference time used by timeline item for relative labels; provide it for deterministic rendering or tests. */
   now?: Date;
+  /** Row spacing for the timeline item; use compact in dense lists and default or comfortable where space allows. */
   density?: "default" | "compact";
   /** IANA zone for the absolute and time-of-day text. @default the browser zone @throws RangeError for an unknown zone: there is no silent fallback. */
   timeZone?: string;
@@ -107,14 +111,19 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
 
 /** A compact activity list grouped by day. Use for event history; editable conversations belong in RecordCommentStream. */
 export function Timeline({ items, now = new Date(), limit = 5, density = "compact", timeZone, timeFormat = "relative", "aria-label": labelMessageOverride, earlierLabel: earlierLabelMessageOverride, showMoreLabel = (hidden) => `Show ${hidden} more`, showLessLabel: showLessLabelMessageOverride, timeUnavailableLabel, className }: {
+  /** Items rendered by the timeline; provide them when configuring its content. */
   items: readonly TimelineEvent[];
+  /** Reference time used by timeline for relative labels; provide it for deterministic rendering or tests. */
   now?: Date;
+  /** Maximum events shown by timeline; set it when older activity should be collapsed. */
   limit?: number;
+  /** Row spacing for the timeline; use compact in dense lists and default or comfortable where space allows. */
   density?: "default" | "compact";
   /** IANA zone for day groups, "Today"/"Yesterday" (named in the Kit locale) and absolute times. @default the browser zone @throws RangeError for an unknown zone: there is no silent fallback. */
   timeZone?: string;
   /** "relative" ("3 hours ago") or "time" (time of day; the day heading already carries the date, for histories reviewed after the fact). @default "relative" */
   timeFormat?: "relative" | "time";
+  /** Accessible name for the timeline; provide it when the control needs a clear label. */
   "aria-label"?: string;
   /** Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs. @default "Earlier" */
   earlierLabel?: string;

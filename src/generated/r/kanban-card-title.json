@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kanban-card-title",
+  "type": "registry:ui",
+  "title": "KanbanCardTitle",
+  "description": "Card title: body text, clamped to two lines.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "page",
+    "status-icon",
+    "tooltip",
+    "card"
+  ],
+  "files": [
+    {
+      "path": "components/kanban-card-title.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/kanban-card-title\nimport { KanbanCardTitle, KanbanCard } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <KanbanCard isSelected={selected} isDragging={isDragging} setNodeRef={setNodeRef} tabIndex={0}>\n      <KanbanCardTitle>Client portal</KanbanCardTitle>\n    </KanbanCard>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "stable",
+    "docs": "/design/components/kanban-card-title",
+    "import": "import { KanbanCardTitle } from \"@revido-llc/kit\";"
+  }
+}

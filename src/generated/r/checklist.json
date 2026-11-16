@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checklist",
+  "type": "registry:ui",
+  "title": "Checklist",
+  "description": "Readiness in a Callout.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "button",
+    "record-drawer",
+    "alert-dialog",
+    "toaster"
+  ],
+  "files": [
+    {
+      "path": "components/checklist.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/checklist\nimport { Checklist, Callout, ChecklistProgress } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Callout tone=\"warning\" collapsible defaultExpanded={false} title=\"Ready for QA Review — 2 to go\" summary={<ChecklistProgress {...getChecklistSummary(requirements)} />}>\n      <Checklist items={requirements} grouped />\n    </Callout>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "feedback",
+    "status": "stable",
+    "docs": "/design/components/checklist",
+    "import": "import { Checklist } from \"@revido-llc/kit\";"
+  }
+}

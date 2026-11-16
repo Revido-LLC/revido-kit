@@ -9,7 +9,21 @@ import { RecordDrawer, type RecordAction } from "../record-drawer/record-drawer"
 import { recordKey, recordTypeLabel, type RecordDetailResult, type RecordRef, type RecordSummary } from "./types";
 import { RecordRow } from "./record-row";
 import { useRecordHistory } from "./use-record-history";
-export interface RecordPeekProps { summary: RecordSummary | null; onClose: () => void; loadDetail: (ref: RecordRef) => Promise<RecordDetailResult>; onOpenPage?: (summary: RecordSummary) => void; onAskRev?: (summary: RecordSummary) => void; returnToWorkspace?: { title: string; onBack: () => void }; onOpenWorkspaceIssue?: (summary: RecordSummary, back: () => void) => boolean }
+export interface RecordPeekProps {
+  /** Summary data rendered by record peek; provide it when the record has been loaded. */
+  summary: RecordSummary | null;
+  /** Handle close from the record peek; provide it when the application needs to respond to that interaction. */
+  onClose: () => void;
+  /** Asynchronous loader for a record detail; provide it when record peek opens a record preview. */
+  loadDetail: (ref: RecordRef) => Promise<RecordDetailResult>;
+  /** Handle open Page from the record peek; provide it when the application needs to respond to that interaction. */
+  onOpenPage?: (summary: RecordSummary) => void;
+  /** Handle ask Rev from the record peek; provide it when the application needs to respond to that interaction. */
+  onAskRev?: (summary: RecordSummary) => void;
+  /** Workspace return action for record peek; provide it when a peek temporarily replaces an editable drawer. */
+  returnToWorkspace?: { title: string; onBack: () => void };
+  /** Handle open Workspace Issue from the record peek; provide it when the application needs to respond to that interaction. */
+  onOpenWorkspaceIssue?: (summary: RecordSummary, back: () => void) => boolean }
 /** Read-only record panel on RecordDrawer; host drawer handover uses returnToWorkspace. */
 export function RecordPeek({ summary, onClose, loadDetail, onOpenPage, onAskRev, returnToWorkspace, onOpenWorkspaceIssue }: RecordPeekProps) {
   const t = useKitMessages();

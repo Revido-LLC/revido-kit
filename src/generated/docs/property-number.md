@@ -31,21 +31,23 @@ clearing the input returns null. Use text input for IDs and phone numbers.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` (required) | `string` |  |  |
-| `onChange` (required) | `(value: number \| null) => void` |  |  |
-| `value` (required) | `number \| null` |  |  |
-| `isDisabled` | `boolean` |  |  |
+| `label` (required) | `string` |  | Accessible name for the property number; provide it when the control needs a clear label. |
+| `onChange` (required) | `(value: number \| null) => void` |  | Receive changes from the property number; use it to update controlled application state. |
+| `value` (required) | `number \| null` |  | Controlled value displayed by the property number; provide it when the application owns the current value. |
+| `isDisabled` | `boolean` |  | Disable interaction with the property number; use it when the action is unavailable. |
 | `locale` | `string` |  | Defaults to the locale supplied by KitProvider. |
-| `max` | `number` |  |  |
-| `min` | `number` |  |  |
-| `size` | `ControlSize` | `"sm"` |  |
-| `step` | `number` |  |  |
-| `suffix` | `string` |  |  |
-| `variant` | `ControlVariant` |  |  |
+| `max` | `number` |  | Upper allowed value for property number; set it when the domain has a maximum. |
+| `min` | `number` |  | Lower allowed value for property number; set it when the domain has a minimum. |
+| `size` | `ControlSize` | `"sm"` | Control size for the property number; choose a compact size in dense layouts or a larger size for touch targets. |
+| `step` | `number` |  | Increment used by property number controls; set it to match the value precision. |
+| `suffix` | `string` |  | Unit or symbol after the number in property number; provide it when values have a unit. |
+| `variant` | `ControlVariant` |  | Visual treatment for the property number; choose the variant that matches its context and emphasis. |
 
 ## Examples
 
 ### Suffix and bounds
+
+Shows suffix and bounds with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.
 
 ```tsx
 "use client";
@@ -64,6 +66,8 @@ export default function Example() {
 ```
 
 ### Decimal comma
+
+Shows decimal comma with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.
 
 ```tsx
 "use client";
@@ -103,6 +107,8 @@ export default function Example() {
 
 ### Property icon in the label
 
+Shows property icon in the label with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.
+
 ```tsx
 "use client";
 import { useState } from "react";
@@ -122,6 +128,8 @@ export default function Example() {
 ```
 
 ### Disabled
+
+Shows disabled with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.
 
 ```tsx
 "use client";
@@ -155,8 +163,8 @@ export default function PropertyAnatomy() {
 ## Tokens
 
 - `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control-compact` — Compact control height (toolbars, dense tables). (1.75rem)
@@ -179,7 +187,8 @@ export default function PropertyAnatomy() {
   "type": "object",
   "properties": {
     "label": {
-      "type": "string"
+      "type": "string",
+      "description": "Accessible name for the property number; provide it when the control needs a clear label."
     },
     "value": {
       "anyOf": [
@@ -189,22 +198,28 @@ export default function PropertyAnatomy() {
         {
           "type": "null"
         }
-      ]
+      ],
+      "description": "Controlled value displayed by the property number; provide it when the application owns the current value."
     },
     "suffix": {
-      "type": "string"
+      "type": "string",
+      "description": "Unit or symbol after the number in property number; provide it when values have a unit."
     },
     "min": {
-      "type": "number"
+      "type": "number",
+      "description": "Lower allowed value for property number; set it when the domain has a minimum."
     },
     "max": {
-      "type": "number"
+      "type": "number",
+      "description": "Upper allowed value for property number; set it when the domain has a maximum."
     },
     "step": {
-      "type": "number"
+      "type": "number",
+      "description": "Increment used by property number controls; set it to match the value precision."
     },
     "isDisabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Disable interaction with the property number; use it when the action is unavailable."
     },
     "size": {
       "type": "string",
@@ -214,6 +229,7 @@ export default function PropertyAnatomy() {
         "lg",
         "compact"
       ],
+      "description": "Control size for the property number; choose a compact size in dense layouts or a larger size for touch targets.",
       "default": "sm"
     },
     "variant": {
@@ -222,7 +238,8 @@ export default function PropertyAnatomy() {
         "default",
         "subtle",
         "ghost"
-      ]
+      ],
+      "description": "Visual treatment for the property number; choose the variant that matches its context and emphasis."
     },
     "locale": {
       "type": "string",

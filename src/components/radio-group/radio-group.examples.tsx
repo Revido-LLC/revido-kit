@@ -47,6 +47,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Basic",
+      description: "Shows a basic RadioGroup configuration. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       render: () => (
         <RadioGroup label="Billing" defaultValue="hourly">
           <Radio value="hourly">Hourly</Radio>
@@ -63,6 +64,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "With descriptions",
+      description: "Shows with descriptions with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       render: () => (
         <RadioGroup label="Rule type" defaultValue="any">
           <Radio value="any" description="The parent moves when one child reaches the status.">
@@ -77,6 +79,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Horizontal",
+      description: "Shows horizontal with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       render: () => (
         <RadioGroup label="Size" orientation="horizontal" defaultValue="m">
           <Radio value="s">Small</Radio>

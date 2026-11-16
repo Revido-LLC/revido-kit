@@ -84,6 +84,7 @@ const SIZES = {
 export type DialogSize = keyof typeof SIZES;
 
 export interface DialogProps {
+  /** Content rendered inside the dialog; provide it when composing its body or slots. */
   children?: ReactNode | ((opts: DialogRenderProps) => ReactNode);
   /** Max width: sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding). */
   size?: DialogSize;
@@ -97,7 +98,9 @@ export interface DialogProps {
   isKeyboardDismissDisabled?: boolean;
   /** Controlled open state (only when not inside a `DialogTrigger`). */
   isOpen?: boolean;
+  /** Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes. */
   defaultOpen?: boolean;
+  /** Receive open changes from the dialog; use it to synchronize controlled state. */
   onOpenChange?: (isOpen: boolean) => void;
   /** Accessible name when the dialog has no `DialogTitle`. */
   "aria-label"?: string;

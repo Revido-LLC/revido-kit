@@ -4,7 +4,9 @@ import { Card } from "../card/card";
 
 /** Reusable project summary with optional status, context and a prominent metric. */
 export interface ProjectCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
+  /** Visible title of the project card; provide it when the item needs a named heading. */
   title: ReactNode;
+  /** Secondary line beneath the title in project card; provide it when a project needs context. */
   subtitle?: ReactNode;
   /** A Badge or another concise status indicator, when explicitly known. */
   status?: ReactNode;

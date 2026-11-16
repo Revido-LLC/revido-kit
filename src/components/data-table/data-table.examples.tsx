@@ -181,6 +181,7 @@ const columns = helper.columns([
     },
     {
       name: "Selectable",
+      description: "Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data.",
       render: () => <SelectableDemo />,
       code: `<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />`,
     },

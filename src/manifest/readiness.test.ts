@@ -6,6 +6,9 @@ import { manifest } from "./index";
 import type { JSONSchema7 } from "./types";
 import { READINESS_GAPS } from "./readiness-gaps";
 import { blockedPropReason } from "./prop-policy";
+import type { Registry } from "../../scripts/build-docs";
+
+const registry = JSON.parse(readFileSync(new URL("../generated/registry.json", import.meta.url), "utf8")) as Registry;
 
 /** Shrink only: existing infrastructure exports without a docs/examples page. */
 
@@ -95,6 +98,20 @@ describe("manifest readiness", () => {
         expect(schemaGaps(action.args, `${component.name}.${action.name}`)).toEqual([]);
         expect(action.describe.trim(), action.name).not.toBe("");
       }
+    }
+  });
+
+  it("only advertises declared, documented and composable agent actions", () => {
+    const byName = new Map(registry.components.map((entry) => [entry.component, entry]));
+    for (const component of manifest.components) {
+      if (component.readiness !== "agent-actionable") continue;
+      const docs = byName.get(component.name);
+      expect(docs, component.name).toBeDefined();
+      expect(docs!.keyboard.length, component.name).toBeGreaterThan(0);
+      expect(docs!.examples.every((example) => !!example.description?.trim()), component.name).toBe(true);
+      expect(docs!.props.filter((prop) => prop.source === "kit").every((prop) => !!prop.description?.trim()), component.name).toBe(true);
+      expect(component.candidates.some((candidate) => !candidate.unsupported), component.name).toBe(true);
+      expect((component.props.required ?? []).filter((key) => component.props.properties?.[key]?.["x-kit-unsupported"]), component.name).toEqual([]);
     }
   });
 });

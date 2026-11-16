@@ -26,30 +26,32 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `title` (required) | `ReactNode` |  |  |
+| `title` (required) | `ReactNode` |  | Visible title of the list row button; provide it when the item needs a named heading. |
 | `asChild` | `boolean` |  | Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. |
-| `data-slot` | `string` |  |  |
-| `density` | `"compact" \| "comfortable"` | `"compact"` |  |
-| `description` | `ReactNode` |  |  |
+| `data-slot` | `string` |  | Stable slot marker on list row button; set it only when integrating with Kit-owned slot styling. |
+| `density` | `"compact" \| "comfortable"` | `"compact"` | Row spacing for the list row button; use compact in dense lists and default or comfortable where space allows. |
+| `description` | `ReactNode` |  | Supporting description below the list row button title; provide it when the title needs context. |
 | `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
 | `href` | `string` |  | Navigate on press through the Kit router (client-side in Next via NextKitProvider). |
-| `leading` | `ReactNode` |  |  |
+| `leading` | `ReactNode` |  | Content placed before the main label in list row button; use it for an icon, avatar or other identifier. |
 | `loading` | `boolean` |  | Shows a spinner, keeps the width, and blocks presses. |
-| `meta` | `ReactNode` |  |  |
+| `meta` | `ReactNode` |  | Metadata shown by list row button; provide it when the row needs a date, owner or status. |
 | `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. |
 | `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
-| `selected` | `boolean` |  |  |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` |  |  |
-| `supporting` | `ReactNode` |  |  |
-| `trailing` | `ReactNode` |  |  |
-| `unread` | `boolean` |  |  |
-| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  |  |
+| `selected` | `boolean` |  | Whether list row button represents the current selection; set it from selection state. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` |  | Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. |
+| `supporting` | `ReactNode` |  | Supporting text in list row button; provide it when the primary label needs a second line. |
+| `trailing` | `ReactNode` |  | Content placed after the main label in list row button; use it for metadata or a secondary control. |
+| `unread` | `boolean` |  | Mark list row button as unread; set it when the item has not been seen. |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  | Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Message and document
+
+Shows message and document with ListRowButton. Use it to open a message, document, template or setting from a list.
 
 ```tsx
 <ListRowButton title="Customer enquiry" description={excerpt} meta={time} onPress={open} />
@@ -96,7 +98,8 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
         {
           "type": "null"
         }
-      ]
+      ],
+      "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions."
     },
     "size": {
       "anyOf": [
@@ -116,7 +119,8 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
         {
           "type": "null"
         }
-      ]
+      ],
+      "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
     },
     "asChild": {
       "type": "boolean",
@@ -135,25 +139,32 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
       "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
     },
     "data-slot": {
-      "type": "string"
+      "type": "string",
+      "description": "Stable slot marker on list row button; set it only when integrating with Kit-owned slot styling."
     },
     "title": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Visible title of the list row button; provide it when the item needs a named heading."
     },
     "description": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Supporting description below the list row button title; provide it when the title needs context."
     },
     "meta": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Metadata shown by list row button; provide it when the row needs a date, owner or status."
     },
     "leading": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Content placed before the main label in list row button; use it for an icon, avatar or other identifier."
     },
     "trailing": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Content placed after the main label in list row button; use it for metadata or a secondary control."
     },
     "supporting": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Supporting text in list row button; provide it when the primary label needs a second line."
     },
     "density": {
       "type": "string",
@@ -161,13 +172,16 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
         "compact",
         "comfortable"
       ],
+      "description": "Row spacing for the list row button; use compact in dense lists and default or comfortable where space allows.",
       "default": "compact"
     },
     "selected": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Whether list row button represents the current selection; set it from selection state."
     },
     "unread": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Mark list row button as unread; set it when the item has not been seen."
     },
     "className": {
       "type": "string",
@@ -247,7 +261,7 @@ An accessible list row opener with consistent wrapping and optional metadata. Se
 
 ## Candidates
 
-- `list-row-button/message-and-document` — Message and document (documented: Prop description is not a literal or binding.)
+- `list-row-button/message-and-document` — Shows message and document with ListRowButton. Use it to open a message, document, template or setting from a list. (documented: Prop description is not a literal or binding.)
 
 ## Unsupported props
 

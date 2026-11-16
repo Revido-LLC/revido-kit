@@ -40,6 +40,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Short trail",
+      description: "Shows short trail with Breadcrumbs. Use it for the 44px page top bar of nested pages (client → project → task).",
       render: () => <Breadcrumbs items={[TRAIL[3]!, TRAIL[4]!, TRAIL[5]!]} />,
       code: `<Breadcrumbs
   items={[

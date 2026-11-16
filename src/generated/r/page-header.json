@@ -8,6 +8,8 @@
     "@revido-llc/kit"
   ],
   "registryDependencies": [
+    "page-bar",
+    "sidebar-item",
     "badge",
     "menu",
     "conversation"

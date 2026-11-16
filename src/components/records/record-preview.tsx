@@ -9,15 +9,24 @@ import { recordContextLabel, recordTypeLabel, type RecordSummary, type RecordTyp
 export interface RecordPreviewProps {
   /** Existing record views may pass their complete summary. */
   summary?: RecordSummary;
+  /** Record or file type used by record preview; provide it so the correct preview and label can be chosen. */
   type?: RecordType;
+  /** Human-readable record ID shown by record preview; provide it when the record has an external reference. */
   displayId?: string;
+  /** Visible title of the record preview; provide it when the item needs a named heading. */
   title?: string;
+  /** Current status shown by record preview; provide it when users need to see the item lifecycle. */
   status?: { label: string; tone?: "neutral" | "success" | "warning" | "danger" | "info" };
+  /** Labelled record fields shown by record preview; provide them when the preview includes quick facts. */
   properties?: { label: string; value: ReactNode }[];
+  /** Navigation destination used by record preview; set it when the item should open a route or resource. */
   href?: string;
+  /** Show the record preview loading state; set it while data is being fetched. */
   loading?: boolean;
+  /** Failure message shown by record preview; provide it when loading the preview fails. */
   error?: string;
   className?: string;
+  /** Stable identifier for record preview; provide it when selection, linking or accessibility needs a persistent key. */
   id?: string;
 }
 

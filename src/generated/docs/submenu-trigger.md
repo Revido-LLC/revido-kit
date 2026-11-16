@@ -1,0 +1,108 @@
+# SubmenuTrigger
+
+> Nests a `Menu`: the first child is the `MenuItem` that opens it (a chevron is
+added automatically), the second the nested `Menu`.
+
+- Status: **stable**
+- Category: Overlays
+- Import: `import { SubmenuTrigger } from "@revido-llc/kit";`
+- Live docs: /design/components/submenu-trigger
+
+Nests a `Menu`: the first child is the `MenuItem` that opens it (a chevron is
+added automatically), the second the nested `Menu`.
+
+## When to use
+
+- Use SubmenuTrigger in Menu.
+
+## When not to use
+
+- Use Menu for the full pattern.
+
+## Keyboard
+
+- Enter / Space / ArrowDown on the trigger — open
+- ArrowUp / ArrowDown — move
+- ArrowRight — open submenu
+- Type a letter — jump to item
+- Enter — run
+- Escape — close
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` (required) | `ReactElement<unknown, JSXElementConstructor<any> \| string>[]` |  | The contents of the SubmenuTrigger. The first child should be an Item (the trigger) and the second child should be the Popover (for the submenu). |
+| `delay` | `number` | `200` | The delay time in milliseconds for the submenu to appear after hovering over the trigger. |
+
+## Examples
+
+### Row actions
+
+Shows SubmenuTrigger in the Menu pattern. Use it when composing that part of Menu.
+
+```tsx
+<MenuTrigger>
+  <Button variant="ghost" size="icon" aria-label="More actions"><Ellipsis /></Button>
+  <Menu onAction={(key) => run(key)}>
+    <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }} shortcut="E">Edit</MenuItem>
+    <SubmenuTrigger>
+      <MenuItem>Move to</MenuItem>
+      <Menu>…</Menu>
+    </SubmenuTrigger>
+    <MenuSeparator />
+    <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
+  </Menu>
+</MenuTrigger>
+```
+
+## Tokens
+
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `z-popover`
+
+## Related
+
+- [Button](/design/components/button.md)
+- [Command](/design/components/command.md)
+- [Popover](/design/components/popover.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "type": "array",
+      "items": {
+        "x-kit": "node"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "children"
+  ]
+}
+```
+
+## Candidates
+
+- `submenu-trigger/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

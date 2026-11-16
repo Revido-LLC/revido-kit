@@ -25,16 +25,18 @@ Review a prepared action beside its source. Container width, not device width, d
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `context` (required) | `ReactNode` |  |  |
-| `review` | `ReactNode` |  |  |
-| `selected` | `boolean` |  |  |
-| `summary` | `ReactNode` |  |  |
+| `context` (required) | `ReactNode` |  | Context column of review row; provide it when reviewers need the source of a change. |
+| `review` | `ReactNode` |  | Review content shown by review row; provide it for the proposed change being inspected. |
+| `selected` | `boolean` |  | Whether review row represents the current selection; set it from selection state. |
+| `summary` | `ReactNode` |  | Summary data rendered by review row; provide it when the record has been loaded. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Wide and narrow
+
+Shows wide and narrow with ReviewRow. Use it for review a prepared action alongside its source and values.
 
 ```tsx
 <ReviewRow context={source} summary={preparedContent} review={explicitAction} />
@@ -43,7 +45,7 @@ Review a prepared action beside its source. Container width, not device width, d
 ## Tokens
 
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
 
 ## Related
@@ -66,16 +68,20 @@ Review a prepared action beside its source. Container width, not device width, d
   "type": "object",
   "properties": {
     "context": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Context column of review row; provide it when reviewers need the source of a change."
     },
     "summary": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Summary data rendered by review row; provide it when the record has been loaded."
     },
     "review": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Review content shown by review row; provide it for the proposed change being inspected."
     },
     "selected": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Whether review row represents the current selection; set it from selection state."
     },
     "children": {
       "x-kit": "node"
@@ -98,7 +104,7 @@ Review a prepared action beside its source. Container width, not device width, d
 
 ## Candidates
 
-- `review-row/wide-and-narrow` — Wide and narrow (documented: Prop context is not a literal or binding.)
+- `review-row/wide-and-narrow` — Shows wide and narrow with ReviewRow. Use it for review a prepared action alongside its source and values. (documented: Prop context is not a literal or binding.)
 
 ## Unsupported props
 

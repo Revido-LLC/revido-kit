@@ -8,6 +8,7 @@ import { EmptyState } from "./empty-state";
 export const { meta, examples } = defineExamples(
   {
     component: "EmptyState",
+    keyboard: ["Tab focuses the optional action button; Enter or Space activates it. A disabled action stays focusable so its reason can be read."],
     category: "feedback",
     status: "stable",
     description: "Empty result: icon + one line + optional action for lists, boards and search.",

@@ -24,5 +24,6 @@ export const { meta, examples } = defineExamples({
   tokens: ["primary-text", "popover", "border", "ring"],
   related: ["HoverCard", "Sheet"],
 }, [
-  { name: "Cited reason", render: () => <CitationExample />, code: '<CitationMarker number={1} title="ACME-APP-7" passage="This feature took eight story points." onOpen={openSource} />' },
+  { name: "Cited reason",
+  description: "Shows cited reason with CitationMarker. Use it to show a numbered source beside a decision reason or agent contribution.", render: () => <CitationExample />, code: '<CitationMarker number={1} title="ACME-APP-7" passage="This feature took eight story points." onOpen={openSource} />' },
 ]);

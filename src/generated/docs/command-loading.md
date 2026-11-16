@@ -1,0 +1,109 @@
+# CommandLoading
+
+> Shown while results load (async search).
+
+- Status: **stable**
+- Category: Navigation
+- Import: `import { CommandLoading } from "@revido-llc/kit";`
+- Live docs: /design/components/command-loading
+
+Shown while results load (async search). Renders as a progressbar; put it in the list.
+
+## When to use
+
+- Use CommandLoading in Command.
+
+## When not to use
+
+- Use Command for the full pattern.
+
+## Keyboard
+
+- Type — filter (items also match their keywords)
+- ArrowUp / ArrowDown (or Ctrl+N / Ctrl+P) — move
+- Home / End — first / last item
+- Enter — run the highlighted item
+- Escape — close the dialog
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` |  | Accessible name for progress; defaults to the localized "Loading…" message. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### Your own filtering
+
+Shows CommandLoading in the Command pattern. Use it when composing that part of Command.
+
+```tsx
+<Command label="Search" shouldFilter={false}>
+  <CommandInput value={query} onValueChange={setQuery} placeholder="Search projects…" />
+  <CommandList>
+    {isLoading ? <CommandLoading>Searching…</CommandLoading> : null}
+    {!isLoading && <CommandEmpty>No projects match.</CommandEmpty>}
+    {results.map((p) => (
+      <CommandItem key={p.id} value={p.id} onSelect={() => open(p)}>{p.name}</CommandItem>
+    ))}
+  </CommandList>
+</Command>
+```
+
+## Tokens
+
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
+- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+
+## Related
+
+- [Menu](/design/components/menu.md)
+- [Dialog](/design/components/dialog.md)
+- [ComboBox](/design/components/combo-box.md)
+- [Kbd](/design/components/kbd.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "description": "Accessible name for progress; defaults to the localized \"Loading…\" message."
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `command-loading/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

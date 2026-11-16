@@ -27,7 +27,9 @@ export interface ColorPickerProps {
   className?: string;
   /** Disables the swatch trigger. */
   isDisabled?: boolean;
+  /** Control size for the color picker; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: ControlSize;
+  /** Visual treatment for the color picker; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
   /** Called when the popover opens or closes, for example to return focus to the content being edited. */
   onOpenChange?: (isOpen: boolean) => void;

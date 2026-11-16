@@ -25,6 +25,10 @@ empty results — show the empty/error state instead.
 - Inside buttons — Button `loading` shows a spinner.
 - Errors or empty results — show the error or empty state.
 
+## Keyboard
+
+- The loading placeholder adds no focus stop or keyboard action.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -49,6 +53,8 @@ Match the row height (36px) and the avatar/title layout of the real list.
 
 ### Card
 
+Shows card with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.
+
 ```tsx
 <Skeleton variant="card" />
 ```
@@ -62,6 +68,8 @@ A shared header and four cells per row. DataTable loading retains the real colum
 ```
 
 ### Stat
+
+Shows stat with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.
 
 ```tsx
 <Skeleton variant="stat" />
@@ -131,9 +139,9 @@ A shared header and four cells per row. DataTable loading retains the real colum
 
 ## Candidates
 
-- `skeleton/card` — Card
+- `skeleton/card` — Shows card with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.
 - `skeleton/table-rows` — A shared header and four cells per row. DataTable loading retains the real column geometry.
-- `skeleton/stat` — Stat
+- `skeleton/stat` — Shows stat with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.
 
 ## Unsupported props
 

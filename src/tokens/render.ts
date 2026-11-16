@@ -147,8 +147,18 @@ export function renderTokensJson(theme: ThemeInput = revidoTheme, transform: Col
       },
     };
   }
-  const scales = Object.fromEntries(scaleEntries(theme).map(({ name, value }) => [name, transform(value)]));
-  return `${JSON.stringify({ $description: `Revido Kit tokens — theme "${theme.name}". Generated; do not edit.`, ...root, scales }, null, 2)}\n`;
+  for (const { name, value } of scaleEntries(theme)) {
+    const [family, step] = name.split("-");
+    const color = root.color as Record<string, Record<string, unknown>>;
+    const ramp = color[family!] ??= {};
+    ramp[step!] = {
+      $type: "color",
+      $value: transform(value),
+      $description: `${family === "gray" ? "Neutral" : family === "brand" ? "Brand accent" : `${family} feedback`} ramp step ${step}; a raw lightness and chroma reference. Use semantic colour tokens in components instead of this primitive.`,
+      $extensions: { "dev.revido.kit": { cssVar: `--${name}` } },
+    };
+  }
+  return `${JSON.stringify({ $description: `Revido Kit tokens — theme "${theme.name}". Generated; do not edit.`, ...root }, null, 2)}\n`;
 }
 
 /** Hex values for email clients (no CSS variables or OKLCH support). */

@@ -26,17 +26,17 @@ Prepared message presentation. Consumers own provenance, pricing, drafts and eve
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `text` (required) | `string` |  |  |
-| `actions` | `ReactNode` |  |  |
-| `density` | `"compact" \| "comfortable"` | `"comfortable"` |  |
-| `details` | `ReactNode` |  |  |
-| `heading` | `ReactNode` |  |  |
-| `isDisabled` | `boolean` |  |  |
-| `notice` | `ReactNode` |  |  |
-| `onOpen` | `(() => void)` |  |  |
-| `openLabel` | `string` |  |  |
+| `text` (required) | `string` |  | Text rendered by message preview; provide it when showing the message or preview content. |
+| `actions` | `ReactNode` |  | Action controls shown by message preview; provide them when the preview offers available operations. |
+| `density` | `"compact" \| "comfortable"` | `"comfortable"` | Row spacing for the message preview; use compact in dense lists and default or comfortable where space allows. |
+| `details` | `ReactNode` |  | Secondary details displayed by message preview; provide them when the main text needs more context. |
+| `heading` | `ReactNode` |  | Heading shown by message preview; provide it when the preview needs a named section. |
+| `isDisabled` | `boolean` |  | Disable interaction with the message preview; use it when the action is unavailable. |
+| `notice` | `ReactNode` |  | Notice content shown by message preview; provide it when the message has a contextual warning. |
+| `onOpen` | `(() => void)` |  | Handle open from the message preview; provide it when the application needs to respond to that interaction. |
+| `openLabel` | `string` |  | Text for the open control in the message preview; customize it for the surrounding action. |
 | `supporting` | `ReactNode` |  | Never clamped: prices, citations, or other content the person must see before acting. |
-| `tone` | `"primary" \| "success" \| "neutral"` | `"primary"` |  |
+| `tone` | `"primary" \| "success" \| "neutral"` | `"primary"` | Semantic colour treatment for the message preview; choose it to convey status or action intent. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -44,11 +44,15 @@ Prepared message presentation. Consumers own provenance, pricing, drafts and eve
 
 ### Compact and comfortable
 
+Shows compact and comfortable with MessagePreview. Use it for review a prepared reply before an explicit action.
+
 ```tsx
 <MessagePreview text="Prepared reply" supporting="Service: € 208.00" onOpen={open} openLabel="Edit reply" actions={<Button onPress={send}>Send</Button>} />
 ```
 
 ### Pending and failure
+
+Shows pending and failure with MessagePreview. Use it for review a prepared reply before an explicit action.
 
 ```tsx
 <MessagePreview text="" heading={<span role="status">Writing…</span>} />
@@ -62,7 +66,7 @@ Prepared message presentation. Consumers own provenance, pricing, drafts and eve
 
 ## Related
 
-- ChatBubble (not in the Kit yet)
+- [ChatBubble](/design/components/chat-bubble.md)
 - [Notice](/design/components/notice.md)
 
 ## Agent readiness
@@ -80,23 +84,28 @@ Prepared message presentation. Consumers own provenance, pricing, drafts and eve
   "type": "object",
   "properties": {
     "heading": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Heading shown by message preview; provide it when the preview needs a named section."
     },
     "text": {
-      "type": "string"
+      "type": "string",
+      "description": "Text rendered by message preview; provide it when showing the message or preview content."
     },
     "supporting": {
       "x-kit": "node",
       "description": "Never clamped: prices, citations, or other content the person must see before acting."
     },
     "details": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Secondary details displayed by message preview; provide them when the main text needs more context."
     },
     "actions": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Action controls shown by message preview; provide them when the preview offers available operations."
     },
     "notice": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Notice content shown by message preview; provide it when the message has a contextual warning."
     },
     "tone": {
       "type": "string",
@@ -105,6 +114,7 @@ Prepared message presentation. Consumers own provenance, pricing, drafts and eve
         "success",
         "neutral"
       ],
+      "description": "Semantic colour treatment for the message preview; choose it to convey status or action intent.",
       "default": "primary"
     },
     "density": {
@@ -113,13 +123,16 @@ Prepared message presentation. Consumers own provenance, pricing, drafts and eve
         "compact",
         "comfortable"
       ],
+      "description": "Row spacing for the message preview; use compact in dense lists and default or comfortable where space allows.",
       "default": "comfortable"
     },
     "openLabel": {
-      "type": "string"
+      "type": "string",
+      "description": "Text for the open control in the message preview; customize it for the surrounding action."
     },
     "isDisabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Disable interaction with the message preview; use it when the action is unavailable."
     },
     "children": {
       "x-kit": "node"
@@ -157,7 +170,7 @@ Prepared message presentation. Consumers own provenance, pricing, drafts and eve
 
 ## Candidates
 
-- `message-preview/compact-and-comfortable` — Compact and comfortable (documented: Prop onOpen is not settable; use component events/actions.)
+- `message-preview/compact-and-comfortable` — Shows compact and comfortable with MessagePreview. Use it for review a prepared reply before an explicit action. (documented: Prop onOpen is not settable; use component events/actions.)
 
 ## Unsupported props
 

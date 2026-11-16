@@ -18,7 +18,9 @@ export interface ChatThreadProps extends Omit<ComponentProps<"div">, "onKeyDown"
   variant?: "direct" | "group";
   /** Load one page of earlier history. Rejections show a localized retry state. */
   onLoadOlder?: () => void | Promise<void>;
+  /** Controls whether the chat thread older is shown or enabled; set it when that state applies. */
   hasOlder?: boolean;
+  /** Show older-message loading feedback in chat thread; enable it while fetching previous history. */
   loadingOlder?: boolean;
   /** Receives key events before the built-in message navigation; preventDefault to opt out. */
   onKeyDown?: (event: KeyboardEvent<HTMLDivElement>) => void;

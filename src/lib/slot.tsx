@@ -17,11 +17,18 @@ import { cn } from "./cn";
  * chained, classNames merged). Powers `asChild`, so a Kit component can style
  * a `<Link>` or `<a>` without a wrapper element.
  */
+export interface SlotProps extends HTMLAttributes<HTMLElement> {
+  /** Single element receiving merged props; use it to avoid adding a wrapper around an interactive child. */
+  children?: ReactNode;
+  /** Forwarded ref for the child when it does not supply one; use it for focus management. */
+  ref?: Ref<HTMLElement>;
+}
+
 export function Slot({
   children,
   ref,
   ...props
-}: HTMLAttributes<HTMLElement> & { children?: ReactNode; ref?: Ref<HTMLElement> }) {
+}: SlotProps) {
   const child = Children.only(children);
   if (!isValidElement(child)) return null;
   const element = child as ReactElement<Record<string, unknown> & { ref?: Ref<HTMLElement> }>;

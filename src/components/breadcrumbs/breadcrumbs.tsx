@@ -28,6 +28,7 @@ export interface BreadcrumbItem {
 }
 
 export interface BreadcrumbsProps {
+  /** Items rendered by the breadcrumbs; provide them when configuring its content. */
   items: BreadcrumbItem[];
   /**
    * Most items shown before the middle collapses into a "…" menu. Default 4:

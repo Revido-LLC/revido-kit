@@ -28,6 +28,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Single value",
+      description: "Shows single value with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).",
       render: () => <Slider className="w-(--size-step-72)" label="Confidence" showValue defaultValue={60} />,
       code: `<Slider label="Confidence" showValue value={value} onChange={setValue} />`,
     },
@@ -51,6 +52,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Disabled",
+      description: "Shows disabled with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).",
       render: () => <Slider className="w-(--size-step-72)" aria-label="Level" defaultValue={30} isDisabled />,
       code: `<Slider aria-label="Level" defaultValue={30} isDisabled />`,
     },

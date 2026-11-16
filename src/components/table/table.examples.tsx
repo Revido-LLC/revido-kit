@@ -5,6 +5,7 @@ const sample = () => <Table><TableHeader><TableRow><TableHead>Name</TableHead><T
 
 export const { meta, examples } = defineExamples({
   component: "Table",
+  keyboard: ["The table uses normal reading order; Tab reaches any links or controls inside its cells."],
   subcomponents: ["TableHeader", "TableBody", "TableFooter", "TableRow", "TableHead", "TableCell"],
   category: "data-display",
   status: "stable",
@@ -14,4 +15,5 @@ export const { meta, examples } = defineExamples({
   tokens: ["background", "background-sunken", "background-hover", "background-selected"],
   related: ["DataTable", "DataGrid"],
   preview: sample,
-}, [{ name: "Simple table", render: sample, code: '<Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>' }]);
+}, [{ name: "Simple table",
+description: "Shows simple table with Table. Use it for displaying a small static table without sorting or selection.", render: sample, code: '<Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>' }]);

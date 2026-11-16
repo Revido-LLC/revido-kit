@@ -61,7 +61,9 @@ export interface AlertDialogProps {
   onCancel?: () => void;
   /** Controlled open state (only when not inside a `DialogTrigger`). */
   isOpen?: boolean;
+  /** Initial uncontrolled open for the alert dialog; use it when the application does not control subsequent changes. */
   defaultOpen?: boolean;
+  /** Receive open changes from the alert dialog; use it to synchronize controlled state. */
   onOpenChange?: (isOpen: boolean) => void;
   className?: string;
 }

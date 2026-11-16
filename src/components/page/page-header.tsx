@@ -20,7 +20,11 @@ import {
 } from "./page-context";
 
 /** A list page's item count after its title — the same badge on every page. */
-export function PageCount({ count, title }: { count: number; title: string }) {
+export function PageCount({ count, title }: {
+  /** Numeric total shown by page count; provide it when users need the size of the associated set. */
+  count: number;
+  /** Visible title of the page count; provide it when the item needs a named heading. */
+  title: string }) {
   return (
     <Badge size="sm" tone="neutral" aria-label={`${count} ${title.toLowerCase()}`} className="min-w-(--size-step-5) justify-center tabular-nums">
       {count}

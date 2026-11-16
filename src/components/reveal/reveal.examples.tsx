@@ -3,6 +3,7 @@ import { Reveal } from "./reveal";
 
 export const { meta, examples } = defineExamples({
   component: "Reveal",
+  keyboard: ["Reveal adds no focus stop; interactive children retain their own keyboard behavior."],
   category: "feedback",
   status: "stable",
   description: "CSS-only entrance for server-rendered content. Content becomes visible even when JavaScript does not run.",

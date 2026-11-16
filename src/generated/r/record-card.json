@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "record-card",
+  "type": "registry:ui",
+  "title": "RecordCard",
+  "description": "Single-record answer with up to three summary fields.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "list-row",
+    "work-item-row",
+    "kanban-card",
+    "record-drawer",
+    "hover-card"
+  ],
+  "files": [
+    {
+      "path": "components/record-card.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-card\nimport { RecordCard } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordCard summary={recordSummary} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/record-card",
+    "import": "import { RecordCard } from \"@revido-llc/kit\";"
+  }
+}

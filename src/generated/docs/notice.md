@@ -20,14 +20,18 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
 - Supporting paragraphs or disclosure — use Callout.
 - Transient feedback — use Toast.
 
+## Keyboard
+
+- Tab reaches the optional action button or link; Enter or Space activates a button, and Enter follows a link.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `action` | `{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: "primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "…` |  |  |
+| `action` | `{ label: string; onPress?: (() => void); href?: string; autoFocus?: boolean; variant?: "primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "…` |  | Action control displayed by notice; provide it when users can act on the shown state. |
 | `actionLayout` | `"surface" \| "separate"` | `"surface"` | Separate the action from the status text (e.g. Undo, Retry); default keeps the whole notice clickable. |
-| `showIcon` | `boolean` | `true` |  |
-| `tone` | `NoticeTone` | `"neutral"` |  |
+| `showIcon` | `boolean` | `true` | Controls whether the notice icon is shown or enabled; set it when that state applies. |
+| `tone` | `NoticeTone` | `"neutral"` | Semantic colour treatment for the notice; choose it to convey status or action intent. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -35,11 +39,15 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
 
 ### Tones
 
+Compares the semantic tones of Notice. Use it for short persistent exceptions or context next to the affected record.
+
 ```tsx
 <Notice tone="warning">Review discrepancy</Notice>
 ```
 
 ### Separate inline action
+
+Shows separate inline action with Notice. Use it for short persistent exceptions or context next to the affected record.
 
 ```tsx
 <Notice actionLayout="separate" showIcon={false} action={{label:"Undo",onPress:cancel}}>Sending in 5 seconds</Notice>
@@ -47,15 +55,17 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
 
 ### Review action
 
+Shows review action with Notice. Use it for short persistent exceptions or context next to the affected record.
+
 ```tsx
 <Notice tone="warning" action={{ label: "Review", onPress: openReview }}>Review discrepancy</Notice>
 ```
 
 ## Tokens
 
-- `--warning` — warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
+- `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
 - `--warning-subtle` — Soft warning tint for badges, callouts and the soft-tint chip. (oklch(0.6 0.13 70 / 10%) / dark oklch(0.65 0.1408 70 / 18%))
-- `--info` — info text, icons and solid fills (AA on surfaces). (oklch(0.52 0.1309 245) / dark oklch(0.79 0.1141 245))
+- `--info` — Role: informational feedback tier. info text, icons and solid fills (AA on surfaces). (oklch(0.52 0.1309 245) / dark oklch(0.79 0.1141 245))
 - `--info-subtle` — Soft info tint for badges, callouts and the soft-tint chip. (oklch(0.6 0.15 245 / 10%) / dark oklch(0.65 0.15 245 / 18%))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
@@ -88,6 +98,7 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
         "warning",
         "danger"
       ],
+      "description": "Semantic colour treatment for the notice; choose it to convey status or action intent.",
       "default": "neutral"
     },
     "action": {
@@ -125,7 +136,8 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
       "required": [
         "label"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "Action control displayed by notice; provide it when users can act on the shown state."
     },
     "actionLayout": {
       "type": "string",
@@ -138,6 +150,7 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
     },
     "showIcon": {
       "type": "boolean",
+      "description": "Controls whether the notice icon is shown or enabled; set it when that state applies.",
       "default": true
     },
     "children": {
@@ -158,8 +171,8 @@ Use Callout for supporting detail or disclosure, Toast for transient feedback.
 
 ## Candidates
 
-- `notice/tones` — Tones
-- `notice/review-action` — Review action
+- `notice/tones` — Compares the semantic tones of Notice. Use it for short persistent exceptions or context next to the affected record.
+- `notice/review-action` — Shows review action with Notice. Use it for short persistent exceptions or context next to the affected record.
 
 ## Unsupported props
 

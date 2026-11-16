@@ -43,14 +43,14 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 | `confirmLabel` | `ReactNode` |  | Confirm button label. Default "Confirm" ("Delete" when `danger`). |
 | `confirmMode` | `"click" \| "hold"` | `"click"` | How the confirm button is activated. `click` (default) is a normal press; `hold` requires pressing and holding it for `holdDurationMs` while a fill shows progress (or holding Space/Enter) — for irreversible actions like Delete. Releasing early cancels. Screen-reader activation (no hold possible) confirms immediately. |
 | `danger` | `boolean` | `false` | Irreversible action: the confirm button uses the `danger` variant. |
-| `defaultOpen` | `boolean` |  |  |
+| `defaultOpen` | `boolean` |  | Initial uncontrolled open for the alert dialog; use it when the application does not control subsequent changes. |
 | `holdDurationMs` | `number` | `1200` | Hold time in milliseconds for `confirmMode="hold"`. |
 | `isConfirmDisabled` | `boolean` | `false` | Block confirmation for validation/stale previews while Cancel and body controls remain usable. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
 | `isPending` | `boolean` | `false` | App-owned pending work. Disables Cancel/Confirm and Escape while a save runs. |
 | `onCancel` | `(() => void)` |  | Runs when the user cancels: the Cancel button, or Escape when controlled with `isOpen`. Inside a `DialogTrigger`, Escape is reported by the trigger's `onOpenChange`. |
 | `onConfirm` | `(() => void \| Promise<unknown>)` |  | Runs on confirm. Return a promise to keep the dialog open with a loading button until it settles; it closes on success and stays open on rejection (show the error yourself — the rejection is not swallowed). |
-| `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the alert dialog; use it to synchronize controlled state. |
 
 ## Examples
 
@@ -123,8 +123,8 @@ Both actions and Escape are disabled while saving. A handled failure stays open;
 
 ## Tokens
 
-- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
-- `--overlay` — Modal backdrop. (oklch(0.13 0.0044 75 / 45%) / dark oklch(0.13 0.0044 75 / 60%))
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--overlay` — Role: modal backdrop tier below dialog panels. Modal backdrop. (oklch(0.13 0.0044 75 / 45%) / dark oklch(0.13 0.0044 75 / 60%))
 - `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
 - `z-overlay`
 
@@ -132,7 +132,7 @@ Both actions and Escape are disabled while saving. A handled failure stays open;
 
 - [Dialog](/design/components/dialog.md)
 - [Button](/design/components/button.md)
-- HoldToConfirmButton (not in the Kit yet)
+- [HoldToConfirmButton](/design/components/hold-to-confirm-button.md)
 - [Toaster](/design/components/toaster.md)
 
 ## Agent readiness
@@ -208,7 +208,8 @@ Both actions and Escape are disabled while saving. A handled failure stays open;
       "description": "Controlled open state (only when not inside a `DialogTrigger`)."
     },
     "defaultOpen": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Initial uncontrolled open for the alert dialog; use it when the application does not control subsequent changes."
     },
     "className": {
       "type": "string",

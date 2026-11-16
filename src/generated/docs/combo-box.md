@@ -47,10 +47,10 @@ projects). For short fixed lists use Select; for free text use TextField.
 | `isLoading` | `boolean` | `false` | Shows a spinner in the input while async results load. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onSelectionChange` | `((key: Key) => void)` |  | **Deprecated:** yes. Called with the newly selected id (`null` when cleared). |
-| `placeholder` | `string` |  |  |
+| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected combo box input. |
 | `selectedKey` | `Key` |  | **Deprecated:** yes. The selected option id (controlled). |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px. |
-| `variant` | `ControlVariant` | `"default"` |  |
+| `variant` | `ControlVariant` | `"default"` | Visual treatment for the combo box; choose the variant that matches its context and emphasis. |
 | `allowsEmptyCollection` | `boolean` |  | Whether the combo box allows the menu to be open when the collection is empty. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `disabledKeys` | `Iterable<Key>` |  | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
@@ -69,6 +69,8 @@ projects). For short fixed lists use Select; for free text use TextField.
 
 ### Filtering
 
+Shows filtering with ComboBox. Use it for picking one record from a long or searchable list (clients, people, projects).
+
 ```tsx
 <ComboBox label="Client" items={clients} selectedKey={clientId} onSelectionChange={setClientId} />
 ```
@@ -83,6 +85,8 @@ projects). For short fixed lists use Select; for free text use TextField.
 ```
 
 ### Error
+
+Shows error with ComboBox. Use it for picking one record from a long or searchable list (clients, people, projects).
 
 ```tsx
 <ComboBox label="Owner" items={people} isRequired errorMessage="Pick an owner." />
@@ -99,8 +103,8 @@ Static component anatomy; bind events in the consuming app.
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
-- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
@@ -185,41 +189,35 @@ Static component anatomy; bind events in the consuming app.
                   "type": "object",
                   "properties": {
                     "id": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
                     },
                     "label": {
-                      "type": "string"
-                    },
-                    "description": {
-                      "type": "string"
-                    },
-                    "meta": {
                       "$ref": "#/definitions/shared2"
                     },
-                    "leading": {
+                    "description": {
                       "$ref": "#/definitions/shared3"
                     },
+                    "meta": {
+                      "$ref": "#/definitions/shared4"
+                    },
+                    "leading": {
+                      "$ref": "#/definitions/shared5"
+                    },
                     "shortcut": {
-                      "type": "string"
+                      "$ref": "#/definitions/shared14"
                     },
                     "isDisabled": {
-                      "type": "boolean"
+                      "$ref": "#/definitions/shared15"
                     },
                     "disabledReason": {
-                      "type": "string"
+                      "$ref": "#/definitions/shared16"
                     },
                     "tone": {
-                      "type": "string",
-                      "enum": [
-                        "default",
-                        "danger"
-                      ]
+                      "$ref": "#/definitions/shared17"
                     },
                     "keywords": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
+                      "$ref": "#/definitions/shared18"
                     }
                   },
                   "required": [
@@ -289,7 +287,8 @@ Static component anatomy; bind events in the consuming app.
       "default": "No results"
     },
     "placeholder": {
-      "type": "string"
+      "type": "string",
+      "description": "Hint shown before a value is entered; use it to suggest the expected combo box input."
     },
     "size": {
       "type": "string",
@@ -309,6 +308,7 @@ Static component anatomy; bind events in the consuming app.
         "subtle",
         "ghost"
       ],
+      "description": "Visual treatment for the combo box; choose the variant that matches its context and emphasis.",
       "default": "default"
     },
     "label": {
@@ -357,9 +357,17 @@ Static component anatomy; bind events in the consuming app.
   "definitions": {
     "shared2": {
       "type": "string",
+      "description": "Accessible name for the option; provide it when the control needs a clear label."
+    },
+    "shared3": {
+      "type": "string",
+      "description": "Supporting description below the option title; provide it when the title needs context."
+    },
+    "shared4": {
+      "type": "string",
       "description": "Compact list-only metadata, such as a person's project or organization role."
     },
-    "shared5": {
+    "shared7": {
       "type": "string",
       "enum": [
         "bell",
@@ -391,7 +399,7 @@ Static component anatomy; bind events in the consuming app.
         "x"
       ]
     },
-    "shared6": {
+    "shared8": {
       "type": "string",
       "enum": [
         "danger",
@@ -404,7 +412,7 @@ Static component anatomy; bind events in the consuming app.
         "warning"
       ]
     },
-    "shared4": {
+    "shared6": {
       "type": "object",
       "properties": {
         "kind": {
@@ -412,10 +420,10 @@ Static component anatomy; bind events in the consuming app.
           "const": "icon"
         },
         "icon": {
-          "$ref": "#/definitions/shared5"
+          "$ref": "#/definitions/shared7"
         },
         "tone": {
-          "$ref": "#/definitions/shared6"
+          "$ref": "#/definitions/shared8"
         }
       },
       "required": [
@@ -424,7 +432,7 @@ Static component anatomy; bind events in the consuming app.
       ],
       "additionalProperties": false
     },
-    "shared8": {
+    "shared10": {
       "type": "string",
       "enum": [
         "backlog",
@@ -436,7 +444,7 @@ Static component anatomy; bind events in the consuming app.
         "todo"
       ]
     },
-    "shared7": {
+    "shared9": {
       "type": "object",
       "properties": {
         "kind": {
@@ -444,7 +452,7 @@ Static component anatomy; bind events in the consuming app.
           "const": "status"
         },
         "category": {
-          "$ref": "#/definitions/shared8"
+          "$ref": "#/definitions/shared10"
         },
         "color": {
           "type": "string"
@@ -459,7 +467,7 @@ Static component anatomy; bind events in the consuming app.
       ],
       "additionalProperties": false
     },
-    "shared9": {
+    "shared11": {
       "type": "object",
       "properties": {
         "kind": {
@@ -486,7 +494,7 @@ Static component anatomy; bind events in the consuming app.
       ],
       "additionalProperties": false
     },
-    "shared10": {
+    "shared12": {
       "type": "object",
       "properties": {
         "kind": {
@@ -503,7 +511,7 @@ Static component anatomy; bind events in the consuming app.
       ],
       "additionalProperties": false
     },
-    "shared11": {
+    "shared13": {
       "type": "object",
       "properties": {
         "kind": {
@@ -527,61 +535,82 @@ Static component anatomy; bind events in the consuming app.
       ],
       "additionalProperties": false
     },
-    "shared3": {
+    "shared5": {
       "oneOf": [
         {
-          "$ref": "#/definitions/shared4"
-        },
-        {
-          "$ref": "#/definitions/shared7"
+          "$ref": "#/definitions/shared6"
         },
         {
           "$ref": "#/definitions/shared9"
         },
         {
-          "$ref": "#/definitions/shared10"
+          "$ref": "#/definitions/shared11"
         },
         {
-          "$ref": "#/definitions/shared11"
+          "$ref": "#/definitions/shared12"
+        },
+        {
+          "$ref": "#/definitions/shared13"
         }
-      ]
+      ],
+      "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+    },
+    "shared14": {
+      "type": "string",
+      "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+    },
+    "shared15": {
+      "type": "boolean",
+      "description": "Disable interaction with the option; use it when the action is unavailable."
+    },
+    "shared16": {
+      "type": "string",
+      "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+    },
+    "shared17": {
+      "type": "string",
+      "enum": [
+        "default",
+        "danger"
+      ],
+      "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+    },
+    "shared18": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Extra search terms for option; provide them when users may search by synonyms."
     },
     "shared1": {
       "type": "object",
       "properties": {
         "label": {
-          "type": "string"
-        },
-        "description": {
-          "type": "string"
-        },
-        "meta": {
           "$ref": "#/definitions/shared2"
         },
-        "leading": {
+        "description": {
           "$ref": "#/definitions/shared3"
         },
+        "meta": {
+          "$ref": "#/definitions/shared4"
+        },
+        "leading": {
+          "$ref": "#/definitions/shared5"
+        },
         "shortcut": {
-          "type": "string"
+          "$ref": "#/definitions/shared14"
         },
         "isDisabled": {
-          "type": "boolean"
+          "$ref": "#/definitions/shared15"
         },
         "disabledReason": {
-          "type": "string"
+          "$ref": "#/definitions/shared16"
         },
         "tone": {
-          "type": "string",
-          "enum": [
-            "default",
-            "danger"
-          ]
+          "$ref": "#/definitions/shared17"
         },
         "keywords": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "$ref": "#/definitions/shared18"
         },
         "id": {
           "anyOf": [

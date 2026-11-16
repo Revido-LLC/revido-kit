@@ -8,11 +8,15 @@ import { useRecordProvider } from "./record-provider";
 import { recordKey, type RecordRef, type RecordResult, type RecordSummary } from "./types";
 
 export interface RecordListProps {
+  /** Record references rendered by record list; provide them when the list should resolve a set of records. */
   refs: RecordRef[];
   /** Preloaded results in the same order as refs. When omitted, RecordProvider loads them. */
   results?: RecordResult[];
+  /** Handle open from the record list; provide it when the application needs to respond to that interaction. */
   onOpen?: (summary: RecordSummary) => void;
+  /** Row spacing for the record list; use compact in dense lists and default or comfortable where space allows. */
   density?: "compact" | "default";
+  /** Accessible name for the record list; provide it when the control needs a clear label. */
   label?: string;
   className?: string;
 }

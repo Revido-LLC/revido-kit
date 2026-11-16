@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "card",
+    "text-field",
     "button",
     "page"
   ],

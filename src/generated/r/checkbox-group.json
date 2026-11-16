@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-group",
+  "type": "registry:ui",
+  "title": "CheckboxGroup",
+  "description": "A labelled set of checkboxes whose selected `value`s are one string array.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "switch",
+    "radio-group"
+  ],
+  "files": [
+    {
+      "path": "components/checkbox-group.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/checkbox-group\nimport { CheckboxGroup, Checkbox } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <CheckboxGroup label=\"Notify me by\" value={channels} onChange={setChannels}>\n      <Checkbox value=\"email\">Email</Checkbox>\n      <Checkbox value=\"slack\">Slack</Checkbox>\n    </CheckboxGroup>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/checkbox-group",
+    "import": "import { CheckboxGroup } from \"@revido-llc/kit\";"
+  }
+}

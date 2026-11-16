@@ -34,6 +34,37 @@ const INTERNAL_SIZE_STEPS = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8, 9,
 
 const px = (n: number) => `${n / 16}rem`;
 
+/** Legacy and shadcn-compatible names still spell out their semantic surface role. */
+const ROLE_TIERS: Record<string, string> = {
+  background: "page surface tier",
+  card: "raised surface tier; alias of background-raised",
+  popover: "popover surface tier, above raised cards",
+  secondary: "neutral control fill tier, visible on popovers and dialogs",
+  muted: "quiet inset fill tier, visible on raised cards",
+  accent: "translucent hover state layer on any surface tier",
+  foreground: "primary text tier on page, raised and overlay surfaces",
+  border: "default separator tier across surfaces",
+  input: "control border tier",
+  ring: "focus indicator tier above controls",
+  primary: "brand action fill tier",
+  destructive: "destructive feedback tier",
+  success: "success feedback tier",
+  warning: "warning feedback tier",
+  info: "informational feedback tier",
+  overlay: "modal backdrop tier below dialog panels",
+  sidebar: "canvas surface tier",
+  control: "deprecated raised control fill tier",
+  "card-foreground": "primary text on the raised card tier",
+  "popover-foreground": "primary text on the popover tier",
+  "secondary-foreground": "primary text on the neutral control fill tier",
+  "accent-foreground": "primary text on the hover state layer tier",
+  "muted-foreground": "tertiary text on raised and page tiers",
+  "primary-foreground": "contrasting text on the brand action fill tier",
+  "primary-text": "brand text on page and raised surface tiers",
+  "sidebar-foreground": "readable text on the canvas tier",
+  "sidebar-accent": "active item layer on the canvas tier",
+};
+
 function color(
   name: string,
   path: string,
@@ -42,7 +73,7 @@ function color(
   description: string,
   deprecated?: string,
 ): TokenDef {
-  return { name, path, type: "color", light, dark, description, deprecated };
+  return { name, path, type: "color", light, dark, description: ROLE_TIERS[name] ? `Role: ${ROLE_TIERS[name]}. ${description}` : description, deprecated };
 }
 
 function shadow(theme: ThemeInput, layers: Array<[number, number, number, number, number]>): string {

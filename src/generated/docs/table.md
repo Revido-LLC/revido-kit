@@ -17,6 +17,10 @@ Plain semantic table using the same header and row surfaces as DataTable.
 
 - Sorting, selection, pagination or editable cells: use DataTable or DataGrid.
 
+## Keyboard
+
+- The table uses normal reading order; Tab reaches any links or controls inside its cells.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -28,13 +32,15 @@ Plain semantic table using the same header and row surfaces as DataTable.
 
 ### Simple table
 
+Shows simple table with Table. Use it for displaying a small static table without sorting or selection.
+
 ```tsx
 <Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>
 ```
 
 ## Tokens
 
-- `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
 - `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
 - `--background-selected` — Selected rows and items. Accent-tinted, translucent. (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
@@ -76,7 +82,7 @@ Plain semantic table using the same header and row surfaces as DataTable.
 
 ## Candidates
 
-- `table/simple-table` — Simple table
+- `table/simple-table` — Shows simple table with Table. Use it for displaying a small static table without sorting or selection.
 
 ## Unsupported props
 

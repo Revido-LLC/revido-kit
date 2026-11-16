@@ -19,22 +19,28 @@ Actions should be real links or buttons supplied in the surrounding layout.
 
 - For a generic metric, use StatCard; for unrelated content use Card.
 
+## Keyboard
+
+- ProjectCard is a non-focusable summary. Place a real link or button beside its content; Tab and Enter or Space follow that control.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `title` (required) | `ReactNode` |  |  |
+| `title` (required) | `ReactNode` |  | Visible title of the project card; provide it when the item needs a named heading. |
 | `children` | `ReactNode` |  | Secondary context such as team members or a progress indicator. |
 | `leading` | `ReactNode` |  | Optional project icon, avatar or colour marker supplied by the caller. |
 | `metric` | `{ label: ReactNode; value: ReactNode; detail?: ReactNode; }` |  | Descriptive label and formatted value; no currency assumptions are made. |
 | `size` | `"compact" \| "standard"` | `"standard"` | Compact is useful in metric grids; standard gives details more breathing room. |
 | `status` | `ReactNode` |  | A Badge or another concise status indicator, when explicitly known. |
-| `subtitle` | `ReactNode` |  |  |
+| `subtitle` | `ReactNode` |  | Secondary line beneath the title in project card; provide it when a project needs context. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Project metrics
+
+Shows project metrics with ProjectCard. Use it to show project summaries or metrics in a grid.
 
 ```tsx
 <ProjectCard size="compact" title="Client portal" metric={{ label: "Labour cost", value: "$6,043" }} />
@@ -42,14 +48,16 @@ Actions should be real links or buttons supplied in the surrounding layout.
 
 ### Project context
 
+Shows project context with ProjectCard. Use it to show project summaries or metrics in a grid.
+
 ```tsx
 <ProjectCard title="Website" subtitle="Revido" status={<Badge tone="success">On track</Badge>}>Delivery team: 4 people</ProjectCard>
 ```
 
 ## Tokens
 
-- `--card` — shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--radius-card` — Cards and panels. (0.5rem)
 
 ## Related
@@ -73,10 +81,12 @@ Actions should be real links or buttons supplied in the surrounding layout.
   "type": "object",
   "properties": {
     "title": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Visible title of the project card; provide it when the item needs a named heading."
     },
     "subtitle": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Secondary line beneath the title in project card; provide it when a project needs context."
     },
     "status": {
       "x-kit": "node",
@@ -137,7 +147,7 @@ Actions should be real links or buttons supplied in the surrounding layout.
 
 ## Candidates
 
-- `project-card/project-metrics` — Project metrics
+- `project-card/project-metrics` — Shows project metrics with ProjectCard. Use it to show project summaries or metrics in a grid.
 
 ## Unsupported props
 

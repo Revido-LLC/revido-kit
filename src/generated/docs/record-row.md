@@ -27,14 +27,16 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `summary` (required) | `RecordSummary` |  |  |
+| `summary` (required) | `RecordSummary` |  | Summary data rendered by record row; provide it when the record has been loaded. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `density` | `"compact" \| "default"` | `"compact"` |  |
-| `onOpen` | `((summary: RecordSummary) => void)` |  |  |
+| `density` | `"compact" \| "default"` | `"compact"` | Row spacing for the record row; use compact in dense lists and default or comfortable where space allows. |
+| `onOpen` | `((summary: RecordSummary) => void)` |  | Handle open from the record row; provide it when the application needs to respond to that interaction. |
 
 ## Examples
 
 ### Compact rows and card
+
+Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
 
 ```tsx
 <RecordRow summary={summary} density="compact" onOpen={openRecord} />
@@ -42,11 +44,15 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
 
 ### Preview body
 
+Shows preview body with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+
 ```tsx
 <div className="w-(--popover-width-md)"><RecordPreview summary={summary} /></div>
 ```
 
 ### Long meeting title and metric
+
+Shows long meeting title and metric with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
 
 ```tsx
 <RecordRow summary={longMeeting} />
@@ -54,11 +60,15 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
 
 ### Loaded list
 
+Shows loaded list with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
+
 ```tsx
 <RecordList refs={refs} results={results} />
 ```
 
 ### Unavailable contact
+
+Shows unavailable contact with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section.
 
 ```tsx
 <RecordRow summary={contactWithoutHref} />
@@ -72,9 +82,9 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
 
 ## Related
 
-- ListRow (not in the Kit yet)
+- [ListRow](/design/components/list-row.md)
 - [WorkItemRow](/design/components/work-item-row.md)
-- KanbanCard (not in the Kit yet)
+- [KanbanCard](/design/components/kanban-card.md)
 - [RecordDrawer](/design/components/record-drawer.md)
 - [HoverCard](/design/components/hover-card.md)
 
@@ -260,7 +270,8 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
         "leading",
         "fields"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "Summary data rendered by record row; provide it when the record has been loaded."
     },
     "density": {
       "type": "string",
@@ -268,6 +279,7 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
         "compact",
         "default"
       ],
+      "description": "Row spacing for the record row; use compact in dense lists and default or comfortable where space allows.",
       "default": "compact"
     },
     "className": {
@@ -494,7 +506,7 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
 
 ## Candidates
 
-- `record-row/compact-rows-and-card` — Compact rows and card (documented: Prop summary is not a literal or binding.)
+- `record-row/compact-rows-and-card` — Shows compact rows and card with RecordRow. Use it to show mixed record summaries in a Rev reply or read-only record section. (documented: Prop summary is not a literal or binding.)
 
 ## Unsupported props
 

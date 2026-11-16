@@ -30,8 +30,11 @@ export const { meta, examples } = defineExamples(
     playground: (props) => <CreateDemo {...props} />,
   },
   [
-    { name: "Create repeatedly", render: () => <CreateDemo />, code: `<InlineAddRow label="Add task" onCreate={createTask} onOpenFullForm={openTaskForm} compact />` },
-    { name: "Failed draft", render: () => <CreateDemo fail />, code: `<InlineAddRow label="Add task" onCreate={createTask} />` },
-    { name: "Full form only", render: () => <InlineAddRow label="Add feature" onOpenFullForm={() => {}} />, code: `<InlineAddRow label="Add feature" onOpenFullForm={openFeatureForm} />` },
+    { name: "Create repeatedly",
+    description: "Shows create repeatedly with InlineAddRow. Use it to create several child records using only their names.", render: () => <CreateDemo />, code: `<InlineAddRow label="Add task" onCreate={createTask} onOpenFullForm={openTaskForm} compact />` },
+    { name: "Failed draft",
+    description: "Shows failed draft with InlineAddRow. Use it to create several child records using only their names.", render: () => <CreateDemo fail />, code: `<InlineAddRow label="Add task" onCreate={createTask} />` },
+    { name: "Full form only",
+    description: "Shows full form only with InlineAddRow. Use it to create several child records using only their names.", render: () => <InlineAddRow label="Add feature" onOpenFullForm={() => {}} />, code: `<InlineAddRow label="Add feature" onOpenFullForm={openFeatureForm} />` },
   ],
 );

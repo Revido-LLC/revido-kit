@@ -64,6 +64,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Status with glyphs and sections",
+      description: "Shows status with glyphs and sections with Select. Use it to choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections.",
       render: () => <Select className="w-(--size-step-60)" label="Status" items={STATUSES} defaultSelectedKey="doing" />,
       code: `const statuses = [{ id: "open", title: "Open", items: [
   statusOption("todo", "Not started", "todo"),
@@ -73,6 +74,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Icons and descriptions",
+      description: "Shows icons and descriptions with Select. Use it to choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections.",
       render: () => (
         <Select
           className="w-(--size-step-64)"
@@ -88,6 +90,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Compact, placeholder and error",
+      description: "Shows compact, placeholder and error with Select. Use it to choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections.",
       render: () => (
         <ExampleMatrix label="Select states" rows={["Compact placeholder", "Required error"] as const} columns={["Select"] as const}
           renderCell={(state) => state === "Compact placeholder"
@@ -98,6 +101,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Hand-written sections",
+      description: "Shows hand-written sections with Select. Use it to choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections.",
       render: () => (
         <Select className="w-(--size-step-56)" label="Assignee" defaultSelectedKey="rodrigo">
           <SelectSection title="Design">

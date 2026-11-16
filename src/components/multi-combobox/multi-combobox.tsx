@@ -33,23 +33,35 @@ export interface MultiComboBoxProps extends Omit<AriaComboBoxProps<MultiComboBox
   className?: string;
   /** Include selected options here to preserve their labels across remote searches. */
   items?: MultiComboBoxOption[];
+  /** Controlled selected Keys for the multi combo box; provide it when the application owns this state. */
   selectedKeys?: string[];
+  /** Initial uncontrolled selected Keys for the multi combo box; use it when the application does not control subsequent changes. */
   defaultSelectedKeys?: string[];
+  /** Receive selection changes from the multi combo box; use it to synchronize controlled state. */
   onSelectionChange?: (keys: string[]) => void;
+  /** Controlled input Value for the multi combo box; provide it when the application owns this state. */
   inputValue?: string;
+  /** Receive input changes from the multi combo box; use it to synchronize controlled state. */
   onInputChange?: (query: string) => void;
   /** Server search. Stale requests are aborted and ignored, including after unmount. */
   loadOptions?: (query: string, signal: AbortSignal) => Promise<MultiComboBoxOption[]>;
+  /** Show the multi combo box loading state; set it while data is being fetched. */
   isLoading?: boolean;
   /** External async error; pair with onRetry when the application owns fetching. */
   loadError?: string;
+  /** Handle retry from the multi combo box; provide it when the application needs to respond to that interaction. */
   onRetry?: () => void;
   /** Footer action. The application creates the record and updates the selection. */
   onCreate?: (query: string) => void;
+  /** Text for the create control in the multi combo box; customize it for the surrounding action. */
   createLabel?: string;
+  /** Hint shown before a value is entered; use it to suggest the expected multi combo box input. */
   placeholder?: string;
+  /** Control size for the multi combo box; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: ControlSize;
+  /** Visual treatment for the multi combo box; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
+  /** Content shown by multi combo box when there are no results; provide it to explain the next step. */
   emptyState?: string;
 }
 

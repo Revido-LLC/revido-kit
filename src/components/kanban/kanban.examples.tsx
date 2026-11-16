@@ -41,20 +41,23 @@ export const { meta, examples } = defineExamples(
     related: ["Page", "StatusIcon", "Tooltip", "Card"],
   },
   [
-    { name: "Workflow board", render: () => <BoardExample />, code: `<Page bleed fill>
+    { name: "Workflow board",
+    description: "Shows workflow board with KanbanBoard. Use it for workflow boards with a status lane per column, inside Page bleed fill.", render: () => <BoardExample />, code: `<Page bleed fill>
   <KanbanBoard aria-label="Project delivery">
     <KanbanColumn name="Todo" count={items.length} addAction={{ label: "Add to Todo", onPress: addItem }}>
       {items.map(item => <WorkItemKanbanCard key={item.id} title={item.name} />)}
     </KanbanColumn>
   </KanbanBoard>
 </Page>` },
-    { name: "Card states", render: () => <ExampleMatrix label="Kanban card states" rows={["Default", "Selected", "Dragging", "Overlay"] as const} columns={["Card"] as const}
+    { name: "Card states",
+    description: "Shows card states with KanbanBoard. Use it for workflow boards with a status lane per column, inside Page bleed fill.", render: () => <ExampleMatrix label="Kanban card states" rows={["Default", "Selected", "Dragging", "Overlay"] as const} columns={["Card"] as const}
       renderCell={(state) => <KanbanCard className="w-(--size-step-64)" tabIndex={state === "Default" ? 0 : undefined} isSelected={state === "Selected"} isDragging={state === "Dragging"} isOverlay={state === "Overlay"}>
         <KanbanCardTitle>Client portal</KanbanCardTitle>
       </KanbanCard>} />, code: `<KanbanCard isSelected={selected} isDragging={isDragging} setNodeRef={setNodeRef} tabIndex={0}>
   <KanbanCardTitle>Client portal</KanbanCardTitle>
 </KanbanCard>` },
-    { name: "Drop and empty states", render: () => <ExampleMatrix label="Kanban drop states" rows={["Empty", "Drag over"] as const} columns={["Lane"] as const}
+    { name: "Drop and empty states",
+    description: "Shows drop and empty states with KanbanBoard. Use it for workflow boards with a status lane per column, inside Page bleed fill.", render: () => <ExampleMatrix label="Kanban drop states" rows={["Empty", "Drag over"] as const} columns={["Lane"] as const}
       renderCell={(state) => <div className="flex h-(--size-step-48) w-(--size-step-72)">
         <KanbanColumn name={state === "Empty" ? "Todo" : "Doing"} count={0} statusIcon={state === "Empty" ? "todo" : "in-progress"} isOver={state === "Drag over"}>
           <KanbanEmptyState isOver={state === "Drag over"} message="No items" onAction={state === "Empty" ? () => {} : undefined} actionLabel="Add item" />

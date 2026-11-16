@@ -60,14 +60,14 @@ and tooltip; open options keep their usual labels and selection behavior.
 | `icon` | `ReactNode` |  | Property icon: empty chip fallback and field label. A selected option uses only its own leading. |
 | `isDisabled` | `boolean` | `false` | Block changes while keeping the explanation focusable. |
 | `layout` | `"chip" \| "field"` |  | A bordered bar chip or ghost rail row; defaults to field inside PropertyField, chip otherwise. |
-| `noneLabel` | `string` | `"None"` |  |
+| `noneLabel` | `string` |  | Text for the none control in the property select; customize it for the surrounding action. |
 | `placeholder` | `string` | `"Select…"` | Empty text when allowNone is off. |
 | `presentation` | `"value" \| "icon"` | `"value"` | Icon-only quick control for compact work rows; the value stays in its accessible name and tooltip. |
 | `searchable` | `boolean` |  | Always show search, including small people lists. Filters labels, email keywords and role metadata. |
 | `searchThreshold` | `number` | `7` | Show search when the option count exceeds this value. |
 | `selectionMode` | `"single" \| "multiple"` | `"single"` | single picks one value; multiple toggles values and keeps the popover open. |
 | `size` | `ControlSize \| "xs"` | `"sm"` | xs is 24px; sm is the existing 28px chip. |
-| `variant` | `ControlVariant` |  |  |
+| `variant` | `ControlVariant` |  | Visual treatment for the property select; choose the variant that matches its context and emphasis. |
 
 ## Examples
 
@@ -732,8 +732,8 @@ export default function CompactControls() {
 
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 - `--size-control-compact` — Compact control height (toolbars, dense tables). (1.75rem)
 
@@ -808,7 +808,7 @@ export default function CompactControls() {
     },
     "noneLabel": {
       "type": "string",
-      "default": "None"
+      "description": "Text for the none control in the property select; customize it for the surrounding action."
     },
     "placeholder": {
       "type": "string",
@@ -859,7 +859,8 @@ export default function CompactControls() {
         "default",
         "subtle",
         "ghost"
-      ]
+      ],
+      "description": "Visual treatment for the property select; choose the variant that matches its context and emphasis."
     },
     "searchThreshold": {
       "type": "number",
@@ -877,7 +878,7 @@ export default function CompactControls() {
     "selectionMode": {
       "anyOf": [
         {
-          "$ref": "#/definitions/shared12"
+          "$ref": "#/definitions/shared20"
         },
         {
           "type": "string",
@@ -889,10 +890,10 @@ export default function CompactControls() {
     "value": {
       "anyOf": [
         {
-          "$ref": "#/definitions/shared13"
+          "$ref": "#/definitions/shared21"
         },
         {
-          "$ref": "#/definitions/shared14"
+          "$ref": "#/definitions/shared22"
         }
       ]
     }
@@ -908,10 +909,10 @@ export default function CompactControls() {
       "type": "object",
       "properties": {
         "selectionMode": {
-          "$ref": "#/definitions/shared12"
+          "$ref": "#/definitions/shared20"
         },
         "value": {
-          "$ref": "#/definitions/shared13"
+          "$ref": "#/definitions/shared21"
         }
       },
       "required": [
@@ -929,7 +930,7 @@ export default function CompactControls() {
           "const": "multiple"
         },
         "value": {
-          "$ref": "#/definitions/shared14"
+          "$ref": "#/definitions/shared22"
         }
       },
       "required": [
@@ -944,9 +945,21 @@ export default function CompactControls() {
   "definitions": {
     "shared2": {
       "type": "string",
-      "description": "Compact list-only metadata, such as a person's project or organization role."
+      "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
+    },
+    "shared3": {
+      "type": "string",
+      "description": "Accessible name for the option; provide it when the control needs a clear label."
+    },
+    "shared4": {
+      "type": "string",
+      "description": "Supporting description below the option title; provide it when the title needs context."
     },
     "shared5": {
+      "type": "string",
+      "description": "Compact list-only metadata, such as a person's project or organization role."
+    },
+    "shared8": {
       "type": "string",
       "enum": [
         "bell",
@@ -978,7 +991,7 @@ export default function CompactControls() {
         "x"
       ]
     },
-    "shared6": {
+    "shared9": {
       "type": "string",
       "enum": [
         "danger",
@@ -991,7 +1004,7 @@ export default function CompactControls() {
         "warning"
       ]
     },
-    "shared4": {
+    "shared7": {
       "type": "object",
       "properties": {
         "kind": {
@@ -999,10 +1012,10 @@ export default function CompactControls() {
           "const": "icon"
         },
         "icon": {
-          "$ref": "#/definitions/shared5"
+          "$ref": "#/definitions/shared8"
         },
         "tone": {
-          "$ref": "#/definitions/shared6"
+          "$ref": "#/definitions/shared9"
         }
       },
       "required": [
@@ -1011,7 +1024,7 @@ export default function CompactControls() {
       ],
       "additionalProperties": false
     },
-    "shared8": {
+    "shared11": {
       "type": "string",
       "enum": [
         "backlog",
@@ -1023,7 +1036,7 @@ export default function CompactControls() {
         "todo"
       ]
     },
-    "shared7": {
+    "shared10": {
       "type": "object",
       "properties": {
         "kind": {
@@ -1031,7 +1044,7 @@ export default function CompactControls() {
           "const": "status"
         },
         "category": {
-          "$ref": "#/definitions/shared8"
+          "$ref": "#/definitions/shared11"
         },
         "color": {
           "type": "string"
@@ -1046,7 +1059,7 @@ export default function CompactControls() {
       ],
       "additionalProperties": false
     },
-    "shared9": {
+    "shared12": {
       "type": "object",
       "properties": {
         "kind": {
@@ -1073,7 +1086,7 @@ export default function CompactControls() {
       ],
       "additionalProperties": false
     },
-    "shared10": {
+    "shared13": {
       "type": "object",
       "properties": {
         "kind": {
@@ -1090,7 +1103,7 @@ export default function CompactControls() {
       ],
       "additionalProperties": false
     },
-    "shared11": {
+    "shared14": {
       "type": "object",
       "properties": {
         "kind": {
@@ -1114,64 +1127,85 @@ export default function CompactControls() {
       ],
       "additionalProperties": false
     },
-    "shared3": {
+    "shared6": {
       "oneOf": [
         {
-          "$ref": "#/definitions/shared4"
-        },
-        {
           "$ref": "#/definitions/shared7"
-        },
-        {
-          "$ref": "#/definitions/shared9"
         },
         {
           "$ref": "#/definitions/shared10"
         },
         {
-          "$ref": "#/definitions/shared11"
+          "$ref": "#/definitions/shared12"
+        },
+        {
+          "$ref": "#/definitions/shared13"
+        },
+        {
+          "$ref": "#/definitions/shared14"
         }
-      ]
+      ],
+      "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+    },
+    "shared15": {
+      "type": "string",
+      "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+    },
+    "shared16": {
+      "type": "boolean",
+      "description": "Disable interaction with the option; use it when the action is unavailable."
+    },
+    "shared17": {
+      "type": "string",
+      "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+    },
+    "shared18": {
+      "type": "string",
+      "enum": [
+        "default",
+        "danger"
+      ],
+      "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+    },
+    "shared19": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Extra search terms for option; provide them when users may search by synonyms."
     },
     "shared1": {
       "type": "object",
       "properties": {
         "id": {
-          "type": "string"
-        },
-        "label": {
-          "type": "string"
-        },
-        "description": {
-          "type": "string"
-        },
-        "meta": {
           "$ref": "#/definitions/shared2"
         },
-        "leading": {
+        "label": {
           "$ref": "#/definitions/shared3"
         },
+        "description": {
+          "$ref": "#/definitions/shared4"
+        },
+        "meta": {
+          "$ref": "#/definitions/shared5"
+        },
+        "leading": {
+          "$ref": "#/definitions/shared6"
+        },
         "shortcut": {
-          "type": "string"
+          "$ref": "#/definitions/shared15"
         },
         "isDisabled": {
-          "type": "boolean"
+          "$ref": "#/definitions/shared16"
         },
         "disabledReason": {
-          "type": "string"
+          "$ref": "#/definitions/shared17"
         },
         "tone": {
-          "type": "string",
-          "enum": [
-            "default",
-            "danger"
-          ]
+          "$ref": "#/definitions/shared18"
         },
         "keywords": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "$ref": "#/definitions/shared19"
         }
       },
       "required": [
@@ -1180,13 +1214,13 @@ export default function CompactControls() {
       ],
       "additionalProperties": false
     },
-    "shared12": {
+    "shared20": {
       "type": "string",
       "const": "single",
       "description": "single picks one value; multiple toggles values and keeps the popover open.",
       "default": "single"
     },
-    "shared13": {
+    "shared21": {
       "anyOf": [
         {
           "type": "string"
@@ -1197,7 +1231,7 @@ export default function CompactControls() {
       ],
       "description": "Selected id or null in single mode; string[] in multiple mode."
     },
-    "shared14": {
+    "shared22": {
       "type": "array",
       "items": {
         "type": "string"

@@ -147,6 +147,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Edit record",
+      description: "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       render: () => (
         <DialogTrigger>
           <Button>Edit deal</Button>

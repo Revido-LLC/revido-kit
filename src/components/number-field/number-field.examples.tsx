@@ -125,6 +125,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Quantity with stepper",
+      description: "Shows quantity with stepper with NumberField. Use it for money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
       render: () => (
         <NumberField
           className="w-(--size-step-40)"
@@ -139,6 +140,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Percentage and validation",
+      description: "Shows percentage and validation with NumberField. Use it for money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
       render: () => (
         <ExampleMatrix label="NumberField formatting and validation" rows={["Percentage", "Invalid rate"] as const} columns={["Value"] as const}
           renderCell={(kind) => kind === "Percentage"
@@ -149,6 +151,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Compact",
+      description: "Shows compact with NumberField. Use it for money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
       render: () => (
         <NumberField
           className="w-(--size-step-32)"

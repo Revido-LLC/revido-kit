@@ -27,10 +27,10 @@ Responsive presentation and focus containment, without owning data or save polic
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` (required) | `string` |  |  |
+| `label` (required) | `string` |  | Accessible name for the responsive panel; provide it when the control needs a clear label. |
 | `active` | `boolean` | `true` | Open content becomes a modal on small screens; desktop remains in the document layout. |
-| `modalBelow` | `"sm" \| "md" \| false` | `"sm"` |  |
-| `onDismiss` | `(() => void)` |  |  |
+| `modalBelow` | `"sm" \| "md" \| false` | `"sm"` | Breakpoint below which responsive panel becomes a modal; choose it for narrow layouts. |
+| `onDismiss` | `(() => void)` |  | Handle dismiss from the responsive panel; provide it when the application needs to respond to that interaction. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -38,19 +38,21 @@ Responsive presentation and focus containment, without owning data or save polic
 
 ### Inline content
 
+Shows inline content with ResponsivePanel. Use it to keep the same editor or detail content on desktop and phone.
+
 ```tsx
 <ResponsivePanel label="Message editor" active={open} onDismiss={close}>…</ResponsivePanel>
 ```
 
 ## Tokens
 
-- `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
 - `z-modal`
 
 ## Related
 
 - [Sheet](/design/components/sheet.md)
-- ChatComposerShell (not in the Kit yet)
+- [ChatComposerShell](/design/components/chat-composer-shell.md)
 
 ## Agent readiness
 
@@ -67,7 +69,8 @@ Responsive presentation and focus containment, without owning data or save polic
   "type": "object",
   "properties": {
     "label": {
-      "type": "string"
+      "type": "string",
+      "description": "Accessible name for the responsive panel; provide it when the control needs a clear label."
     },
     "active": {
       "type": "boolean",
@@ -88,6 +91,7 @@ Responsive presentation and focus containment, without owning data or save polic
           "const": false
         }
       ],
+      "description": "Breakpoint below which responsive panel becomes a modal; choose it for narrow layouts.",
       "default": "sm"
     },
     "children": {
@@ -126,7 +130,7 @@ Responsive presentation and focus containment, without owning data or save polic
 
 ## Candidates
 
-- `responsive-panel/inline-content` — Inline content (documented: Prop active is not a literal or binding.)
+- `responsive-panel/inline-content` — Shows inline content with ResponsivePanel. Use it to keep the same editor or detail content on desktop and phone. (documented: Prop active is not a literal or binding.)
 
 ## Unsupported props
 

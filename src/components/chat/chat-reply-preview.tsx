@@ -7,13 +7,19 @@ import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
 
 export interface ChatReplyPreviewProps extends ComponentProps<"div"> {
+  /** Visual treatment for the chat reply preview; choose the variant that matches its context and emphasis. */
   variant?: "reply" | "edit";
+  /** Sender name shown by chat reply preview; provide it when a message needs attribution. */
   sender?: string;
+  /** Text rendered by chat reply preview; provide it when showing the message or preview content. */
   text: string;
+  /** Media attachment type shown by chat reply preview; provide it when the message includes an attachment. */
   media?: "image" | "video" | "audio" | "document";
+  /** Handle cancel from the chat reply preview; provide it when the application needs to respond to that interaction. */
   onCancel: () => void;
   /** Overrides the catalog heading and cancel button name. */
   label?: string;
+  /** Text for the cancel control in the chat reply preview; customize it for the surrounding action. */
   cancelLabel?: string;
 }
 /** Reply/edit strip for ChatComposerShell.top. Consumers own the draft and cancel behavior; quotes in messages use ChatBubble.quote. */

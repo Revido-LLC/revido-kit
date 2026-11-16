@@ -25,6 +25,7 @@ export const { meta, examples } = defineExamples(
   {
     preview: () => <ProgressPreview />,
     component: "TopProgressBar",
+    keyboard: ["The progress bar adds no keyboard action; progress is exposed to assistive technology."],
     category: "feedback",
     status: "stable",
     description: "2px primary bar at the top of the viewport for page-level loading; hidden for work under 120ms.",

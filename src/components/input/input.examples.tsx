@@ -84,6 +84,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "States",
+      description: "Compares the available states of Input. Use it for new forms: TextField (label, description, error wired by React Aria).",
       render: () => (
         <ExampleMatrix label="Input states" rows={["Placeholder", "Invalid", "Disabled"] as const} columns={["Input"] as const}
           renderCell={(state) => <Input className="w-(--size-step-72)" aria-label={state} placeholder={state === "Placeholder" ? "Placeholder" : undefined}

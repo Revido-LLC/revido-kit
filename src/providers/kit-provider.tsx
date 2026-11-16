@@ -10,6 +10,7 @@ import { I18nProvider, RouterProvider } from "react-aria-components";
 const loadMotionFeatures = () => import("./motion-features").then((mod) => mod.default);
 
 export interface KitProviderProps {
+  /** Content rendered inside the kit provider; provide it when composing its body or slots. */
   children: ReactNode;
   /**
    * Client-side navigation for every Kit link and `href` button.

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable-panel",
+  "type": "registry:ui",
+  "title": "ResizablePanel",
+  "description": "One pane of a `ResizableGroup`.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "sheet"
+  ],
+  "files": [
+    {
+      "path": "components/resizable-panel.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/resizable-panel\nimport { ResizablePanel, ResizableGroup, ResizableHandle } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ResizableGroup\n      id=\"tasks\"\n      defaultLayout={savedLayout}\n      onLayoutChanged={(layout, meta) => meta.isUserInteraction && saveCookie(\"tasks-layout\", layout)}\n    >\n      <ResizablePanel id=\"list\" defaultSize=\"60%\" minSize=\"200px\">…</ResizablePanel>\n      <ResizableHandle />\n      <ResizablePanel id=\"peek\" minSize=\"240px\">…</ResizablePanel>\n    </ResizableGroup>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "beta",
+    "docs": "/design/components/resizable-panel",
+    "import": "import { ResizablePanel } from \"@revido-llc/kit\";"
+  }
+}

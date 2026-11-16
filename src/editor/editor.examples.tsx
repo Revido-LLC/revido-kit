@@ -327,6 +327,7 @@ const editorExamples = defineExamples(
   [
     {
       name: "Descriptions and documents",
+      description: "Shows descriptions and documents with Editor. Use it for record descriptions, documents, and comment composers.",
       render: () => (
         <div className="flex flex-col gap-6">
           <Editor aria-label="Description" defaultMarkdown="Select a few words to format them. Type / for blocks." />
@@ -430,6 +431,7 @@ const editorExamples = defineExamples(
     },
     {
       name: "Comment composer",
+      description: "Shows comment composer with Editor. Use it for record descriptions, documents, and comment composers.",
       render: () => <CommentExample />,
       code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Comment" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly /> }} />',
     },
@@ -465,6 +467,7 @@ const editorExamples = defineExamples(
     },
     {
       name: "Read-only with identity links and anchors",
+      description: "Shows read-only with identity links and anchors with Editor. Use it for record descriptions, documents, and comment composers.",
       render: () => (
         <EditorReadOnly
           markdown={"## Decision\n\n@[Ana Torres](user:ana) approved [[id:spec|Delivery spec]]."}
@@ -494,11 +497,13 @@ const editorExamples = defineExamples(
     },
     {
       name: "Portable composer",
+      description: "Shows portable composer with Editor. Use it for record descriptions, documents, and comment composers.",
       render: () => <EditorComposer aria-label="Portable comment" defaultMarkdown="Please review the plan." />,
       code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Portable comment" defaultMarkdown="Please review the plan." />',
     },
     {
       name: "Portable read-only document",
+      description: "Shows portable read-only document with Editor. Use it for record descriptions, documents, and comment composers.",
       render: () => <EditorReadOnly value={{ type: "doc", content: [{ type: "paragraph", attrs: { blockId: "summary" }, content: [{ type: "text", text: "Delivery is ready for review." }] }] }} />,
       code: 'import { EditorReadOnly } from "@revido-llc/kit/editor";\n<EditorReadOnly value={{ type: "doc", content: [{ type: "paragraph", attrs: { blockId: "summary" }, content: [{ type: "text", text: "Delivery is ready for review." }] }] }} />',
     },

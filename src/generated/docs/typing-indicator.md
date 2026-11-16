@@ -19,6 +19,10 @@ use WorkSteps once the assistant reports what it is doing.
 - Once the assistant reports what it is doing, use WorkSteps.
 - For page loading, use Skeleton.
 
+## Keyboard
+
+- The typing indicator adds no focus stop or keyboard action; its status is announced politely.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -74,9 +78,9 @@ A compact status keeps Rev's mark, dots and visible words together at phone widt
 
 ## Tokens
 
-- `--muted` — Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--muted` — Role: quiet inset fill tier, visible on raised cards. Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--duration-ambient` — Quiet, repeating brand activity when motion is permitted. (1.6s)
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)

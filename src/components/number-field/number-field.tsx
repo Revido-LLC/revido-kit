@@ -39,6 +39,7 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className"
   controlClassName?: string;
   /** `md` 32px (default) or `compact` 28px for tables and toolbars. */
   size?: FieldSize;
+  /** Visual treatment for the number field; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
   /** Show − / + buttons. Off by default; arrow keys and the wheel still step. */
   showStepper?: boolean;

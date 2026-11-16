@@ -5,6 +5,7 @@ import { renderAll } from "../../scripts/build-tokens";
 import { MODES, resolver, wcagAaFailures } from "./__fixtures__/contrast";
 import { defineTokens } from "./definitions";
 import { createTheme, revidoTheme } from "./theme";
+import { scaleEntries } from "./ramp";
 
 const generated = resolve(__dirname, "../generated");
 
@@ -22,6 +23,24 @@ describe("token definitions", () => {
   it("have unique names and a description for agents and the /design hub", () => {
     expect(new Set(tokens.map((t) => t.name)).size).toBe(tokens.length);
     for (const t of tokens) expect(t.description.length, t.name).toBeGreaterThan(8);
+  });
+
+  it("publishes every primitive ramp step at a dotted path with a semantic-token warning", () => {
+    const json = JSON.parse(readFileSync(resolve(generated, "tokens.json"), "utf8"));
+    expect(scaleEntries(revidoTheme)).toHaveLength(80);
+    for (const { name } of scaleEntries(revidoTheme)) {
+      const [family, step] = name.split("-");
+      const token = json.color[family!]?.[step!];
+      expect(token?.$type, name).toBe("color");
+      expect(token?.$description, name).toContain("Use semantic colour tokens in components");
+      expect(token?.$extensions["dev.revido.kit"].cssVar, name).toBe(`--${name}`);
+    }
+  });
+
+  it("states the surface role and tier of shadcn-compatible colour names", () => {
+    const names = "background card popover secondary muted accent foreground border input ring primary destructive success warning info overlay sidebar control card-foreground popover-foreground secondary-foreground accent-foreground muted-foreground primary-foreground primary-text sidebar-foreground sidebar-accent".split(" ");
+    expect(names).toHaveLength(27);
+    for (const name of names) expect(tokens.find((token) => token.name === name)?.description, name).toMatch(/^Role: .*tier/i);
   });
 
   it("give every colour an explicit dark value", () => {

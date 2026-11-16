@@ -29,15 +29,15 @@
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when the sheet has no `SheetTitle`. |
-| `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  |  |
+| `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | Content rendered inside the sheet; provide it when composing its body or slots. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `defaultOpen` | `boolean` |  |  |
+| `defaultOpen` | `boolean` |  | Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes. |
 | `isDismissable` | `boolean` |  | Close on a click outside (backdrop). Default true when modal, false when not. |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
 | `maxHeight` | `MaxHeight<number \| string>` | `"95vh"` | Maximum height of a bottom sheet. Defaults to `95vh`. |
 | `modal` | `boolean` | `true` | `true` (default): blocks the page with a backdrop and traps focus. `false`: a non-modal panel — the page stays usable, focus is not trapped, Escape inside the panel still closes it. Prefer `Peek` for record peeks (resize + cookie width + Enter expand). |
-| `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the sheet; use it to synchronize controlled state. |
 | `onRequestClose` | `(() => boolean \| void)` |  | Called after a downward grabber swipe. Return `false` to keep the sheet open. |
 | `side` | `"bottom" \| "left" \| "right"` | `"right"` | Edge it slides in from. Default `right`. |
 | `size` | `"lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"md"` | Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`. |
@@ -90,6 +90,8 @@ Right is the default; bottom suits mobile-first flows.
 
 ### Edit record
 
+Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+
 ```tsx
 <DialogTrigger>
   <Button>Edit deal</Button>
@@ -117,8 +119,8 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
 
 ## Tokens
 
-- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
-- `--overlay` — Modal backdrop. (oklch(0.13 0.0044 75 / 45%) / dark oklch(0.13 0.0044 75 / 60%))
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--overlay` — Role: modal backdrop tier below dialog panels. Modal backdrop. (oklch(0.13 0.0044 75 / 45%) / dark oklch(0.13 0.0044 75 / 60%))
 - `--shadow-dialog` — Dialogs, sheets and the peek panel. (0 4px 8px 0px oklch(0.25 0.02 75 / 6%), 0 24px 48px -8px oklch(0.25 0.02 75 / 20%) / dark 0 0 0 1px oklch(1 0 0 / 7%), 0 24px 48px -8px oklch(0 0 0 / 60%))
 - `--drawer-width-sm` — Small drawer. (clamp(340px, 35vw, 500px))
 - `--drawer-width-md` — Medium drawer. (clamp(420px, 40vw, 680px))
@@ -129,7 +131,7 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
 ## Related
 
 - [Dialog](/design/components/dialog.md)
-- DialogTrigger (not in the Kit yet)
+- [DialogTrigger](/design/components/dialog-trigger.md)
 - [ResizableGroup](/design/components/resizable-group.md)
 
 ## Agent readiness
@@ -154,7 +156,8 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
         {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
-      ]
+      ],
+      "description": "Content rendered inside the sheet; provide it when composing its body or slots."
     },
     "side": {
       "type": "string",
@@ -197,7 +200,8 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
       "description": "Controlled open state (only when not inside a `DialogTrigger`)."
     },
     "defaultOpen": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes."
     },
     "maxHeight": {
       "anyOf": [
@@ -254,7 +258,7 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
 
 - `sheet/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
 - `sheet/sides` — Right is the default; bottom suits mobile-first flows.
-- `sheet/edit-record` — Edit record
+- `sheet/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
 
 ## Unsupported props
 

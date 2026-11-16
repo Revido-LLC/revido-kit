@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-group",
+  "type": "registry:ui",
+  "title": "CommandGroup",
+  "description": "A titled group of items (`heading` renders small uppercase).",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "menu",
+    "dialog",
+    "combo-box",
+    "kbd"
+  ],
+  "files": [
+    {
+      "path": "components/command-group.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/command-group\nimport { CommandGroup, Command, CommandInput, CommandList, CommandEmpty, CommandItem } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Command label=\"Commands\">\n      <CommandInput placeholder=\"Type a command or search…\" />\n      <CommandList>\n        <CommandEmpty>No results.</CommandEmpty>\n        <CommandGroup heading=\"Navigate\">\n          <CommandItem\n            leading={{ kind: \"icon\", icon: <FolderKanban /> }}\n            shortcut=\"G P\"\n            keywords={[\"work\", \"tasks\"]}\n            onSelect={() => router.push(\"/projects\")}\n          >\n            Projects\n          </CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "navigation",
+    "status": "stable",
+    "docs": "/design/components/command-group",
+    "import": "import { CommandGroup } from \"@revido-llc/kit\";"
+  }
+}

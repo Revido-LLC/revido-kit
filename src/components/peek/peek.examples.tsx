@@ -74,6 +74,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Resizable peek",
+      description: "Shows resizable peek with Peek. Use it for space-to-peek on a list row (details beside the list).",
       render: () => <PeekDemo />,
       code: `<Peek isOpen={open} onOpenChange={setOpen} widthCookie="revido-peek-width">
   <PeekHeader>

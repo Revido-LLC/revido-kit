@@ -33,6 +33,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "States",
+      description: "Compares the available states of Switch. Use it for preferences and feature toggles that save on change (record calls, notifications).",
       render: () => (
         <ExampleMatrix label="Switch states" rows={["Off", "On", "Disabled", "Disabled on"] as const} columns={["Setting"] as const}
           renderCell={(state) => <Switch aria-label={state} defaultSelected={state === "On" || state === "Disabled on"} isDisabled={state.startsWith("Disabled")} />} />
@@ -43,6 +44,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Compact rail settings",
+      description: "Shows compact rail settings with Switch. Use it for preferences and feature toggles that save on change (record calls, notifications).",
       render: () => <div className="flex gap-4"><Switch size="sm" defaultSelected>Billable</Switch><Switch size="sm" defaultSelected>Visible</Switch></div>,
       code: `<Switch size="sm" isSelected={billable} onChange={setBillable}>Billable</Switch>`,
     },

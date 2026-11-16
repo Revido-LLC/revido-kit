@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-separator",
+  "type": "registry:ui",
+  "title": "CommandSeparator",
+  "description": "A hairline between groups.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "menu",
+    "dialog",
+    "combo-box",
+    "kbd"
+  ],
+  "files": [
+    {
+      "path": "components/command-separator.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/command-separator\nimport { CommandSeparator, Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandLoading } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Command><CommandInput /><CommandList><CommandEmpty>No results.</CommandEmpty><CommandGroup><CommandItem value=\"draft\">Open draft</CommandItem></CommandGroup><CommandSeparator /><CommandLoading label=\"Loading choices\" /></CommandList></Command>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "navigation",
+    "status": "stable",
+    "docs": "/design/components/command-separator",
+    "import": "import { CommandSeparator } from \"@revido-llc/kit\";"
+  }
+}

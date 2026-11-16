@@ -97,6 +97,11 @@ describe("prop expansion limit", () => {
     const over = [...peaks].filter(([key, steps]) => !AUTHORED.has(key) && steps > MARGIN);
     expect(over, "props within 8 steps of the expansion limit").toEqual([]);
   }, 60_000);
+  it("exposes literal provider translations without expanding formatter callbacks", () => {
+    const manifest = JSON.parse(files["manifest.json"]!);
+    const provider = manifest.components.find((component: { name: string }) => component.name === "KitProvider");
+    expect(provider.props.properties.messages).toMatchObject({ type: "object", additionalProperties: { type: "string" } });
+  });
 });
 
 describe("thrown errors", () => {

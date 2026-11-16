@@ -144,6 +144,7 @@ export const { meta, examples } = defineExamples(
       </div>
     ),
     component: "Page",
+    keyboard: ["The layout adds no focus stop; Tab follows links and controls supplied in its slots."],
     subcomponents: ["PageBar", "PageHeader", "PageTitle", "PageProvider", "PageContent", "PageEdge", "PageInset", "PageSummary", "PageCount"],
     category: "layout",
     status: "stable",
@@ -191,6 +192,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Narrow page (settings, forms)",
+      description: "Shows narrow page (settings, forms) with Page. Use it for every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
       render: () => <NarrowPageExample />,
       code: `<Page width="narrow">
   <PageHeader title="Profile" primaryAction={{ label: "Save", icon: <Check />, onPress: save }} />

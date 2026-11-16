@@ -59,13 +59,19 @@ export function useSidebar(): SidebarContextValue {
 }
 
 export interface SidebarProviderProps {
+  /** Content rendered inside the sidebar provider; provide it when composing its body or slots. */
   children: ReactNode;
   /** Controlled collapsed state (persist it, e.g. in a cookie, to avoid a flash on load). */
   collapsed?: boolean;
+  /** Initial uncontrolled collapsed state of sidebar provider; set it when the sidebar should start closed. */
   defaultCollapsed?: boolean;
+  /** Handle collapsed Change from the sidebar provider; provide it when the application needs to respond to that interaction. */
   onCollapsedChange?: (collapsed: boolean) => void;
+  /** Controlled mobile drawer state of sidebar provider; provide it when the app owns that drawer. */
   mobileOpen?: boolean;
+  /** Initial uncontrolled mobile drawer state of sidebar provider; set it when it should start open. */
   defaultMobileOpen?: boolean;
+  /** Handle mobile Open Change from the sidebar provider; provide it when the application needs to respond to that interaction. */
   onMobileOpenChange?: (open: boolean) => void;
 }
 
@@ -398,9 +404,11 @@ export interface SidebarItemProps {
   badgeLabel?: string;
   /** Non-interactive trailing visual. Give it a label when it conveys information. */
   trailing?: ReactNode;
+  /** Text for the trailing control in the sidebar item; customize it for the surrounding action. */
   trailingLabel?: string;
   /** Disable navigation or the action while retaining its reason. */
   isDisabled?: boolean;
+  /** Explain why the sidebar item cannot be used; provide it when disabling an available-looking action. */
   disabledReason?: string;
   /** Needs-attention count; inline when expanded and positioned on the item corner in a rail. */
   count?: number;
@@ -494,13 +502,17 @@ function withRailTooltip(trigger: ReactElement, label: string | undefined, isRai
 }
 
 export interface SidebarSectionProps {
+  /** Icon shown by sidebar section; choose it when the item needs a recognizable visual cue. */
   icon?: ReactNode;
+  /** Accessible name for the sidebar section; provide it when the control needs a clear label. */
   label: string;
   /** Highlights the header (e.g. the current page is inside the section). */
   isActive?: boolean;
   /** Controlled expanded state. */
   expanded?: boolean;
+  /** Initial uncontrolled expanded for the sidebar section; use it when the application does not control subsequent changes. */
   defaultExpanded?: boolean;
+  /** Receive expanded changes from the sidebar section; use it to synchronize controlled state. */
   onExpandedChange?: (expanded: boolean) => void;
   /** Nested items (28px rows, 14px icons), shown indented under the header when expanded. */
   children: ReactNode;
@@ -641,7 +653,9 @@ export function SidebarToggle({ className }: { className?: string }) {
 }
 
 /** Opens the sidebar's mobile sheet from an app header below the md breakpoint. */
-export function SidebarTrigger({ className, label: labelMessageOverride }: { className?: string; label?: string }) {
+export function SidebarTrigger({ className, label: labelMessageOverride }: { className?: string;
+  /** Accessible name for the sidebar trigger; provide it when the control needs a clear label. */
+  label?: string }) {
   const t = useKitMessages();
   const label = labelMessageOverride === undefined ? t("Open navigation") : labelMessageOverride;
   const { mobileOpen, toggleMobile } = useSidebar();

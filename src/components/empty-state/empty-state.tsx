@@ -23,6 +23,7 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, "t
   actionVariant?: ButtonProps["variant"];
   /** Disabled actions remain focusable so their explanation can be read. */
   isActionDisabled?: boolean;
+  /** Explain why the empty state cannot be used; provide it when disabling an available-looking action. */
   actionDisabledReason?: string;
   /** `inline` is a muted rail line without an icon; `compact` stacks a size-(--size-step-9) tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement. */
   density?: EmptyStateDensity;

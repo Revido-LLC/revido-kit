@@ -61,6 +61,8 @@ Filter, sort and display controls with active chips and Reset view.
 
 ### Filter bar
 
+Shows filter bar with Toolbar. Use it to filter / sort / display bars above lists.
+
 ```tsx
 <Toolbar aria-label="Tasks controls" className="flex-wrap">
   <MenuTrigger>
@@ -114,7 +116,7 @@ Static component anatomy; bind events in the consuming app.
 
 ## Tokens
 
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 
 ## Related
 

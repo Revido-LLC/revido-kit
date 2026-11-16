@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "priority-icon",
+  "type": "registry:ui",
+  "title": "PriorityIcon",
+  "description": "The Kit priority glyph family: increasing bars, an urgent alert, and no priority.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "select",
+    "combo-box",
+    "menu",
+    "command",
+    "property-select",
+    "filter-bar",
+    "status-icon",
+    "avatar"
+  ],
+  "files": [
+    {
+      "path": "components/priority-icon.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/priority-icon\nimport { type PriorityIcon, OptionItemContent, OptionLeadingContent, PropertySelect } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <OptionItemContent label=\"Projects\" leading={{ kind: \"icon\", icon: \"folder-kanban\", tone: \"primary\" }} />\n    <OptionItemContent label=\"In progress\" leading={{ kind: \"status\", category: \"in-progress\" }} />\n    <OptionLeadingContent leading={{ kind: \"avatar\", name: \"Ada\" }} />\n    <PriorityIcon level=\"high\" />\n    <PropertySelect label=\"Status\" value=\"todo\" options={[{ id: \"todo\", label: \"Todo\" }, { id: \"done\", label: \"Done\" }]} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/priority-icon",
+    "import": "import { type PriorityIcon } from \"@revido-llc/kit\";"
+  }
+}

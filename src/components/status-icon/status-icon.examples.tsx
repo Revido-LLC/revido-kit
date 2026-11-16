@@ -42,6 +42,7 @@ export const { meta, examples } = defineExamples(
       </div>
     ),
     component: "StatusIcon",
+    keyboard: ["The status icon adds no focus stop; its accessible status is read with the surrounding content."],
     category: "data-display",
     status: "stable",
     description: "Workflow status glyph with per-status hue and position fill; StatusLabel adds its name.",

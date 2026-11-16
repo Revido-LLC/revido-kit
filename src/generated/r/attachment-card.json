@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "attachment-chip",
+    "attachment-list",
     "message"
   ],
   "files": [

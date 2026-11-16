@@ -47,11 +47,13 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Threshold with a percentage scale",
+      description: "Shows threshold with a percentage scale with Meter. Use it for known progress against a positive maximum.",
       render: () => <Meter label="Operating margin" value={30} max={100} target={{ value: 12, label: "Hurdle" }} showMarkLabels showScaleLabels valueFormat={(value) => `${value}%`} />,
       code: `<Meter label="Operating margin" value={30} max={100} target={{ value: 12, label: "Hurdle" }} showMarkLabels showScaleLabels />`,
     },
     {
       name: "Single and stacked",
+      description: "Shows single and stacked with Meter. Use it for known progress against a positive maximum.",
       render: () => <div className="w-full flex flex-col gap-4"><Meter label="Upload" value={65} valueText="13 of 20 files" /><Meter label="Features" value={6} max={26} segments={delivery} showLegend={false} /></div>,
       code: `<Meter label="Upload" value={65} valueText="13 of 20 files" />
 <Meter label="Features" value={6} max={26} segments={[
@@ -92,12 +94,14 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Sizes",
+      description: "Shows sizes with Meter. Use it for known progress against a positive maximum.",
       render: () => <div className="w-full flex flex-col gap-4"><Meter label="Small · 4px" value={40} size="sm" /><Meter label="Medium · 8px" value={40} size="md" /></div>,
       code: `<Meter label="Small" value={40} size="sm" />
 <Meter label="Medium" value={40} size="md" />`,
     },
     {
       name: "Empty",
+      description: "Shows empty with Meter. Use it for known progress against a positive maximum.",
       render: () => <Meter label="Upload" value={0} max={20} valueText="0 of 20 files" />,
       code: `<Meter label="Upload" value={0} max={20} valueText="0 of 20 files" />`,
     },

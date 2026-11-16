@@ -1,0 +1,265 @@
+# Agent readiness by component
+
+`agent-actionable` requires a declared agent action and target adapter, documented Kit props and examples, keyboard guidance, supported required props, and a valid candidate tree. `composable` entries can be placed in a tree but have no declared agent action. `documented` entries need an app binding or another representable example before composition.
+
+- **AlertDialog — composable:** No declared agent action or target adapter.
+- **Amount — composable:** No declared agent action or target adapter.
+- **AttachmentCard — composable:** No declared agent action or target adapter.
+- **AttachmentChip — documented:** No valid candidate tree: Prop item is not a literal or binding.; Prop items is not a literal or binding.
+- **AttachmentList — documented:** No valid candidate tree: Prop item is not a literal or binding.; Prop items is not a literal or binding.
+- **AttachmentPreview — documented:** No valid candidate tree: Prop item is not a literal or binding.
+- **AuthLayout — documented:** No valid candidate tree: Prop header is not a literal or binding.; Element WorkspaceChooser is outside the Kit catalog.
+- **Avatar — composable:** No declared agent action or target adapter.
+- **AvatarFallback — composable:** No declared agent action or target adapter.
+- **AvatarGroup — composable:** No declared agent action or target adapter.
+- **AvatarImage — composable:** No declared agent action or target adapter.
+- **Badge — composable:** No declared agent action or target adapter.
+- **BarChart — composable:** No declared agent action or target adapter.
+- **Breadcrumbs — composable:** No declared agent action or target adapter.
+- **Breakdown — documented:** No valid candidate tree: Prop lines is not a literal or binding.
+- **Button — composable:** No declared agent action or target adapter.
+- **Calendar — composable:** No declared agent action or target adapter.
+- **Callout — composable:** No declared agent action or target adapter.
+- **Card — composable:** No declared agent action or target adapter.
+- **CardAction — composable:** No declared agent action or target adapter.
+- **CardContent — composable:** No declared agent action or target adapter.
+- **CardDescription — composable:** No declared agent action or target adapter.
+- **CardFooter — composable:** No declared agent action or target adapter.
+- **CardHeader — composable:** No declared agent action or target adapter.
+- **CardTitle — composable:** No declared agent action or target adapter.
+- **ChatBubble — composable:** No declared agent action or target adapter.
+- **ChatComposerShell — documented:** No valid candidate tree: Parent example does not contain ChatComposerShell.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
+- **ChatDaySeparator — documented:** No valid candidate tree: Parent example does not contain ChatDaySeparator.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
+- **ChatMessageActions — documented:** No valid candidate tree: Prop actions is not a literal or binding.; Prop onReply is not settable; use component events/actions.
+- **ChatMessageGroup — documented:** No valid candidate tree: Parent example does not contain ChatMessageGroup.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
+- **ChatReactionPicker — documented:** No valid candidate tree: Prop value is not a literal or binding.; Prop triggerRef is not a literal or binding.
+- **ChatReplyPreview — composable:** No declared agent action or target adapter.
+- **ChatSystemNotice — documented:** No valid candidate tree: Parent example does not contain ChatSystemNotice.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
+- **ChatThread — composable:** No declared agent action or target adapter.
+- **ChatUnreadDivider — documented:** No valid candidate tree: Parent example does not contain ChatUnreadDivider.; Prop messageIds is not a literal or binding.; Prop attachments is not a literal or binding.
+- **Checkbox — composable:** No declared agent action or target adapter.
+- **CheckboxGroup — composable:** No declared agent action or target adapter.
+- **CheckboxIndicator — composable:** No declared agent action or target adapter.
+- **Checklist — composable:** No declared agent action or target adapter.
+- **ChecklistProgress — composable:** No declared agent action or target adapter.
+- **CitationMarker — documented:** No valid candidate tree: Prop onOpen is not settable; use component events/actions.
+- **ColorPicker — composable:** No declared agent action or target adapter.
+- **ComboBox — composable:** No declared agent action or target adapter.
+- **Command — composable:** No declared agent action or target adapter.
+- **CommandDialog — composable:** No declared agent action or target adapter.
+- **CommandEmpty — composable:** No declared agent action or target adapter.
+- **CommandGroup — composable:** No declared agent action or target adapter.
+- **CommandInput — composable:** No declared agent action or target adapter.
+- **CommandItem — composable:** No declared agent action or target adapter.
+- **CommandList — composable:** No declared agent action or target adapter.
+- **CommandLoading — composable:** No declared agent action or target adapter.
+- **CommandSeparator — composable:** No declared agent action or target adapter.
+- **CommandTrigger — documented:** No valid candidate tree: Prop onPress is not settable; use component events/actions.
+- **CommentVisibilityBadge — composable:** No declared agent action or target adapter.
+- **ContextMenu — composable:** No declared agent action or target adapter.
+- **ContextMeter — composable:** No declared agent action or target adapter.
+- **Conversation — composable:** No declared agent action or target adapter.
+- **ConversationEmpty — composable:** No declared agent action or target adapter.
+- **ConversationOutline — documented:** No valid candidate tree: Prop sentAt is not a literal or binding.; Prop startedAt is not a literal or binding.; Parent example does not contain ConversationOutline.; Element div is outside the Kit catalog.
+- **ConversationOutlineButton — documented:** No valid candidate tree: Prop sentAt is not a literal or binding.; Prop startedAt is not a literal or binding.; Parent example does not contain ConversationOutlineButton.; Element div is outside the Kit catalog.
+- **ConversationOutlineMenu — documented:** No valid candidate tree: Prop sentAt is not a literal or binding.; Prop startedAt is not a literal or binding.; Parent example does not contain ConversationOutlineMenu.; Element div is outside the Kit catalog.
+- **CountChip — composable:** No declared agent action or target adapter.
+- **CursorPagination — documented:** No valid candidate tree: Prop page is not a literal or binding.; Parent example does not contain CursorPagination.; Prop selectedCount is not a literal or binding.; Prop total is not a literal or binding.; Prop hasPrevious is not a literal or binding.
+- **DataGrid — documented:** No valid candidate tree: Prop data is not a literal or binding.
+- **DataTable — agent-actionable:** dataTable.filter, dataTable.sort, dataTable.select.
+- **DatePicker — composable:** No declared agent action or target adapter.
+- **DateRangePicker — composable:** No declared agent action or target adapter.
+- **Dialog — composable:** No declared agent action or target adapter.
+- **DialogBody — composable:** No declared agent action or target adapter.
+- **DialogClose — composable:** No declared agent action or target adapter.
+- **DialogDescription — composable:** No declared agent action or target adapter.
+- **DialogFooter — composable:** No declared agent action or target adapter.
+- **DialogHeader — composable:** No declared agent action or target adapter.
+- **DialogTitle — composable:** No declared agent action or target adapter.
+- **DialogTrigger — composable:** No declared agent action or target adapter.
+- **Disclosure — agent-actionable:** disclosure.toggle.
+- **DisplayOptions — composable:** No declared agent action or target adapter.
+- **DraftStatus — composable:** No declared agent action or target adapter.
+- **EditableTitle — composable:** No declared agent action or target adapter.
+- **Editor — agent-actionable:** editor.insert, editor.replaceRange, editor.appendSection, editor.commentOnRange.
+- **EditorComposer — composable:** No declared agent action or target adapter.
+- **EditorProvider — documented:** No valid candidate tree: Prop defaultMarkdown is not a literal or binding.; Example requires local variables, functions or state.; Prop sources is not a literal or binding.; Prop onUploadImage is not settable; use component events/actions.; Prop resolveMediaSrc is not a literal or binding.; Prop onUploadVideo is not settable; use component events/actions.; Prop onSubmit is not settable; use component events/actions.; Prop value is not a literal or binding.; Prop attachments is not a literal or binding.; Prop stopAction is not a literal or binding.; Parent example does not contain EditorProvider.
+- **EditorReadOnly — composable:** No declared agent action or target adapter.
+- **EmptyState — composable:** No declared agent action or target adapter.
+- **FieldDescription — composable:** No declared agent action or target adapter.
+- **FieldError — composable:** No declared agent action or target adapter.
+- **FieldLabel — composable:** No declared agent action or target adapter.
+- **FileDropZone — composable:** No declared agent action or target adapter.
+- **FilePreview — documented:** No valid candidate tree: Prop src is not a literal or binding.; Element div is outside the Kit catalog.
+- **FilterBar — composable:** No declared agent action or target adapter.
+- **FilterButton — composable:** No declared agent action or target adapter.
+- **FilterChips — composable:** No declared agent action or target adapter.
+- **GroupedBarChart — composable:** No declared agent action or target adapter.
+- **HoldToConfirmButton — composable:** No declared agent action or target adapter.
+- **HoverCard — documented:** No valid candidate tree: Prop trigger is not a literal or binding.
+- **Icon — composable:** No declared agent action or target adapter.
+- **IconTile — composable:** No declared agent action or target adapter.
+- **InlineAddRow — composable:** No declared agent action or target adapter.
+- **InlineRichText — composable:** No declared agent action or target adapter.
+- **InlineStatus — composable:** No declared agent action or target adapter.
+- **Input — composable:** No declared agent action or target adapter.
+- **KanbanBoard — composable:** No declared agent action or target adapter.
+- **KanbanCard — composable:** No declared agent action or target adapter.
+- **KanbanCardFooter — composable:** No declared agent action or target adapter.
+- **KanbanCardHeader — composable:** No declared agent action or target adapter.
+- **KanbanCardMenuButton — composable:** No declared agent action or target adapter.
+- **KanbanCardTag — composable:** No declared agent action or target adapter.
+- **KanbanCardTags — composable:** No declared agent action or target adapter.
+- **KanbanCardTitle — composable:** No declared agent action or target adapter.
+- **KanbanColumn — composable:** No declared agent action or target adapter.
+- **KanbanEmptyState — composable:** No declared agent action or target adapter.
+- **Kbd — composable:** No declared agent action or target adapter.
+- **KbdGroup — composable:** No declared agent action or target adapter.
+- **KitProvider — composable:** No declared agent action or target adapter.
+- **Label — composable:** No declared agent action or target adapter.
+- **Link — composable:** No declared agent action or target adapter.
+- **ListRow — composable:** No declared agent action or target adapter.
+- **ListRowButton — documented:** No valid candidate tree: Prop description is not a literal or binding.
+- **ListRowGroup — composable:** No declared agent action or target adapter.
+- **ListView — composable:** No declared agent action or target adapter.
+- **Menu — composable:** No declared agent action or target adapter.
+- **MenuItem — composable:** No declared agent action or target adapter.
+- **MenuSection — composable:** No declared agent action or target adapter.
+- **MenuSeparator — composable:** No declared agent action or target adapter.
+- **MenuTrigger — composable:** No declared agent action or target adapter.
+- **Message — composable:** No declared agent action or target adapter.
+- **MessageCopyButton — documented:** No valid candidate tree: Prop sentAt is not a literal or binding.; Prop attachments is not a literal or binding.; Prop actions is not a literal or binding.; Prop copyTexts is not a literal or binding.; Prop copyText is not a literal or binding.; Child expression requires application code.
+- **MessageEditButton — documented:** No valid candidate tree: Prop sentAt is not a literal or binding.; Prop attachments is not a literal or binding.; Prop actions is not a literal or binding.; Prop copyTexts is not a literal or binding.; Prop copyText is not a literal or binding.; Child expression requires application code.
+- **MessageGroup — documented:** No valid candidate tree: Prop sentAt is not a literal or binding.; Prop attachments is not a literal or binding.; Prop actions is not a literal or binding.; Prop copyTexts is not a literal or binding.; Prop copyText is not a literal or binding.; Child expression requires application code.
+- **MessageMark — documented:** No valid candidate tree: Prop sentAt is not a literal or binding.; Prop attachments is not a literal or binding.; Prop actions is not a literal or binding.; Prop copyTexts is not a literal or binding.; Prop copyText is not a literal or binding.; Child expression requires application code.
+- **MessagePreview — documented:** No valid candidate tree: Prop onOpen is not settable; use component events/actions.; Prop heading is not a literal or binding.
+- **Meter — composable:** No declared agent action or target adapter.
+- **ModelPicker — documented:** No valid candidate tree: Prop models is not a literal or binding.; Prop footer is not a literal or binding.
+- **MultiComboBox — composable:** No declared agent action or target adapter.
+- **Notice — composable:** No declared agent action or target adapter.
+- **NumberField — composable:** No declared agent action or target adapter.
+- **Option — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop leading is not a literal or binding.; Parent example does not contain Option.; Public data model has no runtime component to compose.
+- **OptionItemContent — composable:** No declared agent action or target adapter.
+- **OptionLeadingContent — composable:** No declared agent action or target adapter.
+- **OverlayHost — composable:** No declared agent action or target adapter.
+- **Page — composable:** No declared agent action or target adapter.
+- **PageBar — composable:** No declared agent action or target adapter.
+- **PageContent — composable:** No declared agent action or target adapter.
+- **PageCount — composable:** No declared agent action or target adapter.
+- **PageEdge — documented:** No valid candidate tree: Prop crumbs is not a literal or binding.; Prop count is not a literal or binding.; Prop primaryAction is not a literal or binding.; Element Board is outside the Kit catalog.; Parent example does not contain PageEdge.
+- **PageHeader — composable:** No declared agent action or target adapter.
+- **PageInset — composable:** No declared agent action or target adapter.
+- **PageProvider — composable:** No declared agent action or target adapter.
+- **PageSummary — composable:** No declared agent action or target adapter.
+- **PageTitle — composable:** No declared agent action or target adapter.
+- **Pagination — composable:** No declared agent action or target adapter.
+- **Peek — composable:** No declared agent action or target adapter.
+- **PeekBody — composable:** No declared agent action or target adapter.
+- **PeekClose — composable:** No declared agent action or target adapter.
+- **PeekDescription — composable:** No declared agent action or target adapter.
+- **PeekFooter — composable:** No declared agent action or target adapter.
+- **PeekHeader — composable:** No declared agent action or target adapter.
+- **PeekTitle — composable:** No declared agent action or target adapter.
+- **Popover — composable:** No declared agent action or target adapter.
+- **PopoverTrigger — composable:** No declared agent action or target adapter.
+- **PriorityIcon — composable:** No declared agent action or target adapter.
+- **ProgressPill — composable:** No declared agent action or target adapter.
+- **ProjectCard — composable:** No declared agent action or target adapter.
+- **PropertyEditor — documented:** No valid candidate tree: Prop defaultMarkdown is not a literal or binding.
+- **PropertyField — composable:** No declared agent action or target adapter.
+- **PropertyGrid — composable:** No declared agent action or target adapter.
+- **PropertyLink — documented:** No valid candidate tree: Prop value is not a literal or binding.; Prop onChange is not settable; use component events/actions.
+- **PropertyNumber — agent-actionable:** propertyNumber.set.
+- **PropertySelect — agent-actionable:** propertySelect.set.
+- **PropertyToggle — composable:** No declared agent action or target adapter.
+- **PropertyValue — composable:** No declared agent action or target adapter.
+- **Prose — documented:** No valid candidate tree: Element h1 is outside the Kit catalog.; Element h2 is outside the Kit catalog.; Prop dangerouslySetInnerHTML is not settable; use component events/actions.; Element p is outside the Kit catalog.
+- **Radio — composable:** No declared agent action or target adapter.
+- **RadioGroup — composable:** No declared agent action or target adapter.
+- **RadioGroupItem — composable:** No declared agent action or target adapter.
+- **RangeCalendar — composable:** No declared agent action or target adapter.
+- **RecordCard — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
+- **RecordChip — composable:** No declared agent action or target adapter.
+- **RecordCommentStream — agent-actionable:** comments.add.
+- **RecordDecisionBar — composable:** No declared agent action or target adapter.
+- **RecordDrawer — agent-actionable:** recordDrawer.open, recordDrawer.navigate, recordDrawer.close.
+- **RecordFooter — composable:** No declared agent action or target adapter.
+- **RecordList — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
+- **RecordPeek — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
+- **RecordPreview — documented:** No valid candidate tree: Element div is outside the Kit catalog.
+- **RecordPropertyBarEnd — composable:** No declared agent action or target adapter.
+- **RecordProvider — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
+- **RecordRow — documented:** No valid candidate tree: Prop summary is not a literal or binding.; Element div is outside the Kit catalog.; Prop refs is not a literal or binding.
+- **RecordSection — composable:** No declared agent action or target adapter.
+- **ResizableGroup — composable:** No declared agent action or target adapter.
+- **ResizableHandle — composable:** No declared agent action or target adapter.
+- **ResizablePanel — composable:** No declared agent action or target adapter.
+- **ResponsivePanel — documented:** No valid candidate tree: Prop active is not a literal or binding.
+- **Reveal — documented:** No valid candidate tree: Element p is outside the Kit catalog.; Element div is outside the Kit catalog.
+- **ReviewRow — documented:** No valid candidate tree: Prop context is not a literal or binding.
+- **ReviewSummaryButton — documented:** No valid candidate tree: Prop context is not a literal or binding.
+- **ReviewValues — documented:** No valid candidate tree: Prop context is not a literal or binding.
+- **SearchField — composable:** No declared agent action or target adapter.
+- **SegmentedControl — composable:** No declared agent action or target adapter.
+- **Select — composable:** No declared agent action or target adapter.
+- **SelectItem — composable:** No declared agent action or target adapter.
+- **SelectSection — composable:** No declared agent action or target adapter.
+- **Separator — composable:** No declared agent action or target adapter.
+- **Sheet — composable:** No declared agent action or target adapter.
+- **SheetBody — composable:** No declared agent action or target adapter.
+- **SheetClose — composable:** No declared agent action or target adapter.
+- **SheetDescription — composable:** No declared agent action or target adapter.
+- **SheetFooter — composable:** No declared agent action or target adapter.
+- **SheetHeader — composable:** No declared agent action or target adapter.
+- **SheetTitle — composable:** No declared agent action or target adapter.
+- **Sidebar — composable:** No declared agent action or target adapter.
+- **SidebarContent — composable:** No declared agent action or target adapter.
+- **SidebarFooter — composable:** No declared agent action or target adapter.
+- **SidebarGroup — composable:** No declared agent action or target adapter.
+- **SidebarHeader — composable:** No declared agent action or target adapter.
+- **SidebarItem — composable:** No declared agent action or target adapter.
+- **SidebarProvider — composable:** No declared agent action or target adapter.
+- **SidebarSection — composable:** No declared agent action or target adapter.
+- **SidebarToggle — composable:** No declared agent action or target adapter.
+- **SidebarTrigger — composable:** No declared agent action or target adapter.
+- **Skeleton — composable:** No declared agent action or target adapter.
+- **Slider — composable:** No declared agent action or target adapter.
+- **Slot — composable:** No declared agent action or target adapter.
+- **SortMenu — composable:** No declared agent action or target adapter.
+- **Spinner — composable:** No declared agent action or target adapter.
+- **SplitButton — composable:** No declared agent action or target adapter.
+- **StackedBarChart — composable:** No declared agent action or target adapter.
+- **StatCard — composable:** No declared agent action or target adapter.
+- **StatCardAction — documented:** No valid candidate tree: Parent example does not contain StatCardAction.; Prop action is not a literal or binding.
+- **StatGroup — composable:** No declared agent action or target adapter.
+- **StatusIcon — composable:** No declared agent action or target adapter.
+- **StatusLabel — composable:** No declared agent action or target adapter.
+- **SubmenuTrigger — composable:** No declared agent action or target adapter.
+- **Switch — composable:** No declared agent action or target adapter.
+- **Tab — composable:** No declared agent action or target adapter.
+- **Table — composable:** No declared agent action or target adapter.
+- **TableBody — composable:** No declared agent action or target adapter.
+- **TableCell — composable:** No declared agent action or target adapter.
+- **TableFooter — documented:** No valid candidate tree: Parent example does not contain TableFooter.
+- **TableHead — composable:** No declared agent action or target adapter.
+- **TableHeader — composable:** No declared agent action or target adapter.
+- **TableRow — composable:** No declared agent action or target adapter.
+- **TabList — composable:** No declared agent action or target adapter.
+- **TabPanel — composable:** No declared agent action or target adapter.
+- **Tabs — agent-actionable:** tabs.select.
+- **Textarea — composable:** No declared agent action or target adapter.
+- **TextField — composable:** No declared agent action or target adapter.
+- **TierStepper — documented:** No valid candidate tree: Prop options is not a literal or binding.
+- **Timeline — composable:** No declared agent action or target adapter.
+- **TimelineItem — composable:** No declared agent action or target adapter.
+- **Toaster — composable:** No declared agent action or target adapter.
+- **Toolbar — composable:** No declared agent action or target adapter.
+- **ToolbarSeparator — composable:** No declared agent action or target adapter.
+- **Tooltip — composable:** No declared agent action or target adapter.
+- **TopProgressBar — composable:** No declared agent action or target adapter.
+- **TypingIndicator — composable:** No declared agent action or target adapter.
+- **ViewToolbar — composable:** No declared agent action or target adapter.
+- **WorkItemKanbanCard — composable:** No declared agent action or target adapter.
+- **WorkItemList — documented:** No valid candidate tree: Prop item is not a literal or binding.
+- **WorkItemRow — documented:** No valid candidate tree: Prop item is not a literal or binding.
+- **WorkSteps — composable:** No declared agent action or target adapter.

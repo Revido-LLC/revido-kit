@@ -18,7 +18,9 @@ const TONES: Record<IconTone, string> = {
 };
 
 /** The Kit priority glyph family: increasing bars, an urgent alert, and no priority. */
-export function PriorityIcon({ level }: { level: Extract<OptionLeading, { kind: "priority" }>["level"] }) {
+export function PriorityIcon({ level }: {
+  /** Priority level shown by priority icon; set it from the item priority. */
+  level: Extract<OptionLeading, { kind: "priority" }>["level"] }) {
   const className = cn("size-(--size-step-4) shrink-0", level === "urgent" ? "text-destructive" : "text-foreground-tertiary");
   if (level === "urgent") return <span aria-hidden data-slot="priority-icon" data-level={level} className={className}><Icon as={OctagonAlert} tone="danger" /></span>;
   if (level === "none") return <span aria-hidden data-slot="priority-icon" data-level={level} className={className}><Icon as={Minus} tone="tertiary" /></span>;
@@ -29,7 +31,11 @@ export function PriorityIcon({ level }: { level: Extract<OptionLeading, { kind: 
 }
 
 /** The same decorative 16px leading box in lists, selected values and chips. */
-export function OptionLeadingContent({ leading, inheritColor = false }: { leading?: OptionLeading; inheritColor?: boolean }) {
+export function OptionLeadingContent({ leading, inheritColor = false }: {
+  /** Content placed before the main label in option leading content; use it for an icon, avatar or other identifier. */
+  leading?: OptionLeading;
+  /** Use the surrounding text colour in option leading content; enable it when the leading icon should follow its parent. */
+  inheritColor?: boolean }) {
   if (!leading) return null;
   let visual: ReactNode;
   switch (leading.kind) {
@@ -55,26 +61,39 @@ function OptionShortcut({ shortcut }: { shortcut: string }) {
 }
 
 export interface OptionItemContentProps {
+  /** Accessible name for the option item content; provide it when the control needs a clear label. */
   label: ReactNode;
+  /** Supporting description below the command item title; provide it when the title needs context. */
   description?: ReactNode;
   /** Neutral role/category chip, shown beside the name in lists only. */
   meta?: string;
+  /** Content placed before the main label in command item; use it for an icon, avatar or other identifier. */
   leading?: OptionLeading;
+  /** Keyboard shortcut displayed by option item content; set it when the same action also has a registered shortcut. */
   shortcut?: string;
+  /** Explain why the command item cannot be used; provide it when disabling an available-looking action. */
   disabledReason?: string;
+  /** Semantic colour treatment for the command item; choose it to convey status or action intent. */
   tone?: "default" | "danger";
+  /** Single or multiple selection treatment for command item; set it to match the owning picker. */
   selectionMode?: "none" | "single" | "multiple";
+  /** Controlled selected for the command item; provide it when the application owns this state. */
   isSelected?: boolean;
   /** Closed controls omit description, shortcut and selection chrome. */
   presentation?: "list" | "value";
   /** RAC list primitives associate Text slots with their accessible labels. */
   textSlots?: boolean;
+  /** Layout classes for the label in option item content; use them only when the parent layout requires placement. */
   labelClassName?: string;
+  /** ID of supporting description text for option item content; provide it to connect the option to accessible help. */
   descriptionId?: string;
+  /** Text for the hide control in the option item content; customize it for the surrounding action. */
   hideLabel?: boolean;
   /** Match a selected control's foreground instead of the icon's default muted tone. */
   inheritIconColor?: boolean;
+  /** Controls whether the option item content submenu is shown or enabled; set it when that state applies. */
   hasSubmenu?: boolean;
+  /** Content placed after the main label in command item; use it for metadata or a secondary control. */
   trailing?: ReactNode;
 }
 

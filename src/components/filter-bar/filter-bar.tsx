@@ -516,9 +516,11 @@ function FilterChip({
 /* ------------------------------------------------------------------------- */
 
 export interface FilterControlProps {
+  /** Fields rendered by the filter bar; provide them when configuring its content. */
   fields: readonly FilterField[];
   /** Active filters (controlled). Keep it in the URL so views are shareable. */
   value: FilterValue;
+  /** Receive changes from the filter bar; use it to update controlled application state. */
   onChange: (next: FilterValue) => void;
   /** Disable every trigger, chip and open picker while a query/mutation is pending. */
   isDisabled?: boolean;
@@ -537,7 +539,9 @@ export function FilterButton({
   isDisabled = false,
   label: labelMessageOverride,
   className,
-}: FilterControlProps & { label?: string }) {
+}: FilterControlProps & {
+  /** Accessible name for the filter button; provide it when the control needs a clear label. */
+  label?: string }) {
   const t = useKitMessages();
   const label = labelMessageOverride === undefined ? t("Filter") : labelMessageOverride;
   const count = fields.filter((f) => isFieldActive(f, value[f.id])).length;

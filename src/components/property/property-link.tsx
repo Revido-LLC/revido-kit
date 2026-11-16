@@ -10,17 +10,25 @@ import { Popover } from "../popover/popover";
 import { PropertyControlContext } from "./property-field";
 
 export interface PropertyLinkProps {
+  /** Accessible name for the property link; provide it when the control needs a clear label. */
   label: string;
   /** A URL or a short reference such as a branch name. */
   value: string;
+  /** Receive changes from the property link; use it to update controlled application state. */
   onChange: (value: string) => void;
   /** Existing auto-save consumers can commit on editor blur. */
   onBlur?: () => void;
+  /** Hint shown before a value is entered; use it to suggest the expected property link input. */
   placeholder?: string;
+  /** Text for the empty control in the property link; customize it for the surrounding action. */
   emptyLabel?: string;
+  /** Disable interaction with the property link; use it when the action is unavailable. */
   isDisabled?: boolean;
+  /** Controls whether the property link required is shown or enabled; set it when that state applies. */
   isRequired?: boolean;
+  /** Control size for the property link; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: ControlSize;
+  /** Visual treatment for the property link; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
 }
 

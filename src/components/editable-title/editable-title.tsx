@@ -14,17 +14,25 @@ export interface EditableTitleProps {
   mode?: EditableTitleMode;
   /** \`compact\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row. @default "default" */
   size?: "sm" | "md" | "lg" | "default" | "compact";
+  /** Visual treatment for the editable title; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
   /** Maximum visible lines while a focused input grows; longer text scrolls. Input mode only. @default 1 */
   maxRows?: number;
   /** Show a one-line ellipsis while blurred; focus reveals the full editable value. @default false */
   truncate?: boolean;
+  /** Controlled value displayed by the editable title; provide it when the application owns the current value. */
   value: string;
+  /** Receive changes from the editable title; use it to update controlled application state. */
   onChange: (value: string) => void;
+  /** Handle blur from the editable title; provide it when the application needs to respond to that interaction. */
   onBlur?: () => void;
+  /** Handle key Down from the editable title; provide it when the application needs to respond to that interaction. */
   onKeyDown?: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
+  /** Hint shown before a value is entered; use it to suggest the expected editable title input. */
   placeholder?: string;
+  /** Disable interaction with the editable title; use it when the action is unavailable. */
   disabled?: boolean;
+  /** Focus editable title when it mounts; use it when editing should begin immediately. */
   autoFocus?: boolean;
   /** Optional external ref to the textarea. */
   inputRef?: Ref<HTMLTextAreaElement | null>;

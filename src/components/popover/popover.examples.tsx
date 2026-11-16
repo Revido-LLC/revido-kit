@@ -54,6 +54,7 @@ const [open, setOpen] = useState(false);
     },
     {
       name: "Placements",
+      description: "Shows placements with Popover. Use it for inline editing of one property (assignee, due date, estimate).",
       render: () => (
         <ExampleMatrix label="Popover placements" rows={PLACEMENTS} columns={["Popover"] as const} renderCell={(placement) => (
             <PopoverTrigger>

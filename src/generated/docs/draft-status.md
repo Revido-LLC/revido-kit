@@ -17,6 +17,10 @@ Quiet, polite autosave feedback. A failed transport never disables its editor.
 
 - Message delivery receipts — use ChatBubble status.
 
+## Keyboard
+
+- The status text is announced politely. When Retry is shown, Tab reaches its button and Enter or Space retries saving.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -29,11 +33,15 @@ Quiet, polite autosave feedback. A failed transport never disables its editor.
 
 ### States
 
+Compares the available states of DraftStatus. Use it for autosaving drafts with useDraftSync or an app-owned persistence controller.
+
 ```tsx
 <DraftStatus status={sync.status} onRetry={sync.retry} />
 ```
 
 ### Dutch
+
+Shows dutch with DraftStatus. Use it for autosaving drafts with useDraftSync or an app-owned persistence controller.
 
 ```tsx
 <KitProvider locale="nl-NL" messages={{ "Saved": "Opgeslagen", "Saving…": "Opslaan…", "Loading draft…": "Concept laden…", "Offline · retrying": "Offline · we proberen het opnieuw", "Not saved · retry": "Niet opgeslagen · opnieuw proberen", "Retry": "Opnieuw proberen" }}>
@@ -52,7 +60,7 @@ Quiet, polite autosave feedback. A failed transport never disables its editor.
 
 ## Agent readiness
 
-- Readiness: **documented**
+- Readiness: **composable**
 - Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
 - Component entry: `@revido-llc/kit`
 
@@ -107,7 +115,7 @@ Quiet, polite autosave feedback. A failed transport never disables its editor.
 
 ## Candidates
 
-- `draft-status/states` — States (documented: Prop status is not a literal or binding.)
+- `draft-status/dutch` — Shows dutch with DraftStatus. Use it for autosaving drafts with useDraftSync or an app-owned persistence controller.
 
 ## Unsupported props
 

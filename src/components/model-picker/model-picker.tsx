@@ -47,6 +47,7 @@ export interface ModelPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   disabled?: boolean;
   /** Small toolbar or standard trigger. @default "sm" */
   size?: ControlSize;
+  /** Visual treatment for the model picker; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
   /** Accessible trigger name. Pass a translation for non-English UIs. @default (label) => `Model: ${label}` */
   triggerLabel?: (label: string) => string;

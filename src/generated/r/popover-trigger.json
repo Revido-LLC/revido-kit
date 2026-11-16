@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover-trigger",
+  "type": "registry:ui",
+  "title": "PopoverTrigger",
+  "description": "Opens a `Popover` placed after its trigger.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "menu",
+    "tooltip",
+    "dialog"
+  ],
+  "files": [
+    {
+      "path": "components/popover-trigger.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/popover-trigger\nimport { PopoverTrigger, Button, ChatReactionPicker } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "stable",
+    "docs": "/design/components/popover-trigger",
+    "import": "import { PopoverTrigger } from \"@revido-llc/kit\";"
+  }
+}

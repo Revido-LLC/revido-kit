@@ -37,21 +37,23 @@ PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when there is no PeekTitle. |
-| `children` | `ReactNode` |  |  |
+| `children` | `ReactNode` |  | Content rendered inside the peek; provide it when composing its body or slots. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `defaultExpanded` | `boolean` | `false` |  |
-| `defaultOpen` | `boolean` |  |  |
+| `defaultExpanded` | `boolean` | `false` | Initial uncontrolled expanded for the peek; use it when the application does not control subsequent changes. |
+| `defaultOpen` | `boolean` |  | Initial uncontrolled open for the peek; use it when the application does not control subsequent changes. |
 | `expanded` | `boolean` |  | Controlled expanded (full-width) state. |
-| `isOpen` | `boolean` |  |  |
+| `isOpen` | `boolean` |  | Controlled open for the peek; provide it when the application owns this state. |
 | `onExitComplete` | `(() => void)` |  | Fires after the close slide-out finishes. Keep the Peek mounted until then so exit motion can play. |
-| `onExpandedChange` | `((expanded: boolean) => void)` |  |  |
-| `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
+| `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the peek; use it to synchronize controlled state. |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the peek; use it to synchronize controlled state. |
 | `size` | `"default" \| "md" \| "record" \| "sm"` | `"default"` | Initial width from Kit layout tokens, before optional user resizing. |
 | `widthCookie` | `string` |  | Cookie name used to remember the peek width across sessions (e.g. `"revido-peek-width"`). Omit to skip persistence. |
 
 ## Examples
 
 ### Resizable peek
+
+Shows resizable peek with Peek. Use it for space-to-peek on a list row (details beside the list).
 
 ```tsx
 <Peek isOpen={open} onOpenChange={setOpen} widthCookie="revido-peek-width">
@@ -73,10 +75,10 @@ Static component anatomy; bind events in the consuming app.
 
 ## Tokens
 
-- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--shadow-dialog` — Dialogs, sheets and the peek panel. (0 4px 8px 0px oklch(0.25 0.02 75 / 6%), 0 24px 48px -8px oklch(0.25 0.02 75 / 20%) / dark 0 0 0 1px oklch(1 0 0 / 7%), 0 24px 48px -8px oklch(0 0 0 / 60%))
 - `z-modal`
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `rounded-card`
 
 ## Related
@@ -101,13 +103,16 @@ Static component anatomy; bind events in the consuming app.
   "type": "object",
   "properties": {
     "children": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Content rendered inside the peek; provide it when composing its body or slots."
     },
     "isOpen": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Controlled open for the peek; provide it when the application owns this state."
     },
     "defaultOpen": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Initial uncontrolled open for the peek; use it when the application does not control subsequent changes."
     },
     "widthCookie": {
       "type": "string",
@@ -130,6 +135,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "defaultExpanded": {
       "type": "boolean",
+      "description": "Initial uncontrolled expanded for the peek; use it when the application does not control subsequent changes.",
       "default": false
     },
     "className": {

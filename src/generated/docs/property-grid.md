@@ -29,13 +29,15 @@ Use a regular form layout for long data-entry forms.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  |  |
+| `children` (required) | `ReactNode` |  | Content rendered inside the property grid; provide it when composing its body or slots. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `columns` | `1 \| 2` | `1` |  |
+| `columns` | `1 \| 2` | `1` | Column layout of property grid; choose it according to the available width and field count. |
 
 ## Examples
 
 ### Tracking grid
+
+Shows tracking grid with PropertyGrid. Use it for recordSection rail placement automatically keeps a single property column, including existing two-column callers.
 
 ```tsx
 "use client";
@@ -55,6 +57,8 @@ export default function TrackingProperties() {
 ```
 
 ### Single column
+
+Shows single column with PropertyGrid. Use it for recordSection rail placement automatically keeps a single property column, including existing two-column callers.
 
 ```tsx
 "use client";
@@ -115,10 +119,12 @@ export default function PropertyAnatomy() {
         1,
         2
       ],
+      "description": "Column layout of property grid; choose it according to the available width and field count.",
       "default": 1
     },
     "children": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Content rendered inside the property grid; provide it when composing its body or slots."
     },
     "className": {
       "type": "string",

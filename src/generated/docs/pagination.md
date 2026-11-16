@@ -38,8 +38,8 @@ Buttons and the size Select support Tab, Enter / Space and arrow keys.
 | `compact` | `boolean` | `false` | Always use ‹ page / count ›; otherwise compact at narrow container widths. |
 | `defaultPage` | `number` | `1` | Initial page when uncontrolled. |
 | `itemLabel` | `string` | `"rows"` | Plural noun used in the range summary. |
-| `onClearSelection` | `(() => void)` |  |  |
-| `onPageChange` | `((page: number) => void)` |  |  |
+| `onClearSelection` | `(() => void)` |  | Handle clear Selection from the pagination; provide it when the application needs to respond to that interaction. |
+| `onPageChange` | `((page: number) => void)` |  | Handle page Change from the pagination; provide it when the application needs to respond to that interaction. |
 | `onPageSizeChange` | `((pageSize: number) => void)` |  | Called before onPageChange(1) when the size changes. |
 | `onPaginationChange` | `((pagination: { page: number; pageSize: number; }) => void)` |  | Atomic page/size update for URL state. Use instead of separate callbacks. |
 | `page` | `number` |  | Current page, starting at one (controlled). |
@@ -53,17 +53,23 @@ Buttons and the size Select support Tab, Enter / Space and arrow keys.
 
 ### Numbered pages
 
+Shows numbered pages with Pagination. Use it for finite result sets in tables and lists.
+
 ```tsx
 <Pagination total={120} page={page} onPageChange={setPage} pageSize={pageSize} onPageSizeChange={setPageSize} pageSizeOptions={[10, 25, 50]} itemLabel="tasks" />
 ```
 
 ### Compact
 
+Shows compact with Pagination. Use it for finite result sets in tables and lists.
+
 ```tsx
 <Pagination total={50} defaultPage={2} compact itemLabel="tasks" />
 ```
 
 ### Selection
+
+Shows selection with Pagination. Use it for finite result sets in tables and lists.
 
 ```tsx
 <Pagination total={50} selectedCount={selected.length} onClearSelection={() => setSelected([])} />
@@ -224,7 +230,7 @@ Only the application knows cursor availability; no page count is inferred. Pendi
 
 ## Candidates
 
-- `pagination/compact` — Compact
+- `pagination/compact` — Shows compact with Pagination. Use it for finite result sets in tables and lists.
 
 ## Unsupported props
 

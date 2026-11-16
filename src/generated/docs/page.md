@@ -35,11 +35,15 @@ body is inset or reaches the panel edge (scrolling surfaces preserve it).
 - Repeating the item count in the body (it's the count badge) or putting view switches in PageHeader (they go in ViewToolbar).
 - Route-owned padding or containers: PageContent owns the single 16px / md:24px inset, and Page owns gap-4. Use gaps between siblings, then container padding; only PageEdge and edge Kanban boards use breakout margins.
 
+## Keyboard
+
+- The layout adds no focus stop; Tab follows links and controls supplied in its slots.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  |  |
+| `children` (required) | `ReactNode` |  | Content rendered inside the page; provide it when composing its body or slots. |
 | `bleed` | `boolean` | `false` | Lets edge surfaces inside — a board, split view or editor wrapped in PageEdge, or a Kanban board — break out to the horizontal panel edges. The page itself keeps the shell padding, so headers, tables, cards and custom rows need no spacing of their own. Ignored with narrow or after another Page / Tabs has consumed the nearest gutter. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `fill` | `boolean` | `false` | Fill the panel height and let the content scroll inside (boards, split views). Default: the page grows and the shell scrolls. |
@@ -76,6 +80,8 @@ PageBar + Page: the title and count become the bar's h1; page actions are labell
 ```
 
 ### Narrow page (settings, forms)
+
+Shows narrow page (settings, forms) with Page. Use it for every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.
 
 ```tsx
 <Page width="narrow">
@@ -138,7 +144,7 @@ A narrow record frame preserves the full title on pointer hover and keyboard foc
 
 - `--header-height` — Compact top bar height (breadcrumb + actions). (44px)
 - `border-border-subtle`
-- `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
 
 ## Related
 
@@ -162,7 +168,8 @@ A narrow record frame preserves the full title on pointer hover and keyboard foc
   "type": "object",
   "properties": {
     "children": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Content rendered inside the page; provide it when composing its body or slots."
     },
     "width": {
       "type": "string",

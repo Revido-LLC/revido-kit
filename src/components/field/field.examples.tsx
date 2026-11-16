@@ -7,6 +7,7 @@ import { FieldDescription, FieldError, FieldLabel, fieldControlVariants, fieldIn
 export const { meta, examples } = defineExamples(
   {
     component: "FieldLabel",
+    keyboard: ["The label adds no focus stop; Tab reaches the associated control, which owns keyboard input."],
     category: "forms",
     status: "stable",
     description:

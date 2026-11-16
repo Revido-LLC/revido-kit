@@ -38,9 +38,9 @@ picking one record from a known set (use ComboBox) and not for the global
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
-| `placeholder` | `string` | `"Search"` |  |
+| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected search field input. |
 | `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px for toolbars. |
-| `variant` | `ControlVariant` | `"default"` |  |
+| `variant` | `ControlVariant` | `"default"` | Visual treatment for the search field; choose the variant that matches its context and emphasis. |
 | `autoComplete` | `string` |  | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
 | `autoCorrect` | `string` |  | An attribute that takes as its value a space-separated string that describes what, if any, type of autocomplete functionality the input should provide. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete). |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
@@ -68,17 +68,23 @@ picking one record from a known set (use ComboBox) and not for the global
 
 ### Toolbar filter
 
+Shows toolbar filter with SearchField. Use it for filtering a list or table in place.
+
 ```tsx
 <SearchField aria-label="Search tasks" placeholder="Search tasks" value={query} onChange={setQuery} />
 ```
 
 ### Sizes
 
+Shows sizes with SearchField. Use it for filtering a list or table in place.
+
 ```tsx
 <SearchField aria-label="Search" size="compact" />
 ```
 
 ### With label
+
+Shows with label with SearchField. Use it for filtering a list or table in place.
 
 ```tsx
 <SearchField label="Find a client" description="Name, email or KvK number." />
@@ -87,9 +93,9 @@ picking one record from a known set (use ComboBox) and not for the global
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
 
@@ -157,11 +163,12 @@ picking one record from a known set (use ComboBox) and not for the global
         "subtle",
         "ghost"
       ],
+      "description": "Visual treatment for the search field; choose the variant that matches its context and emphasis.",
       "default": "default"
     },
     "placeholder": {
       "type": "string",
-      "default": "Search"
+      "description": "Hint shown before a value is entered; use it to suggest the expected search field input."
     },
     "id": {
       "type": "string"
@@ -199,9 +206,9 @@ picking one record from a known set (use ComboBox) and not for the global
 
 ## Candidates
 
-- `search-field/toolbar-filter` — Toolbar filter
-- `search-field/sizes` — Sizes
-- `search-field/with-label` — With label
+- `search-field/toolbar-filter` — Shows toolbar filter with SearchField. Use it for filtering a list or table in place.
+- `search-field/sizes` — Shows sizes with SearchField. Use it for filtering a list or table in place.
+- `search-field/with-label` — Shows with label with SearchField. Use it for filtering a list or table in place.
 
 ## Unsupported props
 

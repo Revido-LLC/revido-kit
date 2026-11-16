@@ -13,6 +13,7 @@ export const { meta, examples } = defineExamples(
       </div>
     ),
     component: "Separator",
+    keyboard: ["The separator adds no focus stop or keyboard action."],
     category: "layout",
     status: "beta",
     description: "A 1px legible rule between groups of content, horizontal or vertical.",
@@ -32,6 +33,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Horizontal",
+      description: "Shows horizontal with Separator. Use it for between sections inside a card, panel or menu.",
       render: () => (
         <div className="flex w-(--size-step-64) flex-col gap-3 text-body">
           <span>Details</span>
@@ -43,6 +45,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Vertical in a toolbar",
+      description: "Shows vertical in a toolbar with Separator. Use it for between sections inside a card, panel or menu.",
       render: () => (
         <div className="flex h-(--size-step-6) items-center gap-3 text-body text-foreground-secondary">
           <span>Filter</span>

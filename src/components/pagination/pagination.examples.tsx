@@ -37,16 +37,19 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Numbered pages",
+      description: "Shows numbered pages with Pagination. Use it for finite result sets in tables and lists.",
       render: () => <PaginationDemo total={120} pageSize={10} pageSizeOptions />,
       code: '<Pagination total={120} page={page} onPageChange={setPage} pageSize={pageSize} onPageSizeChange={setPageSize} pageSizeOptions={[10, 25, 50]} itemLabel="tasks" />',
     },
     {
       name: "Compact",
+      description: "Shows compact with Pagination. Use it for finite result sets in tables and lists.",
       render: () => <div className="w-(--size-step-144) max-w-full"><Pagination total={50} defaultPage={2} compact itemLabel="tasks" /></div>,
       code: '<Pagination total={50} defaultPage={2} compact itemLabel="tasks" />',
     },
     {
       name: "Selection",
+      description: "Shows selection with Pagination. Use it for finite result sets in tables and lists.",
       render: () => <SelectionDemo />,
       code: '<Pagination total={50} selectedCount={selected.length} onClearSelection={() => setSelected([])} />',
     },

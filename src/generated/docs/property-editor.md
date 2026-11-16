@@ -31,14 +31,16 @@ descriptions and documents, and a Dialog for comfortable expanded editing.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `size` | `ControlSize` | `"sm"` |  |
-| `variant` | `ControlVariant` | `"ghost"` |  |
+| `size` | `ControlSize` | `"sm"` | Control size for the property editor; choose a compact size in dense layouts or a larger size for touch targets. |
+| `variant` | `ControlVariant` | `"ghost"` | Visual treatment for the property editor; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Editable rich-text value
+
+Shows editable rich-text value with PropertyEditor. Use it for steps or short rich-text notes in a PropertyField row.
 
 ```tsx
 import { PropertyField, PropertyEditor } from "@revido-llc/kit";
@@ -47,6 +49,8 @@ import { Editor } from "@revido-llc/kit/editor";
 ```
 
 ### Read-only preview
+
+Shows read-only preview with PropertyEditor. Use it for steps or short rich-text notes in a PropertyField row.
 
 ```tsx
 <PropertyEditor><Editor aria-label="Steps to replicate" defaultMarkdown={steps} readOnly /></PropertyEditor>
@@ -86,6 +90,7 @@ import { Editor } from "@revido-llc/kit/editor";
         "lg",
         "compact"
       ],
+      "description": "Control size for the property editor; choose a compact size in dense layouts or a larger size for touch targets.",
       "default": "sm"
     },
     "variant": {
@@ -95,6 +100,7 @@ import { Editor } from "@revido-llc/kit/editor";
         "subtle",
         "ghost"
       ],
+      "description": "Visual treatment for the property editor; choose the variant that matches its context and emphasis.",
       "default": "ghost"
     },
     "children": {
@@ -115,7 +121,7 @@ import { Editor } from "@revido-llc/kit/editor";
 
 ## Candidates
 
-- `property-editor/editable-rich-text-value` — Editable rich-text value (documented: Prop defaultMarkdown is not a literal or binding.)
+- `property-editor/editable-rich-text-value` — Shows editable rich-text value with PropertyEditor. Use it for steps or short rich-text notes in a PropertyField row. (documented: Prop defaultMarkdown is not a literal or binding.)
 
 ## Unsupported props
 

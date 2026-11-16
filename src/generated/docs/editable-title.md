@@ -33,31 +33,35 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `onChange` (required) | `(value: string) => void` |  |  |
-| `value` (required) | `string` |  |  |
+| `onChange` (required) | `(value: string) => void` |  | Receive changes from the editable title; use it to update controlled application state. |
+| `value` (required) | `string` |  | Controlled value displayed by the editable title; provide it when the application owns the current value. |
 | `aria-label` | `string` |  | Accessible name when the visible value is empty. |
-| `autoFocus` | `boolean` |  |  |
+| `autoFocus` | `boolean` |  | Focus editable title when it mounts; use it when editing should begin immediately. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `disabled` | `boolean` |  |  |
+| `disabled` | `boolean` |  | Disable interaction with the editable title; use it when the action is unavailable. |
 | `inputRef` | `Ref<HTMLTextAreaElement>` |  | Optional external ref to the textarea. |
 | `maxRows` | `number` | `1` | Maximum visible lines while a focused input grows; longer text scrolls. Input mode only. |
 | `mode` | `EditableTitleMode` | `"clickToEdit"` | Always-visible input, or click-to-edit (shows a button until activated). |
-| `onBlur` | `(() => void)` |  |  |
-| `onKeyDown` | `((event: KeyboardEvent<HTMLTextAreaElement>) => void)` |  |  |
-| `placeholder` | `string` |  |  |
+| `onBlur` | `(() => void)` |  | Handle blur from the editable title; provide it when the application needs to respond to that interaction. |
+| `onKeyDown` | `((event: KeyboardEvent<HTMLTextAreaElement>) => void)` |  | Handle key Down from the editable title; provide it when the application needs to respond to that interaction. |
+| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected editable title input. |
 | `size` | `"sm" \| "md" \| "lg" \| "default" \| "compact"` | `"default"` | \`compact\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row. |
 | `truncate` | `boolean` | `false` | Show a one-line ellipsis while blurred; focus reveals the full editable value. |
-| `variant` | `ControlVariant` | `"ghost"` |  |
+| `variant` | `ControlVariant` | `"ghost"` | Visual treatment for the editable title; choose the variant that matches its context and emphasis. |
 
 ## Examples
 
 ### Click to edit
+
+Shows click to edit with EditableTitle. Use it for record names in peek / sheet headers.
 
 ```tsx
 <EditableTitle mode="clickToEdit" value={name} onChange={setName} />
 ```
 
 ### Always input
+
+Shows always input with EditableTitle. Use it for record names in peek / sheet headers.
 
 ```tsx
 <EditableTitle mode="input" value={name} onChange={setName} autoFocus />
@@ -73,13 +77,13 @@ The resting title uses one ellipsized line; focus reveals the full name and grow
 
 ## Tokens
 
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 
 ## Related
 
-- TextField (not in the Kit yet)
+- [TextField](/design/components/text-field.md)
 - [Sheet](/design/components/sheet.md)
 - [Peek](/design/components/peek.md)
 
@@ -123,6 +127,7 @@ The resting title uses one ellipsized line; focus reveals the full name and grow
         "subtle",
         "ghost"
       ],
+      "description": "Visual treatment for the editable title; choose the variant that matches its context and emphasis.",
       "default": "ghost"
     },
     "maxRows": {
@@ -136,16 +141,20 @@ The resting title uses one ellipsized line; focus reveals the full name and grow
       "default": false
     },
     "value": {
-      "type": "string"
+      "type": "string",
+      "description": "Controlled value displayed by the editable title; provide it when the application owns the current value."
     },
     "placeholder": {
-      "type": "string"
+      "type": "string",
+      "description": "Hint shown before a value is entered; use it to suggest the expected editable title input."
     },
     "disabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Disable interaction with the editable title; use it when the action is unavailable."
     },
     "autoFocus": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Focus editable title when it mounts; use it when editing should begin immediately."
     },
     "inputRef": {
       "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",

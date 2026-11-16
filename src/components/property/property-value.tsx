@@ -3,9 +3,11 @@ import type { OptionLeading } from "../option/option";
 import { OptionLeadingContent } from "../option/option-item-content";
 
 export interface PropertyValueProps {
+  /** Content rendered inside the property value; provide it when composing its body or slots. */
   children: ReactNode;
   /** Inline unit for a computed fact, e.g. 7 SP. */
   unit?: ReactNode;
+  /** Icon shown by property value; choose it when the item needs a recognizable visual cue. */
   icon?: ReactNode;
   /** Semantic value visual (status, avatar, priority, color or custom icon); takes precedence over icon. */
   leading?: OptionLeading;

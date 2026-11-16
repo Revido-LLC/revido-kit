@@ -22,12 +22,15 @@ export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
   description?: ReactNode;
   /** Shown when the field is invalid; defaults to the browser/validator message. */
   errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
+  /** Hint shown before a value is entered; use it to suggest the expected text field input. */
   placeholder?: string;
   /** Render a multi-line TextArea instead of an input. */
   multiline?: boolean;
   /** Classes for the input/textarea element (className styles the wrapper). */
   inputClassName?: string;
+  /** Control size for the text field; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: ControlSize;
+  /** Visual treatment for the text field; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
 }
 

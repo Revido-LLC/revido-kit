@@ -4,7 +4,9 @@ import { controlVariants, type ControlSize, type ControlVariant } from "../../li
 
 export interface PropertyEditorProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>;
+  /** Control size for the property editor; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: ControlSize;
+  /** Visual treatment for the property editor; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
 }
 

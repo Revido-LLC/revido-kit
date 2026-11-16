@@ -4,6 +4,7 @@ import { Prose } from "./prose";
 export const { meta, examples } = defineExamples(
   {
     component: "Prose",
+    keyboard: ["Prose is read in document order; embedded links retain standard Tab and Enter behavior."],
     category: "data-display",
     status: "beta",
     description: "Typography for rendered rich text in documents and conversation replies.",

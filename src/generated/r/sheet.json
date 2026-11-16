@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "dialog",
+    "dialog-trigger",
     "resizable-group"
   ],
   "files": [

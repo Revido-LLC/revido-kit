@@ -66,10 +66,13 @@ export interface DisplayOptionsProps {
   properties?: readonly DisplayChoice[];
   /** On/off view options, e.g. "Show archived". */
   toggles?: readonly DisplayChoice[];
+  /** Controlled value displayed by the display options; provide it when the application owns the current value. */
   value: DisplayValue;
+  /** Receive changes from the display options; use it to update controlled application state. */
   onChange: (next: DisplayValue) => void;
   /** The view's defaults: the button shows a dot when customised, and "Reset" returns here. */
   defaultValue: DisplayValue;
+  /** Accessible name for the display options; provide it when the control needs a clear label. */
   label?: string;
   className?: string;
 }

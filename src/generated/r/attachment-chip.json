@@ -8,6 +8,8 @@
     "@revido-llc/kit"
   ],
   "registryDependencies": [
+    "attachment-list",
+    "editor-composer",
     "message",
     "button",
     "tooltip"

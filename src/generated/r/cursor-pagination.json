@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cursor-pagination",
+  "type": "registry:ui",
+  "title": "CursorPagination",
+  "description": "Previous/next navigation for opaque cursor windows without a known total.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "data-table",
+    "select",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/cursor-pagination.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/cursor-pagination\nimport { CursorPagination } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <CursorPagination hasPrevious={history.length > 0} hasNext={result.hasMore} onPrevious={loadPrevious} onNext={loadNext} isPending={pending} summary={`${rows.length} gaps in this window`} previousLabel=\"Previous gaps\" nextLabel=\"Next gaps\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "navigation",
+    "status": "stable",
+    "docs": "/design/components/cursor-pagination",
+    "import": "import { CursorPagination } from \"@revido-llc/kit\";"
+  }
+}

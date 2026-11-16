@@ -48,12 +48,15 @@ export const { meta, examples } = defineExamples({
   controls: { loading: { type: "boolean", default: false }, readonly: { type: "boolean", default: false } },
   playground: ({ loading, readonly }) => <Records loading={loading} readonly={readonly} />,
 }, [
-  { name: "All column kinds", render: () => <Records />,
+  { name: "All column kinds",
+  description: "Shows all column kinds with DataGrid. Use it for spreadsheet-style bulk editing of records with application-owned persistence.", render: () => <Records />,
     code: `<DataGrid aria-label="Projects" data={rows} columns={columns} frozenColumns={1} selectable onCellCommit={saveCell} onRowOpen={openDrawer} />` },
-  { name: "Read only and loading", render: () => <div className="w-full flex flex-col gap-4"><Records readonly /><Records loading /></div>,
+  { name: "Read only and loading",
+  description: "Shows read only and loading with DataGrid. Use it for spreadsheet-style bulk editing of records with application-owned persistence.", render: () => <div className="w-full flex flex-col gap-4"><Records readonly /><Records loading /></div>,
     code: `<DataGrid aria-label="Projects" data={rows} columns={columns} isReadOnly readOnlyReason="This view is locked" onCellCommit={saveCell} />` },
   { name: "Rollback and retry", description: "Edit a cell. The first save is rejected; Retry succeeds and retains the attempted value.", render: () => <Records failure />,
     code: `<DataGrid aria-label="Projects" data={rows} columns={columns} onCellCommit={saveCell} />` },
-  { name: "Ten thousand records", render: () => <Records large />,
+  { name: "Ten thousand records",
+  description: "Shows ten thousand records with DataGrid. Use it for spreadsheet-style bulk editing of records with application-owned persistence.", render: () => <Records large />,
     code: `<DataGrid aria-label="Projects" data={tenThousandRows} columns={columns} height={360} virtualize onCellCommit={saveCell} />` },
 ]);

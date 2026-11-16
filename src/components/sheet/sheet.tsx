@@ -66,6 +66,7 @@ export type SheetSide = keyof typeof SIDES;
 export type SheetSize = keyof typeof WIDTHS;
 
 export interface SheetProps {
+  /** Content rendered inside the sheet; provide it when composing its body or slots. */
   children?: ReactNode | ((opts: DialogRenderProps) => ReactNode);
   /** Edge it slides in from. Default `right`. */
   side?: SheetSide;
@@ -84,7 +85,9 @@ export interface SheetProps {
   isKeyboardDismissDisabled?: boolean;
   /** Controlled open state (only when not inside a `DialogTrigger`). */
   isOpen?: boolean;
+  /** Initial uncontrolled open for the sheet; use it when the application does not control subsequent changes. */
   defaultOpen?: boolean;
+  /** Receive open changes from the sheet; use it to synchronize controlled state. */
   onOpenChange?: (isOpen: boolean) => void;
   /** Maximum height of a bottom sheet. Defaults to `95vh`. */
   maxHeight?: CSSProperties["maxHeight"];

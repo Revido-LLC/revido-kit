@@ -8,15 +8,25 @@ import { NumberField } from "../number-field/number-field";
 import { PropertyControlContext } from "./property-field";
 
 export interface PropertyNumberProps {
+  /** Accessible name for the property number; provide it when the control needs a clear label. */
   label: string;
+  /** Controlled value displayed by the property number; provide it when the application owns the current value. */
   value: number | null;
+  /** Receive changes from the property number; use it to update controlled application state. */
   onChange: (value: number | null) => void;
+  /** Unit or symbol after the number in property number; provide it when values have a unit. */
   suffix?: string;
+  /** Lower allowed value for property number; set it when the domain has a minimum. */
   min?: number;
+  /** Upper allowed value for property number; set it when the domain has a maximum. */
   max?: number;
+  /** Increment used by property number controls; set it to match the value precision. */
   step?: number;
+  /** Disable interaction with the property number; use it when the action is unavailable. */
   isDisabled?: boolean;
+  /** Control size for the property number; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: ControlSize;
+  /** Visual treatment for the property number; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
   /** Defaults to the locale supplied by KitProvider. */
   locale?: string;

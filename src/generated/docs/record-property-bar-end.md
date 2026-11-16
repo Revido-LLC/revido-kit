@@ -1,0 +1,87 @@
+# RecordPropertyBarEnd
+
+> Inline property-bar group for progress or a compact summary, immediately after the chips.
+
+- Status: **stable**
+- Category: Overlays
+- Import: `import { RecordPropertyBarEnd } from "@revido-llc/kit";`
+- Live docs: /design/components/record-property-bar-end
+
+Inline property-bar group for progress or a compact summary, immediately after the chips.
+
+## When to use
+
+- Use RecordPropertyBarEnd in RecordDrawer.
+
+## When not to use
+
+- Use RecordDrawer for the full pattern.
+
+## Keyboard
+
+- J / K or ↓ / ↑ — next / previous record, after saving edits.
+- Enter or ⌘Enter — expand; Escape — collapse, then close.
+- Tab — properties and actions; editing fields keep their own keys.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` (required) | `ReactNode` |  | Content rendered inside the record property bar end; provide it when composing its body or slots. |
+
+## Examples
+
+### Literal anatomy
+
+Shows RecordPropertyBarEnd in the RecordDrawer pattern. Use it when composing that part of RecordDrawer.
+
+```tsx
+<RecordDrawer isOpen={false} recordType="draft" title="Draft proposal"><RecordSection title="Details">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone="info" message="Ready for review" /><RecordCommentStream items={[]} composer="Write a comment" /><RecordFooter primary={{ label: "Save" }} /></RecordDrawer>
+```
+
+## Tokens
+
+- `--record-drawer-width` — Record peek with a main column and property rail. (clamp(560px, 62vw, 880px))
+- `--record-drawer-width-md` — Medium record peek with stacked properties. (clamp(420px, 48vw, 640px))
+- `--record-drawer-width-sm` — Compact record peek; constrained to the viewport. (clamp(320px, 38vw, 480px))
+- `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+
+## Related
+
+- [Peek](/design/components/peek.md)
+- [EditableTitle](/design/components/editable-title.md)
+- [PropertySelect](/design/components/property-select.md)
+- [Disclosure](/design/components/disclosure.md)
+- [ProgressPill](/design/components/progress-pill.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node",
+      "description": "Content rendered inside the record property bar end; provide it when composing its body or slots."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "children"
+  ]
+}
+```
+
+## Candidates
+
+- `record-property-bar-end/literal-anatomy` — Static component anatomy; bind events in the consuming app.

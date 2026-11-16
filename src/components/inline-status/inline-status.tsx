@@ -21,8 +21,11 @@ const TONES = {
 /** Caption status, with optional focusable source detail. */
 export interface InlineStatusProps extends HTMLAttributes<HTMLSpanElement> {
   ref?: Ref<HTMLSpanElement>;
+  /** Semantic colour treatment for the inline status; choose it to convey status or action intent. */
   tone?: InlineStatusTone;
+  /** Icon shown by inline status; choose it when the item needs a recognizable visual cue. */
   icon?: LucideIcon;
+  /** Accessible explanatory tooltip for inline status; provide it when its label alone is unclear. */
   tooltip?: string;
 }
 

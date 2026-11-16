@@ -20,6 +20,10 @@ page and panel loading uses Skeleton (layout-shaped placeholders) instead.
 - Page or panel loading — use Skeleton (layout-shaped placeholders) and the top progress bar.
 - Progress you can measure — use a progress bar with a value.
 
+## Keyboard
+
+- The loading indicator adds no focus stop or keyboard action.
+
 ## Props
 
 | Prop | Type | Default | Description |

@@ -15,8 +15,11 @@ import { useMediaQuery } from "../../lib/use-media-query";
 /** What a page tells the bar: its title, item count and an optional accessory. */
 export interface PageRegistration {
   id: string;
+  /** Visible title of the page title; provide it when the item needs a named heading. */
   title: string;
+  /** Numeric total shown by page title; provide it when users need the size of the associated set. */
   count?: number;
+  /** Content beside the title in page title; use it for a status or compact supporting control. */
   accessory?: ReactNode;
   /** Keep title and accessory on one row, including in compact page bars. @default "below" */
   accessoryPlacement?: "below" | "inline";
@@ -61,7 +64,9 @@ export function useMounted() {
  * header owns the title, count and actions; unmounting restores the previous
  * one (a layout's header under a page's header). Wrap the app shell once.
  */
-export function PageProvider({ children }: { children: ReactNode }) {
+export function PageProvider({ children }: {
+  /** Content rendered inside the page provider; provide it when composing its body or slots. */
+  children: ReactNode }) {
   const [registrations, setRegistrations] = useState<PageRegistration[]>([]);
   const [actionsSlot, setActionsSlot] = useState<HTMLDivElement | null>(null);
   const [titleActionsSlot, setTitleActionsSlot] = useState<HTMLDivElement | null>(null);

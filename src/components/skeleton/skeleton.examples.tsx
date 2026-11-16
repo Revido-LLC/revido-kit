@@ -13,6 +13,7 @@ export const { meta, examples } = defineExamples(
       </div>
     ),
     component: "Skeleton",
+    keyboard: ["The loading placeholder adds no focus stop or keyboard action."],
     category: "feedback",
     status: "stable",
     description: "Layout-shaped pulsing placeholder for loading content; still under reduced motion.",
@@ -40,6 +41,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Card",
+      description: "Shows card with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.",
       render: () => <Skeleton variant="card" className="w-(--size-step-96) max-w-full" />,
       code: '<Skeleton variant="card" />',
     },
@@ -51,6 +53,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Stat",
+      description: "Shows stat with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.",
       render: () => <Skeleton variant="stat" className="w-(--size-step-96) max-w-full" />,
       code: '<Skeleton variant="stat" />',
     },

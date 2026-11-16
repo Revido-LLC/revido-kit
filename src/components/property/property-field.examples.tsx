@@ -40,8 +40,10 @@ export const { meta, examples } = defineExamples(
     playgroundCode: ({ layout, adornment, withIcon }) => fieldCode(layout, adornment, withIcon),
   },
   [
-    { name: "Stacked label and property icon", render: () => <FieldDemo layout="stacked" />, code: fieldCode("stacked", false, true) },
-    { name: "Compact row and adornment", render: () => <FieldDemo layout="row" adornment withIcon={false} />, code: fieldCode("row", true, false) },
+    { name: "Stacked label and property icon",
+    description: "Shows stacked label and property icon with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.", render: () => <FieldDemo layout="stacked" />, code: fieldCode("stacked", false, true) },
+    { name: "Compact row and adornment",
+    description: "Shows compact row and adornment with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.", render: () => <FieldDemo layout="row" adornment withIcon={false} />, code: fieldCode("row", true, false) },
     { name: "Property icon and value avatar", description: "The label's user icon and the selected person's avatar have different roles.", render: () => <AssigneeField />, code: `"use client";
 import { useState } from "react";
 import { UserPlus } from "lucide-react";
@@ -54,7 +56,8 @@ export default function Example() {
   </PropertyField>;
 }` },
     { name: "Narrow property rail", description: "Labels share one bounded column while longer values wrap with their complete text available.", render: () => <div className="w-(--size-step-72) px-4"><RecordSection title="Tracking" placement="rail"><PropertyGrid><PropertyField label="Review"><PropertyValue>Review discrepancy before QA</PropertyValue></PropertyField><PropertyField label="Video recording link"><PropertyValue>Add a recording of the review</PropertyValue></PropertyField></PropertyGrid></RecordSection></div>, code: 'import { RecordSection, PropertyGrid, PropertyField, PropertyValue } from "@revido-llc/kit";\nexport default function Example() { return <RecordSection title="Tracking" placement="rail"><PropertyGrid><PropertyField label="Review"><PropertyValue>Review discrepancy before QA</PropertyValue></PropertyField></PropertyGrid></RecordSection>; }' },
-    { name: "Spanning and explicit control association", render: () => <div className="w-(--size-step-72)"><PropertyGrid columns={2}><PropertyField label="Reference" htmlFor="property-example-reference" span={2} labelAdornment={<span>Optional</span>}><Input id="property-example-reference" defaultValue="REV-42" /></PropertyField></PropertyGrid></div>, code: `import { Input, PropertyField, PropertyGrid } from "@revido-llc/kit";
+    { name: "Spanning and explicit control association",
+    description: "Shows spanning and explicit control association with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.", render: () => <div className="w-(--size-step-72)"><PropertyGrid columns={2}><PropertyField label="Reference" htmlFor="property-example-reference" span={2} labelAdornment={<span>Optional</span>}><Input id="property-example-reference" defaultValue="REV-42" /></PropertyField></PropertyGrid></div>, code: `import { Input, PropertyField, PropertyGrid } from "@revido-llc/kit";
 export default function Example() {
   return <PropertyGrid columns={2}>
     <PropertyField label="Reference" htmlFor="reference" span={2} labelAdornment={<span>Optional</span>}>

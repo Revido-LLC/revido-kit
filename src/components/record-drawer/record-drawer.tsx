@@ -56,34 +56,49 @@ export interface RecordAction {
 }
 
 export interface RecordDrawerProps {
+  /** Controlled open for the record drawer; provide it when the application owns this state. */
   isOpen: boolean;
   /** Render inside an existing overlay; the host owns focus, scrolling and keyboard events. */
   embedded?: boolean;
   /** Forwarded to Peek — keep the drawer mounted until this fires so close can slide out. */
   onExitComplete?: () => void;
+  /** Receive open changes from the record drawer; use it to synchronize controlled state. */
   onOpenChange: (open: boolean) => void;
+  /** Human-readable record type shown in the header and announcements; set it for the opened record. */
   recordType: string;
+  /** Control size for the record drawer; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: "record" | "md" | "sm";
+  /** View or create mode of record drawer; set it to match the record workflow. */
   mode?: "view" | "create";
   /** Parent trail ending in the record ID. The breadcrumb owns identity. */
   breadcrumb?: ReactNode;
   /** Current breadcrumb identity and link. Relative links resolve in the browser; feedback names the display ID. */
   recordId?: { label: string; copyValue: string };
+  /** Record title shown in the drawer header; set it for every opened record. */
   title: ReactNode;
+  /** Header actions for this record; provide them when users can operate on the open record. */
   actions?: RecordAction[];
+  /** Previous and next record controls; provide them when the drawer sits in a result set. */
   navigation?: RecordNavigation;
+  /** Handle back from the record drawer; provide it when the application needs to respond to that interaction. */
   onBack?: () => void;
+  /** Whether record drawer uses its expanded layout; set it from the owning expansion state. */
   expanded?: boolean;
+  /** Receive expanded changes from the record drawer; use it to synchronize controlled state. */
   onExpandedChange?: (expanded: boolean) => void;
+  /** Optional full-width status or warning above the record content; use it for record-level context. */
   banner?: ReactNode;
   /** Compact, wrapping chips at the top of the main column; progress stays inline. */
   propertyBar?: ReactNode;
   /** Chronological activity after the content sections; the composer follows the newest entry. */
   comments?: ReactNode;
+  /** Content rendered inside the record drawer; provide it when composing its body or slots. */
   children: ReactNode;
   /** Independently scrolling canvas rail aligned with the main column below the header. */
   rail?: ReactNode;
+  /** Actions or summary below the record content; use it when the drawer needs a persistent footer. */
   footer?: ReactNode;
+  /** Accessible name for the record drawer; provide it when the control needs a clear label. */
   "aria-label"?: string;
 }
 
@@ -235,6 +250,8 @@ export function useRecordPendingEdits() {
 }
 
 /** Inline property-bar group for progress or a compact summary, immediately after the chips. */
-export function RecordPropertyBarEnd({ children }: { children: ReactNode }) {
+export function RecordPropertyBarEnd({ children }: {
+  /** Content rendered inside the record property bar end; provide it when composing its body or slots. */
+  children: ReactNode }) {
   return <div data-slot="record-property-bar-end" className="inline-flex items-center gap-1.5">{children}</div>;
 }

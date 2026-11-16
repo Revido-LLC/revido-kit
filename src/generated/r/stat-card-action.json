@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-card-action",
+  "type": "registry:ui",
+  "title": "StatCardAction",
+  "description": "Compact ghost button for a StatCard footer.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "card",
+    "page-summary",
+    "badge",
+    "button",
+    "stat-card-action"
+  ],
+  "files": [
+    {
+      "path": "components/stat-card-action.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/stat-card-action\nimport { StatCardAction, StatCard } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <StatCard\n      label=\"Receivables\"\n      value=\"$73.5k\"\n      detail=\"12 open\"\n      action={<StatCardAction onPress={openOutstanding}>View outstanding</StatCardAction>}\n    />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/stat-card-action",
+    "import": "import { StatCardAction } from \"@revido-llc/kit\";"
+  }
+}

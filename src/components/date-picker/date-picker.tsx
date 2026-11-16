@@ -217,7 +217,9 @@ export interface DateRangePickerProps<T extends DateValue>
     FieldChromeProps {
   ref?: Ref<HTMLDivElement>;
   className?: string;
+  /** Placement classes for the control in date range picker; use them when the surrounding layout needs a width. */
   controlClassName?: string;
+  /** Control size for the date range picker; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: FieldSize;
   /** Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. */
   variant?: "default" | "outline" | "subtle" | "ghost";

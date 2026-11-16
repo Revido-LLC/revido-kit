@@ -26,6 +26,7 @@ export const { meta, examples } = defineExamples(
       "Inside another card — flatten with a separator instead.",
       "Dialog bodies — the dialog is already a surface.",
     ],
+    keyboard: ["Card is a non-focusable surface. When interactive, place a real link or button inside; Tab reaches it and Enter or Space activates it."],
     tokens: ["card", "card-foreground", "border", "border-strong", "shadow-card", "radius-card"],
     subcomponents: ["CardHeader", "CardTitle", "CardDescription", "CardAction", "CardContent", "CardFooter"],
     related: ["Separator", "Skeleton"],

@@ -1,16 +1,6 @@
 # PageHeader
 
-> Declares the page: its title, count and page actions.
-
-Inside a `PageProvider` + `PageBar` shell it renders nothing of its own: the
-title becomes the bar's h1; from `md` the actions are labelled buttons on the
-right of the bar (secondary first, primary last); below `md` the primary
-action becomes a "+" after app controls and the secondary ones join the far-end ⋯ menu —
-no extra row. Only custom `children` actions still take a row below `md`.
-The innermost PageHeader wins (a layout's header under a page's header).
-
-Without a PageProvider (simple apps, client portals) it renders a classic
-header: h1 + count on the left, actions on the right.
+> Page title, accessory and actions registered in the shell bar; the overflow draft keeps one menu at every width.
 
 - Status: **beta**
 - Category: Layout
@@ -31,16 +21,13 @@ header: h1 + count on the left, actions on the right.
 
 ## When to use
 
-- Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.
-- Lists: PageHeader count + ViewToolbar (search, filters, view switch) + optional PageSummary.
-- Forms, settings, documents: <Page width="narrow">.
-- Boards and split views: <Page bleed fill> with the edge surface wrapped in <PageEdge> (Kanban boards mark themselves). Every other child — headers, toolbars, tables, cards, custom rows — keeps the gutter automatically.
+- A page needs its title and actions in the shared PageBar.
+- Use overflowActions for actions that belong in one menu at every width.
 
 ## When not to use
 
-- A second h1 in the body — the bar's title is the page's only h1.
-- Repeating the item count in the body (it's the count badge) or putting view switches in PageHeader (they go in ViewToolbar).
-- Route-owned padding or containers: PageContent owns the single 16px / md:24px inset, and Page owns gap-4. Use gaps between siblings, then container padding; only PageEdge and edge Kanban boards use breakout margins.
+- A second body heading that repeats the bar title.
+- View switches and filters; put those in ViewToolbar.
 
 ## Keyboard
 
@@ -134,15 +121,15 @@ A composed Kit page with the Rev sidebar, bar, outline, grouped answer and compo
 ## Tokens
 
 - `--header-height` — Compact top bar height (breadcrumb + actions). (44px)
-- `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--warning` — warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
+- `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 
 ## Related
 
-- PageBar (not in the Kit yet)
-- SidebarItem (not in the Kit yet)
+- [PageBar](/design/components/page-bar.md)
+- [SidebarItem](/design/components/sidebar-item.md)
 - [Badge](/design/components/badge.md)
 - [Menu](/design/components/menu.md)
 - [Conversation](/design/components/conversation.md)
@@ -315,7 +302,7 @@ A composed Kit page with the Rev sidebar, bar, outline, grouped answer and compo
 
 ## Candidates
 
-- `page-header/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
+- `page-header/page/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.
 
 ## Unsupported props
 

@@ -13,11 +13,13 @@ export interface ProgressPillProps {
   value: number;
   /** Accessible name. @default "Progress" */
   label?: string;
+  /** Supporting detail shown by progress pill; provide it when the main value needs clarification. */
   detail?: ReactNode;
   /** Visible and accessible completion text, e.g. "11% of items". */
   valueText?: string;
   /** Reveal detail or descriptive valueText on hover/focus. Defaults on for detail or text longer than the percentage. */
   tooltip?: boolean;
+  /** Semantic colour treatment for the progress pill; choose it to convey status or action intent. */
   tone?: "primary" | "success" | "warning";
   /** Bordered bar chip, or a chip-less ghost track inside a rail value. @default "outline" */
   variant?: "outline" | "ghost";

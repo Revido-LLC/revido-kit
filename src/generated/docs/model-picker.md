@@ -46,7 +46,7 @@ offers several models; a fixed model needs only a text label.
 | `selectLabel` | `string` | `"Select model"` | Fallback when no value matches. Pass a translation for non-English UIs. |
 | `size` | `ControlSize` | `"sm"` | Small toolbar or standard trigger. |
 | `triggerLabel` | `((label: string) => string)` | `` (label) => `Model: ${label}` `` | Accessible trigger name. Pass a translation for non-English UIs. |
-| `variant` | `ControlVariant` | `"ghost"` |  |
+| `variant` | `ControlVariant` | `"ghost"` | Visual treatment for the model picker; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -96,7 +96,7 @@ P6 draft, gated by inline chips and reasoning UI approval. The trigger uses the 
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
@@ -216,6 +216,7 @@ P6 draft, gated by inline chips and reasoning UI approval. The trigger uses the 
         "subtle",
         "ghost"
       ],
+      "description": "Visual treatment for the model picker; choose the variant that matches its context and emphasis.",
       "default": "ghost"
     },
     "triggerLabel": {

@@ -29,6 +29,10 @@ Not for headings or section titles; use text styles for those.
 - Section titles or headings — use heading text styles.
 - Helper text — use the field description.
 
+## Keyboard
+
+- The text label adds no focus stop; Tab reaches any associated control.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -89,7 +93,7 @@ Static component anatomy; bind events in the consuming app.
 
 ## Related
 
-- TextField (not in the Kit yet)
+- [TextField](/design/components/text-field.md)
 - [Input](/design/components/input.md)
 
 ## Agent readiness

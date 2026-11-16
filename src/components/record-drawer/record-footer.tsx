@@ -7,7 +7,16 @@ import { RecordCtaButton, type RecordCta } from "./record-actions";
 import { RecordEditsContext } from "./use-pending-edits";
 
 /** Record create/edit footer: leading danger action, then cancel and primary. Stacks on phones. */
-export function RecordFooter({ primary, cancel, leading, hint }: { primary: RecordCta; cancel?: { label?: string; onPress: () => void }; leading?: RecordCta; hint?: ReactNode }) {
+export function RecordFooter({ primary, cancel, leading, hint }: {
+  /** Primary action shown by record footer; provide it when users can complete the main next step. */
+  primary: RecordCta;
+  /** Cancel action in record footer; provide it when users can leave the edit flow. */
+  cancel?: { label?: string; onPress: () => void };
+  /** Content placed before the main label in record footer; use it for an icon, avatar or other identifier. */
+  leading?: RecordCta;
+  /** Supporting hint beside record footer actions; provide it for validation or disabled-action reasons. */
+  hint?: ReactNode;
+}) {
   const t = useKitMessages();
   const reasonId = useId();
   const edits = useContext(RecordEditsContext);

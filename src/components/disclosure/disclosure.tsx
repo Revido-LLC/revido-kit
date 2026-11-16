@@ -23,7 +23,9 @@ export interface DisclosureAddAction {
 }
 
 export interface DisclosureProps {
+  /** Visible title of the disclosure; provide it when the item needs a named heading. */
   title: ReactNode;
+  /** Numeric total shown by disclosure; provide it when users need the size of the associated set. */
   count?: number;
   /** Independent header actions; pressing them never toggles the panel. */
   actions?: ReactNode;
@@ -37,13 +39,16 @@ export interface DisclosureProps {
   emptyIcon?: LucideIcon;
   /** Defaults to open without a count, otherwise count > 0. Explicit values always win. */
   defaultExpanded?: boolean;
+  /** Controlled expanded for the disclosure; provide it when the application owns this state. */
   isExpanded?: boolean;
+  /** Receive expanded changes from the disclosure; use it to synchronize controlled state. */
   onExpandedChange?: (expanded: boolean) => void;
   /** Main sections use default; property rail groups use compact. */
   density?: "default" | "compact";
   /** Content stays mounted while collapsed, preserving draft edits. */
   children: ReactNode;
   className?: string;
+  /** Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key. */
   id?: string;
 }
 

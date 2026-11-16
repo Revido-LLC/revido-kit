@@ -10,8 +10,11 @@ import { recordTypeLabel, type RecordSummary } from "./types";
 import { useRecordProvider } from "./record-provider";
 
 export interface RecordCardProps {
+  /** Summary data rendered by record card; provide it when the record has been loaded. */
   summary: RecordSummary;
+  /** Row spacing for the record card; use compact in dense lists and default or comfortable where space allows. */
   density?: "compact" | "default";
+  /** Handle open from the record card; provide it when the application needs to respond to that interaction. */
   onOpen?: (summary: RecordSummary) => void;
   className?: string;
   ref?: Ref<HTMLAnchorElement | HTMLButtonElement>;

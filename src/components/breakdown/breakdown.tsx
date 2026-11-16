@@ -36,11 +36,13 @@ export interface BreakdownProps extends Omit<HTMLAttributes<HTMLDivElement>, "ch
   ref?: Ref<HTMLDivElement>;
   /** Names the calculation for assistive technology (on the group that wraps the list). */
   "aria-label": string;
+  /** Lines rendered by the breakdown; provide them when configuring its content. */
   lines: readonly BreakdownLine[];
   /** The result, under a rule, in semibold; spoken with "equals". */
   result?: Omit<BreakdownLine, "operator" | "level">;
   /** Intermediate results: line ids after which a hairline subtotal rule is drawn. */
   subtotalAfter?: readonly string[];
+  /** Row spacing for the breakdown; use compact in dense lists and default or comfortable where space allows. */
   density?: "default" | "compact";
   /** Spoken operator words. @default { plus: "plus", minus: "minus", times: "times", divide: "divided by", result: "equals" } */
   operatorLabels?: BreakdownOperatorLabels;

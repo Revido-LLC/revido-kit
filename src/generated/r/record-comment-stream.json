@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "record-comment-stream",
+  "type": "registry:ui",
+  "title": "RecordCommentStream",
+  "description": "One chronological conversation after the record body: quiet interleaved events, expandable history, composer last.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "peek",
+    "editable-title",
+    "property-select",
+    "disclosure",
+    "progress-pill"
+  ],
+  "files": [
+    {
+      "path": "components/record-comment-stream.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-comment-stream\nimport { RecordCommentStream, RecordDrawer, RecordSection, RecordPropertyBarEnd, RecordDecisionBar, RecordFooter } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={false} recordType=\"draft\" title=\"Draft proposal\"><RecordSection title=\"Details\">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone=\"info\" message=\"Ready for review\" /><RecordCommentStream items={[]} composer=\"Write a comment\" /><RecordFooter primary={{ label: \"Save\" }} /></RecordDrawer>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "stable",
+    "docs": "/design/components/record-comment-stream",
+    "import": "import { RecordCommentStream } from \"@revido-llc/kit\";"
+  }
+}

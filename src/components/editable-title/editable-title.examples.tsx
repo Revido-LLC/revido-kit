@@ -79,11 +79,13 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Click to edit",
+      description: "Shows click to edit with EditableTitle. Use it for record names in peek / sheet headers.",
       render: () => <ClickToEditDemo />,
       code: `<EditableTitle mode="clickToEdit" value={name} onChange={setName} />`,
     },
     {
       name: "Always input",
+      description: "Shows always input with EditableTitle. Use it for record names in peek / sheet headers.",
       render: () => <AlwaysInputDemo />,
       code: `<EditableTitle mode="input" value={name} onChange={setName} autoFocus />`,
     },

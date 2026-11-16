@@ -13,6 +13,7 @@ export interface CountChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, "c
   max?: number;
   /** `attention` is a solid primary pill for unread/needs-action counts; `neutral` for plain totals. */
   tone?: "neutral" | "attention";
+  /** Control size for the count chip; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: LabelSize;
   /** Sit on an icon's corner (nav rail, tab bar): smaller, with a ring that separates it from the icon. */
   overlay?: boolean;

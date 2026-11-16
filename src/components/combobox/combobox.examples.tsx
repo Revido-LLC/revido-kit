@@ -53,6 +53,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Filtering",
+      description: "Shows filtering with ComboBox. Use it for picking one record from a long or searchable list (clients, people, projects).",
       render: () => <ComboBox className="w-(--size-step-64)" label="Client" items={CLIENTS} placeholder="Search clients" />,
       code: `<ComboBox label="Client" items={clients} selectedKey={clientId} onSelectionChange={setClientId} />`,
     },
@@ -65,6 +66,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Error",
+      description: "Shows error with ComboBox. Use it for picking one record from a long or searchable list (clients, people, projects).",
       render: () => <ComboBox className="w-(--size-step-64)" label="Owner" items={CLIENTS} isInvalid errorMessage="Pick an owner." />,
       code: `<ComboBox label="Owner" items={people} isRequired errorMessage="Pick an owner." />`,
     },

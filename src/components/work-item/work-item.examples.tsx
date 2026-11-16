@@ -52,17 +52,20 @@ export const { meta, examples } = defineExamples(
     playground: (props) => <TasksDemo {...props} />,
   },
   [
-    { name: "Densities", render: () => <div className="flex flex-col gap-4"><TasksDemo compact /><TasksDemo compact={false} /></div>, code: `<WorkItemList aria-label="Tasks" compact>
+    { name: "Densities",
+    description: "Shows densities with WorkItemRow. Use it for child tasks, features, bugs or dependency records inside a record section.", render: () => <div className="flex flex-col gap-4"><TasksDemo compact /><TasksDemo compact={false} /></div>, code: `<WorkItemList aria-label="Tasks" compact>
   <WorkItemRow item={task} identifier={task.display_id} onOpen={openTask}
     onNameChange={renameTask} leading={<PropertySelect label="Status" presentation="icon" size="xs" {...statusProps} />}
     metadata={<ProgressPill variant="ghost" value={40} />} actions={quickIconControls} actionsAlwaysVisible />
   <InlineAddRow label="Add task" onCreate={createTask} />
 </WorkItemList>` },
-    { name: "Read-only summary", render: () => <WorkItemList aria-label="Feature summary" compact><WorkItemRow item={{ id: "1", name: "Reporting API" }} identifier="APP-1" leading={{ kind: "status", category: "done" }} metadata={<><span>8 SP</span><Avatar size="xs" name="Ana Costa" /><Badge size="sm" tone="success">Done</Badge></>} /></WorkItemList>, code: `<WorkItemList aria-label="Feature summary" compact>
+    { name: "Read-only summary",
+    description: "Shows read-only summary with WorkItemRow. Use it for child tasks, features, bugs or dependency records inside a record section.", render: () => <WorkItemList aria-label="Feature summary" compact><WorkItemRow item={{ id: "1", name: "Reporting API" }} identifier="APP-1" leading={{ kind: "status", category: "done" }} metadata={<><span>8 SP</span><Avatar size="xs" name="Ana Costa" /><Badge size="sm" tone="success">Done</Badge></>} /></WorkItemList>, code: `<WorkItemList aria-label="Feature summary" compact>
   <WorkItemRow item={feature} identifier="APP-1" leading={{ kind: "status", category: "done" }}
     metadata={<Badge size="sm" tone="success">Done</Badge>} />
 </WorkItemList>` },
-    { name: "Always-visible quick actions", render: () => <TasksDemo actionsAlwaysVisible />, code: `<WorkItemRow item={task} onOpen={openTask}
+    { name: "Always-visible quick actions",
+    description: "Shows always-visible quick actions with WorkItemRow. Use it for child tasks, features, bugs or dependency records inside a record section.", render: () => <TasksDemo actionsAlwaysVisible />, code: `<WorkItemRow item={task} onOpen={openTask}
   leading={<PropertySelect label="Status" presentation="icon" size="xs" {...statusProps} />}
   actions={<><PropertySelect label="Priority" presentation="icon" size="xs" {...priorityProps} />
     <PropertySelect label="Assignee" presentation="icon" size="xs" {...assigneeProps} /></>}

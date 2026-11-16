@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "review-summary-button",
+  "type": "registry:ui",
+  "title": "ReviewSummaryButton",
+  "description": "Multiline prepared content opener.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "message-preview",
+    "list-row-button"
+  ],
+  "files": [
+    {
+      "path": "components/review-summary-button.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/review-summary-button\nimport { ReviewSummaryButton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ReviewSummaryButton>Review proposed changes</ReviewSummaryButton>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/review-summary-button",
+    "import": "import { ReviewSummaryButton } from \"@revido-llc/kit\";"
+  }
+}

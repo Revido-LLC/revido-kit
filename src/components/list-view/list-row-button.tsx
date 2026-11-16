@@ -3,15 +3,25 @@ import type { ReactNode } from "react";
 import { Button, type ButtonProps } from "../button/button";
 import { cn } from "../../lib/cn";
 export interface ListRowButtonProps extends Omit<ButtonProps, "children" | "title"> {
+ /** Stable slot marker on list row button; set it only when integrating with Kit-owned slot styling. */
  "data-slot"?: string;
+ /** Visible title of the list row button; provide it when the item needs a named heading. */
  title: ReactNode;
+ /** Supporting description below the list row button title; provide it when the title needs context. */
  description?: ReactNode;
+ /** Metadata shown by list row button; provide it when the row needs a date, owner or status. */
  meta?: ReactNode;
+ /** Content placed before the main label in list row button; use it for an icon, avatar or other identifier. */
  leading?: ReactNode;
+ /** Content placed after the main label in list row button; use it for metadata or a secondary control. */
  trailing?: ReactNode;
+ /** Supporting text in list row button; provide it when the primary label needs a second line. */
  supporting?: ReactNode;
+ /** Row spacing for the list row button; use compact in dense lists and default or comfortable where space allows. */
  density?: "compact" | "comfortable";
+ /** Whether list row button represents the current selection; set it from selection state. */
  selected?: boolean;
+ /** Mark list row button as unread; set it when the item has not been seen. */
  unread?: boolean;
 }
 /** An accessible list row opener with consistent wrapping and optional metadata. Separate actions belong beside it. */

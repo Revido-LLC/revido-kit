@@ -31,19 +31,21 @@ Use Checkbox for form submission and Switch for standalone settings.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `isSelected` (required) | `boolean` |  |  |
-| `label` (required) | `string` |  |  |
-| `onChange` (required) | `(selected: boolean) => void` |  |  |
-| `disabledReason` | `string` |  |  |
+| `isSelected` (required) | `boolean` |  | Controlled selected for the property toggle; provide it when the application owns this state. |
+| `label` (required) | `string` |  | Accessible name for the property toggle; provide it when the control needs a clear label. |
+| `onChange` (required) | `(selected: boolean) => void` |  | Receive changes from the property toggle; use it to update controlled application state. |
+| `disabledReason` | `string` |  | Explain why the property toggle cannot be used; provide it when disabling an available-looking action. |
 | `icon` | `ReactNode` |  | Decorative property icon; stays visible in both pressed states. |
-| `isDisabled` | `boolean` | `false` |  |
+| `isDisabled` | `boolean` | `false` | Disable interaction with the property toggle; use it when the action is unavailable. |
 | `layout` | `"chip" \| "field"` |  | Bordered chip, or a Switch rail value; inferred inside PropertyField. |
-| `size` | `ControlSize` | `"sm"` |  |
-| `variant` | `ControlVariant` | `"default"` |  |
+| `size` | `ControlSize` | `"sm"` | Control size for the property toggle; choose a compact size in dense layouts or a larger size for touch targets. |
+| `variant` | `ControlVariant` | `"default"` | Visual treatment for the property toggle; choose the variant that matches its context and emphasis. |
 
 ## Examples
 
 ### Off and on with icons
+
+Shows off and on with icons with PropertyToggle. Use it for boolean property-bar chips; use PropertyField to render a rail Switch.
 
 ```tsx
 "use client";
@@ -61,6 +63,8 @@ export default function Example() {
 
 ### Text only
 
+Shows text only with PropertyToggle. Use it for boolean property-bar chips; use PropertyField to render a rail Switch.
+
 ```tsx
 "use client";
 import { useState } from "react";
@@ -77,6 +81,8 @@ export default function Example() {
 
 ### Disabled with reason
 
+Shows disabled with reason with PropertyToggle. Use it for boolean property-bar chips; use PropertyField to render a rail Switch.
+
 ```tsx
 "use client";
 import { useState } from "react";
@@ -92,6 +98,8 @@ export default function Example() {
 ```
 
 ### Labelled property rail
+
+Shows labelled property rail with PropertyToggle. Use it for boolean property-bar chips; use PropertyField to render a rail Switch.
 
 ```tsx
 "use client";
@@ -121,10 +129,10 @@ export default function PropertyAnatomy() {
 
 ## Tokens
 
-- `--secondary` — Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
+- `--secondary` — Role: neutral control fill tier, visible on popovers and dialogs. Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--size-control-compact` — Compact control height (toolbars, dense tables). (1.75rem)
 
 ## Related
@@ -147,21 +155,25 @@ export default function PropertyAnatomy() {
   "type": "object",
   "properties": {
     "label": {
-      "type": "string"
+      "type": "string",
+      "description": "Accessible name for the property toggle; provide it when the control needs a clear label."
     },
     "icon": {
       "x-kit": "node",
       "description": "Decorative property icon; stays visible in both pressed states."
     },
     "isSelected": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Controlled selected for the property toggle; provide it when the application owns this state."
     },
     "isDisabled": {
       "type": "boolean",
+      "description": "Disable interaction with the property toggle; use it when the action is unavailable.",
       "default": false
     },
     "disabledReason": {
-      "type": "string"
+      "type": "string",
+      "description": "Explain why the property toggle cannot be used; provide it when disabling an available-looking action."
     },
     "layout": {
       "type": "string",
@@ -179,6 +191,7 @@ export default function PropertyAnatomy() {
         "lg",
         "compact"
       ],
+      "description": "Control size for the property toggle; choose a compact size in dense layouts or a larger size for touch targets.",
       "default": "sm"
     },
     "variant": {
@@ -188,6 +201,7 @@ export default function PropertyAnatomy() {
         "subtle",
         "ghost"
       ],
+      "description": "Visual treatment for the property toggle; choose the variant that matches its context and emphasis.",
       "default": "default"
     }
   },

@@ -1,0 +1,118 @@
+# ListRowGroup
+
+> Visual group heading above a block of `ListRow`s.
+
+- Status: **stable**
+- Category: Data display
+- Import: `import { ListRowGroup } from "@revido-llc/kit";`
+- Live docs: /design/components/list-row-group
+
+Visual group heading above a block of `ListRow`s. Not a RAC section —
+nest rows as siblings under `ListView` and place this between them, or
+wrap static groups outside selection.
+
+## When to use
+
+- Use ListRowGroup in ListView.
+
+## When not to use
+
+- Use ListView for the full pattern.
+
+## Keyboard
+
+- ↑ / ↓ — move between rows
+- Enter / Space — activate the focused row
+- Shift+↑ / ↓ — extend selection (multi)
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` (required) | `ReactNode` |  | Group heading (e.g. status name). |
+| `count` | `number \| string` |  | Optional count badge text. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### Grouped
+
+Shows ListRowGroup in the ListView pattern. Use it when composing that part of ListView.
+
+```tsx
+<ListRowGroup label="In progress" count={3} />
+<ListView aria-label="In progress" items={inProgress}>…</ListView>
+```
+
+## Tokens
+
+- `h-row`
+- `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
+- `--background-selected` — Selected rows and items. Accent-tinted, translucent. (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+
+## Related
+
+- [ListRow](/design/components/list-row.md)
+- [DataTable](/design/components/data-table.md)
+- [StatusLabel](/design/components/status-label.md)
+- [Badge](/design/components/badge.md)
+- [Peek](/design/components/peek.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `label`, `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "label": {
+      "x-kit": "node",
+      "description": "Group heading (e.g. status name)."
+    },
+    "count": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Optional count badge text."
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "label"
+  ]
+}
+```
+
+## Candidates
+
+- `list-row-group/grouped#in-progress` — Shows grouped with ListView. Use it for issue / task / lead lists with inline status and assignee.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

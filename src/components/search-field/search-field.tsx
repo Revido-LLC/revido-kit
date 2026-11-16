@@ -31,8 +31,10 @@ export interface SearchFieldProps extends Omit<AriaSearchFieldProps, "className"
   controlClassName?: string;
   /** `md` 32px (default) or `compact` 28px for toolbars. */
   size?: FieldSize;
+  /** Visual treatment for the search field; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
   /** @default "Search" */
+  /** Hint shown before a value is entered; use it to suggest the expected search field input. */
   placeholder?: string;
 }
 

@@ -65,13 +65,19 @@ export const listBoxClassName = "max-h-(--size-step-72) overflow-auto p-1 outlin
 
 export interface SelectItemProps extends Omit<ListBoxItemProps<object>, "className" | "children" | "style"> {
   className?: string;
+  /** Content rendered inside the select item; provide it when composing its body or slots. */
   children?: ReactNode;
+  /** Supporting description below the select item title; provide it when the title needs context. */
   description?: ReactNode;
   /** Compact neutral metadata, rendered only in the option list. */
   meta?: string;
+  /** Content placed before the main label in select item; use it for an icon, avatar or other identifier. */
   leading?: OptionLeading;
+  /** Keyboard shortcut displayed by select item; set it when the same action also has a registered shortcut. */
   shortcut?: string;
+  /** Explain why the select item cannot be used; provide it when disabling an available-looking action. */
   disabledReason?: string;
+  /** Semantic colour treatment for the select item; choose it to convey status or action intent. */
   tone?: "default" | "danger";
 }
 
@@ -102,9 +108,11 @@ export function SelectItem({ className, children, description, meta, leading, sh
 }
 
 export interface SelectSectionProps {
+  /** Stable identifier for select section; provide it when selection, linking or accessibility needs a persistent key. */
   id?: Key;
   /** Small heading above the group. */
   title?: ReactNode;
+  /** Content rendered inside the select section; provide it when composing its body or slots. */
   children: ReactNode;
   className?: string;
 }
@@ -191,6 +199,7 @@ export interface SelectProps
   placeholder?: string;
   /** `md` 32px (default) or `compact` 28px for tables, filters and toolbars. */
   size?: FieldSize;
+  /** Visual treatment for the select; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
 }
 

@@ -32,19 +32,21 @@ between choices; Space and Enter select the focused choice.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `aria-label` (required) | `string` |  |  |
-| `onChange` (required) | `(value: T) => void` |  |  |
-| `options` (required) | `readonly SegmentedControlOption<T>[]` |  |  |
-| `value` (required) | `T` |  |  |
+| `aria-label` (required) | `string` |  | Accessible name for the segmented control; provide it when the control needs a clear label. |
+| `onChange` (required) | `(value: T) => void` |  | Receive changes from the segmented control; use it to update controlled application state. |
+| `options` (required) | `readonly SegmentedControlOption<T>[]` |  | Options rendered by the segmented control; provide them when configuring its content. |
+| `value` (required) | `T` |  | Controlled value displayed by the segmented control; provide it when the application owns the current value. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `emphasis` | `"neutral" \| "primary"` | `"neutral"` | Strong selection for a primary workspace view; neutral keeps the compact toolbar treatment. |
 | `hideLabelsBelow` | `"sm" \| "md"` |  | Hide the labels visually below this breakpoint (icons stay; the label stays the accessible name). For view switches in tight toolbars on small screens. Every option needs a `leading` visual. |
-| `iconOnly` | `boolean` | `false` |  |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` |  |
+| `iconOnly` | `boolean` | `false` | Show only option icons in segmented control; use it when an accessible label is still provided. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Control size for the segmented control; choose a compact size in dense layouts or a larger size for touch targets. |
 
 ## Examples
 
 ### View switcher
+
+Shows view switcher with SegmentedControl. Use it for switching Board and List views of one collection.
 
 ```tsx
 <SegmentedControl aria-label="Project view" value={view} onChange={setView} options={[{ value: "board", label: "Board", leading: { kind: "icon", icon: <LayoutGrid /> } }, { value: "list", label: "List", leading: { kind: "icon", icon: <List /> } }]} />
@@ -52,11 +54,15 @@ between choices; Space and Enter select the focused choice.
 
 ### Sizes
 
+Shows sizes with SegmentedControl. Use it for switching Board and List views of one collection.
+
 ```tsx
 <SegmentedControl aria-label="View" size="sm" value={view} onChange={setView} options={viewOptions} />
 ```
 
 ### Icon only
+
+Shows icon only with SegmentedControl. Use it for switching Board and List views of one collection.
 
 ```tsx
 <SegmentedControl aria-label="Project view" iconOnly value={view} onChange={setView} options={viewOptions} />
@@ -71,6 +77,8 @@ Labels hide below sm (icons stay; the label is still the accessible name) — fo
 ```
 
 ### Text only
+
+Shows text only with SegmentedControl. Use it for switching Board and List views of one collection.
 
 ```tsx
 <SegmentedControl aria-label="Calendar period" value={period} onChange={setPeriod} options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} />
@@ -111,7 +119,8 @@ Static component anatomy; bind events in the consuming app.
   "type": "object",
   "properties": {
     "value": {
-      "type": "string"
+      "type": "string",
+      "description": "Controlled value displayed by the segmented control; provide it when the application owns the current value."
     },
     "options": {
       "type": "array",
@@ -119,10 +128,12 @@ Static component anatomy; bind events in the consuming app.
         "type": "object",
         "properties": {
           "label": {
-            "type": "string"
+            "type": "string",
+            "description": "Accessible name for the option; provide it when the control needs a clear label."
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "description": "Supporting description below the option title; provide it when the title needs context."
           },
           "meta": {
             "type": "string",
@@ -289,29 +300,35 @@ Static component anatomy; bind events in the consuming app.
                 ],
                 "additionalProperties": false
               }
-            ]
+            ],
+            "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
           },
           "shortcut": {
-            "type": "string"
+            "type": "string",
+            "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
           },
           "isDisabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Disable interaction with the option; use it when the action is unavailable."
           },
           "disabledReason": {
-            "type": "string"
+            "type": "string",
+            "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
           },
           "tone": {
             "type": "string",
             "enum": [
               "default",
               "danger"
-            ]
+            ],
+            "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
           },
           "keywords": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "Extra search terms for option; provide them when users may search by synonyms."
           },
           "value": {
             "type": "string"
@@ -322,7 +339,8 @@ Static component anatomy; bind events in the consuming app.
           "value"
         ],
         "additionalProperties": false
-      }
+      },
+      "description": "Options rendered by the segmented control; provide them when configuring its content."
     },
     "size": {
       "type": "string",
@@ -331,6 +349,7 @@ Static component anatomy; bind events in the consuming app.
         "md",
         "lg"
       ],
+      "description": "Control size for the segmented control; choose a compact size in dense layouts or a larger size for touch targets.",
       "default": "md"
     },
     "emphasis": {
@@ -344,6 +363,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "iconOnly": {
       "type": "boolean",
+      "description": "Show only option icons in segmented control; use it when an accessible label is still provided.",
       "default": false
     },
     "hideLabelsBelow": {

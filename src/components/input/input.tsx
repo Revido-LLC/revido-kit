@@ -23,6 +23,7 @@ export type InputProps = Omit<ComponentProps<"input">, "size"> & {
    * `"md" | "compact"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md.
    */
   size?: FieldSize | number;
+  /** Visual treatment for the input; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
 };
 

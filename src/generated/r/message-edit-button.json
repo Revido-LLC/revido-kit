@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-edit-button",
+  "type": "registry:ui",
+  "title": "MessageEditButton",
+  "description": "A quiet edit action for a user message's actions row.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "conversation",
+    "attachment-card",
+    "prose",
+    "typing-indicator",
+    "work-steps",
+    "avatar"
+  ],
+  "files": [
+    {
+      "path": "components/message-edit-button.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message-edit-button\nimport { MessageEditButton, Message } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" sentAt={sentAt} actions={<MessageEditButton onPress={edit} />}>Can you find the latest proposal?</Message><Message from=\"assistant\" sentAt={sentAt} copyText={reply.text} model=\"Claude Sonnet 5\">{reply.text}</Message>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/message-edit-button",
+    "import": "import { MessageEditButton } from \"@revido-llc/kit\";"
+  }
+}

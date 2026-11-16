@@ -33,6 +33,10 @@ as "New deal" belong in the top bar, and this is not a keyboard `Toolbar`
 - Editor formatting rows or icon toolbars that need arrow-key navigation — use Toolbar.
 - Repeating the item count — that's the count badge next to the title.
 
+## Keyboard
+
+- Tab moves through the supplied search, filter, display and action controls. Each child retains its own Enter, Space and arrow-key behaviour.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -62,6 +66,8 @@ Resize the window: active filter chips get their own full-width line; Filter and
 ```
 
 ### Without filters applied
+
+Shows without filters applied with ViewToolbar. Use it for every list or board page — the view switch then sits in the same place everywhere.
 
 ```tsx
 <ViewToolbar aria-label="Task filters" display={<DisplayOptions layouts={layouts} value={display} defaultValue={defaults} onChange={setDisplay} />}>

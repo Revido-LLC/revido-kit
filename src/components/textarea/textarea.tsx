@@ -2,7 +2,12 @@ import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
 import { controlMultilineVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 
-export type TextareaProps = ComponentProps<"textarea"> & { size?: ControlSize; variant?: ControlVariant };
+export type TextareaProps = ComponentProps<"textarea"> & {
+  /** Control size for the textarea; choose a compact size in dense layouts or a larger size for touch targets. */
+  size?: ControlSize;
+  /** Visual treatment for the textarea; choose the variant that matches its context and emphasis. */
+  variant?: ControlVariant;
+};
 
 /**
  * Multi-line text input: a native `<textarea>` (every textarea prop and

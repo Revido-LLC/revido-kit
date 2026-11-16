@@ -30,16 +30,18 @@ Read-only inline record reference for message and document prose.
 |---|---|---|---|
 | `label` (required) | `string` |  | Resolved display label, or the saved label while loading. Omit the mention prefix. |
 | `type` (required) | `RecordType` |  | One of the 11 supported record types. |
-| `avatarUrl` | `string` |  |  |
-| `displayId` | `string` |  |  |
-| `href` | `string` |  |  |
-| `loading` | `boolean` | `false` |  |
-| `onOpen` | `((event: { type: RecordType; }) => void)` |  |  |
-| `preview` | `ReactNode` |  |  |
+| `avatarUrl` | `string` |  | Avatar image URL shown by record chip; provide it when the record has an owner or person image. |
+| `displayId` | `string` |  | Human-readable record ID shown by record chip; provide it when the record has an external reference. |
+| `href` | `string` |  | Navigation destination used by record chip; set it when the item should open a route or resource. |
+| `loading` | `boolean` | `false` | Show the record chip loading state; set it while data is being fetched. |
+| `onOpen` | `((event: { type: RecordType; }) => void)` |  | Handle open from the record chip; provide it when the application needs to respond to that interaction. |
+| `preview` | `ReactNode` |  | Preview content shown by record chip; provide it when hovering should reveal record context. |
 
 ## Examples
 
 ### Every record type
+
+Shows every record type with RecordChip. Use it for name a known, available record or person inside a message.
 
 ```tsx
 <RecordChip type="feature" displayId="HBR-WEB-1" label="Navigation" />
@@ -47,11 +49,15 @@ Read-only inline record reference for message and document prose.
 
 ### Preview and loading
 
+Shows preview and loading with RecordChip. Use it for name a known, available record or person inside a message.
+
 ```tsx
 <RecordChip type="feature" label="Navigation" preview={<RecordPreview type="feature" title="Navigation" />} />
 ```
 
 ### Long label in prose
+
+Shows long label in prose with RecordChip. Use it for name a known, available record or person inside a message.
 
 ```tsx
 <p>Please review <RecordChip type="proposal" displayId="ACME-P2" label={proposal.title} /> before Friday.</p>
@@ -59,17 +65,19 @@ Read-only inline record reference for message and document prose.
 
 ### Light and dark
 
+Shows light and dark with RecordChip. Use it for name a known, available record or person inside a message.
+
 ```tsx
 <RecordChip type="task" label="Review scope" />
 ```
 
 ## Tokens
 
-- `--muted` — Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--muted` — Role: quiet inset fill tier, visible on raised cards. Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
-- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 
 ## Related
 
@@ -113,20 +121,25 @@ Read-only inline record reference for message and document prose.
       "description": "Resolved display label, or the saved label while loading. Omit the mention prefix."
     },
     "displayId": {
-      "type": "string"
+      "type": "string",
+      "description": "Human-readable record ID shown by record chip; provide it when the record has an external reference."
     },
     "href": {
-      "type": "string"
+      "type": "string",
+      "description": "Navigation destination used by record chip; set it when the item should open a route or resource."
     },
     "loading": {
       "type": "boolean",
+      "description": "Show the record chip loading state; set it while data is being fetched.",
       "default": false
     },
     "preview": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Preview content shown by record chip; provide it when hovering should reveal record context."
     },
     "avatarUrl": {
-      "type": "string"
+      "type": "string",
+      "description": "Avatar image URL shown by record chip; provide it when the record has an owner or person image."
     }
   },
   "additionalProperties": false,
@@ -174,8 +187,8 @@ Read-only inline record reference for message and document prose.
 
 ## Candidates
 
-- `record-chip/every-record-type` — Every record type
-- `record-chip/light-and-dark` — Light and dark
+- `record-chip/every-record-type` — Shows every record type with RecordChip. Use it for name a known, available record or person inside a message.
+- `record-chip/light-and-dark` — Shows light and dark with RecordChip. Use it for name a known, available record or person inside a message.
 
 ## Unsupported props
 

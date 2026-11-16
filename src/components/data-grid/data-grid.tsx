@@ -64,18 +64,27 @@ export interface DataGridCellCommit {
 export interface DataGridProps<T extends { id: string }> extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
   ref?: Ref<HTMLDivElement>;
   "aria-label": string;
+  /** Rows shown by the grid; replace them after loading or committing an edit. */
   data: T[];
+  /** Column definitions, including cell rendering and editing; provide them when configuring the grid. */
   columns: DataGridColumn<T>[];
+  /** Persist an edited cell; return a promise so the grid can show pending and failure states. */
   onCellCommit: (change: DataGridCellCommit) => Promise<void>;
+  /** Prevent editing the data grid while keeping its content visible; use it for view-only contexts. */
   isReadOnly?: boolean;
+  /** Explain why the data grid cannot be used; provide it when disabling an available-looking action. */
   readOnlyReason?: string;
+  /** Disable interaction with the data grid; use it when the action is unavailable. */
   isDisabled?: boolean;
+  /** Explain why the data grid cannot be used; provide it when disabling an available-looking action. */
   disabledReason?: string;
   /** Omitted entries are visible. Controlled when provided. */
   columnVisibility?: Record<string, boolean>;
+  /** Receive visibility changes; use when column preferences are persisted. */
   onColumnVisibilityChange?: (visibility: Record<string, boolean>) => void;
   /** Controlled pixel widths; use onColumnWidthsChange to persist them. */
   columnWidths?: Record<string, number>;
+  /** Receive resized column widths; use when column sizing is persisted. */
   onColumnWidthsChange?: (widths: Record<string, number>) => void;
   /** Freeze the first N visible data columns (selection remains pinned too). */
   frozenColumns?: number;
@@ -87,12 +96,17 @@ export interface DataGridProps<T extends { id: string }> extends Omit<HTMLAttrib
   virtualize?: boolean;
   /** Extra mounted rows above and below the viewport. @default 5 */
   overscan?: number;
+  /** Enable row selection controls; use when the grid offers bulk actions. */
   selectable?: boolean;
+  /** Controlled selected row IDs; provide with onRowSelectionChange when the app owns selection. */
   selectedRowIds?: string[];
+  /** Receive selected row IDs; use with selectable grids and app-owned selection. */
   onRowSelectionChange?: (ids: string[]) => void;
   /** Visible record action and Ctrl/Cmd+Enter from an active cell. */
   onRowOpen?: (row: T) => void;
+  /** Show the data grid loading state; set it while data is being fetched. */
   loading?: boolean;
+  /** Content shown when there are no rows; provide it to explain how to add or find data. */
   emptyState?: ReactNode;
   /** Include a column visibility toolbar. @default true */
   showColumnControls?: boolean;

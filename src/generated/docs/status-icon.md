@@ -25,11 +25,15 @@ labelled status use StatusLabel; for non-status chips use Badge.
 - Non-status labels (tags, counts, Draft/Beta) — use Badge.
 - On its own without a name or `label` — colour and shape alone are not enough.
 
+## Keyboard
+
+- The status icon adds no focus stop; its accessible status is read with the surrounding content.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `category` (required) | `"backlog" \| "blocked" \| "cancelled" \| "done" \| "in-progress" \| "in-review" \| "todo"` |  |  |
+| `category` (required) | `"backlog" \| "blocked" \| "cancelled" \| "done" \| "in-progress" \| "in-review" \| "todo"` |  | Category that selects the matching visual and label for status icon; set it from the item status. |
 | `color` | `string` |  | Any CSS colour or `var(--token)`. Defaults to the category's token colour. |
 | `label` | `string` |  | Accessible name. Omit when visible text names the status (decorative). |
 | `progress` | `number` |  | Filled fraction (0–1) within an active category, in workflow position order. May also be inherited from --status-progress on a containing board lane. |
@@ -76,12 +80,12 @@ In tight spots (a kanban card corner), give the icon a `label` so it is announce
 
 ## Tokens
 
-- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--warning` — warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
-- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
-- `--success` — success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
-- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--success` — Role: success feedback tier. success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
 
 ## Related
 
@@ -111,7 +115,8 @@ In tight spots (a kanban card corner), give the icon a `label` so it is announce
         "in-progress",
         "in-review",
         "todo"
-      ]
+      ],
+      "description": "Category that selects the matching visual and label for status icon; set it from the item status."
     },
     "color": {
       "type": "string",

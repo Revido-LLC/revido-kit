@@ -5,6 +5,7 @@ import { cn } from "../../lib/cn";
 import { Disclosure, type DisclosureProps } from "../disclosure/disclosure";
 
 export interface RecordSectionProps extends Omit<DisclosureProps, "density"> {
+  /** Main or rail placement of record section; choose it to match the containing drawer column. */
   placement?: "main" | "rail";
 }
 

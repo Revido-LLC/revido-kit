@@ -31,5 +31,6 @@ export const { meta, examples } = defineExamples({
   tokens: ["border", "foreground", "ring"],
   related: ["NumberField", "Switch"],
 }, [
-  { name: "Estimate size", render: () => <SizeExample />, code: '<TierStepper label="Size" size="lg" options={sizeTiers} value={size} onChange={setSize}\n  minReason="Tiny is the smallest size." maxReason="Huge is the largest size."\n  description="was Medium · Changed" />' },
+  { name: "Estimate size",
+  description: "Shows estimate size with TierStepper. Use it for size and complexity tiers in a decision estimate.", render: () => <SizeExample />, code: '<TierStepper label="Size" size="lg" options={sizeTiers} value={size} onChange={setSize}\n  minReason="Tiny is the smallest size." maxReason="Huge is the largest size."\n  description="was Medium · Changed" />' },
 ]);

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-header",
+  "type": "registry:ui",
+  "title": "TableHeader",
+  "description": "TableHeader is a part of Table.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "data-table",
+    "data-grid"
+  ],
+  "files": [
+    {
+      "path": "components/table-header.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/table-header\nimport { TableHeader, Table, TableRow, TableHead, TableBody, TableCell } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/table-header",
+    "import": "import { TableHeader } from \"@revido-llc/kit\";"
+  }
+}

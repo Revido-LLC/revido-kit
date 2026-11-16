@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "property-field",
+    "text-field",
     "link"
   ],
   "files": [

@@ -25,6 +25,10 @@ button work (use Button `loading`).
 - Loading inside a region — use Skeleton.
 - Button work — use Button `loading`.
 
+## Keyboard
+
+- The progress bar adds no keyboard action; progress is exposed to assistive technology.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -56,7 +60,7 @@ Static component anatomy; bind events in the consuming app.
 
 ## Tokens
 
-- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--duration-slow` — Large surfaces when not spring-animated. (260ms)
 - `z-toast`
 

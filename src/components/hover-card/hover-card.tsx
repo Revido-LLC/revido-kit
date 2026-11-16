@@ -2,7 +2,21 @@
 import { cloneElement, useEffect, useId, useRef, useState, type FocusEvent, type PointerEvent, type ReactElement, type ReactNode } from "react";
 import { Popover } from "../popover/popover";
 import { useKitMessages } from "../../providers/kit-messages";
-export interface HoverCardProps { trigger: ReactElement; children: ReactNode; /** Marks a mention whose loaded preview may describe its trigger. */ mention?: boolean; /** Whether activating a mention trigger opens a dialog. @default true */ triggerOpensDialog?: boolean; loaded?: boolean; /** Use 400 ms for record previews. */ delay?: number; className?: string }
+export interface HoverCardProps {
+  /** Element that opens hover card; provide it so hover and focus can reveal the preview. */
+  trigger: ReactElement;
+  /** Content rendered inside the hover card; provide it when composing its body or slots. */
+  children: ReactNode;
+  /** Treat the trigger as a mention when its loaded preview describes the linked entity. */
+  mention?: boolean;
+  /** Whether activating a mention trigger opens a dialog; set false for a hover-only preview. @default true */
+  triggerOpensDialog?: boolean;
+  /** Whether preview content has finished loading; set it when hover card can expose its full description. */
+  loaded?: boolean;
+  /** Milliseconds before opening on hover; use the 400 ms default for record previews. */
+  delay?: number;
+  className?: string;
+}
 /** Non-modal rich preview anchored beside a link or button; no controls belong in a record preview. */
 export function HoverCard({ trigger, children, mention = false, triggerOpensDialog = true, loaded = true, delay = 400, className }: HoverCardProps) {
   const t = useKitMessages();

@@ -4,6 +4,7 @@ import { TypingIndicator } from "./typing-indicator";
 export const { meta, examples } = defineExamples(
   {
     component: "TypingIndicator",
+    keyboard: ["The typing indicator adds no focus stop or keyboard action; its status is announced politely."],
     category: "feedback",
     status: "beta",
     description: "An assistant mark and three quiet dots before the first words of a reply.",

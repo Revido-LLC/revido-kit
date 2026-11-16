@@ -89,9 +89,11 @@ export interface ComboBoxProps
   isLoading?: boolean;
   /** Shown in the popover when nothing matches. @default "No results" */
   emptyState?: ReactNode;
+  /** Hint shown before a value is entered; use it to suggest the expected combo box input. */
   placeholder?: string;
   /** `md` 32px (default) or `compact` 28px. */
   size?: FieldSize;
+  /** Visual treatment for the combo box; choose the variant that matches its context and emphasis. */
   variant?: ControlVariant;
 }
 

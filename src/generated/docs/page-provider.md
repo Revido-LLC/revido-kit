@@ -1,0 +1,105 @@
+# PageProvider
+
+> Connects `PageHeader`s to the `PageBar`: the innermost (last mounted) page
+header owns the title, count and actions; unmounting restores the previous
+one (a layout's header under a page's header).
+
+- Status: **stable**
+- Category: Layout
+- Import: `import { PageProvider } from "@revido-llc/kit";`
+- Live docs: /design/components/page-provider
+
+Connects `PageHeader`s to the `PageBar`: the innermost (last mounted) page
+header owns the title, count and actions; unmounting restores the previous
+one (a layout's header under a page's header). Wrap the app shell once.
+
+## When to use
+
+- Use PageProvider in Page.
+
+## When not to use
+
+- Use Page for the full pattern.
+
+## Keyboard
+
+- The layout adds no focus stop; Tab follows links and controls supplied in its slots.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` (required) | `ReactNode` |  | Content rendered inside the page provider; provide it when composing its body or slots. |
+
+## Examples
+
+### List page
+
+Shows PageProvider in the Page pattern. Use it when composing that part of Page.
+
+```tsx
+// app shell, once
+<PageProvider>
+  <PageBar crumbs={crumbsFromRoute} leading={<SidebarTrigger />} trailing={<AppControls />} />
+  <PageContent>{children}</PageContent>
+</PageProvider>
+
+// a page
+<Page>
+  <PageHeader
+    title="Deals"
+    count={deals.length}
+    secondaryActions={[{ label: "Export", icon: <Download />, onPress: exportCsv }]}
+    primaryAction={{ label: "New deal", onPress: openNewDeal }}
+  />
+  <ViewToolbar aria-label="Deal filters" filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />} display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}>
+    <SearchField aria-label="Search deals" value={query} onChange={setQuery} />
+    <FilterButton fields={fields} value={filters} onChange={setFilters} />
+  </ViewToolbar>
+  <PageSummary items={[{ value: "€48,000", label: "pipeline" }, { value: "€21,300", label: "forecast", tone: "primary" }]} />
+  <DealList deals={deals} />
+</Page>
+```
+
+## Tokens
+
+- `--header-height` — Compact top bar height (breadcrumb + actions). (44px)
+- `border-border-subtle`
+- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+
+## Related
+
+- [ViewToolbar](/design/components/view-toolbar.md)
+- [Breadcrumbs](/design/components/breadcrumbs.md)
+- [SegmentedControl](/design/components/segmented-control.md)
+- [Sidebar](/design/components/sidebar.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node",
+      "description": "Content rendered inside the page provider; provide it when composing its body or slots."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "children"
+  ]
+}
+```
+
+## Candidates
+
+- `page-provider/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.

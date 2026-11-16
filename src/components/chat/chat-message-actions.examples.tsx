@@ -39,6 +39,8 @@ export const { meta, examples } = defineExamples({
   keyboard: ["Focus a bubble, then Tab to React, Reply and More.", "Enter/Space opens More; arrows navigate; Escape dismisses.", "Hold a bubble on touch for 500ms to open all actions; moving to scroll cancels."],
   related: ["ChatBubble", "ChatReactionPicker", "ChatReplyPreview", "Menu"],
 }, [
-  { name: "Message actions", render: () => <ChatActionsExample />, code: '<ChatBubble messageId="m1" sender="Jan" direction="in" time="17:57" text="See you tomorrow" actions={<ChatMessageActions onReact={openPicker} onReply={reply} replyShortcut onEditShortcut={edit} items={[{ id: "copy", label: "Copy", onPress: copy }]} />} />' },
-  { name: "Disabled actions", render: () => <ChatBubble messageId="locked" sender="Jan" time="17:57" direction="in" text="A locked message" actions={<ChatMessageActions onReply={() => {}} replyDisabled replyDisabledReason="Conversation is archived" />} />, code: '<ChatMessageActions onReply={reply} replyDisabled replyDisabledReason="Conversation is archived" />' },
+  { name: "Message actions",
+  description: "Shows message actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow.", render: () => <ChatActionsExample />, code: '<ChatBubble messageId="m1" sender="Jan" direction="in" time="17:57" text="See you tomorrow" actions={<ChatMessageActions onReact={openPicker} onReply={reply} replyShortcut onEditShortcut={edit} items={[{ id: "copy", label: "Copy", onPress: copy }]} />} />' },
+  { name: "Disabled actions",
+  description: "Shows disabled actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow.", render: () => <ChatBubble messageId="locked" sender="Jan" time="17:57" direction="in" text="A locked message" actions={<ChatMessageActions onReply={() => {}} replyDisabled replyDisabledReason="Conversation is archived" />} />, code: '<ChatMessageActions onReply={reply} replyDisabled replyDisabledReason="Conversation is archived" />' },
 ]);

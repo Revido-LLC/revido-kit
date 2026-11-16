@@ -33,6 +33,7 @@ const TONE_ICONS: Record<BadgeTone, LucideIcon> = {
 export const { meta, examples } = defineExamples(
   {
     component: "Badge",
+    keyboard: ["The badge has no focus stop or keyboard action; its status text is read in document order."],
     category: "data-display",
     status: "stable",
     description: "Pill-shaped label: a soft tint plus text for a category, count or state.",

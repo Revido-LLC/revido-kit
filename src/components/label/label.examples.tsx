@@ -9,6 +9,7 @@ export const { meta, examples } = defineExamples(
   {
     preview: () => <Label isRequired>Email</Label>,
     component: "Label",
+    keyboard: ["The text label adds no focus stop; Tab reaches any associated control."],
     category: "forms",
     status: "stable",
     description: "Field label: 12px medium text, wired automatically inside React Aria fields.",

@@ -8,7 +8,9 @@
     "@revido-llc/kit"
   ],
   "registryDependencies": [
+    "list-row",
     "data-table",
+    "status-label",
     "badge",
     "peek"
   ],

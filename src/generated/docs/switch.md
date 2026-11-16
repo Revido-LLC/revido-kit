@@ -64,6 +64,8 @@ and exposes `data-state="checked|unchecked"` on the root.
 
 ### States
 
+Compares the available states of Switch. Use it for preferences and feature toggles that save on change (record calls, notifications).
+
 ```tsx
 <Switch>Off</Switch>
 <Switch defaultSelected>On</Switch>
@@ -71,6 +73,8 @@ and exposes `data-state="checked|unchecked"` on the root.
 ```
 
 ### Compact rail settings
+
+Shows compact rail settings with Switch. Use it for preferences and feature toggles that save on change (record calls, notifications).
 
 ```tsx
 <Switch size="sm" isSelected={billable} onChange={setBillable}>Billable</Switch>
@@ -87,11 +91,11 @@ Label on the left, switch on the right; the switch carries an aria-label.
 
 ## Tokens
 
-- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--primary-hover` — Hovered primary fill. (oklch(0.48 0.2065 269.41) / dark oklch(0.68 0.168 269.41))
-- `--primary-foreground` — Text on primary fills. (oklch(1 0 75))
+- `--primary-foreground` — Role: contrasting text on the brand action fill tier. Text on primary fills. (oklch(1 0 75))
 - `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
 ## Related
@@ -203,9 +207,9 @@ Label on the left, switch on the right; the switch carries an aria-label.
 
 ## Candidates
 
-- `switch/states#off` — States
-- `switch/states#on` — States
-- `switch/states#disabled` — States
+- `switch/states#off` — Compares the available states of Switch. Use it for preferences and feature toggles that save on change (record calls, notifications).
+- `switch/states#on` — Compares the available states of Switch. Use it for preferences and feature toggles that save on change (record calls, notifications).
+- `switch/states#disabled` — Compares the available states of Switch. Use it for preferences and feature toggles that save on change (record calls, notifications).
 - `switch/settings-row#record-external-calls` — Label on the left, switch on the right; the switch carries an aria-label.
 
 ## Unsupported props

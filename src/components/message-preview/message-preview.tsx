@@ -4,17 +4,27 @@ import { Button } from "../button/button";
 import { cn } from "../../lib/cn";
 
 export interface MessagePreviewProps extends ComponentProps<"article"> {
+  /** Heading shown by message preview; provide it when the preview needs a named section. */
   heading?: ReactNode;
+  /** Text rendered by message preview; provide it when showing the message or preview content. */
   text: string;
   /** Never clamped: prices, citations, or other content the person must see before acting. */
   supporting?: ReactNode;
+  /** Secondary details displayed by message preview; provide them when the main text needs more context. */
   details?: ReactNode;
+  /** Action controls shown by message preview; provide them when the preview offers available operations. */
   actions?: ReactNode;
+  /** Notice content shown by message preview; provide it when the message has a contextual warning. */
   notice?: ReactNode;
+  /** Semantic colour treatment for the message preview; choose it to convey status or action intent. */
   tone?: "primary" | "success" | "neutral";
+  /** Row spacing for the message preview; use compact in dense lists and default or comfortable where space allows. */
   density?: "compact" | "comfortable";
+  /** Handle open from the message preview; provide it when the application needs to respond to that interaction. */
   onOpen?: () => void;
+  /** Text for the open control in the message preview; customize it for the surrounding action. */
   openLabel?: string;
+  /** Disable interaction with the message preview; use it when the action is unavailable. */
   isDisabled?: boolean;
 }
 /** Prepared message presentation. Consumers own provenance, pricing, drafts and every action. */

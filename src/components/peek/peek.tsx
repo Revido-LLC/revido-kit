@@ -43,9 +43,13 @@ const PEEK_INSET = "var(--peek-inset, var(--shell-inset, 0px))";
 type OverlayState = NonNullable<ContextType<typeof OverlayTriggerStateContext>>;
 
 export interface PeekProps {
+  /** Content rendered inside the peek; provide it when composing its body or slots. */
   children?: ReactNode;
+  /** Controlled open for the peek; provide it when the application owns this state. */
   isOpen?: boolean;
+  /** Initial uncontrolled open for the peek; use it when the application does not control subsequent changes. */
   defaultOpen?: boolean;
+  /** Receive open changes from the peek; use it to synchronize controlled state. */
   onOpenChange?: (isOpen: boolean) => void;
   /** Fires after the close slide-out finishes. Keep the Peek mounted until then so exit motion can play. */
   onExitComplete?: () => void;
@@ -60,7 +64,9 @@ export interface PeekProps {
   size?: keyof typeof WIDTHS;
   /** Controlled expanded (full-width) state. */
   expanded?: boolean;
+  /** Initial uncontrolled expanded for the peek; use it when the application does not control subsequent changes. */
   defaultExpanded?: boolean;
+  /** Receive expanded changes from the peek; use it to synchronize controlled state. */
   onExpandedChange?: (expanded: boolean) => void;
   className?: string;
 }

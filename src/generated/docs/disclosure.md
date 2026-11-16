@@ -38,19 +38,19 @@ one muted rail line. Pass emptyState=null while an inline draft owns the body.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Content stays mounted while collapsed, preserving draft edits. |
-| `title` (required) | `ReactNode` |  |  |
+| `title` (required) | `ReactNode` |  | Visible title of the disclosure; provide it when the item needs a named heading. |
 | `actions` | `ReactNode` |  | Independent header actions; pressing them never toggles the panel. |
 | `addAction` | `DisclosureAddAction` |  | Icon add action in the header; also the EmptyState button when empty. |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `count` | `number` |  |  |
+| `count` | `number` |  | Numeric total shown by disclosure; provide it when users need the size of the associated set. |
 | `defaultExpanded` | `boolean` |  | Defaults to open without a count, otherwise count > 0. Explicit values always win. |
 | `density` | `"default" \| "compact"` | `"default"` | Main sections use default; property rail groups use compact. |
 | `emptyIcon` | `LucideIcon` | `Inbox` | Icon for the compact count-zero EmptyState. Defaults to Inbox. |
 | `emptyState` | `ReactNode` |  | Compact count-zero message. Defaults to "No {title} yet"; null suppresses it for an inline draft. |
 | `headerActions` | `ReactNode` |  | Extra independent header controls, alongside the standard list add action. |
-| `id` | `string` |  |  |
-| `isExpanded` | `boolean` |  |  |
-| `onExpandedChange` | `((expanded: boolean) => void)` |  |  |
+| `id` | `string` |  | Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key. |
+| `isExpanded` | `boolean` |  | Controlled expanded for the disclosure; provide it when the application owns this state. |
+| `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the disclosure; use it to synchronize controlled state. |
 
 ## Examples
 
@@ -64,6 +64,8 @@ A portable section with a literal count; bind creation actions in the consuming 
 
 ### List with count and add
 
+Shows list with count and add with Disclosure. Use it for child lists: pass count including zero and addAction for creation.
+
 ```tsx
 <Disclosure title="Tasks" count={tasks.length} addAction={{ label: "Add task", onPress: addTask, shortcut: "T" }}>
   {taskList}
@@ -72,11 +74,15 @@ A portable section with a literal count; bind creation actions in the consuming 
 
 ### Collapsed empty default
 
+Shows collapsed empty default with Disclosure. Use it for child lists: pass count including zero and addAction for creation.
+
 ```tsx
 <Disclosure title="Dependencies" count={0} emptyIcon={Link2} emptyState="No dependencies yet" addAction={{ label: "Add dependency", onPress: openDependencyPicker }}>{null}</Disclosure>
 ```
 
 ### Disabled add with reason
+
+Shows disabled add with reason with Disclosure. Use it for child lists: pass count including zero and addAction for creation.
 
 ```tsx
 <Disclosure title="Evidence" count={evidence.length} addAction={{ label: "Add evidence", onPress: addEvidence, isDisabled: !canAdd, disabledReason: "Only QA can add evidence." }}>{evidenceList}</Disclosure>
@@ -102,7 +108,7 @@ Compact density keeps the rail's muted inline message.
 
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control-compact` — Compact control height (toolbars, dense tables). (1.75rem)
 
@@ -127,10 +133,12 @@ Compact density keeps the rail's muted inline message.
   "type": "object",
   "properties": {
     "title": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Visible title of the disclosure; provide it when the item needs a named heading."
     },
     "count": {
-      "type": "number"
+      "type": "number",
+      "description": "Numeric total shown by disclosure; provide it when users need the size of the associated set."
     },
     "actions": {
       "x-kit": "node",
@@ -175,7 +183,8 @@ Compact density keeps the rail's muted inline message.
       "description": "Defaults to open without a count, otherwise count > 0. Explicit values always win."
     },
     "isExpanded": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Controlled expanded for the disclosure; provide it when the application owns this state."
     },
     "density": {
       "type": "string",
@@ -195,7 +204,8 @@ Compact density keeps the rail's muted inline message.
       "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
-      "type": "string"
+      "type": "string",
+      "description": "Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key."
     }
   },
   "additionalProperties": false,

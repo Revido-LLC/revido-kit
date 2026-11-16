@@ -76,6 +76,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "States",
+      description: "Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.",
       render: () => (
         <ExampleMatrix label="Checkbox states" rows={["Unchecked", "Checked", "Indeterminate", "Disabled", "Invalid"] as const} columns={["Selection"] as const}
           renderCell={(state) => <Checkbox aria-label={state} defaultSelected={state === "Checked" || state === "Disabled"}
@@ -88,6 +89,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "With description",
+      description: "Shows with description with Checkbox. Use it for independent yes/no answers in a form that is submitted later.",
       render: () => (
         <Checkbox defaultSelected description="The client sees this item on the proposal.">
           Visible to client

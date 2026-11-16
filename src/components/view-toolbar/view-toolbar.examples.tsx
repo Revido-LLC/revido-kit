@@ -56,6 +56,7 @@ export const { meta, examples } = defineExamples(
   {
     preview: () => <CompactToolbar />,
     component: "ViewToolbar",
+    keyboard: ["Tab moves through the supplied search, filter, display and action controls. Each child retains its own Enter, Space and arrow-key behaviour."],
     category: "layout",
     status: "stable",
     description: "The single row under a list page's title bar: search, Filter and Display together on the left; optional trailing extras on the right.",
@@ -88,6 +89,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Without filters applied",
+      description: "Shows without filters applied with ViewToolbar. Use it for every list or board page — the view switch then sits in the same place everywhere.",
       render: () => <ListToolbar />,
       code: `<ViewToolbar aria-label="Task filters" display={<DisplayOptions layouts={layouts} value={display} defaultValue={defaults} onChange={setDisplay} />}>
   <SearchField aria-label="Search tasks" value={query} onChange={setQuery} />

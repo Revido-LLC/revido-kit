@@ -20,6 +20,7 @@ export interface StatGroupItem {
 /** Props for equal-width metrics on a single divided surface. */
 export interface StatGroupProps extends HTMLAttributes<HTMLDListElement> {
   ref?: Ref<HTMLDListElement>;
+  /** Items rendered by the stat group; provide them when configuring its content. */
   items: readonly StatGroupItem[];
 }
 

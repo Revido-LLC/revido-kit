@@ -34,7 +34,7 @@ use PropertyGrid for prose properties.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` (required) | `readonly StatGroupItem[]` |  |  |
+| `items` (required) | `readonly StatGroupItem[]` |  | Items rendered by the stat group; provide them when configuring its content. |
 | `children` | `ReactNode` |  |  |
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
@@ -42,11 +42,15 @@ use PropertyGrid for prose properties.
 
 ### Tracking strip
 
+Shows tracking strip with StatGroup. Use it for record rails and compact tracking summaries with two or three related numbers.
+
 ```tsx
 <StatGroup items={[{ label: "Estimate", value: "4–7 SP", hint: "Sum of task estimates." }, { label: "Recorded", value: "3 SP" }, { label: "Completed", value: "2 SP" }]} />
 ```
 
 ### Empty and editable
+
+Shows empty and editable with StatGroup. Use it for record rails and compact tracking summaries with two or three related numbers.
 
 ```tsx
 <StatGroup items={[{ label: "Estimate", value: null }, { label: "Recorded", value: <Button variant="ghost" size="xs" onPress={editActual}>0 SP</Button> }]} />
@@ -85,7 +89,7 @@ Four numbers in a drawer: one row when the drawer is wide enough, two per row wh
 
 - `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--radius-card` — Cards and panels. (0.5rem)
 
@@ -138,7 +142,8 @@ Four numbers in a drawer: one row when the drawer is wide enough, two per row wh
           "value"
         ],
         "additionalProperties": false
-      }
+      },
+      "description": "Items rendered by the stat group; provide them when configuring its content."
     },
     "children": {
       "x-kit": "node"
@@ -161,7 +166,7 @@ Four numbers in a drawer: one row when the drawer is wide enough, two per row wh
 
 ## Candidates
 
-- `stat-group/tracking-strip` — Tracking strip
+- `stat-group/tracking-strip` — Shows tracking strip with StatGroup. Use it for record rails and compact tracking summaries with two or three related numbers.
 - `stat-group/tracking-rail-states` — A local fixture for pointer and keyboard checks; edits only affect this example.
 - `stat-group/narrow-rail` — Too narrow for one row, the tiles pair up two per row; labels wrap and values stay whole.
 - `stat-group/drawer-summary` — Four numbers in a drawer: one row when the drawer is wide enough, two per row when it is not. Dividers follow the layout.

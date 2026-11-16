@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-title",
+  "type": "registry:ui",
+  "title": "PageTitle",
+  "description": "Names the page in the `PageBar` (title, count, accessory, ancestors) and\nrenders nothing — for record pages whose body shows its own record heading\n(an editable title, a hero).",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "view-toolbar",
+    "breadcrumbs",
+    "segmented-control",
+    "sidebar"
+  ],
+  "files": [
+    {
+      "path": "components/page-title.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/page-title\nimport { PageTitle } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PageTitle title=\"Drafts\" count={1} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "stable",
+    "docs": "/design/components/page-title",
+    "import": "import { PageTitle } from \"@revido-llc/kit\";"
+  }
+}

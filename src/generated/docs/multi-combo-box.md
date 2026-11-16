@@ -36,25 +36,25 @@ label/empty-state props still take precedence. The complete catalog is in
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
-| `createLabel` | `string` |  |  |
-| `defaultSelectedKeys` | `string[]` | `[]` |  |
+| `createLabel` | `string` |  | Text for the create control in the multi combo box; customize it for the surrounding action. |
+| `defaultSelectedKeys` | `string[]` | `[]` | Initial uncontrolled selected Keys for the multi combo box; use it when the application does not control subsequent changes. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
-| `emptyState` | `string` |  |  |
+| `emptyState` | `string` |  | Content shown by multi combo box when there are no results; provide it to explain the next step. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
-| `inputValue` | `string` |  |  |
-| `isLoading` | `boolean` | `false` |  |
+| `inputValue` | `string` |  | Controlled input Value for the multi combo box; provide it when the application owns this state. |
+| `isLoading` | `boolean` | `false` | Show the multi combo box loading state; set it while data is being fetched. |
 | `items` | `MultiComboBoxOption[]` | `[]` | Include selected options here to preserve their labels across remote searches. |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `loadError` | `string` |  | External async error; pair with onRetry when the application owns fetching. |
 | `loadOptions` | `((query: string, signal: AbortSignal) => Promise<MultiComboBoxOption[]>)` |  | Server search. Stale requests are aborted and ignored, including after unmount. |
 | `onCreate` | `((query: string) => void)` |  | Footer action. The application creates the record and updates the selection. |
-| `onInputChange` | `((query: string) => void)` |  |  |
-| `onRetry` | `(() => void)` |  |  |
-| `onSelectionChange` | `((keys: string[]) => void)` |  |  |
-| `placeholder` | `string` |  |  |
-| `selectedKeys` | `string[]` |  |  |
-| `size` | `ControlSize` | `"md"` |  |
-| `variant` | `ControlVariant` | `"default"` |  |
+| `onInputChange` | `((query: string) => void)` |  | Receive input changes from the multi combo box; use it to synchronize controlled state. |
+| `onRetry` | `(() => void)` |  | Handle retry from the multi combo box; provide it when the application needs to respond to that interaction. |
+| `onSelectionChange` | `((keys: string[]) => void)` |  | Receive selection changes from the multi combo box; use it to synchronize controlled state. |
+| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected multi combo box input. |
+| `selectedKeys` | `string[]` |  | Controlled selected Keys for the multi combo box; provide it when the application owns this state. |
+| `size` | `ControlSize` | `"md"` | Control size for the multi combo box; choose a compact size in dense layouts or a larger size for touch targets. |
+| `variant` | `ControlVariant` | `"default"` | Visual treatment for the multi combo box; choose the variant that matches its context and emphasis. |
 | `allowsEmptyCollection` | `boolean` |  | Whether the combo box allows the menu to be open when the collection is empty. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `disabledKeys` | `Iterable<Key>` |  | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
@@ -73,11 +73,15 @@ label/empty-state props still take precedence. The complete catalog is in
 
 ### Tones and selections
 
+Shows tones and selections with MultiComboBox. Use it to pick several tags, people or linked records from a searchable collection.
+
 ```tsx
 <MultiComboBox label="Disciplines" items={[{ id: "design", label: "Design", tone: "primary" }, { id: "engineering", label: "Engineering", tone: "success" }]} defaultSelectedKeys={["design"]} />
 ```
 
 ### Loading and retry
+
+Shows loading and retry with MultiComboBox. Use it to pick several tags, people or linked records from a searchable collection.
 
 ```tsx
 <MultiComboBox label="People" items={people} isLoading={pending} loadError={error} onRetry={reload} />
@@ -85,13 +89,15 @@ label/empty-state props still take precedence. The complete catalog is in
 
 ### Linked records
 
+Shows linked records with MultiComboBox. Use it to pick several tags, people or linked records from a searchable collection.
+
 ```tsx
 <MultiComboBox label="Project teams" items={selectedTeams} selectedKeys={teamIds} onSelectionChange={setTeamIds} loadOptions={searchTeams} onCreate={openTeamDrawer} />
 ```
 
 ## Tokens
 
-- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
@@ -100,7 +106,7 @@ label/empty-state props still take precedence. The complete catalog is in
 ## Related
 
 - [ComboBox](/design/components/combo-box.md)
-- CheckboxGroup (not in the Kit yet)
+- [CheckboxGroup](/design/components/checkbox-group.md)
 - [DataGrid](/design/components/data-grid.md)
 
 ## Agent readiness
@@ -191,17 +197,20 @@ label/empty-state props still take precedence. The complete catalog is in
       "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "description": "Controlled selected Keys for the multi combo box; provide it when the application owns this state."
     },
     "defaultSelectedKeys": {
       "type": "array",
       "items": {
         "type": "string"
       },
+      "description": "Initial uncontrolled selected Keys for the multi combo box; use it when the application does not control subsequent changes.",
       "default": []
     },
     "inputValue": {
-      "type": "string"
+      "type": "string",
+      "description": "Controlled input Value for the multi combo box; provide it when the application owns this state."
     },
     "loadOptions": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -209,6 +218,7 @@ label/empty-state props still take precedence. The complete catalog is in
     },
     "isLoading": {
       "type": "boolean",
+      "description": "Show the multi combo box loading state; set it while data is being fetched.",
       "default": false
     },
     "loadError": {
@@ -216,10 +226,12 @@ label/empty-state props still take precedence. The complete catalog is in
       "description": "External async error; pair with onRetry when the application owns fetching."
     },
     "createLabel": {
-      "type": "string"
+      "type": "string",
+      "description": "Text for the create control in the multi combo box; customize it for the surrounding action."
     },
     "placeholder": {
-      "type": "string"
+      "type": "string",
+      "description": "Hint shown before a value is entered; use it to suggest the expected multi combo box input."
     },
     "size": {
       "type": "string",
@@ -229,6 +241,7 @@ label/empty-state props still take precedence. The complete catalog is in
         "lg",
         "compact"
       ],
+      "description": "Control size for the multi combo box; choose a compact size in dense layouts or a larger size for touch targets.",
       "default": "md"
     },
     "variant": {
@@ -238,10 +251,12 @@ label/empty-state props still take precedence. The complete catalog is in
         "subtle",
         "ghost"
       ],
+      "description": "Visual treatment for the multi combo box; choose the variant that matches its context and emphasis.",
       "default": "default"
     },
     "emptyState": {
-      "type": "string"
+      "type": "string",
+      "description": "Content shown by multi combo box when there are no results; provide it to explain the next step."
     },
     "id": {
       "type": "string"
@@ -355,7 +370,7 @@ label/empty-state props still take precedence. The complete catalog is in
 
 ## Candidates
 
-- `multi-combo-box/tones-and-selections` — Tones and selections
+- `multi-combo-box/tones-and-selections` — Shows tones and selections with MultiComboBox. Use it to pick several tags, people or linked records from a searchable collection.
 
 ## Unsupported props
 

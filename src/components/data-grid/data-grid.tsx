@@ -7,6 +7,7 @@ import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState,
 import { mergeProps, useFocusRing, useObjectRef, usePress } from "react-aria";
 import { Button as AriaButton, useLocale } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { rowState, tableStyle, surfaceTier } from "../../lib/surface-styles";
 import { Amount } from "../amount/amount";
 import { Badge } from "../badge/badge";
 import { Checkbox } from "../checkbox/checkbox";
@@ -188,7 +189,7 @@ function GridCell({ active, cellRef, activate, className, children, ...props }: 
   const { focusProps } = useFocusRing();
   return <div {...mergeProps(pressProps, focusProps, props)} ref={cellRef} role="gridcell" tabIndex={active ? 0 : -1}
     aria-selected={active} data-slot="data-grid-cell" data-active={active || undefined}
-    className={cn("relative flex min-w-0 items-center border-e border-b border-border-subtle bg-background px-2 text-body outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
+    className={cn("relative flex min-w-0 items-center border-e border-b border-border-subtle px-2 text-body outline-none focus-visible:ring-3 focus-visible:ring-ring/35", tableStyle.row, rowState,
       active && "z-raised ring-2 ring-inset ring-ring", className)}>{children}</div>;
 }
 
@@ -384,17 +385,17 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
     <div ref={scrollRef} data-slot="data-grid-scroll" style={{ height: safeHeight }} onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)} className="isolate overflow-auto rounded-card border border-border scrollbar-subtle">
       <div role="grid" aria-label={label} aria-describedby={`${id}-instructions`} aria-rowcount={loading ? 6 : Math.max(2, rows.length + 1)} aria-colcount={Math.max(1, visible.length + (selectable ? 1 : 0) + (onRowOpen ? 1 : 0))}
         aria-readonly={isReadOnly || undefined} aria-disabled={isDisabled || undefined} aria-busy={loading || undefined} aria-multiselectable={selectable || undefined} style={{ minWidth: totalWidth }}>
-        <div role="row" aria-rowindex={1} className="sticky top-0 z-sticky-header grid bg-muted" style={{ ...layout, height: safeRowHeight }}>
-          {selectable ? <div role="columnheader" aria-colindex={1} className="sticky start-0 z-sticky-corner flex items-center justify-center border-b border-border bg-muted">
+        <div role="row" aria-rowindex={1} className={cn("sticky top-0 z-sticky-header grid", tableStyle.header)} style={{ ...layout, height: safeRowHeight }}>
+          {selectable ? <div role="columnheader" aria-colindex={1} className={cn("sticky start-0 z-sticky-corner flex items-center justify-center border-b border-border", tableStyle.header)}>
             <Checkbox aria-label={t("Select all rows")} isDisabled={isDisabled || loading || !rows.length} isSelected={!!rows.length && rows.every((row) => selected.includes(row.id))}
               isIndeterminate={rows.some((row) => selected.includes(row.id)) && !rows.every((row) => selected.includes(row.id))}
               onChange={(checked) => changeSelection(checked ? [...new Set([...selected, ...rows.map((row) => row.id)])] : selected.filter((id) => !rows.some((row) => row.id === id)))} />
           </div> : null}
-          {visible.map((column, index) => <div key={column.id} role="columnheader" aria-colindex={index + 1 + (selectable ? 1 : 0)} style={pinned(index)} className="relative flex items-center border-e border-b border-border bg-muted px-2 text-xs font-medium text-foreground-secondary">
+          {visible.map((column, index) => <div key={column.id} role="columnheader" aria-colindex={index + 1 + (selectable ? 1 : 0)} style={pinned(index)} className={cn("relative flex items-center border-e border-b border-border px-2", tableStyle.header)}>
             <span className="truncate">{column.header}</span>
             <ColumnResize label={column.header} value={width(column)} min={column.minWidth ?? 96} max={column.maxWidth ?? 640} isDisabled={isDisabled} onResize={(next) => resize(column, next)} />
           </div>)}
-          {onRowOpen ? <div role="columnheader" aria-colindex={visible.length + 1 + (selectable ? 1 : 0)} className="border-b border-border bg-muted px-2 py-3 text-xs">{t("Record")}</div> : null}
+          {onRowOpen ? <div role="columnheader" aria-colindex={visible.length + 1 + (selectable ? 1 : 0)} className={cn("border-b border-border px-2 py-3", tableStyle.header)}>{t("Record")}</div> : null}
         </div>
         <div role="rowgroup">
           {loading ? Array.from({ length: 5 }, (_, index) => <div role="row" key={index} aria-rowindex={index + 2} style={{ ...layout, height: safeRowHeight }} className="grid">
@@ -402,7 +403,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
           </div>) : !rows.length || !visible.length ? <div role="row" aria-rowindex={2}><div role="gridcell" aria-colindex={1} className="p-6">{emptyState}</div></div> : <>
             {windowRows.map((row, offset) => <Fragment key={row.id}>
               {row.index > (offset ? windowRows[offset - 1]!.index + 1 : 0) ? <div aria-hidden style={{ height: (row.index - (offset ? windowRows[offset - 1]!.index + 1 : 0)) * safeRowHeight }} /> : null}
-              <div role="row" aria-rowindex={row.index + 2} aria-selected={selectable ? selected.includes(row.id) : undefined} className="grid" style={{ ...layout, ...(virtualize ? { height: safeRowHeight } : { minHeight: safeRowHeight }) }}>
+              <div role="row" aria-rowindex={row.index + 2} aria-selected={selectable ? selected.includes(row.id) : undefined} className={cn("grid", tableStyle.row)} style={{ ...layout, ...(virtualize ? { height: safeRowHeight } : { minHeight: safeRowHeight }) }}>
               {selectable ? <div role="gridcell" aria-colindex={1} className="sticky start-0 z-sticky flex items-center justify-center border-b border-border-subtle bg-background">
                 <Checkbox aria-label={t("Select row {row}", { row: row.id })} isDisabled={isDisabled} isSelected={selected.includes(row.id)} onChange={(checked) => changeSelection(checked ? [...selected, row.id] : selected.filter((id) => id !== row.id))} />
               </div> : null}
@@ -426,7 +427,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
                   {restricted.message ? <span id={`${id}-${row.index}-${index}-reason`} className="sr-only">{restricted.message}</span> : null}
                   {cellEditing ? <div ref={editorRef} data-slot="data-grid-editor" className={
                     // position-exception: cell editor, error and resize handle overlay grid cells
-                    "absolute inset-x-0 top-0 z-sticky-header rounded-control border border-ring bg-background-raised p-1 shadow-popover"
+                    `absolute inset-x-0 top-0 z-sticky-header rounded-control border border-ring ${surfaceTier.control} p-1 shadow-popover`
                   }
                     onKeyDownCapture={(event) => {
                       if (event.nativeEvent.isComposing) return;
@@ -442,7 +443,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
                   {save?.status === "pending" ? <Spinner size="sm" label={t("Saving {column}, row {row}", { column: column.header, row: row.id })} /> : null}
                   {save?.status === "error" && !cellEditing ? <span data-slot="data-grid-error" className={
                     // position-exception: cell editor, error and resize handle overlay grid cells
-                    "absolute inset-x-0 top-full z-sticky-header rounded-control border border-destructive bg-background-raised p-2 text-xs text-destructive shadow-popover"
+                    `absolute inset-x-0 top-full z-sticky-header rounded-control border border-destructive ${surfaceTier.popover} p-2 text-xs text-destructive shadow-popover`
                   }>
                     <span role="alert" id={`${id}-${row.index}-${index}-error`}>{t("{column}, row {row}: {error}", { column: column.header, row: row.id, error: save.error ?? "" })}</span>
                     <AriaButton className={actionClass} isDisabled={restricted.disabled || restricted.readonly} onPress={() => { void persist({ rowId: save.rowId, columnId: save.columnId, value: save.value, previousValue: save.previousValue }); }}>{t("Retry")}</AriaButton>

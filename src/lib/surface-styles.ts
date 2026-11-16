@@ -19,5 +19,5 @@ export const tableStyle = {
   header: `${surfaceTier.inset} text-2xs font-medium text-foreground-secondary`,
   row: surfaceTier.page,
   groupHeader: `${surfaceTier.inset} text-2xs font-medium text-foreground-secondary`,
-  footer: `${surfaceTier.inset} text-2xs font-medium text-foreground-secondary`,
+  footer: `${surfaceTier.page} text-2xs font-medium text-foreground-secondary`,
 } as const;

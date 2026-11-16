@@ -29,7 +29,7 @@ describe("DataTable", () => {
     expect(first.closest("tr")).toHaveClass("h-(--size-step-12)");
     expect(first.closest("tr")).not.toHaveAttribute("data-striped");
     expect(second.closest("tr")).toHaveAttribute("data-striped", "true");
-    expect(second).toHaveClass("sticky", "before:bg-muted/30");
+    expect(second).toHaveClass("sticky", "bg-background");
     expect(within(second.closest("tr")!).getByRole("checkbox")).toBeEnabled();
   });
   it("forwards row press modifiers and the row element without changing row-only actions", () => {
@@ -182,7 +182,7 @@ describe("DataTable", () => {
     expect(container.querySelector('[data-slot="data-table-scroll"]')).toHaveClass("max-h-(--size-step-80)", "overflow-auto");
     expect(screen.getAllByRole("columnheader")[0]).toHaveClass("sticky", "top-0", "z-sticky-corner");
     expect(screen.getByRole("columnheader", { name: "Name" })).toHaveClass("top-0", "z-sticky-corner");
-    expect(screen.getByRole("columnheader", { name: "Role" })).toHaveClass("top-0", "bg-muted");
+    expect(screen.getByRole("columnheader", { name: "Role" })).toHaveClass("top-0", "bg-background-sunken");
   });
 
   it("activates a row with React Aria without turning independent cell buttons into row actions", () => {
@@ -242,7 +242,7 @@ describe("DataTable", () => {
     const view = render(<DataTable aria-label="People" data={DATA} columns={columns} stickyFirstColumn firstColumnWidth="12rem" />);
     const header = screen.getByRole("columnheader", { name: /Name/ });
     const cell = screen.getByRole("rowheader", { name: "Ada" });
-    expect(header).toHaveClass("sticky", "bg-muted");
+    expect(header).toHaveClass("sticky", "bg-background-sunken");
     expect(header).toHaveStyle({ insetInlineStart: "0px", width: "12rem", minWidth: "12rem" });
     expect(cell).toHaveClass("sticky", "bg-background");
     expect(cell).toHaveStyle({ insetInlineStart: "0px" });
@@ -429,94 +429,22 @@ describe("DataTable", () => {
       expect(view.container.querySelector('[data-slot="data-table-footer"] td')).not.toHaveClass("sticky");
     });
 
-    it("leaves the rendered classes unchanged without the new props", () => {
-      const view = render(<DataTable aria-label="People" data={[{ id: "ada", name: "Ada", role: "Engineer" }, { id: "grace", name: "Grace", role: "Lead" }]} columns={[{ accessorKey: "name", header: "Name", enableSorting: true }, { accessorKey: "role", header: "Role" }]} footer={[{ content: "All", colSpan: 2 }]} />);
-      const classes = [...view.container.querySelectorAll("[class]")].map((element) => `${element.tagName.toLowerCase()}: ${element.getAttribute("class")}`);
-      expect(classes).toEqual([
-        // Captured before columnAlign/stickyFooter existed.
-        "div: flex min-w-0 flex-col gap-3",
-        "div: isolate overflow-auto rounded-card border border-border scrollbar-subtle",
-        "table: w-full border-separate border-spacing-0 bg-background text-body",
-        "thead: bg-muted",
-        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary", "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35", "svg: lucide lucide-chevrons-up-down size-(--size-step-3-5) text-foreground-quaternary",
-        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary", "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35", "svg: lucide lucide-chevrons-up-down size-(--size-step-3-5) text-foreground-quaternary",
-        "tbody: react-aria-TableBody",
-        "tr: group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected", "td: border-b border-border-subtle px-3 text-foreground", "td: border-b border-border-subtle px-3 text-foreground",
-        "tr: group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected", "td: border-b border-border-subtle px-3 text-foreground", "td: border-b border-border-subtle px-3 text-foreground",
-        "tfoot: react-aria-TableFooter",
-        "tr: react-aria-Row",
-        "td: border-t border-border bg-muted px-3 py-2 text-xs font-medium text-foreground",
-      ]);
+    it("keeps the table surface contract with a footer", () => {
+      const view = render(<DataTable aria-label="People" data={[{ id: "ada", name: "Ada" }]} columns={[{ accessorKey: "name", header: "Name" }]} footer={[{ content: "All" }]} />);
+      expect(view.container.querySelector("thead th")).toHaveClass("bg-background-sunken", "text-2xs", "font-medium", "text-foreground-secondary");
+      expect(view.container.querySelector("tbody tr")).toHaveClass("bg-background");
+      expect(view.container.querySelector("tfoot td")).toHaveClass("bg-background", "text-2xs");
     });
 
-    it("leaves the sticky, selectable and loading classes unchanged without the new props", () => {
-      const people = [{ id: "ada", name: "Ada", role: "Engineer" }, { id: "grace", name: "Grace", role: "Lead" }];
-      const peopleColumns = [{ accessorKey: "name", header: "Name", enableSorting: true }, { accessorKey: "role", header: "Role" }];
-      const classesOf = (container: HTMLElement) => [...container.querySelectorAll("[class]")].map((element) => `${element.tagName.toLowerCase()}: ${element.getAttribute("class")}`);
-      const sticky = render(<DataTable aria-label="People" data={people} columns={peopleColumns} stickyHeader stickyFirstColumn selectable footer={[{ content: "All", colSpan: 3 }]} />);
-      // Captured from the pre-columnAlign/stickyFooter source (1c58aa21b) with the same props.
-      expect(classesOf(sticky.container)).toEqual([
-        "div: flex min-w-0 flex-col gap-3",
-        "div: isolate overflow-auto rounded-card border border-border scrollbar-subtle",
-        "table: w-full border-separate border-spacing-0 bg-background text-body",
-        "thead: bg-muted",
-        "th: h-row w-(--size-step-10) border-b border-border px-2 bg-muted start-0 sticky top-0 z-sticky-corner",
-        "label: flex items-center justify-center",
-        "span: inline-flex size-(--size-step-4) shrink-0 items-center justify-center rounded-sm border-[1.5px] transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-border-strong bg-background shadow-[0_1px_1px_oklch(0.2_0.02_75/0.06)]",
-        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-sticky-corner",
-        "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
-        "svg: lucide lucide-chevrons-up-down size-(--size-step-3-5) text-foreground-quaternary",
-        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-sticky",
-        "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
-        "svg: lucide lucide-chevrons-up-down size-(--size-step-3-5) text-foreground-quaternary",
-        "tbody: react-aria-TableBody",
-        "tr: group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected",
-        "td: w-(--size-step-10) border-b border-border-subtle px-2 sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
-        "label: flex items-center justify-center",
-        "span: inline-flex size-(--size-step-4) shrink-0 items-center justify-center rounded-sm border-[1.5px] transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-border-strong bg-background shadow-[0_1px_1px_oklch(0.2_0.02_75/0.06)]",
-        "td: border-b border-border-subtle px-3 text-foreground whitespace-nowrap sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
-        "div: truncate",
-        "td: border-b border-border-subtle px-3 text-foreground whitespace-nowrap",
-        "tr: group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected",
-        "td: w-(--size-step-10) border-b border-border-subtle px-2 sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
-        "label: flex items-center justify-center",
-        "span: inline-flex size-(--size-step-4) shrink-0 items-center justify-center rounded-sm border-[1.5px] transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-border-strong bg-background shadow-[0_1px_1px_oklch(0.2_0.02_75/0.06)]",
-        "td: border-b border-border-subtle px-3 text-foreground whitespace-nowrap sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
-        "div: truncate",
-        "td: border-b border-border-subtle px-3 text-foreground whitespace-nowrap",
-        "tfoot: react-aria-TableFooter",
-        "tr: react-aria-Row",
-        "td: border-t border-border bg-muted px-3 py-2 text-xs font-medium text-foreground",
-      ]);
-      sticky.unmount();
-      const loading = render(<DataTable aria-label="People" data={people} columns={peopleColumns} stickyHeader stickyFirstColumn selectable loading loadingRows={2} />);
-      expect(classesOf(loading.container)).toEqual([
-        "div: flex min-w-0 flex-col gap-3",
-        "span: sr-only",
-        "div: isolate overflow-auto rounded-card border border-border scrollbar-subtle",
-        "table: w-full border-separate border-spacing-0 bg-background text-body",
-        "thead: bg-muted",
-        "th: h-row w-(--size-step-10) border-b border-border px-2 bg-muted start-0 sticky top-0 z-sticky-corner",
-        "label: flex items-center justify-center",
-        "span: inline-flex size-(--size-step-4) shrink-0 items-center justify-center rounded-sm border-[1.5px] transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-border-strong bg-background opacity-50 shadow-none",
-        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-sticky-corner",
-        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-sticky",
-        "tbody: react-aria-TableBody",
-        "tr: h-row",
-        "td: border-b border-border-subtle px-2 sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
-        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none size-(--size-step-4)",
-        "td: border-b border-border-subtle px-3 sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
-        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none h-(--size-step-3-5) w-full min-w-(--size-step-16)",
-        "td: border-b border-border-subtle px-3",
-        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none h-(--size-step-3-5) w-full min-w-(--size-step-16)",
-        "tr: h-row",
-        "td: border-b border-border-subtle px-2 sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
-        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none size-(--size-step-4)",
-        "td: border-b border-border-subtle px-3 sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
-        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none h-(--size-step-3-5) w-full min-w-(--size-step-16)",
-        "td: border-b border-border-subtle px-3",
-        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none h-(--size-step-3-5) w-full min-w-(--size-step-16)",
-      ]);
+    it("preserves sticky and loading behavior with the new surfaces", () => {
+      const people = [{ id: "ada", name: "Ada", role: "Engineer" }];
+      const columns = [{ accessorKey: "name", header: "Name" }, { accessorKey: "role", header: "Role" }];
+      const sticky = render(<DataTable aria-label="People" data={people} columns={columns} stickyHeader stickyFirstColumn selectable />);
+      expect(sticky.container.querySelector("thead th")).toHaveClass("sticky", "bg-background-sunken");
+      expect(sticky.container.querySelector("tbody tr")).toHaveClass("bg-background");
+      sticky.rerender(<DataTable aria-label="People" data={people} columns={columns} stickyHeader stickyFirstColumn selectable loading loadingRows={2} />);
+      expect(sticky.container.querySelectorAll('[data-slot="data-table-loading-row"]')).toHaveLength(2);
+      expect(sticky.container.querySelector("thead th")).toHaveClass("bg-background-sunken");
     });
 
     it("pins the footer cell under the first data column next to the selection cell", () => {

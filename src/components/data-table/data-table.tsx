@@ -31,6 +31,7 @@ import {
   type Selection,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { rowState, tableStyle } from "../../lib/surface-styles";
 import { checkboxBoxClassName, CheckboxIndicator } from "../checkbox/checkbox";
 import { Pagination } from "../pagination/pagination";
 import { Skeleton } from "../skeleton/skeleton";
@@ -112,7 +113,7 @@ export interface DataTableProps<TData extends { id: string }> {
   itemLabel?: string;
   /** Add room for multi-line data and embedded meters. @default "compact" */
   density?: "compact" | "comfortable";
-  /** Alternate subtle row backgrounds to aid scanning long tables. @default false */
+  /** Compatibility marker for alternating rows; no background tint is applied so every body row stays on the page surface. @default false */
   striped?: boolean;
   /** Pin the first data column and any selection column during horizontal scroll. */
   stickyFirstColumn?: boolean;
@@ -385,11 +386,11 @@ export function DataTable<TData extends { id: string }>({
           }
           className="w-full border-separate border-spacing-0 bg-background text-body"
         >
-          <TableHeader className="bg-muted">
+          <TableHeader className={tableStyle.header}>
             {selectable ? (
               <Column
                 style={selectionStyle}
-                className={cn("h-row w-(--size-step-10) border-b border-border px-2 bg-muted", stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
+                className={cn("h-row w-(--size-step-10) border-b border-border px-2", tableStyle.header, stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
               >
                 <AriaCheckbox slot="selection" isDisabled={loading} className="flex items-center justify-center">
                   {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
@@ -422,7 +423,7 @@ export function DataTable<TData extends { id: string }>({
                   style={index === 0 ? firstColumnStyle : undefined}
                   data-sticky-shadow={(index === 0 && showShadow) || undefined}
                   className={cn(
-                    "h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary",
+                    "h-row border-b border-border px-3 text-start whitespace-nowrap", tableStyle.header,
                     end && "text-end",
                     index === 0 && stickyFirstColumn && "sticky z-sticky",
                     stickyHeader && "sticky top-0 z-sticky",
@@ -468,7 +469,7 @@ export function DataTable<TData extends { id: string }>({
               const stickyBottom = row.original.id === stickyBottomRowId;
               return [
               groupHeader != null && groupHeader !== false ? <Row key={`${auxiliaryRowPrefix}-group-${row.id}`} id={`${auxiliaryRowPrefix}-group-${row.id}`} data-slot="data-table-group" isDisabled>
-                <Cell colSpan={columnCount} className="border-b border-border bg-muted px-3 py-2 text-xs font-medium text-foreground-secondary">{groupHeader}</Cell>
+                <Cell colSpan={columnCount} className={cn("border-b border-border px-3 py-2", tableStyle.groupHeader)}>{groupHeader}</Cell>
               </Row> : null,
               <Row
                 {...rowDataAttributes?.(row.original)}
@@ -479,15 +480,14 @@ export function DataTable<TData extends { id: string }>({
                 onAction={onRowPress && !disabled ? () => undefined : undefined}
                 onPress={onRowPress && !disabled ? (event) => onRowPress(row.original, Object.assign(event, { currentTarget: event.target as HTMLTableRowElement })) : undefined}
                 className={cn(
-                  "group/row", rowHeight,
+                  "group/row", rowHeight, tableStyle.row,
                   "outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
-                  striped && rowIndex % 2 === 1 && "bg-muted/30",
-                  "hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected",
-                  !disabled && (onRowAction || onRowPress) && "cursor-pointer pressed:bg-background-active",
+                  rowState,
+                  !disabled && (onRowAction || onRowPress) && "cursor-pointer",
                 )}
               >
                 {selectable ? (
-                  <Cell style={selectionStyle} className={cn("w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyFirstColumn && striped && rowIndex % 2 === 1 && "before:bg-muted/30", stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
+                  <Cell style={selectionStyle} className={cn("w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
                     <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={t("Select {row}", { row: row.id })}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span
@@ -519,7 +519,6 @@ export function DataTable<TData extends { id: string }>({
                         columnAlign?.[cell.column.id] === "end" && endAlignClassName,
                         stickyFirstColumn && "whitespace-nowrap",
                         index === 0 && stickyFirstColumn && stickyCellClassName,
-                        index === 0 && stickyFirstColumn && striped && rowIndex % 2 === 1 && "before:bg-muted/30",
                         index === 0 && showShadow && stickyShadowClassName,
                         stickyBottom && "sticky bottom-0 z-sticky bg-background",
                         index === 0 && stickyFirstColumn && stickyBottom && "z-sticky-corner",
@@ -535,7 +534,7 @@ export function DataTable<TData extends { id: string }>({
                 })}
               </Row>,
               details != null && details !== false ? <Row key={`${auxiliaryRowPrefix}-details-${row.id}`} id={`${auxiliaryRowPrefix}-details-${row.id}`} data-slot="data-table-details" isDisabled>
-                <Cell colSpan={columnCount} className="border-b border-border-subtle bg-background-canvas p-4 text-body text-foreground">{details}</Cell>
+                <Cell colSpan={columnCount} className={cn("border-b border-border-subtle p-4 text-body text-foreground", tableStyle.row)}>{details}</Cell>
               </Row> : null,
               ];
             })}
@@ -548,7 +547,7 @@ export function DataTable<TData extends { id: string }>({
                 style={insetInlineStart === undefined ? undefined : { insetInlineStart }}
                 data-sticky-shadow={(edgeOfPinnedColumns && showShadow) || undefined}
                 className={cn(
-                  "border-t border-border bg-muted px-3 py-2 text-xs font-medium text-foreground",
+                  "border-t border-border px-3 py-2", tableStyle.footer,
                   align === "end" && endAlignClassName,
                   stickyFooter && "sticky bottom-0 z-sticky",
                   insetInlineStart !== undefined && "z-sticky-corner",

@@ -124,7 +124,7 @@ export function StackedBarChart({
                   ? "inset-x-0 bottom-0 top-0"
                   :
                   // direction-exception: chart x axis uses physical coordinates
-                  "top-1/2 left-0 right-0 h-3 -translate-y-1/2",
+                  "top-1/2 left-0 right-0 h-(--size-step-3) -translate-y-1/2",
                 item.id === lastVisible && (vertical ? "rounded-t-sm" :
                 // direction-exception: chart x axis uses physical coordinates
                 "rounded-r-sm"),
@@ -162,12 +162,12 @@ export function StackedBarChart({
         key={`${category.label}-${index}`}
         data-slot="stacked-bar-chart-category"
         data-highlighted={categoryHighlighted || undefined}
-        className={vertical ? "flex min-w-14 flex-1 flex-col items-center gap-2" : undefined}
+        className={vertical ? "flex min-w-(--size-step-14) flex-1 flex-col items-center gap-2" : undefined}
       >
         {vertical ? (
           <>
-            <div className="flex h-40 w-full items-end justify-center">
-              <div className="relative h-full w-8">
+            <div className="flex h-(--size-step-40) w-full items-end justify-center">
+              <div className="relative h-full w-(--size-step-8)">
                 <div className={
                   // position-exception: chart marks and gridlines overlay the numeric plot
                   "absolute inset-x-0 bottom-0 flex h-full flex-col-reverse justify-start"
@@ -205,7 +205,7 @@ export function StackedBarChart({
               aria-hidden
               title={category.label}
               className={cn(
-                "flex h-control w-28 shrink-0 items-center text-xs",
+                "flex h-control w-(--size-step-28) shrink-0 items-center text-xs",
                 categoryHighlighted ? "font-medium text-foreground" : "text-foreground-tertiary",
               )}
             >
@@ -239,7 +239,7 @@ export function StackedBarChart({
           <span key={item.id} className="inline-flex items-center gap-1.5">
             <span
               aria-hidden
-              className={cn("size-2 rounded-sm", CHART_TONE_CLASS[chartToneFor(item.tone, index)].solid)}
+              className={cn("size-(--size-step-2) rounded-sm", CHART_TONE_CLASS[chartToneFor(item.tone, index)].solid)}
             />
             {item.label}
           </span>
@@ -259,7 +259,7 @@ export function StackedBarChart({
             data-slot="stacked-bar-chart-axis"
             className={
               // direction-exception: chart x axis uses physical coordinates
-              "relative h-40 w-12 shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
+              "relative h-(--size-step-40) w-(--size-step-12) shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
             }
           >
             {[...ticks].reverse().map((tick, index) => (
@@ -284,7 +284,7 @@ export function StackedBarChart({
             <div className="relative min-w-max">
               <div aria-hidden className={
                 // position-exception: chart marks and gridlines overlay the numeric plot
-                "pointer-events-none absolute inset-x-0 top-0 h-40"
+                "pointer-events-none absolute inset-x-0 top-0 h-(--size-step-40)"
               }>
                 {ticks.slice(1).map((_, index) => (
                   <div

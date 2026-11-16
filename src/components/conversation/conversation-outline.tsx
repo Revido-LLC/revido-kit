@@ -77,7 +77,7 @@ export function ConversationOutlineButton({ items, scrollContainer, label }: Con
   const t = useKitMessages();
   const name = label ?? t("Your questions");
   if (items.length < 2) return null;
-  return <PopoverTrigger><Button size="icon-sm" variant="ghost" aria-label={name}><ListOrdered aria-hidden /></Button><Popover aria-label={name} className="max-h-96 w-72 overflow-y-auto p-1">{({ close }) => <div className="flex flex-col">{items.map((item) => <Button key={item.targetId} variant="ghost" size="sm" className="justify-start truncate text-foreground-secondary" onPress={() => { close(); requestAnimationFrame(() => jumpToQuestion(item, scrollContainer)); }}>{item.label}</Button>)}</div>}</Popover></PopoverTrigger>;
+  return <PopoverTrigger><Button size="icon-sm" variant="ghost" aria-label={name}><ListOrdered aria-hidden /></Button><Popover aria-label={name} size="sm" className="p-1">{({ close }) => <div className="flex max-h-(--size-step-96) flex-col overflow-y-auto">{items.map((item) => <Button key={item.targetId} variant="ghost" size="sm" className="justify-start truncate text-foreground-secondary" onPress={() => { close(); requestAnimationFrame(() => jumpToQuestion(item, scrollContainer)); }}>{item.label}</Button>)}</div>}</Popover></PopoverTrigger>;
 }
 
 /**
@@ -191,18 +191,18 @@ export function ConversationOutline({
           <OutlineAction
             aria-label={item.label}
             aria-current={current === index ? "location" : undefined}
-            className="flex h-2.5 w-6 items-center justify-end outline-none focus-visible:ring-3 focus-visible:ring-ring/35"
+            className="flex h-(--size-step-2-5) w-(--size-step-6) items-center justify-end outline-none focus-visible:ring-3 focus-visible:ring-ring/35"
             onPointerEnter={() => setHovered(index)}
             onPointerLeave={() => setHovered(null)}
             onPress={() => navigate(item)}
           >
-            <span aria-hidden className={cn("h-0.5 rounded-pill transition-[width,background-color] duration-(--duration-fast) motion-reduce:transition-none", current === index ? "w-5 bg-primary" : "w-3 bg-border-strong")} />
+            <span aria-hidden className={cn("h-(--size-step-0-5) rounded-pill transition-[width,background-color] duration-(--duration-fast) motion-reduce:transition-none", current === index ? "w-(--size-step-5) bg-primary" : "w-(--size-step-3) bg-border-strong")} />
           </OutlineAction>
         </li>)}
       </ol>
       {open ? <div aria-hidden="true" data-slot="conversation-outline-panel" className={
         // position-exception: outline preview floats beside its trigger
-        "absolute end-[calc(100%+0.5rem)] top-0 w-72 max-h-96 overflow-y-auto rounded-card border border-border bg-popover p-1 shadow-popover"
+        "absolute end-[calc(100%+0.5rem)] top-0 w-(--size-step-72) max-h-(--size-step-96) overflow-y-auto rounded-card border border-border bg-popover p-1 shadow-popover"
       }>
         {items.map((item, index) => <OutlineAction
           key={item.targetId}

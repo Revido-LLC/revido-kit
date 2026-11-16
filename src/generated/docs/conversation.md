@@ -102,7 +102,7 @@ Full-width messages and compact spacing inside a narrow panel.
 Scroll the log upward to reveal the jump button, then return to the latest message.
 
 ```tsx
-<div className="flex h-64 flex-col"><Conversation>{messages.map((message) => <Message key={message.id} from={message.from}>{message.text}</Message>)}</Conversation></div>
+<div className="flex h-(--size-step-64) flex-col"><Conversation>{messages.map((message) => <Message key={message.id} from={message.from}>{message.text}</Message>)}</Conversation></div>
 ```
 
 ## Tokens

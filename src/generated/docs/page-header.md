@@ -120,7 +120,7 @@ The question list follows the page actions in ⋯. On phones it replaces the men
 A combined navigation and header scene for checking keyboard order on the page and in the phone sheet.
 
 ```tsx
-<SidebarProvider><Sidebar aria-label="Rev navigation">…</Sidebar><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
+<SidebarProvider><SidebarColumn><Sidebar aria-label="Rev navigation">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title="Portal access overview" /></PageProvider></SidebarProvider>
 ```
 
 ### Rev page focus order
@@ -128,7 +128,7 @@ A combined navigation and header scene for checking keyboard order on the page a
 A composed Kit page with the Rev sidebar, bar, outline, grouped answer and composer for recording keyboard order.
 
 ```tsx
-<SidebarProvider><Sidebar /><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
+<SidebarProvider><SidebarColumn><Sidebar /></SidebarColumn><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
 ```
 
 ## Tokens

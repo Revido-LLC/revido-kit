@@ -50,7 +50,7 @@ export const { meta, examples } = defineExamples(
       name: "Settings row",
       description: "Label on the left, switch on the right; the switch carries an aria-label.",
       render: () => (
-        <div className="flex w-80 flex-col gap-3">
+        <div className="flex w-(--size-step-80) flex-col gap-3">
           <Switch defaultSelected description="Bots join calls with clients.">
             Record external calls
           </Switch>

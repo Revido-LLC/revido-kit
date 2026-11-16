@@ -39,3 +39,12 @@ translation nudges. Absolute positioning is for true overlays only: badges,
 focus rings, scroll fades, drag handles and similar layers. Put an adjacent
 `// position-exception: <reason>` before each overlay class string. Run
 `src/position.test.ts` after positioning changes.
+
+## Kit sizing
+
+Parent layouts choose each component's outer width, height, size limits and
+position. A component root may shrink with `min-w-0`/`min-h-0`; inner content
+can grow or use Kit size tokens (`--size-control`, `--size-step-*`). Put readable measure caps on content, except
+for a reading surface itself. Use token mapped `size` props on Popover, Menu,
+Dialog, Sheet and Peek. Raw overlay widths are forbidden. Run
+`src/size.test.tsx` after size changes.

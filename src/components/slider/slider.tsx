@@ -100,7 +100,7 @@ export function Slider({
       data-slot="slider"
       className={cn(
         "relative flex touch-none select-none flex-col gap-2 disabled:opacity-50",
-        vertical ? "h-full min-h-44 w-auto items-center" : "w-full",
+        vertical ? "min-h-0 items-center" : "min-w-0",
         className,
       )}
     >
@@ -112,7 +112,7 @@ export function Slider({
       ) : null}
       <SliderTrack
         data-slot="slider-track"
-        className={cn("relative flex items-center", vertical ? "h-full w-4 flex-col" : "h-4 w-full")}
+        className={cn("relative flex items-center", vertical ? "h-full w-(--size-step-4) flex-col" : "h-(--size-step-4) w-full")}
       >
         {({ state }) => {
           const percents = state.values.map((_, index) => state.getThumbPercent(index) * 100);
@@ -127,7 +127,7 @@ export function Slider({
                   "absolute rounded-pill bg-background-active",
                   vertical ?
                   // direction-exception: slider track center uses physical coordinates
-                  "inset-y-0 left-1/2 w-1.5 -translate-x-1/2" : "inset-x-0 top-1/2 h-1.5 -translate-y-1/2",
+                  "inset-y-0 left-1/2 w-(--size-step-1-5) -translate-x-1/2" : "inset-x-0 top-1/2 h-(--size-step-1-5) -translate-y-1/2",
                 )}
               />
               <div
@@ -138,7 +138,7 @@ export function Slider({
                   "absolute rounded-pill bg-primary",
                   vertical ?
                   // direction-exception: slider track center uses physical coordinates
-                  "left-1/2 w-1.5 -translate-x-1/2" : "top-1/2 h-1.5 -translate-y-1/2",
+                  "left-1/2 w-(--size-step-1-5) -translate-x-1/2" : "top-1/2 h-(--size-step-1-5) -translate-y-1/2",
                 )}
                 style={
                   vertical
@@ -152,7 +152,7 @@ export function Slider({
                   index={index}
                   data-slot="slider-thumb"
                   className={cn(
-                    "size-4 rounded-pill border-2 border-primary bg-background-raised cursor-grab dragging:cursor-grabbing disabled:cursor-not-allowed",
+                    "size-(--size-step-4) rounded-pill border-2 border-primary bg-background-raised cursor-grab dragging:cursor-grabbing disabled:cursor-not-allowed",
                     "transition-[box-shadow] duration-(--duration-fast) ease-standard",
                     "hover:ring-3 hover:ring-ring/20 focus-visible:ring-3 focus-visible:ring-ring/35 dragging:ring-3 dragging:ring-ring/35",
                     // The track is as thick as the thumb, so the thumb sits centred at offset 0.

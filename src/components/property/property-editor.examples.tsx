@@ -8,7 +8,7 @@ import { PropertyField } from "./property-field";
 
 function Demo({ readOnly = false }: { readOnly?: boolean }) {
   const [value, setValue] = useState("1. Open the portal\n2. Invite a teammate\n3. Check the welcome email");
-  return <div className="w-80"><PropertyField label="Steps"><PropertyEditor><Editor aria-label="Steps to replicate" defaultMarkdown={value} readOnly={readOnly} onChange={(next) => setValue(next.markdown)} /></PropertyEditor></PropertyField></div>;
+  return <div className="w-(--size-step-80)"><PropertyField label="Steps"><PropertyEditor><Editor aria-label="Steps to replicate" defaultMarkdown={value} readOnly={readOnly} onChange={(next) => setValue(next.markdown)} /></PropertyEditor></PropertyField></div>;
 }
 
 export const { meta, examples } = defineExamples({

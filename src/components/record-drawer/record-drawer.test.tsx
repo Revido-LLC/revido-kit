@@ -94,7 +94,7 @@ describe("RecordDrawer", () => {
     const currentCrumb = screen.getByText("ACME-APP-M8").closest("li")!;
     expect(currentCrumb).toContainElement(copy);
     expect(screen.getByText("ACME-APP-M8").compareDocumentPosition(copy) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(copy).toHaveClass("size-6");
+    expect(copy).toHaveClass("size-(--size-step-6)");
     expect(copy.querySelector("svg.lucide-copy")).toBeInTheDocument();
     press(copy);
     await waitFor(() => expect(writeText).toHaveBeenCalledExactlyOnceWith(url));

@@ -20,7 +20,7 @@ export const inputStyles = cn(
 /** Single-line sizing on top of `inputStyles` (also styles `type="file"`). */
 export const singleLineStyles = cn(
   "h-control py-1",
-  "file:pe-2 file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-body file:font-medium file:text-foreground",
+  "file:pe-2 file:inline-flex file:h-(--size-step-6) file:border-0 file:bg-transparent file:text-body file:font-medium file:text-foreground",
 );
 
 export type InputProps = Omit<ComponentProps<"input">, "size"> & {

@@ -22,7 +22,7 @@ describe("Card", () => {
     render(<Card accent={{ color: "#4460e6", width }}>Module</Card>);
     const card = screen.getByText("Module");
     expect(card.style.getPropertyValue("--card-accent")).toBe("#4460e6");
-    expect(card).toHaveClass(`border-l-${width}`, "border-l-(--card-accent)", "bg-card");
+    expect(card).toHaveClass(`border-s-${width}`, "border-s-(--card-accent)", "bg-card");
   });
   it("preserves a brand-preview pair through scoped variables on the card or header", () => {
     const colors = { background: "#4460e6", foreground: "#ffffff" };

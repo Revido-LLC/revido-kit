@@ -23,7 +23,7 @@ describe("OptionLeadingContent", () => {
   it.each(kinds)("gives $kind the same decorative 16px box", (leading) => {
     const { container } = render(<OptionLeadingContent leading={leading} />);
     const box = container.querySelector('[data-slot="option-leading"]');
-    expect(box).toHaveClass("size-4", "shrink-0");
+    expect(box).toHaveClass("size-(--size-step-4)", "shrink-0");
     expect(box).toHaveAttribute("data-kind", leading.kind);
     expect(box).toHaveAttribute("aria-hidden", "true");
   });
@@ -60,7 +60,7 @@ describe("OptionItemContent", () => {
     expect(role).toHaveAttribute("data-slot", "badge");
     expect(role).toHaveAttribute("data-tone", "neutral");
     expect(role).toHaveAttribute("data-variant", "soft");
-    expect(role).toHaveClass("min-w-0", "shrink", "max-w-24", "truncate");
+    expect(role).toHaveClass("min-w-0", "shrink", "max-w-(--size-step-24)", "truncate");
     expect(screen.getByText("Ada Lovelace")).toBeInTheDocument();
     rerender(<OptionItemContent label="Ada Lovelace" meta="QA" trailing={<span>List action</span>} presentation="value" />);
     expect(screen.queryByText("QA")).toBeNull();

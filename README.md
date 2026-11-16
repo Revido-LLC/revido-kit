@@ -176,6 +176,14 @@ that owns an inset. Component roots have no outer margins. `space-x-*` and
 `space-y-*` are disallowed. The only Kit margins are the marked `PageEdge` and
 `KanbanBoard` breakouts; padding cannot widen those children through a page gutter.
 
+The parent owns a component's outer width, height, minimum/maximum size, and
+position. Put readable width caps on an inner content container. Internal
+controls use Kit size tokens such as `--size-control`; fixed internal marks and
+handles use `--size-step-*`. Fixed-size identities such as Avatar and Icon use
+their `size` prop. Set overlay widths with `size`
+props mapped to Kit tokens: Popover, Menu, Dialog, Sheet, and Peek accept them.
+Do not pass raw width classes to overlay surfaces.
+
 Align with flex/grid and gaps, without `top-px`, `-top-0.5`, translation nudges,
 or absolute positioning for ordinary layout. Use `absolute` only for genuine
 overlays such as focus rings, scroll fades, badges, and drag handles. Put

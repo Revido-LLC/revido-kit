@@ -7,8 +7,8 @@
 - Import: `import { PropertyEditor } from "@revido-llc/kit";`
 - Live docs: /design/components/property-editor
 
-Compact rich-text value surface for a PropertyField. Resting content stays
-at 28px; focus expands to 64px without unmounting the editor or its draft.
+Compact rich-text value surface for a PropertyField. Its content grows in
+the space the parent provides without unmounting the editor or its draft.
 Pass Editor from the Kit /editor entry as its child; the surface itself
 does not load that optional engine. Use the regular Editor surface for
 descriptions and documents, and a Dialog for comfortable expanded editing.

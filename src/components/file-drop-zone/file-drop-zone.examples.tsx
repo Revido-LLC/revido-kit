@@ -6,7 +6,7 @@ import { FileDropZone } from "./file-drop-zone";
 
 function Attachments() {
   const [files, setFiles] = useState<File[]>([]);
-  return <div className="w-80 flex flex-col gap-3"><FileDropZone label="Proposal attachments" accept={[".pdf", "image/*"]} maxSize={5_000_000} onFiles={setFiles} />
+  return <div className="w-(--size-step-80) flex flex-col gap-3"><FileDropZone label="Proposal attachments" accept={[".pdf", "image/*"]} maxSize={5_000_000} onFiles={setFiles} />
     <ul aria-label="Chosen attachments" className="text-xs text-foreground-secondary">{files.map((file, index) => <li key={index}>{file.name}</li>)}</ul></div>;
 }
 

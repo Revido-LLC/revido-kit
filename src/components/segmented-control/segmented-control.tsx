@@ -81,7 +81,7 @@ export function SegmentedControl<T extends string>({
             aria-label={iconOnly ? option.label : undefined}
             isDisabled={option.isDisabled}
             data-slot="segmented-control-option"
-            className={cn(...segmentStyles.segment, size === "lg" ? "h-9 px-3 text-body" : segmentStyles.sizes[size], emphasis === "primary" && "rounded-control selected:bg-primary selected:text-primary-foreground selected:font-semibold")}
+            className={cn(...segmentStyles.segment, size === "lg" ? "h-(--size-step-9) px-3 text-body" : segmentStyles.sizes[size], emphasis === "primary" && "rounded-control selected:bg-primary selected:text-primary-foreground selected:font-semibold")}
           >
             <OptionItemContent inheritIconColor={emphasis === "primary"} presentation="value" label={option.label} leading={option.leading} hideLabel={iconOnly} labelClassName={hideLabelsBelow ? HIDDEN_LABEL[hideLabelsBelow] : undefined} />
           </ToggleButton>

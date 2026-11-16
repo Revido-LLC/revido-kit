@@ -37,7 +37,7 @@ describe("SortMenu", () => {
     render(<Harness />);
     press(screen.getByRole("button", { name: /Sort/ }));
     const priority = screen.getByRole("menuitemradio", { name: "Priority" });
-    expect(priority.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(priority.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
     expect(priority.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "priority");
     for (const name of ["Oldest first", "Newest first"]) {
       const direction = screen.getByRole("menuitemradio", { name });

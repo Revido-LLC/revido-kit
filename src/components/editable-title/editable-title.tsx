@@ -189,7 +189,7 @@ export function EditableTitle({
         if (!disabled) setEditing(true);
       }}
       className={cn(
-        "w-full min-w-0 cursor-text rounded-control text-start font-semibold leading-tight text-foreground outline-none",
+        "min-w-0 cursor-text rounded-control text-start font-semibold leading-tight text-foreground outline-none",
         size === "compact" ? "text-lg" : "text-2xl",
         truncate ? "truncate" : "line-clamp-2 break-words",
         "transition-colors duration-(--duration-fast) ease-standard",

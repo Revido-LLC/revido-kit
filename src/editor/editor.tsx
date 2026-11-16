@@ -292,7 +292,7 @@ export function Editor(props: EditorProps) {
         "aria-multiline": "true",
         "aria-disabled": props.isDisabled ? "true" : "false",
         "data-placeholder": placeholder,
-        class: cn(richTextClassName, "min-h-16", props.textboxClassName),
+        class: cn(richTextClassName, "min-h-(--size-step-16)", props.textboxClassName),
       },
       // The browser parses pasted and dropped HTML; the profile then strips what it cannot show from the slice.
       transformPasted: (slice) => profilePastedSlice(slice, resolveEditorProfile(latest.current.profile)),

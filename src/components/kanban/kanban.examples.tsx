@@ -11,7 +11,7 @@ import { KanbanCard, KanbanCardTitle, WorkItemKanbanCard } from "./kanban-card";
 
 function BoardExample() {
   const [selected, setSelected] = useState(false);
-  return <div className="flex h-80 w-full flex-col rounded-card border border-border bg-background">
+  return <div className="flex h-(--size-step-80) w-full flex-col rounded-card border border-border bg-background">
     <PageContent><Page bleed fill>
       <div className="text-body font-medium">Project delivery</div>
       <KanbanBoard aria-label="Project delivery">
@@ -49,13 +49,13 @@ export const { meta, examples } = defineExamples(
   </KanbanBoard>
 </Page>` },
     { name: "Card states", render: () => <ExampleMatrix label="Kanban card states" rows={["Default", "Selected", "Dragging", "Overlay"] as const} columns={["Card"] as const}
-      renderCell={(state) => <KanbanCard className="w-64" tabIndex={state === "Default" ? 0 : undefined} isSelected={state === "Selected"} isDragging={state === "Dragging"} isOverlay={state === "Overlay"}>
+      renderCell={(state) => <KanbanCard className="w-(--size-step-64)" tabIndex={state === "Default" ? 0 : undefined} isSelected={state === "Selected"} isDragging={state === "Dragging"} isOverlay={state === "Overlay"}>
         <KanbanCardTitle>Client portal</KanbanCardTitle>
       </KanbanCard>} />, code: `<KanbanCard isSelected={selected} isDragging={isDragging} setNodeRef={setNodeRef} tabIndex={0}>
   <KanbanCardTitle>Client portal</KanbanCardTitle>
 </KanbanCard>` },
     { name: "Drop and empty states", render: () => <ExampleMatrix label="Kanban drop states" rows={["Empty", "Drag over"] as const} columns={["Lane"] as const}
-      renderCell={(state) => <div className="flex h-48 w-72">
+      renderCell={(state) => <div className="flex h-(--size-step-48) w-(--size-step-72)">
         <KanbanColumn name={state === "Empty" ? "Todo" : "Doing"} count={0} statusIcon={state === "Empty" ? "todo" : "in-progress"} isOver={state === "Drag over"}>
           <KanbanEmptyState isOver={state === "Drag over"} message="No items" onAction={state === "Empty" ? () => {} : undefined} actionLabel="Add item" />
         </KanbanColumn>

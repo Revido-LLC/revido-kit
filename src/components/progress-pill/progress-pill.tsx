@@ -65,15 +65,15 @@ export function ProgressPill({ value, label: labelMessageOverride, detail, value
         />
       ) : undefined}
       className={cn(
-        "inline-flex h-control-compact shrink-0 items-center gap-2 rounded-pill px-2 text-xs leading-4 tabular-nums text-foreground-secondary outline-none",
+        "inline-flex shrink-0 items-center gap-2 rounded-pill px-2 text-xs leading-4 tabular-nums text-foreground-secondary outline-none",
         "hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
-        variant === "outline" ? "border border-input hover:border-border-strong" : "bg-transparent",
+        variant === "outline" ? "border border-input py-1.25 hover:border-border-strong" : "bg-transparent py-1.5",
         className,
       )}
     >
       {({ percentage, valueText }) => (
         <>
-          <span aria-hidden data-slot="progress-pill-track" className={cn("h-1 overflow-hidden rounded-pill bg-background-active", variant === "ghost" ? "w-8" : "w-16")}>
+          <span aria-hidden data-slot="progress-pill-track" className={cn("h-(--size-step-1) overflow-hidden rounded-pill bg-background-active", variant === "ghost" ? "w-(--size-step-8)" : "w-(--size-step-16)")}>
             <span data-slot="progress-pill-fill" className={cn("block h-full rounded-pill", FILLS[tone])} style={{ width: `${percentage ?? 0}%` }} />
           </span>
           <span aria-hidden data-slot="progress-pill-value">{customValueText ?? valueText}</span>

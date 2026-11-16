@@ -56,7 +56,7 @@ Resize the window: active filter chips get their own full-width line; Filter and
   filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}
   display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}
 >
-  <SearchField aria-label="Search deals" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
+  <SearchField aria-label="Search deals" value={query} onChange={setQuery} className="min-w-(--size-step-32) flex-1 basis-48 sm:max-w-sm" />
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
 </ViewToolbar>
 ```

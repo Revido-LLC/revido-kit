@@ -34,7 +34,7 @@ export interface PageBarProps {
  *
  * Needs a `PageProvider` above both the bar and the pages. The root carries
  * `group/page-bar`, so trailing controls can compact themselves while a page
- * has bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-9`.
+ * has bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-(--size-step-9)`.
  */
 export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) {
   const t = useKitMessages();
@@ -57,11 +57,11 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
     <header
       role="banner"
       data-slot="page-bar"
-      className={cn("@container/page-bar group/page-bar relative z-sticky-header min-h-(--header-height) shrink-0 border-b border-border-subtle bg-background", className)}
+      className={cn("@container/page-bar group/page-bar relative z-sticky-header shrink-0 border-b border-border-subtle bg-background", className)}
     >
       <div className="flex min-h-(--header-height) items-center justify-between gap-3 px-4 py-1 md:px-6">
-        {/* The title keeps at least min-w-32; only the page actions shrink (they scroll). */}
-        <div className="flex min-w-32 flex-1 items-center gap-2">
+        {/* The title keeps at least min-w-(--size-step-32); only the page actions shrink (they scroll). */}
+        <div className="flex min-w-(--size-step-32) flex-1 items-center gap-2">
           {leading}
           <div className="flex min-w-0 flex-1 items-center gap-1">
             {parent?.href ? (

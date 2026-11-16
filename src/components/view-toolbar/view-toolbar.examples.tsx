@@ -26,14 +26,14 @@ function ListToolbar({ withChips = false, withExport = false }: { withChips?: bo
   return (
     <ViewToolbar
       aria-label="Task filters"
-      className={withExport ? "w-full sm:min-w-160" : "w-full"}
+      className={withExport ? "w-full sm:min-w-(--size-step-160)" : "w-full"}
       filters={<FilterChips fields={DEMO_FIELDS} value={filters} onChange={setFilters} />}
       display={
         <DisplayOptions layouts={LAYOUTS} orderings={ORDERINGS} value={display} defaultValue={DISPLAY_DEFAULT} onChange={setDisplay} />
       }
       actions={withExport ? <Button size="sm" variant="ghost"><Download /> Export</Button> : undefined}
     >
-      <SearchField aria-label="Search tasks" placeholder="Search tasks…" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
+      <SearchField aria-label="Search tasks" placeholder="Search tasks…" value={query} onChange={setQuery} className="min-w-(--size-step-32) flex-1 basis-48 sm:max-w-sm" />
       <FilterButton fields={DEMO_FIELDS} value={filters} onChange={setFilters} />
     </ViewToolbar>
   );
@@ -82,7 +82,7 @@ export const { meta, examples } = defineExamples(
   filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}
   display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}
 >
-  <SearchField aria-label="Search deals" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
+  <SearchField aria-label="Search deals" value={query} onChange={setQuery} className="min-w-(--size-step-32) flex-1 basis-48 sm:max-w-sm" />
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
 </ViewToolbar>`,
     },

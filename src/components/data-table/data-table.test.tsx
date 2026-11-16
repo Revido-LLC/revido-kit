@@ -26,7 +26,7 @@ describe("DataTable", () => {
     render(<DataTable aria-label="People" data={DATA} columns={columns} density="comfortable" striped stickyFirstColumn selectable />);
     const first = screen.getByRole("rowheader", { name: "Ada" });
     const second = screen.getByRole("rowheader", { name: "Grace" });
-    expect(first.closest("tr")).toHaveClass("h-12");
+    expect(first.closest("tr")).toHaveClass("h-(--size-step-12)");
     expect(first.closest("tr")).not.toHaveAttribute("data-striped");
     expect(second.closest("tr")).toHaveAttribute("data-striped", "true");
     expect(second).toHaveClass("sticky", "before:bg-muted/30");
@@ -178,8 +178,8 @@ describe("DataTable", () => {
   });
 
   it("pins headers vertically with a separately configurable scroll area", () => {
-    const { container } = render(<DataTable aria-label="People" data={DATA} columns={columns} stickyHeader stickyFirstColumn selectable scrollClassName="max-h-80" />);
-    expect(container.querySelector('[data-slot="data-table-scroll"]')).toHaveClass("max-h-80", "overflow-auto");
+    const { container } = render(<DataTable aria-label="People" data={DATA} columns={columns} stickyHeader stickyFirstColumn selectable scrollClassName="max-h-(--size-step-80)" />);
+    expect(container.querySelector('[data-slot="data-table-scroll"]')).toHaveClass("max-h-(--size-step-80)", "overflow-auto");
     expect(screen.getAllByRole("columnheader")[0]).toHaveClass("sticky", "top-0", "z-sticky-corner");
     expect(screen.getByRole("columnheader", { name: "Name" })).toHaveClass("top-0", "z-sticky-corner");
     expect(screen.getByRole("columnheader", { name: "Role" })).toHaveClass("top-0", "bg-muted");
@@ -438,8 +438,8 @@ describe("DataTable", () => {
         "div: isolate overflow-auto rounded-card border border-border scrollbar-subtle",
         "table: w-full border-separate border-spacing-0 bg-background text-body",
         "thead: bg-muted",
-        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary", "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35", "svg: lucide lucide-chevrons-up-down size-3.5 text-foreground-quaternary",
-        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary", "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35", "svg: lucide lucide-chevrons-up-down size-3.5 text-foreground-quaternary",
+        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary", "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35", "svg: lucide lucide-chevrons-up-down size-(--size-step-3-5) text-foreground-quaternary",
+        "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary", "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35", "svg: lucide lucide-chevrons-up-down size-(--size-step-3-5) text-foreground-quaternary",
         "tbody: react-aria-TableBody",
         "tr: group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected", "td: border-b border-border-subtle px-3 text-foreground", "td: border-b border-border-subtle px-3 text-foreground",
         "tr: group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected", "td: border-b border-border-subtle px-3 text-foreground", "td: border-b border-border-subtle px-3 text-foreground",
@@ -460,27 +460,27 @@ describe("DataTable", () => {
         "div: isolate overflow-auto rounded-card border border-border scrollbar-subtle",
         "table: w-full border-separate border-spacing-0 bg-background text-body",
         "thead: bg-muted",
-        "th: h-row w-10 border-b border-border px-2 bg-muted start-0 sticky top-0 z-sticky-corner",
+        "th: h-row w-(--size-step-10) border-b border-border px-2 bg-muted start-0 sticky top-0 z-sticky-corner",
         "label: flex items-center justify-center",
-        "span: inline-flex size-4 shrink-0 items-center justify-center rounded-sm border-[1.5px] transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-border-strong bg-background shadow-[0_1px_1px_oklch(0.2_0.02_75/0.06)]",
+        "span: inline-flex size-(--size-step-4) shrink-0 items-center justify-center rounded-sm border-[1.5px] transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-border-strong bg-background shadow-[0_1px_1px_oklch(0.2_0.02_75/0.06)]",
         "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-sticky-corner",
         "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
-        "svg: lucide lucide-chevrons-up-down size-3.5 text-foreground-quaternary",
+        "svg: lucide lucide-chevrons-up-down size-(--size-step-3-5) text-foreground-quaternary",
         "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-sticky",
         "button: inline-flex cursor-pointer items-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
-        "svg: lucide lucide-chevrons-up-down size-3.5 text-foreground-quaternary",
+        "svg: lucide lucide-chevrons-up-down size-(--size-step-3-5) text-foreground-quaternary",
         "tbody: react-aria-TableBody",
         "tr: group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected",
-        "td: w-10 border-b border-border-subtle px-2 sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
+        "td: w-(--size-step-10) border-b border-border-subtle px-2 sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
         "label: flex items-center justify-center",
-        "span: inline-flex size-4 shrink-0 items-center justify-center rounded-sm border-[1.5px] transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-border-strong bg-background shadow-[0_1px_1px_oklch(0.2_0.02_75/0.06)]",
+        "span: inline-flex size-(--size-step-4) shrink-0 items-center justify-center rounded-sm border-[1.5px] transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-border-strong bg-background shadow-[0_1px_1px_oklch(0.2_0.02_75/0.06)]",
         "td: border-b border-border-subtle px-3 text-foreground whitespace-nowrap sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
         "div: truncate",
         "td: border-b border-border-subtle px-3 text-foreground whitespace-nowrap",
         "tr: group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected",
-        "td: w-10 border-b border-border-subtle px-2 sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
+        "td: w-(--size-step-10) border-b border-border-subtle px-2 sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
         "label: flex items-center justify-center",
-        "span: inline-flex size-4 shrink-0 items-center justify-center rounded-sm border-[1.5px] transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-border-strong bg-background shadow-[0_1px_1px_oklch(0.2_0.02_75/0.06)]",
+        "span: inline-flex size-(--size-step-4) shrink-0 items-center justify-center rounded-sm border-[1.5px] transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-border-strong bg-background shadow-[0_1px_1px_oklch(0.2_0.02_75/0.06)]",
         "td: border-b border-border-subtle px-3 text-foreground whitespace-nowrap sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
         "div: truncate",
         "td: border-b border-border-subtle px-3 text-foreground whitespace-nowrap",
@@ -496,26 +496,26 @@ describe("DataTable", () => {
         "div: isolate overflow-auto rounded-card border border-border scrollbar-subtle",
         "table: w-full border-separate border-spacing-0 bg-background text-body",
         "thead: bg-muted",
-        "th: h-row w-10 border-b border-border px-2 bg-muted start-0 sticky top-0 z-sticky-corner",
+        "th: h-row w-(--size-step-10) border-b border-border px-2 bg-muted start-0 sticky top-0 z-sticky-corner",
         "label: flex items-center justify-center",
-        "span: inline-flex size-4 shrink-0 items-center justify-center rounded-sm border-[1.5px] transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-border-strong bg-background opacity-50 shadow-none",
+        "span: inline-flex size-(--size-step-4) shrink-0 items-center justify-center rounded-sm border-[1.5px] transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard border-border-strong bg-background opacity-50 shadow-none",
         "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-sticky-corner",
         "th: h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary sticky top-0 z-sticky",
         "tbody: react-aria-TableBody",
         "tr: h-row",
         "td: border-b border-border-subtle px-2 sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
-        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none size-4",
+        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none size-(--size-step-4)",
         "td: border-b border-border-subtle px-3 sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
-        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none h-3.5 w-full min-w-16",
+        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none h-(--size-step-3-5) w-full min-w-(--size-step-16)",
         "td: border-b border-border-subtle px-3",
-        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none h-3.5 w-full min-w-16",
+        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none h-(--size-step-3-5) w-full min-w-(--size-step-16)",
         "tr: h-row",
         "td: border-b border-border-subtle px-2 sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
-        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none size-4",
+        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none size-(--size-step-4)",
         "td: border-b border-border-subtle px-3 sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected",
-        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none h-3.5 w-full min-w-16",
+        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none h-(--size-step-3-5) w-full min-w-(--size-step-16)",
         "td: border-b border-border-subtle px-3",
-        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none h-3.5 w-full min-w-16",
+        "div: animate-pulse rounded-control bg-background-active motion-reduce:animate-none h-(--size-step-3-5) w-full min-w-(--size-step-16)",
       ]);
     });
 

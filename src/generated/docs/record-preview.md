@@ -1,13 +1,13 @@
 # RecordPreview
 
-> A read-only 320px record summary body for a HoverCard.
+> A read-only record summary body; its parent chooses the width.
 
 - Status: **beta**
 - Category: Data display
 - Import: `import { RecordPreview } from "@revido-llc/kit";`
 - Live docs: /design/components/record-preview
 
-Read-only, 320px record preview body for HoverCard.
+Read-only record preview body; its parent chooses the width.
 
 ## When to use
 
@@ -42,13 +42,13 @@ Read-only, 320px record preview body for HoverCard.
 ### Loaded
 
 ```tsx
-<RecordPreview type="feature" displayId="HBR-WEB-1" title="Navigation" status={{ label: "In review", tone: "info" }} properties={properties} />
+<div className="w-(--popover-width-md)"><RecordPreview type="feature" displayId="HBR-WEB-1" title="Navigation" status={{ label: "In review", tone: "info" }} properties={properties} /></div>
 ```
 
 ### Loading and error
 
 ```tsx
-<RecordPreview loading />
+<div className="w-(--popover-width-md)"><RecordPreview loading /></div>
 ```
 
 ## Tokens
@@ -66,7 +66,7 @@ Read-only, 320px record preview body for HoverCard.
 
 ## Agent readiness
 
-- Readiness: **composable**
+- Readiness: **documented**
 - Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
 - Component entry: `@revido-llc/kit`
 
@@ -344,8 +344,7 @@ Read-only, 320px record preview body for HoverCard.
 
 ## Candidates
 
-- `record-preview/loaded` — Loaded
-- `record-preview/loading-and-error` — Loading and error
+- `record-preview/loaded` — Loaded (documented: Element div is outside the Kit catalog.)
 
 ## Unsupported props
 

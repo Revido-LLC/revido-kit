@@ -24,9 +24,9 @@ export function CommentVisibilityBadge({ isInternal, inherited = false, onPress,
   const hint = inherited ? t("Internal because the parent comment is internal") : interactive
     ? isInternal ? t("Internal — click to share with the client") : t("Shared — click to make internal")
     : t("Internal — only the team can see this comment");
-  const classes = "inline-flex h-5 shrink-0 items-center gap-1 rounded-pill px-1.5 text-2xs font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/35";
+  const classes = "inline-flex h-(--size-step-5) shrink-0 items-center gap-1 rounded-pill px-1.5 text-2xs font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/35";
   const tone = isInternal ? "bg-warning-subtle text-warning" : "text-foreground-tertiary";
-  const content = <><Lock aria-hidden className="size-3" />{label}</>;
+  const content = <><Lock aria-hidden className="size-(--size-step-3)" />{label}</>;
   if (!interactive) return <span data-slot="comment-visibility-badge" tabIndex={0} title={hint} className={`${classes} ${tone}`}>{content}</span>;
   return <><Tooltip content={hint}>
     <Button data-slot="comment-visibility-badge" aria-pressed={isInternal} aria-describedby={hintId} isDisabled={isDisabled} onPress={onPress}

@@ -101,7 +101,7 @@ const columns = helper.columns([
 Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.
 
 ```tsx
-<DataTable aria-label="Entries" data={entries} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn hidePagination
+<DataTable aria-label="Entries" data={entries} columns={columns} stickyHeader scrollClassName="max-h-(--size-step-80)" stickyFirstColumn hidePagination
   columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: total }]} stickyFooter
   onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />
 <DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />

@@ -3,7 +3,7 @@
   "name": "record-preview",
   "type": "registry:ui",
   "title": "RecordPreview",
-  "description": "A read-only 320px record summary body for a HoverCard.",
+  "description": "A read-only record summary body; its parent chooses the width.",
   "dependencies": [
     "@revido-llc/kit"
   ],
@@ -16,7 +16,7 @@
     {
       "path": "components/record-preview.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-preview\nimport { RecordPreview } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-preview\nimport { RecordPreview } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <div className=\"w-(--popover-width-md)\"><RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} /></div>\n  );\n}\n"
     }
   ],
   "meta": {

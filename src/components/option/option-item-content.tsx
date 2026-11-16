@@ -19,7 +19,7 @@ const TONES: Record<IconTone, string> = {
 
 /** The Kit priority glyph family: increasing bars, an urgent alert, and no priority. */
 export function PriorityIcon({ level }: { level: Extract<OptionLeading, { kind: "priority" }>["level"] }) {
-  const className = cn("size-4 shrink-0", level === "urgent" ? "text-destructive" : "text-foreground-tertiary");
+  const className = cn("size-(--size-step-4) shrink-0", level === "urgent" ? "text-destructive" : "text-foreground-tertiary");
   if (level === "urgent") return <span aria-hidden data-slot="priority-icon" data-level={level} className={className}><Icon as={OctagonAlert} tone="danger" /></span>;
   if (level === "none") return <span aria-hidden data-slot="priority-icon" data-level={level} className={className}><Icon as={Minus} tone="tertiary" /></span>;
   const bars = { low: 1, medium: 2, high: 3 }[level];
@@ -42,10 +42,10 @@ export function OptionLeadingContent({ leading, inheritColor = false }: { leadin
     }
     case "status": visual = <StatusIcon category={leading.category} color={leading.color} progress={leading.progress} size={16} />; break;
     case "avatar": visual = <Avatar size="xs" name={leading.name} src={leading.src} shape={leading.shape} aria-hidden />; break;
-    case "color": visual = <span data-slot="option-color" className="size-3 rounded-sm border border-border-subtle bg-(--option-color)" style={{ "--option-color": leading.color } as CSSProperties} />; break;
+    case "color": visual = <span data-slot="option-color" className="size-(--size-step-3) rounded-sm border border-border-subtle bg-(--option-color)" style={{ "--option-color": leading.color } as CSSProperties} />; break;
     case "priority": visual = <PriorityIcon level={leading.level} />; break;
   }
-  return <span aria-hidden data-slot="option-leading" data-kind={leading.kind} className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-4">{visual}</span>;
+  return <span aria-hidden data-slot="option-leading" data-kind={leading.kind} className="flex size-(--size-step-4) shrink-0 items-center justify-center [&_svg]:size-(--size-step-4)">{visual}</span>;
 }
 
 function OptionShortcut({ shortcut }: { shortcut: string }) {
@@ -92,21 +92,21 @@ export function OptionItemContent({
   const multi = list && selectionMode === "multiple";
   const selection = (mode: "single" | "multiple") => (
     <span aria-hidden data-slot="option-selection" data-mode={mode} className={cn(
-      "flex size-4 shrink-0 items-center justify-center",
+      "flex size-(--size-step-4) shrink-0 items-center justify-center",
       mode === "multiple" ? "rounded-sm border" : "text-primary-text",
       mode === "multiple" && (isSelected ? "border-primary bg-primary text-primary-foreground" : "border-input"),
     )}>
-      {isSelected ? <Check className={mode === "multiple" ? "size-3" : "size-4"} /> : null}
+      {isSelected ? <Check className={mode === "multiple" ? "size-(--size-step-3)" : "size-(--size-step-4)"} /> : null}
     </span>
   );
   const twoLines = list && (description != null || disabledReason != null);
-  return <span data-slot="option-item-content" data-tone={tone} className={cn("flex min-w-0 flex-1 gap-2 text-start", twoLines ? "items-start [&>[data-slot=option-leading]]:h-5 [&>[data-slot=option-selection]]:h-5" : "items-center", tone === "danger" && "text-destructive")}>
+  return <span data-slot="option-item-content" data-tone={tone} className={cn("flex min-w-0 flex-1 gap-2 text-start", twoLines ? "items-start [&>[data-slot=option-leading]]:h-(--size-step-5) [&>[data-slot=option-selection]]:h-(--size-step-5)" : "items-center", tone === "danger" && "text-destructive")}>
     {multi ? selection("multiple") : null}
     <OptionLeadingContent leading={leading} inheritColor={inheritIconColor} />
     {!hideLabel ? <span data-slot="option-text" className="flex min-w-0 flex-1 flex-col">
       <span className="flex min-w-0 items-center gap-2">
         <Label {...(textSlots ? { slot: "label" } : {})} data-slot="option-label" className={cn("min-w-0 truncate", hideLabel && "sr-only", labelClassName)}>{hideLabel ? null : label}</Label>
-        {list && meta ? <Badge aria-hidden variant="soft" tone="neutral" size="sm" className="max-w-24 min-w-0 shrink truncate">{meta}</Badge> : null}
+        {list && meta ? <Badge aria-hidden variant="soft" tone="neutral" size="sm" className="max-w-(--size-step-24) min-w-0 shrink truncate">{meta}</Badge> : null}
       </span>
       {list && (description || disabledReason || meta) ? <Label {...(textSlots ? { slot: "description" } : {})} data-slot="option-description" id={descriptionId} className="flex min-w-0 flex-col truncate text-xs text-foreground-tertiary">
         {description ? <><span className="truncate text-foreground-tertiary">{description}</span>{" "}</> : null}
@@ -117,6 +117,6 @@ export function OptionItemContent({
     {list && shortcut ? <OptionShortcut shortcut={shortcut} /> : null}
     {list ? trailing : null}
     {list && selectionMode === "single" ? selection("single") : null}
-    {hasSubmenu ? <ChevronRight aria-hidden className="size-4 shrink-0 text-foreground-tertiary" /> : null}
+    {hasSubmenu ? <ChevronRight aria-hidden className="size-(--size-step-4) shrink-0 text-foreground-tertiary" /> : null}
   </span>;
 }

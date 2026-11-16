@@ -22,7 +22,7 @@ import {
 /** A list page's item count after its title — the same badge on every page. */
 export function PageCount({ count, title }: { count: number; title: string }) {
   return (
-    <Badge size="sm" tone="neutral" aria-label={`${count} ${title.toLowerCase()}`} className="min-w-5 justify-center tabular-nums">
+    <Badge size="sm" tone="neutral" aria-label={`${count} ${title.toLowerCase()}`} className="min-w-(--size-step-5) justify-center tabular-nums">
       {count}
     </Badge>
   );

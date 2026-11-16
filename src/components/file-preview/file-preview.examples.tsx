@@ -13,14 +13,14 @@ export const { meta, examples } = defineExamples({
   whenToUse: ["Previewing an attachment or uploaded file inside a Dialog or pane without leaving the app."],
   whenNotToUse: ["Attachment lists and thumbnails — use an attachment chip that opens this previewer.", "Editing documents."],
   tokens: ["background-sunken", "border-border-subtle", "shadow-card"], related: ["Dialog", "EmptyState"],
-  preview: () => <div className="flex h-64"><FilePreview src={image} name="photo.svg" type="image/svg+xml" /></div>,
+  preview: () => <div className="flex h-(--size-step-64)"><FilePreview src={image} name="photo.svg" type="image/svg+xml" /></div>,
 }, [
-  { name: "Image", render: () => <div className="flex h-72"><FilePreview src={image} name="photo.svg" type="image/svg+xml" /></div>, code: `<FilePreview src={objectUrl} name="photo.jpg" type="image/jpeg" />` },
-  { name: "Text", render: () => <div className="flex h-40"><FilePreview src={text} name="order.txt" type="text/plain" /></div>, code: `<FilePreview src={objectUrl} name="order.txt" type="text/plain" blob={textBlob} />` },
+  { name: "Image", render: () => <div className="flex h-(--size-step-72)"><FilePreview src={image} name="photo.svg" type="image/svg+xml" /></div>, code: `<FilePreview src={objectUrl} name="photo.jpg" type="image/jpeg" />` },
+  { name: "Text", render: () => <div className="flex h-(--size-step-40)"><FilePreview src={text} name="order.txt" type="text/plain" /></div>, code: `<FilePreview src={objectUrl} name="order.txt" type="text/plain" blob={textBlob} />` },
   { name: "PDF in a dialog body", render: () => <p className="text-body text-foreground-secondary">Pass a PDF object URL; pages render with pdf.js at the container width.</p>, code: `<DialogBody>
   <div className="flex h-[80vh] flex-col">
     <FilePreview src={pdfUrl} blob={pdfBlob} name="invoice.pdf" type="application/pdf" fallback={<Button href={pdfUrl} download>Download</Button>} />
   </div>
 </DialogBody>` },
-  { name: "Unsupported type", render: () => <div className="flex h-40"><FilePreview src="#" name="archive.zip" type="application/zip" fallback={<Button variant="secondary">Download</Button>} /></div>, code: `<FilePreview src={url} name="archive.zip" fallback={<Button variant="secondary">Download</Button>} />` },
+  { name: "Unsupported type", render: () => <div className="flex h-(--size-step-40)"><FilePreview src="#" name="archive.zip" type="application/zip" fallback={<Button variant="secondary">Download</Button>} /></div>, code: `<FilePreview src={url} name="archive.zip" fallback={<Button variant="secondary">Download</Button>} />` },
 ]);

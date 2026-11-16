@@ -131,7 +131,7 @@ export function ListRowGroup({ label, count, className, ref, ...props }: ListRow
       ref={ref}
       data-slot="list-row-group"
       className={cn(
-        "flex h-8 items-center gap-2 px-2 text-2xs font-medium tracking-wide text-foreground-tertiary uppercase",
+        "flex h-(--size-step-8) items-center gap-2 px-2 text-2xs font-medium tracking-wide text-foreground-tertiary uppercase",
         className,
       )}
       {...props}

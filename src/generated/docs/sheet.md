@@ -40,7 +40,7 @@
 | `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
 | `onRequestClose` | `(() => boolean \| void)` |  | Called after a downward grabber swipe. Return `false` to keep the sheet open. |
 | `side` | `"bottom" \| "left" \| "right"` | `"right"` | Edge it slides in from. Default `right`. |
-| `size` | `"lg" \| "md" \| "sm" \| "xl"` | `"md"` | Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`. |
+| `size` | `"lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"md"` | Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`. |
 
 ## Examples
 
@@ -172,7 +172,8 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
         "lg",
         "md",
         "sm",
-        "xl"
+        "xl",
+        "xs"
       ],
       "description": "Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`.",
       "default": "md"

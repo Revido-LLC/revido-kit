@@ -44,6 +44,13 @@ Register the folder once in `src/components/index.ts` (`export * from "./<name>"
   focus rings, fades, drag handles) need an adjacent
   `// position-exception: <reason>` comment on their class string. The
   `src/position.test.ts` guard checks components and example render code.
+- **Parent-owned size**: component roots do not choose their outer dimensions
+  or position. Give a child its frame in the parent layout; put readable caps
+  on inner content. Control and fixed-identity parts use Kit size tokens;
+  internal fixed marks use `--size-step-*` rather than raw `w-*`/`h-*` numbers.
+  Popover, Menu, Dialog, Sheet and Peek widths come from their `size` props;
+  never pass a numeric width class to an overlay. `src/size.test.tsx` guards
+  roots and overlay calls, including examples.
 - **Layers from semantic tokens**: use `z-raised` for in-flow overlap,
   `z-sticky` for frozen rows/columns, `z-sticky-header` for page and grid
   headers, and `z-sticky-corner` for cells frozen on both axes. Floating

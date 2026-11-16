@@ -31,7 +31,7 @@ export function ContextMeter({ value, label, showLabel = "always", accessibleLab
   const amount = loading || value == null ? null : Math.max(0, Math.min(100, value));
   const tone = amount != null && amount >= 95 ? "danger" : amount != null && amount >= 80 ? "warning" : "primary";
   return <Tooltip content={loading ? estimatingLabel : tooltipText}>
-    <div {...props} ref={ref} data-slot="context-meter" role="progressbar" aria-label={accessibleLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={amount ?? undefined} aria-valuetext={loading ? estimatingLabel : undefined} tabIndex={0} className={cn("inline-flex min-h-6 shrink-0 items-center gap-1.5 rounded-pill", className)}>
+    <div {...props} ref={ref} data-slot="context-meter" role="progressbar" aria-label={accessibleLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={amount ?? undefined} aria-valuetext={loading ? estimatingLabel : undefined} tabIndex={0} className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-pill py-0.5", className)}>
       <svg aria-hidden width="18" height="18" viewBox="0 0 18 18" className="shrink-0">
         <circle data-slot="context-meter-track" cx="9" cy="9" r="7" fill="none" strokeWidth="2" className="stroke-border-strong" />
         {amount != null && <path data-slot="context-meter-value" d="M 9 2 A 7 7 0 1 1 9 16 A 7 7 0 1 1 9 2" fill="none" strokeWidth="2" strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - amount / 100)} className={tone === "danger" ? "stroke-destructive" : tone === "warning" ? "stroke-warning" : "stroke-primary"} />}

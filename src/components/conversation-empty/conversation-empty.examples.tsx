@@ -40,7 +40,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Centered in a panel",
       description: "A centered greeting suits a compact conversation panel.",
-      render: () => <div className="h-64 rounded-card border border-border-subtle"><ConversationEmpty align="center" title="Ask a question" description="Start with a project or client." suggestions={[suggestions[0]!]} onSuggestion={() => {}} /></div>,
+      render: () => <div className="h-(--size-step-64) rounded-card border border-border-subtle"><ConversationEmpty align="center" title="Ask a question" description="Start with a project or client." suggestions={[suggestions[0]!]} onSuggestion={() => {}} /></div>,
       code: `<ConversationEmpty align="center" title="Ask a question" description="Start with a project or client." suggestions={[{ label: "Summarize my projects" }]} onSuggestion={handleSuggestion} />`,
     },
     {
@@ -52,7 +52,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "New Rev chat with composer",
       description: "The empty greeting occupies the same readable Conversation column as its footer composer in a new chat.",
-      render: () => <div className="flex h-96 flex-col"><Conversation footer={<EditorComposer aria-label="Ask Rev" size="compact" sendAction={{ label: "Send", onPress: () => {} }} />}><ConversationEmpty title="What can I help you move forward?" description="Ask about your projects and clients." suggestions={suggestions} onSuggestion={() => {}} /></Conversation></div>,
+      render: () => <div className="flex h-(--size-step-96) flex-col"><Conversation footer={<EditorComposer aria-label="Ask Rev" size="compact" sendAction={{ label: "Send", onPress: () => {} }} />}><ConversationEmpty title="What can I help you move forward?" description="Ask about your projects and clients." suggestions={suggestions} onSuggestion={() => {}} /></Conversation></div>,
       code: `<Conversation footer={<EditorComposer aria-label="Ask Rev" sendAction={{ label: "Send", onPress: send }} />}><ConversationEmpty title="What can I help you move forward?" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>`,
     },
   ],

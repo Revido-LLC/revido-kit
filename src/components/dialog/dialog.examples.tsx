@@ -111,7 +111,7 @@ export const { meta, examples } = defineExamples(
       name: "Layered preview",
       description: "A lightbox stays above the record dialog; closing the preview returns focus to its trigger.",
       render: () => <DialogTrigger><Button variant="outline">Open layered preview</Button><Dialog><DialogHeader><DialogTitle>Record attachments</DialogTitle></DialogHeader><DialogBody>
-        <DialogTrigger><Button>Preview attachment</Button><Dialog size="lg"><DialogHeader><DialogTitle>Attachment preview</DialogTitle></DialogHeader><DialogBody><div role="img" aria-label="Sample attachment" className="flex min-h-48 items-center justify-center rounded-card bg-primary-subtle text-primary-text">Sample attachment</div></DialogBody><DialogFooter><DialogClose>Close preview</DialogClose></DialogFooter></Dialog></DialogTrigger>
+        <DialogTrigger><Button>Preview attachment</Button><Dialog size="lg"><DialogHeader><DialogTitle>Attachment preview</DialogTitle></DialogHeader><DialogBody><div role="img" aria-label="Sample attachment" className="flex min-h-(--size-step-48) items-center justify-center rounded-card bg-primary-subtle text-primary-text">Sample attachment</div></DialogBody><DialogFooter><DialogClose>Close preview</DialogClose></DialogFooter></Dialog></DialogTrigger>
       </DialogBody><DialogFooter><DialogClose>Close record</DialogClose></DialogFooter></Dialog></DialogTrigger>,
       code: '<Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label="Attachment preview">\n  <DialogBody>{image}</DialogBody>\n</Dialog>',
     },

@@ -195,8 +195,7 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
       data-state={collapsed ? "collapsed" : "expanded"}
       data-peeking={peeking || undefined}
       className={cn(
-        "relative max-md:hidden shrink-0 self-stretch transition-[width] duration-(--duration-base) ease-standard motion-reduce:transition-none",
-        collapsed ? "w-(--sidebar-width-collapsed)" : "w-(--sidebar-width)",
+        "relative max-md:hidden min-w-0 shrink-0 self-stretch transition-[width] duration-(--duration-base) ease-standard motion-reduce:transition-none",
         className,
       )}
       {...props}
@@ -224,7 +223,7 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
         {children}
       </div>
     </aside>
-    <Sheet side="left" isOpen={mobileOpen} onOpenChange={setMobileOpen} aria-label={props["aria-label"]} className="w-72">
+    <Sheet side="left" size="xs" isOpen={mobileOpen} onOpenChange={setMobileOpen} aria-label={props["aria-label"]}>
       <SidebarContext.Provider value={{ ...value, collapsed: false, peeking: false, isRail: false, isMobile: true }}>
         <div data-slot="sidebar-panel" data-mobile className="group/sidebar flex h-full flex-col overflow-hidden bg-sidebar text-sidebar-foreground">
           {children}
@@ -321,7 +320,7 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
 
 const itemClass = (isActive: boolean | undefined) =>
   cn(
-    "group/item relative z-raised flex h-control w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-control px-2 text-start text-body font-medium pointer-coarse:min-h-11",
+    "group/item relative z-raised flex h-control w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-control px-2 text-start text-body font-medium pointer-coarse:min-h-(--size-step-11)",
     "outline-none transition-[color] duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/35",
     "group-data-rail/sidebar:justify-center group-data-rail/sidebar:px-0",
     isActive
@@ -354,7 +353,7 @@ function ItemContent({
           aria-label={badgeLabel}
           aria-hidden
           className={cn(
-            "flex size-4 shrink-0 items-center justify-center [&_svg]:size-4",
+            "flex size-(--size-step-4) shrink-0 items-center justify-center [&_svg]:size-(--size-step-4)",
             isActive ? "text-foreground" : "text-foreground-tertiary group-hover/item:text-foreground",
           )}
         >
@@ -590,7 +589,7 @@ export function SidebarSection({
             <ChevronDown
               aria-hidden
               className={cn(
-                "size-3.5 shrink-0 text-foreground-tertiary transition-transform duration-(--duration-fast) motion-reduce:transition-none",
+                "size-(--size-step-3-5) shrink-0 text-foreground-tertiary transition-transform duration-(--duration-fast) motion-reduce:transition-none",
                 expanded && "rotate-180",
               )}
             />
@@ -603,7 +602,7 @@ export function SidebarSection({
           data-slot="sidebar-section-items"
           className={cn(
             "flex flex-col gap-0.5",
-            "[&_[data-slot=sidebar-item]]:h-control-compact [&_[data-slot=sidebar-item]]:text-xs [&_[data-slot=sidebar-item]_svg]:size-3.5",
+            "[&_[data-slot=sidebar-item]]:h-control-compact [&_[data-slot=sidebar-item]]:text-xs [&_[data-slot=sidebar-item]_svg]:size-(--size-step-3-5)",
           )}
         >
           {children}

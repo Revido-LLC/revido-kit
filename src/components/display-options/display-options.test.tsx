@@ -60,11 +60,11 @@ describe("DisplayOptions", () => {
     />);
     open();
     const layout = panel().getByRole("button", { name: /Layout/ });
-    expect(layout.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(layout.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
     expect(layout.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "icon");
     const property = panel().getByRole("button", { name: "Labels", pressed: true });
     expect(property.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
-    expect(property.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(property.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
     expect(property.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "color");
     press(layout);
     const board = screen.getByRole("option", { name: "Board" });

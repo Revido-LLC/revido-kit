@@ -23,12 +23,12 @@ describe("Input", () => {
   });
 
   it("uses Kit field tokens and lets className win", () => {
-    render(<Input aria-label="Name" className="h-9" />);
+    render(<Input aria-label="Name" className="h-(--size-step-9)" />);
     const className = screen.getByRole("textbox").className;
     expect(className).toContain("rounded-control");
     expect(className).toContain("bg-background-raised");
     expect(className).toContain("aria-invalid:border-destructive");
-    expect(className).toContain("h-9");
+    expect(className).toContain("h-(--size-step-9)");
     expect(className).not.toContain("h-control");
   });
 });

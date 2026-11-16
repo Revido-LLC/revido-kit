@@ -93,9 +93,9 @@ describe("Callout", () => {
     render(<Callout tone="info" onDismiss={() => {}} title="Bug or new scope?" />);
     const header = document.querySelector('[data-slot="callout-header"]')!;
     expect(header).toHaveClass("items-start");
-    expect(header.querySelector(".lucide-info")!.parentElement).toHaveClass("h-7", "items-center");
-    expect(header.querySelector("[id]")).toHaveClass("py-1", "@sm/callout:min-w-40");
-    expect(screen.getByRole("button", { name: "Dismiss message" }).parentElement).toHaveClass("h-7", "items-center");
+    expect(header.querySelector(".lucide-info")!.parentElement).toHaveClass("h-(--size-step-7)", "items-center");
+    expect(header.querySelector("[id]")).toHaveClass("py-1", "@sm/callout:min-w-(--size-step-40)");
+    expect(screen.getByRole("button", { name: "Dismiss message" }).parentElement).toHaveClass("h-(--size-step-7)", "items-center");
     expect(header.className + header.innerHTML).not.toMatch(/\[\d+px\]/);
   });
   it("lets an unbroken inline description break instead of overflowing", () => {
@@ -137,7 +137,7 @@ describe("Checklist", () => {
     const list = screen.getByRole("list", { name: "Requirements" });
     expect(within(list).getAllByRole("listitem")).toHaveLength(4);
     for (const state of ["Done", "Missing", "Blocked", "Optional"]) {
-      expect(within(list).getByRole("img", { name: state })).toHaveClass("size-4");
+      expect(within(list).getByRole("img", { name: state })).toHaveClass("size-(--size-step-4)");
     }
     expect(screen.getByText("Share a working preview.")).toBeInTheDocument();
   });
@@ -237,7 +237,7 @@ describe("Callout polish", () => {
     // basis-32 is the width the title claims before siblings wrap; min-w-0 still lets it shrink when alone.
     render(<Callout tone="warning" collapsible title="Ready for QA Review — 2 to go" summary={<span>2/4</span>} />);
     const title = document.querySelector('[data-slot="callout-header"] [id]')!;
-    expect(title).toHaveClass("grow", "basis-32", "min-w-0", "@sm/callout:min-w-40");
+    expect(title).toHaveClass("grow", "basis-32", "min-w-0", "@sm/callout:min-w-(--size-step-40)");
     expect(title).not.toHaveClass("flex-1");
     cleanup();
     render(<Callout tone="info" description="Saved a minute ago" />);
@@ -250,7 +250,7 @@ describe("Callout polish", () => {
   });
   it("lets the first-line cells size the header instead of a header minimum height", () => {
     render(<Callout tone="info" title="Bug or new scope?" />);
-    expect(document.querySelector('[data-slot="callout-header"]')).not.toHaveClass("min-h-7");
+    expect(document.querySelector('[data-slot="callout-header"]')).not.toHaveClass("min-h-(--size-step-7)");
   });
   it("renders no summary box for a summary that renders nothing", () => {
     const { rerender } = render(<Callout tone="info" title="Ready" summary={() => <></>} />);

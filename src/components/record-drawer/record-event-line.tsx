@@ -30,8 +30,8 @@ export function EventLine({ item, children, time = {} }: { item: StreamItem; chi
     : timeFormat === "time" ? cachedDateTimeFormat(locale, { timeZone, timeStyle: "short" }).format(date)
     : cachedRelativeTimeFormat(locale).format(Math.round(minutes / (unit === "minute" ? 1 : unit === "hour" ? 60 : 1440)), unit);
   return <div data-slot="timeline-item" data-tone={event?.tone ?? "default"} className="flex min-w-0 items-start gap-2 py-1 text-xs text-foreground-secondary">
-    <span data-slot="timeline-marker" className="inline-flex size-5 shrink-0 items-center justify-center text-foreground-tertiary">
-      {event?.leading?.kind === "avatar" ? <Avatar name={event.leading.name} src={event.leading.src} size="xs" className="size-5" /> : <Icon as={event?.leading?.kind === "bot" ? Bot : event?.leading?.kind === "icon" ? event.leading.icon : Circle} size="sm" />}
+    <span data-slot="timeline-marker" className="inline-flex size-(--size-step-5) shrink-0 items-center justify-center text-foreground-tertiary">
+      {event?.leading?.kind === "avatar" ? <Avatar name={event.leading.name} src={event.leading.src} size="xs" className="size-(--size-step-5)" /> : <Icon as={event?.leading?.kind === "bot" ? Bot : event?.leading?.kind === "icon" ? event.leading.icon : Circle} size="sm" />}
     </span>
     <div className="min-w-0 flex-1 leading-5">
       {event?.actor ? <><span className="font-medium">{event.actor}</span>{" "}</> : null}{event?.action ?? item.render()}

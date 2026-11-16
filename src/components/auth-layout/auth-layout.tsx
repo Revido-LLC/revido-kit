@@ -38,7 +38,7 @@ export function AuthLayout({
       {...props}
       data-slot="auth-layout"
       className={cn(
-        "flex min-h-dvh min-w-0 flex-col bg-background-canvas p-4 text-foreground sm:p-6",
+        "flex min-w-0 flex-col bg-background-canvas p-4 text-foreground sm:p-6",
         className,
       )}
     >

@@ -135,7 +135,7 @@ export function EditorComposer({
   };
   // A built-in send exists only when the app passes `sendAction` (as before the
   // redesign), so composers with their own send button never show two.
-  const send = stopAction ? <Button variant="primary" size={compact ? "icon-sm" : "icon"} aria-label={stopAction.label ?? "Stop"} disabled={stopAction.isDisabled} onPress={stopAction.onPress} className="rounded-pill"><Square aria-hidden className="size-3.5 fill-current" /></Button> : sendAction ? <Button
+  const send = stopAction ? <Button variant="primary" size={compact ? "icon-sm" : "icon"} aria-label={stopAction.label ?? "Stop"} disabled={stopAction.isDisabled} onPress={stopAction.onPress} className="rounded-pill"><Square aria-hidden className="size-(--size-step-3-5) fill-current" /></Button> : sendAction ? <Button
     // Empty or busy: still focusable and announced (aria-disabled, as before the
     // redesign), muted rather than primary, and presses are ignored.
     variant={canSend && !sendAction.loading ? "primary" : "ghost"}
@@ -147,7 +147,7 @@ export function EditorComposer({
     loading={sendAction.loading}
     onPress={() => { if (canSend && !sendAction.isDisabled && !sendAction.loading) sendAction.onPress(); }}
     className={cn("rounded-pill", (!canSend || sendAction.loading) && "bg-muted text-foreground-tertiary aria-disabled:opacity-100")}
-  ><ArrowUp aria-hidden className="size-4" /></Button> : null;
+  ><ArrowUp aria-hidden className="size-(--size-step-4)" /></Button> : null;
   const min = Number.isFinite(minHeight) ? Math.max(16, minHeight) : 64;
   const max = Number.isFinite(maxHeight)
     ? Math.max(min, maxHeight)
@@ -200,7 +200,7 @@ export function EditorComposer({
         tabIndex={0}
         data-slot="editor-composer-resize"
         // The composer sits at the bottom and grows upward, so the grip is on its top edge.
-        className="absolute top-0 left-1/2 z-raised flex h-3 w-16 -translate-x-1/2 -translate-y-1/2 touch-none cursor-row-resize items-center justify-center rounded-pill opacity-0 transition-opacity duration-(--duration-fast) hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/35 pointer-coarse:opacity-100 motion-reduce:transition-none"
+        className="absolute top-0 left-1/2 z-raised flex h-(--size-step-3) w-(--size-step-16) -translate-x-1/2 -translate-y-1/2 touch-none cursor-row-resize items-center justify-center rounded-pill opacity-0 transition-opacity duration-(--duration-fast) hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/35 pointer-coarse:opacity-100 motion-reduce:transition-none"
         onKeyDown={(event) => {
           const next =
             event.key === "ArrowUp"
@@ -232,7 +232,7 @@ export function EditorComposer({
           drag.current = null;
         }}
       >
-        <span aria-hidden className="h-1 w-8 rounded-pill bg-border-strong" />
+        <span aria-hidden className="h-(--size-step-1) w-(--size-step-8) rounded-pill bg-border-strong" />
       </div> : null}
       {draggingFiles ? <div role="status" aria-live="polite" className="pointer-events-none absolute inset-1 z-raised flex items-center justify-center rounded-dialog border-2 border-dashed border-strong bg-background-raised/90 text-body text-foreground-secondary">{dropLabel}</div> : null}
       {hasAttachments ? <AttachmentList items={attachments!.items} onOpen={onOpenAttachment} onRemove={attachments?.onRemove} onRetry={attachments?.onRetry} className="pb-2" /> : null}
@@ -253,7 +253,7 @@ export function EditorComposer({
             variant="composer"
             submitOnModEnter={compact || props.submitOnModEnter}
             // Explicit overrides also beat consumers' unlayered legacy ProseMirror rules.
-            className={cn("rounded-none border-0 bg-transparent p-0", compact && "[&_.tiptap]:gap-0 [&_.tiptap]:leading-5 [&_.tiptap_p]:leading-5!", compact && !expanded ? "[&_.tiptap]:min-h-5" : "[&_.tiptap]:min-h-8")}
+            className={cn("rounded-none border-0 bg-transparent p-0", compact && "[&_.tiptap]:gap-0 [&_.tiptap]:leading-5 [&_.tiptap_p]:leading-5!", compact && !expanded ? "[&_.tiptap]:min-h-(--size-step-5)" : "[&_.tiptap]:min-h-(--size-step-8)")}
           />
         </div>
         {compact && send ? <span data-slot="editor-composer-send" className="shrink-0">{send}</span> : null}

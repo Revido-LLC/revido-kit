@@ -84,7 +84,7 @@ describe("TabList overflow", () => {
     const row = item.querySelector('[data-slot="option-item-content"]');
     expect(row).toHaveClass("flex", "items-center");
     expect(row).toContainElement(screen.getByText("Triage"));
-    expect(item.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(item.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
     expect(item.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "icon");
     expect(item.querySelector('[data-slot="option-leading"]')).toContainElement(item.querySelector("svg"));
     expect(screen.getByRole("menuitem", { name: "Updates" }).querySelector('[data-slot="tab-overflow-badge"]')).toHaveClass("bg-primary");
@@ -155,7 +155,7 @@ describe("TabList overflow", () => {
     try {
       const { rerender } = render(content());
       const tab = screen.getByRole("tab", { name: "In progress" });
-      expect(tab.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+      expect(tab.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
       expect(tab.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "status");
       expect(tab.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
       available = 180;
@@ -164,7 +164,7 @@ describe("TabList overflow", () => {
       fireEvent.click(screen.getByRole("tab", { name: "More sections" }));
       const item = screen.getByRole("menuitem", { name: "In progress" });
       expect(item.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
-      expect(item.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+      expect(item.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
       expect(item.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "status");
       expect(item.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
     } finally {
@@ -206,7 +206,7 @@ describe("TabList overflow", () => {
       expect(screen.queryByRole("tab", { name: "Team" })).toBeNull();
       fireEvent.click(screen.getByRole("tab", { name: "More sections" }));
       const team = screen.getByRole("menuitem", { name: "Team" });
-      expect(team.querySelector('[data-slot="option-leading"]')).toHaveClass("flex", "items-center", "size-4");
+      expect(team.querySelector('[data-slot="option-leading"]')).toHaveClass("flex", "items-center", "size-(--size-step-4)");
       expect(team.querySelector('[data-slot="option-leading"]')).toContainElement(team.querySelector("svg"));
       expect(team.querySelector('[data-slot="option-item-content"]')).toContainElement(screen.getByText("Team"));
       fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" });
@@ -279,7 +279,7 @@ describe("Tabs", () => {
 
   it("applies the small size", () => {
     render(<Example size="sm" />);
-    expect(screen.getByRole("tab", { name: "Overview" }).className).toContain("h-6");
+    expect(screen.getByRole("tab", { name: "Overview" }).className).toContain("h-(--size-step-6)");
   });
 
   it("moves selection with arrow keys, skipping disabled tabs", () => {
@@ -350,7 +350,7 @@ describe("Tabs", () => {
       expect(overview).toHaveAttribute("aria-selected", "true");
       expect(overview).toHaveClass("text-foreground-secondary", "selected:text-foreground", "selected:font-medium", "h-control-compact", "focus-visible:ring-3");
       expect(overview).not.toHaveClass("selected:bg-background-raised");
-      expect(indicator()).toHaveClass("bottom-0", "h-0.5!", "bg-foreground", "rounded-none", "shadow-none");
+      expect(indicator()).toHaveClass("bottom-0", "h-(--size-step-0-5)!", "bg-foreground", "rounded-none", "shadow-none");
       expect(indicator()?.style.width).toBe("70px");
       act(() => overview.focus());
       fireEvent.keyDown(overview, { key: "ArrowRight" });

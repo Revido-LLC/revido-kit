@@ -13,7 +13,7 @@ const DEFAULTS: NumberSettings = { suffix: "SP", disabled: false, locale: "en-US
 function NumberDemo({ settings = DEFAULTS, initial = 3.5 }: { settings?: NumberSettings; initial?: number }) {
   const [value, setValue] = useState<number | null>(settings.empty ? null : initial);
   const field = <PropertyNumber label="Estimate" value={value} onChange={setValue} suffix={settings.suffix} min={settings.min} max={settings.max} step={settings.step} isDisabled={settings.disabled} locale={settings.locale} />;
-  return <div className={settings.withPropertyIcon ? "w-48" : "w-28"}>{settings.withPropertyIcon ? <PropertyField label="Estimate" icon={<Icon as={Clock} tone="tertiary" />}>{field}</PropertyField> : field}</div>;
+  return <div className={settings.withPropertyIcon ? "w-(--size-step-48)" : "w-(--size-step-28)"}>{settings.withPropertyIcon ? <PropertyField label="Estimate" icon={<Icon as={Clock} tone="tertiary" />}>{field}</PropertyField> : field}</div>;
 }
 function numberCode(settings: NumberSettings, initial = 3.5): string {
   const field = `<PropertyNumber label="Estimate" value={estimate} onChange={setEstimate}\n      suffix=${JSON.stringify(settings.suffix)} min={${settings.min}} max={${settings.max}} step={${settings.step}}\n      locale=${JSON.stringify(settings.locale)} isDisabled={${settings.disabled}} />`;

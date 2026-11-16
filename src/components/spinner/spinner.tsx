@@ -10,7 +10,7 @@ export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
   label?: string;
 }
 
-const SIZES = { sm: "size-3.5", md: "size-4", lg: "size-6" } as const;
+const SIZES = { sm: "size-(--size-step-3-5)", md: "size-(--size-step-4)", lg: "size-(--size-step-6)" } as const;
 
 /**
  * Indeterminate activity indicator. Use inside buttons and tiny inline waits;

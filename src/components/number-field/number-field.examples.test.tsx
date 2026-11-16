@@ -83,7 +83,7 @@ describe("NumberField playground", () => {
 describe("NumberField preview", () => {
   it("renders one compact sample inside the overview card", () => {
     expect(meta.preview).toBeTypeOf("function");
-    const { container } = render(<div className="w-80 p-4">{meta.preview!()}</div>);
+    const { container } = render(<div className="w-(--size-step-80) p-4">{meta.preview!()}</div>);
     expect(screen.getByRole("textbox", { name: "Seats" })).toHaveValue("3");
     expect(container.querySelectorAll("input")).toHaveLength(1);
     expect(container.querySelector("table, [role=table], .flex-wrap, .overflow-x-auto, .overflow-x-scroll")).not.toBeInTheDocument();

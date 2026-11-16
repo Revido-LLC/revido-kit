@@ -25,15 +25,15 @@ describe("ModelPicker", () => {
     render(<ModelPicker models={models} value="a" onChange={vi.fn()} />);
     const trigger = screen.getByRole("button", { name: "Model: Sonnet" });
     expect(trigger).toHaveAttribute("data-size", "sm");
-    expect(trigger).toHaveClass("h-control-compact", "text-xs", "px-1.5", "gap-0.5", "text-foreground-tertiary", "hover:text-foreground", "max-w-48");
-    expect(trigger.querySelector("svg")).toHaveClass("size-3");
+    expect(trigger).toHaveClass("h-control-compact", "text-xs", "px-1.5", "gap-0.5", "text-foreground-tertiary", "hover:text-foreground", "max-w-(--size-step-48)");
+    expect(trigger.querySelector("svg")).toHaveClass("size-(--size-step-3)");
   });
   it("keeps the previous medium trigger styling when size is md", () => {
     render(<ModelPicker models={models} value="a" onChange={vi.fn()} size="md" />);
     const trigger = screen.getByRole("button", { name: "Model: Sonnet" });
     expect(trigger).toHaveAttribute("data-size", "md");
     expect(trigger).toHaveClass("h-control", "text-sm", "px-2", "gap-1", "text-foreground-secondary");
-    expect(trigger.querySelector("svg")).toHaveClass("size-3.5");
+    expect(trigger.querySelector("svg")).toHaveClass("size-(--size-step-3-5)");
   });
   it("sits between attach and the context ring in the centered composer footer", () => {
     const { container } = render(<EditorComposer aria-label="Message" attachAction={{ onFiles: vi.fn() }} footer={{ left: <ModelPicker models={models} value="a" onChange={vi.fn()} />, right: <ContextMeter value={30} tooltipText="30% used" /> }} sendAction={{ onPress: vi.fn(), label: "Send" }} />);

@@ -86,7 +86,7 @@ function InlineImageView({
           aria-valuenow={width}
           aria-valuetext={t("{width} pixels", { width })}
           tabIndex={0}
-          className="flex size-6 touch-none cursor-col-resize items-center justify-center rounded-control border border-border bg-background-raised text-xs text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35"
+          className="flex size-(--size-step-6) touch-none cursor-col-resize items-center justify-center rounded-control border border-border bg-background-raised text-xs text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35"
           onKeyDown={(event) => {
             const next =
               event.key === "ArrowRight"

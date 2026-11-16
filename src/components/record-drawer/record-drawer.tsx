@@ -86,8 +86,6 @@ export interface RecordDrawerProps {
   "aria-label"?: string;
 }
 
-const WIDTHS = { record: 880, md: 640, sm: 480 };
-const WIDTH_TOKENS = { record: "--record-drawer-width", md: "--record-drawer-width-md", sm: "--record-drawer-width-sm" };
 const INTERACTIVE_TARGETS = 'a,button,input,textarea,select,[contenteditable="true"],[role="button"],[role="link"],[role="radio"],[role="checkbox"],[role="row"],[role="option"],[role="menuitem"],[role="tab"],[role="separator"]';
 // Composer Enter shortcuts send a draft; they must reach the editor before drawer expansion.
 const ownsEnter = (target: HTMLElement, modified: boolean) => !target.closest('[data-slot="editor-composer"][data-size="compact"]') && (modified || !target.closest(INTERACTIVE_TARGETS));
@@ -133,29 +131,12 @@ export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenC
   const [localExpanded, setLocalExpanded] = useState(false);
   if (!isOpen && localExpanded) setLocalExpanded(false);
   const expanded = expandedProp ?? localExpanded;
-  const [defaultWidth, setDefaultWidth] = useState(WIDTHS[size]);
   const opener = useRef<HTMLElement | null>(typeof document !== "undefined" && document.activeElement instanceof HTMLElement ? document.activeElement : null);
   const contentRef = useRef<HTMLDivElement>(null);
   const setExpanded = (next: boolean) => {
     if (expandedProp === undefined) setLocalExpanded(next);
     onExpandedChange?.(next);
   };
-
-  useEffect(() => {
-    if (embedded) return;
-    // Resolve the external CSS after layout; themes may change the initial width.
-    const frame = requestAnimationFrame(() => {
-    const token = getComputedStyle(document.documentElement).getPropertyValue(WIDTH_TOKENS[size]);
-    if (!token.trim()) { setDefaultWidth(WIDTHS[size]); return; }
-    const probe = document.createElement("div");
-    probe.style.cssText = `position:fixed;visibility:hidden;width:var(${WIDTH_TOKENS[size]})`;
-    document.body.append(probe);
-    const width = probe.getBoundingClientRect().width;
-    probe.remove();
-    setDefaultWidth(width > 0 ? width : WIDTHS[size]);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [size, embedded]);
 
   useLayoutEffect(() => {
     if (embedded) return;
@@ -200,7 +181,7 @@ export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenC
   });
 
   const content = (
-    <div ref={contentRef} data-slot="record-drawer" data-size={size} data-mode={mode} className="flex h-full min-h-0 flex-col bg-background-raised" onKeyDown={(event) => {
+    <div ref={contentRef} data-slot="record-drawer" data-size={size} data-mode={mode} className="flex min-h-0 flex-1 flex-col bg-background-raised" onKeyDown={(event) => {
       if (embedded || !contentRef.current?.contains(event.target as Node) || event.nativeEvent.isComposing) return;
       if (event.defaultPrevented) { event.stopPropagation(); return; }
       if (event.key === "Escape") {
@@ -230,7 +211,7 @@ export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenC
     </div>
   );
   return <RecordEditsContext.Provider value={{ ...edits, requestLeave, beginSubmission }}>
-    {embedded ? (isOpen ? content : null) : <Peek isOpen={isOpen} onOpenChange={(open) => { if (open) onOpenChange(true); else close(); }} onExitComplete={onExitComplete} aria-label={ariaLabel ?? (typeof title === "string" ? title : t("Record"))} widthCookie={`kit-record-${recordType}-width`} defaultWidth={defaultWidth} expanded={expanded} onExpandedChange={setExpanded}>{content}</Peek>}
+    {embedded ? (isOpen ? content : null) : <Peek isOpen={isOpen} onOpenChange={(open) => { if (open) onOpenChange(true); else close(); }} onExitComplete={onExitComplete} aria-label={ariaLabel ?? (typeof title === "string" ? title : t("Record"))} widthCookie={`kit-record-${recordType}-width`} size={size} expanded={expanded} onExpandedChange={setExpanded}>{content}</Peek>}
     <AlertDialog isOpen={leavePrompt !== null} onOpenChange={(open) => { if (!open && !keepLeavePrompt.current) { setLeavePrompt(null); leaving.current = false; } }} onCancel={() => { keepLeavePrompt.current = false; setLeavePrompt(null); leaving.current = false; }} title={leavePrompt?.submitting ? t("Action in progress") : t("Discard changes?")} description={leavePrompt?.submitting ? t("The action is still running. Leaving this record will not cancel it.") : t("Your changes couldn't be saved. Discard them to leave this record, or keep editing and try again.")} danger={!leavePrompt?.submitting} confirmLabel={leavePrompt?.submitting ? t("Leave anyway") : t("Discard")} cancelLabel={t("Keep editing")} onConfirm={async () => {
       if (!leavePrompt) return;
       keepLeavePrompt.current = false;

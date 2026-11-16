@@ -47,15 +47,15 @@ export function formatWorkDuration(ms: number): string {
 
 function StepIcon({ status }: { status: WorkStep["status"] }) {
   if (status === "running") return <Spinner size="sm" label="" />;
-  if (status === "error") return <AlertCircle aria-hidden className="size-3.5 text-warning" strokeWidth={1.5} />;
-  return <Check aria-hidden className="size-3.5 text-success" strokeWidth={1.5} />;
+  if (status === "error") return <AlertCircle aria-hidden className="size-(--size-step-3-5) text-warning" strokeWidth={1.5} />;
+  return <Check aria-hidden className="size-(--size-step-3-5) text-success" strokeWidth={1.5} />;
 }
 
 function StepList({ steps, id }: { steps: readonly WorkStep[]; id: string }) {
   return <ol id={id} data-slot="work-steps-list" className="flex flex-col gap-1 border-s border-border-subtle ps-3">
     {steps.map((step, index) => (
       <li key={index} data-status={step.status} className={cn("flex items-center gap-2 text-xs", step.status === "running" ? "text-foreground" : "text-foreground-tertiary")}>
-        <span className="flex size-3.5 shrink-0 items-center justify-center"><StepIcon status={step.status} /></span>
+        <span className="flex size-(--size-step-3-5) shrink-0 items-center justify-center"><StepIcon status={step.status} /></span>
         <span className="min-w-0 truncate" title={step.label}>{step.label}</span>
       </li>
     ))}
@@ -114,7 +114,7 @@ export function WorkSteps({
   const failed = steps.filter((step) => step.status === "error").length;
   return <div ref={ref} data-slot="work-steps" data-state="finished" className={cn("flex flex-col gap-1.5", className)} {...props}>
     <Button variant="ghost" size="xs" aria-expanded={open} aria-controls={open ? listId : undefined} onPress={() => setOpen((value) => !value)} className="ps-0 w-fit gap-1 text-foreground-tertiary">
-      <ChevronRight aria-hidden className={cn("size-3.5 transition-transform duration-(--duration-fast) motion-reduce:transition-none", open && "rotate-90")} strokeWidth={1.5} />
+      <ChevronRight aria-hidden className={cn("size-(--size-step-3-5) transition-transform duration-(--duration-fast) motion-reduce:transition-none", open && "rotate-90")} strokeWidth={1.5} />
       {summaryLabel({ duration, count: steps.length })}
       {failed > 0 ? <> <span className="text-warning">({notCompletedLabel(failed)})</span></> : null}
     </Button>

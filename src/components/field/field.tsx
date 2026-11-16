@@ -43,7 +43,7 @@ export const fieldControlVariants = cva(
     "hover:border-border-strong outline-none focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/35",
     "invalid:border-destructive invalid:focus-within:ring-destructive/25",
     "disabled:cursor-not-allowed disabled:opacity-50",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-4)",
   ],
   {
     variants: {

@@ -513,7 +513,7 @@
         "name": "record-preview",
         "type": "registry:ui",
         "title": "RecordPreview",
-        "description": "A read-only 320px record summary body for a HoverCard."
+        "description": "A read-only record summary body; its parent chooses the width."
       },
       {
         "name": "record-row",
@@ -579,7 +579,7 @@
         "name": "sidebar",
         "type": "registry:ui",
         "title": "Sidebar",
-        "description": "App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail."
+        "description": "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail."
       },
       {
         "name": "skeleton",
@@ -1234,7 +1234,7 @@
         {
           "path": "components/chat-thread.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/chat-thread\nimport { ChatThread, ChatBubble } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ChatThread messageIds={[\"m1\"]} className=\"h-72\">\n      <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"The preview is ready.\" status=\"read\" />\n    </ChatThread>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/chat-thread\nimport { ChatThread, ChatBubble } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ChatThread messageIds={[\"m1\"]} className=\"h-(--size-step-72)\">\n      <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"The preview is ready.\" status=\"read\" />\n    </ChatThread>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3067,7 +3067,7 @@
       "name": "record-preview",
       "type": "registry:ui",
       "title": "RecordPreview",
-      "description": "A read-only 320px record summary body for a HoverCard.",
+      "description": "A read-only record summary body; its parent chooses the width.",
       "dependencies": [
         "@revido-llc/kit"
       ],
@@ -3080,7 +3080,7 @@
         {
           "path": "components/record-preview.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-preview\nimport { RecordPreview } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-preview\nimport { RecordPreview } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <div className=\"w-(--popover-width-md)\"><RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} /></div>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3367,7 +3367,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.",
+      "description": "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.",
       "dependencies": [
         "@revido-llc/kit"
       ],
@@ -3874,7 +3874,7 @@
         {
           "path": "components/top-progress-bar.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/top-progress-bar\nimport { TopProgressBar } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <TopProgressBar active={isNavigating} />\n    // Next.js root layout:\n    <NextTopProgressBar />\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/top-progress-bar\nimport { TopProgressBar } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <div className=\"fixed inset-x-0 top-0 z-toast\"><TopProgressBar active={isNavigating} /></div>\n    // Next.js root layout:\n    <NextTopProgressBar />\n  );\n}\n"
         }
       ],
       "meta": {
@@ -3931,7 +3931,7 @@
         {
           "path": "components/view-toolbar.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/view-toolbar\nimport { ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ViewToolbar\n      aria-label=\"Deal filters\"\n      filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}\n      display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}\n    >\n      <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} className=\"min-w-32 flex-1 basis-48 sm:max-w-sm\" />\n      <FilterButton fields={fields} value={filters} onChange={setFilters} />\n    </ViewToolbar>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/view-toolbar\nimport { ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ViewToolbar\n      aria-label=\"Deal filters\"\n      filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}\n      display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}\n    >\n      <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} className=\"min-w-(--size-step-32) flex-1 basis-48 sm:max-w-sm\" />\n      <FilterButton fields={fields} value={filters} onChange={setFilters} />\n    </ViewToolbar>\n  );\n}\n"
         }
       ],
       "meta": {

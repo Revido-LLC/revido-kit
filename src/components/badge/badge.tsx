@@ -43,13 +43,13 @@ const badgeBase = cva(
     // a border colour through className, as with the old shadcn Badge.
     "inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-pill border border-transparent font-medium",
     "transition-colors duration-(--duration-fast) ease-standard",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-3)",
   ],
   {
     variants: {
       size: {
-        sm: "h-5 px-1.5 text-2xs",
-        md: "h-6 px-2 text-xs",
+        sm: "h-(--size-step-5) px-1.5 text-2xs",
+        md: "h-(--size-step-6) px-2 text-xs",
       },
     },
     defaultVariants: { size: "md" },
@@ -111,7 +111,7 @@ export function Badge({ className, variant, tone, size, children, ref, ...props 
       {...props}
     >
       {resolved.variant === "dot" && (
-        <span aria-hidden data-slot="badge-dot" className={cn("size-1.5 shrink-0 rounded-pill", DOT[resolved.tone])} />
+        <span aria-hidden data-slot="badge-dot" className={cn("size-(--size-step-1-5) shrink-0 rounded-pill", DOT[resolved.tone])} />
       )}
       {children}
     </span>

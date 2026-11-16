@@ -140,7 +140,7 @@ export function Disclosure({
                   "hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35",
                 )}
               >
-                <ChevronDown aria-hidden className={cn("shrink-0 -rotate-90 transition-transform duration-(--duration-base) ease-standard group-data-[expanded]/disclosure:rotate-0 motion-reduce:transition-none", compact ? "size-3.5" : "size-4")} />
+                <ChevronDown aria-hidden className={cn("shrink-0 -rotate-90 transition-transform duration-(--duration-base) ease-standard group-data-[expanded]/disclosure:rotate-0 motion-reduce:transition-none", compact ? "size-(--size-step-3-5)" : "size-(--size-step-4)")} />
                 <span className="text-start whitespace-normal">{title}</span>
                 {count !== undefined ? <Badge size="sm" tone="neutral" aria-label={t("{count} items", { count })} className="tabular-nums">{count}</Badge> : null}
               </AriaButton>

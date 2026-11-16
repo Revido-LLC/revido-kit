@@ -77,7 +77,7 @@ export function RecordList({ refs, results, onOpen, density = "compact", label, 
     targets[Math.min(targets.length - 1, Math.max(0, index + (event.key === "ArrowDown" ? 1 : -1)))]?.focus();
   };
 
-  if (!current && !failed) return <div aria-busy="true" data-slot="record-list" className={className}>{refs.map((ref) => <div key={recordKey(ref)} data-slot="record-row-skeleton" className="min-h-11 flex flex-col gap-1.5 px-3 py-2"><div className="h-4 w-3/4 animate-pulse rounded-control bg-background-hover" /><div className="h-3 w-1/2 animate-pulse rounded-control bg-background-hover" /></div>)}</div>;
+  if (!current && !failed) return <div aria-busy="true" data-slot="record-list" className={className}>{refs.map((ref) => <div key={recordKey(ref)} data-slot="record-row-skeleton" className="min-h-(--size-step-11) flex flex-col gap-1.5 px-3 py-2"><div className="h-(--size-step-4) w-3/4 animate-pulse rounded-control bg-background-hover" /><div className="h-(--size-step-3) w-1/2 animate-pulse rounded-control bg-background-hover" /></div>)}</div>;
   if (failed) return <div data-slot="record-list-error" role="status"><span>{t(refs.length === 1 ? "Couldn't load this record" : "Couldn't load these records")}</span><Button variant="ghost" onPress={() => void retry(false)} disabled={retrying}>{retrying ? t("Retrying…") : t("Retry")}</Button></div>;
 
   const values = current ?? [];
@@ -93,7 +93,7 @@ export function RecordList({ refs, results, onOpen, density = "compact", label, 
     <div role="list" aria-label={label ?? (available === 1 ? t("1 record") : t("{count} records", { count: available }))} className="flex flex-col" onKeyDown={onArrow} onFocusCapture={(event) => { const item = event.target.closest<HTMLElement>("[data-record-index]"); if (item) focusIndex.current = Number(item.dataset.recordIndex); }}>
       {visible.map(({ result, index }, position) => {
         if (!result || result.status === "error") return null;
-        if (result.status === "unavailable") return <div role="listitem" key={index} data-record-index={index} data-unavailable-index={index} data-record-new={position === 10 || undefined} tabIndex={0} className="min-h-11 px-3 py-2 text-xs text-foreground-secondary">{t("This record isn't available to you")}</div>;
+        if (result.status === "unavailable") return <div role="listitem" key={index} data-record-index={index} data-unavailable-index={index} data-record-new={position === 10 || undefined} tabIndex={0} className="min-h-(--size-step-11) px-3 py-2 text-xs text-foreground-secondary">{t("This record isn't available to you")}</div>;
         const row = refs.length === 1
           ? <RecordCard summary={result.summary} density={density} onOpen={onOpen} />
           : <RecordRow summary={result.summary} density={density} onOpen={onOpen} />;

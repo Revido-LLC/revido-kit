@@ -18,8 +18,8 @@ export interface PropertyValueProps {
  */
 export function PropertyValue({ children, icon, leading, unit }: PropertyValueProps) {
   return (
-    <span data-slot="property-value" className="inline-flex min-h-control-compact max-w-full min-w-0 items-center gap-1.5 rounded-control bg-transparent px-2 py-1.5 text-xs leading-4 hover:bg-background-hover tabular-nums text-foreground-secondary">
-      {leading ? <OptionLeadingContent leading={leading} /> : icon ? <span aria-hidden className="flex size-4 shrink-0 items-center justify-center text-foreground-tertiary [&_svg]:size-4">{icon}</span> : null}
+    <span data-slot="property-value" className="inline-flex min-w-0 items-center gap-1.5 rounded-control bg-transparent px-2 py-1.5 text-xs leading-4 hover:bg-background-hover tabular-nums text-foreground-secondary">
+      {leading ? <OptionLeadingContent leading={leading} /> : icon ? <span aria-hidden className="flex size-(--size-step-4) shrink-0 items-center justify-center text-foreground-tertiary [&_svg]:size-(--size-step-4)">{icon}</span> : null}
       <span className="min-w-0 break-words whitespace-normal">{children}</span>{unit ? <> <span className="shrink-0 text-foreground-tertiary">{unit}</span></> : null}
     </span>
   );

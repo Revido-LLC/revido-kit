@@ -19,7 +19,7 @@ export const buttonVariants = cva(
     "transition-[background-color,border-color,color,box-shadow] duration-(--duration-fast) ease-standard",
     "outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-4)",
     "cursor-pointer select-none",
   ],
   {
@@ -34,14 +34,14 @@ export const buttonVariants = cva(
         link: "h-auto rounded-none px-0 text-primary-text underline-offset-4 hover:underline",
       },
       size: {
-        xs: "h-6 px-2.5 text-xs",
+        xs: "h-(--size-step-6) px-2.5 text-xs",
         sm: "h-control-compact px-3 text-xs",
         md: "h-control px-3.5 text-body",
-        lg: "h-9 px-4 text-sm",
-        "icon-xs": "size-6",
+        lg: "h-(--size-step-9) px-4 text-sm",
+        "icon-xs": "size-(--size-step-6)",
         "icon-sm": "size-control-compact",
         icon: "size-control",
-        "icon-lg": "size-9",
+        "icon-lg": "size-(--size-step-9)",
       },
     },
     compoundVariants: [

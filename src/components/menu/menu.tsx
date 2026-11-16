@@ -27,7 +27,16 @@ import { OptionItemContent } from "../option/option-item-content";
 import type { OptionLeading } from "../option/option";
 import { kitLayerStyle, popoverSurface, useModalPortalContainer } from "../../lib/overlay";
 
-const menuListClass = "max-h-[inherit] min-w-45 overflow-auto py-1 outline-none";
+const menuListClass = "max-h-[inherit] min-w-(--menu-min-width) overflow-auto py-1 outline-none";
+const MENU_WIDTHS = {
+  auto: "max-w-(--popover-width-lg)",
+  xs: "w-(--popover-width-xs) max-w-(--popover-viewport-max)",
+  compact: "w-(--popover-width-compact) max-w-(--popover-viewport-max)",
+  sm: "w-(--popover-width-sm) max-w-(--popover-viewport-max)",
+  md: "w-(--popover-width-md) max-w-(--popover-viewport-max)",
+  lg: "w-(--popover-width-lg) max-w-(--popover-viewport-max)",
+  xl: "w-(--popover-width-xl) max-w-(--popover-viewport-max)",
+} as const;
 
 /* ------------------------------------------------------------------------- */
 /* Trigger                                                                    */
@@ -58,6 +67,8 @@ export function SubmenuTrigger(props: SubmenuTriggerProps) {
 /* ------------------------------------------------------------------------- */
 
 export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps<T>, "className"> {
+  /** Width from Kit layout tokens; auto follows content. */
+  size?: keyof typeof MENU_WIDTHS;
   /** Anchor for a custom trigger, such as the overflow segment in a TabList. */
   triggerRef?: PopoverProps["triggerRef"];
   /** Controlled visibility when using a custom trigger instead of MenuTrigger. */
@@ -82,7 +93,7 @@ export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps
  * `ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for
  * navigation lists (use links).
  */
-export function Menu<T extends object>({ placement, offset, className, triggerRef, isOpen, onOpenChange, ...props }: MenuProps<T>) {
+export function Menu<T extends object>({ placement, offset, size = "auto", className, triggerRef, isOpen, onOpenChange, ...props }: MenuProps<T>) {
   const portalContainer = useModalPortalContainer();
   // A SubmenuTrigger supplies its own placement ("end top") through the
   // popover context; explicit props would override it and stack the submenu
@@ -97,7 +108,7 @@ export function Menu<T extends object>({ placement, offset, className, triggerRe
       placement={placement ?? (isSubmenu ? undefined : "bottom start")}
       offset={offset ?? (isSubmenu ? undefined : 6)}
       data-slot="menu-popover"
-      className={cn(popoverSurface, className)}
+      className={cn(popoverSurface, MENU_WIDTHS[size], className)}
       style={kitLayerStyle}
     >
       <AriaMenu data-slot="menu" className={menuListClass} {...props} />
@@ -151,7 +162,7 @@ export function MenuItem<T extends object>({
         "text-body text-foreground outline-none",
         "hover:bg-background-hover focus:bg-background-hover open:bg-background-hover",
         "disabled:cursor-not-allowed disabled:text-foreground-quaternary",
-        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-4)",
         tone === "danger" && "text-destructive hover:bg-destructive-subtle focus:bg-destructive-subtle",
         className,
       )}

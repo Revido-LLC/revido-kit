@@ -17,6 +17,8 @@ export interface TooltipProps {
   content: ReactNode;
   /** Keyboard shortcut rendered as keys after the label, e.g. `["⌘", "K"]` or `"E"`. */
   shortcut?: string | string[];
+  /** Maximum width from Kit layout tokens. */
+  size?: "compact" | "wide";
   /** Default `top`. */
   placement?: AriaTooltipProps["placement"];
   /** Shift the tooltip along the trigger's cross axis, in CSS pixels. */
@@ -45,6 +47,7 @@ export function Tooltip({
   children,
   content,
   shortcut,
+  size = "compact",
   placement = "top",
   crossOffset,
   delay = 500,
@@ -76,7 +79,8 @@ export function Tooltip({
         data-slot="tooltip"
         style={kitLayerStyle}
         className={cn(
-          "z-tooltip flex max-w-64 items-center gap-1.5 rounded-sm bg-foreground px-2 py-1 text-xs text-background",
+          "z-tooltip flex items-center gap-1.5 rounded-sm bg-foreground px-2 py-1 text-xs text-background",
+          size === "compact" ? "max-w-(--popover-width-xs)" : "max-w-(--popover-width-lg)",
           "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
           "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",
           "duration-(--duration-fast) ease-standard motion-reduce:animate-none",
@@ -90,7 +94,7 @@ export function Tooltip({
               <span
                 // Keys can repeat (e.g. "G G"), so the index is part of the key.
                 key={`${key}-${index}`}
-                className="inline-flex h-4 min-w-4 items-center justify-center rounded-sm bg-background/15 px-1 text-2xs font-medium"
+                className="inline-flex h-(--size-step-4) min-w-(--size-step-4) items-center justify-center rounded-sm bg-background/15 px-1 text-2xs font-medium"
               >
                 {key}
               </span>

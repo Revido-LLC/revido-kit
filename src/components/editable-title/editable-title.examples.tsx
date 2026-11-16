@@ -7,7 +7,7 @@ import { EditableTitle } from "./editable-title";
 function ClickToEditDemo() {
   const [value, setValue] = useState("Ship linear-grade peek");
   return (
-    <div className="w-80">
+    <div className="w-(--size-step-80)">
       <EditableTitle mode="clickToEdit" value={value} onChange={setValue} placeholder="Task name…" />
     </div>
   );
@@ -16,7 +16,7 @@ function ClickToEditDemo() {
 function AlwaysInputDemo() {
   const [value, setValue] = useState("");
   return (
-    <div className="w-80">
+    <div className="w-(--size-step-80)">
       <EditableTitle mode="input" value={value} onChange={setValue} placeholder="New deal name…" autoFocus />
     </div>
   );
@@ -25,7 +25,7 @@ function AlwaysInputDemo() {
 function CompactHeaderDemo() {
   const [value, setValue] = useState("[Synthetic demo] Private REV-104 estimate investigation");
   return (
-    <div className="w-64">
+    <div className="w-(--size-step-64)">
       <EditableTitle mode="input" size="compact" maxRows={2} truncate value={value} onChange={setValue} aria-label="Record name" />
     </div>
   );
@@ -65,7 +65,7 @@ export const { meta, examples } = defineExamples(
     playground: ({ mode }) => {
       const [value, setValue] = useState("Acme rollout");
       return (
-        <div className="w-80">
+        <div className="w-(--size-step-80)">
           <EditableTitle
             mode={mode as "clickToEdit" | "input"}
             value={value}

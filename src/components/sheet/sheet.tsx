@@ -48,6 +48,7 @@ const SIDES = {
 } as const;
 
 const WIDTHS = {
+  xs: "w-(--drawer-width-xs)",
   sm: "w-(--drawer-width-sm)",
   md: "w-(--drawer-width-md)",
   lg: "w-(--drawer-width-lg)",
@@ -150,7 +151,7 @@ export function Sheet({
         ref={modal ? markModal : undefined}
         data-slot="sheet"
         data-side={side}
-        className="flex h-full min-h-0 flex-col justify-between outline-none"
+        className="flex min-h-0 flex-1 flex-col justify-between outline-none"
       >
         {(opts) => <>
           {side === "bottom" ? <SheetGrabber onSwipeDown={requestSwipeClose} /> : null}
@@ -243,12 +244,12 @@ function SheetGrabber({ onSwipeDown }: { onSwipeDown: () => void }) {
     <div
       data-slot="sheet-grabber"
       aria-hidden="true"
-      className="flex h-7 shrink-0 touch-none items-center justify-center"
+      className="flex h-(--size-step-7) shrink-0 touch-none items-center justify-center"
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onPointerCancel={() => { start.current = null; }}
     >
-      <span className="h-1 w-9 rounded-full bg-foreground-tertiary" />
+      <span className="h-(--size-step-1) w-(--size-step-9) rounded-full bg-foreground-tertiary" />
     </div>
   );
 }

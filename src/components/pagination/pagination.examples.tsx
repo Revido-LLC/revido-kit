@@ -8,12 +8,12 @@ import { CursorPagination } from "./cursor-pagination";
 function PaginationDemo({ total, pageSize: initialSize, pageSizeOptions, compact = false }: { total: number; pageSize: number; pageSizeOptions: boolean; compact?: boolean }) {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(initialSize);
-  return <div className="w-144 max-w-full"><Pagination total={total} itemLabel="tasks" page={page} onPageChange={setPage} pageSize={pageSize} onPageSizeChange={setPageSize} pageSizeOptions={pageSizeOptions ? [10, 25, 50] : undefined} compact={compact} /></div>;
+  return <div className="w-(--size-step-144) max-w-full"><Pagination total={total} itemLabel="tasks" page={page} onPageChange={setPage} pageSize={pageSize} onPageSizeChange={setPageSize} pageSizeOptions={pageSizeOptions ? [10, 25, 50] : undefined} compact={compact} /></div>;
 }
 
 export const { meta, examples } = defineExamples(
   {
-    preview: () => <div className="w-72 max-w-full"><Pagination total={30} compact itemLabel="tasks" /></div>,
+    preview: () => <div className="w-(--size-step-72) max-w-full"><Pagination total={30} compact itemLabel="tasks" /></div>,
     component: "Pagination",
     category: "navigation",
     status: "stable",
@@ -42,7 +42,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Compact",
-      render: () => <div className="w-144 max-w-full"><Pagination total={50} defaultPage={2} compact itemLabel="tasks" /></div>,
+      render: () => <div className="w-(--size-step-144) max-w-full"><Pagination total={50} defaultPage={2} compact itemLabel="tasks" /></div>,
       code: '<Pagination total={50} defaultPage={2} compact itemLabel="tasks" />',
     },
     {
@@ -65,7 +65,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Cursor windows",
       description: "Only the application knows cursor availability; no page count is inferred. Pending disables both controls.",
-      render: () => <div className="flex w-144 max-w-full flex-col gap-4"><CursorPagination hasPrevious={false} hasNext onPrevious={() => {}} onNext={() => {}} summary="20 gaps in this window" /><CursorPagination hasPrevious hasNext isPending onPrevious={() => {}} onNext={() => {}} summary="Loading the next window…" /></div>,
+      render: () => <div className="flex w-(--size-step-144) max-w-full flex-col gap-4"><CursorPagination hasPrevious={false} hasNext onPrevious={() => {}} onNext={() => {}} summary="20 gaps in this window" /><CursorPagination hasPrevious hasNext isPending onPrevious={() => {}} onNext={() => {}} summary="Loading the next window…" /></div>,
       code: '<CursorPagination hasPrevious={history.length > 0} hasNext={result.hasMore} onPrevious={loadPrevious} onNext={loadNext} isPending={pending} summary={`${rows.length} gaps in this window`} previousLabel="Previous gaps" nextLabel="Next gaps" />',
     },
   ],
@@ -73,10 +73,10 @@ export const { meta, examples } = defineExamples(
 
 function SelectionDemo() {
   const [selectedCount, setSelectedCount] = useState(3);
-  return <div className="w-144 max-w-full"><Pagination total={50} selectedCount={selectedCount} onClearSelection={() => setSelectedCount(0)} /></div>;
+  return <div className="w-(--size-step-144) max-w-full"><Pagination total={50} selectedCount={selectedCount} onClearSelection={() => setSelectedCount(0)} /></div>;
 }
 
 function AtomicPaginationDemo() {
   const [pagination, setPagination] = useState({ page: 3, pageSize: 10 });
-  return <div className="w-144 max-w-full"><Pagination total={100} {...pagination} onPaginationChange={setPagination} pageSizeOptions={[10, 25, 50]} /></div>;
+  return <div className="w-(--size-step-144) max-w-full"><Pagination total={100} {...pagination} onPaginationChange={setPagination} pageSizeOptions={[10, 25, 50]} /></div>;
 }

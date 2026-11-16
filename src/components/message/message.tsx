@@ -126,7 +126,7 @@ function hasBody(node: ReactNode): boolean {
 function MessageMeta({ time, actions, align = "start", author, origin, model, touchOpen }: { time: ReactNode; actions?: ReactNode; align?: "start" | "end"; author?: string; origin?: ReactNode; model?: string; touchOpen: boolean }) {
   return <div data-slot="message-meta" data-floating="true" data-touch-open={touchOpen || undefined} role="group" aria-label="Message actions" className={cn(
   // position-exception: message actions and focus ring float over content
-  "pointer-events-none absolute bottom-0 z-raised flex min-h-7 max-w-full translate-y-[calc(100%+0.25rem)] items-center gap-1 rounded-control border border-border-subtle bg-popover px-1 text-xs text-foreground-tertiary shadow-popover opacity-0 transition-opacity duration-(--duration-fast) pointer-fine:group-hover/message:pointer-events-auto pointer-fine:group-hover/message:opacity-100 group-focus-within/message:pointer-events-auto group-focus-within/message:opacity-100 motion-reduce:transition-none", align === "end" ? "end-0" : "start-0", touchOpen && "pointer-coarse:pointer-events-auto pointer-coarse:opacity-100")}>
+  "pointer-events-none absolute bottom-0 z-raised flex min-h-(--size-step-7) max-w-full translate-y-[calc(100%+0.25rem)] items-center gap-1 rounded-control border border-border-subtle bg-popover px-1 text-xs text-foreground-tertiary shadow-popover opacity-0 transition-opacity duration-(--duration-fast) pointer-fine:group-hover/message:pointer-events-auto pointer-fine:group-hover/message:opacity-100 group-focus-within/message:pointer-events-auto group-focus-within/message:opacity-100 motion-reduce:transition-none", align === "end" ? "end-0" : "start-0", touchOpen && "pointer-coarse:pointer-events-auto pointer-coarse:opacity-100")}>
     {origin != null ? <span data-slot="message-origin">{origin}</span> : null}
     {time}
     {model ? <span data-slot="message-model">{model}</span> : null}
@@ -150,12 +150,12 @@ export function MessageMark({ icon, tone = "neutral", busy = false, inline = fal
   icon ??= tone === "brand" ? RevIcon : Sparkles;
   const Icon = typeof icon === "string" ? Object.hasOwn(iconRegistry, icon) ? iconRegistry[icon] : undefined : icon;
   return (
-    <span ref={ref} aria-hidden data-slot="message-mark" data-tone={tone} data-busy={busy || undefined} className={cn("relative flex shrink-0 items-center justify-center rounded-pill", inline ? "size-5" : "size-7", tone === "brand" ? "bg-primary-subtle text-primary-text" : "bg-secondary text-secondary-foreground", className)} {...props}>
+    <span ref={ref} aria-hidden data-slot="message-mark" data-tone={tone} data-busy={busy || undefined} className={cn("relative flex shrink-0 items-center justify-center rounded-pill", inline ? "size-(--size-step-5)" : "size-(--size-step-7)", tone === "brand" ? "bg-primary-subtle text-primary-text" : "bg-secondary text-secondary-foreground", className)} {...props}>
       {busy ? <span data-slot="message-mark-ring" className={
         // position-exception: message actions and focus ring float over content
         "animate-mark-breathe absolute inset-0 rounded-pill ring-2 ring-primary/40"
       } /> : null}
-      {Icon ? <Icon className={inline ? "size-3" : "size-3.5"} strokeWidth={1.5} /> : null}
+      {Icon ? <Icon className={inline ? "size-(--size-step-3)" : "size-(--size-step-3-5)"} strokeWidth={1.5} /> : null}
     </span>
   );
 }
@@ -303,7 +303,7 @@ export function Message({
   if (from === "user") {
     return (
       <article ref={articleRef} data-slot="message" data-from="user" data-status={status} aria-label={namedTime} className={cn("group/message relative flex min-w-0 justify-end rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring/35", className)} {...props} tabIndex={props.tabIndex ?? (canShowToolbar ? 0 : undefined)} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={(event) => { props.onPointerCancel?.(event); touchStart.current = null; }}>
-        <div className="relative flex min-w-0 max-w-[85%] flex-col items-end gap-1.5">
+        <div className="relative flex min-w-0 max-w-(--chat-bubble-max-width) flex-col items-end gap-1.5">
           {hasBody(children) ? <div data-slot="message-bubble" className="min-w-0 max-w-full rounded-card border border-border-subtle bg-muted px-3 py-2 text-foreground">
             <div data-slot="message-body" className="flex min-w-0 flex-col gap-3 text-body leading-relaxed">{children}</div>
           </div> : null}
@@ -317,7 +317,7 @@ export function Message({
   return (
     <article ref={articleRef} data-slot="message" data-from="assistant" data-status={status} aria-label={namedTime} aria-busy={status === "streaming" || undefined} className={cn("group/message relative flex min-w-0 items-start gap-3 rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring/35", className)} {...props} tabIndex={props.tabIndex ?? (canShowToolbar ? 0 : undefined)} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={(event) => { props.onPointerCancel?.(event); touchStart.current = null; }}>
       {identity === "shown" && avatar !== null ? (
-        <span data-slot="message-avatar" className={cn("hidden h-8 shrink-0 items-center md:flex", continued && "invisible")}>
+        <span data-slot="message-avatar" className={cn("hidden h-(--size-step-8) shrink-0 items-center md:flex", continued && "invisible")}>
           {avatar ?? <MessageMark />}
         </span>
       ) : null}
@@ -332,11 +332,11 @@ export function Message({
         {files}
         {status === "cancelled" ? (
           <p role="status" data-slot="message-status" className="flex items-center gap-1.5 text-xs text-foreground-tertiary">
-            <Ban aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />{cancelledLabel}
+            <Ban aria-hidden className="size-(--size-step-3-5) shrink-0" strokeWidth={1.5} />{cancelledLabel}
           </p>
         ) : status === "failed" ? (
           <p role="status" data-slot="message-status" className="flex items-center gap-1.5 text-xs text-warning">
-            <AlertTriangle aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />{failedLabel}
+            <AlertTriangle aria-hidden className="size-(--size-step-3-5) shrink-0" strokeWidth={1.5} />{failedLabel}
           </p>
         ) : null}
         {canShowToolbar ? <MessageMeta time={time} origin={identity === "hidden" ? origin : undefined} model={model} touchOpen={touchOpen} actions={canCopy || actions != null ? <>{canCopy ? <MessageCopyControl action={copyAction} /> : null}{actions}</> : null} /> : null}

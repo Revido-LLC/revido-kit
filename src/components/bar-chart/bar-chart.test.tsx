@@ -21,7 +21,7 @@ describe("BarChart", () => {
     const bars = container.querySelectorAll<HTMLElement>('[data-slot="bar-chart-bar"]');
     const dimension = orientation === "vertical" ? "height" : "width";
     expect(Array.from(bars, (bar) => bar.style[dimension])).toEqual(["50%", "100%", "0%", "25%"]);
-    expect(bars[0]).toHaveClass(orientation === "vertical" ? "max-w-8" : "h-3");
+    expect(bars[0]).toHaveClass(orientation === "vertical" ? "max-w-(--size-step-8)" : "h-(--size-step-3)");
     expect(bars[0]).toHaveClass(orientation === "vertical" ? "rounded-t-sm" : "rounded-r-sm");
     expect(container.querySelector('[data-slot="bar-chart-baseline"]')).toBeInTheDocument();
     expect(container.querySelectorAll('[data-slot="bar-chart-gridline"]')).toHaveLength(4);
@@ -55,7 +55,7 @@ describe("BarChart", () => {
     vi.useFakeTimers();
     render(<BarChart data={data} aria-label="Velocity" />);
     const target = screen.getByRole("button", { name: "Sprint 4: 5" });
-    expect(target).toHaveClass("h-full", "min-w-8");
+    expect(target).toHaveClass("h-full", "min-w-(--size-step-8)");
     fireEvent.pointerMove(target, { pointerType: "mouse" });
     fireEvent.pointerEnter(target, { pointerType: "mouse" });
     fireEvent.mouseEnter(target);

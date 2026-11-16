@@ -32,7 +32,7 @@ export interface ColorPickerProps {
 }
 
 const thumbStyles = cn(
-  "size-4 rounded-pill border-2 border-background-raised shadow-card",
+  "size-(--size-step-4) rounded-pill border-2 border-background-raised shadow-card",
   "outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
 );
 
@@ -70,20 +70,20 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
           >
             <ColorSwatch aria-hidden className="size-full" />
           </Button>
-          <Popover aria-label={ariaLabel} className="w-64">
+          <Popover aria-label={ariaLabel} size="xs">
             <div className="flex flex-col gap-3">
               <ColorArea
                 aria-label={t("Saturation and brightness")}
                 colorSpace="hsb"
                 xChannel="saturation"
                 yChannel="brightness"
-                className="relative h-40 w-full touch-none rounded-control border border-input"
+                className="relative h-(--size-step-40) w-full touch-none rounded-control border border-input"
               >
                 <ColorThumb className={thumbStyles} />
               </ColorArea>
               <ColorSlider colorSpace="hsb" channel="hue" className="flex flex-col gap-2">
                 <Label>{t("Hue")}</Label>
-                <SliderTrack className="relative h-4 w-full rounded-pill border border-input">
+                <SliderTrack className="relative h-(--size-step-4) w-full rounded-pill border border-input">
                   <ColorThumb className={cn(thumbStyles, "top-1/2")} />
                 </SliderTrack>
               </ColorSlider>
@@ -98,7 +98,7 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
                       key={preset}
                       color={preset}
                       aria-label={t("Use {color}", { color: preset })}
-                      className="size-6 cursor-pointer rounded-control border border-input p-0.5 outline-none selected:border-ring selected:ring-2 selected:ring-ring/35 focus-visible:ring-3 focus-visible:ring-ring/35"
+                      className="size-(--size-step-6) cursor-pointer rounded-control border border-input p-0.5 outline-none selected:border-ring selected:ring-2 selected:ring-ring/35 focus-visible:ring-3 focus-visible:ring-ring/35"
                     >
                       <ColorSwatch className="size-full rounded-control" />
                     </ColorSwatchPickerItem>

@@ -295,7 +295,7 @@ describe("Page", () => {
         <Tabs defaultSelectedKey="issues" className="overflow-hidden">
           <TabList aria-label="Sections"><Tab id="issues">Issues</Tab></TabList>
           <TabPanel id="issues" className="overflow-hidden">
-            <Page bleed data-testid="nested-board"><div className="w-96">Wide board</div></Page>
+            <Page bleed data-testid="nested-board"><div className="w-(--size-step-96)">Wide board</div></Page>
           </TabPanel>
         </Tabs>
       </Page></PageContent>,
@@ -334,11 +334,12 @@ describe("Page", () => {
     const { rerender, container } = render(<Page>x</Page>);
     const page = container.querySelector('[data-slot="page"]')!;
     expect(page).toHaveAttribute("data-width", "full");
-    expect(page.className).toContain("gap-4");
+    expect(page.querySelector('[data-slot="page-body"]')).toHaveClass("gap-4");
     expect(page).not.toHaveAttribute("data-bleed");
     expect(page).not.toHaveClass("p-4", "p-6");
     rerender(<Page width="narrow">x</Page>);
-    expect(container.querySelector('[data-slot="page"]')!.className).toContain("max-w-3xl");
+    expect(page).not.toHaveClass("max-w-3xl");
+    expect(page.querySelector('[data-slot="page-body"]')).toHaveClass("max-w-3xl", "self-center");
   });
 
   it("keeps the page padding and lets only edge surfaces break out of it", () => {
@@ -356,10 +357,12 @@ describe("Page", () => {
     );
     const page = container.querySelector('[data-slot="page"]')!;
     expect(page).toHaveAttribute("data-bleed", "true");
-    expect(page).toHaveClass("h-full", "min-h-0", "flex-1");
+    expect(page).toHaveClass("min-h-0", "flex-1");
+    expect(page).not.toHaveClass("h-full");
     // One padding, owned by PageContent: the page does not cancel it and adds no per-child spacing.
     expect(container.querySelector('[data-slot="page-content"]')).toHaveClass("p-4", "md:p-6");
-    expect(page).toHaveClass("flex", "gap-4");
+    expect(page).toHaveClass("flex");
+    expect(page.querySelector('[data-slot="page-body"]')).toHaveClass("gap-4");
     for (const el of [screen.getByTestId("custom-stats"), screen.getByRole("region", { name: "Members" })]) {
       expect(el.className).toBe("");
     }
@@ -385,7 +388,7 @@ describe("Page", () => {
   it("keeps narrow documents inset even if bleed is requested", () => {
     const { container } = render(<Page width="narrow" bleed>Document</Page>);
     const page = container.querySelector('[data-slot="page"]')!;
-    expect(page).toHaveClass("self-center", "max-w-3xl");
+    expect(page.querySelector('[data-slot="page-body"]')).toHaveClass("self-center", "max-w-3xl");
     expect(page).not.toHaveAttribute("data-bleed");
   });
 });

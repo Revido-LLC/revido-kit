@@ -40,8 +40,8 @@ describe("SplitButton", () => {
     expect(group).toHaveClass("inline-flex", "rounded-pill", "gap-0", "self-start");
     expect(primary.parentElement).toBe(group);
     expect(trigger.parentElement).toBe(group);
-    expect(primary).toHaveClass("rounded-r-none", "h-full");
-    expect(trigger).toHaveClass("rounded-l-none", "border-l", "border-primary-foreground/20", "h-full");
+    expect(primary).toHaveClass("rounded-e-none", "h-full");
+    expect(trigger).toHaveClass("rounded-s-none", "border-s", "border-primary-foreground/20", "h-full");
     expect(primary.tabIndex).toBe(0);
     expect(trigger.tabIndex).toBe(0);
     expect(primary.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
@@ -81,7 +81,7 @@ describe("SplitButton", () => {
     expect(template).toHaveTextContent("⌘S");
     expect(template.querySelector("svg")).toBeInTheDocument();
     expect(template.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
-    expect(template.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(template.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
     expect(template.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "icon");
     expect(template.querySelector('[data-slot="option-description"]')).toHaveTextContent("Reuse these fields.");
     expect(template.querySelector('[data-slot="option-shortcut"]')).toHaveTextContent("⌘S");
@@ -222,10 +222,10 @@ describe("SplitButton", () => {
   });
 
   it.each([
-    ["xs", "h-6", "text-xs", "size-6"],
+    ["xs", "h-(--size-step-6)", "text-xs", "size-(--size-step-6)"],
     ["sm", "h-control-compact", "text-xs", "size-control-compact"],
     ["md", "h-control", "text-body", "size-control"],
-    ["lg", "h-9", "text-sm", "size-9"],
+    ["lg", "h-(--size-step-9)", "text-sm", "size-(--size-step-9)"],
   ] as const)("uses Button's %s size on the shared shape and its two segments", (size, height, textSize, triggerSize) => {
     render(<SplitButton label="Save" size={size}><MenuItem>Save and close</MenuItem></SplitButton>);
     expect(screen.getByRole("group")).toHaveClass(height, textSize);

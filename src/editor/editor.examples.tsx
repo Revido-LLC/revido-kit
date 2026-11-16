@@ -77,7 +77,7 @@ const docsSource: ReferenceSource = {
   label: "Docs",
   icon: <FileText aria-hidden />,
   search: searchFixture(docs),
-  renderChip: (item) => <><FileText aria-hidden className="size-3" />{item.label}</>,
+  renderChip: (item) => <><FileText aria-hidden className="size-(--size-step-3)" />{item.label}</>,
   href: (item) => `/docs/${item.id}`,
 };
 const issuesSource: ReferenceSource = {
@@ -87,7 +87,7 @@ const issuesSource: ReferenceSource = {
   search: searchFixture(issues),
   renderItem: (item) => (
     <span className="flex min-w-0 flex-col">
-      <span className="flex items-center gap-2"><CircleDot aria-hidden className="size-4" />{item.label}</span>
+      <span className="flex items-center gap-2"><CircleDot aria-hidden className="size-(--size-step-4)" />{item.label}</span>
       <span className="text-xs text-foreground-tertiary">{item.description}</span>
     </span>
   ),
@@ -99,7 +99,7 @@ const projectsSource: ReferenceSource = {
   label: "Projects",
   icon: <FolderKanban aria-hidden />,
   search: searchFixture(projects),
-  renderChip: (item) => <><FolderKanban aria-hidden className="size-3" />{item.label}</>,
+  renderChip: (item) => <><FolderKanban aria-hidden className="size-(--size-step-3)" />{item.label}</>,
   href: (item) => `/projects/${item.id}`,
 };
 const allSources = [usersSource, docsSource, issuesSource, projectsSource];
@@ -213,7 +213,7 @@ function CommentExample({ compact = false, label = "Comment", initialDraft = "",
         footer={{
           left: (
             <span className="flex items-center gap-1 text-xs text-foreground-tertiary">
-              <Lock aria-hidden className="size-3" />
+              <Lock aria-hidden className="size-(--size-step-3)" />
               Internal only
             </span>
           ),

@@ -93,7 +93,7 @@ describe("Sidebar", () => {
     const item = screen.getByRole("button", { name: /Portal access overview/ });
     expect(item).toHaveAttribute("aria-disabled", "true");
     expect(item).toHaveAccessibleDescription("Preview paused");
-    expect(item).toHaveClass("pointer-coarse:min-h-11");
+    expect(item).toHaveClass("pointer-coarse:min-h-(--size-step-11)");
     expect(screen.getByLabelText("Pinned")).toBeInTheDocument();
     expect(screen.getByLabelText("Updated today")).toBeInTheDocument();
     fireEvent.click(item);

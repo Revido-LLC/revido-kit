@@ -31,7 +31,7 @@ export const { meta, examples } = defineExamples(
       description:
         "`isRequired` appends a destructive `*`. It is visual only: also set `isRequired` on the control for `aria-required` and validation. TextField, Select and the other Kit fields show the marker automatically.",
       render: () => (
-        <div className="flex w-64 flex-col gap-4">
+        <div className="flex w-(--size-step-64) flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="example-required-email" isRequired>
               Email
@@ -66,7 +66,7 @@ export const { meta, examples } = defineExamples(
       name: "With an input",
       description: "Bare Input + Label pair, linked with `htmlFor`/`id`.",
       render: () => (
-        <div className="flex w-64 flex-col gap-1.5">
+        <div className="flex w-(--size-step-64) flex-col gap-1.5">
           <Label htmlFor="example-email">Email</Label>
           <Input id="example-email" type="email" placeholder="name@company.com" />
         </div>

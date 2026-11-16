@@ -41,12 +41,12 @@ PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
 | `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `defaultExpanded` | `boolean` | `false` |  |
 | `defaultOpen` | `boolean` |  |  |
-| `defaultWidth` | `number` | `DEFAULT_WIDTH_PX` | Initial width in px when no cookie is set. Default 480. |
 | `expanded` | `boolean` |  | Controlled expanded (full-width) state. |
 | `isOpen` | `boolean` |  |  |
 | `onExitComplete` | `(() => void)` |  | Fires after the close slide-out finishes. Keep the Peek mounted until then so exit motion can play. |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  |  |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
+| `size` | `"default" \| "md" \| "record" \| "sm"` | `"default"` | Initial width from Kit layout tokens, before optional user resizing. |
 | `widthCookie` | `string` |  | Cookie name used to remember the peek width across sessions (e.g. `"revido-peek-width"`). Omit to skip persistence. |
 
 ## Examples
@@ -113,9 +113,16 @@ Static component anatomy; bind events in the consuming app.
       "type": "string",
       "description": "Cookie name used to remember the peek width across sessions\n(e.g. `\"revido-peek-width\"`). Omit to skip persistence."
     },
-    "defaultWidth": {
-      "type": "number",
-      "description": "Initial width in px when no cookie is set. Default 480."
+    "size": {
+      "type": "string",
+      "enum": [
+        "default",
+        "md",
+        "record",
+        "sm"
+      ],
+      "description": "Initial width from Kit layout tokens, before optional user resizing.",
+      "default": "default"
     },
     "expanded": {
       "type": "boolean",

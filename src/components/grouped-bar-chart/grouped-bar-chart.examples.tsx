@@ -90,7 +90,7 @@ export const { meta, examples } = defineExamples(
           columns={["Chart"] as const}
           renderCell={(orientation) => (
             <GroupedBarChart
-              className="w-96"
+              className="w-(--size-step-96)"
               data={months}
               series={series}
               orientation={orientation}

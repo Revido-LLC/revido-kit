@@ -7,7 +7,7 @@ import { PropertyLink } from "./property-link";
 
 function Demo({ initial = "", disabled = false }: { initial?: string; disabled?: boolean }) {
   const [value, setValue] = useState(initial);
-  return <div className="w-80"><PropertyField label="Preview link"><PropertyLink label="Preview link" value={value} onChange={setValue} isDisabled={disabled} /></PropertyField></div>;
+  return <div className="w-(--size-step-80)"><PropertyField label="Preview link"><PropertyLink label="Preview link" value={value} onChange={setValue} isDisabled={disabled} /></PropertyField></div>;
 }
 
 export const { meta, examples } = defineExamples({

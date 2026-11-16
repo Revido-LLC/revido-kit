@@ -34,7 +34,7 @@ export const { meta, examples } = defineExamples(
       required: { type: "boolean", default: false },
     },
     playground: ({ label, description, invalid, required }) => (
-      <TextField className={fieldStyles.root + " w-72"} isInvalid={invalid} isRequired={required}>
+      <TextField className={fieldStyles.root + " w-(--size-step-72)"} isInvalid={invalid} isRequired={required}>
         <FieldLabel>{label}</FieldLabel>
         <div className={fieldControlVariants()}>
           <Input className={fieldInputClassName} />
@@ -49,7 +49,7 @@ export const { meta, examples } = defineExamples(
       name: "Field anatomy",
       description: "Label, control, description, error — wired with aria-labelledby/-describedby by React Aria.",
       render: () => (
-        <TextField className={fieldStyles.root + " w-72"} defaultValue="INV-" isInvalid>
+        <TextField className={fieldStyles.root + " w-(--size-step-72)"} defaultValue="INV-" isInvalid>
           <FieldLabel>Invoice reference</FieldLabel>
           <div className={fieldControlVariants()}>
             <Input className={fieldInputClassName} />
@@ -69,7 +69,7 @@ export const { meta, examples } = defineExamples(
       name: "Compact control",
       description: "28px frame for filters and table cells.",
       render: () => (
-        <TextField className={fieldStyles.root + " w-56"} aria-label="Filter">
+        <TextField className={fieldStyles.root + " w-(--size-step-56)"} aria-label="Filter">
           <div className={fieldControlVariants({ size: "compact" })}>
             <Input className={fieldInputClassName} placeholder="Filter…" />
           </div>

@@ -2505,6 +2505,19 @@
           },
           "description": "Optional compact replacement dataset with accessible names in English/Dutch."
         },
+        "size": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "compact",
+            "lg",
+            "md",
+            "sm",
+            "xl",
+            "xs"
+          ],
+          "description": "Width from Kit layout tokens; auto follows content up to the wide limit."
+        },
         "preview": {
           "type": "boolean",
           "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself."
@@ -9962,7 +9975,7 @@
             "compact",
             "inline"
           ],
-          "description": "`inline` is a muted rail line without an icon; `compact` stacks a size-9 tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement.",
+          "description": "`inline` is a muted rail line without an icon; `compact` stacks a size-(--size-step-9) tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement.",
           "default": "default"
         },
         "children": {
@@ -12880,6 +12893,20 @@
     "Menu": {
       "type": "object",
       "properties": {
+        "size": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "compact",
+            "lg",
+            "md",
+            "sm",
+            "xl",
+            "xs"
+          ],
+          "description": "Width from Kit layout tokens; auto follows content.",
+          "default": "auto"
+        },
         "triggerRef": {
           "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
           "description": "Anchor for a custom trigger, such as the overflow segment in a TabList."
@@ -15182,7 +15209,7 @@
       "required": [
         "crumbs"
       ],
-      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's only h1), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar`, so trailing controls can compact themselves while a page\nhas bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-9`."
+      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's only h1), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail\ncollapses to a back link to the parent and the title.\nThe title keeps its full text on hover and keyboard focus when truncated.\nThe breadcrumb/title gutter matches PageContent: 16px, 24px from md.\n\nNeeds a `PageProvider` above both the bar and the pages. The root carries\n`group/page-bar`, so trailing controls can compact themselves while a page\nhas bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-(--size-step-9)`."
     },
     "PageContent": {
       "type": "object",
@@ -15591,9 +15618,16 @@
           "type": "string",
           "description": "Cookie name used to remember the peek width across sessions\n(e.g. `\"revido-peek-width\"`). Omit to skip persistence."
         },
-        "defaultWidth": {
-          "type": "number",
-          "description": "Initial width in px when no cookie is set. Default 480."
+        "size": {
+          "type": "string",
+          "enum": [
+            "default",
+            "md",
+            "record",
+            "sm"
+          ],
+          "description": "Initial width from Kit layout tokens, before optional user resizing.",
+          "default": "default"
         },
         "expanded": {
           "type": "boolean",
@@ -15818,6 +15852,20 @@
     "Popover": {
       "type": "object",
       "properties": {
+        "size": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "compact",
+            "lg",
+            "md",
+            "sm",
+            "xl",
+            "xs"
+          ],
+          "description": "Width from Kit layout tokens; auto follows content up to the wide limit.",
+          "default": "auto"
+        },
         "children": {
           "anyOf": [
             {
@@ -18838,7 +18886,7 @@
           "additionalProperties": false
         }
       },
-      "description": "A read-only 320px record summary body for a HoverCard."
+      "description": "A read-only record summary body; its parent chooses the width."
     },
     "RecordPropertyBarEnd": {
       "type": "object",
@@ -20586,7 +20634,8 @@
             "lg",
             "md",
             "sm",
-            "xl"
+            "xl",
+            "xs"
           ],
           "description": "Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`.",
           "default": "md"
@@ -20855,7 +20904,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail."
+      "description": "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail."
     },
     "SidebarContent": {
       "type": "object",
@@ -22669,6 +22718,10 @@
         "required": {
           "type": "boolean"
         },
+        "rows": {
+          "type": "number",
+          "default": 4
+        },
         "value": {
           "anyOf": [
             {
@@ -23356,6 +23409,15 @@
             }
           ],
           "description": "Keyboard shortcut rendered as keys after the label, e.g. `[\"⌘\", \"K\"]` or `\"E\"`."
+        },
+        "size": {
+          "type": "string",
+          "enum": [
+            "compact",
+            "wide"
+          ],
+          "description": "Maximum width from Kit layout tokens.",
+          "default": "compact"
         },
         "placement": {
           "type": "string",

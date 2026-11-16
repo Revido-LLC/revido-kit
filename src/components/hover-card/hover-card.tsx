@@ -29,5 +29,5 @@ export function HoverCard({ trigger, children, mention = false, triggerOpensDial
     onBlur: (event: FocusEvent<HTMLElement>) => { (props.onBlur as ((event: FocusEvent<HTMLElement>) => void) | undefined)?.(event); clear(openTimer); if (!triggerRef.current?.matches(":hover")) scheduleClose(); },
     onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => { (props.onKeyDown as ((event: React.KeyboardEvent<HTMLElement>) => void) | undefined)?.(event); if (event.key === "Escape") { clear(openTimer); clear(closeTimer); setOpen(false); event.stopPropagation(); } },
   });
-  return <>{child}<Popover isOpen={open} onOpenChange={setOpen} triggerRef={triggerRef} preview placement="top" offset={8} aria-label={t("Preview")} className={className} isNonModal><div id={id} data-slot="hover-card" onPointerEnter={() => clear(closeTimer)} onPointerLeave={scheduleClose}>{children}</div></Popover></>;
+  return <>{child}<Popover isOpen={open} onOpenChange={setOpen} triggerRef={triggerRef} preview placement="top" offset={8} aria-label={t("Preview")} size="md" className={className} isNonModal><div id={id} data-slot="hover-card" onPointerEnter={() => clear(closeTimer)} onPointerLeave={scheduleClose}>{children}</div></Popover></>;
 }

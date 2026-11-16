@@ -58,7 +58,7 @@ describe("Calendar", () => {
     expect(within(header).queryByRole("button", { name: "Choose year, 2026" })).toBeNull();
     for (const name of ["Previous", "Next"]) {
       const button = within(header).getByRole("button", { name });
-      expect(button).toHaveClass("size-7", "rounded-pill");
+      expect(button).toHaveClass("size-(--size-step-7)", "rounded-pill");
       expect(button.querySelector("svg")).toHaveAttribute("stroke-width", "1.5");
     }
   });
@@ -164,11 +164,11 @@ describe("Calendar", () => {
     expect(outside[0]!.className).not.toMatch(/\b(hidden|invisible)\b/);
   });
 
-  it("uses size-9 pills, secondary weekends and sentence-case weekdays", () => {
+  it("uses size-(--size-step-9) pills, secondary weekends and sentence-case weekdays", () => {
     // A month that can never contain today, so no cell picks up the today styling.
     render(<Calendar aria-label="Date" defaultValue={parseDate("2001-10-10")} />);
     const selected = screen.getByRole("button", { name: /October 10, 2001/ }).firstElementChild;
-    expect(selected).toHaveClass("size-9", "rounded-pill", "bg-primary", "text-primary-foreground");
+    expect(selected).toHaveClass("size-(--size-step-9)", "rounded-pill", "bg-primary", "text-primary-foreground");
     expect(selected).not.toHaveClass("shadow-card");
     expect(screen.getByRole("button", { name: /October 13, 2001/ }).firstElementChild).toHaveClass("text-foreground-secondary");
     expect(screen.getByRole("button", { name: /October 11, 2001/ }).firstElementChild).toHaveClass("text-foreground");

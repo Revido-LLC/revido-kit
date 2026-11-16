@@ -39,7 +39,7 @@ const OUTLINE_ITEMS = OUTLINE_QUESTIONS.map(({ id, text }) => ({ targetId: id, l
 
 function PanelOutlineScene() {
   const logRef = useRef<HTMLDivElement>(null);
-  return <div className="dark flex h-80 w-80 flex-col rounded-dialog border border-border-subtle bg-background text-foreground shadow-dialog"><header className="flex justify-end border-b border-border-subtle p-2"><ConversationOutlineButton items={OUTLINE_ITEMS} scrollContainer={logRef} /></header><Conversation logRef={logRef} width="full" density="compact" footer={<EditorComposer aria-label="Ask Rev" size="compact" sendAction={{ label: "Send", onPress: () => {} }} />} outline={OUTLINE_ITEMS}>
+  return <div className="dark flex h-(--size-step-80) w-(--size-step-80) flex-col rounded-dialog border border-border-subtle bg-background text-foreground shadow-dialog"><header className="flex justify-end border-b border-border-subtle p-2"><ConversationOutlineButton items={OUTLINE_ITEMS} scrollContainer={logRef} /></header><Conversation logRef={logRef} width="full" density="compact" footer={<EditorComposer aria-label="Ask Rev" size="compact" sendAction={{ label: "Send", onPress: () => {} }} />} outline={OUTLINE_ITEMS}>
     {OUTLINE_QUESTIONS.map((question) => <Message key={question.id} id={question.id} from="user">{question.text}</Message>)}
   </Conversation></div>;
 }
@@ -81,7 +81,7 @@ export const { meta, examples } = defineExamples(
     keyboard: ["Tab — focus the log, then scroll with the arrow keys", "Tab — focus outline lines; Enter / Space — jump to a user message; Escape — close the outline list", "Enter / Space — jump to latest when the button has focus"],
     tokens: ["conversation-width", "background", "shadow-popover", "radius-pill", "border-strong", "primary", "popover"],
     related: ["Message", "TypingIndicator", "WorkSteps", "ConversationEmpty", "Prose", "InlineRichText"],
-    preview: () => <div className="flex h-40 flex-col"><Conversation width="full" density="compact">
+    preview: () => <div className="flex h-(--size-step-40) flex-col"><Conversation width="full" density="compact">
       <Message from="user">What changed in the project?</Message>
       <Message from="assistant" author="Rev">The timeline moved one week and the review is booked.</Message>
     </Conversation></div>,
@@ -90,7 +90,7 @@ export const { meta, examples } = defineExamples(
       density: { type: "select", options: ["default", "compact"], default: "default" },
       isBusy: { type: "boolean", default: false },
     },
-    playground: ({ width, density, isBusy }) => <div className="flex h-64 flex-col"><Conversation width={width as "readable" | "full"} density={density as "default" | "compact"} isBusy={isBusy}>
+    playground: ({ width, density, isBusy }) => <div className="flex h-(--size-step-64) flex-col"><Conversation width={width as "readable" | "full"} density={density as "default" | "compact"} isBusy={isBusy}>
       <Message from="user">Can you summarize the project?</Message>
       <Message from="assistant" author="Rev">The team completed the review and is preparing the next milestone.</Message>
       {isBusy ? <TypingIndicator /> : null}
@@ -100,7 +100,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Assistant reply with a table",
       description: "A full reply: finished work steps, prose, a table with linked records, and quiet actions.",
-      render: () => <div className="flex h-128 flex-col"><Conversation footer={<EditorComposer aria-label="Ask Rev" size="compact" sendAction={{ label: "Send", onPress: () => {} }} />}>
+      render: () => <div className="flex h-(--size-step-128) flex-col"><Conversation footer={<EditorComposer aria-label="Ask Rev" size="compact" sendAction={{ label: "Send", onPress: () => {} }} />}>
         <Message from="user" sentAt="2026-11-11T09:49:00Z" now={new Date("2026-11-11T12:00:00Z")} timeZone="UTC">Which email can access the Portal?</Message>
         <Message from="assistant" author="Rev" identity="inline" avatar={<MessageMark tone="brand" inline />}><Prose density="compact"><p>Sign in as <a href="mailto:admin@revido.local">admin@revido.local</a>.</p></Prose></Message>
         <Message from="user" sentAt="2026-11-11T09:49:00Z" now={new Date("2026-11-11T12:00:00Z")} timeZone="UTC">Prepare a cited owner brief across every project and deal I can access.</Message>
@@ -118,7 +118,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "While a reply is running",
       description: "The log is busy; the running work steps report what the assistant is doing.",
-      render: () => <div className="flex h-64 flex-col"><Conversation isBusy>
+      render: () => <div className="flex h-(--size-step-64) flex-col"><Conversation isBusy>
         <Message from="user">Which deals need me this week?</Message>
         <Message from="assistant" author="Rev" identity="inline" avatar={<MessageMark tone="brand" inline busy />} status="streaming">
           <WorkSteps state="running" startedAt={Date.now() - 4000} steps={[{ label: "Listed 10 deals", status: "done" }, { label: "Reading 3 open deals", status: "running" }]} />
@@ -134,7 +134,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "With an outline",
       description: "The lines stay at the top end of the conversation and reveal the user's questions on hover.",
-      render: () => <div className="flex h-64 flex-col"><Conversation outline={OUTLINE_ITEMS}>
+      render: () => <div className="flex h-(--size-step-64) flex-col"><Conversation outline={OUTLINE_ITEMS}>
         <Message id={OUTLINE_QUESTIONS[0].id} from="user">{OUTLINE_QUESTIONS[0].text}</Message>
         <Message from="assistant" author="Rev">The review moved to Friday, and the team added an accessibility check before release.</Message>
         <Message id={OUTLINE_QUESTIONS[1].id} from="user">{OUTLINE_QUESTIONS[1].text}</Message>
@@ -160,8 +160,8 @@ export const { meta, examples } = defineExamples(
     {
       name: "Scrolled up",
       description: "Scroll the log upward to reveal the jump button, then return to the latest message.",
-      render: () => <div className="flex h-64 flex-col"><Conversation>{Array.from({ length: 12 }, (_, index) => <Message key={index} from={index % 2 ? "assistant" : "user"} author={index % 2 ? "Rev" : undefined}>Message {index + 1}</Message>)}</Conversation></div>,
-      code: `<div className="flex h-64 flex-col"><Conversation>{messages.map((message) => <Message key={message.id} from={message.from}>{message.text}</Message>)}</Conversation></div>`,
+      render: () => <div className="flex h-(--size-step-64) flex-col"><Conversation>{Array.from({ length: 12 }, (_, index) => <Message key={index} from={index % 2 ? "assistant" : "user"} author={index % 2 ? "Rev" : undefined}>Message {index + 1}</Message>)}</Conversation></div>,
+      code: `<div className="flex h-(--size-step-64) flex-col"><Conversation>{messages.map((message) => <Message key={message.id} from={message.from}>{message.text}</Message>)}</Conversation></div>`,
     },
   ],
 );

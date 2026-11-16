@@ -26,14 +26,14 @@ export const { meta, examples } = defineExamples(
       invalid: { type: "boolean", default: false },
     },
     playground: ({ placeholder, disabled, invalid }) => (
-      <Textarea className="w-80" placeholder={placeholder} disabled={disabled} aria-invalid={invalid || undefined} />
+      <Textarea className="w-(--size-step-80)" placeholder={placeholder} disabled={disabled} aria-invalid={invalid || undefined} />
     ),
   },
   [
     {
       name: "Default",
       render: () => (
-        <div className="flex w-80 flex-col gap-1.5">
+        <div className="flex w-(--size-step-80) flex-col gap-1.5">
           <Label htmlFor="example-notes">Notes</Label>
           <Textarea id="example-notes" placeholder="Add a note…" />
         </div>
@@ -45,7 +45,7 @@ export const { meta, examples } = defineExamples(
       name: "States",
       render: () => (
         <ExampleMatrix label="Textarea states" rows={["Invalid", "Disabled"] as const} columns={["Note"] as const}
-          renderCell={(state) => <Textarea className="w-64" aria-label={state} aria-invalid={state === "Invalid" || undefined} disabled={state === "Disabled"} placeholder={state} />} />
+          renderCell={(state) => <Textarea className="w-(--size-step-64)" aria-label={state} aria-invalid={state === "Invalid" || undefined} disabled={state === "Disabled"} placeholder={state} />} />
       ),
       code: `<Textarea aria-invalid />
 <Textarea disabled />`,

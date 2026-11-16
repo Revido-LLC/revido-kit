@@ -25,7 +25,7 @@ export function TypingIndicator({ label = "Assistant is responding", avatar, bus
         {avatar !== null ? <span aria-hidden className="shrink-0">{avatar ?? <MessageMark inline tone="brand" busy={busy} />}</span> : null}
         <span aria-hidden className="flex shrink-0 items-center gap-1">
           {[0, 160, 320].map((delay) => (
-            <span key={delay} className="size-1 rounded-pill bg-foreground-tertiary animate-bounce motion-reduce:animate-none" style={{ animationDelay: `${delay}ms` }} />
+            <span key={delay} className="size-(--size-step-1) rounded-pill bg-foreground-tertiary animate-bounce motion-reduce:animate-none" style={{ animationDelay: `${delay}ms` }} />
           ))}
         </span>
         <span>{label}</span>
@@ -37,7 +37,7 @@ export function TypingIndicator({ label = "Assistant is responding", avatar, bus
       {avatar !== null ? <span className="hidden shrink-0 md:block">{avatar ?? <MessageMark tone={busy ? "brand" : "neutral"} busy={busy} />}</span> : null}
       <span aria-hidden className="flex items-center gap-1 rounded-pill bg-muted px-3 py-2.5">
         {[0, 160, 320].map((delay) => (
-          <span key={delay} className="size-1.5 rounded-pill bg-foreground-tertiary animate-bounce motion-reduce:animate-none" style={{ animationDelay: `${delay}ms` }} />
+          <span key={delay} className="size-(--size-step-1-5) rounded-pill bg-foreground-tertiary animate-bounce motion-reduce:animate-none" style={{ animationDelay: `${delay}ms` }} />
         ))}
       </span>
     </div>

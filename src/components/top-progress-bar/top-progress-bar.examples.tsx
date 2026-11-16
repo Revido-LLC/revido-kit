@@ -9,10 +9,10 @@ function ProgressPreview() {
   const [active, setActive] = useState(false);
   return (
     <div className="relative flex w-full justify-center overflow-hidden rounded-control py-2">
-      <TopProgressBar active={active} className={
-        // position-exception: progress bar overlays the example frame
-        "absolute"
-      } />
+      <div className={
+        // position-exception: the example frame positions its progress overlay
+        "pointer-events-none absolute inset-x-0 top-0 z-toast"
+      }><TopProgressBar active={active} /></div>
       <Button variant="outline" size="sm" onPress={() => {
         setActive(true);
         setTimeout(() => setActive(false), 1500);
@@ -40,7 +40,7 @@ export const { meta, examples } = defineExamples(
       name: "Simulated navigation",
       description: "The bar runs along the top of this preview (in an app it pins to the top of the viewport). Fast work (< 120ms) shows nothing.",
       render: () => <Simulation />,
-      code: `<TopProgressBar active={isNavigating} />
+      code: `<div className="fixed inset-x-0 top-0 z-toast"><TopProgressBar active={isNavigating} /></div>
 // Next.js root layout:
 <NextTopProgressBar />`,
     },
@@ -61,11 +61,11 @@ function Simulation() {
     }, ms);
   };
   return (
-    <div className="relative flex w-72 flex-col items-center gap-2 overflow-hidden rounded-control pt-4">
-      <TopProgressBar active={active} className={
-        // position-exception: progress bar overlays the example frame
-        "absolute"
-      } />
+    <div className="relative flex w-(--size-step-72) flex-col items-center gap-2 overflow-hidden rounded-control pt-4">
+      <div className={
+        // position-exception: the example frame positions its progress overlay
+        "pointer-events-none absolute inset-x-0 top-0 z-toast"
+      }><TopProgressBar active={active} /></div>
       <div className="flex gap-2">
         <Button variant="outline" onPress={() => run(1500)}>
           Slow (1.5s)
@@ -74,7 +74,7 @@ function Simulation() {
           Fast (80ms)
         </Button>
       </div>
-      <p role="status" aria-live="polite" className="min-h-4 text-xs text-foreground-tertiary">{status}</p>
+      <p role="status" aria-live="polite" className="min-h-(--size-step-4) text-xs text-foreground-tertiary">{status}</p>
     </div>
   );
 }

@@ -33,7 +33,7 @@ export function SlashMenu({
       optionPrefix={optionPrefix}
       placement={placement}
       anchorRef={anchorRef}
-      className="w-80"
+      className="w-(--size-step-80)"
     >
       {sections.map((section) => {
         const items = commands.filter((item) => (item.section ?? "Other") === section);
@@ -60,7 +60,7 @@ export function SlashMenu({
                     index === state.index && "bg-background-hover",
                   )}
                 >
-                  <span aria-hidden className="flex shrink-0 text-foreground-tertiary [&_svg]:size-4">
+                  <span aria-hidden className="flex shrink-0 text-foreground-tertiary [&_svg]:size-(--size-step-4)">
                     {item.icon ?? <Icon as={SquarePlus} tone="tertiary" />}
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col">

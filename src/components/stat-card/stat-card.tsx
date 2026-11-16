@@ -107,11 +107,11 @@ export function StatCard({
     <Card
       ref={ref}
       data-slot="stat-card"
-      className={cn("flex h-full min-w-0 flex-col gap-1 p-4", className)}
+      className={cn("flex min-w-0 flex-col gap-1 p-4", className)}
       {...props}
     >
       <p className="flex items-center gap-1.5 text-xs text-foreground-tertiary">
-        {Icon ? <Icon aria-hidden className="size-3.5" /> : null}
+        {Icon ? <Icon aria-hidden className="size-(--size-step-3-5)" /> : null}
         {label}
       </p>
       <p className={cn("break-words text-xl font-semibold tabular-nums text-foreground", valueClassName)}>

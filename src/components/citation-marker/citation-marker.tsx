@@ -25,13 +25,13 @@ export function CitationMarker({ number, title, passage, locator, onOpen, classN
           data-slot="citation-marker"
           aria-label={`Source ${number}: ${title}${locator ? `, ${locator}` : ""}`}
           onClick={() => onOpen(number)}
-          className={cn("inline-flex min-h-6 min-w-6 items-center justify-center rounded-sm px-0.5 align-baseline text-sm font-medium tabular-nums text-primary-text underline-offset-2 hover:underline focus-visible:ring-3 focus-visible:ring-ring/35 pointer-coarse:min-h-11 pointer-coarse:min-w-11", className)}
+          className={cn("inline-flex items-center justify-center rounded-sm px-1 py-0.5 align-baseline text-sm font-medium tabular-nums text-primary-text underline-offset-2 hover:underline focus-visible:ring-3 focus-visible:ring-ring/35 pointer-coarse:px-3.5 pointer-coarse:py-3", className)}
         >
           [{number}]
         </button>
       }
     >
-      <div className="max-w-80 flex flex-col gap-2 p-2 text-body">
+      <div className="max-w-(--size-step-80) flex flex-col gap-2 p-2 text-body">
         <strong className="block text-foreground">{title}</strong>
         <blockquote className="border-s-2 border-border ps-3 text-foreground-secondary">{passage}</blockquote>
       </div>

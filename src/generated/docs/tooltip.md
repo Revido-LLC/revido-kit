@@ -46,6 +46,7 @@ or interactive content — tooltips are invisible on touch; use a `Popover`.
 | `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
 | `placement` | `Placement` | `"top"` | Default `top`. |
 | `shortcut` | `string \| string[]` |  | Keyboard shortcut rendered as keys after the label, e.g. `["⌘", "K"]` or `"E"`. |
+| `size` | `"compact" \| "wide"` | `"compact"` | Maximum width from Kit layout tokens. |
 
 ## Examples
 
@@ -72,7 +73,7 @@ Static component anatomy; bind events in the consuming app.
 Text becomes focusable without an action role. Native or router links must forward DOM props and their ref.
 
 ```tsx
-<Tooltip content={document.title}><span className="max-w-48 truncate">{document.title}</span></Tooltip>
+<Tooltip content={document.title}><span className="max-w-(--size-step-48) truncate">{document.title}</span></Tooltip>
 <Tooltip content="Open document"><Link href={href}>{document.title}</Link></Tooltip>
 ```
 
@@ -124,6 +125,15 @@ Text becomes focusable without an action role. Native or router links must forwa
         }
       ],
       "description": "Keyboard shortcut rendered as keys after the label, e.g. `[\"⌘\", \"K\"]` or `\"E\"`."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "compact",
+        "wide"
+      ],
+      "description": "Maximum width from Kit layout tokens.",
+      "default": "compact"
     },
     "placement": {
       "type": "string",

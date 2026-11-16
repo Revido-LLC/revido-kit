@@ -82,9 +82,11 @@ describe("AttachmentPreview", () => {
     const item = { id: "a", name: "notes.md", type: "text/markdown", size: 100 };
     const { rerender } = render(<AttachmentPreview item={item} content={{ kind: "text", text: "# Short" , format: "markdown" }} onOpenChange={() => {}} />);
     const dialog = () => document.querySelector('[role="dialog"]')!;
-    expect(dialog().className).toContain("max-h-160");
-    expect(dialog().className).not.toMatch(/(^|\s)h-160(\s|$)/);
+    const frame = () => document.querySelector('[data-slot="attachment-preview-frame"]')!;
+    expect(dialog()).not.toHaveClass("max-h-(--size-step-160)", "h-(--size-step-160)");
+    expect(frame().className).toContain("max-h-(--size-step-160)");
+    expect(frame()).not.toHaveClass("h-(--size-step-160)");
     rerender(<AttachmentPreview item={{ ...item, name: "a.pdf", type: "application/pdf" }} content={{ kind: "pdf", src: "https://files.example/a.pdf" }} onOpenChange={() => {}} />);
-    expect(dialog().className).toMatch(/(^|\s)h-160(\s|$)/);
+    expect(frame()).toHaveClass("h-(--size-step-160)");
   });
 });

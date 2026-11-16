@@ -7,7 +7,7 @@
 - Import: `import { TopProgressBar } from "@revido-llc/kit";`
 - Live docs: /design/components/top-progress-bar
 
-A 2px primary bar pinned to the top of the viewport for page-level loading
+A 2px primary bar for page-level loading. Its parent places it at the viewport top
 (navigations, route data). Appears only after `delay`, trickles toward 90%
 while `active`, then completes and fades. Reduced motion: a static bar, no
 trickle.
@@ -41,7 +41,7 @@ button work (use Button `loading`).
 The bar runs along the top of this preview (in an app it pins to the top of the viewport). Fast work (< 120ms) shows nothing.
 
 ```tsx
-<TopProgressBar active={isNavigating} />
+<div className="fixed inset-x-0 top-0 z-toast"><TopProgressBar active={isNavigating} /></div>
 // Next.js root layout:
 <NextTopProgressBar />
 ```

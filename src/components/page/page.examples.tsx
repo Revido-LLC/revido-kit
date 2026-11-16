@@ -60,20 +60,20 @@ function ListPageExample() {
                 />
               }
             >
-              <SearchField aria-label="Search deals" placeholder="Search deals…" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
+              <SearchField aria-label="Search deals" placeholder="Search deals…" value={query} onChange={setQuery} className="min-w-(--size-step-32) flex-1 basis-48 sm:max-w-sm" />
               <FilterButton fields={DEMO_FIELDS} value={filters} onChange={setFilters} />
             </ViewToolbar>
             <PageSummary
               items={[
                 { value: "€48,000", label: "pipeline" },
                 { value: "€21,300", label: "forecast", tone: "primary" },
-                { value: "1", label: "overdue", tone: "danger", icon: <Clock className="size-3" /> },
+                { value: "1", label: "overdue", tone: "danger", icon: <Clock className="size-(--size-step-3)" /> },
               ]}
             />
             <ul className="overflow-hidden rounded-card border border-border-subtle">
               {DEALS.map((deal) => (
                 <li key={deal.id} className="flex h-row items-center gap-3 border-b border-border-subtle px-3 text-body last:border-b-0">
-                  <span className="w-12 shrink-0 text-xs tabular-nums text-foreground-tertiary">{deal.id}</span>
+                  <span className="w-(--size-step-12) shrink-0 text-xs tabular-nums text-foreground-tertiary">{deal.id}</span>
                   <StatusIcon category={deal.status} />
                   <span className="min-w-0 flex-1 truncate text-foreground" title={deal.title}>{deal.title}</span>
                   <span className="text-xs tabular-nums text-foreground-secondary">{deal.value}</span>
@@ -106,7 +106,7 @@ function NarrowPageExample() {
 
 function BleedPageExample() {
   return (
-    <div className="flex h-80 w-full flex-col overflow-hidden rounded-card border border-border bg-background text-start">
+    <div className="flex h-(--size-step-80) w-full flex-col overflow-hidden rounded-card border border-border bg-background text-start">
       <PageProvider>
         <PageBar crumbs={[{ label: "Projects", href: "#" }, { label: "Delivery" }]} />
         <PageContent>
@@ -115,7 +115,7 @@ function BleedPageExample() {
             <ViewToolbar aria-label="Delivery filters"><SearchField aria-label="Search tasks" placeholder="Search tasks…" /></ViewToolbar>
             <PageEdge><div className="scrollbar-subtle flex min-h-0 flex-1 gap-4 overflow-x-auto">
               {["Planned", "In progress", "Done"].map((status) => (
-                <section key={status} className="w-64 shrink-0 rounded-card border border-border-subtle bg-background-raised p-4">
+                <section key={status} className="w-(--size-step-64) shrink-0 rounded-card border border-border-subtle bg-background-raised p-4">
                   <h2 className="text-body font-medium">{status}</h2>
                 </section>
               ))}
@@ -217,7 +217,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Long record title",
       description: "A narrow record frame preserves the full title on pointer hover and keyboard focus.",
-      render: () => <div className="w-80 max-w-full overflow-hidden rounded-card border border-border"><PageProvider><PageBar crumbs={[{ label: "Projects", href: "#" }, { label: "Acme Mobile App — delivery and implementation" }]} /><PageContent><Page><PageHeader title="Acme Mobile App — delivery and implementation" count={12} /><p className="text-xs text-foreground-tertiary">Focus or hover the title to read the complete name.</p></Page></PageContent></PageProvider></div>,
+      render: () => <div className="w-(--size-step-80) max-w-full overflow-hidden rounded-card border border-border"><PageProvider><PageBar crumbs={[{ label: "Projects", href: "#" }, { label: "Acme Mobile App — delivery and implementation" }]} /><PageContent><Page><PageHeader title="Acme Mobile App — delivery and implementation" count={12} /><p className="text-xs text-foreground-tertiary">Focus or hover the title to read the complete name.</p></Page></PageContent></PageProvider></div>,
       code: '<PageProvider>\n  <PageBar crumbs={[{ label: "Projects", href: "/projects" }, { label: record.name }]} />\n  <PageContent><Page><PageHeader title={record.name} /></Page></PageContent>\n</PageProvider>',
     },
   ],

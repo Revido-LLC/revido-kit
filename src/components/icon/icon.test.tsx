@@ -41,7 +41,7 @@ describe("Icon", () => {
   it("renders a registered kebab name with the same optical and accessible contract", () => {
     render(<Icon name="folder-open" label="Projects" tone="primary" />);
     const icon = screen.getByRole("img", { name: "Projects" });
-    expect(icon).toHaveClass("lucide-folder-open", "size-4", "text-primary-text");
+    expect(icon).toHaveClass("lucide-folder-open", "size-(--size-step-4)", "text-primary-text");
     expect(icon).toHaveAttribute("stroke-width", "1.5");
   });
 
@@ -55,17 +55,17 @@ describe("Icon", () => {
     expect(icon).toHaveAttribute("data-slot", "icon");
     expect(icon).toHaveAttribute("width", "16");
     expect(icon).toHaveAttribute("stroke-width", "1.5");
-    expect(icon).toHaveClass("size-4", "text-foreground");
+    expect(icon).toHaveClass("size-(--size-step-4)", "text-foreground");
     expect(icon).toHaveAttribute("aria-hidden", "true");
     expect(screen.queryByRole("img")).toBeNull();
   });
 
   it.each([
-    ["xs", 12, 1.25, "size-3"],
-    ["sm", 14, 1.25, "size-3.5"],
-    ["md", 16, 1.5, "size-4"],
-    ["lg", 20, 1.5, "size-5"],
-    ["xl", 24, 1.75, "size-6"],
+    ["xs", 12, 1.25, "size-(--size-step-3)"],
+    ["sm", 14, 1.25, "size-(--size-step-3-5)"],
+    ["md", 16, 1.5, "size-(--size-step-4)"],
+    ["lg", 20, 1.5, "size-(--size-step-5)"],
+    ["xl", 24, 1.75, "size-(--size-step-6)"],
   ] as const)("uses optical sizing for %s", (size, pixels, stroke, sizeClass) => {
     render(<Icon as={Inbox} size={size} label="Inbox" />);
     const icon = screen.getByRole("img", { name: "Inbox" });
@@ -84,10 +84,10 @@ describe("Icon", () => {
 
   it("forwards its SVG ref and lets className override defaults", () => {
     const ref = createRef<SVGSVGElement>();
-    render(<Icon as={Inbox} ref={ref} label="Inbox" className="text-info size-5" data-testid="inbox" />);
+    render(<Icon as={Inbox} ref={ref} label="Inbox" className="text-info size-(--size-step-5)" data-testid="inbox" />);
     expect(ref.current).toBe(screen.getByTestId("inbox"));
-    expect(ref.current).toHaveClass("text-info", "size-5");
-    expect(ref.current).not.toHaveClass("text-foreground", "size-4");
+    expect(ref.current).toHaveClass("text-info", "size-(--size-step-5)");
+    expect(ref.current).not.toHaveClass("text-foreground", "size-(--size-step-4)");
   });
 });
 
@@ -107,7 +107,7 @@ describe("IconTile", () => {
   it("renders an 8px stored-color dot without a glyph and labels it once", () => {
     render(<IconTile label="Client portal module" variant="dot" colors={{ background: "#4460e6" }} />);
     const dot = screen.getByRole("img", { name: "Client portal module" });
-    expect(dot).toHaveClass("size-2", "rounded-pill", "bg-(--icon-tile-background)");
+    expect(dot).toHaveClass("size-(--size-step-2)", "rounded-pill", "bg-(--icon-tile-background)");
     expect(dot.querySelector("svg")).toBeNull();
     expect(screen.getAllByRole("img")).toHaveLength(1);
   });
@@ -121,16 +121,16 @@ describe("IconTile", () => {
   it("defaults to a decorative neutral soft square", () => {
     const { container } = render(<IconTile as={Inbox} />);
     const tile = container.querySelector('[data-slot="icon-tile"]')!;
-    expect(tile).toHaveClass("size-8", "rounded-card", "bg-background-sunken");
+    expect(tile).toHaveClass("size-(--size-step-8)", "rounded-card", "bg-background-sunken");
     expect(tile).toHaveAttribute("aria-hidden", "true");
-    expect(tile.querySelector("svg")).toHaveClass("size-4", "text-foreground");
+    expect(tile.querySelector("svg")).toHaveClass("size-(--size-step-4)", "text-foreground");
     expect(screen.queryByRole("img")).toBeNull();
   });
 
   it.each([
-    ["sm", "size-6", "rounded-control", "12"],
-    ["md", "size-8", "rounded-card", "16"],
-    ["lg", "size-10", "rounded-card", "20"],
+    ["sm", "size-(--size-step-6)", "rounded-control", "12"],
+    ["md", "size-(--size-step-8)", "rounded-card", "16"],
+    ["lg", "size-(--size-step-10)", "rounded-card", "20"],
   ] as const)("maps %s container and icon sizes", (size, sizeClass, radius, iconPixels) => {
     render(<IconTile as={Inbox} size={size} label="Inbox" />);
     const tile = screen.getByRole("img", { name: "Inbox" });

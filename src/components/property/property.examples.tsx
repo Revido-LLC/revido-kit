@@ -110,7 +110,7 @@ function SelectDemo({ config, settings = DEFAULTS, initial }: { config: DemoConf
 
 function PlaygroundDemo({ settings }: { settings: PlaygroundValues }) {
   const config = demoConfig(settings);
-  return <div className={settings.layout === "field" ? "w-80" : "inline-flex"}><SelectDemo key={`${settings.kind}-${settings.empty}-${settings.searchable}-${settings.optionCount}-${settings.selectionMode}`} config={config} settings={settings} /></div>;
+  return <div className={settings.layout === "field" ? "w-(--size-step-80)" : "inline-flex"}><SelectDemo key={`${settings.kind}-${settings.empty}-${settings.searchable}-${settings.optionCount}-${settings.selectionMode}`} config={config} settings={settings} /></div>;
 }
 
 // Snippets include real option data, including JSX icons, rather than unresolved fixture names.
@@ -177,7 +177,7 @@ const RAIL_KINDS: Kind[] = ["Status", "Priority", "Assignee", "Labels (colour)",
 const BAR_KINDS: Kind[] = ["Status", "Priority", "Assignee", "Labels (colour)", "Plain text"];
 function RecordProperties({ rail = false }: { rail?: boolean }) {
   const children = (rail ? RAIL_KINDS : BAR_KINDS).map((kind) => <SelectDemo key={kind} config={CONFIGS[kind]} settings={{ ...DEFAULTS, layout: rail ? "field" : "chip", selectionMode: kind === "Labels (colour)" ? "multiple" : "single", allowNone: kind === "Assignee", noneLabel: "Unassigned" }} />);
-  return rail ? <div className="w-80"><PropertyGrid>{children}</PropertyGrid></div> : <div aria-label="Record properties" className="flex flex-wrap items-center gap-2">{children}</div>;
+  return rail ? <div className="w-(--size-step-80)"><PropertyGrid>{children}</PropertyGrid></div> : <div aria-label="Record properties" className="flex flex-wrap items-center gap-2">{children}</div>;
 }
 
 function recordSnippet(rail: boolean): string {

@@ -56,13 +56,14 @@ export function Page({ children, width = "full", bleed = false, fill = false, cl
       data-gutter={inset ? "inset" : "edge"}
       // The page keeps the shell padding; only edge surfaces (PageEdge, Kanban) break out of it.
       className={cn(
-        "flex w-full min-w-0 flex-col gap-4",
-        width === "narrow" && "max-w-3xl self-center",
-        fill && "h-full min-h-0 flex-1",
+        "flex min-w-0 flex-col",
+        fill && "min-h-0 flex-1",
         className,
       )}
     >
-      <PageGutterProvider available={false} inset={inset} edge={isBleeding}>{children}</PageGutterProvider>
+      <div data-slot="page-body" className={cn("flex min-w-0 flex-col gap-4", width === "narrow" && "w-full max-w-3xl self-center", fill && "min-h-0 flex-1")}>
+        <PageGutterProvider available={false} inset={inset} edge={isBleeding}>{children}</PageGutterProvider>
+      </div>
     </div>
   );
 }

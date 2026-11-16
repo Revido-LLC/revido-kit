@@ -52,7 +52,7 @@ export function TextField({
         <AriaTextArea
           data-slot="textarea"
           placeholder={placeholder}
-          className={cn(inputStyles, "min-h-20 py-1.5", inputClassName)}
+          className={cn(inputStyles, "min-h-(--size-step-20) py-1.5", inputClassName)}
         />
       ) : (
         <AriaInput data-slot="input" placeholder={placeholder} className={cn(inputStyles, singleLineStyles, inputClassName)} />

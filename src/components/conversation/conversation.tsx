@@ -128,11 +128,11 @@ export function Conversation({
       {footer ? <div data-slot="conversation-footer" className="relative grid shrink-0 justify-items-center bg-background px-4 pb-4 md:px-6 md:pb-6">
         <div aria-hidden className={
           // position-exception: outline, jump control and fade overlay the log
-          "pointer-events-none absolute inset-x-0 bottom-full h-12 bg-linear-to-t from-background from-75% to-transparent"
+          "pointer-events-none absolute inset-x-0 bottom-full h-(--size-step-12) bg-linear-to-t from-background from-75% to-transparent"
         } />
         {showJump ? <div className={
           // position-exception: outline, jump control and fade overlay the log
-          "pointer-events-none absolute inset-x-0 bottom-full flex h-12 items-center justify-center"
+          "pointer-events-none absolute inset-x-0 bottom-full flex h-(--size-step-12) items-center justify-center"
         }><Button size="sm" variant="secondary" className="pointer-events-auto rounded-pill shadow-popover" onPress={jumpToLatest}><ArrowDown aria-hidden />{jumpToLatestLabel}</Button></div> : null}
         <div className={cn("relative w-full min-w-0", width === "readable" && "max-w-(--conversation-width)")}>{footer}</div>
       </div> : null}

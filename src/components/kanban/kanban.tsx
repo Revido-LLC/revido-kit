@@ -136,7 +136,7 @@ export function KanbanColumn({ name, count, statusIcon = "todo", statusColor, se
     <section {...props} aria-label={props["aria-label"] ?? name} data-slot="kanban-column"
       style={{ width: "var(--kanban-column-width, calc(var(--spacing) * 80))", ...style }}
       className={cn("relative flex h-full min-h-0 shrink-0 snap-start flex-col gap-1 rounded-card border border-border-subtle bg-background-sunken/50 p-1.5", className)}>
-      <div data-slot="kanban-column-header" className="flex h-8 shrink-0 items-center gap-2 px-1 text-body">
+      <div data-slot="kanban-column-header" className="flex h-(--size-step-8) shrink-0 items-center gap-2 px-1 text-body">
         <StatusIcon category={statusIcon} color={statusColor} />
         <span className="truncate font-medium text-foreground">{name}</span>
         <span className="text-xs tabular-nums text-foreground-tertiary">{count}</span>
@@ -165,7 +165,7 @@ export function KanbanEmptyState({ isOver = false, message, onAction, actionLabe
   const actionLabel = actionLabelMessageOverride === undefined ? t("Add item") : actionLabelMessageOverride;
   if (!isOver && onAction) return <Button variant="ghost" size="sm" className="w-full justify-start text-foreground-tertiary" onPress={onAction}><Icon as={Plus} size="sm" />{actionLabel}</Button>;
   return <div data-slot="kanban-empty-state" role={isOver ? "status" : undefined}
-    className={cn("flex min-h-24 items-center justify-center rounded-card border border-dashed text-body", isOver ? "border-primary/40 text-primary-text" : "border-border-strong text-foreground-tertiary")}>
+    className={cn("flex min-h-(--size-step-24) items-center justify-center rounded-card border border-dashed text-body", isOver ? "border-primary/40 text-primary-text" : "border-border-strong text-foreground-tertiary")}>
     {isOver ? t("Drop here") : message}
   </div>;
 }

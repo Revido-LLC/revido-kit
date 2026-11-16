@@ -55,7 +55,7 @@ Loaded messages remain mounted, including above 300; see chat docs for the acces
 Delivery states, accessible retry, unsupported content and unavailable media.
 
 ```tsx
-<ChatThread messageIds={["m1"]} className="h-72">
+<ChatThread messageIds={["m1"]} className="h-(--size-step-72)">
   <ChatBubble messageId="m1" sender="You" direction="out" time="17:57" text="The preview is ready." status="read" />
 </ChatThread>
 ```

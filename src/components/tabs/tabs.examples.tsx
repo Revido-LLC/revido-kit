@@ -42,7 +42,7 @@ export const { meta, examples } = defineExamples(
       name: "Secondary navigation",
       description: "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
       render: () => (
-        <Tabs defaultSelectedKey="month-close" className="w-80">
+        <Tabs defaultSelectedKey="month-close" className="w-(--size-step-80)">
           <TabList aria-label="Finance sections">
             <Tab id="summary">Summary</Tab>
             <Tab id="month-close">Month close</Tab>
@@ -84,7 +84,7 @@ export const { meta, examples } = defineExamples(
       render: () => (
         <div className="flex w-full min-w-0 flex-col gap-4">
           <OverflowExample />
-          <div className="w-64 max-w-full">
+          <div className="w-(--size-step-64) max-w-full">
             <OverflowExample narrow />
           </div>
         </div>

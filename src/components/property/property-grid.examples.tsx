@@ -10,7 +10,7 @@ function GridDemo({ columns = 2, preview = false }: { columns?: 1 | 2; preview?:
   const [estimate, setEstimate] = useState<number | null>(3.5);
   const [actual, setActual] = useState<number | null>(2.5);
   const [billable, setBillable] = useState(true);
-  return <div className="w-64"><PropertyGrid columns={columns}>
+  return <div className="w-(--size-step-64)"><PropertyGrid columns={columns}>
     <PropertyField label="Estimate" layout={preview ? "stacked" : "row"}><PropertyNumber label="Estimate" value={estimate} onChange={setEstimate} suffix="SP" /></PropertyField>
     <PropertyField label="Actual" layout={preview ? "stacked" : "row"}><PropertyNumber label="Actual" value={actual} onChange={setActual} suffix="SP" /></PropertyField>
     {!preview ? <PropertyField label="Billing" span={columns}><PropertyToggle label="Billable" isSelected={billable} onChange={setBillable} /></PropertyField> : null}

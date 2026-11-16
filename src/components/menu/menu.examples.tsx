@@ -180,7 +180,7 @@ function ContextMenuExample() {
     <>
       <div
         {...menu.triggerProps}
-        className="flex h-24 w-64 items-center justify-center rounded-card border border-dashed border-border text-foreground-tertiary"
+        className="flex h-(--size-step-24) w-(--size-step-64) items-center justify-center rounded-card border border-dashed border-border text-foreground-tertiary"
       >
         Right-click here
       </div>

@@ -91,7 +91,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 - [PropertyValue](/design/components/property-value.md): Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual.
 - [Prose](/design/components/prose.md) [beta]: Typography for rendered rich text in documents and conversation replies.
 - [RecordChip](/design/components/record-chip.md) [beta]: An inline, read-only record tag for chat prose with an optional hover preview.
-- [RecordPreview](/design/components/record-preview.md) [beta]: A read-only 320px record summary body for a HoverCard.
+- [RecordPreview](/design/components/record-preview.md) [beta]: A read-only record summary body; its parent chooses the width.
 - [RecordRow](/design/components/record-row.md) [beta]: A two-line record opener with a visible type word and full accessible name.
 - [ReviewRow](/design/components/review-row.md) [beta]: Source, prepared content and explicit action aligned in a responsive review row.
 - [StackedBarChart](/design/components/stacked-bar-chart.md) [beta]: One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month).
@@ -141,7 +141,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 - [ListRowButton](/design/components/list-row-button.md) [beta]: A consistent list row opener with title, summary and metadata.
 - [Pagination](/design/components/pagination.md): A shared table and list footer with a range, page numbers and container-aware compact navigation.
 - [SegmentedControl](/design/components/segmented-control.md): An exclusive pill switcher for alternate presentations of the same data. Same look and sliding pill as Tabs, but a radiogroup with no panels.
-- [Sidebar](/design/components/sidebar.md): App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.
+- [Sidebar](/design/components/sidebar.md): App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.
 - [SortMenu](/design/components/sort-menu.md) [beta]: Order a list by a field and direction; the button shows the applied sort and offers Reset to default.
 - [Tabs](/design/components/tabs.md): Section navigation with panels: nest Tab elements in a labelled TabList and matching TabPanel ids. Initialize defaultSelectedKey or control selectedKey/onSelectionChange.
 

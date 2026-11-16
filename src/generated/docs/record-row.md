@@ -43,7 +43,7 @@ Two-line record opener for Rev lists. Use a plain ListRow for selectable work li
 ### Preview body
 
 ```tsx
-<RecordPreview summary={summary} />
+<div className="w-(--popover-width-md)"><RecordPreview summary={summary} /></div>
 ```
 
 ### Long meeting title and metric

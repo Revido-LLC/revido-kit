@@ -23,13 +23,13 @@ export const AVATAR_SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 
 /** 16 · 20 · 24 · 32 · 40 px, with an initials size that fits each. */
 const SIZE: Record<AvatarSize, string> = {
-  xs: "size-4 text-2xs",
-  sm: "size-5 text-2xs",
-  md: "size-6 text-2xs",
-  lg: "size-8 text-xs",
-  xl: "size-10 text-sm",
+  xs: "size-(--size-step-4) text-2xs",
+  sm: "size-(--size-step-5) text-2xs",
+  md: "size-(--size-step-6) text-2xs",
+  lg: "size-(--size-step-8) text-xs",
+  xl: "size-(--size-step-10) text-sm",
 };
-const OVERLAP_WIDTH: Record<AvatarSize, string> = { xs: "w-2.5", sm: "w-3.5", md: "w-4.5", lg: "w-6.5", xl: "w-8.5" };
+const OVERLAP_WIDTH: Record<AvatarSize, string> = { xs: "w-(--size-step-2-5)", sm: "w-(--size-step-3-5)", md: "w-(--size-step-4-5)", lg: "w-(--size-step-6-5)", xl: "w-(--size-step-8-5)" };
 
 const SHAPE: Record<AvatarShape, Record<AvatarSize, string>> = {
   person: { xs: "rounded-pill", sm: "rounded-pill", md: "rounded-pill", lg: "rounded-pill", xl: "rounded-pill" },

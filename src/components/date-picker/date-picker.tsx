@@ -54,7 +54,7 @@ function CalendarButton() {
   return (
     <AriaButton
       className={cn(
-        "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
+        "inline-flex size-(--size-step-6) shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
         "hover:bg-background-hover hover:text-foreground pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
         "disabled:cursor-not-allowed",
       )}
@@ -93,7 +93,7 @@ function GhostDateControl({ children, name, isOpen, isDisabled, onOpen, classNam
         "hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
         "disabled:cursor-not-allowed disabled:opacity-50", isOpen && "bg-background-selected hover:bg-background-selected", className)}>
       <span data-slot="date-display" className="min-w-0 truncate text-start">{children}</span>
-      <CalendarDays aria-hidden className="size-3.5 shrink-0 text-foreground-tertiary" />
+      <CalendarDays aria-hidden className="size-(--size-step-3-5) shrink-0 text-foreground-tertiary" />
     </AriaButton></Tooltip>
     {suffix}
   </Group>;

@@ -10,7 +10,7 @@ describe("RecordDrawerShowcase", () => {
     render(examples.find((example) => example.name === "Comment visibility")!.render());
     const toggle = screen.getByRole("button", { name: "Internal" });
     const inherited = document.querySelector('[data-slot="comment-visibility-badge"][title]');
-    expect(inherited).toHaveClass("bg-warning-subtle", "h-5");
+    expect(inherited).toHaveClass("bg-warning-subtle", "h-(--size-step-5)");
     fireEvent.click(toggle);
     expect(screen.getByRole("button", { name: "Shared" })).toHaveAttribute("aria-pressed", "false");
     expect(inherited).toHaveTextContent("Internal");

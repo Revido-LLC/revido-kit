@@ -2587,6 +2587,13 @@
           "source": "kit"
         },
         {
+          "name": "size",
+          "type": "\"auto\" | \"compact\" | \"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\"",
+          "required": false,
+          "description": "Width from Kit layout tokens; auto follows content up to the wide limit.",
+          "source": "kit"
+        },
+        {
           "name": "value",
           "type": "string",
           "required": false,
@@ -2922,7 +2929,7 @@
         {
           "name": "Bubble states",
           "description": "Delivery states, accessible retry, unsupported content and unavailable media.",
-          "code": "<ChatThread messageIds={[\"m1\"]} className=\"h-72\">\n  <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"The preview is ready.\" status=\"read\" />\n</ChatThread>"
+          "code": "<ChatThread messageIds={[\"m1\"]} className=\"h-(--size-step-72)\">\n  <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"The preview is ready.\" status=\"read\" />\n</ChatThread>"
         },
         {
           "name": "Mixed thread · English",
@@ -4167,7 +4174,7 @@
         {
           "name": "Scrolled up",
           "description": "Scroll the log upward to reveal the jump button, then return to the latest message.",
-          "code": "<div className=\"flex h-64 flex-col\"><Conversation>{messages.map((message) => <Message key={message.id} from={message.from}>{message.text}</Message>)}</Conversation></div>"
+          "code": "<div className=\"flex h-(--size-step-64) flex-col\"><Conversation>{messages.map((message) => <Message key={message.id} from={message.from}>{message.text}</Message>)}</Conversation></div>"
         }
       ],
       "props": [
@@ -4818,7 +4825,7 @@
         {
           "name": "Sticky totals, row presses and loading",
           "description": "Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.",
-          "code": "<DataTable aria-label=\"Entries\" data={entries} columns={columns} stickyHeader scrollClassName=\"max-h-80\" stickyFirstColumn hidePagination\n  columnAlign={{ amount: \"end\" }} footer={[{ content: \"All entries\" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title=\"No people found\" />} />"
+          "code": "<DataTable aria-label=\"Entries\" data={entries} columns={columns} stickyHeader scrollClassName=\"max-h-(--size-step-80)\" stickyFirstColumn hidePagination\n  columnAlign={{ amount: \"end\" }} footer={[{ content: \"All entries\" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title=\"No people found\" />} />"
         },
         {
           "name": "URL-controlled rows",
@@ -6668,7 +6675,7 @@
           "type": "EmptyStateDensity",
           "required": false,
           "default": "\"default\"",
-          "description": "`inline` is a muted rail line without an icon; `compact` stacks a size-9 tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement.",
+          "description": "`inline` is a muted rail line without an icon; `compact` stacks a size-(--size-step-9) tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement.",
           "source": "kit"
         },
         {
@@ -7955,7 +7962,7 @@
         },
         {
           "name": "Compact",
-          "description": "`size=\"compact\"` is 28px for dense toolbars and filter rows; prefer it over `className=\"h-7\"`.",
+          "description": "`size=\"compact\"` is 28px for dense toolbars and filter rows; prefer it over `className=\"h-(--size-step-7)\"`.",
           "code": "<Input size=\"compact\" placeholder=\"Filter tasks\" aria-label=\"Filter tasks\" />"
         },
         {
@@ -8981,6 +8988,14 @@
           "type": "Placement",
           "required": false,
           "description": "Popover placement relative to the trigger. Default `bottom start`.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"auto\" | \"compact\" | \"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\"",
+          "required": false,
+          "default": "\"auto\"",
+          "description": "Width from Kit layout tokens; auto follows content.",
           "source": "kit"
         },
         {
@@ -11068,12 +11083,12 @@
         {
           "name": "Page header with sidebar",
           "description": "A combined navigation and header scene for checking keyboard order on the page and in the phone sheet.",
-          "code": "<SidebarProvider><Sidebar aria-label=\"Rev navigation\">…</Sidebar><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
+          "code": "<SidebarProvider><SidebarColumn><Sidebar aria-label=\"Rev navigation\">…</Sidebar></SidebarColumn><PageProvider><PageBar leading={<SidebarTrigger />} /><PageHeader title=\"Portal access overview\" /></PageProvider></SidebarProvider>"
         },
         {
           "name": "Rev page focus order",
           "description": "A composed Kit page with the Rev sidebar, bar, outline, grouped answer and composer for recording keyboard order.",
-          "code": "<SidebarProvider><Sidebar /><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>"
+          "code": "<SidebarProvider><SidebarColumn><Sidebar /></SidebarColumn><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>"
         }
       ],
       "props": [
@@ -11452,14 +11467,6 @@
           "source": "kit"
         },
         {
-          "name": "defaultWidth",
-          "type": "number",
-          "required": false,
-          "default": "DEFAULT_WIDTH_PX",
-          "description": "Initial width in px when no cookie is set. Default 480.",
-          "source": "kit"
-        },
-        {
           "name": "expanded",
           "type": "boolean",
           "required": false,
@@ -11489,6 +11496,14 @@
           "name": "onOpenChange",
           "type": "((isOpen: boolean) => void)",
           "required": false,
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"md\" | \"record\" | \"sm\"",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Initial width from Kit layout tokens, before optional user resizing.",
           "source": "kit"
         },
         {
@@ -11594,6 +11609,14 @@
           "required": false,
           "default": "false",
           "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"auto\" | \"compact\" | \"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\"",
+          "required": false,
+          "default": "\"auto\"",
+          "description": "Width from Kit layout tokens; auto follows content up to the wide limit.",
           "source": "kit"
         },
         {
@@ -12009,7 +12032,7 @@
       "category": "forms",
       "status": "stable",
       "description": "A compact rich-text rail value that expands on focus while keeping the editor and draft mounted.",
-      "docs": "Compact rich-text value surface for a PropertyField. Resting content stays\nat 28px; focus expands to 64px without unmounting the editor or its draft.\nPass Editor from the Kit /editor entry as its child; the surface itself\ndoes not load that optional engine. Use the regular Editor surface for\ndescriptions and documents, and a Dialog for comfortable expanded editing.",
+      "docs": "Compact rich-text value surface for a PropertyField. Its content grows in\nthe space the parent provides without unmounting the editor or its draft.\nPass Editor from the Kit /editor entry as its child; the surface itself\ndoes not load that optional engine. Use the regular Editor surface for\ndescriptions and documents, and a Dialog for comfortable expanded editing.",
       "whenToUse": [
         "Steps or short rich-text notes in a PropertyField row.",
         "Keep the full editor optional by importing it from the Kit /editor entry."
@@ -13817,8 +13840,8 @@
       "component": "RecordPreview",
       "category": "data-display",
       "status": "beta",
-      "description": "A read-only 320px record summary body for a HoverCard.",
-      "docs": "Read-only, 320px record preview body for HoverCard.",
+      "description": "A read-only record summary body; its parent chooses the width.",
+      "docs": "Read-only record preview body; its parent chooses the width.",
       "whenToUse": [
         "Give an inline record chip a short, non-interactive preview."
       ],
@@ -13847,11 +13870,11 @@
       "examples": [
         {
           "name": "Loaded",
-          "code": "<RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} />"
+          "code": "<div className=\"w-(--popover-width-md)\"><RecordPreview type=\"feature\" displayId=\"HBR-WEB-1\" title=\"Navigation\" status={{ label: \"In review\", tone: \"info\" }} properties={properties} /></div>"
         },
         {
           "name": "Loading and error",
-          "code": "<RecordPreview loading />"
+          "code": "<div className=\"w-(--popover-width-md)\"><RecordPreview loading /></div>"
         }
       ],
       "props": [
@@ -13977,7 +14000,7 @@
         },
         {
           "name": "Preview body",
-          "code": "<RecordPreview summary={summary} />"
+          "code": "<div className=\"w-(--popover-width-md)\"><RecordPreview summary={summary} /></div>"
         },
         {
           "name": "Long meeting title and metric",
@@ -15342,7 +15365,7 @@
         },
         {
           "name": "size",
-          "type": "\"lg\" | \"md\" | \"sm\" | \"xl\"",
+          "type": "\"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\"",
           "required": false,
           "default": "\"md\"",
           "description": "Width for left/right sheets, from the `--drawer-width-*` tokens. Default `md`.",
@@ -15355,7 +15378,7 @@
       "component": "Sidebar",
       "category": "navigation",
       "status": "stable",
-      "description": "App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.",
+      "description": "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.",
       "docs": "App navigation sidebar: full width (`--sidebar-width`, 220px) or a 48px icon\nrail (`--sidebar-width-collapsed`) where every item keeps its label as a\ntooltip. A collapsed sidebar can *peek* — open at full width over the\ncontent — from a section icon; it closes on Escape, on leaving it or after\nnavigating.\nBelow the md breakpoint it renders as an off-canvas sheet opened by `SidebarTrigger`; items close it after navigating.\n\nCompose `SidebarHeader`, `SidebarContent` (with `SidebarGroup` /\n`SidebarItem` / `SidebarSection`) and `SidebarFooter`, inside a\n`SidebarProvider`. Place it in a flex row (it stretches to the row's\nheight); the app positions that row (fixed full-height frame, sticky, or a\ngrid column). Not for in-page section\nnavigation — use Tabs or a list.",
       "whenToUse": [
         "The primary navigation of an app shell (one per app).",
@@ -15416,12 +15439,12 @@
         {
           "name": "Icon rail",
           "description": "48px rail: icons only, labels as inline-end tooltips (and still in the accessible name). Click Admin to peek.",
-          "code": "<SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>\n  <Sidebar aria-label=\"Main\">…</Sidebar>\n</SidebarProvider>"
+          "code": "<SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>\n  <SidebarColumn><Sidebar aria-label=\"Main\">…</Sidebar></SidebarColumn>\n</SidebarProvider>"
         },
         {
           "name": "Mobile",
           "description": "Below 768px the sidebar is a sheet: place SidebarTrigger in your header.",
-          "code": "<SidebarProvider>\n  <div className=\"flex h-12 items-center gap-2 border-b border-border px-2\">\n    <SidebarTrigger className=\"inline-flex\" />\n    <span>Acme</span>\n  </div>\n  <Sidebar aria-label=\"Main\">\n    <Brand />\n    <SidebarContent>…</SidebarContent>\n  </Sidebar>\n</SidebarProvider>"
+          "code": "<SidebarProvider>\n  <div className=\"flex h-(--size-step-12) items-center gap-2 border-b border-border px-2\">\n    <SidebarTrigger className=\"inline-flex\" />\n    <span>Acme</span>\n  </div>\n  <SidebarColumn><Sidebar aria-label=\"Main\">\n    <Brand />\n    <SidebarContent>…</SidebarContent>\n  </Sidebar></SidebarColumn>\n</SidebarProvider>"
         },
         {
           "name": "Framework links",
@@ -15431,7 +15454,7 @@
         {
           "name": "Rev current, pinned, disabled and empty",
           "description": "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.",
-          "code": "<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
+          "code": "// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>"
         },
         {
           "name": "Rev empty recents",
@@ -17023,7 +17046,7 @@
       "category": "forms",
       "status": "stable",
       "description": "Multi-line native text input styled like Input; grows with its content.",
-      "docs": "Multi-line text input: a native `<textarea>` (every textarea prop and\n`ref`) styled like Input, at least 80px tall and growing with its content\nwhere `field-sizing` is supported.\n\nFor new forms with a label and validation, use `<TextField multiline>`.",
+      "docs": "Multi-line text input: a native `<textarea>` (every textarea prop and\n`ref`) styled like Input, with four rows by default and growing with its content\nwhere `field-sizing` is supported.\n\nFor new forms with a label and validation, use `<TextField multiline>`.",
       "whenToUse": [
         "Notes, descriptions and comments — free text longer than one line."
       ],
@@ -17642,7 +17665,7 @@
         {
           "name": "Clipped text and links",
           "description": "Text becomes focusable without an action role. Native or router links must forward DOM props and their ref.",
-          "code": "<Tooltip content={document.title}><span className=\"max-w-48 truncate\">{document.title}</span></Tooltip>\n<Tooltip content=\"Open document\"><Link href={href}>{document.title}</Link></Tooltip>"
+          "code": "<Tooltip content={document.title}><span className=\"max-w-(--size-step-48) truncate\">{document.title}</span></Tooltip>\n<Tooltip content=\"Open document\"><Link href={href}>{document.title}</Link></Tooltip>"
         }
       ],
       "props": [
@@ -17728,6 +17751,14 @@
           "required": false,
           "description": "Keyboard shortcut rendered as keys after the label, e.g. `[\"⌘\", \"K\"]` or `\"E\"`.",
           "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"compact\" | \"wide\"",
+          "required": false,
+          "default": "\"compact\"",
+          "description": "Maximum width from Kit layout tokens.",
+          "source": "kit"
         }
       ]
     },
@@ -17737,7 +17768,7 @@
       "category": "feedback",
       "status": "stable",
       "description": "2px primary bar at the top of the viewport for page-level loading; hidden for work under 120ms.",
-      "docs": "A 2px primary bar pinned to the top of the viewport for page-level loading\n(navigations, route data). Appears only after `delay`, trickles toward 90%\nwhile `active`, then completes and fades. Reduced motion: a static bar, no\ntrickle.\n\nDrive it with `active`; in Next apps mount `NextTopProgressBar` from\n`@revido-llc/kit/next` instead. Not for in-place loading (use Skeleton) or\nbutton work (use Button `loading`).",
+      "docs": "A 2px primary bar for page-level loading. Its parent places it at the viewport top\n(navigations, route data). Appears only after `delay`, trickles toward 90%\nwhile `active`, then completes and fades. Reduced motion: a static bar, no\ntrickle.\n\nDrive it with `active`; in Next apps mount `NextTopProgressBar` from\n`@revido-llc/kit/next` instead. Not for in-place loading (use Skeleton) or\nbutton work (use Button `loading`).",
       "whenToUse": [
         "Navigations and route-level data loads (Next apps: NextTopProgressBar from @revido-llc/kit/next)."
       ],
@@ -17769,7 +17800,7 @@
         {
           "name": "Simulated navigation",
           "description": "The bar runs along the top of this preview (in an app it pins to the top of the viewport). Fast work (< 120ms) shows nothing.",
-          "code": "<TopProgressBar active={isNavigating} />\n// Next.js root layout:\n<NextTopProgressBar />"
+          "code": "<div className=\"fixed inset-x-0 top-0 z-toast\"><TopProgressBar active={isNavigating} /></div>\n// Next.js root layout:\n<NextTopProgressBar />"
         },
         {
           "name": "Literal anatomy",
@@ -17958,7 +17989,7 @@
         {
           "name": "List page toolbar",
           "description": "Resize the window: active filter chips get their own full-width line; Filter and Display stay side by side on the start (Display is icon only below sm).",
-          "code": "<ViewToolbar\n  aria-label=\"Deal filters\"\n  filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}\n  display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}\n>\n  <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} className=\"min-w-32 flex-1 basis-48 sm:max-w-sm\" />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n</ViewToolbar>"
+          "code": "<ViewToolbar\n  aria-label=\"Deal filters\"\n  filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}\n  display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}\n>\n  <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} className=\"min-w-(--size-step-32) flex-1 basis-48 sm:max-w-sm\" />\n  <FilterButton fields={fields} value={filters} onChange={setFilters} />\n</ViewToolbar>"
         },
         {
           "name": "Without filters applied",

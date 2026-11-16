@@ -11,11 +11,11 @@ export const ICON_TONES = ["default", "secondary", "tertiary", "primary", "succe
 export type IconTone = (typeof ICON_TONES)[number];
 
 const SIZES: Record<IconSize, { pixels: number; stroke: number; className: string }> = {
-  xs: { pixels: 12, stroke: 1.25, className: "size-3" },
-  sm: { pixels: 14, stroke: 1.25, className: "size-3.5" },
-  md: { pixels: 16, stroke: 1.5, className: "size-4" },
-  lg: { pixels: 20, stroke: 1.5, className: "size-5" },
-  xl: { pixels: 24, stroke: 1.75, className: "size-6" },
+  xs: { pixels: 12, stroke: 1.25, className: "size-(--size-step-3)" },
+  sm: { pixels: 14, stroke: 1.25, className: "size-(--size-step-3-5)" },
+  md: { pixels: 16, stroke: 1.5, className: "size-(--size-step-4)" },
+  lg: { pixels: 20, stroke: 1.5, className: "size-(--size-step-5)" },
+  xl: { pixels: 24, stroke: 1.75, className: "size-(--size-step-6)" },
 };
 
 const TONES: Record<IconTone, string> = {

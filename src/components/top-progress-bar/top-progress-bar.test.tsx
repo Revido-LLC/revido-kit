@@ -24,13 +24,13 @@ describe("TopProgressBar", () => {
   });
 
   it("appears after 120ms on the toast layer and trickles while active", () => {
-    render(<TopProgressBar active />);
+    render(<div className="fixed inset-x-0 top-0 z-toast"><TopProgressBar active /></div>);
     act(() => vi.advanceTimersByTime(130));
     const progress = bar();
     expect(progress).not.toBeNull();
     expect(progress).toHaveAttribute("aria-label", "Loading");
-    expect(progress!.className).toContain("z-toast");
-    expect(progress!.className).toContain("h-0.5");
+    expect(progress!.parentElement).toHaveClass("z-toast", "fixed");
+    expect(progress!.firstElementChild).toHaveClass("h-(--size-progress-track)");
     const start = Number(progress!.getAttribute("aria-valuenow"));
     act(() => vi.advanceTimersByTime(2000));
     const later = Number(bar()!.getAttribute("aria-valuenow"));
@@ -39,11 +39,11 @@ describe("TopProgressBar", () => {
   });
 
   it("can be positioned inside a preview instead of at viewport top", () => {
-    render(<TopProgressBar active className="absolute" />);
+    render(<div className="relative"><div className="absolute inset-x-0 top-0"><TopProgressBar active /></div></div>);
     act(() => vi.advanceTimersByTime(130));
     const progress = document.querySelector('[data-slot="top-progress-bar"]')!;
-    expect(progress.className).toContain("absolute");
-    expect(progress.className).not.toContain("fixed");
+    expect(progress.className).not.toContain("absolute");
+    expect(progress.parentElement).toHaveClass("absolute");
   });
 
   it("keeps the simulated navigation bar inside its preview", () => {
@@ -52,8 +52,8 @@ describe("TopProgressBar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Slow (1.5s)" }));
     act(() => vi.advanceTimersByTime(130));
     const progress = container.querySelector('[data-slot="top-progress-bar"]')!;
-    expect(progress.className).toContain("absolute");
-    expect(progress.className).not.toContain("fixed");
+    expect(progress).not.toHaveClass("absolute", "fixed");
+    expect(progress.parentElement).toHaveClass("absolute");
   });
 
   it("explains fast navigation and reports slow navigation progress", () => {

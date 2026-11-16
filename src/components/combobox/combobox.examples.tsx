@@ -18,7 +18,7 @@ function AsyncClients() {
   const items = CLIENTS.filter((client) => client.label.toLowerCase().includes(query.toLowerCase()));
   return (
     <ComboBox
-      className="w-64"
+      className="w-(--size-step-64)"
       label="Client (server search)"
       filter="none"
       items={items}
@@ -47,13 +47,13 @@ export const { meta, examples } = defineExamples(
       disabled: { type: "boolean", default: false },
     },
     playground: ({ label, loading, disabled }) => (
-      <ComboBox className="w-64" label={label} items={CLIENTS} isLoading={loading} isDisabled={disabled} />
+      <ComboBox className="w-(--size-step-64)" label={label} items={CLIENTS} isLoading={loading} isDisabled={disabled} />
     ),
   },
   [
     {
       name: "Filtering",
-      render: () => <ComboBox className="w-64" label="Client" items={CLIENTS} placeholder="Search clients" />,
+      render: () => <ComboBox className="w-(--size-step-64)" label="Client" items={CLIENTS} placeholder="Search clients" />,
       code: `<ComboBox label="Client" items={clients} selectedKey={clientId} onSelectionChange={setClientId} />`,
     },
     {
@@ -65,7 +65,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Error",
-      render: () => <ComboBox className="w-64" label="Owner" items={CLIENTS} isInvalid errorMessage="Pick an owner." />,
+      render: () => <ComboBox className="w-(--size-step-64)" label="Owner" items={CLIENTS} isInvalid errorMessage="Pick an owner." />,
       code: `<ComboBox label="Owner" items={people} isRequired errorMessage="Pick an owner." />`,
     },
 

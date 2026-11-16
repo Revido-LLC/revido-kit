@@ -14,5 +14,5 @@ export const { meta, examples } = defineExamples({
   preview: () => <div className="flex items-center gap-3"><CountChip count={7} /><CountChip count={128} tone="attention" /></div>,
 }, [
   { name: "Tones", render: () => <div className="flex items-center gap-3"><CountChip count={0} /><CountChip count={12} /><CountChip count={3} tone="attention" /><CountChip count={1234} tone="attention" /></div>, code: `<CountChip count={12} />\n<CountChip count={unread} tone="attention" />` },
-  { name: "Icon overlay", render: () => <span className="relative inline-flex size-8 items-center justify-center"><Icon as={Inbox} /><CountChip count={128} tone="attention" overlay /></span>, code: `<span className="relative"><Icon as={Inbox} /><CountChip count={unread} tone="attention" overlay /></span>` },
+  { name: "Icon overlay", render: () => <span className="relative inline-flex size-(--size-step-8) items-center justify-center"><Icon as={Inbox} /><CountChip count={128} tone="attention" overlay /></span>, code: `<span className="relative"><Icon as={Inbox} /><CountChip count={unread} tone="attention" overlay /></span>` },
 ]);

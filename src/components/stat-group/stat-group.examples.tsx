@@ -13,7 +13,7 @@ import { Tooltip } from "../tooltip/tooltip";
 import { StatGroup } from "./stat-group";
 
 function TrackingRailExample({ disabled = false }: { disabled?: boolean }) {
-  return <div data-testid={disabled ? "tracking-rail-disabled" : "tracking-rail-enabled"} className="w-69 max-w-full flex flex-col gap-3 rounded-card border border-border-subtle bg-background-raised p-4">
+  return <div data-testid={disabled ? "tracking-rail-disabled" : "tracking-rail-enabled"} className="w-(--size-step-69) max-w-full flex flex-col gap-3 rounded-card border border-border-subtle bg-background-raised p-4">
     <Notice tone="warning">Review discrepancy</Notice>
     <StatGroup aria-label="Story point measurements" items={[
       { label: "Estimate", value: "4–7", unit: "SP", hint: "Sum of the task estimates. Edit the tasks to change it." },
@@ -49,10 +49,10 @@ export const { meta, examples } = defineExamples({
     render: () => <div className="flex flex-wrap gap-6"><TrackingRailExample /><TrackingRailExample disabled /></div>,
     code: `<StatGroup items={[{ label: "Estimate", value: "4–7 SP", hint: "Sum of task estimates." }, { label: "Recorded", value: "7 SP" }, { label: "Completed", value: "7 SP" }]} />` },
   { name: "Narrow rail", description: "Too narrow for one row, the tiles pair up two per row; labels wrap and values stay whole.",
-    render: () => <div className="w-55 max-w-full"><StatGroup items={[{ label: "Long estimate label", value: "120–180 SP" }, { label: "Recorded", value: "123.75 SP" }, { label: "Completed", value: "99.25 SP" }]} /></div>,
+    render: () => <div className="w-(--size-step-55) max-w-full"><StatGroup items={[{ label: "Long estimate label", value: "120–180 SP" }, { label: "Recorded", value: "123.75 SP" }, { label: "Completed", value: "99.25 SP" }]} /></div>,
     code: `<StatGroup items={[{ label: "Estimate", value: "120–180 SP" }, { label: "Recorded", value: "123.75 SP" }, { label: "Completed", value: "99.25 SP" }]} />` },
   { name: "Drawer summary", description: "Four numbers in a drawer: one row when the drawer is wide enough, two per row when it is not. Dividers follow the layout.",
-    render: () => <div className="flex flex-col gap-4"><div className="w-80 max-w-full"><StatGroup items={[{ label: "Fee so far", value: "$1,417.50" }, { label: "If they finish their list", value: "$1,890.00" }, { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" }]} /></div><div className="w-130 max-w-full"><StatGroup items={[{ label: "Fee so far", value: "$1,417.50" }, { label: "If they finish their list", value: "$1,890.00" }, { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" }]} /></div></div>,
+    render: () => <div className="flex flex-col gap-4"><div className="w-(--size-step-80) max-w-full"><StatGroup items={[{ label: "Fee so far", value: "$1,417.50" }, { label: "If they finish their list", value: "$1,890.00" }, { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" }]} /></div><div className="w-(--size-step-130) max-w-full"><StatGroup items={[{ label: "Fee so far", value: "$1,417.50" }, { label: "If they finish their list", value: "$1,890.00" }, { label: "Funding", value: "100%" }, { label: "Carried in", value: "0" }]} /></div></div>,
     code: `<StatGroup items={[
   { label: "Fee so far", value: "$1,417.50" },
   { label: "If they finish their list", value: "$1,890.00" },

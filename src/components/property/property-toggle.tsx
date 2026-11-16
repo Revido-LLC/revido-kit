@@ -28,7 +28,7 @@ export function PropertyToggle({ label, icon, isSelected, onChange, isDisabled =
   const controlId = useContext(PropertyControlContext);
   const reasonId = useId();
   const layout = layoutProp ?? (controlId ? "field" : "chip");
-  if (layout === "field") return <span data-slot="property-toggle" data-layout="field" className="inline-flex h-control-compact items-center px-2">
+  if (layout === "field") return <span data-slot="property-toggle" data-layout="field" className="inline-flex items-center px-2 py-1.5">
     <Switch id={controlId} aria-label={label} isSelected={isSelected} isDisabled={isDisabled && !disabledReason} isReadOnly={isDisabled && !!disabledReason} className={isDisabled ? "opacity-50 cursor-not-allowed" : undefined} aria-describedby={isDisabled && disabledReason ? reasonId : undefined} onChange={(next) => { if (!isDisabled) onChange(next); }} />
     {isDisabled && disabledReason ? <span id={reasonId} className="sr-only">{disabledReason}</span> : null}
   </span>;
@@ -53,7 +53,7 @@ export function PropertyToggle({ label, icon, isSelected, onChange, isDisabled =
           explained && "aria-disabled:hover:border-input",
         )}
       >
-        {icon ? <span aria-hidden className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-4">{icon}</span> : null}{label}
+        {icon ? <span aria-hidden className="flex size-(--size-step-4) shrink-0 items-center justify-center [&_svg]:size-(--size-step-4)">{icon}</span> : null}{label}
       </Button>
     </span>
   );

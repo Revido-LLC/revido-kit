@@ -124,18 +124,18 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
           {(item) => <Tag id={item.id} textValue={item.label} isDisabled={!!locked}
             className={cn(badgeVariants({ tone: item.tone, size: "sm" }), "outline-none focus-visible:ring-3 focus-visible:ring-ring/35")}>
             <span>{item.label}</span>
-            {!locked ? <AriaButton slot="remove" aria-label={t("Remove")} className="rounded-pill outline-none focus-visible:ring-3 focus-visible:ring-ring/35"><X aria-hidden className="size-3" /></AriaButton> : null}
+            {!locked ? <AriaButton slot="remove" aria-label={t("Remove")} className="rounded-pill outline-none focus-visible:ring-3 focus-visible:ring-ring/35"><X aria-hidden className="size-(--size-step-3)" /></AriaButton> : null}
           </Tag>}
         </TagList>
       </TagGroup>}</ComboBoxValue> : null}
-      <Input ref={inputRef} placeholder={placeholder} className={cn(fieldInputClassName, "min-w-16 flex-1")}
+      <Input ref={inputRef} placeholder={placeholder} className={cn(fieldInputClassName, "min-w-(--size-step-16) flex-1")}
         onKeyDown={(event) => {
           if (event.key === "Backspace" && !query && keys.length && !locked) {
             event.preventDefault(); change(keys.slice(0, -1));
           }
         }} />
       {loading ? <Spinner size="sm" label={t("Loading options")} /> : null}
-      <AriaButton aria-label={t("Show options")} className="rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/35"><ChevronDown aria-hidden className="size-4" /></AriaButton>
+      <AriaButton aria-label={t("Show options")} className="rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/35"><ChevronDown aria-hidden className="size-(--size-step-4)" /></AriaButton>
     </Group>
     <FieldHelp description={description} errorMessage={errorMessage} />
     {failure ? <LoadFailure message={failure} isDisabled={!!locked} onRetry={retry} /> : null}

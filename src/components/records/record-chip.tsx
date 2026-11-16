@@ -27,7 +27,7 @@ export function RecordChip({ type, label, displayId, href, onOpen, loading = fal
   const visibleId = type === "person" || type === "meeting" || type === "doc" ? undefined : displayId;
   const name = [visibleId, label, type].filter(Boolean).join(", ");
   const classes = recordChipClassName;
-  const content = <><RecordTypeIcon type={type} label={label} avatarUrl={avatarUrl} />{visibleId ? <span className="shrink-0 font-mono text-xs text-foreground-secondary">{visibleId}</span> : null}<span data-slot="record-chip-label" data-loading={loading || undefined} className="min-w-0 truncate data-[loading]:animate-pulse data-[loading]:opacity-60 motion-reduce:animate-none">{label}</span></>;
+  const content = <><RecordTypeIcon type={type} label={label} avatarUrl={avatarUrl} />{visibleId ? <span className="shrink-0 font-mono text-xs text-foreground-secondary">{visibleId}</span> : null}<span data-slot="record-chip-label" data-loading={loading || undefined} className="min-w-0 max-w-(--size-step-48) truncate data-[loading]:animate-pulse data-[loading]:opacity-60 motion-reduce:animate-none">{label}</span></>;
   const handleClick = (event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (onOpen) { event.preventDefault(); onOpen({ type }); }

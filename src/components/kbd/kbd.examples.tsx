@@ -45,7 +45,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "In a menu item",
       render: () => (
-        <div className="flex h-control w-56 items-center justify-between rounded-control px-2 text-body hover:bg-background-hover">
+        <div className="flex h-control w-(--size-step-56) items-center justify-between rounded-control px-2 text-body hover:bg-background-hover">
           <span>Search</span>
           <KbdGroup shortcut="mod+k" />
         </div>

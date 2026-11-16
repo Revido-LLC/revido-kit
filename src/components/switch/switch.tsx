@@ -15,7 +15,7 @@ export function switchTrackClassName({
 }: Pick<SwitchRenderProps, "isSelected" | "isHovered" | "isFocusVisible" | "isDisabled"> & Partial<Pick<SwitchRenderProps, "isPressed">>, size: "sm" | "md" = "md") {
   return cn(
     "inline-flex shrink-0 items-center rounded-pill p-0.5",
-    size === "sm" ? "h-4 w-7" : "h-4.5 w-8",
+    size === "sm" ? "h-(--size-step-4) w-(--size-step-7)" : "h-(--size-step-4-5) w-(--size-step-8)",
     "transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard",
     isSelected ? (isPressed && !isDisabled ? "bg-primary-hover brightness-90" : isHovered && !isDisabled ? "bg-primary-hover" : "bg-primary") : isPressed && !isDisabled ? "bg-foreground-tertiary" : isHovered && !isDisabled ? "bg-foreground-quaternary" : "bg-border-strong",
     isFocusVisible && "ring-3 ring-ring/35",
@@ -30,7 +30,7 @@ function SwitchThumb({ isSelected, size }: Pick<SwitchRenderProps, "isSelected">
       data-state={isSelected ? "checked" : "unchecked"}
       className={cn(
         "pointer-events-none block rounded-pill bg-primary-foreground",
-        size === "sm" ? "size-3" : "size-3.5",
+        size === "sm" ? "size-(--size-step-3)" : "size-(--size-step-3-5)",
         "transition-transform duration-(--duration-fast) ease-standard motion-reduce:transition-none",
         isSelected ? (size === "sm" ? "translate-x-3" : "translate-x-3.5") : "translate-x-0",
       )}
@@ -123,7 +123,7 @@ export function Switch({
         className={(state) =>
           hasLabel
             ? cn(
-                "relative inline-flex w-fit cursor-pointer items-center gap-2 rounded-control px-1 text-foreground outline-none",
+                "relative inline-flex cursor-pointer items-center gap-2 rounded-control px-1 text-foreground outline-none",
                 "hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
                 size === "sm" ? "min-h-control-compact text-xs" : "text-body",
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",

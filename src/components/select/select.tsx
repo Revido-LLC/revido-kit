@@ -59,7 +59,7 @@ export const listBoxPopoverClassName = cn(
   "entering:animate-in entering:fade-in-0 entering:zoom-in-95 exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95 duration-(--duration-base)",
 );
 
-export const listBoxClassName = "max-h-72 overflow-auto p-1 outline-none";
+export const listBoxClassName = "max-h-(--size-step-72) overflow-auto p-1 outline-none";
 
 export interface SelectItemProps extends Omit<ListBoxItemProps<object>, "className" | "children" | "style"> {
   className?: string;

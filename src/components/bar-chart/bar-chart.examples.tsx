@@ -37,7 +37,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Orientations",
       render: () => <ExampleMatrix label="BarChart orientations" rows={["vertical", "horizontal"] as const} columns={["Chart"] as const}
-        renderCell={(orientation) => <BarChart className="w-80" data={velocity} orientation={orientation} highlight="Sprint 4" title="Sprint velocity" />} />,
+        renderCell={(orientation) => <BarChart className="w-(--size-step-80)" data={velocity} orientation={orientation} highlight="Sprint 4" title="Sprint velocity" />} />,
       code: `<BarChart data={[{ label: "Sprint 1", value: 28 }, { label: "Sprint 2", value: 36 }]} highlight="Sprint 2" title="Sprint velocity" />`,
     },
     {

@@ -22,11 +22,11 @@ export const { meta, examples } = defineExamples({
   keyboard: ["Enter opens the record panel.", "Cmd/Ctrl+Enter follows a real page link.", "Arrow keys move through a RecordList."],
   tokens: ["background-hover", "foreground-secondary", "radius-control"], related: ["ListRow", "WorkItemRow", "KanbanCard", "RecordDrawer", "HoverCard"],
   subcomponents: ["RecordCard", "RecordList", "RecordPeek", "RecordProvider"],
-  preview: () => <div className="max-w-72"><RecordRow summary={records[0]!} /><RecordRow summary={records[1]!} /></div>,
+  preview: () => <div className="max-w-(--size-step-72)"><RecordRow summary={records[0]!} /><RecordRow summary={records[1]!} /></div>,
   playground: () => <Demo />,
 }, [
   { name: "Compact rows and card", render: () => <Demo />, code: '<RecordRow summary={summary} density="compact" onOpen={openRecord} />' },
-  { name: "Preview body", render: () => <RecordPreview summary={records[1]!} />, code: '<RecordPreview summary={summary} />' },
+  { name: "Preview body", render: () => <div className="w-(--popover-width-md)"><RecordPreview summary={records[1]!} /></div>, code: '<div className="w-(--popover-width-md)"><RecordPreview summary={summary} /></div>' },
   { name: "Long meeting title and metric", render: () => <div className="w-full"><RecordRow summary={longMeeting} /></div>, code: '<RecordRow summary={longMeeting} />' },
   { name: "Loaded list", render: () => <RecordList refs={records.map(({ type, id }) => ({ type, id }))} results={records.map((summary) => ({ status: "ok", summary }))} />, code: '<RecordList refs={refs} results={results} />' },
   { name: "Unavailable contact", render: () => <div className="max-w-sm"><RecordRow summary={records[2]!} /></div>, code: '<RecordRow summary={contactWithoutHref} />' },

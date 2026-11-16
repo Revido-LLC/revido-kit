@@ -35,6 +35,7 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 | `emojiList` | `readonly ChatEmoji[]` | `chatEmoji` | Optional compact replacement dataset with accessible names in English/Dutch. |
 | `emojis` | `readonly string[]` | `["👍", "❤️", "😂", "😮", "😢", "🙏"]` | Quick row; defaults to six common reactions. |
 | `preview` | `boolean` |  | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
+| `size` | `"auto" \| "compact" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` |  | Width from Kit layout tokens; auto follows content up to the wide limit. |
 | `value` | `string` |  | Current reader's reaction; choosing it again calls onChange(null). |
 | `arrowBoundaryOffset` | `number` | `0` | The minimum distance the arrow's edge should be from the edge of the overlay element. |
 | `arrowRef` | `RefObject<Element>` |  | A ref for the popover arrow element. |
@@ -140,6 +141,19 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
         "additionalProperties": false
       },
       "description": "Optional compact replacement dataset with accessible names in English/Dutch."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "compact",
+        "lg",
+        "md",
+        "sm",
+        "xl",
+        "xs"
+      ],
+      "description": "Width from Kit layout tokens; auto follows content up to the wide limit."
     },
     "preview": {
       "type": "boolean",

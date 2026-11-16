@@ -220,7 +220,7 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
   const content = active ? active.tip : accessibleText;
   const tooltipOffset = meterTooltipOffset(targets, activeId, scaleMax, barWidth);
   const cancelTouch = () => { tapped.current = null; tapOpen.current = undefined; touchInteraction.current = false; setActiveId(null); setOpen(tooltip && focused.current); };
-  const thickness = size === "sm" ? "h-1" : "h-2";
+  const thickness = size === "sm" ? "h-(--size-step-1)" : "h-(--size-step-2)";
   useIsomorphicLayoutEffect(() => {
     const element = barRef.current;
     if (!element) return;
@@ -261,14 +261,14 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
       data-focus-visible={tooltip && isFocusVisible || undefined}
       data-pressed={isPressed || undefined}
     />}
-    className={cn("relative flex min-h-4 w-full rounded-pill outline-none", tooltip && "cursor-pointer hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35", tooltip && isOpen && "bg-background-hover")}
+    className={cn("relative flex min-h-(--size-step-4) w-full rounded-pill outline-none", tooltip && "cursor-pointer hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35", tooltip && isOpen && "bg-background-hover")}
   >
     <span aria-hidden data-slot="meter-track" className={cn(
     // position-exception: meter track and markers overlay the numeric scale
     "absolute inset-x-0 top-1/2 -translate-y-1/2 rounded-pill bg-background-active", thickness)} />
     {targets.map((segment, index) => <span
       key={segment.key} aria-hidden data-meter-segment={segment.id} data-meter-remainder={segment.isRemainder || undefined}
-      className="relative flex min-h-4 shrink-0 items-center"
+      className="relative flex min-h-(--size-step-4) shrink-0 items-center"
       style={{ width: `${segment.width / scaleMax * 100}%` }}
       onMouseEnter={() => { if (tooltip) { setActiveId(segment.key); setOpen(true); } }}
       onPointerDown={(event) => {
@@ -310,13 +310,13 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
     </span>)}
     {target && <span aria-hidden data-meter-target className={cn(
     // position-exception: meter track and markers overlay the numeric scale
-    "pointer-events-none absolute top-1/2 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-pill bg-foreground ring-1 ring-background", size === "sm" ? "h-3" : "h-4")} style={{
+    "pointer-events-none absolute top-1/2 w-(--size-step-0-5) -translate-x-1/2 -translate-y-1/2 rounded-pill bg-foreground ring-1 ring-background", size === "sm" ? "h-(--size-step-3)" : "h-(--size-step-4)")} style={{
       // direction-exception: meter markers use a physical numeric x axis
       left: `${target.value / scaleMax * 100}%`,
     }} />}
     {markers?.map((mark) => <span key={markKey(mark)} aria-hidden data-meter-marker={markKey(mark)} className={cn(
     // position-exception: meter track and markers overlay the numeric scale
-    "pointer-events-none absolute top-1/2 w-px -translate-x-1/2 -translate-y-1/2 bg-foreground-tertiary ring-1 ring-background", size === "sm" ? "h-2" : "h-3")} style={{
+    "pointer-events-none absolute top-1/2 w-px -translate-x-1/2 -translate-y-1/2 bg-foreground-tertiary ring-1 ring-background", size === "sm" ? "h-(--size-step-2)" : "h-(--size-step-3)")} style={{
       // direction-exception: meter markers use a physical numeric x axis
       left: `${mark.value / scaleMax * 100}%`,
     }} />)}
@@ -328,7 +328,7 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
       <span className="min-w-0 wrap-anywhere whitespace-normal tabular-nums text-foreground">{summary}</span>
     </div>}
     {tooltip ? <Tooltip content={content} crossOffset={tooltipOffset} className="pointer-events-none wrap-anywhere" isOpen={isOpen} onOpenChange={(open) => { if (!open || !touchInteraction.current) setOpen(open); }}><Focusable>{bar}</Focusable></Tooltip> : bar}
-    {showMarkLabels && marks.length > 0 && <div ref={markLabels} aria-hidden data-slot="meter-mark-labels" className="relative h-4 text-2xs">
+    {showMarkLabels && marks.length > 0 && <div ref={markLabels} aria-hidden data-slot="meter-mark-labels" className="relative h-(--size-step-4) text-2xs">
       {marks.map((mark) => {
         const at = mark.value / scaleMax * 100;
         const collides = collidingLabels.has(markKey(mark));
@@ -346,11 +346,11 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
     {showScaleLabels && <div aria-hidden data-slot="meter-scale-labels" className="flex justify-between text-2xs tabular-nums text-foreground-tertiary"><span>{number(0)}</span><span>{number(scaleMax)}</span></div>}
     {segments && showLegend && <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-foreground-tertiary">
       {parts.map((segment) => <li key={segment.id} className="inline-flex min-w-0 items-center gap-1.5">
-        <span aria-hidden className={cn("size-2 shrink-0 rounded-pill", isProjected(segment) ? PROJECTED_FILLS[segment.tone] : FILLS[segment.tone])} />
+        <span aria-hidden className={cn("size-(--size-step-2) shrink-0 rounded-pill", isProjected(segment) ? PROJECTED_FILLS[segment.tone] : FILLS[segment.tone])} />
         <span className="min-w-0 wrap-anywhere">{isProjected(segment) ? `${projectedName(segment)}: ${number(segment.value)}` : `${segment.label}: ${ofBasis(segment.value)}`}</span>
       </li>)}
       {marks.map((mark) => <li key={markKey(mark)} className="inline-flex min-w-0 items-center gap-1.5">
-        <span aria-hidden className={cn("h-3 shrink-0", mark === target ? "w-0.5 bg-foreground" : "w-px bg-foreground-tertiary")} />
+        <span aria-hidden className={cn("h-(--size-step-3) shrink-0", mark === target ? "w-(--size-step-0-5) bg-foreground" : "w-px bg-foreground-tertiary")} />
         <span className="min-w-0 wrap-anywhere">{mark.label}: {number(mark.value)}</span>
       </li>)}
     </ul>}

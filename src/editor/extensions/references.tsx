@@ -81,7 +81,7 @@ export class ReferenceSearch {
           if (controller.signal.aborted) return;
           const items: ReferenceSuggestionItem[] = results.map((item) => ({
             id: `${encodeURIComponent(source.id)}:${encodeURIComponent(item.id)}`, label: item.label,
-            description: item.description, icon: isSafeRichUrl(item.avatar) ? <img src={item.avatar} alt="" className="size-5 rounded-pill object-cover" /> : source.icon,
+            description: item.description, icon: isSafeRichUrl(item.avatar) ? <img src={item.avatar} alt="" className="size-(--size-step-5) rounded-pill object-cover" /> : source.icon,
             render: source.renderItem?.(item), leading: item.leading, sourceId: source.id,
             attrs: { type: source.id, id: item.id, label: item.label },
           }));

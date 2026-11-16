@@ -47,6 +47,7 @@ navigation lists (use links).
 | `offset` | `number` |  | Distance from the trigger in px. Default 6. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Visibility changes for a custom trigger (Escape, outside press, dismissal). |
 | `placement` | `Placement` |  | Popover placement relative to the trigger. Default `bottom start`. |
+| `size` | `"auto" \| "compact" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"auto"` | Width from Kit layout tokens; auto follows content. |
 | `triggerRef` | `RefObject<Element>` |  | Anchor for a custom trigger, such as the overflow segment in a TabList. |
 | `autoFocus` | `boolean \| FocusStrategy` |  | Where the focus should be set. |
 | `children` | `ReactNode \| ((item: T) => ReactNode)` |  | The contents of the collection. |
@@ -164,6 +165,20 @@ Static component anatomy; bind events in the consuming app.
 {
   "type": "object",
   "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "compact",
+        "lg",
+        "md",
+        "sm",
+        "xl",
+        "xs"
+      ],
+      "description": "Width from Kit layout tokens; auto follows content.",
+      "default": "auto"
+    },
     "triggerRef": {
       "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
       "description": "Anchor for a custom trigger, such as the overflow segment in a TabList."

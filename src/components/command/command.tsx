@@ -54,7 +54,7 @@ export function Command({ className, ...props }: CommandProps) {
   return (
     <Cmdk
       data-slot="command"
-      className={cn("relative flex w-full flex-col overflow-hidden bg-popover text-body text-popover-foreground", className)}
+      className={cn("relative flex flex-col overflow-hidden bg-popover text-body text-popover-foreground", className)}
       {...props}
     />
   );
@@ -67,7 +67,7 @@ export function CommandInput({ className, autoFocus, ...props }: CommandInputPro
   const inDialog = useContext(InDialogContext);
   return (
     <div data-slot="command-input" className="flex h-row shrink-0 items-center gap-2 border-b border-border-subtle px-3">
-      <Search aria-hidden className="size-4 shrink-0 text-foreground-tertiary" />
+      <Search aria-hidden className="size-(--size-step-4) shrink-0 text-foreground-tertiary" />
       <Cmdk.Input
         autoFocus={autoFocus ?? inDialog}
         className={cn(
@@ -90,7 +90,7 @@ export function CommandList({ className, ...props }: CommandListProps) {
   return (
     <Cmdk.List
       data-slot="command-list"
-      className={cn("max-h-80 scroll-py-1 overflow-x-hidden overflow-y-auto py-1", className)}
+      className={cn("max-h-(--size-step-80) scroll-py-1 overflow-x-hidden overflow-y-auto py-1", className)}
       {...props}
     />
   );
@@ -159,7 +159,7 @@ export function CommandItem({ className, leading, description, disabledReason, t
       className={cn(
         "flex min-h-row cursor-pointer select-none items-center gap-2 rounded-sm px-3 text-body text-foreground outline-none",
         "data-[selected=true]:bg-background-hover data-[disabled=true]:cursor-not-allowed data-[disabled=true]:text-foreground-quaternary",
-        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-4)",
         className,
       )}
       {...props}

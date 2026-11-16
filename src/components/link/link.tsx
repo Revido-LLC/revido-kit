@@ -70,7 +70,7 @@ export function Link({ variant = "default", external, href, target, rel, classNa
       {children}
       {isExternal ? (
         <>
-          <ArrowUpRight aria-hidden className="ps-0.5 inline-block size-3.5 align-middle" />
+          <ArrowUpRight aria-hidden className="ps-0.5 inline-block size-(--size-step-3-5) align-middle" />
           <span className="sr-only"> {t("(opens in a new tab)")}</span>
         </>
       ) : null}

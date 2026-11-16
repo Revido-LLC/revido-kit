@@ -177,7 +177,7 @@ function OptionList({
           {field.searchError}
         </p>
       ) : null}
-      <CommandList className={cn(fill ? "max-h-none min-h-0 flex-1" : "max-h-72")}>
+      <CommandList className={cn(fill ? "max-h-none min-h-0 flex-1" : "max-h-(--size-step-72)")}>
         <CommandEmpty>{field.loading ? t("Loading options…") : (field.emptyMessage ?? t("No matching options."))}</CommandEmpty>
         <CommandGroup heading={multiple ? t("{label} · any of", { label: field.label }) : field.label}>
           {field.options.map((option) => {
@@ -205,7 +205,7 @@ function OptionList({
         </CommandGroup>
       </CommandList>
       {field.pagination ? (
-        <div className="flex h-9 shrink-0 items-center justify-end gap-1 border-t border-border-subtle px-2">
+        <div className="flex h-(--size-step-9) shrink-0 items-center justify-end gap-1 border-t border-border-subtle px-2">
           <Button variant="ghost" size="xs" disabled={isDisabled || !field.pagination.hasPrevious || field.loading} onPress={field.pagination.onPrevious} aria-label={t("Previous results")}>
             {t("Previous")}
           </Button>
@@ -215,7 +215,7 @@ function OptionList({
         </div>
       ) : null}
       {selected.length > 0 && onClear ? (
-        <div className="flex h-9 shrink-0 items-center justify-between border-t border-border-subtle px-3 text-xs text-foreground-tertiary">
+        <div className="flex h-(--size-step-9) shrink-0 items-center justify-between border-t border-border-subtle px-3 text-xs text-foreground-tertiary">
           <span className="tabular-nums">{t("{count} selected", { count: selected.length })}</span>
           <Button variant="ghost" size="xs" disabled={isDisabled} onPress={onClear}>
             {t("Clear")}
@@ -277,7 +277,7 @@ function FieldPicker({
   };
 
   return (
-    <div className="flex h-96 min-w-0 flex-col">
+    <div className="flex h-(--size-step-96) min-w-0 flex-col">
       <div className="flex min-h-0 flex-1">
       <Command
         value={highlighted}
@@ -285,7 +285,7 @@ function FieldPicker({
           setHighlighted(v);
           if (v.startsWith("field:")) setActiveId(v.slice("field:".length));
         }}
-        className={cn("w-56 shrink-0 border-e border-border-subtle bg-transparent max-sm:w-full max-sm:border-e-0", drilled && "max-sm:hidden")}
+        className={cn("w-(--size-step-56) shrink-0 border-e border-border-subtle bg-transparent max-sm:w-full max-sm:border-e-0", drilled && "max-sm:hidden")}
       >
         <CommandInput
           disabled={isDisabled}
@@ -330,7 +330,7 @@ function FieldPicker({
                       ) : null}
                       <ChevronRight
                         aria-hidden
-                        className={cn("size-3.5 shrink-0 text-foreground-tertiary", !isFieldActive(field, clause) && "self-end")}
+                        className={cn("size-(--size-step-3-5) shrink-0 text-foreground-tertiary", !isFieldActive(field, clause) && "self-end")}
                       />
                     </span>
                   </CommandItem>
@@ -405,7 +405,7 @@ function FieldPicker({
           and display keep their own reset) · this field's selection. */}
       <div
         data-slot="filter-picker-footer"
-        className="flex h-10 shrink-0 items-center gap-2 border-t border-border-subtle px-2 text-xs text-foreground-tertiary"
+        className="flex h-(--size-step-10) shrink-0 items-center gap-2 border-t border-border-subtle px-2 text-xs text-foreground-tertiary"
       >
         <Button variant="ghost" size="xs" disabled={isDisabled || activeCount === 0} onPress={() => onChange({})}>
           {t("Clear all filters")}{activeCount > 0 ? ` (${activeCount})` : ""}
@@ -454,9 +454,9 @@ function FilterChip({
       role="group"
       aria-label={t("{label} {operator} {values}", { label: field.label, operator: opText, values: summary(field, clause.values) })}
       data-slot="filter-chip"
-      className="inline-flex h-control-compact max-w-80 items-stretch divide-x divide-border-subtle overflow-hidden rounded-control border border-border bg-background-raised text-xs text-foreground"
+      className="inline-flex h-control-compact max-w-(--size-step-80) items-stretch divide-x divide-border-subtle overflow-hidden rounded-control border border-border bg-background-raised text-xs text-foreground"
     >
-      <span className={cn(segment, "text-foreground-secondary [&_svg]:size-3.5")}>
+      <span className={cn(segment, "text-foreground-secondary [&_svg]:size-(--size-step-3-5)")}>
         {field.icon}
         {field.label}
       </span>
@@ -486,7 +486,7 @@ function FilterChip({
           <OptionLeadingContent leading={firstLeading} />
           <span className="truncate" title={summary(field, clause.values)}>{summary(field, clause.values)}</span>
         </Button>
-        <Popover aria-label={t("{label} values", { label: field.label })} className="w-72 p-0">
+        <Popover aria-label={t("{label} values", { label: field.label })} size="sm" className="p-0">
           <OptionList
             isDisabled={isDisabled}
             field={field}
@@ -505,7 +505,7 @@ function FilterChip({
         onPress={onRemove}
         className={cn(segment, "rounded-none px-1.5 text-foreground-tertiary hover:text-foreground")}
       >
-        <X className="size-3" />
+        <X className="size-(--size-step-3)" />
       </Button>
     </div>
   );
@@ -559,7 +559,7 @@ export function FilterButton({
           </span>
         ) : null}
       </Button>
-      <Popover aria-label={t("Add filter")} className="w-136 max-w-[95vw] p-0">
+      <Popover aria-label={t("Add filter")} size="xl" className="p-0">
         <FieldPicker fields={fields} value={value} onChange={change} isDisabled={isDisabled} />
       </Popover>
     </PopoverTrigger>

@@ -52,7 +52,7 @@ export const { meta, examples } = defineExamples({
   },
   {
     name: "Compact",
-    render: () => <div className="w-64"><Breakdown aria-label="Order total" density="compact" lines={[
+    render: () => <div className="w-(--size-step-64)"><Breakdown aria-label="Order total" density="compact" lines={[
       { id: "sub", label: "Subtotal", value: <Amount value={120} format={usd} /> },
       { id: "disc", label: "Discount", operator: "minus", value: <Amount value={20} format={usd} /> },
     ]} result={{ id: "total", label: "Total", value: <Amount value={100} format={usd} /> }} /></div>,

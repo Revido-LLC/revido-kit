@@ -72,10 +72,10 @@ export function DialogTrigger(props: DialogTriggerProps) {
 /* ------------------------------------------------------------------------- */
 
 const SIZES = {
-  sm: "max-w-100",
-  md: "max-w-130",
-  lg: "max-w-160",
-  xl: "max-w-200",
+  sm: "max-w-(--dialog-width-sm)",
+  md: "max-w-(--dialog-width-md)",
+  lg: "max-w-(--dialog-width-lg)",
+  xl: "max-w-(--dialog-width-xl)",
   /** Near-fullscreen (padded by the overlay). Used by ERP DetailDrawer expand. */
   full: "max-w-none h-full",
 } as const;
@@ -172,7 +172,7 @@ export function Dialog({
             data-slot="dialog"
             data-size={size}
             className={cn(
-              "relative flex min-h-0 w-full flex-col justify-between overflow-hidden rounded-dialog border border-border",
+              "relative flex min-h-0 self-stretch flex-col justify-between overflow-hidden rounded-dialog border border-border",
               "pointer-events-auto bg-popover text-body text-popover-foreground shadow-dialog outline-none",
               className,
             )}

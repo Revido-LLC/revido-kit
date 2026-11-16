@@ -398,7 +398,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
         </div>
         <div role="rowgroup">
           {loading ? Array.from({ length: 5 }, (_, index) => <div role="row" key={index} aria-rowindex={index + 2} style={{ ...layout, height: safeRowHeight }} className="grid">
-            {Array.from({ length: visible.length + (selectable ? 1 : 0) + (onRowOpen ? 1 : 0) }, (_, c) => <div role="gridcell" key={c} aria-colindex={c + 1} className="border-b border-border-subtle p-2"><Skeleton className="h-4 w-full" /></div>)}
+            {Array.from({ length: visible.length + (selectable ? 1 : 0) + (onRowOpen ? 1 : 0) }, (_, c) => <div role="gridcell" key={c} aria-colindex={c + 1} className="border-b border-border-subtle p-2"><Skeleton className="h-(--size-step-4) w-full" /></div>)}
           </div>) : !rows.length || !visible.length ? <div role="row" aria-rowindex={2}><div role="gridcell" aria-colindex={1} className="p-6">{emptyState}</div></div> : <>
             {windowRows.map((row, offset) => <Fragment key={row.id}>
               {row.index > (offset ? windowRows[offset - 1]!.index + 1 : 0) ? <div aria-hidden style={{ height: (row.index - (offset ? windowRows[offset - 1]!.index + 1 : 0)) * safeRowHeight }} /> : null}
@@ -466,7 +466,7 @@ function ColumnResize({ label, value, min, max, isDisabled, onResize }: { label:
   return <div {...focusProps} role="separator" aria-label={t("Resize {label}", { label })} aria-orientation="vertical" aria-valuenow={value} aria-valuemin={min} aria-valuemax={max} aria-disabled={isDisabled || undefined}
     tabIndex={isDisabled ? -1 : 0} data-slot="data-grid-resizer" className={
       // position-exception: cell editor, error and resize handle overlay grid cells
-      "absolute inset-y-0 end-0 w-2 cursor-col-resize touch-none outline-none hover:bg-border-strong focus-visible:ring-3 focus-visible:ring-ring/35"
+      "absolute inset-y-0 end-0 w-(--size-step-2) cursor-col-resize touch-none outline-none hover:bg-border-strong focus-visible:ring-3 focus-visible:ring-ring/35"
     }
     onKeyDown={(event) => { if (isDisabled) return; if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); onResize(value + (event.key === "ArrowRight" ? 1 : -1) * (event.shiftKey ? 40 : 10)); } }}
     onPointerDown={(event) => { if (isDisabled) return; event.preventDefault(); event.currentTarget.focus(); drag.current = { x: event.clientX, value }; event.currentTarget.setPointerCapture?.(event.pointerId); }}

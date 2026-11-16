@@ -29,6 +29,9 @@ const DENSITY = {
   comfortable: { control: 36, compact: 32, row: 44 },
 } as const;
 
+/** Existing inner-part dimensions, held on the Kit 4px scale. Roots never use these. */
+const INTERNAL_SIZE_STEPS = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24, 28, 30, 32, 36, 40, 44, 45, 48, 52, 55, 56, 60, 64, 69, 72, 80, 96, 120, 128, 130, 136, 144, 160, 192] as const;
+
 const px = (n: number) => `${n / 16}rem`;
 
 function color(
@@ -233,6 +236,20 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "size-control", path: "size.control.default", type: "dimension", light: px(d.control), description: "Default control height." },
     { name: "size-control-compact", path: "size.control.compact", type: "dimension", light: px(d.compact), description: "Compact control height (toolbars, dense tables)." },
     { name: "size-row", path: "size.row", type: "dimension", light: px(d.row), description: "List row height." },
+    { name: "size-progress-track", path: "size.progress.track", type: "dimension", light: "2px", description: "Thin page progress track thickness." },
+    { name: "chat-bubble-max-width", path: "layout.chat.bubbleMaxWidth", type: "dimension", light: "85%", description: "Maximum share of a message row occupied by one bubble." },
+    { name: "popover-width-xs", path: "layout.popover.xs", type: "dimension", light: "16rem", description: "Compact edit popover width." },
+    { name: "popover-width-compact", path: "layout.popover.compact", type: "dimension", light: "17rem", description: "Compact reaction picker width." },
+    { name: "popover-width-sm", path: "layout.popover.sm", type: "dimension", light: "18rem", description: "Narrow list popover width." },
+    { name: "popover-width-md", path: "layout.popover.md", type: "dimension", light: "20rem", description: "Standard picker popover width." },
+    { name: "popover-width-lg", path: "layout.popover.lg", type: "dimension", light: "24rem", description: "Wide content popover limit." },
+    { name: "popover-width-xl", path: "layout.popover.xl", type: "dimension", light: "34rem", description: "Complex filter popover width." },
+    { name: "popover-viewport-max", path: "layout.popover.viewportMax", type: "dimension", light: "95vw", description: "Viewport cap for fixed-width popovers." },
+    { name: "menu-min-width", path: "layout.menu.minWidth", type: "dimension", light: "11.25rem", description: "Minimum readable action menu width." },
+    { name: "dialog-width-sm", path: "layout.dialog.sm", type: "dimension", light: "25rem", description: "Small dialog maximum width." },
+    { name: "dialog-width-md", path: "layout.dialog.md", type: "dimension", light: "32.5rem", description: "Medium dialog maximum width." },
+    { name: "dialog-width-lg", path: "layout.dialog.lg", type: "dimension", light: "40rem", description: "Large dialog maximum width." },
+    { name: "dialog-width-xl", path: "layout.dialog.xl", type: "dimension", light: "50rem", description: "Extra-large dialog maximum width." },
 
     { name: "duration-fast", path: "motion.duration.fast", type: "duration", light: "120ms", description: "Hover, press, small fades." },
     { name: "duration-base", path: "motion.duration.base", type: "duration", light: "180ms", description: "Menus, popovers, tab indicators." },
@@ -247,6 +264,8 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "header-height", path: "layout.header.height", type: "dimension", light: "44px", description: "Compact top bar height (breadcrumb + actions)." },
     { name: "conversation-width", path: "layout.conversation.width", type: "dimension", light: "36rem", description: "Readable conversation column, shared by messages and composer." },
     { name: "drawer-width-sm", path: "layout.drawer.sm", type: "dimension", light: "clamp(340px, 35vw, 500px)", description: "Small drawer." },
+    { name: "drawer-width-xs", path: "layout.drawer.xs", type: "dimension", light: "18rem", description: "Compact sidebar drawer." },
+    { name: "peek-width-default", path: "layout.peek.default", type: "dimension", light: "480px", description: "Default Peek width before user resizing." },
     { name: "drawer-width-md", path: "layout.drawer.md", type: "dimension", light: "clamp(420px, 40vw, 680px)", description: "Medium drawer." },
     { name: "drawer-width-lg", path: "layout.drawer.lg", type: "dimension", light: "clamp(480px, 45vw, 860px)", description: "Large drawer." },
     { name: "drawer-width-xl", path: "layout.drawer.xl", type: "dimension", light: "720px", description: "Extra-large drawer." },
@@ -254,6 +273,11 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "record-drawer-width-md", path: "layout.drawer.recordMd", type: "dimension", light: "clamp(420px, 48vw, 640px)", description: "Medium record peek with stacked properties." },
     { name: "record-drawer-width-sm", path: "layout.drawer.recordSm", type: "dimension", light: "clamp(320px, 38vw, 480px)", description: "Compact record peek; constrained to the viewport." },
   );
+
+  for (const step of INTERNAL_SIZE_STEPS) {
+    const key = String(step).replace(".", "-");
+    tokens.push({ name: `size-step-${key}`, path: `size.internal.step${key}`, type: "dimension", light: px(step * 4), description: `Kit inner-part size scale step ${step} (${step * 4}px). Parent layouts own component dimensions.` });
+  }
 
   // A semantic token keeps its resolved value; CSS can point opaque matches
   // at their primitive step without changing JSON, email, or contrast checks.

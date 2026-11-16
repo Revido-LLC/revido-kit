@@ -184,7 +184,7 @@ export function ComboBox({
         {isLoading ? <Spinner size="sm" label={t("Loading")} className="text-foreground-tertiary" /> : null}
         <AriaButton
           className={cn(
-            "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
+            "inline-flex size-(--size-step-6) shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
             "hover:bg-background-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed",
           )}
         >

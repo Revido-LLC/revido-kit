@@ -18,7 +18,7 @@ export function ExampleMatrix<R, C>({
   label, rows, columns, rowLabel = (row) => String(row), columnLabel = (column) => String(column), renderCell,
 }: ExampleMatrixProps<R, C>) {
   return (
-    <div data-slot="example-matrix" className="w-full max-w-full overflow-x-auto scrollbar-subtle">
+    <div data-slot="example-matrix" className="min-w-0 overflow-x-auto scrollbar-subtle">
       <div role="table" aria-label={label} className="grid w-max min-w-full"
         style={{ gridTemplateColumns: `max-content repeat(${columns.length}, minmax(max-content, 1fr))` }}>
         <div role="row" className="contents">

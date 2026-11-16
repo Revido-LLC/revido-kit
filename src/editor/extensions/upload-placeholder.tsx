@@ -24,14 +24,14 @@ function UploadPlaceholder({ node, editor }: NodeViewProps) {
         <img
           src={String(attrs.src)}
           alt={String(attrs.alt)}
-          className="max-h-64 max-w-full rounded-control object-contain"
+          className="max-h-(--size-step-64) max-w-full rounded-control object-contain"
         />
       ) : null}
       {attrs.src && video ? (
         <video
           src={String(attrs.src)}
           aria-label={String(attrs.alt)}
-          className="aspect-video max-h-64 max-w-full rounded-control"
+          className="aspect-video max-h-(--size-step-64) max-w-full rounded-control"
           muted
         />
       ) : null}

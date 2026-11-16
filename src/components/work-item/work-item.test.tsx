@@ -90,7 +90,7 @@ describe("WorkItemRow", () => {
     expect(container.querySelector('[data-slot="work-item-row-content"]')).toHaveClass("relative", "min-w-0", "min-h-row");
     expect(container.querySelector('[data-slot="work-item-controls"]')).toHaveClass("hidden", "max-w-full", "overflow-hidden");
     expect(container.querySelector('[data-slot="work-item-controls"]')).not.toHaveClass("absolute");
-    expect(container.querySelector('[data-slot="work-item-identifier"]')).toHaveClass("max-w-12", "sm:max-w-24", "truncate");
+    expect(container.querySelector('[data-slot="work-item-identifier"]')).toHaveClass("max-w-(--size-step-12)", "sm:max-w-(--size-step-24)", "truncate");
     expect(screen.getByRole("button", { name: item.name })).toHaveClass("h-row");
   });
 

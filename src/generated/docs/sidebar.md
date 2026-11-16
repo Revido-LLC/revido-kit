@@ -1,6 +1,6 @@
 # Sidebar
 
-> App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.
+> App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.
 
 - Status: **stable**
 - Category: Navigation
@@ -64,7 +64,7 @@ const [active, setActive] = useState("home");
 
 ```tsx
 <SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>
-  <Sidebar aria-label="Main">…</Sidebar>
+  <SidebarColumn><Sidebar aria-label="Main">…</Sidebar></SidebarColumn>
 </SidebarProvider>
 ```
 
@@ -74,14 +74,14 @@ Below 768px the sidebar is a sheet: place SidebarTrigger in your header.
 
 ```tsx
 <SidebarProvider>
-  <div className="flex h-12 items-center gap-2 border-b border-border px-2">
+  <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2">
     <SidebarTrigger className="inline-flex" />
     <span>Acme</span>
   </div>
-  <Sidebar aria-label="Main">
+  <SidebarColumn><Sidebar aria-label="Main">
     <Brand />
     <SidebarContent>…</SidebarContent>
-  </Sidebar>
+  </Sidebar></SidebarColumn>
 </SidebarProvider>
 ```
 
@@ -101,6 +101,7 @@ Use asChild to render your router's link (e.g. Next's Link for prefetching) with
 A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
 
 ```tsx
+// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
 <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
 ```
 

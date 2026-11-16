@@ -75,7 +75,7 @@ export function KanbanCardHeader({ id, trailing, children, className, ...props }
   return (
     <div
       data-slot="kanban-card-header"
-      className={cn("flex min-h-5 min-w-0 items-center justify-between gap-2", className)}
+      className={cn("flex min-h-(--size-step-5) min-w-0 items-center justify-between gap-2", className)}
       {...props}
     >
       <div className="flex min-w-0 items-center gap-1.5">

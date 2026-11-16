@@ -24,7 +24,7 @@ export interface ProjectCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "
  * Actions should be real links or buttons supplied in the surrounding layout.
  */
 export function ProjectCard({ title, subtitle, status, leading, metric, children, size = "standard", className, ...props }: ProjectCardProps) {
-  return <Card data-slot="project-card" data-size={size} className={cn("h-full min-w-0 gap-4", metric && "justify-between", size === "compact" ? "p-4" : "p-6", className)} {...props}>
+  return <Card data-slot="project-card" data-size={size} className={cn("min-w-0 gap-4", metric && "justify-between", size === "compact" ? "p-4" : "p-6", className)} {...props}>
     <div className="flex min-w-0 items-start gap-3">
       {leading != null ? <div className="shrink-0">{leading}</div> : null}
       <div className="flex min-w-0 flex-1 flex-col gap-1">

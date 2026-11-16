@@ -175,7 +175,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
         props.onChange(next);
       } : undefined}
       renderEmptyState={() => <p className="px-2 py-3 text-xs text-foreground-tertiary">{t("No options found.")}</p>}
-      className="max-h-72 min-w-45 overflow-auto p-1 outline-none"
+      className="max-h-(--size-step-72) min-w-(--size-step-45) overflow-auto p-1 outline-none"
     >
       {(option) => "options" in option ? <SelectSection id={option.key} title={option.label}><Collection items={option.options}>{renderOption}</Collection></SelectSection> : renderOption(option)}
     </ListBox>
@@ -183,7 +183,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
 
   return (
     <span data-slot="property-select" data-layout={layout} data-presentation={presentation} style={layout === "field" && inRail && !inheritedControlId && !inGrid ? { gridTemplateColumns: "fit-content(40%) minmax(0, 1fr)" } : undefined} className={layout === "field" && presentation !== "icon" ? cn("min-w-0 items-center gap-2", inRail && !inheritedControlId ? cn("col-span-full grid", inGrid && "grid-cols-subgrid") : "flex") : "contents"}>
-      {layout === "field" && presentation !== "icon" && !inheritedControlId ? <label htmlFor={controlId} title={label} data-slot="property-label" className={cn("flex h-control-compact min-w-0 shrink-0 items-center gap-1.5 text-xs leading-4 text-foreground-tertiary", inRail ? "max-w-28" : "w-32")}><OptionLeadingContent leading={icon ? { kind: "icon", icon } : undefined} /><span className="truncate">{label}</span></label> : null}
+      {layout === "field" && presentation !== "icon" && !inheritedControlId ? <label htmlFor={controlId} title={label} data-slot="property-label" className={cn("flex h-control-compact min-w-0 shrink-0 items-center gap-1.5 text-xs leading-4 text-foreground-tertiary", inRail ? "max-w-(--size-step-28)" : "w-(--size-step-32)")}><OptionLeadingContent leading={icon ? { kind: "icon", icon } : undefined} /><span className="truncate">{label}</span></label> : null}
       <Tooltip content={tooltip}>
         <Button
           id={controlId}
@@ -211,7 +211,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
           {presentation === "icon" ? <PropertyIconValue leading={iconLeading} /> : <span className="flex min-w-0 items-center gap-1.5">
             <OptionItemContent presentation="value" label={display} leading={leading} labelClassName={cn("leading-4", !current && "text-foreground-tertiary")} />
             {selected.length > 1 ? <span aria-hidden data-slot="property-overflow" className="text-2xs text-foreground-tertiary">+{selected.length - 1}</span> : null}
-            <ChevronDown aria-hidden className="size-3 shrink-0 text-foreground-quaternary" />
+            <ChevronDown aria-hidden className="size-(--size-step-3) shrink-0 text-foreground-quaternary" />
           </span>}
         </Button>
       </Tooltip>
@@ -245,9 +245,9 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
 /** Closed compact visuals; open lists keep OptionLeadingContent's normal metrics. */
 function PropertyIconValue({ leading }: { leading: OptionLeading }) {
   if (leading.kind === "avatar") return <Avatar size="sm" name={leading.name} src={leading.src} shape={leading.shape} aria-hidden />;
-  return <span aria-hidden data-slot="property-icon-value" data-kind={leading.kind} className="flex size-3.5 shrink-0 items-center justify-center [&_svg]:size-3.5 [&_[data-slot=option-leading]]:size-3.5 [&_[data-slot=priority-icon]]:size-3.5">
+  return <span aria-hidden data-slot="property-icon-value" data-kind={leading.kind} className="flex size-(--size-step-3-5) shrink-0 items-center justify-center [&_svg]:size-(--size-step-3-5) [&_[data-slot=option-leading]]:size-(--size-step-3-5) [&_[data-slot=priority-icon]]:size-(--size-step-3-5)">
     {leading.kind === "status"
-      ? <StatusIcon category={leading.category} color={leading.color} progress={leading.progress} size={14} className="size-3.5" />
+      ? <StatusIcon category={leading.category} color={leading.color} progress={leading.progress} size={14} className="size-(--size-step-3-5)" />
       : <OptionLeadingContent leading={leading} />}
   </span>;
 }

@@ -205,7 +205,7 @@ export function WorkItemRow<T extends WorkItem>({ item, onOpen, onNameChange, id
   const aligned = compact || Object.values(trailing.columns).some((value) => value != null) || trailing.progress !== undefined;
   const extraMetadata = trailing.rest.metadata.length > 0 ? trailing.rest.metadata : null;
   const extraActions = trailing.rest.actions.length > 0 ? trailing.rest.actions : null;
-  const identifierNode = identifier != null && <span data-slot="work-item-identifier" title={typeof identifier === "string" || typeof identifier === "number" ? String(identifier) : undefined} className="max-w-12 min-w-0 shrink truncate text-2xs tabular-nums text-foreground-tertiary sm:max-w-24">{identifier}</span>;
+  const identifierNode = identifier != null && <span data-slot="work-item-identifier" title={typeof identifier === "string" || typeof identifier === "number" ? String(identifier) : undefined} className="max-w-(--size-step-12) min-w-0 shrink truncate text-2xs tabular-nums text-foreground-tertiary sm:max-w-(--size-step-24)">{identifier}</span>;
   const title = <>{identifierNode}<span data-slot="work-item-title" className="min-w-0 flex-1 truncate text-body font-normal text-foreground transition-colors group-hover/work-item:text-primary-text">{name}</span></>;
 
   return (

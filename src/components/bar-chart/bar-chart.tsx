@@ -65,7 +65,7 @@ export function BarChart({
           data-slot="bar-chart-target"
           className={cn(
             "relative block w-full rounded-sm outline-none hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
-            vertical ? "h-full min-w-8" : "h-control",
+            vertical ? "h-full min-w-(--size-step-8)" : "h-control",
           )}
         >
           <span
@@ -78,9 +78,9 @@ export function BarChart({
               "pointer-events-none absolute",
               vertical ?
               // direction-exception: chart x axis uses physical coordinates
-              "bottom-0 left-1/2 w-full max-w-8 -translate-x-1/2 rounded-t-sm" :
+              "bottom-0 left-1/2 w-full max-w-(--size-step-8) -translate-x-1/2 rounded-t-sm" :
               // direction-exception: chart x axis uses physical coordinates
-              "top-1/2 left-0 h-3 -translate-y-1/2 rounded-r-sm",
+              "top-1/2 left-0 h-(--size-step-3) -translate-y-1/2 rounded-r-sm",
               emphasized ? "bg-chart-1" : "bg-chart-1/45",
             )}
             style={vertical ? { height: percentage } : { width: percentage }}
@@ -121,7 +121,7 @@ export function BarChart({
         <div className="flex gap-2 pt-5">
           <div aria-hidden data-slot="bar-chart-axis" className={
             // direction-exception: chart x axis uses physical coordinates
-            "relative h-40 w-12 shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
+            "relative h-(--size-step-40) w-(--size-step-12) shrink-0 text-right text-2xs tabular-nums text-foreground-tertiary"
           }>
             {[...ticks].reverse().map((tick, index) => <span key={index} className={
               // direction-exception: chart x axis uses physical coordinates
@@ -134,7 +134,7 @@ export function BarChart({
             <div className="relative min-w-max">
               <div aria-hidden className={
                 // position-exception: chart marks and gridlines overlay the numeric plot
-                "pointer-events-none absolute inset-x-0 top-0 h-40"
+                "pointer-events-none absolute inset-x-0 top-0 h-(--size-step-40)"
               }>
                 {ticks.slice(1).map((_, index) => (
                   <div key={index} data-slot="bar-chart-gridline" className={
@@ -149,9 +149,9 @@ export function BarChart({
               </div>
               <div className="relative flex gap-0.5">
                 {data.map((item, index) => (
-                  <div key={`${item.label}-${index}`} className="flex min-w-8 flex-1 flex-col gap-2">
-                    <div className="h-40">{bar(item, index)}</div>
-                    <div aria-hidden className="max-w-24 truncate text-center text-2xs text-foreground-tertiary" title={item.label}>{item.label}</div>
+                  <div key={`${item.label}-${index}`} className="flex min-w-(--size-step-8) flex-1 flex-col gap-2">
+                    <div className="h-(--size-step-40)">{bar(item, index)}</div>
+                    <div aria-hidden className="max-w-(--size-step-24) truncate text-center text-2xs text-foreground-tertiary" title={item.label}>{item.label}</div>
                   </div>
                 ))}
               </div>
@@ -160,7 +160,7 @@ export function BarChart({
         </div>
       ) : (
         <div className="flex gap-3">
-          <div aria-hidden className="flex w-28 shrink-0 flex-col gap-0.5">
+          <div aria-hidden className="flex w-(--size-step-28) shrink-0 flex-col gap-0.5">
             {data.map(({ label }, index) => <div key={`${label}-${index}`} title={label} className="flex h-control items-center text-xs text-foreground-tertiary"><span className="truncate">{label}</span></div>)}
           </div>
           <div className={

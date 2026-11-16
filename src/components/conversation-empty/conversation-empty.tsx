@@ -55,8 +55,8 @@ export function ConversationEmpty({
   const showSuggestions = Boolean(onSuggestion && visibleSuggestions.length);
 
   return (
-    <section ref={ref} data-slot="conversation-empty" data-align={align} className={cn("flex w-full max-w-xl self-center flex-col justify-center gap-4 py-12", align === "center" && "items-center text-center", className)} {...props}>
-      {Icon ? <Icon aria-hidden className="size-6 text-foreground-tertiary" strokeWidth={1.5} /> : null}
+    <section ref={ref} data-slot="conversation-empty" data-align={align} className={cn("flex max-w-xl self-center flex-col justify-center gap-4 py-12", align === "center" && "items-center text-center", className)} {...props}>
+      {Icon ? <Icon aria-hidden className="size-(--size-step-6) text-foreground-tertiary" strokeWidth={1.5} /> : null}
       <div className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold tracking-tight text-foreground">{title}</h2>
         {description != null ? <p className="text-sm leading-relaxed text-foreground-secondary">{description}</p> : null}

@@ -30,7 +30,7 @@ describe("SplitButton examples", () => {
     const primary = screen.getByRole("button", { name: "Create" });
     expect(primary).toBeDisabled();
     expect(primary.querySelector('[data-slot="split-button-label"] svg')).toBeInTheDocument();
-    expect(screen.getByRole("group")).toHaveClass("h-9", "bg-secondary");
+    expect(screen.getByRole("group")).toHaveClass("h-(--size-step-9)", "bg-secondary");
     const code = meta.playgroundCode!(values);
     expect(code).toContain('<SplitButton label="Create"');
     expect(code).toContain('variant="secondary"');

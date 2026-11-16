@@ -88,7 +88,7 @@ export function Pagination({
   if (count === 1 && selectedCount === 0 && !hasSizePicker) return null;
 
   return (
-    <div {...props} ref={ref} data-slot="pagination" className={cn("@container/pagination w-full min-w-0", className)}>
+    <div {...props} ref={ref} data-slot="pagination" className={cn("@container/pagination min-w-0", className)}>
       <nav aria-label={t("Pagination")} data-compact={compact || undefined} className="flex flex-nowrap items-center justify-between gap-2 text-xs tabular-nums">
         <div data-slot="pagination-summary" className="flex min-w-0 items-center gap-1 text-foreground-tertiary">
           {selectedCount > 0 ? (

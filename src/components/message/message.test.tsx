@@ -95,7 +95,7 @@ describe("Message", () => {
   it("renders the brand mark, its busy ring and the compact inline form", () => {
     const { container } = render(<MessageMark tone="brand" busy inline />);
     const mark = container.querySelector('[data-slot="message-mark"]')!;
-    expect(mark).toHaveClass("size-5", "bg-primary-subtle", "text-primary-text");
+    expect(mark).toHaveClass("size-(--size-step-5)", "bg-primary-subtle", "text-primary-text");
     expect(mark.querySelector('[data-slot="message-mark-ring"]')).toHaveClass("animate-mark-breathe");
   });
   it("passes opening sent attachments to the card", () => {
@@ -199,7 +199,7 @@ describe("Message", () => {
     expect(avatars).toHaveLength(2);
     expect(container.querySelector('[data-slot="message-avatar"]')).toContainElement(avatars[0]!);
     expect(container.querySelector('[data-slot="message-inline-mark"]')).toContainElement(avatars[1]!);
-    expect(container.querySelector('[data-slot="message-avatar"]')).toHaveClass("md:flex", "h-8", "items-center");
+    expect(container.querySelector('[data-slot="message-avatar"]')).toHaveClass("md:flex", "h-(--size-step-8)", "items-center");
     expect(container.querySelector('[data-slot="message-inline-mark"]')).toHaveClass("md:hidden");
     expect(container.querySelector('[data-slot="message-mark"]')).toBeNull();
   });

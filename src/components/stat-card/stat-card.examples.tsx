@@ -40,7 +40,7 @@ export const { meta, examples } = defineExamples(
         detail={detail}
         action={<StatCardAction onPress={() => undefined}>View pipeline</StatCardAction>}
         icon={TrendingUp}
-        className="w-56"
+        className="w-(--size-step-56)"
       />
     ),
   },

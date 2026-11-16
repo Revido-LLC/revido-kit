@@ -29,7 +29,7 @@ export function CursorPagination({ hasPrevious, hasNext, onPrevious, onNext, isP
   const t = useKitMessages();
   const previousLabel = previousLabelMessageOverride === undefined ? t("Previous results") : previousLabelMessageOverride;
   const nextLabel = nextLabelMessageOverride === undefined ? t("Next results") : nextLabelMessageOverride;
-  return <div {...props} data-slot="cursor-pagination" className={cn("w-full min-w-0", className)}>
+  return <div {...props} data-slot="cursor-pagination" className={cn("min-w-0", className)}>
     <nav aria-label={t("Pagination")} className="flex items-center justify-between gap-2 text-xs tabular-nums">
       <span className="min-w-0 truncate text-foreground-tertiary" title={typeof summary === "string" ? summary : undefined}>{summary}</span>
       <div className="flex shrink-0 items-center gap-1">

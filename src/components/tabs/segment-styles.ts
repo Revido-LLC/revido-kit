@@ -13,10 +13,10 @@ export const segmentStyles = {
     // Once the sliding pill is measured it paints the raised surface; the frame/track carries `group/segments` + `data-pill`.
     "group-data-pill/segments:selected:bg-transparent group-data-pill/segments:selected:shadow-none",
     "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:text-foreground-quaternary",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-4)",
   ],
   sizes: {
-    sm: "h-6 px-2.5 text-xs",
+    sm: "h-(--size-step-6) px-2.5 text-xs",
     md: "h-control-compact px-3 text-body",
   },
 } as const;

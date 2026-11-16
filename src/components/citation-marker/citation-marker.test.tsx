@@ -11,7 +11,8 @@ describe("CitationMarker", () => {
     render(<CitationMarker number={2} title="Planning call" locator="00:12–00:37" passage="The listing pages were added." onOpen={() => {}} />);
     const marker = screen.getByRole("button", { name: "Source 2: Planning call, 00:12–00:37" });
     expect(marker).toHaveTextContent("[2]");
-    expect(marker).toHaveClass("pointer-coarse:min-h-11", "pointer-coarse:min-w-11");
+    expect(marker).toHaveClass("pointer-coarse:px-3.5", "pointer-coarse:py-3");
+    expect(marker).not.toHaveClass("pointer-coarse:min-h-(--size-step-11)", "pointer-coarse:min-w-(--size-step-11)");
     fireEvent.pointerEnter(marker, { pointerType: "mouse" });
     await act(async () => { vi.advanceTimersByTime(200); });
     expect(screen.getByText("The listing pages were added.").tagName).toBe("BLOCKQUOTE");

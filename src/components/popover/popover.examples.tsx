@@ -81,7 +81,7 @@ function QuickEdit() {
       <Button variant="outline" size="sm">
         Estimate: {points} pts
       </Button>
-      <Popover aria-label="Edit estimate" className="w-64">
+      <Popover aria-label="Edit estimate" size="xs">
         <div className="flex flex-col gap-3">
           <p className="font-medium">Estimate</p>
           <div className="flex gap-1">

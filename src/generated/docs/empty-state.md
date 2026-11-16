@@ -35,7 +35,7 @@ Skeleton / TopProgressBar; for errors use an AlertDialog or inline error.
 | `actionDisabledReason` | `string` |  |  |
 | `actionLabel` | `string` |  | Label for the optional primary action. Requires `onAction`. |
 | `actionVariant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` | `"primary"` | Quiet secondary actions suit record sections; pages default to primary. |
-| `density` | `EmptyStateDensity` | `"default"` | `inline` is a muted rail line without an icon; `compact` stacks a size-9 tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement. |
+| `density` | `EmptyStateDensity` | `"default"` | `inline` is a muted rail line without an icon; `compact` stacks a size-(--size-step-9) tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement. |
 | `description` | `ReactNode` |  | One supporting sentence. |
 | `isActionDisabled` | `boolean` | `false` | Disabled actions remain focusable so their explanation can be read. |
 | `onAction` | `(() => void)` |  | Called when the action button is pressed. |
@@ -201,7 +201,7 @@ Rail section: one muted line without the icon tile or a duplicate add action.
         "compact",
         "inline"
       ],
-      "description": "`inline` is a muted rail line without an icon; `compact` stacks a size-9 tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement.",
+      "description": "`inline` is a muted rail line without an icon; `compact` stacks a size-(--size-step-9) tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement.",
       "default": "default"
     },
     "children": {

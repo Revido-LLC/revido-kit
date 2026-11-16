@@ -80,7 +80,7 @@ const NO_GROUPING = "__none";
 function SettingRow({ label, icon, children }: { label: string; icon: ReactNode; children: ReactNode }) {
   return (
     <div data-slot="display-setting" className="flex min-h-control items-center gap-3 px-3">
-      <span className="flex min-w-0 flex-1 items-center gap-2 text-body text-foreground-secondary [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-foreground-tertiary">
+      <span className="flex min-w-0 flex-1 items-center gap-2 text-body text-foreground-secondary [&_svg]:size-(--size-step-4) [&_svg]:shrink-0 [&_svg]:text-foreground-tertiary">
         {icon}
         <span className="truncate">{label}</span>
       </span>
@@ -100,7 +100,7 @@ function SwitchRow({ label, leading, isSelected, onChange }: { label: string; le
   </Switch>;
 }
 
-const SETTING_SELECT = "w-36";
+const SETTING_SELECT = "w-(--size-step-36)";
 
 /**
  * Everything about how a list looks, in one compact panel (Linear's Display):
@@ -166,9 +166,9 @@ export function DisplayOptions({
         className={cn(viewControlClass(isCustom), className)}
       >
         <SlidersHorizontal /> <span className="max-sm:sr-only">{label}</span>
-        {isCustom ? <span aria-hidden className="size-1.5 rounded-pill bg-primary" /> : null}
+        {isCustom ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary" /> : null}
       </Button>
-      <Popover aria-label={t("Display options")} className="w-80 max-w-[95vw] p-0">
+      <Popover aria-label={t("Display options")} size="md" className="p-0">
         <div className="flex flex-col divide-y divide-border-subtle">
           {hasSettings ? (
             <div data-slot="display-settings" className="py-1.5">
@@ -206,7 +206,7 @@ export function DisplayOptions({
                   <Select
                     aria-label={t("Ordering")}
                     size="compact"
-                    className={orderField.directional === false ? SETTING_SELECT : "w-28"}
+                    className={orderField.directional === false ? SETTING_SELECT : "w-(--size-step-28)"}
                     selectedKey={orderField.id}
                     onSelectionChange={(key) =>
                       key === null ? undefined : onChange({ ...value, ordering: { field: String(key), direction } })
@@ -278,7 +278,7 @@ export function DisplayOptions({
                     isSelected={value.properties.includes(p.id)}
                     onChange={() => toggleProperty(p.id)}
                     className={cn(
-                      "inline-flex h-6 cursor-pointer items-center gap-1 rounded-pill border border-border px-2.5 text-xs text-foreground-secondary outline-none",
+                      "inline-flex h-(--size-step-6) cursor-pointer items-center gap-1 rounded-pill border border-border px-2.5 text-xs text-foreground-secondary outline-none",
                       "transition-[background-color,border-color,color] duration-(--duration-fast) ease-standard",
                       "hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
                       "selected:border-primary/30 selected:bg-primary-subtle selected:text-primary-text",

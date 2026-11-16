@@ -61,7 +61,7 @@ For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the er
 
 ### Compact
 
-`size="compact"` is 28px for dense toolbars and filter rows; prefer it over `className="h-7"`.
+`size="compact"` is 28px for dense toolbars and filter rows; prefer it over `className="h-(--size-step-7)"`.
 
 ```tsx
 <Input size="compact" placeholder="Filter tasks" aria-label="Filter tasks" />

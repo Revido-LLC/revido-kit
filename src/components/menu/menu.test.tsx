@@ -82,7 +82,7 @@ describe("Menu", () => {
       // A row with a description aligns its icon with the label's first line; a one-line row centres it.
       expect(row).toHaveClass(name === "Leading icon" ? "items-start" : "items-center");
       expect(label).toHaveClass("truncate", "min-w-0");
-      expect(item.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+      expect(item.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
       expect(item.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "icon");
       expect(row).toContainElement(item.querySelector("svg"));
     }

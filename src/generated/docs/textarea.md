@@ -8,7 +8,7 @@
 - Live docs: /design/components/textarea
 
 Multi-line text input: a native `<textarea>` (every textarea prop and
-`ref`) styled like Input, at least 80px tall and growing with its content
+`ref`) styled like Input, with four rows by default and growing with its content
 where `field-sizing` is supported.
 
 For new forms with a label and validation, use `<TextField multiline>`.
@@ -123,6 +123,10 @@ For new forms with a label and validation, use `<TextField multiline>`.
     },
     "required": {
       "type": "boolean"
+    },
+    "rows": {
+      "type": "number",
+      "default": 4
     },
     "value": {
       "anyOf": [

@@ -42,7 +42,7 @@ const stickyCellClassName =
 "sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected";
 const stickyShadowClassName =
 // position-exception: sticky cell state and scroll fade overlay table cells
-"after:pointer-events-none after:absolute after:inset-y-0 after:-end-2 after:w-2 after:bg-linear-to-r after:from-border-strong/30 after:to-transparent";
+"after:pointer-events-none after:absolute after:inset-y-0 after:-end-2 after:w-(--size-step-2) after:bg-linear-to-r after:from-border-strong/30 after:to-transparent";
 
 const features = tableFeatures({
   rowSortingFeature,
@@ -313,7 +313,7 @@ export function DataTable<TData extends { id: string }>({
     : undefined;
   const showShadow = stickyFirstColumn && scrolled;
   const selectedCount = selectable ? Object.values(rowSelection).filter(Boolean).length : 0;
-  const rowHeight = density === "comfortable" ? "h-12" : "h-row";
+  const rowHeight = density === "comfortable" ? "h-(--size-step-12)" : "h-row";
 
   function changeSelection(next: RowSelectionState) {
     if (controlledSelection === undefined) setUncontrolledSelection(next);
@@ -389,7 +389,7 @@ export function DataTable<TData extends { id: string }>({
             {selectable ? (
               <Column
                 style={selectionStyle}
-                className={cn("h-row w-10 border-b border-border px-2 bg-muted", stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
+                className={cn("h-row w-(--size-step-10) border-b border-border px-2 bg-muted", stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
               >
                 <AriaCheckbox slot="selection" isDisabled={loading} className="flex items-center justify-center">
                   {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
@@ -439,11 +439,11 @@ export function DataTable<TData extends { id: string }>({
                     >
                       <table.FlexRender header={header} />
                       {sorted === "asc" ? (
-                        <ChevronUp className="size-3.5" aria-hidden />
+                        <ChevronUp className="size-(--size-step-3-5)" aria-hidden />
                       ) : sorted === "desc" ? (
-                        <ChevronDown className="size-3.5" aria-hidden />
+                        <ChevronDown className="size-(--size-step-3-5)" aria-hidden />
                       ) : (
-                        <ChevronsUpDown className="size-3.5 text-foreground-quaternary" aria-hidden />
+                        <ChevronsUpDown className="size-(--size-step-3-5) text-foreground-quaternary" aria-hidden />
                       )}
                     </AriaButton>
                   ) : (
@@ -455,10 +455,10 @@ export function DataTable<TData extends { id: string }>({
           </TableHeader>
           <TableBody renderEmptyState={() => <div data-slot="data-table-empty" className="p-6">{emptyState ?? "No rows"}</div>}>
             {loading ? Array.from({ length: Math.max(1, Math.floor(loadingRows)) }, (_, index) => <Row key={`loading-${index}`} id={`loading-${index}`} data-slot="data-table-loading-row" className={rowHeight} textValue={t("Loading")} isDisabled>
-              {selectable ? <Cell style={selectionStyle} className={cn("border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-4" /></Cell> : null}
+              {selectable ? <Cell style={selectionStyle} className={cn("border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-(--size-step-4)" /></Cell> : null}
               {headerGroup?.headers.map((header, cellIndex) => {
                 const end = columnAlign?.[header.column.id] === "end";
-                return <Cell key={header.id} style={cellIndex === 0 ? firstColumnStyle : undefined} className={cn("border-b border-border-subtle px-3", end && "text-end", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-3.5 w-full min-w-16", end && "inline-block w-2/3")} /></Cell>;
+                return <Cell key={header.id} style={cellIndex === 0 ? firstColumnStyle : undefined} className={cn("border-b border-border-subtle px-3", end && "text-end", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-(--size-step-3-5) w-full min-w-(--size-step-16)", end && "inline-block w-2/3")} /></Cell>;
               })}
             </Row>) : rows.flatMap((row, rowIndex) => {
               const groupHeader = renderGroupHeader?.(row.original, rows[rowIndex - 1]?.original);
@@ -487,7 +487,7 @@ export function DataTable<TData extends { id: string }>({
                 )}
               >
                 {selectable ? (
-                  <Cell style={selectionStyle} className={cn("w-10 border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyFirstColumn && striped && rowIndex % 2 === 1 && "before:bg-muted/30", stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
+                  <Cell style={selectionStyle} className={cn("w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyFirstColumn && striped && rowIndex % 2 === 1 && "before:bg-muted/30", stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
                     <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={t("Select {row}", { row: row.id })}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span

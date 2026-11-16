@@ -140,7 +140,7 @@ function collapsedContent(tab: TabProps): { label: ReactNode; leading?: OptionLe
 }
 
 function OverflowDot() {
-  return <span aria-hidden="true" data-slot="tab-overflow-badge" className="size-1.5 shrink-0 rounded-pill bg-primary" />;
+  return <span aria-hidden="true" data-slot="tab-overflow-badge" className="size-(--size-step-1-5) shrink-0 rounded-pill bg-primary" />;
 }
 
 function cancelDisabledPress(event: SyntheticEvent<HTMLElement>) {
@@ -252,7 +252,7 @@ export function TabList<T extends object>({ className, children, items, overflow
     // track: React Aria's TabList only renders collection items as children.
     // `data-pill` tells the tabs (via `group-data-pill`) the pill now paints the raised surface.
     <div data-slot="tab-list-frame" data-pill={box ? "" : undefined} className="group/segments relative isolate w-fit min-w-0 max-w-full">
-      <SegmentIndicator box={box && variant === "secondary" ? { ...box, y: 0 } : box} animated={animated} slot="tab-indicator" className={variant === "secondary" ? "top-auto bottom-0 h-0.5! rounded-none bg-foreground shadow-none" : undefined} />
+      <SegmentIndicator box={box && variant === "secondary" ? { ...box, y: 0 } : box} animated={animated} slot="tab-indicator" className={variant === "secondary" ? "top-auto bottom-0 h-(--size-step-0-5)! rounded-none bg-foreground shadow-none" : undefined} />
       <AriaTabList ref={trackRef} data-slot="tab-list" className={cn(variant === "secondary" ? "inline-flex w-fit max-w-full items-center gap-0.5 border-b border-border-subtle" : segmentStyles.track, className)} {...props}>
         {visibleTabs}
         {showMore ? (

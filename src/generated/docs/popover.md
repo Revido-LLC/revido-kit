@@ -39,6 +39,7 @@ Put it inside a `DialogTrigger` after the trigger button (or pass
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  |  |
 | `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
 | `preview` | `boolean` | `false` | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
+| `size` | `"auto" \| "compact" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"auto"` | Width from Kit layout tokens; auto follows content up to the wide limit. |
 | `arrowBoundaryOffset` | `number` | `0` | The minimum distance the arrow's edge should be from the edge of the overlay element. |
 | `arrowRef` | `RefObject<Element>` |  | A ref for the popover arrow element. |
 | `boundaryElement` | `Element` | `document.body` | Element that that serves as the positioning boundary. |
@@ -124,6 +125,20 @@ Static component anatomy; bind events in the consuming app.
 {
   "type": "object",
   "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "compact",
+        "lg",
+        "md",
+        "sm",
+        "xl",
+        "xs"
+      ],
+      "description": "Width from Kit layout tokens; auto follows content up to the wide limit.",
+      "default": "auto"
+    },
     "children": {
       "anyOf": [
         {

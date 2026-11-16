@@ -27,9 +27,14 @@ import {
   DialogTitle,
   useDescriptionWiring,
 } from "../dialog/dialog";
-const DEFAULT_WIDTH_PX = 480;
 const MIN_WIDTH_PX = 320;
 const MAX_WIDTH_RATIO = 0.9;
+const WIDTHS = {
+  default: "--peek-width-default",
+  sm: "--record-drawer-width-sm",
+  md: "--record-drawer-width-md",
+  record: "--record-drawer-width",
+} as const;
 
 /** Matches the app shell inset when `--shell-inset` is set; falls back for Kit demos. */
 const PEEK_INSET = "var(--peek-inset, var(--shell-inset, 0px))";
@@ -50,8 +55,8 @@ export interface PeekProps {
    * (e.g. `"revido-peek-width"`). Omit to skip persistence.
    */
   widthCookie?: string;
-  /** Initial width in px when no cookie is set. Default 480. */
-  defaultWidth?: number;
+  /** Initial width from Kit layout tokens, before optional user resizing. */
+  size?: keyof typeof WIDTHS;
   /** Controlled expanded (full-width) state. */
   expanded?: boolean;
   defaultExpanded?: boolean;
@@ -119,7 +124,7 @@ export function Peek({
   onExitComplete,
   "aria-label": ariaLabel,
   widthCookie,
-  defaultWidth = DEFAULT_WIDTH_PX,
+  size = "default",
   expanded: expandedProp,
   defaultExpanded = false,
   onExpandedChange,
@@ -136,7 +141,7 @@ export function Peek({
     setPortalHost(element);
   }, []);
   const [mounted, setMounted] = useState(false);
-  const [width, setWidth] = useState(defaultWidth);
+  const [width, setWidth] = useState<number | null>(null);
   const [uncontrolledExpanded, setUncontrolledExpanded] = useState(defaultExpanded);
   const expanded = expandedProp ?? uncontrolledExpanded;
   const setExpanded = useCallback(
@@ -149,8 +154,8 @@ export function Peek({
 
   useEffect(() => setMounted(true), []);
   useEffect(() => {
-    setWidth(readCookieWidth(widthCookie, defaultWidth));
-  }, [widthCookie, defaultWidth]);
+    setWidth(readCookieWidth(widthCookie, 0) || null);
+  }, [widthCookie, size]);
 
   useEffect(() => {
     if (!state.isOpen) return;
@@ -181,7 +186,7 @@ export function Peek({
   const onResizePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     event.preventDefault();
     const startX = event.clientX;
-    const startWidth = width;
+    const startWidth = width ?? panelRef.current?.getBoundingClientRect().width ?? 0;
     const handle = event.currentTarget;
     handle.setPointerCapture(event.pointerId);
     const onMove = (moveEvent: PointerEvent) => {
@@ -194,7 +199,7 @@ export function Peek({
       document.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerup", onUp);
       setWidth((current) => {
-        writeCookieWidth(widthCookie, current);
+        if (current !== null) writeCookieWidth(widthCookie, current);
         return current;
       });
     };
@@ -211,7 +216,7 @@ export function Peek({
     bottom: PEEK_INSET,
     // direction-exception: expanding Peek reaches the physical left screen edge
     left: expanded ? PEEK_INSET : undefined,
-    width: expanded ? undefined : `${width}px`,
+    width: expanded ? undefined : width === null ? `var(${WIDTHS[size]})` : `${width}px`,
     maxWidth: expanded ? undefined : `calc(100% - 2 * ${PEEK_INSET})`,
   } as CSSProperties;
 
@@ -254,7 +259,7 @@ export function Peek({
                     // direction-exception: peek resizes from the physical left edge
 
                     // position-exception: resize handle overlaps the Peek edge
-                    "absolute top-0 left-0 z-raised h-full w-1.5 -translate-x-1/2 cursor-col-resize outline-none",
+                    "absolute top-0 left-0 z-raised h-full w-(--size-step-1-5) -translate-x-1/2 cursor-col-resize outline-none",
                     "hover:bg-primary/40 focus-visible:bg-primary focus-visible:ring-3 focus-visible:ring-ring/35",
                   )}
                   onPointerDown={onResizePointerDown}
@@ -262,14 +267,14 @@ export function Peek({
                     if (event.key === "ArrowLeft") {
                       event.preventDefault();
                       setWidth((w) => {
-                        const next = Math.min(window.innerWidth * MAX_WIDTH_RATIO, w + 24);
+                        const next = Math.min(window.innerWidth * MAX_WIDTH_RATIO, (w ?? panelRef.current?.getBoundingClientRect().width ?? MIN_WIDTH_PX) + 24);
                         writeCookieWidth(widthCookie, next);
                         return next;
                       });
                     } else if (event.key === "ArrowRight") {
                       event.preventDefault();
                       setWidth((w) => {
-                        const next = Math.max(MIN_WIDTH_PX, w - 24);
+                        const next = Math.max(MIN_WIDTH_PX, (w ?? panelRef.current?.getBoundingClientRect().width ?? MIN_WIDTH_PX) - 24);
                         writeCookieWidth(widthCookie, next);
                         return next;
                       });
@@ -311,7 +316,7 @@ export const PeekClose = DialogClose;
 export function peekWidthFromCookie(
   cookieHeader: string | undefined,
   name: string,
-  fallback = DEFAULT_WIDTH_PX,
+  fallback = 0,
 ): number {
   if (!cookieHeader) return fallback;
   const match = cookieHeader.match(new RegExp(`(?:^|; )${name}=([^;]*)`));

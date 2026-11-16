@@ -38,7 +38,7 @@ export function PropertyLink({ label, value, onChange, onBlur, placeholder: plac
     <Button ref={triggerRef} id={controlId} variant="ghost" size="sm" aria-label={t("Edit {label}", { label })} title={value || emptyLabel} aria-haspopup="dialog" aria-expanded={open} disabled={isDisabled} onPress={() => setOpen(true)} className={cn("h-control-compact max-w-full min-w-0 justify-start rounded-control px-2 text-xs leading-4 font-normal", !display && "text-foreground-tertiary")}>
       <span className="truncate">{display || emptyLabel}</span>
     </Button>
-    <Popover triggerRef={triggerRef} isOpen={open} onOpenChange={setOpen} aria-label={t("Edit {label}", { label })} placement="bottom start" className="w-64 p-2">
+    <Popover triggerRef={triggerRef} isOpen={open} onOpenChange={setOpen} aria-label={t("Edit {label}", { label })} placement="bottom start" size="xs" className="p-2">
       <TextField aria-label={label} value={value} onChange={onChange} onBlur={onBlur} autoFocus isRequired={isRequired} placeholder={placeholder} inputClassName="h-control-compact text-xs" onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); onBlur?.(); setOpen(false); } }} />
     </Popover>
   </span>;

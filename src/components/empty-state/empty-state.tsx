@@ -23,7 +23,7 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, "t
   /** Disabled actions remain focusable so their explanation can be read. */
   isActionDisabled?: boolean;
   actionDisabledReason?: string;
-  /** `inline` is a muted rail line without an icon; `compact` stacks a size-9 tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement. */
+  /** `inline` is a muted rail line without an icon; `compact` stacks a size-(--size-step-9) tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement. */
   density?: EmptyStateDensity;
 }
 
@@ -63,7 +63,7 @@ export function EmptyState({
       data-density={density}
       className={cn(
         "flex",
-        inline ? "min-h-control-compact items-center gap-2 text-xs text-foreground-tertiary" : compact ? "flex-col items-center justify-center gap-2 py-4 text-center" : "flex-col items-center justify-center gap-4 px-4 py-16 text-center",
+        inline ? "items-center gap-2 py-1.5 text-xs text-foreground-tertiary" : compact ? "flex-col items-center justify-center gap-2 py-4 text-center" : "flex-col items-center justify-center gap-4 px-4 py-16 text-center",
         className,
       )}
       {...props}
@@ -71,12 +71,12 @@ export function EmptyState({
       {!inline ? <div
         className={cn(
           "flex items-center justify-center rounded-pill bg-muted",
-          compact ? "size-9 shrink-0" : "size-12",
+          compact ? "size-(--size-step-9) shrink-0" : "size-(--size-step-12)",
         )}
       >
         {Icon ? <Icon
           aria-hidden
-          className={cn("text-foreground-tertiary", compact ? "size-4" : "size-6")}
+          className={cn("text-foreground-tertiary", compact ? "size-(--size-step-4)" : "size-(--size-step-6)")}
           strokeWidth={1.5}
         /> : null}
       </div> : null}

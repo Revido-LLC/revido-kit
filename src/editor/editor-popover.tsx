@@ -24,7 +24,7 @@ export function EditorPopover({
       isNonModal
       offset={6}
       data-slot="popover"
-      className={cn(popoverSurface, "max-w-96 p-3", className)}
+      className={cn(popoverSurface, "max-w-(--size-step-96) p-3", className)}
       style={(values) => ({
         ...kitLayerStyle,
         ...(typeof style === "function" ? style(values) : style),

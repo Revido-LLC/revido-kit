@@ -63,6 +63,9 @@ function scanSourceFiles(): Violation[] {
   return violations;
 }
 
+const colorFunction = /(?:rgba?|hsla?|hwb|oklab|oklch|lab|lch|color)\(/;
+const namedColor = /:\s*(white|black)([;}\s,]|$)/;
+
 function scanStyles(): Violation[] {
   const violations: Violation[] = [];
   for (const path of collectFiles(SRC, /\.css$/)) {
@@ -70,6 +73,8 @@ function scanStyles(): Violation[] {
     readFileSync(path, 'utf8').split('\n').forEach((line, index) => {
       const hex = /#[0-9a-fA-F]{3,8}\b/.exec(line);
       if (hex) violations.push({file, line: index + 1, message: `hardcodes the colour ${hex[0]} — use a Kit token (var(--…)) so light and dark follow the theme.`});
+      else if (colorFunction.test(line)) violations.push({file, line: index + 1, message: 'uses a colour function — use a Kit token (var(--…)) so light and dark follow the theme.'});
+      else { const named = namedColor.exec(line); if (named) violations.push({file, line: index + 1, message: `hardcodes ${named[1]} — use a Kit token (var(--…)) so light and dark follow the theme.`}); }
     });
   }
   return violations;

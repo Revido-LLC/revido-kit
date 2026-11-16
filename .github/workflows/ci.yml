@@ -81,6 +81,7 @@ jobs:
       - run: pnpm build
       - run: pnpm --filter @revido-kit/site test
       - run: pnpm --filter @revido-kit/site typecheck
+      - run: pnpm --filter @revido-kit/site lint
       - run: pnpm --filter @revido-kit/site build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm --filter @revido-kit/site test:e2e

@@ -31,8 +31,10 @@ For new forms with a label and validation, use `<TextField multiline>`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `size` | `ControlSize` | `"md"` |  |
+| `variant` | `ControlVariant` | `"default"` |  |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -77,6 +79,25 @@ For new forms with a label and validation, use `<TextField multiline>`.
 {
   "type": "object",
   "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg",
+        "compact"
+      ],
+      "default": "md"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle",
+        "ghost"
+      ],
+      "default": "default"
+    },
     "children": {
       "x-kit": "node"
     },
@@ -101,7 +122,7 @@ For new forms with a label and validation, use `<TextField multiline>`.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

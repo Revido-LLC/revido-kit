@@ -93,8 +93,10 @@ The provider also sets up motion: `LazyMotion` (features load after the first
 paint) and `MotionConfig reducedMotion="user"`. Sheet, Peek, Calendar and
 Disclosure animate with motion's `m` components, which don't move without
 `LazyMotion`. If your app already wraps the tree in its own `LazyMotion` (the
-ERP does), pass `motion={false}`. Animate your own elements with `m.div` so they
-share the lazily loaded features.
+ERP does), pass `motion={false}`. Animate interaction-mounted elements with
+`m.div` so they share the lazily loaded features. Server-rendered content uses
+`<Reveal>` or `animate-enter` for an entrance; its CSS ends visibly without
+hydration and shows content immediately under reduced motion.
 
 Next.js doesn't need `transpilePackages` for the published package (the smoke
 test builds without it). Server components can import pure components (Badge,
@@ -175,6 +177,14 @@ For layout spacing, use a parent `gap-*` first, then padding on the container
 that owns an inset. Component roots have no outer margins. `space-x-*` and
 `space-y-*` are disallowed. The only Kit margins are the marked `PageEdge` and
 `KanbanBoard` breakouts; padding cannot widen those children through a page gutter.
+
+Input-like controls use `size="sm" | "md" | "lg"` and
+`variant="default" | "subtle" | "ghost"` where applicable. Follow the
+[surface tier and motion rules](./docs/consistency-rules.md): page `background`,
+card `background-raised`, input `background-control`, floating `popover`, and
+modal `background-dialog`. Table bodies stay on `background`; compact headers
+use `background-sunken`. Server-rendered entrances use `Reveal` or
+`animate-enter`, never JS initial opacity zero.
 
 The parent owns a component's outer width, height, minimum/maximum size, and
 position. Put readable width caps on an inner content container. Internal

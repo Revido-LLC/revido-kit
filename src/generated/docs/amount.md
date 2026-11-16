@@ -35,7 +35,7 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
 | `signDisplay` | `"auto" \| "exceptZero" \| "always" \| "never"` | `"auto"` | Controls whether plus and minus signs are shown. |
 | `tone` | `AmountTone` | `"default"` | Text colour. "sign" follows the value's sign after rounding: success above zero, danger below, secondary for a value that rounds to zero. It does not follow `signDisplay`, so `signDisplay="never"` with `tone="sign"` shows the magnitude and lets colour carry the direction (pair it with `accessibleLabel` for screen readers). |
 | `unit` | `string` |  | Quiet suffix for units Intl cannot name, such as "pts". |
-| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -222,7 +222,7 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

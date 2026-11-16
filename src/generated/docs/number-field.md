@@ -38,7 +38,7 @@ Replaces the ERP's FormattedNumberInput.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `align` | `"start" \| "end"` | `"start"` | Right-align the number (amount columns). |
-| `className` | `string` |  | Classes for the root (label + control + help). Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
@@ -46,7 +46,8 @@ Replaces the ERP's FormattedNumberInput.
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `placeholder` | `string` |  | Placeholder shown while empty. |
 | `showStepper` | `boolean` | `false` | Show − / + buttons. Off by default; arrow keys and the wheel still step. |
-| `size` | `FieldSize` | `"md"` | `md` 32px (default) or `compact` 28px for tables and toolbars. |
+| `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px for tables and toolbars. |
+| `variant` | `ControlVariant` | `"default"` |  |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `decrementAriaLabel` | `string` |  | A custom aria-label for the decrement button. If not provided, the localized string "Decrement" is used. |
 | `defaultValue` | `number` |  | The default value (uncontrolled). |
@@ -158,7 +159,7 @@ Formats and parses in the user's locale; the value stays a plain number.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + control + help). Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "controlClassName": {
       "type": "string",
@@ -167,11 +168,22 @@ Formats and parses in the user's locale; the value stays a plain number.
     "size": {
       "type": "string",
       "enum": [
+        "sm",
         "md",
+        "lg",
         "compact"
       ],
       "description": "`md` 32px (default) or `compact` 28px for tables and toolbars.",
       "default": "md"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle",
+        "ghost"
+      ],
+      "default": "default"
     },
     "showStepper": {
       "type": "boolean",

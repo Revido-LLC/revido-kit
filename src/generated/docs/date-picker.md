@@ -42,7 +42,7 @@ numeric display format; timestamp/timezone conversion stays in the app.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Classes for the root (label + field + help). Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root (label + field + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered field. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `displayFormat` | `DisplayFormat` | `"numeric"` | How the chosen date reads when the field isn't being edited. `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL). `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only). `day-month`: "26 Sep, 2026". Outline fields expose segments on focus; ghost controls open a popover containing the typeable segments. |
@@ -50,9 +50,9 @@ numeric display format; timestamp/timezone conversion stays in the app.
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onCommit` | `((value: DateValue) => void)` |  | Final value when ghost editing closes, including calendar selection and Clear. |
-| `size` | `FieldSize` | `"md"` | `md` 32px (default) or `compact` 28px. |
+| `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px. |
 | `suffix` | `ReactNode` |  | Quiet context inside the control, before its calendar action (for example Auto). |
-| `variant` | `"outline" \| "ghost"` | `"outline"` | Outline form field or chip-less ghost value in a property rail. |
+| `variant` | `"default" \| "outline" \| "subtle" \| "ghost"` | `"default"` | Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. |
 | `autoComplete` | `string` |  | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `defaultValue` | `T` |  | The default value (uncontrolled). |
@@ -151,7 +151,7 @@ Press the value to open date fields above the calendar. Clear or Done closes the
   "properties": {
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + field + help). Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Classes for the root (label + field + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "controlClassName": {
       "type": "string",
@@ -160,7 +160,9 @@ Press the value to open date fields above the calendar. Clear or Done closes the
     "size": {
       "type": "string",
       "enum": [
+        "sm",
         "md",
+        "lg",
         "compact"
       ],
       "description": "`md` 32px (default) or `compact` 28px.",
@@ -169,11 +171,13 @@ Press the value to open date fields above the calendar. Clear or Done closes the
     "variant": {
       "type": "string",
       "enum": [
+        "default",
         "outline",
+        "subtle",
         "ghost"
       ],
-      "description": "Outline form field or chip-less ghost value in a property rail.",
-      "default": "outline"
+      "description": "Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default.",
+      "default": "default"
     },
     "emptyLabel": {
       "type": "string",

@@ -44,10 +44,11 @@ offers several models; a fixed model needs only a text label.
 | `priceLabel` | `((input: string, output: string) => string)` | `` (input, output) => `$${input} / $${output} per M` `` | Formats the input/output prices. Pass a translation for non-English UIs. |
 | `searchLabel` | `string` | `"Search models"` | Search label and placeholder. Pass a translation for non-English UIs. |
 | `selectLabel` | `string` | `"Select model"` | Fallback when no value matches. Pass a translation for non-English UIs. |
-| `size` | `"sm" \| "md"` | `"sm"` | Small toolbar or standard trigger. |
+| `size` | `ControlSize` | `"sm"` | Small toolbar or standard trigger. |
 | `triggerLabel` | `((label: string) => string)` | `` (label) => `Model: ${label}` `` | Accessible trigger name. Pass a translation for non-English UIs. |
+| `variant` | `ControlVariant` | `"ghost"` |  |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -201,10 +202,21 @@ P6 draft, gated by inline chips and reasoning UI approval. The trigger uses the 
       "type": "string",
       "enum": [
         "sm",
-        "md"
+        "md",
+        "lg",
+        "compact"
       ],
       "description": "Small toolbar or standard trigger.",
       "default": "sm"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle",
+        "ghost"
+      ],
+      "default": "ghost"
     },
     "triggerLabel": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -253,7 +265,7 @@ P6 draft, gated by inline chips and reasoning UI approval. The trigger uses the 
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

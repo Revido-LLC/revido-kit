@@ -31,7 +31,7 @@
 | `aria-label` (required) | `string` |  | Accessible name for the table. |
 | `columns` (required) | `ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; rowPaginationFeature: TableFeature; pagina…` |  | TanStack column defs (prefer `createDataTableColumnHelper`). |
 | `data` (required) | `TData[]` |  | Row data. Each row needs a stable `id`. |
-| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `columnAlign` | `Readonly<Partial<Record<string, DataTableAlign>>>` | `"start"` | Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons and footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) — use it for numbers and amounts. |
 | `density` | `"compact" \| "comfortable"` | `"compact"` | Add room for multi-line data and embedded meters. |
 | `emptyState` | `ReactNode` |  | Empty placeholder when `data` is empty. |
@@ -64,7 +64,7 @@
 | `stickyFirstColumn` | `boolean` | `false` | Pin the first data column and any selection column during horizontal scroll. |
 | `stickyFooter` | `boolean` | `false` | Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName. |
 | `stickyHeader` | `boolean` | `false` | Pin headers inside the scroll area. Set a max height with scrollClassName. |
-| `striped` | `boolean` | `false` | Alternate subtle row backgrounds to aid scanning long tables. |
+| `striped` | `boolean` | `false` | Compatibility marker for alternating rows; no background tint is applied so every body row stays on the page surface. |
 | `total` | `number` |  | Total rows across all pages when manualPagination is enabled. |
 
 ## Examples
@@ -341,7 +341,7 @@ const columns = helper.columns([
     },
     "striped": {
       "type": "boolean",
-      "description": "Alternate subtle row backgrounds to aid scanning long tables.",
+      "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on the page surface.",
       "default": false
     },
     "stickyFirstColumn": {
@@ -453,7 +453,7 @@ const columns = helper.columns([
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "aria-label": {
       "type": "string"

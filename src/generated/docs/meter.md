@@ -31,7 +31,7 @@
 |---|---|---|---|
 | `label` (required) | `string` |  |  |
 | `value` (required) | `number` |  |  |
-| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `details` | `ReactNode` |  |  |
 | `markers` | `readonly MeterMark[]` |  | Ticks on the scale, for example milestones beyond the target. Ids (or labels) must be unique. |
 | `max` | `number` | `100` | Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to the largest of target, value, segment total and markers, so progress past the target never throws. An explicit max still throws on overflow. |
@@ -328,7 +328,7 @@ Values above max and overflowing segment totals are rejected with RangeError; va
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

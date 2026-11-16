@@ -91,6 +91,7 @@ import * as recordRowExamples from "../components/records/records.examples";
 import * as recordSectionExamples from "../components/record-drawer/record-section.examples";
 import * as resizableGroupExamples from "../components/resizable/resizable.examples";
 import * as responsivePanelExamples from "../components/responsive-panel/responsive-panel.examples";
+import * as revealExamples from "../components/reveal/reveal.examples";
 import * as reviewRowExamples from "../components/review-row/review-row.examples";
 import * as searchFieldExamples from "../components/search-field/search-field.examples";
 import * as segmentedControlExamples from "../components/segmented-control/segmented-control.examples";
@@ -108,6 +109,7 @@ import * as statCardExamples from "../components/stat-card/stat-card.examples";
 import * as statGroupExamples from "../components/stat-group/stat-group.examples";
 import * as statusIconExamples from "../components/status-icon/status-icon.examples";
 import * as switchExamples from "../components/switch/switch.examples";
+import * as tableExamples from "../components/table/table.examples";
 import * as tabsExamples from "../components/tabs/tabs.examples";
 import * as textareaExamples from "../components/textarea/textarea.examples";
 import * as tierStepperExamples from "../components/tier-stepper/tier-stepper.examples";
@@ -223,6 +225,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "record-section": recordSectionExamples,
   "resizable-group": resizableGroupExamples,
   "responsive-panel": responsivePanelExamples,
+  "reveal": revealExamples,
   "review-row": reviewRowExamples,
   "search-field": searchFieldExamples,
   "segmented-control": segmentedControlExamples,
@@ -240,6 +243,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "stat-group": statGroupExamples,
   "status-icon": statusIconExamples,
   "switch": switchExamples,
+  "table": tableExamples,
   "tabs": tabsExamples,
   "textarea": textareaExamples,
   "tier-stepper": tierStepperExamples,

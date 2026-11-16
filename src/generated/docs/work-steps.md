@@ -39,7 +39,7 @@ For an unreported wait use TypingIndicator; for long record history use Timeline
 | `thinkingLabel` | `string` | `"Thinking"` | Shown while running before the first step. Pass a translation for non-English UIs. |
 | `writingLabel` | `string` | `"Writing the answer"` | Shown while running once every step has settled. Pass a translation for non-English UIs. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -181,7 +181,7 @@ Before the first step, the status line shows a short waiting label.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

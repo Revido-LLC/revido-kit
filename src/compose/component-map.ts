@@ -1,5 +1,7 @@
 import { ReviewRow, ReviewSummaryButton, ReviewValues } from "../components/review-row/review-row";
 import { ResponsivePanel } from "../components/responsive-panel/responsive-panel";
+import { Reveal } from "../components/reveal/reveal";
+import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell } from "../components/table/table";
 import { CommandTrigger } from "../components/command/command-trigger";
 import { MessagePreview } from "../components/message-preview/message-preview";
 import { ListRowButton } from "../components/list-view/list-row-button";
@@ -176,4 +178,5 @@ export const componentMap: ComponentMap = Object.freeze({
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,
   Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps,
+  Reveal, Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell,
 });

@@ -37,7 +37,7 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
 | `value` (required) | `string` |  |  |
 | `aria-label` | `string` |  | Accessible name when the visible value is empty. |
 | `autoFocus` | `boolean` |  |  |
-| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `disabled` | `boolean` |  |  |
 | `inputRef` | `Ref<HTMLTextAreaElement>` |  | Optional external ref to the textarea. |
 | `maxRows` | `number` | `1` | Maximum visible lines while a focused input grows; longer text scrolls. Input mode only. |
@@ -45,8 +45,9 @@ Enter commits (blurs); Escape cancels edit mode in click-to-edit.
 | `onBlur` | `(() => void)` |  |  |
 | `onKeyDown` | `((event: KeyboardEvent<HTMLTextAreaElement>) => void)` |  |  |
 | `placeholder` | `string` |  |  |
-| `size` | `"default" \| "compact"` | `"default"` | \`compact\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row. |
+| `size` | `"sm" \| "md" \| "lg" \| "default" \| "compact"` | `"default"` | \`compact\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row. |
 | `truncate` | `boolean` | `false` | Show a one-line ellipsis while blurred; focus reveals the full editable value. |
+| `variant` | `ControlVariant` | `"ghost"` |  |
 
 ## Examples
 
@@ -106,11 +107,23 @@ The resting title uses one ellipsized line; focus reveals the full name and grow
     "size": {
       "type": "string",
       "enum": [
+        "sm",
+        "md",
+        "lg",
         "default",
         "compact"
       ],
       "description": "\\`compact\\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row.",
       "default": "default"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle",
+        "ghost"
+      ],
+      "default": "ghost"
     },
     "maxRows": {
       "type": "number",
@@ -140,7 +153,7 @@ The resting title uses one ellipsized line; focus reveals the full name and grow
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

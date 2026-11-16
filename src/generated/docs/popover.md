@@ -37,7 +37,7 @@ Put it inside a `DialogTrigger` after the trigger button (or pass
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name for the popover dialog when its content has no heading. |
 | `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  |  |
-| `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `preview` | `boolean` | `false` | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
 | `size` | `"auto" \| "compact" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"auto"` | Width from Kit layout tokens; auto follows content up to the wide limit. |
 | `arrowBoundaryOffset` | `number` | `0` | The minimum distance the arrow's edge should be from the edge of the overlay element. |
@@ -156,7 +156,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the popover surface, which already has its own padding. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "offset": {
       "type": "number",

@@ -55,7 +55,7 @@ it while an inline draft is open. Use headerActions for independent controls.
 | `title` (required) | `ReactNode` |  |  |
 | `actions` | `ReactNode` |  | Independent header actions; pressing them never toggles the panel. |
 | `addAction` | `DisclosureAddAction` |  | Icon add action in the header; also the EmptyState button when empty. |
-| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `count` | `number` |  |  |
 | `defaultExpanded` | `boolean` |  | Defaults to open without a count, otherwise count > 0. Explicit values always win. |
 | `emptyIcon` | `LucideIcon` |  | Icon for the compact count-zero EmptyState. Defaults to Inbox. |
@@ -185,7 +185,7 @@ Rail placement keeps one muted line and only the header add action.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

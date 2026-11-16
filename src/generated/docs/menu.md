@@ -42,7 +42,7 @@ navigation lists (use links).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Classes for the popover surface. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the popover surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `isOpen` | `boolean` |  | Controlled visibility when using a custom trigger instead of MenuTrigger. |
 | `offset` | `number` |  | Distance from the trigger in px. Default 6. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Visibility changes for a custom trigger (Escape, outside press, dismissal). |
@@ -221,7 +221,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the popover surface. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

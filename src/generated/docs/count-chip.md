@@ -28,8 +28,9 @@ Not for status labels (use Badge) or metrics (use StatCard).
 | `announce` | `boolean` | `false` | Keep the number in the accessible name (e.g. inside a tab). Otherwise it is decorative and the label carries it. |
 | `max` | `number` | `99` | Largest value shown exactly. Default 99. |
 | `overlay` | `boolean` | `false` | Sit on an icon's corner (nav rail, tab bar): smaller, with a ring that separates it from the icon. |
+| `size` | `"md" \| "sm"` | `"sm"` |  |
 | `tone` | `"neutral" \| "attention"` | `"neutral"` | `attention` is a solid primary pill for unread/needs-action counts; `neutral` for plain totals. |
-| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -89,6 +90,14 @@ Not for status labels (use Badge) or metrics (use StatCard).
       "description": "`attention` is a solid primary pill for unread/needs-action counts; `neutral` for plain totals.",
       "default": "neutral"
     },
+    "size": {
+      "type": "string",
+      "enum": [
+        "md",
+        "sm"
+      ],
+      "default": "sm"
+    },
     "overlay": {
       "type": "boolean",
       "description": "Sit on an icon's corner (nav rail, tab bar): smaller, with a ring that separates it from the icon.",
@@ -101,7 +110,7 @@ Not for status labels (use Badge) or metrics (use StatCard).
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

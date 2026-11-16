@@ -2,7 +2,7 @@
 
 > Themable React Aria component system for the Revido ERP and the client apps Revido builds. Cobalt on warm grays, Inter, 11px text floor, WCAG 2.2 AA in light and dark.
 
-Import components from "@revido-llc/kit", tokens from "@revido-llc/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). On Kit components, use props for colour, type, spacing, size and shape — Card `padding`, Label `tone`/`size`, Button `variant`, Input `size` — and keep `className` for placement (width, position, flex/grid placement). Space siblings with parent gaps, then use container padding; only PageEdge and KanbanBoard edge breakouts use margins. `revido-kit/no-kit-restyle` (in `kitEslint()`) reports other classes and names the prop to use; treat its warnings as errors in generated code. Every component page below is Markdown with props, examples and tokens; the live hub is team-only at /design.
+Import components from "@revido-llc/kit", tokens from "@revido-llc/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). On Kit components, use props for colour, type, spacing, size and shape — Card `padding`, Label `tone`/`size`, Button `variant`, Input `size` — and keep `className` for placement (width, position, flex/grid placement). Space siblings with parent gaps, then use container padding; only PageEdge and KanbanBoard edge breakouts use margins. Inputs use sm/md/lg and default/subtle/ghost from the shared control contract. Surfaces follow the semantic tiers: background, background-canvas, background-raised, background-control, popover and background-dialog. For server-rendered entrances use Reveal or animate-enter; never motion initial opacity zero, since content must become visible without hydration. `revido-kit/no-kit-restyle` (in `kitEslint()`) reports other classes and names the prop to use; treat its warnings as errors in generated code. Every component page below is Markdown with props, examples and tokens; the live hub is team-only at /design.
 
 Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). Next.js: `import { revidoFont } from "@revido-llc/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido-llc/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: packages/kit/README.md.
 
@@ -98,6 +98,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 - [StatCard](/design/components/stat-card.md): Labelled metric on a Card — pipeline totals, forecast, overdue counts.
 - [StatGroup](/design/components/stat-group.md): Equal compact metric tiles on one surface, with values above labels and source hints.
 - [StatusIcon](/design/components/status-icon.md): Workflow status glyph with per-status hue and position fill; StatusLabel adds its name.
+- [Table](/design/components/table.md): A plain semantic table with the same compact header and page-surface rows as DataTable and DataGrid.
 - [Timeline](/design/components/timeline.md): Compact activity events with day groups, small semantic markers, actor sentences, an optional end-aligned value per row and exact timestamps on focus or hover.
 - [WorkItemRow](/design/components/work-item-row.md): Related work items with fixed estimate, progress, status, assignee and priority columns, inline rename and independent controls.
 
@@ -109,6 +110,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 - [EmptyState](/design/components/empty-state.md): Empty result: icon + one line + optional action for lists, boards and search.
 - [Notice](/design/components/notice.md): Compact regional icon-and-text notice with an optional action for record rails.
 - [ProgressPill](/design/components/progress-pill.md): Compact tabular percentage and progress track with detail available on hover or focus.
+- [Reveal](/design/components/reveal.md): CSS-only entrance for server-rendered content. Content becomes visible even when JavaScript does not run.
 - [Skeleton](/design/components/skeleton.md): Layout-shaped pulsing placeholder for loading content; still under reduced motion.
 - [Spinner](/design/components/spinner.md): Indeterminate activity indicator for buttons and tiny inline waits.
 - [Toaster](/design/components/toaster.md): Bottom-center toasts (sonner) on the popover surface; call `toast()` from anywhere.

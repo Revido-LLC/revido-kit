@@ -55,7 +55,7 @@ and tooltip; open options keep their usual labels and selection behavior.
 | `options` (required) | `(Option \| OptionSection)[]` |  | Each option's leading is its value visual, shared by the closed chip and list. |
 | `value` (required) | `string \| string[] \| null` |  | Selected id or null in single mode; string[] in multiple mode. Selected ids in display order; the chip shows the first value and +N overflow. |
 | `allowNone` | `boolean` | `false` | Offer a neutral None choice. Clearing returns null (single) or [] (multiple). |
-| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `disabledReason` | `string` |  | Tooltip and accessible explanation while disabled. |
 | `icon` | `ReactNode` |  | Property icon: empty chip fallback and field label. A selected option uses only its own leading. |
 | `isDisabled` | `boolean` | `false` | Block changes while keeping the explanation focusable. |
@@ -66,7 +66,8 @@ and tooltip; open options keep their usual labels and selection behavior.
 | `searchable` | `boolean` |  | Always show search, including small people lists. Filters labels, email keywords and role metadata. |
 | `searchThreshold` | `number` | `7` | Show search when the option count exceeds this value. |
 | `selectionMode` | `"single" \| "multiple"` | `"single"` | single picks one value; multiple toggles values and keeps the popover open. |
-| `size` | `"xs" \| "sm"` | `"sm"` | xs is 24px; sm is the existing 28px chip. |
+| `size` | `ControlSize \| "xs"` | `"sm"` | xs is 24px; sm is the existing 28px chip. |
+| `variant` | `ControlVariant` |  |  |
 
 ## Examples
 
@@ -843,11 +844,22 @@ export default function CompactControls() {
     "size": {
       "type": "string",
       "enum": [
-        "xs",
-        "sm"
+        "sm",
+        "md",
+        "lg",
+        "compact",
+        "xs"
       ],
       "description": "xs is 24px; sm is the existing 28px chip.",
       "default": "sm"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle",
+        "ghost"
+      ]
     },
     "searchThreshold": {
       "type": "number",
@@ -860,7 +872,7 @@ export default function CompactControls() {
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "selectionMode": {
       "anyOf": [

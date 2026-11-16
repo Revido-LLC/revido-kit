@@ -39,6 +39,8 @@ navigation without editing and TextField for conventional forms.
 | `isRequired` | `boolean` |  |  |
 | `onBlur` | `(() => void)` |  | Existing auto-save consumers can commit on editor blur. |
 | `placeholder` | `string` |  |  |
+| `size` | `ControlSize` | `"sm"` |  |
+| `variant` | `ControlVariant` | `"ghost"` |  |
 
 ## Examples
 
@@ -102,6 +104,25 @@ navigation without editing and TextField for conventional forms.
     },
     "isRequired": {
       "type": "boolean"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg",
+        "compact"
+      ],
+      "default": "sm"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle",
+        "ghost"
+      ],
+      "default": "ghost"
     }
   },
   "additionalProperties": false,

@@ -538,6 +538,12 @@
       "description": "An inline detail or composer panel that becomes a focus-contained phone dialog."
     },
     {
+      "name": "reveal",
+      "type": "registry:ui",
+      "title": "Reveal",
+      "description": "CSS-only entrance for server-rendered content. Content becomes visible even when JavaScript does not run."
+    },
+    {
       "name": "review-row",
       "type": "registry:ui",
       "title": "ReviewRow",
@@ -638,6 +644,12 @@
       "type": "registry:ui",
       "title": "Switch",
       "description": "32×18 pill toggle that turns cobalt when on, for settings that apply immediately."
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A plain semantic table with the same compact header and page-surface rows as DataTable and DataGrid."
     },
     {
       "name": "tabs",

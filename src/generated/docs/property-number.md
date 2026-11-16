@@ -38,8 +38,10 @@ clearing the input returns null. Use text input for IDs and phone numbers.
 | `locale` | `string` |  | Defaults to the locale supplied by KitProvider. |
 | `max` | `number` |  |  |
 | `min` | `number` |  |  |
+| `size` | `ControlSize` | `"sm"` |  |
 | `step` | `number` |  |  |
 | `suffix` | `string` |  |  |
+| `variant` | `ControlVariant` |  |  |
 
 ## Examples
 
@@ -203,6 +205,24 @@ export default function PropertyAnatomy() {
     },
     "isDisabled": {
       "type": "boolean"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg",
+        "compact"
+      ],
+      "default": "sm"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle",
+        "ghost"
+      ]
     },
     "locale": {
       "type": "string",

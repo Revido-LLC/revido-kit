@@ -33,13 +33,14 @@ picking one record from a known set (use ComboBox) and not for the global
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Classes for the root (label + control + help). Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered control. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `placeholder` | `string` | `"Search"` |  |
-| `size` | `FieldSize` | `"md"` | `md` 32px (default) or `compact` 28px for toolbars. |
+| `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px for toolbars. |
+| `variant` | `ControlVariant` | `"default"` |  |
 | `autoComplete` | `string` |  | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
 | `autoCorrect` | `string` |  | An attribute that takes as its value a space-separated string that describes what, if any, type of autocomplete functionality the input should provide. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete). |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
@@ -132,7 +133,7 @@ picking one record from a known set (use ComboBox) and not for the global
     },
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + control + help). Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Classes for the root (label + control + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "controlClassName": {
       "type": "string",
@@ -141,11 +142,22 @@ picking one record from a known set (use ComboBox) and not for the global
     "size": {
       "type": "string",
       "enum": [
+        "sm",
         "md",
+        "lg",
         "compact"
       ],
       "description": "`md` 32px (default) or `compact` 28px for toolbars.",
       "default": "md"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle",
+        "ghost"
+      ],
+      "default": "default"
     },
     "placeholder": {
       "type": "string",

@@ -38,7 +38,7 @@ searchable lists (ComboBox), and not for actions (Menu).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  | Hand-written `SelectItem` / `SelectSection` children (when not using `items`). |
-| `className` | `string` |  | Classes for the root (label + trigger + help). Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root (label + trigger + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `defaultSelectedKey` | `Key` |  | **Deprecated:** yes. The initially selected option id (uncontrolled). |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
@@ -47,8 +47,9 @@ searchable lists (ComboBox), and not for actions (Menu).
 | `onSelectionChange` | `((key: Key) => void)` |  | **Deprecated:** yes. Called with the newly selected id. |
 | `placeholder` | `string` | `"Select…"` | Text shown while nothing is selected. |
 | `selectedKey` | `Key` |  | **Deprecated:** yes. The selected option id (controlled). `null` = nothing selected. |
-| `size` | `FieldSize` | `"md"` | `md` 32px (default) or `compact` 28px for tables, filters and toolbars. |
+| `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px for tables, filters and toolbars. |
 | `triggerClassName` | `string` |  | Classes for the trigger button. |
+| `variant` | `ControlVariant` | `"default"` |  |
 | `autoComplete` | `string` |  | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `disabledKeys` | `Iterable<Key>` |  | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
@@ -154,7 +155,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + trigger + help). Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Classes for the root (label + trigger + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "triggerClassName": {
       "type": "string",
@@ -307,11 +308,22 @@ Static component anatomy; bind events in the consuming app.
     "size": {
       "type": "string",
       "enum": [
+        "sm",
         "md",
+        "lg",
         "compact"
       ],
       "description": "`md` 32px (default) or `compact` 28px for tables, filters and toolbars.",
       "default": "md"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle",
+        "ghost"
+      ],
+      "default": "default"
     },
     "id": {
       "type": "string"

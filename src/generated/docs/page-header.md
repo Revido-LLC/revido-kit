@@ -56,7 +56,7 @@ header: h1 + count on the left, actions on the right.
 | `accessoryPlacement` | `"below" \| "inline"` | `"below"` | Keep the title and accessory on one row at every width; the title truncates. |
 | `ancestors` | `{ label: string; href?: string; }[]` |  | The trail before the title when the route can't name it (folders, parent records): replaces the PageBar's route-derived ancestors. |
 | `children` | `ReactNode` |  | Custom page actions that can't be a `PageAction` (a dropdown trigger). Prefer `primaryAction` / `secondaryActions`: custom actions need their own row below `md`. View switches and filters belong in the `ViewToolbar`. |
-| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `count` | `number` |  | Item count of a list page — the standard count badge after the title. Never repeat it in the body. |
 | `description` | `ReactNode` |  | One line under the title — only shown without a PageBar (standalone header). Inside an app shell the bar has no description line: put essential context in the page body. |
 | `overflowActions` | `PageAction[]` | `[]` | Actions kept inside one ⋯ menu at every width. |
@@ -265,7 +265,7 @@ A composed Kit page with the Rev sidebar, bar, outline, grouped answer and compo
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

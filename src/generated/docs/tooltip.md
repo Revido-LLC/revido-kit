@@ -36,7 +36,7 @@ or interactive content — tooltips are invisible on touch; use a `Popover`.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | One trigger: Kit control, clipped text, native link, or a link component forwarding DOM props/ref. |
 | `content` (required) | `ReactNode` |  | Short label shown in the tooltip. |
-| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `closeDelay` | `number` | `0` | Delay before closing, ms. Default 0. |
 | `crossOffset` | `number` |  | Shift the tooltip along the trigger's cross axis, in CSS pixels. |
 | `defaultOpen` | `boolean` |  |  |
@@ -189,7 +189,7 @@ Text becomes focusable without an action role. Native or router links must forwa
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

@@ -38,7 +38,7 @@ and exposes `data-state="checked|unchecked"` on the root.
 |---|---|---|---|
 | `checked` | `boolean` |  | Radix compatibility: prefer `isSelected`. |
 | `children` | `ReactNode` |  | Visible label rendered to the right of the track. |
-| `className` | `string` |  | Classes for the root. Without `children` the root *is* the track. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the root. Without `children` the root *is* the track. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `defaultChecked` | `boolean` |  | Radix compatibility: prefer `defaultSelected`. |
 | `defaultSelected` | `boolean` |  | Whether the switch is on initially (uncontrolled). |
 | `description` | `ReactNode` |  | Help text under the label (only with `children`). |
@@ -46,7 +46,7 @@ and exposes `data-state="checked|unchecked"` on the root.
 | `isSelected` | `boolean` |  | Whether the switch is on (controlled). |
 | `onChange` | `((isSelected: boolean) => void)` |  | Called with the new on/off state. |
 | `onCheckedChange` | `((checked: boolean) => void)` |  | Radix compatibility: prefer `onChange`. |
-| `size` | `"sm" \| "md"` | `"md"` | Track size: sm = 28×16, md = 32×18. Labelled sm keeps a 28px target. |
+| `size` | `ControlSize` | `"md"` | Shared sm/md/lg target height; the visual track stays 28×16 or 32×18. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `form` | `string` |  | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
 | `inputRef` | `Ref<HTMLInputElement>` |  | A ref for the HTML input element. |
@@ -116,9 +116,11 @@ Label on the left, switch on the right; the switch carries an aria-label.
       "type": "string",
       "enum": [
         "sm",
-        "md"
+        "md",
+        "lg",
+        "compact"
       ],
-      "description": "Track size: sm = 28×16, md = 32×18. Labelled sm keeps a 28px target.",
+      "description": "Shared sm/md/lg target height; the visual track stays 28×16 or 32×18.",
       "default": "md"
     },
     "description": {
@@ -127,7 +129,7 @@ Label on the left, switch on the right; the switch carries an aria-label.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the root. Without `children` the root *is* the track. Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Classes for the root. Without `children` the root *is* the track. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "children": {
       "x-kit": "node",

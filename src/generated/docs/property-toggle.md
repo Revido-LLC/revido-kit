@@ -38,6 +38,8 @@ Use Checkbox for form submission and Switch for standalone settings.
 | `icon` | `ReactNode` |  | Decorative property icon; stays visible in both pressed states. |
 | `isDisabled` | `boolean` | `false` |  |
 | `layout` | `"chip" \| "field"` |  | Bordered chip, or a Switch rail value; inferred inside PropertyField. |
+| `size` | `ControlSize` | `"sm"` |  |
+| `variant` | `ControlVariant` | `"default"` |  |
 
 ## Examples
 
@@ -168,6 +170,25 @@ export default function PropertyAnatomy() {
         "field"
       ],
       "description": "Bordered chip, or a Switch rail value; inferred inside PropertyField."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg",
+        "compact"
+      ],
+      "default": "sm"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle",
+        "ghost"
+      ],
+      "default": "default"
     }
   },
   "additionalProperties": false,

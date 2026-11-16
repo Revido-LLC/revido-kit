@@ -38,7 +38,7 @@ Use with a `DialogTrigger` or `isOpen`. Not for forms or multi-step tasks
 | `title` (required) | `ReactNode` |  | The question or statement, e.g. "Delete this project?". Required. |
 | `cancelLabel` | `ReactNode` |  | Cancel button label. Default "Cancel". |
 | `children` | `ReactNode` |  | Optional extra content (e.g. a list of affected items). |
-| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `closeOnConfirm` | `boolean` | `true` | Close after onConfirm resolves. Set false when the app closes only after a successful save. |
 | `confirmLabel` | `ReactNode` |  | Confirm button label. Default "Confirm" ("Delete" when `danger`). |
 | `confirmMode` | `"click" \| "hold"` | `"click"` | How the confirm button is activated. `click` (default) is a normal press; `hold` requires pressing and holding it for `holdDurationMs` while a fill shows progress (or holding Space/Enter) — for irreversible actions like Delete. Releasing early cancels. Screen-reader activation (no hold possible) confirms immediately. |
@@ -212,7 +212,7 @@ Both actions and Escape are disabled while saving. A handled failure stays open;
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

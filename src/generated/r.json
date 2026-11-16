@@ -540,6 +540,12 @@
         "description": "An inline detail or composer panel that becomes a focus-contained phone dialog."
       },
       {
+        "name": "reveal",
+        "type": "registry:ui",
+        "title": "Reveal",
+        "description": "CSS-only entrance for server-rendered content. Content becomes visible even when JavaScript does not run."
+      },
+      {
         "name": "review-row",
         "type": "registry:ui",
         "title": "ReviewRow",
@@ -640,6 +646,12 @@
         "type": "registry:ui",
         "title": "Switch",
         "description": "32×18 pill toggle that turns cobalt when on, for settings that apply immediately."
+      },
+      {
+        "name": "table",
+        "type": "registry:ui",
+        "title": "Table",
+        "description": "A plain semantic table with the same compact header and page-surface rows as DataTable and DataGrid."
       },
       {
         "name": "tabs",
@@ -3198,6 +3210,32 @@
         "import": "import { ResponsivePanel } from \"@revido-llc/kit\";"
       }
     },
+    "reveal": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "reveal",
+      "type": "registry:ui",
+      "title": "Reveal",
+      "description": "CSS-only entrance for server-rendered content. Content becomes visible even when JavaScript does not run.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "components/reveal.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/reveal\nimport { Reveal } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <p className=\"animate-enter\">Ready to read</p>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "feedback",
+        "status": "stable",
+        "docs": "/design/components/reveal",
+        "import": "import { Reveal } from \"@revido-llc/kit\";"
+      }
+    },
     "review-row": {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "review-row",
@@ -3661,6 +3699,33 @@
         "status": "stable",
         "docs": "/design/components/switch",
         "import": "import { Switch } from \"@revido-llc/kit\";"
+      }
+    },
+    "table": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A plain semantic table with the same compact header and page-surface rows as DataTable and DataGrid.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "data-table",
+        "data-grid"
+      ],
+      "files": [
+        {
+          "path": "components/table.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/table\nimport { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Table><TableHeader><TableRow><TableHead>Name</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Review</TableCell></TableRow></TableBody></Table>\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "data-display",
+        "status": "stable",
+        "docs": "/design/components/table",
+        "import": "import { Table } from \"@revido-llc/kit\";"
       }
     },
     "tabs": {

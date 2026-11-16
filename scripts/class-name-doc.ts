@@ -1,6 +1,6 @@
 /** Shared `className` contract text; generated docs and the manifest both use it. */
 export const CLASS_NAME_PLACEMENT =
-  "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape.";
+  "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.";
 
 /**
  * Description for a `className` prop. A component-specific JSDoc (`own`) keeps

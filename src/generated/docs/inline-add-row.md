@@ -33,7 +33,7 @@ Not for complex validation or mandatory additional fields: use a drawer form.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `label` (required) | `string` |  | Visible ghost-row action and accessible field label, e.g. "Add task". |
-| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `compact` | `boolean` | `false` |  |
 | `fullFormLabel` | `string` |  |  |
 | `hideTrigger` | `boolean` | `false` | A section can own the trigger while this component owns the draft. |
@@ -105,7 +105,7 @@ Not for complex validation or mandatory additional fields: use a drawer form.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "isOpen": {
       "type": "boolean",

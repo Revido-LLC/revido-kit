@@ -35,7 +35,7 @@ label/empty-state props still take precedence. The complete catalog is in
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `createLabel` | `string` |  |  |
 | `defaultSelectedKeys` | `string[]` | `[]` |  |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
@@ -53,6 +53,8 @@ label/empty-state props still take precedence. The complete catalog is in
 | `onSelectionChange` | `((keys: string[]) => void)` |  |  |
 | `placeholder` | `string` |  |  |
 | `selectedKeys` | `string[]` |  |  |
+| `size` | `ControlSize` | `"md"` |  |
+| `variant` | `ControlVariant` | `"default"` |  |
 | `allowsEmptyCollection` | `boolean` |  | Whether the combo box allows the menu to be open when the collection is empty. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `disabledKeys` | `Iterable<Key>` |  | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
@@ -136,7 +138,7 @@ label/empty-state props still take precedence. The complete catalog is in
     },
     "className": {
       "type": "string",
-      "description": "Placement only (width, position, flex/grid placement). Use parent gaps and container padding for spacing; only PageEdge and KanbanBoard edge breakouts use margins. Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "items": {
       "type": "array",
@@ -218,6 +220,25 @@ label/empty-state props still take precedence. The complete catalog is in
     },
     "placeholder": {
       "type": "string"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg",
+        "compact"
+      ],
+      "default": "md"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle",
+        "ghost"
+      ],
+      "default": "default"
     },
     "emptyState": {
       "type": "string"

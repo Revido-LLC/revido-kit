@@ -2,8 +2,8 @@
 
 import {useEffect, useState} from 'react';
 import {
-  Avatar, Badge, Button, DataTable, Icon, Label, Link, SegmentedControl, StatCard,
-  Tab, TabList, TabPanel, Tabs, Textarea, createDataTableColumnHelper,
+  Avatar, Badge, Button, Card, DataTable, Icon, InlineStatus, Link, SegmentedControl, StatCard,
+  Tab, TabList, TabPanel, Tabs, TextField, createDataTableColumnHelper,
 } from '@revido-llc/kit';
 import {ArrowUpRight, ChevronDown, CircleDashed, LayoutGrid, ListTodo, Monitor, Settings, Smartphone, Users} from 'lucide-react';
 import {StudioSlot, useStudio} from '../features/studio/provider';
@@ -53,16 +53,12 @@ export default function Home() {
       <p>{positioning.description}</p>
       <Link href="/components">Explore components <Icon as={ArrowUpRight} size="sm" /></Link>
     </div>
-    <div className="composer">
-      <Label htmlFor="prompt" className={styles.promptLabel}>What page do you want to build?</Label>
-      <div className="prompt-row">
-        <Textarea id="prompt" value={prompt} onChange={event=>updatePrompt(event.target.value)} placeholder="A client dashboard with project progress, invoices, and recent activity"/>
-        <Button size="lg" disabled={!generationAvailable} onPress={submit} title={generationAvailable ? undefined : 'The page composer is being connected'}>{positioning.submit} <Icon as={ArrowUpRight} size="sm" /></Button>
-      </div>
-      <div className="composer-foot"><span>Try an example</span>{examples.map(item=><Button key={item} variant="outline" size="xs" onPress={()=>updatePrompt(`Create a ${item.toLowerCase()}`)}>{item}</Button>)}</div>
-      {studioError && <p className="availability" role="alert">{studioError}</p>}
-      {!generationAvailable && <p className="availability">Page generation is being connected. Explore the curated example below.</p>}
-    </div>
+    <Card className="composer" padding="md">
+      <TextField multiline label="What page do you want to build?" value={prompt} onChange={updatePrompt} placeholder="A client dashboard with project progress, invoices, and recent activity" />
+      <div className="composer-foot"><span>Try an example</span>{examples.map(item=><Button key={item} variant="outline" size="xs" onPress={()=>updatePrompt(`Create a ${item.toLowerCase()}`)}>{item}</Button>)}<Button className="composer-submit" size="lg" disabled={!generationAvailable} onPress={submit} title={generationAvailable ? undefined : 'The page composer is being connected'}>{positioning.submit} <Icon as={ArrowUpRight} size="sm" /></Button></div>
+      {studioError && <InlineStatus tone="danger" role="alert">{studioError}</InlineStatus>}
+      {!generationAvailable && !studioError && <InlineStatus tone="info">Page generation is being connected. Explore the curated example below.</InlineStatus>}
+    </Card>
     <StudioSlot mode="embedded"/>
     <div className="stage" hidden={studioReady}>
       <div className="stage-top"><div><span className="live-dot"/> Curated example <span className="stage-sub">· &nbsp; Project dashboard</span></div><div className={styles.previewControls}>

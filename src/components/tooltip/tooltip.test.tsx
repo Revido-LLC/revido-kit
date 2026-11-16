@@ -42,7 +42,7 @@ describe("Tooltip", () => {
     expect(tooltip.className).toContain("z-tooltip");
     // react-aria's inline z-index is dropped so the Kit tier applies.
     expect(tooltip.style.zIndex).toBe("");
-    expect(tooltip.className).toContain("bg-foreground");
+    expect(tooltip.className).toContain("bg-popover");
     expect(tooltip.querySelector('[data-slot="tooltip-shortcut"]')?.children).toHaveLength(2);
     expect(screen.getByRole("button", { name: "Search" })).toHaveAttribute("aria-describedby", tooltip.id);
   });

@@ -60,7 +60,7 @@ const iconButtonClassName = cn(
   "inline-flex size-(--size-step-7) cursor-pointer items-center justify-center rounded-pill text-foreground-tertiary outline-none",
   "transition-colors duration-(--duration-fast) ease-standard",
   "hover:bg-background-hover hover:text-foreground pressed:bg-background-active",
-  "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-40",
+  "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50",
 );
 
 const captionClassName = cn(
@@ -198,7 +198,7 @@ function pickerItemClassName(isSelected: boolean, isCurrent: boolean) {
   return cn(
     "relative inline-flex h-(--size-step-9) cursor-pointer items-center justify-center rounded-pill text-body outline-none",
     "transition-colors duration-(--duration-fast) ease-standard",
-    "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:text-foreground-quaternary",
+    "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50",
     isSelected
       ? "bg-primary font-medium text-primary-foreground hover:bg-primary-hover"
       : "text-foreground hover:bg-background-hover pressed:bg-background-active",
@@ -382,7 +382,7 @@ const footerButtonClassName = cn(
   "inline-flex h-control-compact cursor-pointer items-center rounded-pill px-2.5 text-xs font-medium text-foreground-secondary outline-none",
   "transition-colors duration-(--duration-fast) ease-standard",
   "hover:bg-background-hover hover:text-foreground pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
-  "disabled:cursor-not-allowed disabled:opacity-40",
+  "disabled:cursor-not-allowed disabled:opacity-50",
 );
 
 function CalendarFooter({ hidden }: { hidden: boolean }) {
@@ -483,7 +483,7 @@ function Presets({ presets }: { presets: RangePreset[] }) {
             className={cn(
               "inline-flex h-control-compact w-full cursor-pointer items-center rounded-control px-2 text-start text-body outline-none",
               "transition-colors duration-(--duration-fast) ease-standard focus-visible:ring-3 focus-visible:ring-ring/35",
-              "disabled:cursor-not-allowed disabled:opacity-40",
+              "disabled:cursor-not-allowed disabled:opacity-50",
               active
                 ? "bg-background-selected font-medium text-foreground"
                 : "text-foreground-secondary hover:bg-background-hover hover:text-foreground",

@@ -42,7 +42,7 @@ function horizontalInsets(element: Element, boundary: Element) {
 describe("RecordDrawer", () => {
   it("owns the raised record surface so resting inputs are only one sunken step below it", () => {
     const { container } = render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding">Description</RecordDrawer>);
-    expect(document.querySelector('[data-slot="record-drawer"]')).toHaveClass("bg-background-raised");
+    expect(document.querySelector('[data-slot="record-drawer"]')).toHaveClass("bg-background-dialog");
     expect(container).not.toHaveTextContent("No activity yet");
   });
   it.each([{ metaKey: true }, { ctrlKey: true }])("submits a compact comment with modified Enter %j without expanding the drawer", (modifier) => {
@@ -393,7 +393,7 @@ describe("RecordDrawer", () => {
     expect(bar).toHaveClass("border-b", "border-border-subtle");
     expect(main.className).toContain("@[44rem]:overflow-y-auto");
     expect(rail.className).toContain("@[44rem]:overflow-y-auto");
-    expect(rail).toHaveClass("bg-background-canvas");
+    expect(rail).toHaveClass("bg-background-sunken");
     expect(bar.compareDocumentPosition(screen.getByText("Comments")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText("Description").compareDocumentPosition(screen.getByText("Comments")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText("Description").compareDocumentPosition(rail) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

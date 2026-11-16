@@ -71,7 +71,7 @@ export function TierStepper<Value extends string | number = string>({
       <div className="flex min-w-0 items-center justify-between gap-3">
         <span id={`${id}-label`} className="text-body font-medium text-foreground">{label}</span>
         <div className="flex min-w-0 items-center gap-1">
-          <button type="button" tabIndex={-1} aria-label={`Decrease ${label}`} disabled={isDisabled || atMin} onClick={() => changeTo(index - 1)} className="flex size-(--size-step-11) shrink-0 items-center justify-center rounded-control border border-border text-foreground disabled:cursor-not-allowed disabled:opacity-40">
+          <button type="button" tabIndex={-1} aria-label={`Decrease ${label}`} disabled={isDisabled || atMin} onClick={() => changeTo(index - 1)} className="flex size-(--size-step-11) shrink-0 items-center justify-center rounded-control border border-border text-foreground disabled:cursor-not-allowed disabled:opacity-50">
             <Minus aria-hidden className="size-(--size-step-4)" />
           </button>
           <div
@@ -89,7 +89,7 @@ export function TierStepper<Value extends string | number = string>({
           >
             {options[index]!.label}
           </div>
-          <button type="button" tabIndex={-1} aria-label={`Increase ${label}`} disabled={isDisabled || atMax} onClick={() => changeTo(index + 1)} className="flex size-(--size-step-11) shrink-0 items-center justify-center rounded-control border border-border text-foreground disabled:cursor-not-allowed disabled:opacity-40">
+          <button type="button" tabIndex={-1} aria-label={`Increase ${label}`} disabled={isDisabled || atMax} onClick={() => changeTo(index + 1)} className="flex size-(--size-step-11) shrink-0 items-center justify-center rounded-control border border-border text-foreground disabled:cursor-not-allowed disabled:opacity-50">
             <Plus aria-hidden className="size-(--size-step-4)" />
           </button>
         </div>

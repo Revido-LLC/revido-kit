@@ -146,7 +146,7 @@ export function EditorComposer({
     aria-disabled={!canSend || sendAction.loading || undefined}
     loading={sendAction.loading}
     onPress={() => { if (canSend && !sendAction.isDisabled && !sendAction.loading) sendAction.onPress(); }}
-    className={cn("rounded-pill", (!canSend || sendAction.loading) && "bg-muted text-foreground-tertiary aria-disabled:opacity-100")}
+    className={cn("rounded-pill", (!canSend || sendAction.loading) && "bg-muted text-foreground-tertiary")}
   ><ArrowUp aria-hidden className="size-(--size-step-4)" /></Button> : null;
   const min = Number.isFinite(minHeight) ? Math.max(16, minHeight) : 64;
   const max = Number.isFinite(maxHeight)

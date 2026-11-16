@@ -1,5 +1,6 @@
 import { createContext, useContext, type CSSProperties } from "react";
 import { cn } from "./cn";
+import { surfaceTier } from "./surface-styles";
 
 /**
  * Shared surface for floating layers (Popover, Menu, ContextMenu, Breadcrumb
@@ -8,7 +9,7 @@ import { cn } from "./cn";
  * @internal
  */
 export const popoverSurface = cn(
-  "z-popover rounded-control border border-border bg-popover text-body text-popover-foreground shadow-popover outline-none",
+  `z-popover rounded-control border border-border ${surfaceTier.popover} text-body text-popover-foreground shadow-popover outline-none`,
   "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
   "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",
   "placement-bottom:slide-in-from-top-1 placement-top:slide-in-from-bottom-1",

@@ -1,11 +1,12 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, CSSProperties } from "react";
 import { cn } from "../../lib/cn";
+import { surfaceTier } from "../../lib/surface-styles";
 
 /** Card surface classes, exported for elements that must look like a Card. */
 export const cardVariants = cva(
   // shadow-card is a soft warm shadow in light mode and none in dark mode (token).
-  "flex flex-col rounded-card border border-border bg-card text-card-foreground shadow-card",
+  `flex flex-col rounded-card border border-border ${surfaceTier.raised} text-card-foreground shadow-card`,
   {
     variants: {
       variant: {

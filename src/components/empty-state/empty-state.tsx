@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 import { cn } from "../../lib/cn";
+import { surfaceTier } from "../../lib/surface-styles";
 import { iconRegistry, type IconName } from "../icon/icon-registry";
 import { Button, type ButtonProps } from "../button/button";
 
@@ -70,7 +71,7 @@ export function EmptyState({
     >
       {!inline ? <div
         className={cn(
-          "flex items-center justify-center rounded-pill bg-muted",
+          "flex items-center justify-center rounded-pill", surfaceTier.inset,
           compact ? "size-(--size-step-9) shrink-0" : "size-(--size-step-12)",
         )}
       >

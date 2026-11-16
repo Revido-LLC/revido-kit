@@ -23,6 +23,7 @@ import {
   type HeadingProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { surfaceTier } from "../../lib/surface-styles";
 import { ModalPortalContext, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
 import { Button, type ButtonProps } from "../button/button";
 
@@ -173,7 +174,7 @@ export function Dialog({
             data-size={size}
             className={cn(
               "relative flex min-h-0 self-stretch flex-col justify-between overflow-hidden rounded-dialog border border-border",
-              "pointer-events-auto bg-popover text-body text-popover-foreground shadow-dialog outline-none",
+              `pointer-events-auto ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
               className,
             )}
           >

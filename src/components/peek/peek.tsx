@@ -15,6 +15,7 @@ import {
 import { createPortal } from "react-dom";
 import { Dialog as AriaDialog, OverlayTriggerStateContext } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { surfaceTier } from "../../lib/surface-styles";
 import { ModalPortalContext } from "../../lib/overlay";
 import { springs } from "../../motion";
 import {
@@ -234,8 +235,8 @@ export function Peek({
               data-expanded={expanded || undefined}
               data-inset=""
               className={cn(
-                "fixed z-modal flex max-w-full flex-col overflow-hidden bg-popover text-body text-popover-foreground shadow-dialog outline-none",
-                "border border-border md:rounded-card",
+                `fixed z-modal flex max-w-full flex-col overflow-hidden ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
+                "border border-border md:rounded-dialog",
 
                 // direction-exception: peek resizes from the physical left edge
                 "max-md:border-l max-md:border-y-0 max-md:border-r-0 max-md:rounded-none",

@@ -20,6 +20,7 @@ import {
   type DialogRenderProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { surfaceTier } from "../../lib/surface-styles";
 import { isInFloatingOverlay, ModalPortalContext, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
 import { useOverlayState, type OverlayState } from "../../lib/overlay-state";
 import { springs } from "../../motion";
@@ -131,7 +132,7 @@ export function Sheet({
   // popover sets `body { pointer-events: none }` — otherwise chrome clicks fall
   // through and React Aria dismisses the whole sheet.
   const panelClass = cn(
-    "pointer-events-auto fixed flex flex-col border-border bg-popover text-body text-popover-foreground shadow-dialog outline-none",
+    `pointer-events-auto fixed flex flex-col border-border ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
     SIDES[side],
     side !== "bottom" && WIDTHS[size],
     className,
@@ -203,6 +204,7 @@ export function Sheet({
           shouldCloseOnInteractOutside={shouldCloseModalOnInteractOutside}
           data-slot="sheet-overlay"
           className="pointer-events-auto fixed inset-0 z-overlay bg-overlay"
+          // motion-exception: mounts after interaction
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

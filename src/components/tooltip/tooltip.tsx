@@ -8,6 +8,7 @@ import {
   type TooltipProps as AriaTooltipProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { surfaceTier } from "../../lib/surface-styles";
 import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
 
 export interface TooltipProps {
@@ -79,7 +80,7 @@ export function Tooltip({
         data-slot="tooltip"
         style={kitLayerStyle}
         className={cn(
-          "z-tooltip flex items-center gap-1.5 rounded-sm bg-foreground px-2 py-1 text-xs text-background",
+          `z-tooltip flex items-center gap-1.5 rounded-control ${surfaceTier.popover} border border-border px-2 py-1 text-xs text-popover-foreground shadow-popover`,
           size === "compact" ? "max-w-(--popover-width-xs)" : "max-w-(--popover-width-lg)",
           "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
           "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",

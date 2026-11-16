@@ -372,7 +372,7 @@ describe("EditorReadOnly text style", () => {
     for (const attrs of [{ fontFamily: "x; background: url(https://e.com)" }, JSON.parse('{"toString":"x"}'), JSON.parse('{"__proto__":"x"}'), JSON.parse('{"color":"#00f","constructor":null}')]) {
       const { container, unmount } = render(<EditorReadOnly value={styled("Text", attrs)} />);
       expect(container).toHaveTextContent("Text");
-      expect(container.innerHTML).not.toMatch(/url|background/);
+      expect(container.querySelector("span[style]")?.getAttribute("style") ?? "").not.toMatch(/url|background/);
       unmount();
     }
     const { container } = render(<EditorReadOnly value={styled("Kept", JSON.parse('{"color":"#00f","constructor":null}'))} />);

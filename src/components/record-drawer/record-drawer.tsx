@@ -1,6 +1,7 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
+import { surfaceTier } from "../../lib/surface-styles";
 import { Children, Fragment, isValidElement, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AlertDialog } from "../alert-dialog/alert-dialog";
 import { useShortcut } from "../kbd/use-shortcut";
@@ -181,7 +182,7 @@ export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenC
   });
 
   const content = (
-    <div ref={contentRef} data-slot="record-drawer" data-size={size} data-mode={mode} className="flex min-h-0 flex-1 flex-col bg-background-raised" onKeyDown={(event) => {
+    <div ref={contentRef} data-slot="record-drawer" data-size={size} data-mode={mode} className={`flex min-h-0 flex-1 flex-col ${surfaceTier.overlay}`} onKeyDown={(event) => {
       if (embedded || !contentRef.current?.contains(event.target as Node) || event.nativeEvent.isComposing) return;
       if (event.defaultPrevented) { event.stopPropagation(); return; }
       if (event.key === "Escape") {
@@ -203,7 +204,7 @@ export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenC
               <div data-slot="record-main-content" className="flex flex-col gap-4 py-4">{insetContent(children, "main")}</div>
               {comments ? <div data-slot="record-comments" className="border-t border-border-subtle px-6 py-4">{comments}</div> : null}
             </div>
-            {rail ? <aside aria-label={t("Record properties")} data-slot="record-rail" className="min-w-0 border-t border-border-subtle bg-background-canvas py-2 @[44rem]:overflow-y-auto @[44rem]:border-t-0 @[44rem]:border-s scrollbar-subtle">{insetContent(rail, "rail")}</aside> : null}
+            {rail ? <aside aria-label={t("Record properties")} data-slot="record-rail" className={`min-w-0 border-t border-border-subtle ${surfaceTier.inset} py-2 @[44rem]:overflow-y-auto @[44rem]:border-t-0 @[44rem]:border-s scrollbar-subtle`}>{insetContent(rail, "rail")}</aside> : null}
           </div>
         </div>
         {footer ? <div data-slot="record-footer-slot" className="shrink-0 border-t border-border-subtle">{footer}</div> : null}

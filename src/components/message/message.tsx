@@ -302,7 +302,7 @@ export function Message({
 
   if (from === "user") {
     return (
-      <article ref={articleRef} data-slot="message" data-from="user" data-status={status} aria-label={namedTime} className={cn("group/message relative flex min-w-0 justify-end rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring/35", className)} {...props} tabIndex={props.tabIndex ?? (canShowToolbar ? 0 : undefined)} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={(event) => { props.onPointerCancel?.(event); touchStart.current = null; }}>
+      <article ref={articleRef} data-slot="message" data-from="user" data-status={status} aria-label={namedTime} className={cn("group/message relative flex min-w-0 justify-end rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/35", className)} {...props} tabIndex={props.tabIndex ?? (canShowToolbar ? 0 : undefined)} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={(event) => { props.onPointerCancel?.(event); touchStart.current = null; }}>
         <div className="relative flex min-w-0 max-w-(--chat-bubble-max-width) flex-col items-end gap-1.5">
           {hasBody(children) ? <div data-slot="message-bubble" className="min-w-0 max-w-full rounded-card border border-border-subtle bg-muted px-3 py-2 text-foreground">
             <div data-slot="message-body" className="flex min-w-0 flex-col gap-3 text-body leading-relaxed">{children}</div>
@@ -315,7 +315,7 @@ export function Message({
   }
 
   return (
-    <article ref={articleRef} data-slot="message" data-from="assistant" data-status={status} aria-label={namedTime} aria-busy={status === "streaming" || undefined} className={cn("group/message relative flex min-w-0 items-start gap-3 rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring/35", className)} {...props} tabIndex={props.tabIndex ?? (canShowToolbar ? 0 : undefined)} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={(event) => { props.onPointerCancel?.(event); touchStart.current = null; }}>
+    <article ref={articleRef} data-slot="message" data-from="assistant" data-status={status} aria-label={namedTime} aria-busy={status === "streaming" || undefined} className={cn("group/message relative flex min-w-0 items-start gap-3 rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/35", className)} {...props} tabIndex={props.tabIndex ?? (canShowToolbar ? 0 : undefined)} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={(event) => { props.onPointerCancel?.(event); touchStart.current = null; }}>
       {identity === "shown" && avatar !== null ? (
         <span data-slot="message-avatar" className={cn("hidden h-(--size-step-8) shrink-0 items-center md:flex", continued && "invisible")}>
           {avatar ?? <MessageMark />}

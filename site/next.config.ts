@@ -16,7 +16,7 @@ const config: NextConfig = {
   allowedDevOrigins: ['127.0.0.1'],
   experimental: { agentUpgrade: 'security' },
   async rewrites() {
-    if (process.env.NODE_ENV !== 'development') return [];
+    if (process.env.NODE_ENV !== 'development' || process.env.STUDIO_PROXY === 'off') return [];
     return [
       { source: '/api/:path*', destination: `${studioOrigin}/api/:path*` },
       { source: '/studio-assets/:path*', destination: `${studioOrigin}/studio-assets/:path*` },

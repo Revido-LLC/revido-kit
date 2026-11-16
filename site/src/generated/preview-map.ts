@@ -59,6 +59,7 @@ export const previewMap = {
   "peek": () => import('@revido-llc/kit/examples/peek'),
   "popover": () => import('@revido-llc/kit/examples/popover'),
   "progress-pill": () => import('@revido-llc/kit/examples/progress-pill'),
+  "project-card": () => import('@revido-llc/kit/examples/project-card'),
   "property-editor": () => import('@revido-llc/kit/examples/property-editor'),
   "property-field": () => import('@revido-llc/kit/examples/property-field'),
   "property-grid": () => import('@revido-llc/kit/examples/property-grid'),

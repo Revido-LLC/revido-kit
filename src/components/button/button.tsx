@@ -209,7 +209,10 @@ export function Button({
     >
       {loading ? (
         <>
-          <Spinner size="sm" label="" className="absolute" />
+          <Spinner size="sm" label="" className={
+            // position-exception: loading spinner overlays the reserved button label
+            "absolute"
+          } />
           {/* Keeps the label's width while hidden, so the button doesn't jump. */}
           <span className="invisible contents">{children}</span>
         </>

@@ -124,7 +124,9 @@ function hasBody(node: ReactNode): boolean {
 }
 
 function MessageMeta({ time, actions, align = "start", author, origin, model, touchOpen }: { time: ReactNode; actions?: ReactNode; align?: "start" | "end"; author?: string; origin?: ReactNode; model?: string; touchOpen: boolean }) {
-  return <div data-slot="message-meta" data-floating="true" data-touch-open={touchOpen || undefined} role="group" aria-label="Message actions" className={cn("pointer-events-none absolute bottom-0 z-raised flex min-h-7 max-w-full translate-y-[calc(100%+0.25rem)] items-center gap-1 rounded-control border border-border-subtle bg-popover px-1 text-xs text-foreground-tertiary shadow-popover opacity-0 transition-opacity duration-(--duration-fast) pointer-fine:group-hover/message:pointer-events-auto pointer-fine:group-hover/message:opacity-100 group-focus-within/message:pointer-events-auto group-focus-within/message:opacity-100 motion-reduce:transition-none", align === "end" ? "end-0" : "start-0", touchOpen && "pointer-coarse:pointer-events-auto pointer-coarse:opacity-100")}>
+  return <div data-slot="message-meta" data-floating="true" data-touch-open={touchOpen || undefined} role="group" aria-label="Message actions" className={cn(
+  // position-exception: message actions and focus ring float over content
+  "pointer-events-none absolute bottom-0 z-raised flex min-h-7 max-w-full translate-y-[calc(100%+0.25rem)] items-center gap-1 rounded-control border border-border-subtle bg-popover px-1 text-xs text-foreground-tertiary shadow-popover opacity-0 transition-opacity duration-(--duration-fast) pointer-fine:group-hover/message:pointer-events-auto pointer-fine:group-hover/message:opacity-100 group-focus-within/message:pointer-events-auto group-focus-within/message:opacity-100 motion-reduce:transition-none", align === "end" ? "end-0" : "start-0", touchOpen && "pointer-coarse:pointer-events-auto pointer-coarse:opacity-100")}>
     {origin != null ? <span data-slot="message-origin">{origin}</span> : null}
     {time}
     {model ? <span data-slot="message-model">{model}</span> : null}
@@ -149,7 +151,10 @@ export function MessageMark({ icon, tone = "neutral", busy = false, inline = fal
   const Icon = typeof icon === "string" ? Object.hasOwn(iconRegistry, icon) ? iconRegistry[icon] : undefined : icon;
   return (
     <span ref={ref} aria-hidden data-slot="message-mark" data-tone={tone} data-busy={busy || undefined} className={cn("relative flex shrink-0 items-center justify-center rounded-pill", inline ? "size-5" : "size-7", tone === "brand" ? "bg-primary-subtle text-primary-text" : "bg-secondary text-secondary-foreground", className)} {...props}>
-      {busy ? <span data-slot="message-mark-ring" className="animate-mark-breathe absolute inset-0 rounded-pill ring-2 ring-primary/40" /> : null}
+      {busy ? <span data-slot="message-mark-ring" className={
+        // position-exception: message actions and focus ring float over content
+        "animate-mark-breathe absolute inset-0 rounded-pill ring-2 ring-primary/40"
+      } /> : null}
       {Icon ? <Icon className={inline ? "size-3" : "size-3.5"} strokeWidth={1.5} /> : null}
     </span>
   );

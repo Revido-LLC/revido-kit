@@ -139,12 +139,17 @@ export const { meta, examples } = defineExamples(
           {(["primary", "danger"] as const).map((tone) => (
             <Button key={tone} variant="ghost" size="icon-sm" className="relative" aria-label={tone === "danger" ? "Notifications (99+ unread, critical)" : "Notifications (62 unread)"}>
               <Bell aria-hidden />
-              <Badge size="sm" tone={tone} className="absolute -top-1 -end-1" aria-hidden="true">{tone === "danger" ? "99+" : "62"}</Badge>
+              <Badge size="sm" tone={tone} className={
+                // position-exception: notification badge overlaps its icon button
+                "absolute -top-1 -end-1"
+              } aria-hidden="true">{tone === "danger" ? "99+" : "62"}</Badge>
             </Button>
           ))}
         </div>
       ),
-      code: `<Button variant="ghost" size="icon-sm" className="relative" aria-label="Notifications (62 unread)">
+      code:
+      // position-exception: notification badge overlaps its icon button
+      `<Button variant="ghost" size="icon-sm" className="relative" aria-label="Notifications (62 unread)">
   <Bell aria-hidden />
   <Badge size="sm" tone="primary" className="absolute -top-1 -end-1" aria-hidden="true">62</Badge>
 </Button>`,

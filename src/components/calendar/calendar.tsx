@@ -190,6 +190,8 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
 
 // Separate the inner current-date marker from the outer keyboard focus ring.
 const currentSelectionClassName =
+
+  // position-exception: date markers and pickers overlay their calendar cells
   "before:absolute before:inset-0.5 before:rounded-pill before:ring-1 before:ring-inset before:ring-primary-foreground/60 before:content-['']";
 
 function pickerItemClassName(isSelected: boolean, isCurrent: boolean) {
@@ -203,6 +205,8 @@ function pickerItemClassName(isSelected: boolean, isCurrent: boolean) {
     isCurrent && !isSelected && "font-semibold text-primary-text",
     isCurrent && isSelected && currentSelectionClassName,
     isCurrent && !isSelected &&
+
+      // position-exception: date markers and pickers overlay their calendar cells
       "after:absolute after:bottom-1 after:size-1 after:rounded-pill after:bg-current after:content-['']",
   );
 }
@@ -330,6 +334,8 @@ function dayClassName(state: CalendarCellRenderProps, date: CalendarDate, { rang
     isToday && !isCap && !muted && "font-semibold text-primary-text",
     isToday && isSelected && !isOutsideMonth && cn(currentSelectionClassName, !isCap && "before:ring-primary-text/35"),
     isToday && !isSelected && !isOutsideMonth &&
+
+      // position-exception: date markers and pickers overlay their calendar cells
       "after:absolute after:bottom-1 after:size-1 after:rounded-pill after:bg-current after:content-['']",
     muted && "text-foreground-quaternary",
     isUnavailable && "line-through",
@@ -553,12 +559,18 @@ function CalendarBody({
             ))}
           </m.div>
           {view === "month" ? (
-            <div className="absolute inset-0 flex justify-center">
+            <div className={
+              // position-exception: date markers and pickers overlay their calendar cells
+              "absolute inset-0 flex justify-center"
+            }>
               <MonthPicker onDone={() => setView("day")} />
             </div>
           ) : null}
           {view === "year" ? (
-            <div className="absolute inset-0 flex justify-center">
+            <div className={
+              // position-exception: date markers and pickers overlay their calendar cells
+              "absolute inset-0 flex justify-center"
+            }>
               <YearPicker onDone={() => setView("month")} />
             </div>
           ) : null}

@@ -28,6 +28,8 @@ export function CountChip({ count, max = 99, tone = "neutral", overlay = false, 
   const label = count > max ? `${format.format(max)}+` : format.format(Math.max(0, count));
   return <span {...props} ref={ref} data-slot="count-chip" data-tone={tone} aria-hidden={announce ? undefined : true}
     className={cn("inline-flex shrink-0 items-center justify-center rounded-pill font-semibold leading-none tabular-nums text-2xs",
-      overlay ? "pointer-events-none absolute -top-0.5 -end-0.5 h-4.5 min-w-4.5 px-1 ring-2 ring-background" : "h-5 min-w-5 px-1.5",
+      overlay ?
+      // position-exception: unread count overlaps its parent icon
+      "pointer-events-none absolute top-0 end-0 h-4.5 min-w-4.5 px-1 ring-2 ring-background" : "h-5 min-w-5 px-1.5",
       tone === "attention" ? "bg-primary text-primary-foreground" : "bg-background-active text-foreground-secondary", className)}>{label}</span>;
 }

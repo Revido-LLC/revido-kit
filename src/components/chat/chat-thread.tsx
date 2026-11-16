@@ -188,6 +188,9 @@ export function ChatThread({ messageIds, variant = "group", onLoadOlder, hasOlde
       </div>
     </div>
     <span data-slot="chat-announcer" role="status" aria-live="polite" aria-atomic="true" className="sr-only">{announcement}</span>
-    {away ? <div className="pointer-events-none absolute inset-x-0 bottom-4 z-raised flex justify-center"><Button variant="outline" size="sm" onPress={jump} className="pointer-events-auto gap-2 shadow-popover"><Icon as={ArrowDown} size="sm" />{t("Jump to latest")}{unread > 0 ? <span className="text-primary-text">{countLabel(unread)}</span> : null}</Button></div> : null}
+    {away ? <div className={
+      // position-exception: jump control floats over the scroll log
+      "pointer-events-none absolute inset-x-0 bottom-4 z-raised flex justify-center"
+    }><Button variant="outline" size="sm" onPress={jump} className="pointer-events-auto gap-2 shadow-popover"><Icon as={ArrowDown} size="sm" />{t("Jump to latest")}{unread > 0 ? <span className="text-primary-text">{countLabel(unread)}</span> : null}</Button></div> : null}
   </div></ChatVariantContext.Provider>;
 }

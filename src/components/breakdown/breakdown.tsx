@@ -67,7 +67,7 @@ function BreakdownRow({ label, value, operatorKey, operatorWord, detail, level =
       <span data-slot="breakdown-operator" aria-hidden="true" className={cn("flex items-center justify-center text-foreground-tertiary", rowHeight)}>{operatorKey ? operatorGlyphs[operatorKey] : null}</span>
       <div data-slot="breakdown-label" className={cn("min-w-0 text-body", level === 1 && "ps-4", muted ? "text-foreground-tertiary" : rule === "result" ? "text-foreground" : "text-foreground-secondary")}>
         <div className={cn("flex items-center", rowHeight)}>{label}</div>
-        {detail != null && <div data-slot="breakdown-detail" className="relative -top-1 pb-1.5 text-xs break-words text-foreground-tertiary">{detail}</div>}
+        {detail != null && <div data-slot="breakdown-detail" className="pb-1.5 text-xs break-words text-foreground-tertiary">{detail}</div>}
       </div>
     </dt>
     <dd className={cn("flex items-center justify-end self-start text-end text-body whitespace-nowrap tabular-nums", rowHeight, muted ? "text-foreground-tertiary" : "text-foreground")}>

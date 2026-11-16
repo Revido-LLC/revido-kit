@@ -39,6 +39,11 @@ Register the folder once in `src/components/index.ts` (`export * from "./<name>"
   `focus-visible:`, `selected:`, `disabled:`, `invalid:`, `open:`, `entering:`,
   `exiting:`, `placeholder-shown:`. (`data-[...]:` works too.)
 - **Focus**: `outline-none focus-visible:ring-3 focus-visible:ring-ring/35`.
+- **Align, don't nudge**: use flex/grid alignment and gaps. Small positional
+  offsets and `absolute` layout are forbidden. Genuine overlays (badges,
+  focus rings, fades, drag handles) need an adjacent
+  `// position-exception: <reason>` comment on their class string. The
+  `src/position.test.ts` guard checks components and example render code.
 - **Layers from semantic tokens**: use `z-raised` for in-flow overlap,
   `z-sticky` for frozen rows/columns, `z-sticky-header` for page and grid
   headers, and `z-sticky-corner` for cells frozen on both axes. Floating

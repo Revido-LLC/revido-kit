@@ -64,7 +64,11 @@ function StatTileSurface({ label, value, unit, isOpen, onToggle, layout }: StatG
   const { pressProps, isPressed } = usePress({ ref, onPress: onToggle });
   return <div {...mergeProps(focusableProps, pressProps)} ref={ref} role="group" aria-label={label} data-slot="stat-group-item" data-pressed={isPressed || undefined}
     className={cn("relative flex min-w-0 grow cursor-pointer flex-col gap-1 rounded-control px-2 py-1 outline-none",
+
+      // position-exception: divider lines overlay group cells
       "after:pointer-events-none after:absolute after:inset-y-2 after:end-0 after:w-px after:bg-border-subtle",
+
+      // position-exception: divider lines overlay group cells
       "before:pointer-events-none before:absolute before:inset-x-2 before:bottom-0 before:h-px before:bg-border-subtle",
       layout,
       "hover:bg-background-hover active:bg-background-active pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35", isOpen && "bg-background-selected hover:bg-background-selected")}>

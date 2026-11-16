@@ -122,6 +122,8 @@ export function Slider({
             <>
               <div
                 className={cn(
+
+                  // position-exception: range and track overlay the slider axis
                   "absolute rounded-pill bg-background-active",
                   vertical ?
                   // direction-exception: slider track center uses physical coordinates
@@ -131,6 +133,8 @@ export function Slider({
               <div
                 data-slot="slider-range"
                 className={cn(
+
+                  // position-exception: range and track overlay the slider axis
                   "absolute rounded-pill bg-primary",
                   vertical ?
                   // direction-exception: slider track center uses physical coordinates

@@ -24,7 +24,11 @@ function filesUnder(dir: string): string[] {
 function violations(file: string, source: string): string[] {
   const parsed = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const errors: string[] = [];
-  const marked = (node: ts.Node) => /\/\/ direction-exception: [^\n]+\n\s*$/.test(source.slice(Math.max(0, node.getStart(parsed) - 180), node.getStart(parsed)));
+  const marked = (node: ts.Node) => {
+    const prefix = source.slice(Math.max(0, node.getStart(parsed) - 240), node.getStart(parsed));
+    const comments = prefix.match(/(?:\/\/ (?:direction|position)-exception: [^\n]+\n\s*)+$/)?.[0];
+    return !!comments && /\/\/ direction-exception: [^\n]+/.test(comments);
+  };
   const visit = (node: ts.Node) => {
     if (ts.isStringLiteralLike(node) || ts.isTemplateLiteralToken(node)) {
       const tokens = node.text.split(/\s+/).filter((token) => physical.test(token));

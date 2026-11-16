@@ -263,7 +263,9 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
     />}
     className={cn("relative flex min-h-4 w-full rounded-pill outline-none", tooltip && "cursor-pointer hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35", tooltip && isOpen && "bg-background-hover")}
   >
-    <span aria-hidden data-slot="meter-track" className={cn("absolute inset-x-0 top-1/2 -translate-y-1/2 rounded-pill bg-background-active", thickness)} />
+    <span aria-hidden data-slot="meter-track" className={cn(
+    // position-exception: meter track and markers overlay the numeric scale
+    "absolute inset-x-0 top-1/2 -translate-y-1/2 rounded-pill bg-background-active", thickness)} />
     {targets.map((segment, index) => <span
       key={segment.key} aria-hidden data-meter-segment={segment.id} data-meter-remainder={segment.isRemainder || undefined}
       className="relative flex min-h-4 shrink-0 items-center"
@@ -306,11 +308,15 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
         className={cn("block w-full", thickness, segment.variant === "projected" ? PROJECTED_FILLS[segment.tone] : FILLS[segment.tone], index === 0 && "rounded-s-pill", (index === targets.length - 1 || targets[index + 1]?.isRemainder) && "rounded-e-pill", index < targets.length - 1 && "border-e-2 border-background")}
       />}
     </span>)}
-    {target && <span aria-hidden data-meter-target className={cn("pointer-events-none absolute top-1/2 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-pill bg-foreground ring-1 ring-background", size === "sm" ? "h-3" : "h-4")} style={{
+    {target && <span aria-hidden data-meter-target className={cn(
+    // position-exception: meter track and markers overlay the numeric scale
+    "pointer-events-none absolute top-1/2 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-pill bg-foreground ring-1 ring-background", size === "sm" ? "h-3" : "h-4")} style={{
       // direction-exception: meter markers use a physical numeric x axis
       left: `${target.value / scaleMax * 100}%`,
     }} />}
-    {markers?.map((mark) => <span key={markKey(mark)} aria-hidden data-meter-marker={markKey(mark)} className={cn("pointer-events-none absolute top-1/2 w-px -translate-x-1/2 -translate-y-1/2 bg-foreground-tertiary ring-1 ring-background", size === "sm" ? "h-2" : "h-3")} style={{
+    {markers?.map((mark) => <span key={markKey(mark)} aria-hidden data-meter-marker={markKey(mark)} className={cn(
+    // position-exception: meter track and markers overlay the numeric scale
+    "pointer-events-none absolute top-1/2 w-px -translate-x-1/2 -translate-y-1/2 bg-foreground-tertiary ring-1 ring-background", size === "sm" ? "h-2" : "h-3")} style={{
       // direction-exception: meter markers use a physical numeric x axis
       left: `${mark.value / scaleMax * 100}%`,
     }} />)}
@@ -329,7 +335,9 @@ export function Meter({ label, value, max, target, markers, showMarkLabels = fal
         // Keep labels near either end of the track inside the meter. A colliding label keeps its box
         // (invisible, not removed) so the next measurement sees the same layout.
         return <span key={markKey(mark)} data-meter-mark-label={markKey(mark)} data-meter-mark-target={mark === target || undefined} data-collides={collides || undefined}
-          className={cn("absolute top-0 whitespace-nowrap tabular-nums", mark === target ? "text-foreground" : "text-foreground-tertiary", at >= 90 ? "-translate-x-full" : at > 10 && "-translate-x-1/2", collides && "invisible")} style={{
+          className={cn(
+          // position-exception: meter track and markers overlay the numeric scale
+          "absolute top-0 whitespace-nowrap tabular-nums", mark === target ? "text-foreground" : "text-foreground-tertiary", at >= 90 ? "-translate-x-full" : at > 10 && "-translate-x-1/2", collides && "invisible")} style={{
             // direction-exception: meter labels use a physical numeric x axis
             left: `${at}%`,
           }}>{mark.label}</span>;

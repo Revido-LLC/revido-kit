@@ -31,3 +31,11 @@ Inline styles use `insetInlineStart`/`insetInlineEnd`. Physical left/right
 belongs only to physical coordinates such as chart axes and named screen
 edges; put `// direction-exception: <reason>` immediately before each use.
 Render representative components under `dir="rtl"` when changing layout.
+
+## Kit positioning
+
+Align with flex/grid and gaps instead of small `top`/`start` offsets or
+translation nudges. Absolute positioning is for true overlays only: badges,
+focus rings, scroll fades, drag handles and similar layers. Put an adjacent
+`// position-exception: <reason>` before each overlay class string. Run
+`src/position.test.ts` after positioning changes.

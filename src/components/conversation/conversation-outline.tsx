@@ -200,7 +200,10 @@ export function ConversationOutline({
           </OutlineAction>
         </li>)}
       </ol>
-      {open ? <div aria-hidden="true" data-slot="conversation-outline-panel" className="absolute end-[calc(100%+0.5rem)] top-0 w-72 max-h-96 overflow-y-auto rounded-card border border-border bg-popover p-1 shadow-popover">
+      {open ? <div aria-hidden="true" data-slot="conversation-outline-panel" className={
+        // position-exception: outline preview floats beside its trigger
+        "absolute end-[calc(100%+0.5rem)] top-0 w-72 max-h-96 overflow-y-auto rounded-card border border-border bg-popover p-1 shadow-popover"
+      }>
         {items.map((item, index) => <OutlineAction
           key={item.targetId}
           tabIndex={-1}

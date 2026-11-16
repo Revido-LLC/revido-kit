@@ -41,7 +41,10 @@ function ReactionSpace({ children }: { children: ReactNode }) {
     return () => { observer?.disconnect(); window.removeEventListener("resize", measure); };
   }, []);
   return <div data-slot="chat-reaction-space" className="relative w-full" style={{ paddingBottom: reserve }}>
-    <div ref={rowRef} data-slot="chat-reactions" className="absolute inset-x-0 -top-2 z-raised flex max-w-full flex-wrap items-center gap-1 ps-2">{children}</div>
+    <div ref={rowRef} data-slot="chat-reactions" className={
+      // position-exception: message actions and metadata float over a bubble
+      "absolute inset-x-0 -top-2 z-raised flex max-w-full flex-wrap items-center gap-1 ps-2"
+    }>{children}</div>
   </div>;
 }
 /** Images open through app bindings; documents never guess a download URL. Audio/video are consumer-owned player slots. */
@@ -152,7 +155,10 @@ export function ChatBubble({ messageId, sender, time, dateTime, direction, posit
   const inlineMeta = Boolean(placeholder) || children == null;
   const metaContents = <>{edited && !placeholder ? <span data-text={t("edited")} className="before:content-[attr(data-text)]" /> : null}<span data-text={time} className="before:content-[attr(data-text)]" />{status ? <Icon as={status === "sending" ? Clock3 : status === "sent" ? Check : status === "failed" ? RotateCcw : CheckCheck} size="sm" className="text-current" /> : null}</>;
   return <ChatBubbleContext.Provider value={articleRef}><article {...mergeProps(props, hoverProps)} ref={articleRef} data-highlighted={highlighted || undefined} data-selected={selected || undefined} data-hovered={isHovered || undefined} data-slot="chat-message" data-chat-message={messageId} data-direction={direction} data-position={position} aria-label={articleLabel} tabIndex={props.tabIndex ?? 0} className={cn("group/chat chat-message-width relative flex w-fit min-w-0 flex-col rounded-dialog text-body text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/35", direction === "out" ? "self-end" : "self-start", className)}>
-    {actions && !placeholder ? <div data-slot="chat-actions" className="absolute -top-7 end-0 z-raised flex items-center gap-0.5 rounded-pill border border-border-subtle bg-background-raised p-0.5 shadow-card pointer-events-none opacity-0 group-hover/chat:pointer-events-auto group-hover/chat:opacity-100 group-focus-within/chat:pointer-events-auto group-focus-within/chat:opacity-100">{actions}</div> : null}
+    {actions && !placeholder ? <div data-slot="chat-actions" className={
+      // position-exception: message actions and metadata float over a bubble
+      "absolute -top-7 end-0 z-raised flex items-center gap-0.5 rounded-pill border border-border-subtle bg-background-raised p-0.5 shadow-card pointer-events-none opacity-0 group-hover/chat:pointer-events-auto group-hover/chat:opacity-100 group-focus-within/chat:pointer-events-auto group-focus-within/chat:opacity-100"
+    }>{actions}</div> : null}
     <div data-slot="chat-bubble" className={cn("relative min-w-0 flex flex-col gap-1.5 rounded-dialog border px-3 py-2", selected && "ring-2 ring-primary", highlighted && "chat-highlight", direction === "out" ? tone === "success" ? "border-success/15 bg-success-subtle" : tone === "neutral" ? "border-border-subtle bg-background-raised" : "border-primary/15 bg-primary-subtle" : "border-border-subtle bg-background-raised", accent && "border-s-3 border-s-primary")}>
       {!placeholder && header ? <div data-slot="chat-header" className="flex min-w-0 items-center justify-between gap-2 text-xs text-foreground-secondary">{header}</div> : null}
       {!placeholder && quote ? <div data-slot="chat-quote" className="overflow-hidden rounded-control border-s-2 border-primary bg-background/50 text-xs">
@@ -163,7 +169,9 @@ export function ChatBubble({ messageId, sender, time, dateTime, direction, posit
       <div data-slot="chat-body" className={cn("relative min-h-0 min-w-0 wrap-anywhere", placeholder && "italic text-foreground-secondary", bodyClassName)}>
         {placeholder ?? children ?? <PlainText text={text} />}
         {inlineMeta ? <span data-slot="chat-meta-reserve" aria-hidden="true" className="invisible inline-flex ps-3 select-none items-center gap-1 whitespace-nowrap text-2xs leading-4">{metaContents}</span> : null}
-        <span data-slot="chat-meta" className={cn("flex items-center gap-1 whitespace-nowrap text-2xs leading-4 text-foreground-secondary", inlineMeta ? "absolute bottom-0 end-0" : "pt-1 justify-end")}>
+        <span data-slot="chat-meta" className={cn("flex items-center gap-1 whitespace-nowrap text-2xs leading-4 text-foreground-secondary", inlineMeta ?
+        // position-exception: message actions and metadata float over a bubble
+        "absolute bottom-0 end-0" : "pt-1 justify-end")}>
           {edited && !placeholder ? <span>{t("edited")}</span> : null}
           <time dateTime={dateTime}>{time}</time>
           {status ? <Tooltip content={statusLabel}><span data-slot="chat-delivery" data-status={status} role="img" aria-label={statusLabel} tabIndex={0} className={cn("inline-flex rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/35", status === "read" ? "text-primary-text" : status === "failed" ? "text-destructive" : "text-foreground-secondary")}><Icon as={status === "sending" ? Clock3 : status === "sent" ? Check : status === "failed" ? RotateCcw : CheckCheck} size="sm" className="text-current" /></span></Tooltip> : null}
@@ -195,10 +203,15 @@ export interface ChatMessageGroupProps extends HTMLAttributes<HTMLDivElement> {
 export function ChatMessageGroup({ direction, sender, avatarSrc, showSender = true, originLabel, children, className, ref, ...props }: ChatMessageGroupProps) {
   const variant = useContext(ChatVariantContext);
   showSender = showSender && variant !== "direct";
-  return <div {...props} ref={ref} data-slot="chat-message-group" data-direction={direction} className={cn("relative flex min-w-0 flex-col gap-1", direction === "in" && showSender && "ps-10", className)}>
-    {direction === "in" && showSender ? <><Avatar name={sender} src={avatarSrc} size="lg" aria-hidden className="absolute start-0 top-0" /><div data-slot="chat-sender" className="ps-3 text-xs font-medium text-foreground-secondary">{sender}</div></> : null}
-    {direction === "out" && originLabel ? <div data-slot="chat-origin" className="pe-3 text-end text-2xs text-foreground-secondary">{originLabel}</div> : null}
-    <div className="flex min-w-0 flex-col gap-1">{children}</div>
+  return <div {...props} ref={ref} data-slot="chat-message-group" data-direction={direction} className={cn("relative flex min-w-0 flex-col gap-1", className)}>
+    {direction === "in" && showSender ? <div className="grid min-w-0 grid-cols-[2rem_minmax(0,1fr)] gap-x-2">
+      <Avatar name={sender} src={avatarSrc} size="lg" aria-hidden className="row-span-2" />
+      <div data-slot="chat-sender" className="ps-3 text-xs font-medium text-foreground-secondary">{sender}</div>
+      <div className="flex min-w-0 flex-col gap-1">{children}</div>
+    </div> : <>
+      {direction === "out" && originLabel ? <div data-slot="chat-origin" className="pe-3 text-end text-2xs text-foreground-secondary">{originLabel}</div> : null}
+      <div className="flex min-w-0 flex-col gap-1">{children}</div>
+    </>}
   </div>;
 }
 

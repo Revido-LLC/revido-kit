@@ -424,7 +424,10 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
                   onDoubleClick={() => begin(row.original, column)} className={cn(restricted.disabled && "text-foreground-tertiary", cellEditing && "z-sticky overflow-visible")}
                   title={restricted.message}>
                   {restricted.message ? <span id={`${id}-${row.index}-${index}-reason`} className="sr-only">{restricted.message}</span> : null}
-                  {cellEditing ? <div ref={editorRef} data-slot="data-grid-editor" className="absolute inset-x-0 top-0 z-sticky-header rounded-control border border-ring bg-background-raised p-1 shadow-popover"
+                  {cellEditing ? <div ref={editorRef} data-slot="data-grid-editor" className={
+                    // position-exception: cell editor, error and resize handle overlay grid cells
+                    "absolute inset-x-0 top-0 z-sticky-header rounded-control border border-ring bg-background-raised p-1 shadow-popover"
+                  }
                     onKeyDownCapture={(event) => {
                       if (event.nativeEvent.isComposing) return;
                       if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); editRef.current = undefined; setEditing(undefined); focusCell(row.index, index); }
@@ -437,7 +440,10 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
                     <div className="flex justify-end gap-1"><AriaButton className={actionClass} onPress={() => { editRef.current = undefined; setEditing(undefined); focusCell(row.index, index); }}>{t("Cancel")}</AriaButton><AriaButton className={actionClass} onPress={() => finish()}>{t("Save")}</AriaButton></div>
                   </div> : <span className="min-w-0 flex-1"><CellValue column={column} row={row.original} value={value} /></span>}
                   {save?.status === "pending" ? <Spinner size="sm" label={t("Saving {column}, row {row}", { column: column.header, row: row.id })} /> : null}
-                  {save?.status === "error" && !cellEditing ? <span data-slot="data-grid-error" className="absolute inset-x-0 top-full z-sticky-header rounded-control border border-destructive bg-background-raised p-2 text-xs text-destructive shadow-popover">
+                  {save?.status === "error" && !cellEditing ? <span data-slot="data-grid-error" className={
+                    // position-exception: cell editor, error and resize handle overlay grid cells
+                    "absolute inset-x-0 top-full z-sticky-header rounded-control border border-destructive bg-background-raised p-2 text-xs text-destructive shadow-popover"
+                  }>
                     <span role="alert" id={`${id}-${row.index}-${index}-error`}>{t("{column}, row {row}: {error}", { column: column.header, row: row.id, error: save.error ?? "" })}</span>
                     <AriaButton className={actionClass} isDisabled={restricted.disabled || restricted.readonly} onPress={() => { void persist({ rowId: save.rowId, columnId: save.columnId, value: save.value, previousValue: save.previousValue }); }}>{t("Retry")}</AriaButton>
                   </span> : null}
@@ -458,7 +464,10 @@ function ColumnResize({ label, value, min, max, isDisabled, onResize }: { label:
   const drag = useRef<{ x: number; value: number }>(null);
   const { focusProps } = useFocusRing();
   return <div {...focusProps} role="separator" aria-label={t("Resize {label}", { label })} aria-orientation="vertical" aria-valuenow={value} aria-valuemin={min} aria-valuemax={max} aria-disabled={isDisabled || undefined}
-    tabIndex={isDisabled ? -1 : 0} data-slot="data-grid-resizer" className="absolute inset-y-0 end-0 w-2 cursor-col-resize touch-none outline-none hover:bg-border-strong focus-visible:ring-3 focus-visible:ring-ring/35"
+    tabIndex={isDisabled ? -1 : 0} data-slot="data-grid-resizer" className={
+      // position-exception: cell editor, error and resize handle overlay grid cells
+      "absolute inset-y-0 end-0 w-2 cursor-col-resize touch-none outline-none hover:bg-border-strong focus-visible:ring-3 focus-visible:ring-ring/35"
+    }
     onKeyDown={(event) => { if (isDisabled) return; if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); onResize(value + (event.key === "ArrowRight" ? 1 : -1) * (event.shiftKey ? 40 : 10)); } }}
     onPointerDown={(event) => { if (isDisabled) return; event.preventDefault(); event.currentTarget.focus(); drag.current = { x: event.clientX, value }; event.currentTarget.setPointerCapture?.(event.pointerId); }}
     onPointerMove={(event) => { if (drag.current) onResize(drag.current.value + event.clientX - drag.current.x); }}

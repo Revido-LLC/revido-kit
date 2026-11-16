@@ -99,7 +99,6 @@ export function StackedBarChart({
       const tone = CHART_TONE_CLASS[chartToneFor(item.tone, seriesIndex)];
       const size = `${(value / axisMaximum) * 100}%`;
       const description = `${category.label} · ${item.label}: ${format(reportedValue(category.values[item.id]))}`;
-      const first = visible[0]?.id === item.id;
       return (
         <Tooltip key={item.id} content={description} placement={vertical ? "right" : "top"}>
           <AriaButton
@@ -118,14 +117,14 @@ export function StackedBarChart({
               data-series={item.id}
               data-dimmed={dimmed || undefined}
               className={cn(
+
+                // position-exception: chart marks and gridlines overlay the numeric plot
                 "pointer-events-none absolute",
                 vertical
-                  ? cn("inset-x-0 bottom-0 top-0", !first && "bottom-px")
-                  : cn(
+                  ? "inset-x-0 bottom-0 top-0"
+                  :
                   // direction-exception: chart x axis uses physical coordinates
-                  "top-1/2 left-0 right-0 h-3 -translate-y-1/2", !first &&
-                  // direction-exception: chart x axis uses physical coordinates
-                  "left-px"),
+                  "top-1/2 left-0 right-0 h-3 -translate-y-1/2",
                 item.id === lastVisible && (vertical ? "rounded-t-sm" :
                 // direction-exception: chart x axis uses physical coordinates
                 "rounded-r-sm"),
@@ -169,12 +168,17 @@ export function StackedBarChart({
           <>
             <div className="flex h-40 w-full items-end justify-center">
               <div className="relative h-full w-8">
-                <div className="absolute inset-x-0 bottom-0 flex h-full flex-col-reverse justify-start">
+                <div className={
+                  // position-exception: chart marks and gridlines overlay the numeric plot
+                  "absolute inset-x-0 bottom-0 flex h-full flex-col-reverse justify-start"
+                }>
                   {segments(category)}
                 </div>
                 <div
                   className={
                     // direction-exception: chart x axis uses physical coordinates
+
+                    // position-exception: chart marks and gridlines overlay the numeric plot
                     "absolute left-1/2 -translate-x-1/2"
                   }
                   style={{ bottom: `calc(${(totalOf(category) / axisMaximum) * 100}% + 0.25rem)` }}
@@ -263,6 +267,8 @@ export function StackedBarChart({
                 key={index}
                 className={
                   // direction-exception: chart x axis uses physical coordinates
+
+                  // position-exception: chart marks and gridlines overlay the numeric plot
                   "absolute right-0 -translate-y-1/2"
                 }
                 style={{ top: `${index * 25}%` }}
@@ -276,18 +282,27 @@ export function StackedBarChart({
             className="min-w-0 flex-1 overflow-x-auto pb-1"
           >
             <div className="relative min-w-max">
-              <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40">
+              <div aria-hidden className={
+                // position-exception: chart marks and gridlines overlay the numeric plot
+                "pointer-events-none absolute inset-x-0 top-0 h-40"
+              }>
                 {ticks.slice(1).map((_, index) => (
                   <div
                     key={index}
                     data-slot="stacked-bar-chart-gridline"
-                    className="absolute inset-x-0 border-t border-border-subtle"
+                    className={
+                      // position-exception: chart marks and gridlines overlay the numeric plot
+                      "absolute inset-x-0 border-t border-border-subtle"
+                    }
                     style={{ top: `${index * 25}%` }}
                   />
                 ))}
                 <div
                   data-slot="stacked-bar-chart-baseline"
-                  className="absolute inset-x-0 bottom-0 border-t border-border-subtle"
+                  className={
+                    // position-exception: chart marks and gridlines overlay the numeric plot
+                    "absolute inset-x-0 bottom-0 border-t border-border-subtle"
+                  }
                 />
               </div>
               <div className="relative flex gap-2">
@@ -301,6 +316,8 @@ export function StackedBarChart({
           <div className="relative">
             <div aria-hidden className={
               // direction-exception: chart x axis uses physical coordinates
+
+              // position-exception: chart marks and gridlines overlay the numeric plot
               "pointer-events-none absolute inset-y-0 left-30 right-14"
             }>
               {ticks.slice(1).map((_, index) => (
@@ -309,6 +326,8 @@ export function StackedBarChart({
                   data-slot="stacked-bar-chart-gridline"
                   className={
                     // direction-exception: chart x axis uses physical coordinates
+
+                    // position-exception: chart marks and gridlines overlay the numeric plot
                     "absolute inset-y-0 border-l border-border-subtle"
                   }
                   style={{
@@ -320,6 +339,8 @@ export function StackedBarChart({
                 data-slot="stacked-bar-chart-baseline"
                 className={
                   // direction-exception: chart x axis uses physical coordinates
+
+                  // position-exception: chart marks and gridlines overlay the numeric plot
                   "absolute inset-y-0 left-0 border-l border-border-subtle"
                 }
               />

@@ -117,6 +117,8 @@ export function GroupedBarChart({
             data-series={item.id}
             data-highlighted={categoryHighlighted || undefined}
             className={cn(
+
+              // position-exception: chart marks and gridlines overlay the numeric plot
               "pointer-events-none absolute",
               vertical
                 ?
@@ -225,6 +227,8 @@ export function GroupedBarChart({
                 key={index}
                 className={
                   // direction-exception: chart x axis uses physical coordinates
+
+                  // position-exception: chart marks and gridlines overlay the numeric plot
                   "absolute right-0 -translate-y-1/2"
                 }
                 style={{ top: `${index * 25}%` }}
@@ -238,18 +242,27 @@ export function GroupedBarChart({
             className="min-w-0 flex-1 overflow-x-auto pb-1"
           >
             <div className="relative min-w-max">
-              <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40">
+              <div aria-hidden className={
+                // position-exception: chart marks and gridlines overlay the numeric plot
+                "pointer-events-none absolute inset-x-0 top-0 h-40"
+              }>
                 {ticks.slice(1).map((_, index) => (
                   <div
                     key={index}
                     data-slot="grouped-bar-chart-gridline"
-                    className="absolute inset-x-0 border-t border-border-subtle"
+                    className={
+                      // position-exception: chart marks and gridlines overlay the numeric plot
+                      "absolute inset-x-0 border-t border-border-subtle"
+                    }
                     style={{ top: `${index * 25}%` }}
                   />
                 ))}
                 <div
                   data-slot="grouped-bar-chart-baseline"
-                  className="absolute inset-x-0 bottom-0 border-t border-border-subtle"
+                  className={
+                    // position-exception: chart marks and gridlines overlay the numeric plot
+                    "absolute inset-x-0 bottom-0 border-t border-border-subtle"
+                  }
                 />
               </div>
               <div className="relative flex gap-2">
@@ -266,6 +279,8 @@ export function GroupedBarChart({
           <div className="relative">
             <div aria-hidden className={
               // direction-exception: chart x axis uses physical coordinates
+
+              // position-exception: chart marks and gridlines overlay the numeric plot
               "pointer-events-none absolute inset-0 left-28"
             }>
               {ticks.slice(1).map((_, index) => (
@@ -274,6 +289,8 @@ export function GroupedBarChart({
                   data-slot="grouped-bar-chart-gridline"
                   className={
                     // direction-exception: chart x axis uses physical coordinates
+
+                    // position-exception: chart marks and gridlines overlay the numeric plot
                     "absolute inset-y-0 border-l border-border-subtle"
                   }
                   style={{
@@ -285,6 +302,8 @@ export function GroupedBarChart({
                 data-slot="grouped-bar-chart-baseline"
                 className={
                   // direction-exception: chart x axis uses physical coordinates
+
+                  // position-exception: chart marks and gridlines overlay the numeric plot
                   "absolute inset-y-0 left-0 border-l border-border-subtle"
                 }
               />

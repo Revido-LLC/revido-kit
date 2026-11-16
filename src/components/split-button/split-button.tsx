@@ -133,7 +133,10 @@ export function SplitButton({
 
   const content = (
     <>
-      {href && pending ? <Spinner size="sm" label="" className="absolute" /> : null}
+      {href && pending ? <Spinner size="sm" label="" className={
+        // position-exception: pending spinner overlays the reserved label
+        "absolute"
+      } /> : null}
       {/* Both labels stay in the same grid cell, reserving width through all feedback states. */}
       <span className="grid items-center">
         <span

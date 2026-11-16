@@ -9,7 +9,10 @@ function ProgressPreview() {
   const [active, setActive] = useState(false);
   return (
     <div className="relative flex w-full justify-center overflow-hidden rounded-control py-2">
-      <TopProgressBar active={active} className="absolute" />
+      <TopProgressBar active={active} className={
+        // position-exception: progress bar overlays the example frame
+        "absolute"
+      } />
       <Button variant="outline" size="sm" onPress={() => {
         setActive(true);
         setTimeout(() => setActive(false), 1500);
@@ -59,7 +62,10 @@ function Simulation() {
   };
   return (
     <div className="relative flex w-72 flex-col items-center gap-2 overflow-hidden rounded-control pt-4">
-      <TopProgressBar active={active} className="absolute" />
+      <TopProgressBar active={active} className={
+        // position-exception: progress bar overlays the example frame
+        "absolute"
+      } />
       <div className="flex gap-2">
         <Button variant="outline" onPress={() => run(1500)}>
           Slow (1.5s)

@@ -37,8 +37,12 @@ import { Skeleton } from "../skeleton/skeleton";
 
 const selectionWidth = "2.5rem";
 // The opaque base blocks scrolled content; the overlay preserves translucent row states.
-const stickyCellClassName = "sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected";
-const stickyShadowClassName = "after:pointer-events-none after:absolute after:inset-y-0 after:-end-2 after:w-2 after:bg-linear-to-r after:from-border-strong/30 after:to-transparent";
+const stickyCellClassName =
+// position-exception: sticky cell state and scroll fade overlay table cells
+"sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected";
+const stickyShadowClassName =
+// position-exception: sticky cell state and scroll fade overlay table cells
+"after:pointer-events-none after:absolute after:inset-y-0 after:-end-2 after:w-2 after:bg-linear-to-r after:from-border-strong/30 after:to-transparent";
 
 const features = tableFeatures({
   rowSortingFeature,

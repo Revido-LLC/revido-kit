@@ -252,6 +252,8 @@ export function Peek({
                   className={cn(
 
                     // direction-exception: peek resizes from the physical left edge
+
+                    // position-exception: resize handle overlaps the Peek edge
                     "absolute top-0 left-0 z-raised h-full w-1.5 -translate-x-1/2 cursor-col-resize outline-none",
                     "hover:bg-primary/40 focus-visible:bg-primary focus-visible:ring-3 focus-visible:ring-ring/35",
                   )}

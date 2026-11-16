@@ -53,8 +53,8 @@ export function StatCardAction({
 }: StatCardActionProps) {
   const classes = cn(
     buttonVariants({ variant: "ghost", size: "xs" }),
-    // Sit flush under the metric; cobalt label signals “opens something”.
-    "relative -start-2.5 text-primary-text hover:text-primary-text",
+    // Align the action text with the metric; cobalt signals “opens something”.
+    "ps-0 text-primary-text hover:text-primary-text",
     className,
   );
 

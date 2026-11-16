@@ -103,7 +103,7 @@ export function KanbanCardMenuButton({
       variant="ghost"
       size="icon-xs"
       aria-label={label}
-      className={cn("relative -top-1 end-1.5 text-foreground-quaternary hover:text-foreground", className)}
+      className={cn("text-foreground-quaternary hover:text-foreground", className)}
       onClick={(event) => {
         event.stopPropagation();
         onClick?.(event);

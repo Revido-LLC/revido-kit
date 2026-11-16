@@ -152,7 +152,10 @@ export function RecordCommentStream({ items, composer, filter: controlledFilter,
       {!keepFirst && !expanded && hiddenCount > 0 ? <>{unreadHidden ? <NewDivider /> : null}<Button variant="ghost" size="sm" onPress={() => setExpanded(true)}>{hiddenCount === 1 ? t("Show {count} earlier update", { count: hiddenCount }) : t("Show {count} earlier updates", { count: hiddenCount })}</Button></> : null}
       {history}
       {!virtualized ? <div ref={trackLatest} data-slot="record-stream-end" className="h-px" /> : null}
-      {(latestElement ? awayFromLatest : virtualized) ? <div className="sticky bottom-2 flex justify-center"><Button variant="secondary" size="sm" onPress={() => {
+      {(latestElement ? awayFromLatest : virtualized) ? <div className={
+        // position-exception: jump control floats above the scroll log edge
+        "sticky bottom-2 flex justify-center"
+      }><Button variant="secondary" size="sm" onPress={() => {
         const historyViewport = viewport.current?.querySelector('[data-slot="list-view"]');
         if (virtualized && historyViewport) historyViewport.scrollTop = historyViewport.scrollHeight;
         else latest.current?.scrollIntoView({ block: "end", behavior: "auto" });

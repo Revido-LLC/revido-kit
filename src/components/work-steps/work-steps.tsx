@@ -113,7 +113,7 @@ export function WorkSteps({
   const duration = durationMs !== undefined && Number.isFinite(durationMs) ? formatWorkDuration(durationMs) : null;
   const failed = steps.filter((step) => step.status === "error").length;
   return <div ref={ref} data-slot="work-steps" data-state="finished" className={cn("flex flex-col gap-1.5", className)} {...props}>
-    <Button variant="ghost" size="xs" aria-expanded={open} aria-controls={open ? listId : undefined} onPress={() => setOpen((value) => !value)} className="relative -start-1.5 w-fit gap-1 text-foreground-tertiary">
+    <Button variant="ghost" size="xs" aria-expanded={open} aria-controls={open ? listId : undefined} onPress={() => setOpen((value) => !value)} className="ps-0 w-fit gap-1 text-foreground-tertiary">
       <ChevronRight aria-hidden className={cn("size-3.5 transition-transform duration-(--duration-fast) motion-reduce:transition-none", open && "rotate-90")} strokeWidth={1.5} />
       {summaryLabel({ duration, count: steps.length })}
       {failed > 0 ? <> <span className="text-warning">({notCompletedLabel(failed)})</span></> : null}

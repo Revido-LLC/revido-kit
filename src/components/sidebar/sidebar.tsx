@@ -212,10 +212,12 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
           closeTimer.current = setTimeout(() => setPeeking(false), 200);
         }}
         className={cn(
-          "group/sidebar absolute inset-y-0 start-0 flex flex-col overflow-hidden bg-sidebar text-sidebar-foreground",
+          "group/sidebar relative flex h-full flex-col overflow-hidden bg-sidebar text-sidebar-foreground",
           "transition-[width,box-shadow] duration-(--duration-base) ease-standard motion-reduce:transition-none",
           peeking
-            ? "z-modal w-(--sidebar-width) rounded-e-card border-e border-border bg-popover shadow-popover"
+            ?
+            // position-exception: expanded rail peeks over adjacent content
+            "absolute inset-y-0 start-0 z-modal w-(--sidebar-width) rounded-e-card border-e border-border bg-popover shadow-popover"
             : "w-full",
         )}
       >

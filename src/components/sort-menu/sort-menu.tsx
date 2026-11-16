@@ -61,7 +61,7 @@ export function SortMenu({ options, value, onChange, defaultValue, label: labelM
         {isCustom && current ? (
           <>
             {current.label}
-            <DirectionIcon aria-hidden className="relative -start-0.5 size-3.5" />
+            <DirectionIcon aria-hidden className="size-3.5" />
           </>
         ) : (
           label

@@ -195,7 +195,7 @@ export type CommandSeparatorProps = ComponentProps<typeof Cmdk.Separator>;
 /** A hairline between groups. */
 export function CommandSeparator({ className, ...props }: CommandSeparatorProps) {
   return (
-    <Cmdk.Separator data-slot="command-separator" className={cn("relative h-[calc(0.5rem+1px)] before:absolute before:inset-x-0 before:top-1 before:h-px before:bg-border-subtle", className)} {...props} />
+    <Cmdk.Separator data-slot="command-separator" className={cn("flex h-[calc(0.5rem+1px)] items-center", className)} {...props}><span aria-hidden className="h-px w-full bg-border-subtle" /></Cmdk.Separator>
   );
 }
 

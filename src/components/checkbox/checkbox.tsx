@@ -53,7 +53,7 @@ export function CheckboxIndicator({
   isIndeterminate,
 }: Pick<CheckboxRenderProps, "isSelected" | "isIndeterminate">) {
   if (isIndeterminate) return <Minus aria-hidden className="size-2.5" strokeWidth={2.5} />;
-  if (isSelected) return <Check aria-hidden className="size-2.5 -translate-y-px" strokeWidth={2.5} />;
+  if (isSelected) return <Check aria-hidden className="size-2.5" strokeWidth={2.5} />;
   return null;
 }
 

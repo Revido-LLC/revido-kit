@@ -176,6 +176,11 @@ that owns an inset. Component roots have no outer margins. `space-x-*` and
 `space-y-*` are disallowed. The only Kit margins are the marked `PageEdge` and
 `KanbanBoard` breakouts; padding cannot widen those children through a page gutter.
 
+Align with flex/grid and gaps, without `top-px`, `-top-0.5`, translation nudges,
+or absolute positioning for ordinary layout. Use `absolute` only for genuine
+overlays such as focus rings, scroll fades, badges, and drag handles. Put
+`// position-exception: <reason>` immediately before each overlay class.
+
 Use Kit's semantic stacking layers: `z-raised`, `z-sticky`,
 `z-sticky-header`, `z-sticky-corner`, `z-popover`, `z-overlay`, `z-modal`,
 `z-toast`, and `z-tooltip`. Backdrops sit at `z-overlay`, panels at

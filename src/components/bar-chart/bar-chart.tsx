@@ -73,6 +73,8 @@ export function BarChart({
             data-slot="bar-chart-bar"
             data-highlighted={emphasized || undefined}
             className={cn(
+
+              // position-exception: chart marks and gridlines overlay the numeric plot
               "pointer-events-none absolute",
               vertical ?
               // direction-exception: chart x axis uses physical coordinates
@@ -88,9 +90,13 @@ export function BarChart({
               aria-hidden
               data-slot="bar-chart-value"
               className={cn(
+
+                // position-exception: chart marks and gridlines overlay the numeric plot
                 "pointer-events-none absolute whitespace-nowrap text-2xs tabular-nums text-foreground-tertiary",
                 vertical ?
                 // direction-exception: chart x axis uses physical coordinates
+
+                // position-exception: chart marks and gridlines overlay the numeric plot
                 "left-1/2 -translate-x-1/2 -translate-y-1" :
                 // direction-exception: chart x axis uses physical coordinates
                 "top-1/2 left-[calc(100%+0.5rem)] -translate-y-1/2",
@@ -119,16 +125,27 @@ export function BarChart({
           }>
             {[...ticks].reverse().map((tick, index) => <span key={index} className={
               // direction-exception: chart x axis uses physical coordinates
+
+              // position-exception: chart marks and gridlines overlay the numeric plot
               "absolute right-0 -translate-y-1/2"
             } style={{ top: `${index * 25}%` }}>{format(tick)}</span>)}
           </div>
           <div data-slot="bar-chart-scroll" className="min-w-0 flex-1 overflow-x-auto pb-1">
             <div className="relative min-w-max">
-              <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40">
+              <div aria-hidden className={
+                // position-exception: chart marks and gridlines overlay the numeric plot
+                "pointer-events-none absolute inset-x-0 top-0 h-40"
+              }>
                 {ticks.slice(1).map((_, index) => (
-                  <div key={index} data-slot="bar-chart-gridline" className="absolute inset-x-0 border-t border-border-subtle" style={{ top: `${index * 25}%` }} />
+                  <div key={index} data-slot="bar-chart-gridline" className={
+                    // position-exception: chart marks and gridlines overlay the numeric plot
+                    "absolute inset-x-0 border-t border-border-subtle"
+                  } style={{ top: `${index * 25}%` }} />
                 ))}
-                <div data-slot="bar-chart-baseline" className="absolute inset-x-0 bottom-0 border-t border-border-subtle" />
+                <div data-slot="bar-chart-baseline" className={
+                  // position-exception: chart marks and gridlines overlay the numeric plot
+                  "absolute inset-x-0 bottom-0 border-t border-border-subtle"
+                } />
               </div>
               <div className="relative flex gap-0.5">
                 {data.map((item, index) => (
@@ -151,15 +168,22 @@ export function BarChart({
             "flex min-w-0 flex-1 flex-col gap-2 pr-10"
           }>
             <div className="relative">
-              <div aria-hidden className="pointer-events-none absolute inset-0">
+              <div aria-hidden className={
+                // position-exception: chart marks and gridlines overlay the numeric plot
+                "pointer-events-none absolute inset-0"
+              }>
                 {ticks.slice(1).map((_, index) => <div key={index} data-slot="bar-chart-gridline" className={
                   // direction-exception: chart x axis uses physical coordinates
+
+                  // position-exception: chart marks and gridlines overlay the numeric plot
                   "absolute inset-y-0 border-l border-border-subtle"
                 } style={{
                     // direction-exception: chart gridlines use a physical x axis
                     left: `${(index + 1) * 25}%` }} />)}
                 <div data-slot="bar-chart-baseline" className={
                   // direction-exception: chart x axis uses physical coordinates
+
+                  // position-exception: chart marks and gridlines overlay the numeric plot
                   "absolute inset-y-0 left-0 border-l border-border-subtle"
                 } />
               </div>

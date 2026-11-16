@@ -188,7 +188,7 @@ export function MenuSection<T extends object>({ title, children, className, ...p
 
 /** A hairline between groups of items. */
 export function MenuSeparator({ className }: { className?: string }) {
-  return <Separator data-slot="menu-separator" className={cn("relative h-[calc(0.5rem+1px)] border-none before:absolute before:inset-x-0 before:top-1 before:h-px before:bg-border-subtle", className)} />;
+  return <Separator data-slot="menu-separator" className={cn("h-[calc(0.5rem+1px)] border-none", className)} style={{ backgroundImage: "linear-gradient(var(--border-subtle), var(--border-subtle))", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundSize: "100% 1px" }} />;
 }
 
 /* ------------------------------------------------------------------------- */

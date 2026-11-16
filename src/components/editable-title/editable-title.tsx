@@ -163,6 +163,8 @@ export function EditableTitle({
             data-slot="editable-title-ellipsis"
             aria-hidden="true"
             className={cn(
+
+              // position-exception: truncated display text overlays the editable input
               "pointer-events-none absolute inset-x-0 top-0 block truncate font-semibold leading-tight text-foreground",
               size === "compact" ? "text-lg" : "text-2xl",
               disabled && "opacity-50",

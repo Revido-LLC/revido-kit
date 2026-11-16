@@ -50,8 +50,11 @@ describe("PageBar", () => {
     expect(block).toHaveClass("flex-nowrap", "flex-1");
     expect(block).not.toHaveClass("@max-[40rem]/page-bar:flex-col");
     expect(accessory).toHaveClass("shrink-0", "flex-nowrap", "whitespace-nowrap");
-    expect(screen.getByRole("heading", { name: title })).toHaveClass("truncate", "min-w-0", "flex-1");
-    expect(screen.getByRole("heading", { name: title })).toHaveAttribute("title", title);
+    const heading = screen.getByRole("heading", { name: title });
+    expect(heading).toHaveClass("truncate", "min-w-0", "shrink");
+    expect(heading).not.toHaveClass("flex-1");
+    expect(heading.nextElementSibling).toBe(accessory);
+    expect(heading).toHaveAttribute("title", title);
   });
   it("puts the compact overflow after the app's trailing controls and keeps one menu", async () => {
     desktop = false;

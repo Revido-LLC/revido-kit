@@ -77,7 +77,7 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
             ) : null}
             {title ? (
               <div data-slot="page-bar-title-block" className={cn("flex min-w-0 items-center gap-2", active?.accessoryPlacement === "inline" ? "flex-1 flex-nowrap" : "@max-[40rem]/page-bar:flex-col @max-[40rem]/page-bar:items-start @max-[40rem]/page-bar:gap-0.5")}>
-                <Tooltip content={title}><h1 aria-current="page" title={title} className={cn("max-w-full truncate text-body font-medium text-foreground", active?.accessoryPlacement === "inline" && "min-w-0 flex-1")}>
+                <Tooltip content={title}><h1 aria-current="page" title={title} className={cn("max-w-full truncate text-body font-medium text-foreground", active?.accessoryPlacement === "inline" && "min-w-0 shrink")}>
                   {title}
                 </h1></Tooltip>
                 {active?.count !== undefined || active?.accessory ? <div data-slot="page-bar-accessory" className={cn("flex items-center gap-2", active?.accessoryPlacement === "inline" ? "shrink-0 flex-nowrap whitespace-nowrap" : "min-w-0 flex-wrap")}>

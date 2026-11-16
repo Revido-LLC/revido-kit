@@ -57,9 +57,9 @@ export default function Home() {
       <Label htmlFor="prompt" className={styles.promptLabel}>What page do you want to build?</Label>
       <div className="prompt-row">
         <Textarea id="prompt" value={prompt} onChange={event=>updatePrompt(event.target.value)} placeholder="A client dashboard with project progress, invoices, and recent activity"/>
-        <Button disabled={!generationAvailable} onPress={submit} title={generationAvailable ? undefined : 'The page composer is being connected'}>{positioning.submit} <Icon as={ArrowUpRight} size="sm" /></Button>
+        <Button size="lg" disabled={!generationAvailable} onPress={submit} title={generationAvailable ? undefined : 'The page composer is being connected'}>{positioning.submit} <Icon as={ArrowUpRight} size="sm" /></Button>
       </div>
-      <div className="composer-foot"><span>Try an example</span>{examples.map(item=><Button key={item} variant="outline" size="xs" onPress={()=>updatePrompt(`Create a ${item.toLowerCase()}`)}>{item} <Icon as={ArrowUpRight} size="xs" /></Button>)}</div>
+      <div className="composer-foot"><span>Try an example</span>{examples.map(item=><Button key={item} variant="outline" size="xs" onPress={()=>updatePrompt(`Create a ${item.toLowerCase()}`)}>{item}</Button>)}</div>
       {studioError && <p className="availability" role="alert">{studioError}</p>}
       {!generationAvailable && <p className="availability">Page generation is being connected. Explore the curated example below.</p>}
     </div>

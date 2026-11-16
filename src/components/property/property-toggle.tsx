@@ -2,6 +2,7 @@
 
 import { useContext, useId, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { controlVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { Button } from "../button/button";
 import { Switch } from "../switch/switch";
 import { PropertyControlContext } from "./property-field";
@@ -16,6 +17,8 @@ export interface PropertyToggleProps {
   disabledReason?: string;
   /** Bordered chip, or a Switch rail value; inferred inside PropertyField. */
   layout?: "chip" | "field";
+  size?: ControlSize;
+  variant?: ControlVariant;
 }
 
 /**
@@ -24,12 +27,12 @@ export interface PropertyToggleProps {
  * Disabled toggles with a reason remain focusable to explain the restriction.
  * Use Checkbox for form submission and Switch for standalone settings.
  */
-export function PropertyToggle({ label, icon, isSelected, onChange, isDisabled = false, disabledReason, layout: layoutProp }: PropertyToggleProps) {
+export function PropertyToggle({ label, icon, isSelected, onChange, isDisabled = false, disabledReason, layout: layoutProp, size = "sm", variant = "default" }: PropertyToggleProps) {
   const controlId = useContext(PropertyControlContext);
   const reasonId = useId();
   const layout = layoutProp ?? (controlId ? "field" : "chip");
   if (layout === "field") return <span data-slot="property-toggle" data-layout="field" className="inline-flex items-center px-2 py-1.5">
-    <Switch id={controlId} aria-label={label} isSelected={isSelected} isDisabled={isDisabled && !disabledReason} isReadOnly={isDisabled && !!disabledReason} className={isDisabled ? "opacity-50 cursor-not-allowed" : undefined} aria-describedby={isDisabled && disabledReason ? reasonId : undefined} onChange={(next) => { if (!isDisabled) onChange(next); }} />
+    <Switch id={controlId} aria-label={label} size={size} isSelected={isSelected} isDisabled={isDisabled && !disabledReason} isReadOnly={isDisabled && !!disabledReason} className={isDisabled ? "opacity-50 cursor-not-allowed" : undefined} aria-describedby={isDisabled && disabledReason ? reasonId : undefined} onChange={(next) => { if (!isDisabled) onChange(next); }} />
     {isDisabled && disabledReason ? <span id={reasonId} className="sr-only">{disabledReason}</span> : null}
   </span>;
   // The chip is a Button: `disabled` + `disabledReason` give it Button's contract (focusable, aria-disabled,
@@ -40,13 +43,14 @@ export function PropertyToggle({ label, icon, isSelected, onChange, isDisabled =
       <Button
         id={controlId}
         variant="secondary"
-        size="sm"
+        size={size === "compact" ? "sm" : size}
         aria-pressed={isSelected}
         disabled={isDisabled}
         disabledReason={disabledReason}
         onPress={() => { if (!isDisabled) onChange(!isSelected); }}
         className={cn(
-          "h-control-compact border border-input px-2 text-xs leading-4 font-normal hover:border-border-strong hover:bg-background-hover pressed:bg-background-active",
+          controlVariants({ size, variant }),
+          "leading-4 font-normal pressed:bg-background-active",
           isSelected && "bg-background-active",
           isDisabled && "opacity-50",
           // Button keeps the resting fill on hover; the chip's border rests too.

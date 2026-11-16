@@ -100,7 +100,7 @@ describe("PropertyField", () => {
     const { container } = render(<PropertyRailContext.Provider value><PropertyGrid><PropertyField label="Video recording link"><span>Add credential</span></PropertyField></PropertyGrid></PropertyRailContext.Provider>);
     const label = container.querySelector("label")!;
     expect(label).toHaveAttribute("title", "Video recording link");
-    expect(label).toHaveClass("max-w-(--size-step-28)", "h-control-compact");
+    expect(label).toHaveClass("max-w-(--size-step-28)", "h-control-height-sm");
     expect(label).not.toHaveClass("w-(--size-step-32)");
     expect(screen.getByText("Video recording link")).toHaveClass("truncate");
     expect(screen.getByText("Add credential")).toBeInTheDocument();

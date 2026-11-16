@@ -5,6 +5,7 @@ import { useState, type HTMLAttributes, type Ref } from "react";
 import { Header, ListBox, ListBoxItem, ListBoxSection } from "react-aria-components";
 import { useLocale } from "react-aria";
 import { cn } from "../../lib/cn";
+import { controlVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { Button } from "../button/button";
 import { Popover, PopoverTrigger } from "../popover/popover";
 import { SearchField } from "../search-field/search-field";
@@ -45,7 +46,8 @@ export interface ModelPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   /** Disables opening and selection. */
   disabled?: boolean;
   /** Small toolbar or standard trigger. @default "sm" */
-  size?: "sm" | "md";
+  size?: ControlSize;
+  variant?: ControlVariant;
   /** Accessible trigger name. Pass a translation for non-English UIs. @default (label) => `Model: ${label}` */
   triggerLabel?: (label: string) => string;
   /** Fallback when no value matches. Pass a translation for non-English UIs. @default "Select model" */
@@ -74,7 +76,7 @@ const defaultPriceLabel = (input: string, output: string) => `$${input} / $${out
  * Compact model choice for a conversation toolbar. Use when an application
  * offers several models; a fixed model needs only a text label.
  */
-export function ModelPicker({ models, value, onChange, defaultModel, loading = false, disabled = false, size = "sm", triggerLabel = defaultTriggerLabel, selectLabel = "Select model", searchLabel = "Search models", emptyLabel = "No models match", loadingLabel = "Loading models…", defaultLabel = "Default", contextLabel = defaultContextLabel, priceLabel = defaultPriceLabel, listLabel = "Models", className, ref, ...props }: ModelPickerProps) {
+export function ModelPicker({ models, value, onChange, defaultModel, loading = false, disabled = false, size = "sm", variant = "ghost", triggerLabel = defaultTriggerLabel, selectLabel = "Select model", searchLabel = "Search models", emptyLabel = "No models match", loadingLabel = "Loading models…", defaultLabel = "Default", contextLabel = defaultContextLabel, priceLabel = defaultPriceLabel, listLabel = "Models", className, ref, ...props }: ModelPickerProps) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const { locale } = useLocale();
@@ -85,8 +87,8 @@ export function ModelPicker({ models, value, onChange, defaultModel, loading = f
   const context = (length: number) => number.format(length >= 1_000_000 ? length / 1_000_000 : length / 1_000) + (length >= 1_000_000 ? "M" : "k");
   return <div ref={ref} data-slot="model-picker" className={cn("inline-flex min-w-0", className)} {...props}>
     <PopoverTrigger isOpen={open} onOpenChange={(next) => { setOpen(next); if (!next) setQuery(""); }}>
-      <Button variant="ghost" size={size} disabled={disabled} aria-label={triggerLabel(selected?.label ?? selectLabel)} className={cn("min-w-0", size === "sm" ? "max-w-(--size-step-48) gap-0.5 px-1.5 text-xs text-foreground-tertiary hover:text-foreground" : "max-w-full gap-1 px-2 text-sm text-foreground-secondary")}>
-        <span className="min-w-0 truncate">{selected?.shortLabel ?? selected?.label ?? selectLabel}</span><ChevronDown aria-hidden className={cn("shrink-0", size === "sm" ? "size-(--size-step-3)" : "size-(--size-step-3-5)")} />
+      <Button variant={variant === "ghost" ? "ghost" : "outline"} size={size === "compact" ? "sm" : size} disabled={disabled} aria-label={triggerLabel(selected?.label ?? selectLabel)} className={cn(controlVariants({ size, variant }), "min-w-0", size === "sm" || size === "compact" ? "max-w-(--size-step-48) gap-0.5 px-1.5 text-xs text-foreground-tertiary hover:text-foreground" : "max-w-full gap-1 px-2 text-foreground-secondary")}>
+        <span className="min-w-0 truncate">{selected?.shortLabel ?? selected?.label ?? selectLabel}</span><ChevronDown aria-hidden className="shrink-0" />
       </Button>
       <Popover aria-label={listLabel} size="md" className="p-1.5">
         <div onKeyDownCapture={(event) => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setOpen(false); } }}>

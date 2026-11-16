@@ -111,8 +111,10 @@ describe("Kit component sizing", () => {
 
   it("keeps Kit roots parent sized and overlay widths token mapped", () => {
     const files = [...filesUnder(resolve(root, "src/components")), ...filesUnder(resolve(root, "src/editor")).filter((path) => path.endsWith(".examples.tsx")), resolve(root, "src/lib/example-matrix.tsx")];
-    expect(files.flatMap((path) => violations(relative(root, path), readFileSync(path, "utf8")))).toEqual([]);
-    expect([...filesUnder(resolve(root, "src/components")), ...filesUnder(resolve(root, "src/editor"))].flatMap((path) => rawInternalSizes(relative(root, path), readFileSync(path, "utf8")))).toEqual([]);
+    const rootErrors = files.flatMap((path) => violations(relative(root, path), readFileSync(path, "utf8")));
+    expect(rootErrors, rootErrors.join("\n")).toEqual([]);
+    const rawErrors = [...filesUnder(resolve(root, "src/components")), ...filesUnder(resolve(root, "src/editor"))].flatMap((path) => rawInternalSizes(relative(root, path), readFileSync(path, "utf8")));
+    expect(rawErrors, rawErrors.join("\n")).toEqual([]);
     const scale = defineTokens(revidoTheme);
     expect(scale.find((token) => token.name === "size-step-4")?.light).toBe("1rem");
     expect(scale.find((token) => token.name === "size-step-160")?.light).toBe("40rem");

@@ -8,6 +8,7 @@ import {
   ListBoxItem, Popover, Tag, TagGroup, TagList, Text, type ComboBoxProps as AriaComboBoxProps, type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { controlAffordanceVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
 import { badgeVariants, type BadgeTone } from "../badge/badge";
 import { FieldHelp, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, type FieldChromeProps } from "../field/field";
@@ -47,6 +48,8 @@ export interface MultiComboBoxProps extends Omit<AriaComboBoxProps<MultiComboBox
   onCreate?: (query: string) => void;
   createLabel?: string;
   placeholder?: string;
+  size?: ControlSize;
+  variant?: ControlVariant;
   emptyState?: string;
 }
 
@@ -62,7 +65,7 @@ export interface MultiComboBoxProps extends Omit<AriaComboBoxProps<MultiComboBox
  */
 export function MultiComboBox({ ref, className, items = [], selectedKeys, defaultSelectedKeys = [], onSelectionChange,
   inputValue, onInputChange, loadOptions, isLoading = false, loadError, onRetry, onCreate, createLabel: createLabelMessageOverride,
-  placeholder, emptyState: emptyStateMessageOverride, label, description, errorMessage, isDisabled, isReadOnly, disabledKeys, onOpenChange, ...props }: MultiComboBoxProps) {
+  placeholder, size = "md", variant = "default", emptyState: emptyStateMessageOverride, label, description, errorMessage, isDisabled, isReadOnly, disabledKeys, onOpenChange, ...props }: MultiComboBoxProps) {
   const t = useKitMessages();
   const portalContainer = useModalPortalContainer();
   const createLabel = createLabelMessageOverride === undefined ? t("Create") : createLabelMessageOverride;
@@ -118,13 +121,13 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
     }}
     isDisabled={isDisabled} isReadOnly={isReadOnly} allowsEmptyCollection disabledKeys={[...(disabledKeys ?? []), ...options.filter((item) => item.isDisabled).map((item) => item.id)]}>
     {label ? <FieldLabel>{label}</FieldLabel> : null}
-    <Group className={cn(fieldControlVariants({ size: "md" }), "h-auto min-h-control flex-wrap py-1")}>
+    <Group className={cn(fieldControlVariants({ size, variant }), "h-auto flex-wrap py-1", size === "sm" || size === "compact" ? "min-h-control-height-sm" : size === "lg" ? "min-h-control-height-lg" : "min-h-control-height-md")}>
       {selected.length ? <ComboBoxValue>{() => <TagGroup aria-label={t("Selected values")} onRemove={locked ? undefined : (removed) => change(keys.filter((key) => !removed.has(key)))}>
         <TagList items={selected} className="flex flex-wrap gap-1">
           {(item) => <Tag id={item.id} textValue={item.label} isDisabled={!!locked}
             className={cn(badgeVariants({ tone: item.tone, size: "sm" }), "outline-none focus-visible:ring-3 focus-visible:ring-ring/35")}>
             <span>{item.label}</span>
-            {!locked ? <AriaButton slot="remove" aria-label={t("Remove")} className="rounded-pill outline-none focus-visible:ring-3 focus-visible:ring-ring/35"><X aria-hidden className="size-(--size-step-3)" /></AriaButton> : null}
+            {!locked ? <AriaButton slot="remove" aria-label={t("Remove")} className={controlAffordanceVariants({ size })}><X aria-hidden /></AriaButton> : null}
           </Tag>}
         </TagList>
       </TagGroup>}</ComboBoxValue> : null}
@@ -135,7 +138,7 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
           }
         }} />
       {loading ? <Spinner size="sm" label={t("Loading options")} /> : null}
-      <AriaButton aria-label={t("Show options")} className="rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/35"><ChevronDown aria-hidden className="size-(--size-step-4)" /></AriaButton>
+      <AriaButton aria-label={t("Show options")} className={controlAffordanceVariants({ size })}><ChevronDown aria-hidden /></AriaButton>
     </Group>
     <FieldHelp description={description} errorMessage={errorMessage} />
     {failure ? <LoadFailure message={failure} isDisabled={!!locked} onRetry={retry} /> : null}

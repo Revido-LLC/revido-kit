@@ -47,8 +47,8 @@ describe("Field parts", () => {
   });
 
   it("sizes the control frame", () => {
-    expect(fieldControlVariants()).toContain("h-control");
-    expect(fieldControlVariants({ size: "compact" })).toContain("h-control-compact");
+    expect(fieldControlVariants()).toContain("h-control-height-md");
+    expect(fieldControlVariants({ size: "compact" })).toContain("h-control-height-sm");
   });
 
   it("splits data attributes from other props", () => {

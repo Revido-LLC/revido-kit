@@ -139,7 +139,7 @@ const invalidSingle = <PropertySelect label="Status" value={[]} options={[]} onC
     const example = examples.find((item) => item.name === "Compact icon controls")!;
     const { container } = render(example.render());
     expect(container.querySelectorAll('[data-slot="property-select"][data-presentation="icon"]')).toHaveLength(3);
-    expect(screen.getByRole("button", { name: "Status: In progress" })).toHaveClass("size-(--size-step-6)");
+    expect(screen.getByRole("button", { name: "Status: In progress" })).toHaveClass("size-control-height-sm");
     expect(screen.getByRole("button", { name: "Priority: High" }).querySelector('[data-slot="option-label"]')).toBeNull();
     expect(screen.getByRole("button", { name: "Assignee: Ana Costa" }).querySelector('[data-slot="avatar"]')).toHaveClass("size-(--size-step-5)");
     expect(example.code).toContain('presentation="icon" size="xs"');

@@ -26,10 +26,10 @@ describe("Input", () => {
     render(<Input aria-label="Name" className="h-(--size-step-9)" />);
     const className = screen.getByRole("textbox").className;
     expect(className).toContain("rounded-control");
-    expect(className).toContain("bg-background-raised");
+    expect(className).toContain("bg-background-control");
     expect(className).toContain("aria-invalid:border-destructive");
     expect(className).toContain("h-(--size-step-9)");
-    expect(className).not.toContain("h-control");
+    expect(className).not.toContain("h-control-height-md");
   });
 });
 
@@ -38,8 +38,8 @@ describe("Input size", () => {
     render(<Input aria-label="Name" />);
     const input = screen.getByRole("textbox");
     expect(input.getAttribute("data-size")).toBe("md");
-    expect(input.className).toContain("h-control");
-    expect(input.className).not.toContain("h-control-compact");
+    expect(input.className).toContain("h-control-height-md");
+    expect(input.className).not.toContain("h-control-height-sm");
     expect(input.className).toContain("px-2.5");
     expect(input.className).toContain("text-body");
   });
@@ -49,8 +49,8 @@ describe("Input size", () => {
     const input = screen.getByRole("textbox");
     expect(input.getAttribute("data-size")).toBe("compact");
     const tokens = input.className.split(/\s+/);
-    expect(tokens).toContain("h-control-compact");
-    expect(tokens).not.toContain("h-control");
+    expect(tokens).toContain("h-control-height-sm");
+    expect(tokens).not.toContain("h-control-height-md");
     expect(tokens).toContain("px-2");
     expect(tokens).not.toContain("px-2.5");
     expect(tokens).toContain("text-xs");
@@ -68,10 +68,10 @@ describe("Input size", () => {
     expect(input.getAttribute("size")).toBe("20");
     expect(input.getAttribute("data-size")).toBe("md");
     const tokens = input.className.split(/\s+/);
-    expect(tokens).toContain("h-control");
+    expect(tokens).toContain("h-control-height-md");
     expect(tokens).toContain("px-2.5");
     expect(tokens).toContain("text-body");
-    expect(tokens).not.toContain("h-control-compact");
+    expect(tokens).not.toContain("h-control-height-sm");
   });
 });
 

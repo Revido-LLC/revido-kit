@@ -62,7 +62,7 @@ describe("Pagination", () => {
     const onPageSizeChange = vi.fn();
     render(<Pagination total={100} defaultPage={3} pageSizeOptions={[10, 25]} onPageChange={onPageChange} onPageSizeChange={onPageSizeChange} />);
     const trigger = screen.getByRole("button", { name: /Rows per page/ });
-    expect(trigger).toHaveClass("h-control-compact");
+    expect(trigger).toHaveClass("h-control-height-sm");
     fireEvent.keyDown(trigger, { key: "ArrowDown" });
     fireEvent.keyUp(trigger, { key: "ArrowDown" });
     fireEvent.click(within(screen.getByRole("listbox")).getByRole("option", { name: "Rows 25" }));

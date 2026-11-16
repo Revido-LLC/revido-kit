@@ -212,7 +212,7 @@ describe("SplitButton", () => {
   it.each([
     ["primary", "bg-primary", "border-primary-foreground/20"],
     ["secondary", "bg-secondary", "border-secondary-foreground/20"],
-    ["outline", "bg-background-raised", "border-border"],
+    ["outline", "bg-background-control", "border-border"],
     ["ghost", "text-foreground", "border-border"],
   ] as const)("uses Button's %s variant and a matching divider tone", (variant, surface, divider) => {
     render(<SplitButton label="Save" variant={variant}><MenuItem>Save and close</MenuItem></SplitButton>);
@@ -223,9 +223,9 @@ describe("SplitButton", () => {
 
   it.each([
     ["xs", "h-(--size-step-6)", "text-xs", "size-(--size-step-6)"],
-    ["sm", "h-control-compact", "text-xs", "size-control-compact"],
-    ["md", "h-control", "text-body", "size-control"],
-    ["lg", "h-(--size-step-9)", "text-sm", "size-(--size-step-9)"],
+    ["sm", "h-control-height-sm", "text-xs", "size-control-height-sm"],
+    ["md", "h-control-height-md", "text-body", "size-control-height-md"],
+    ["lg", "h-control-height-lg", "text-sm", "size-control-height-lg"],
   ] as const)("uses Button's %s size on the shared shape and its two segments", (size, height, textSize, triggerSize) => {
     render(<SplitButton label="Save" size={size}><MenuItem>Save and close</MenuItem></SplitButton>);
     expect(screen.getByRole("group")).toHaveClass(height, textSize);

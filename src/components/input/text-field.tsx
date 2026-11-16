@@ -11,8 +11,9 @@ import {
   type ValidationResult,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { controlInputVariants, controlMultilineVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { Label } from "../label/label";
-import { inputStyles, singleLineStyles } from "./input";
+import { singleLineStyles } from "./input";
 
 export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
   /** Visible label. Without one, pass `aria-label`. */
@@ -26,6 +27,8 @@ export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
   multiline?: boolean;
   /** Classes for the input/textarea element (className styles the wrapper). */
   inputClassName?: string;
+  size?: ControlSize;
+  variant?: ControlVariant;
 }
 
 /**
@@ -43,6 +46,8 @@ export function TextField({
   multiline = false,
   className,
   inputClassName,
+  size = "md",
+  variant = "default",
   ...props
 }: TextFieldProps) {
   return (
@@ -52,10 +57,10 @@ export function TextField({
         <AriaTextArea
           data-slot="textarea"
           placeholder={placeholder}
-          className={cn(inputStyles, "min-h-(--size-step-20) py-1.5", inputClassName)}
+          className={cn(controlMultilineVariants({ size, variant }), "min-h-(--size-step-20) py-1.5", inputClassName)}
         />
       ) : (
-        <AriaInput data-slot="input" placeholder={placeholder} className={cn(inputStyles, singleLineStyles, inputClassName)} />
+        <AriaInput data-slot="input" placeholder={placeholder} className={cn(controlInputVariants({ size, variant }), singleLineStyles, inputClassName)} />
       )}
       {description != null && (
         <Text slot="description" className="text-xs text-foreground-tertiary">

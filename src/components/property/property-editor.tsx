@@ -1,8 +1,11 @@
 import type { HTMLAttributes, Ref } from "react";
 import { cn } from "../../lib/cn";
+import { controlVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 
 export interface PropertyEditorProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>;
+  size?: ControlSize;
+  variant?: ControlVariant;
 }
 
 /**
@@ -12,11 +15,14 @@ export interface PropertyEditorProps extends HTMLAttributes<HTMLDivElement> {
  * does not load that optional engine. Use the regular Editor surface for
  * descriptions and documents, and a Dialog for comfortable expanded editing.
  */
-export function PropertyEditor({ className, ref, ...props }: PropertyEditorProps) {
+export function PropertyEditor({ className, ref, size = "sm", variant = "ghost", ...props }: PropertyEditorProps) {
   return <div ref={ref} data-slot="property-editor" className={cn(
-    "min-w-0 flex-1 overflow-y-auto rounded-control bg-transparent px-2 text-xs leading-4 hover:bg-background-hover scrollbar-subtle",
+    controlVariants({ size: null, variant }),
+    "min-w-0 flex-1 overflow-y-auto px-2 leading-4 scrollbar-subtle",
+    size === "sm" || size === "compact" ? "text-xs" : size === "lg" ? "text-sm" : "text-body",
     // Unlayered ProseMirror prose rules need explicit overrides to align the first control line.
-    "[&_.tiptap]:min-h-control-compact [&_.tiptap]:gap-0 [&_.tiptap]:py-1.5 [&_.tiptap]:text-xs [&_.tiptap]:leading-4 [&_[data-slot=editor]_p]:leading-4!",
+    "[&_.tiptap]:gap-0 [&_.tiptap]:py-1.5 [&_.tiptap]:leading-4 [&_[data-slot=editor]_p]:leading-4!",
+    size === "sm" || size === "compact" ? "[&_.tiptap]:min-h-control-height-sm [&_.tiptap]:text-xs" : size === "lg" ? "[&_.tiptap]:min-h-control-height-lg [&_.tiptap]:text-sm" : "[&_.tiptap]:min-h-control-height-md [&_.tiptap]:text-body",
     className,
   )} {...props} />;
 }

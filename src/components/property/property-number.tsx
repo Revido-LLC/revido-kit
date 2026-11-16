@@ -3,6 +3,7 @@
 import { useContext } from "react";
 import { I18nProvider } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import type { ControlSize, ControlVariant } from "../../lib/control-styles";
 import { NumberField } from "../number-field/number-field";
 import { PropertyControlContext } from "./property-field";
 
@@ -15,6 +16,8 @@ export interface PropertyNumberProps {
   max?: number;
   step?: number;
   isDisabled?: boolean;
+  size?: ControlSize;
+  variant?: ControlVariant;
   /** Defaults to the locale supplied by KitProvider. */
   locale?: string;
 }
@@ -24,7 +27,7 @@ export interface PropertyNumberProps {
  * Supports decimal commas, bounds and keyboard stepping through NumberField;
  * clearing the input returns null. Use text input for IDs and phone numbers.
  */
-export function PropertyNumber({ label, value, onChange, suffix, min, max, step, isDisabled, locale }: PropertyNumberProps) {
+export function PropertyNumber({ label, value, onChange, suffix, min, max, step, isDisabled, size = "sm", variant, locale }: PropertyNumberProps) {
   const controlId = useContext(PropertyControlContext);
   const field = (
     <div data-slot="property-number" className="relative min-w-0">
@@ -37,8 +40,9 @@ export function PropertyNumber({ label, value, onChange, suffix, min, max, step,
         maxValue={max}
         step={step}
         isDisabled={isDisabled}
-        size="compact"
-        controlClassName={cn(controlId ? "border-transparent bg-transparent shadow-none hover:bg-background-hover hover:border-transparent" : "border-input bg-transparent hover:border-border-strong", suffix && "pe-8")}
+        size={size}
+        variant={variant ?? (controlId ? "ghost" : "default")}
+        controlClassName={cn(suffix && "pe-8")}
       />
       {suffix ? <span aria-hidden className={
         // position-exception: unit suffix overlays the input without taking focus

@@ -4,7 +4,8 @@ import { useKitMessages } from "../../providers/kit-messages";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { cn } from "../../lib/cn";
-import { inputStyles } from "../input/input";
+import { controlInputVariants } from "../../lib/control-styles";
+import type { ControlVariant } from "../../lib/control-styles";
 
 export type EditableTitleMode = "input" | "clickToEdit";
 
@@ -12,7 +13,8 @@ export interface EditableTitleProps {
   /** Always-visible input, or click-to-edit (shows a button until activated). */
   mode?: EditableTitleMode;
   /** \`compact\` matches a one-row record header (no breadcrumb), where the title shares the toolbar row. @default "default" */
-  size?: "default" | "compact";
+  size?: "sm" | "md" | "lg" | "default" | "compact";
+  variant?: ControlVariant;
   /** Maximum visible lines while a focused input grows; longer text scrolls. Input mode only. @default 1 */
   maxRows?: number;
   /** Show a one-line ellipsis while blurred; focus reveals the full editable value. @default false */
@@ -40,7 +42,8 @@ export interface EditableTitleProps {
  */
 export function EditableTitle({
   mode = "clickToEdit",
-  size = "default",
+  size = "md",
+  variant = "ghost",
   maxRows = 1,
   truncate = false,
   value,
@@ -144,11 +147,10 @@ export function EditableTitle({
         onBlur={handleBlur}
         onKeyDown={handleKeyDown}
         className={cn(
-          inputStyles,
-          "min-h-0 resize-none border-transparent bg-transparent px-0 py-0 font-semibold leading-tight shadow-none",
-          size === "compact" ? "text-lg" : "text-2xl",
+          controlInputVariants({ size: null, variant }),
+          "min-h-0 resize-none px-0 py-0 font-semibold leading-tight shadow-none",
+          size === "compact" || size === "sm" ? "text-lg" : size === "lg" ? "text-3xl" : "text-2xl",
           showEllipsis && "text-transparent whitespace-nowrap overflow-hidden",
-          "focus-visible:border-transparent focus-visible:ring-3 focus-visible:ring-ring/35",
           !truncate && className,
         )}
       />
@@ -166,7 +168,7 @@ export function EditableTitle({
 
               // position-exception: truncated display text overlays the editable input
               "pointer-events-none absolute inset-x-0 top-0 block truncate font-semibold leading-tight text-foreground",
-              size === "compact" ? "text-lg" : "text-2xl",
+              size === "compact" || size === "sm" ? "text-lg" : size === "lg" ? "text-3xl" : "text-2xl",
               disabled && "opacity-50",
             )}
           >
@@ -190,7 +192,7 @@ export function EditableTitle({
       }}
       className={cn(
         "min-w-0 cursor-text rounded-control text-start font-semibold leading-tight text-foreground outline-none",
-        size === "compact" ? "text-lg" : "text-2xl",
+        size === "compact" || size === "sm" ? "text-lg" : size === "lg" ? "text-3xl" : "text-2xl",
         truncate ? "truncate" : "line-clamp-2 break-words",
         "transition-colors duration-(--duration-fast) ease-standard",
         "hover:text-primary-text focus-visible:ring-3 focus-visible:ring-ring/35",

@@ -5,6 +5,7 @@ import { ChevronDown, Minus } from "lucide-react";
 import { useContext, useId, useRef, useState, type ReactNode } from "react";
 import { Autocomplete, Collection, ListBox, useFilter } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { controlVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { optionMatches } from "../option/option-filter";
 import { OptionItemContent, OptionLeadingContent } from "../option/option-item-content";
 import type { Option, OptionLeading, OptionSection } from "../option/option";
@@ -43,7 +44,8 @@ interface PropertySelectBaseProps {
   /** Icon-only quick control for compact work rows; the value stays in its accessible name and tooltip. @default "value" */
   presentation?: "value" | "icon";
   /** xs is 24px; sm is the existing 28px chip. @default "sm" */
-  size?: "xs" | "sm";
+  size?: ControlSize | "xs";
+  variant?: ControlVariant;
   /** Show search when the option count exceeds this value. @default 7 */
   searchThreshold?: number;
   /** Always show search, including small people lists. Filters labels, email keywords and role metadata. */
@@ -99,6 +101,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
     layout: layoutProp,
     presentation = "value",
     size = "sm",
+    variant,
     searchThreshold = 7,
     searchable = false,
     className,
@@ -183,13 +186,13 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
 
   return (
     <span data-slot="property-select" data-layout={layout} data-presentation={presentation} style={layout === "field" && inRail && !inheritedControlId && !inGrid ? { gridTemplateColumns: "fit-content(40%) minmax(0, 1fr)" } : undefined} className={layout === "field" && presentation !== "icon" ? cn("min-w-0 items-center gap-2", inRail && !inheritedControlId ? cn("col-span-full grid", inGrid && "grid-cols-subgrid") : "flex") : "contents"}>
-      {layout === "field" && presentation !== "icon" && !inheritedControlId ? <label htmlFor={controlId} title={label} data-slot="property-label" className={cn("flex h-control-compact min-w-0 shrink-0 items-center gap-1.5 text-xs leading-4 text-foreground-tertiary", inRail ? "max-w-(--size-step-28)" : "w-(--size-step-32)")}><OptionLeadingContent leading={icon ? { kind: "icon", icon } : undefined} /><span className="truncate">{label}</span></label> : null}
+      {layout === "field" && presentation !== "icon" && !inheritedControlId ? <label htmlFor={controlId} title={label} data-slot="property-label" className={cn("flex h-control-height-sm min-w-0 shrink-0 items-center gap-1.5 text-xs leading-4 text-foreground-tertiary", inRail ? "max-w-(--size-step-28)" : "w-(--size-step-32)")}><OptionLeadingContent leading={icon ? { kind: "icon", icon } : undefined} /><span className="truncate">{label}</span></label> : null}
       <Tooltip content={tooltip}>
         <Button
           id={controlId}
           ref={triggerRef}
           variant="ghost"
-          size={presentation === "icon" ? (size === "xs" ? "icon-xs" : "icon-sm") : size}
+          size={presentation === "icon" ? "icon-sm" : size === "xs" || size === "compact" ? "sm" : size}
           aria-label={accessibleName}
           title={tooltip}
           aria-haspopup="listbox"
@@ -199,10 +202,11 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
           aria-describedby={isDisabled && disabledReason ? reasonId : undefined}
           onPress={() => { if (!isDisabled) setOpen((open) => !open); }}
           className={cn(
+            controlVariants({ size: size === "xs" ? "sm" : size, variant: variant ?? (layout === "field" || presentation === "icon" ? "ghost" : "default") }),
             "max-w-full min-w-0 font-normal tabular-nums text-foreground-secondary leading-4 hover:bg-background-hover pressed:bg-background-active",
             "aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed",
             presentation === "icon" ? "shrink-0 justify-center gap-0 p-0" : "w-fit justify-start gap-1.5 px-2",
-            presentation !== "icon" && (layout === "field" ? "shrink rounded-control bg-transparent" : "border border-input hover:border-border-strong"),
+            presentation !== "icon" && layout === "field" && "shrink",
             isOpen && "bg-background-active",
             isDisabled && "opacity-50",
             className,

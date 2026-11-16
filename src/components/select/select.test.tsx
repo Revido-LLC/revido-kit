@@ -140,7 +140,7 @@ describe("Select", () => {
       </Select>,
     );
     expect(screen.getByRole("button", { name: /Priority/ })).toHaveTextContent("High");
-    expect(screen.getByRole("button", { name: /Priority/ }).className).toContain("h-control-compact");
+    expect(screen.getByRole("button", { name: /Priority/ }).className).toContain("h-control-height-sm");
     expect(screen.getByRole("button", { name: /Priority/ }).querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "priority");
     const selected = within(open("Priority")).getByRole("option", { name: "High" });
     expect(selected.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "priority");

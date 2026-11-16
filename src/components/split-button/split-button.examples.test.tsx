@@ -17,8 +17,8 @@ describe("SplitButton examples", () => {
       "label", "icon", "variant", "size", "successLabel", "menuItems", "isDisabled",
     ]));
     render(meta.playground!({ label: "Duplicate", icon: false, variant: "outline", size: "sm", successLabel: "Duplicated", menuItems: 4, isDisabled: false, menuDisabled: false }, () => {}));
-    expect(screen.getByRole("button", { name: "Duplicate" })).toHaveClass("bg-background-raised", "text-xs");
-    expect(screen.getByRole("group")).toHaveClass("h-control-compact");
+    expect(screen.getByRole("button", { name: "Duplicate" })).toHaveClass("bg-background-control", "text-xs");
+    expect(screen.getByRole("group")).toHaveClass("h-control-height-sm");
     expect(screen.getByRole("button", { name: "Duplicate" }).querySelector('[data-slot="split-button-label"] svg')).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "More options" }));
     expect(screen.getAllByRole("menuitem")).toHaveLength(4);
@@ -30,7 +30,7 @@ describe("SplitButton examples", () => {
     const primary = screen.getByRole("button", { name: "Create" });
     expect(primary).toBeDisabled();
     expect(primary.querySelector('[data-slot="split-button-label"] svg')).toBeInTheDocument();
-    expect(screen.getByRole("group")).toHaveClass("h-(--size-step-9)", "bg-secondary");
+    expect(screen.getByRole("group")).toHaveClass("h-control-height-lg", "bg-secondary");
     const code = meta.playgroundCode!(values);
     expect(code).toContain('<SplitButton label="Create"');
     expect(code).toContain('variant="secondary"');
@@ -66,7 +66,7 @@ describe("split-button overview preview", () => {
     const save = screen.getByRole("button", { name: "Save" });
     const exportButton = screen.getByRole("button", { name: "Export" });
     expect(save.closest('[data-slot="split-button"]')).toHaveClass("bg-primary");
-    expect(exportButton.closest('[data-slot="split-button"]')).toHaveClass("bg-background-raised");
+    expect(exportButton.closest('[data-slot="split-button"]')).toHaveClass("bg-background-control");
     expect(screen.getAllByRole("button", { name: "More options" })).toHaveLength(2);
     fireEvent.click(screen.getAllByRole("button", { name: "More options" })[1]!);
     expect(screen.getByRole("menuitem", { name: "Export PDF" })).toBeInTheDocument();

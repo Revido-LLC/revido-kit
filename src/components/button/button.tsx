@@ -5,6 +5,7 @@ import { useId, type ButtonHTMLAttributes, type Ref } from "react";
 import { mergeProps, useButton, useObjectRef, type AriaButtonOptions, type PressEvent } from "react-aria";
 import { Link as AriaLink } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { controlHeight, controlIconSize } from "../../lib/control-styles";
 import { Slot } from "../../lib/slot";
 import { Spinner } from "../spinner/spinner";
 import { Tooltip } from "../tooltip/tooltip";
@@ -19,7 +20,7 @@ export const buttonVariants = cva(
     "transition-[background-color,border-color,color,box-shadow] duration-(--duration-fast) ease-standard",
     "outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-4)",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     "cursor-pointer select-none",
   ],
   {
@@ -27,7 +28,7 @@ export const buttonVariants = cva(
       variant: {
         primary: "bg-primary text-primary-foreground hover:bg-primary-hover pressed:bg-primary-hover pressed:brightness-90",
         secondary: "bg-secondary text-secondary-foreground hover:bg-background-active",
-        outline: "border border-input bg-background-raised text-foreground hover:bg-background-hover pressed:bg-background-active",
+        outline: "border border-input bg-background-control text-foreground hover:bg-background-hover pressed:bg-background-active",
         ghost: "text-foreground hover:bg-background-hover pressed:bg-background-active",
         quiet: "text-foreground-tertiary hover:bg-background-hover hover:text-foreground pressed:bg-background-active",
         danger: "bg-destructive-subtle text-destructive hover:bg-destructive/20",
@@ -35,13 +36,13 @@ export const buttonVariants = cva(
       },
       size: {
         xs: "h-(--size-step-6) px-2.5 text-xs",
-        sm: "h-control-compact px-3 text-xs",
-        md: "h-control px-3.5 text-body",
-        lg: "h-(--size-step-9) px-4 text-sm",
+        sm: `${controlHeight.sm} px-3 text-xs ${controlIconSize.sm}`,
+        md: `${controlHeight.md} px-3.5 text-body ${controlIconSize.md}`,
+        lg: `${controlHeight.lg} px-4 text-sm ${controlIconSize.lg}`,
         "icon-xs": "size-(--size-step-6)",
-        "icon-sm": "size-control-compact",
-        icon: "size-control",
-        "icon-lg": "size-(--size-step-9)",
+        "icon-sm": "size-control-height-sm",
+        icon: "size-control-height-md",
+        "icon-lg": "size-control-height-lg",
       },
     },
     compoundVariants: [
@@ -61,7 +62,7 @@ type ButtonVariant = NonNullable<VariantProps<typeof buttonVariants>["variant"]>
 const EXPLAINED_DISABLED_HOVER: Record<ButtonVariant, string> = {
   primary: "aria-disabled:hover:bg-primary",
   secondary: "aria-disabled:hover:bg-secondary",
-  outline: "aria-disabled:hover:bg-background-raised",
+  outline: "aria-disabled:hover:bg-background-control",
   ghost: "aria-disabled:hover:bg-transparent",
   quiet: "aria-disabled:hover:bg-transparent aria-disabled:hover:text-foreground-tertiary",
   danger: "aria-disabled:hover:bg-destructive-subtle",

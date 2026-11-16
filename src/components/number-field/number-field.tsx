@@ -11,6 +11,7 @@ import {
   useLocale,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { controlAffordanceVariants, type ControlVariant } from "../../lib/control-styles";
 import {
   FieldHelp,
   FieldLabel,
@@ -21,11 +22,7 @@ import {
   type FieldSize,
 } from "../field/field";
 
-const stepButtonClassName = cn(
-  "inline-flex size-(--size-step-5) shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
-  "hover:bg-background-hover hover:text-foreground pressed:bg-background-active",
-  "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-(--size-step-3-5)",
-);
+const stepButtonClassName = cn(controlAffordanceVariants(), "pressed:bg-background-active");
 
 export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className" | "children" | "style">, FieldChromeProps {
   /**
@@ -42,6 +39,7 @@ export interface NumberFieldProps extends Omit<AriaNumberFieldProps, "className"
   controlClassName?: string;
   /** `md` 32px (default) or `compact` 28px for tables and toolbars. */
   size?: FieldSize;
+  variant?: ControlVariant;
   /** Show − / + buttons. Off by default; arrow keys and the wheel still step. */
   showStepper?: boolean;
   /** Placeholder shown while empty. */
@@ -66,6 +64,7 @@ export function NumberField({
   className,
   controlClassName,
   size = "md",
+  variant = "default",
   showStepper = false,
   placeholder,
   align = "start",
@@ -83,7 +82,7 @@ export function NumberField({
   return (
     <AriaNumberField {...props} ref={ref} data-slot="number-field" className={cn(fieldStyles.root, className)}>
       {label ? <FieldLabel>{label}</FieldLabel> : null}
-      <Group className={cn(fieldControlVariants({ size }), showStepper && "pe-1", controlClassName)}>
+      <Group className={cn(fieldControlVariants({ size, variant }), showStepper && "pe-1", controlClassName)}>
         <Input
           placeholder={placeholder}
           inputMode={keyboard}

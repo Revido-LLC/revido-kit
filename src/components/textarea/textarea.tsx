@@ -1,8 +1,8 @@
 import type { ComponentProps } from "react";
 import { cn } from "../../lib/cn";
-import { inputStyles } from "../input/input";
+import { controlMultilineVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 
-export type TextareaProps = ComponentProps<"textarea">;
+export type TextareaProps = ComponentProps<"textarea"> & { size?: ControlSize; variant?: ControlVariant };
 
 /**
  * Multi-line text input: a native `<textarea>` (every textarea prop and
@@ -11,11 +11,11 @@ export type TextareaProps = ComponentProps<"textarea">;
  *
  * For new forms with a label and validation, use `<TextField multiline>`.
  */
-export function Textarea({ className, rows = 4, ...props }: TextareaProps) {
+export function Textarea({ className, rows = 4, size = "md", variant = "default", ...props }: TextareaProps) {
   return (
     <textarea
       data-slot="textarea"
-      className={cn(inputStyles, "flex field-sizing-content py-1.5", className)}
+      className={cn(controlMultilineVariants({ size, variant }), "flex field-sizing-content py-1.5", className)}
       rows={rows}
       {...props}
     />

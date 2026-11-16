@@ -88,6 +88,8 @@
   --background: var(--gray-25);
   --background-canvas: var(--gray-75);
   --background-raised: var(--gray-0);
+  --background-control: var(--gray-0);
+  --background-dialog: var(--gray-25);
   --background-sunken: var(--gray-100);
   --background-input-subtle: var(--gray-50);
   --background-hover: oklch(0.13 0.0044 75 / 4.5%);
@@ -184,6 +186,10 @@
   --font-features: "cv11", "ss01";
   --size-control: 2rem;
   --size-control-compact: 1.75rem;
+  --size-control-lg: 2.5rem;
+  --control-height-sm: var(--size-control-compact);
+  --control-height-md: var(--size-control);
+  --control-height-lg: var(--size-control-lg);
   --size-row: 2.25rem;
   --size-progress-track: 2px;
   --chat-bubble-max-width: 85%;
@@ -270,6 +276,8 @@
   --background: var(--gray-950);
   --background-canvas: var(--gray-975);
   --background-raised: var(--gray-900);
+  --background-control: var(--gray-900);
+  --background-dialog: var(--gray-850);
   --background-sunken: var(--gray-975);
   --background-input-subtle: var(--gray-925);
   --background-hover: oklch(1 0 75 / 6%);

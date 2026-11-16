@@ -92,8 +92,8 @@ describe("PropertySelect", () => {
     ]} />);
     const trigger = screen.getByRole("button", { name: "Status: In progress" });
     expect(container.querySelector('[data-slot="property-select"]')).toHaveAttribute("data-presentation", "icon");
-    expect(trigger).toHaveClass("size-(--size-step-6)", "p-0", "justify-center");
-    expect(trigger).not.toHaveClass("border");
+    expect(trigger).toHaveClass("size-control-height-sm", "p-0", "justify-center");
+    expect(trigger).toHaveClass("border", "border-transparent");
     expect(trigger).not.toHaveClass("border-input");
     expect(trigger).not.toHaveClass("w-fit");
     expect(trigger.querySelector('[data-slot="option-label"]')).toBeNull();
@@ -243,7 +243,7 @@ describe("PropertySelect", () => {
     const chip = screen.getByRole("button", { name: "Planned progress: Core" });
     const field = chip.closest('[data-slot="property-select"]')!;
     const label = field.querySelector('[data-slot="property-label"]');
-    expect(label).toHaveClass("w-(--size-step-32)", "shrink-0", "h-control-compact", "text-xs");
+    expect(label).toHaveClass("w-(--size-step-32)", "shrink-0", "h-control-height-sm", "text-xs");
     expect(label).not.toHaveClass("uppercase", "tracking-wide");
     expect(label).toHaveAttribute("title", "Planned progress");
     expect(label?.querySelector("span")).toHaveClass("truncate");
@@ -295,7 +295,7 @@ describe("PropertySelect", () => {
     const chip = screen.getByRole("button", { name: "Due date: Set due date" });
     expect(within(chip).getByTestId("calendar").closest('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
     expect(chip).toHaveTextContent("Set due date");
-    expect(chip).toHaveClass("border", "border-input", "h-control-compact", "rounded-pill");
+    expect(chip).toHaveClass("border", "border-input", "h-control-height-sm", "rounded-control");
     expect(chip.querySelector('[data-slot="option-label"]')).toHaveClass("leading-4");
   });
 

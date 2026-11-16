@@ -147,11 +147,11 @@ describe("DatePicker", () => {
 
   it("keeps outline as the default and uses a compact borderless trigger for ghost", () => {
     const { rerender } = render(<DatePicker label="QA due" defaultValue={parseDate("2026-10-09")} size="compact" />);
-    expect(screen.getByRole("group", { name: "QA due" })).toHaveClass("border", "border-input", "h-control-compact");
+    expect(screen.getByRole("group", { name: "QA due" })).toHaveClass("border", "border-input", "h-control-height-sm");
     rerender(<DatePicker label="QA due" variant="ghost" defaultValue={parseDate("2026-10-09")} size="compact" />);
     const trigger = screen.getByRole("button", { name: "QA due" });
-    expect(trigger).toHaveClass("bg-transparent", "hover:bg-background-hover", "pressed:bg-background-active", "h-control-compact");
-    expect(trigger).not.toHaveClass("border", "border-input");
+    expect(trigger).toHaveClass("bg-transparent", "hover:bg-background-hover", "pressed:bg-background-active", "h-control-height-sm");
+    expect(trigger).not.toHaveClass("border-input");
     expect(screen.queryByRole("spinbutton")).toBeNull();
   });
 

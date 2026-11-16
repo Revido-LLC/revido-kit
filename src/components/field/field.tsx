@@ -1,6 +1,6 @@
 "use client";
 
-import { cva } from "class-variance-authority";
+import { controlVariants, type ControlSize } from "../../lib/control-styles";
 import type { ReactNode } from "react";
 import {
   FieldError as AriaFieldError,
@@ -34,33 +34,16 @@ export const fieldStyles = {
 /**
  * The input-like frame shared by text-entry controls (NumberField, SearchField,
  * ComboBox, DateField/DatePicker) and the Select trigger: 32px tall (28 compact),
- * 6px radius, `border-input` on `background-raised`, cobalt focus halo.
+ * 6px radius, `border-input` on `background-control`, cobalt focus-visible halo.
  */
-export const fieldControlVariants = cva(
-  [
-    "flex w-full min-w-0 items-center gap-1.5 rounded-control border border-input bg-background-raised text-foreground",
-    "transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard",
-    "hover:border-border-strong outline-none focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/35",
-    "invalid:border-destructive invalid:focus-within:ring-destructive/25",
-    "disabled:cursor-not-allowed disabled:opacity-50",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-4)",
-  ],
-  {
-    variants: {
-      size: {
-        md: "h-control px-2.5 text-body",
-        compact: "h-control-compact px-2 text-xs",
-      },
-    },
-    defaultVariants: { size: "md" },
-  },
-);
+export const fieldControlVariants = ({ size, variant }: { size?: ControlSize; variant?: "default" | "subtle" | "ghost" } = {}) =>
+  `flex w-full items-center gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 ${controlVariants({ size, variant })}`;
 
 /** Classes for the bare `<input>` inside a field frame. */
 export const fieldInputClassName =
-  "h-full min-w-0 flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-tertiary disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden";
+  "h-full min-w-0 flex-1 bg-transparent text-inherit outline-none placeholder:text-foreground-quaternary disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden";
 
-export type FieldSize = "md" | "compact";
+export type FieldSize = ControlSize;
 
 export interface FieldLabelProps extends AriaLabelProps {}
 

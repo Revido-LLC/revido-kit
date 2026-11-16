@@ -16,6 +16,8 @@ import {
   type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import type { ControlVariant } from "../../lib/control-styles";
+import { controlAffordanceVariants } from "../../lib/control-styles";
 import { optionMatches } from "../option/option-filter";
 import { OptionLeadingContent } from "../option/option-item-content";
 import type { OptionSection } from "../option/option";
@@ -90,6 +92,7 @@ export interface ComboBoxProps
   placeholder?: string;
   /** `md` 32px (default) or `compact` 28px. */
   size?: FieldSize;
+  variant?: ControlVariant;
 }
 
 /**
@@ -114,6 +117,7 @@ export function ComboBox({
   emptyState: emptyStateMessageOverride,
   placeholder,
   size = "md",
+  variant = "default",
   label,
   description,
   errorMessage,
@@ -177,16 +181,13 @@ export function ComboBox({
       <Group
         isDisabled={isDisabled}
         isInvalid={isInvalid}
-        className={cn(fieldControlVariants({ size }), "pe-1", controlClassName)}
+        className={cn(fieldControlVariants({ size, variant }), "pe-1", controlClassName)}
       >
         <SelectedLeading />
         <Input placeholder={placeholder} className={fieldInputClassName} />
         {isLoading ? <Spinner size="sm" label={t("Loading")} className="text-foreground-tertiary" /> : null}
         <AriaButton
-          className={cn(
-            "inline-flex size-(--size-step-6) shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
-            "hover:bg-background-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed",
-          )}
+          className={controlAffordanceVariants({ size })}
         >
           <ChevronDown aria-hidden />
         </AriaButton>

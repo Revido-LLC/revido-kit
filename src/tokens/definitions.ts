@@ -24,9 +24,9 @@ const FEEDBACK = {
 const CATEGORICAL_HUES = [264, 150, 75, 300, 27, 190, 50, 350] as const;
 
 const DENSITY = {
-  compact: { control: 28, compact: 24, row: 32 },
-  balanced: { control: 32, compact: 28, row: 36 },
-  comfortable: { control: 36, compact: 32, row: 44 },
+  compact: { control: 28, compact: 24, large: 32, row: 32 },
+  balanced: { control: 32, compact: 28, large: 40, row: 36 },
+  comfortable: { control: 36, compact: 32, large: 36, row: 44 },
 } as const;
 
 /** Existing inner-part dimensions, held on the Kit 4px scale. Roots never use these. */
@@ -73,6 +73,10 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       "App shell behind the inset panel: sidebar and outer frame."),
     color("background-raised", "color.background.raised", n(0), n(900),
       "Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border."),
+    color("background-control", "color.background.control", n(0), n(900),
+      "Resting background of every input-like control"),
+    color("background-dialog", "color.background.dialog", n(25), n(850),
+      "Dialog, Sheet, RecordDrawer and Peek surface."),
     color("background-sunken", "color.background.sunken", n(100), n(975),
       "Recessed areas inside a surface: table headers, wells, code blocks."),
     color("background-input-subtle", "color.background.inputSubtle", n(50), n(925),
@@ -235,6 +239,10 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
 
     { name: "size-control", path: "size.control.default", type: "dimension", light: px(d.control), description: "Default control height." },
     { name: "size-control-compact", path: "size.control.compact", type: "dimension", light: px(d.compact), description: "Compact control height (toolbars, dense tables)." },
+    { name: "size-control-lg", path: "size.control.large", type: "dimension", light: px(d.large), description: "Large control height." },
+    { name: "control-height-sm", path: "size.control.semanticSm", type: "dimension", light: "var(--size-control-compact)", description: "Shared small control height." },
+    { name: "control-height-md", path: "size.control.semanticMd", type: "dimension", light: "var(--size-control)", description: "Shared medium control height." },
+    { name: "control-height-lg", path: "size.control.semanticLg", type: "dimension", light: "var(--size-control-lg)", description: "Shared large control height." },
     { name: "size-row", path: "size.row", type: "dimension", light: px(d.row), description: "List row height." },
     { name: "size-progress-track", path: "size.progress.track", type: "dimension", light: "2px", description: "Thin page progress track thickness." },
     { name: "chat-bubble-max-width", path: "layout.chat.bubbleMaxWidth", type: "dimension", light: "85%", description: "Maximum share of a message row occupied by one bubble." },

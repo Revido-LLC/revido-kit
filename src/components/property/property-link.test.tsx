@@ -21,7 +21,7 @@ describe("PropertyLink", () => {
     render(<PropertyField label="Preview link"><PropertyLink label="Preview link" value="https://preview.example.com/build/123" onChange={onChange} /></PropertyField>);
     const trigger = screen.getByRole("button", { name: "Edit Preview link" });
     expect(trigger).toHaveTextContent("preview.example.com/build/123");
-    expect(trigger).toHaveClass("h-control-compact", "rounded-control", "justify-start");
+    expect(trigger).toHaveClass("h-control-height-sm", "rounded-control", "justify-start");
     fireEvent.click(trigger);
     const input = screen.getByRole("textbox", { name: "Preview link" });
     expect(input).toHaveValue("https://preview.example.com/build/123");

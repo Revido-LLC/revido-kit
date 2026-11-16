@@ -116,7 +116,7 @@ describe("Button", () => {
   it("maps deprecated variant names to the Kit look", () => {
     expect(buttonVariants({ variant: "primary" })).toContain("bg-primary");
     expect(buttonVariants({ variant: "danger" })).toContain("bg-destructive-subtle");
-    expect(buttonVariants({ size: "md" })).toContain("h-control");
+    expect(buttonVariants({ size: "md" })).toContain("h-control-height-md");
   });
 });
 
@@ -254,7 +254,7 @@ describe("Button disabledReason", () => {
   });
 
   it("neutralises hover visuals while explaining why it is disabled", () => {
-    const rest = { primary: "aria-disabled:hover:bg-primary", secondary: "aria-disabled:hover:bg-secondary", outline: "aria-disabled:hover:bg-background-raised", ghost: "aria-disabled:hover:bg-transparent", quiet: "aria-disabled:hover:bg-transparent aria-disabled:hover:text-foreground-tertiary", danger: "aria-disabled:hover:bg-destructive-subtle", link: "aria-disabled:hover:no-underline" } as const;
+    const rest = { primary: "aria-disabled:hover:bg-primary", secondary: "aria-disabled:hover:bg-secondary", outline: "aria-disabled:hover:bg-background-control", ghost: "aria-disabled:hover:bg-transparent", quiet: "aria-disabled:hover:bg-transparent aria-disabled:hover:text-foreground-tertiary", danger: "aria-disabled:hover:bg-destructive-subtle", link: "aria-disabled:hover:no-underline" } as const;
     for (const [variant, className] of Object.entries(rest)) {
       const { unmount } = render(<Button variant={variant as keyof typeof rest} disabled disabledReason={REASON}>Send reminder</Button>);
       expect(screen.getByRole("button", { name: "Send reminder" })).toHaveClass(className);

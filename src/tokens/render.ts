@@ -69,6 +69,7 @@ export function renderTokensCss(themes: ThemeInput[], transform: ColorTransform 
 export function renderThemeCss(theme: ThemeInput = revidoTheme): string {
   const tokens = defineTokens(theme);
   const colors = tokens.filter((t) => t.type === "color").map((t) => `  --color-${t.name}: var(--${t.name});`);
+  const layers = tokens.filter((t) => t.path.startsWith("layer.")).map((t) => `  --z-index-${t.name.slice("layer-".length)}: var(--${t.name});`);
   colors.push(...scaleEntries(theme).map(({ name }) => `  --color-${name}: var(--${name});`));
   return `${HEADER("Tailwind v4 @theme mapping for the Revido Kit tokens (utilities like bg-background-canvas, text-foreground-tertiary).")}
 @theme inline {
@@ -110,13 +111,8 @@ ${colors.join("\n")}
   --ease-emphasized: var(--ease-emphasized);
   --ease-exit: var(--ease-exit);
 
-  /* Overlay tiers: drawer < dialog/lightbox < confirmation < popover < toast. */
-  --z-index-drawer: 400;
-  --z-index-dialog: 500;
-  --z-index-lightbox: 550;
-  --z-index-confirmation: 600;
-  --z-index-popover: 700;
-  --z-index-toast: 800;
+  /* Semantic layer tiers from the token manifest. */
+${layers.join("\n")}
 }
 
 /* v1 control surfaces (deprecated → bg-background-raised / bg-background-hover). */

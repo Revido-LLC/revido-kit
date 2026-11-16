@@ -8,7 +8,7 @@ import {
   type TooltipProps as AriaTooltipProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { kitLayerStyle } from "../../lib/overlay";
+import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
 
 export interface TooltipProps {
   /** One trigger: Kit control, clipped text, native link, or a link component forwarding DOM props/ref. */
@@ -55,6 +55,7 @@ export function Tooltip({
   onOpenChange,
   className,
 }: TooltipProps) {
+  const portalContainer = useModalPortalContainer();
   const keys = shortcut === undefined ? [] : Array.isArray(shortcut) ? shortcut : [shortcut];
   const child = isValidElement<{ className?: string }>(children) ? children : <span>{children}</span>;
   return (
@@ -68,13 +69,14 @@ export function Tooltip({
     >
       <TooltipTarget>{child}</TooltipTarget>
       <AriaTooltip
+        UNSTABLE_portalContainer={portalContainer}
         placement={placement}
         crossOffset={crossOffset}
         offset={6}
         data-slot="tooltip"
         style={kitLayerStyle}
         className={cn(
-          "z-popover flex max-w-64 items-center gap-1.5 rounded-sm bg-foreground px-2 py-1 text-xs text-background",
+          "z-tooltip flex max-w-64 items-center gap-1.5 rounded-sm bg-foreground px-2 py-1 text-xs text-background",
           "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
           "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",
           "duration-(--duration-fast) ease-standard motion-reduce:animate-none",

@@ -81,7 +81,8 @@ describe("Sheet", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open" }));
     expect(document.querySelector('[data-slot="sheet-panel"]')).toHaveClass("border-border", border);
     const overlay = document.querySelector('[data-slot="sheet-overlay"]');
-    expect(overlay).toHaveClass("z-drawer");
+    expect(overlay).toHaveClass("z-overlay");
+    expect(document.querySelector('[data-slot="sheet-panel"]')).toHaveClass("z-modal");
     expect(overlay).not.toHaveClass("z-50");
   });
 
@@ -91,7 +92,7 @@ describe("Sheet", () => {
     const sheet = screen.getByRole("dialog", { name: "Lead details" });
     expect(sheet).toHaveAttribute("data-side", "right");
     expect(sheet).toHaveAccessibleDescription("Acme Corp");
-    expect(document.querySelector('[data-slot="sheet-overlay"]')?.className).toContain("z-drawer");
+    expect(document.querySelector('[data-slot="sheet-overlay"]')?.className).toContain("z-overlay");
     expect(document.querySelector('[data-slot="sheet-panel"]')?.className).toContain("w-(--drawer-width-md)");
   });
 
@@ -132,7 +133,7 @@ describe("Sheet", () => {
       );
       expect(screen.getByRole("dialog", { name: "Peek" })).toBeInTheDocument();
       expect(document.querySelector('[data-slot="sheet-overlay"]')).toBeNull();
-      expect(document.querySelector('[data-slot="sheet-panel"]')?.className).toContain("z-drawer");
+      expect(document.querySelector('[data-slot="sheet-panel"]')?.className).toContain("z-modal");
       // Not hidden from assistive tech, unlike a modal.
       expect(screen.getByRole("button", { name: "Outside" })).toBeInTheDocument();
     });

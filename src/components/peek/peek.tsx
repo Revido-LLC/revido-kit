@@ -15,6 +15,7 @@ import {
 import { createPortal } from "react-dom";
 import { Dialog as AriaDialog, OverlayTriggerStateContext } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { ModalPortalContext } from "../../lib/overlay";
 import { springs } from "../../motion";
 import {
   DialogBody,
@@ -129,6 +130,11 @@ export function Peek({
   const reduceMotion = useReducedMotion();
   const { describedBy, value } = useDescriptionWiring();
   const panelRef = useRef<HTMLDivElement>(null);
+  const [portalHost, setPortalHost] = useState<Element | null>(null);
+  const setPanelRef = useCallback((element: HTMLDivElement | null) => {
+    panelRef.current = element;
+    setPortalHost(element);
+  }, []);
   const [mounted, setMounted] = useState(false);
   const [width, setWidth] = useState(defaultWidth);
   const [uncontrolledExpanded, setUncontrolledExpanded] = useState(defaultExpanded);
@@ -215,13 +221,13 @@ export function Peek({
         <AnimatePresence onExitComplete={onExitComplete}>
           {state.isOpen ? (
             <m.div
-              ref={panelRef}
+              ref={setPanelRef}
               key="peek"
               data-slot="peek"
               data-expanded={expanded || undefined}
               data-inset=""
               className={cn(
-                "fixed z-drawer flex max-w-full flex-col overflow-hidden bg-popover text-body text-popover-foreground shadow-dialog outline-none",
+                "fixed z-modal flex max-w-full flex-col overflow-hidden bg-popover text-body text-popover-foreground shadow-dialog outline-none",
                 "border border-border md:rounded-card",
                 "max-md:border-l max-md:border-y-0 max-md:border-r-0 max-md:rounded-none",
                 className,
@@ -240,7 +246,7 @@ export function Peek({
                   data-slot="peek-resize"
                   tabIndex={0}
                   className={cn(
-                    "absolute top-0 left-0 z-10 h-full w-1.5 -translate-x-1/2 cursor-col-resize outline-none",
+                    "absolute top-0 left-0 z-raised h-full w-1.5 -translate-x-1/2 cursor-col-resize outline-none",
                     "hover:bg-primary/40 focus-visible:bg-primary focus-visible:ring-3 focus-visible:ring-ring/35",
                   )}
                   onPointerDown={onResizePointerDown}
@@ -263,6 +269,7 @@ export function Peek({
                   }}
                 />
               ) : null}
+              <ModalPortalContext.Provider value={portalHost}>
               <AriaDialog
                 aria-label={ariaLabel}
                 aria-describedby={describedBy}
@@ -270,6 +277,7 @@ export function Peek({
               >
                 {children}
               </AriaDialog>
+              </ModalPortalContext.Provider>
             </m.div>
           ) : null}
         </AnimatePresence>

@@ -19,7 +19,7 @@ import {
   type DateValue,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { kitLayerStyle } from "../../lib/overlay";
+import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
 import { useMediaQuery } from "../../lib/use-media-query";
 import { Calendar, RangeCalendar } from "../calendar/calendar";
 import { Button } from "../button/button";
@@ -175,6 +175,7 @@ export function DatePicker<T extends DateValue>({
   errorMessage,
   ...props
 }: DatePickerProps<T>) {
+  const portalContainer = useModalPortalContainer();
   const t = useKitMessages();
   const emptyLabel = emptyLabelMessageOverride === undefined ? t("Add date") : emptyLabelMessageOverride;
   const { locale } = useLocale();
@@ -201,7 +202,7 @@ export function DatePicker<T extends DateValue>({
               <CalendarButton />
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
-            <Popover offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
+            <Popover UNSTABLE_portalContainer={portalContainer} offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
               <Dialog className="flex flex-col gap-3 outline-none">
                 {variant === "ghost" ? <div data-slot="date-popover-fields" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}><DateField><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div> : null}
                 <Calendar />
@@ -255,6 +256,7 @@ export function DateRangePicker<T extends DateValue>({
   errorMessage,
   ...props
 }: DateRangePickerProps<T>) {
+  const portalContainer = useModalPortalContainer();
   const t = useKitMessages();
   const emptyLabel = emptyLabelMessageOverride === undefined ? t("Add dates") : emptyLabelMessageOverride;
   const { locale } = useLocale();
@@ -293,7 +295,7 @@ export function DateRangePicker<T extends DateValue>({
               <CalendarButton />
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
-            <Popover offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
+            <Popover UNSTABLE_portalContainer={portalContainer} offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
               <Dialog className="flex flex-col gap-3 outline-none">
                 {variant === "ghost" ? <div data-slot="date-popover-fields" className="flex flex-col gap-2" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}>
                   <div role="group" aria-label={t("Start date")}><DateField slot="start"><FieldLabel>{t("Start")}</FieldLabel><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div>

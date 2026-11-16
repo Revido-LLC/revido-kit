@@ -189,7 +189,7 @@ function GridCell({ active, cellRef, activate, className, children, ...props }: 
   return <div {...mergeProps(pressProps, focusProps, props)} ref={cellRef} role="gridcell" tabIndex={active ? 0 : -1}
     aria-selected={active} data-slot="data-grid-cell" data-active={active || undefined}
     className={cn("relative flex min-w-0 items-center border-r border-b border-border-subtle bg-background px-2 text-body outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
-      active && "z-10 ring-2 ring-inset ring-ring", className)}>{children}</div>;
+      active && "z-raised ring-2 ring-inset ring-ring", className)}>{children}</div>;
 }
 
 /**
@@ -258,7 +258,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
   const totalWidth = selectionWidth + visible.reduce((sum, column) => sum + width(column), 0) + (onRowOpen ? 72 : 0);
   const template = [selectable ? "40px" : "", ...visible.map((column) => `${width(column)}px`), onRowOpen ? "72px" : ""].filter(Boolean).join(" ");
   const layout = { gridTemplateColumns: template, width: totalWidth };
-  const pinned = (index: number): CSSProperties => index < frozenColumns ? { position: "sticky", left: selectionWidth + visible.slice(0, index).reduce((sum, column) => sum + width(column), 0), zIndex: 20 } : {};
+  const pinned = (index: number): CSSProperties => index < frozenColumns ? { position: "sticky", left: selectionWidth + visible.slice(0, index).reduce((sum, column) => sum + width(column), 0), zIndex: "var(--layer-sticky)" } : {};
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   useEffect(() => {
     setSaves((previous) => {
@@ -384,8 +384,8 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
     <div ref={scrollRef} data-slot="data-grid-scroll" style={{ height: safeHeight }} onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)} className="isolate overflow-auto rounded-card border border-border scrollbar-subtle">
       <div role="grid" aria-label={label} aria-describedby={`${id}-instructions`} aria-rowcount={loading ? 6 : Math.max(2, rows.length + 1)} aria-colcount={Math.max(1, visible.length + (selectable ? 1 : 0) + (onRowOpen ? 1 : 0))}
         aria-readonly={isReadOnly || undefined} aria-disabled={isDisabled || undefined} aria-busy={loading || undefined} aria-multiselectable={selectable || undefined} style={{ minWidth: totalWidth }}>
-        <div role="row" aria-rowindex={1} className="sticky top-0 z-40 grid bg-muted" style={{ ...layout, height: safeRowHeight }}>
-          {selectable ? <div role="columnheader" aria-colindex={1} className="sticky left-0 z-20 flex items-center justify-center border-b border-border bg-muted">
+        <div role="row" aria-rowindex={1} className="sticky top-0 z-sticky-header grid bg-muted" style={{ ...layout, height: safeRowHeight }}>
+          {selectable ? <div role="columnheader" aria-colindex={1} className="sticky left-0 z-sticky-corner flex items-center justify-center border-b border-border bg-muted">
             <Checkbox aria-label={t("Select all rows")} isDisabled={isDisabled || loading || !rows.length} isSelected={!!rows.length && rows.every((row) => selected.includes(row.id))}
               isIndeterminate={rows.some((row) => selected.includes(row.id)) && !rows.every((row) => selected.includes(row.id))}
               onChange={(checked) => changeSelection(checked ? [...new Set([...selected, ...rows.map((row) => row.id)])] : selected.filter((id) => !rows.some((row) => row.id === id)))} />
@@ -403,7 +403,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
             {windowRows.map((row, offset) => <Fragment key={row.id}>
               {row.index > (offset ? windowRows[offset - 1]!.index + 1 : 0) ? <div aria-hidden style={{ height: (row.index - (offset ? windowRows[offset - 1]!.index + 1 : 0)) * safeRowHeight }} /> : null}
               <div role="row" aria-rowindex={row.index + 2} aria-selected={selectable ? selected.includes(row.id) : undefined} className="grid" style={{ ...layout, ...(virtualize ? { height: safeRowHeight } : { minHeight: safeRowHeight }) }}>
-              {selectable ? <div role="gridcell" aria-colindex={1} className="sticky left-0 z-20 flex items-center justify-center border-b border-border-subtle bg-background">
+              {selectable ? <div role="gridcell" aria-colindex={1} className="sticky left-0 z-sticky flex items-center justify-center border-b border-border-subtle bg-background">
                 <Checkbox aria-label={t("Select row {row}", { row: row.id })} isDisabled={isDisabled} isSelected={selected.includes(row.id)} onChange={(checked) => changeSelection(checked ? [...selected, row.id] : selected.filter((id) => id !== row.id))} />
               </div> : null}
               {visible.map((column, index) => {
@@ -417,14 +417,14 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
                     if (editRef.current && (editRef.current.rowId !== row.id || editRef.current.columnId !== column.id)) finish();
                     if (!editRef.current) { setActive({ rowId: row.id, columnId: column.id }); cellRefs.current.get(key)?.focus(); }
                   }}
-                  style={{ ...pinned(index), ...((cellEditing || save?.status === "error") ? { zIndex: 30 } : {}) }} aria-colindex={index + 1 + (selectable ? 1 : 0)} aria-disabled={restricted.disabled || undefined} aria-readonly={restricted.readonly || undefined}
+                  style={{ ...pinned(index), ...((cellEditing || save?.status === "error") ? { zIndex: "var(--layer-sticky-header)" } : {}) }} aria-colindex={index + 1 + (selectable ? 1 : 0)} aria-disabled={restricted.disabled || undefined} aria-readonly={restricted.readonly || undefined}
                   aria-busy={save?.status === "pending" || undefined} aria-invalid={save?.status === "error" || undefined} aria-errormessage={save?.status === "error" ? `${id}-${row.index}-${index}-error` : undefined}
                   aria-describedby={restricted.message ? `${id}-${row.index}-${index}-reason` : undefined}
                   onKeyDown={(event) => keyboard(event, row.original, column)} onFocus={(event) => { if (event.target === event.currentTarget) setActive({ rowId: row.id, columnId: column.id }); }}
-                  onDoubleClick={() => begin(row.original, column)} className={cn(restricted.disabled && "text-foreground-tertiary", cellEditing && "z-20 overflow-visible")}
+                  onDoubleClick={() => begin(row.original, column)} className={cn(restricted.disabled && "text-foreground-tertiary", cellEditing && "z-sticky overflow-visible")}
                   title={restricted.message}>
                   {restricted.message ? <span id={`${id}-${row.index}-${index}-reason`} className="sr-only">{restricted.message}</span> : null}
-                  {cellEditing ? <div ref={editorRef} data-slot="data-grid-editor" className="absolute inset-x-0 top-0 z-30 rounded-control border border-ring bg-background-raised p-1 shadow-popover"
+                  {cellEditing ? <div ref={editorRef} data-slot="data-grid-editor" className="absolute inset-x-0 top-0 z-sticky-header rounded-control border border-ring bg-background-raised p-1 shadow-popover"
                     onKeyDownCapture={(event) => {
                       if (event.nativeEvent.isComposing) return;
                       if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); editRef.current = undefined; setEditing(undefined); focusCell(row.index, index); }
@@ -437,7 +437,7 @@ export function DataGrid<T extends { id: string }>({ ref, data, columns, onCellC
                     <div className="flex justify-end gap-1"><AriaButton className={actionClass} onPress={() => { editRef.current = undefined; setEditing(undefined); focusCell(row.index, index); }}>{t("Cancel")}</AriaButton><AriaButton className={actionClass} onPress={() => finish()}>{t("Save")}</AriaButton></div>
                   </div> : <span className="min-w-0 flex-1"><CellValue column={column} row={row.original} value={value} /></span>}
                   {save?.status === "pending" ? <Spinner size="sm" label={t("Saving {column}, row {row}", { column: column.header, row: row.id })} /> : null}
-                  {save?.status === "error" && !cellEditing ? <span data-slot="data-grid-error" className="absolute inset-x-0 top-full z-30 rounded-control border border-destructive bg-background-raised p-2 text-xs text-destructive shadow-popover">
+                  {save?.status === "error" && !cellEditing ? <span data-slot="data-grid-error" className="absolute inset-x-0 top-full z-sticky-header rounded-control border border-destructive bg-background-raised p-2 text-xs text-destructive shadow-popover">
                     <span role="alert" id={`${id}-${row.index}-${index}-error`}>{t("{column}, row {row}: {error}", { column: column.header, row: row.id, error: save.error ?? "" })}</span>
                     <AriaButton className={actionClass} isDisabled={restricted.disabled || restricted.readonly} onPress={() => { void persist({ rowId: save.rowId, columnId: save.columnId, value: save.value, previousValue: save.previousValue }); }}>{t("Retry")}</AriaButton>
                   </span> : null}

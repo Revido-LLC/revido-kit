@@ -39,8 +39,13 @@ Register the folder once in `src/components/index.ts` (`export * from "./<name>"
   `focus-visible:`, `selected:`, `disabled:`, `invalid:`, `open:`, `entering:`,
   `exiting:`, `placeholder-shown:`. (`data-[...]:` works too.)
 - **Focus**: `outline-none focus-visible:ring-3 focus-visible:ring-ring/35`.
-- **Overlay layering**: popovers/menus/tooltips `z-popover`, modal dialogs
-  `z-dialog`, sheets `z-drawer`, toasts `z-toast`.
+- **Layers from semantic tokens**: use `z-raised` for in-flow overlap,
+  `z-sticky` for frozen rows/columns, `z-sticky-header` for page and grid
+  headers, and `z-sticky-corner` for cells frozen on both axes. Floating
+  surfaces use `z-popover`; modal backdrops use `z-overlay` and panels
+  `z-modal`; toasts use `z-toast` and tooltips `z-tooltip`. Floating children
+  mount inside their parent modal panel. Never use numeric `z-*` or inline
+  numeric `zIndex`.
 - **Motion**: menus/popovers use CSS (`entering:animate-in exiting:animate-out
   fade-in-0 zoom-in-95` from tw-animate-css, `duration-(--duration-base)`).
   Sheets, dialogs and the peek panel may use `motion/react` with `springs` from

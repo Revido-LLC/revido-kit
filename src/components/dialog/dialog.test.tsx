@@ -37,11 +37,11 @@ function Example({ onOpenChange }: { onOpenChange?: (open: boolean) => void }) {
 }
 
 describe("Dialog", () => {
-  it("puts lightbox previews above ordinary dialogs while retaining dismissal", async () => {
+  it("puts the backdrop below the modal panel while retaining dismissal", async () => {
     const onOpenChange = vi.fn();
-    render(<Dialog isOpen layer="lightbox" aria-label="Image preview" onOpenChange={onOpenChange}><DialogBody>Preview</DialogBody></Dialog>);
-    expect(document.querySelector('[data-slot="dialog-overlay"]')).toHaveClass("z-lightbox");
-    expect(document.querySelector('[data-slot="dialog-overlay"]')).not.toHaveClass("z-dialog", "z-confirmation");
+    render(<Dialog isOpen aria-label="Image preview" onOpenChange={onOpenChange}><DialogBody>Preview</DialogBody></Dialog>);
+    expect(document.querySelector('[data-slot="dialog-overlay"]')).toHaveClass("z-overlay");
+    expect(document.querySelector('[data-slot="dialog-overlay"] > *')).toHaveClass("z-modal");
     fireEvent.keyDown(screen.getByRole("dialog", { name: "Image preview" }), { key: "Escape" });
     await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
   });
@@ -62,7 +62,7 @@ describe("Dialog", () => {
     render(<Example />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));
     const overlay = document.querySelector('[data-slot="dialog-overlay"]');
-    expect(overlay?.className).toContain("z-dialog");
+    expect(overlay?.className).toContain("z-overlay");
     expect(overlay?.className).toContain("bg-overlay");
   });
 

@@ -189,7 +189,7 @@ export function AttachmentPreview({ item, content, onOpenChange, downloadHref, i
   // PDFs and images fill a tall frame; text, tables and states size to their
   // content up to the same height, so a short file isn't a mostly empty dialog.
   const fillsFrame = content.kind === "pdf" || content.kind === "image";
-  return <Dialog isOpen onOpenChange={onOpenChange} size="xl" layer="lightbox" className={fillsFrame ? "h-160 max-h-full" : "max-h-160"} data-fill={fillsFrame || undefined} aria-label={item.name}>
+  return <Dialog isOpen onOpenChange={onOpenChange} size="xl" className={fillsFrame ? "h-160 max-h-full" : "max-h-160"} data-fill={fillsFrame || undefined} aria-label={item.name}>
     <div ref={ref} data-slot="attachment-preview" className={cn("flex min-h-0 flex-1 flex-col", className)} {...props}>
       <DialogHeader className="flex-row items-center gap-3 border-b border-border pb-3">
         <Icon aria-hidden className="size-5 shrink-0 text-foreground-tertiary" />

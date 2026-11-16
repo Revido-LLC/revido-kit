@@ -57,7 +57,7 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
     <header
       role="banner"
       data-slot="page-bar"
-      className={cn("@container/page-bar group/page-bar relative z-30 min-h-(--header-height) shrink-0 border-b border-border-subtle bg-background", className)}
+      className={cn("@container/page-bar group/page-bar relative z-sticky-header min-h-(--header-height) shrink-0 border-b border-border-subtle bg-background", className)}
     >
       <div className="flex min-h-(--header-height) items-center justify-between gap-3 px-4 py-1 md:px-6">
         {/* The title keeps at least min-w-32; only the page actions shrink (they scroll). */}

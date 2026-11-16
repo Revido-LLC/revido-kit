@@ -37,7 +37,7 @@ import { Skeleton } from "../skeleton/skeleton";
 
 const selectionWidth = "2.5rem";
 // The opaque base blocks scrolled content; the overlay preserves translucent row states.
-const stickyCellClassName = "sticky isolate z-10 bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-10 group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected";
+const stickyCellClassName = "sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected";
 const stickyShadowClassName = "after:pointer-events-none after:absolute after:inset-y-0 after:-right-2 after:w-2 after:bg-linear-to-r after:from-border-strong/30 after:to-transparent";
 
 const features = tableFeatures({
@@ -385,7 +385,7 @@ export function DataTable<TData extends { id: string }>({
             {selectable ? (
               <Column
                 style={selectionStyle}
-                className={cn("h-row w-10 border-b border-border px-2 bg-muted", stickyFirstColumn && "sticky left-0 z-20", stickyHeader && "sticky top-0 z-20", stickyFirstColumn && stickyHeader && "z-30")}
+                className={cn("h-row w-10 border-b border-border px-2 bg-muted", stickyFirstColumn && "sticky left-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
               >
                 <AriaCheckbox slot="selection" isDisabled={loading} className="flex items-center justify-center">
                   {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
@@ -420,9 +420,9 @@ export function DataTable<TData extends { id: string }>({
                   className={cn(
                     "h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary",
                     end && "text-end",
-                    index === 0 && stickyFirstColumn && "sticky z-20",
-                    stickyHeader && "sticky top-0 z-20",
-                    index === 0 && stickyFirstColumn && stickyHeader && "z-30",
+                    index === 0 && stickyFirstColumn && "sticky z-sticky",
+                    stickyHeader && "sticky top-0 z-sticky",
+                    index === 0 && stickyFirstColumn && stickyHeader && "z-sticky-corner",
                     index === 0 && showShadow && stickyShadowClassName,
                   )}
                 >
@@ -483,7 +483,7 @@ export function DataTable<TData extends { id: string }>({
                 )}
               >
                 {selectable ? (
-                  <Cell style={selectionStyle} className={cn("w-10 border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyFirstColumn && striped && rowIndex % 2 === 1 && "before:bg-muted/30", stickyBottom && "sticky bottom-0 z-20 bg-background", stickyFirstColumn && stickyBottom && "z-30")}>
+                  <Cell style={selectionStyle} className={cn("w-10 border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyFirstColumn && striped && rowIndex % 2 === 1 && "before:bg-muted/30", stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
                     <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={t("Select {row}", { row: row.id })}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span
@@ -517,8 +517,8 @@ export function DataTable<TData extends { id: string }>({
                         index === 0 && stickyFirstColumn && stickyCellClassName,
                         index === 0 && stickyFirstColumn && striped && rowIndex % 2 === 1 && "before:bg-muted/30",
                         index === 0 && showShadow && stickyShadowClassName,
-                        stickyBottom && "sticky bottom-0 z-20 bg-background",
-                        index === 0 && stickyFirstColumn && stickyBottom && "z-30",
+                        stickyBottom && "sticky bottom-0 z-sticky bg-background",
+                        index === 0 && stickyFirstColumn && stickyBottom && "z-sticky-corner",
                       )}
                     >
                       {truncate ? (
@@ -546,8 +546,8 @@ export function DataTable<TData extends { id: string }>({
                 className={cn(
                   "border-t border-border bg-muted px-3 py-2 text-xs font-medium text-foreground",
                   align === "end" && endAlignClassName,
-                  stickyFooter && "sticky bottom-0 z-20",
-                  left !== undefined && "z-30",
+                  stickyFooter && "sticky bottom-0 z-sticky",
+                  left !== undefined && "z-sticky-corner",
                   edgeOfPinnedColumns && showShadow && stickyShadowClassName,
                 )}
               >{cell.content}</Cell>)}

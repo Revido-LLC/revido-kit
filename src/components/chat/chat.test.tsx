@@ -283,7 +283,7 @@ describe("ChatDaySeparator", () => {
   it("keeps the sticky day pill above controls without a full-width opaque band", () => {
     const { container } = render(<ChatDaySeparator>Today</ChatDaySeparator>);
     expect(screen.getByText("Today")).toBeVisible();
-    expect(container.querySelector('[data-slot="chat-day-separator"]')).toHaveClass("sticky", "top-0", "z-20", "pointer-events-none", "py-1.5");
+    expect(container.querySelector('[data-slot="chat-day-separator"]')).toHaveClass("sticky", "top-0", "z-sticky", "pointer-events-none", "py-1.5");
   });
 });
 

@@ -15,7 +15,7 @@ const twMerge = extendTailwindMerge({
       h: ["h-control", "h-control-compact", "h-row"],
       "min-h": ["min-h-control", "min-h-control-compact", "min-h-row"],
       size: ["size-control", "size-control-compact"],
-      z: ["z-drawer", "z-dialog", "z-lightbox", "z-confirmation", "z-popover", "z-toast"],
+      z: ["z-raised", "z-sticky", "z-sticky-header", "z-sticky-corner", "z-popover", "z-overlay", "z-modal", "z-toast", "z-tooltip"],
     },
   },
 });

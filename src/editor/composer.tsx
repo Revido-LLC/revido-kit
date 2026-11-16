@@ -200,7 +200,7 @@ export function EditorComposer({
         tabIndex={0}
         data-slot="editor-composer-resize"
         // The composer sits at the bottom and grows upward, so the grip is on its top edge.
-        className="absolute top-0 left-1/2 z-10 flex h-3 w-16 -translate-x-1/2 -translate-y-1/2 touch-none cursor-row-resize items-center justify-center rounded-pill opacity-0 transition-opacity duration-(--duration-fast) hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/35 pointer-coarse:opacity-100 motion-reduce:transition-none"
+        className="absolute top-0 left-1/2 z-raised flex h-3 w-16 -translate-x-1/2 -translate-y-1/2 touch-none cursor-row-resize items-center justify-center rounded-pill opacity-0 transition-opacity duration-(--duration-fast) hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/35 pointer-coarse:opacity-100 motion-reduce:transition-none"
         onKeyDown={(event) => {
           const next =
             event.key === "ArrowUp"
@@ -234,7 +234,7 @@ export function EditorComposer({
       >
         <span aria-hidden className="h-1 w-8 rounded-pill bg-border-strong" />
       </div> : null}
-      {draggingFiles ? <div role="status" aria-live="polite" className="pointer-events-none absolute inset-1 z-10 flex items-center justify-center rounded-dialog border-2 border-dashed border-strong bg-background-raised/90 text-body text-foreground-secondary">{dropLabel}</div> : null}
+      {draggingFiles ? <div role="status" aria-live="polite" className="pointer-events-none absolute inset-1 z-raised flex items-center justify-center rounded-dialog border-2 border-dashed border-strong bg-background-raised/90 text-body text-foreground-secondary">{dropLabel}</div> : null}
       {hasAttachments ? <AttachmentList items={attachments!.items} onOpen={onOpenAttachment} onRemove={attachments?.onRemove} onRetry={attachments?.onRetry} className="pb-2" /> : null}
       {/* Compact composer (as before the redesign): the send stays beside the
           text; the footer and its tools appear on focus or content. */}

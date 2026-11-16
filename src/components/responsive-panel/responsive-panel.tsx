@@ -64,7 +64,7 @@ function PanelContent({ label, modal, onDismiss, onKeyDown, className, children,
   return <div {...props} ref={node => { root.current = node; if (typeof ref === "function") return ref(node); if (ref) ref.current = node; }} tabIndex={props.tabIndex ?? -1}
       data-slot="responsive-panel" data-modal={modal || undefined}
       role={modal ? "dialog" : undefined} aria-modal={modal || undefined} aria-label={modal ? label : props["aria-label"]}
-      className={cn("flex min-h-0 min-w-0 flex-col bg-background", modal && "fixed inset-0 z-dialog overflow-auto", className)}
+      className={cn("flex min-h-0 min-w-0 flex-col bg-background", modal && "fixed inset-0 z-modal overflow-auto", className)}
       onKeyDown={event => {
         onKeyDown?.(event);
         if (!event.defaultPrevented && modal && event.key === "Escape" && event.currentTarget.contains(event.target as Node) && onDismiss) {

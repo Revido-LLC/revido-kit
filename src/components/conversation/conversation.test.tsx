@@ -34,7 +34,7 @@ describe("Conversation", () => {
     const nav = screen.getByRole("navigation", { name: "Your messages" });
     expect(screen.getByRole("log")).not.toContainElement(nav);
     expect(screen.getByRole("log").parentElement).toContainElement(nav);
-    expect(nav).toHaveClass("absolute", "end-3", "top-3", "z-10", "hidden", "@[42rem]/conversation:flex");
+    expect(nav).toHaveClass("absolute", "end-3", "top-3", "z-raised", "hidden", "@[42rem]/conversation:flex");
     rerender(<Conversation outline={outline.slice(0, 1)}>First</Conversation>);
     expect(screen.queryByRole("navigation", { name: "Your messages" })).toBeNull();
   });

@@ -64,9 +64,9 @@ describe("DataGrid", () => {
   it("raises a frozen editor above the following frozen row so its actions remain reachable", () => {
     setup({ frozenColumns: 1 });
     fireEvent.keyDown(cells()[0]!, { key: "F2" });
-    expect(cells()[0]).toHaveStyle({ position: "sticky", zIndex: "30" });
-    expect(cells(1)[0]).toHaveStyle({ zIndex: "20" });
-    expect(screen.getAllByRole("row")[0]).toHaveClass("z-40");
+    expect(cells()[0]).toHaveStyle({ position: "sticky", zIndex: "var(--layer-sticky-header)" });
+    expect(cells(1)[0]).toHaveStyle({ zIndex: "var(--layer-sticky)" });
+    expect(screen.getAllByRole("row")[0]).toHaveClass("z-sticky-header");
   });
   it("reopens the rolled-back displayed value after successive local saves", async () => {
     const onCellCommit = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error("Offline"));

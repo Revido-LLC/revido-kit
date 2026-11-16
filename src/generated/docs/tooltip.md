@@ -81,7 +81,7 @@ Text becomes focusable without an action role. Native or router links must forwa
 - `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
 - `radius-sm`
-- `z-popover`
+- `z-tooltip`
 
 ## Related
 

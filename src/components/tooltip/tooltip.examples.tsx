@@ -24,7 +24,7 @@ export const { meta, examples } = defineExamples(
       "Long explanations — use helper text.",
     ],
     keyboard: ["Focus the trigger — open immediately", "Escape — close"],
-    tokens: ["foreground", "background", "radius-sm", "z-popover"],
+    tokens: ["foreground", "background", "radius-sm", "z-tooltip"],
     related: ["Kbd", "Button", "Popover"],
     controls: {
       content: { type: "text", default: "Archive" },

@@ -25,7 +25,7 @@
         "popover",
         "overlay",
         "destructive-subtle",
-        "z-confirmation"
+        "z-overlay"
       ],
       "related": [
         "Dialog",
@@ -5427,7 +5427,7 @@
         "border",
         "shadow-dialog",
         "radius-dialog",
-        "z-dialog"
+        "z-overlay"
       ],
       "related": [
         "AlertDialog",
@@ -5478,7 +5478,7 @@
         {
           "name": "Layered preview",
           "description": "A lightbox stays above the record dialog; closing the preview returns focus to its trigger.",
-          "code": "<Dialog layer=\"lightbox\" isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label=\"Attachment preview\">\n  <DialogBody>{image}</DialogBody>\n</Dialog>"
+          "code": "<Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label=\"Attachment preview\">\n  <DialogBody>{image}</DialogBody>\n</Dialog>"
         },
         {
           "name": "Literal anatomy",
@@ -5533,14 +5533,6 @@
           "type": "boolean",
           "required": false,
           "description": "Controlled open state (only when not inside a `DialogTrigger`).",
-          "source": "kit"
-        },
-        {
-          "name": "layer",
-          "type": "\"dialog\" | \"lightbox\" | \"confirmation\"",
-          "required": false,
-          "default": "\"dialog\"",
-          "description": "Layer tier. lightbox sits above dialogs/drawers; confirmation remains above it.",
           "source": "kit"
         },
         {
@@ -11391,7 +11383,7 @@
       "tokens": [
         "popover",
         "shadow-dialog",
-        "z-drawer",
+        "z-modal",
         "border",
         "rounded-card"
       ],
@@ -14279,7 +14271,7 @@
       ],
       "tokens": [
         "background",
-        "z-dialog"
+        "z-modal"
       ],
       "related": [
         "Sheet",
@@ -15193,7 +15185,7 @@
         "drawer-width-md",
         "drawer-width-lg",
         "drawer-width-xl",
-        "z-drawer"
+        "z-overlay"
       ],
       "related": [
         "Dialog",
@@ -17605,7 +17597,7 @@
         "foreground",
         "background",
         "radius-sm",
-        "z-popover"
+        "z-tooltip"
       ],
       "related": [
         "Kbd",
@@ -18384,37 +18376,6 @@
         "lineHeight": "2rem"
       }
     ],
-    "zIndex": [
-      {
-        "name": "drawer",
-        "className": "z-drawer",
-        "value": 400
-      },
-      {
-        "name": "dialog",
-        "className": "z-dialog",
-        "value": 500
-      },
-      {
-        "name": "lightbox",
-        "className": "z-lightbox",
-        "value": 550
-      },
-      {
-        "name": "confirmation",
-        "className": "z-confirmation",
-        "value": 600
-      },
-      {
-        "name": "popover",
-        "className": "z-popover",
-        "value": 700
-      },
-      {
-        "name": "toast",
-        "className": "z-toast",
-        "value": 800
-      }
-    ]
+    "zIndex": []
   }
 }

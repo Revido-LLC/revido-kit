@@ -45,7 +45,7 @@ Responsive presentation and focus containment, without owning data or save polic
 ## Tokens
 
 - `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
-- `z-dialog`
+- `z-modal`
 
 ## Related
 

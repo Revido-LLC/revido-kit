@@ -333,7 +333,7 @@ function dayClassName(state: CalendarCellRenderProps, date: CalendarDate, { rang
       "after:absolute after:bottom-1 after:size-1 after:rounded-pill after:bg-current after:content-['']",
     muted && "text-foreground-quaternary",
     isUnavailable && "line-through",
-    isFocusVisible && "z-10 ring-3 ring-ring/35",
+    isFocusVisible && "z-raised ring-3 ring-ring/35",
   );
 }
 

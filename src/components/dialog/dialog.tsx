@@ -23,7 +23,7 @@ import {
   type HeadingProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { shouldCloseModalOnInteractOutside } from "../../lib/overlay";
+import { ModalPortalContext, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
 import { Button, type ButtonProps } from "../button/button";
 
 /* ------------------------------------------------------------------------- */
@@ -88,8 +88,6 @@ export interface DialogProps {
   size?: DialogSize;
   /** `center` (default) or `top` (15vh from the top — command palettes, search). */
   placement?: "center" | "top";
-  /** Layer tier. lightbox sits above dialogs/drawers; confirmation remains above it. */
-  layer?: "dialog" | "lightbox" | "confirmation";
   /** ARIA role. AlertDialog passes `alertdialog`. */
   role?: "dialog" | "alertdialog";
   /** Close when the backdrop is clicked. Default true. */
@@ -123,7 +121,6 @@ export function Dialog({
   children,
   size = "md",
   placement = "center",
-  layer = "dialog",
   role = "dialog",
   isDismissable = true,
   isKeyboardDismissDisabled,
@@ -135,6 +132,7 @@ export function Dialog({
   "aria-label": ariaLabel,
 }: DialogProps) {
   const { describedBy, value } = useDescriptionWiring();
+  const [portalHost, setPortalHost] = useState<Element | null>(null);
   return (
     <ModalOverlay
       isOpen={isOpen}
@@ -146,7 +144,7 @@ export function Dialog({
       data-slot="dialog-overlay"
       className={cn(
         "pointer-events-auto fixed inset-0 flex justify-center overflow-y-auto bg-overlay p-4",
-        layer === "confirmation" ? "z-confirmation" : layer === "lightbox" ? "z-lightbox" : "z-dialog",
+        "z-overlay",
         placement === "top" ? "items-start pt-[15vh]" : "items-center",
         // The enter animation is unconditional and there is no exit animation. React Aria keeps a closing overlay
         // mounted until the animations running at close finish; a `data-entering`-keyed animation is cancelled when
@@ -157,13 +155,15 @@ export function Dialog({
       )}
     >
       <Modal
+        ref={setPortalHost}
         className={cn(
-          "pointer-events-auto flex max-h-full w-full outline-none",
+          "pointer-events-auto relative z-modal flex max-h-full w-full outline-none",
           SIZES[size],
           "animate-in fade-in-0 zoom-in-95",
           "duration-(--duration-base) ease-emphasized motion-reduce:animate-none",
         )}
       >
+        <ModalPortalContext.Provider value={portalHost}>
         <DescriptionContext.Provider value={value}>
           <AriaDialog
             role={role}
@@ -180,6 +180,7 @@ export function Dialog({
             {children}
           </AriaDialog>
         </DescriptionContext.Provider>
+        </ModalPortalContext.Provider>
       </Modal>
     </ModalOverlay>
   );

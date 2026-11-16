@@ -116,7 +116,7 @@ export function Conversation({
 
   return (
     <div ref={ref} data-slot="conversation" data-width={width} data-density={density} className={cn("@container/conversation relative flex min-h-0 min-w-0 flex-1 flex-col", className)} {...props}>
-      {outline && outline.length >= 2 ? <ConversationOutline items={outline} scrollContainer={logRef} className="absolute end-3 top-3 z-10 hidden @[42rem]/conversation:flex" /> : null}
+      {outline && outline.length >= 2 ? <ConversationOutline items={outline} scrollContainer={logRef} className="absolute end-3 top-3 z-raised hidden @[42rem]/conversation:flex" /> : null}
       <div ref={setLogRef} data-slot="conversation-log" role="log" tabIndex={0} aria-label={label} aria-busy={isBusy} aria-live="polite" aria-relevant="additions" aria-atomic="false" onScroll={handleScroll} className={cn("grid min-h-0 flex-1 justify-items-center overflow-y-auto scrollbar-subtle px-4 pt-10 pb-6 outline-none md:px-6 focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/35", scrollClassName)}>
         <div ref={contentRef} data-slot="conversation-content" className={cn("flex w-full min-w-0 flex-col", width === "readable" && "max-w-(--conversation-width)", density === "compact" ? "gap-9" : "gap-10")}>
           {children}

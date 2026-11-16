@@ -293,7 +293,7 @@ describe("SidebarContent sliding indicator", () => {
     expect(pill?.style.transform).toBe("translate(8px, 28px)");
     expect(pill?.className).not.toContain("transition-");
     expect(document.querySelector('[data-slot="sidebar-content"]')).toHaveAttribute("data-pill");
-    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("relative", "z-10", "group-data-pill/sidebar-nav:bg-transparent");
+    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("relative", "z-raised", "group-data-pill/sidebar-nav:bg-transparent");
     expect(screen.getByRole("link", { name: "Inbox" })).toHaveClass("hover:bg-background-hover");
     expect(screen.getByRole("link", { name: "Inbox" })).not.toHaveClass("transition-colors");
   });

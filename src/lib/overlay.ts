@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { createContext, useContext, type CSSProperties } from "react";
 import { cn } from "./cn";
 
 /**
@@ -23,6 +23,14 @@ export const popoverSurface = cn(
  * @internal
  */
 export const kitLayerStyle: CSSProperties = { zIndex: undefined };
+
+/** Keeps floating children in their modal's stacking context. @internal */
+export const ModalPortalContext = createContext<Element | null>(null);
+
+/** Portal host for a floating surface opened inside a Kit modal. @internal */
+export function useModalPortalContainer(): Element | undefined {
+  return useContext(ModalPortalContext) ?? undefined;
+}
 
 /**
  * Portaled floating layers (Kit + legacy Radix) that open above a Sheet/Dialog.

@@ -25,7 +25,7 @@ import {
 import { cn } from "../../lib/cn";
 import { OptionItemContent } from "../option/option-item-content";
 import type { OptionLeading } from "../option/option";
-import { kitLayerStyle, popoverSurface } from "../../lib/overlay";
+import { kitLayerStyle, popoverSurface, useModalPortalContainer } from "../../lib/overlay";
 
 const menuListClass = "max-h-[inherit] min-w-45 overflow-auto py-1 outline-none";
 
@@ -83,12 +83,14 @@ export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps
  * navigation lists (use links).
  */
 export function Menu<T extends object>({ placement, offset, className, triggerRef, isOpen, onOpenChange, ...props }: MenuProps<T>) {
+  const portalContainer = useModalPortalContainer();
   // A SubmenuTrigger supplies its own placement ("end top") through the
   // popover context; explicit props would override it and stack the submenu
   // on top of its parent. Only root menus get the Kit defaults.
   const isSubmenu = useSlottedContext(PopoverContext)?.trigger === "SubmenuTrigger";
   return (
     <AriaPopover
+      UNSTABLE_portalContainer={portalContainer}
       triggerRef={triggerRef}
       isOpen={isOpen}
       onOpenChange={onOpenChange}
@@ -256,6 +258,7 @@ export function ContextMenu<T extends object>({
   "aria-label": ariaLabelMessageOverride,
   ...props
 }: ContextMenuProps<T>) {
+  const portalContainer = useModalPortalContainer();
   const t = useKitMessages();
   const ariaLabel = ariaLabelMessageOverride === undefined ? t("Context menu") : ariaLabelMessageOverride;
   const anchorRef = useRef<HTMLSpanElement>(null);
@@ -273,6 +276,7 @@ export function ContextMenu<T extends object>({
         document.body,
       )}
       <AriaPopover
+        UNSTABLE_portalContainer={portalContainer}
         triggerRef={anchorRef}
         isOpen
         onOpenChange={(open) => {

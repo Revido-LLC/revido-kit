@@ -58,7 +58,7 @@ export const { meta, examples } = defineExamples(
       "Escape — close when focus is inside",
       "← / → on resize handle — nudge width",
     ],
-    tokens: ["popover", "shadow-dialog", "z-drawer", "border", "rounded-card"],
+    tokens: ["popover", "shadow-dialog", "z-modal", "border", "rounded-card"],
     related: ["Sheet", "ListView", "EditableTitle", "Dialog"],
     subcomponents: [
       "PeekHeader",

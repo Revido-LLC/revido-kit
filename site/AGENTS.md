@@ -14,3 +14,11 @@ For Kit components and example render code, space siblings with a flex/grid
 `gap-*`. Use container padding for region insets. Do not use margin utilities or
 `space-x-*` / `space-y-*`. Only the marked `PageEdge` and `KanbanBoard` edge
 breakouts use negative margins because padding cannot widen a child.
+
+## Kit layers
+
+Use only named Kit layers: `z-raised`, `z-sticky`, `z-sticky-header`,
+`z-sticky-corner`, `z-popover`, `z-overlay`, `z-modal`, `z-toast`, and
+`z-tooltip`. Modal backdrops use the overlay layer; modal panels use the
+modal layer. Floating children portal into their parent panel. Numeric `z-*`
+and inline numeric `zIndex` are forbidden in components and examples.

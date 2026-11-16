@@ -176,6 +176,12 @@ that owns an inset. Component roots have no outer margins. `space-x-*` and
 `space-y-*` are disallowed. The only Kit margins are the marked `PageEdge` and
 `KanbanBoard` breakouts; padding cannot widen those children through a page gutter.
 
+Use Kit's semantic stacking layers: `z-raised`, `z-sticky`,
+`z-sticky-header`, `z-sticky-corner`, `z-popover`, `z-overlay`, `z-modal`,
+`z-toast`, and `z-tooltip`. Backdrops sit at `z-overlay`, panels at
+`z-modal`, and nested menus/popovers mount inside the panel. Avoid numeric
+z-index utilities and inline numeric `zIndex`.
+
 ## Compose pages from a manifest
 
 `@revido-llc/kit/compose` is optional. The core entry never imports it; ordinary

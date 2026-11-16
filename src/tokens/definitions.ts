@@ -160,6 +160,15 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   }
 
   tokens.push(
+    { name: "layer-raised", path: "layer.raised", type: "number", light: "10", description: "In-flow overlap such as chat actions, resize handles and focused calendar cells." },
+    { name: "layer-sticky", path: "layer.sticky", type: "number", light: "20", description: "Sticky table or grid rows and columns." },
+    { name: "layer-sticky-header", path: "layer.stickyHeader", type: "number", light: "30", description: "Page bars and frozen headers above sticky rows." },
+    { name: "layer-sticky-corner", path: "layer.stickyCorner", type: "number", light: "40", description: "Grid cells frozen on both axes." },
+    { name: "layer-popover", path: "layer.popover", type: "number", light: "50", description: "Menus, popovers, comboboxes and command surfaces." },
+    { name: "layer-overlay", path: "layer.overlay", type: "number", light: "60", description: "Modal backdrops below their panels." },
+    { name: "layer-modal", path: "layer.modal", type: "number", light: "70", description: "Dialog, Sheet, RecordDrawer and Peek panels." },
+    { name: "layer-toast", path: "layer.toast", type: "number", light: "80", description: "Toasts above all modal surfaces." },
+    { name: "layer-tooltip", path: "layer.tooltip", type: "number", light: "90", description: "Tooltips above popovers and all other surfaces." },
     color("overlay", "color.overlay.default", ink(45), n(1000, 0.6), "Modal backdrop."),
     color("overlay-heavy", "color.overlay.heavy", ink(60), n(1000, 0.72), "Backdrop for lightboxes and focus modes."),
 

@@ -124,7 +124,7 @@ modal={false}: no backdrop, the page stays usable; Escape inside closes it.
 - `--drawer-width-md` — Medium drawer. (clamp(420px, 40vw, 680px))
 - `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
 - `--drawer-width-xl` — Extra-large drawer. (720px)
-- `z-drawer`
+- `z-overlay`
 
 ## Related
 

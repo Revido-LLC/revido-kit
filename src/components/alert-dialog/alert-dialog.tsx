@@ -104,7 +104,6 @@ export function AlertDialog({
     <Dialog
       role="alertdialog"
       size="sm"
-      layer="confirmation"
       isDismissable={false}
       isKeyboardDismissDisabled={pending}
       isOpen={isOpen}

@@ -137,6 +137,15 @@
   --info-subtle: oklch(0.6 0.15 245 / 10%);
   --info-foreground: var(--gray-0);
   --badge-info: color-mix(in srgb, oklch(0.6 0.15 245) 10%, oklch(0.99 0.0022 75));
+  --layer-raised: 10;
+  --layer-sticky: 20;
+  --layer-sticky-header: 30;
+  --layer-sticky-corner: 40;
+  --layer-popover: 50;
+  --layer-overlay: 60;
+  --layer-modal: 70;
+  --layer-toast: 80;
+  --layer-tooltip: 90;
   --overlay: oklch(0.13 0.0044 75 / 45%);
   --overlay-heavy: oklch(0.13 0.0044 75 / 60%);
   --sidebar: var(--gray-75);

@@ -197,13 +197,16 @@
   --ease-emphasized: var(--ease-emphasized);
   --ease-exit: var(--ease-exit);
 
-  /* Overlay tiers: drawer < dialog/lightbox < confirmation < popover < toast. */
-  --z-index-drawer: 400;
-  --z-index-dialog: 500;
-  --z-index-lightbox: 550;
-  --z-index-confirmation: 600;
-  --z-index-popover: 700;
-  --z-index-toast: 800;
+  /* Semantic layer tiers from the token manifest. */
+  --z-index-raised: var(--layer-raised);
+  --z-index-sticky: var(--layer-sticky);
+  --z-index-sticky-header: var(--layer-sticky-header);
+  --z-index-sticky-corner: var(--layer-sticky-corner);
+  --z-index-popover: var(--layer-popover);
+  --z-index-overlay: var(--layer-overlay);
+  --z-index-modal: var(--layer-modal);
+  --z-index-toast: var(--layer-toast);
+  --z-index-tooltip: var(--layer-tooltip);
 }
 
 /* v1 control surfaces (deprecated → bg-background-raised / bg-background-hover). */

@@ -20,7 +20,7 @@ import {
   type DialogRenderProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { isInFloatingOverlay, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
+import { isInFloatingOverlay, ModalPortalContext, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
 import { useOverlayState, type OverlayState } from "../../lib/overlay-state";
 import { springs } from "../../motion";
 import {
@@ -119,6 +119,7 @@ export function Sheet({
   const state = useOverlayState({ isOpen, defaultOpen, onOpenChange });
   const reduceMotion = useReducedMotion();
   const { describedBy, value } = useDescriptionWiring();
+  const [portalHost, setPortalHost] = useState<Element | null>(null);
   const transition = reduceMotion ? { duration: 0 } : springs.panel;
   const fade = reduceMotion ? { duration: 0 } : { duration: 0.18 };
   // `pointer-events-auto` keeps the panel hittable when a nested Radix modal
@@ -169,7 +170,7 @@ export function Sheet({
                 ref={ref}
                 key="sheet"
                 data-slot="sheet-panel"
-                className={cn("z-drawer", panelClass)}
+                className={cn("z-modal", panelClass)}
                 style={panelStyle}
                 initial={OFFSCREEN[side]}
                 animate={{ x: 0, y: 0 }}
@@ -196,22 +197,23 @@ export function Sheet({
           isKeyboardDismissDisabled={isKeyboardDismissDisabled}
           shouldCloseOnInteractOutside={shouldCloseModalOnInteractOutside}
           data-slot="sheet-overlay"
-          className="pointer-events-auto fixed inset-0 z-drawer bg-overlay"
+          className="pointer-events-auto fixed inset-0 z-overlay bg-overlay"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={fade}
         >
           <MotionModal
+            ref={setPortalHost}
             data-slot="sheet-panel"
-            className={panelClass}
+            className={cn("z-modal", panelClass)}
             style={panelStyle}
             initial={OFFSCREEN[side]}
             animate={{ x: 0, y: 0 }}
             exit={OFFSCREEN[side]}
             transition={transition}
           >
-            {content}
+            <ModalPortalContext.Provider value={portalHost}>{content}</ModalPortalContext.Provider>
           </MotionModal>
         </MotionModalOverlay>
       ) : null}

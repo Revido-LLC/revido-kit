@@ -19,7 +19,7 @@ import { cn } from "../../lib/cn";
 import { optionMatches } from "../option/option-filter";
 import { OptionLeadingContent } from "../option/option-item-content";
 import type { OptionSection } from "../option/option";
-import { kitLayerStyle } from "../../lib/overlay";
+import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
 import {
   FieldHelp,
   FieldLabel,
@@ -125,6 +125,7 @@ export function ComboBox({
   onOpenChange,
   ...props
 }: ComboBoxProps) {
+  const portalContainer = useModalPortalContainer();
   const t = useKitMessages();
   const emptyState = emptyStateMessageOverride === undefined ? t("No results") : emptyStateMessageOverride;
   const { contains, startsWith } = useFilter({ sensitivity: "base" });
@@ -191,7 +192,7 @@ export function ComboBox({
         </AriaButton>
       </Group>
       <FieldHelp description={description} errorMessage={errorMessage} />
-      <Popover offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+      <Popover UNSTABLE_portalContainer={portalContainer} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
         <ListBox<Entry>
           className={listBoxClassName}
           renderEmptyState={() => (

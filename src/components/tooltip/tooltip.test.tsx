@@ -29,7 +29,7 @@ describe("Tooltip", () => {
     expect(screen.getByRole("tooltip")).toBeInTheDocument();
   });
 
-  it("renders a tooltip on the popover layer with shortcut keys", () => {
+  it("renders a tooltip on the highest layer with shortcut keys", () => {
     render(
       <Tooltip content="Search" shortcut={["⌘", "K"]} defaultOpen>
         <Button size="icon" aria-label="Search">
@@ -39,7 +39,7 @@ describe("Tooltip", () => {
     );
     const tooltip = screen.getByRole("tooltip");
     expect(tooltip).toHaveTextContent("Search⌘K");
-    expect(tooltip.className).toContain("z-popover");
+    expect(tooltip.className).toContain("z-tooltip");
     // react-aria's inline z-index is dropped so the Kit tier applies.
     expect(tooltip.style.zIndex).toBe("");
     expect(tooltip.className).toContain("bg-foreground");

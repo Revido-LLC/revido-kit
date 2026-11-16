@@ -45,7 +45,6 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 | `isDismissable` | `boolean` | `true` | Close when the backdrop is clicked. Default true. |
 | `isKeyboardDismissDisabled` | `boolean` |  | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
-| `layer` | `"dialog" \| "lightbox" \| "confirmation"` | `"dialog"` | Layer tier. lightbox sits above dialogs/drawers; confirmation remains above it. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
 | `overlayClassName` | `string` |  | Classes for the backdrop. |
 | `placement` | `"center" \| "top"` | `"center"` | `center` (default) or `top` (15vh from the top — command palettes, search). |
@@ -79,7 +78,7 @@ const [open, setOpen] = useState(false);
 A lightbox stays above the record dialog; closing the preview returns focus to its trigger.
 
 ```tsx
-<Dialog layer="lightbox" isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label="Attachment preview">
+<Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label="Attachment preview">
   <DialogBody>{image}</DialogBody>
 </Dialog>
 ```
@@ -99,7 +98,7 @@ Static component anatomy; bind events in the consuming app.
 - `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--shadow-dialog` — Dialogs, sheets and the peek panel. (0 4px 8px 0px oklch(0.25 0.02 75 / 6%), 0 24px 48px -8px oklch(0.25 0.02 75 / 20%) / dark 0 0 0 1px oklch(1 0 0 / 7%), 0 24px 48px -8px oklch(0 0 0 / 60%))
 - `--radius-dialog` — Dialogs and sheets. (0.625rem)
-- `z-dialog`
+- `z-overlay`
 
 ## Related
 
@@ -152,16 +151,6 @@ Static component anatomy; bind events in the consuming app.
       ],
       "description": "`center` (default) or `top` (15vh from the top — command palettes, search).",
       "default": "center"
-    },
-    "layer": {
-      "type": "string",
-      "enum": [
-        "dialog",
-        "lightbox",
-        "confirmation"
-      ],
-      "description": "Layer tier. lightbox sits above dialogs/drawers; confirmation remains above it.",
-      "default": "dialog"
     },
     "role": {
       "type": "string",

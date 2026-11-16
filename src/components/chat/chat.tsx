@@ -41,7 +41,7 @@ function ReactionSpace({ children }: { children: ReactNode }) {
     return () => { observer?.disconnect(); window.removeEventListener("resize", measure); };
   }, []);
   return <div data-slot="chat-reaction-space" className="relative w-full" style={{ paddingBottom: reserve }}>
-    <div ref={rowRef} data-slot="chat-reactions" className="absolute inset-x-0 -top-2 z-10 flex max-w-full flex-wrap items-center gap-1 ps-2">{children}</div>
+    <div ref={rowRef} data-slot="chat-reactions" className="absolute inset-x-0 -top-2 z-raised flex max-w-full flex-wrap items-center gap-1 ps-2">{children}</div>
   </div>;
 }
 /** Images open through app bindings; documents never guess a download URL. Audio/video are consumer-owned player slots. */
@@ -152,7 +152,7 @@ export function ChatBubble({ messageId, sender, time, dateTime, direction, posit
   const inlineMeta = Boolean(placeholder) || children == null;
   const metaContents = <>{edited && !placeholder ? <span data-text={t("edited")} className="before:content-[attr(data-text)]" /> : null}<span data-text={time} className="before:content-[attr(data-text)]" />{status ? <Icon as={status === "sending" ? Clock3 : status === "sent" ? Check : status === "failed" ? RotateCcw : CheckCheck} size="sm" className="text-current" /> : null}</>;
   return <ChatBubbleContext.Provider value={articleRef}><article {...mergeProps(props, hoverProps)} ref={articleRef} data-highlighted={highlighted || undefined} data-selected={selected || undefined} data-hovered={isHovered || undefined} data-slot="chat-message" data-chat-message={messageId} data-direction={direction} data-position={position} aria-label={articleLabel} tabIndex={props.tabIndex ?? 0} className={cn("group/chat chat-message-width relative flex w-fit min-w-0 flex-col rounded-dialog text-body text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/35", direction === "out" ? "self-end" : "self-start", className)}>
-    {actions && !placeholder ? <div data-slot="chat-actions" className="absolute -top-7 end-0 z-10 flex items-center gap-0.5 rounded-pill border border-border-subtle bg-background-raised p-0.5 shadow-card pointer-events-none opacity-0 group-hover/chat:pointer-events-auto group-hover/chat:opacity-100 group-focus-within/chat:pointer-events-auto group-focus-within/chat:opacity-100">{actions}</div> : null}
+    {actions && !placeholder ? <div data-slot="chat-actions" className="absolute -top-7 end-0 z-raised flex items-center gap-0.5 rounded-pill border border-border-subtle bg-background-raised p-0.5 shadow-card pointer-events-none opacity-0 group-hover/chat:pointer-events-auto group-hover/chat:opacity-100 group-focus-within/chat:pointer-events-auto group-focus-within/chat:opacity-100">{actions}</div> : null}
     <div data-slot="chat-bubble" className={cn("relative min-w-0 flex flex-col gap-1.5 rounded-dialog border px-3 py-2", selected && "ring-2 ring-primary", highlighted && "chat-highlight", direction === "out" ? tone === "success" ? "border-success/15 bg-success-subtle" : tone === "neutral" ? "border-border-subtle bg-background-raised" : "border-primary/15 bg-primary-subtle" : "border-border-subtle bg-background-raised", accent && "border-s-3 border-s-primary")}>
       {!placeholder && header ? <div data-slot="chat-header" className="flex min-w-0 items-center justify-between gap-2 text-xs text-foreground-secondary">{header}</div> : null}
       {!placeholder && quote ? <div data-slot="chat-quote" className="overflow-hidden rounded-control border-s-2 border-primary bg-background/50 text-xs">
@@ -204,7 +204,7 @@ export function ChatMessageGroup({ direction, sender, avatarSrc, showSender = tr
 
 /** In-flow date row with a sticky opaque pill and a transparent, nonblocking band. Pass a groupChatMessages label, not unread state. */
 export function ChatDaySeparator({ children, className, ref, ...props }: ComponentProps<"div">) {
-  return <div {...props} ref={ref} data-slot="chat-day-separator" className={cn("pointer-events-none sticky top-0 z-20 flex justify-center py-1.5", className)}><Badge size="sm" className="border-border-subtle bg-background-raised px-3 text-foreground-secondary shadow-card">{children}</Badge></div>;
+  return <div {...props} ref={ref} data-slot="chat-day-separator" className={cn("pointer-events-none sticky top-0 z-sticky flex justify-center py-1.5", className)}><Badge size="sm" className="border-border-subtle bg-background-raised px-3 text-foreground-secondary shadow-card">{children}</Badge></div>;
 }
 /** Unread boundary. Count is a snapshot from the consumer's read cursor, independent of scrolling. */
 export function ChatUnreadDivider({ count, className, children, ref, ...props }: ComponentProps<"div"> & { count: number }) {
@@ -225,5 +225,5 @@ export interface ChatComposerShellProps extends Omit<ComponentProps<"div">, "chi
 }
 /** Sticky, safe-area-aware composer layout. Owns no draft/send behavior; supply accessible attach/editor/send controls. */
 export function ChatComposerShell({ top, leading, editor, trailing, className, ref, ...props }: ChatComposerShellProps) {
-  return <div {...props} ref={ref} data-slot="chat-composer-shell" className={cn("chat-composer-safe-area sticky bottom-0 z-10 flex flex-col gap-2 border-t border-border-subtle bg-background-raised p-3", className)}>{top ? <div data-slot="chat-composer-top" className="min-w-0">{top}</div> : null}<div data-slot="chat-composer-row" className="flex items-end gap-2">{leading ? <div className="shrink-0">{leading}</div> : null}<div className="min-w-0 flex-1">{editor}</div>{trailing ? <div className="shrink-0">{trailing}</div> : null}</div></div>;
+  return <div {...props} ref={ref} data-slot="chat-composer-shell" className={cn("chat-composer-safe-area sticky bottom-0 z-raised flex flex-col gap-2 border-t border-border-subtle bg-background-raised p-3", className)}>{top ? <div data-slot="chat-composer-top" className="min-w-0">{top}</div> : null}<div data-slot="chat-composer-row" className="flex items-end gap-2">{leading ? <div className="shrink-0">{leading}</div> : null}<div className="min-w-0 flex-1">{editor}</div>{trailing ? <div className="shrink-0">{trailing}</div> : null}</div></div>;
 }

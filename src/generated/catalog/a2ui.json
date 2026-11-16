@@ -5724,16 +5724,6 @@
           "description": "`center` (default) or `top` (15vh from the top — command palettes, search).",
           "default": "center"
         },
-        "layer": {
-          "type": "string",
-          "enum": [
-            "dialog",
-            "lightbox",
-            "confirmation"
-          ],
-          "description": "Layer tier. lightbox sits above dialogs/drawers; confirmation remains above it.",
-          "default": "dialog"
-        },
         "role": {
           "type": "string",
           "enum": [

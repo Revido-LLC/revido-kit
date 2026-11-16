@@ -7,8 +7,8 @@ describe("cn", () => {
     ["rounded-md", "rounded-pill", "rounded-pill"],
     ["shadow-sm", "shadow-popover", "shadow-popover"],
     ["h-8", "h-control-compact", "h-control-compact"],
-    ["z-dialog", "z-confirmation", "z-confirmation"],
-    ["z-10", "z-popover", "z-popover"],
+    ["z-overlay", "z-modal", "z-modal"],
+    ["z-raised", "z-popover", "z-popover"],
   ])("lets the later Kit token win: %s + %s", (a, b, expected) => {
     expect(cn(a, b)).toBe(expected);
   });

@@ -36,7 +36,9 @@ export function StudioProvider({children}:{children:React.ReactNode}){
      }
      if(!manifestResponse.ok||!healthResponse.ok)throw new Error('Studio unavailable');
      const health:unknown=await healthResponse.json();
-     const manifest=parseStudioManifest(await manifestResponse.json(),kitPackage.version);
+     // Local dev runs against the live builder, which may lag the repo kit;
+     // development allows that kitVersion drift. Production stays strict.
+     const manifest=parseStudioManifest(await manifestResponse.json(),kitPackage.version,{allowKitVersionDrift:process.env.NODE_ENV==='development'});
      if(abort.signal.aborted)return;
      const active=await loadStudio(container,manifest,{mode:'embedded',seedId:'projects',prompt:draft.current});
      if(abort.signal.aborted){unloadStudio(container);return}

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/studio-proxy.mjs & proxy_pid=$!; next dev; status=$?; kill $proxy_pid 2>/dev/null; exit $status",
     "lint": "eslint .",
     "build": "next build",
     "typecheck": "tsc --noEmit",

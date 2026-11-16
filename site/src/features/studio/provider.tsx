@@ -28,6 +28,12 @@ export function StudioProvider({children}:{children:React.ReactNode}){
    for(let attempt=0;attempt<3&&!abort.signal.aborted;attempt++){
     try{
      const [manifestResponse,healthResponse]=await Promise.all([fetch('/api/studio-manifest',{signal:abort.signal}),fetch('/api/health',{signal:abort.signal})]);
+     if(manifestResponse.status===404&&healthResponse.status===404){
+      // No studio in this environment (local dev, or a deployment without
+      // the Worker). That is the designed "being connected" state — the
+      // curated example is the experience, not a connection error.
+      return;
+     }
      if(!manifestResponse.ok||!healthResponse.ok)throw new Error('Studio unavailable');
      const health:unknown=await healthResponse.json();
      const manifest=parseStudioManifest(await manifestResponse.json(),kitPackage.version);

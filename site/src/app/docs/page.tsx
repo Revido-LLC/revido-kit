@@ -1,7 +1,8 @@
-import {Card, Link} from '@revido-llc/kit';
+import {Card, Icon, Link} from '@revido-llc/kit';
+import {ArrowLeft, ArrowUpRight} from 'lucide-react';
 export default function Docs() {
   return <main className="document">
-    <Link href="/" className="document-back">← Revido Kit</Link>
+    <Link href="/" className="document-back"><Icon as={ArrowLeft} size="sm" /> Revido Kit</Link>
     <div className="document-head"><span>GETTING STARTED</span><h1>Make it yours.</h1><p>Revido Kit brings together React components, design tokens, and themes.</p></div>
     <Card className="doc-panel">
       <h2>Before you start</h2>
@@ -25,10 +26,10 @@ export default function Docs() {
       <h2>4. Use a component</h2>
       <pre><code>{`import { Button } from "@revido-llc/kit";\n\n<Button onPress={() => saveChanges()}>Save changes</Button>`}</code></pre>
       <p>Use labels for form fields and accessible names for icon-only controls. Each component reference includes its documented keyboard behavior and usage guidance where available.</p>
-      <Link href="/components" className="text-link">Browse components ↗</Link>
+      <Link href="/components">Browse components <Icon as={ArrowUpRight} size="sm" /></Link>
       <h2>Compose a page</h2>
       <p>The page composer uses Kit components and synthetic sample data. The preview is a front-end starting point; connecting it to a production backend is separate work.</p>
-      <Link href="/build" className="text-link">Explore the composer ↗</Link>
+      <Link href="/build">Explore the composer <Icon as={ArrowUpRight} size="sm" /></Link>
     </Card>
   </main>;
 }

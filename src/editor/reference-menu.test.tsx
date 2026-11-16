@@ -69,4 +69,18 @@ describe("ReferenceMenu", () => {
     render(<ReferenceMenu state={{ ...state, trigger: "@", label: "People and records" }} optionPrefix="reference" />);
     expect(screen.getByRole("group", { name: "People" })).toBeInTheDocument();
   });
+  it("shows a retry mark and keyboard focus treatment on a failed search row", () => {
+    const state = menu([]);
+    render(<ReferenceMenu state={{ ...state, trigger: "@", items: [{ id: "__error", label: "Couldn't search. Try again." }] }} optionPrefix="reference" />);
+    const row = screen.getByRole("option", { name: "Couldn't search. Try again." });
+    expect(row).toHaveTextContent("↻ Couldn't search. Try again.");
+    expect(row).toHaveClass("focus-visible:ring-3");
+  });
+  it("hides the pinned tip in short mode so a result row has the available height", () => {
+    const state = menu([{ id: "person", label: "People", loading: false, items: [{ id: "person:1", label: "Admin User" }] }]);
+    render(<ReferenceMenu state={{ ...state, trigger: "@", label: "People and records", query: "", filters: [{ id: "people", label: "People", sourceIds: ["person"] }] }} optionPrefix="reference" placement="top" />);
+    expect(screen.getByRole("option", { name: "Admin User" })).toBeInTheDocument();
+    expect(screen.getByLabelText("People and records", { selector: '[data-slot="editor-suggestion-menu"]' })).toHaveAttribute("data-short", "true");
+    expect(screen.queryByText(/Tip: type/)).toBeNull();
+  });
 });

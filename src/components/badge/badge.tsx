@@ -1,6 +1,7 @@
 import { cva } from "class-variance-authority";
 import type { HTMLAttributes, Ref } from "react";
 import { cn } from "../../lib/cn";
+import { labelSize, type LabelSize } from "../../lib/label-styles";
 
 export const BADGE_TONES = ["neutral", "primary", "success", "warning", "danger", "info"] as const;
 export type BadgeTone = (typeof BADGE_TONES)[number];
@@ -8,7 +9,7 @@ export type BadgeTone = (typeof BADGE_TONES)[number];
 export const BADGE_VARIANTS = ["soft", "outline", "dot"] as const;
 export type BadgeVariant = (typeof BADGE_VARIANTS)[number];
 
-export type BadgeSize = "sm" | "md";
+export type BadgeSize = LabelSize;
 
 const SOFT: Record<BadgeTone, string> = {
   neutral: "bg-badge-neutral text-foreground-secondary",
@@ -48,8 +49,8 @@ const badgeBase = cva(
   {
     variants: {
       size: {
-        sm: "h-(--size-step-5) px-1.5 text-2xs",
-        md: "h-(--size-step-6) px-2 text-xs",
+        sm: labelSize.sm,
+        md: labelSize.md,
       },
     },
     defaultVariants: { size: "md" },

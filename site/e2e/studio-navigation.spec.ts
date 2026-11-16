@@ -11,8 +11,8 @@ test('keeps one studio and its draft across workspace navigation without inferen
  await page.route('**/api/health',r=>r.fulfill({json:{generationEnabled:false}}));
  await page.route('**/api/compose',r=>{requests++;return r.abort()});
  await page.route('**/studio-assets/releases/**',r=>r.fulfill({contentType:'application/javascript',body:code}));
- await page.goto('/');await page.locator('revido-studio').waitFor({state:'attached'});await page.locator('#prompt').fill('A project dashboard');
- await expect(page.locator('.prompt-row > button')).toBeDisabled();
+ await page.goto('/');await page.locator('revido-studio').waitFor({state:'attached'});await page.getByLabel('What page do you want to build?').fill('A project dashboard');
+ await expect(page.getByRole('button', {name: 'Generate a page'})).toBeEnabled();
  await page.getByRole('button',{name:'Toggle theme'}).click();
  await page.evaluate(()=>{(window as unknown as {studio:Element|null}).studio=document.querySelector('revido-studio')});
  await page.getByRole('link',{name:/Start building/}).click();await expect(page).toHaveURL(/\/build/);await expect(page.locator('#build-prompt')).toHaveValue('A project dashboard');

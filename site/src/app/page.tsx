@@ -43,6 +43,10 @@ function TaskList() {
 
 export default function Home() {
   const {mounted:studioReady,generationAvailable,prompt,error:studioError,setPrompt:updatePrompt,submit}=useStudio();
+  // The composer CTA stays enabled. When generation is not wired in this
+  // environment (local dev), pressing it scrolls to the curated example
+  // instead of no-op’ing into a fake composer call.
+  const pressGenerate=()=>{if(generationAvailable){submit();return}document.getElementById('curated-example')?.scrollIntoView({behavior:'smooth',block:'start'})};
   const [mode,setMode]=useState<'desktop'|'mobile'>('desktop');
   const [hydrated,setHydrated]=useState(false);
   useEffect(()=>setHydrated(true),[]);
@@ -55,12 +59,12 @@ export default function Home() {
     </div>
     <Card className="composer" padding="md">
       <TextField multiline label="What page do you want to build?" value={prompt} onChange={updatePrompt} placeholder="A client dashboard with project progress, invoices, and recent activity" />
-      <div className="composer-foot"><span>Try an example</span>{examples.map(item=><Button key={item} variant="outline" size="xs" onPress={()=>updatePrompt(`Create a ${item.toLowerCase()}`)}>{item}</Button>)}<Button className="composer-submit" size="lg" disabled={!generationAvailable} onPress={submit} title={generationAvailable ? undefined : 'The page composer is being connected'}>{positioning.submit} <Icon as={ArrowUpRight} size="sm" /></Button></div>
+      <div className="composer-foot"><span>Try an example</span>{examples.map(item=><Button key={item} variant="outline" size="xs" onPress={()=>updatePrompt(`Create a ${item.toLowerCase()}`)}>{item}</Button>)}<Button className="composer-submit" size="lg" onPress={pressGenerate} title={generationAvailable ? undefined : 'Page generation is being connected'}>{positioning.submit} <Icon as={ArrowUpRight} size="sm" /></Button></div>
       {studioError && <InlineStatus tone="danger" role="alert">{studioError}</InlineStatus>}
       {!generationAvailable && !studioError && <InlineStatus tone="info">Page generation is being connected. Explore the curated example below.</InlineStatus>}
     </Card>
     <StudioSlot mode="embedded"/>
-    <div className="stage" hidden={studioReady}>
+    <div className="stage" id="curated-example" hidden={studioReady}>
       <div className="stage-top"><div><span className="live-dot"/> Curated example <span className="stage-sub">· &nbsp; Project dashboard</span></div><div className={styles.previewControls}>
         <SegmentedControl aria-label="Preview size" size="sm" iconOnly value={mode} onChange={setMode} options={previewOptions}/><span className="stage-sub">Sample data</span>
       </div></div>

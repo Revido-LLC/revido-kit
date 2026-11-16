@@ -71,5 +71,5 @@ test('composer controls retain Kit form and action styling', async ({page})=>{
   await expect(prompt).toHaveCSS('border-top-width','1px');
   const button=page.getByRole('button',{name:'Generate a page'});
   await expect(button).toHaveCSS('border-radius','9999px');
-  await expect(button).toBeDisabled();
+  await expect(button).toBeEnabled();
 });

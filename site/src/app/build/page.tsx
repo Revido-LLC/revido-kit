@@ -1,5 +1,6 @@
 'use client';
 
+import {useState} from 'react';
 import {ArrowRight, LayoutDashboard, Sparkles, WandSparkles} from 'lucide-react';
 import {Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Icon, Label, Link, Textarea} from '@revido-llc/kit';
 import {StudioSlot, useStudio} from '../../features/studio/provider';
@@ -13,6 +14,7 @@ const examples = [
 
 export default function Build() {
   const {mounted, generationAvailable, prompt, setPrompt, submit, error} = useStudio();
+  const [noted, setNoted] = useState(false);
   return <main className={styles.workspace}>
     <div className={styles.heading}>
       <div>
@@ -34,9 +36,9 @@ export default function Build() {
           <CardContent className={styles.form}>
             <Label htmlFor="build-prompt">What page do you want to build?</Label>
             <Textarea id="build-prompt" value={prompt} onChange={event => setPrompt(event.target.value)} placeholder="A dashboard to track projects, deadlines and tasks…" rows={6} />
-            <div className={styles.actionRow}><Button onPress={submit} disabled={!generationAvailable}>Generate a page <Icon as={ArrowRight} size="sm" /></Button></div>
+            <div className={styles.actionRow}><Button onPress={generationAvailable ? submit : () => setNoted(true)}>Generate a page <Icon as={ArrowRight} size="sm" /></Button></div>
             {error && <p role="alert" className={styles.error}>{error}</p>}
-            {!generationAvailable && !error && <p role="status" className={styles.muted}>Page generation is being connected.</p>}
+            {!generationAvailable && !error && <p role="status" className={styles.muted}>{noted ? <>Still connecting. In the meantime, <Link href="/examples">explore the curated examples</Link>.</> : 'Page generation is being connected.'}</p>}
           </CardContent>
         </Card>
 

@@ -10,7 +10,10 @@ test('recovers when the studio manifest is temporarily unavailable',async({page}
  await page.route('**/api/health',route=>route.fulfill({json:{generationEnabled:true}}));
  await page.route('**/studio-assets/releases/**',route=>route.fulfill({contentType:'application/javascript',body:code}));
  await page.goto('/build');
- await expect(page.getByRole('button',{name:'Generate a page'})).toBeEnabled({timeout:8000});
+ // Wait for the studio to actually mount (the slot unhides), not for the button,
+ // which is always enabled.
+ await page.waitForFunction(() => !document.querySelector('[data-studio-mode="workspace"]')?.hasAttribute('hidden'), undefined, {timeout:8000});
+ await expect(page.getByRole('button',{name:'Generate a page'})).toBeEnabled();
  expect(manifests).toBeGreaterThan(2);
 });
 test('explains a persistent connection failure without consuming a generation',async({page})=>{
@@ -20,7 +23,7 @@ test('explains a persistent connection failure without consuming a generation',a
  await page.route('**/api/compose',route=>{compose++;return route.abort()});
  await page.goto('/build');
  await expect(page.getByRole('alert').filter({hasText:'could not connect'})).toContainText('could not connect',{timeout:8000});
- await expect(page.getByRole('button',{name:'Generate a page'})).toBeDisabled();
+ await expect(page.getByRole('button',{name:'Generate a page'})).toBeEnabled();
  expect(compose).toBe(0);
 });
 test('retries when the studio health check fails after the site health check',async({page})=>{
@@ -31,7 +34,8 @@ test('retries when the studio health check fails after the site health check',as
  await page.route('**/api/health',route=>route.fulfill({json:{generationEnabled:true}}));
  await page.route('**/studio-assets/releases/**',route=>route.fulfill({contentType:'application/javascript',body:code}));
  await page.goto('/build');
- await expect(page.getByRole('button',{name:'Generate a page'})).toBeEnabled({timeout:8000});
+ await page.waitForFunction(() => !document.querySelector('[data-studio-mode="workspace"]')?.hasAttribute('hidden'), undefined, {timeout:8000});
+ await expect(page.getByRole('button',{name:'Generate a page'})).toBeEnabled();
  mounts=await page.evaluate(()=>(window as unknown as {__studioMounts:number}).__studioMounts);
  expect(mounts).toBe(2);
 });

@@ -67,9 +67,13 @@ test('Kit table keeps its semantic surface and readable headers in both themes',
 
 test('composer controls retain Kit form and action styling', async ({page})=>{
   await page.goto('/');
+  // The composer is a single input box: chrome lives on the card, the field itself is borderless.
+  const composer=page.locator('.composer');
+  await expect(composer).toHaveCSS('border-top-width','1px');
   const prompt=page.getByLabel('What page do you want to build?');
-  await expect(prompt).toHaveCSS('border-top-width','1px');
+  await expect(prompt).toHaveCSS('border-top-width','0px');
+  await expect(page.getByRole('button',{name:'Brand guide'})).toBeVisible();
   const button=page.getByRole('button',{name:'Generate a page'});
   await expect(button).toHaveCSS('border-radius','9999px');
-  await expect(button).toBeDisabled();
+  await expect(button).toBeEnabled();
 });

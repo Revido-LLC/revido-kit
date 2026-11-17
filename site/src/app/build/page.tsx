@@ -1,8 +1,10 @@
 'use client';
 
-import {ArrowRight, LayoutDashboard, Sparkles, WandSparkles} from 'lucide-react';
+import {useState} from 'react';
+import {ArrowRight, LayoutDashboard, Sparkles, SwatchBook, WandSparkles} from 'lucide-react';
 import {Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Icon, Label, Link, Textarea} from '@revido-llc/kit';
 import {StudioSlot, useStudio} from '../../features/studio/provider';
+import {BrandGuideDialog} from '../../features/brand/brand-guide';
 import styles from './workspace.module.css';
 
 const examples = [
@@ -12,7 +14,9 @@ const examples = [
 ];
 
 export default function Build() {
-  const {mounted, generationAvailable, prompt, setPrompt, submit, error} = useStudio();
+  const {mounted, generationAvailable, prompt, setPrompt, submit, error, brand, setBrand} = useStudio();
+  const [noted, setNoted] = useState(false);
+  const [brandOpen,setBrandOpen]=useState(false);
   return <main className={styles.workspace}>
     <div className={styles.heading}>
       <div>
@@ -34,9 +38,10 @@ export default function Build() {
           <CardContent className={styles.form}>
             <Label htmlFor="build-prompt">What page do you want to build?</Label>
             <Textarea id="build-prompt" value={prompt} onChange={event => setPrompt(event.target.value)} placeholder="A dashboard to track projects, deadlines and tasks…" rows={6} />
-            <div className={styles.actionRow}><Button onPress={submit} disabled={!generationAvailable}>Generate a page <Icon as={ArrowRight} size="sm" /></Button></div>
+            <div className={styles.actionRow}><Button variant="outline" size="sm" onPress={() => setBrandOpen(true)} title="Brand guide"><Icon as={SwatchBook} size="sm" />{brand?.name ?? 'Brand guide'}</Button><Button onPress={generationAvailable ? submit : () => setNoted(true)}>Generate a page <Icon as={ArrowRight} size="sm" /></Button></div>
             {error && <p role="alert" className={styles.error}>{error}</p>}
-            {!generationAvailable && !error && <p role="status" className={styles.muted}>Page generation is being connected.</p>}
+            <BrandGuideDialog isOpen={brandOpen} onOpenChange={setBrandOpen} value={brand} onChange={setBrand} />
+            {!generationAvailable && !error && <p role="status" className={styles.muted}>{noted ? <>Still connecting. In the meantime, <Link href="/examples">explore the curated examples</Link>.</> : 'Page generation is being connected.'}</p>}
           </CardContent>
         </Card>
 

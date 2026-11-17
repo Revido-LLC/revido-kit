@@ -2,11 +2,12 @@
 
 import {useEffect, useState} from 'react';
 import {
-  Avatar, Badge, Button, DataTable, Icon, Label, Link, SegmentedControl, StatCard,
-  Tab, TabList, TabPanel, Tabs, Textarea, createDataTableColumnHelper,
+  Avatar, Badge, Button, Card, DataTable, Icon, InlineStatus, Link, SegmentedControl, StatCard,
+  Tab, TabList, TabPanel, Tabs, TextField, createDataTableColumnHelper,
 } from '@revido-llc/kit';
-import {ArrowUpRight, ChevronDown, CircleDashed, LayoutGrid, ListTodo, Monitor, Settings, Smartphone, Users} from 'lucide-react';
+import {ArrowUpRight, ChevronDown, CircleDashed, LayoutGrid, ListTodo, Monitor, Settings, Smartphone, SwatchBook, Users} from 'lucide-react';
 import {StudioSlot, useStudio} from '../features/studio/provider';
+import {BrandGuideDialog} from '../features/brand/brand-guide';
 import {positioning} from '../features/home/positioning';
 import styles from './home.module.css';
 
@@ -42,7 +43,12 @@ function TaskList() {
 }
 
 export default function Home() {
-  const {mounted:studioReady,generationAvailable,prompt,error:studioError,setPrompt:updatePrompt,submit}=useStudio();
+  const {mounted:studioReady,generationAvailable,prompt,error:studioError,setPrompt:updatePrompt,submit,brand,setBrand}=useStudio();
+  const [brandOpen,setBrandOpen]=useState(false);
+  // The composer CTA stays enabled. When generation is not wired in this
+  // environment (local dev), pressing it scrolls to the curated example
+  // instead of no-op’ing into a fake composer call.
+  const pressGenerate=()=>{if(generationAvailable){submit();return}document.getElementById('curated-example')?.scrollIntoView({behavior:'smooth',block:'start'})};
   const [mode,setMode]=useState<'desktop'|'mobile'>('desktop');
   const [hydrated,setHydrated]=useState(false);
   useEffect(()=>setHydrated(true),[]);
@@ -53,18 +59,21 @@ export default function Home() {
       <p>{positioning.description}</p>
       <Link href="/components">Explore components <Icon as={ArrowUpRight} size="sm" /></Link>
     </div>
-    <div className="composer">
-      <Label htmlFor="prompt" className={styles.promptLabel}>What page do you want to build?</Label>
-      <div className="prompt-row">
-        <Textarea id="prompt" value={prompt} onChange={event=>updatePrompt(event.target.value)} placeholder="A client dashboard with project progress, invoices, and recent activity"/>
-        <Button size="lg" disabled={!generationAvailable} onPress={submit} title={generationAvailable ? undefined : 'The page composer is being connected'}>{positioning.submit} <Icon as={ArrowUpRight} size="sm" /></Button>
+    <Card className="composer" padding="md">
+      <TextField multiline label="What page do you want to build?" value={prompt} onChange={updatePrompt} placeholder="A client dashboard with project progress, invoices, and recent activity" className="composer-field" inputClassName="composer-input" />
+      <div className="composer-foot">
+        <span>Try an example</span>{examples.map(item=><Button key={item} variant="outline" size="xs" onPress={()=>updatePrompt(`Create a ${item.toLowerCase()}`)}>{item}</Button>)}
+        <span className="composer-actions">
+          <Button variant="outline" size="sm" onPress={() => setBrandOpen(true)} title="Brand guide"><Icon as={SwatchBook} size="sm" />{brand?.name ?? 'Brand guide'}</Button>
+          <Button className="composer-submit" size="lg" onPress={pressGenerate} title={generationAvailable ? undefined : 'Page generation is being connected'}>{positioning.submit} <Icon as={ArrowUpRight} size="sm" /></Button>
+        </span>
       </div>
-      <div className="composer-foot"><span>Try an example</span>{examples.map(item=><Button key={item} variant="outline" size="xs" onPress={()=>updatePrompt(`Create a ${item.toLowerCase()}`)}>{item}</Button>)}</div>
-      {studioError && <p className="availability" role="alert">{studioError}</p>}
-      {!generationAvailable && <p className="availability">Page generation is being connected. Explore the curated example below.</p>}
-    </div>
+      {studioError && <InlineStatus tone="danger" role="alert">{studioError}</InlineStatus>}
+      {!generationAvailable && !studioError && <InlineStatus tone="info">Page generation is being connected. Explore the curated example below.</InlineStatus>}
+      <BrandGuideDialog isOpen={brandOpen} onOpenChange={setBrandOpen} value={brand} onChange={setBrand} />
+    </Card>
     <StudioSlot mode="embedded"/>
-    <div className="stage" hidden={studioReady}>
+    <div className="stage" id="curated-example" hidden={studioReady}>
       <div className="stage-top"><div><span className="live-dot"/> Curated example <span className="stage-sub">· &nbsp; Project dashboard</span></div><div className={styles.previewControls}>
         <SegmentedControl aria-label="Preview size" size="sm" iconOnly value={mode} onChange={setMode} options={previewOptions}/><span className="stage-sub">Sample data</span>
       </div></div>

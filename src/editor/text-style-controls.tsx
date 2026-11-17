@@ -45,10 +45,10 @@ export function TextStyleControls({ editor, isDisabled }: { editor: Editor; isDi
     editor.chain().focus().setTextStyle({ [key]: value === DEFAULT ? null : String(value) }).run();
   };
   return <>
-    <Select aria-label={t("Font")} size="compact" className="w-32" isDisabled={isDisabled} selectedKey={typeof style.fontFamily === "string" && style.fontFamily ? style.fontFamily : DEFAULT} items={options(style.fontFamily, FONT_FAMILY_PRESETS, t("Default"))} onSelectionChange={pick("fontFamily")} />
-    <Select aria-label={t("Font size")} size="compact" className="w-20" isDisabled={isDisabled} selectedKey={typeof style.fontSize === "string" && style.fontSize ? style.fontSize : DEFAULT} items={options(style.fontSize, FONT_SIZE_PRESETS, t("Default"))} onSelectionChange={pick("fontSize")} />
+    <Select aria-label={t("Font")} size="compact" className="w-(--size-step-32)" isDisabled={isDisabled} selectedKey={typeof style.fontFamily === "string" && style.fontFamily ? style.fontFamily : DEFAULT} items={options(style.fontFamily, FONT_FAMILY_PRESETS, t("Default"))} onSelectionChange={pick("fontFamily")} />
+    <Select aria-label={t("Font size")} size="compact" className="w-(--size-step-20)" isDisabled={isDisabled} selectedKey={typeof style.fontSize === "string" && style.fontSize ? style.fontSize : DEFAULT} items={options(style.fontSize, FONT_SIZE_PRESETS, t("Default"))} onSelectionChange={pick("fontSize")} />
     {/* Picking keeps the picker open (dragging sends many values); focus returns to the text when it closes. */}
-    <ColorPicker aria-label={t("Text color")} className="size-7" isDisabled={isDisabled} onOpenChange={onOpenChange} value={hex(style.color, "#000000")} onChange={pickColor("color")} />
-    <ColorPicker aria-label={t("Highlight color")} className="size-7" isDisabled={isDisabled} onOpenChange={onOpenChange} value={hex(style.backgroundColor, "#FFFFFF")} onChange={pickColor("backgroundColor")} />
+    <ColorPicker aria-label={t("Text color")} className="size-(--size-step-7)" isDisabled={isDisabled} onOpenChange={onOpenChange} value={hex(style.color, "#000000")} onChange={pickColor("color")} />
+    <ColorPicker aria-label={t("Highlight color")} className="size-(--size-step-7)" isDisabled={isDisabled} onOpenChange={onOpenChange} value={hex(style.backgroundColor, "#FFFFFF")} onChange={pickColor("backgroundColor")} />
   </>;
 }

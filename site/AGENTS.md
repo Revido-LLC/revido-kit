@@ -7,3 +7,44 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Kit spacing
+
+For Kit components and example render code, space siblings with a flex/grid
+`gap-*`. Use container padding for region insets. Do not use margin utilities or
+`space-x-*` / `space-y-*`. Only the marked `PageEdge` and `KanbanBoard` edge
+breakouts use negative margins because padding cannot widen a child.
+
+## Kit layers
+
+Use only named Kit layers: `z-raised`, `z-sticky`, `z-sticky-header`,
+`z-sticky-corner`, `z-popover`, `z-overlay`, `z-modal`, `z-toast`, and
+`z-tooltip`. Modal backdrops use the overlay layer; modal panels use the
+modal layer. Floating children portal into their parent panel. Numeric `z-*`
+and inline numeric `zIndex` are forbidden in components and examples.
+
+## Kit direction
+
+Use logical `ps`/`pe`, `ms`/`me`, `start-*`/`end-*`, `border-s`/`border-e`,
+`rounded-s`/`rounded-e`, `text-start`/`text-end`, and `scroll-ps`/`scroll-pe`.
+Inline styles use `insetInlineStart`/`insetInlineEnd`. Physical left/right
+belongs only to physical coordinates such as chart axes and named screen
+edges; put `// direction-exception: <reason>` immediately before each use.
+Render representative components under `dir="rtl"` when changing layout.
+
+## Kit positioning
+
+Align with flex/grid and gaps instead of small `top`/`start` offsets or
+translation nudges. Absolute positioning is for true overlays only: badges,
+focus rings, scroll fades, drag handles and similar layers. Put an adjacent
+`// position-exception: <reason>` before each overlay class string. Run
+`src/position.test.ts` after positioning changes.
+
+## Kit sizing
+
+Parent layouts choose each component's outer width, height, size limits and
+position. A component root may shrink with `min-w-0`/`min-h-0`; inner content
+can grow or use Kit size tokens (`--size-control`, `--size-step-*`). Put readable measure caps on content, except
+for a reading surface itself. Use token mapped `size` props on Popover, Menu,
+Dialog, Sheet and Peek. Raw overlay widths are forbidden. Run
+`src/size.test.tsx` after size changes.

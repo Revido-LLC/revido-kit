@@ -30,6 +30,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Variants",
+      description: "Shows variants with Link. Use it for navigation inside text, tables and metadata.",
       render: () => (
         <p className="text-body text-foreground">
           Assigned to <Link href="/team/ana">Ana</Link> in{" "}

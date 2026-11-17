@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "record-property-bar-end",
+  "type": "registry:ui",
+  "title": "RecordPropertyBarEnd",
+  "description": "Inline property-bar group for progress or a compact summary, immediately after the chips.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "peek",
+    "editable-title",
+    "property-select",
+    "disclosure",
+    "progress-pill"
+  ],
+  "files": [
+    {
+      "path": "components/record-property-bar-end.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-property-bar-end\nimport { RecordPropertyBarEnd, RecordDrawer, RecordSection, RecordDecisionBar, RecordCommentStream, RecordFooter } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer isOpen={false} recordType=\"draft\" title=\"Draft proposal\"><RecordSection title=\"Details\">Ready for review.</RecordSection><RecordPropertyBarEnd>3 points</RecordPropertyBarEnd><RecordDecisionBar tone=\"info\" message=\"Ready for review\" /><RecordCommentStream items={[]} composer=\"Write a comment\" /><RecordFooter primary={{ label: \"Save\" }} /></RecordDrawer>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "stable",
+    "docs": "/design/components/record-property-bar-end",
+    "import": "import { RecordPropertyBarEnd } from \"@revido-llc/kit\";"
+  }
+}

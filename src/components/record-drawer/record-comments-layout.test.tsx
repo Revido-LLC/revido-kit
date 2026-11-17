@@ -186,7 +186,7 @@ describe("RecordCommentStream activity presentation", () => {
     const time = event.querySelector("time");
     expect(time).toHaveClass("text-foreground-tertiary");
     expect(time?.parentElement).toBe(event);
-    expect(event.querySelector('[data-slot="timeline-marker"]')).toHaveClass("size-5");
+    expect(event.querySelector('[data-slot="timeline-marker"]')).toHaveClass("size-(--size-step-5)");
     expect(time).toHaveAttribute("dateTime", "2026-10-12T12:00:00Z");
     expect(time?.getAttribute("title")).toMatch(/2026/);
   });

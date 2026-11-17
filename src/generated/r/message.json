@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message",
+  "type": "registry:ui",
+  "title": "Message",
+  "description": "A conversation turn with text, sent file cards, and time and actions floating at its bottom edge.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "conversation",
+    "attachment-card",
+    "prose",
+    "typing-indicator",
+    "work-steps",
+    "avatar"
+  ],
+  "files": [
+    {
+      "path": "components/message.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message\nimport { Message } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" attachments={message.attachments} onOpenAttachment={setPreviewItem}><p>Summarise the report and notes.</p></Message>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/message",
+    "import": "import { Message } from \"@revido-llc/kit\";"
+  }
+}

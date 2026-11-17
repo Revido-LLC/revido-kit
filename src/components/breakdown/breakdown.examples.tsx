@@ -9,6 +9,7 @@ const usd = { style: "currency", currency: "USD" } as const;
 /** Live examples and documentation metadata for Breakdown. */
 export const { meta, examples } = defineExamples({
   component: "Breakdown",
+  keyboard: ["The calculation is read in document order and adds no focus stop; embedded controls retain their own keyboard behavior."],
   category: "data-display",
   status: "beta",
   description: "How a number is produced: labelled lines with + − × ÷ operators, optional source details and a result under a rule.",
@@ -23,6 +24,7 @@ export const { meta, examples } = defineExamples({
 }, [
   {
     name: "Operators and result",
+    description: "Shows operators and result with Breakdown. Use it for totals that people must be able to check: invoices, proposals, statements.",
     render: () => <Breakdown aria-label="Monthly calculation" lines={[
       { id: "done", label: "Delivered", value: <Amount value={92} unit="pts" /> },
       { id: "goal", label: "Monthly goal", operator: "minus", value: <Amount value={110} unit="pts" />, detail: "22 working days × 5" },
@@ -32,6 +34,7 @@ export const { meta, examples } = defineExamples({
   },
   {
     name: "Multiplication chain with subtotals",
+    description: "Shows multiplication chain with subtotals with Breakdown. Use it for totals that people must be able to check: invoices, proposals, statements.",
     render: () => <Breakdown aria-label="Payment" subtotalAfter={["rate"]} lines={[
       { id: "qty", label: "Payable quantity", value: <Amount value={40} /> },
       { id: "rate", label: "Rate", operator: "times", value: <Amount value={10.5} format={usd} /> },
@@ -42,6 +45,7 @@ export const { meta, examples } = defineExamples({
   },
   {
     name: "Nested and muted lines",
+    description: "Shows nested and muted lines with Breakdown. Use it for totals that people must be able to check: invoices, proposals, statements.",
     render: () => <Breakdown aria-label="Working days" lines={[
       { id: "days", label: "Working days", value: <Amount value={22} /> },
       { id: "off", label: "Days off", operator: "minus", level: 1, value: <Amount value={2} />, detail: "Public holiday and one leave day" },
@@ -52,7 +56,8 @@ export const { meta, examples } = defineExamples({
   },
   {
     name: "Compact",
-    render: () => <div className="w-64"><Breakdown aria-label="Order total" density="compact" lines={[
+    description: "Shows compact with Breakdown. Use it for totals that people must be able to check: invoices, proposals, statements.",
+    render: () => <div className="w-(--size-step-64)"><Breakdown aria-label="Order total" density="compact" lines={[
       { id: "sub", label: "Subtotal", value: <Amount value={120} format={usd} /> },
       { id: "disc", label: "Discount", operator: "minus", value: <Amount value={20} format={usd} /> },
     ]} result={{ id: "total", label: "Total", value: <Amount value={100} format={usd} /> }} /></div>,

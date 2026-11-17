@@ -23,7 +23,7 @@ export interface ChatReactionPickerProps extends Omit<PopoverProps, "children" |
 /** Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consumer owns reaction persistence. */
 export function ChatReactionPicker({ value, onChange, emojis = ["👍", "❤️", "😂", "😮", "😢", "🙏"], emojiList = chatEmoji, className, "aria-label": label, ...props }: ChatReactionPickerProps) {
   const t = useKitMessages();
-  return <Popover {...props} aria-label={label ?? t("Choose a reaction")} className={cn("max-w-full overflow-y-auto p-2", className)}><ReactionOptions value={value} onChange={onChange} emojis={emojis} emojiList={emojiList} /></Popover>;
+  return <Popover {...props} size={props.size ?? "compact"} aria-label={label ?? t("Choose a reaction")} className={cn("overflow-y-auto p-2", className)}><ReactionOptions value={value} onChange={onChange} emojis={emojis} emojiList={emojiList} /></Popover>;
 }
 function ReactionOptions({ value, onChange, emojis, emojiList }: Pick<ChatReactionPickerProps, "value" | "onChange"> & { emojis: readonly string[]; emojiList: readonly ChatEmoji[] }) {
   const t = useKitMessages();
@@ -36,18 +36,18 @@ function ReactionOptions({ value, onChange, emojis, emojiList }: Pick<ChatReacti
   };
   const pick = (emoji: string) => <Button key={emoji} variant="ghost" size="icon" aria-label={t("React with {emoji}", { emoji: `${name(emoji)} ${emoji}` })} aria-pressed={value === emoji} onPress={() => onChange(value === emoji ? null : emoji)} className={cn("shrink-0 text-lg", value === emoji && "bg-primary-subtle ring-2 ring-primary")}><span aria-hidden>{emoji}</span></Button>;
   const filtered = emojiList.filter((item) => `${item.emoji} ${item.en} ${item.nl}`.toLocaleLowerCase(locale).includes(search));
-  return <div data-slot="chat-reaction-picker" className="w-68 max-w-full">
+  return <div data-slot="chat-reaction-picker" className="min-w-0">
     <div role="group" aria-label={t("Quick reactions")} className="flex flex-wrap items-center gap-1">
       {[...new Set(emojis)].map(pick)}
       <PopoverTrigger>
         <Button variant="ghost" size="icon" aria-label={t("More emoji")}><Icon as={Plus} /></Button>
-        <Popover aria-label={t("Emoji results")} placement="bottom end" className="max-w-full overflow-y-auto p-2">
-          <div className="w-68 max-w-full space-y-2">
+        <Popover aria-label={t("Emoji results")} placement="bottom end" size="compact" className="overflow-y-auto p-2">
+          <div className="flex min-w-0 flex-col gap-2">
             <Input aria-label={t("Search emoji")} placeholder={t("Search emoji")} value={query} onChange={(event) => setQuery(event.target.value)} />
-            <div role="group" aria-label={t("Emoji results")} className="grid max-h-48 grid-cols-7 gap-1 overflow-y-auto">
+            <div role="group" aria-label={t("Emoji results")} className="grid max-h-(--size-step-48) grid-cols-7 gap-1 overflow-y-auto">
               {filtered.map((entry) => pick(entry.emoji))}
             </div>
-            {!filtered.length ? <p role="status" className="m-0 p-2 text-xs text-foreground-secondary">{t("No emoji found")}</p> : null}
+            {!filtered.length ? <p role="status" className="p-2 text-xs text-foreground-secondary">{t("No emoji found")}</p> : null}
           </div>
         </Popover>
       </PopoverTrigger>

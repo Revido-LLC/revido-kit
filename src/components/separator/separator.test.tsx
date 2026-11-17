@@ -20,6 +20,6 @@ describe("Separator", () => {
     render(<Separator orientation="vertical" />);
     const el = screen.getByRole("separator");
     expect(el.getAttribute("aria-orientation")).toBe("vertical");
-    expect(el.className).toContain("border-l");
+    expect(el.className).toContain("border-s");
   });
 });

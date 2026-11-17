@@ -47,7 +47,7 @@ export function FixedToolbar({ editor, profile, isDisabled, onLink }: { editor: 
     { name: t("Redo"), icon: Redo, run: () => editor.chain().focus().redo().run(), disabled: !editor.can().redo() },
     { name: t("Clear formatting"), icon: RemoveFormatting, run: () => editor.chain().focus().unsetAllMarks().clearNodes().updateAttributes("paragraph", { textAlign: null }).run() },
   ];
-  return <Toolbar aria-label={t("Editor formatting")} data-slot="editor-toolbar" className="mb-2 flex-wrap border-b border-border-subtle pb-2">
+  return <Toolbar aria-label={t("Editor formatting")} data-slot="editor-toolbar" className="flex-wrap border-b border-border-subtle pb-2">
     {/* Only a profile that lists textStyle (email) adds the controls; an editor without a profile keeps styles without them. */}
     {profile.allowedMarks?.includes("textStyle") ? <Suspense fallback={null}><TextStyleControls editor={editor} isDisabled={isDisabled} /></Suspense> : null}
     {controls.map((control) => <Tooltip key={control.name} content={control.name}><Button aria-label={control.name} aria-pressed={"active" in control ? control.active : undefined} disabled={isDisabled || ("disabled" in control && control.disabled)} variant="ghost" size="icon-sm" onPress={control.run}><control.icon aria-hidden /></Button></Tooltip>)}

@@ -33,6 +33,10 @@ Don't nest cards, and don't use one just to add a border around a list
 - Inside another card — flatten with a separator instead.
 - Dialog bodies — the dialog is already a surface.
 
+## Keyboard
+
+- Card is a non-focusable surface. When interactive, place a real link or button inside; Tab reaches it and Enter or Space activates it.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -40,15 +44,15 @@ Don't nest cards, and don't use one just to add a border around a list
 | `accent` | `{ color: string; width?: 2 \| 3; }` |  | Stored entity-identification edge. Width 2 or 3 uses the existing border scale. |
 | `colors` | `{ background: string; foreground: string; }` |  | Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens. |
 | `padding` | `"none" \| "sm" \| "md" \| "lg"` | `"none"` | Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class. |
-| `variant` | `"default" \| "interactive"` | `"default"` |  |
+| `variant` | `"default" \| "interactive"` | `"default"` | Surface interaction treatment; use interactive when the card contains or opens a link or button. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Anatomy
 
-Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card.
+Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card. Space content siblings with flex/grid gaps, then container padding; cards have no outer margins.
 
 ```tsx
 <Card className="w-full max-w-sm">
@@ -165,9 +169,9 @@ Only the preview banner uses the stored business fill and contrasting text. Ordi
 
 ## Tokens
 
-- `--card` — shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--card-foreground` — Text on cards. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--card-foreground` — Role: primary text on the raised card tier. Text on cards. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
 - `--shadow-card` — Card elevation. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark none)
 - `--radius-card` — Cards and panels. (0.5rem)
@@ -204,6 +208,7 @@ Only the preview banner uses the stored business fill and contrasting text. Ordi
           "type": "null"
         }
       ],
+      "description": "Surface interaction treatment; use interactive when the card contains or opens a link or button.",
       "default": "default"
     },
     "padding": {
@@ -266,7 +271,7 @@ Only the preview banner uses the stored business fill and contrasting text. Ordi
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

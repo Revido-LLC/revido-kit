@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 import type { Example, ExamplesMeta } from "../lib/examples";
 import * as alertDialogExamples from "../components/alert-dialog/alert-dialog.examples";
 import * as amountExamples from "../components/amount/amount.examples";
+import * as attachmentCardExamples from "../components/attachment/attachment-card.examples";
+import * as attachmentChipExamples from "../components/attachment/attachment.examples";
+import * as attachmentPreviewExamples from "../components/attachment/attachment-preview.examples";
 import * as authLayoutExamples from "../components/auth-layout/auth-layout.examples";
 import * as avatarExamples from "../components/avatar/avatar.examples";
 import * as badgeExamples from "../components/badge/badge.examples";
@@ -19,10 +22,14 @@ import * as chatReactionPickerExamples from "../components/chat/chat-reaction-pi
 import * as chatReplyPreviewExamples from "../components/chat/chat-reply-preview.examples";
 import * as chatThreadExamples from "../components/chat/chat.examples";
 import * as checkboxExamples from "../components/checkbox/checkbox.examples";
+import * as citationMarkerExamples from "../components/citation-marker/citation-marker.examples";
 import * as colorPickerExamples from "../components/color-picker/color-picker.examples";
 import * as comboBoxExamples from "../components/combobox/combobox.examples";
 import * as commandExamples from "../components/command/command.examples";
 import * as commandTriggerExamples from "../components/command/command-trigger.examples";
+import * as contextMeterExamples from "../components/context-meter/context-meter.examples";
+import * as conversationExamples from "../components/conversation/conversation.examples";
+import * as conversationEmptyExamples from "../components/conversation-empty/conversation-empty.examples";
 import * as countChipExamples from "../components/count-chip/count-chip.examples";
 import * as dataGridExamples from "../components/data-grid/data-grid.examples";
 import * as dataTableExamples from "../components/data-table/data-table.examples";
@@ -39,24 +46,32 @@ import * as fileDropZoneExamples from "../components/file-drop-zone/file-drop-zo
 import * as filePreviewExamples from "../components/file-preview/file-preview.examples";
 import * as filterBarExamples from "../components/filter-bar/filter-bar.examples";
 import * as groupedBarChartExamples from "../components/grouped-bar-chart/grouped-bar-chart.examples";
+import * as hoverCardExamples from "../components/hover-card/hover-card.examples";
 import * as iconExamples from "../components/icon/icon.examples";
 import * as inlineAddRowExamples from "../components/inline-add-row/inline-add-row.examples";
+import * as inlineRichTextExamples from "../components/inline-rich-text/inline-rich-text.examples";
 import * as inlineStatusExamples from "../components/inline-status/inline-status.examples";
 import * as inputExamples from "../components/input/input.examples";
 import * as kanbanBoardExamples from "../components/kanban/kanban.examples";
 import * as kbdExamples from "../components/kbd/kbd.examples";
+import * as kitProviderExamples from "../components/providers/kit-provider.examples";
 import * as labelExamples from "../components/label/label.examples";
+import * as launcherButtonExamples from "../components/launcher-button/launcher-button.examples";
 import * as linkExamples from "../components/link/link.examples";
 import * as listRowButtonExamples from "../components/list-view/list-row-button.examples";
 import * as listViewExamples from "../components/list-view/list-view.examples";
 import * as menuExamples from "../components/menu/menu.examples";
+import * as messageExamples from "../components/message/message.examples";
 import * as messagePreviewExamples from "../components/message-preview/message-preview.examples";
 import * as meterExamples from "../components/meter/meter.examples";
+import * as modelPickerExamples from "../components/model-picker/model-picker.examples";
 import * as multiComboBoxExamples from "../components/multi-combobox/multi-combobox.examples";
 import * as noticeExamples from "../components/notice/notice.examples";
 import * as numberFieldExamples from "../components/number-field/number-field.examples";
 import * as optionExamples from "../components/option/option.examples";
+import * as overlayHostExamples from "../components/providers/overlay-host.examples";
 import * as pageExamples from "../components/page/page.examples";
+import * as pageHeaderExamples from "../components/page/page-header.examples";
 import * as paginationExamples from "../components/pagination/pagination.examples";
 import * as peekExamples from "../components/peek/peek.examples";
 import * as popoverExamples from "../components/popover/popover.examples";
@@ -70,11 +85,16 @@ import * as propertyNumberExamples from "../components/property/property-number.
 import * as propertySelectExamples from "../components/property/property.examples";
 import * as propertyToggleExamples from "../components/property/property-toggle.examples";
 import * as propertyValueExamples from "../components/property/property-value.examples";
+import * as proseExamples from "../components/prose/prose.examples";
 import * as radioGroupExamples from "../components/radio-group/radio-group.examples";
+import * as recordChipExamples from "../components/records/record-chip.examples";
 import * as recordDrawerExamples from "../components/record-drawer/record-drawer.examples";
+import * as recordPreviewExamples from "../components/records/record-preview.examples";
+import * as recordRowExamples from "../components/records/records.examples";
 import * as recordSectionExamples from "../components/record-drawer/record-section.examples";
 import * as resizableGroupExamples from "../components/resizable/resizable.examples";
 import * as responsivePanelExamples from "../components/responsive-panel/responsive-panel.examples";
+import * as revealExamples from "../components/reveal/reveal.examples";
 import * as reviewRowExamples from "../components/review-row/review-row.examples";
 import * as searchFieldExamples from "../components/search-field/search-field.examples";
 import * as segmentedControlExamples from "../components/segmented-control/segmented-control.examples";
@@ -84,6 +104,7 @@ import * as sheetExamples from "../components/sheet/sheet.examples";
 import * as sidebarExamples from "../components/sidebar/sidebar.examples";
 import * as skeletonExamples from "../components/skeleton/skeleton.examples";
 import * as sliderExamples from "../components/slider/slider.examples";
+import * as slotExamples from "../components/providers/slot.examples";
 import * as sortMenuExamples from "../components/sort-menu/sort-menu.examples";
 import * as spinnerExamples from "../components/spinner/spinner.examples";
 import * as splitButtonExamples from "../components/split-button/split-button.examples";
@@ -92,15 +113,19 @@ import * as statCardExamples from "../components/stat-card/stat-card.examples";
 import * as statGroupExamples from "../components/stat-group/stat-group.examples";
 import * as statusIconExamples from "../components/status-icon/status-icon.examples";
 import * as switchExamples from "../components/switch/switch.examples";
+import * as tableExamples from "../components/table/table.examples";
 import * as tabsExamples from "../components/tabs/tabs.examples";
 import * as textareaExamples from "../components/textarea/textarea.examples";
+import * as tierStepperExamples from "../components/tier-stepper/tier-stepper.examples";
 import * as timelineExamples from "../components/timeline/timeline.examples";
 import * as toasterExamples from "../components/toast/toast.examples";
 import * as toolbarExamples from "../components/toolbar/toolbar.examples";
 import * as tooltipExamples from "../components/tooltip/tooltip.examples";
 import * as topProgressBarExamples from "../components/top-progress-bar/top-progress-bar.examples";
+import * as typingIndicatorExamples from "../components/typing-indicator/typing-indicator.examples";
 import * as viewToolbarExamples from "../components/view-toolbar/view-toolbar.examples";
 import * as workItemRowExamples from "../components/work-item/work-item.examples";
+import * as workStepsExamples from "../components/work-steps/work-steps.examples";
 
 /** An examples module with its control types erased (call `playground` with the control values). */
 export interface KitExamplesModule {
@@ -117,62 +142,169 @@ export interface KitExamplesModule {
 export const kitExamples: Record<string, KitExamplesModule> = {
   "alert-dialog": alertDialogExamples,
   "amount": amountExamples,
+  "attachment-card": attachmentCardExamples,
+  "attachment-chip": attachmentChipExamples,
+  "attachment-list": attachmentChipExamples,
+  "attachment-preview": attachmentPreviewExamples,
   "auth-layout": authLayoutExamples,
   "avatar": avatarExamples,
+  "avatar-image": avatarExamples,
+  "avatar-fallback": avatarExamples,
+  "avatar-group": avatarExamples,
   "badge": badgeExamples,
   "bar-chart": barChartExamples,
   "breadcrumbs": breadcrumbsExamples,
   "breakdown": breakdownExamples,
   "button": buttonExamples,
+  "hold-to-confirm-button": buttonExamples,
   "calendar": calendarExamples,
+  "range-calendar": calendarExamples,
   "callout": calloutExamples,
+  "checklist": calloutExamples,
+  "checklist-progress": calloutExamples,
   "card": cardExamples,
+  "card-header": cardExamples,
+  "card-title": cardExamples,
+  "card-description": cardExamples,
+  "card-action": cardExamples,
+  "card-content": cardExamples,
+  "card-footer": cardExamples,
   "chat-message-actions": chatMessageActionsExamples,
   "chat-reaction-picker": chatReactionPickerExamples,
   "chat-reply-preview": chatReplyPreviewExamples,
   "chat-thread": chatThreadExamples,
+  "chat-bubble": chatThreadExamples,
+  "chat-message-group": chatThreadExamples,
+  "chat-day-separator": chatThreadExamples,
+  "chat-unread-divider": chatThreadExamples,
+  "chat-system-notice": chatThreadExamples,
+  "chat-composer-shell": chatThreadExamples,
   "checkbox": checkboxExamples,
+  "checkbox-group": checkboxExamples,
+  "checkbox-indicator": checkboxExamples,
+  "citation-marker": citationMarkerExamples,
   "color-picker": colorPickerExamples,
   "combo-box": comboBoxExamples,
   "command": commandExamples,
+  "command-dialog": commandExamples,
+  "command-input": commandExamples,
+  "command-list": commandExamples,
+  "command-group": commandExamples,
+  "command-item": commandExamples,
+  "command-loading": commandExamples,
+  "command-empty": commandExamples,
+  "command-separator": commandExamples,
   "command-trigger": commandTriggerExamples,
+  "context-meter": contextMeterExamples,
+  "conversation": conversationExamples,
+  "conversation-outline": conversationExamples,
+  "conversation-outline-menu": conversationExamples,
+  "conversation-outline-button": conversationExamples,
+  "conversation-empty": conversationEmptyExamples,
   "count-chip": countChipExamples,
   "data-grid": dataGridExamples,
   "data-table": dataTableExamples,
   "date-picker": datePickerExamples,
+  "date-range-picker": datePickerExamples,
   "dialog": dialogExamples,
+  "dialog-trigger": dialogExamples,
+  "dialog-header": dialogExamples,
+  "dialog-title": dialogExamples,
+  "dialog-description": dialogExamples,
+  "dialog-body": dialogExamples,
+  "dialog-footer": dialogExamples,
+  "dialog-close": dialogExamples,
   "disclosure": disclosureExamples,
   "display-options": displayOptionsExamples,
   "draft-status": draftStatusExamples,
   "editable-title": editableTitleExamples,
   "editor": editorExamples,
+  "editor-composer": editorExamples,
+  "editor-read-only": editorExamples,
+  "editor-provider": editorExamples,
   "empty-state": emptyStateExamples,
   "field-label": fieldLabelExamples,
+  "field-description": fieldLabelExamples,
+  "field-error": fieldLabelExamples,
   "file-drop-zone": fileDropZoneExamples,
   "file-preview": filePreviewExamples,
   "filter-bar": filterBarExamples,
+  "filter-button": filterBarExamples,
+  "filter-chips": filterBarExamples,
   "grouped-bar-chart": groupedBarChartExamples,
+  "hover-card": hoverCardExamples,
   "icon": iconExamples,
+  "icon-tile": iconExamples,
   "inline-add-row": inlineAddRowExamples,
+  "inline-rich-text": inlineRichTextExamples,
   "inline-status": inlineStatusExamples,
   "input": inputExamples,
+  "text-field": inputExamples,
   "kanban-board": kanbanBoardExamples,
+  "kanban-column": kanbanBoardExamples,
+  "kanban-empty-state": kanbanBoardExamples,
+  "kanban-card": kanbanBoardExamples,
+  "kanban-card-header": kanbanBoardExamples,
+  "kanban-card-title": kanbanBoardExamples,
+  "kanban-card-tags": kanbanBoardExamples,
+  "kanban-card-tag": kanbanBoardExamples,
+  "kanban-card-footer": kanbanBoardExamples,
+  "kanban-card-menu-button": kanbanBoardExamples,
+  "work-item-kanban-card": kanbanBoardExamples,
   "kbd": kbdExamples,
+  "kbd-group": kbdExamples,
+  "kit-provider": kitProviderExamples,
   "label": labelExamples,
+  "launcher-button": launcherButtonExamples,
   "link": linkExamples,
   "list-row-button": listRowButtonExamples,
   "list-view": listViewExamples,
+  "list-row": listViewExamples,
+  "list-row-group": listViewExamples,
   "menu": menuExamples,
+  "menu-trigger": menuExamples,
+  "menu-item": menuExamples,
+  "menu-section": menuExamples,
+  "menu-separator": menuExamples,
+  "submenu-trigger": menuExamples,
+  "context-menu": menuExamples,
+  "message": messageExamples,
+  "message-mark": messageExamples,
+  "message-copy-button": messageExamples,
+  "message-edit-button": messageExamples,
+  "message-group": messageExamples,
   "message-preview": messagePreviewExamples,
   "meter": meterExamples,
+  "model-picker": modelPickerExamples,
   "multi-combo-box": multiComboBoxExamples,
   "notice": noticeExamples,
   "number-field": numberFieldExamples,
   "option": optionExamples,
+  "option-item-content": optionExamples,
+  "option-leading-content": optionExamples,
+  "priority-icon": optionExamples,
+  "overlay-host": overlayHostExamples,
   "page": pageExamples,
+  "page-bar": pageExamples,
+  "page-title": pageExamples,
+  "page-provider": pageExamples,
+  "page-content": pageExamples,
+  "page-edge": pageExamples,
+  "page-inset": pageExamples,
+  "page-summary": pageExamples,
+  "page-count": pageExamples,
+  "page-header": pageHeaderExamples,
   "pagination": paginationExamples,
+  "cursor-pagination": paginationExamples,
   "peek": peekExamples,
+  "peek-header": peekExamples,
+  "peek-title": peekExamples,
+  "peek-description": peekExamples,
+  "peek-body": peekExamples,
+  "peek-footer": peekExamples,
+  "peek-close": peekExamples,
   "popover": popoverExamples,
+  "popover-trigger": popoverExamples,
   "progress-pill": progressPillExamples,
   "project-card": projectCardExamples,
   "property-editor": propertyEditorExamples,
@@ -183,35 +315,91 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "property-select": propertySelectExamples,
   "property-toggle": propertyToggleExamples,
   "property-value": propertyValueExamples,
+  "prose": proseExamples,
   "radio-group": radioGroupExamples,
+  "radio": radioGroupExamples,
+  "radio-group-item": radioGroupExamples,
+  "record-chip": recordChipExamples,
   "record-drawer": recordDrawerExamples,
+  "record-property-bar-end": recordDrawerExamples,
+  "record-decision-bar": recordDrawerExamples,
+  "record-footer": recordDrawerExamples,
+  "record-comment-stream": recordDrawerExamples,
+  "comment-visibility-badge": recordDrawerExamples,
+  "record-preview": recordPreviewExamples,
+  "record-row": recordRowExamples,
+  "record-card": recordRowExamples,
+  "record-list": recordRowExamples,
+  "record-peek": recordRowExamples,
+  "record-provider": recordRowExamples,
   "record-section": recordSectionExamples,
   "resizable-group": resizableGroupExamples,
+  "resizable-panel": resizableGroupExamples,
+  "resizable-handle": resizableGroupExamples,
   "responsive-panel": responsivePanelExamples,
+  "reveal": revealExamples,
   "review-row": reviewRowExamples,
+  "review-values": reviewRowExamples,
+  "review-summary-button": reviewRowExamples,
   "search-field": searchFieldExamples,
   "segmented-control": segmentedControlExamples,
   "select": selectExamples,
+  "select-item": selectExamples,
+  "select-section": selectExamples,
   "separator": separatorExamples,
   "sheet": sheetExamples,
+  "sheet-header": sheetExamples,
+  "sheet-title": sheetExamples,
+  "sheet-description": sheetExamples,
+  "sheet-body": sheetExamples,
+  "sheet-footer": sheetExamples,
+  "sheet-close": sheetExamples,
   "sidebar": sidebarExamples,
+  "sidebar-provider": sidebarExamples,
+  "sidebar-header": sidebarExamples,
+  "sidebar-content": sidebarExamples,
+  "sidebar-footer": sidebarExamples,
+  "sidebar-group": sidebarExamples,
+  "sidebar-item": sidebarExamples,
+  "sidebar-section": sidebarExamples,
+  "sidebar-toggle": sidebarExamples,
+  "sidebar-trigger": sidebarExamples,
   "skeleton": skeletonExamples,
   "slider": sliderExamples,
+  "slot": slotExamples,
   "sort-menu": sortMenuExamples,
   "spinner": spinnerExamples,
   "split-button": splitButtonExamples,
   "stacked-bar-chart": stackedBarChartExamples,
   "stat-card": statCardExamples,
+  "stat-card-action": statCardExamples,
   "stat-group": statGroupExamples,
   "status-icon": statusIconExamples,
+  "status-label": statusIconExamples,
   "switch": switchExamples,
+  "table": tableExamples,
+  "table-header": tableExamples,
+  "table-body": tableExamples,
+  "table-footer": tableExamples,
+  "table-row": tableExamples,
+  "table-head": tableExamples,
+  "table-cell": tableExamples,
   "tabs": tabsExamples,
+  "tab-list": tabsExamples,
+  "tab": tabsExamples,
+  "tab-panel": tabsExamples,
   "textarea": textareaExamples,
+  "tier-stepper": tierStepperExamples,
   "timeline": timelineExamples,
+  "timeline-item": timelineExamples,
   "toaster": toasterExamples,
   "toolbar": toolbarExamples,
+  "toolbar-separator": toolbarExamples,
   "tooltip": tooltipExamples,
   "top-progress-bar": topProgressBarExamples,
+  "typing-indicator": typingIndicatorExamples,
   "view-toolbar": viewToolbarExamples,
   "work-item-row": workItemRowExamples,
+  "work-item-list": workItemRowExamples,
+  "work-steps": workStepsExamples,
 };

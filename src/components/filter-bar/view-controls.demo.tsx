@@ -129,7 +129,7 @@ export function ViewControlsDemo({ initialFilters = {}, initialSort = DEFAULT_SO
   };
 
   return (
-    <div className="w-full min-w-120 overflow-hidden rounded-card border border-border bg-background text-left">
+    <div className="w-full min-w-(--size-step-120) overflow-hidden rounded-card border border-border bg-background text-start">
       <div className="flex h-row items-center gap-1 border-b border-border-subtle px-2">
         <Toolbar aria-label="View controls" className="min-w-0 flex-1">
           <FilterButton fields={DEMO_FIELDS} value={filters} onChange={setFilters} />
@@ -164,7 +164,7 @@ export function ViewControlsDemo({ initialFilters = {}, initialSort = DEFAULT_SO
         groups.map((group) => (
           <section key={group.id} aria-label={display.groupBy ? (STATUS_LABEL[group.id as StatusCategory] ?? group.id) : "Tasks"}>
             {display.groupBy ? (
-              <h3 className="flex h-8 items-center gap-2 bg-background-sunken px-3 text-xs font-medium text-foreground-secondary">
+              <h3 className="flex h-(--size-step-8) items-center gap-2 bg-background-sunken px-3 text-xs font-medium text-foreground-secondary">
                 {display.groupBy === "status" ? <StatusIcon category={group.id as StatusCategory} /> : <Avatar name={group.id} size="xs" />}
                 {STATUS_LABEL[group.id as StatusCategory] ?? group.id}
                 <span className="text-foreground-tertiary tabular-nums">{group.rows.length}</span>
@@ -172,11 +172,11 @@ export function ViewControlsDemo({ initialFilters = {}, initialSort = DEFAULT_SO
             ) : null}
             {group.rows.map((t) => (
               <div key={t.id} className="flex h-row items-center gap-3 border-b border-border-subtle px-3 text-body last:border-b-0">
-                <span className="w-16 shrink-0 text-xs text-foreground-tertiary tabular-nums">{t.id}</span>
+                <span className="w-(--size-step-16) shrink-0 text-xs text-foreground-tertiary tabular-nums">{t.id}</span>
                 {display.groupBy !== "status" ? <StatusIcon category={t.status} /> : null}
                 <span className="min-w-0 flex-1 truncate text-foreground">{t.title}</span>
                 {show("priority") ? <Badge tone={PRIORITY_TONE[t.priority]}>{formatPriorityLabel(t.priority)}</Badge> : null}
-                {show("points") ? <span className="w-10 shrink-0 text-right text-xs text-foreground-tertiary tabular-nums">{t.points} SP</span> : null}
+                {show("points") ? <span className="w-(--size-step-10) shrink-0 text-end text-xs text-foreground-tertiary tabular-nums">{t.points} SP</span> : null}
                 {show("assignee") && display.groupBy !== "assignee" ? <Avatar name={t.assignee} size="sm" /> : null}
               </div>
             ))}

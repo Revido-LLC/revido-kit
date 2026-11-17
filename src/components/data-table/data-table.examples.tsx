@@ -6,6 +6,7 @@ import { defineExamples } from "../../lib/examples";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { EmptyState } from "../empty-state/empty-state";
+import { InlineRichText } from "../inline-rich-text/inline-rich-text";
 import { createDataTableColumnHelper, DataTable } from "./data-table";
 
 type Person = { id: string; name: string; role: string; status: "active" | "invited"; email: string; project: string; location: string };
@@ -78,7 +79,7 @@ function PressTotalsDemo() {
   return <div className="flex flex-col gap-2">
     <DataTable aria-label="Sticky totals" data={entries} columns={[{ accessorKey: "name", header: "Entry" }, { accessorKey: "amount", header: "pts" }]}
       stickyHeader stickyFirstColumn stickyFooter columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: 16 }]}
-      scrollClassName="max-h-32" hidePagination
+      scrollClassName="max-h-(--size-step-32)" hidePagination
       onRowPress={(row, event) => setPressed(`${row.name} · ${event.pointerType}${event.shiftKey ? " · Shift" : ""}${event.metaKey || event.ctrlKey ? " · Command/Ctrl" : ""}`)} />
     <p role="status" className="text-xs text-foreground-tertiary">{pressed}</p>
   </div>;
@@ -130,7 +131,7 @@ export const { meta, examples } = defineExamples(
     whenToUse: [
       "Admin lists, reports and dense tabular data.",
       "Sortable / paginated / selectable rows of records.",
-      "Numeric reports: right-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.",
+      "Numeric reports: end-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.",
     ],
     whenNotToUse: [
       "Work-item lists with inline property pickers — use ListView.",
@@ -180,18 +181,19 @@ const columns = helper.columns([
     },
     {
       name: "Selectable",
+      description: "Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data.",
       render: () => <SelectableDemo />,
       code: `<DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />`,
     },
     {
       name: "Sticky totals, row presses and loading",
-      description: "Names, headers and the totals row stay visible while scrolling; the amount column is right-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.",
+      description: "Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.",
       render: () => <div className="flex w-full max-w-sm flex-col gap-4">
         <PressTotalsDemo />
         <DataTable aria-label="Loading people" data={[]} columns={previewColumns} loading loadingRows={3} />
         <DataTable aria-label="Empty people" data={[]} columns={previewColumns} emptyState={<EmptyState icon={Users} title="No people found" />} />
       </div>,
-      code: '<DataTable aria-label="Entries" data={entries} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn hidePagination\n  columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />',
+      code: '<DataTable aria-label="Entries" data={entries} columns={columns} stickyHeader scrollClassName="max-h-(--size-step-80)" stickyFirstColumn hidePagination\n  columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />',
     },
     {
       name: "URL-controlled rows",
@@ -216,6 +218,38 @@ function updateUrl(patch) {
 // footer={[{ content: "All entries", colSpan: 2 }, { content: totals.amount }]}
 // footerDataAttributes={{ "data-testid": "reconciliation-total" }}
 // Independent row controls: helper.display({ id: "actions", header: "Actions", cell: ({ row }) => <Button onPress={() => inspect(row.original)}>Inspect</Button> })`,
+    },
+    {
+      name: "Links and bold in cells",
+      description: "Model- or user-written cell text with links and bold, rendered safely with InlineRichText.",
+      render: () => {
+        type ProjectRow = { id: string; project: string; health: string; keyRisk: string };
+        const rows: ProjectRow[] = [
+          { id: "d-1", project: "[D-1](https://x.test/dash/deals/D-1)", health: "**on_track**", keyRisk: "~25–28% complete" },
+          { id: "d-2", project: "[D-2](https://x.test/dash/deals/D-2)", health: "**at_risk**", keyRisk: "[Review](https://x.test/risks/2) pending" },
+          { id: "d-3", project: "[D-3](https://x.test/dash/deals/D-3)", health: "Stable", keyRisk: "1. Core dependency" },
+        ];
+        const projectHelper = createDataTableColumnHelper<ProjectRow>();
+        const projectColumns = projectHelper.columns([
+          projectHelper.accessor("project", { header: "Project", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+          projectHelper.accessor("health", { header: "Health", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+          projectHelper.accessor("keyRisk", { header: "Key risk", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+        ]);
+        return <DataTable aria-label="Project health and risks" data={rows} columns={projectColumns} hidePagination />;
+      },
+      code: `type ProjectRow = { id: string; project: string; health: string; keyRisk: string };
+const rows: ProjectRow[] = [
+  { id: "d-1", project: "[D-1](https://x.test/dash/deals/D-1)", health: "**on_track**", keyRisk: "~25–28% complete" },
+  { id: "d-2", project: "[D-2](https://x.test/dash/deals/D-2)", health: "**at_risk**", keyRisk: "[Review](https://x.test/risks/2) pending" },
+  { id: "d-3", project: "[D-3](https://x.test/dash/deals/D-3)", health: "Stable", keyRisk: "1. Core dependency" },
+];
+const helper = createDataTableColumnHelper<ProjectRow>();
+const columns = helper.columns([
+  helper.accessor("project", { header: "Project", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+  helper.accessor("health", { header: "Health", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+  helper.accessor("keyRisk", { header: "Key risk", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+]);
+<DataTable aria-label="Project health and risks" data={rows} columns={columns} />`,
     },
   ],
 );

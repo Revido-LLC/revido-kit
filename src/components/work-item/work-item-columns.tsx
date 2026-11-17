@@ -2,7 +2,8 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import { createKitMessageFormatter, type KitMessageFormatter } from "../../lib/messages";
-import { Children, Fragment, cloneElement, isValidElement, useLayoutEffect, useState, type ReactElement, type ReactNode, type RefObject } from "react";
+import { cloneElement, isValidElement, useLayoutEffect, useState, type ReactElement, type ReactNode, type RefObject } from "react";
+import { flattenChildren } from "../../lib/flatten-children";
 import { Focusable } from "react-aria-components";
 import { Button } from "../button/button";
 import { Avatar } from "../avatar/avatar";
@@ -17,7 +18,7 @@ import { Tooltip } from "../tooltip/tooltip";
 type NodeProps = { children?: ReactNode; role?: string; "aria-valuenow"?: number; "aria-label"?: string };
 
 function nodes(value: ReactNode): ReactNode[] {
-  return Children.toArray(value).flatMap((node) => isValidElement<NodeProps>(node) && node.type === Fragment ? nodes(node.props.children) : [node]);
+  return flattenChildren(value);
 }
 
 function text(value: ReactNode): string {
@@ -107,15 +108,15 @@ export function workItemColumns(leading: ReactNode | OptionLeading, metadata: Re
 export function WorkItemColumns({ value }: { value: ReturnType<typeof workItemColumns> }) {
   const t = useKitMessages();
   const { columns, progress, progressLabel } = value;
-  return <div data-slot="work-item-columns" className="contents text-right text-2xs tabular-nums text-foreground-tertiary">
-    <div data-work-item-column="estimate" style={{ gridColumn: 3, gridRow: "var(--work-item-metadata-row)" }} className="flex w-16 shrink-0 items-center justify-end whitespace-nowrap">{columns.estimate}</div>
-    <div data-work-item-column="progress" style={{ gridColumn: 4, gridRow: "var(--work-item-metadata-row)" }} className="flex w-7 shrink-0 items-center justify-end">
+  return <div data-slot="work-item-columns" className="contents text-end text-2xs tabular-nums text-foreground-tertiary">
+    <div data-work-item-column="estimate" style={{ gridColumn: 3, gridRow: "var(--work-item-metadata-row)" }} className="flex w-(--size-step-16) shrink-0 items-center justify-end whitespace-nowrap">{columns.estimate}</div>
+    <div data-work-item-column="progress" style={{ gridColumn: 4, gridRow: "var(--work-item-metadata-row)" }} className="flex w-(--size-step-7) shrink-0 items-center justify-end">
       {progress !== undefined ? <Tooltip content={t("Progress · {progress}%", { progress })}><Focusable><span tabIndex={0} role="progressbar" aria-label={progressLabel} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} className="text-2xs tabular-nums text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{progress}%</span></Focusable></Tooltip> : null}
     </div>
     <div data-slot="work-item-actions" className="contents">
-    <div data-work-item-column="status" style={{ gridColumn: 5, gridRow: "var(--work-item-metadata-row)" }} className="flex size-6 shrink-0 items-center justify-end">{columns.status}</div>
-    <div data-work-item-column="assignee" style={{ gridColumn: 6, gridRow: "var(--work-item-metadata-row)" }} className="flex size-6 shrink-0 items-center justify-end">{columns.assignee}</div>
-    <div data-work-item-column="priority" style={{ gridColumn: 7, gridRow: "var(--work-item-metadata-row)" }} className="flex size-6 shrink-0 items-center justify-end">{columns.priority}</div>
+    <div data-work-item-column="status" style={{ gridColumn: 5, gridRow: "var(--work-item-metadata-row)" }} className="flex size-(--size-step-6) shrink-0 items-center justify-end">{columns.status}</div>
+    <div data-work-item-column="assignee" style={{ gridColumn: 6, gridRow: "var(--work-item-metadata-row)" }} className="flex size-(--size-step-6) shrink-0 items-center justify-end">{columns.assignee}</div>
+    <div data-work-item-column="priority" style={{ gridColumn: 7, gridRow: "var(--work-item-metadata-row)" }} className="flex size-(--size-step-6) shrink-0 items-center justify-end">{columns.priority}</div>
     </div>
   </div>;
 }

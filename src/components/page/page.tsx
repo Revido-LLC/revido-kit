@@ -5,6 +5,7 @@ import { cn } from "../../lib/cn";
 import { PageGutterProvider, usePageGutter } from "./page-gutter";
 
 export interface PageProps extends ComponentProps<"div"> {
+  /** Content rendered inside the page; provide it when composing its body or slots. */
   children: ReactNode;
   /**
    * `full` (default): use all available width inside the shell gutter.
@@ -12,10 +13,11 @@ export interface PageProps extends ComponentProps<"div"> {
    */
   width?: "full" | "narrow";
   /**
-   * Boards, tables and split views may reach the horizontal panel edges.
-   * Direct PageHeader, ViewToolbar and PageSummary children retain the gutter;
-   * use PageInset for custom chrome or a readable pane. Ignored with narrow
-   * or after another Page / Tabs has consumed the nearest gutter.
+   * Lets edge surfaces inside — a board, split view or editor wrapped in PageEdge,
+   * or a Kanban board — break out to the horizontal panel edges. The page itself
+   * keeps the shell padding, so headers, tables, cards and custom rows need no
+   * spacing of their own. Ignored with narrow or after another Page / Tabs has
+   * consumed the nearest gutter.
    */
   bleed?: boolean;
   /**
@@ -31,21 +33,21 @@ export interface PageProps extends ComponentProps<"div"> {
  * → `ViewToolbar` (lists: search, Filter and Display together) → `PageSummary`
  * (optional metrics) → content. One vertical rhythm (gap-4) and one width
  * rule for the whole app; PageContent owns the 16px / md:24px gutter. Pages
- * never add outer padding, containers or a title. Use width="narrow" for
- * forms/settings/docs, and bleed for edge-to-edge boards/tables/split views.
- * Bleed consumes only the nearest PageContent/PageInset gutter. Every Page
- * and Tabs/TabPanel is a boundary: nested bleeding pages never pull content
- * across a potentially clipping ancestor. PageInset explicitly supplies a
- * fresh gutter. Put bleed on the Page outside Tabs, not inside its panel.
- * Without a gutter provider bleed contributes no negative margin.
+ * never add outer padding, containers or a title, and their children never
+ * add side spacing: the padding belongs to the page, once. Use width="narrow"
+ * for forms/settings/docs, and bleed when a board, split view or editor must
+ * reach the panel edges — wrap that surface in PageEdge (Kanban boards break out
+ * on their own); everything else stays inside the padding. Every Page and
+ * Tabs/TabPanel is a boundary: nested bleeding pages never pull content across
+ * a potentially clipping ancestor. Put bleed on the Page outside Tabs, not
+ * inside its panel. Without a gutter provider nothing breaks out.
  * `data-bleed` reports an effective escape; `data-gutter` reports whether the
  * body is inset or reaches the panel edge (scrolling surfaces preserve it).
  */
 export function Page({ children, width = "full", bleed = false, fill = false, className, ...props }: PageProps) {
   const gutter = usePageGutter();
   const isBleeding = bleed && width === "full" && (gutter?.available ?? false);
-  const inset = !isBleeding && (gutter?.inset ?? false);
-  const insetChrome = bleed && width === "full" && !inset;
+  const inset = gutter?.inset ?? false;
   return (
     <div
       {...props}
@@ -53,28 +55,46 @@ export function Page({ children, width = "full", bleed = false, fill = false, cl
       data-width={width}
       data-bleed={isBleeding || undefined}
       data-gutter={inset ? "inset" : "edge"}
+      // The page keeps the shell padding; only edge surfaces (PageEdge, Kanban) break out of it.
       className={cn(
-        "flex w-full min-w-0 flex-col gap-4",
-        width === "narrow" && "mx-auto max-w-3xl",
-        // Cancel only the shell's horizontal inset; chrome keeps the same gutter.
-        isBleeding && "-mx-4 w-auto md:-mx-6",
-        insetChrome && "[&>[data-slot=page-header]]:mx-4 md:[&>[data-slot=page-header]]:mx-6 [&>[data-slot=page-header-actions]]:mx-4 md:[&>[data-slot=page-header-actions]]:mx-6 [&>[data-slot=view-toolbar]]:mx-4 md:[&>[data-slot=view-toolbar]]:mx-6 [&>[data-slot=page-summary]]:mx-4 md:[&>[data-slot=page-summary]]:mx-6",
-        fill && "h-full min-h-0 flex-1",
+        "flex min-w-0 flex-col",
+        fill && "min-h-0 flex-1",
         className,
       )}
     >
-      <PageGutterProvider available={false} inset={inset}>{children}</PageGutterProvider>
+      <div data-slot="page-body" className={cn("flex min-w-0 flex-col gap-4", width === "narrow" && "w-full max-w-3xl self-center", fill && "min-h-0 flex-1")}>
+        <PageGutterProvider available={false} inset={inset} edge={isBleeding}>{children}</PageGutterProvider>
+      </div>
     </div>
   );
 }
 
 /**
- * The shared horizontal gutter (16px, 24px from md) inside a bleeding Page:
- * custom toolbars, section content, or a readable split-view pane. Adds no
- * vertical padding; the Page's gap-4 supplies the rhythm. Ordinary pages
- * already inherit this inset from PageContent and don't need PageInset.
+ * An edge surface inside a bleeding Page — a board, split view or full-width editor —
+ * that breaks out of the page padding to reach the panel edges. Nothing else does: the
+ * page keeps one padding for every other child. Outside a bleeding Page it is a plain
+ * wrapper. Kanban boards break out on their own; use PageInset inside for a readable pane.
  */
-export function PageInset({ children, className }: { children: ReactNode; className?: string }) {
+export function PageEdge({ children, className }: {
+  /** Content rendered inside the page edge; provide it when composing its body or slots. */
+  children: ReactNode; className?: string }) {
+  const breakout = usePageGutter()?.edge ?? false;
+  return (
+    // spacing-exception: breakout — padding cannot widen a child
+    <div data-slot="page-edge" data-page-edge={breakout ? "" : undefined} className={cn("min-w-0", breakout && "-mx-4 md:-mx-6", className)}>
+      <PageGutterProvider available={false} inset={false}>{children}</PageGutterProvider>
+    </div>
+  );
+}
+
+/**
+ * Gives the page padding (16px, 24px from md) back inside an edge surface: a
+ * readable split-view pane or a row inside a PageEdge. Adds no vertical padding.
+ * Never use it as a direct child of a Page — the page already has the padding.
+ */
+export function PageInset({ children, className }: {
+  /** Content rendered inside the page inset; provide it when composing its body or slots. */
+  children: ReactNode; className?: string }) {
   return <div data-slot="page-inset" className={cn("min-w-0 px-4 md:px-6", className)}><PageGutterProvider available inset>{children}</PageGutterProvider></div>;
 }
 
@@ -83,7 +103,9 @@ export function PageInset({ children, className }: { children: ReactNode; classN
  * `<Page>` — one inset (16px, 24px from md) for the whole app. Pages never add
  * their own outer padding or scroll container.
  */
-export function PageContent({ children, className }: { children: ReactNode; className?: string }) {
+export function PageContent({ children, className }: {
+  /** Content rendered inside the page content; provide it when composing its body or slots. */
+  children: ReactNode; className?: string }) {
   return (
     <div
       data-slot="page-content"
@@ -116,7 +138,9 @@ const VALUE_TONE = {
  * "€48k pipeline · €21k forecast · 2 overdue". Not the item count (that's the
  * count badge next to the title) and not for KPIs that need a card.
  */
-export function PageSummary({ items, className }: { items: PageSummaryItem[]; className?: string }) {
+export function PageSummary({ items, className }: {
+  /** Items rendered by the page summary; provide them when configuring its content. */
+  items: PageSummaryItem[]; className?: string }) {
   if (items.length === 0) return null;
   return (
     <dl data-slot="page-summary" className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-foreground-tertiary", className)}>

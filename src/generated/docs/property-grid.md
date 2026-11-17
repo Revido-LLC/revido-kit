@@ -1,6 +1,6 @@
 # PropertyGrid
 
-> One or two tightly spaced columns of record property fields with spanning rows.
+> One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.
 
 - Status: **stable**
 - Category: Layout
@@ -8,12 +8,12 @@
 - Live docs: /design/components/property-grid
 
 One or two tightly spaced columns of record properties. Use inside a
-compact Disclosure. RecordSection rail placement always uses one column.
+compact Disclosure. RecordDrawer rail placement always uses one shared label track.
 Use a regular form layout for long data-entry forms.
 
 ## When to use
 
-- RecordSection rail placement automatically keeps a single property column, including existing two-column callers.
+- RecordDrawer rail placement automatically keeps one shared property label track, including existing two-column callers and direct field selects.
 - Tracking and metadata groups in a record property rail.
 
 ## When not to use
@@ -29,13 +29,15 @@ Use a regular form layout for long data-entry forms.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
-| `columns` | `1 \| 2` | `1` |  |
+| `children` (required) | `ReactNode` |  | Content rendered inside the property grid; provide it when composing its body or slots. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `columns` | `1 \| 2` | `1` | Column layout of property grid; choose it according to the available width and field count. |
 
 ## Examples
 
 ### Tracking grid
+
+Shows tracking grid with PropertyGrid. Use it for recordSection rail placement automatically keeps a single property column, including existing two-column callers.
 
 ```tsx
 "use client";
@@ -55,6 +57,8 @@ export default function TrackingProperties() {
 ```
 
 ### Single column
+
+Shows single column with PropertyGrid. Use it for recordSection rail placement automatically keeps a single property column, including existing two-column callers.
 
 ```tsx
 "use client";
@@ -115,14 +119,16 @@ export default function PropertyAnatomy() {
         1,
         2
       ],
+      "description": "Column layout of property grid; choose it according to the available width and field count.",
       "default": 1
     },
     "children": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Content rendered inside the property grid; provide it when composing its body or slots."
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

@@ -20,6 +20,10 @@ page and panel loading uses Skeleton (layout-shaped placeholders) instead.
 - Page or panel loading — use Skeleton (layout-shaped placeholders) and the top progress bar.
 - Progress you can measure — use a progress bar with a value.
 
+## Keyboard
+
+- The loading indicator adds no focus stop or keyboard action.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -27,7 +31,7 @@ page and panel loading uses Skeleton (layout-shaped placeholders) instead.
 | `label` | `string` |  | Accessible name. Pass "" when a visible label already explains the wait. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | `sm` 14px (inside buttons), `md` 16px, `lg` 24px. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -101,7 +105,7 @@ When visible text explains the wait, pass `label=""` so screen readers do not he
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

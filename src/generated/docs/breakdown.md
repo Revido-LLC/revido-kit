@@ -24,21 +24,27 @@ properties and StatGroup for unrelated metrics.
 - Record properties — use PropertyGrid.
 - Unrelated headline metrics — use StatGroup.
 
+## Keyboard
+
+- The calculation is read in document order and adds no focus stop; embedded controls retain their own keyboard behavior.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` (required) | `string` |  | Names the calculation for assistive technology (on the group that wraps the list). |
-| `lines` (required) | `readonly BreakdownLine[]` |  |  |
-| `density` | `"default" \| "compact"` | `"default"` |  |
+| `lines` (required) | `readonly BreakdownLine[]` |  | Lines rendered by the breakdown; provide them when configuring its content. |
+| `density` | `"default" \| "compact"` | `"default"` | Row spacing for the breakdown; use compact in dense lists and default or comfortable where space allows. |
 | `operatorLabels` | `Partial<Record<BreakdownOperator \| "result", string>>` | `{ plus: "plus", minus: "minus", times: "times", divide: "divided by", result: "equals" }` | Spoken operator words. |
 | `result` | `Omit<BreakdownLine, "operator" \| "level">` |  | The result, under a rule, in semibold; spoken with "equals". |
 | `subtotalAfter` | `readonly string[]` |  | Intermediate results: line ids after which a hairline subtotal rule is drawn. |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Operators and result
+
+Shows operators and result with Breakdown. Use it for totals that people must be able to check: invoices, proposals, statements.
 
 ```tsx
 <Breakdown aria-label="Calculation" lines={[{ id: "a", label: "Delivered", value: <Amount value={92} /> }, { id: "b", label: "Goal", operator: "minus", value: <Amount value={110} /> }]} result={{ id: "r", label: "Balance", value: <Amount value={-18} signDisplay="exceptZero" tone="sign" /> }} />
@@ -46,11 +52,15 @@ properties and StatGroup for unrelated metrics.
 
 ### Multiplication chain with subtotals
 
+Shows multiplication chain with subtotals with Breakdown. Use it for totals that people must be able to check: invoices, proposals, statements.
+
 ```tsx
 <Breakdown aria-label="Payment" subtotalAfter={["rate"]} lines={lines} result={result} />
 ```
 
 ### Nested and muted lines
+
+Shows nested and muted lines with Breakdown. Use it for totals that people must be able to check: invoices, proposals, statements.
 
 ```tsx
 <Breakdown aria-label="Working days" lines={[{ id: "off", label: "Days off", operator: "minus", level: 1, value: <Amount value={2} /> }, { id: "room", label: "Cap room", muted: true, value: <Amount value={60} unit="pts" /> }]} />
@@ -58,16 +68,18 @@ properties and StatGroup for unrelated metrics.
 
 ### Compact
 
+Shows compact with Breakdown. Use it for totals that people must be able to check: invoices, proposals, statements.
+
 ```tsx
 <Breakdown aria-label="Order total" density="compact" lines={lines} result={result} />
 ```
 
 ## Tokens
 
-- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 
 ## Related
@@ -136,7 +148,8 @@ properties and StatGroup for unrelated metrics.
           "value"
         ],
         "additionalProperties": false
-      }
+      },
+      "description": "Lines rendered by the breakdown; provide them when configuring its content."
     },
     "result": {
       "type": "object",
@@ -180,6 +193,7 @@ properties and StatGroup for unrelated metrics.
         "default",
         "compact"
       ],
+      "description": "Row spacing for the breakdown; use compact in dense lists and default or comfortable where space allows.",
       "default": "default"
     },
     "operatorLabels": {
@@ -213,7 +227,7 @@ properties and StatGroup for unrelated metrics.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -245,7 +259,7 @@ properties and StatGroup for unrelated metrics.
 
 ## Candidates
 
-- `breakdown/operators-and-result` — Operators and result (documented: Prop lines is not a literal or binding.)
+- `breakdown/operators-and-result` — Shows operators and result with Breakdown. Use it for totals that people must be able to check: invoices, proposals, statements. (documented: Prop lines is not a literal or binding.)
 
 ## Unsupported props
 

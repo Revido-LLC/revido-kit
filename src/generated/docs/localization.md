@@ -69,8 +69,10 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | meter/meter | `Not started`; `Remaining`; `projected` |
 | multi-combobox/multi-combobox | `Could not load options`; `Create`; `Loading options`; `Loading…`; `No results`; `Options unavailable`; `Remove`; `Retry`; `Selected values`; `Show options` |
 | option/option | `High`; `Low`; `Medium`; `No priority`; `Urgent` |
-| page/page-bar | `Back to {label}`; `Breadcrumb`; `previous page` |
+| page/page-bar and page/page-header | `Back`; `Back to {label}`; `Breadcrumb`; `More page actions`; `Your questions`; `previous page` |
 | page/page-header | `More page actions` |
+| conversation/conversation-outline | `Your questions` |
+| message/message-group | `Copy answer` |
 | pagination/cursor-pagination | `Next results`; `Pagination`; `Previous results` |
 | pagination/pagination | `Clear`; `Clear selection`; `Next page`; `Page {page}`; `Page {page} of {count}`; `Pagination`; `Previous page`; `Rows per page`; `Rows {count}`; `rows`; `{count} selected`; `{start}–{end} of {total} {itemLabel}` |
 | peek/peek | `Resize peek` |
@@ -83,6 +85,9 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | record-drawer/record-drawer | `Action in progress`; `Discard`; `Discard changes?`; `Keep editing`; `Leave anyway`; `Record`; `Record properties`; `The action is still running. Leaving this record will not cancel it.`; `Your changes couldn't be saved. Discard them to leave this record, or keep editing and try again.` |
 | record-drawer/record-footer | `Cancel` |
 | record-drawer/record-header | `Back`; `Close`; `Collapse`; `Copy link`; `Copying link…`; `Couldn't copy link`; `Expand`; `Link to {label} copied`; `More actions`; `Next record`; `Previous record`; `Record actions`; `{current} of {total}` |
+| records/record-list | `1 record`; `{count} records`; `This record isn't available to you`; `1 record isn't available to you`; `{count} records aren't available to you`; `Couldn't load this record`; `Couldn't load these records`; `Couldn't load 1 record`; `Couldn't load {count} records`; `Retry`; `Retrying…`; `Show {count} more` |
+| records/record-peek | `Ask Rev about this`; `Open page`; `This record isn't available to you`; `Couldn't load this record`; `Couldn't load this section`; `Retry`; `Retrying…` |
+| hover-card/hover-card | `Preview` |
 | search-field/search-field | `Search` |
 | select/select | `Select…` |
 | sidebar/sidebar | `Close navigation`; `Collapse sidebar`; `Expand sidebar`; `Open navigation` |

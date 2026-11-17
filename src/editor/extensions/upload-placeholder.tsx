@@ -18,20 +18,20 @@ function UploadPlaceholder({ node, editor }: NodeViewProps) {
     <NodeViewWrapper
       as={video ? "div" : "span"}
       contentEditable={false}
-      className="my-2 inline-flex max-w-full flex-col gap-2 rounded-card border border-border bg-background-raised p-2 align-middle"
+      className="inline-flex max-w-full flex-col gap-2 rounded-card border border-border bg-background-raised p-2 align-middle"
     >
       {attrs.src && !video ? (
         <img
           src={String(attrs.src)}
           alt={String(attrs.alt)}
-          className="max-h-64 max-w-full rounded-control object-contain"
+          className="max-h-(--size-step-64) max-w-full rounded-control object-contain"
         />
       ) : null}
       {attrs.src && video ? (
         <video
           src={String(attrs.src)}
           aria-label={String(attrs.alt)}
-          className="aspect-video max-h-64 max-w-full rounded-control"
+          className="aspect-video max-h-(--size-step-64) max-w-full rounded-control"
           muted
         />
       ) : null}

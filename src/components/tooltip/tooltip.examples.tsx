@@ -5,7 +5,7 @@ import { defineExamples } from "../../lib/examples";
 import { Button } from "../button/button";
 import { Tooltip } from "./tooltip";
 
-const PLACEMENTS = ["top", "bottom", "left", "right"] as const;
+const PLACEMENTS = ["top", "bottom", "start", "end"] as const;
 
 export const { meta, examples } = defineExamples(
   {
@@ -24,7 +24,7 @@ export const { meta, examples } = defineExamples(
       "Long explanations — use helper text.",
     ],
     keyboard: ["Focus the trigger — open immediately", "Escape — close"],
-    tokens: ["foreground", "background", "radius-sm", "z-popover"],
+    tokens: ["foreground", "background", "radius-sm", "z-tooltip"],
     related: ["Kbd", "Button", "Popover"],
     controls: {
       content: { type: "text", default: "Archive" },
@@ -71,8 +71,8 @@ export const { meta, examples } = defineExamples(
     {
       name: "Clipped text and links",
       description: "Text becomes focusable without an action role. Native or router links must forward DOM props and their ref.",
-      render: () => <div className="flex flex-col items-start gap-3"><Tooltip content="Client portal implementation and delivery plan"><span className="max-w-48 truncate text-body text-foreground">Client portal implementation and delivery plan</span></Tooltip><Tooltip content="Open the draft"><a href="#examples" className="text-body text-primary-text">Draft link</a></Tooltip></div>,
-      code: '<Tooltip content={document.title}><span className="max-w-48 truncate">{document.title}</span></Tooltip>\n<Tooltip content="Open document"><Link href={href}>{document.title}</Link></Tooltip>',
+      render: () => <div className="flex flex-col items-start gap-3"><Tooltip content="Client portal implementation and delivery plan"><span className="max-w-(--size-step-48) truncate text-body text-foreground">Client portal implementation and delivery plan</span></Tooltip><Tooltip content="Open the draft"><a href="#examples" className="text-body text-primary-text">Draft link</a></Tooltip></div>,
+      code: '<Tooltip content={document.title}><span className="max-w-(--size-step-48) truncate">{document.title}</span></Tooltip>\n<Tooltip content="Open document"><Link href={href}>{document.title}</Link></Tooltip>',
     },
   ],
 );

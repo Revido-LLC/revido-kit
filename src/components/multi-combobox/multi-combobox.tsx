@@ -8,7 +8,8 @@ import {
   ListBoxItem, Popover, Tag, TagGroup, TagList, Text, type ComboBoxProps as AriaComboBoxProps, type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { kitLayerStyle } from "../../lib/overlay";
+import { controlAffordanceVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
 import { badgeVariants, type BadgeTone } from "../badge/badge";
 import { FieldHelp, FieldLabel, fieldControlVariants, fieldInputClassName, fieldStyles, type FieldChromeProps } from "../field/field";
 import { listBoxClassName, listBoxPopoverClassName } from "../select/select";
@@ -32,21 +33,35 @@ export interface MultiComboBoxProps extends Omit<AriaComboBoxProps<MultiComboBox
   className?: string;
   /** Include selected options here to preserve their labels across remote searches. */
   items?: MultiComboBoxOption[];
+  /** Controlled selected Keys for the multi combo box; provide it when the application owns this state. */
   selectedKeys?: string[];
+  /** Initial uncontrolled selected Keys for the multi combo box; use it when the application does not control subsequent changes. */
   defaultSelectedKeys?: string[];
+  /** Receive selection changes from the multi combo box; use it to synchronize controlled state. */
   onSelectionChange?: (keys: string[]) => void;
+  /** Controlled input Value for the multi combo box; provide it when the application owns this state. */
   inputValue?: string;
+  /** Receive input changes from the multi combo box; use it to synchronize controlled state. */
   onInputChange?: (query: string) => void;
   /** Server search. Stale requests are aborted and ignored, including after unmount. */
   loadOptions?: (query: string, signal: AbortSignal) => Promise<MultiComboBoxOption[]>;
+  /** Show the multi combo box loading state; set it while data is being fetched. */
   isLoading?: boolean;
   /** External async error; pair with onRetry when the application owns fetching. */
   loadError?: string;
+  /** Handle retry from the multi combo box; provide it when the application needs to respond to that interaction. */
   onRetry?: () => void;
   /** Footer action. The application creates the record and updates the selection. */
   onCreate?: (query: string) => void;
+  /** Text for the create control in the multi combo box; customize it for the surrounding action. */
   createLabel?: string;
+  /** Hint shown before a value is entered; use it to suggest the expected multi combo box input. */
   placeholder?: string;
+  /** Control size for the multi combo box; choose a compact size in dense layouts or a larger size for touch targets. */
+  size?: ControlSize;
+  /** Visual treatment for the multi combo box; choose the variant that matches its context and emphasis. */
+  variant?: ControlVariant;
+  /** Content shown by multi combo box when there are no results; provide it to explain the next step. */
   emptyState?: string;
 }
 
@@ -62,8 +77,9 @@ export interface MultiComboBoxProps extends Omit<AriaComboBoxProps<MultiComboBox
  */
 export function MultiComboBox({ ref, className, items = [], selectedKeys, defaultSelectedKeys = [], onSelectionChange,
   inputValue, onInputChange, loadOptions, isLoading = false, loadError, onRetry, onCreate, createLabel: createLabelMessageOverride,
-  placeholder, emptyState: emptyStateMessageOverride, label, description, errorMessage, isDisabled, isReadOnly, disabledKeys, onOpenChange, ...props }: MultiComboBoxProps) {
+  placeholder, size = "md", variant = "default", emptyState: emptyStateMessageOverride, label, description, errorMessage, isDisabled, isReadOnly, disabledKeys, onOpenChange, ...props }: MultiComboBoxProps) {
   const t = useKitMessages();
+  const portalContainer = useModalPortalContainer();
   const createLabel = createLabelMessageOverride === undefined ? t("Create") : createLabelMessageOverride;
   const emptyState = emptyStateMessageOverride === undefined ? t("No results") : emptyStateMessageOverride;
   const [localKeys, setLocalKeys] = useState(defaultSelectedKeys);
@@ -117,28 +133,28 @@ export function MultiComboBox({ ref, className, items = [], selectedKeys, defaul
     }}
     isDisabled={isDisabled} isReadOnly={isReadOnly} allowsEmptyCollection disabledKeys={[...(disabledKeys ?? []), ...options.filter((item) => item.isDisabled).map((item) => item.id)]}>
     {label ? <FieldLabel>{label}</FieldLabel> : null}
-    <Group className={cn(fieldControlVariants({ size: "md" }), "h-auto min-h-control flex-wrap py-1")}>
+    <Group className={cn(fieldControlVariants({ size, variant }), "h-auto flex-wrap py-1", size === "sm" || size === "compact" ? "min-h-control-height-sm" : size === "lg" ? "min-h-control-height-lg" : "min-h-control-height-md")}>
       {selected.length ? <ComboBoxValue>{() => <TagGroup aria-label={t("Selected values")} onRemove={locked ? undefined : (removed) => change(keys.filter((key) => !removed.has(key)))}>
         <TagList items={selected} className="flex flex-wrap gap-1">
           {(item) => <Tag id={item.id} textValue={item.label} isDisabled={!!locked}
             className={cn(badgeVariants({ tone: item.tone, size: "sm" }), "outline-none focus-visible:ring-3 focus-visible:ring-ring/35")}>
             <span>{item.label}</span>
-            {!locked ? <AriaButton slot="remove" aria-label={t("Remove")} className="rounded-pill outline-none focus-visible:ring-3 focus-visible:ring-ring/35"><X aria-hidden className="size-3" /></AriaButton> : null}
+            {!locked ? <AriaButton slot="remove" aria-label={t("Remove")} className={controlAffordanceVariants({ size })}><X aria-hidden /></AriaButton> : null}
           </Tag>}
         </TagList>
       </TagGroup>}</ComboBoxValue> : null}
-      <Input ref={inputRef} placeholder={placeholder} className={cn(fieldInputClassName, "min-w-16 flex-1")}
+      <Input ref={inputRef} placeholder={placeholder} className={cn(fieldInputClassName, "min-w-(--size-step-16) flex-1")}
         onKeyDown={(event) => {
           if (event.key === "Backspace" && !query && keys.length && !locked) {
             event.preventDefault(); change(keys.slice(0, -1));
           }
         }} />
       {loading ? <Spinner size="sm" label={t("Loading options")} /> : null}
-      <AriaButton aria-label={t("Show options")} className="rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/35"><ChevronDown aria-hidden className="size-4" /></AriaButton>
+      <AriaButton aria-label={t("Show options")} className={controlAffordanceVariants({ size })}><ChevronDown aria-hidden /></AriaButton>
     </Group>
     <FieldHelp description={description} errorMessage={errorMessage} />
     {failure ? <LoadFailure message={failure} isDisabled={!!locked} onRetry={retry} /> : null}
-    <Popover offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+    <Popover UNSTABLE_portalContainer={portalContainer} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
       <ListBox className={listBoxClassName} renderEmptyState={() => <span className="p-2 text-body text-foreground-tertiary">{loading ? t("Loading…") : failure ? t("Options unavailable") : emptyState}</span>}>
         {(item: MultiComboBoxOption) => <ListBoxItem id={item.id} textValue={item.label} aria-description={item.disabledReason}
           className="flex cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 text-body outline-none focus:bg-background-hover selected:bg-background-selected disabled:opacity-50">

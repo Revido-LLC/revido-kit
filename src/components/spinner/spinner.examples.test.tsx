@@ -19,7 +19,7 @@ describe(`${meta.component} examples`, () => {
     const matrix = screen.getByRole("table", { name: "Spinner sizes" });
     expect(within(matrix).getAllByRole("rowheader").map((header) => header.textContent)).toEqual(["sm", "md", "lg"]);
     expect(within(matrix).getAllByRole("cell")).toHaveLength(3);
-    expect(within(matrix).getByRole("status", { name: "Loading sm" }).firstElementChild).toHaveClass("size-3.5");
-    expect(within(matrix).getByRole("status", { name: "Loading lg" }).firstElementChild).toHaveClass("size-6");
+    expect(within(matrix).getByRole("status", { name: "Loading sm" }).firstElementChild).toHaveClass("size-(--size-step-3-5)");
+    expect(within(matrix).getByRole("status", { name: "Loading lg" }).firstElementChild).toHaveClass("size-(--size-step-6)");
   });
 });

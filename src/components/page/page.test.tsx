@@ -1,11 +1,14 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { useState } from "react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { createRef, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button/button";
-import { Page, PageBar, PageContent, PageHeader, PageInset, PageProvider, PageSummary, PageTitle } from "./index";
+import { ConversationOutlineMenu } from "../conversation";
+import { Page, PageBar, PageContent, PageEdge, PageHeader, PageInset, PageProvider, PageSummary, PageTitle } from "./index";
+import { KanbanBoard } from "../kanban/kanban";
 import { ViewToolbar } from "../view-toolbar/view-toolbar";
 import { Tabs, TabList, Tab, TabPanel } from "../tabs/tabs";
+import { KitProvider } from "../../providers/kit-provider";
 
 let desktop = true;
 const listeners = new Set<() => void>();
@@ -36,6 +39,48 @@ function Shell({ children, crumbs = [{ label: "Deals", href: "/deals" }] }: { ch
 }
 
 describe("PageBar", () => {
+  it("keeps the default accessory below at compact widths and places inline accessories on one row", () => {
+    const title = "Acme Mobile App — delivery and implementation";
+    const { container, rerender } = render(<Shell><PageHeader title={title} accessory={<span>Only you</span>} /></Shell>);
+    const block = container.querySelector('[data-slot="page-bar-title-block"]')!;
+    const accessory = container.querySelector('[data-slot="page-bar-accessory"]')!;
+    expect(block).toHaveClass("@max-[40rem]/page-bar:flex-col");
+    expect(accessory).toHaveClass("flex-wrap");
+    rerender(<Shell><PageHeader title={title} accessory={<span>Only you</span>} accessoryPlacement="inline" /></Shell>);
+    expect(block).toHaveClass("flex-nowrap", "flex-1");
+    expect(block).not.toHaveClass("@max-[40rem]/page-bar:flex-col");
+    expect(accessory).toHaveClass("shrink-0", "flex-nowrap", "whitespace-nowrap");
+    const heading = screen.getByRole("heading", { name: title });
+    expect(heading).toHaveClass("truncate", "min-w-0", "shrink");
+    expect(heading).not.toHaveClass("flex-1");
+    expect(heading.nextElementSibling).toBe(accessory);
+    expect(heading).toHaveAttribute("title", title);
+  });
+  it("puts the compact overflow after the app's trailing controls and keeps one menu", async () => {
+    desktop = false;
+    const logRef = createRef<HTMLDivElement>();
+    const { container } = render(<Shell><PageHeader title="Rev" overflowMenuLeading={<ConversationOutlineMenu items={[{ targetId: "one", label: "First question" }, { targetId: "two", label: "Second question" }]} scrollContainer={logRef} />} secondaryActions={[{ label: "Sources" }]} overflowActions={[{ label: "Export" }]} /></Shell>);
+    const bar = screen.getByRole("banner");
+    const account = within(bar).getByRole("button", { name: "Account" });
+    const more = within(bar).getByRole("button", { name: "More page actions" });
+    expect(account.compareDocumentPosition(more) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(container.querySelectorAll('[data-slot="page-bar-title-actions"]')).toHaveLength(1);
+    fireEvent.click(more);
+    const menu = await screen.findByRole("menu");
+    expect(within(menu).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Sources", "Export", "Your questions"]);
+  });
+  it("focuses the compact questions view and return entry with translated labels", async () => {
+    desktop = false;
+    const logRef = createRef<HTMLDivElement>();
+    render(<KitProvider messages={{ "Your questions": "Pyetjet tuaja", "Back": "Kthehu" }}><Shell><PageHeader title="Rev" overflowMenuLeading={<ConversationOutlineMenu items={[{ targetId: "one", label: "Pyetja e parë" }, { targetId: "two", label: "Pyetja e dytë" }]} scrollContainer={logRef} />} /></Shell></KitProvider>);
+    fireEvent.click(screen.getByRole("button", { name: "More page actions" }));
+    const entry = await screen.findByRole("menuitem", { name: "Pyetjet tuaja" });
+    fireEvent.click(entry);
+    const back = await screen.findByRole("menuitem", { name: "Kthehu" });
+    await waitFor(() => expect(back).toHaveFocus());
+    fireEvent.click(back);
+    await waitFor(() => expect(screen.getByRole("menuitem", { name: "Pyetjet tuaja" })).toHaveFocus());
+  });
   it("exposes a complete title through a tooltip and keyboard focus without another action role", () => {
     render(<Shell crumbs={[{ label: "Acme Mobile App — delivery and implementation" }]}><PageHeader title="Acme Mobile App — delivery and implementation" /></Shell>);
     const title = screen.getByRole("heading", { level: 1 });
@@ -215,6 +260,16 @@ describe("PageTitle", () => {
 });
 
 describe("PageHeader without a PageProvider", () => {
+  it("keeps inline title and accessory on one row while the default can wrap", () => {
+    const { container, rerender } = render(<PageHeader title="Long project title" accessory={<span>Active</span>} />);
+    expect(container.querySelector('[data-slot="page-header"] h1')?.parentElement).toHaveClass("flex-wrap");
+    rerender(<PageHeader title="Long project title" accessory={<span>Active</span>} accessoryPlacement="inline" />);
+    const heading = screen.getByRole("heading", { name: "Long project title" });
+    expect(heading.parentElement).toHaveClass("flex-nowrap");
+    expect(heading).toHaveClass("truncate", "min-w-0");
+    expect(heading).toHaveAttribute("title", "Long project title");
+    expect(screen.getByText("Active").parentElement).toHaveClass("shrink-0", "whitespace-nowrap");
+  });
   it("renders a classic header: h1, count and actions", () => {
     render(
       <PageHeader title="Proposals" count={3}>
@@ -232,7 +287,6 @@ describe("Page", () => {
     render(<div className="overflow-hidden"><Page bleed data-testid="standalone">Wide content</Page></div>);
     expect(screen.getByTestId("standalone")).not.toHaveAttribute("data-bleed");
     expect(screen.getByTestId("standalone")).toHaveAttribute("data-gutter", "edge");
-    expect(screen.getByTestId("standalone")).not.toHaveClass("-mx-4", "md:-mx-6");
   });
 
   it("does not let a nested bleed escape a clipping tab panel", () => {
@@ -241,7 +295,7 @@ describe("Page", () => {
         <Tabs defaultSelectedKey="issues" className="overflow-hidden">
           <TabList aria-label="Sections"><Tab id="issues">Issues</Tab></TabList>
           <TabPanel id="issues" className="overflow-hidden">
-            <Page bleed data-testid="nested-board"><div className="w-96">Wide board</div></Page>
+            <Page bleed data-testid="nested-board"><div className="w-(--size-step-96)">Wide board</div></Page>
           </TabPanel>
         </Tabs>
       </Page></PageContent>,
@@ -249,7 +303,6 @@ describe("Page", () => {
     const board = screen.getByTestId("nested-board");
     expect(board).not.toHaveAttribute("data-bleed");
     expect(board).toHaveAttribute("data-gutter", "inset");
-    expect(board).not.toHaveClass("-mx-4", "md:-mx-6");
     expect(container.querySelectorAll('[data-bleed="true"]')).toHaveLength(0);
   });
 
@@ -259,7 +312,7 @@ describe("Page", () => {
       <PageInset><Page bleed data-testid="restored">An actual new gutter</Page></PageInset>
     </Page></PageContent>);
     expect(screen.getByTestId("consumed")).not.toHaveAttribute("data-bleed");
-    expect(screen.getByTestId("consumed")).toHaveAttribute("data-gutter", "edge");
+    expect(screen.getByTestId("consumed")).toHaveAttribute("data-gutter", "inset");
     expect(screen.getByTestId("restored")).toHaveAttribute("data-bleed", "true");
   });
 
@@ -268,7 +321,7 @@ describe("Page", () => {
       <TabList aria-label="Views"><Tab id="board">Board</Tab></TabList>
       <TabPanel id="board"><Page bleed data-testid="tab-board">Board</Page></TabPanel>
     </Tabs></PageContent>);
-    expect(screen.getByTestId("tab-board")).not.toHaveClass("-mx-4", "md:-mx-6");
+    expect(screen.getByTestId("tab-board")).not.toHaveAttribute("data-bleed");
     expect(screen.getByTestId("tab-board")).toHaveAttribute("data-gutter", "inset");
   });
   it("preserves the page body's DOM attributes and ref", () => {
@@ -281,39 +334,62 @@ describe("Page", () => {
     const { rerender, container } = render(<Page>x</Page>);
     const page = container.querySelector('[data-slot="page"]')!;
     expect(page).toHaveAttribute("data-width", "full");
-    expect(page.className).toContain("gap-4");
+    expect(page.querySelector('[data-slot="page-body"]')).toHaveClass("gap-4");
     expect(page).not.toHaveAttribute("data-bleed");
-    expect(page).not.toHaveClass("p-4", "p-6", "-mx-4");
+    expect(page).not.toHaveClass("p-4", "p-6");
     rerender(<Page width="narrow">x</Page>);
-    expect(container.querySelector('[data-slot="page"]')!.className).toContain("max-w-3xl");
+    expect(page).not.toHaveClass("max-w-3xl");
+    expect(page.querySelector('[data-slot="page-body"]')).toHaveClass("max-w-3xl", "self-center");
   });
 
-  it("lets a board reach both edges while its toolbar and summary keep the gutter", () => {
+  it("keeps the page padding and lets only edge surfaces break out of it", () => {
     const { container } = render(
       <PageContent>
         <Page bleed fill>
-          <PageHeader title="Deals" />
-          <ViewToolbar aria-label="Deal filters">Filters</ViewToolbar>
-          <PageSummary items={[{ value: 2, label: "overdue" }]} />
-          <section aria-label="Board">Columns</section>
+          <PageHeader title="Team" />
+          <ViewToolbar aria-label="Member filters">Filters</ViewToolbar>
+          <div data-testid="custom-stats">9 of 9 members</div>
+          <section aria-label="Members">Table card</section>
+          <PageEdge><section aria-label="Board">Columns</section></PageEdge>
+          <div data-testid="wraps-board"><KanbanBoard aria-label="Lanes">{null}</KanbanBoard></div>
         </Page>
       </PageContent>,
     );
     const page = container.querySelector('[data-slot="page"]')!;
     expect(page).toHaveAttribute("data-bleed", "true");
-    expect(page).toHaveClass("-mx-4", "md:-mx-6", "w-auto", "h-full", "min-h-0", "flex-1");
-    for (const slot of ["page-header", "view-toolbar", "page-summary"]) {
-      expect(page).toHaveClass(`[&>[data-slot=${slot}]]:mx-4`, `md:[&>[data-slot=${slot}]]:mx-6`);
+    expect(page).toHaveClass("min-h-0", "flex-1");
+    expect(page).not.toHaveClass("h-full");
+    // One padding, owned by PageContent: the page does not cancel it and adds no per-child spacing.
+    expect(container.querySelector('[data-slot="page-content"]')).toHaveClass("p-4", "md:p-6");
+    expect(page).toHaveClass("flex");
+    expect(page.querySelector('[data-slot="page-body"]')).toHaveClass("gap-4");
+    for (const el of [screen.getByTestId("custom-stats"), screen.getByRole("region", { name: "Members" })]) {
+      expect(el.className).toBe("");
     }
-    expect(screen.getByRole("region", { name: "Board" })).not.toHaveClass("px-4", "md:px-6");
+    // Only edge surfaces break out, each by exactly the page padding.
+    const edge = container.querySelector('[data-slot="page-edge"]')!;
+    expect(edge).toHaveAttribute("data-page-edge");
+    const board = container.querySelector('[data-slot="kanban-board"]')!;
+    expect(board).toHaveAttribute("data-page-edge");
+    expect(board).toHaveClass("px-4", "md:px-6");
+  });
+
+  it("makes PageEdge a plain wrapper outside a bleeding page", () => {
+    const { container } = render(<PageContent><Page><PageEdge>Board</PageEdge></Page></PageContent>);
+    const edge = container.querySelector('[data-slot="page-edge"]')!;
+    expect(edge).not.toHaveAttribute("data-page-edge");
+  });
+
+  it("does not mark an inset Kanban as an edge surface", () => {
+    const { container } = render(<PageContent><Page><KanbanBoard aria-label="Lanes">{null}</KanbanBoard></Page></PageContent>);
+    expect(container.querySelector('[data-slot="kanban-board"]')).not.toHaveAttribute("data-page-edge");
   });
 
   it("keeps narrow documents inset even if bleed is requested", () => {
     const { container } = render(<Page width="narrow" bleed>Document</Page>);
     const page = container.querySelector('[data-slot="page"]')!;
-    expect(page).toHaveClass("mx-auto", "max-w-3xl");
+    expect(page.querySelector('[data-slot="page-body"]')).toHaveClass("self-center", "max-w-3xl");
     expect(page).not.toHaveAttribute("data-bleed");
-    expect(page).not.toHaveClass("-mx-4", "md:-mx-6");
   });
 });
 

@@ -15,9 +15,14 @@ import { useMediaQuery } from "../../lib/use-media-query";
 /** What a page tells the bar: its title, item count and an optional accessory. */
 export interface PageRegistration {
   id: string;
+  /** Visible title of the page title; provide it when the item needs a named heading. */
   title: string;
+  /** Numeric total shown by page title; provide it when users need the size of the associated set. */
   count?: number;
+  /** Content beside the title in page title; use it for a status or compact supporting control. */
   accessory?: ReactNode;
+  /** Keep title and accessory on one row, including in compact page bars. @default "below" */
+  accessoryPlacement?: "below" | "inline";
   /** Replaces the route-derived ancestors in the bar (real names instead of ids or slugs). */
   ancestors?: Array<{ label: string; href?: string }>;
 }
@@ -59,7 +64,9 @@ export function useMounted() {
  * header owns the title, count and actions; unmounting restores the previous
  * one (a layout's header under a page's header). Wrap the app shell once.
  */
-export function PageProvider({ children }: { children: ReactNode }) {
+export function PageProvider({ children }: {
+  /** Content rendered inside the page provider; provide it when composing its body or slots. */
+  children: ReactNode }) {
   const [registrations, setRegistrations] = useState<PageRegistration[]>([]);
   const [actionsSlot, setActionsSlot] = useState<HTMLDivElement | null>(null);
   const [titleActionsSlot, setTitleActionsSlot] = useState<HTMLDivElement | null>(null);
@@ -75,6 +82,7 @@ export function PageProvider({ children }: { children: ReactNode }) {
         (existing.title === entry.title &&
           existing.count === entry.count &&
           existing.accessory === entry.accessory &&
+          existing.accessoryPlacement === entry.accessoryPlacement &&
           sameTrail(existing.ancestors, entry.ancestors))
       ) {
         return current;
@@ -103,19 +111,19 @@ export function usePageRegistration(entry: PageRegistration) {
   const register = context?.register;
   const update = context?.update;
   const unregister = context?.unregister;
-  const { id, title, count, accessory, ancestors } = entry;
+  const { id, title, count, accessory, accessoryPlacement, ancestors } = entry;
 
   useLayoutEffect(() => {
     if (!register || !unregister) return;
-    register({ id, title, count, accessory, ancestors });
+    register({ id, title, count, accessory, accessoryPlacement, ancestors });
     return () => unregister(id);
     // Registration order is mount order; later changes only update the entry.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, register, unregister]);
 
   useLayoutEffect(() => {
-    update?.({ id, title, count, accessory, ancestors });
-  }, [id, title, count, accessory, ancestors, update]);
+    update?.({ id, title, count, accessory, accessoryPlacement, ancestors });
+  }, [id, title, count, accessory, accessoryPlacement, ancestors, update]);
 }
 
 /** The registration that currently owns the bar (innermost page header). */

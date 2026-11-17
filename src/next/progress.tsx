@@ -54,7 +54,7 @@ function Tracker({ timeout = 10_000, ...props }: NextTopProgressBarProps) {
     return () => clearTimeout(timer);
   }, [active, timeout]);
 
-  return <TopProgressBar active={active} {...props} />;
+  return <div className="pointer-events-none fixed inset-x-0 top-0 z-toast"><TopProgressBar active={active} {...props} /></div>;
 }
 
 /**

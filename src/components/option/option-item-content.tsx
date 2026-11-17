@@ -18,8 +18,10 @@ const TONES: Record<IconTone, string> = {
 };
 
 /** The Kit priority glyph family: increasing bars, an urgent alert, and no priority. */
-export function PriorityIcon({ level }: { level: Extract<OptionLeading, { kind: "priority" }>["level"] }) {
-  const className = cn("size-4 shrink-0", level === "urgent" ? "text-destructive" : "text-foreground-tertiary");
+export function PriorityIcon({ level }: {
+  /** Priority level shown by priority icon; set it from the item priority. */
+  level: Extract<OptionLeading, { kind: "priority" }>["level"] }) {
+  const className = cn("size-(--size-step-4) shrink-0", level === "urgent" ? "text-destructive" : "text-foreground-tertiary");
   if (level === "urgent") return <span aria-hidden data-slot="priority-icon" data-level={level} className={className}><Icon as={OctagonAlert} tone="danger" /></span>;
   if (level === "none") return <span aria-hidden data-slot="priority-icon" data-level={level} className={className}><Icon as={Minus} tone="tertiary" /></span>;
   const bars = { low: 1, medium: 2, high: 3 }[level];
@@ -29,7 +31,11 @@ export function PriorityIcon({ level }: { level: Extract<OptionLeading, { kind: 
 }
 
 /** The same decorative 16px leading box in lists, selected values and chips. */
-export function OptionLeadingContent({ leading, inheritColor = false }: { leading?: OptionLeading; inheritColor?: boolean }) {
+export function OptionLeadingContent({ leading, inheritColor = false }: {
+  /** Content placed before the main label in option leading content; use it for an icon, avatar or other identifier. */
+  leading?: OptionLeading;
+  /** Use the surrounding text colour in option leading content; enable it when the leading icon should follow its parent. */
+  inheritColor?: boolean }) {
   if (!leading) return null;
   let visual: ReactNode;
   switch (leading.kind) {
@@ -42,39 +48,52 @@ export function OptionLeadingContent({ leading, inheritColor = false }: { leadin
     }
     case "status": visual = <StatusIcon category={leading.category} color={leading.color} progress={leading.progress} size={16} />; break;
     case "avatar": visual = <Avatar size="xs" name={leading.name} src={leading.src} shape={leading.shape} aria-hidden />; break;
-    case "color": visual = <span data-slot="option-color" className="size-3 rounded-sm border border-border-subtle bg-(--option-color)" style={{ "--option-color": leading.color } as CSSProperties} />; break;
+    case "color": visual = <span data-slot="option-color" className="size-(--size-step-3) rounded-sm border border-border-subtle bg-(--option-color)" style={{ "--option-color": leading.color } as CSSProperties} />; break;
     case "priority": visual = <PriorityIcon level={leading.level} />; break;
   }
-  return <span aria-hidden data-slot="option-leading" data-kind={leading.kind} className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-4">{visual}</span>;
+  return <span aria-hidden data-slot="option-leading" data-kind={leading.kind} className="flex size-(--size-step-4) shrink-0 items-center justify-center [&_svg]:size-(--size-step-4)">{visual}</span>;
 }
 
 function OptionShortcut({ shortcut }: { shortcut: string }) {
   const ref = useRef<HTMLElement>(null);
   const [props, mergedRef] = useContextProps({ children: shortcut }, ref, KeyboardContext);
-  return <Kbd {...props} ref={mergedRef} data-slot="option-shortcut" className="ml-auto" />;
+  return <Kbd {...props} ref={mergedRef} data-slot="option-shortcut" className="" />;
 }
 
 export interface OptionItemContentProps {
+  /** Accessible name for the option item content; provide it when the control needs a clear label. */
   label: ReactNode;
+  /** Supporting description below the command item title; provide it when the title needs context. */
   description?: ReactNode;
   /** Neutral role/category chip, shown beside the name in lists only. */
   meta?: string;
+  /** Content placed before the main label in command item; use it for an icon, avatar or other identifier. */
   leading?: OptionLeading;
+  /** Keyboard shortcut displayed by option item content; set it when the same action also has a registered shortcut. */
   shortcut?: string;
+  /** Explain why the command item cannot be used; provide it when disabling an available-looking action. */
   disabledReason?: string;
+  /** Semantic colour treatment for the command item; choose it to convey status or action intent. */
   tone?: "default" | "danger";
+  /** Single or multiple selection treatment for command item; set it to match the owning picker. */
   selectionMode?: "none" | "single" | "multiple";
+  /** Controlled selected for the command item; provide it when the application owns this state. */
   isSelected?: boolean;
   /** Closed controls omit description, shortcut and selection chrome. */
   presentation?: "list" | "value";
   /** RAC list primitives associate Text slots with their accessible labels. */
   textSlots?: boolean;
+  /** Layout classes for the label in option item content; use them only when the parent layout requires placement. */
   labelClassName?: string;
+  /** ID of supporting description text for option item content; provide it to connect the option to accessible help. */
   descriptionId?: string;
+  /** Text for the hide control in the option item content; customize it for the surrounding action. */
   hideLabel?: boolean;
   /** Match a selected control's foreground instead of the icon's default muted tone. */
   inheritIconColor?: boolean;
+  /** Controls whether the option item content submenu is shown or enabled; set it when that state applies. */
   hasSubmenu?: boolean;
+  /** Content placed after the main label in command item; use it for metadata or a secondary control. */
   trailing?: ReactNode;
 }
 
@@ -92,20 +111,21 @@ export function OptionItemContent({
   const multi = list && selectionMode === "multiple";
   const selection = (mode: "single" | "multiple") => (
     <span aria-hidden data-slot="option-selection" data-mode={mode} className={cn(
-      "flex size-4 shrink-0 items-center justify-center",
+      "flex size-(--size-step-4) shrink-0 items-center justify-center",
       mode === "multiple" ? "rounded-sm border" : "text-primary-text",
       mode === "multiple" && (isSelected ? "border-primary bg-primary text-primary-foreground" : "border-input"),
     )}>
-      {isSelected ? <Check className={mode === "multiple" ? "size-3" : "size-4"} /> : null}
+      {isSelected ? <Check className={mode === "multiple" ? "size-(--size-step-3)" : "size-(--size-step-4)"} /> : null}
     </span>
   );
-  return <span data-slot="option-item-content" data-tone={tone} className={cn("flex min-w-0 flex-1 items-center gap-2 text-start", tone === "danger" && "text-destructive")}>
+  const twoLines = list && (description != null || disabledReason != null);
+  return <span data-slot="option-item-content" data-tone={tone} className={cn("flex min-w-0 flex-1 gap-2 text-start", twoLines ? "items-start [&>[data-slot=option-leading]]:h-(--size-step-5) [&>[data-slot=option-selection]]:h-(--size-step-5)" : "items-center", tone === "danger" && "text-destructive")}>
     {multi ? selection("multiple") : null}
     <OptionLeadingContent leading={leading} inheritColor={inheritIconColor} />
     {!hideLabel ? <span data-slot="option-text" className="flex min-w-0 flex-1 flex-col">
       <span className="flex min-w-0 items-center gap-2">
         <Label {...(textSlots ? { slot: "label" } : {})} data-slot="option-label" className={cn("min-w-0 truncate", hideLabel && "sr-only", labelClassName)}>{hideLabel ? null : label}</Label>
-        {list && meta ? <Badge aria-hidden variant="soft" tone="neutral" size="sm" className="max-w-24 min-w-0 shrink truncate">{meta}</Badge> : null}
+        {list && meta ? <Badge aria-hidden variant="soft" tone="neutral" size="sm" className="max-w-(--size-step-24) min-w-0 shrink truncate">{meta}</Badge> : null}
       </span>
       {list && (description || disabledReason || meta) ? <Label {...(textSlots ? { slot: "description" } : {})} data-slot="option-description" id={descriptionId} className="flex min-w-0 flex-col truncate text-xs text-foreground-tertiary">
         {description ? <><span className="truncate text-foreground-tertiary">{description}</span>{" "}</> : null}
@@ -116,6 +136,6 @@ export function OptionItemContent({
     {list && shortcut ? <OptionShortcut shortcut={shortcut} /> : null}
     {list ? trailing : null}
     {list && selectionMode === "single" ? selection("single") : null}
-    {hasSubmenu ? <ChevronRight aria-hidden className="ml-auto size-4 shrink-0 text-foreground-tertiary" /> : null}
+    {hasSubmenu ? <ChevronRight aria-hidden className="size-(--size-step-4) shrink-0 text-foreground-tertiary" /> : null}
   </span>;
 }

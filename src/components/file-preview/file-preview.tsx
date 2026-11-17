@@ -50,13 +50,13 @@ export function FilePreview({ src, name, type, blob, text, fallback, maxPages = 
   useEffect(() => setFailed(false), [src]);
   // Stable, so a parent re-render never restarts a loaded PDF or text read (their effects depend on it).
   const fail = useCallback(() => setFailed(true), []);
-  const body = failed || kind === "none" ? <div data-slot="file-preview-fallback" className="flex min-h-48 flex-1 items-center justify-center p-6">{fallback}</div>
+  const body = failed || kind === "none" ? <div data-slot="file-preview-fallback" className="flex min-h-(--size-step-48) flex-1 items-center justify-center p-6">{fallback}</div>
     : kind === "pdf" ? <PdfPages blob={blob} name={name} maxPages={maxPages} onError={fail} />
     : kind === "image" ? <ZoomImage src={src} name={name} onError={fail} />
     : kind === "video" ? <div className="flex flex-1 items-center justify-center p-4"><video src={src} controls aria-label={name} className="max-h-full max-w-full rounded-card" onError={fail} /></div>
     : kind === "audio" ? <div className="flex flex-1 items-center justify-center p-6"><audio src={src} controls aria-label={name} className="w-full max-w-md" onError={fail} /></div>
     : <TextBody blob={blob} name={name} text={text} onError={fail} />;
-  return <div {...props} ref={ref} data-slot="file-preview" data-kind={failed ? "none" : kind} className={cn("relative flex w-full min-w-0 min-h-0 flex-1 flex-col overflow-hidden rounded-card bg-background-sunken", className)}>{body}</div>;
+  return <div {...props} ref={ref} data-slot="file-preview" data-kind={failed ? "none" : kind} className={cn("relative flex min-w-0 min-h-0 flex-1 flex-col overflow-hidden rounded-card bg-background-sunken", className)}>{body}</div>;
 }
 
 function ZoomImage({ src, name, onError }: { src: string; name: string; onError: () => void }) {
@@ -80,8 +80,8 @@ function TextBody({ blob, name, text, onError }: { blob?: Blob; name: string; te
     void blob.slice(0, 200_000).text().then(value => { if (live) setContent(value); }).catch(() => { if (live) onError(); });
     return () => { live = false; };
   }, [blob, text, onError]);
-  if (content === undefined) return <div className="space-y-2 p-4"><Skeleton className="h-3 w-3/4" /><Skeleton className="h-3 w-2/3" /><Skeleton className="h-3 w-1/2" /></div>;
-  return <pre tabIndex={0} aria-label={name} className="m-0 min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words bg-background p-4 font-mono text-xs text-foreground outline-none scrollbar-subtle focus-visible:ring-3 focus-visible:ring-ring/35">{content}</pre>;
+  if (content === undefined) return <div className="flex flex-col gap-2 p-4"><Skeleton className="h-(--size-step-3) w-3/4" /><Skeleton className="h-(--size-step-3) w-2/3" /><Skeleton className="h-(--size-step-3) w-1/2" /></div>;
+  return <pre tabIndex={0} aria-label={name} className="min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words bg-background p-4 font-mono text-xs text-foreground outline-none scrollbar-subtle focus-visible:ring-3 focus-visible:ring-ring/35">{content}</pre>;
 }
 
 type PdfDocument = { numPages: number; getPage(n: number): Promise<PdfPage> };
@@ -168,15 +168,15 @@ function PdfPages({ blob, name, maxPages, onError }: { blob?: Blob; name: string
   }, [doc, width, zoom, maxPages, t]);
   const total = doc?.numPages ?? 0;
   return <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-    <div data-slot="file-preview-toolbar" className="flex h-10 shrink-0 items-center gap-1 border-b border-border-subtle bg-background px-2">
+    <div data-slot="file-preview-toolbar" className="flex h-(--size-step-10) shrink-0 items-center gap-1 border-b border-border-subtle bg-background px-2">
       <span className="min-w-0 flex-1 truncate px-2 text-xs text-foreground-tertiary" aria-live="polite">{doc ? t(total === 1 ? "1 page" : "{count} pages", { count: total }) : t("Loading preview…")}</span>
       <Button variant="ghost" size="icon-sm" aria-label={t("Zoom out")} disabled={!doc || zoom === 0} onPress={() => setZoom(value => Math.max(0, value - 1))}><Minus /></Button>
-      <span className="w-10 text-center text-xs tabular-nums text-foreground-secondary">{Math.round(ZOOMS[zoom]! * 100)}%</span>
+      <span className="w-(--size-step-10) text-center text-xs tabular-nums text-foreground-secondary">{Math.round(ZOOMS[zoom]! * 100)}%</span>
       <Button variant="ghost" size="icon-sm" aria-label={t("Zoom in")} disabled={!doc || zoom === ZOOMS.length - 1} onPress={() => setZoom(value => Math.min(ZOOMS.length - 1, value + 1))}><Plus /></Button>
       <Button variant="ghost" size="icon-sm" aria-label={t("Fit to width")} disabled={!doc || zoom === 2} onPress={() => setZoom(2)}><ScanLine /></Button>
     </div>
-    <div ref={scroller} tabIndex={0} aria-label={name} className="min-h-0 min-w-0 flex-1 overflow-auto outline-none scrollbar-subtle focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/35">
-      {!doc ? <div className="mx-auto flex max-w-xl flex-col gap-3 p-4"><Skeleton className="aspect-[1/1.3] w-full rounded-control" /></div> : null}
+    <div ref={scroller} tabIndex={0} aria-label={name} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-auto outline-none scrollbar-subtle focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/35">
+      {!doc ? <div className="self-center flex max-w-xl flex-col gap-3 p-4"><Skeleton className="aspect-[1/1.3] w-full rounded-control" /></div> : null}
       <div ref={pagesRef} className={cn("flex flex-col gap-3 p-4", ZOOMS[zoom]! <= 1 ? "items-center" : "items-start")} />
       {doc && total > maxPages ? <p className="px-4 pb-4 text-center text-xs text-foreground-tertiary">{t("Showing {shown} of {total} pages. Download the file to see the rest.", { shown: maxPages, total })}</p> : null}
     </div>

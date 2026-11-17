@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-section",
+  "type": "registry:ui",
+  "title": "SidebarSection",
+  "description": "A collapsible branch of the navigation (e.g.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "tooltip",
+    "breadcrumbs",
+    "tabs"
+  ],
+  "files": [
+    {
+      "path": "components/sidebar-section.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sidebar-section\nimport { SidebarSection, SidebarProvider, SidebarTrigger, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarItem, SidebarFooter, SidebarToggle } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    // The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.\n    <SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label=\"Rev\"><SidebarSection label=\"More\"><SidebarItem href=\"/reports\" isDisabled disabledReason=\"Reports are paused\">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "navigation",
+    "status": "stable",
+    "docs": "/design/components/sidebar-section",
+    "import": "import { SidebarSection } from \"@revido-llc/kit\";"
+  }
+}

@@ -38,12 +38,13 @@ extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/loca
 
 ## Keyboard
 
-- ⌘B / ⌘I / ⌘U / ⌘⇧X — formatting
+- ⌘B / ⌘I / ⌘U / ⌘⇧S — formatting
 - ⌘K — inline link field
 - ⌘E — code
 - ⌥F10 — focus the format bar
 - / after whitespace or at a block start — insert a block; unmatched commands close the menu
 - @ — search configured sources; # / [[ — dedicated triggers when configured
+- @ type words and Ctrl+Shift+← / → — filter reference results when configured
 - Arrow keys / Tab / Enter / Escape — navigate reference groups, choose or dismiss suggestions
 - Composer Enter — send by default; submitShortcut chooses Enter, Cmd/Ctrl+Enter or none; Shift+Enter — new line
 - Fixed toolbar arrows — move between controls; Tab — leave toolbar
@@ -53,23 +54,26 @@ extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/loca
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `aria-label` (required) | `string` |  |  |
+| `aria-label` (required) | `string` |  | Accessible name for the editor; provide it when the control needs a clear label. |
 | `agent` | `EditorAgentConfig` |  | Opt into the mounted agent bridge for this app-authorized record field. |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
-| `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  |  |
-| `defaultMarkdown` | `string` |  |  |
-| `extraSlashCommands` | `SlashCommand[]` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `commentAnchors` | `{ anchors: { id: string; from: number; to: number; }[]; onCommentSelection?: ((anchor: { from: number; to: number; text: string; }) => void); onAnchorClick?:…` |  | Comment ranges and selection callbacks; provide them when the document supports anchored discussion. |
+| `defaultMarkdown` | `string` |  | Initial Markdown for an uncontrolled editor; use it when no controlled value is supplied. |
+| `extraSlashCommands` | `SlashCommand[]` |  | Additional app-specific slash commands; provide them to extend the editor command menu. |
 | `inputRules` | `boolean` |  | Override the profile's Markdown typing rules. |
 | `isDisabled` | `boolean` |  | Disable editing and submission while retaining the textbox for assistive technology. |
-| `onChange` | `((value: { json: RichDoc; markdown: string; }) => void)` |  |  |
+| `menuAnchorRef` | `RefObject<HTMLElement>` |  | Composer shell used as the top edge when a suggestion menu opens above it. |
+| `menuPlacement` | `"auto" \| "top" \| "bottom"` |  | Preferred toolbar placement; choose top or bottom when automatic placement is unsuitable. |
+| `onChange` | `((value: { json: RichDoc; markdown: string; }) => void)` |  | Receive both RichDoc JSON and Markdown after edits; use it to persist editor content. |
 | `onPaste` | `((event: ClipboardEvent) => boolean \| void)` |  | Return true or preventDefault to handle paste; otherwise the profile policy runs. |
 | `onSubmit` | `((event: KeyboardEvent) => void)` |  | Keyboard submission receives the original key event, including shiftKey. |
-| `onUploadImage` | `MediaUploader` |  |  |
-| `onUploadVideo` | `MediaUploader` |  |  |
-| `placeholder` | `string` |  |  |
+| `onUploadImage` | `MediaUploader` |  | Upload inserted images and return their URL; provide it when image insertion is enabled. |
+| `onUploadVideo` | `MediaUploader` |  | Upload inserted videos and return their URL; provide it when video insertion is enabled. |
+| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected editor input. |
 | `profile` | `EditorProfileInput` |  | Built-in channel or custom allowlists. Omit for the complete editor vocabulary. |
-| `readOnly` | `boolean` |  |  |
+| `readOnly` | `boolean` |  | Prevent editing the editor while keeping its content visible; use it for view-only contexts. |
 | `resolveMediaSrc` | `MediaSrcResolver` |  | Overrides the provider's display resolver without changing saved media identities. |
+| `slashCommands` | `boolean` | `true` | Keep the built-in formatting / menu in editors that use it. |
 | `sources` | `ReferenceSource<unknown>[]` |  | Extends EditorProvider sources, overriding an existing source with the same id. |
 | `submitOnModEnter` | `boolean` |  | Legacy option: also submit on Cmd/Ctrl+Enter. submitShortcut takes precedence. Default false. |
 | `submitShortcut` | `"enter" \| "mod-enter" \| "none"` |  | Explicit composer shortcut. Shift+Enter always inserts a newline; Mod+Shift+Enter also submits in mod-enter mode. |
@@ -77,12 +81,15 @@ extra slash commands and errors remain app owned. See `@revido-llc/kit/docs/loca
 | `textboxAttributes` | `Record<string, string>` |  | Extra DOM attributes on the textbox; Kit owns role, label, multiline and disabled state. |
 | `textboxClassName` | `string` |  | Applied to the contenteditable textbox; className continues to style the surface. |
 | `toolbar` | `boolean` |  | Show a fixed, keyboard-accessible formatting toolbar. Default false. |
-| `value` | `RichDoc` |  |  |
-| `variant` | `"inline" \| "document" \| "composer"` |  |  |
+| `triggerMenus` | `Record<string, ReferenceTriggerMenu>` |  | Menu copy and optional type filters, keyed by trigger character. |
+| `value` | `RichDoc` |  | Controlled RichDoc content; provide it when the application owns document state. |
+| `variant` | `"inline" \| "document" \| "composer"` |  | Visual treatment for the editor; choose the variant that matches its context and emphasis. |
 
 ## Examples
 
 ### Descriptions and documents
+
+Shows descriptions and documents with Editor. Use it for record descriptions, documents, and comment composers.
 
 ```tsx
 import { Editor } from "@revido-llc/kit/editor";
@@ -103,6 +110,15 @@ const usersSource: ReferenceSource = {
   href: (item) => `/people/${item.id}`,
 };
 <Editor aria-label="Description" sources={[usersSource, docsSource, issuesSource, projectsSource]} />
+```
+
+### Composer triggers
+
+A Rev-style composer with typed @ filters, $ agents and / skills. Slash formatting is disabled only here.
+
+```tsx
+import { EditorComposer } from "@revido-llc/kit/editor";
+<EditorComposer aria-label="Rev message" menuPlacement="auto" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ "@": { label: "People and records", filters }, "$": { label: "Agents" }, "/": { label: "Skills" } }} />
 ```
 
 ### Per-project setup
@@ -178,21 +194,62 @@ import { Editor } from "@revido-llc/kit/editor";
 
 ### Comment composer
 
+Shows comment composer with Editor. Use it for record descriptions, documents, and comment composers.
+
 ```tsx
 import { EditorComposer } from "@revido-llc/kit/editor";
-<EditorComposer aria-label="Comment" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly />, right: <Send /> }} />
+<EditorComposer aria-label="Comment" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly /> }} />
+```
+
+### Chat composer with model and context
+
+A calm empty composer with model selection and a context ring in its toolbar.
+
+```tsx
+import { EditorComposer } from "@revido-llc/kit/editor";
+import { ModelPicker, ContextMeter } from "@revido-llc/kit";
+<EditorComposer aria-label="Message" onSubmit={send} attachAction={{ onFiles: addFiles }} footer={{ left: <ModelPicker models={models} value={modelId} onChange={setModelId} />, right: <ContextMeter value={usage} label="Context used" tooltipText={usageText} /> }} />
+```
+
+### Raised page composer
+
+A page-level composer with a Kit card shadow and a built-in send action.
+
+```tsx
+import { EditorComposer } from "@revido-llc/kit/editor";
+<EditorComposer size="default" elevation="raised" aria-label="Message" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: send }} />
+```
+
+### Composer with attachments
+
+The file picker and queued PDF stay with an empty message and keep send available.
+
+```tsx
+import { EditorComposer } from "@revido-llc/kit/editor";
+<EditorComposer aria-label="Message" attachments={{ items: files, onRemove: removeFile, onRetry: retryFile }} attachAction={{ onFiles: addFiles, multiple: true }} sendAction={{ onPress: send }} />
 ```
 
 ### Compact record comment
 
-Rest, focus, retained draft and dark states. One centred 20px line on a subtle sunken surface; the ghost send becomes primary for content, and focus reveals tools beneath it.
+Rest, focus, retained draft and dark states in a compact side panel shell.
 
 ```tsx
 import { EditorComposer } from "@revido-llc/kit/editor";
 <EditorComposer size="compact" aria-label="Comment" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} sendAction={{ onPress: send, loading: sending }} storageKey="record-comment-height" footer={{ left: <InternalOnly /> }} />
 ```
 
+### Composer with stop
+
+While a response is running the send button becomes a stop button.
+
+```tsx
+import { EditorComposer } from "@revido-llc/kit/editor";
+<EditorComposer size="compact" aria-label="Message" stopAction={{ onPress: () => {} }} />
+```
+
 ### Read-only with identity links and anchors
+
+Shows read-only with identity links and anchors with Editor. Use it for record descriptions, documents, and comment composers.
 
 ```tsx
 import { EditorProvider, EditorReadOnly } from "@revido-llc/kit/editor";
@@ -237,12 +294,16 @@ import { Editor } from "@revido-llc/kit/editor";
 
 ### Portable composer
 
+Shows portable composer with Editor. Use it for record descriptions, documents, and comment composers.
+
 ```tsx
 import { EditorComposer } from "@revido-llc/kit/editor";
 <EditorComposer aria-label="Portable comment" defaultMarkdown="Please review the plan." />
 ```
 
 ### Portable read-only document
+
+Shows portable read-only document with Editor. Use it for record descriptions, documents, and comment composers.
 
 ```tsx
 import { EditorReadOnly } from "@revido-llc/kit/editor";
@@ -251,14 +312,16 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
 
 ## Tokens
 
-- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
+- `--muted` — Role: quiet inset fill tier, visible on raised cards. Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--warning-subtle` — Soft warning tint for badges, callouts and the soft-tint chip. (oklch(0.6 0.13 70 / 10%) / dark oklch(0.65 0.1408 70 / 18%))
@@ -269,7 +332,7 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
 
 - [Popover](/design/components/popover.md)
 - [Toolbar](/design/components/toolbar.md)
-- TextField (not in the Kit yet)
+- [TextField](/design/components/text-field.md)
 - [Menu](/design/components/menu.md)
 - [Avatar](/design/components/avatar.md)
 - [Badge](/design/components/badge.md)
@@ -317,7 +380,8 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
       "x-kit-codec": "richDoc"
     },
     "defaultMarkdown": {
-      "type": "string"
+      "type": "string",
+      "description": "Initial Markdown for an uncontrolled editor; use it when no controlled value is supplied."
     },
     "variant": {
       "type": "string",
@@ -325,13 +389,16 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
         "inline",
         "document",
         "composer"
-      ]
+      ],
+      "description": "Visual treatment for the editor; choose the variant that matches its context and emphasis."
     },
     "readOnly": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Prevent editing the editor while keeping its content visible; use it for view-only contexts."
     },
     "placeholder": {
-      "type": "string"
+      "type": "string",
+      "description": "Hint shown before a value is entered; use it to suggest the expected editor input."
     },
     "templateHeadings": {
       "anyOf": [
@@ -378,13 +445,26 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
             "type": "string"
           },
           "trigger": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean",
+                "const": false
+              }
+            ],
+            "description": "`false`: never offered in a menu; the source only resolves chips already saved with its id (for example a renamed type)."
           },
           "icon": {
             "x-kit": "node"
           },
           "search": {
             "$ref": "#/definitions/shared3"
+          },
+          "canOpen": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Override the menu's opening rule for this source."
           },
           "renderItem": {
             "$ref": "#/definitions/shared3"
@@ -407,6 +487,99 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
         "additionalProperties": false
       },
       "description": "Extends EditorProvider sources, overriding an existing source with the same id."
+    },
+    "triggerMenus": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "loadingLabel": {
+            "type": "string"
+          },
+          "errorLabel": {
+            "type": "string"
+          },
+          "emptyAction": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label"
+            ],
+            "additionalProperties": false,
+            "description": "A selectable row for an empty catalogue, such as an admin setup link."
+          },
+          "footer": {
+            "x-kit": "node"
+          },
+          "filters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "sourceIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Source ids included in this filter. An aggregate source receives these as ctx.types."
+                },
+                "typeWords": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "sourceIds"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Menu copy and optional type filters, keyed by trigger character."
+    },
+    "menuPlacement": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "top",
+        "bottom"
+      ],
+      "description": "Preferred toolbar placement; choose top or bottom when automatic placement is unsuitable."
+    },
+    "menuAnchorRef": {
+      "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
+      "description": "Composer shell used as the top edge when a suggestion menu opens above it."
+    },
+    "slashCommands": {
+      "type": "boolean",
+      "description": "Keep the built-in formatting / menu in editors that use it.",
+      "default": true
     },
     "commentAnchors": {
       "type": "object",
@@ -438,7 +611,8 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
       "required": [
         "anchors"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "Comment ranges and selection callbacks; provide them when the document supports anchored discussion."
     },
     "resolveMediaSrc": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
@@ -491,7 +665,8 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
           "run"
         ],
         "additionalProperties": false
-      }
+      },
+      "description": "Additional app-specific slash commands; provide them to extend the editor command menu."
     },
     "submitShortcut": {
       "type": "string",
@@ -643,7 +818,7 @@ import { EditorReadOnly } from "@revido-llc/kit/editor";
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -3672,10 +3847,13 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - `onChange.payload.json.content[].marks[].attrs.*` — unknown has no JSON value contract.
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `sources[].search` — Function/render prop requires application code; it is not a literal or binding.
+- `sources[].canOpen` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderItem` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].renderChip` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].href` — Function/render prop requires application code; it is not a literal or binding.
 - `sources[].toMarkdown` — Function/render prop requires application code; it is not a literal or binding.
+- `triggerMenus.*.emptyAction.onAction` — Event handlers are not settable props; use component events/actions with an app binding.
+- `menuAnchorRef` — React refs point to mounted objects; wire them in the app.
 - `commentAnchors.onCommentSelection` — Event handlers are not settable props; use component events/actions with an app binding.
 - `commentAnchors.onAnchorClick` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onUploadImage.file` — File is a runtime object, not a JSON object.

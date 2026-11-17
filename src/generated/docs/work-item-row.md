@@ -41,22 +41,24 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `item` (required) | `T` |  |  |
+| `item` (required) | `T` |  | Work item rendered by work item row; provide it when the row represents a particular task. |
 | `actions` | `ReactNode` |  | Quick controls. Use icon PropertySelect controls and actionsAlwaysVisible in compact rows. |
 | `actionsAlwaysVisible` | `boolean` | `false` | Touch always reveals controls, regardless of this desktop override. |
-| `compact` | `boolean` |  |  |
+| `compact` | `boolean` |  | Use the denser presentation of work item row; enable it in narrow or information-dense layouts. |
 | `identifier` | `ReactNode` |  | Muted, tabular record identifier; kept separate from the title. |
 | `leading` | `ReactNode \| OptionLeading` |  | Status, priority, type glyphs or icon pickers; siblings of the open button. |
 | `metadata` | `ReactNode` |  | Quiet progress, story points, avatars and read-only status. |
 | `onNameChange` | `((id: string, name: string) => void \| Promise<void>)` |  | Canonical rename adapter. Reject to retain the draft and expose retry. |
 | `onOpen` | `((item: T) => void)` |  | Omit for a read-only summary without record-button semantics. |
-| `reviewer` | `ReactNode` |  |  |
+| `reviewer` | `ReactNode` |  | Reviewer content shown by work item row; provide it when the work item has an assigned reviewer. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Densities
+
+Shows densities with WorkItemRow. Use it for child tasks, features, bugs or dependency records inside a record section.
 
 ```tsx
 <WorkItemList aria-label="Tasks" compact>
@@ -69,6 +71,8 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
 
 ### Read-only summary
 
+Shows read-only summary with WorkItemRow. Use it for child tasks, features, bugs or dependency records inside a record section.
+
 ```tsx
 <WorkItemList aria-label="Feature summary" compact>
   <WorkItemRow item={feature} identifier="APP-1" leading={{ kind: "status", category: "done" }}
@@ -77,6 +81,8 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
 ```
 
 ### Always-visible quick actions
+
+Shows always-visible quick actions with WorkItemRow. Use it for child tasks, features, bugs or dependency records inside a record section.
 
 ```tsx
 <WorkItemRow item={task} onOpen={openTask}
@@ -118,7 +124,8 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
   "type": "object",
   "properties": {
     "item": {
-      "x-kit-unsupported": "Unresolved generic T requires an app binding."
+      "x-kit-unsupported": "Unresolved generic T requires an app binding.",
+      "description": "Work item rendered by work item row; provide it when the row represents a particular task."
     },
     "identifier": {
       "x-kit": "node",
@@ -296,7 +303,8 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
       "description": "Quiet progress, story points, avatars and read-only status."
     },
     "reviewer": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Reviewer content shown by work item row; provide it when the work item has an assigned reviewer."
     },
     "actions": {
       "x-kit": "node",
@@ -308,14 +316,15 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
       "default": false
     },
     "compact": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Use the denser presentation of work item row; enable it in narrow or information-dense layouts."
     },
     "children": {
       "x-kit": "node"
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -363,7 +372,7 @@ Use within WorkItemList for arrow navigation. Not for multi-select or table data
 
 ## Candidates
 
-- `work-item-row/densities` — Densities (documented: Prop item is not a literal or binding.)
+- `work-item-row/densities` — Shows densities with WorkItemRow. Use it for child tasks, features, bugs or dependency records inside a record section. (documented: Prop item is not a literal or binding.)
 
 ## Unsupported props
 

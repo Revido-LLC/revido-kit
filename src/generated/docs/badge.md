@@ -24,15 +24,19 @@ state with colour alone — the label must carry the meaning.
 - Actions — a Badge is not clickable; use a Button or a chip control.
 - Long text — keep it to one or two words.
 
+## Keyboard
+
+- The badge has no focus stop or keyboard action; its status text is read in document order.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `size` | `BadgeSize` | `"md"` | `sm` 20px (dense tables), `md` 24px (default). |
+| `size` | `"md" \| "sm"` | `"md"` | `sm` 20px (dense tables), `md` 24px (default). |
 | `tone` | `"danger" \| "info" \| "neutral" \| "primary" \| "success" \| "warning"` |  | Colour role. Defaults to `neutral`. |
 | `variant` | `"dot" \| "outline" \| "soft"` |  | `soft` (tint + coloured label, default), `outline`, or `dot` (coloured dot + neutral label). |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -72,7 +76,7 @@ Soft fills are opaque, so the bell cannot show through an overlapping count. The
 ```tsx
 <Button variant="ghost" size="icon-sm" className="relative" aria-label="Notifications (62 unread)">
   <Bell aria-hidden />
-  <Badge size="sm" tone="primary" className="absolute -top-1 -right-1" aria-hidden="true">62</Badge>
+  <Badge size="sm" tone="primary" className="absolute -top-1 -end-1" aria-hidden="true">62</Badge>
 </Button>
 ```
 
@@ -88,7 +92,7 @@ A proposal row: title, client and a state badge.
 
 - `--badge-neutral` — Opaque neutral soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.13 0.0044 75) 8%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(1 0 75) 10%, oklch(0.165 0.005 75)))
 - `--badge-primary` — Opaque primary soft badge surface, including notification counts. (color-mix(in srgb, oklch(0.548 0.205 269.41) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.548 0.205 269.41) 20%, oklch(0.165 0.005 75)))
-- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--badge-success` — Opaque success soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.6 0.15 150) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 150) 18%, oklch(0.165 0.005 75)))
 - `--badge-warning` — Opaque warning soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.6 0.15 70) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 70) 18%, oklch(0.165 0.005 75)))
 - `--badge-danger` — Opaque destructive soft badge surface, including overlaid counts. (color-mix(in srgb, oklch(0.6 0.15 27) 10%, oklch(0.99 0.0022 75)) / dark color-mix(in srgb, oklch(0.65 0.15 27) 18%, oklch(0.165 0.005 75)))
@@ -97,7 +101,7 @@ A proposal row: title, client and a state badge.
 
 ## Related
 
-- StatusLabel (not in the Kit yet)
+- [StatusLabel](/design/components/status-label.md)
 - [Kbd](/design/components/kbd.md)
 
 ## Agent readiness
@@ -154,8 +158,8 @@ A proposal row: title, client and a state badge.
         {
           "type": "string",
           "enum": [
-            "sm",
-            "md"
+            "md",
+            "sm"
           ]
         },
         {
@@ -170,7 +174,7 @@ A proposal row: title, client and a state badge.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

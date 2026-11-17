@@ -11,7 +11,7 @@
 
 - Admin lists, reports and dense tabular data.
 - Sortable / paginated / selectable rows of records.
-- Numeric reports: right-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.
+- Numeric reports: end-align amount columns with columnAlign and pin the totals row with footer + stickyFooter.
 
 ## When not to use
 
@@ -31,7 +31,7 @@
 | `aria-label` (required) | `string` |  | Accessible name for the table. |
 | `columns` (required) | `ColumnDef<{ rowSortingFeature: TableFeature; sortedRowModel: (table: Table<any, any>) => () => RowModel<any, any>; rowPaginationFeature: TableFeature; pagina…` |  | TanStack column defs (prefer `createDataTableColumnHelper`). |
 | `data` (required) | `TData[]` |  | Row data. Each row needs a stable `id`. |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `columnAlign` | `Readonly<Partial<Record<string, DataTableAlign>>>` | `"start"` | Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons and footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) — use it for numbers and amounts. |
 | `density` | `"compact" \| "comfortable"` | `"compact"` | Add room for multi-line data and embedded meters. |
 | `emptyState` | `ReactNode` |  | Empty placeholder when `data` is empty. |
@@ -64,7 +64,7 @@
 | `stickyFirstColumn` | `boolean` | `false` | Pin the first data column and any selection column during horizontal scroll. |
 | `stickyFooter` | `boolean` | `false` | Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName. |
 | `stickyHeader` | `boolean` | `false` | Pin headers inside the scroll area. Set a max height with scrollClassName. |
-| `striped` | `boolean` | `false` | Alternate subtle row backgrounds to aid scanning long tables. |
+| `striped` | `boolean` | `false` | Compatibility marker for alternating rows; no background tint is applied so every body row stays on the page surface. |
 | `total` | `number` |  | Total rows across all pages when manualPagination is enabled. |
 
 ## Examples
@@ -92,16 +92,18 @@ const columns = helper.columns([
 
 ### Selectable
 
+Shows selectable with DataTable. Use it for admin lists, reports and dense tabular data.
+
 ```tsx
 <DataTable selectable rowSelection={selection} onRowSelectionChange={setSelection} … />
 ```
 
 ### Sticky totals, row presses and loading
 
-Names, headers and the totals row stay visible while scrolling; the amount column is right-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.
+Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.
 
 ```tsx
-<DataTable aria-label="Entries" data={entries} columns={columns} stickyHeader scrollClassName="max-h-80" stickyFirstColumn hidePagination
+<DataTable aria-label="Entries" data={entries} columns={columns} stickyHeader scrollClassName="max-h-(--size-step-80)" stickyFirstColumn hidePagination
   columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: total }]} stickyFooter
   onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />
 <DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />
@@ -134,12 +136,32 @@ function updateUrl(patch) {
 // Independent row controls: helper.display({ id: "actions", header: "Actions", cell: ({ row }) => <Button onPress={() => inspect(row.original)}>Inspect</Button> })
 ```
 
+### Links and bold in cells
+
+Model- or user-written cell text with links and bold, rendered safely with InlineRichText.
+
+```tsx
+type ProjectRow = { id: string; project: string; health: string; keyRisk: string };
+const rows: ProjectRow[] = [
+  { id: "d-1", project: "[D-1](https://x.test/dash/deals/D-1)", health: "**on_track**", keyRisk: "~25–28% complete" },
+  { id: "d-2", project: "[D-2](https://x.test/dash/deals/D-2)", health: "**at_risk**", keyRisk: "[Review](https://x.test/risks/2) pending" },
+  { id: "d-3", project: "[D-3](https://x.test/dash/deals/D-3)", health: "Stable", keyRisk: "1. Core dependency" },
+];
+const helper = createDataTableColumnHelper<ProjectRow>();
+const columns = helper.columns([
+  helper.accessor("project", { header: "Project", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+  helper.accessor("health", { header: "Health", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+  helper.accessor("keyRisk", { header: "Key risk", cell: (info) => <InlineRichText>{String(info.getValue() ?? "")}</InlineRichText> }),
+]);
+<DataTable aria-label="Project health and risks" data={rows} columns={columns} />
+```
+
 ## Tokens
 
-- `--muted` — Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--muted` — Role: quiet inset fill tier, visible on raised cards. Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
 - `--background-selected` — Selected rows and items. Accent-tinted, translucent. (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--radius-card` — Cards and panels. (0.5rem)
 - `h-row`
 
@@ -321,7 +343,7 @@ function updateUrl(patch) {
     },
     "striped": {
       "type": "boolean",
-      "description": "Alternate subtle row backgrounds to aid scanning long tables.",
+      "description": "Compatibility marker for alternating rows; no background tint is applied so every body row stays on the page surface.",
       "default": false
     },
     "stickyFirstColumn": {
@@ -433,7 +455,7 @@ function updateUrl(patch) {
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "aria-label": {
       "type": "string"

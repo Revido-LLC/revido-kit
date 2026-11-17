@@ -141,6 +141,7 @@ export function Editor(props: EditorProps) {
   const [videoField, setVideoField] = useState(false);
   const lastEmitted = useRef<string | null>(null);
   const [menu, setMenu] = useState<SuggestionMenuState | null>(null);
+  const [menuAnnouncement, setMenuAnnouncement] = useState("");
   const [format, setFormat] = useState<{
     focus: boolean;
     link: boolean;
@@ -153,8 +154,10 @@ export function Editor(props: EditorProps) {
       current: null,
       publish(state) {
         this.current = state;
+        if (state) setMenuAnnouncement("");
         setMenu(state);
       },
+      announce(message) { setMenuAnnouncement(message); },
     }),
     []
   );
@@ -228,6 +231,7 @@ export function Editor(props: EditorProps) {
       createReferenceSuggestions({
         bridge,
         sources: () => latest.current.sources ?? [],
+        menus: () => latest.current.triggerMenus ?? {},
       }),
       CommentAnchor,
       commentAnchorExtension(() => latest.current.commentAnchors),
@@ -249,6 +253,7 @@ export function Editor(props: EditorProps) {
         kind: "slash",
         char: "/",
         bridge,
+        enabled: () => latest.current.slashCommands !== false,
         items: (query) =>
           slashCommands(
             latest.current.extraSlashCommands,
@@ -287,7 +292,7 @@ export function Editor(props: EditorProps) {
         "aria-multiline": "true",
         "aria-disabled": props.isDisabled ? "true" : "false",
         "data-placeholder": placeholder,
-        class: cn(richTextClassName, "min-h-16", props.textboxClassName),
+        class: cn(richTextClassName, "min-h-(--size-step-16)", props.textboxClassName),
       },
       // The browser parses pasted and dropped HTML; the profile then strips what it cannot show from the slice.
       transformPasted: (slice) => profilePastedSlice(slice, resolveEditorProfile(latest.current.profile)),
@@ -318,7 +323,7 @@ export function Editor(props: EditorProps) {
         const text = data.getData?.("text/plain") || richText(json) || container.textContent || "";
         if (!text) return true;
         const nodes = text.replace(/\r\n?/g, "\n").split("\n").map((line) => view.state.schema.nodes.paragraph!.create(null, line ? view.state.schema.text(line, []) : undefined));
-        view.dispatch(view.state.tr.replaceSelection(new Slice(Fragment.fromArray(nodes), 1, 1)).setStoredMarks([]));
+        view.dispatch(view.state.tr.replaceSelection(new Slice(Fragment.fromArray(nodes), 1, 1)).setStoredMarks([]).setMeta("paste", true));
         return true;
       },
       handleKeyDown: (view, event) => {
@@ -392,7 +397,7 @@ export function Editor(props: EditorProps) {
     },
   });
   useImperativeHandle(props.ref, () => ({
-    focus: () => { if (editor?.isEditable) editor.commands.focus(); },
+    focus: (position?: "start" | "end") => { if (editor?.isEditable) editor.commands.focus(position); },
     blur: () => { editor?.commands.blur(); },
     getText: () => editor?.getText() ?? "",
   }), [editor]);
@@ -409,9 +414,17 @@ export function Editor(props: EditorProps) {
     const allowedContent = applyEditorProfile(props.value || sourceChanged ? content : current, profile);
     const anchoredContent = withBlockIds(allowedContent, current);
     const incoming = JSON.stringify(editor.schema.nodeFromJSON(anchoredContent).toJSON());
-    if (canonical !== incoming)
-      editor.commands.setContent(anchoredContent, { emitUpdate: false });
     lastEmitted.current = incoming;
+    if (canonical !== incoming) {
+      // React node views (reference chips, media) render with flushSync, which
+      // React refuses while it is committing; apply the new value just after.
+      // Skip it if the document changed meanwhile, so typing is never lost.
+      queueMicrotask(() => {
+        if (editor.isDestroyed) return;
+        if (JSON.stringify(persistedDocument(editor.getJSON() as RichDoc)) !== canonical) return;
+        editor.commands.setContent(anchoredContent, { emitUpdate: false });
+      });
+    }
     const storedMarks = editor.state.storedMarks;
     const allowedMarks = storedMarks?.filter((mark) => allowsMark(profile, mark.type.name));
     if (storedMarks && allowedMarks && storedMarks.length !== allowedMarks.length)
@@ -457,14 +470,14 @@ export function Editor(props: EditorProps) {
       data-variant={variant}
       className={cn(
         "relative min-w-0",
-        variant === "document" && "mx-auto w-full max-w-3xl",
+        variant === "document" && "w-full max-w-3xl self-center",
         variant === "composer" &&
           "rounded-card border border-border bg-background-raised p-3",
         props.className
       )}
       {...(!disabled ? context.triggerProps : {})}
     >
-      {props.toolbar && !readOnly && editor ? <FixedToolbar editor={editor} profile={profile} isDisabled={props.isDisabled} onLink={() => setFormat({ focus: false, link: true })} /> : null}
+      {props.toolbar && !readOnly && editor ? <div className="pb-2"><FixedToolbar editor={editor} profile={profile} isDisabled={props.isDisabled} onLink={() => setFormat({ focus: false, link: true })} /></div> : null}
       {readOnly ? (
         <EditorReadOnly
           value={applyEditorProfile(content, profile)}
@@ -487,11 +500,12 @@ export function Editor(props: EditorProps) {
       ) : null}
       {!disabled && menu ? (
         menu.kind === "slash" ? (
-          <SlashMenu state={menu} optionPrefix={optionPrefix} />
+          <SlashMenu state={menu} optionPrefix={optionPrefix} placement={props.menuPlacement} anchorRef={props.menuAnchorRef} />
         ) : (
-          <ReferenceMenu state={menu} optionPrefix={optionPrefix} />
+          <ReferenceMenu state={menu} optionPrefix={optionPrefix} placement={props.menuPlacement} anchorRef={props.menuAnchorRef} />
         )
       ) : null}
+      {menuAnnouncement ? <span role="status" aria-live="polite" className="sr-only">{menuAnnouncement}</span> : null}
       {!disabled && editor ? (
         <ContextFormatMenu
           editor={editor}
@@ -555,7 +569,7 @@ export function Editor(props: EditorProps) {
         />
       ) : null}
       {variant === "document" && editor && !readOnly ? (
-        <p className="mt-3 text-xs text-foreground-tertiary" aria-live="off">
+        <p className="pt-3 text-xs text-foreground-tertiary" aria-live="off">
           {t("{count} words", { count: editor.storage.characterCount.words() })}
         </p>
       ) : null}

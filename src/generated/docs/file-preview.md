@@ -20,6 +20,10 @@ put it inside a `Dialog` body or a pane. Not for editing files or for thumbnails
 - Attachment lists and thumbnails — use an attachment chip that opens this previewer.
 - Editing documents.
 
+## Keyboard
+
+- Tab reaches the preview scroller and zoom controls. Arrow keys scroll focused content; Enter or Space activates zoom buttons.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -31,11 +35,13 @@ put it inside a `Dialog` body or a pane. Not for editing files or for thumbnails
 | `maxPages` | `number` | `40` | PDF pages rendered at most; the rest are summarized. Default 40. |
 | `text` | `string` |  | Text content for text files, when the app already read it. |
 | `type` | `string` |  | Media type; the extension is used when absent. |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Image
+
+Shows image with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app.
 
 ```tsx
 <FilePreview src={objectUrl} name="photo.jpg" type="image/jpeg" />
@@ -43,11 +49,15 @@ put it inside a `Dialog` body or a pane. Not for editing files or for thumbnails
 
 ### Text
 
+Shows text with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app.
+
 ```tsx
 <FilePreview src={objectUrl} name="order.txt" type="text/plain" blob={textBlob} />
 ```
 
 ### PDF in a dialog body
+
+Shows pdf in a dialog body with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app.
 
 ```tsx
 <DialogBody>
@@ -58,6 +68,8 @@ put it inside a `Dialog` body or a pane. Not for editing files or for thumbnails
 ```
 
 ### Unsupported type
+
+Shows unsupported type with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app.
 
 ```tsx
 <FilePreview src={url} name="archive.zip" fallback={<Button variant="secondary">Download</Button>} />
@@ -119,7 +131,7 @@ put it inside a `Dialog` body or a pane. Not for editing files or for thumbnails
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -136,7 +148,7 @@ put it inside a `Dialog` body or a pane. Not for editing files or for thumbnails
 
 ## Candidates
 
-- `file-preview/image` — Image (documented: Prop src is not a literal or binding.)
+- `file-preview/image` — Shows image with FilePreview. Use it for previewing an attachment or uploaded file inside a Dialog or pane without leaving the app. (documented: Prop src is not a literal or binding.)
 
 ## Unsupported props
 

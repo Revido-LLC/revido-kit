@@ -9,7 +9,8 @@
   ],
   "registryDependencies": [
     "chat-message-actions",
-    "popover"
+    "popover",
+    "chat-bubble"
   ],
   "files": [
     {

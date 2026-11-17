@@ -213,6 +213,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "States",
+      description: "Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).",
       render: () => (
         <ExampleMatrix label="Button states" rows={["Loading", "Disabled", "Navigation"] as const} columns={["Action"] as const}
           renderCell={(state) => state === "Loading" ? <Button loading>Saving</Button> : state === "Disabled" ? <Button disabled>Disabled</Button> : <Button href="/design">As link</Button>} />

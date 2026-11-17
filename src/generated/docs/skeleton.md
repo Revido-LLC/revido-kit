@@ -25,6 +25,10 @@ empty results — show the empty/error state instead.
 - Inside buttons — Button `loading` shows a spinner.
 - Errors or empty results — show the error or empty state.
 
+## Keyboard
+
+- The loading placeholder adds no focus stop or keyboard action.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -33,7 +37,7 @@ empty results — show the empty/error state instead.
 | `rows` | `number` | `3` | Number of placeholder rows for list/table presets. |
 | `variant` | `"block" \| "list" \| "table" \| "card" \| "stat"` | `"block"` | Shape matching the loaded content. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -49,6 +53,8 @@ Match the row height (36px) and the avatar/title layout of the real list.
 
 ### Card
 
+Shows card with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.
+
 ```tsx
 <Skeleton variant="card" />
 ```
@@ -62,6 +68,8 @@ A shared header and four cells per row. DataTable loading retains the real colum
 ```
 
 ### Stat
+
+Shows stat with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.
 
 ```tsx
 <Skeleton variant="stat" />
@@ -118,7 +126,7 @@ A shared header and four cells per row. DataTable loading retains the real colum
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -131,9 +139,9 @@ A shared header and four cells per row. DataTable loading retains the real colum
 
 ## Candidates
 
-- `skeleton/card` — Card
+- `skeleton/card` — Shows card with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.
 - `skeleton/table-rows` — A shared header and four cells per row. DataTable loading retains the real column geometry.
-- `skeleton/stat` — Stat
+- `skeleton/stat` — Shows stat with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.
 
 ## Unsupported props
 

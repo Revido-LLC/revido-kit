@@ -10,7 +10,7 @@ describe("Badge examples", () => {
     const { container } = render(<>{meta.preview!()}</>);
     expect(container.querySelectorAll('[data-slot="badge"]')).toHaveLength(4);
     expect(screen.getByText("Paid")).toHaveAttribute("data-tone", "success");
-    expect(screen.getByText("Draft")).toHaveClass("h-5", "text-2xs");
+    expect(screen.getByText("Draft")).toHaveClass("h-(--size-step-5)", "text-2xs");
     expect(container.querySelector('[data-slot="example-matrix"]')).toBeNull();
   });
 
@@ -32,8 +32,8 @@ describe("Badge examples", () => {
     render(examples.find((example) => example.name === "Sizes")!.render());
     const matrix = screen.getByRole("table", { name: "Badge sizes" });
     expect(within(matrix).getAllByRole("rowheader").map((header) => header.textContent)).toEqual(["sm", "md"]);
-    expect(within(matrix).getByText("Small")).toHaveClass("h-5", "text-2xs");
-    expect(within(matrix).getByText("Medium")).toHaveClass("h-6", "text-xs");
+    expect(within(matrix).getByText("Small")).toHaveClass("h-(--size-step-5)", "text-2xs");
+    expect(within(matrix).getByText("Medium")).toHaveClass("h-(--size-step-6)", "text-xs");
   });
 
   it("documents overlapping counts with accessible labels and opaque soft surfaces", () => {

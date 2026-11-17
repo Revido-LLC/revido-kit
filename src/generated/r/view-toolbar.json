@@ -17,7 +17,7 @@
     {
       "path": "components/view-toolbar.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/view-toolbar\nimport { ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ViewToolbar\n      aria-label=\"Deal filters\"\n      filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}\n      display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}\n    >\n      <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} className=\"min-w-32 flex-1 basis-48 sm:max-w-sm\" />\n      <FilterButton fields={fields} value={filters} onChange={setFilters} />\n    </ViewToolbar>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/view-toolbar\nimport { ViewToolbar, FilterChips, DisplayOptions, SearchField, FilterButton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ViewToolbar\n      aria-label=\"Deal filters\"\n      filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}\n      display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}\n    >\n      <SearchField aria-label=\"Search deals\" value={query} onChange={setQuery} className=\"min-w-(--size-step-32) flex-1 basis-48 sm:max-w-sm\" />\n      <FilterButton fields={fields} value={filters} onChange={setFilters} />\n    </ViewToolbar>\n  );\n}\n"
     }
   ],
   "meta": {

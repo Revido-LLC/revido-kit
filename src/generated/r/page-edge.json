@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-edge",
+  "type": "registry:ui",
+  "title": "PageEdge",
+  "description": "An edge surface inside a bleeding Page — a board, split view or full-width editor —\nthat breaks out of the page padding to reach the panel edges.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "view-toolbar",
+    "breadcrumbs",
+    "segmented-control",
+    "sidebar"
+  ],
+  "files": [
+    {
+      "path": "components/page-edge.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/page-edge\nimport { PageEdge, PageContent, Page, PageHeader, ViewToolbar, SearchField } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PageContent>\n      <Page bleed fill>\n        <PageHeader title=\"Delivery\" primaryAction={{ label: \"New task\" }} />\n        <ViewToolbar aria-label=\"Delivery filters\"><SearchField aria-label=\"Search tasks\" /></ViewToolbar>\n        <PageEdge><Board /></PageEdge>\n        <p>Any other row keeps the gutter</p>\n      </Page>\n    </PageContent>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "stable",
+    "docs": "/design/components/page-edge",
+    "import": "import { PageEdge } from \"@revido-llc/kit\";"
+  }
+}

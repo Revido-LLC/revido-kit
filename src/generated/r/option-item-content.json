@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "option-item-content",
+  "type": "registry:ui",
+  "title": "OptionItemContent",
+  "description": "Shared option row anatomy.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "select",
+    "combo-box",
+    "menu",
+    "command",
+    "property-select",
+    "filter-bar",
+    "status-icon",
+    "avatar"
+  ],
+  "files": [
+    {
+      "path": "components/option-item-content.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/option-item-content\nimport { type OptionItemContent } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <OptionItemContent label=\"In progress\" leading={statusOption(\"active\", \"In progress\", \"in-progress\").leading} presentation=\"value\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/option-item-content",
+    "import": "import { type OptionItemContent } from \"@revido-llc/kit\";"
+  }
+}

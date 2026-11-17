@@ -1,0 +1,127 @@
+# Radio
+
+> One option of a RadioGroup: a 16px circle that fills cobalt with a white dot
+when selected.
+
+- Status: **stable**
+- Category: Forms
+- Import: `import { Radio } from "@revido-llc/kit";`
+- Live docs: /design/components/radio
+
+One option of a RadioGroup: a 16px circle that fills cobalt with a white dot
+when selected. Pass `children` for a clickable label; without children the
+root is just the circle (pair it with `<label htmlFor={id}>`).
+
+## When to use
+
+- Use Radio in RadioGroup.
+
+## When not to use
+
+- Use RadioGroup for the full pattern.
+
+## Keyboard
+
+- Arrow keys — move and select
+- Tab — into / out of the group
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` |  | Visible label rendered to the right of the circle. |
+| `className` | `string` |  | Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `description` | `ReactNode` |  | Help text under the label (only with `children`). |
+| `disabled` | `boolean` |  | Radix compatibility: prefer `isDisabled`. |
+| `value` (required) | `string` |  | The value of the radio button, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio#Value). |
+| `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
+| `inputRef` | `Ref<HTMLInputElement>` |  | A ref for the HTML input element. |
+| `isDisabled` | `boolean` |  | Whether the radio button is disabled or not. Shows that a selection exists, but is not available in that circumstance. |
+| `onPress` | `((e: PressEvent) => void)` |  | Handler that is called when the press is released over the target. |
+| `render` | `DOMRenderFunction<"div", RadioFieldRenderProps>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+
+## Examples
+
+### Basic
+
+Shows Radio in the RadioGroup pattern. Use it when composing that part of RadioGroup.
+
+```tsx
+<RadioGroup label="Billing" value={billing} onChange={setBilling}>
+  <Radio value="hourly">Hourly</Radio>
+  <Radio value="fixed">Fixed price</Radio>
+</RadioGroup>
+```
+
+## Tokens
+
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--primary-foreground` — Role: contrasting text on the brand action fill tier. Text on primary fills. (oklch(1 0 75))
+- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+
+## Related
+
+- [Select](/design/components/select.md)
+- [Checkbox](/design/components/checkbox.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `description`, `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "description": {
+      "x-kit": "node",
+      "description": "Help text under the label (only with `children`)."
+    },
+    "className": {
+      "type": "string",
+      "description": "Classes for the root. Without `children` the root *is* the circle. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    },
+    "children": {
+      "x-kit": "node",
+      "description": "Visible label rendered to the right of the circle."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Radix compatibility: prefer `isDisabled`."
+    },
+    "id": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true,
+  "required": [
+    "value"
+  ]
+}
+```
+
+## Candidates
+
+- `radio/basic` — Shows a basic RadioGroup configuration. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).
+- `radio/with-descriptions` — Shows with descriptions with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).
+- `radio/horizontal` — Shows horizontal with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.

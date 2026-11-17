@@ -13,6 +13,8 @@ export type {
   ReferenceAttrs,
   ReferenceItem,
   ReferenceSource,
+  ReferenceFilter,
+  ReferenceTriggerMenu,
   MediaUploader,
   MediaSrcResolver,
   UploadedMedia,

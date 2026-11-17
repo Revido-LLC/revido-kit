@@ -127,7 +127,7 @@ describe("buildManifest", () => {
     expect(getComponent("Button", manifest)?.candidates.some((entry) => entry.id === "button/variants#primary" && !entry.unsupported)).toBe(true);
     expect(getComponent("Button", manifest)?.candidates.every((entry) => !entry.unsupported)).toBe(true);
     // Literal order follows the source (cva variants: the config's key order), never the checker's type-id order.
-    expect(getComponent("Button", manifest)?.props.properties?.variant).toEqual({ anyOf: [{ type: "string", enum: ["primary", "secondary", "outline", "ghost", "quiet", "danger", "link"] }, { type: "null" }], default: "primary" });
+    expect(getComponent("Button", manifest)?.props.properties?.variant).toEqual({ anyOf: [{ type: "string", enum: ["primary", "secondary", "outline", "ghost", "quiet", "danger", "link"] }, { type: "null" }], default: "primary", description: expect.stringContaining("Visual action priority") });
     const leading = getComponent("Option", manifest)?.props.properties?.leading;
     expect(leading?.oneOf?.map((entry) => entry.properties?.kind?.const)).toEqual(["icon", "status", "avatar", "color", "priority"]);
     const catalogs = renderCatalogs(manifest);
@@ -229,7 +229,7 @@ describe("extendManifest", () => {
 
 describe("manifest agent actions", () => {
   const entry: RegistryComponent = {
-    component: "DataTable", slug: "data-table", category: "data-display", status: "stable", description: "Literal table.", whenToUse: ["Rows."], whenNotToUse: ["Cards."], keyboard: [], tokens: [], related: [], subcomponents: [], controls: {}, hasPlayground: false, source: "missing.examples.tsx", props: [], examples: [{ name: "Rows", code: '<DataTable aria-label="Rows" data={[{ id: "a", name: "Ada" }]} columns={[{ accessorKey: "name", header: "Name" }]} />' }],
+    component: "DataTable", slug: "data-table", category: "data-display", status: "stable", description: "Literal table.", whenToUse: ["Rows."], whenNotToUse: ["Cards."], keyboard: ["Arrow keys move between cells."], tokens: [], related: [], subcomponents: [], controls: {}, hasPlayground: false, source: "missing.examples.tsx", props: [], examples: [{ name: "Rows", description: "A table of people; use it when rendering a small data set.", code: '<DataTable aria-label="Rows" data={[{ id: "a", name: "Ada" }]} columns={[{ accessorKey: "name", header: "Name" }]} />' }],
   };
   const declaration = { component: "DataTable", actions: { "dataTable.filter": { args: { type: "object" as const, properties: { query: { type: "string" as const } }, required: ["query"], additionalProperties: false }, kind: "view" as const, risk: "low" as const, reversible: true, describe: "Filter visible rows." } } };
   it("publishes declared schemas and marks the component agent-actionable", () => {

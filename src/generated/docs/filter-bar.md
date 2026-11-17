@@ -41,10 +41,10 @@ search (SearchField).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `fields` (required) | `readonly FilterField[]` |  |  |
-| `onChange` (required) | `(next: FilterValue) => void` |  |  |
+| `fields` (required) | `readonly FilterField[]` |  | Fields rendered by the filter bar; provide them when configuring its content. |
+| `onChange` (required) | `(next: FilterValue) => void` |  | Receive changes from the filter bar; use it to update controlled application state. |
 | `value` (required) | `FilterValue` |  | Active filters (controlled). Keep it in the URL so views are shareable. |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `isDisabled` | `boolean` | `false` | Disable every trigger, chip and open picker while a query/mutation is pending. |
 | `label` | `string` |  | Trigger label. Default "Filter". |
 
@@ -109,9 +109,9 @@ Static component anatomy; bind events in the consuming app.
 ## Tokens
 
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
@@ -171,10 +171,12 @@ Static component anatomy; bind events in the consuming app.
                   "description": "Extra search terms."
                 },
                 "label": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Accessible name for the option; provide it when the control needs a clear label."
                 },
                 "description": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Supporting description below the option title; provide it when the title needs context."
                 },
                 "meta": {
                   "type": "string",
@@ -341,23 +343,28 @@ Static component anatomy; bind events in the consuming app.
                       ],
                       "additionalProperties": false
                     }
-                  ]
+                  ],
+                  "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
                 },
                 "shortcut": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
                 },
                 "isDisabled": {
-                  "type": "boolean"
+                  "type": "boolean",
+                  "description": "Disable interaction with the option; use it when the action is unavailable."
                 },
                 "disabledReason": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
                 },
                 "tone": {
                   "type": "string",
                   "enum": [
                     "default",
                     "danger"
-                  ]
+                  ],
+                  "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
                 }
               },
               "required": [
@@ -430,7 +437,8 @@ Static component anatomy; bind events in the consuming app.
           "options"
         ],
         "additionalProperties": false
-      }
+      },
+      "description": "Fields rendered by the filter bar; provide them when configuring its content."
     },
     "value": {
       "type": "object",
@@ -467,7 +475,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "label": {
       "type": "string",

@@ -1,9 +1,11 @@
 "use client";
 
-import { useState, type ReactNode, type Ref } from "react";
+import { useContext, useState, type ReactNode, type Ref } from "react";
 import { SwitchButton, SwitchField, type SwitchFieldProps, type SwitchRenderProps } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { controlHeight, type ControlSize } from "../../lib/control-styles";
 import { FieldDescription, splitDataAttributes } from "../field/field";
+import { PropertyRailContext } from "../property/property-field";
 
 /** Classes for a pill track computed from React Aria state; sm fits record rails. */
 export function switchTrackClassName({
@@ -15,7 +17,7 @@ export function switchTrackClassName({
 }: Pick<SwitchRenderProps, "isSelected" | "isHovered" | "isFocusVisible" | "isDisabled"> & Partial<Pick<SwitchRenderProps, "isPressed">>, size: "sm" | "md" = "md") {
   return cn(
     "inline-flex shrink-0 items-center rounded-pill p-0.5",
-    size === "sm" ? "h-4 w-7" : "h-4.5 w-8",
+    size === "sm" ? "h-(--size-step-4) w-(--size-step-7)" : "h-(--size-step-4-5) w-(--size-step-8)",
     "transition-[background-color,box-shadow] duration-(--duration-fast) ease-standard",
     isSelected ? (isPressed && !isDisabled ? "bg-primary-hover brightness-90" : isHovered && !isDisabled ? "bg-primary-hover" : "bg-primary") : isPressed && !isDisabled ? "bg-foreground-tertiary" : isHovered && !isDisabled ? "bg-foreground-quaternary" : "bg-border-strong",
     isFocusVisible && "ring-3 ring-ring/35",
@@ -30,7 +32,7 @@ function SwitchThumb({ isSelected, size }: Pick<SwitchRenderProps, "isSelected">
       data-state={isSelected ? "checked" : "unchecked"}
       className={cn(
         "pointer-events-none block rounded-pill bg-primary-foreground",
-        size === "sm" ? "size-3" : "size-3.5",
+        size === "sm" ? "size-(--size-step-3)" : "size-(--size-step-3-5)",
         "transition-transform duration-(--duration-fast) ease-standard motion-reduce:transition-none",
         isSelected ? (size === "sm" ? "translate-x-3" : "translate-x-3.5") : "translate-x-0",
       )}
@@ -41,8 +43,8 @@ function SwitchThumb({ isSelected, size }: Pick<SwitchRenderProps, "isSelected">
 export interface SwitchProps
   extends Omit<SwitchFieldProps, "className" | "children" | "style" | "isSelected" | "defaultSelected" | "onChange" | "onClick"> {
   ref?: Ref<HTMLLabelElement>;
-  /** Track size: sm = 28×16, md = 32×18. Labelled sm keeps a 28px target. */
-  size?: "sm" | "md";
+  /** Shared sm/md/lg target height; the visual track stays 28×16 or 32×18. */
+  size?: ControlSize;
   /** Help text under the label (only with `children`). */
   description?: ReactNode;
   /** Classes for the root. Without `children` the root *is* the track. */
@@ -82,7 +84,7 @@ export function Switch({
   ref,
   className,
   children,
-  size = "md",
+  size: sizeProp = "md",
   isSelected: isSelectedProp,
   defaultSelected,
   onChange,
@@ -94,6 +96,8 @@ export function Switch({
   description,
   ...rest
 }: SwitchProps) {
+  const inRail = useContext(PropertyRailContext);
+  const size = inRail ? "sm" : sizeProp;
   const { data, rest: props } = splitDataAttributes(rest);
   const [uncontrolled, setUncontrolled] = useState(defaultSelected ?? defaultChecked ?? false);
   const controlledValue = isSelectedProp ?? checked;
@@ -112,7 +116,7 @@ export function Switch({
         onCheckedChange?.(next);
       }}
       // Labelled fields must generate a box so parent `gap` / sibling spacing
-      // applies. Bare switches stay `contents` so the track is the flex/grid item.
+      // applies. Bare fields stay `contents` so the target is the flex/grid item.
       className={hasLabel ? "flex flex-col gap-0.5" : "contents"}
     >
       <SwitchButton
@@ -123,29 +127,31 @@ export function Switch({
         className={(state) =>
           hasLabel
             ? cn(
-                "relative inline-flex w-fit cursor-pointer items-center gap-2 rounded-control px-1 text-foreground outline-none",
-                "hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
-                size === "sm" ? "min-h-control-compact text-xs" : "text-body",
+                "relative inline-flex cursor-pointer items-center gap-2 rounded-control px-1 text-foreground outline-none",
+                "hover:bg-background-hover pressed:bg-background-active",
+                controlHeight[size], size === "sm" || size === "compact" ? "text-xs" : "text-body",
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
                 className,
               )
-            : cn(switchTrackClassName(state, size), "relative cursor-pointer", state.isDisabled && "cursor-not-allowed", className)
+            : cn("relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control outline-none", controlHeight[size], size === "sm" || size === "compact" ? "min-w-(--size-step-7)" : size === "lg" ? "min-w-(--size-step-10)" : "min-w-(--size-step-8)", state.isDisabled && "cursor-not-allowed", className)
         }
       >
         {(state) =>
           hasLabel ? (
             <>
-              <span data-slot="switch-track" className={switchTrackClassName(state, size)}>
-                <SwitchThumb isSelected={state.isSelected} size={size} />
+              <span data-slot="switch-track" className={switchTrackClassName(state, size === "lg" ? "md" : size === "compact" ? "sm" : size)}>
+                <SwitchThumb isSelected={state.isSelected} size={size === "lg" ? "md" : size === "compact" ? "sm" : size} />
               </span>
               {children}
             </>
           ) : (
-            <SwitchThumb isSelected={state.isSelected} size={size} />
+            <span data-slot="switch-track" className={switchTrackClassName(state, size === "lg" ? "md" : size === "compact" ? "sm" : size)}>
+              <SwitchThumb isSelected={state.isSelected} size={size === "lg" ? "md" : size === "compact" ? "sm" : size} />
+            </span>
           )
         }
       </SwitchButton>
-      {description && hasLabel ? <FieldDescription className={size === "sm" ? "pl-8" : "pl-10"}>{description}</FieldDescription> : null}
+      {description && hasLabel ? <FieldDescription className={size === "sm" ? "ps-8" : "ps-10"}>{description}</FieldDescription> : null}
     </SwitchField>
   );
 }

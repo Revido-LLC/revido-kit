@@ -40,41 +40,45 @@ label/empty-state props still take precedence. The complete catalog is in
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` (required) | `string` |  | Defines a string value that labels the current element. |
-| `columns` (required) | `DataGridColumn<T>[]` |  |  |
-| `data` (required) | `T[]` |  |  |
-| `onCellCommit` (required) | `(change: DataGridCellCommit) => Promise<void>` |  |  |
+| `columns` (required) | `DataGridColumn<T>[]` |  | Column definitions, including cell rendering and editing; provide them when configuring the grid. |
+| `data` (required) | `T[]` |  | Rows shown by the grid; replace them after loading or committing an edit. |
+| `onCellCommit` (required) | `(change: DataGridCellCommit) => Promise<void>` |  | Persist an edited cell; return a promise so the grid can show pending and failure states. |
 | `columnVisibility` | `Record<string, boolean>` |  | Omitted entries are visible. Controlled when provided. |
 | `columnWidths` | `Record<string, number>` |  | Controlled pixel widths; use onColumnWidthsChange to persist them. |
-| `disabledReason` | `string` |  |  |
-| `emptyState` | `ReactNode` |  |  |
+| `disabledReason` | `string` |  | Explain why the data grid cannot be used; provide it when disabling an available-looking action. |
+| `emptyState` | `ReactNode` |  | Content shown when there are no rows; provide it to explain how to add or find data. |
 | `frozenColumns` | `number` | `0` | Freeze the first N visible data columns (selection remains pinned too). |
 | `height` | `number` | `360` | Scroll viewport height in pixels. |
-| `isDisabled` | `boolean` | `false` |  |
-| `isReadOnly` | `boolean` | `false` |  |
-| `loading` | `boolean` | `false` |  |
-| `onColumnVisibilityChange` | `((visibility: Record<string, boolean>) => void)` |  |  |
-| `onColumnWidthsChange` | `((widths: Record<string, number>) => void)` |  |  |
+| `isDisabled` | `boolean` | `false` | Disable interaction with the data grid; use it when the action is unavailable. |
+| `isReadOnly` | `boolean` | `false` | Prevent editing the data grid while keeping its content visible; use it for view-only contexts. |
+| `loading` | `boolean` | `false` | Show the data grid loading state; set it while data is being fetched. |
+| `onColumnVisibilityChange` | `((visibility: Record<string, boolean>) => void)` |  | Receive visibility changes; use when column preferences are persisted. |
+| `onColumnWidthsChange` | `((widths: Record<string, number>) => void)` |  | Receive resized column widths; use when column sizing is persisted. |
 | `onRowOpen` | `((row: T) => void)` |  | Visible record action and Ctrl/Cmd+Enter from an active cell. |
-| `onRowSelectionChange` | `((ids: string[]) => void)` |  |  |
+| `onRowSelectionChange` | `((ids: string[]) => void)` |  | Receive selected row IDs; use with selectable grids and app-owned selection. |
 | `overscan` | `number` | `5` | Extra mounted rows above and below the viewport. |
-| `readOnlyReason` | `string` |  |  |
+| `readOnlyReason` | `string` |  | Explain why the data grid cannot be used; provide it when disabling an available-looking action. |
 | `rowHeight` | `number` | `44` | Fixed row height for windowing; must fit the compact field. |
-| `selectable` | `boolean` | `false` |  |
-| `selectedRowIds` | `string[]` |  |  |
+| `selectable` | `boolean` | `false` | Enable row selection controls; use when the grid offers bulk actions. |
+| `selectedRowIds` | `string[]` |  | Controlled selected row IDs; provide with onRowSelectionChange when the app owns selection. |
 | `showColumnControls` | `boolean` | `true` | Include a column visibility toolbar. |
 | `virtualize` | `boolean` | `true` | Windowing can be disabled for short tables. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### All column kinds
+
+Shows all column kinds with DataGrid. Use it for spreadsheet-style bulk editing of records with application-owned persistence.
 
 ```tsx
 <DataGrid aria-label="Projects" data={rows} columns={columns} frozenColumns={1} selectable onCellCommit={saveCell} onRowOpen={openDrawer} />
 ```
 
 ### Read only and loading
+
+Shows read only and loading with DataGrid. Use it for spreadsheet-style bulk editing of records with application-owned persistence.
 
 ```tsx
 <DataGrid aria-label="Projects" data={rows} columns={columns} isReadOnly readOnlyReason="This view is locked" onCellCommit={saveCell} />
@@ -90,16 +94,18 @@ Edit a cell. The first save is rejected; Retry succeeds and retains the attempte
 
 ### Ten thousand records
 
+Shows ten thousand records with DataGrid. Use it for spreadsheet-style bulk editing of records with application-owned persistence.
+
 ```tsx
 <DataGrid aria-label="Projects" data={tenThousandRows} columns={columns} height={360} virtualize onCellCommit={saveCell} />
 ```
 
 ## Tokens
 
-- `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-card` — Cards and panels. (0.5rem)
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
 
@@ -128,7 +134,8 @@ Edit a cell. The first save is rejected; Retry succeeds and retains the attempte
       "type": "array",
       "items": {
         "x-kit-unsupported": "Unresolved generic T requires an app binding."
-      }
+      },
+      "description": "Rows shown by the grid; replace them after loading or committing an edit."
     },
     "columns": {
       "type": "array",
@@ -430,21 +437,24 @@ Edit a cell. The first save is rejected; Retry succeeds and retains the attempte
             "additionalProperties": false
           }
         ]
-      }
+      },
+      "description": "Column definitions, including cell rendering and editing; provide them when configuring the grid."
     },
     "isReadOnly": {
       "type": "boolean",
+      "description": "Prevent editing the data grid while keeping its content visible; use it for view-only contexts.",
       "default": false
     },
     "readOnlyReason": {
-      "type": "string"
+      "$ref": "#/definitions/shared8"
     },
     "isDisabled": {
       "type": "boolean",
+      "description": "Disable interaction with the data grid; use it when the action is unavailable.",
       "default": false
     },
     "disabledReason": {
-      "type": "string"
+      "$ref": "#/definitions/shared8"
     },
     "columnVisibility": {
       "type": "object",
@@ -489,20 +499,24 @@ Edit a cell. The first save is rejected; Retry succeeds and retains the attempte
     },
     "selectable": {
       "type": "boolean",
+      "description": "Enable row selection controls; use when the grid offers bulk actions.",
       "default": false
     },
     "selectedRowIds": {
       "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "description": "Controlled selected row IDs; provide with onRowSelectionChange when the app owns selection."
     },
     "loading": {
       "type": "boolean",
+      "description": "Show the data grid loading state; set it while data is being fetched.",
       "default": false
     },
     "emptyState": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Content shown when there are no rows; provide it to explain how to add or find data."
     },
     "showColumnControls": {
       "type": "boolean",
@@ -514,7 +528,7 @@ Edit a cell. The first save is rejected; Retry succeeds and retains the attempte
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -653,6 +667,10 @@ Edit a cell. The first save is rejected; Retry succeeds and retains the attempte
         "options"
       ],
       "additionalProperties": false
+    },
+    "shared8": {
+      "type": "string",
+      "description": "Explain why the data grid cannot be used; provide it when disabling an available-looking action."
     }
   }
 }
@@ -815,7 +833,7 @@ Edit a cell. The first save is rejected; Retry succeeds and retains the attempte
 
 ## Candidates
 
-- `data-grid/all-column-kinds` — All column kinds (documented: Prop data is not a literal or binding.)
+- `data-grid/all-column-kinds` — Shows all column kinds with DataGrid. Use it for spreadsheet-style bulk editing of records with application-owned persistence. (documented: Prop data is not a literal or binding.)
 
 ## Unsupported props
 

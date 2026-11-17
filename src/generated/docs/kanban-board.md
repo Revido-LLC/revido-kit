@@ -36,11 +36,13 @@ scrolling; drag/drop sensors and mutations belong to the consuming app.
 |---|---|---|---|
 | `fill` | `boolean` | `true` | Own scrolling within the available panel height. Default true. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Workflow board
+
+Shows workflow board with KanbanBoard. Use it for workflow boards with a status lane per column, inside Page bleed fill.
 
 ```tsx
 <Page bleed fill>
@@ -54,6 +56,8 @@ scrolling; drag/drop sensors and mutations belong to the consuming app.
 
 ### Card states
 
+Shows card states with KanbanBoard. Use it for workflow boards with a status lane per column, inside Page bleed fill.
+
 ```tsx
 <KanbanCard isSelected={selected} isDragging={isDragging} setNodeRef={setNodeRef} tabIndex={0}>
   <KanbanCardTitle>Client portal</KanbanCardTitle>
@@ -61,6 +65,8 @@ scrolling; drag/drop sensors and mutations belong to the consuming app.
 ```
 
 ### Drop and empty states
+
+Shows drop and empty states with KanbanBoard. Use it for workflow boards with a status lane per column, inside Page bleed fill.
 
 ```tsx
 <KanbanColumn name="Doing" count={0} statusIcon="in-progress" setNodeRef={setNodeRef} isOver={isOver}>
@@ -99,7 +105,7 @@ Static component anatomy; bind events in the consuming app.
 - `--background-sunken` — Recessed areas inside a surface: table headers, wells, code blocks. (oklch(0.95 0.0029 75) / dark oklch(0.145 0.0046 75))
 - `border-border-subtle`
 - `--radius-card` — Cards and panels. (0.5rem)
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
@@ -132,7 +138,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

@@ -21,6 +21,10 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
 - A rail property pill — use PropertyValue.
 - Status words — use Badge or InlineStatus.
 
+## Keyboard
+
+- The formatted amount has no focus stop or keyboard action; screen readers read it in document order.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -35,11 +39,13 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
 | `signDisplay` | `"auto" \| "exceptZero" \| "always" \| "never"` | `"auto"` | Controls whether plus and minus signs are shown. |
 | `tone` | `AmountTone` | `"default"` | Text colour. "sign" follows the value's sign after rounding: success above zero, danger below, secondary for a value that rounds to zero. It does not follow `signDisplay`, so `signDisplay="never"` with `tone="sign"` shows the magnitude and lets colour carry the direction (pair it with `accessibleLabel` for screen readers). |
 | `unit` | `string` |  | Quiet suffix for units Intl cannot name, such as "pts". |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Signs and tones
+
+Shows signs and tones with Amount. Use it for money and quantities in tables, stats, timelines and summaries.
 
 ```tsx
 <Amount value={-1.5} signDisplay="exceptZero" tone="sign" />
@@ -47,11 +53,15 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
 
 ### Money, percent and units
 
+Shows money, percent and units with Amount. Use it for money and quantities in tables, stats, timelines and summaries.
+
 ```tsx
 <Amount value={48250} minorUnits format={{ style: "currency", currency: "USD" }} />  // $482.50
 ```
 
 ### In a stat and a table cell
+
+Shows in a stat and a table cell with Amount. Use it for money and quantities in tables, stats, timelines and summaries.
 
 ```tsx
 <StatCard label="Balance" value={<Amount value={1234.5} format={{ style: "currency", currency: "USD" }} />} />
@@ -60,19 +70,21 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
 
 ### Missing value
 
+Shows missing value with Amount. Use it for money and quantities in tables, stats, timelines and summaries.
+
 ```tsx
 <Amount value={null} />
 ```
 
 ## Tokens
 
-- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
-- `--success` — success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
-- `--warning` — warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
-- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--success` — Role: success feedback tier. success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
+- `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
 
 ## Related
 
@@ -222,7 +234,7 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -238,9 +250,9 @@ Use in table cells, stats and summaries; use NumberField to edit a value.
 
 ## Candidates
 
-- `amount/signs-and-tones` — Signs and tones
-- `amount/money-percent-and-units` — Money, percent and units
-- `amount/missing-value` — Missing value
+- `amount/signs-and-tones` — Shows signs and tones with Amount. Use it for money and quantities in tables, stats, timelines and summaries.
+- `amount/money-percent-and-units` — Shows money, percent and units with Amount. Use it for money and quantities in tables, stats, timelines and summaries.
+- `amount/missing-value` — Shows missing value with Amount. Use it for money and quantities in tables, stats, timelines and summaries.
 
 ## Unsupported props
 

@@ -8,7 +8,8 @@ import {
   type TooltipProps as AriaTooltipProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { kitLayerStyle } from "../../lib/overlay";
+import { surfaceTier } from "../../lib/surface-styles";
+import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
 
 export interface TooltipProps {
   /** One trigger: Kit control, clipped text, native link, or a link component forwarding DOM props/ref. */
@@ -17,6 +18,8 @@ export interface TooltipProps {
   content: ReactNode;
   /** Keyboard shortcut rendered as keys after the label, e.g. `["⌘", "K"]` or `"E"`. */
   shortcut?: string | string[];
+  /** Maximum width from Kit layout tokens. */
+  size?: "compact" | "wide";
   /** Default `top`. */
   placement?: AriaTooltipProps["placement"];
   /** Shift the tooltip along the trigger's cross axis, in CSS pixels. */
@@ -25,9 +28,13 @@ export interface TooltipProps {
   delay?: number;
   /** Delay before closing, ms. Default 0. */
   closeDelay?: number;
+  /** Disable interaction with the tooltip; use it when the action is unavailable. */
   isDisabled?: boolean;
+  /** Controlled open for the tooltip; provide it when the application owns this state. */
   isOpen?: boolean;
+  /** Initial uncontrolled open for the tooltip; use it when the application does not control subsequent changes. */
   defaultOpen?: boolean;
+  /** Receive open changes from the tooltip; use it to synchronize controlled state. */
   onOpenChange?: (isOpen: boolean) => void;
   className?: string;
 }
@@ -45,6 +52,7 @@ export function Tooltip({
   children,
   content,
   shortcut,
+  size = "compact",
   placement = "top",
   crossOffset,
   delay = 500,
@@ -55,6 +63,7 @@ export function Tooltip({
   onOpenChange,
   className,
 }: TooltipProps) {
+  const portalContainer = useModalPortalContainer();
   const keys = shortcut === undefined ? [] : Array.isArray(shortcut) ? shortcut : [shortcut];
   const child = isValidElement<{ className?: string }>(children) ? children : <span>{children}</span>;
   return (
@@ -68,13 +77,15 @@ export function Tooltip({
     >
       <TooltipTarget>{child}</TooltipTarget>
       <AriaTooltip
+        UNSTABLE_portalContainer={portalContainer}
         placement={placement}
         crossOffset={crossOffset}
         offset={6}
         data-slot="tooltip"
         style={kitLayerStyle}
         className={cn(
-          "z-popover flex max-w-64 items-center gap-1.5 rounded-sm bg-foreground px-2 py-1 text-xs text-background",
+          `z-tooltip flex items-center gap-1.5 rounded-control ${surfaceTier.popover} border border-border px-2 py-1 text-xs text-popover-foreground shadow-popover`,
+          size === "compact" ? "max-w-(--popover-width-xs)" : "max-w-(--popover-width-lg)",
           "entering:animate-in entering:fade-in-0 entering:zoom-in-95",
           "exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95",
           "duration-(--duration-fast) ease-standard motion-reduce:animate-none",
@@ -88,7 +99,7 @@ export function Tooltip({
               <span
                 // Keys can repeat (e.g. "G G"), so the index is part of the key.
                 key={`${key}-${index}`}
-                className="inline-flex h-4 min-w-4 items-center justify-center rounded-sm bg-background/15 px-1 text-2xs font-medium"
+                className="inline-flex h-(--size-step-4) min-w-(--size-step-4) items-center justify-center rounded-sm bg-background/15 px-1 text-2xs font-medium"
               >
                 {key}
               </span>

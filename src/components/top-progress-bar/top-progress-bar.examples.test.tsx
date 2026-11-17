@@ -14,8 +14,8 @@ describe(`${meta.component} examples`, () => {
       expect(screen.getAllByRole("button")).toHaveLength(1);
       fireEvent.click(screen.getByRole("button", { name: "Load page" }));
       act(() => vi.advanceTimersByTime(130));
-      expect(screen.getByRole("progressbar", { name: "Loading" })).toHaveClass("absolute");
-      expect(container.querySelector('[data-slot="top-progress-bar"]')).not.toHaveClass("fixed");
+      expect(screen.getByRole("progressbar", { name: "Loading" })).not.toHaveClass("absolute", "fixed");
+      expect(container.querySelector('[data-slot="top-progress-bar"]')?.parentElement).toHaveClass("absolute", "z-toast");
       act(() => vi.advanceTimersByTime(1500));
       act(() => vi.advanceTimersByTime(200));
       act(() => vi.advanceTimersByTime(250));

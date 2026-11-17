@@ -1,0 +1,84 @@
+# ToolbarSeparator
+
+> A thin divider between groups of toolbar controls (orientation follows the toolbar).
+
+- Status: **stable**
+- Category: Actions
+- Import: `import { ToolbarSeparator } from "@revido-llc/kit";`
+- Live docs: /design/components/toolbar-separator
+
+A thin divider between groups of toolbar controls (orientation follows the toolbar).
+
+## When to use
+
+- Use ToolbarSeparator in Toolbar.
+
+## When not to use
+
+- Use Toolbar for the full pattern.
+
+## Keyboard
+
+- Tab / Shift+Tab — enter or leave the whole toolbar; re-entry restores the last focused control.
+- Horizontal: ArrowLeft / ArrowRight move between controls; ArrowDown opens a Select or Menu trigger.
+- Vertical: ArrowUp / ArrowDown move between controls; Enter / Space open triggers.
+- Enter / Space — activate the focused button or segmented choice; Escape closes an open overlay.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### View toolbar (filter · sort · display · reset)
+
+Shows ToolbarSeparator in the Toolbar pattern. Use it when composing that part of Toolbar.
+
+```tsx
+<Toolbar aria-label="View controls">
+  <FilterButton fields={fields} value={filters} onChange={setFilters} />
+  <SortMenu options={sorts} value={sort} defaultValue={DEFAULT_SORT} onChange={setSort} />
+  <ToolbarSeparator />
+  <DisplayOptions … value={display} defaultValue={DEFAULT_DISPLAY} onChange={setDisplay} />
+</Toolbar>
+{modified ? <Button variant="ghost" size="xs" onPress={resetView}><RotateCcw /> Reset view</Button> : null}
+<FilterChips fields={fields} value={filters} onChange={setFilters} />
+```
+
+## Tokens
+
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+
+## Related
+
+- [Button](/design/components/button.md)
+- [Menu](/design/components/menu.md)
+- [Select](/design/components/select.md)
+- [SegmentedControl](/design/components/segmented-control.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    }
+  },
+  "additionalProperties": false
+}
+```
+
+## Candidates
+
+- `toolbar-separator/literal-anatomy` — Static component anatomy; bind events in the consuming app.

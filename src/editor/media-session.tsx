@@ -151,5 +151,5 @@ export function useMediaSrc(src: string, kind: Kind) {
 /** Neutral media state avoids asking the browser to load an unavailable URL. */
 export function MediaPlaceholder({ kind, loading }: { kind: Kind; loading: boolean }) {
   const t = useKitMessages();
-  return <span role="status" data-slot="editor-media-placeholder" className="inline-flex min-h-16 w-full items-center justify-center rounded-card bg-muted px-4 py-3 text-body text-foreground-tertiary">{loading ? (kind === "image" ? t("Loading image…") : t("Loading video…")) : (kind === "image" ? t("Image unavailable") : t("Video unavailable"))}</span>;
+  return <span role="status" data-slot="editor-media-placeholder" className="inline-flex min-h-(--size-step-16) w-full items-center justify-center rounded-card bg-muted px-4 py-3 text-body text-foreground-tertiary">{loading ? (kind === "image" ? t("Loading image…") : t("Loading video…")) : (kind === "image" ? t("Image unavailable") : t("Video unavailable"))}</span>;
 }

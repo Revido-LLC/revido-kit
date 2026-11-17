@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-mark",
+  "type": "registry:ui",
+  "title": "MessageMark",
+  "description": "MessageMark is a part of Message.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "conversation",
+    "attachment-card",
+    "prose",
+    "typing-indicator",
+    "work-steps",
+    "avatar"
+  ],
+  "files": [
+    {
+      "path": "components/message-mark.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message-mark\nimport { MessageMark } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <MessageMark tone=\"brand\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/message-mark",
+    "import": "import { MessageMark } from \"@revido-llc/kit\";"
+  }
+}

@@ -16,6 +16,7 @@ export interface PaginationProps extends HTMLAttributes<HTMLDivElement> {
   page?: number;
   /** Initial page when uncontrolled. @default 1 */
   defaultPage?: number;
+  /** Handle page Change from the pagination; provide it when the application needs to respond to that interaction. */
   onPageChange?: (page: number) => void;
   /** Rows per page. Omit for an internally managed size of ten. */
   pageSize?: number;
@@ -29,6 +30,7 @@ export interface PaginationProps extends HTMLAttributes<HTMLDivElement> {
   itemLabel?: string;
   /** Replaces the range with the selection count when greater than zero. */
   selectedCount?: number;
+  /** Handle clear Selection from the pagination; provide it when the application needs to respond to that interaction. */
   onClearSelection?: () => void;
   /** Always use ‹ page / count ›; otherwise compact at narrow container widths. */
   compact?: boolean;
@@ -88,7 +90,7 @@ export function Pagination({
   if (count === 1 && selectedCount === 0 && !hasSizePicker) return null;
 
   return (
-    <div {...props} ref={ref} data-slot="pagination" className={cn("@container/pagination w-full min-w-0", className)}>
+    <div {...props} ref={ref} data-slot="pagination" className={cn("@container/pagination min-w-0", className)}>
       <nav aria-label={t("Pagination")} data-compact={compact || undefined} className="flex flex-nowrap items-center justify-between gap-2 text-xs tabular-nums">
         <div data-slot="pagination-summary" className="flex min-w-0 items-center gap-1 text-foreground-tertiary">
           {selectedCount > 0 ? (
@@ -110,7 +112,7 @@ export function Pagination({
             <Select
               aria-label={t("Rows per page")}
               size="compact"
-              className="mr-2 w-auto @max-xl/pagination:hidden"
+              className="w-auto @max-xl/pagination:hidden"
               triggerClassName="w-auto gap-1 border-transparent bg-transparent text-xs tabular-nums"
               selectedKey={size}
               items={[...new Set([size, ...pageSizeOptions.filter((option) => option > 0)])].map((option) => ({ id: option, label: t("Rows {count}", { count: option }) }))}

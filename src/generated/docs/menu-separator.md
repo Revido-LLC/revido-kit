@@ -1,0 +1,120 @@
+# MenuSeparator
+
+> A hairline between groups of items.
+
+- Status: **stable**
+- Category: Overlays
+- Import: `import { MenuSeparator } from "@revido-llc/kit";`
+- Live docs: /design/components/menu-separator
+
+A hairline between groups of items.
+
+## When to use
+
+- Use MenuSeparator in Menu.
+
+## When not to use
+
+- Use Menu for the full pattern.
+
+## Keyboard
+
+- Enter / Space / ArrowDown on the trigger — open
+- ArrowUp / ArrowDown — move
+- ArrowRight — open submenu
+- Type a letter — jump to item
+- Enter — run
+- Escape — close
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### Anatomy
+
+Shows MenuSeparator in the Menu pattern. Use it when composing that part of Menu.
+
+```tsx
+<Card className="w-full max-w-sm">
+  <CardHeader>
+    <CardTitle>Open proposals</CardTitle>
+    <CardDescription>Sent in the last 30 days</CardDescription>
+    <CardAction>
+      <MenuTrigger>
+        <Button variant="ghost" size="icon-sm" aria-label="More">
+          <MoreHorizontal />
+        </Button>
+        <Menu placement="bottom end" aria-label="Proposal actions">
+          <MenuItem id="edit" leading={{ kind: "icon", icon: <Pencil /> }}>Edit</MenuItem>
+          <MenuItem id="duplicate" leading={{ kind: "icon", icon: <Copy /> }}>Duplicate</MenuItem>
+          <MenuSeparator />
+          <MenuItem id="delete" leading={{ kind: "icon", icon: <Trash2 /> }} tone="danger">Delete</MenuItem>
+        </Menu>
+      </MenuTrigger>
+    </CardAction>
+  </CardHeader>
+  <CardContent className="flex flex-col gap-3">
+    <div className="flex items-baseline gap-2">
+      <span className="text-2xl font-semibold tabular-nums">€ 62.000</span>
+      <Badge variant="soft" tone="success">+12% vs last month</Badge>
+    </div>
+    <div className="flex items-center justify-between">
+      <AvatarGroup max={3} size="sm">
+        <Avatar name="Ana Silva" />
+        <Avatar name="Bram de Vries" />
+        <Avatar name="Chloé Martin" />
+        <Avatar name="Daan Jansen" />
+      </AvatarGroup>
+      <span className="text-xs text-foreground-tertiary">4 awaiting a reply</span>
+    </div>
+  </CardContent>
+  <CardFooter>
+    <Button size="sm" variant="ghost">Dismiss</Button>
+    <Button size="sm">Review</Button>
+  </CardFooter>
+</Card>
+```
+
+## Tokens
+
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `z-popover`
+
+## Related
+
+- [Button](/design/components/button.md)
+- [Command](/design/components/command.md)
+- [Popover](/design/components/popover.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    }
+  },
+  "additionalProperties": false
+}
+```
+
+## Candidates
+
+- `menu-separator/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.

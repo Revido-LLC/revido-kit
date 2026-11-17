@@ -31,6 +31,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Tones",
+      description: "Compares the semantic tones of ProgressPill. Use it for known completion at the end of a record's property bar.",
       render: () => <ExampleMatrix label="ProgressPill tones" rows={TONES} columns={["Progress"] as const}
         renderCell={(tone) => <ProgressPill tone={tone} {...TONE_PROGRESS[tone]} />} />,
       code: `<ProgressPill value={42} detail="5 of 12 features done" />
@@ -38,6 +39,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Zero and complete",
+      description: "Shows zero and complete with ProgressPill. Use it for known completion at the end of a record's property bar.",
       render: () => <ExampleMatrix label="ProgressPill completion states" rows={["Zero", "Complete"] as const} columns={["Progress"] as const}
         renderCell={(state) => <ProgressPill value={state === "Zero" ? 0 : 100} />} />,
       code: `<ProgressPill value={0} />
@@ -45,6 +47,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Descriptive value tooltip",
+      description: "Shows descriptive value tooltip with ProgressPill. Use it for known completion at the end of a record's property bar.",
       render: () => <div className="flex flex-wrap gap-3"><ProgressPill value={42} valueText="42% of planned SP" /><ProgressPill value={42} valueText="42% of planned SP" tooltip={false} /></div>,
       code: `<ProgressPill value={42} valueText="42% of planned SP" />
 <ProgressPill value={42} valueText="42% of planned SP" tooltip={false} />`,

@@ -31,9 +31,11 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 |---|---|---|---|
 | `onChange` (required) | `(emoji: string \| null) => void` |  | Persist a reaction or remove it with null; close the popover in this callback if desired. |
 | `aria-label` | `string` |  | Accessible name for the popover dialog when its content has no heading. |
-| `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `emojiList` | `readonly ChatEmoji[]` | `chatEmoji` | Optional compact replacement dataset with accessible names in English/Dutch. |
 | `emojis` | `readonly string[]` | `["👍", "❤️", "😂", "😮", "😢", "🙏"]` | Quick row; defaults to six common reactions. |
+| `preview` | `boolean` |  | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
+| `size` | `"auto" \| "compact" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` |  | Width from Kit layout tokens; auto follows content up to the wide limit. |
 | `value` | `string` |  | Current reader's reaction; choosing it again calls onChange(null). |
 | `arrowBoundaryOffset` | `number` | `0` | The minimum distance the arrow's edge should be from the edge of the overlay element. |
 | `arrowRef` | `RefObject<Element>` |  | A ref for the popover arrow element. |
@@ -62,11 +64,15 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 
 ### Quick reactions
 
+Shows quick reactions with ChatReactionPicker. Use it to pass bubble triggerRef, isOpen and onOpenChange, or compose inside PopoverTrigger.
+
 ```tsx
 <PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>
 ```
 
 ### Custom quick row
+
+Shows custom quick row with ChatReactionPicker. Use it to pass bubble triggerRef, isOpen and onOpenChange, or compose inside PopoverTrigger.
 
 ```tsx
 <ChatReactionPicker triggerRef={bubbleRef} isOpen={open} onOpenChange={setOpen} emojis={["🎉", "🙌", "🚀", "✅", "👀", "❤️"]} value={reaction} onChange={setReaction} />
@@ -76,7 +82,7 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 
 - [ChatMessageActions](/design/components/chat-message-actions.md)
 - [Popover](/design/components/popover.md)
-- ChatBubble (not in the Kit yet)
+- [ChatBubble](/design/components/chat-bubble.md)
 
 ## Agent readiness
 
@@ -140,9 +146,26 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
       },
       "description": "Optional compact replacement dataset with accessible names in English/Dutch."
     },
+    "size": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "compact",
+        "lg",
+        "md",
+        "sm",
+        "xl",
+        "xs"
+      ],
+      "description": "Width from Kit layout tokens; auto follows content up to the wide limit."
+    },
+    "preview": {
+      "type": "boolean",
+      "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself."
+    },
     "className": {
       "type": "string",
-      "description": "Classes for the popover surface, which already has its own padding. Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "isOpen": {
       "type": "boolean"
@@ -189,7 +212,7 @@ Anchored reaction popover. Use triggerRef + isOpen or PopoverTrigger; the consum
 
 ## Candidates
 
-- `chat-reaction-picker/quick-reactions` — Quick reactions (documented: Prop value is not a literal or binding.)
+- `chat-reaction-picker/quick-reactions` — Shows quick reactions with ChatReactionPicker. Use it to pass bubble triggerRef, isOpen and onOpenChange, or compose inside PopoverTrigger. (documented: Prop value is not a literal or binding.)
 
 ## Unsupported props
 

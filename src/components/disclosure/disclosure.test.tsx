@@ -83,7 +83,7 @@ describe("Disclosure", () => {
     render(<Disclosure title="Bugs" density={density}>Body</Disclosure>);
     const header = screen.getByRole("button", { name: "Bugs" });
     expect(header).toHaveClass(density === "compact" ? "text-xs" : "text-body", "font-medium", "items-center");
-    expect(header.querySelector("svg")).toHaveClass(density === "compact" ? "size-3.5" : "size-4");
+    expect(header.querySelector("svg")).toHaveClass(density === "compact" ? "size-(--size-step-3-5)" : "size-(--size-step-4)");
   });
 
   it("renders a compact Kit empty state with the section icon and creation button", () => {

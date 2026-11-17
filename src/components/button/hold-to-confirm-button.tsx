@@ -23,6 +23,7 @@ export interface HoldToConfirmButtonProps
    * "Press and hold for 1.2 seconds to confirm." Translate it when you localise.
    */
   holdHint?: string;
+  /** Content rendered inside the hold to confirm button; provide it when composing its body or slots. */
   children?: ReactNode;
 }
 
@@ -154,7 +155,9 @@ export function HoldToConfirmButton({
           ref={fillRef}
           aria-hidden
           data-slot="hold-to-confirm-fill"
-          className={cn("pointer-events-none absolute inset-0 origin-left", FILL[variant ?? "primary"] ?? "bg-foreground/10")}
+          className={cn(
+          // position-exception: progress fill overlays the button surface
+          "pointer-events-none absolute inset-0 origin-left", FILL[variant ?? "primary"] ?? "bg-foreground/10")}
           style={{ transform: "scaleX(0)" }}
         />
         <span className="relative inline-flex items-center gap-1.5">{children}</span>

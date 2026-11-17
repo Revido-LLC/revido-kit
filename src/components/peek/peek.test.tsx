@@ -53,7 +53,7 @@ describe("Peek", () => {
     const panel = document.querySelector('[data-slot="peek"]') as HTMLElement;
     expect(panel).toBeTruthy();
     expect(panel.hasAttribute("data-inset")).toBe(true);
-    expect(panel.className).toContain("md:rounded-card");
+    expect(panel.className).toContain("md:rounded-dialog");
     expect(panel.className).toContain("shadow-dialog");
     expect(panel.style.top).toContain("shell-inset");
     expect(panel.style.right).toContain("shell-inset");

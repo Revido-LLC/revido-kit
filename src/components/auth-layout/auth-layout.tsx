@@ -38,7 +38,7 @@ export function AuthLayout({
       {...props}
       data-slot="auth-layout"
       className={cn(
-        "flex min-h-dvh min-w-0 flex-col bg-background-canvas p-4 text-foreground sm:p-6",
+        "flex min-w-0 flex-col bg-background-canvas p-4 text-foreground sm:p-6",
         className,
       )}
     >
@@ -52,11 +52,11 @@ export function AuthLayout({
       ) : null}
       <div
         data-slot="auth-layout-body"
-        className="mx-auto grid w-full min-w-0 max-w-5xl flex-1 content-center gap-8 py-8 sm:py-12 lg:grid-cols-2 lg:items-center lg:gap-16"
+        className="grid w-full min-w-0 max-w-5xl flex-1 self-center content-center justify-items-center gap-8 py-8 sm:py-12 lg:grid-cols-2 lg:items-center lg:gap-16"
       >
         <div
           data-slot="auth-layout-intro"
-          className="mx-auto flex w-full min-w-0 max-w-md flex-col gap-3"
+          className="flex w-full min-w-0 max-w-md flex-col gap-3"
         >
           {eyebrow ? (
             <p className="text-xs font-medium text-primary-text">{eyebrow}</p>
@@ -70,14 +70,14 @@ export function AuthLayout({
             </div>
           ) : null}
           {aside ? (
-            <div data-slot="auth-layout-aside" className="mt-4 hidden lg:block">
+            <div data-slot="auth-layout-aside" className="hidden pt-4 lg:block">
               {aside}
             </div>
           ) : null}
         </div>
         <div
           data-slot="auth-layout-content"
-          className="mx-auto flex w-full min-w-0 max-w-md flex-col gap-6"
+          className="flex w-full min-w-0 max-w-md flex-col gap-6"
         >
           {children}
         </div>
@@ -85,7 +85,7 @@ export function AuthLayout({
       {footer ? (
         <footer
           data-slot="auth-layout-footer"
-          className="mx-auto w-full min-w-0 max-w-5xl text-xs text-foreground-tertiary"
+          className="w-full min-w-0 max-w-5xl self-center text-xs text-foreground-tertiary"
         >
           {footer}
         </footer>

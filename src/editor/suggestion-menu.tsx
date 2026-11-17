@@ -1,129 +1,154 @@
 "use client";
 
-import { useKitMessages } from "../providers/kit-messages";
 import { createPortal } from "react-dom";
-import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { ListBox } from "react-aria-components";
-import { EditorPopover } from "./editor-popover";
-import { SelectItem, listBoxClassName } from "../components/select/select";
-import type { SuggestionMenuState } from "./extensions/suggestions";
+import { ChevronRight } from "lucide-react";
+import { SelectItem } from "../components/select/select";
+import { kitLayerStyle, popoverSurface } from "../lib/overlay";
 import { cn } from "../lib/cn";
+import type { SuggestionMenuState } from "./extensions/suggestions";
 
-export function SuggestionMenu({
-  state,
-  label,
-  optionPrefix,
-  children,
-  className,
-  footer,
-}: {
+export type MenuPlacement = "auto" | "top" | "bottom";
+export interface SuggestionLayout { top: number; left: number; width: number; height: number; side: "top" | "bottom" }
+
+/** Coordinates are CSS pixels in the visual viewport used by the on-screen keyboard. */
+export function suggestionLayout(caret: Pick<DOMRect, "left" | "top" | "bottom">, viewport: { left: number; top: number; width: number; height: number }, placement: MenuPlacement, contentHeight = Infinity, anchor?: Pick<DOMRect, "top">): SuggestionLayout {
+  const top = viewport.top;
+  const bottom = top + viewport.height;
+  const aboveEdge = Math.min(caret.top, anchor?.top ?? caret.top);
+  const above = Math.max(0, aboveEdge - top);
+  const below = Math.max(0, bottom - caret.bottom);
+  const side = placement === "auto" ? (above >= below ? "top" : "bottom") : placement;
+  const room = side === "top" ? above : below;
+  const height = Math.max(0, Math.min(320, room - 12, contentHeight));
+  const width = Math.max(0, Math.min(320, viewport.width - 16));
+  const left = Math.max(viewport.left + 8, Math.min(caret.left, viewport.left + viewport.width - width - 8));
+  const y = side === "top" ? Math.max(top + 8, aboveEdge - height - 4) : Math.min(bottom - height - 8, caret.bottom + 4);
+  return { top: y, left, width, height, side };
+}
+
+export function SuggestionMenu({ state, label, optionPrefix, children, className, footer, placement = "auto", anchorRef }: {
   state: SuggestionMenuState;
   label: string;
   optionPrefix: string;
   children?: ReactNode;
   className?: string;
   footer?: ReactNode;
+  placement?: MenuPlacement;
+  anchorRef?: RefObject<HTMLElement | null>;
 }) {
-  const t = useKitMessages();
-  const ref = useRef<HTMLSpanElement>(null);
   const id = useId();
+  const menuRef = useRef<HTMLDivElement>(null);
+  const filterScroll = useRef<HTMLDivElement>(null);
+  const [layout, setLayout] = useState<SuggestionLayout | null>(null);
+  const [fade, setFade] = useState(false);
+  const [partialFilters, setPartialFilters] = useState<string[]>([]);
+  const measureFilterOverflow = () => {
+    const row = filterScroll.current;
+    if (!row) return;
+    const hasMore = row.scrollWidth - row.clientWidth - row.scrollLeft > 1;
+    const bounds = row.getBoundingClientRect();
+    const right = bounds.right - (hasMore ? 56 : 0);
+    const partial = [...row.querySelectorAll<HTMLElement>("[data-filter-id]")]
+      .filter((button) => {
+        const box = button.getBoundingClientRect();
+        return box.left < bounds.left - 1 || box.right > right + 1;
+      }).map((button) => button.dataset.filterId!);
+    setFade(hasMore);
+    setPartialFilters(partial);
+  };
+  const viewport = () => {
+    const visual = window.visualViewport;
+    return visual ? { left: visual.offsetLeft, top: visual.offsetTop, width: visual.width, height: visual.height } : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+  };
+  const position = () => {
+    const menu = menuRef.current;
+    const caret = state.rect?.();
+    if (!menu || !caret) return;
+    const panel = state.editor.view.dom.closest('[data-slot="sheet-panel"]');
+    const hostTop = panel?.getBoundingClientRect().top ?? 0;
+    const height = menu.getBoundingClientRect().height;
+    menu.style.top = `${suggestionLayout(caret, viewport(), placement, height, anchorRef?.current?.getBoundingClientRect()).top - hostTop}px`;
+  };
+  const measure = () => {
+    const caret = state.rect?.();
+    if (!caret) return;
+    const next = suggestionLayout(caret, viewport(), placement, Infinity, anchorRef?.current?.getBoundingClientRect());
+    setLayout((previous) => previous && previous.top === next.top && previous.left === next.left && previous.width === next.width && previous.height === next.height && previous.side === next.side ? previous : next);
+    position();
+  };
+  useLayoutEffect(measure, [state, placement, anchorRef]);
+  // The list sizes itself under the cap; place the actual box before paint.
+  useLayoutEffect(position);
   useEffect(() => {
-    // Kit Popover's dialog normally takes focus. Suggestions instead keep the
-    // insertion point in PM so continued typing and arrows reach its keymap.
-    state.editor.view.focus();
+    if (!menuRef.current || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(position);
+    observer.observe(menuRef.current);
+    return () => observer.disconnect();
+  }, [state, placement, anchorRef, Boolean(layout)]);
+  useEffect(() => {
+    const visual = window.visualViewport;
+    visual?.addEventListener("resize", measure);
+    visual?.addEventListener("scroll", measure);
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", measure, true);
+    return () => { visual?.removeEventListener("resize", measure); visual?.removeEventListener("scroll", measure); window.removeEventListener("resize", measure); window.removeEventListener("scroll", measure, true); };
+  }, [state, placement, anchorRef]);
+  useEffect(() => {
     const textbox = state.editor.view.dom;
+    textbox.focus();
     textbox.setAttribute("aria-controls", id);
     const option = state.items[state.index];
-    if (option)
-      textbox.setAttribute(
-        "aria-activedescendant",
-        `${id}-option-${option.id}`
-      );
-    return () => {
-      textbox.removeAttribute("aria-controls");
-      textbox.removeAttribute("aria-activedescendant");
+    if (option) textbox.setAttribute("aria-activedescendant", `${optionPrefix}-${state.index}`);
+    else textbox.removeAttribute("aria-activedescendant");
+    return () => { textbox.removeAttribute("aria-controls"); textbox.removeAttribute("aria-activedescendant"); };
+  }, [state, id, optionPrefix]);
+  useEffect(() => {
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (!menuRef.current?.contains(target) && !state.editor.view.dom.contains(target)) state.dismiss();
     };
-  }, [state, id]);
-  useLayoutEffect(() => {
-    const rect = state.rect?.();
-    if (rect && ref.current) {
-      ref.current.style.left = `${rect.left}px`;
-      ref.current.style.top = `${rect.bottom}px`;
-    }
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [state]);
-  return (
-    <>
-      {typeof document !== "undefined"
-        ? createPortal(
-            <span
-              ref={ref}
-              aria-hidden
-              className="pointer-events-none fixed size-0"
-              data-slot="editor-suggestion-anchor"
-            />,
-            document.body
-          )
-        : null}
-      <EditorPopover
-        triggerRef={ref}
-        isOpen
-        isNonModal
-        aria-label={label}
-        placement="bottom start"
-        className={cn("w-64 p-1", className)}
-        onOpenChange={(open) => {
-          if (!open) state.dismiss();
-        }}
-        shouldCloseOnInteractOutside={(el) =>
-          !state.editor.view.dom.contains(el)
-        }
-      >
-        <div
-          onClick={(event) => {
-            const key = (event.target as Element)
-              .closest('[role="option"]')
-              ?.getAttribute("data-key");
-            const index = state.items.findIndex((item) => item.id === key);
-            if (index >= 0) state.choose(index);
-          }}
-        >
-          <ListBox
-            id={id}
-            aria-label={label}
-            render={(props) => <div {...props} aria-busy={state.loading || undefined} />}
-            selectionMode="single"
-            selectionBehavior="replace"
-            selectedKeys={
-              state.items[state.index] ? [state.items[state.index]!.id] : []
-            }
-            onAction={(key) =>
-              state.choose(state.items.findIndex((i) => i.id === key))
-            }
-            className={listBoxClassName}
-            renderEmptyState={() => state.kind === "reference" && !state.loading ? (
-              <span className="block px-2 py-3 text-body text-foreground-tertiary">
-                {t("No results")}
-              </span>
-            ) : null}
-          >
-            {children ?? state.items.map((item, index) => (
-              <SelectItem
-                key={item.id}
-                id={item.id}
-                textValue={item.label}
-                leading={item.icon ? { kind: "icon", icon: item.icon } : undefined}
-                description={item.description}
-                className={
-                  index === state.index ? "bg-background-hover" : undefined
-                }
-              >
-                <span id={`${optionPrefix}-${index}`}>{item.label}</span>
-              </SelectItem>
-            ))}
-          </ListBox>
-          {footer}
-        </div>
-      </EditorPopover>
-    </>
-  );
+  useEffect(() => {
+    const option = state.items[state.index];
+    if (option) document.getElementById(`${optionPrefix}-${state.index}`)?.scrollIntoView({ block: "nearest" });
+  }, [state.index, state.items, layout?.side, optionPrefix]);
+  const short = (layout?.height ?? 320) < 160;
+  const portalHost = typeof document === "undefined" ? null : state.editor.view.dom.closest('[data-slot="sheet"]') ?? document.body;
+  const panel = state.editor.view.dom.closest('[data-slot="sheet-panel"]');
+  const hostRect = panel?.getBoundingClientRect() ?? { top: 0, left: 0 };
+  const filters = state.filters ?? [];
+  useEffect(() => {
+    const row = filterScroll.current;
+    const selected = row?.querySelector('[aria-pressed="true"]') as HTMLElement | null;
+    if (!row || !selected) return;
+    if (selected.offsetLeft < row.scrollLeft) row.scrollLeft = selected.offsetLeft;
+    else if (selected.offsetLeft + selected.offsetWidth > row.scrollLeft + row.clientWidth) row.scrollLeft = selected.offsetLeft + selected.offsetWidth - row.clientWidth;
+    measureFilterOverflow();
+  }, [state.filterId, layout?.width]);
+  const typeWords = filters.flatMap((filter) => filter.typeWords ?? []).join(", ");
+  const filterRow = filters.length ? <div role="group" aria-label="Filter by type" aria-description={`Or type a type word and a space, like ${filters.some((filter) => filter.id === "deals") ? "deal acme" : "doc onboarding"}. Type words: ${typeWords}. Control, Shift and the arrow keys change the filter.`} className="relative shrink-0 border-b border-border-subtle">
+    <div ref={filterScroll} onScroll={measureFilterOverflow} className="flex gap-1 overflow-x-auto whitespace-nowrap p-1.5 pr-16 scrollbar-subtle">
+      {[{ id: "all", label: "All" }, ...filters].map((filter) => <button key={filter.id} type="button" data-filter-id={filter.id} aria-pressed={(state.filterId ?? "all") === filter.id} onPointerDown={(event) => event.preventDefault()} onClick={() => state.setFilter?.(filter.id)} className={cn("shrink-0 rounded-control px-2 py-1 text-xs aria-pressed:bg-background-active aria-pressed:font-semibold hover:bg-background-hover", partialFilters.includes(filter.id) && "invisible")}>{filter.label}</button>)}
+    </div>{fade ? <button type="button" aria-label="More filters" onPointerDown={(event) => event.preventDefault()}
+      onClick={() => { const row = filterScroll.current; if (!row) return;
+        const next = [...row.querySelectorAll<HTMLElement>("[data-filter-id]")].find((button) => button.offsetLeft + button.offsetWidth > row.scrollLeft + row.clientWidth - 56);
+        row.scrollTo({ left: next ? next.offsetLeft - 6 : row.scrollLeft + row.clientWidth / 2, behavior: "smooth" }); }}
+      className="absolute inset-y-0 right-0 inline-flex w-(--size-step-14) items-center justify-center gap-0.5 bg-linear-to-l from-popover from-75% to-popover/90 text-xs font-medium text-foreground-secondary hover:text-foreground focus-visible:outline focus-visible:outline-ring">More <ChevronRight className="size-(--size-step-3)" aria-hidden="true" /></button> : null}
+  </div> : null;
+  const loading = state.loading && !state.items.length;
+  const results = <ListBox id={id} aria-label={label} render={(props) => <div {...props} aria-busy={state.loading || undefined} />} selectionMode="none" className={cn("min-h-0 p-1 outline-none", short ? "overflow-visible" : "flex-[0_1_auto] overflow-y-auto")} onAction={(key) => state.choose(state.items.findIndex((item) => item.id === key))}>
+    {children ?? state.items.map((item, index) => <SelectItem key={item.id} id={item.id} textValue={item.label} description={item.description} leading={item.leading ?? (item.icon ? { kind: "icon", icon: item.icon } : undefined)} render={(props) => "href" in props ? <a {...props} id={`${optionPrefix}-${index}`} aria-labelledby={undefined} aria-label={[item.label, item.description].filter(Boolean).join(", ")} /> : <div {...props} id={`${optionPrefix}-${index}`} aria-labelledby={undefined} aria-label={[item.label, item.description].filter(Boolean).join(", ")} />} className={cn("min-w-0 pointer-coarse:min-h-(--size-step-11)", index === state.index && "bg-background-hover")}><span className="block min-w-0 truncate" title={item.label}>{item.render ?? item.label}</span></SelectItem>)}
+  </ListBox>;
+  return !portalHost || !layout ? null : createPortal(<div ref={menuRef} data-slot="editor-suggestion-menu" data-side={layout.side} data-short={short || undefined} aria-label={label} className={cn(popoverSurface, "fixed z-popover flex flex-col overflow-hidden rounded-control border border-border-subtle bg-popover text-popover-foreground shadow-popover transition-none", className)} style={{ ...kitLayerStyle, top: layout.top - hostRect.top, left: layout.left - hostRect.left, width: layout.width, maxHeight: layout.height }}>
+    {short ? <div className="min-h-0 flex-[0_1_auto] overflow-y-auto">{filterRow}{results}</div> : <><div className="shrink-0 px-2 pt-2 text-xs font-semibold">{label}</div>{filterRow}{results}</>}
+    {loading ? <div role="status" className="px-2 py-2 text-sm text-foreground-tertiary">{state.loadingLabel ?? "Searching…"}</div> : null}
+    {state.noMatch ? <div role="status" className="px-2 py-2 text-sm text-foreground-tertiary">{state.query ? `No ${filters.find((filter) => filter.id === state.filterId)?.label.toLowerCase() ?? "results"} match "${state.query}"` : `No ${filters.find((filter) => filter.id === state.filterId)?.label.toLowerCase() ?? "results"} yet`}</div> : null}
+    {state.trigger === "@" && !state.query && filters.length && !short ? <div className="px-2 py-1 text-xs text-foreground-tertiary">Tip: type {filters.some((filter) => filter.id === "deals") ? "deal acme to search deals only" : "doc onboarding to search docs only"}</div> : null}
+    {state.announcement ? <div role="status" aria-live="polite" className={state.announcement.startsWith("Pick an option") ? "px-2 py-1 text-xs text-foreground-tertiary" : "sr-only"}>{state.announcement}</div> : null}
+    {state.trigger === "/" && !state.items.some((item) => !item.id.startsWith("__")) ? null : <div className="[&_a]:rounded-control [&_a]:text-foreground-secondary [&_a]:underline [&_a]:underline-offset-2 [&_a]:outline-none [&_a:hover]:text-foreground [&_a:focus-visible]:ring-3 [&_a:focus-visible]:ring-ring/35">{footer ?? state.footer}</div>}
+  </div>, portalHost);
 }

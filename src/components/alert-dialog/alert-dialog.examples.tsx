@@ -27,7 +27,7 @@ export const { meta, examples } = defineExamples(
       "Tab — move between Cancel and Confirm (Cancel is focused first)",
       "Hold to confirm: hold Space or Enter on the confirm button for the full duration; release early to cancel",
     ],
-    tokens: ["popover", "overlay", "destructive-subtle", "z-confirmation"],
+    tokens: ["popover", "overlay", "destructive-subtle", "z-modal"],
     related: ["Dialog", "Button", "HoldToConfirmButton", "Toaster"],
     preview: () => (
       <DialogTrigger>

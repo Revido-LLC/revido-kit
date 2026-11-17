@@ -1,13 +1,15 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, CSSProperties } from "react";
 import { cn } from "../../lib/cn";
+import { surfaceTier } from "../../lib/surface-styles";
 
 /** Card surface classes, exported for elements that must look like a Card. */
 export const cardVariants = cva(
   // shadow-card is a soft warm shadow in light mode and none in dark mode (token).
-  "flex flex-col rounded-card border border-border bg-card text-card-foreground shadow-card",
+  `flex flex-col rounded-card border border-border ${surfaceTier.raised} text-card-foreground shadow-card`,
   {
     variants: {
+      /** Surface interaction treatment; use interactive when the card contains or opens a link or button. */
       variant: {
         default: "",
         interactive:
@@ -61,7 +63,7 @@ export function Card({ className, variant, padding, colors, accent, style, ...pr
       data-slot="card"
       data-variant={variant ?? "default"}
       data-padding={padding ?? "none"}
-      className={cn(cardVariants({ variant, padding }), colors && brandClasses, accent && ["border-l-(--card-accent)", accent.width === 3 ? "border-l-3" : "border-l-2"], className)}
+      className={cn(cardVariants({ variant, padding }), colors && brandClasses, accent && ["border-s-(--card-accent)", accent.width === 3 ? "border-s-3" : "border-s-2"], className)}
       style={{ ...brandStyle(colors, style), ...(accent ? { "--card-accent": accent.color } : {}) } as CSSProperties}
       {...props}
     />

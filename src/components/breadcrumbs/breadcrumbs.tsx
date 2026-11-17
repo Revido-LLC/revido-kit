@@ -28,6 +28,7 @@ export interface BreadcrumbItem {
 }
 
 export interface BreadcrumbsProps {
+  /** Items rendered by the breadcrumbs; provide them when configuring its content. */
   items: BreadcrumbItem[];
   /**
    * Most items shown before the middle collapses into a "…" menu. Default 4:
@@ -68,14 +69,14 @@ function textOf(item: BreadcrumbItem) {
  */
 /** Ghost-pill crumb: hover and press backgrounds like a ghost button; the current page stays plain. */
 const CRUMB = cn(
-  "inline-flex h-6 min-w-0 cursor-pointer items-center truncate rounded-pill px-1.5 text-foreground-tertiary outline-none",
+  "inline-flex h-(--size-step-6) min-w-0 cursor-pointer items-center truncate rounded-pill px-1.5 text-foreground-tertiary outline-none",
   "transition-[background-color,color] duration-(--duration-fast) ease-standard",
   "hover:bg-background-hover hover:text-foreground pressed:bg-background-active pressed:text-foreground",
   "focus-visible:ring-3 focus-visible:ring-ring/35",
   "current:pointer-events-none current:font-medium current:text-foreground",
 );
 
-const SEPARATOR = "size-3.5 shrink-0 text-foreground-quaternary";
+const SEPARATOR = "size-(--size-step-3-5) shrink-0 text-foreground-quaternary";
 
 export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": ariaLabelMessageOverride, endsAtCurrent = true }: BreadcrumbsProps) {
   const t = useKitMessages();
@@ -94,8 +95,8 @@ export function Breadcrumbs({ items, maxItems = 4, className, "aria-label": aria
   const renderEntry = (entry: Entry) =>
     entry.kind === "overflow" ? (
       <MenuTrigger>
-        <AriaButton aria-label={t("Show hidden breadcrumbs")} className={cn(CRUMB, "size-6 shrink-0 justify-center px-0")}>
-          <Ellipsis className="size-4" />
+        <AriaButton aria-label={t("Show hidden breadcrumbs")} className={cn(CRUMB, "size-(--size-step-6) shrink-0 justify-center px-0")}>
+          <Ellipsis className="size-(--size-step-4)" />
         </AriaButton>
         <Menu items={entry.items}>
           {(item) => (

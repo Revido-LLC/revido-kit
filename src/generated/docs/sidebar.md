@@ -1,6 +1,6 @@
 # Sidebar
 
-> App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.
+> App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.
 
 - Status: **stable**
 - Category: Navigation
@@ -42,7 +42,7 @@ navigation — use Tabs or a list.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -60,11 +60,11 @@ const [active, setActive] = useState("home");
 
 ### Icon rail
 
-48px rail: icons only, labels as right-hand tooltips (and still in the accessible name). Click Admin to peek.
+48px rail: icons only, labels as inline-end tooltips (and still in the accessible name). Click Admin to peek.
 
 ```tsx
 <SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>
-  <Sidebar aria-label="Main">…</Sidebar>
+  <SidebarColumn><Sidebar aria-label="Main">…</Sidebar></SidebarColumn>
 </SidebarProvider>
 ```
 
@@ -74,14 +74,14 @@ Below 768px the sidebar is a sheet: place SidebarTrigger in your header.
 
 ```tsx
 <SidebarProvider>
-  <div className="flex h-12 items-center gap-2 border-b border-border px-2">
+  <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2">
     <SidebarTrigger className="inline-flex" />
     <span>Acme</span>
   </div>
-  <Sidebar aria-label="Main">
+  <SidebarColumn><Sidebar aria-label="Main">
     <Brand />
     <SidebarContent>…</SidebarContent>
-  </Sidebar>
+  </Sidebar></SidebarColumn>
 </SidebarProvider>
 ```
 
@@ -96,19 +96,28 @@ Use asChild to render your router's link (e.g. Next's Link for prefetching) with
 </SidebarItem>
 ```
 
-### Literal anatomy
+### Rev current, pinned, disabled and empty
 
-Static component anatomy; bind events in the consuming app.
+A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
 
 ```tsx
-<SidebarProvider><Sidebar><SidebarHeader>Workspace</SidebarHeader><SidebarContent><SidebarGroup label="Work"><SidebarSection label="Drafts"><SidebarItem href="/drafts">All drafts</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>
+// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>
+```
+
+### Rev empty recents
+
+The empty state appears only when there are no saved chats.
+
+```tsx
+<SidebarGroup label="Recents"><p>Saved chats appear here.</p></SidebarGroup>
 ```
 
 ## Tokens
 
-- `--sidebar` — Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
-- `--sidebar-foreground` — Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--sidebar-accent` — Active sidebar item. (oklch(0.13 0.0044 75 / 8%) / dark oklch(1 0 75 / 10%))
+- `--sidebar` — Role: canvas surface tier. Sidebar background (= background-canvas). (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
+- `--sidebar-foreground` — Role: readable text on the canvas tier. Sidebar item text. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--sidebar-accent` — Role: active item layer on the canvas tier. Active sidebar item. (oklch(0.13 0.0044 75 / 8%) / dark oklch(1 0 75 / 10%))
 - `--sidebar-border` — Sidebar separators. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--sidebar-width` — Expanded sidebar width. (220px)
 - `--sidebar-width-collapsed` — Collapsed sidebar icon rail: a 32px item plus 8px either side. (48px)
@@ -140,7 +149,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -153,7 +162,7 @@ Static component anatomy; bind events in the consuming app.
 
 ## Candidates
 
-- `sidebar/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `sidebar/rev-current-pinned-disabled-and-empty` — A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.
 
 ## Unsupported props
 

@@ -22,7 +22,7 @@ describe("Card", () => {
     render(<Card accent={{ color: "#4460e6", width }}>Module</Card>);
     const card = screen.getByText("Module");
     expect(card.style.getPropertyValue("--card-accent")).toBe("#4460e6");
-    expect(card).toHaveClass(`border-l-${width}`, "border-l-(--card-accent)", "bg-card");
+    expect(card).toHaveClass(`border-s-${width}`, "border-s-(--card-accent)", "bg-background-raised");
   });
   it("preserves a brand-preview pair through scoped variables on the card or header", () => {
     const colors = { background: "#4460e6", foreground: "#ffffff" };
@@ -33,7 +33,7 @@ describe("Card", () => {
     expect(card).toHaveClass("bg-(--card-brand-background)", "text-(--card-brand-foreground)");
     view.rerender(<Card><CardHeader colors={colors}>Brand header</CardHeader><CardContent>Ordinary content</CardContent></Card>);
     expect(screen.getByText("Brand header").style.getPropertyValue("--card-brand-background")).toBe(colors.background);
-    expect(view.container.firstChild).toHaveClass("bg-card", "text-card-foreground");
+    expect(view.container.firstChild).toHaveClass("bg-background-raised", "text-card-foreground");
     expect(screen.getByText("Ordinary content").style.getPropertyValue("--card-brand-background")).toBe("");
   });
   it("right-aligns footer actions", () => {
@@ -91,7 +91,7 @@ describe("Card", () => {
   it("uses Kit surface tokens", () => {
     render(<Card>Body</Card>);
     const card = screen.getByText("Body");
-    for (const token of ["rounded-card", "bg-card", "border-border", "shadow-card"]) {
+    for (const token of ["rounded-card", "bg-background-raised", "border-border", "shadow-card"]) {
       expect(card.className).toContain(token);
     }
   });

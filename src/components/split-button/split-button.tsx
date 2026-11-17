@@ -133,7 +133,10 @@ export function SplitButton({
 
   const content = (
     <>
-      {href && pending ? <Spinner size="sm" label="" className="absolute" /> : null}
+      {href && pending ? <Spinner size="sm" label="" className={
+        // position-exception: pending spinner overlays the reserved label
+        "absolute"
+      } /> : null}
       {/* Both labels stay in the same grid cell, reserving width through all feedback states. */}
       <span className="grid items-center">
         <span
@@ -160,7 +163,7 @@ export function SplitButton({
     "aria-label": succeeded ? completionLabel : label,
     "aria-busy": pending || undefined,
     onPress: () => void runAction(onPress),
-    className: cn(buttonVariants({ variant, size }), "h-full rounded-r-none border-0"),
+    className: cn(buttonVariants({ variant, size }), "h-full rounded-e-none border-0"),
   };
 
   return (
@@ -200,7 +203,7 @@ export function SplitButton({
           aria-label={menuLabel}
           aria-haspopup="menu"
           isDisabled={isDisabled || menuDisabled}
-          className={cn(buttonVariants({ variant, size: ICON_SIZES[size] }), "h-full rounded-l-none border-0 border-l", DIVIDERS[variant])}
+          className={cn(buttonVariants({ variant, size: ICON_SIZES[size] }), "h-full rounded-s-none border-0 border-s", DIVIDERS[variant])}
         >
           <ChevronDown aria-hidden />
         </AriaButton>

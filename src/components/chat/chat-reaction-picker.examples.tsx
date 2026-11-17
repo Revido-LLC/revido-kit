@@ -17,6 +17,8 @@ export const { meta, examples } = defineExamples({
   keyboard: ["Tab between named toggle buttons; Enter/Space selects.", "More emoji reveals search and results; Escape closes the popover."],
   related: ["ChatMessageActions", "Popover", "ChatBubble"],
 }, [
-  { name: "Quick reactions", render: () => <PickerExample />, code: '<PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>' },
-  { name: "Custom quick row", render: () => <PickerExample custom />, code: '<ChatReactionPicker triggerRef={bubbleRef} isOpen={open} onOpenChange={setOpen} emojis={["🎉", "🙌", "🚀", "✅", "👀", "❤️"]} value={reaction} onChange={setReaction} />' },
+  { name: "Quick reactions",
+  description: "Shows quick reactions with ChatReactionPicker. Use it to pass bubble triggerRef, isOpen and onOpenChange, or compose inside PopoverTrigger.", render: () => <PickerExample />, code: '<PopoverTrigger><Button>React</Button><ChatReactionPicker value={reaction} onChange={setReaction} /></PopoverTrigger>' },
+  { name: "Custom quick row",
+  description: "Shows custom quick row with ChatReactionPicker. Use it to pass bubble triggerRef, isOpen and onOpenChange, or compose inside PopoverTrigger.", render: () => <PickerExample custom />, code: '<ChatReactionPicker triggerRef={bubbleRef} isOpen={open} onOpenChange={setOpen} emojis={["🎉", "🙌", "🚀", "✅", "👀", "❤️"]} value={reaction} onChange={setReaction} />' },
 ]);

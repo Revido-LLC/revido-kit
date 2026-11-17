@@ -1,9 +1,10 @@
 import type { Editor as TiptapEditor } from "@tiptap/core";
-import type { ReactNode, Ref } from "react";
+import type { ReactNode, Ref, RefObject } from "react";
 import type { EditorProfileInput } from "./profiles";
 import type { RichDoc } from "./codec/schema";
 import type { TemplateHeading } from "./extensions/template-headings";
 import type { EditorAgentConfig } from "./agent-target";
+import type { OptionLeading } from "../components/option/option";
 /** The portable identity stored in a reference node. Application data stays in its source. */
 export interface ReferenceAttrs {
   type: string;
@@ -17,18 +18,39 @@ export interface ReferenceItem<T = unknown> {
   description?: string;
   meta?: T;
   avatar?: string;
+  /** Leading visual for the menu row, such as a person avatar or a status icon. */
+  leading?: OptionLeading;
 }
 /** A project-configurable reference source. Sources share @ unless given a dedicated trigger. */
 export interface ReferenceSource<T = unknown> {
   id: string;
   label: string;
-  trigger?: string;
+  /** `false`: never offered in a menu; the source only resolves chips already saved with its id (for example a renamed type). */
+  trigger?: string | false;
   icon?: ReactNode;
-  search: (query: string, ctx: { signal: AbortSignal }) => Promise<ReferenceItem<T>[]>;
+  search: (query: string, ctx: { signal: AbortSignal; types?: string[] }) => Promise<ReferenceItem<T>[]>;
+  /** Override the menu's opening rule for this source. */
+  canOpen?: (nextChar: string) => boolean;
   renderItem?(item: ReferenceItem<T>): ReactNode;
   renderChip?: (item: ReferenceAttrs) => ReactNode;
   href?: (item: ReferenceAttrs) => string | undefined;
   toMarkdown?: (item: ReferenceAttrs) => string;
+}
+export interface ReferenceFilter {
+  id: string;
+  label: string;
+  /** Source ids included in this filter. An aggregate source receives these as ctx.types. */
+  sourceIds: string[];
+  typeWords?: string[];
+}
+export interface ReferenceTriggerMenu {
+  label: string;
+  loadingLabel?: string;
+  errorLabel?: string;
+  /** A selectable row for an empty catalogue, such as an admin setup link. */
+  emptyAction?: { label: string; href?: string; onAction: () => void };
+  footer?: ReactNode;
+  filters?: ReferenceFilter[];
 }
 /** A remotely stored inline image or uploaded video; local preview URLs are never saved. */
 export interface UploadedMedia {
@@ -60,22 +82,39 @@ export interface SlashCommand {
 }
 /** Imperative textbox integration; the editor engine stays private. */
 export interface EditorHandle {
-  focus(): void;
+  /** Focus the editor; `"end"` puts the caret after the last content, as after inserting something. @default keeps the selection */
+  focus(position?: "start" | "end"): void;
   blur(): void;
   getText(): string;
 }
 /** Channel-aware rich text; variants choose the surface and profile chooses its vocabulary. */
 export interface EditorProps {
+  /** Controlled RichDoc content; provide it when the application owns document state. */
   value?: RichDoc;
+  /** Initial Markdown for an uncontrolled editor; use it when no controlled value is supplied. */
   defaultMarkdown?: string;
+  /** Receive both RichDoc JSON and Markdown after edits; use it to persist editor content. */
   onChange?: (value: { json: RichDoc; markdown: string }) => void;
+  /** Visual treatment for the editor; choose the variant that matches its context and emphasis. */
   variant?: "inline" | "document" | "composer";
+  /** Prevent editing the editor while keeping its content visible; use it for view-only contexts. */
   readOnly?: boolean;
+  /** Hint shown before a value is entered; use it to suggest the expected editor input. */
   placeholder?: string;
   /** Create-only template headings: protect their text and show a guidance line under each. Read at mount. */
   templateHeadings?: readonly TemplateHeading[] | null;
   /** Extends EditorProvider sources, overriding an existing source with the same id. */
   sources?: ReferenceSource[];
+  /** Menu copy and optional type filters, keyed by trigger character. */
+  triggerMenus?: Record<string, ReferenceTriggerMenu>;
+  /** @default "auto" */
+  /** Preferred toolbar placement; choose top or bottom when automatic placement is unsuitable. */
+  menuPlacement?: "auto" | "top" | "bottom";
+  /** Composer shell used as the top edge when a suggestion menu opens above it. */
+  menuAnchorRef?: RefObject<HTMLElement | null>;
+  /** Keep the built-in formatting / menu in editors that use it. @default true */
+  slashCommands?: boolean;
+  /** Comment ranges and selection callbacks; provide them when the document supports anchored discussion. */
   commentAnchors?: {
     anchors: { id: string; from: number; to: number }[];
     onCommentSelection?: (anchor: {
@@ -85,10 +124,13 @@ export interface EditorProps {
     }) => void;
     onAnchorClick?: (id: string) => void;
   };
+  /** Upload inserted images and return their URL; provide it when image insertion is enabled. */
   onUploadImage?: MediaUploader;
+  /** Upload inserted videos and return their URL; provide it when video insertion is enabled. */
   onUploadVideo?: MediaUploader;
   /** Overrides the provider's display resolver without changing saved media identities. */
   resolveMediaSrc?: MediaSrcResolver;
+  /** Additional app-specific slash commands; provide them to extend the editor command menu. */
   extraSlashCommands?: SlashCommand[];
   /** Keyboard submission receives the original key event, including shiftKey. */
   onSubmit?: (event: KeyboardEvent) => void;
@@ -114,6 +156,7 @@ export interface EditorProps {
   submitOnModEnter?: boolean;
   /** Opt into the mounted agent bridge for this app-authorized record field. */
   agent?: EditorAgentConfig;
+  /** Accessible name for the editor; provide it when the control needs a clear label. */
   "aria-label": string;
   className?: string;
 }

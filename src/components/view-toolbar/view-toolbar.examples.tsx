@@ -26,14 +26,14 @@ function ListToolbar({ withChips = false, withExport = false }: { withChips?: bo
   return (
     <ViewToolbar
       aria-label="Task filters"
-      className={withExport ? "w-full sm:min-w-160" : "w-full"}
+      className={withExport ? "w-full sm:min-w-(--size-step-160)" : "w-full"}
       filters={<FilterChips fields={DEMO_FIELDS} value={filters} onChange={setFilters} />}
       display={
         <DisplayOptions layouts={LAYOUTS} orderings={ORDERINGS} value={display} defaultValue={DISPLAY_DEFAULT} onChange={setDisplay} />
       }
       actions={withExport ? <Button size="sm" variant="ghost"><Download /> Export</Button> : undefined}
     >
-      <SearchField aria-label="Search tasks" placeholder="Search tasks…" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
+      <SearchField aria-label="Search tasks" placeholder="Search tasks…" value={query} onChange={setQuery} className="min-w-(--size-step-32) flex-1 basis-48 sm:max-w-sm" />
       <FilterButton fields={DEMO_FIELDS} value={filters} onChange={setFilters} />
     </ViewToolbar>
   );
@@ -56,13 +56,14 @@ export const { meta, examples } = defineExamples(
   {
     preview: () => <CompactToolbar />,
     component: "ViewToolbar",
+    keyboard: ["Tab moves through the supplied search, filter, display and action controls. Each child retains its own Enter, Space and arrow-key behaviour."],
     category: "layout",
     status: "stable",
     description: "The single row under a list page's title bar: search, Filter and Display together on the left; optional trailing extras on the right.",
     whenToUse: [
       "Every list or board page — the view switch then sits in the same place everywhere.",
       "Search, Filter and one DisplayOptions (layout, grouping, ordering) as one cluster on the left, with active chips on their own line below.",
-      "A toolbar-level extra such as Export goes in `actions` and stays on the right edge.",
+      "A toolbar-level extra such as Export goes in `actions` and stays on the end edge.",
     ],
     whenNotToUse: [
       "Page actions like “New deal” — they belong in the top bar.",
@@ -75,19 +76,20 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "List page toolbar",
-      description: "Resize the window: active filter chips get their own full-width line; Filter and Display stay side by side on the left (Display is icon only below sm).",
+      description: "Resize the window: active filter chips get their own full-width line; Filter and Display stay side by side on the start (Display is icon only below sm).",
       render: () => <ListToolbar withChips />,
       code: `<ViewToolbar
   aria-label="Deal filters"
   filters={<FilterChips fields={fields} value={filters} onChange={setFilters} />}
   display={<DisplayOptions layouts={layouts} orderings={orderings} value={display} defaultValue={defaults} onChange={setDisplay} />}
 >
-  <SearchField aria-label="Search deals" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
+  <SearchField aria-label="Search deals" value={query} onChange={setQuery} className="min-w-(--size-step-32) flex-1 basis-48 sm:max-w-sm" />
   <FilterButton fields={fields} value={filters} onChange={setFilters} />
 </ViewToolbar>`,
     },
     {
       name: "Without filters applied",
+      description: "Shows without filters applied with ViewToolbar. Use it for every list or board page — the view switch then sits in the same place everywhere.",
       render: () => <ListToolbar />,
       code: `<ViewToolbar aria-label="Task filters" display={<DisplayOptions layouts={layouts} value={display} defaultValue={defaults} onChange={setDisplay} />}>
   <SearchField aria-label="Search tasks" value={query} onChange={setQuery} />
@@ -96,7 +98,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "With a trailing extra",
-      description: "`actions` is for toolbar-level extras (Export, Refresh) — they stay on the right while Filter and Display stay together on the left.",
+      description: "`actions` is for toolbar-level extras (Export, Refresh) — they stay on the end while Filter and Display stay together on the left.",
       render: () => <ListToolbar withExport />,
       code: `<ViewToolbar
   aria-label="Task filters"

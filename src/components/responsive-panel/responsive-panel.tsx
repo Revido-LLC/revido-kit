@@ -7,10 +7,13 @@ import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effec
 import { cn } from "../../lib/cn";
 
 export interface ResponsivePanelProps extends Omit<ComponentProps<"div">, "role" | "aria-modal"> {
+  /** Accessible name for the responsive panel; provide it when the control needs a clear label. */
   label: string;
   /** Open content becomes a modal on small screens; desktop remains in the document layout. */
   active?: boolean;
+  /** Breakpoint below which responsive panel becomes a modal; choose it for narrow layouts. */
   modalBelow?: "sm" | "md" | false;
+  /** Handle dismiss from the responsive panel; provide it when the application needs to respond to that interaction. */
   onDismiss?: () => void;
 }
 
@@ -64,7 +67,9 @@ function PanelContent({ label, modal, onDismiss, onKeyDown, className, children,
   return <div {...props} ref={node => { root.current = node; if (typeof ref === "function") return ref(node); if (ref) ref.current = node; }} tabIndex={props.tabIndex ?? -1}
       data-slot="responsive-panel" data-modal={modal || undefined}
       role={modal ? "dialog" : undefined} aria-modal={modal || undefined} aria-label={modal ? label : props["aria-label"]}
-      className={cn("flex min-h-0 min-w-0 flex-col bg-background", modal && "fixed inset-0 z-dialog overflow-auto", className)}
+      className={cn("flex min-h-0 min-w-0 flex-col bg-background", modal &&
+        // position-exception: responsive panel becomes a viewport modal on small screens
+        "fixed inset-0 z-modal overflow-auto", className)}
       onKeyDown={event => {
         onKeyDown?.(event);
         if (!event.defaultPrevented && modal && event.key === "Escape" && event.currentTarget.contains(event.target as Node) && onDismiss) {

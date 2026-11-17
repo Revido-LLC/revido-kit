@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment-card",
+  "type": "registry:ui",
+  "title": "AttachmentCard",
+  "description": "A sent file card with a type and size, or a thumbnail when an image preview is available.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "attachment-chip",
+    "attachment-list",
+    "message"
+  ],
+  "files": [
+    {
+      "path": "components/attachment-card.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/attachment-card\nimport { AttachmentCard } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentCard item={{ id: \"report\", name: \"quarterly-financial-report.pdf\", type: \"application/pdf\", size: 12288, href: \"/report.pdf\" }} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/attachment-card",
+    "import": "import { AttachmentCard } from \"@revido-llc/kit\";"
+  }
+}

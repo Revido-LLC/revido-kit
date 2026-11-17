@@ -315,6 +315,10 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
         const payload = eventPayload(callable, prop.name);
         result.events.push({ name: prop.name, payload });
         schema = { "x-kit": "event" };
+      } else if (symbol.name === "KitProvider" && prop.name === "messages") {
+        // The runtime catalog also accepts formatter functions. The portable
+        // manifest deliberately exposes only literal string translations.
+        schema = { type: "object", additionalProperties: { type: "string" } };
       } else {
         schema = underProp(prop, () => convert(value, prop.name));
         const nodeSlot = (entry: JSONSchema7): boolean => entry["x-kit"] === "node" || !!(entry.items && nodeSlot(entry.items)) || !!entry.anyOf?.some(nodeSlot) || !!entry.oneOf?.some(nodeSlot);

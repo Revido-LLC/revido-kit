@@ -123,9 +123,9 @@ export function Kbd({ className, ...props }: ComponentProps<"kbd">) {
     <kbd
       data-slot="kbd"
       className={cn(
-        "inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-sm border border-border bg-background-sunken px-1",
+        "inline-flex shrink-0 items-center justify-center rounded-sm border border-border bg-background-sunken px-1 py-px",
         "font-sans text-2xs font-medium text-foreground-secondary select-none",
-        "[&_svg:not([class*='size-'])]:size-3",
+        "[&_svg:not([class*='size-'])]:size-(--size-step-3)",
         className,
       )}
       {...props}

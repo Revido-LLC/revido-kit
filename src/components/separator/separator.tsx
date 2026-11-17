@@ -24,7 +24,7 @@ export function Separator({ orientation = "horizontal", className, ...props }: S
       data-orientation={orientation}
       className={cn(
         "shrink-0 border-0 border-border-strong",
-        orientation === "vertical" ? "h-auto w-0 self-stretch border-l" : "h-0 w-full border-t",
+        orientation === "vertical" ? "h-auto w-0 self-stretch border-s" : "h-0 w-full border-t",
         className,
       )}
       {...props}

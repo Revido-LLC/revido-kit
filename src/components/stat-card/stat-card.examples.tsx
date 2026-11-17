@@ -16,6 +16,7 @@ export const { meta, examples } = defineExamples(
       />
     ),
     component: "StatCard",
+    keyboard: ["The metric card itself is not a focus stop. Tab reaches StatCardAction when present; Enter or Space activates its button, and Enter follows its link."],
     subcomponents: ["StatCardAction"],
     category: "data-display",
     status: "stable",
@@ -40,13 +41,14 @@ export const { meta, examples } = defineExamples(
         detail={detail}
         action={<StatCardAction onPress={() => undefined}>View pipeline</StatCardAction>}
         icon={TrendingUp}
-        className="w-56"
+        className="w-(--size-step-56)"
       />
     ),
   },
   [
     {
       name: "Metrics row",
+      description: "Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
       render: () => (
         <div className="grid w-full max-w-2xl grid-cols-3 gap-3">
           <StatCard label="Pipeline" value="$128k" detail="12 open" />
@@ -59,6 +61,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Aligned footer actions",
+      description: "Shows aligned footer actions with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.",
       render: () => (
         <div className="grid w-full max-w-2xl grid-cols-3 gap-3">
           <StatCard

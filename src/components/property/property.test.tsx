@@ -31,14 +31,14 @@ describe("PropertySelect", () => {
     render(<PropertySelect label="Status" value="doing" onChange={vi.fn()} options={[{ id: "doing", label: "In progress", leading: { kind: "status", category: "in-progress" } }]} />);
     const chip = screen.getByRole("button", { name: /Status/ });
     const chipLeading = chip.querySelector('[data-slot="option-leading"]');
-    expect(chipLeading).toHaveClass("size-4");
+    expect(chipLeading).toHaveClass("size-(--size-step-4)");
     expect(chipLeading).toHaveAttribute("data-kind", "status");
     expect(chipLeading?.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
     press(chip);
     const option = screen.getByRole("option", { name: "In progress" });
     expect(option).toHaveAttribute("aria-selected", "true");
     expect(option.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
-    expect(option.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(option.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
     expect(option.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
   });
 
@@ -65,9 +65,9 @@ describe("PropertySelect", () => {
     const chip = screen.getByRole("button", { name: /Priority/ });
     expect(chip.closest('[data-slot="property-select"]')).toHaveAttribute("data-layout", "chip");
     expect(chip).toHaveTextContent("High");
-    expect(chip).toHaveClass("border", "border-input", "rounded-pill", "h-control-compact", "items-center");
+    expect(chip).toHaveClass("border", "border-input", "rounded-control", "h-control-height-sm", "items-center");
     expect(chip.querySelector('[data-slot="option-label"]')).toHaveClass("leading-4");
-    expect(chip.querySelector(".lucide-chevron-down")).toHaveClass("size-3");
+    expect(chip.querySelector(".lucide-chevron-down")).toHaveClass("size-(--size-step-3)");
     press(chip);
     expect(screen.getByRole("option", { name: "High" })).toHaveAttribute("aria-selected", "true");
     fireEvent.click(screen.getByRole("option", { name: "Low" }));
@@ -198,7 +198,7 @@ describe("PropertyField", () => {
   it("uses a single-line label column and left-aligned value row by default", () => {
     const { container } = render(<PropertyField label="Planned progress"><PropertyValue>Core</PropertyValue></PropertyField>);
     expect(container.querySelector('[data-slot="property-field"]')).toHaveAttribute("data-layout", "row");
-    expect(screen.getByTitle("Planned progress")).toHaveClass("w-32", "h-control-compact", "text-xs", "text-foreground-tertiary");
+    expect(screen.getByTitle("Planned progress")).toHaveClass("w-(--size-step-32)", "h-control-height-sm", "text-xs", "text-foreground-tertiary");
     expect(screen.getByText("Planned progress", { selector: "label span" })).toHaveClass("truncate");
     expect(screen.getByTitle("Planned progress")).not.toHaveClass("uppercase", "tracking-wide");
     expect(container.querySelector('[data-slot="property-control"]')).toHaveClass("justify-start");
@@ -207,17 +207,18 @@ describe("PropertyField", () => {
     const { container } = render(<PropertyRailContext.Provider value><PropertyField label="Video recording link"><PropertyValue>Add link</PropertyValue></PropertyField></PropertyRailContext.Provider>);
     const label = container.querySelector("label")!;
     expect(label).toHaveAttribute("title", "Video recording link");
-    expect(label).toHaveClass("max-w-28", "h-control-compact");
-    expect(label).not.toHaveClass("w-32");
+    expect(label).toHaveClass("max-w-(--size-step-28)", "h-control-height-sm");
+    expect(label).not.toHaveClass("w-(--size-step-32)");
     expect(label).not.toHaveClass("whitespace-normal");
     expect(label.querySelector("span")).toHaveClass("truncate");
   });
 
   it("aligns a multi-line rail value to the label's first control line", () => {
     const { container } = render(<PropertyRailContext.Provider value><PropertyField label="Steps"><div><p>Open the portal</p><p>Choose a project</p></div></PropertyField></PropertyRailContext.Provider>);
-    expect(container.querySelector('[data-slot="property-field"]')).toHaveClass("items-start", "min-h-control-compact");
+    expect(container.querySelector('[data-slot="property-field"]')).toHaveClass("items-start");
+    expect(container.querySelector('[data-slot="property-field"]')).not.toHaveClass("min-h-control-height-sm");
     expect(container.querySelector('[data-slot="property-field"]')).not.toHaveClass("items-center");
-    expect(container.querySelector("label")).toHaveClass("h-control-compact", "items-center");
+    expect(container.querySelector("label")).toHaveClass("h-control-height-sm", "items-center");
     expect(container.querySelector('[data-slot="property-control"]')).toHaveClass("items-start");
   });
   it("keeps a decorative property icon beside the associated label", () => {
@@ -255,7 +256,7 @@ describe("PropertyField", () => {
     const control = screen.getByRole("button", { name: "Reviewer: Ana" });
     expect(control.closest('[data-slot="property-select"]')).toHaveAttribute("data-layout", "field");
     expect(container.querySelectorAll("label")).toHaveLength(1);
-    expect(control).toHaveClass("bg-transparent", "hover:bg-background-hover", "h-control-compact");
+    expect(control).toHaveClass("bg-transparent", "hover:bg-background-hover", "h-control-height-sm");
     expect(control).not.toHaveClass("border", "border-input");
     expect(screen.getByLabelText("Reviewer", { selector: "button" })).toBe(control);
   });
@@ -325,7 +326,7 @@ describe("PropertyToggle", () => {
     const toggle = screen.getByRole("button", { name: "Billable" });
     expect(toggle.closest('[data-slot="property-toggle"]')).toBeInTheDocument();
     expect(toggle).toHaveAttribute("aria-pressed", "false");
-    expect(toggle).toHaveClass("border", "border-input", "h-control-compact", "rounded-pill", "items-center");
+    expect(toggle).toHaveClass("border", "border-input", "h-control-height-sm", "rounded-control", "items-center");
     press(toggle);
     expect(onChange).toHaveBeenCalledWith(true);
   });
@@ -426,8 +427,9 @@ describe("PropertyValue", () => {
   it("renders a quiet read-only value with tabular numerals and a decorative icon", () => {
     render(<PropertyValue icon={<svg data-testid="icon" />}>12.5 SP</PropertyValue>);
     const value = screen.getByText("12.5 SP").closest('[data-slot="property-value"]');
-    expect(value).toHaveClass("min-h-control-compact", "rounded-control", "bg-transparent", "hover:bg-background-hover", "tabular-nums");
-    expect(value).not.toHaveClass("h-control-compact");
+    expect(value).toHaveClass("py-1.5", "rounded-control", "bg-transparent", "tabular-nums");
+    expect(value).not.toHaveClass("hover:bg-background-hover");
+    expect(value).not.toHaveClass("h-control-height-sm");
     expect(screen.getByTestId("icon").parentElement).toHaveAttribute("aria-hidden", "true");
     expect(screen.queryByRole("button")).toBeNull();
   });

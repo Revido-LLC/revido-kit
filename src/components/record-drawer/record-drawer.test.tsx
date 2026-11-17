@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { EditableTitle } from "../editable-title/editable-title";
 import { Breadcrumbs } from "../breadcrumbs/breadcrumbs";
@@ -40,9 +40,19 @@ function horizontalInsets(element: Element, boundary: Element) {
 }
 
 describe("RecordDrawer", () => {
+  it("infers section placement after wrappers, fragments and plain children", () => {
+    function Wrapped({ title }: { title: string }) { return <RecordSection title={title}>Body</RecordSection>; }
+    const rail = [<RecordSection key="direct" title="Direct">Body</RecordSection>, <Wrapped key="wrapped" title="Wrapped" />, <Fragment key="fragment"><RecordSection title="Fragment">Body</RecordSection></Fragment>, <p key="plain">Plain</p>, <RecordSection key="last" title="Last"><RecordSection title="Nested">Body</RecordSection></RecordSection>];
+    const { container } = render(<RecordDrawer embedded isOpen onOpenChange={vi.fn()} recordType="feature" title="Feature" rail={rail}><Wrapped title="Main wrapped" /></RecordDrawer>);
+    const railRoot = container.querySelector('[data-slot="record-rail"]')!;
+    expect(railRoot.querySelectorAll(':scope > [data-slot="record-section"]')).toHaveLength(4);
+    expect(Array.from(railRoot.querySelectorAll('[data-slot="record-section"]')).map((item) => item.getAttribute("data-placement"))).toEqual(["rail", "rail", "rail", "rail", "rail"]);
+    expect(container.querySelector('[data-slot="record-main-content"] > [data-slot="record-section"]')).toHaveAttribute("data-placement", "main");
+    expect(railRoot.querySelector('[data-slot="record-section"] [data-slot="record-section"]')).toBeInTheDocument();
+  });
   it("owns the raised record surface so resting inputs are only one sunken step below it", () => {
     const { container } = render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding">Description</RecordDrawer>);
-    expect(document.querySelector('[data-slot="record-drawer"]')).toHaveClass("bg-background-raised");
+    expect(document.querySelector('[data-slot="record-drawer"]')).toHaveClass("bg-background-dialog");
     expect(container).not.toHaveTextContent("No activity yet");
   });
   it.each([{ metaKey: true }, { ctrlKey: true }])("submits a compact comment with modified Enter %j without expanding the drawer", (modifier) => {
@@ -94,7 +104,7 @@ describe("RecordDrawer", () => {
     const currentCrumb = screen.getByText("ACME-APP-M8").closest("li")!;
     expect(currentCrumb).toContainElement(copy);
     expect(screen.getByText("ACME-APP-M8").compareDocumentPosition(copy) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(copy).toHaveClass("size-6");
+    expect(copy).toHaveClass("size-(--size-step-6)");
     expect(copy.querySelector("svg.lucide-copy")).toBeInTheDocument();
     press(copy);
     await waitFor(() => expect(writeText).toHaveBeenCalledExactlyOnceWith(url));
@@ -163,30 +173,69 @@ describe("RecordDrawer", () => {
     </RecordDrawer>);
     const main = screen.getByRole("dialog").querySelector('[data-slot="record-main"]')!;
     const header = screen.getByRole("dialog").querySelector('[data-slot="record-header"]')!;
-    const mainBlocks = [
-      screen.getByText("Status"),
-      screen.getByText("Description"),
-      screen.getByRole("button", { name: /^Features\s*1 items$/ }),
-      screen.getByText("Feature list"),
-      screen.getByText("No files yet").closest('[data-slot="disclosure-empty"]')!,
-      screen.getByText("Comment composer"),
-    ];
-    for (const block of mainBlocks) expect(horizontalInsets(block, main)).toEqual({ left: 6, right: 6 });
+    const content = main.querySelector('[data-slot="record-main-content"]')!;
+    expect(screen.getByText("Description").parentElement).toBe(content);
+    expect(content.querySelectorAll(':scope > [data-slot="record-section"]')).toHaveLength(2);
+    expect(screen.getByRole("button", { name: /^Features\s*1 items$/ }).closest('[data-slot="record-section"]')?.parentElement).toBe(content);
     expect(horizontalInsets(screen.getByRole("heading", { name: "Onboarding" }), header)).toEqual({ left: 6, right: 6 });
     expect(horizontalInsets(screen.getByRole("navigation", { name: "Breadcrumbs" }), header)).toEqual({ left: 6, right: 6 });
     expect(screen.getByText("Feature list").compareDocumentPosition(screen.getByText("Comment composer")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("bounds the header title to the main column only when a desktop rail is present", () => {
-    const { rerender } = render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding" rail={<p>Tracking</p>}>Description</RecordDrawer>);
+    const breadcrumb = <Breadcrumbs items={[{ label: "Acme" }, { label: "ACME-42" }]} />;
+    const { rerender } = render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding" breadcrumb={breadcrumb} rail={<p>Tracking</p>}>Description</RecordDrawer>);
     const header = screen.getByRole("dialog").querySelector('[data-slot="record-header"]')!;
     const title = screen.getByRole("heading", { name: "Onboarding" }).closest('[data-slot="record-header-title"]')!;
     expect(header).toHaveClass("@container");
     expect(title).toHaveClass("px-6", "@[44rem]:w-2/3");
-    rerender(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding">Description</RecordDrawer>);
+    rerender(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding" breadcrumb={breadcrumb}>Description</RecordDrawer>);
     const fullTitle = screen.getByRole("heading", { name: "Onboarding" }).closest('[data-slot="record-header-title"]')!;
     expect(fullTitle).toHaveClass("px-6");
     expect(fullTitle).not.toHaveClass("@[44rem]:w-2/3");
+  });
+
+  it("places a plain title in the toolbar with Close when there is no breadcrumb or record ID", () => {
+    render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="A long onboarding record">Description</RecordDrawer>);
+    const header = screen.getByRole("dialog").querySelector('[data-slot="record-header"]')!;
+    const heading = screen.getByRole("heading", { name: "A long onboarding record" });
+    const toolbar = header.querySelector('[data-slot="record-header-toolbar"]')!;
+    expect(toolbar).toContainElement(heading);
+    expect(toolbar).toContainElement(screen.getByRole("button", { name: "Close" }));
+    expect(toolbar).toHaveClass("py-3");
+    expect(heading.parentElement).toHaveClass("min-w-0", "flex-1");
+    expect(heading).toHaveClass("text-lg", "font-semibold", "leading-tight", "truncate");
+    expect(heading).toHaveAttribute("title", "A long onboarding record");
+    expect(header.querySelector('[data-slot="record-header-title"]')).toBeNull();
+  });
+
+  it("retains the separate title row with a breadcrumb", () => {
+    render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding" breadcrumb={<Breadcrumbs items={[{ label: "Acme" }, { label: "ACME-42" }]} />}>Description</RecordDrawer>);
+    const header = screen.getByRole("dialog").querySelector('[data-slot="record-header"]')!;
+    const toolbar = header.querySelector('[data-slot="record-header-toolbar"]')!;
+    const heading = screen.getByRole("heading", { name: "Onboarding" });
+    expect(toolbar).toContainElement(screen.getByRole("navigation", { name: "Breadcrumbs" }));
+    expect(toolbar).not.toContainElement(heading);
+    expect(toolbar).toHaveClass("py-2");
+    expect(heading.closest('[data-slot="record-header-title"]')).toBeInTheDocument();
+    expect(heading).toHaveClass("text-2xl");
+  });
+
+  it("renders a supplied icon and name title as given in the compact toolbar", () => {
+    render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title={<span data-testid="custom-title"><span aria-hidden="true">★</span> Onboarding</span>}>Description</RecordDrawer>);
+    const toolbar = screen.getByRole("dialog").querySelector('[data-slot="record-header-toolbar"]')!;
+    const title = screen.getByTestId("custom-title");
+    expect(toolbar).toContainElement(title);
+    expect(title.tagName).toBe("SPAN");
+    expect(title).not.toHaveClass("text-lg", "truncate");
+    expect(toolbar).toContainElement(screen.getByRole("button", { name: "Close" }));
+  });
+
+  it("keeps the separate title row for a record ID without a breadcrumb", () => {
+    render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding" recordId={{ label: "ACME-42", copyValue: "/records/ACME-42" }}>Description</RecordDrawer>);
+    const header = screen.getByRole("dialog").querySelector('[data-slot="record-header"]')!;
+    expect(header.querySelector('[data-slot="record-identity"]')).toHaveTextContent("ACME-42");
+    expect(screen.getByRole("heading", { name: "Onboarding" }).closest('[data-slot="record-header-title"]')).toBeInTheDocument();
   });
 
   it("gives plain rail content, section headers, bodies and empty states one rail gutter", () => {
@@ -196,19 +245,16 @@ describe("RecordDrawer", () => {
       <RecordSection title="Links" placement="rail" count={0} defaultExpanded><div /></RecordSection>
     </>}>Description</RecordDrawer>);
     const rail = screen.getByRole("complementary", { name: "Record properties" });
-    const railBlocks = [
-      screen.getByText("Tracking summary"),
-      screen.getByRole("button", { name: "Tracking" }),
-      screen.getByText("QA due"),
-      screen.getByText("No links yet").closest('[data-slot="disclosure-empty"]')!,
-    ];
-    for (const block of railBlocks) expect(horizontalInsets(block, rail)).toEqual({ left: 4, right: 4 });
+    expect(screen.getByText("Tracking summary").parentElement).toBe(rail);
+    expect(rail.querySelectorAll(':scope > [data-slot="record-section"]')).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "Tracking" }).closest('[data-slot="record-section"]')?.parentElement).toBe(rail);
+    expect(screen.getByText("No links yet").closest('[data-slot="record-section"]')?.parentElement).toBe(rail);
   });
 
   it("aligns banners with the title and property gutter", () => {
     render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="feature" title="t" banner={<p role="status">Waiting for QA</p>}>x</RecordDrawer>);
     expect(screen.getByRole("status").parentElement).toHaveAttribute("data-slot", "record-banner");
-    expect(screen.getByRole("status").parentElement).toHaveClass("mx-6", "mt-3");
+    expect(screen.getByRole("status").parentElement).toHaveClass("px-6", "pt-3");
   });
   function renderMeasuredHeader(width: number) {
     let resize!: ResizeObserverCallback;
@@ -227,16 +273,21 @@ describe("RecordDrawer", () => {
     expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Breadcrumbs" }).parentElement).not.toHaveClass("basis-full");
   });
-  it("stacks the header just below the narrow threshold", () => {
+  it("folds the actions into the menu just below the narrow threshold and stays one row", () => {
     renderMeasuredHeader(479);
     expect(screen.queryByRole("button", { name: "Copy" })).toBeNull();
-    expect(screen.getByRole("navigation", { name: "Breadcrumbs" }).parentElement).toHaveClass("basis-full");
+    expect(screen.getByRole("navigation", { name: "Breadcrumbs" }).parentElement).not.toHaveClass("basis-full");
   });
-  it("moves every record action into the menu at phone width and gives breadcrumbs their own row", () => {
+  it("moves every record action into the menu at phone width and keeps the breadcrumbs on the same row", () => {
     renderMeasuredHeader(390);
     expect(screen.queryByRole("button", { name: "Copy" })).toBeNull();
     const crumbs = screen.getByRole("navigation", { name: "Breadcrumbs" });
-    expect(crumbs.parentElement).toHaveClass("basis-full");
+    expect(crumbs.parentElement).not.toHaveClass("basis-full");
+    expect(crumbs.parentElement).toHaveClass("min-w-0", "flex-1");
+    // Breadcrumb, actions and navigation share one row that never wraps.
+    const row = crumbs.parentElement!.parentElement!;
+    expect(row).not.toHaveClass("flex-wrap");
+    expect(row).toContainElement(screen.getByRole("button", { name: "More actions" }));
     press(screen.getByRole("button", { name: "More actions" }));
     expect(screen.getByRole("menuitem", { name: "Copy" })).toBeInTheDocument();
   });
@@ -298,6 +349,14 @@ describe("RecordDrawer", () => {
     expect(items.at(-1)).toHaveTextContent("Delete");
     expect(items.at(-1)).toHaveAttribute("data-tone", "danger");
   });
+  it("keeps menu-placed actions in ⋯ in their given order, and never promotes others into their place", () => {
+    const a = (id: string, placement?: "menu") => ({ id, label: id, icon: <span />, onAction: vi.fn(), placement });
+    render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="feature" title="t" actions={[a("Convert to bug", "menu"), a("Save as template", "menu"), a("Duplicate", "menu")]} >x</RecordDrawer>);
+    expect(screen.queryByRole("button", { name: "Convert to bug" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Save as template" })).not.toBeInTheDocument();
+    press(screen.getByRole("button", { name: "More actions" }));
+    expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Convert to bug", "Save as template", "Duplicate"]);
+  });
 
   it("navigates with j/k and the arrow buttons", async () => {
     const nav = { index: 1, total: 4, onPrevious: vi.fn(), onNext: vi.fn() };
@@ -336,7 +395,7 @@ describe("RecordDrawer", () => {
     expect(bar).toHaveClass("border-b", "border-border-subtle");
     expect(main.className).toContain("@[44rem]:overflow-y-auto");
     expect(rail.className).toContain("@[44rem]:overflow-y-auto");
-    expect(rail).toHaveClass("bg-background-canvas");
+    expect(rail).toHaveClass("bg-background-sunken");
     expect(bar.compareDocumentPosition(screen.getByText("Comments")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText("Description").compareDocumentPosition(screen.getByText("Comments")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText("Description").compareDocumentPosition(rail) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -387,7 +446,7 @@ describe("RecordPropertyBarEnd", () => {
   it("keeps progress inline after property chips instead of pushing it to the far edge", () => {
     const { container } = render(<RecordPropertyBarEnd>Progress</RecordPropertyBarEnd>);
     expect(container.firstElementChild).toHaveClass("inline-flex", "items-center");
-    expect(container.firstElementChild).not.toHaveClass("ml-auto");
+    expect(container.firstElementChild).toHaveClass("gap-1.5");
   });
 });
 
@@ -461,5 +520,25 @@ describe("RecordDrawer embedded", () => {
       <RecordDrawer isOpen={false} embedded onOpenChange={vi.fn()} recordType="task" title="Task"><p>Task detail</p></RecordDrawer>,
     );
     expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe("RecordDrawer content grouping", () => {
+  it("keeps sibling keys unique when content mixes fragments and plain children", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <RecordDrawer isOpen onOpenChange={() => {}} recordType="feature" title="Saved cards" rail={<><p>Status</p><p>Owner</p></>}>
+        <p>Description</p>
+        <>
+          <p>Estimate</p>
+          <p>Notes</p>
+        </>
+        {[<p key="a">One</p>, <p key="b">Two</p>]}
+      </RecordDrawer>,
+    );
+    const duplicateKeys = error.mock.calls.filter((call) => String(call[0]).includes("same key"));
+    error.mockRestore();
+    expect(duplicateKeys).toEqual([]);
+    for (const text of ["Description", "Estimate", "Notes", "One", "Two", "Status", "Owner"]) expect(screen.getByText(text)).toBeInTheDocument();
   });
 });

@@ -28,7 +28,7 @@ describe("SplitButton", () => {
   it("renders two separately focusable parts within one pill and forwards root props", () => {
     const ref = createRef<HTMLDivElement>();
     render(
-      <SplitButton ref={ref} label="Save" icon={<Copy />} className="my-2" data-testid="save-actions">
+      <SplitButton ref={ref} label="Save" icon={<Copy />} className="self-start" data-testid="save-actions">
         <MenuItem>Save and close</MenuItem>
       </SplitButton>,
     );
@@ -37,11 +37,11 @@ describe("SplitButton", () => {
     const trigger = screen.getByRole("button", { name: "More options" });
     expect(group).toBe(screen.getByTestId("save-actions"));
     expect(ref.current).toBe(group);
-    expect(group).toHaveClass("inline-flex", "rounded-pill", "gap-0", "my-2");
+    expect(group).toHaveClass("inline-flex", "rounded-pill", "gap-0", "self-start");
     expect(primary.parentElement).toBe(group);
     expect(trigger.parentElement).toBe(group);
-    expect(primary).toHaveClass("rounded-r-none", "h-full");
-    expect(trigger).toHaveClass("rounded-l-none", "border-l", "border-primary-foreground/20", "h-full");
+    expect(primary).toHaveClass("rounded-e-none", "h-full");
+    expect(trigger).toHaveClass("rounded-s-none", "border-s", "border-primary-foreground/20", "h-full");
     expect(primary.tabIndex).toBe(0);
     expect(trigger.tabIndex).toBe(0);
     expect(primary.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
@@ -81,7 +81,7 @@ describe("SplitButton", () => {
     expect(template).toHaveTextContent("⌘S");
     expect(template.querySelector("svg")).toBeInTheDocument();
     expect(template.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
-    expect(template.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(template.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
     expect(template.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "icon");
     expect(template.querySelector('[data-slot="option-description"]')).toHaveTextContent("Reuse these fields.");
     expect(template.querySelector('[data-slot="option-shortcut"]')).toHaveTextContent("⌘S");
@@ -212,7 +212,7 @@ describe("SplitButton", () => {
   it.each([
     ["primary", "bg-primary", "border-primary-foreground/20"],
     ["secondary", "bg-secondary", "border-secondary-foreground/20"],
-    ["outline", "bg-background-raised", "border-border"],
+    ["outline", "bg-background-control", "border-border"],
     ["ghost", "text-foreground", "border-border"],
   ] as const)("uses Button's %s variant and a matching divider tone", (variant, surface, divider) => {
     render(<SplitButton label="Save" variant={variant}><MenuItem>Save and close</MenuItem></SplitButton>);
@@ -222,10 +222,10 @@ describe("SplitButton", () => {
   });
 
   it.each([
-    ["xs", "h-6", "text-xs", "size-6"],
-    ["sm", "h-control-compact", "text-xs", "size-control-compact"],
-    ["md", "h-control", "text-body", "size-control"],
-    ["lg", "h-9", "text-sm", "size-9"],
+    ["xs", "h-(--size-step-6)", "text-xs", "size-(--size-step-6)"],
+    ["sm", "h-control-height-sm", "text-xs", "size-control-height-sm"],
+    ["md", "h-control-height-md", "text-body", "size-control-height-md"],
+    ["lg", "h-control-height-lg", "text-sm", "size-control-height-lg"],
   ] as const)("uses Button's %s size on the shared shape and its two segments", (size, height, textSize, triggerSize) => {
     render(<SplitButton label="Save" size={size}><MenuItem>Save and close</MenuItem></SplitButton>);
     expect(screen.getByRole("group")).toHaveClass(height, textSize);

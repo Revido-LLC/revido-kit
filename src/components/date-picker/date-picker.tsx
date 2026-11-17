@@ -2,7 +2,7 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import { CalendarDays } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { useContext, useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import {
   Button as AriaButton,
   DateField,
@@ -19,11 +19,13 @@ import {
   type DateValue,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { kitLayerStyle } from "../../lib/overlay";
+import { controlAffordanceVariants, controlVariants } from "../../lib/control-styles";
+import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
 import { useMediaQuery } from "../../lib/use-media-query";
 import { Calendar, RangeCalendar } from "../calendar/calendar";
 import { Button } from "../button/button";
 import { Tooltip } from "../tooltip/tooltip";
+import { PropertyRailContext } from "../property/property-field";
 import {
   FieldHelp,
   FieldLabel,
@@ -53,11 +55,7 @@ function Segments({ slot, className }: { slot?: "start" | "end"; className?: str
 function CalendarButton() {
   return (
     <AriaButton
-      className={cn(
-        "ml-auto inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
-        "hover:bg-background-hover hover:text-foreground pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
-        "disabled:cursor-not-allowed",
-      )}
+      className={cn(controlAffordanceVariants(), "pressed:bg-background-active")}
     >
       <CalendarDays aria-hidden />
     </AriaButton>
@@ -71,30 +69,30 @@ const popoverClassName = cn(
   "entering:animate-in entering:fade-in-0 entering:zoom-in-95 exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95 duration-(--duration-base)",
 );
 
-function GhostDateControl({ children, name, isOpen, isDisabled, onOpen, className, suffix }: {
+function GhostDateControl({ children, name, isOpen, isDisabled, isEmpty, onOpen, className, suffix, size }: {
   children: ReactNode;
   name?: string;
   isOpen: boolean;
   isDisabled: boolean;
+  isEmpty: boolean;
   onOpen: () => void;
   className?: string;
   suffix?: ReactNode;
+  size?: FieldSize;
 }) {
   const [tooltipOpen, setTooltipOpen] = useState(false);
   const openCalendar = () => { setTooltipOpen(false); onOpen(); };
   return <Group className="flex min-w-0 items-center gap-1">
-    <Tooltip content={children} isOpen={!isOpen && !isDisabled && tooltipOpen} onOpenChange={setTooltipOpen} isDisabled={isOpen || isDisabled}><AriaButton slot={null} aria-label={name} aria-haspopup="dialog" aria-expanded={isOpen} isDisabled={isDisabled}
+    <span data-slot="date-control" data-empty={isEmpty || undefined} className="contents"><Tooltip content={children} isOpen={!isOpen && !isDisabled && tooltipOpen} onOpenChange={setTooltipOpen} isDisabled={isOpen || isDisabled}><AriaButton slot={null} aria-label={name} aria-haspopup="dialog" aria-expanded={isOpen} isDisabled={isDisabled}
       onPress={openCalendar}
       onKeyDown={(event) => {
         if (event.key === "ArrowDown" && !isDisabled) { event.preventDefault(); openCalendar(); }
       }}
       data-slot="date-trigger"
-      className={cn("inline-flex h-control-compact max-w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-control bg-transparent px-2 text-xs text-foreground outline-none",
-        "hover:bg-background-hover pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
-        "disabled:cursor-not-allowed disabled:opacity-50", isOpen && "bg-background-selected hover:bg-background-selected", className)}>
-      <span data-slot="date-display" className="min-w-0 truncate text-left">{children}</span>
-      <CalendarDays aria-hidden className="size-3.5 shrink-0 text-foreground-tertiary" />
-    </AriaButton></Tooltip>
+      className={cn(controlVariants({ size, variant: "ghost" }), "inline-flex max-w-full cursor-pointer items-center gap-1.5 pressed:bg-background-active", isOpen && "bg-background-selected hover:bg-background-selected", className)}>
+      <span data-slot="date-display" className="min-w-0 truncate text-start">{children}</span>
+      <CalendarDays aria-hidden className="shrink-0 text-foreground-tertiary" />
+    </AriaButton></Tooltip></span>
     {suffix}
   </Group>;
 }
@@ -129,8 +127,8 @@ export interface DatePickerProps<T extends DateValue>
   controlClassName?: string;
   /** `md` 32px (default) or `compact` 28px. */
   size?: FieldSize;
-  /** Outline form field or chip-less ghost value in a property rail. @default "outline" */
-  variant?: "outline" | "ghost";
+  /** Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. */
+  variant?: "default" | "outline" | "subtle" | "ghost";
   /** Empty ghost trigger text; typing is available inside the popover. */
   emptyLabel?: string;
   /** Quiet context inside the control, before its calendar action (for example Auto). */
@@ -164,9 +162,9 @@ export function DatePicker<T extends DateValue>({
   ref,
   className,
   controlClassName,
-  size = "md",
+  size: sizeProp = "md",
   displayFormat = "numeric",
-  variant = "outline",
+  variant = "default",
   emptyLabel: emptyLabelMessageOverride,
   suffix,
   onCommit,
@@ -175,6 +173,9 @@ export function DatePicker<T extends DateValue>({
   errorMessage,
   ...props
 }: DatePickerProps<T>) {
+  const inRail = useContext(PropertyRailContext);
+  const size = inRail ? "sm" : sizeProp;
+  const portalContainer = useModalPortalContainer();
   const t = useKitMessages();
   const emptyLabel = emptyLabelMessageOverride === undefined ? t("Add date") : emptyLabelMessageOverride;
   const { locale } = useLocale();
@@ -186,9 +187,9 @@ export function DatePicker<T extends DateValue>({
           <>
             {variant === "ghost" ? <GhostDateCommit isOpen={state.isOpen} value={state.value} isInvalid={state.isInvalid} onCommit={onCommit} /> : null}
             {label ? <FieldLabel>{label}</FieldLabel> : null}
-            {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} onOpen={() => state.setOpen(true)} className={controlClassName} suffix={suffix}>
+            {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} isEmpty={state.value == null} onOpen={() => state.setOpen(true)} className={controlClassName} suffix={suffix} size={size}>
               {state.value ? formatDisplayDate(state.value, displayFormat === "numeric" ? "day-month" : displayFormat, locale) : <span className="text-foreground-tertiary">{emptyLabel}</span>}
-            </GhostDateControl> : <Group className={cn(fieldControlVariants({ size }), "w-auto pr-1", controlClassName)}>
+            </GhostDateControl> : <Group className={cn(fieldControlVariants({ size, variant: variant === "outline" ? "default" : variant }), "w-auto pe-1", controlClassName)}>
               <div className="grid min-w-0">
                 <Segments className={cn("[grid-area:1/1]", showDisplay && "opacity-0")} />
                 {showDisplay ? (
@@ -201,8 +202,8 @@ export function DatePicker<T extends DateValue>({
               <CalendarButton />
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
-            <Popover offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
-              <Dialog className="space-y-3 outline-none">
+            <Popover UNSTABLE_portalContainer={portalContainer} offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
+              <Dialog className="flex flex-col gap-3 outline-none">
                 {variant === "ghost" ? <div data-slot="date-popover-fields" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}><DateField><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div> : null}
                 <Calendar />
                 {variant === "ghost" ? <DatePopoverActions empty={state.value == null} invalid={state.isInvalid} onClear={() => { state.setValue(null); state.setOpen(false); }} onDone={() => state.setOpen(false)} /> : null}
@@ -220,10 +221,12 @@ export interface DateRangePickerProps<T extends DateValue>
     FieldChromeProps {
   ref?: Ref<HTMLDivElement>;
   className?: string;
+  /** Placement classes for the control in date range picker; use them when the surrounding layout needs a width. */
   controlClassName?: string;
+  /** Control size for the date range picker; choose a compact size in dense layouts or a larger size for touch targets. */
   size?: FieldSize;
-  /** Outline form field or chip-less ghost value in a property rail. @default "outline" */
-  variant?: "outline" | "ghost";
+  /** Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. */
+  variant?: "default" | "outline" | "subtle" | "ghost";
   /** Empty ghost trigger text; typing is available inside the popover. */
   emptyLabel?: string;
   /**
@@ -246,15 +249,18 @@ export function DateRangePicker<T extends DateValue>({
   ref,
   className,
   controlClassName,
-  size = "md",
+  size: sizeProp = "md",
   displayFormat = "numeric",
-  variant = "outline",
+  variant = "default",
   emptyLabel: emptyLabelMessageOverride,
   label,
   description,
   errorMessage,
   ...props
 }: DateRangePickerProps<T>) {
+  const inRail = useContext(PropertyRailContext);
+  const size = inRail ? "sm" : sizeProp;
+  const portalContainer = useModalPortalContainer();
   const t = useKitMessages();
   const emptyLabel = emptyLabelMessageOverride === undefined ? t("Add dates") : emptyLabelMessageOverride;
   const { locale } = useLocale();
@@ -273,9 +279,9 @@ export function DateRangePicker<T extends DateValue>({
         return (
           <>
             {label ? <FieldLabel>{label}</FieldLabel> : null}
-            {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} onOpen={() => state.setOpen(true)} className={controlClassName}>
+            {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} isEmpty={state.value?.start == null || state.value.end == null} onOpen={() => state.setOpen(true)} className={controlClassName} size={size}>
               {state.value?.start && state.value.end ? <>{formatDisplayDate(state.value.start, displayFormat === "numeric" ? "day-month" : displayFormat, locale)} – {formatDisplayDate(state.value.end, displayFormat === "numeric" ? "day-month" : displayFormat, locale)}</> : <span className="text-foreground-tertiary">{emptyLabel}</span>}
-            </GhostDateControl> : <Group className={cn(fieldControlVariants({ size }), "w-auto pr-1", controlClassName)}>
+            </GhostDateControl> : <Group className={cn(fieldControlVariants({ size, variant: variant === "outline" ? "default" : variant }), "w-auto pe-1", controlClassName)}>
               <div className="grid min-w-0">
                 <div className={cn("flex min-w-0 items-center [grid-area:1/1]", showDisplay && "opacity-0")}>
                   <Segments slot="start" />
@@ -293,9 +299,9 @@ export function DateRangePicker<T extends DateValue>({
               <CalendarButton />
             </Group>}
             <FieldHelp description={description} errorMessage={errorMessage} />
-            <Popover offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
-              <Dialog className="space-y-3 outline-none">
-                {variant === "ghost" ? <div data-slot="date-popover-fields" className="space-y-2" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}>
+            <Popover UNSTABLE_portalContainer={portalContainer} offset={4} style={kitLayerStyle} placement="bottom start" className={popoverClassName}>
+              <Dialog className="flex flex-col gap-3 outline-none">
+                {variant === "ghost" ? <div data-slot="date-popover-fields" className="flex flex-col gap-2" onKeyDownCapture={(event) => { if (event.key === "Enter" && !state.isInvalid) { event.preventDefault(); event.stopPropagation(); state.setOpen(false); } }}>
                   <div role="group" aria-label={t("Start date")}><DateField slot="start"><FieldLabel>{t("Start")}</FieldLabel><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div>
                   <div role="group" aria-label={t("End date")}><DateField slot="end"><FieldLabel>{t("End")}</FieldLabel><Segments className={fieldControlVariants({ size: "compact" })} /></DateField></div>
                 </div> : null}

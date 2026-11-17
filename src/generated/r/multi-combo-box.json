@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "combo-box",
+    "checkbox-group",
     "data-grid"
   ],
   "files": [

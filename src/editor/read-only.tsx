@@ -21,7 +21,7 @@ import { VideoMedia } from "./video-media";
 
 function ReadOnlyImage({ attrs: a }: { attrs: Record<string, unknown> }) {
   const media = useMediaSrc(String(a.src), "image");
-  return <span className="my-2 inline-flex max-w-full flex-col gap-1 align-middle">
+  return <span className="inline-flex max-w-full flex-col gap-1 align-middle">
     {media.src ? <img src={media.src} onError={media.onError} alt={String(a.alt ?? "")} title={a.title ? String(a.title) : undefined} width={a.width ? Number(a.width) : undefined} height={a.height ? Number(a.height) : undefined} className="h-auto max-w-full rounded-card" /> : <MediaPlaceholder kind="image" loading={media.loading} />}
     {a.caption ? <span className="text-xs text-foreground-tertiary">{String(a.caption)}</span> : null}
   </span>;
@@ -35,11 +35,16 @@ export function EditorReadOnly({
   sources: configuredSources,
   resolveMediaSrc,
 }: {
+  /** Controlled value displayed by the editor read only; provide it when the application owns the current value. */
   value?: RichDoc;
+  /** Markdown document rendered by editor read only; provide it when rich JSON content is unavailable. */
   markdown?: string;
   className?: string;
+  /** Comment ranges shown in editor read only; provide them when readers can inspect anchored feedback. */
   commentAnchors?: EditorProps["commentAnchors"];
+  /** Reference sources available to editor read only; provide them when mentions or linked records can be inserted. */
   sources?: ReferenceSource[];
+  /** Resolver for private media URLs in editor read only; provide it when stored paths need signed display URLs. */
   resolveMediaSrc?: MediaSrcResolver;
 }) {
   const t = useKitMessages();
@@ -171,7 +176,7 @@ export function EditorReadOnly({
               role="checkbox"
               aria-checked={Boolean(a.checked)}
               aria-label={a.checked ? t("Completed") : t("Incomplete")}
-              className="mt-0.5 shrink-0 text-foreground-tertiary"
+              className="flex h-[1lh] shrink-0 items-center text-foreground-tertiary"
             >
               {a.checked ? "☑" : "☐"}
             </span>

@@ -22,13 +22,17 @@ const TONES = {
 /** Props for a regional message; tone owns its announcement urgency. */
 export interface CalloutProps extends Omit<HTMLAttributes<HTMLDivElement>, "title" | "role"> {
   ref?: Ref<HTMLDivElement>;
+  /** Semantic colour treatment for the callout; choose it to convey status or action intent. */
   tone?: CalloutTone;
   /** Override the tone's glyph, or pass null for a quiet message. */
   icon?: LucideIcon | null;
+  /** Visible title of the callout; provide it when the item needs a named heading. */
   title?: ReactNode;
+  /** Supporting description below the callout title; provide it when the title needs context. */
   description?: ReactNode;
   /** Kit Buttons, ordered secondary first and primary last. */
   actions?: ReactNode;
+  /** Handle dismiss from the callout; provide it when the application needs to respond to that interaction. */
   onDismiss?: () => void;
   /** Accessible name of the dismiss button. Pass a translation for non-English UIs. @default "Dismiss message" */
   dismissLabel?: string;
@@ -38,13 +42,17 @@ export interface CalloutProps extends Omit<HTMLAttributes<HTMLDivElement>, "titl
   expandLabel?: string;
   /** Accessible name of the disclosure button while the details are shown (it collapses them). Pass a translation for non-English UIs. @default "Hide details" */
   collapseLabel?: string;
+  /** Initial uncontrolled expanded for the callout; use it when the application does not control subsequent changes. */
   defaultExpanded?: boolean;
+  /** Controlled expanded for the callout; provide it when the application owns this state. */
   isExpanded?: boolean;
+  /** Receive expanded changes from the callout; use it to synchronize controlled state. */
   onExpandedChange?: (expanded: boolean) => void;
   /** Viewer-scoped key supplied by the app; storage denial never blocks disclosure. */
   persistenceKey?: string;
   /** Header content beside the title: progress, compact chips, or other concise context. */
   summary?: ReactNode | ((state: { isExpanded: boolean; setExpanded: (expanded: boolean) => void }) => ReactNode);
+  /** Row spacing for the callout; use compact in dense lists and default or comfortable where space allows. */
   density?: "default" | "compact";
 }
 
@@ -93,7 +101,8 @@ function CalloutRegion({ tone = "neutral", icon, title, description, children, a
   }
   const treatment = TONES[tone];
   const glyph = icon === undefined ? treatment.icon : icon;
-  const inlineDescription = !title && !children && !collapsible;
+  // Without a title there is no heading row to hang the body under, so the whole body sits beside the icon.
+  const inlineBody = !title && !collapsible;
   const headerSummary = typeof summary === "function" ? summary({ isExpanded: expanded, setExpanded }) : summary;
   return (
     <div
@@ -106,29 +115,28 @@ function CalloutRegion({ tone = "neutral", icon, title, description, children, a
       {...props}
       className={cn("@container/callout min-w-0 rounded-card border text-body text-foreground-secondary", treatment.classes, density === "compact" ? "px-3 py-1.5" : "p-4", className)}
     >
-      <div data-slot="callout-header" className="flex min-w-0 flex-wrap items-start gap-x-2 gap-y-1">
-        {glyph ? <span className="flex h-7 shrink-0 items-center"><Icon as={glyph} tone={treatment.iconTone} /></span> : null}
+      <div data-slot="callout-header" className={cn("flex min-w-0 flex-wrap items-start gap-x-2 gap-y-1", (actions || collapsible || onDismiss) && "justify-between")}>
+        {glyph ? <span className="flex h-(--size-step-7) shrink-0 items-center"><Icon as={glyph} tone={treatment.iconTone} /></span> : null}
         {/* The title claims basis-32 before a summary or controls share its line, so in a narrow callout they
             wrap below instead of squeezing it to a few characters; min-w-0 still lets it shrink when alone. */}
-        {title ? <div id={titleId} className="min-w-0 grow basis-32 break-words py-1 font-medium text-foreground @sm/callout:min-w-40">{title}</div> : null}
-        {inlineDescription && description ? <div className="min-w-0 grow basis-32 break-words py-1 @sm/callout:min-w-40">{description}</div> : null}
+        {title ? <div id={titleId} className="min-w-0 grow basis-32 break-words py-1 font-medium text-foreground @sm/callout:min-w-(--size-step-40)">{title}</div> : null}
+        {inlineBody && (description || children) ? <div className="min-w-0 grow basis-32 flex flex-col gap-2 break-words py-1 @sm/callout:min-w-(--size-step-40)">{description && children ? <div>{description}</div> : description}{children}</div> : null}
         {/* empty:hidden covers a summary component that renders null at runtime. */}
-        {!rendersNothing(headerSummary) ? <div data-slot="callout-summary" className="flex min-h-7 min-w-0 flex-wrap items-center gap-x-2 gap-y-1 empty:hidden">{headerSummary}</div> : null}
+        {!rendersNothing(headerSummary) ? <div data-slot="callout-summary" className="flex min-h-(--size-step-7) min-w-0 flex-wrap items-center gap-x-2 gap-y-1 empty:hidden">{headerSummary}</div> : null}
         {actions || collapsible || onDismiss ? (
-          <div data-slot="callout-controls" className={cn("ml-auto flex min-h-7 max-w-full shrink-0 flex-wrap items-start justify-end gap-x-2 gap-y-1", actions && "@max-sm/callout:basis-full")}>
-            {actions ? <div data-slot="callout-actions" className="flex min-h-7 max-w-full min-w-0 flex-wrap items-center justify-end gap-2">{actions}</div> : null}
-            {collapsible ? <Button variant="ghost" size="icon-xs" className="mt-0.5" aria-label={expanded ? collapseLabel : expandLabel} aria-expanded={expanded} aria-controls={panelId} onPress={() => setExpanded(!expanded)}><Icon as={ChevronDown} size="sm" className={cn("transition-transform", expanded && "rotate-180")} /></Button> : null}
-            {onDismiss ? <Button variant="ghost" size="icon-xs" className="mt-0.5" aria-label={dismissLabel} onPress={onDismiss}><Icon as={X} size="sm" tone="tertiary" /></Button> : null}
+          <div data-slot="callout-controls" className={cn("flex min-h-(--size-step-7) max-w-full shrink-0 flex-wrap items-start justify-end gap-x-2 gap-y-1", actions && "@max-sm/callout:basis-full")}>
+            {actions ? <div data-slot="callout-actions" className="flex min-h-(--size-step-7) max-w-full min-w-0 flex-wrap items-center justify-end gap-2">{actions}</div> : null}
+            {collapsible ? <span className="flex h-(--size-step-7) items-center"><Button variant="ghost" size="icon-xs" aria-label={expanded ? collapseLabel : expandLabel} aria-expanded={expanded} aria-controls={panelId} onPress={() => setExpanded(!expanded)}><Icon as={ChevronDown} size="sm" className={cn("transition-transform", expanded && "rotate-180")} /></Button></span> : null}
+            {onDismiss ? <span className="flex h-(--size-step-7) items-center"><Button variant="ghost" size="icon-xs" aria-label={dismissLabel} onPress={onDismiss}><Icon as={X} size="sm" tone="tertiary" /></Button></span> : null}
           </div>
         ) : null}
       </div>
-      <div id={panelId}>
-        {!collapsible || expanded ? <div className="min-w-0 space-y-2">
-          {description && !inlineDescription ? <div>{description}</div> : null}
-          {children ? <div className={cn(collapsible && "mt-2 border-t border-border-subtle pt-2")}>{children}</div> : null}
-
+      {inlineBody ? null : <div id={panelId}>
+        {!collapsible || expanded ? <div className="min-w-0 flex flex-col gap-2">
+          {description ? <div>{description}</div> : null}
+          {children ? <div className={cn(collapsible && "border-t border-border-subtle pt-2")}>{children}</div> : null}
         </div> : null}
-      </div>
+      </div>}
     </div>
   );
 }

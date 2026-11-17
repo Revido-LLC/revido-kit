@@ -308,6 +308,7 @@ ${controls.join("\n")}
     },
     {
       name: "Filter bar",
+      description: "Shows filter bar with Toolbar. Use it to filter / sort / display bars above lists.",
       render: () => (
         <Toolbar aria-label="Tasks controls" className="flex-wrap">
           <FilterMenu />

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-section",
+  "type": "registry:ui",
+  "title": "SelectSection",
+  "description": "A titled group of SelectItems.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "option",
+    "combo-box",
+    "radio-group",
+    "menu"
+  ],
+  "files": [
+    {
+      "path": "components/select-section.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/select-section\nimport { SelectSection, Select, SelectItem } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Select label=\"Assignee\">\n      <SelectSection title=\"Design\"><SelectItem id=\"rodrigo\" leading={personOption({ id: \"rodrigo\", name: \"Rodrigo\" }).leading}>Rodrigo</SelectItem></SelectSection>\n    </Select>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/select-section",
+    "import": "import { SelectSection } from \"@revido-llc/kit\";"
+  }
+}

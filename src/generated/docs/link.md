@@ -32,8 +32,8 @@ navigation that should look like a button (use `<Button href>`).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `children` | `ReactNode` |  | Content rendered inside the link; provide it when composing its body or slots. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `external` | `boolean` |  | Opens in a new tab with `rel="noopener noreferrer"` and a ↗ icon. Defaults to true for absolute `http(s)://` hrefs. |
 | `variant` | `"default" \| "subtle"` | `"default"` | `default` cobalt text; `subtle` secondary text for dense UI and metadata. |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
@@ -53,6 +53,8 @@ navigation that should look like a button (use `<Button href>`).
 
 ### Variants
 
+Shows variants with Link. Use it for navigation inside text, tables and metadata.
+
 ```tsx
 <Link href="/team/ana">Ana</Link>
 <Link variant="subtle" href="/projects/42">Website redesign</Link>
@@ -68,9 +70,9 @@ Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.
 
 ## Tokens
 
-- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
@@ -92,7 +94,8 @@ Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.
   "type": "object",
   "properties": {
     "children": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Content rendered inside the link; provide it when composing its body or slots."
     },
     "variant": {
       "type": "string",
@@ -109,7 +112,7 @@ Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -134,8 +137,8 @@ Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.
 
 ## Candidates
 
-- `link/variants#default` — Variants
-- `link/variants#subtle` — Variants
+- `link/variants#default` — Shows variants with Link. Use it for navigation inside text, tables and metadata.
+- `link/variants#subtle` — Shows variants with Link. Use it for navigation inside text, tables and metadata.
 - `link/external` — Absolute URLs get target=_blank, rel=noopener noreferrer and ↗.
 
 ## Unsupported props

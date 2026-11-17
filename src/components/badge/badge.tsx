@@ -1,6 +1,7 @@
 import { cva } from "class-variance-authority";
 import type { HTMLAttributes, Ref } from "react";
 import { cn } from "../../lib/cn";
+import { labelSize, type LabelSize } from "../../lib/label-styles";
 
 export const BADGE_TONES = ["neutral", "primary", "success", "warning", "danger", "info"] as const;
 export type BadgeTone = (typeof BADGE_TONES)[number];
@@ -8,7 +9,7 @@ export type BadgeTone = (typeof BADGE_TONES)[number];
 export const BADGE_VARIANTS = ["soft", "outline", "dot"] as const;
 export type BadgeVariant = (typeof BADGE_VARIANTS)[number];
 
-export type BadgeSize = "sm" | "md";
+export type BadgeSize = LabelSize;
 
 const SOFT: Record<BadgeTone, string> = {
   neutral: "bg-badge-neutral text-foreground-secondary",
@@ -43,13 +44,13 @@ const badgeBase = cva(
     // a border colour through className, as with the old shadcn Badge.
     "inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-pill border border-transparent font-medium",
     "transition-colors duration-(--duration-fast) ease-standard",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-3)",
   ],
   {
     variants: {
       size: {
-        sm: "h-5 px-1.5 text-2xs",
-        md: "h-6 px-2 text-xs",
+        sm: labelSize.sm,
+        md: labelSize.md,
       },
     },
     defaultVariants: { size: "md" },
@@ -111,7 +112,7 @@ export function Badge({ className, variant, tone, size, children, ref, ...props 
       {...props}
     >
       {resolved.variant === "dot" && (
-        <span aria-hidden data-slot="badge-dot" className={cn("size-1.5 shrink-0 rounded-pill", DOT[resolved.tone])} />
+        <span aria-hidden data-slot="badge-dot" className={cn("size-(--size-step-1-5) shrink-0 rounded-pill", DOT[resolved.tone])} />
       )}
       {children}
     </span>

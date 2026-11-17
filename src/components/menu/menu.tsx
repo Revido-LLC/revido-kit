@@ -2,7 +2,7 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 
-import { useCallback, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useRef, useState, type MouseEvent, type ReactNode, type Ref } from "react";
 import { createPortal } from "react-dom";
 import {
   Header,
@@ -25,9 +25,18 @@ import {
 import { cn } from "../../lib/cn";
 import { OptionItemContent } from "../option/option-item-content";
 import type { OptionLeading } from "../option/option";
-import { kitLayerStyle, popoverSurface } from "../../lib/overlay";
+import { kitLayerStyle, popoverSurface, useModalPortalContainer } from "../../lib/overlay";
 
-const menuListClass = "max-h-[inherit] min-w-45 overflow-auto p-1 outline-none";
+const menuListClass = "max-h-[inherit] min-w-(--menu-min-width) overflow-auto py-1 outline-none";
+const MENU_WIDTHS = {
+  auto: "max-w-(--popover-width-lg)",
+  xs: "w-(--popover-width-xs) max-w-(--popover-viewport-max)",
+  compact: "w-(--popover-width-compact) max-w-(--popover-viewport-max)",
+  sm: "w-(--popover-width-sm) max-w-(--popover-viewport-max)",
+  md: "w-(--popover-width-md) max-w-(--popover-viewport-max)",
+  lg: "w-(--popover-width-lg) max-w-(--popover-viewport-max)",
+  xl: "w-(--popover-width-xl) max-w-(--popover-viewport-max)",
+} as const;
 
 /* ------------------------------------------------------------------------- */
 /* Trigger                                                                    */
@@ -58,6 +67,8 @@ export function SubmenuTrigger(props: SubmenuTriggerProps) {
 /* ------------------------------------------------------------------------- */
 
 export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps<T>, "className"> {
+  /** Width from Kit layout tokens; auto follows content. */
+  size?: keyof typeof MENU_WIDTHS;
   /** Anchor for a custom trigger, such as the overflow segment in a TabList. */
   triggerRef?: PopoverProps["triggerRef"];
   /** Controlled visibility when using a custom trigger instead of MenuTrigger. */
@@ -82,20 +93,22 @@ export interface MenuProps<T extends object = object> extends Omit<AriaMenuProps
  * `ContextMenu`. Not for choosing a form value (use Select/ComboBox) or for
  * navigation lists (use links).
  */
-export function Menu<T extends object>({ placement, offset, className, triggerRef, isOpen, onOpenChange, ...props }: MenuProps<T>) {
+export function Menu<T extends object>({ placement, offset, size = "auto", className, triggerRef, isOpen, onOpenChange, ...props }: MenuProps<T>) {
+  const portalContainer = useModalPortalContainer();
   // A SubmenuTrigger supplies its own placement ("end top") through the
   // popover context; explicit props would override it and stack the submenu
   // on top of its parent. Only root menus get the Kit defaults.
   const isSubmenu = useSlottedContext(PopoverContext)?.trigger === "SubmenuTrigger";
   return (
     <AriaPopover
+      UNSTABLE_portalContainer={portalContainer}
       triggerRef={triggerRef}
       isOpen={isOpen}
       onOpenChange={onOpenChange}
       placement={placement ?? (isSubmenu ? undefined : "bottom start")}
       offset={offset ?? (isSubmenu ? undefined : 6)}
       data-slot="menu-popover"
-      className={cn(popoverSurface, className)}
+      className={cn(popoverSurface, MENU_WIDTHS[size], className)}
       style={kitLayerStyle}
     >
       <AriaMenu data-slot="menu" className={menuListClass} {...props} />
@@ -108,6 +121,8 @@ export function Menu<T extends object>({ placement, offset, className, triggerRe
 /* ------------------------------------------------------------------------- */
 
 export interface MenuItemProps<T extends object = object> extends Omit<AriaMenuItemProps<T>, "children" | "className"> {
+  ref?: Ref<HTMLDivElement>;
+  /** Content rendered inside the menu item; provide it when composing its body or slots. */
   children?: ReactNode;
   /** Semantic leading visual, also used in selected controls. */
   leading?: OptionLeading;
@@ -144,12 +159,12 @@ export function MenuItem<T extends object>({
       data-tone={tone}
       textValue={textValue ?? (typeof children === "string" ? children : undefined)}
       className={cn(
-        "group flex min-h-control-compact cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1",
+        "group flex min-h-control-compact cursor-pointer select-none items-center gap-2 rounded-sm px-3 py-1",
         "text-body text-foreground outline-none",
         "hover:bg-background-hover focus:bg-background-hover open:bg-background-hover",
-        "disabled:cursor-not-allowed disabled:text-foreground-quaternary",
-        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        tone === "danger" && "text-destructive hover:bg-destructive-subtle focus:bg-destructive-subtle",
+        "disabled:cursor-not-allowed disabled:opacity-50",
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-4)",
+        tone === "danger" && "text-destructive",
         className,
       )}
       {...props}
@@ -172,7 +187,7 @@ export interface MenuSectionProps<T extends object = object>
 /** Groups related items under an optional heading. Selection can be set per section. */
 export function MenuSection<T extends object>({ title, children, className, ...props }: MenuSectionProps<T>) {
   return (
-    <AriaMenuSection data-slot="menu-section" className={cn("not-first:mt-1", className)} {...props}>
+    <AriaMenuSection data-slot="menu-section" className={cn("px-1 not-first:pt-1 [&_[data-slot=menu-item]]:px-2", className)} {...props}>
       {title ? (
         <Header className="px-2 pt-1.5 pb-1 text-2xs font-medium tracking-wide text-foreground-tertiary uppercase">
           {title}
@@ -185,7 +200,7 @@ export function MenuSection<T extends object>({ title, children, className, ...p
 
 /** A hairline between groups of items. */
 export function MenuSeparator({ className }: { className?: string }) {
-  return <Separator data-slot="menu-separator" className={cn("-mx-1 my-1 h-px border-none bg-border-subtle", className)} />;
+  return <Separator data-slot="menu-separator" className={cn("h-[calc(0.5rem+1px)] border-none", className)} style={{ backgroundImage: "linear-gradient(var(--border-subtle), var(--border-subtle))", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundSize: "100% 1px" }} />;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -237,6 +252,7 @@ export function useContextMenu(): UseContextMenuResult {
 export interface ContextMenuProps<T extends object = object> extends Omit<AriaMenuProps<T>, "className" | "onClose"> {
   /** Where to open (from `useContextMenu().menuProps`); `null` = closed. */
   position: Point | null;
+  /** Handle close from the context menu; provide it when the application needs to respond to that interaction. */
   onClose: () => void;
   className?: string;
 }
@@ -255,6 +271,7 @@ export function ContextMenu<T extends object>({
   "aria-label": ariaLabelMessageOverride,
   ...props
 }: ContextMenuProps<T>) {
+  const portalContainer = useModalPortalContainer();
   const t = useKitMessages();
   const ariaLabel = ariaLabelMessageOverride === undefined ? t("Context menu") : ariaLabelMessageOverride;
   const anchorRef = useRef<HTMLSpanElement>(null);
@@ -267,11 +284,16 @@ export function ContextMenu<T extends object>({
           aria-hidden
           data-slot="context-menu-anchor"
           className="pointer-events-none fixed size-0"
-          style={{ left: position.x, top: position.y }}
+          style={{
+            // direction-exception: pointer x is a physical viewport coordinate
+            left: position.x,
+            top: position.y,
+          }}
         />,
         document.body,
       )}
       <AriaPopover
+        UNSTABLE_portalContainer={portalContainer}
         triggerRef={anchorRef}
         isOpen
         onOpenChange={(open) => {

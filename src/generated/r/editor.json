@@ -10,6 +10,7 @@
   "registryDependencies": [
     "popover",
     "toolbar",
+    "text-field",
     "menu",
     "avatar",
     "badge",

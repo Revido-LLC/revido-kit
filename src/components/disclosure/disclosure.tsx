@@ -23,7 +23,9 @@ export interface DisclosureAddAction {
 }
 
 export interface DisclosureProps {
+  /** Visible title of the disclosure; provide it when the item needs a named heading. */
   title: ReactNode;
+  /** Numeric total shown by disclosure; provide it when users need the size of the associated set. */
   count?: number;
   /** Independent header actions; pressing them never toggles the panel. */
   actions?: ReactNode;
@@ -37,13 +39,16 @@ export interface DisclosureProps {
   emptyIcon?: LucideIcon;
   /** Defaults to open without a count, otherwise count > 0. Explicit values always win. */
   defaultExpanded?: boolean;
+  /** Controlled expanded for the disclosure; provide it when the application owns this state. */
   isExpanded?: boolean;
+  /** Receive expanded changes from the disclosure; use it to synchronize controlled state. */
   onExpandedChange?: (expanded: boolean) => void;
   /** Main sections use default; property rail groups use compact. */
   density?: "default" | "compact";
   /** Content stays mounted while collapsed, preserving draft edits. */
   children: ReactNode;
   className?: string;
+  /** Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key. */
   id?: string;
 }
 
@@ -140,7 +145,7 @@ export function Disclosure({
                   "hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35",
                 )}
               >
-                <ChevronDown aria-hidden className={cn("shrink-0 -rotate-90 transition-transform duration-(--duration-base) ease-standard group-data-[expanded]/disclosure:rotate-0 motion-reduce:transition-none", compact ? "size-3.5" : "size-4")} />
+                <ChevronDown aria-hidden className={cn("shrink-0 -rotate-90 transition-transform duration-(--duration-base) ease-standard group-data-[expanded]/disclosure:rotate-0 motion-reduce:transition-none", compact ? "size-(--size-step-3-5)" : "size-(--size-step-4)")} />
                 <span className="text-start whitespace-normal">{title}</span>
                 {count !== undefined ? <Badge size="sm" tone="neutral" aria-label={t("{count} items", { count })} className="tabular-nums">{count}</Badge> : null}
               </AriaButton>

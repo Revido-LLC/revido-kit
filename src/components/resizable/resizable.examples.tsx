@@ -12,7 +12,7 @@ function Pane({ label }: { label: string }) {
 export const { meta, examples } = defineExamples(
   {
     preview: () => (
-      <div className="h-24 w-full rounded-card border border-border">
+      <div className="h-(--size-step-24) w-full rounded-card border border-border">
         <ResizableGroup>
           <ResizablePanel id="preview-list" defaultSize="50%" minSize="25%"><Pane label="List" /></ResizablePanel>
           <ResizableHandle />
@@ -32,7 +32,7 @@ export const { meta, examples } = defineExamples(
     related: ["Sheet"],
     controls: { orientation: { type: "select", options: ORIENTATIONS, default: "horizontal" } },
     playground: ({ orientation }) => (
-      <div className="h-48 w-120 rounded-card border border-border">
+      <div className="h-(--size-step-48) w-(--size-step-120) rounded-card border border-border">
         <ResizableGroup orientation={orientation as (typeof ORIENTATIONS)[number]}>
           <ResizablePanel id="a" defaultSize="40%" minSize="20%">
             <Pane label="Left panel" />
@@ -51,7 +51,7 @@ export const { meta, examples } = defineExamples(
       description: "Persist with onLayoutChanged (fires when a drag ends) → cookie → defaultLayout.",
       render: () => (
         <div className="flex flex-col gap-2">
-          <div className="h-56 w-120 rounded-card border border-border">
+          <div className="h-(--size-step-56) w-(--size-step-120) rounded-card border border-border">
             <ResizableGroup id="example-peek">
               <ResizablePanel id="list" defaultSize="60%" minSize="200px">
                 <div className="flex h-full flex-col gap-0.5 p-2">

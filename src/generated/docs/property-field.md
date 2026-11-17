@@ -30,17 +30,20 @@ Use FieldLabel for conventional form labels and headings for whole sections.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  |  |
-| `label` (required) | `string` |  |  |
+| `children` (required) | `ReactNode` |  | Content rendered inside the property field; provide it when composing its body or slots. |
+| `label` (required) | `string` |  | Accessible name for the property field; provide it when the control needs a clear label. |
 | `htmlFor` | `string` |  | Explicit id for a control outside the property family. |
 | `icon` | `ReactNode` |  | Decorative property icon beside the label; value visuals belong to the child control. |
-| `labelAdornment` | `ReactNode` |  |  |
-| `layout` | `"stacked" \| "row"` | `"row"` | Single-line label and value. Rail labels share a content-sized column capped at 40% / 7rem; tall values align to the first control line. |
+| `isEmpty` | `boolean` | `false` | Mark an app-supplied date, credential or inline action as empty. The Kit applies the rail placeholder tone. |
+| `labelAdornment` | `ReactNode` |  | Content beside the field label in property field; use it for a required marker or hint. |
+| `layout` | `"stacked" \| "row"` | `"row"` | Single-line label and value. Rail labels share the drawer's 7rem track; tall values align to the first control line. |
 | `span` | `1 \| 2` | `1` | Span both columns in a form grid; rail placement always keeps a single row column. |
 
 ## Examples
 
 ### Stacked label and property icon
+
+Shows stacked label and property icon with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.
 
 ```tsx
 "use client";
@@ -59,6 +62,8 @@ export default function Example() {
 ```
 
 ### Compact row and adornment
+
+Shows compact row and adornment with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.
 
 ```tsx
 "use client";
@@ -104,6 +109,8 @@ export default function Example() { return <RecordSection title="Tracking" place
 ```
 
 ### Spanning and explicit control association
+
+Shows spanning and explicit control association with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.
 
 ```tsx
 import { Input, PropertyField, PropertyGrid } from "@revido-llc/kit";
@@ -151,14 +158,16 @@ export default function PropertyAnatomy() { return <PropertyField label="Owner">
   "type": "object",
   "properties": {
     "label": {
-      "type": "string"
+      "type": "string",
+      "description": "Accessible name for the property field; provide it when the control needs a clear label."
     },
     "icon": {
       "x-kit": "node",
       "description": "Decorative property icon beside the label; value visuals belong to the child control."
     },
     "children": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Content rendered inside the property field; provide it when composing its body or slots."
     },
     "span": {
       "type": "number",
@@ -175,7 +184,7 @@ export default function PropertyAnatomy() { return <PropertyField label="Owner">
         "stacked",
         "row"
       ],
-      "description": "Single-line label and value. Rail labels share a content-sized column capped at 40% / 7rem; tall values align to the first control line.",
+      "description": "Single-line label and value. Rail labels share the drawer's 7rem track; tall values align to the first control line.",
       "default": "row"
     },
     "htmlFor": {
@@ -183,7 +192,13 @@ export default function PropertyAnatomy() { return <PropertyField label="Owner">
       "description": "Explicit id for a control outside the property family."
     },
     "labelAdornment": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Content beside the field label in property field; use it for a required marker or hint."
+    },
+    "isEmpty": {
+      "type": "boolean",
+      "description": "Mark an app-supplied date, credential or inline action as empty. The Kit applies the rail placeholder tone.",
+      "default": false
     }
   },
   "additionalProperties": false,

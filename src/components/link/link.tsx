@@ -28,6 +28,7 @@ const UNDERLINE = [
 const INTERACTION = `${UNDERLINE} pressed:opacity-70`;
 
 export interface LinkProps extends Omit<AriaLinkProps, "className" | "children"> {
+  /** Content rendered inside the link; provide it when composing its body or slots. */
   children?: ReactNode;
   /** `default` cobalt text; `subtle` secondary text for dense UI and metadata. */
   variant?: keyof typeof VARIANTS;
@@ -70,7 +71,7 @@ export function Link({ variant = "default", external, href, target, rel, classNa
       {children}
       {isExternal ? (
         <>
-          <ArrowUpRight aria-hidden className="ml-0.5 inline-block size-3.5 align-middle" />
+          <ArrowUpRight aria-hidden className="ps-0.5 inline-block size-(--size-step-3-5) align-middle" />
           <span className="sr-only"> {t("(opens in a new tab)")}</span>
         </>
       ) : null}

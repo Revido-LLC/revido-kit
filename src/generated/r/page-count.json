@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-count",
+  "type": "registry:ui",
+  "title": "PageCount",
+  "description": "A list page's item count after its title — the same badge on every page.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "view-toolbar",
+    "breadcrumbs",
+    "segmented-control",
+    "sidebar"
+  ],
+  "files": [
+    {
+      "path": "components/page-count.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/page-count\nimport { PageCount } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PageCount title=\"Drafts\" count={1} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "stable",
+    "docs": "/design/components/page-count",
+    "import": "import { PageCount } from \"@revido-llc/kit\";"
+  }
+}

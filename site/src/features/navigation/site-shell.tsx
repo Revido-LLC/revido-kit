@@ -26,7 +26,7 @@ export function SiteShell({children}:{children:React.ReactNode}) {
         <Button variant="ghost" size="icon" className="theme-toggle" onPress={toggleTheme} aria-label="Toggle theme"><Icon as={theme==='light'?Moon:Sun} /></Button>
         <Button variant="outline" className="nav-action" href="/build" aria-current={pathname==='/build'?'page':undefined} onPress={()=>setMenuOpen(false)}>Start building <Icon as={ArrowUpRight} size="sm" /></Button>
       </div>
-      <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-navigation" hidden={!menuOpen}>{navLinks}</nav>
+      <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-navigation" hidden={!menuOpen}>{navLinks}<Link variant="subtle" href="/build" onPress={()=>setMenuOpen(false)}>Start building</Link></nav>
     </header>
     {children}
     <footer><Link variant="subtle" href="/" className="brand">✳ &nbsp;revido kit</Link><span>Made for building, by Revido.</span><Link variant="subtle" href="https://revido.co">Meet Revido</Link></footer>

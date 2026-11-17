@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { DatePicker, DateRangePicker } from "./date-picker";
 import { meta } from "./date-picker.examples";
 import { parseDateTime, type CalendarDateTime } from "./index";
+import { PropertyRailContext } from "../property/property-field";
 
 afterEach(cleanup);
 
@@ -13,6 +14,14 @@ const segmentText = (group: HTMLElement) =>
   Array.from(group.querySelectorAll('[data-type]'), (segment) => segment.textContent).join("");
 
 describe("DatePicker", () => {
+  it("marks empty ghost date and range triggers in a property rail", () => {
+    const { container } = render(<PropertyRailContext.Provider value><DatePicker aria-label="Due" variant="ghost" /><DateRangePicker aria-label="Dates" variant="ghost" /></PropertyRailContext.Provider>);
+    const triggers = container.querySelectorAll('[data-slot="date-control"]');
+    expect(triggers).toHaveLength(2);
+    expect(Array.from(triggers, (trigger) => trigger.getAttribute("data-empty"))).toEqual(["true", "true"]);
+    expect(screen.getByRole("button", { name: "Due" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Dates" })).toBeInTheDocument();
+  });
   it("accepts the public local date-time parser and edits minutes without dropping the date/hour", () => {
     const value: CalendarDateTime = parseDateTime("2026-10-10T14:30");
     const onChange = vi.fn();
@@ -147,11 +156,11 @@ describe("DatePicker", () => {
 
   it("keeps outline as the default and uses a compact borderless trigger for ghost", () => {
     const { rerender } = render(<DatePicker label="QA due" defaultValue={parseDate("2026-10-09")} size="compact" />);
-    expect(screen.getByRole("group", { name: "QA due" })).toHaveClass("border", "border-input", "h-control-compact");
+    expect(screen.getByRole("group", { name: "QA due" })).toHaveClass("border", "border-input", "h-control-height-sm");
     rerender(<DatePicker label="QA due" variant="ghost" defaultValue={parseDate("2026-10-09")} size="compact" />);
     const trigger = screen.getByRole("button", { name: "QA due" });
-    expect(trigger).toHaveClass("bg-transparent", "hover:bg-background-hover", "pressed:bg-background-active", "h-control-compact");
-    expect(trigger).not.toHaveClass("border", "border-input");
+    expect(trigger).toHaveClass("bg-transparent", "hover:bg-background-hover", "pressed:bg-background-active", "h-control-height-sm");
+    expect(trigger).not.toHaveClass("border-input");
     expect(screen.queryByRole("spinbutton")).toBeNull();
   });
 

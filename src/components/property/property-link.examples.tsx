@@ -7,7 +7,7 @@ import { PropertyLink } from "./property-link";
 
 function Demo({ initial = "", disabled = false }: { initial?: string; disabled?: boolean }) {
   const [value, setValue] = useState(initial);
-  return <div className="w-80"><PropertyField label="Preview link"><PropertyLink label="Preview link" value={value} onChange={setValue} isDisabled={disabled} /></PropertyField></div>;
+  return <div className="w-(--size-step-80)"><PropertyField label="Preview link"><PropertyLink label="Preview link" value={value} onChange={setValue} isDisabled={disabled} /></PropertyField></div>;
 }
 
 export const { meta, examples } = defineExamples({
@@ -20,7 +20,10 @@ export const { meta, examples } = defineExamples({
   related: ["PropertyField", "TextField", "Link"],
   preview: () => <Demo initial="https://preview.example.com/build/42" />,
 }, [
-  { name: "URL value", render: () => <Demo initial="https://preview.example.com/build/42" />, code: '<PropertyField label="Preview link"><PropertyLink label="Preview link" value={url} onChange={setUrl} /></PropertyField>' },
-  { name: "Empty and disabled", render: () => <div className="space-y-2"><Demo /><Demo disabled /></div>, code: '<PropertyLink label="Preview link" value="" onChange={setUrl} isDisabled />' },
-  { name: "Branch reference", render: () => <Demo initial="feature/property-rail" />, code: '<PropertyLink label="Branch/PR link" value={branch} onChange={setBranch} />' },
+  { name: "URL value",
+  description: "Shows url value with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails.", render: () => <Demo initial="https://preview.example.com/build/42" />, code: '<PropertyField label="Preview link"><PropertyLink label="Preview link" value={url} onChange={setUrl} /></PropertyField>' },
+  { name: "Empty and disabled",
+  description: "Shows empty and disabled with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails.", render: () => <div className="flex flex-col gap-2"><Demo /><Demo disabled /></div>, code: '<PropertyLink label="Preview link" value="" onChange={setUrl} isDisabled />' },
+  { name: "Branch reference",
+  description: "Shows branch reference with PropertyLink. Use it to preview, branch/PR and evidence rows in record rails.", render: () => <Demo initial="feature/property-rail" />, code: '<PropertyLink label="Branch/PR link" value={branch} onChange={setBranch} />' },
 ]);

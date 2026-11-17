@@ -20,6 +20,10 @@ Not for status labels (use Badge) or metrics (use StatCard).
 - Status or category labels — use Badge.
 - Headline metrics — use StatCard.
 
+## Keyboard
+
+- The count chip has no focus stop; its count is read with the surrounding content.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -28,12 +32,15 @@ Not for status labels (use Badge) or metrics (use StatCard).
 | `announce` | `boolean` | `false` | Keep the number in the accessible name (e.g. inside a tab). Otherwise it is decorative and the label carries it. |
 | `max` | `number` | `99` | Largest value shown exactly. Default 99. |
 | `overlay` | `boolean` | `false` | Sit on an icon's corner (nav rail, tab bar): smaller, with a ring that separates it from the icon. |
+| `size` | `"md" \| "sm"` | `"sm"` | Control size for the count chip; choose a compact size in dense layouts or a larger size for touch targets. |
 | `tone` | `"neutral" \| "attention"` | `"neutral"` | `attention` is a solid primary pill for unread/needs-action counts; `neutral` for plain totals. |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Tones
+
+Compares the semantic tones of CountChip. Use it for counts beside a label (tabs, nav, section headers).
 
 ```tsx
 <CountChip count={12} />
@@ -42,14 +49,16 @@ Not for status labels (use Badge) or metrics (use StatCard).
 
 ### Icon overlay
 
+Shows icon overlay with CountChip. Use it for counts beside a label (tabs, nav, section headers).
+
 ```tsx
 <span className="relative"><Icon as={Inbox} /><CountChip count={unread} tone="attention" overlay /></span>
 ```
 
 ## Tokens
 
-- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
-- `--primary-foreground` — Text on primary fills. (oklch(1 0 75))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--primary-foreground` — Role: contrasting text on the brand action fill tier. Text on primary fills. (oklch(1 0 75))
 - `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 8%) / dark oklch(1 0 75 / 10%))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 
@@ -89,6 +98,15 @@ Not for status labels (use Badge) or metrics (use StatCard).
       "description": "`attention` is a solid primary pill for unread/needs-action counts; `neutral` for plain totals.",
       "default": "neutral"
     },
+    "size": {
+      "type": "string",
+      "enum": [
+        "md",
+        "sm"
+      ],
+      "description": "Control size for the count chip; choose a compact size in dense layouts or a larger size for touch targets.",
+      "default": "sm"
+    },
     "overlay": {
       "type": "boolean",
       "description": "Sit on an icon's corner (nav rail, tab bar): smaller, with a ring that separates it from the icon.",
@@ -101,7 +119,7 @@ Not for status labels (use Badge) or metrics (use StatCard).
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -117,7 +135,7 @@ Not for status labels (use Badge) or metrics (use StatCard).
 
 ## Candidates
 
-- `count-chip/tones#count-chip` — Tones
+- `count-chip/tones#count-chip` — Compares the semantic tones of CountChip. Use it for counts beside a label (tabs, nav, section headers).
 
 ## Unsupported props
 

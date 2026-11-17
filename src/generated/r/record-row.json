@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "record-row",
+  "type": "registry:ui",
+  "title": "RecordRow",
+  "description": "A two-line record opener with a visible type word and full accessible name.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "list-row",
+    "work-item-row",
+    "kanban-card",
+    "record-drawer",
+    "hover-card"
+  ],
+  "files": [
+    {
+      "path": "components/record-row.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-row\nimport { RecordRow } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordRow summary={summary} density=\"compact\" onOpen={openRecord} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/record-row",
+    "import": "import { RecordRow } from \"@revido-llc/kit\";"
+  }
+}

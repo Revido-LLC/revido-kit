@@ -13,7 +13,9 @@ import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
  * portalled to `body` would be unusable. Put `OverlayHost` inside the modal's
  * content element. Kit Dialogs/Sheets don't need it.
  */
-export function OverlayHost({ children }: { children: ReactNode }) {
+export function OverlayHost({ children }: {
+  /** Content rendered inside the overlay host; provide it when composing its body or slots. */
+  children: ReactNode }) {
   const [container, setContainer] = useState<HTMLElement | null>(null);
   const getContainer = useCallback(() => container, [container]);
   return (

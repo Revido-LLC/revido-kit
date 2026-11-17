@@ -18,7 +18,9 @@ export interface ChatThreadProps extends Omit<ComponentProps<"div">, "onKeyDown"
   variant?: "direct" | "group";
   /** Load one page of earlier history. Rejections show a localized retry state. */
   onLoadOlder?: () => void | Promise<void>;
+  /** Controls whether the chat thread older is shown or enabled; set it when that state applies. */
   hasOlder?: boolean;
+  /** Show older-message loading feedback in chat thread; enable it while fetching previous history. */
   loadingOlder?: boolean;
   /** Receives key events before the built-in message navigation; preventDefault to opt out. */
   onKeyDown?: (event: KeyboardEvent<HTMLDivElement>) => void;
@@ -182,12 +184,15 @@ export function ChatThread({ messageIds, variant = "group", onLoadOlder, hasOlde
       capture();
       onScroll?.(event);
     }}>
-      <div ref={contentRef} data-slot="chat-thread-content" className="min-h-full space-y-4 px-4 py-3 md:px-6">
+      <div ref={contentRef} data-slot="chat-thread-content" className="min-h-full flex flex-col gap-4 px-4 py-3 md:px-6">
         {(hasOlder && onLoadOlder) || loading ? <div className="flex justify-center py-2"><Button variant="ghost" size="sm" onPress={() => { void loadOlder(); }} loading={loading}>{loading ? t("Loading older messages…") : loadError ? t("Could not load older messages. Try again.") : t("Load older messages")}</Button></div> : null}
         {children}
       </div>
     </div>
     <span data-slot="chat-announcer" role="status" aria-live="polite" aria-atomic="true" className="sr-only">{announcement}</span>
-    {away ? <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 flex justify-center"><Button variant="outline" size="sm" onPress={jump} className="pointer-events-auto gap-2 shadow-popover"><Icon as={ArrowDown} size="sm" />{t("Jump to latest")}{unread > 0 ? <span className="text-primary-text">{countLabel(unread)}</span> : null}</Button></div> : null}
+    {away ? <div className={
+      // position-exception: jump control floats over the scroll log
+      "pointer-events-none absolute inset-x-0 bottom-4 z-raised flex justify-center"
+    }><Button variant="outline" size="sm" onPress={jump} className="pointer-events-auto gap-2 shadow-popover"><Icon as={ArrowDown} size="sm" />{t("Jump to latest")}{unread > 0 ? <span className="text-primary-text">{countLabel(unread)}</span> : null}</Button></div> : null}
   </div></ChatVariantContext.Provider>;
 }

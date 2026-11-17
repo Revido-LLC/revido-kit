@@ -36,22 +36,26 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Orientations",
+      description: "Shows orientations with BarChart. Use it to compare categories in workflow order or values over a short sequence.",
       render: () => <ExampleMatrix label="BarChart orientations" rows={["vertical", "horizontal"] as const} columns={["Chart"] as const}
-        renderCell={(orientation) => <BarChart className="w-80" data={velocity} orientation={orientation} highlight="Sprint 4" title="Sprint velocity" />} />,
+        renderCell={(orientation) => <BarChart className="w-(--size-step-80)" data={velocity} orientation={orientation} highlight="Sprint 4" title="Sprint velocity" />} />,
       code: `<BarChart data={[{ label: "Sprint 1", value: 28 }, { label: "Sprint 2", value: 36 }]} highlight="Sprint 2" title="Sprint velocity" />`,
     },
     {
       name: "Projects by status",
+      description: "Shows projects by status with BarChart. Use it to compare categories in workflow order or values over a short sequence.",
       render: () => <BarChart data={[{ label: "Planning", value: 3 }, { label: "In progress", value: 8 }, { label: "Complete", value: 2 }]} orientation="horizontal" highlight="In progress" title="Projects by status" className="w-full max-w-xl" />,
       code: `<BarChart data={[{ label: "Planning", value: 3 }, { label: "In progress", value: 8 }, { label: "Complete", value: 2 }]} orientation="horizontal" highlight="In progress" title="Projects by status" />`,
     },
     {
       name: "Zero values and formatting",
+      description: "Shows zero values and formatting with BarChart. Use it to compare categories in workflow order or values over a short sequence.",
       render: () => <BarChart data={[{ label: "Sprint 1", value: 0 }, { label: "Sprint 2", value: 24 }, { label: "Sprint 3", value: 30 }]} valueFormat={(value) => `${value} SP`} title="Story points delivered" className="w-full max-w-xl" />,
       code: `<BarChart data={[{ label: "Sprint 1", value: 0 }, { label: "Sprint 2", value: 24 }]} valueFormat={(value) => \`\${value} SP\`} title="Story points delivered" />`,
     },
     {
       name: "No measurements",
+      description: "Shows no measurements with BarChart. Use it to compare categories in workflow order or values over a short sequence.",
       render: () => <BarChart data={[{ label: "Planning", value: 0 }, { label: "Building", value: 0 }]} title="Projects by status" />,
       code: `<BarChart data={[]} title="Projects by status" />`,
     },

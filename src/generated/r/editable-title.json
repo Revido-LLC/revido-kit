@@ -8,6 +8,7 @@
     "@revido-llc/kit"
   ],
   "registryDependencies": [
+    "text-field",
     "sheet",
     "peek"
   ],

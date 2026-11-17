@@ -26,6 +26,7 @@ export const { meta, examples } = defineExamples(
       "Inside another card — flatten with a separator instead.",
       "Dialog bodies — the dialog is already a surface.",
     ],
+    keyboard: ["Card is a non-focusable surface. When interactive, place a real link or button inside; Tab reaches it and Enter or Space activates it."],
     tokens: ["card", "card-foreground", "border", "border-strong", "shadow-card", "radius-card"],
     subcomponents: ["CardHeader", "CardTitle", "CardDescription", "CardAction", "CardContent", "CardFooter"],
     related: ["Separator", "Skeleton"],
@@ -55,7 +56,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Anatomy",
-      description: "Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card.",
+      description: "Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card. Space content siblings with flex/grid gaps, then container padding; cards have no outer margins.",
       render: () => (
         <Card className="w-full max-w-sm">
           <CardHeader>
@@ -145,7 +146,7 @@ export const { meta, examples } = defineExamples(
       name: "Interactive",
       description: "Hover strengthens the border; put the link or button inside.",
       render: () => (
-        <Card variant="interactive" className="w-72">
+        <Card variant="interactive" className="w-(--size-step-72)">
           <CardHeader className="pb-6">
             <CardTitle>Acme B.V.</CardTitle>
             <CardDescription>3 active projects</CardDescription>

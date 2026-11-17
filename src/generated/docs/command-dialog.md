@@ -1,0 +1,154 @@
+# CommandDialog
+
+> The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
+
+- Status: **stable**
+- Category: Navigation
+- Import: `import { CommandDialog } from "@revido-llc/kit";`
+- Live docs: /design/components/command-dialog
+
+The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh.
+Bind the shortcut in the app (`useShortcut("mod+k", () => setOpen(true))`),
+put a `CommandInput` (it autofocuses) and a `CommandList` inside. Items
+close the palette when selected (`closeOnSelect`); search resets each time
+it opens.
+
+## When to use
+
+- Use CommandDialog in Command.
+
+## When not to use
+
+- Use Command for the full pattern.
+
+## Keyboard
+
+- Type — filter (items also match their keywords)
+- ArrowUp / ArrowDown (or Ctrl+N / Ctrl+P) — move
+- Home / End — first / last item
+- Enter — run the highlighted item
+- Escape — close the dialog
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` |  | Content rendered inside the command dialog; provide it when composing its body or slots. |
+| `defaultOpen` | `boolean` |  | Initial uncontrolled open for the command dialog; use it when the application does not control subsequent changes. |
+| `isOpen` | `boolean` |  | Controlled open for the command dialog; provide it when the application owns this state. |
+| `label` | `string` |  | Accessible name of the dialog and the search. Default "Command palette". |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the command dialog; use it to synchronize controlled state. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### Palette dialog
+
+Shows CommandDialog in the Command pattern. Use it when composing that part of Command.
+
+```tsx
+const [open, setOpen] = useState(false);
+useShortcut("mod+k", () => setOpen((o) => !o));
+
+<Button variant="outline" onPress={() => setOpen(true)}>
+  Search <KbdGroup shortcut="mod+k" />
+</Button>
+<CommandDialog isOpen={open} onOpenChange={setOpen} label="Search">
+  <CommandInput placeholder="Type a command or search…" />
+  <CommandList>
+    <CommandEmpty>No results.</CommandEmpty>
+    <CommandGroup heading="Navigate">
+      <CommandItem onSelect={() => router.push("/projects")}>Projects</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</CommandDialog>
+```
+
+## Tokens
+
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
+- `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+
+## Related
+
+- [Menu](/design/components/menu.md)
+- [Dialog](/design/components/dialog.md)
+- [ComboBox](/design/components/combo-box.md)
+- [Kbd](/design/components/kbd.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node",
+      "description": "Content rendered inside the command dialog; provide it when composing its body or slots."
+    },
+    "isOpen": {
+      "type": "boolean",
+      "description": "Controlled open for the command dialog; provide it when the application owns this state."
+    },
+    "defaultOpen": {
+      "type": "boolean",
+      "description": "Initial uncontrolled open for the command dialog; use it when the application does not control subsequent changes."
+    },
+    "label": {
+      "type": "string",
+      "description": "Accessible name of the dialog and the search. Default \"Command palette\"."
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    },
+    "id": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
+  },
+  {
+    "name": "onValueChange",
+    "payload": {
+      "type": "string"
+    }
+  }
+]
+```
+
+## Candidates
+
+- `command-dialog/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onValueChange` — Event handlers are not settable props; use component events/actions with an app binding.

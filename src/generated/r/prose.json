@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prose",
+  "type": "registry:ui",
+  "title": "Prose",
+  "description": "Typography for rendered rich text in documents and conversation replies.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "message",
+    "inline-rich-text",
+    "link"
+  ],
+  "files": [
+    {
+      "path": "components/prose.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/prose\nimport { Prose } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Prose><h1>Release notes</h1><p>Read the <a href=\"https://example.com/guide\">guide</a> before running <code>pnpm update</code>.</p><ul><li>Improved search</li><li>Faster reports</li></ul><blockquote>Changes are available to all teams.</blockquote></Prose>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/prose",
+    "import": "import { Prose } from \"@revido-llc/kit\";"
+  }
+}

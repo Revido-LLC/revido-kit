@@ -6,7 +6,7 @@ import { FileDropZone } from "./file-drop-zone";
 
 function Attachments() {
   const [files, setFiles] = useState<File[]>([]);
-  return <div className="w-80 space-y-3"><FileDropZone label="Proposal attachments" accept={[".pdf", "image/*"]} maxSize={5_000_000} onFiles={setFiles} />
+  return <div className="w-(--size-step-80) flex flex-col gap-3"><FileDropZone label="Proposal attachments" accept={[".pdf", "image/*"]} maxSize={5_000_000} onFiles={setFiles} />
     <ul aria-label="Chosen attachments" className="text-xs text-foreground-secondary">{files.map((file, index) => <li key={index}>{file.name}</li>)}</ul></div>;
 }
 
@@ -21,10 +21,13 @@ export const { meta, examples } = defineExamples({
   controls: { disabled: { type: "boolean", default: false }, multiple: { type: "boolean", default: true } },
   playground: ({ disabled, multiple }) => <FileDropZone label="Attachments" isDisabled={disabled} multiple={multiple} accept={[".pdf", "image/*"]} maxSize={5_000_000} onFiles={() => {}} />,
 }, [
-  { name: "File types", render: () => <div className="flex flex-wrap gap-4"><FileDropZone label="Images" accept={["image/*"]} onFiles={() => {}} /><FileDropZone label="CSV import" accept={[".csv"]} multiple={false} onFiles={() => {}} /></div>,
+  { name: "File types",
+  description: "Shows file types with FileDropZone. Use it to collect attachments or import files before application-owned upload.", render: () => <div className="flex flex-wrap gap-4"><FileDropZone label="Images" accept={["image/*"]} onFiles={() => {}} /><FileDropZone label="CSV import" accept={[".csv"]} multiple={false} onFiles={() => {}} /></div>,
     code: `<FileDropZone label="CSV import" accept={[".csv"]} multiple={false} onFiles={importFiles} />` },
-  { name: "Disabled", render: () => <FileDropZone label="Attachments" isDisabled onFiles={() => {}} />,
+  { name: "Disabled",
+  description: "Shows disabled with FileDropZone. Use it to collect attachments or import files before application-owned upload.", render: () => <FileDropZone label="Attachments" isDisabled onFiles={() => {}} />,
     code: `<FileDropZone label="Attachments" isDisabled onFiles={uploadFiles} />` },
-  { name: "Proposal attachments", render: () => <Attachments />,
+  { name: "Proposal attachments",
+  description: "Shows proposal attachments with FileDropZone. Use it to collect attachments or import files before application-owned upload.", render: () => <Attachments />,
     code: `<FileDropZone label="Proposal attachments" accept={[".pdf", "image/*"]} maxSize={5_000_000} onFiles={setFiles} />` },
 ]);

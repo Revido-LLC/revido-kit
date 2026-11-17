@@ -87,6 +87,18 @@ function MobileShell() {
 }
 
 describe("Sidebar", () => {
+  it("keeps a reasoned disabled row focusable and labels a pinned badge and trailing state", () => {
+    const onPress = vi.fn();
+    render(<SidebarProvider><Sidebar aria-label="Rev"><SidebarContent><SidebarGroup label="Recents"><SidebarItem onPress={onPress} icon={<svg />} isDisabled disabledReason="Preview paused" badge={<svg />} badgeLabel="Pinned" trailing={<span>Today</span>} trailingLabel="Updated today">Portal access overview</SidebarItem></SidebarGroup></SidebarContent></Sidebar></SidebarProvider>);
+    const item = screen.getByRole("button", { name: /Portal access overview/ });
+    expect(item).toHaveAttribute("aria-disabled", "true");
+    expect(item).toHaveAccessibleDescription("Preview paused");
+    expect(item).toHaveClass("pointer-coarse:min-h-(--size-step-11)");
+    expect(screen.getByLabelText("Pinned")).toBeInTheDocument();
+    expect(screen.getByLabelText("Updated today")).toBeInTheDocument();
+    fireEvent.click(item);
+    expect(onPress).not.toHaveBeenCalled();
+  });
   it("hides its desktop aside below md", () => {
     render(<Shell />);
     expect(sidebar()).toHaveClass("max-md:hidden");
@@ -281,7 +293,7 @@ describe("SidebarContent sliding indicator", () => {
     expect(pill?.style.transform).toBe("translate(8px, 28px)");
     expect(pill?.className).not.toContain("transition-");
     expect(document.querySelector('[data-slot="sidebar-content"]')).toHaveAttribute("data-pill");
-    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("relative", "z-10", "group-data-pill/sidebar-nav:bg-transparent");
+    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("relative", "z-raised", "group-data-pill/sidebar-nav:bg-transparent");
     expect(screen.getByRole("link", { name: "Inbox" })).toHaveClass("hover:bg-background-hover");
     expect(screen.getByRole("link", { name: "Inbox" })).not.toHaveClass("transition-colors");
   });

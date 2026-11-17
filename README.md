@@ -93,8 +93,10 @@ The provider also sets up motion: `LazyMotion` (features load after the first
 paint) and `MotionConfig reducedMotion="user"`. Sheet, Peek, Calendar and
 Disclosure animate with motion's `m` components, which don't move without
 `LazyMotion`. If your app already wraps the tree in its own `LazyMotion` (the
-ERP does), pass `motion={false}`. Animate your own elements with `m.div` so they
-share the lazily loaded features.
+ERP does), pass `motion={false}`. Animate interaction-mounted elements with
+`m.div` so they share the lazily loaded features. Server-rendered content uses
+`<Reveal>` or `animate-enter` for an entrance; its CSS ends visibly without
+hydration and shows content immediately under reduced motion.
 
 Next.js doesn't need `transpilePackages` for the published package (the smoke
 test builds without it). Server components can import pure components (Badge,
@@ -164,12 +166,50 @@ components and tokens and check UI snippets. Run `validate_kit_snippet` (or the
 Kit ESLint preset) before finishing, and fix every issue.
 
 Use props for visual styling (colour, type, spacing, size, shape) and keep
-`className` for placement only (margin, width, position, flex/grid placement):
+`className` for placement only (width, position, flex/grid placement):
 Card `padding`, Label `tone`/`size`, Button `variant`, Input `size`. The
 `revido-kit/no-kit-restyle` rule warns by default; fix each warning by switching to the
 prop it names. Use `// eslint-disable-next-line revido-kit/no-kit-restyle -- <reason>`
 only when no prop fits. `validate_kit_snippet` does not check restyles, so run ESLint
 with `--max-warnings 0`.
+
+For layout spacing, use a parent `gap-*` first, then padding on the container
+that owns an inset. Component roots have no outer margins. `space-x-*` and
+`space-y-*` are disallowed. The only Kit margins are the marked `PageEdge` and
+`KanbanBoard` breakouts; padding cannot widen those children through a page gutter.
+
+Input-like controls use `size="sm" | "md" | "lg"` and
+`variant="default" | "subtle" | "ghost"` where applicable. Follow the
+[surface tier and motion rules](./docs/consistency-rules.md): page `background`,
+card `background-raised`, input `background-control`, floating `popover`, and
+modal `background-dialog`. Table bodies stay on `background`; compact headers
+use `background-sunken`. Server-rendered entrances use `Reveal` or
+`animate-enter`, never JS initial opacity zero.
+
+The parent owns a component's outer width, height, minimum/maximum size, and
+position. Put readable width caps on an inner content container. Internal
+controls use Kit size tokens such as `--size-control`; fixed internal marks and
+handles use `--size-step-*`. Fixed-size identities such as Avatar and Icon use
+their `size` prop. Set overlay widths with `size`
+props mapped to Kit tokens: Popover, Menu, Dialog, Sheet, and Peek accept them.
+Do not pass raw width classes to overlay surfaces.
+
+Align with flex/grid and gaps, without `top-px`, `-top-0.5`, translation nudges,
+or absolute positioning for ordinary layout. Use `absolute` only for genuine
+overlays such as focus rings, scroll fades, badges, and drag handles. Put
+`// position-exception: <reason>` immediately before each overlay class.
+
+Use Kit's semantic stacking layers: `z-raised`, `z-sticky`,
+`z-sticky-header`, `z-sticky-corner`, `z-popover`, `z-overlay`, `z-modal`,
+`z-toast`, and `z-tooltip`. Backdrops sit at `z-overlay`, panels at
+`z-modal`, and nested menus/popovers mount inside the panel. Avoid numeric
+z-index utilities and inline numeric `zIndex`.
+
+Use logical direction classes for reading order: `ps`/`pe`, `ms`/`me`,
+`start-*`/`end-*`, `border-s`/`border-e`, `rounded-s`/`rounded-e`,
+`text-start`/`text-end`, and `scroll-ps`/`scroll-pe`. Use logical inline
+properties such as `insetInlineStart`. Physical left/right is for chart axes
+and fixed screen edges only, with a `// direction-exception: <reason>` comment.
 
 ## Compose pages from a manifest
 

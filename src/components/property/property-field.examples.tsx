@@ -16,11 +16,11 @@ const ASSIGNEE_IMPORT = 'import { Icon, PropertyField, PropertySelect, personOpt
 
 function FieldDemo({ layout = "row", adornment = false, withIcon = true }: { layout?: "stacked" | "row"; adornment?: boolean; withIcon?: boolean }) {
   const [value, setValue] = useState<number | null>(3.5);
-  return <div className="w-full max-w-72"><PropertyField label="Estimate" layout={layout} icon={withIcon ? <Icon as={Clock} tone="tertiary" /> : undefined} labelAdornment={adornment ? <span>Optional</span> : undefined}><PropertyNumber label="Estimate" value={value} onChange={setValue} suffix="SP" /></PropertyField></div>;
+  return <div className="w-full max-w-(--size-step-72)"><PropertyField label="Estimate" layout={layout} icon={withIcon ? <Icon as={Clock} tone="tertiary" /> : undefined} labelAdornment={adornment ? <span>Optional</span> : undefined}><PropertyNumber label="Estimate" value={value} onChange={setValue} suffix="SP" /></PropertyField></div>;
 }
 function AssigneeField() {
   const [value, setValue] = useState<string | null>("ana");
-  return <div className="w-72"><PropertyField label="Assignee" layout="row" icon={<Icon as={UserPlus} tone="tertiary" />}><PropertySelect label="Assignee" searchable options={[personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "Developer" })]} value={value} onChange={setValue} allowNone noneLabel="Unassigned" /></PropertyField></div>;
+  return <div className="w-(--size-step-72)"><PropertyField label="Assignee" layout="row" icon={<Icon as={UserPlus} tone="tertiary" />}><PropertySelect label="Assignee" searchable options={[personOption({ id: "ana", name: "Ana Costa", email: "ana@revido.co", role: "Developer" })]} value={value} onChange={setValue} allowNone noneLabel="Unassigned" /></PropertyField></div>;
 }
 function fieldCode(layout: string, adornment: boolean, withIcon: boolean): string {
   return `"use client";\nimport { useState } from "react";\nimport { Clock } from "lucide-react";\nimport { Icon, PropertyField, PropertyNumber } from "@revido-llc/kit";\n\nexport default function Example() {\n  const [estimate, setEstimate] = useState<number | null>(3.5);\n  return (\n    <PropertyField label="Estimate" layout=${JSON.stringify(layout)}${withIcon ? ' icon={<Icon as={Clock} tone="tertiary" />}' : ""}${adornment ? " labelAdornment={<span>Optional</span>}" : ""}>\n      <PropertyNumber label="Estimate" value={estimate} onChange={setEstimate} suffix="SP" />\n    </PropertyField>\n  );\n}`;
@@ -40,8 +40,10 @@ export const { meta, examples } = defineExamples(
     playgroundCode: ({ layout, adornment, withIcon }) => fieldCode(layout, adornment, withIcon),
   },
   [
-    { name: "Stacked label and property icon", render: () => <FieldDemo layout="stacked" />, code: fieldCode("stacked", false, true) },
-    { name: "Compact row and adornment", render: () => <FieldDemo layout="row" adornment withIcon={false} />, code: fieldCode("row", true, false) },
+    { name: "Stacked label and property icon",
+    description: "Shows stacked label and property icon with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.", render: () => <FieldDemo layout="stacked" />, code: fieldCode("stacked", false, true) },
+    { name: "Compact row and adornment",
+    description: "Shows compact row and adornment with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.", render: () => <FieldDemo layout="row" adornment withIcon={false} />, code: fieldCode("row", true, false) },
     { name: "Property icon and value avatar", description: "The label's user icon and the selected person's avatar have different roles.", render: () => <AssigneeField />, code: `"use client";
 import { useState } from "react";
 import { UserPlus } from "lucide-react";
@@ -53,8 +55,9 @@ export default function Example() {
     <PropertySelect label="Assignee" searchable options={people} value={assignee} onChange={setAssignee} allowNone noneLabel="Unassigned" />
   </PropertyField>;
 }` },
-    { name: "Narrow property rail", description: "Labels share one bounded column while longer values wrap with their complete text available.", render: () => <div className="w-72 px-4"><RecordSection title="Tracking" placement="rail"><PropertyGrid><PropertyField label="Review"><PropertyValue>Review discrepancy before QA</PropertyValue></PropertyField><PropertyField label="Video recording link"><PropertyValue>Add a recording of the review</PropertyValue></PropertyField></PropertyGrid></RecordSection></div>, code: 'import { RecordSection, PropertyGrid, PropertyField, PropertyValue } from "@revido-llc/kit";\nexport default function Example() { return <RecordSection title="Tracking" placement="rail"><PropertyGrid><PropertyField label="Review"><PropertyValue>Review discrepancy before QA</PropertyValue></PropertyField></PropertyGrid></RecordSection>; }' },
-    { name: "Spanning and explicit control association", render: () => <div className="w-72"><PropertyGrid columns={2}><PropertyField label="Reference" htmlFor="property-example-reference" span={2} labelAdornment={<span>Optional</span>}><Input id="property-example-reference" defaultValue="REV-42" /></PropertyField></PropertyGrid></div>, code: `import { Input, PropertyField, PropertyGrid } from "@revido-llc/kit";
+    { name: "Narrow property rail", description: "Labels share one bounded column while longer values wrap with their complete text available.", render: () => <div className="w-(--size-step-72) px-4"><RecordSection title="Tracking" placement="rail"><PropertyGrid><PropertyField label="Review"><PropertyValue>Review discrepancy before QA</PropertyValue></PropertyField><PropertyField label="Video recording link"><PropertyValue>Add a recording of the review</PropertyValue></PropertyField></PropertyGrid></RecordSection></div>, code: 'import { RecordSection, PropertyGrid, PropertyField, PropertyValue } from "@revido-llc/kit";\nexport default function Example() { return <RecordSection title="Tracking" placement="rail"><PropertyGrid><PropertyField label="Review"><PropertyValue>Review discrepancy before QA</PropertyValue></PropertyField></PropertyGrid></RecordSection>; }' },
+    { name: "Spanning and explicit control association",
+    description: "Shows spanning and explicit control association with PropertyField. Use it for label a control in a record rail. icon belongs to the label; the child's leading belongs to its value.", render: () => <div className="w-(--size-step-72)"><PropertyGrid columns={2}><PropertyField label="Reference" htmlFor="property-example-reference" span={2} labelAdornment={<span>Optional</span>}><Input id="property-example-reference" defaultValue="REV-42" /></PropertyField></PropertyGrid></div>, code: `import { Input, PropertyField, PropertyGrid } from "@revido-llc/kit";
 export default function Example() {
   return <PropertyGrid columns={2}>
     <PropertyField label="Reference" htmlFor="reference" span={2} labelAdornment={<span>Optional</span>}>

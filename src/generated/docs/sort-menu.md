@@ -35,11 +35,11 @@ table (the table owns that).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `defaultValue` (required) | `SortValue` |  | The view's default order: the button shows the sort only when it differs, and "Reset" returns here. |
-| `onChange` (required) | `(next: SortValue) => void` |  |  |
-| `options` (required) | `readonly SortOption[]` |  |  |
-| `value` (required) | `SortValue` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
-| `label` | `string` |  |  |
+| `onChange` (required) | `(next: SortValue) => void` |  | Receive changes from the sort menu; use it to update controlled application state. |
+| `options` (required) | `readonly SortOption[]` |  | Options rendered by the sort menu; provide them when configuring its content. |
+| `value` (required) | `SortValue` |  | Controlled value displayed by the sort menu; provide it when the application owns the current value. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `label` | `string` |  | Accessible name for the sort menu; provide it when the control needs a clear label. |
 
 ## Examples
 
@@ -73,7 +73,7 @@ Static component anatomy; bind events in the consuming app.
 ## Tokens
 
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 
 ## Related
 
@@ -99,13 +99,16 @@ Static component anatomy; bind events in the consuming app.
         "type": "object",
         "properties": {
           "id": {
-            "type": "string"
+            "type": "string",
+            "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
           },
           "label": {
-            "type": "string"
+            "type": "string",
+            "description": "Accessible name for the option; provide it when the control needs a clear label."
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "description": "Supporting description below the option title; provide it when the title needs context."
           },
           "meta": {
             "type": "string",
@@ -272,29 +275,35 @@ Static component anatomy; bind events in the consuming app.
                 ],
                 "additionalProperties": false
               }
-            ]
+            ],
+            "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
           },
           "shortcut": {
-            "type": "string"
+            "type": "string",
+            "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
           },
           "isDisabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Disable interaction with the option; use it when the action is unavailable."
           },
           "disabledReason": {
-            "type": "string"
+            "type": "string",
+            "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
           },
           "tone": {
             "type": "string",
             "enum": [
               "default",
               "danger"
-            ]
+            ],
+            "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
           },
           "keywords": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "Extra search terms for option; provide them when users may search by synonyms."
           },
           "directionLabels": {
             "x-kit-unsupported": "Tuple requires positional schemas (only fixed ReactNode tuples are composable).",
@@ -306,7 +315,8 @@ Static component anatomy; bind events in the consuming app.
           "label"
         ],
         "additionalProperties": false
-      }
+      },
+      "description": "Options rendered by the sort menu; provide them when configuring its content."
     },
     "value": {
       "type": "object",
@@ -326,7 +336,8 @@ Static component anatomy; bind events in the consuming app.
         "field",
         "direction"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "Controlled value displayed by the sort menu; provide it when the application owns the current value."
     },
     "defaultValue": {
       "type": "object",
@@ -350,11 +361,12 @@ Static component anatomy; bind events in the consuming app.
       "description": "The view's default order: the button shows the sort only when it differs, and \"Reset\" returns here."
     },
     "label": {
-      "type": "string"
+      "type": "string",
+      "description": "Accessible name for the sort menu; provide it when the control needs a clear label."
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

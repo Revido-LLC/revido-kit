@@ -20,7 +20,7 @@ describe("EventLine", () => {
     expect(line).not.toHaveTextContent("Legacy activity");
     expect(line).toHaveClass("flex", "text-foreground-secondary");
     expect(line).toHaveAttribute("data-tone", "warning");
-    expect(container.querySelector('[data-slot="timeline-marker"]')).toHaveClass("size-5");
+    expect(container.querySelector('[data-slot="timeline-marker"]')).toHaveClass("size-(--size-step-5)");
     const time = container.querySelector("time")!;
     expect(time.parentElement).toBe(line);
     expect(time).toHaveAttribute("tabindex", "0");

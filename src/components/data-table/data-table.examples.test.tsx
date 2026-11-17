@@ -22,6 +22,7 @@ describe("DataTable examples", () => {
       "Selectable",
       "Sticky totals, row presses and loading",
       "URL-controlled rows",
+      "Links and bold in cells",
     ]);
   });
 

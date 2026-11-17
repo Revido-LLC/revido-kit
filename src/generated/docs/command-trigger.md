@@ -26,7 +26,7 @@ Visible, keyboard-accessible front door to a command palette. It owns no search 
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` (required) | `string` |  |  |
+| `label` (required) | `string` |  | Accessible name for the command trigger; provide it when the control needs a clear label. |
 | `asChild` | `boolean` |  | Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. |
 | `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
 | `href` | `string` |  | Navigate on press through the Kit router (client-side in Next via NextKitProvider). |
@@ -35,14 +35,16 @@ Visible, keyboard-accessible front door to a command palette. It owns no search 
 | `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
 | `onSearchText` | `((text: string) => void)` |  | Type-to-search while focused. The consumer opens its palette with this initial text. |
-| `shortcut` | `string` |  |  |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` |  |  |
-| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `shortcut` | `string` |  | Keyboard shortcut displayed by command trigger; set it when the same action also has a registered shortcut. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` |  | Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  | Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Shell search
+
+Shows shell search with CommandTrigger. Use it for global navigation or command search.
 
 ```tsx
 <CommandTrigger label="Search and commands" shortcut="⌘ K" onPress={open} onSearchText={openWithText} />
@@ -87,7 +89,8 @@ Visible, keyboard-accessible front door to a command palette. It owns no search 
         {
           "type": "null"
         }
-      ]
+      ],
+      "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions."
     },
     "size": {
       "anyOf": [
@@ -107,7 +110,8 @@ Visible, keyboard-accessible front door to a command palette. It owns no search 
         {
           "type": "null"
         }
-      ]
+      ],
+      "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
     },
     "asChild": {
       "type": "boolean",
@@ -126,14 +130,16 @@ Visible, keyboard-accessible front door to a command palette. It owns no search 
       "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
     },
     "label": {
-      "type": "string"
+      "type": "string",
+      "description": "Accessible name for the command trigger; provide it when the control needs a clear label."
     },
     "shortcut": {
-      "type": "string"
+      "type": "string",
+      "description": "Keyboard shortcut displayed by command trigger; set it when the same action also has a registered shortcut."
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -215,7 +221,7 @@ Visible, keyboard-accessible front door to a command palette. It owns no search 
 
 ## Candidates
 
-- `command-trigger/shell-search` — Shell search (documented: Prop onPress is not settable; use component events/actions.)
+- `command-trigger/shell-search` — Shows shell search with CommandTrigger. Use it for global navigation or command search. (documented: Prop onPress is not settable; use component events/actions.)
 
 ## Unsupported props
 

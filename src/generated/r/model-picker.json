@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "model-picker",
+  "type": "registry:ui",
+  "title": "ModelPicker",
+  "description": "A compact model choice with vendor groups, search and keyboard selection.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "popover",
+    "search-field",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/model-picker.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/model-picker\nimport { ModelPicker } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ModelPicker models={models} value={modelId} onChange={setModelId} defaultModel=\"sonnet\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "/design/components/model-picker",
+    "import": "import { ModelPicker } from \"@revido-llc/kit\";"
+  }
+}

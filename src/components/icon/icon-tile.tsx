@@ -9,9 +9,9 @@ export type IconTileShape = "square" | "circle";
 export type IconTileVariant = "soft" | "outline" | "solid" | "dot";
 
 const SIZES: Record<IconTileSize, { className: string; radius: string; iconSize: IconSize }> = {
-  sm: { className: "size-6", radius: "rounded-control", iconSize: "xs" },
-  md: { className: "size-8", radius: "rounded-card", iconSize: "md" },
-  lg: { className: "size-10", radius: "rounded-card", iconSize: "lg" },
+  sm: { className: "size-(--size-step-6)", radius: "rounded-control", iconSize: "xs" },
+  md: { className: "size-(--size-step-8)", radius: "rounded-card", iconSize: "md" },
+  lg: { className: "size-(--size-step-10)", radius: "rounded-card", iconSize: "lg" },
 };
 
 const SOFT: Record<IconTone, string> = {
@@ -110,7 +110,7 @@ export function IconTile({
       style={{ ...style, ...(colors ? { "--icon-tile-background": colors.background, "--icon-tile-foreground": colors.foreground } : {}) } as CSSProperties}
       className={cn(
         "inline-flex shrink-0 items-center justify-center",
-        variant === "dot" ? "size-2 rounded-pill" : [dimensions.className, shape === "circle" ? "rounded-pill" : dimensions.radius],
+        variant === "dot" ? "size-(--size-step-2) rounded-pill" : [dimensions.className, shape === "circle" ? "rounded-pill" : dimensions.radius],
         colors && "bg-(--icon-tile-background)",
         !colors && variant === "soft" && SOFT[tone],
         variant === "outline" && ["border", !colors && "bg-transparent", OUTLINE[tone]],

@@ -75,7 +75,7 @@ export function KanbanCardHeader({ id, trailing, children, className, ...props }
   return (
     <div
       data-slot="kanban-card-header"
-      className={cn("flex min-h-5 min-w-0 items-center justify-between gap-2", className)}
+      className={cn("flex min-h-(--size-step-5) min-w-0 items-center justify-between gap-2", className)}
       {...props}
     >
       <div className="flex min-w-0 items-center gap-1.5">
@@ -94,7 +94,9 @@ export function KanbanCardMenuButton({
   onClick,
   children,
   ...props
-}: Omit<ComponentProps<typeof Button>, "variant" | "size"> & { label?: string }) {
+}: Omit<ComponentProps<typeof Button>, "variant" | "size"> & {
+  /** Accessible name for the kanban card menu button; provide it when the control needs a clear label. */
+  label?: string }) {
   const t = useKitMessages();
   const label = labelMessageOverride === undefined ? t("Card actions") : labelMessageOverride;
   return (
@@ -103,7 +105,7 @@ export function KanbanCardMenuButton({
       variant="ghost"
       size="icon-xs"
       aria-label={label}
-      className={cn("-my-1 -mr-1.5 text-foreground-quaternary hover:text-foreground", className)}
+      className={cn("text-foreground-quaternary hover:text-foreground", className)}
       onClick={(event) => {
         event.stopPropagation();
         onClick?.(event);
@@ -154,9 +156,11 @@ export function KanbanCardFooter({ className, ...props }: ComponentProps<"div">)
 }
 
 interface WorkItemKanbanCardProps extends Omit<KanbanCardProps, "title"> {
+  /** Human-readable record ID shown by work item kanban card; provide it when the record has an external reference. */
   displayId?: ReactNode;
   /** Right side of the header row (usually a `KanbanCardMenuButton`). */
   menu?: ReactNode;
+  /** Visible title of the work item kanban card; provide it when the item needs a named heading. */
   title: ReactNode;
   /** Priority badge — capitalised via `formatPriorityLabel` by the caller's badge. */
   priority?: ReactNode;

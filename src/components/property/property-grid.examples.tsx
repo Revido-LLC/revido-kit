@@ -10,7 +10,7 @@ function GridDemo({ columns = 2, preview = false }: { columns?: 1 | 2; preview?:
   const [estimate, setEstimate] = useState<number | null>(3.5);
   const [actual, setActual] = useState<number | null>(2.5);
   const [billable, setBillable] = useState(true);
-  return <div className="w-64"><PropertyGrid columns={columns}>
+  return <div className="w-(--size-step-64)"><PropertyGrid columns={columns}>
     <PropertyField label="Estimate" layout={preview ? "stacked" : "row"}><PropertyNumber label="Estimate" value={estimate} onChange={setEstimate} suffix="SP" /></PropertyField>
     <PropertyField label="Actual" layout={preview ? "stacked" : "row"}><PropertyNumber label="Actual" value={actual} onChange={setActual} suffix="SP" /></PropertyField>
     {!preview ? <PropertyField label="Billing" span={columns}><PropertyToggle label="Billable" isSelected={billable} onChange={setBillable} /></PropertyField> : null}
@@ -36,8 +36,8 @@ export const { meta, examples } = defineExamples(
   {
     preview: () => <GridDemo preview />,
     component: "PropertyGrid", category: "layout", status: "stable",
-    description: "One or two tightly spaced columns of record property fields with spanning rows.",
-    whenToUse: ["RecordSection rail placement automatically keeps a single property column, including existing two-column callers.", "Tracking and metadata groups in a record property rail."],
+    description: "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
+    whenToUse: ["RecordDrawer rail placement automatically keeps one shared property label track, including existing two-column callers and direct field selects.", "Tracking and metadata groups in a record property rail."],
     whenNotToUse: ["Page layout — use Page.", "Long data-entry forms — use a regular form layout."],
     keyboard: ["Tab — move through child controls in reading order"],
     tokens: ["spacing"], related: ["PropertyField", "Disclosure"],
@@ -46,8 +46,10 @@ export const { meta, examples } = defineExamples(
     playgroundCode: ({ columns }) => gridCode(columns === "1" ? 1 : 2),
   },
   [
-    { name: "Tracking grid", render: () => <GridDemo />, code: gridCode(2) },
-    { name: "Single column", render: () => <GridDemo columns={1} />, code: gridCode(1) },
+    { name: "Tracking grid",
+    description: "Shows tracking grid with PropertyGrid. Use it for recordSection rail placement automatically keeps a single property column, including existing two-column callers.", render: () => <GridDemo />, code: gridCode(2) },
+    { name: "Single column",
+    description: "Shows single column with PropertyGrid. Use it for recordSection rail placement automatically keeps a single property column, including existing two-column callers.", render: () => <GridDemo columns={1} />, code: gridCode(1) },
 
     { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<PropertyGrid><PropertyField label="Estimate"><PropertyNumber label="Estimate" value={3} onChange={() => {}} /></PropertyField></PropertyGrid>), code: "import { useState } from \"react\";\nimport { PropertyGrid, PropertyField, PropertyNumber } from \"@revido-llc/kit\";\nexport default function PropertyAnatomy() {\n const [value, setValue] = useState<number | null>(3);\n return <PropertyGrid><PropertyField label=\"Estimate\"><PropertyNumber label=\"Estimate\" value={value} onChange={setValue} /></PropertyField></PropertyGrid>;\n}" },
   ],

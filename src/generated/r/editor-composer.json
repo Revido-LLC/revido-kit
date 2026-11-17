@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "editor-composer",
+  "type": "registry:ui",
+  "title": "EditorComposer",
+  "description": "Roomy conversation input with persisted resize, attachments and toolbar slots.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "popover",
+    "toolbar",
+    "text-field",
+    "menu",
+    "avatar",
+    "badge",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "components/editor-composer.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/editor-composer\nimport { EditorComposer } from \"@revido-llc/kit/editor\";\nimport { Conversation, ConversationEmpty } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Conversation footer={<EditorComposer aria-label=\"Ask Rev\" sendAction={{ label: \"Send\", onPress: send }} />}><ConversationEmpty title=\"What can I help you move forward?\" suggestions={suggestions} onSuggestion={startPrompt} /></Conversation>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "/design/components/editor-composer",
+    "import": "import { EditorComposer } from \"@revido-llc/kit/editor\";"
+  }
+}

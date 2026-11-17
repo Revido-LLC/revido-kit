@@ -3,19 +3,20 @@
   "name": "sheet",
   "type": "registry:ui",
   "title": "Sheet",
-  "description": "Side panel that springs in from an edge; modal by default, non-modal for the peek panel.",
+  "description": "Side or bottom panel with a scrolling body, pinned footer and optional swipe close guard.",
   "dependencies": [
     "@revido-llc/kit"
   ],
   "registryDependencies": [
     "dialog",
+    "dialog-trigger",
     "resizable-group"
   ],
   "files": [
     {
       "path": "components/sheet.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sheet\nimport { Sheet, DialogTrigger, Button, SheetHeader, SheetTitle, SheetDescription, SheetBody, TextField, SheetFooter, SheetClose } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DialogTrigger>\n      <Button>New client</Button>\n      <Sheet>\n        <SheetHeader>\n          <SheetTitle>New client</SheetTitle>\n          <SheetDescription>You can add contacts after creating it.</SheetDescription>\n        </SheetHeader>\n        <SheetBody><TextField label=\"Name\" isRequired /></SheetBody>\n        <SheetFooter>\n          <SheetClose />\n          <Button type=\"submit\">Create client</Button>\n        </SheetFooter>\n      </Sheet>\n    </DialogTrigger>\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sheet\nimport { Sheet, SheetHeader, SheetTitle, SheetBody, SheetFooter } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
     }
   ],
   "meta": {

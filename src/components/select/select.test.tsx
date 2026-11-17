@@ -62,13 +62,13 @@ describe("Select", () => {
     render(<Select label="Status" items={STATUSES} defaultSelectedKey="doing" />);
     const trigger = screen.getByRole("button", { name: /Status/ });
     const triggerLead = trigger.querySelector('[data-slot="option-leading"]');
-    expect(triggerLead).toHaveClass("size-4");
+    expect(triggerLead).toHaveClass("size-(--size-step-4)");
     expect(triggerLead).toHaveAttribute("data-kind", "status");
     expect(triggerLead?.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
     const item = within(open("Status")).getByRole("option", { name: /In progress/ });
     const content = item.querySelector('[data-slot="option-item-content"]');
     const leading = content?.querySelector('[data-slot="option-leading"]');
-    expect(leading).toHaveClass("size-4");
+    expect(leading).toHaveClass("size-(--size-step-4)");
     expect(leading).toHaveAttribute("data-kind", "status");
     expect(leading?.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
     expect(content?.querySelector('[data-slot="option-description"]')).toHaveTextContent("Someone is on it");
@@ -140,7 +140,7 @@ describe("Select", () => {
       </Select>,
     );
     expect(screen.getByRole("button", { name: /Priority/ })).toHaveTextContent("High");
-    expect(screen.getByRole("button", { name: /Priority/ }).className).toContain("h-control-compact");
+    expect(screen.getByRole("button", { name: /Priority/ }).className).toContain("h-control-height-sm");
     expect(screen.getByRole("button", { name: /Priority/ }).querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "priority");
     const selected = within(open("Priority")).getByRole("option", { name: "High" });
     expect(selected.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "priority");

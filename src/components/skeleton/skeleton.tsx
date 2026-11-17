@@ -32,15 +32,15 @@ export function Skeleton({ className, variant = "block", rows = 3, columns = 4, 
       className,
     )}>
       {variant === "list" ? Array.from({ length: rowCount }, (_, index) => <div key={index} data-slot="skeleton-row" className="flex h-row items-center gap-3">
-        <Skeleton className="size-5 shrink-0 rounded-pill" />
-        <Skeleton className="h-3.5 flex-1" />
-        <Skeleton className="h-3.5 w-16" />
+        <Skeleton className="size-(--size-step-5) shrink-0 rounded-pill" />
+        <Skeleton className="h-(--size-step-3-5) flex-1" />
+        <Skeleton className="h-(--size-step-3-5) w-(--size-step-16)" />
       </div>) : variant === "table" ? Array.from({ length: rowCount + 1 }, (_, index) => <div key={index} data-slot={index === 0 ? "skeleton-header" : "skeleton-row"} className={cn("grid h-row items-center gap-6 px-3", index === 0 ? "border-b border-border bg-muted" : "border-b border-border-subtle last:border-0")} style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}>
-        {Array.from({ length: columnCount }, (_, cell) => <Skeleton key={cell} className="h-3.5" />)}
+        {Array.from({ length: columnCount }, (_, cell) => <Skeleton key={cell} className="h-(--size-step-3-5)" />)}
       </div>) : <>
-        <Skeleton className="h-3.5 w-1/2" />
-        <Skeleton className={variant === "stat" ? "h-8 w-2/3" : "h-4 w-full"} />
-        <Skeleton className="h-3.5 w-3/4" />
+        <Skeleton className="h-(--size-step-3-5) w-1/2" />
+        <Skeleton className={variant === "stat" ? "h-(--size-step-8) w-2/3" : "h-(--size-step-4) w-full"} />
+        <Skeleton className="h-(--size-step-3-5) w-3/4" />
       </>}
     </div>;
   }

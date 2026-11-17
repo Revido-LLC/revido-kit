@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment-preview",
+  "type": "registry:ui",
+  "title": "AttachmentPreview",
+  "description": "A focused dialog that previews app-supplied file content from a conversation attachment.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "attachment-card",
+    "attachment-chip",
+    "dialog",
+    "skeleton",
+    "empty-state"
+  ],
+  "files": [
+    {
+      "path": "components/attachment-preview.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/attachment-preview\nimport { AttachmentPreview } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentPreview item={file} content={{ kind: \"text\", text: fileText }} onOpenChange={setOpen} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "beta",
+    "docs": "/design/components/attachment-preview",
+    "import": "import { AttachmentPreview } from \"@revido-llc/kit\";"
+  }
+}

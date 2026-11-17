@@ -10,6 +10,28 @@ afterEach(cleanup);
 const press = (el: HTMLElement) => { fireEvent.pointerDown(el, { pointerType: "mouse", button: 0, pointerId: 1 }); fireEvent.pointerUp(el, { pointerType: "mouse", button: 0, pointerId: 1 }); fireEvent.click(el); };
 
 describe("RecordFooter", () => {
+  it("keeps the hint and actions in one responsive row with the primary described by the hint", () => {
+    render(<RecordFooter leading={{ label: "Delete", onPress: vi.fn() }} hint="No changes to save." cancel={{ onPress: vi.fn() }} primary={{ label: "Save", onPress: vi.fn(), isDisabled: true, disabledReason: "No changes to save." }} />);
+    const footer = screen.getByText("No changes to save.").closest('[data-slot="record-footer"]')!;
+    const row = footer.querySelector('[data-slot="record-footer-row"]')!;
+    const hint = screen.getByText("No changes to save.");
+    const cancel = screen.getByRole("button", { name: "Cancel" });
+    const primary = screen.getByRole("button", { name: "Save" });
+    expect(row).toHaveClass("flex", "flex-col", "@sm:flex-row", "@sm:items-center");
+    expect(row.children).toHaveLength(3);
+    expect(row.children[0]).toContainElement(screen.getByRole("button", { name: "Delete" }));
+    expect(row.children[1]).toBe(hint);
+    expect(row.children[2]).toContainElement(cancel);
+    expect(row.children[2]).toContainElement(primary);
+    expect(row.children[0]).toHaveClass("order-2", "@sm:order-1");
+    expect(hint).toHaveClass("order-1", "@sm:order-2");
+    expect(row.children[2]).toHaveClass("order-3", "flex-col", "@sm:flex-row");
+    expect(hint).toHaveClass("min-w-0", "@sm:flex-1", "@sm:truncate");
+    expect(hint).toHaveAttribute("title", "No changes to save.");
+    expect(primary).toHaveAttribute("aria-describedby", hint.id);
+    expect(primary).toHaveAccessibleDescription("No changes to save.");
+  });
+
   it("pending: spinner, width kept, duplicate presses ignored", async () => {
     let resolve!: () => void;
     const onPress = vi.fn(() => new Promise<void>((r) => (resolve = r)));

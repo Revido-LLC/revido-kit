@@ -29,14 +29,17 @@ PropertyNumber when the viewer can change the value.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  |  |
-| `icon` | `ReactNode` |  |  |
+| `children` (required) | `ReactNode` |  | Content rendered inside the property value; provide it when composing its body or slots. |
+| `icon` | `ReactNode` |  | Icon shown by property value; choose it when the item needs a recognizable visual cue. |
+| `isEmpty` | `boolean` | `false` | Read-only placeholder state, such as an unassigned owner. |
 | `leading` | `OptionLeading` |  | Semantic value visual (status, avatar, priority, color or custom icon); takes precedence over icon. |
 | `unit` | `ReactNode` |  | Inline unit for a computed fact, e.g. 7 SP. |
 
 ## Examples
 
 ### Plain facts and property icon
+
+Shows plain facts and property icon with PropertyValue. Use it for computed values and facts in a record rail.
 
 ```tsx
 import { Clock } from "lucide-react";
@@ -50,6 +53,8 @@ export default function Example() {
 ```
 
 ### Every value visual
+
+Shows every value visual with PropertyValue. Use it for computed values and facts in a record rail.
 
 ```tsx
 import { Clock } from "lucide-react";
@@ -68,6 +73,8 @@ export default function Example() {
 
 ### Leading precedence
 
+Shows leading precedence with PropertyValue. Use it for computed values and facts in a record rail.
+
 ```tsx
 import { Clock } from "lucide-react";
 import { Icon, PropertyValue } from "@revido-llc/kit";
@@ -77,6 +84,8 @@ export default function Example() {
 ```
 
 ### No value yet
+
+Shows no value yet with PropertyValue. Use it for computed values and facts in a record rail.
 
 ```tsx
 import { PropertyValue } from "@revido-llc/kit";
@@ -124,14 +133,16 @@ export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyV
   "type": "object",
   "properties": {
     "children": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Content rendered inside the property value; provide it when composing its body or slots."
     },
     "unit": {
       "x-kit": "node",
       "description": "Inline unit for a computed fact, e.g. 7 SP."
     },
     "icon": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Icon shown by property value; choose it when the item needs a recognizable visual cue."
     },
     "leading": {
       "oneOf": [
@@ -296,6 +307,11 @@ export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyV
         }
       ],
       "description": "Semantic value visual (status, avatar, priority, color or custom icon); takes precedence over icon."
+    },
+    "isEmpty": {
+      "type": "boolean",
+      "description": "Read-only placeholder state, such as an unassigned owner.",
+      "default": false
     }
   },
   "additionalProperties": false,
@@ -307,5 +323,5 @@ export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyV
 
 ## Candidates
 
-- `property-value/no-value-yet` — No value yet
+- `property-value/no-value-yet` — Shows no value yet with PropertyValue. Use it for computed values and facts in a record rail.
 - `property-value/literal-anatomy` — Static component anatomy; bind events in the consuming app.

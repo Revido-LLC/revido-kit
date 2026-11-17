@@ -78,7 +78,17 @@ export function RecordCtaButton({ cta, variant = "primary", reasonId: externalRe
 }
 
 /** The current viewer's decision: one primary, one secondary and a concise reason. */
-export function RecordDecisionBar({ message, tone = "info", primary, secondary, checklist }: { message: ReactNode; tone?: "info" | "warning"; primary?: RecordCta; secondary?: RecordCta; checklist?: readonly ChecklistItem[] }) {
+export function RecordDecisionBar({ message, tone = "info", primary, secondary, checklist }: {
+  /** Main message shown by record decision bar; provide it when communicating the current state. */
+  message: ReactNode;
+  /** Semantic colour treatment for the record decision bar; choose it to convey status or action intent. */
+  tone?: "info" | "warning";
+  /** Primary action shown by record decision bar; provide it when users can complete the main next step. */
+  primary?: RecordCta;
+  /** Secondary action in record decision bar; provide it when an alternative next step is available. */
+  secondary?: RecordCta;
+  /** Requirement items shown by record decision bar; provide them when a decision depends on completion. */
+  checklist?: readonly ChecklistItem[] }) {
   const ready = checklist && getChecklistSummary(checklist).done === getChecklistSummary(checklist).total;
   return <Callout data-slot="record-decision-bar" tone={ready ? "success" : tone} density="compact" className="shrink-0" title={message} collapsible={Boolean(checklist?.some((item) => item.state !== "done"))} summary={checklist ? ({ isExpanded, setExpanded }) => <><ChecklistProgress {...getChecklistSummary(checklist)} />{!ready && !isExpanded ? <Checklist variant="compact" items={checklist} onShowAll={() => setExpanded(true)} /> : null}</> : undefined} actions={primary || secondary ? <>
       {secondary ? <RecordCtaButton cta={secondary} variant="secondary" /> : null}

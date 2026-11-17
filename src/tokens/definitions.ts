@@ -24,12 +24,46 @@ const FEEDBACK = {
 const CATEGORICAL_HUES = [264, 150, 75, 300, 27, 190, 50, 350] as const;
 
 const DENSITY = {
-  compact: { control: 28, compact: 24, row: 32 },
-  balanced: { control: 32, compact: 28, row: 36 },
-  comfortable: { control: 36, compact: 32, row: 44 },
+  compact: { control: 28, compact: 24, large: 32, row: 32 },
+  balanced: { control: 32, compact: 28, large: 40, row: 36 },
+  comfortable: { control: 36, compact: 32, large: 36, row: 44 },
 } as const;
 
+/** Existing inner-part dimensions, held on the Kit 4px scale. Roots never use these. */
+const INTERNAL_SIZE_STEPS = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 6.5, 7, 8, 8.5, 9, 10, 11, 12, 14, 16, 20, 24, 28, 30, 32, 36, 40, 44, 45, 48, 52, 55, 56, 60, 64, 69, 72, 80, 96, 120, 128, 130, 136, 144, 160, 192] as const;
+
 const px = (n: number) => `${n / 16}rem`;
+
+/** Legacy and shadcn-compatible names still spell out their semantic surface role. */
+const ROLE_TIERS: Record<string, string> = {
+  background: "page surface tier",
+  card: "raised surface tier; alias of background-raised",
+  popover: "popover surface tier, above raised cards",
+  secondary: "neutral control fill tier, visible on popovers and dialogs",
+  muted: "quiet inset fill tier, visible on raised cards",
+  accent: "translucent hover state layer on any surface tier",
+  foreground: "primary text tier on page, raised and overlay surfaces",
+  border: "default separator tier across surfaces",
+  input: "control border tier",
+  ring: "focus indicator tier above controls",
+  primary: "brand action fill tier",
+  destructive: "destructive feedback tier",
+  success: "success feedback tier",
+  warning: "warning feedback tier",
+  info: "informational feedback tier",
+  overlay: "modal backdrop tier below dialog panels",
+  sidebar: "canvas surface tier",
+  control: "deprecated raised control fill tier",
+  "card-foreground": "primary text on the raised card tier",
+  "popover-foreground": "primary text on the popover tier",
+  "secondary-foreground": "primary text on the neutral control fill tier",
+  "accent-foreground": "primary text on the hover state layer tier",
+  "muted-foreground": "tertiary text on raised and page tiers",
+  "primary-foreground": "contrasting text on the brand action fill tier",
+  "primary-text": "brand text on page and raised surface tiers",
+  "sidebar-foreground": "readable text on the canvas tier",
+  "sidebar-accent": "active item layer on the canvas tier",
+};
 
 function color(
   name: string,
@@ -39,7 +73,7 @@ function color(
   description: string,
   deprecated?: string,
 ): TokenDef {
-  return { name, path, type: "color", light, dark, description, deprecated };
+  return { name, path, type: "color", light, dark, description: ROLE_TIERS[name] ? `Role: ${ROLE_TIERS[name]}. ${description}` : description, deprecated };
 }
 
 function shadow(theme: ThemeInput, layers: Array<[number, number, number, number, number]>): string {
@@ -70,6 +104,10 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
       "App shell behind the inset panel: sidebar and outer frame."),
     color("background-raised", "color.background.raised", n(0), n(900),
       "Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border."),
+    color("background-control", "color.background.control", n(0), n(900),
+      "Resting background of every input-like control"),
+    color("background-dialog", "color.background.dialog", n(25), n(850),
+      "Dialog, Sheet, RecordDrawer and Peek surface."),
     color("background-sunken", "color.background.sunken", n(100), n(975),
       "Recessed areas inside a surface: table headers, wells, code blocks."),
     color("background-input-subtle", "color.background.inputSubtle", n(50), n(925),
@@ -160,6 +198,15 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
   }
 
   tokens.push(
+    { name: "layer-raised", path: "layer.raised", type: "number", light: "10", description: "In-flow overlap such as chat actions, resize handles and focused calendar cells." },
+    { name: "layer-sticky", path: "layer.sticky", type: "number", light: "20", description: "Sticky table or grid rows and columns." },
+    { name: "layer-sticky-header", path: "layer.stickyHeader", type: "number", light: "30", description: "Page bars and frozen headers above sticky rows." },
+    { name: "layer-sticky-corner", path: "layer.stickyCorner", type: "number", light: "40", description: "Grid cells frozen on both axes." },
+    { name: "layer-overlay", path: "layer.overlay", type: "number", light: "50", description: "Modal backdrops below their panels." },
+    { name: "layer-modal", path: "layer.modal", type: "number", light: "60", description: "Dialog, Sheet, RecordDrawer and Peek panels." },
+    { name: "layer-popover", path: "layer.popover", type: "number", light: "70", description: "Menus, popovers, comboboxes and editor toolbars: above modal panels, because they open from inside them and may portal to the page root." },
+    { name: "layer-toast", path: "layer.toast", type: "number", light: "80", description: "Toasts above all modal surfaces." },
+    { name: "layer-tooltip", path: "layer.tooltip", type: "number", light: "90", description: "Tooltips above popovers and all other surfaces." },
     color("overlay", "color.overlay.default", ink(45), n(1000, 0.6), "Modal backdrop."),
     color("overlay-heavy", "color.overlay.heavy", ink(60), n(1000, 0.72), "Backdrop for lightboxes and focus modes."),
 
@@ -223,11 +270,30 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
 
     { name: "size-control", path: "size.control.default", type: "dimension", light: px(d.control), description: "Default control height." },
     { name: "size-control-compact", path: "size.control.compact", type: "dimension", light: px(d.compact), description: "Compact control height (toolbars, dense tables)." },
+    { name: "size-control-lg", path: "size.control.large", type: "dimension", light: px(d.large), description: "Large control height." },
+    { name: "control-height-sm", path: "size.control.semanticSm", type: "dimension", light: "var(--size-control-compact)", description: "Shared small control height." },
+    { name: "control-height-md", path: "size.control.semanticMd", type: "dimension", light: "var(--size-control)", description: "Shared medium control height." },
+    { name: "control-height-lg", path: "size.control.semanticLg", type: "dimension", light: "var(--size-control-lg)", description: "Shared large control height." },
     { name: "size-row", path: "size.row", type: "dimension", light: px(d.row), description: "List row height." },
+    { name: "size-progress-track", path: "size.progress.track", type: "dimension", light: "2px", description: "Thin page progress track thickness." },
+    { name: "chat-bubble-max-width", path: "layout.chat.bubbleMaxWidth", type: "dimension", light: "85%", description: "Maximum share of a message row occupied by one bubble." },
+    { name: "popover-width-xs", path: "layout.popover.xs", type: "dimension", light: "16rem", description: "Compact edit popover width." },
+    { name: "popover-width-compact", path: "layout.popover.compact", type: "dimension", light: "17rem", description: "Compact reaction picker width." },
+    { name: "popover-width-sm", path: "layout.popover.sm", type: "dimension", light: "18rem", description: "Narrow list popover width." },
+    { name: "popover-width-md", path: "layout.popover.md", type: "dimension", light: "20rem", description: "Standard picker popover width." },
+    { name: "popover-width-lg", path: "layout.popover.lg", type: "dimension", light: "24rem", description: "Wide content popover limit." },
+    { name: "popover-width-xl", path: "layout.popover.xl", type: "dimension", light: "34rem", description: "Complex filter popover width." },
+    { name: "popover-viewport-max", path: "layout.popover.viewportMax", type: "dimension", light: "95vw", description: "Viewport cap for fixed-width popovers." },
+    { name: "menu-min-width", path: "layout.menu.minWidth", type: "dimension", light: "11.25rem", description: "Minimum readable action menu width." },
+    { name: "dialog-width-sm", path: "layout.dialog.sm", type: "dimension", light: "25rem", description: "Small dialog maximum width." },
+    { name: "dialog-width-md", path: "layout.dialog.md", type: "dimension", light: "32.5rem", description: "Medium dialog maximum width." },
+    { name: "dialog-width-lg", path: "layout.dialog.lg", type: "dimension", light: "40rem", description: "Large dialog maximum width." },
+    { name: "dialog-width-xl", path: "layout.dialog.xl", type: "dimension", light: "50rem", description: "Extra-large dialog maximum width." },
 
     { name: "duration-fast", path: "motion.duration.fast", type: "duration", light: "120ms", description: "Hover, press, small fades." },
     { name: "duration-base", path: "motion.duration.base", type: "duration", light: "180ms", description: "Menus, popovers, tab indicators." },
     { name: "duration-slow", path: "motion.duration.slow", type: "duration", light: "260ms", description: "Large surfaces when not spring-animated." },
+    { name: "duration-ambient", path: "motion.duration.ambient", type: "duration", light: "1.6s", description: "Quiet, repeating brand activity when motion is permitted." },
     { name: "ease-standard", path: "motion.easing.standard", type: "cubicBezier", light: "cubic-bezier(0.2, 0, 0, 1)", description: "Default easing." },
     { name: "ease-emphasized", path: "motion.easing.emphasized", type: "cubicBezier", light: "cubic-bezier(0.3, 0, 0, 1)", description: "Entering surfaces." },
     { name: "ease-exit", path: "motion.easing.exit", type: "cubicBezier", light: "cubic-bezier(0.4, 0, 1, 1)", description: "Leaving surfaces." },
@@ -235,7 +301,10 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "sidebar-width", path: "layout.sidebar.width", type: "dimension", light: "220px", description: "Expanded sidebar width." },
     { name: "sidebar-width-collapsed", path: "layout.sidebar.collapsed", type: "dimension", light: "48px", description: "Collapsed sidebar icon rail: a 32px item plus 8px either side." },
     { name: "header-height", path: "layout.header.height", type: "dimension", light: "44px", description: "Compact top bar height (breadcrumb + actions)." },
+    { name: "conversation-width", path: "layout.conversation.width", type: "dimension", light: "36rem", description: "Readable conversation column, shared by messages and composer." },
     { name: "drawer-width-sm", path: "layout.drawer.sm", type: "dimension", light: "clamp(340px, 35vw, 500px)", description: "Small drawer." },
+    { name: "drawer-width-xs", path: "layout.drawer.xs", type: "dimension", light: "18rem", description: "Compact sidebar drawer." },
+    { name: "peek-width-default", path: "layout.peek.default", type: "dimension", light: "480px", description: "Default Peek width before user resizing." },
     { name: "drawer-width-md", path: "layout.drawer.md", type: "dimension", light: "clamp(420px, 40vw, 680px)", description: "Medium drawer." },
     { name: "drawer-width-lg", path: "layout.drawer.lg", type: "dimension", light: "clamp(480px, 45vw, 860px)", description: "Large drawer." },
     { name: "drawer-width-xl", path: "layout.drawer.xl", type: "dimension", light: "720px", description: "Extra-large drawer." },
@@ -243,6 +312,11 @@ export function defineTokens(theme: ThemeInput): TokenDef[] {
     { name: "record-drawer-width-md", path: "layout.drawer.recordMd", type: "dimension", light: "clamp(420px, 48vw, 640px)", description: "Medium record peek with stacked properties." },
     { name: "record-drawer-width-sm", path: "layout.drawer.recordSm", type: "dimension", light: "clamp(320px, 38vw, 480px)", description: "Compact record peek; constrained to the viewport." },
   );
+
+  for (const step of INTERNAL_SIZE_STEPS) {
+    const key = String(step).replace(".", "-");
+    tokens.push({ name: `size-step-${key}`, path: `size.internal.step${key}`, type: "dimension", light: px(step * 4), description: `Kit inner-part size scale step ${step} (${step * 4}px). Parent layouts own component dimensions.` });
+  }
 
   // A semantic token keeps its resolved value; CSS can point opaque matches
   // at their primitive step without changing JSON, email, or contrast checks.

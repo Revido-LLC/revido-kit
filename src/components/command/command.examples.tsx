@@ -66,7 +66,7 @@ export const { meta, examples } = defineExamples(
     category: "navigation",
     status: "stable",
     description: "Searchable action list (cmdk) and the ⌘K palette (CommandDialog).",
-    whenToUse: ["The global ⌘K palette (open it with `useShortcut(\"mod+k\")`).", "\"Jump to\" and \"move to\" pickers over many targets."],
+    whenToUse: ["The global ⌘K palette (open it with `useShortcut(\"mod+k\")`).", "\"Jump to\" and \"move to\" pickers over many targets.", "Groups own their horizontal inset so separators span the list width without margins."],
     whenNotToUse: ["Choosing a form value — use ComboBox.", "A handful of actions — use Menu."],
     keyboard: [
       "Type — filter (items also match their keywords)",
@@ -90,7 +90,7 @@ export const { meta, examples } = defineExamples(
     preview: () => <PreviewPalette />,
     controls: { placeholder: { type: "text", default: "Search…" } },
     playground: ({ placeholder }) => (
-      <div className="w-96 overflow-hidden rounded-card border border-border">
+      <div className="w-(--size-step-96) overflow-hidden rounded-card border border-border">
         <Command label="Commands">
           <CommandInput placeholder={placeholder} />
           <CommandList>
@@ -107,7 +107,7 @@ export const { meta, examples } = defineExamples(
       name: "Inline",
       description: "A \"jump to\" picker in the page. Groups, keywords, shortcut hints and the empty state; the list scrolls inside itself.",
       render: () => (
-        <div className="w-96 overflow-hidden rounded-card border border-border">
+        <div className="w-(--size-step-96) overflow-hidden rounded-card border border-border">
           <Command label="Commands">
             <PaletteContent />
           </Command>
@@ -208,7 +208,7 @@ function RemoteExample() {
   }, [query]);
 
   return (
-    <div className="w-96 overflow-hidden rounded-card border border-border">
+    <div className="w-(--size-step-96) overflow-hidden rounded-card border border-border">
       <Command label="Search projects" shouldFilter={false}>
         <CommandInput value={query} onValueChange={setQuery} placeholder="Search projects…" />
         <CommandList>

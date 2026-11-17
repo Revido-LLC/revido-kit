@@ -57,13 +57,13 @@ describe("ComboBox", () => {
     const control = input.parentElement;
     const leading = control?.querySelector('[data-slot="option-leading"]');
     expect(input).toHaveValue("In progress");
-    expect(leading).toHaveClass("size-4");
+    expect(leading).toHaveClass("size-(--size-step-4)");
     expect(leading).toHaveAttribute("data-kind", "status");
     expect(leading?.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
     fireEvent.click(within(control as HTMLElement).getByRole("button"));
     const item = screen.getByRole("option", { name: /In progress/ });
     expect(item.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
-    expect(item.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(item.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
     expect(item.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
     expect(item.querySelector('[data-slot="option-description"]')).toHaveTextContent("Work has started");
   });

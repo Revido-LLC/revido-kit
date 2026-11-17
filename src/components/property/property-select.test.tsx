@@ -24,8 +24,17 @@ const open = (button: HTMLElement) => {
 };
 
 describe("PropertySelect", () => {
+  it("sets empty state on the field and trigger from the selected value", () => {
+    const props = { label: "QA", options: [{ id: "ready", label: "Ready" }], onChange: vi.fn() };
+    const { container, rerender } = render(<PropertySelect {...props} value={null} layout="field" />);
+    expect(container.querySelector('[data-slot="property-select"]')).toHaveAttribute("data-empty", "true");
+    expect(screen.getByRole("button", { name: "QA: Select…" })).toHaveAttribute("data-empty", "true");
+    rerender(<PropertySelect {...props} value="ready" layout="field" />);
+    expect(container.querySelector('[data-slot="property-select"]')).not.toHaveAttribute("data-empty");
+    expect(screen.getByRole("button", { name: "QA: Ready" })).not.toHaveAttribute("data-empty");
+  });
   it("keeps wrapped rail pickers and their error messages on the shared grid tracks", () => {
-    const { container } = render(<PropertyRailContext.Provider value><PropertyGrid><div className="space-y-1"><PropertySelect label="Reviewer" layout="field" value={null} options={[]} allowNone noneLabel="Unassigned" onChange={vi.fn()} /><p role="alert">Couldn&apos;t save the reviewer.</p></div></PropertyGrid></PropertyRailContext.Provider>);
+    const { container } = render(<PropertyRailContext.Provider value><PropertyGrid><div className="flex flex-col gap-1"><PropertySelect label="Reviewer" layout="field" value={null} options={[]} allowNone noneLabel="Unassigned" onChange={vi.fn()} /><p role="alert">Couldn&apos;t save the reviewer.</p></div></PropertyGrid></PropertyRailContext.Provider>);
     const grid = container.querySelector('[data-slot="property-grid"]')!;
     expect(grid).toHaveClass("[&>div:has(>[data-slot=property-select])]:grid", "[&>div:has(>[data-slot=property-select])]:grid-cols-subgrid", "[&>div:has(>[data-slot=property-select])>p]:col-span-full");
     expect(screen.getByRole("button", { name: "Reviewer: Unassigned" })).toHaveAttribute("title", "Reviewer: Unassigned");
@@ -69,8 +78,8 @@ describe("PropertySelect", () => {
     const label = select.querySelector('[data-slot="property-label"]')!;
     expect(select).toHaveClass("grid", "grid-cols-subgrid", "col-span-full");
     expect(select).not.toHaveClass("flex");
-    expect(label).toHaveClass("max-w-28", "min-w-0");
-    expect(label).not.toHaveClass("w-32");
+    expect(label).toHaveClass("max-w-(--size-step-28)", "min-w-0");
+    expect(label).not.toHaveClass("w-(--size-step-32)");
     expect(label).toHaveAttribute("for", screen.getByRole("button", { name: "Reviewer: Unassigned" }).id);
     expect(screen.getByRole("button", { name: "Reviewer: Unassigned" })).toHaveAttribute("title", "Reviewer: Unassigned");
   });
@@ -80,8 +89,8 @@ describe("PropertySelect", () => {
     const select = container.querySelector('[data-slot="property-select"]')!;
     expect(select).toHaveClass("grid");
     expect(select).not.toHaveClass("grid-cols-subgrid");
-    expect(select).toHaveStyle({ gridTemplateColumns: "fit-content(40%) minmax(0, 1fr)" });
-    expect(select.querySelector('[data-slot="property-label"]')).toHaveClass("max-w-28");
+    expect(select).toHaveStyle({ gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" });
+    expect(select.querySelector('[data-slot="property-label"]')).toHaveClass("max-w-(--size-step-28)");
   });
 
   it("shows only the 14px selected status in an xs icon trigger and preserves the picker", () => {
@@ -92,8 +101,8 @@ describe("PropertySelect", () => {
     ]} />);
     const trigger = screen.getByRole("button", { name: "Status: In progress" });
     expect(container.querySelector('[data-slot="property-select"]')).toHaveAttribute("data-presentation", "icon");
-    expect(trigger).toHaveClass("size-6", "p-0", "justify-center");
-    expect(trigger).not.toHaveClass("border");
+    expect(trigger).toHaveClass("size-control-height-sm", "p-0", "justify-center");
+    expect(trigger).toHaveClass("border", "border-transparent");
     expect(trigger).not.toHaveClass("border-input");
     expect(trigger).not.toHaveClass("w-fit");
     expect(trigger.querySelector('[data-slot="option-label"]')).toBeNull();
@@ -110,12 +119,12 @@ describe("PropertySelect", () => {
   it("shows a 20px person avatar or a 14px priority glyph without text or field labels", () => {
     const { rerender } = render(<PropertySelect label="Assignee" layout="field" presentation="icon" size="xs" value="ana" onChange={vi.fn()} options={[personOption({ id: "ana", name: "Ana Costa" })]} />);
     let trigger = screen.getByRole("button", { name: "Assignee: Ana Costa" });
-    expect(trigger.querySelector('[data-slot="avatar"]')).toHaveClass("size-5");
+    expect(trigger.querySelector('[data-slot="avatar"]')).toHaveClass("size-(--size-step-5)");
     expect(trigger.querySelector('[data-slot="option-label"]')).toBeNull();
     expect(screen.queryByText("Assignee")).toBeNull();
     rerender(<PropertySelect label="Priority" presentation="icon" size="xs" value="high" onChange={vi.fn()} options={[{ id: "high", label: "High", leading: { kind: "priority", level: "high" } }]} />);
     trigger = screen.getByRole("button", { name: "Priority: High" });
-    expect(trigger.querySelector('[data-slot="property-icon-value"]')).toHaveClass("size-3.5", "[&_svg]:size-3.5");
+    expect(trigger.querySelector('[data-slot="property-icon-value"]')).toHaveClass("size-(--size-step-3-5)", "[&_svg]:size-(--size-step-3-5)");
     expect(trigger.querySelector('[data-slot="priority-icon"]')).toHaveAttribute("data-level", "high");
     expect(within(trigger).queryByText("High")).toBeNull();
   });
@@ -243,7 +252,7 @@ describe("PropertySelect", () => {
     const chip = screen.getByRole("button", { name: "Planned progress: Core" });
     const field = chip.closest('[data-slot="property-select"]')!;
     const label = field.querySelector('[data-slot="property-label"]');
-    expect(label).toHaveClass("w-32", "shrink-0", "h-control-compact", "text-xs");
+    expect(label).toHaveClass("w-(--size-step-32)", "shrink-0", "h-control-height-sm", "text-xs");
     expect(label).not.toHaveClass("uppercase", "tracking-wide");
     expect(label).toHaveAttribute("title", "Planned progress");
     expect(label?.querySelector("span")).toHaveClass("truncate");
@@ -281,29 +290,29 @@ describe("PropertySelect", () => {
     render(<PropertySelect label="Property" icon={<svg data-testid="property-icon" />} value="selected" options={[{ id: "selected", label: "Selected", leading }]} onChange={vi.fn()} />);
     const chip = screen.getByRole("button", { name: "Property: Selected" });
     const visual = chip.querySelector('[data-slot="option-leading"]');
-    expect(visual).toHaveClass("size-4");
+    expect(visual).toHaveClass("size-(--size-step-4)");
     expect(visual).toHaveAttribute("data-kind", leading.kind);
     expect(within(chip).queryByTestId("property-icon")).toBeNull();
     open(chip);
     const row = screen.getByRole("option", { name: "Selected" });
     expect(row.querySelector('[data-slot="option-leading"]')?.innerHTML).toBe(visual?.innerHTML);
-    expect(row.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(row.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
   });
 
   it("shows the property's icon and placeholder when empty", () => {
     render(<PropertySelect label="Due date" icon={<svg data-testid="calendar" />} placeholder="Set due date" value={null} options={[]} onChange={vi.fn()} />);
     const chip = screen.getByRole("button", { name: "Due date: Set due date" });
-    expect(within(chip).getByTestId("calendar").closest('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(within(chip).getByTestId("calendar").closest('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
     expect(chip).toHaveTextContent("Set due date");
-    expect(chip).toHaveClass("border", "border-input", "h-control-compact", "rounded-pill");
+    expect(chip).toHaveClass("border", "border-input", "h-control-height-sm", "rounded-control");
     expect(chip.querySelector('[data-slot="option-label"]')).toHaveClass("leading-4");
   });
 
   it("keeps avatar initials inside the same centred 16px leading box as icons", () => {
     render(<PropertySelect label="Assignee" value="ana" options={[personOption({ id: "ana", name: "Ana Costa" })]} onChange={vi.fn()} />);
     const chip = screen.getByRole("button", { name: "Assignee: Ana Costa" });
-    expect(chip.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4", "items-center", "justify-center");
-    expect(chip.querySelector('[data-slot="avatar"]')).toHaveClass("size-4", "items-center", "justify-center");
+    expect(chip.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)", "items-center", "justify-center");
+    expect(chip.querySelector('[data-slot="avatar"]')).toHaveClass("size-(--size-step-4)", "items-center", "justify-center");
     expect(chip.querySelector('[data-slot="avatar-fallback"]')).toHaveClass("leading-none", "items-center", "justify-center");
     expect(chip.querySelector('[data-slot="option-label"]')).toHaveClass("leading-4");
   });

@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "label",
+    "text-field",
     "select",
     "number-field"
   ],

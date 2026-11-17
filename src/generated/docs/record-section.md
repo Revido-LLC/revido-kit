@@ -1,14 +1,6 @@
 # RecordSection
 
-> Collapsible child lists or compact property groups in a RecordDrawer.
-Lists pass count (including zero) and addAction for a consistent header and
-an inline empty message in the rail, or a stacked compact EmptyState in the main
-column, selected automatically from placement. Empty lists start collapsed;
-untouched empty lists expand on their first item, while caller defaults and
-user toggles win. The add action is always visible in the header and opens an
-empty body for inline creation. Main headings use text-body, rail headings text-xs.
-Customize its message with emptyState and icon with emptyIcon; null suppresses
-it while an inline draft is open. Use headerActions for independent controls.
+> Collapsible RecordDrawer list or rail group. Drawer placement is inferred through wrappers and fragments; nested sections indent one step.
 
 - Status: **stable**
 - Category: Layout
@@ -27,18 +19,14 @@ it while an inline draft is open. Use headerActions for independent controls.
 
 ## When to use
 
-- Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.
-- Property chips and progress wrap inline at the main column’s top. The canvas rail starts on that same line and scrolls independently.
-- Inspect and edit a work item while keeping the list or board usable.
-- Use mode=create for a new record and supply its title editor and footer action; register pending edits so navigation waits for saves.
+- Record child lists: always pass count, including zero, and use addAction for creation.
+- Property rail groups inside RecordDrawer inherit compact placement; omit count for groups of fields. Use placement only outside the drawer.
+- The drawer owns section edges and dividers; nest a RecordSection inside another section body for one indentation step.
 
 ## When not to use
 
-- Full-width property bands or pushing progress to the far edge — keep summaries inline after chips.
-- Rail values without PropertyField rows, uppercase labels or bordered chips.
-- Never repeat the ID (breadcrumb owns it) or any property shown in the properties bar.
-- Unrelated modal forms: use Sheet.
-- Long documents without record properties: use a document page.
+- Switching views — use Tabs.
+- Standalone groups outside a record — use Disclosure.
 
 ## Keyboard
 
@@ -50,29 +38,33 @@ it while an inline draft is open. Use headerActions for independent controls.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Content stays mounted while collapsed, preserving draft edits. |
-| `title` (required) | `ReactNode` |  |  |
+| `title` (required) | `ReactNode` |  | Visible title of the disclosure; provide it when the item needs a named heading. |
 | `actions` | `ReactNode` |  | Independent header actions; pressing them never toggles the panel. |
 | `addAction` | `DisclosureAddAction` |  | Icon add action in the header; also the EmptyState button when empty. |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
-| `count` | `number` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `count` | `number` |  | Numeric total shown by disclosure; provide it when users need the size of the associated set. |
 | `defaultExpanded` | `boolean` |  | Defaults to open without a count, otherwise count > 0. Explicit values always win. |
 | `emptyIcon` | `LucideIcon` |  | Icon for the compact count-zero EmptyState. Defaults to Inbox. |
 | `emptyState` | `ReactNode` |  | Compact count-zero message. Defaults to "No {title} yet"; null suppresses it for an inline draft. |
 | `headerActions` | `ReactNode` |  | Extra independent header controls, alongside the standard list add action. |
-| `id` | `string` |  |  |
-| `isExpanded` | `boolean` |  |  |
-| `onExpandedChange` | `((expanded: boolean) => void)` |  |  |
-| `placement` | `"main" \| "rail"` | `"main"` |  |
+| `id` | `string` |  | Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key. |
+| `isExpanded` | `boolean` |  | Controlled expanded for the disclosure; provide it when the application owns this state. |
+| `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the disclosure; use it to synchronize controlled state. |
+| `placement` | `"main" \| "rail"` |  | Main or rail placement outside RecordDrawer; inside the drawer it is inferred from the column. |
 
 ## Examples
 
 ### List with count and add
+
+Shows list with count and add with RecordSection. Use it for record child lists: always pass count, including zero, and use addAction for creation.
 
 ```tsx
 <RecordSection title="Tasks" count={tasks.length} addAction={{ label: "Add task", onPress: addTask }}>{taskList}</RecordSection>
 ```
 
 ### Collapsed empty default
+
+Shows collapsed empty default with RecordSection. Use it for record child lists: always pass count, including zero, and use addAction for creation.
 
 ```tsx
 <RecordSection title="Tasks" count={0} emptyIcon={ListChecks} emptyState="No tasks yet" addAction={{ label: "Add task", onPress: addTask }}>{null}</RecordSection>
@@ -96,6 +88,8 @@ Rail placement keeps one muted line and only the header add action.
 
 ### Disabled creation with reason
 
+Shows disabled creation with reason with RecordSection. Use it for record child lists: always pass count, including zero, and use addAction for creation.
+
 ```tsx
 <RecordSection title="Evidence" count={0} addAction={{ label: "Add evidence", onPress: addEvidence, isDisabled: !canAdd, disabledReason: "Only QA can add evidence." }}>{null}</RecordSection>
 ```
@@ -104,7 +98,7 @@ Rail placement keeps one muted line and only the header add action.
 
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
@@ -127,10 +121,12 @@ Rail placement keeps one muted line and only the header add action.
   "type": "object",
   "properties": {
     "title": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Visible title of the disclosure; provide it when the item needs a named heading."
     },
     "count": {
-      "type": "number"
+      "type": "number",
+      "description": "Numeric total shown by disclosure; provide it when users need the size of the associated set."
     },
     "actions": {
       "x-kit": "node",
@@ -175,7 +171,8 @@ Rail placement keeps one muted line and only the header add action.
       "description": "Defaults to open without a count, otherwise count > 0. Explicit values always win."
     },
     "isExpanded": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Controlled expanded for the disclosure; provide it when the application owns this state."
     },
     "children": {
       "x-kit": "node",
@@ -183,10 +180,11 @@ Rail placement keeps one muted line and only the header add action.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
-      "type": "string"
+      "type": "string",
+      "description": "Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key."
     },
     "placement": {
       "type": "string",
@@ -194,7 +192,7 @@ Rail placement keeps one muted line and only the header add action.
         "main",
         "rail"
       ],
-      "default": "main"
+      "description": "Main or rail placement outside RecordDrawer; inside the drawer it is inferred from the column."
     }
   },
   "additionalProperties": false,
@@ -220,7 +218,7 @@ Rail placement keeps one muted line and only the header add action.
 
 ## Candidates
 
-- `record-section/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+- `record-section/record-drawer/literal-anatomy` — Static component anatomy; bind events in the consuming app.
 
 ## Unsupported props
 

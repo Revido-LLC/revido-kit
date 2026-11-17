@@ -3,7 +3,7 @@
   "name": "record-section",
   "type": "registry:ui",
   "title": "RecordSection",
-  "description": "Collapsible RecordDrawer list or rail group with count, independent add action, and placement-based emptiness; empty lists start collapsed.",
+  "description": "Collapsible RecordDrawer list or rail group. Drawer placement is inferred through wrappers and fragments; nested sections indent one step.",
   "dependencies": [
     "@revido-llc/kit"
   ],

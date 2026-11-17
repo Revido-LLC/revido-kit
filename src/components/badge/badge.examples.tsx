@@ -33,6 +33,7 @@ const TONE_ICONS: Record<BadgeTone, LucideIcon> = {
 export const { meta, examples } = defineExamples(
   {
     component: "Badge",
+    keyboard: ["The badge has no focus stop or keyboard action; its status text is read in document order."],
     category: "data-display",
     status: "stable",
     description: "Pill-shaped label: a soft tint plus text for a category, count or state.",
@@ -139,24 +140,29 @@ export const { meta, examples } = defineExamples(
           {(["primary", "danger"] as const).map((tone) => (
             <Button key={tone} variant="ghost" size="icon-sm" className="relative" aria-label={tone === "danger" ? "Notifications (99+ unread, critical)" : "Notifications (62 unread)"}>
               <Bell aria-hidden />
-              <Badge size="sm" tone={tone} className="absolute -top-1 -right-1" aria-hidden="true">{tone === "danger" ? "99+" : "62"}</Badge>
+              <Badge size="sm" tone={tone} className={
+                // position-exception: notification badge overlaps its icon button
+                "absolute -top-1 -end-1"
+              } aria-hidden="true">{tone === "danger" ? "99+" : "62"}</Badge>
             </Button>
           ))}
         </div>
       ),
-      code: `<Button variant="ghost" size="icon-sm" className="relative" aria-label="Notifications (62 unread)">
+      code:
+      // position-exception: notification badge overlaps its icon button
+      `<Button variant="ghost" size="icon-sm" className="relative" aria-label="Notifications (62 unread)">
   <Bell aria-hidden />
-  <Badge size="sm" tone="primary" className="absolute -top-1 -right-1" aria-hidden="true">62</Badge>
+  <Badge size="sm" tone="primary" className="absolute -top-1 -end-1" aria-hidden="true">62</Badge>
 </Button>`,
     },
     {
       name: "In a row",
       description: "A proposal row: title, client and a state badge.",
       render: () => (
-        <div className="flex h-row items-center gap-3 text-body">
+        <div className="grid h-row grid-cols-[auto_1fr_auto] items-center gap-3 text-body">
           <span className="font-medium text-foreground">Website redesign</span>
           <span className="text-foreground-tertiary">Acme B.V.</span>
-          <Badge size="sm" tone="info" className="ml-auto">
+          <Badge size="sm" tone="info">
             Sent
           </Badge>
         </div>

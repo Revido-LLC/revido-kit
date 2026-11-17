@@ -25,10 +25,10 @@ describe("ExampleMatrix", () => {
 
   it("uses a shared grid, scrolling container and sticky token-styled row headers", () => {
     const { container } = render(<ExampleMatrix label="Tones" rows={["md"]} columns={["success", "info"]} renderCell={(_, tone) => tone} />);
-    expect(container.querySelector('[data-slot="example-matrix"]')).toHaveClass("max-w-full", "overflow-x-auto");
+    expect(container.querySelector('[data-slot="example-matrix"]')).toHaveClass("min-w-0", "overflow-x-auto");
     expect(screen.getByRole("table")).toHaveClass("grid", "w-max", "min-w-full");
     expect(screen.getByRole("table").style.gridTemplateColumns).toBe("max-content repeat(2, minmax(max-content, 1fr))");
-    expect(screen.getByRole("rowheader")).toHaveClass("sticky", "left-0", "bg-background-raised", "text-2xs", "text-foreground-tertiary");
+    expect(screen.getByRole("rowheader")).toHaveClass("sticky", "start-0", "bg-background-raised", "text-2xs", "text-foreground-tertiary");
     expect(screen.getAllByRole("cell")[0]).toHaveClass("px-3", "py-2");
     expect(container.querySelector(".flex-wrap")).toBeNull();
   });

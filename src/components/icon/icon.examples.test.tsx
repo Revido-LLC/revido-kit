@@ -9,7 +9,7 @@ afterEach(cleanup);
 describe("Icon preview", () => {
   it("renders one compact sample inside the overview card", () => {
     expect(meta.preview).toBeTypeOf("function");
-    const { container } = render(<div className="w-80 p-4">{meta.preview!()}</div>);
+    const { container } = render(<div className="w-(--size-step-80) p-4">{meta.preview!()}</div>);
     const plain = container.querySelectorAll('[data-slot="icon"]:not([data-slot="icon-tile"] [data-slot="icon"])');
     expect(plain).toHaveLength(5);
     expect(Array.from(plain, (icon) => icon.getAttribute("data-size"))).toEqual(Array(5).fill("md"));

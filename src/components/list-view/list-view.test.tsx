@@ -15,7 +15,7 @@ describe("ListView", () => {
     render(<ListView aria-label="Tasks" selectedKeys={["1"]}><ListRow id="1" title="Alpha" subtitle="Work has started" leading={{ kind: "status", category: "in-progress" }} /></ListView>);
     const row = screen.getByRole("row");
     expect(row.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
-    expect(row.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(row.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
     expect(row.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "status");
     expect(row.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
     expect(row.querySelector('[data-slot="option-description"]')).toHaveTextContent("Work has started");
@@ -45,6 +45,8 @@ describe("ListView", () => {
     expect(twoLine.className).toMatch(/\bmin-h-row\b/);
     expect(twoLine.className).toMatch(/\bpy-2\b/);
     expect(twoLine.className).not.toMatch(/(^|\s)h-row(\s|$)/);
+    expect(twoLine.querySelector('[data-slot="option-item-content"]')).toHaveClass("items-start");
+    expect(oneLine.querySelector('[data-slot="option-item-content"]')).toHaveClass("items-center");
     expect(oneLine.getAttribute("data-lines")).toBe("1");
   });
 

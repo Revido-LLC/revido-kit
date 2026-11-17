@@ -10,6 +10,7 @@
   "registryDependencies": [
     "dialog",
     "button",
+    "hold-to-confirm-button",
     "toaster"
   ],
   "files": [

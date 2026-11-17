@@ -26,21 +26,25 @@ Skeleton / TopProgressBar; for errors use an AlertDialog or inline error.
 - Loading — use Skeleton and the top progress bar.
 - Errors — use an AlertDialog or an inline error, not an empty state.
 
+## Keyboard
+
+- Tab focuses the optional action button; Enter or Space activates it. A disabled action stays focusable so its reason can be read.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `icon` (required) | `LucideIcon \| "bell" \| "check" \| "chevron-down" \| "chevron-left" \| "chevron-right" \| "chevron-up" \| "circle-help" \| "clipboard" \| "file-text" \| "flag" \| "fold…` |  | Leading Lucide icon in a muted circle. |
 | `title` (required) | `ReactNode` |  | Short headline (one line). |
-| `actionDisabledReason` | `string` |  |  |
+| `actionDisabledReason` | `string` |  | Explain why the empty state cannot be used; provide it when disabling an available-looking action. |
 | `actionLabel` | `string` |  | Label for the optional primary action. Requires `onAction`. |
 | `actionVariant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` | `"primary"` | Quiet secondary actions suit record sections; pages default to primary. |
-| `density` | `EmptyStateDensity` | `"default"` | `inline` is a muted rail line without an icon; `compact` stacks a size-9 tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement. |
+| `density` | `EmptyStateDensity` | `"default"` | `inline` is a muted rail line without an icon; `compact` stacks a size-(--size-step-9) tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement. |
 | `description` | `ReactNode` |  | One supporting sentence. |
 | `isActionDisabled` | `boolean` | `false` | Disabled actions remain focusable so their explanation can be read. |
 | `onAction` | `(() => void)` |  | Called when the action button is pressed. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -97,7 +101,7 @@ Rail section: one muted line without the icon tile or a duplicate add action.
 
 ## Tokens
 
-- `--muted` — Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
+- `--muted` — Role: quiet inset fill tier, visible on raised cards. Muted neutral fill for chips, tracks and placeholders. Dark: one step above cards, so it shows on them. (oklch(0.95 0.0029 75) / dark oklch(0.27 0.0065 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
@@ -192,7 +196,8 @@ Rail section: one muted line without the icon tile or a duplicate add action.
       "default": false
     },
     "actionDisabledReason": {
-      "type": "string"
+      "type": "string",
+      "description": "Explain why the empty state cannot be used; provide it when disabling an available-looking action."
     },
     "density": {
       "type": "string",
@@ -201,7 +206,7 @@ Rail section: one muted line without the icon tile or a duplicate add action.
         "compact",
         "inline"
       ],
-      "description": "`inline` is a muted rail line without an icon; `compact` stacks a size-9 tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement.",
+      "description": "`inline` is a muted rail line without an icon; `compact` stacks a size-(--size-step-9) tile, title and button with py-4; `default` is page-sized. RecordSection chooses from placement.",
       "default": "default"
     },
     "children": {
@@ -209,7 +214,7 @@ Rail section: one muted line without the icon tile or a duplicate add action.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

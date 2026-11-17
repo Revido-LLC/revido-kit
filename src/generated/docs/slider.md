@@ -37,8 +37,8 @@ Accepts the Radix props the ERP used (`value: number[]`, `defaultValue`,
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
-| `defaultValue` | `SliderValue` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `defaultValue` | `SliderValue` |  | Initial uncontrolled value for the slider; use it when the application does not control subsequent changes. |
 | `disabled` | `boolean` |  | Radix compatibility: prefer `isDisabled`. |
 | `label` | `ReactNode` |  | Visible label above the track. |
 | `max` | `number` | `100` | Highest value. |
@@ -56,6 +56,8 @@ Accepts the Radix props the ERP used (`value: number[]`, `defaultValue`,
 
 ### Single value
 
+Shows single value with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).
+
 ```tsx
 <Slider label="Confidence" showValue value={value} onChange={setValue} />
 ```
@@ -71,16 +73,18 @@ Pass an array for one thumb per entry.
 
 ### Disabled
 
+Shows disabled with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).
+
 ```tsx
 <Slider aria-label="Level" defaultValue={30} isDisabled />
 ```
 
 ## Tokens
 
-- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 8%) / dark oklch(1 0 75 / 10%))
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
 ## Related
@@ -103,7 +107,7 @@ Pass an array for one thumb per entry.
   "properties": {
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "label": {
       "x-kit": "node",
@@ -139,7 +143,8 @@ Pass an array for one thumb per entry.
             "type": "number"
           }
         }
-      ]
+      ],
+      "description": "Initial uncontrolled value for the slider; use it when the application does not control subsequent changes."
     },
     "min": {
       "type": "number",
@@ -235,8 +240,8 @@ Pass an array for one thumb per entry.
 
 ## Candidates
 
-- `slider/single-value` — Single value
-- `slider/disabled` — Disabled
+- `slider/single-value` — Shows single value with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).
+- `slider/disabled` — Shows disabled with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).
 
 ## Unsupported props
 

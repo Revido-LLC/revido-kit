@@ -40,11 +40,13 @@ tooltip, accessible label and data table keep the real (negative) figure.
 | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Vertical for short sequences; horizontal when category labels are long. |
 | `valueFormat` | `((value: number) => string)` |  | Formats axis ticks, direct labels, tooltips and the accessible table. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Orientations
+
+Shows orientations with GroupedBarChart. Use it to compare two related measures across the same categories.
 
 ```tsx
 <GroupedBarChart
@@ -59,6 +61,8 @@ tooltip, accessible label and data table keep the real (negative) figure.
 
 ### Billing months
 
+Shows billing months with GroupedBarChart. Use it to compare two related measures across the same categories.
+
 ```tsx
 <GroupedBarChart
   data={months}
@@ -72,6 +76,8 @@ tooltip, accessible label and data table keep the real (negative) figure.
 ```
 
 ### No measurements
+
+Shows no measurements with GroupedBarChart. Use it to compare two related measures across the same categories.
 
 ```tsx
 <GroupedBarChart data={[{ label: "Jul", values: { revenue: 0, profit: 0 } }]} series={series} />
@@ -91,7 +97,7 @@ Static component anatomy; bind onCategoryPress in the consuming app.
 - `--chart-2` — Chart series 2 (sequential cobalt). (oklch(0.79 0.1055 269.41) / dark oklch(0.875 0.0607 269.41))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
@@ -193,7 +199,7 @@ Static component anatomy; bind onCategoryPress in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -223,7 +229,7 @@ Static component anatomy; bind onCategoryPress in the consuming app.
 
 ## Candidates
 
-- `grouped-bar-chart/orientations` — Orientations
+- `grouped-bar-chart/orientations` — Shows orientations with GroupedBarChart. Use it to compare two related measures across the same categories.
 
 ## Unsupported props
 

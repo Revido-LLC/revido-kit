@@ -68,18 +68,18 @@ export const SYNTAX_RULES = [
     id: "native-element",
     kind: "native-element",
     selector: "JSXOpeningElement[name.name=/^(button|input|select|textarea|table)$/]",
-    message: (uiImportHint) => `Native form/table element. Use the matching primitive from ${uiImportHint} (Button, TextField, Select, TextArea, Table) so tokens, focus rings and sizes stay consistent.`,
+    message: (uiImportHint) => `Native form/table element. Use the matching Kit primitive (Button, TextField, Select, TextArea, Table) from ${uiImportHint} so tokens, focus rings and sizes stay consistent.`,
   },
   {
     id: "radix-import",
     kind: "radix-import",
-    message: (uiImportHint) => `Import the wrapped primitive from ${uiImportHint} instead of Radix directly (it carries our tokens, z-index tiers and a11y fixes).`,
+    message: (uiImportHint) => `Import the Kit wrapped primitive from ${uiImportHint} instead of Radix directly (it carries our tokens, z-index tiers and a11y fixes).`,
   },
   {
     id: "adhoc-spinner",
     kind: "adhoc-spinner",
     selector: "JSXOpeningElement[name.name='Loader2'] > JSXAttribute[name.name='className'] Literal[value=/animate-spin/]",
-    message: (uiImportHint) => `Ad-hoc spinner. Use <Spinner /> (or the Button's pending state) from ${uiImportHint}.`,
+    message: (uiImportHint) => `Ad-hoc spinner. Use the Kit <Spinner /> (or Button's pending state) from ${uiImportHint}.`,
   },
   {
     id: "inline-color-style",

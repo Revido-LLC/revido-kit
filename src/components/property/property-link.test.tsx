@@ -7,6 +7,13 @@ import { PropertyLink } from "./property-link";
 afterEach(cleanup);
 
 describe("PropertyLink", () => {
+  it("marks only an unset link as empty", () => {
+    const { container, rerender } = render(<PropertyLink label="Preview" value="" onChange={vi.fn()} />);
+    expect(container.querySelector('[data-slot="property-link"]')).toHaveAttribute("data-empty", "true");
+    expect(screen.getByRole("button", { name: "Edit Preview" })).toHaveAttribute("data-empty", "true");
+    rerender(<PropertyLink label="Preview" value="https://example.com" onChange={vi.fn()} />);
+    expect(container.querySelector('[data-slot="property-link"]')).not.toHaveAttribute("data-empty");
+  });
   it("commits Enter and its resulting blur only once", () => {
     const onBlur = vi.fn();
     render(<PropertyLink label="Video link" value="https://example.com" onChange={vi.fn()} onBlur={onBlur} />);
@@ -21,7 +28,7 @@ describe("PropertyLink", () => {
     render(<PropertyField label="Preview link"><PropertyLink label="Preview link" value="https://preview.example.com/build/123" onChange={onChange} /></PropertyField>);
     const trigger = screen.getByRole("button", { name: "Edit Preview link" });
     expect(trigger).toHaveTextContent("preview.example.com/build/123");
-    expect(trigger).toHaveClass("h-control-compact", "rounded-control", "justify-start");
+    expect(trigger).toHaveClass("h-control-height-sm", "rounded-control", "justify-start");
     fireEvent.click(trigger);
     const input = screen.getByRole("textbox", { name: "Preview link" });
     expect(input).toHaveValue("https://preview.example.com/build/123");

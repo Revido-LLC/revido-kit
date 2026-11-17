@@ -27,6 +27,8 @@ export function KanbanBoard({ children, fill = true, className, onKeyDown, ref, 
   const t = useKitMessages();
   const boardRef = useRef<HTMLDivElement>(null);
   const gutter = usePageGutter();
+  const breakout = gutter?.edge ?? false;
+  const laneGutter = breakout || !gutter?.inset;
   const [scrollable, setScrollable] = useState(false);
 
   useEffect(() => {
@@ -59,10 +61,14 @@ export function KanbanBoard({ children, fill = true, className, onKeyDown, ref, 
       tabIndex={props.tabIndex ?? 0}
       data-slot="kanban-board"
       data-scrollable={scrollable || undefined}
-      data-gutter={gutter?.inset ? "inset" : "edge"}
+      data-gutter={laneGutter ? "edge" : "inset"}
+      data-page-edge={breakout ? "" : undefined}
       className={cn(
         "relative flex min-h-0 min-w-0 flex-1 items-stretch gap-3 overflow-x-auto py-1 scrollbar-subtle snap-x snap-proximity outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
-        gutter?.inset ? "px-0 scroll-px-0" : "px-4 md:px-6 scroll-px-4 md:scroll-px-6",
+        laneGutter ? "px-4 md:px-6 scroll-px-4 md:scroll-px-6" : "px-0 scroll-px-0",
+        // In a bleeding Page the board breaks out of the page padding and keeps a lane gutter instead.
+        // spacing-exception: breakout — padding cannot widen a child
+        breakout && "-mx-4 md:-mx-6",
         scrollable && "scroll-fade-x",
         className,
       )}
@@ -101,20 +107,29 @@ export interface KanbanColumnAddAction {
 }
 
 export interface KanbanColumnProps extends Omit<ComponentProps<"section">, "children"> {
+  /** Visible name shown by kanban column; provide it to identify the column or item. */
   name: string;
+  /** Numeric total shown by kanban column; provide it when users need the size of the associated set. */
   count: number | string;
+  /** Status glyph shown by kanban column; provide it when the column status has a known icon. */
   statusIcon?: StatusCategory;
   /** A workflow colour token, e.g. var(--status-in-progress). */
   statusColor?: string;
   /** A different measure; its label is available to assistive tech and in a tooltip. */
   secondaryCount?: { value: number | string; label: string };
+  /** Accessible explanatory tooltip for kanban column; provide it when its label alone is unclear. */
   tooltip?: string;
+  /** Content placed after the main label in kanban column; use it for metadata or a secondary control. */
   trailing?: ReactNode;
+  /** Creation control in kanban column; provide it when users can add a card to this column. */
   addAction?: KanbanColumnAddAction;
   /** Attach the app's droppable ref to the column body. */
   setNodeRef?: (node: HTMLElement | null) => void;
+  /** Controls whether the kanban column over is shown or enabled; set it when that state applies. */
   isOver?: boolean;
+  /** Layout classes for the body of kanban column; use them when a board requires a different width or placement. */
   bodyClassName?: string;
+  /** Content rendered inside the kanban column; provide it when composing its body or slots. */
   children?: ReactNode;
 }
 
@@ -130,12 +145,12 @@ export function KanbanColumn({ name, count, statusIcon = "todo", statusColor, se
     <section {...props} aria-label={props["aria-label"] ?? name} data-slot="kanban-column"
       style={{ width: "var(--kanban-column-width, calc(var(--spacing) * 80))", ...style }}
       className={cn("relative flex h-full min-h-0 shrink-0 snap-start flex-col gap-1 rounded-card border border-border-subtle bg-background-sunken/50 p-1.5", className)}>
-      <div data-slot="kanban-column-header" className="flex h-8 shrink-0 items-center gap-2 px-1 text-body">
+      <div data-slot="kanban-column-header" className="flex h-(--size-step-8) shrink-0 items-center gap-2 px-1 text-body">
         <StatusIcon category={statusIcon} color={statusColor} />
         <span className="truncate font-medium text-foreground">{name}</span>
         <span className="text-xs tabular-nums text-foreground-tertiary">{count}</span>
         {tooltip ? <Tooltip content={tooltip} placement="bottom"><Button variant="ghost" size="icon-xs" aria-label={tooltip}><Icon as={Info} size="sm" tone="tertiary" /></Button></Tooltip> : null}
-        <div className="ml-auto flex items-center gap-1">
+        <div className="flex flex-1 items-center justify-end gap-1">
           {secondaryCount ? <Tooltip content={secondaryCount.label} placement="bottom">
             <Button variant="ghost" size="xs" aria-label={secondaryCount.label} className="text-xs tabular-nums text-foreground-tertiary">({secondaryCount.value})</Button>
           </Tooltip> : null}
@@ -153,13 +168,20 @@ export function KanbanColumn({ name, count, statusIcon = "todo", statusColor, se
 
 /** Empty lane hint or creation action; drop feedback takes precedence over the action. */
 export function KanbanEmptyState({ isOver = false, message, onAction, actionLabel: actionLabelMessageOverride }: {
-  isOver?: boolean; message: string; onAction?: () => void; actionLabel?: string;
+  /** Controls whether the kanban empty state over is shown or enabled; set it when that state applies. */
+  isOver?: boolean;
+  /** Main message shown by kanban empty state; provide it when communicating the current state. */
+  message: string;
+  /** Handle action from the kanban empty state; provide it when the application needs to respond to that interaction. */
+  onAction?: () => void;
+  /** Text for the action control in the kanban empty state; customize it for the surrounding action. */
+  actionLabel?: string;
 }) {
   const t = useKitMessages();
   const actionLabel = actionLabelMessageOverride === undefined ? t("Add item") : actionLabelMessageOverride;
   if (!isOver && onAction) return <Button variant="ghost" size="sm" className="w-full justify-start text-foreground-tertiary" onPress={onAction}><Icon as={Plus} size="sm" />{actionLabel}</Button>;
   return <div data-slot="kanban-empty-state" role={isOver ? "status" : undefined}
-    className={cn("flex min-h-24 items-center justify-center rounded-card border border-dashed text-body", isOver ? "border-primary/40 text-primary-text" : "border-border-strong text-foreground-tertiary")}>
+    className={cn("flex min-h-(--size-step-24) items-center justify-center rounded-card border border-dashed text-body", isOver ? "border-primary/40 text-primary-text" : "border-border-strong text-foreground-tertiary")}>
     {isOver ? t("Drop here") : message}
   </div>;
 }

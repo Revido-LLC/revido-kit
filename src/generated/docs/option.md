@@ -21,20 +21,24 @@ One choice or action. Its visual meaning is independent of the control.
 - Standalone actions — use Button.
 - Standalone status labels or avatars — use StatusLabel or Avatar.
 
+## Keyboard
+
+- This data model has no keyboard handler; the owning picker handles option navigation and selection.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `id` (required) | `string` |  |  |
-| `label` (required) | `string` |  |  |
-| `description` | `string` |  |  |
-| `disabledReason` | `string` |  |  |
-| `isDisabled` | `boolean` |  |  |
-| `keywords` | `string[]` |  |  |
-| `leading` | `OptionLeading` |  |  |
+| `id` (required) | `string` |  | Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key. |
+| `label` (required) | `string` |  | Accessible name for the option; provide it when the control needs a clear label. |
+| `description` | `string` |  | Supporting description below the option title; provide it when the title needs context. |
+| `disabledReason` | `string` |  | Explain why the option cannot be used; provide it when disabling an available-looking action. |
+| `isDisabled` | `boolean` |  | Disable interaction with the option; use it when the action is unavailable. |
+| `keywords` | `string[]` |  | Extra search terms for option; provide them when users may search by synonyms. |
+| `leading` | `OptionLeading` |  | Content placed before the main label in option; use it for an icon, avatar or other identifier. |
 | `meta` | `string` |  | Compact list-only metadata, such as a person's project or organization role. |
-| `shortcut` | `string` |  |  |
-| `tone` | `"default" \| "danger"` |  |  |
+| `shortcut` | `string` |  | Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut. |
+| `tone` | `"default" \| "danger"` |  | Semantic colour treatment for the option; choose it to convey status or action intent. |
 
 ## Examples
 
@@ -96,10 +100,10 @@ Static row, registered icon name, leading and property primitives; bind events i
 
 ## Tokens
 
-- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
-- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
 - `border-input`
 
 ## Related
@@ -126,13 +130,16 @@ Static row, registered icon name, leading and property primitives; bind events i
   "type": "object",
   "properties": {
     "id": {
-      "type": "string"
+      "type": "string",
+      "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
     },
     "label": {
-      "type": "string"
+      "type": "string",
+      "description": "Accessible name for the option; provide it when the control needs a clear label."
     },
     "description": {
-      "type": "string"
+      "type": "string",
+      "description": "Supporting description below the option title; provide it when the title needs context."
     },
     "meta": {
       "type": "string",
@@ -299,29 +306,35 @@ Static row, registered icon name, leading and property primitives; bind events i
           ],
           "additionalProperties": false
         }
-      ]
+      ],
+      "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
     },
     "shortcut": {
-      "type": "string"
+      "type": "string",
+      "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
     },
     "isDisabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Disable interaction with the option; use it when the action is unavailable."
     },
     "disabledReason": {
-      "type": "string"
+      "type": "string",
+      "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
     },
     "tone": {
       "type": "string",
       "enum": [
         "default",
         "danger"
-      ]
+      ],
+      "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
     },
     "keywords": {
       "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "description": "Extra search terms for option; provide them when users may search by synonyms."
     }
   },
   "additionalProperties": false,

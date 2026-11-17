@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet-footer",
+  "type": "registry:ui",
+  "title": "SheetFooter",
+  "description": "Action row pinned to the bottom.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "dialog",
+    "dialog-trigger",
+    "resizable-group"
+  ],
+  "files": [
+    {
+      "path": "components/sheet-footer.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sheet-footer\nimport { SheetFooter, Sheet, SheetHeader, SheetTitle, SheetBody } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Sheet side=\"bottom\" maxHeight=\"95vh\" onRequestClose={() => !hasUnsavedEdits}>\n      <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n      <SheetBody>…</SheetBody>\n      <SheetFooter aria-label=\"Decide\">…</SheetFooter>\n    </Sheet>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "stable",
+    "docs": "/design/components/sheet-footer",
+    "import": "import { SheetFooter } from \"@revido-llc/kit\";"
+  }
+}

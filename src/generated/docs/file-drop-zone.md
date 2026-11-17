@@ -36,15 +36,17 @@ label/empty-state props still take precedence. The complete catalog is in
 | `label` (required) | `string` |  | Visible and accessible label. |
 | `onFiles` (required) | `(files: File[]) => void` |  | Called only when the entire selection is valid; an invalid batch is rejected atomically. |
 | `accept` | `string[]` | `[]` | MIME types, wildcard MIME families, or extensions (for example image/*, .pdf). |
-| `isDisabled` | `boolean` | `false` |  |
+| `isDisabled` | `boolean` | `false` | Disable interaction with the file drop zone; use it when the action is unavailable. |
 | `maxSize` | `number` |  | Maximum bytes per file. |
-| `multiple` | `boolean` | `true` |  |
+| `multiple` | `boolean` | `true` | Allow several files in file drop zone; enable it when the upload accepts a batch. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### File types
+
+Shows file types with FileDropZone. Use it to collect attachments or import files before application-owned upload.
 
 ```tsx
 <FileDropZone label="CSV import" accept={[".csv"]} multiple={false} onFiles={importFiles} />
@@ -52,11 +54,15 @@ label/empty-state props still take precedence. The complete catalog is in
 
 ### Disabled
 
+Shows disabled with FileDropZone. Use it to collect attachments or import files before application-owned upload.
+
 ```tsx
 <FileDropZone label="Attachments" isDisabled onFiles={uploadFiles} />
 ```
 
 ### Proposal attachments
+
+Shows proposal attachments with FileDropZone. Use it to collect attachments or import files before application-owned upload.
 
 ```tsx
 <FileDropZone label="Proposal attachments" accept={[".pdf", "image/*"]} maxSize={5_000_000} onFiles={setFiles} />
@@ -65,10 +71,10 @@ label/empty-state props still take precedence. The complete catalog is in
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-card` — Cards and panels. (0.5rem)
-- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
 
 ## Related
 
@@ -107,10 +113,12 @@ label/empty-state props still take precedence. The complete catalog is in
     },
     "multiple": {
       "type": "boolean",
+      "description": "Allow several files in file drop zone; enable it when the upload accepts a batch.",
       "default": true
     },
     "isDisabled": {
       "type": "boolean",
+      "description": "Disable interaction with the file drop zone; use it when the action is unavailable.",
       "default": false
     },
     "children": {
@@ -118,7 +126,7 @@ label/empty-state props still take precedence. The complete catalog is in
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -150,7 +158,7 @@ label/empty-state props still take precedence. The complete catalog is in
 
 ## Candidates
 
-- `file-drop-zone/disabled` — Disabled
+- `file-drop-zone/disabled` — Shows disabled with FileDropZone. Use it to collect attachments or import files before application-owned upload.
 
 ## Unsupported props
 

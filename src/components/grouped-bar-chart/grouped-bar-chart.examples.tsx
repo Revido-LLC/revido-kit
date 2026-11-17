@@ -83,6 +83,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Orientations",
+      description: "Shows orientations with GroupedBarChart. Use it to compare two related measures across the same categories.",
       render: () => (
         <ExampleMatrix
           label="GroupedBarChart orientations"
@@ -90,7 +91,7 @@ export const { meta, examples } = defineExamples(
           columns={["Chart"] as const}
           renderCell={(orientation) => (
             <GroupedBarChart
-              className="w-96"
+              className="w-(--size-step-96)"
               data={months}
               series={series}
               orientation={orientation}
@@ -112,6 +113,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Billing months",
+      description: "Shows billing months with GroupedBarChart. Use it to compare two related measures across the same categories.",
       render: () => (
         <GroupedBarChart
           data={months}
@@ -134,6 +136,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "No measurements",
+      description: "Shows no measurements with GroupedBarChart. Use it to compare two related measures across the same categories.",
       render: () => (
         <GroupedBarChart
           data={[

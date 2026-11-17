@@ -16,6 +16,30 @@
       "description": "A formatted number with tabular numerals, a typographic minus, optional sign and sign-driven tone — money, counts, percents or custom units in the Kit locale."
     },
     {
+      "name": "attachment-card",
+      "type": "registry:ui",
+      "title": "AttachmentCard",
+      "description": "A sent file card with a type and size, or a thumbnail when an image preview is available."
+    },
+    {
+      "name": "attachment-chip",
+      "type": "registry:ui",
+      "title": "AttachmentChip",
+      "description": "Compact draft chips and sent file cards with type and size."
+    },
+    {
+      "name": "attachment-list",
+      "type": "registry:ui",
+      "title": "AttachmentList",
+      "description": "A wrapping row of draft chips or sent file cards."
+    },
+    {
+      "name": "attachment-preview",
+      "type": "registry:ui",
+      "title": "AttachmentPreview",
+      "description": "A focused dialog that previews app-supplied file content from a conversation attachment."
+    },
+    {
       "name": "auth-layout",
       "type": "registry:ui",
       "title": "AuthLayout",
@@ -26,6 +50,24 @@
       "type": "registry:ui",
       "title": "Avatar",
       "description": "Picture of a person (circle) or company (rounded square) with an initials fallback."
+    },
+    {
+      "name": "avatar-fallback",
+      "type": "registry:ui",
+      "title": "AvatarFallback",
+      "description": "Initials (or an icon) shown while the image loads, or when there is none."
+    },
+    {
+      "name": "avatar-group",
+      "type": "registry:ui",
+      "title": "AvatarGroup",
+      "description": "Overlapping stack of Avatars with a `+N` overflow chip."
+    },
+    {
+      "name": "avatar-image",
+      "type": "registry:ui",
+      "title": "AvatarImage",
+      "description": "The Avatar's image."
     },
     {
       "name": "badge",
@@ -76,10 +118,70 @@
       "description": "Surface that groups related content: 8px radius, border, soft shadow in light mode."
     },
     {
+      "name": "card-action",
+      "type": "registry:ui",
+      "title": "CardAction",
+      "description": "Top-right slot in a CardHeader for a button or menu."
+    },
+    {
+      "name": "card-content",
+      "type": "registry:ui",
+      "title": "CardContent",
+      "description": "Main body of a Card."
+    },
+    {
+      "name": "card-description",
+      "type": "registry:ui",
+      "title": "CardDescription",
+      "description": "Secondary line under the CardTitle."
+    },
+    {
+      "name": "card-footer",
+      "type": "registry:ui",
+      "title": "CardFooter",
+      "description": "Bottom row of a Card: actions, right-aligned, primary action last (rightmost)."
+    },
+    {
+      "name": "card-header",
+      "type": "registry:ui",
+      "title": "CardHeader",
+      "description": "Title row of a Card; puts a CardAction in a right-hand column automatically."
+    },
+    {
+      "name": "card-title",
+      "type": "registry:ui",
+      "title": "CardTitle",
+      "description": "Card heading text (semibold)."
+    },
+    {
+      "name": "chat-bubble",
+      "type": "registry:ui",
+      "title": "ChatBubble",
+      "description": "One accessible chat article with grouped corners, media, reply and delivery metadata."
+    },
+    {
+      "name": "chat-composer-shell",
+      "type": "registry:ui",
+      "title": "ChatComposerShell",
+      "description": "Sticky, safe-area-aware composer layout."
+    },
+    {
+      "name": "chat-day-separator",
+      "type": "registry:ui",
+      "title": "ChatDaySeparator",
+      "description": "In-flow date row with a sticky opaque pill and a transparent, nonblocking band."
+    },
+    {
       "name": "chat-message-actions",
       "type": "registry:ui",
       "title": "ChatMessageActions",
       "description": "Bubble hover/focus actions with quick reactions, replies, consumer menu items and touch long-press."
+    },
+    {
+      "name": "chat-message-group",
+      "type": "registry:ui",
+      "title": "ChatMessageGroup",
+      "description": "Consecutive bubbles, with an incoming avatar/name or outgoing origin once."
     },
     {
       "name": "chat-reaction-picker",
@@ -94,16 +196,58 @@
       "description": "Compact reply or editing context above a chat composer with a one-line snippet and cancellation."
     },
     {
+      "name": "chat-system-notice",
+      "type": "registry:ui",
+      "title": "ChatSystemNotice",
+      "description": "A quiet event between sender groups; event sentences are consumer-owned and should be localized there."
+    },
+    {
       "name": "chat-thread",
       "type": "registry:ui",
       "title": "ChatThread",
       "description": "Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling."
     },
     {
+      "name": "chat-unread-divider",
+      "type": "registry:ui",
+      "title": "ChatUnreadDivider",
+      "description": "Unread boundary."
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "16px box with a 4px radius; cobalt fill with a check, a dash when indeterminate. CheckboxGroup collects values."
+    },
+    {
+      "name": "checkbox-group",
+      "type": "registry:ui",
+      "title": "CheckboxGroup",
+      "description": "A labelled set of checkboxes whose selected `value`s are one string array."
+    },
+    {
+      "name": "checkbox-indicator",
+      "type": "registry:ui",
+      "title": "CheckboxIndicator",
+      "description": "Check / dash glyph for a checkbox box — used by DataTable selection slots."
+    },
+    {
+      "name": "checklist",
+      "type": "registry:ui",
+      "title": "Checklist",
+      "description": "Readiness in a Callout."
+    },
+    {
+      "name": "checklist-progress",
+      "type": "registry:ui",
+      "title": "ChecklistProgress",
+      "description": "Slim segmented progress for an existing header; use with getChecklistSummary(items)."
+    },
+    {
+      "name": "citation-marker",
+      "type": "registry:ui",
+      "title": "CitationMarker",
+      "description": "A numbered source button with a quoted HoverCard preview and an open action."
     },
     {
       "name": "color-picker",
@@ -124,16 +268,118 @@
       "description": "Searchable action list (cmdk) and the ⌘K palette (CommandDialog)."
     },
     {
+      "name": "command-dialog",
+      "type": "registry:ui",
+      "title": "CommandDialog",
+      "description": "The ⌘K palette: a `Command` in a medium `Dialog`, top-aligned at 15vh."
+    },
+    {
+      "name": "command-empty",
+      "type": "registry:ui",
+      "title": "CommandEmpty",
+      "description": "Shown when nothing matches the search."
+    },
+    {
+      "name": "command-group",
+      "type": "registry:ui",
+      "title": "CommandGroup",
+      "description": "A titled group of items (`heading` renders small uppercase)."
+    },
+    {
+      "name": "command-input",
+      "type": "registry:ui",
+      "title": "CommandInput",
+      "description": "The search field (36px row with a search icon)."
+    },
+    {
+      "name": "command-item",
+      "type": "registry:ui",
+      "title": "CommandItem",
+      "description": "One result."
+    },
+    {
+      "name": "command-list",
+      "type": "registry:ui",
+      "title": "CommandList",
+      "description": "Scrollable results area (max 320px)."
+    },
+    {
+      "name": "command-loading",
+      "type": "registry:ui",
+      "title": "CommandLoading",
+      "description": "Shown while results load (async search)."
+    },
+    {
+      "name": "command-separator",
+      "type": "registry:ui",
+      "title": "CommandSeparator",
+      "description": "A hairline between groups."
+    },
+    {
       "name": "command-trigger",
       "type": "registry:ui",
       "title": "CommandTrigger",
       "description": "A visible, accessible front door to a command palette."
     },
     {
+      "name": "comment-visibility-badge",
+      "type": "registry:ui",
+      "title": "CommentVisibilityBadge",
+      "description": "One visibility treatment for comments and replies."
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "ContextMenu",
+      "description": "A `Menu` opened at the pointer by right-click."
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:ui",
+      "title": "ContextMeter",
+      "description": "A small, labelled gauge for conversation context usage with warning and danger thresholds."
+    },
+    {
+      "name": "conversation",
+      "type": "registry:ui",
+      "title": "Conversation",
+      "description": "A scrolling live log that keeps the newest message in view while the reader is at the bottom."
+    },
+    {
+      "name": "conversation-empty",
+      "type": "registry:ui",
+      "title": "ConversationEmpty",
+      "description": "A greeting and optional starter prompts before a conversation has messages."
+    },
+    {
+      "name": "conversation-outline",
+      "type": "registry:ui",
+      "title": "ConversationOutline",
+      "description": "Compact navigation for the user turns in a conversation."
+    },
+    {
+      "name": "conversation-outline-button",
+      "type": "registry:ui",
+      "title": "ConversationOutlineButton",
+      "description": "Header control for a floating or docked panel with no outline gutter."
+    },
+    {
+      "name": "conversation-outline-menu",
+      "type": "registry:ui",
+      "title": "ConversationOutlineMenu",
+      "description": "Your questions as a submenu inside the page's single overflow Menu."
+    },
+    {
       "name": "count-chip",
       "type": "registry:ui",
       "title": "CountChip",
       "description": "Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay."
+    },
+    {
+      "name": "cursor-pagination",
+      "type": "registry:ui",
+      "title": "CursorPagination",
+      "description": "Previous/next navigation for opaque cursor windows without a known total."
     },
     {
       "name": "data-grid",
@@ -154,10 +400,58 @@
       "description": "Date field with typeable, locale-ordered segments and a calendar popover. DateRangePicker does periods."
     },
     {
+      "name": "date-range-picker",
+      "type": "registry:ui",
+      "title": "DateRangePicker",
+      "description": "Start and end date segments in one field with a range-calendar popover."
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
       "description": "Modal dialog for a focused task: 10px radius, dimmed backdrop, zoom/fade in."
+    },
+    {
+      "name": "dialog-body",
+      "type": "registry:ui",
+      "title": "DialogBody",
+      "description": "Scrollable content area between header and footer."
+    },
+    {
+      "name": "dialog-close",
+      "type": "registry:ui",
+      "title": "DialogClose",
+      "description": "A Kit `Button` (secondary by default) that closes the surrounding Dialog,\nSheet or Popover."
+    },
+    {
+      "name": "dialog-description",
+      "type": "registry:ui",
+      "title": "DialogDescription",
+      "description": "Supporting text under the title; wired to the dialog's `aria-describedby`."
+    },
+    {
+      "name": "dialog-footer",
+      "type": "registry:ui",
+      "title": "DialogFooter",
+      "description": "Actions right-aligned; primary action last (rightmost)."
+    },
+    {
+      "name": "dialog-header",
+      "type": "registry:ui",
+      "title": "DialogHeader",
+      "description": "Title + description block at the top of a Dialog or Sheet."
+    },
+    {
+      "name": "dialog-title",
+      "type": "registry:ui",
+      "title": "DialogTitle",
+      "description": "The dialog's accessible name (16px semibold)."
+    },
+    {
+      "name": "dialog-trigger",
+      "type": "registry:ui",
+      "title": "DialogTrigger",
+      "description": "Opens the `Dialog`, `Sheet`, `AlertDialog` or `Popover` placed next to its\ntrigger (a Kit `Button` or any React Aria pressable)."
     },
     {
       "name": "disclosure",
@@ -190,10 +484,40 @@
       "description": "Selection formatting, project-configured references, inline media and / commands with channel profiles, optional fixed toolbar, canonical JSON and portable transport codecs."
     },
     {
+      "name": "editor-composer",
+      "type": "registry:ui",
+      "title": "EditorComposer",
+      "description": "Roomy conversation input with persisted resize, attachments and toolbar slots."
+    },
+    {
+      "name": "editor-provider",
+      "type": "registry:ui",
+      "title": "EditorProvider",
+      "description": "Configure reference search, chip rendering and navigation once for an app or project."
+    },
+    {
+      "name": "editor-read-only",
+      "type": "registry:ui",
+      "title": "EditorReadOnly",
+      "description": "Read-only canonical JSON, with Markdown fallback for records awaiting backfill."
+    },
+    {
       "name": "empty-state",
       "type": "registry:ui",
       "title": "EmptyState",
       "description": "Empty result: icon + one line + optional action for lists, boards and search."
+    },
+    {
+      "name": "field-description",
+      "type": "registry:ui",
+      "title": "FieldDescription",
+      "description": "Help text under a field (12px, tertiary)."
+    },
+    {
+      "name": "field-error",
+      "type": "registry:ui",
+      "title": "FieldError",
+      "description": "Validation message for a field (12px, destructive)."
     },
     {
       "name": "field-label",
@@ -220,10 +544,34 @@
       "description": "Linear-style filtering: Filter → field → values; active filters become editable chips with is / is not and Clear filters."
     },
     {
+      "name": "filter-button",
+      "type": "registry:ui",
+      "title": "FilterButton",
+      "description": "The **Filter** trigger: opens the field → values picker."
+    },
+    {
+      "name": "filter-chips",
+      "type": "registry:ui",
+      "title": "FilterChips",
+      "description": "The active filters as editable chips — field · operator · values · remove —\nplus **Clear filters**."
+    },
+    {
       "name": "grouped-bar-chart",
       "type": "registry:ui",
       "title": "GroupedBarChart",
       "description": "Side-by-side bars for two or more series on a shared category axis (revenue vs profit by month)."
+    },
+    {
+      "name": "hold-to-confirm-button",
+      "type": "registry:ui",
+      "title": "HoldToConfirmButton",
+      "description": "A button that only fires `onConfirm` after being pressed and held, with a\nfill that grows across the button while you hold."
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "HoverCard",
+      "description": "A non-modal, hoverable rich preview beside a trigger."
     },
     {
       "name": "icon",
@@ -232,10 +580,22 @@
       "description": "Optically sized Lucide glyphs and tinted tiles with semantic tones and accessible labels."
     },
     {
+      "name": "icon-tile",
+      "type": "registry:ui",
+      "title": "IconTile",
+      "description": "A tinted Lucide marker for empty states, settings, notifications and entities."
+    },
+    {
       "name": "inline-add-row",
       "type": "registry:ui",
       "title": "InlineAddRow",
       "description": "Inline creation at the end of a related-item list, with retained drafts and an optional full form."
+    },
+    {
+      "name": "inline-rich-text",
+      "type": "registry:ui",
+      "title": "InlineRichText",
+      "description": "Render links and bold in one short string while keeping other syntax literal."
     },
     {
       "name": "inline-status",
@@ -256,10 +616,76 @@
       "description": "Horizontally scrolling workflow lanes. Nest KanbanColumn with name/count and WorkItemKanbanCard with title inside KanbanBoard; use Page bleed fill when the board owns page scrolling."
     },
     {
+      "name": "kanban-card",
+      "type": "registry:ui",
+      "title": "KanbanCard",
+      "description": "Shared lane-card surface; app links, press handlers and drag sensors stay with the board."
+    },
+    {
+      "name": "kanban-card-footer",
+      "type": "registry:ui",
+      "title": "KanbanCardFooter",
+      "description": "Last row: meta (client, value) on the left, measures and the avatar on the right."
+    },
+    {
+      "name": "kanban-card-header",
+      "type": "registry:ui",
+      "title": "KanbanCardHeader",
+      "description": "First row: display id on the left, actions on the right."
+    },
+    {
+      "name": "kanban-card-menu-button",
+      "type": "registry:ui",
+      "title": "KanbanCardMenuButton",
+      "description": "The \"⋯\" button (or another icon via `children`)."
+    },
+    {
+      "name": "kanban-card-tag",
+      "type": "registry:ui",
+      "title": "KanbanCardTag",
+      "description": "An outline tag chip (\"Bug\", \"Portal\")."
+    },
+    {
+      "name": "kanban-card-tags",
+      "type": "registry:ui",
+      "title": "KanbanCardTags",
+      "description": "Wrapping row for the priority badge and tags."
+    },
+    {
+      "name": "kanban-card-title",
+      "type": "registry:ui",
+      "title": "KanbanCardTitle",
+      "description": "Card title: body text, clamped to two lines."
+    },
+    {
+      "name": "kanban-column",
+      "type": "registry:ui",
+      "title": "KanbanColumn",
+      "description": "A status lane with a labelled header and independently scrolling body."
+    },
+    {
+      "name": "kanban-empty-state",
+      "type": "registry:ui",
+      "title": "KanbanEmptyState",
+      "description": "Empty lane hint or creation action; drop feedback takes precedence over the action."
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
       "description": "Keycap for showing keyboard shortcuts; KbdGroup renders a platform-aware shortcut."
+    },
+    {
+      "name": "kbd-group",
+      "type": "registry:ui",
+      "title": "KbdGroup",
+      "description": "A row of keycaps for a shortcut."
+    },
+    {
+      "name": "kit-provider",
+      "type": "registry:ui",
+      "title": "KitProvider",
+      "description": "Root context for Kit messages, locale, navigation, icons and motion."
     },
     {
       "name": "label",
@@ -268,16 +694,34 @@
       "description": "Field label: 12px medium text, wired automatically inside React Aria fields."
     },
     {
+      "name": "launcher-button",
+      "type": "registry:ui",
+      "title": "LauncherButton",
+      "description": "Floating pill that opens an assistant or composer: leading mark, prompt with a hint line, and its shortcut."
+    },
+    {
       "name": "link",
       "type": "registry:ui",
       "title": "Link",
       "description": "Inline text link through the Kit router; external URLs open in a new tab with ↗."
     },
     {
+      "name": "list-row",
+      "type": "registry:ui",
+      "title": "ListRow",
+      "description": "One row in a `ListView`: at least 36px tall (taller with a subtitle), title + optional subtitle, trailing\nproperty slots."
+    },
+    {
       "name": "list-row-button",
       "type": "registry:ui",
       "title": "ListRowButton",
       "description": "A consistent list row opener with title, summary and metadata."
+    },
+    {
+      "name": "list-row-group",
+      "type": "registry:ui",
+      "title": "ListRowGroup",
+      "description": "Visual group heading above a block of `ListRow`s."
     },
     {
       "name": "list-view",
@@ -292,6 +736,60 @@
       "description": "Actions or options in a popover: icons, shortcuts, destructive items, sections, submenus, check/radio selection."
     },
     {
+      "name": "menu-item",
+      "type": "registry:ui",
+      "title": "MenuItem",
+      "description": "One action or option in a `Menu`."
+    },
+    {
+      "name": "menu-section",
+      "type": "registry:ui",
+      "title": "MenuSection",
+      "description": "Groups related items under an optional heading."
+    },
+    {
+      "name": "menu-separator",
+      "type": "registry:ui",
+      "title": "MenuSeparator",
+      "description": "A hairline between groups of items."
+    },
+    {
+      "name": "menu-trigger",
+      "type": "registry:ui",
+      "title": "MenuTrigger",
+      "description": "Opens the `Menu` placed after its trigger (a Kit `Button`) on press, Enter,\nSpace or ArrowDown."
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "A conversation turn with text, sent file cards, and time and actions floating at its bottom edge."
+    },
+    {
+      "name": "message-copy-button",
+      "type": "registry:ui",
+      "title": "MessageCopyButton",
+      "description": "A quiet copy action for an assistant message's actions row."
+    },
+    {
+      "name": "message-edit-button",
+      "type": "registry:ui",
+      "title": "MessageEditButton",
+      "description": "A quiet edit action for a user message's actions row."
+    },
+    {
+      "name": "message-group",
+      "type": "registry:ui",
+      "title": "MessageGroup",
+      "description": "One assistant answer group with a whole-turn Copy action and model label."
+    },
+    {
+      "name": "message-mark",
+      "type": "registry:ui",
+      "title": "MessageMark",
+      "description": "MessageMark is a part of Message."
+    },
+    {
       "name": "message-preview",
       "type": "registry:ui",
       "title": "MessagePreview",
@@ -302,6 +800,12 @@
       "type": "registry:ui",
       "title": "Meter",
       "description": "Single or stacked progress with semantic segment fills and hover, keyboard and tap breakdowns."
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:ui",
+      "title": "ModelPicker",
+      "description": "A compact model choice with vendor groups, search and keyboard selection."
     },
     {
       "name": "multi-combo-box",
@@ -328,10 +832,82 @@
       "description": "One semantic option model and renderer for labels, leading visuals, descriptions, shortcuts and selection across Kit controls."
     },
     {
+      "name": "option-item-content",
+      "type": "registry:ui",
+      "title": "OptionItemContent",
+      "description": "Shared option row anatomy."
+    },
+    {
+      "name": "option-leading-content",
+      "type": "registry:ui",
+      "title": "OptionLeadingContent",
+      "description": "The same decorative 16px leading box in lists, selected values and chips."
+    },
+    {
+      "name": "overlay-host",
+      "type": "registry:ui",
+      "title": "OverlayHost",
+      "description": "Portal boundary that keeps Kit overlays inside a foreign modal's content."
+    },
+    {
       "name": "page",
       "type": "registry:ui",
       "title": "Page",
       "description": "The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content."
+    },
+    {
+      "name": "page-bar",
+      "type": "registry:ui",
+      "title": "PageBar",
+      "description": "The app shell's compact top bar: breadcrumb trail ending in the page title (the\npage's only h1), the page's count, the page's actions (from `PageHeader`, on\n`md` up, where the sidebar shows) and app-wide controls on the right."
+    },
+    {
+      "name": "page-content",
+      "type": "registry:ui",
+      "title": "PageContent",
+      "description": "The scrolling, padded area under the `PageBar` that holds every route's\n`<Page>` — one inset (16px, 24px from md) for the whole app."
+    },
+    {
+      "name": "page-count",
+      "type": "registry:ui",
+      "title": "PageCount",
+      "description": "A list page's item count after its title — the same badge on every page."
+    },
+    {
+      "name": "page-edge",
+      "type": "registry:ui",
+      "title": "PageEdge",
+      "description": "An edge surface inside a bleeding Page — a board, split view or full-width editor —\nthat breaks out of the page padding to reach the panel edges."
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "PageHeader",
+      "description": "Page title, accessory and actions registered in the shell bar; the overflow draft keeps one menu at every width."
+    },
+    {
+      "name": "page-inset",
+      "type": "registry:ui",
+      "title": "PageInset",
+      "description": "Gives the page padding (16px, 24px from md) back inside an edge surface: a\nreadable split-view pane or a row inside a PageEdge."
+    },
+    {
+      "name": "page-provider",
+      "type": "registry:ui",
+      "title": "PageProvider",
+      "description": "Connects `PageHeader`s to the `PageBar`: the innermost (last mounted) page\nheader owns the title, count and actions; unmounting restores the previous\none (a layout's header under a page's header)."
+    },
+    {
+      "name": "page-summary",
+      "type": "registry:ui",
+      "title": "PageSummary",
+      "description": "A list page's metrics in one quiet line under the `ViewToolbar` —\n\"€48k pipeline · €21k forecast · 2 overdue\"."
+    },
+    {
+      "name": "page-title",
+      "type": "registry:ui",
+      "title": "PageTitle",
+      "description": "Names the page in the `PageBar` (title, count, accessory, ancestors) and\nrenders nothing — for record pages whose body shows its own record heading\n(an editable title, a hero)."
     },
     {
       "name": "pagination",
@@ -346,10 +922,58 @@
       "description": "Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset."
     },
     {
+      "name": "peek-body",
+      "type": "registry:ui",
+      "title": "PeekBody",
+      "description": "PeekBody is a part of Peek."
+    },
+    {
+      "name": "peek-close",
+      "type": "registry:ui",
+      "title": "PeekClose",
+      "description": "PeekClose is a part of Peek."
+    },
+    {
+      "name": "peek-description",
+      "type": "registry:ui",
+      "title": "PeekDescription",
+      "description": "PeekDescription is a part of Peek."
+    },
+    {
+      "name": "peek-footer",
+      "type": "registry:ui",
+      "title": "PeekFooter",
+      "description": "PeekFooter is a part of Peek."
+    },
+    {
+      "name": "peek-header",
+      "type": "registry:ui",
+      "title": "PeekHeader",
+      "description": "PeekHeader is a part of Peek."
+    },
+    {
+      "name": "peek-title",
+      "type": "registry:ui",
+      "title": "PeekTitle",
+      "description": "PeekTitle is a part of Peek."
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
       "description": "Floating panel anchored to a trigger for quick edits, pickers and previews."
+    },
+    {
+      "name": "popover-trigger",
+      "type": "registry:ui",
+      "title": "PopoverTrigger",
+      "description": "Opens a `Popover` placed after its trigger."
+    },
+    {
+      "name": "priority-icon",
+      "type": "registry:ui",
+      "title": "PriorityIcon",
+      "description": "The Kit priority glyph family: increasing bars, an urgent alert, and no priority."
     },
     {
       "name": "progress-pill",
@@ -379,7 +1003,7 @@
       "name": "property-grid",
       "type": "registry:ui",
       "title": "PropertyGrid",
-      "description": "One or two tightly spaced columns of record property fields with spanning rows."
+      "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track."
     },
     {
       "name": "property-link",
@@ -412,22 +1036,112 @@
       "description": "Quiet read-only property pill with tabular numerals, an optional icon, or any shared Option leading visual."
     },
     {
+      "name": "prose",
+      "type": "registry:ui",
+      "title": "Prose",
+      "description": "Typography for rendered rich text in documents and conversation replies."
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "One option of a RadioGroup: a 16px circle that fills cobalt with a white dot\nwhen selected."
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "RadioGroup",
       "description": "Pick exactly one of a few visible options; 16px circles that fill cobalt with a white dot."
     },
     {
+      "name": "radio-group-item",
+      "type": "registry:ui",
+      "title": "RadioGroupItem",
+      "description": "Radix-compatible name for `Radio` (the ERP's `RadioGroupItem value id />`\npaired with a sibling `<label htmlFor>`)."
+    },
+    {
+      "name": "range-calendar",
+      "type": "registry:ui",
+      "title": "RangeCalendar",
+      "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click)."
+    },
+    {
+      "name": "record-card",
+      "type": "registry:ui",
+      "title": "RecordCard",
+      "description": "Single-record answer with up to three summary fields."
+    },
+    {
+      "name": "record-chip",
+      "type": "registry:ui",
+      "title": "RecordChip",
+      "description": "An inline, read-only record tag for chat prose with an optional hover preview."
+    },
+    {
+      "name": "record-comment-stream",
+      "type": "registry:ui",
+      "title": "RecordCommentStream",
+      "description": "One chronological conversation after the record body: quiet interleaved events, expandable history, composer last."
+    },
+    {
+      "name": "record-decision-bar",
+      "type": "registry:ui",
+      "title": "RecordDecisionBar",
+      "description": "The current viewer's decision: one primary, one secondary and a concise reason."
+    },
+    {
       "name": "record-drawer",
       "type": "registry:ui",
       "title": "RecordDrawer",
-      "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots."
+      "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType and title. The drawer owns one rail label track, section widths, dividers and compact rows."
+    },
+    {
+      "name": "record-footer",
+      "type": "registry:ui",
+      "title": "RecordFooter",
+      "description": "Record create/edit footer: leading danger action, then cancel and primary."
+    },
+    {
+      "name": "record-list",
+      "type": "registry:ui",
+      "title": "RecordList",
+      "description": "Reply surface: ordered mixed records, final-size loading rows, retry, and in-place expansion."
+    },
+    {
+      "name": "record-peek",
+      "type": "registry:ui",
+      "title": "RecordPeek",
+      "description": "Read-only record panel on RecordDrawer; host drawer handover uses returnToWorkspace."
+    },
+    {
+      "name": "record-preview",
+      "type": "registry:ui",
+      "title": "RecordPreview",
+      "description": "A read-only record summary body; its parent chooses the width."
+    },
+    {
+      "name": "record-property-bar-end",
+      "type": "registry:ui",
+      "title": "RecordPropertyBarEnd",
+      "description": "Inline property-bar group for progress or a compact summary, immediately after the chips."
+    },
+    {
+      "name": "record-provider",
+      "type": "registry:ui",
+      "title": "RecordProvider",
+      "description": "Supplies Kit record surfaces with app-owned loading and actions, and hosts one read-only peek."
+    },
+    {
+      "name": "record-row",
+      "type": "registry:ui",
+      "title": "RecordRow",
+      "description": "A two-line record opener with a visible type word and full accessible name."
     },
     {
       "name": "record-section",
       "type": "registry:ui",
       "title": "RecordSection",
-      "description": "Collapsible RecordDrawer list or rail group with count, independent add action, and placement-based emptiness; empty lists start collapsed."
+      "description": "Collapsible RecordDrawer list or rail group. Drawer placement is inferred through wrappers and fragments; nested sections indent one step."
     },
     {
       "name": "resizable-group",
@@ -436,16 +1150,46 @@
       "description": "Panels split by a 1px handle the user can drag or move with arrow keys; layout persisted by the app."
     },
     {
+      "name": "resizable-handle",
+      "type": "registry:ui",
+      "title": "ResizableHandle",
+      "description": "The divider between panels: a 1px line with a grip, a 12px-wide hit area and\na resize cursor; hover → stronger, dragging → primary, keyboard focus → soft\nhalo."
+    },
+    {
+      "name": "resizable-panel",
+      "type": "registry:ui",
+      "title": "ResizablePanel",
+      "description": "One pane of a `ResizableGroup`."
+    },
+    {
       "name": "responsive-panel",
       "type": "registry:ui",
       "title": "ResponsivePanel",
       "description": "An inline detail or composer panel that becomes a focus-contained phone dialog."
     },
     {
+      "name": "reveal",
+      "type": "registry:ui",
+      "title": "Reveal",
+      "description": "CSS-only entrance for server-rendered content. Content becomes visible even when JavaScript does not run."
+    },
+    {
       "name": "review-row",
       "type": "registry:ui",
       "title": "ReviewRow",
       "description": "Source, prepared content and explicit action aligned in a responsive review row."
+    },
+    {
+      "name": "review-summary-button",
+      "type": "registry:ui",
+      "title": "ReviewSummaryButton",
+      "description": "Multiline prepared content opener."
+    },
+    {
+      "name": "review-values",
+      "type": "registry:ui",
+      "title": "ReviewValues",
+      "description": "Consumer-formatted values."
     },
     {
       "name": "search-field",
@@ -466,6 +1210,18 @@
       "description": "Single-choice popover. Pass items with id/label or nest SelectItem in SelectSection; control selectedKey with onSelectionChange, or initialize defaultSelectedKey."
     },
     {
+      "name": "select-item",
+      "type": "registry:ui",
+      "title": "SelectItem",
+      "description": "One shared option row in a Select, ComboBox or custom ListBox."
+    },
+    {
+      "name": "select-section",
+      "type": "registry:ui",
+      "title": "SelectSection",
+      "description": "A titled group of SelectItems."
+    },
+    {
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
@@ -475,13 +1231,103 @@
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "Side panel that springs in from an edge; modal by default, non-modal for the peek panel."
+      "description": "Side or bottom panel with a scrolling body, pinned footer and optional swipe close guard."
+    },
+    {
+      "name": "sheet-body",
+      "type": "registry:ui",
+      "title": "SheetBody",
+      "description": "Scrollable content area."
+    },
+    {
+      "name": "sheet-close",
+      "type": "registry:ui",
+      "title": "SheetClose",
+      "description": "Closes the sheet."
+    },
+    {
+      "name": "sheet-description",
+      "type": "registry:ui",
+      "title": "SheetDescription",
+      "description": "Supporting text, wired to `aria-describedby`."
+    },
+    {
+      "name": "sheet-footer",
+      "type": "registry:ui",
+      "title": "SheetFooter",
+      "description": "Action row pinned to the bottom."
+    },
+    {
+      "name": "sheet-header",
+      "type": "registry:ui",
+      "title": "SheetHeader",
+      "description": "Title + description block of a Sheet."
+    },
+    {
+      "name": "sheet-title",
+      "type": "registry:ui",
+      "title": "SheetTitle",
+      "description": "The sheet's accessible name."
     },
     {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail."
+      "description": "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail."
+    },
+    {
+      "name": "sidebar-content",
+      "type": "registry:ui",
+      "title": "SidebarContent",
+      "description": "Scrollable middle: groups 24px apart (12px with a hairline in the rail)."
+    },
+    {
+      "name": "sidebar-footer",
+      "type": "registry:ui",
+      "title": "SidebarFooter",
+      "description": "Pinned bottom area (settings, account)."
+    },
+    {
+      "name": "sidebar-group",
+      "type": "registry:ui",
+      "title": "SidebarGroup",
+      "description": "A titled run of items (\"Workspace\", \"Revenue\")."
+    },
+    {
+      "name": "sidebar-header",
+      "type": "registry:ui",
+      "title": "SidebarHeader",
+      "description": "Top row (header height): logo, workspace switcher, `SidebarToggle`."
+    },
+    {
+      "name": "sidebar-item",
+      "type": "registry:ui",
+      "title": "SidebarItem",
+      "description": "One navigation row: icon + label, 32px, tinted when active."
+    },
+    {
+      "name": "sidebar-provider",
+      "type": "registry:ui",
+      "title": "SidebarProvider",
+      "description": "Holds the sidebar's collapsed (icon rail) and peeking state."
+    },
+    {
+      "name": "sidebar-section",
+      "type": "registry:ui",
+      "title": "SidebarSection",
+      "description": "A collapsible branch of the navigation (e.g."
+    },
+    {
+      "name": "sidebar-toggle",
+      "type": "registry:ui",
+      "title": "SidebarToggle",
+      "description": "Collapse to the icon rail / expand to full width."
+    },
+    {
+      "name": "sidebar-trigger",
+      "type": "registry:ui",
+      "title": "SidebarTrigger",
+      "description": "Opens the sidebar's mobile sheet from an app header below the md breakpoint."
     },
     {
       "name": "skeleton",
@@ -494,6 +1340,12 @@
       "type": "registry:ui",
       "title": "Slider",
       "description": "Drag along a 6px track with a cobalt fill; one thumb for a value, two for a range."
+    },
+    {
+      "name": "slot",
+      "type": "registry:ui",
+      "title": "Slot",
+      "description": "Merges props into its single child for Kit asChild compositions."
     },
     {
       "name": "sort-menu",
@@ -526,10 +1378,16 @@
       "description": "Labelled metric on a Card — pipeline totals, forecast, overdue counts."
     },
     {
+      "name": "stat-card-action",
+      "type": "registry:ui",
+      "title": "StatCardAction",
+      "description": "Compact ghost button for a StatCard footer."
+    },
+    {
       "name": "stat-group",
       "type": "registry:ui",
       "title": "StatGroup",
-      "description": "Equal compact metric tiles on one surface, with values above labels and source hints."
+      "description": "Equal compact metric tiles by default, or label/value rows aligned with RecordDrawer properties via layout=rows."
     },
     {
       "name": "status-icon",
@@ -538,10 +1396,82 @@
       "description": "Workflow status glyph with per-status hue and position fill; StatusLabel adds its name."
     },
     {
+      "name": "status-label",
+      "type": "registry:ui",
+      "title": "StatusLabel",
+      "description": "Status icon + status name — the standard way to show a work item's status."
+    },
+    {
+      "name": "submenu-trigger",
+      "type": "registry:ui",
+      "title": "SubmenuTrigger",
+      "description": "Nests a `Menu`: the first child is the `MenuItem` that opens it (a chevron is\nadded automatically), the second the nested `Menu`."
+    },
+    {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
       "description": "32×18 pill toggle that turns cobalt when on, for settings that apply immediately."
+    },
+    {
+      "name": "tab",
+      "type": "registry:ui",
+      "title": "Tab",
+      "description": "One segment."
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A plain semantic table with the same compact header and page-surface rows as DataTable and DataGrid."
+    },
+    {
+      "name": "table-body",
+      "type": "registry:ui",
+      "title": "TableBody",
+      "description": "TableBody is a part of Table."
+    },
+    {
+      "name": "table-cell",
+      "type": "registry:ui",
+      "title": "TableCell",
+      "description": "TableCell is a part of Table."
+    },
+    {
+      "name": "table-footer",
+      "type": "registry:ui",
+      "title": "TableFooter",
+      "description": "TableFooter is a part of Table."
+    },
+    {
+      "name": "table-head",
+      "type": "registry:ui",
+      "title": "TableHead",
+      "description": "TableHead is a part of Table."
+    },
+    {
+      "name": "table-header",
+      "type": "registry:ui",
+      "title": "TableHeader",
+      "description": "TableHeader is a part of Table."
+    },
+    {
+      "name": "table-row",
+      "type": "registry:ui",
+      "title": "TableRow",
+      "description": "TableRow is a part of Table."
+    },
+    {
+      "name": "tab-list",
+      "type": "registry:ui",
+      "title": "TabList",
+      "description": "The track holding the `Tab`s."
+    },
+    {
+      "name": "tab-panel",
+      "type": "registry:ui",
+      "title": "TabPanel",
+      "description": "Content for the `Tab` with the same `id`."
     },
     {
       "name": "tabs",
@@ -556,10 +1486,28 @@
       "description": "Multi-line native text input styled like Input; grows with its content."
     },
     {
+      "name": "text-field",
+      "type": "registry:ui",
+      "title": "TextField",
+      "description": "A complete text field: Label + Input (or TextArea) + description +\nFieldError, wired for accessibility and validation by React Aria."
+    },
+    {
+      "name": "tier-stepper",
+      "type": "registry:ui",
+      "title": "TierStepper",
+      "description": "A labelled spinbutton for an ordered set of named tiers, with visible reasons at its limits."
+    },
+    {
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
-      "description": "Compact activity events with day groups, small semantic markers, actor sentences, an optional right-aligned value per row and exact timestamps on focus or hover."
+      "description": "Compact activity events with day groups, small semantic markers, actor sentences, an optional end-aligned value per row and exact timestamps on focus or hover."
+    },
+    {
+      "name": "timeline-item",
+      "type": "registry:ui",
+      "title": "TimelineItem",
+      "description": "Shared activity row for Timeline and interleaved RecordCommentStream events; use as=\"div\" outside a list."
     },
     {
       "name": "toaster",
@@ -574,6 +1522,12 @@
       "description": "A row of controls that is one tab stop with arrow-key navigation — filter and display bars."
     },
     {
+      "name": "toolbar-separator",
+      "type": "registry:ui",
+      "title": "ToolbarSeparator",
+      "description": "A thin divider between groups of toolbar controls (orientation follows the toolbar)."
+    },
+    {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
@@ -586,16 +1540,40 @@
       "description": "2px primary bar at the top of the viewport for page-level loading; hidden for work under 120ms."
     },
     {
+      "name": "typing-indicator",
+      "type": "registry:ui",
+      "title": "TypingIndicator",
+      "description": "An assistant mark and three quiet dots before the first words of a reply."
+    },
+    {
       "name": "view-toolbar",
       "type": "registry:ui",
       "title": "ViewToolbar",
       "description": "The single row under a list page's title bar: search, Filter and Display together on the left; optional trailing extras on the right."
     },
     {
+      "name": "work-item-kanban-card",
+      "type": "registry:ui",
+      "title": "WorkItemKanbanCard",
+      "description": "The standard work-item card: id + menu, title, priority + tags, client, SP, avatar."
+    },
+    {
+      "name": "work-item-list",
+      "type": "registry:ui",
+      "title": "WorkItemList",
+      "description": "Quiet, divider-free collection of related tasks, features, bugs or dependencies."
+    },
+    {
       "name": "work-item-row",
       "type": "registry:ui",
       "title": "WorkItemRow",
       "description": "Related work items with fixed estimate, progress, status, assignee and priority columns, inline rename and independent controls."
+    },
+    {
+      "name": "work-steps",
+      "type": "registry:ui",
+      "title": "WorkSteps",
+      "description": "Shows the steps an assistant takes during a reply and a compact summary when finished."
     }
   ]
 }

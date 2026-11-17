@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "conversation-outline-button",
+  "type": "registry:ui",
+  "title": "ConversationOutlineButton",
+  "description": "Header control for a floating or docked panel with no outline gutter.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "message",
+    "typing-indicator",
+    "work-steps",
+    "conversation-empty",
+    "prose",
+    "inline-rich-text"
+  ],
+  "files": [
+    {
+      "path": "components/conversation-outline-button.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/conversation-outline-button\nimport { ConversationOutlineButton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ConversationOutlineButton items={questions} scrollContainer={scrollRef} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/conversation-outline-button",
+    "import": "import { ConversationOutlineButton } from \"@revido-llc/kit\";"
+  }
+}

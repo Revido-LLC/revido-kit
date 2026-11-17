@@ -1,6 +1,6 @@
 # Timeline
 
-> Compact activity events with day groups, small semantic markers, actor sentences, an optional right-aligned value per row and exact timestamps on focus or hover.
+> Compact activity events with day groups, small semantic markers, actor sentences, an optional end-aligned value per row and exact timestamps on focus or hover.
 
 - Status: **stable**
 - Category: Data display
@@ -29,13 +29,13 @@ A compact activity list grouped by day. Use for event history; editable conversa
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` (required) | `readonly TimelineEvent[]` |  |  |
-| `aria-label` | `string` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
-| `density` | `"default" \| "compact"` | `"compact"` |  |
+| `items` (required) | `readonly TimelineEvent[]` |  | Items rendered by the timeline; provide them when configuring its content. |
+| `aria-label` | `string` |  | Accessible name for the timeline; provide it when the control needs a clear label. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `density` | `"default" \| "compact"` | `"compact"` | Row spacing for the timeline; use compact in dense lists and default or comfortable where space allows. |
 | `earlierLabel` | `string` | `"Earlier"` | Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs. |
-| `limit` | `number` | `5` |  |
-| `now` | `Date` | `new Date()` |  |
+| `limit` | `number` | `5` | Maximum events shown by timeline; set it when older activity should be collapsed. |
+| `now` | `Date` | `new Date()` | Reference time used by timeline for relative labels; provide it for deterministic rendering or tests. |
 | `showLessLabel` | `string` | `"Show less"` | Text of the button that collapses the list back to `limit` events. Pass a translation for non-English UIs. |
 | `showMoreLabel` | `((hidden: number) => string)` | `` (hidden) => `Show ${hidden} more` `` | Text of the button that reveals the events beyond `limit`, given how many are hidden. Pass a translation for non-English UIs. |
 | `timeFormat` | `"relative" \| "time"` | `"relative"` | "relative" ("3 hours ago") or "time" (time of day; the day heading already carries the date, for histories reviewed after the fact). |
@@ -46,11 +46,15 @@ A compact activity list grouped by day. Use for event history; editable conversa
 
 ### Markers and tones
 
+Shows markers and tones with Timeline. Use it for status changes, audit logs and activity dialogs.
+
 ```tsx
 <Timeline items={events} />
 ```
 
 ### Collapsed history
+
+Shows collapsed history with Timeline. Use it for status changes, audit logs and activity dialogs.
 
 ```tsx
 <Timeline items={events} limit={1} />
@@ -58,7 +62,7 @@ A compact activity list grouped by day. Use for event history; editable conversa
 
 ### Dated values per row
 
-One right-aligned value per row; day groups and times in an explicit zone.
+One end-aligned value per row; day groups and times in an explicit zone.
 
 ```tsx
 <Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="time" />
@@ -94,12 +98,12 @@ Day titles and times follow the Kit locale (KitProvider locale). The strings the
 
 ## Tokens
 
-- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
-- `--warning` — warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
-- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
 
 ## Related
 
@@ -269,13 +273,16 @@ Day titles and times follow the Kit locale (KitProvider locale). The strings the
           "action"
         ],
         "additionalProperties": false
-      }
+      },
+      "description": "Items rendered by the timeline; provide them when configuring its content."
     },
     "now": {
-      "x-kit-unsupported": "Date is a runtime object, not a JSON object."
+      "x-kit-unsupported": "Date is a runtime object, not a JSON object.",
+      "description": "Reference time used by timeline for relative labels; provide it for deterministic rendering or tests."
     },
     "limit": {
       "type": "number",
+      "description": "Maximum events shown by timeline; set it when older activity should be collapsed.",
       "default": 5
     },
     "density": {
@@ -284,6 +291,7 @@ Day titles and times follow the Kit locale (KitProvider locale). The strings the
         "default",
         "compact"
       ],
+      "description": "Row spacing for the timeline; use compact in dense lists and default or comfortable where space allows.",
       "default": "compact"
     },
     "timeZone": {
@@ -320,7 +328,7 @@ Day titles and times follow the Kit locale (KitProvider locale). The strings the
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

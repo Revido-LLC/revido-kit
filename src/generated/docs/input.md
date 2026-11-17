@@ -35,9 +35,10 @@ TextField (label, description and validation wired by React Aria).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `size` | `FieldSize \| number` | `"md"` | `"md"` (32px, default) or `"compact"` (28px, `text-xs`), matching Select and SearchField. Deprecated: a number is the native `size` attribute (width in characters); pass `size` as `"md" \| "compact"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md. |
+| `size` | `ControlSize \| number` | `"md"` | `"sm"`, `"md"` (default), or `"lg"`, matching Button, Select and SearchField. Deprecated: a number is the native `size` attribute (width in characters); pass `size` as `"md" \| "compact"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md. |
+| `variant` | `ControlVariant` | `"default"` | Visual treatment for the input; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -61,13 +62,15 @@ For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the er
 
 ### Compact
 
-`size="compact"` is 28px for dense toolbars and filter rows; prefer it over `className="h-7"`.
+`size="compact"` is 28px for dense toolbars and filter rows; prefer it over `className="h-(--size-step-7)"`.
 
 ```tsx
 <Input size="compact" placeholder="Filter tasks" aria-label="Filter tasks" />
 ```
 
 ### States
+
+Compares the available states of Input. Use it for new forms: TextField (label, description, error wired by React Aria).
 
 ```tsx
 <Input aria-invalid />
@@ -85,10 +88,10 @@ A search box wants SearchField: it brings the leading magnifier and the clear bu
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
 - `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
-- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
 - `--foreground-quaternary` — Disabled text, placeholders and decorative icons. Not for information that must be read. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
@@ -119,7 +122,9 @@ A search box wants SearchField: it brings the leading magnifier and the clear bu
         {
           "type": "string",
           "enum": [
+            "sm",
             "md",
+            "lg",
             "compact"
           ]
         },
@@ -127,8 +132,18 @@ A search box wants SearchField: it brings the leading magnifier and the clear bu
           "type": "number"
         }
       ],
-      "description": "`\"md\"` (32px, default) or `\"compact\"` (28px, `text-xs`), matching Select and SearchField.\nDeprecated: a number is the native `size` attribute (width in characters); pass `size` as\n`\"md\" | \"compact\"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md.",
+      "description": "`\"sm\"`, `\"md\"` (default), or `\"lg\"`, matching Button, Select and SearchField.\nDeprecated: a number is the native `size` attribute (width in characters); pass `size` as\n`\"md\" | \"compact\"`. Numeric `size` is forwarded to the native attribute for compatibility and keeps md.",
       "default": "md"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle",
+        "ghost"
+      ],
+      "description": "Visual treatment for the input; choose the variant that matches its context and emphasis.",
+      "default": "default"
     },
     "children": {
       "x-kit": "node"
@@ -154,7 +169,7 @@ A search box wants SearchField: it brings the leading magnifier and the clear bu
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -207,8 +222,8 @@ A search box wants SearchField: it brings the leading magnifier and the clear bu
 
 ## Candidates
 
-- `input/states#input` — States
-- `input/states#input-2` — States
+- `input/states#input` — Compares the available states of Input. Use it for new forms: TextField (label, description, error wired by React Aria).
+- `input/states#input-2` — Compares the available states of Input. Use it for new forms: TextField (label, description, error wired by React Aria).
 
 ## Unsupported props
 

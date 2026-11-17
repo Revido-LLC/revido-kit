@@ -27,7 +27,7 @@ const dutchEvents: TimelineEvent[] = [
 ];
 export const { meta, examples } = defineExamples({
   component: "Timeline", category: "data-display", status: "stable",
-  description: "Compact activity events with day groups, small semantic markers, actor sentences, an optional right-aligned value per row and exact timestamps on focus or hover.",
+  description: "Compact activity events with day groups, small semantic markers, actor sentences, an optional end-aligned value per row and exact timestamps on focus or hover.",
   whenToUse: ["Status changes, audit logs and activity dialogs.", "A history where each row carries one signed value: pass trailing, plus timeZone and timeFormat=\"time\" for after-the-fact review.", "Use TimelineItem for events interleaved with comments."],
   whenNotToUse: ["Editable conversations: use RecordCommentStream.", "Readiness gates: use Callout with Checklist."],
   keyboard: ["Tab — focus timestamps and event actions.", "Enter / Space — show more events."],
@@ -35,9 +35,11 @@ export const { meta, examples } = defineExamples({
   related: ["Callout", "RecordDrawer", "StatusIcon", "Avatar", "Amount"], subcomponents: ["TimelineItem"],
   preview: () => <TimelineItem as="div" event={events[1]!} now={now} />,
 }, [
-  { name: "Markers and tones", render: () => <Timeline items={[...events, { id: "failed", actor: "System", action: "could not save the transition", tone: "danger", leading: { kind: "icon", icon: MessageSquare }, createdAt: "2026-10-11T08:00:00" }]} now={now} />, code: '<Timeline items={events} />' },
-  { name: "Collapsed history", render: () => <Timeline items={events} limit={1} now={now} />, code: '<Timeline items={events} limit={1} />' },
-  { name: "Dated values per row", description: "One right-aligned value per row; day groups and times in an explicit zone.", render: () => <Timeline items={entries} limit={entries.length} now={entriesNow} timeZone="Europe/Amsterdam" timeFormat="time" />, code: '<Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="time" />' },
+  { name: "Markers and tones",
+  description: "Shows markers and tones with Timeline. Use it for status changes, audit logs and activity dialogs.", render: () => <Timeline items={[...events, { id: "failed", actor: "System", action: "could not save the transition", tone: "danger", leading: { kind: "icon", icon: MessageSquare }, createdAt: "2026-10-11T08:00:00" }]} now={now} />, code: '<Timeline items={events} />' },
+  { name: "Collapsed history",
+  description: "Shows collapsed history with Timeline. Use it for status changes, audit logs and activity dialogs.", render: () => <Timeline items={events} limit={1} now={now} />, code: '<Timeline items={events} limit={1} />' },
+  { name: "Dated values per row", description: "One end-aligned value per row; day groups and times in an explicit zone.", render: () => <Timeline items={entries} limit={entries.length} now={entriesNow} timeZone="Europe/Amsterdam" timeFormat="time" />, code: '<Timeline items={entries} limit={entries.length} timeZone="Europe/Amsterdam" timeFormat="time" />' },
   { name: "Literal history", description: "Pass dated event objects directly; now defaults to the current time.", render: () => <Timeline items={[{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z", leading: { kind: "avatar", name: "Ada" } }]} />, code: '<Timeline items={[{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z", leading: { kind: "avatar", name: "Ada" } }]} />' },
   { name: "Literal event", description: "Use as=div when embedding an event outside a list.", render: () => <TimelineItem as="div" event={{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z" }} />, code: '<TimelineItem as="div" event={{ id: "created", actor: "Ada", action: "created this item", createdAt: "2026-10-12T10:00:00Z" }} />' },
   {

@@ -21,11 +21,15 @@ export interface SortValue {
 }
 
 export interface SortMenuProps {
+  /** Options rendered by the sort menu; provide them when configuring its content. */
   options: readonly SortOption[];
+  /** Controlled value displayed by the sort menu; provide it when the application owns the current value. */
   value: SortValue;
+  /** Receive changes from the sort menu; use it to update controlled application state. */
   onChange: (next: SortValue) => void;
   /** The view's default order: the button shows the sort only when it differs, and "Reset" returns here. */
   defaultValue: SortValue;
+  /** Accessible name for the sort menu; provide it when the control needs a clear label. */
   label?: string;
   className?: string;
 }
@@ -61,7 +65,7 @@ export function SortMenu({ options, value, onChange, defaultValue, label: labelM
         {isCustom && current ? (
           <>
             {current.label}
-            <DirectionIcon aria-hidden className="-ml-0.5 size-3.5" />
+            <DirectionIcon aria-hidden className="size-(--size-step-3-5)" />
           </>
         ) : (
           label

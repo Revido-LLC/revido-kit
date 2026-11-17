@@ -1,0 +1,252 @@
+# OptionLeadingContent
+
+> The same decorative 16px leading box in lists, selected values and chips.
+
+- Status: **stable**
+- Category: Data display
+- Import: `import { type OptionLeadingContent } from "@revido-llc/kit";`
+- Live docs: /design/components/option-leading-content
+
+The same decorative 16px leading box in lists, selected values and chips.
+
+## When to use
+
+- Use OptionLeadingContent in Option.
+
+## When not to use
+
+- Use Option for the full pattern.
+
+## Keyboard
+
+- This data model has no keyboard handler; the owning picker handles option navigation and selection.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `inheritColor` | `boolean` | `false` | Use the surrounding text colour in option leading content; enable it when the leading icon should follow its parent. |
+| `leading` | `OptionLeading` |  | Content placed before the main label in option leading content; use it for an icon, avatar or other identifier. |
+
+## Examples
+
+### Literal anatomy
+
+Shows OptionLeadingContent in the Option pattern. Use it when composing that part of Option.
+
+```tsx
+<OptionItemContent label="Projects" leading={{ kind: "icon", icon: "folder-kanban", tone: "primary" }} />
+<OptionItemContent label="In progress" leading={{ kind: "status", category: "in-progress" }} />
+<OptionLeadingContent leading={{ kind: "avatar", name: "Ada" }} />
+<PriorityIcon level="high" />
+<PropertySelect label="Status" value="todo" options={[{ id: "todo", label: "Todo" }, { id: "done", label: "Done" }]} />
+```
+
+## Tokens
+
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `border-input`
+
+## Related
+
+- [Select](/design/components/select.md)
+- [ComboBox](/design/components/combo-box.md)
+- [Menu](/design/components/menu.md)
+- [Command](/design/components/command.md)
+- [PropertySelect](/design/components/property-select.md)
+- [FilterBar](/design/components/filter-bar.md)
+- [StatusIcon](/design/components/status-icon.md)
+- [Avatar](/design/components/avatar.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "leading": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "icon"
+            },
+            "icon": {
+              "type": "string",
+              "enum": [
+                "bell",
+                "check",
+                "chevron-down",
+                "chevron-left",
+                "chevron-right",
+                "chevron-up",
+                "circle-help",
+                "clipboard",
+                "file-text",
+                "flag",
+                "folder-kanban",
+                "folder-open",
+                "inbox",
+                "info",
+                "mail",
+                "message-square",
+                "minus",
+                "octagon-alert",
+                "pencil",
+                "plus",
+                "search",
+                "settings",
+                "sparkles",
+                "trash-2",
+                "user",
+                "users",
+                "x"
+              ]
+            },
+            "tone": {
+              "type": "string",
+              "enum": [
+                "danger",
+                "default",
+                "info",
+                "primary",
+                "secondary",
+                "success",
+                "tertiary",
+                "warning"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "icon"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "status"
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "backlog",
+                "blocked",
+                "cancelled",
+                "done",
+                "in-progress",
+                "in-review",
+                "todo"
+              ]
+            },
+            "color": {
+              "type": "string"
+            },
+            "progress": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "category"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "avatar"
+            },
+            "name": {
+              "type": "string"
+            },
+            "src": {
+              "type": "string"
+            },
+            "shape": {
+              "type": "string",
+              "enum": [
+                "person",
+                "company"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "color"
+            },
+            "color": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "priority"
+            },
+            "level": {
+              "type": "string",
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "urgent"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "level"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "Content placed before the main label in option leading content; use it for an icon, avatar or other identifier."
+    },
+    "inheritColor": {
+      "type": "boolean",
+      "description": "Use the surrounding text colour in option leading content; enable it when the leading icon should follow its parent.",
+      "default": false
+    }
+  },
+  "additionalProperties": false
+}
+```
+
+## Candidates
+
+- `option-leading-content/literal-anatomy#option-leading-content` — Static row, registered icon name, leading and property primitives; bind events in the consuming app.

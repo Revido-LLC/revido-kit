@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { Badge } from "../badge/badge";
 import { PropertyField, PropertyGrid, PropertyRailContext } from "./property-field";
 import { PropertyNumber } from "./property-number";
+import { PropertyValue } from "./property-value";
 
 afterEach(cleanup);
 
@@ -17,7 +18,7 @@ describe("PropertyGrid", () => {
       </PropertyGrid>
     </PropertyRailContext.Provider>);
     const grid = container.querySelector('[data-slot="property-grid"]') as HTMLElement;
-    expect(grid).toHaveStyle({ gridTemplateColumns: "fit-content(40%) minmax(0, 1fr)" });
+    expect(grid).toHaveStyle({ gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" });
     expect(grid).not.toHaveClass("grid-cols-2");
     for (const field of container.querySelectorAll('[data-slot="property-field"]')) {
       expect(field).toHaveAttribute("data-rail", "true");
@@ -38,6 +39,13 @@ describe("PropertyGrid", () => {
 });
 
 describe("PropertyField", () => {
+  it("marks an app-owned empty control and a read-only placeholder as empty", () => {
+    const { container } = render(<PropertyRailContext.Provider value><PropertyField label="Due" isEmpty><PropertyValue isEmpty>Add dates</PropertyValue></PropertyField></PropertyRailContext.Provider>);
+    expect(container.querySelector('[data-slot="property-field"]')).toHaveAttribute("data-empty", "true");
+    expect(container.querySelector('[data-slot="property-control"]')).toHaveAttribute("data-empty", "true");
+    expect(container.querySelector('[data-slot="property-value"]')).toHaveAttribute("data-empty", "true");
+    expect(screen.getByText("Add dates")).toBeInTheDocument();
+  });
   it("includes the full value of a rail text control in its tooltip", () => {
     const name = "Avery — product owner for the mobile application";
     const { container } = render(<PropertyRailContext.Provider value><PropertyGrid><PropertyField label="Owner"><input aria-label="Owner" value={name} readOnly /></PropertyField></PropertyGrid></PropertyRailContext.Provider>);
@@ -50,7 +58,7 @@ describe("PropertyField", () => {
     expect(field).toHaveAttribute("data-rail", "true");
     expect(field).toHaveClass("grid");
     expect(field).not.toHaveClass("grid-cols-subgrid");
-    expect(field).toHaveStyle({ gridTemplateColumns: "fit-content(40%) minmax(0, 1fr)" });
+    expect(field).toHaveStyle({ gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" });
     expect(field).toContainElement(screen.getByText("Tomorrow · Auto"));
   });
 
@@ -100,8 +108,8 @@ describe("PropertyField", () => {
     const { container } = render(<PropertyRailContext.Provider value><PropertyGrid><PropertyField label="Video recording link"><span>Add credential</span></PropertyField></PropertyGrid></PropertyRailContext.Provider>);
     const label = container.querySelector("label")!;
     expect(label).toHaveAttribute("title", "Video recording link");
-    expect(label).toHaveClass("max-w-28", "h-control-compact");
-    expect(label).not.toHaveClass("w-32");
+    expect(label).toHaveClass("max-w-(--size-step-28)", "h-control-height-sm");
+    expect(label).not.toHaveClass("w-(--size-step-32)");
     expect(screen.getByText("Video recording link")).toHaveClass("truncate");
     expect(screen.getByText("Add credential")).toBeInTheDocument();
   });

@@ -22,6 +22,7 @@ move between tabs. Not for page navigation between routes — pass `href` on
 
 - Up to ~7 primary sections; the rest go in More.
 - Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.
+- TabPanel is a flex column so nested narrow Pages can center; use gaps for sibling spacing and container padding for insets.
 - Use variant="secondary" for second-level navigation beneath primary tabs, such as a month or sub-section switch.
 - Use TabList overflow items for secondary sections when more than seven choices cannot fit.
 
@@ -44,7 +45,7 @@ move between tabs. Not for page navigation between routes — pass `href` on
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `size` | `TabsSize` | `"md"` | `md` (default) is 32px tall like a control; `sm` 28px for toolbars and panels. |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | `secondary` is second-level navigation beneath primary tabs; never the only tab row. |
 | `children` | `ChildrenOrFunction<TabsRenderProps>` |  | The children of the component. A function may be provided to alter the children based on component state. |
@@ -98,6 +99,8 @@ More shares the segmented track and displays the active secondary section. The n
 
 ### With panels
 
+Shows with panels with Tabs. Use it for up to ~7 primary sections; the rest go in More.
+
 ```tsx
 <Tabs defaultSelectedKey="overview">
   <TabList aria-label="Deal">
@@ -128,7 +131,7 @@ md matches a 32px control; sm (28px) for toolbars.
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--shadow-card` — Card elevation. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark none)
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
-- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
@@ -172,7 +175,7 @@ md matches a 32px control; sm (28px) for toolbars.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -274,7 +277,7 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 ## Candidates
 
 - `tabs/secondary-navigation` — A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.
-- `tabs/with-panels` — With panels
+- `tabs/with-panels` — Shows with panels with Tabs. Use it for up to ~7 primary sections; the rest go in More.
 
 ## Unsupported props
 

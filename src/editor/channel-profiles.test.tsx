@@ -40,14 +40,14 @@ function paste(html: string, text: string) {
 }
 
 describe("Editor channel profiles", () => {
-  it("filters imported Markdown and controlled JSON without echoing an authored change", () => {
+  it("filters imported Markdown and controlled JSON without echoing an authored change", async () => {
     const onChange = vi.fn();
     const { rerender } = render(<Editor aria-label="Reply" profile="whatsapp" defaultMarkdown={'# Title\n\n<u>Under</u> [Site](https://example.com) ==highlight==\n\n- [x] Done'} onChange={onChange} />);
     expect(textbox().querySelector("h1,a,u,mark,input")).toBeNull();
     expect(textbox()).toHaveTextContent("Title");
     for (const mark of ["link", "underline", "highlight"]) expect(markNames()).not.toContain(mark);
     rerender(<Editor aria-label="Reply" profile="whatsapp" value={fromMarkdown("## Updated\n\n[Site](https://example.com)")} onChange={onChange} />);
-    expect(textbox()).toHaveTextContent("Updated");
+    await waitFor(() => expect(textbox()).toHaveTextContent("Updated"));
     expect(textbox().querySelector("h2,a")).toBeNull();
     expect(onChange).not.toHaveBeenCalled();
   });
@@ -229,6 +229,16 @@ describe("Editor integration hooks", () => {
     await waitFor(() => expect(textbox()).not.toHaveFocus());
   });
 
+  it.each([Editor, EditorComposer])("focuses at the end, after content an app inserted", async (Component) => {
+    const ref = createRef<EditorHandle>();
+    render(<Component aria-label="Reply" ref={ref} defaultMarkdown="Hello world" />);
+    act(() => ref.current?.focus("end"));
+    await waitFor(() => expect(textbox()).toHaveFocus());
+    const { from, to } = instance().state.selection;
+    expect(from).toBe(to);
+    expect(from).toBe(instance().state.doc.content.size - 1);
+  });
+
   it.each([Editor, EditorComposer])("does not accept typing, paste or submission when disabled", (Component) => {
     const onSubmit = vi.fn();
     const onChange = vi.fn();
@@ -318,6 +328,8 @@ describe("EditorComposer submitShortcut", () => {
     await screen.findByRole("option", { name: "Quote" });
     fireEvent.keyDown(textbox(), { key: "Enter" });
     expect(onSubmit).not.toHaveBeenCalled();
+    fireEvent.keyDown(textbox(), { key: "ArrowDown" });
+    fireEvent.keyDown(textbox(), { key: "Enter" });
     expect(textbox().querySelector("blockquote")).toBeInTheDocument();
   });
 });
@@ -402,13 +414,13 @@ describe("Editor live policy and attributes", () => {
     expect(markNames()).not.toContain("italic");
     expect(textbox()).toHaveTextContent("*literal*");
   });
-  it("normalizes a changed profile against the current uncontrolled draft", () => {
+  it("normalizes a changed profile against the current uncontrolled draft", async () => {
     const { rerender } = render(<Editor aria-label="Reply" profile="email" defaultMarkdown="<u>Initial</u>" />);
     act(() => { instance().commands.setTextSelection(8); instance().commands.unsetAllMarks(); });
     insert(" Draft");
     rerender(<Editor aria-label="Reply" profile="whatsapp" defaultMarkdown="<u>Initial</u>" />);
+    await waitFor(() => expect(markNames()).not.toContain("underline"));
     expect(textbox()).toHaveTextContent("Initial Draft");
-    expect(markNames()).not.toContain("underline");
   });
   it("refreshes textbox label, attributes, classes and disabled state without rebuilding", () => {
     const { rerender } = render(<Editor aria-label="Reply" textboxClassName="first" textboxAttributes={{ "aria-describedby": "first-help" }} />);

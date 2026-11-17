@@ -33,7 +33,7 @@ export function checkboxBoxClassName({
 }: Pick<CheckboxRenderProps, "isSelected" | "isIndeterminate" | "isHovered" | "isFocusVisible" | "isInvalid" | "isDisabled">) {
   const filled = isSelected || isIndeterminate;
   return cn(
-    "inline-flex size-4 shrink-0 items-center justify-center rounded-sm border-[1.5px]",
+    "inline-flex size-(--size-step-4) shrink-0 items-center justify-center rounded-sm border-[1.5px]",
     "transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard",
     filled
       ? "border-primary bg-primary text-primary-foreground shadow-none"
@@ -52,8 +52,8 @@ export function CheckboxIndicator({
   isSelected,
   isIndeterminate,
 }: Pick<CheckboxRenderProps, "isSelected" | "isIndeterminate">) {
-  if (isIndeterminate) return <Minus aria-hidden className="size-2.5" strokeWidth={2.5} />;
-  if (isSelected) return <Check aria-hidden className="size-2.5 -translate-y-px" strokeWidth={2.5} />;
+  if (isIndeterminate) return <Minus aria-hidden className="size-(--size-step-2-5)" strokeWidth={2.5} />;
+  if (isSelected) return <Check aria-hidden className="size-(--size-step-2-5)" strokeWidth={2.5} />;
   return null;
 }
 
@@ -153,7 +153,7 @@ export function Checkbox({
         className={(state) =>
           hasLabel
             ? cn(
-                "group/checkbox relative inline-flex w-fit cursor-pointer items-center gap-2 text-body text-foreground",
+                "group/checkbox relative inline-flex cursor-pointer items-center gap-2 text-body text-foreground",
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
                 className,
               )
@@ -173,7 +173,7 @@ export function Checkbox({
           )
         }
       </CheckboxButton>
-      {description && hasLabel ? <FieldDescription className="pl-6">{description}</FieldDescription> : null}
+      {description && hasLabel ? <FieldDescription className="ps-6">{description}</FieldDescription> : null}
     </CheckboxField>
   );
 }

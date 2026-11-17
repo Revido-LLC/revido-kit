@@ -27,19 +27,21 @@ Reply/edit strip for ChatComposerShell.top. Consumers own the draft and cancel b
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `onCancel` (required) | `() => void` |  |  |
-| `text` (required) | `string` |  |  |
-| `cancelLabel` | `string` |  |  |
+| `onCancel` (required) | `() => void` |  | Handle cancel from the chat reply preview; provide it when the application needs to respond to that interaction. |
+| `text` (required) | `string` |  | Text rendered by chat reply preview; provide it when showing the message or preview content. |
+| `cancelLabel` | `string` |  | Text for the cancel control in the chat reply preview; customize it for the surrounding action. |
 | `label` | `string` |  | Overrides the catalog heading and cancel button name. |
-| `media` | `"image" \| "video" \| "audio" \| "document"` |  |  |
-| `sender` | `string` | `""` |  |
-| `variant` | `"reply" \| "edit"` | `"reply"` |  |
+| `media` | `"image" \| "video" \| "audio" \| "document"` |  | Media attachment type shown by chat reply preview; provide it when the message includes an attachment. |
+| `sender` | `string` | `""` | Sender name shown by chat reply preview; provide it when a message needs attribution. |
+| `variant` | `"reply" \| "edit"` | `"reply"` | Visual treatment for the chat reply preview; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Reply and media
+
+Shows reply and media with ChatReplyPreview. Use it to place in ChatComposerShell.top while replying or editing.
 
 ```tsx
 <ChatComposerShell top={<ChatReplyPreview sender="Jan" text="The welcome screen preview" media="image" onCancel={cancelReply} />} editor={editor} />
@@ -47,14 +49,16 @@ Reply/edit strip for ChatComposerShell.top. Consumers own the draft and cancel b
 
 ### Dutch reply and editing
 
+Shows dutch reply and editing with ChatReplyPreview. Use it to place in ChatComposerShell.top while replying or editing.
+
 ```tsx
 <ChatReplyPreview variant="edit" text={draft} onCancel={cancelEditing} />
 ```
 
 ## Related
 
-- ChatComposerShell (not in the Kit yet)
-- ChatBubble (not in the Kit yet)
+- [ChatComposerShell](/design/components/chat-composer-shell.md)
+- [ChatBubble](/design/components/chat-bubble.md)
 
 ## Agent readiness
 
@@ -76,14 +80,17 @@ Reply/edit strip for ChatComposerShell.top. Consumers own the draft and cancel b
         "reply",
         "edit"
       ],
+      "description": "Visual treatment for the chat reply preview; choose the variant that matches its context and emphasis.",
       "default": "reply"
     },
     "sender": {
       "type": "string",
+      "description": "Sender name shown by chat reply preview; provide it when a message needs attribution.",
       "default": ""
     },
     "text": {
-      "type": "string"
+      "type": "string",
+      "description": "Text rendered by chat reply preview; provide it when showing the message or preview content."
     },
     "media": {
       "type": "string",
@@ -92,21 +99,23 @@ Reply/edit strip for ChatComposerShell.top. Consumers own the draft and cancel b
         "video",
         "audio",
         "document"
-      ]
+      ],
+      "description": "Media attachment type shown by chat reply preview; provide it when the message includes an attachment."
     },
     "label": {
       "type": "string",
       "description": "Overrides the catalog heading and cancel button name."
     },
     "cancelLabel": {
-      "type": "string"
+      "type": "string",
+      "description": "Text for the cancel control in the chat reply preview; customize it for the surrounding action."
     },
     "children": {
       "x-kit": "node"
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -137,7 +146,7 @@ Reply/edit strip for ChatComposerShell.top. Consumers own the draft and cancel b
 
 ## Candidates
 
-- `chat-reply-preview/reply-and-media` — Reply and media
+- `chat-reply-preview/reply-and-media` — Shows reply and media with ChatReplyPreview. Use it to place in ChatComposerShell.top while replying or editing.
 
 ## Unsupported props
 

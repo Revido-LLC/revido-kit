@@ -22,11 +22,17 @@ export interface ChatMessageAction {
   leading?: ComponentProps<typeof MenuItem>["leading"];
 }
 export interface ChatMessageActionsProps extends Omit<ComponentProps<"div">, "children"> {
+  /** Handle react from the chat message actions; provide it when the application needs to respond to that interaction. */
   onReact?: () => void;
+  /** Handle reply from the chat message actions; provide it when the application needs to respond to that interaction. */
   onReply?: () => void;
+  /** Disable the react action in the chat message actions; use when that action is unavailable. */
   reactDisabled?: boolean;
+  /** Explanation of the react Disabled state; provide it when users need to know why the action is unavailable. */
   reactDisabledReason?: string;
+  /** Disable the reply action in the chat message actions; use when that action is unavailable. */
   replyDisabled?: boolean;
+  /** Explanation of the reply Disabled state; provide it when users need to know why the action is unavailable. */
   replyDisabledReason?: string;
   /** Consumer menu items: copy, edit, delete, forward, info, etc. */
   items?: readonly ChatMessageAction[];
@@ -34,8 +40,11 @@ export interface ChatMessageActionsProps extends Omit<ComponentProps<"div">, "ch
   replyShortcut?: boolean;
   /** Opt in to E on the focused bubble; connect to the same consumer edit action. */
   onEditShortcut?: () => void;
+  /** Text for the react control in the chat message actions; customize it for the surrounding action. */
   reactLabel?: string;
+  /** Text for the reply control in the chat message actions; customize it for the surrounding action. */
   replyLabel?: string;
+  /** Text for the more control in the chat message actions; customize it for the surrounding action. */
   moreLabel?: string;
 }
 

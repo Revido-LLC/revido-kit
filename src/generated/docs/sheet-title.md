@@ -1,0 +1,104 @@
+# SheetTitle
+
+> The sheet's accessible name.
+
+- Status: **stable**
+- Category: Overlays
+- Import: `import { SheetTitle } from "@revido-llc/kit";`
+- Live docs: /design/components/sheet-title
+
+The sheet's accessible name. Same as `DialogTitle`.
+
+## When to use
+
+- Use SheetTitle in Sheet.
+
+## When not to use
+
+- Use Sheet for the full pattern.
+
+## Keyboard
+
+- Escape — close
+- Tab — cycle focus (trapped when modal)
+- Swipe down on the bottom grabber — request close
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `className` | `string` | `'react-aria-Heading'` | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `level` | `number` | `3` | The heading level. |
+| `render` | `DOMRenderFunction<"h1", undefined>` |  | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `children` | `ReactNode` |  |  |
+
+## Examples
+
+### Decision phone sheet
+
+Shows SheetTitle in the Sheet pattern. Use it when composing that part of Sheet.
+
+```tsx
+<Sheet side="bottom" maxHeight="95vh" onRequestClose={() => !hasUnsavedEdits}>
+  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>
+  <SheetBody>…</SheetBody>
+  <SheetFooter aria-label="Decide">…</SheetFooter>
+</Sheet>
+```
+
+## Tokens
+
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--overlay` — Role: modal backdrop tier below dialog panels. Modal backdrop. (oklch(0.13 0.0044 75 / 45%) / dark oklch(0.13 0.0044 75 / 60%))
+- `--shadow-dialog` — Dialogs, sheets and the peek panel. (0 4px 8px 0px oklch(0.25 0.02 75 / 6%), 0 24px 48px -8px oklch(0.25 0.02 75 / 20%) / dark 0 0 0 1px oklch(1 0 0 / 7%), 0 24px 48px -8px oklch(0 0 0 / 60%))
+- `--drawer-width-sm` — Small drawer. (clamp(340px, 35vw, 500px))
+- `--drawer-width-md` — Medium drawer. (clamp(420px, 40vw, 680px))
+- `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
+- `--drawer-width-xl` — Extra-large drawer. (720px)
+- `z-overlay`
+
+## Related
+
+- [Dialog](/design/components/dialog.md)
+- [DialogTrigger](/design/components/dialog-trigger.md)
+- [ResizableGroup](/design/components/resizable-group.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node"
+    },
+    "id": {
+      "type": "string"
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+      "default": "react-aria-Heading"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `sheet-title/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
+- `sheet-title/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

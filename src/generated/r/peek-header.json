@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "peek-header",
+  "type": "registry:ui",
+  "title": "PeekHeader",
+  "description": "PeekHeader is a part of Peek.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "sheet",
+    "list-view",
+    "editable-title",
+    "dialog"
+  ],
+  "files": [
+    {
+      "path": "components/peek-header.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/peek-header\nimport { PeekHeader, Peek, EditableTitle, PeekClose, PeekBody } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Peek isOpen={open} onOpenChange={setOpen} widthCookie=\"revido-peek-width\">\n      <PeekHeader>\n        <EditableTitle value={title} onChange={setTitle} />\n        <PeekClose />\n      </PeekHeader>\n      <PeekBody>…</PeekBody>\n    </Peek>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "stable",
+    "docs": "/design/components/peek-header",
+    "import": "import { PeekHeader } from \"@revido-llc/kit\";"
+  }
+}

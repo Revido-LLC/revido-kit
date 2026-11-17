@@ -34,15 +34,17 @@ describe("Editor reference sources", () => {
     render(<Editor aria-label="Doc" sources={sources} onChange={onChange} />);
     type("@");
     const list = await screen.findByRole("listbox", { name: "References" });
+    await screen.findByRole("option", { name: "Portal" });
     for (const source of sources) expect(within(list).getByRole("group", { name: source.label })).toBeInTheDocument();
-    expect(await screen.findByRole("option", { name: "Ana" })).toHaveAccessibleDescription("Designer");
+    expect(await screen.findByRole("option", { name: "Ana, Designer" })).toHaveAccessibleDescription("Designer");
     await screen.findByRole("option", { name: "Portal" });
     fireEvent.keyDown(screen.getByRole("textbox", { name: "Doc" }), { key: "ArrowDown" });
-    expect(screen.getByRole("option", { name: "Spec" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("option", { name: "Ana, Designer" })).toHaveClass("bg-background-hover");
     fireEvent.keyDown(screen.getByRole("textbox", { name: "Doc" }), { key: "Tab" });
-    expect(screen.getByRole("option", { name: "Bug" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("option", { name: "Spec" })).toHaveClass("bg-background-hover");
     fireEvent.keyDown(screen.getByRole("textbox", { name: "Doc" }), { key: "Tab", shiftKey: true });
-    expect(screen.getByRole("option", { name: "Spec" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("option", { name: "Ana, Designer" })).toHaveClass("bg-background-hover");
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Doc" }), { key: "Tab" });
     fireEvent.keyDown(screen.getByRole("textbox", { name: "Doc" }), { key: "Enter" });
     expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ markdown: "[[id:1|Spec]]" }));
     const reference = (instance().getJSON() as RichDoc).content?.[0]?.content?.[0];
@@ -56,6 +58,16 @@ describe("Editor reference sources", () => {
     await screen.findByRole("option", { name: label });
     expect(search.find((source) => source.id === sourceId)?.search).toHaveBeenCalledWith("a", { signal: expect.any(AbortSignal) });
     for (const source of search.filter((source) => source.id !== sourceId)) expect(source.search).not.toHaveBeenCalled();
+  });
+  it("a source with trigger false is never searched but still renders the chips saved with its id", async () => {
+    const hidden = { id: "legacy", label: "Legacy", trigger: false as const, search: vi.fn(async () => []), renderChip: () => "Legacy chip" };
+    const search = sources.map((source) => ({ ...source, search: vi.fn(source.search) }));
+    const value: RichDoc = { type: "doc", content: [{ type: "paragraph", content: [{ type: "reference", attrs: { type: "legacy", id: "u1", label: "Ana" } }] }] };
+    render(<Editor aria-label="Doc" sources={[...search, hidden]} value={value} />);
+    expect(await screen.findByText("Legacy chip")).toBeInTheDocument();
+    type("@a");
+    await screen.findAllByRole("option");
+    expect(hidden.search).not.toHaveBeenCalled();
   });
   it("shares project defaults and updates the active registry without resetting text or selection", async () => {
     const user = vi.fn(sources[0]!.search);
@@ -104,21 +116,20 @@ describe("Editor reference sources", () => {
     expect(screen.queryByRole("listbox", { name: "References" })).toBeNull();
     expect(screen.queryByText("Stale")).toBeNull();
   });
-  it("closes unmatched slash commands while reference queries retain their empty state", async () => {
+  it("closes unmatched slash commands and reference queries", async () => {
     render(<Editor aria-label="Doc" sources={[{ id: "user", label: "People", search: async () => [] }]} />);
     type("/not-a-command");
     await act(async () => {});
     expect(screen.queryByRole("listbox", { name: "Insert block" })).toBeNull();
     type(" @missing");
-    await screen.findByText("No results", { exact: true });
-    expect(screen.getByRole("listbox", { name: "References" })).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("listbox", { name: "References" })).toBeNull());
   });
   it("switches between active slash and reference menus without clearing the next menu", async () => {
     render(<Editor aria-label="Doc" sources={[sources[0]!]} />);
     type("/hea");
     await screen.findByRole("option", { name: "Heading 1" });
     type(" @a");
-    await screen.findByRole("option", { name: "Ana" });
+    await screen.findByRole("option", { name: "Ana, Designer" });
     expect(screen.queryByRole("listbox", { name: "Insert block" })).toBeNull();
     type(" /hea");
     await screen.findByRole("option", { name: "Heading 1" });

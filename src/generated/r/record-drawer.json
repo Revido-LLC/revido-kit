@@ -3,7 +3,7 @@
   "name": "record-drawer",
   "type": "registry:ui",
   "title": "RecordDrawer",
-  "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots.",
+  "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType and title. The drawer owns one rail label track, section widths, dividers and compact rows.",
   "dependencies": [
     "@revido-llc/kit"
   ],

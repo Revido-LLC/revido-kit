@@ -3,7 +3,7 @@
   "name": "property-grid",
   "type": "registry:ui",
   "title": "PropertyGrid",
-  "description": "One or two tightly spaced columns of record property fields with spanning rows.",
+  "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
   "dependencies": [
     "@revido-llc/kit"
   ],

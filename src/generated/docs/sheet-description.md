@@ -1,0 +1,110 @@
+# SheetDescription
+
+> Supporting text, wired to `aria-describedby`.
+
+- Status: **stable**
+- Category: Overlays
+- Import: `import { SheetDescription } from "@revido-llc/kit";`
+- Live docs: /design/components/sheet-description
+
+Supporting text, wired to `aria-describedby`. Same as `DialogDescription`.
+
+## When to use
+
+- Use SheetDescription in Sheet.
+
+## When not to use
+
+- Use Sheet for the full pattern.
+
+## Keyboard
+
+- Escape — close
+- Tab — cycle focus (trapped when modal)
+- Swipe down on the bottom grabber — request close
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### Form drawer
+
+Shows SheetDescription in the Sheet pattern. Use it when composing that part of Sheet.
+
+```tsx
+<DialogTrigger>
+  <Button>New client</Button>
+  <Sheet>
+    <SheetHeader>
+      <SheetTitle>New client</SheetTitle>
+      <SheetDescription>You can add contacts after creating it.</SheetDescription>
+    </SheetHeader>
+    <SheetBody><TextField label="Name" isRequired /></SheetBody>
+    <SheetFooter>
+      <SheetClose />
+      <Button type="submit">Create client</Button>
+    </SheetFooter>
+  </Sheet>
+</DialogTrigger>
+```
+
+## Tokens
+
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--overlay` — Role: modal backdrop tier below dialog panels. Modal backdrop. (oklch(0.13 0.0044 75 / 45%) / dark oklch(0.13 0.0044 75 / 60%))
+- `--shadow-dialog` — Dialogs, sheets and the peek panel. (0 4px 8px 0px oklch(0.25 0.02 75 / 6%), 0 24px 48px -8px oklch(0.25 0.02 75 / 20%) / dark 0 0 0 1px oklch(1 0 0 / 7%), 0 24px 48px -8px oklch(0 0 0 / 60%))
+- `--drawer-width-sm` — Small drawer. (clamp(340px, 35vw, 500px))
+- `--drawer-width-md` — Medium drawer. (clamp(420px, 40vw, 680px))
+- `--drawer-width-lg` — Large drawer. (clamp(480px, 45vw, 860px))
+- `--drawer-width-xl` — Extra-large drawer. (720px)
+- `z-overlay`
+
+## Related
+
+- [Dialog](/design/components/dialog.md)
+- [DialogTrigger](/design/components/dialog-trigger.md)
+- [ResizableGroup](/design/components/resizable-group.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `sheet-description/form-drawer` — Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.
+- `sheet-description/edit-record` — Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

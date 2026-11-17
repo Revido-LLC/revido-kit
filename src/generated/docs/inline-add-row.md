@@ -33,19 +33,21 @@ Not for complex validation or mandatory additional fields: use a drawer form.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `label` (required) | `string` |  | Visible ghost-row action and accessible field label, e.g. "Add task". |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
-| `compact` | `boolean` | `false` |  |
-| `fullFormLabel` | `string` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `compact` | `boolean` | `false` | Use the denser presentation of inline add row; enable it in narrow or information-dense layouts. |
+| `fullFormLabel` | `string` |  | Text for the full Form control in the inline add row; customize it for the surrounding action. |
 | `hideTrigger` | `boolean` | `false` | A section can own the trigger while this component owns the draft. |
 | `isOpen` | `boolean` |  | Controlled editor state, for a collection's section-header add action. |
 | `onCreate` | `((name: string) => void \| Promise<void>)` |  | Creates by name. Reject to keep the draft for retry. |
-| `onOpenChange` | `((open: boolean) => void)` |  |  |
+| `onOpenChange` | `((open: boolean) => void)` |  | Receive open changes from the inline add row; use it to synchronize controlled state. |
 | `onOpenFullForm` | `(() => void)` |  | Optional canonical form for details beyond the name. |
-| `placeholder` | `string` |  |  |
+| `placeholder` | `string` |  | Hint shown before a value is entered; use it to suggest the expected inline add row input. |
 
 ## Examples
 
 ### Create repeatedly
+
+Shows create repeatedly with InlineAddRow. Use it to create several child records using only their names.
 
 ```tsx
 <InlineAddRow label="Add task" onCreate={createTask} onOpenFullForm={openTaskForm} compact />
@@ -53,11 +55,15 @@ Not for complex validation or mandatory additional fields: use a drawer form.
 
 ### Failed draft
 
+Shows failed draft with InlineAddRow. Use it to create several child records using only their names.
+
 ```tsx
 <InlineAddRow label="Add task" onCreate={createTask} />
 ```
 
 ### Full form only
+
+Shows full form only with InlineAddRow. Use it to create several child records using only their names.
 
 ```tsx
 <InlineAddRow label="Add feature" onOpenFullForm={openFeatureForm} />
@@ -73,8 +79,8 @@ Not for complex validation or mandatory additional fields: use a drawer form.
 ## Related
 
 - [WorkItemRow](/design/components/work-item-row.md)
-- WorkItemList (not in the Kit yet)
-- TextField (not in the Kit yet)
+- [WorkItemList](/design/components/work-item-list.md)
+- [TextField](/design/components/text-field.md)
 - [Button](/design/components/button.md)
 
 ## Agent readiness
@@ -94,18 +100,21 @@ Not for complex validation or mandatory additional fields: use a drawer form.
       "description": "Visible ghost-row action and accessible field label, e.g. \"Add task\"."
     },
     "placeholder": {
-      "type": "string"
+      "type": "string",
+      "description": "Hint shown before a value is entered; use it to suggest the expected inline add row input."
     },
     "fullFormLabel": {
-      "type": "string"
+      "type": "string",
+      "description": "Text for the full Form control in the inline add row; customize it for the surrounding action."
     },
     "compact": {
       "type": "boolean",
+      "description": "Use the denser presentation of inline add row; enable it in narrow or information-dense layouts.",
       "default": false
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "isOpen": {
       "type": "boolean",
@@ -153,7 +162,7 @@ Not for complex validation or mandatory additional fields: use a drawer form.
 
 ## Candidates
 
-- `inline-add-row/full-form-only` — Full form only
+- `inline-add-row/full-form-only` — Shows full form only with InlineAddRow. Use it to create several child records using only their names.
 
 ## Unsupported props
 

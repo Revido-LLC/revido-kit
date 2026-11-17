@@ -1,12 +1,17 @@
 "use client";
 
+import { createContext, useContext } from "react";
 import { PropertyRailContext } from "../property/property-field";
 import { cn } from "../../lib/cn";
 import { Disclosure, type DisclosureProps } from "../disclosure/disclosure";
 
 export interface RecordSectionProps extends Omit<DisclosureProps, "density"> {
+  /** Main or rail placement outside RecordDrawer; inside the drawer it is inferred from the column. */
   placement?: "main" | "rail";
 }
+
+/** Drawer-owned placement survives wrappers and fragments. */
+export const RecordSectionPlacementContext = createContext<"main" | "rail" | null>(null);
 
 /**
  * Collapsible child lists or compact property groups in a RecordDrawer.
@@ -19,6 +24,8 @@ export interface RecordSectionProps extends Omit<DisclosureProps, "density"> {
  * Customize its message with emptyState and icon with emptyIcon; null suppresses
  * it while an inline draft is open. Use headerActions for independent controls.
  */
-export function RecordSection({ placement = "main", className, ...props }: RecordSectionProps) {
-  return <PropertyRailContext.Provider value={placement === "rail"}><Disclosure density={placement === "rail" ? "compact" : "default"} className={cn("border-t border-border-subtle", placement === "main" ? "-mx-6" : "-mx-4 first:border-t-0", className)} {...props} /></PropertyRailContext.Provider>;
+export function RecordSection({ placement, className, children, ...props }: RecordSectionProps) {
+  const inheritedPlacement = useContext(RecordSectionPlacementContext);
+  const resolvedPlacement = inheritedPlacement ?? placement ?? "main";
+  return <PropertyRailContext.Provider value={resolvedPlacement === "rail"}><section data-slot="record-section" data-placement={resolvedPlacement} className={cn("min-w-0", inheritedPlacement === null && "border-t border-border-subtle first:border-t-0")}><Disclosure density={resolvedPlacement === "rail" ? "compact" : "default"} className={cn(className)} {...props}>{children}</Disclosure></section></PropertyRailContext.Provider>;
 }

@@ -26,6 +26,7 @@ export const { meta, examples } = defineExamples(
     whenToUse: [
       "A short blocking decision or one-field task that must finish (or be cancelled) before returning to the page: rename, pick an option.",
       "Content that needs the user's full attention.",
+      "DialogBody uses a column gap for sibling content and owns its inset with padding; nested narrow Pages center themselves.",
     ],
     whenNotToUse: [
       "Confirming a destructive action — use AlertDialog.",
@@ -33,7 +34,7 @@ export const { meta, examples } = defineExamples(
       "Light, contextual content anchored to a control — use Popover.",
     ],
     keyboard: ["Escape — close", "Tab / Shift+Tab — cycle focus inside (trapped)"],
-    tokens: ["popover", "overlay", "border", "shadow-dialog", "radius-dialog", "z-dialog"],
+    tokens: ["popover", "overlay", "border", "shadow-dialog", "radius-dialog", "z-modal"],
     subcomponents: [
       "DialogTrigger",
       "DialogHeader",
@@ -110,9 +111,9 @@ export const { meta, examples } = defineExamples(
       name: "Layered preview",
       description: "A lightbox stays above the record dialog; closing the preview returns focus to its trigger.",
       render: () => <DialogTrigger><Button variant="outline">Open layered preview</Button><Dialog><DialogHeader><DialogTitle>Record attachments</DialogTitle></DialogHeader><DialogBody>
-        <DialogTrigger><Button>Preview attachment</Button><Dialog layer="lightbox" size="lg"><DialogHeader><DialogTitle>Attachment preview</DialogTitle></DialogHeader><DialogBody><div role="img" aria-label="Sample attachment" className="flex min-h-48 items-center justify-center rounded-card bg-primary-subtle text-primary-text">Sample attachment</div></DialogBody><DialogFooter><DialogClose>Close preview</DialogClose></DialogFooter></Dialog></DialogTrigger>
+        <DialogTrigger><Button>Preview attachment</Button><Dialog size="lg"><DialogHeader><DialogTitle>Attachment preview</DialogTitle></DialogHeader><DialogBody><div role="img" aria-label="Sample attachment" className="flex min-h-(--size-step-48) items-center justify-center rounded-card bg-primary-subtle text-primary-text">Sample attachment</div></DialogBody><DialogFooter><DialogClose>Close preview</DialogClose></DialogFooter></Dialog></DialogTrigger>
       </DialogBody><DialogFooter><DialogClose>Close record</DialogClose></DialogFooter></Dialog></DialogTrigger>,
-      code: '<Dialog layer="lightbox" isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label="Attachment preview">\n  <DialogBody>{image}</DialogBody>\n</Dialog>',
+      code: '<Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label="Attachment preview">\n  <DialogBody>{image}</DialogBody>\n</Dialog>',
     },
 
     { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>), code: "<DialogTrigger><Button>Open details</Button><Dialog><DialogHeader><DialogTitle>Draft details</DialogTitle><DialogDescription>Review this draft.</DialogDescription></DialogHeader><DialogBody>Ready for review.</DialogBody><DialogFooter><DialogClose>Close</DialogClose></DialogFooter></Dialog></DialogTrigger>" },

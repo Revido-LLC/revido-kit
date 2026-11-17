@@ -27,9 +27,8 @@ export interface LabelProps extends AriaLabelProps {
 
 const labelStyles = cva(
   [
-    "flex items-center gap-2 leading-none font-medium select-none",
-    // Required marker: a destructive `*`; -ml-1.5 cancels most of the flex gap so it hugs the text.
-    "data-[required]:after:-ml-1.5 data-[required]:after:text-destructive data-[required]:after:content-['*']",
+    "flex items-center gap-0.5 leading-none font-medium select-none",
+    "data-[required]:after:text-destructive data-[required]:after:content-['*']",
     "group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50",
     "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
   ],

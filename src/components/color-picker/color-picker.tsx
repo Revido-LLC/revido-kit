@@ -8,6 +8,7 @@ import {
   parseColor, SliderTrack,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { controlVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { Button } from "../button/button";
 import { inputStyles, singleLineStyles } from "../input/input";
 import { Label } from "../label/label";
@@ -26,13 +27,17 @@ export interface ColorPickerProps {
   className?: string;
   /** Disables the swatch trigger. */
   isDisabled?: boolean;
+  /** Control size for the color picker; choose a compact size in dense layouts or a larger size for touch targets. */
+  size?: ControlSize;
+  /** Visual treatment for the color picker; choose the variant that matches its context and emphasis. */
+  variant?: ControlVariant;
   /** Called when the popover opens or closes, for example to return focus to the content being edited. */
   onOpenChange?: (isOpen: boolean) => void;
   ref?: Ref<HTMLButtonElement>;
 }
 
 const thumbStyles = cn(
-  "size-4 rounded-pill border-2 border-background-raised shadow-card",
+  "size-(--size-step-4) rounded-pill border-2 border-background-raised shadow-card",
   "outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
 );
 
@@ -45,7 +50,7 @@ const thumbStyles = cn(
  * The controlled API accepts and emits hex strings; React Aria supplies the
  * color descriptions and keyboard behavior for each channel.
  */
-export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets, className, isDisabled, onOpenChange, ref }: ColorPickerProps) {
+export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets, className, isDisabled, size = "md", variant = "default", onOpenChange, ref }: ColorPickerProps) {
   const t = useKitMessages();
   const parsed = parseColor(value).toFormat("hsb");
   const [channels, setChannels] = useState(parsed);
@@ -64,26 +69,26 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
             ref={ref}
             aria-label={ariaLabel}
             disabled={isDisabled}
-            variant="outline"
-            size="icon"
-            className={cn("overflow-hidden rounded-control p-0", className)}
+            variant={variant === "ghost" ? "ghost" : "outline"}
+            size={size === "sm" || size === "compact" ? "icon-sm" : size === "lg" ? "icon-lg" : "icon"}
+            className={cn(controlVariants({ size, variant }), "overflow-hidden p-0", className)}
           >
             <ColorSwatch aria-hidden className="size-full" />
           </Button>
-          <Popover aria-label={ariaLabel} className="w-64">
-            <div className="space-y-3">
+          <Popover aria-label={ariaLabel} size="xs">
+            <div className="flex flex-col gap-3">
               <ColorArea
                 aria-label={t("Saturation and brightness")}
                 colorSpace="hsb"
                 xChannel="saturation"
                 yChannel="brightness"
-                className="relative h-40 w-full touch-none rounded-control border border-input"
+                className="relative h-(--size-step-40) w-full touch-none rounded-control border border-input"
               >
                 <ColorThumb className={thumbStyles} />
               </ColorArea>
               <ColorSlider colorSpace="hsb" channel="hue" className="flex flex-col gap-2">
                 <Label>{t("Hue")}</Label>
-                <SliderTrack className="relative h-4 w-full rounded-pill border border-input">
+                <SliderTrack className="relative h-(--size-step-4) w-full rounded-pill border border-input">
                   <ColorThumb className={cn(thumbStyles, "top-1/2")} />
                 </SliderTrack>
               </ColorSlider>
@@ -98,7 +103,7 @@ export function ColorPicker({ value, onChange, "aria-label": ariaLabel, presets,
                       key={preset}
                       color={preset}
                       aria-label={t("Use {color}", { color: preset })}
-                      className="size-6 cursor-pointer rounded-control border border-input p-0.5 outline-none selected:border-ring selected:ring-2 selected:ring-ring/35 focus-visible:ring-3 focus-visible:ring-ring/35"
+                      className="size-(--size-step-6) cursor-pointer rounded-control border border-input p-0.5 outline-none selected:border-ring selected:ring-2 selected:ring-ring/35 focus-visible:ring-3 focus-visible:ring-ring/35"
                     >
                       <ColorSwatch className="size-full rounded-control" />
                     </ColorSwatchPickerItem>

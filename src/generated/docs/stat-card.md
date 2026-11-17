@@ -22,6 +22,10 @@ of cards lines up; for a pressable whole card use `Card variant="interactive"`.
 - Long prose or lists — StatCard is for one number.
 - Primary page actions — use Button, not StatCardAction.
 
+## Keyboard
+
+- The metric card itself is not a focus stop. Tab reaches StatCardAction when present; Enter or Space activates its button, and Enter follows its link.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -33,11 +37,13 @@ of cards lines up; for a pressable whole card use `Card variant="interactive"`.
 | `icon` | `ComponentType<{ className?: string; "aria-hidden"?: boolean; }>` |  | Optional leading icon next to the label. |
 | `valueClassName` | `string` |  | Extra classes on the value (e.g. `text-success`). |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Metrics row
+
+Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.
 
 ```tsx
 <StatCard label="Pipeline" value="$128k" detail="12 open" />
@@ -45,6 +51,8 @@ of cards lines up; for a pressable whole card use `Card variant="interactive"`.
 ```
 
 ### Aligned footer actions
+
+Shows aligned footer actions with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.
 
 ```tsx
 <StatCard
@@ -57,19 +65,19 @@ of cards lines up; for a pressable whole card use `Card variant="interactive"`.
 
 ## Tokens
 
-- `--card` — shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--radius-card` — Cards and panels. (0.5rem)
 - `--shadow-card` — Card elevation. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark none)
 
 ## Related
 
 - [Card](/design/components/card.md)
-- PageSummary (not in the Kit yet)
+- [PageSummary](/design/components/page-summary.md)
 - [Badge](/design/components/badge.md)
 - [Button](/design/components/button.md)
-- StatCardAction (not in the Kit yet)
+- [StatCardAction](/design/components/stat-card-action.md)
 
 ## Agent readiness
 
@@ -153,7 +161,7 @@ of cards lines up; for a pressable whole card use `Card variant="interactive"`.
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -175,8 +183,8 @@ of cards lines up; for a pressable whole card use `Card variant="interactive"`.
 
 ## Candidates
 
-- `stat-card/metrics-row#pipeline` — Metrics row
-- `stat-card/metrics-row#won-mtd` — Metrics row
+- `stat-card/metrics-row#pipeline` — Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.
+- `stat-card/metrics-row#won-mtd` — Shows metrics row with StatCard. Use it for pageSummary metrics, dashboard KPI strips, report headlines.
 
 ## Unsupported props
 

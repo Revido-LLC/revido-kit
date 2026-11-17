@@ -38,7 +38,8 @@ export const { meta, examples } = defineExamples(
     playgroundCode: ({ kind, value }) => valueCode(kind, value),
   },
   [
-    { name: "Plain facts and property icon", render: () => <ExampleMatrix label="PropertyValue property visuals" rows={["Plain", "Icon"] as const} columns={["Value"] as const}
+    { name: "Plain facts and property icon",
+    description: "Shows plain facts and property icon with PropertyValue. Use it for computed values and facts in a record rail.", render: () => <ExampleMatrix label="PropertyValue property visuals" rows={["Plain", "Icon"] as const} columns={["Value"] as const}
       renderCell={(visual) => visual === "Plain" ? <PropertyValue>12.5 SP</PropertyValue> : <PropertyValue icon={<Icon as={Clock} tone="tertiary" />}>2h 30m</PropertyValue>} />, code: `import { Clock } from "lucide-react";
 ${VALUE_IMPORT}
 export default function Example() {
@@ -47,7 +48,8 @@ export default function Example() {
     <PropertyValue icon={<Icon as={Clock} tone="tertiary" />}>2h 30m</PropertyValue>
   </>;
 }` },
-    { name: "Every value visual", render: () => <ExampleMatrix label="PropertyValue leading visuals" rows={KINDS.filter((kind) => kind !== "plain")} columns={["Value"] as const}
+    { name: "Every value visual",
+    description: "Shows every value visual with PropertyValue. Use it for computed values and facts in a record rail.", render: () => <ExampleMatrix label="PropertyValue leading visuals" rows={KINDS.filter((kind) => kind !== "plain")} columns={["Value"] as const}
       renderCell={(kind) => <PropertyValue leading={VISUALS[kind].leading}>{VISUALS[kind].label}</PropertyValue>} />, code: `import { Clock } from "lucide-react";
 ${VALUE_IMPORT}
 export default function Example() {
@@ -60,12 +62,14 @@ export default function Example() {
     <PropertyValue leading={{ kind: "icon", icon: <Icon as={Clock} tone="tertiary" /> }}>2h 30m</PropertyValue>
   </>;
 }` },
-    { name: "Leading precedence", render: () => <PropertyValue icon={<Icon as={Clock} />} leading={{ kind: "status", category: "done" }}>Done</PropertyValue>, code: `import { Clock } from "lucide-react";
+    { name: "Leading precedence",
+    description: "Shows leading precedence with PropertyValue. Use it for computed values and facts in a record rail.", render: () => <PropertyValue icon={<Icon as={Clock} />} leading={{ kind: "status", category: "done" }}>Done</PropertyValue>, code: `import { Clock } from "lucide-react";
 ${VALUE_IMPORT}
 export default function Example() {
   return <PropertyValue icon={<Icon as={Clock} />} leading={{ kind: "status", category: "done" }}>Done</PropertyValue>;
 }` },
-    { name: "No value yet", render: () => <PropertyValue>—</PropertyValue>, code: `import { PropertyValue } from "@revido-llc/kit";
+    { name: "No value yet",
+    description: "Shows no value yet with PropertyValue. Use it for computed values and facts in a record rail.", render: () => <PropertyValue>—</PropertyValue>, code: `import { PropertyValue } from "@revido-llc/kit";
 const actual: number | null = null;
 export default function Example() {
   return <PropertyValue>{actual ?? "—"}</PropertyValue>;

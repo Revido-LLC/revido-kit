@@ -5,6 +5,7 @@ import { useId, type ButtonHTMLAttributes, type Ref } from "react";
 import { mergeProps, useButton, useObjectRef, type AriaButtonOptions, type PressEvent } from "react-aria";
 import { Link as AriaLink } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { controlHeight, controlIconSize } from "../../lib/control-styles";
 import { Slot } from "../../lib/slot";
 import { Spinner } from "../spinner/spinner";
 import { Tooltip } from "../tooltip/tooltip";
@@ -19,29 +20,31 @@ export const buttonVariants = cva(
     "transition-[background-color,border-color,color,box-shadow] duration-(--duration-fast) ease-standard",
     "outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     "cursor-pointer select-none",
   ],
   {
     variants: {
+      /** Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions. */
       variant: {
         primary: "bg-primary text-primary-foreground hover:bg-primary-hover pressed:bg-primary-hover pressed:brightness-90",
         secondary: "bg-secondary text-secondary-foreground hover:bg-background-active",
-        outline: "border border-input bg-background-raised text-foreground hover:bg-background-hover pressed:bg-background-active",
+        outline: "border border-input bg-background-control text-foreground hover:bg-background-hover pressed:bg-background-active",
         ghost: "text-foreground hover:bg-background-hover pressed:bg-background-active",
         quiet: "text-foreground-tertiary hover:bg-background-hover hover:text-foreground pressed:bg-background-active",
         danger: "bg-destructive-subtle text-destructive hover:bg-destructive/20",
         link: "h-auto rounded-none px-0 text-primary-text underline-offset-4 hover:underline",
       },
+      /** Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. */
       size: {
-        xs: "h-6 px-2.5 text-xs",
-        sm: "h-control-compact px-3 text-xs",
-        md: "h-control px-3.5 text-body",
-        lg: "h-9 px-4 text-sm",
-        "icon-xs": "size-6",
-        "icon-sm": "size-control-compact",
-        icon: "size-control",
-        "icon-lg": "size-9",
+        xs: "h-(--size-step-6) px-2.5 text-xs",
+        sm: `${controlHeight.sm} px-3 text-xs ${controlIconSize.sm}`,
+        md: `${controlHeight.md} px-3.5 text-body ${controlIconSize.md}`,
+        lg: `${controlHeight.lg} px-4 text-sm ${controlIconSize.lg}`,
+        "icon-xs": "size-(--size-step-6)",
+        "icon-sm": "size-control-height-sm",
+        icon: "size-control-height-md",
+        "icon-lg": "size-control-height-lg",
       },
     },
     compoundVariants: [
@@ -61,7 +64,7 @@ type ButtonVariant = NonNullable<VariantProps<typeof buttonVariants>["variant"]>
 const EXPLAINED_DISABLED_HOVER: Record<ButtonVariant, string> = {
   primary: "aria-disabled:hover:bg-primary",
   secondary: "aria-disabled:hover:bg-secondary",
-  outline: "aria-disabled:hover:bg-background-raised",
+  outline: "aria-disabled:hover:bg-background-control",
   ghost: "aria-disabled:hover:bg-transparent",
   quiet: "aria-disabled:hover:bg-transparent aria-disabled:hover:text-foreground-tertiary",
   danger: "aria-disabled:hover:bg-destructive-subtle",
@@ -111,7 +114,7 @@ export interface ButtonProps extends NativeButtonProps, VariantProps<typeof butt
  * touch users can learn why an action is unavailable, instead of a dead native `disabled` button.
  * It then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:
  * wrap it (for example in a `<span className="inline-flex">`) where a parent styles or counts its direct
- * children (`:last-child`, `divide-*`, `space-x-*`) or expects a single child element.
+ * children (`:last-child`, `divide-*`, sibling spacing selectors) or expects a single child element.
  *
  * Renders a native `<button>` driven by React Aria's `useButton`, with DOM
  * props merged in. That keeps it usable both inside React Aria triggers
@@ -209,7 +212,10 @@ export function Button({
     >
       {loading ? (
         <>
-          <Spinner size="sm" label="" className="absolute" />
+          <Spinner size="sm" label="" className={
+            // position-exception: loading spinner overlays the reserved button label
+            "absolute"
+          } />
           {/* Keeps the label's width while hidden, so the button doesn't jump. */}
           <span className="invisible contents">{children}</span>
         </>

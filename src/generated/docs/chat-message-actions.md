@@ -31,22 +31,24 @@ Bubble action toolbar. Put in ChatBubble.actions; touch long-press opens the sam
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `items` | `readonly ChatMessageAction[]` | `[]` | Consumer menu items: copy, edit, delete, forward, info, etc. |
-| `moreLabel` | `string` |  |  |
+| `moreLabel` | `string` |  | Text for the more control in the chat message actions; customize it for the surrounding action. |
 | `onEditShortcut` | `(() => void)` |  | Opt in to E on the focused bubble; connect to the same consumer edit action. |
-| `onReact` | `(() => void)` |  |  |
-| `onReply` | `(() => void)` |  |  |
-| `reactDisabled` | `boolean` |  |  |
-| `reactDisabledReason` | `string` |  |  |
-| `reactLabel` | `string` |  |  |
-| `replyDisabled` | `boolean` |  |  |
-| `replyDisabledReason` | `string` |  |  |
-| `replyLabel` | `string` |  |  |
+| `onReact` | `(() => void)` |  | Handle react from the chat message actions; provide it when the application needs to respond to that interaction. |
+| `onReply` | `(() => void)` |  | Handle reply from the chat message actions; provide it when the application needs to respond to that interaction. |
+| `reactDisabled` | `boolean` |  | Disable the react action in the chat message actions; use when that action is unavailable. |
+| `reactDisabledReason` | `string` |  | Explanation of the react Disabled state; provide it when users need to know why the action is unavailable. |
+| `reactLabel` | `string` |  | Text for the react control in the chat message actions; customize it for the surrounding action. |
+| `replyDisabled` | `boolean` |  | Disable the reply action in the chat message actions; use when that action is unavailable. |
+| `replyDisabledReason` | `string` |  | Explanation of the reply Disabled state; provide it when users need to know why the action is unavailable. |
+| `replyLabel` | `string` |  | Text for the reply control in the chat message actions; customize it for the surrounding action. |
 | `replyShortcut` | `boolean` |  | Opt in to R on the focused bubble. Never intercepts nested controls/editors. |
-| `className` | `string` |  | Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Message actions
+
+Shows message actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow.
 
 ```tsx
 <ChatBubble messageId="m1" sender="Jan" direction="in" time="17:57" text="See you tomorrow" actions={<ChatMessageActions onReact={openPicker} onReply={reply} replyShortcut onEditShortcut={edit} items={[{ id: "copy", label: "Copy", onPress: copy }]} />} />
@@ -54,13 +56,15 @@ Bubble action toolbar. Put in ChatBubble.actions; touch long-press opens the sam
 
 ### Disabled actions
 
+Shows disabled actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow.
+
 ```tsx
 <ChatMessageActions onReply={reply} replyDisabled replyDisabledReason="Conversation is archived" />
 ```
 
 ## Related
 
-- ChatBubble (not in the Kit yet)
+- [ChatBubble](/design/components/chat-bubble.md)
 - [ChatReactionPicker](/design/components/chat-reaction-picker.md)
 - [ChatReplyPreview](/design/components/chat-reply-preview.md)
 - [Menu](/design/components/menu.md)
@@ -78,16 +82,20 @@ Bubble action toolbar. Put in ChatBubble.actions; touch long-press opens the sam
   "type": "object",
   "properties": {
     "reactDisabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Disable the react action in the chat message actions; use when that action is unavailable."
     },
     "reactDisabledReason": {
-      "type": "string"
+      "type": "string",
+      "description": "Explanation of the react Disabled state; provide it when users need to know why the action is unavailable."
     },
     "replyDisabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Disable the reply action in the chat message actions; use when that action is unavailable."
     },
     "replyDisabledReason": {
-      "type": "string"
+      "type": "string",
+      "description": "Explanation of the reply Disabled state; provide it when users need to know why the action is unavailable."
     },
     "items": {
       "type": "array",
@@ -294,17 +302,20 @@ Bubble action toolbar. Put in ChatBubble.actions; touch long-press opens the sam
       "description": "Opt in to R on the focused bubble. Never intercepts nested controls/editors."
     },
     "reactLabel": {
-      "type": "string"
+      "type": "string",
+      "description": "Text for the react control in the chat message actions; customize it for the surrounding action."
     },
     "replyLabel": {
-      "type": "string"
+      "type": "string",
+      "description": "Text for the reply control in the chat message actions; customize it for the surrounding action."
     },
     "moreLabel": {
-      "type": "string"
+      "type": "string",
+      "description": "Text for the more control in the chat message actions; customize it for the surrounding action."
     },
     "className": {
       "type": "string",
-      "description": "Placement only (margin, width, position, flex/grid placement). Use the component's props for colour, type, spacing, size and shape."
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -348,7 +359,7 @@ Bubble action toolbar. Put in ChatBubble.actions; touch long-press opens the sam
 
 ## Candidates
 
-- `chat-message-actions/message-actions` — Message actions (documented: Prop actions is not a literal or binding.)
+- `chat-message-actions/message-actions` — Shows message actions with ChatMessageActions. Use it to place in ChatBubble.actions; the bubble owns absolute positioning without reflow. (documented: Prop actions is not a literal or binding.)
 
 ## Unsupported props
 

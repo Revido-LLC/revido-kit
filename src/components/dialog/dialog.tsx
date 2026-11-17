@@ -23,7 +23,8 @@ import {
   type HeadingProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
-import { shouldCloseModalOnInteractOutside } from "../../lib/overlay";
+import { surfaceTier } from "../../lib/surface-styles";
+import { ModalPortalContext, shouldCloseModalOnInteractOutside } from "../../lib/overlay";
 import { Button, type ButtonProps } from "../button/button";
 
 /* ------------------------------------------------------------------------- */
@@ -72,10 +73,10 @@ export function DialogTrigger(props: DialogTriggerProps) {
 /* ------------------------------------------------------------------------- */
 
 const SIZES = {
-  sm: "max-w-100",
-  md: "max-w-130",
-  lg: "max-w-160",
-  xl: "max-w-200",
+  sm: "max-w-(--dialog-width-sm)",
+  md: "max-w-(--dialog-width-md)",
+  lg: "max-w-(--dialog-width-lg)",
+  xl: "max-w-(--dialog-width-xl)",
   /** Near-fullscreen (padded by the overlay). Used by ERP DetailDrawer expand. */
   full: "max-w-none h-full",
 } as const;
@@ -83,13 +84,12 @@ const SIZES = {
 export type DialogSize = keyof typeof SIZES;
 
 export interface DialogProps {
+  /** Content rendered inside the dialog; provide it when composing its body or slots. */
   children?: ReactNode | ((opts: DialogRenderProps) => ReactNode);
   /** Max width: sm 400 · md 520 (default) · lg 640 · xl 800 · full (viewport minus overlay padding). */
   size?: DialogSize;
   /** `center` (default) or `top` (15vh from the top — command palettes, search). */
   placement?: "center" | "top";
-  /** Layer tier. lightbox sits above dialogs/drawers; confirmation remains above it. */
-  layer?: "dialog" | "lightbox" | "confirmation";
   /** ARIA role. AlertDialog passes `alertdialog`. */
   role?: "dialog" | "alertdialog";
   /** Close when the backdrop is clicked. Default true. */
@@ -98,7 +98,9 @@ export interface DialogProps {
   isKeyboardDismissDisabled?: boolean;
   /** Controlled open state (only when not inside a `DialogTrigger`). */
   isOpen?: boolean;
+  /** Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes. */
   defaultOpen?: boolean;
+  /** Receive open changes from the dialog; use it to synchronize controlled state. */
   onOpenChange?: (isOpen: boolean) => void;
   /** Accessible name when the dialog has no `DialogTitle`. */
   "aria-label"?: string;
@@ -123,7 +125,6 @@ export function Dialog({
   children,
   size = "md",
   placement = "center",
-  layer = "dialog",
   role = "dialog",
   isDismissable = true,
   isKeyboardDismissDisabled,
@@ -135,6 +136,7 @@ export function Dialog({
   "aria-label": ariaLabel,
 }: DialogProps) {
   const { describedBy, value } = useDescriptionWiring();
+  const [portalHost, setPortalHost] = useState<Element | null>(null);
   return (
     <ModalOverlay
       isOpen={isOpen}
@@ -146,7 +148,9 @@ export function Dialog({
       data-slot="dialog-overlay"
       className={cn(
         "pointer-events-auto fixed inset-0 flex justify-center overflow-y-auto bg-overlay p-4",
-        layer === "confirmation" ? "z-confirmation" : layer === "lightbox" ? "z-lightbox" : "z-dialog",
+        // Every modal root (Dialog, Sheet overlay, Peek, non-modal Sheet panel) shares the modal layer, so the one
+        // opened later — later in the DOM — paints on top: a dialog opened from a drawer always covers that drawer.
+        "z-modal",
         placement === "top" ? "items-start pt-[15vh]" : "items-center",
         // The enter animation is unconditional and there is no exit animation. React Aria keeps a closing overlay
         // mounted until the animations running at close finish; a `data-entering`-keyed animation is cancelled when
@@ -157,13 +161,15 @@ export function Dialog({
       )}
     >
       <Modal
+        ref={setPortalHost}
         className={cn(
-          "pointer-events-auto flex max-h-full w-full outline-none",
+          "pointer-events-auto relative z-modal flex max-h-full w-full outline-none",
           SIZES[size],
           "animate-in fade-in-0 zoom-in-95",
           "duration-(--duration-base) ease-emphasized motion-reduce:animate-none",
         )}
       >
+        <ModalPortalContext.Provider value={portalHost}>
         <DescriptionContext.Provider value={value}>
           <AriaDialog
             role={role}
@@ -172,14 +178,15 @@ export function Dialog({
             data-slot="dialog"
             data-size={size}
             className={cn(
-              "relative flex min-h-0 w-full flex-col overflow-hidden rounded-dialog border border-border",
-              "pointer-events-auto bg-popover text-body text-popover-foreground shadow-dialog outline-none",
+              "relative flex min-h-0 self-stretch flex-col justify-between overflow-hidden rounded-dialog border border-border",
+              `pointer-events-auto ${surfaceTier.overlay} text-body text-popover-foreground shadow-dialog outline-none`,
               className,
             )}
           >
             {children}
           </AriaDialog>
         </DescriptionContext.Provider>
+        </ModalPortalContext.Provider>
       </Modal>
     </ModalOverlay>
   );

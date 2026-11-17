@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "range-calendar",
+  "type": "registry:ui",
+  "title": "RangeCalendar",
+  "description": "Calendar for picking a start and end date: cobalt caps at the ends joined\nby a soft cobalt band (previewed while you hover after the first click).",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "date-picker",
+    "date-range-picker"
+  ],
+  "files": [
+    {
+      "path": "components/range-calendar.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/range-calendar\nimport { RangeCalendar } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RangeCalendar aria-label=\"Reporting period\" visibleMonths={2} presets value={range} onChange={setRange} />\n    // Your own (translated) presets:\n    <RangeCalendar presets={[{ label: \"Deze week\", range: (t) => ({ start: startOfWeek(t, \"nl-NL\"), end: t }) }]} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/range-calendar",
+    "import": "import { RangeCalendar } from \"@revido-llc/kit\";"
+  }
+}

@@ -41,7 +41,7 @@ describe("Avatar", () => {
     render(<Avatar name="Ada Lovelace" size="md" />);
     const avatar = screen.getByRole("img", { name: "Ada Lovelace" });
     expect(avatar.getAttribute("data-size")).toBe("md");
-    expect(avatar.className).toContain("size-6");
+    expect(avatar.className).toContain("size-(--size-step-6)");
     expect(avatar.className).toContain("rounded-pill");
     expect(screen.getByText("AL").getAttribute("data-slot")).toBe("avatar-fallback");
   });
@@ -55,13 +55,13 @@ describe("Avatar", () => {
 
   it("defaults to 32px like the old shadcn Avatar and lets className resize it", () => {
     const { container } = render(
-      <Avatar className="h-12 w-12">
+      <Avatar className="h-(--size-step-12) w-(--size-step-12)">
         <AvatarFallback>LG</AvatarFallback>
       </Avatar>,
     );
     const avatar = container.querySelector('[data-slot="avatar"]')!;
-    expect(avatar.className).toContain("size-8");
-    expect(avatar.className).toContain("h-12");
+    expect(avatar.className).toContain("size-(--size-step-8)");
+    expect(avatar.className).toContain("h-(--size-step-12)");
   });
 
   it("swaps the fallback for the image once it loads (compound API)", () => {

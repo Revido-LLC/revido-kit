@@ -164,7 +164,7 @@ describe("Editor", () => {
       await waitFor(() => expect(row).toHaveAccessibleDescription(hint));
       if (shortcut) {
         expect(row.querySelector("kbd")).toHaveTextContent(shortcut);
-        expect(row.querySelector("kbd")).toHaveClass("ml-auto");
+        expect(row.querySelector("kbd")).toBeVisible();
       } else expect(row.querySelector("kbd")).toBeNull();
     }
   });
@@ -179,6 +179,7 @@ describe("Editor", () => {
     ).toBeInTheDocument();
     expect(task.querySelector("kbd")).toHaveTextContent("[]");
     expect(screen.queryByRole("group", { name: "Basic blocks" })).toBeNull();
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Doc" }), { key: "ArrowDown" });
     fireEvent.keyDown(screen.getByRole("textbox", { name: "Doc" }), {
       key: "Enter",
     });
@@ -220,6 +221,7 @@ describe("Editor", () => {
         name: "Meeting notes",
       })
     ).toBe(row);
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Doc" }), { key: "ArrowDown" });
     fireEvent.keyDown(screen.getByRole("textbox", { name: "Doc" }), {
       key: "Enter",
     });
@@ -243,18 +245,12 @@ describe("Editor", () => {
     await screen.findByRole("option", { name: "Text" });
     const textbox = screen.getByRole("textbox", { name: "Doc" });
     fireEvent.keyDown(textbox, { key: "ArrowUp" });
-    expect(screen.getByRole("option", { name: "Video" })).toHaveAttribute(
-      "aria-selected",
-      "true"
-    );
+    expect(screen.getByRole("option", { name: "Video" })).toHaveClass("bg-background-hover");
     expect(
       document.getElementById(textbox.getAttribute("aria-activedescendant")!)
     ).toBe(screen.getByRole("option", { name: "Video" }));
     fireEvent.keyDown(textbox, { key: "ArrowDown" });
-    expect(screen.getByRole("option", { name: "Text" })).toHaveAttribute(
-      "aria-selected",
-      "true"
-    );
+    expect(screen.getByRole("option", { name: "Text" })).toHaveClass("bg-background-hover");
     expect(textbox).toHaveFocus();
   });
   it("gives consumer commands default chrome and keeps section ordering in sync with arrow keys", async () => {
@@ -287,9 +283,9 @@ describe("Editor", () => {
     ).toBe(row);
     expect(row.querySelector("kbd")).toBeNull();
     const textbox = screen.getByRole("textbox", { name: "Doc" });
-    for (let index = 0; index < 4; index++)
+    for (let index = 0; index < 5; index++)
       fireEvent.keyDown(textbox, { key: "ArrowDown" });
-    expect(row).toHaveAttribute("aria-selected", "true");
+    expect(row).toHaveClass("bg-background-hover");
     fireEvent.keyDown(textbox, { key: "Enter" });
     expect(run).toHaveBeenCalledOnce();
   });
@@ -317,6 +313,8 @@ describe("Editor", () => {
       key: "Enter",
     });
     expect(onSubmit).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Comment" }), { key: "ArrowDown" });
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Comment" }), { key: "Enter" });
     await waitFor(() =>
       expect(onChange).toHaveBeenLastCalledWith(
         expect.objectContaining({ markdown: "hi @[Ana](user:u1)" })
@@ -354,7 +352,7 @@ describe("Editor", () => {
     expect(screen.getByText("b")).toBeInTheDocument();
     expect(onChange).not.toHaveBeenCalled();
   });
-  it("JSON value takes precedence and controlled changes never echo", () => {
+  it("JSON value takes precedence and controlled changes never echo", async () => {
     const onChange = vi.fn();
     const { rerender } = render(
       <Editor
@@ -372,7 +370,9 @@ describe("Editor", () => {
         onChange={onChange}
       />
     );
-    expect(screen.getByText("updated")).toBeInTheDocument();
+    // A new value is applied just after React commits (reference chips render
+    // with flushSync, which React refuses during a commit).
+    expect(await screen.findByText("updated")).toBeInTheDocument();
     expect(onChange).not.toHaveBeenCalled();
   });
   it("loads emphasized inline code into a valid engine document without losing marks", () => {
@@ -391,10 +391,7 @@ describe("Editor", () => {
     fireEvent.keyDown(screen.getByRole("textbox", { name: "Doc" }), {
       key: "ArrowDown",
     });
-    expect(screen.getByRole("option", { name: "Heading 2" })).toHaveAttribute(
-      "aria-selected",
-      "true"
-    );
+    expect(screen.getByRole("option", { name: "Heading 1" })).toHaveClass("bg-background-hover");
     fireEvent.keyDown(screen.getByRole("textbox", { name: "Doc" }), {
       key: "Escape",
     });
@@ -565,17 +562,15 @@ describe("Editor", () => {
     );
     typeInEditor("/hea");
     await screen.findByRole("option", { name: "Heading 1" });
-    expect(screen.getByRole("dialog", { name: "Record" })).not.toContainElement(
-      document.querySelector('[data-slot="editor-suggestion-anchor"]')
+    expect(screen.getByRole("dialog", { name: "Record" })).toContainElement(
+      document.querySelector('[data-slot="editor-suggestion-menu"]')
     );
     await waitFor(() =>
       expect(screen.getByRole("textbox", { name: "Doc" })).toHaveFocus()
     );
     fireEvent.keyDown(document.activeElement!, { key: "ArrowDown" });
-    expect(screen.getByRole("option", { name: "Heading 2" })).toHaveAttribute(
-      "aria-selected",
-      "true"
-    );
+    fireEvent.keyDown(document.activeElement!, { key: "ArrowDown" });
+    expect(screen.getByRole("option", { name: "Heading 2" })).toHaveClass("bg-background-hover");
     fireEvent.keyDown(document.activeElement!, { key: "Enter" });
     typeInEditor("Title");
     expect(onChange).toHaveBeenLastCalledWith(
@@ -596,6 +591,8 @@ describe("Editor", () => {
     });
     typeInEditor(" /hea");
     await screen.findByRole("option", { name: "Heading 1" });
+    expect(textbox).not.toHaveAttribute("aria-activedescendant");
+    fireEvent.keyDown(textbox, { key: "ArrowDown" });
     await waitFor(() =>
       expect(
         document.getElementById(

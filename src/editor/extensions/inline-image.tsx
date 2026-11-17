@@ -41,7 +41,7 @@ function InlineImageView({
       contentEditable={false}
       data-slot="editor-image"
       className={cn(
-        "relative my-2 inline-flex max-w-full flex-col gap-1 rounded-card align-middle",
+        "relative inline-flex max-w-full flex-col gap-1 rounded-card align-middle",
         selected && "ring-3 ring-ring/35"
       )}
       style={node.attrs.width ? { width: Number(node.attrs.width) } : undefined}
@@ -86,7 +86,7 @@ function InlineImageView({
           aria-valuenow={width}
           aria-valuetext={t("{width} pixels", { width })}
           tabIndex={0}
-          className="flex size-6 touch-none cursor-col-resize items-center justify-center rounded-control border border-border bg-background-raised text-xs text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35"
+          className="flex size-(--size-step-6) touch-none cursor-col-resize items-center justify-center rounded-control border border-border bg-background-raised text-xs text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35"
           onKeyDown={(event) => {
             const next =
               event.key === "ArrowRight"

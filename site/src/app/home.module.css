@@ -8,9 +8,6 @@
   .metrics { grid-template-columns:1fr; }
 }
 .appPreview { background:var(--background); color:var(--foreground); border-color:var(--border); }
-:global(.dark) .appPreview :global(.sidebar), :global(.dark) .appPreview :global(.app-bar) { border-color:var(--border); color:var(--foreground-secondary); }
-:global(.dark) .appPreview :global(.app-brand) { color:var(--foreground); }
-:global(.dark) .appPreview :global(.side-item.active) { background:var(--primary-subtle); color:var(--primary-text); }
-.mobile :global(.sidebar) { display:none; }
+.mobile [data-slot="sidebar"] { display:none; }
 .mobile .metrics { grid-template-columns:1fr; }
 

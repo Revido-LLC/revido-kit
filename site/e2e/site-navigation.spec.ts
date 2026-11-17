@@ -22,6 +22,8 @@ test('mobile navigation opens, follows a link, and closes',async({page})=>{
   const toggle=page.getByRole('button',{name:'Open navigation'});
   await expect(toggle).toHaveAttribute('aria-expanded','false');
   await toggle.click();
+  // The dropdown is a Kit Popover, not a hand-rolled hidden <nav>.
+  await expect(page.locator('[data-slot="popover"]')).toBeVisible();
   const nav=page.getByRole('navigation',{name:'Mobile navigation'});
   await expect(nav).toBeVisible();
   await nav.getByRole('link',{name:'Examples'}).click();

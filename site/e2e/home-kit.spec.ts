@@ -77,3 +77,12 @@ test('composer controls retain Kit form and action styling', async ({page})=>{
   await expect(button).toHaveCSS('border-radius','9999px');
   await expect(button).toBeEnabled();
 });
+
+test('the curated example uses Kit navigation instead of hand-rolled rows', async ({page})=>{
+  await page.goto('/');
+  const sidebar=page.locator('.app-preview [data-slot="sidebar"]');
+  await expect(sidebar).toBeVisible();
+  await expect(sidebar.getByRole('button',{name:'Projects'})).toHaveAttribute('data-active','true');
+  // No hand-built active-state divs remain in the preview chrome.
+  await expect(page.locator('.app-preview .side-item')).toHaveCount(0);
+});

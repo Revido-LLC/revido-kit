@@ -15032,53 +15032,47 @@
       "properties": {
         "length": {
           "type": "number",
-          "description": "Number of boxes. Default `6`.",
+          "description": "Number of boxes. Default 6.",
           "default": 6
         },
         "groupSize": {
           "type": "number",
-          "description": "Visual groups, e.g. `3` renders `123 456` with a gap between the groups. Off by default."
-        },
-        "characters": {
-          "type": "string",
-          "enum": [
-            "digits",
-            "alphanumeric"
-          ],
-          "description": "`digits` (default, numeric keypad) or `alphanumeric` (letters are upper-cased).",
-          "default": "digits"
+          "description": "Boxes per visual group (3: `123 456`)."
         },
         "value": {
           "type": "string",
-          "description": "Controlled code: the entered characters, without gaps, at most `length` long."
+          "description": "Controlled code."
         },
         "defaultValue": {
           "type": "string",
-          "description": "Uncontrolled initial code.",
+          "description": "Initial code.",
           "default": ""
         },
         "label": {
           "x-kit": "node",
-          "description": "Visible label for the group. Without one, pass `aria-label`."
+          "description": "Group label."
         },
         "description": {
           "x-kit": "node",
-          "description": "One short sentence of help under the boxes."
+          "description": "Help text."
         },
         "errorMessage": {
           "x-kit": "node",
-          "description": "Shown (and announced) while `isInvalid`."
+          "description": "Shown while invalid."
         },
         "isInvalid": {
           "type": "boolean",
+          "description": "Error state.",
           "default": false
         },
         "isDisabled": {
           "type": "boolean",
+          "description": "Disable every box.",
           "default": false
         },
         "isRequired": {
           "type": "boolean",
+          "description": "Mark as required.",
           "default": false
         },
         "autoFocus": {
@@ -15088,7 +15082,7 @@
         },
         "name": {
           "type": "string",
-          "description": "Form field name: one hidden input carries the whole code."
+          "description": "Hidden input with the whole code."
         },
         "size": {
           "type": "string",
@@ -15097,7 +15091,7 @@
             "md",
             "lg"
           ],
-          "description": "Box size on the shared control-height scale.",
+          "description": "Box size.",
           "default": "md"
         },
         "variant": {
@@ -15107,7 +15101,7 @@
             "subtle",
             "ghost"
           ],
-          "description": "Visual treatment for the boxes; choose the variant that matches its context and emphasis.",
+          "description": "Box surface.",
           "default": "default"
         },
         "className": {
@@ -15120,7 +15114,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "Segmented one-time-code input for 2FA / TOTP and verification codes: one box per digit, auto-advance, paste and autofill fill every box."
+      "description": "Segmented 2FA / TOTP code input, one box per digit."
     },
     "Option": {
       "type": "object",

@@ -18507,34 +18507,28 @@
       "component": "OneTimeCodeField",
       "category": "forms",
       "status": "beta",
-      "description": "Segmented one-time-code input for 2FA / TOTP and verification codes: one box per digit, auto-advance, paste and autofill fill every box.",
-      "docs": "A segmented one-time-code input: one box per character for 2FA / TOTP,\nemail or SMS verification codes. Typing advances, Backspace on an empty box\ngoes back, ← / → move, and pasting or autofilling a full code anywhere fills\nevery box. `onComplete` fires when the last box is filled, so a sign-in step\ncan submit without a button press.\n\nUse for short fixed-length codes (4–8 characters). Not for passwords, PINs\nthat must stay hidden, or variable-length references (use TextField).",
+      "description": "Segmented 2FA / TOTP code input, one box per digit.",
+      "docs": "A segmented one-time-code input: one box per digit for 2FA / TOTP,\nemail or SMS verification codes. Typing advances, Backspace on an empty box\ngoes back, ← / → move, and pasting or autofilling a full code anywhere fills\nevery box. `onComplete` fires when the last box is filled, so a sign-in step\ncan submit without a button press.\n\nUse for short fixed-length numeric codes (4–8 digits). Not for passwords,\nPINs that must stay hidden, or variable-length references (use TextField).",
       "whenToUse": [
-        "Two-factor sign-in with an authenticator app (6-digit TOTP).",
-        "Email or SMS verification codes of a fixed length."
+        "2FA and verification codes."
       ],
       "whenNotToUse": [
-        "Passwords or PINs that must be masked — use a password TextField.",
-        "Variable-length references, IDs or vouchers — use TextField."
+        "Passwords or variable-length IDs — use TextField."
       ],
       "keyboard": [
-        "0–9 — fill the box and move to the next",
-        "Backspace — clear the box; on an empty box, go back and clear the previous one",
-        "← / → — move between boxes",
-        "Home / End — first box / first empty box",
-        "⌘V / Ctrl+V — paste a whole code into every box"
+        "0–9 — fill and advance",
+        "Backspace — clear, or go back",
+        "← / → — move",
+        "Paste — fill every box"
       ],
       "tokens": [
-        "background-control",
         "input",
         "ring",
-        "destructive",
         "radius-control",
         "size-control"
       ],
       "related": [
-        "TextField",
-        "NumberField"
+        "TextField"
       ],
       "subcomponents": [],
       "controls": {
@@ -18578,23 +18572,18 @@
       "examples": [
         {
           "name": "Sizes",
-          "description": "The three control heights; boxes stay square and the digit scales with them.",
+          "description": "Square boxes per size.",
           "code": "<OneTimeCodeField aria-label=\"Code\" size=\"lg\" groupSize={3} />"
         },
         {
           "name": "States",
-          "description": "Disabled while a code is being checked; invalid with an announced error after a wrong code.",
+          "description": "Disabled and invalid.",
           "code": "<OneTimeCodeField label=\"Code\" isInvalid errorMessage=\"That code didn't work.\" />"
         },
         {
           "name": "Two-factor sign-in",
-          "description": "Auto-submits with `onComplete`; type or paste 123456 to verify, any other code shows the error.",
+          "description": "Auto-submits on complete; 123456 verifies.",
           "code": "<OneTimeCodeField label=\"Authentication code\" groupSize={3} name=\"code\"\n  value={code} onChange={setCode} onComplete={verify}\n  isInvalid={failed} errorMessage=\"That code didn't work.\" autoFocus />"
-        },
-        {
-          "name": "Letters and digits",
-          "description": "`characters=\"alphanumeric\"` for codes like recovery keys; letters are upper-cased.",
-          "code": "<OneTimeCodeField label=\"Recovery code\" length={8} groupSize={4} characters=\"alphanumeric\" />"
         }
       ],
       "props": [
@@ -18607,40 +18596,32 @@
           "source": "kit"
         },
         {
-          "name": "characters",
-          "type": "OneTimeCodeCharacters",
-          "required": false,
-          "default": "\"digits\"",
-          "description": "`digits` (default, numeric keypad) or `alphanumeric` (letters are upper-cased).",
-          "source": "kit"
-        },
-        {
           "name": "defaultValue",
           "type": "string",
           "required": false,
           "default": "\"\"",
-          "description": "Uncontrolled initial code.",
+          "description": "Initial code.",
           "source": "kit"
         },
         {
           "name": "description",
           "type": "ReactNode",
           "required": false,
-          "description": "One short sentence of help under the boxes.",
+          "description": "Help text.",
           "source": "kit"
         },
         {
           "name": "errorMessage",
           "type": "ReactNode",
           "required": false,
-          "description": "Shown (and announced) while `isInvalid`.",
+          "description": "Shown while invalid.",
           "source": "kit"
         },
         {
           "name": "groupSize",
           "type": "number",
           "required": false,
-          "description": "Visual groups, e.g. `3` renders `123 456` with a gap between the groups. Off by default.",
+          "description": "Boxes per visual group (3: `123 456`).",
           "source": "kit"
         },
         {
@@ -18648,6 +18629,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
+          "description": "Disable every box.",
           "source": "kit"
         },
         {
@@ -18655,6 +18637,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
+          "description": "Error state.",
           "source": "kit"
         },
         {
@@ -18662,13 +18645,14 @@
           "type": "boolean",
           "required": false,
           "default": "false",
+          "description": "Mark as required.",
           "source": "kit"
         },
         {
           "name": "label",
           "type": "ReactNode",
           "required": false,
-          "description": "Visible label for the group. Without one, pass `aria-label`.",
+          "description": "Group label.",
           "source": "kit"
         },
         {
@@ -18676,28 +18660,28 @@
           "type": "number",
           "required": false,
           "default": "6",
-          "description": "Number of boxes. Default `6`.",
+          "description": "Number of boxes. Default 6.",
           "source": "kit"
         },
         {
           "name": "name",
           "type": "string",
           "required": false,
-          "description": "Form field name: one hidden input carries the whole code.",
+          "description": "Hidden input with the whole code.",
           "source": "kit"
         },
         {
           "name": "onChange",
           "type": "((code: string) => void)",
           "required": false,
-          "description": "Called with the whole code after every edit.",
+          "description": "Called with the code on every edit.",
           "source": "kit"
         },
         {
           "name": "onComplete",
           "type": "((code: string) => void)",
           "required": false,
-          "description": "Called once each time the last box is filled; use it to auto-submit.",
+          "description": "Fires when the last box fills.",
           "source": "kit"
         },
         {
@@ -18705,14 +18689,14 @@
           "type": "OneTimeCodeFieldSize",
           "required": false,
           "default": "\"md\"",
-          "description": "Box size on the shared control-height scale.",
+          "description": "Box size.",
           "source": "kit"
         },
         {
           "name": "value",
           "type": "string",
           "required": false,
-          "description": "Controlled code: the entered characters, without gaps, at most `length` long.",
+          "description": "Controlled code.",
           "source": "kit"
         },
         {
@@ -18720,7 +18704,7 @@
           "type": "ControlVariant",
           "required": false,
           "default": "\"default\"",
-          "description": "Visual treatment for the boxes; choose the variant that matches its context and emphasis.",
+          "description": "Box surface.",
           "source": "kit"
         },
         {

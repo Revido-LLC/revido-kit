@@ -3,13 +3,12 @@
   "name": "one-time-code-field",
   "type": "registry:ui",
   "title": "OneTimeCodeField",
-  "description": "Segmented one-time-code input for 2FA / TOTP and verification codes: one box per digit, auto-advance, paste and autofill fill every box.",
+  "description": "Segmented 2FA / TOTP code input, one box per digit.",
   "dependencies": [
     "@revido-llc/kit"
   ],
   "registryDependencies": [
-    "text-field",
-    "number-field"
+    "text-field"
   ],
   "files": [
     {

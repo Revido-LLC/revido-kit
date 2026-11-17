@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useId, useLayoutEffect, useRef, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { railValueSlot } from "../../lib/rail-value";
 
 /** Internal rail placement: rail groups always use a single aligned row column. */
 export const PropertyRailContext = createContext(false);
@@ -90,7 +91,7 @@ export function PropertyField({ label, icon, children, span = 1, layout = "row",
         {icon ? <span aria-hidden className="flex size-(--size-step-4) shrink-0 items-center justify-center [&_svg]:size-(--size-step-4)">{icon}</span> : null}
         <span className="truncate">{label}</span>{labelAdornment ? <> <span className="flex shrink-0 items-center">{labelAdornment}</span></> : null}
       </label>
-      <PropertyControlContext.Provider value={controlId}><div ref={valueRef} data-slot="property-control" data-empty={isEmpty || undefined} className={cn("flex min-w-0 flex-1 items-start justify-start", inRail && "flex-wrap gap-1 [&>*]:max-w-full [&_[data-slot=combobox]]:min-w-0 [&_[data-slot=combobox]]:w-full")}>{children}</div></PropertyControlContext.Provider>
+      <PropertyControlContext.Provider value={controlId}><div ref={valueRef} data-slot="property-control" data-empty={isEmpty || undefined} className={cn("flex min-w-0 flex-1 items-start justify-start", inRail && cn("flex-wrap gap-1", railValueSlot, "[&>*]:max-w-full [&_[data-slot=combobox]]:min-w-0 [&_[data-slot=combobox]]:w-full"))}>{children}</div></PropertyControlContext.Provider>
     </div>
   );
 }

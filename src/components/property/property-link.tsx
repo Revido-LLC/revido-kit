@@ -4,6 +4,7 @@ import { useKitMessages } from "../../providers/kit-messages";
 import { useContext, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
 import { controlVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { railValueControl } from "../../lib/rail-value";
 import { Button } from "../button/button";
 import { TextField } from "../input/text-field";
 import { Popover } from "../popover/popover";
@@ -48,7 +49,7 @@ export function PropertyLink({ label, value, onChange, onBlur, placeholder: plac
   const [open, setOpen] = useState(false);
   const display = value.trim().replace(/^https?:\/\//i, "").replace(/\/$/, "");
   return <span data-slot="property-link" data-empty={!display || undefined} className="min-w-0">
-    <Button ref={triggerRef} id={controlId} data-empty={!display || undefined} variant={variant === "ghost" ? "ghost" : "outline"} size={controlSize === "compact" ? "sm" : controlSize} aria-label={t("Edit {label}", { label })} title={value || emptyLabel} aria-haspopup="dialog" aria-expanded={open} disabled={isDisabled} onPress={() => setOpen(true)} className={cn(controlVariants({ size: controlSize, variant }), "max-w-full min-w-0 justify-start leading-4 font-normal", !display && "text-foreground-tertiary")}>
+    <Button ref={triggerRef} id={controlId} data-empty={!display || undefined} variant={variant === "ghost" ? "ghost" : "outline"} size={controlSize === "compact" ? "sm" : controlSize} aria-label={t("Edit {label}", { label })} title={value || emptyLabel} aria-haspopup="dialog" aria-expanded={open} disabled={isDisabled} onPress={() => setOpen(true)} className={cn(controlVariants({ size: controlSize, variant }), "max-w-full min-w-0 justify-start leading-4 font-normal", inRail && variant === "ghost" && railValueControl, !display && "text-foreground-tertiary")}>
       <span className="truncate">{display || emptyLabel}</span>
     </Button>
     <Popover triggerRef={triggerRef} isOpen={open} onOpenChange={setOpen} aria-label={t("Edit {label}", { label })} placement="bottom start" size="xs" className="p-2">

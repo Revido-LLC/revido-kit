@@ -26,6 +26,27 @@ describe("Disclosure", () => {
     expect(screen.getByRole("button", { name: /Bugs/ })).toHaveAttribute("aria-expanded", String(defaultExpanded));
   });
 
+  it("turns each chevron by its own state, also inside an expanded parent", () => {
+    // A group-data selector matches any expanded ancestor, so a nested, collapsed disclosure's
+    // chevron used to read as open. The chevron follows its own disclosure only.
+    render(<Disclosure title="Log" defaultExpanded><Disclosure title="Entry" defaultExpanded={false} inset="none"><p>Detail</p></Disclosure></Disclosure>);
+    const chevron = (name: string) => screen.getByRole("button", { name }).querySelector('[data-slot="disclosure-chevron"]');
+    expect(chevron("Log")).toHaveClass("rotate-0");
+    expect(chevron("Entry")).toHaveClass("-rotate-90");
+    fireEvent.click(screen.getByRole("button", { name: "Entry" }));
+    expect(chevron("Entry")).toHaveClass("rotate-0");
+    fireEvent.click(screen.getByRole("button", { name: "Log" }));
+    expect(chevron("Log")).toHaveClass("-rotate-90");
+  });
+
+  it("marks its title with a stable slot, so apps find a section by name without reading its markup", () => {
+    render(<Disclosure title="Tracking" count={2} description="Measured work"><p>Body</p></Disclosure>);
+    const title = document.querySelector('[data-slot="disclosure-title"]');
+    expect(title).toHaveTextContent("Tracking");
+    expect(title?.textContent).toBe("Tracking");
+    expect(title?.closest("button")).toHaveAttribute("slot", "trigger");
+  });
+
   it("expands an untouched initially empty section when its first item arrives, only once", () => {
     const { rerender } = render(<Disclosure title="Bugs" count={0}>{null}</Disclosure>);
     const header = screen.getByRole("button", { name: /Bugs/ });
@@ -82,7 +103,7 @@ describe("Disclosure", () => {
   it.each(["default", "compact"] as const)("sizes %s headers for their column", (density) => {
     render(<Disclosure title="Bugs" density={density}>Body</Disclosure>);
     const header = screen.getByRole("button", { name: "Bugs" });
-    expect(header).toHaveClass(density === "compact" ? "text-xs" : "text-body", "font-medium", "items-center");
+    expect(header).toHaveClass(density === "compact" ? "text-xs" : "text-body", "font-medium", "items-start");
     expect(header.querySelector("svg")).toHaveClass(density === "compact" ? "size-(--size-step-3-5)" : "size-(--size-step-4)");
   });
 
@@ -174,5 +195,28 @@ describe("Disclosure", () => {
     press(add);
     expect(onAdd).toHaveBeenCalledOnce();
     expect(header).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("describes the trigger with the description without changing its name", () => {
+    render(<Disclosure title="Approvals" description="Who signed off, and when." defaultExpanded={false}>Body</Disclosure>);
+    const trigger = screen.getByRole("button", { name: "Approvals" });
+    expect(trigger).toHaveAccessibleDescription("Who signed off, and when.");
+    expect(within(trigger).queryByText("Who signed off, and when.")).toBeNull();
+    expect(screen.getByText("Who signed off, and when.")).toBeVisible();
+  });
+
+  it("renders no description element or described-by reference without a description", () => {
+    render(<Disclosure title="Approvals">Body</Disclosure>);
+    expect(screen.getByRole("button", { name: "Approvals" })).not.toHaveAttribute("aria-describedby");
+    expect(document.querySelector('[data-slot="disclosure-description"]')).toBeNull();
+  });
+
+  it("keeps the same content and toggle behaviour with inset none", () => {
+    render(<Disclosure title="Activity" inset="none" defaultExpanded={false}>Entries</Disclosure>);
+    const trigger = screen.getByRole("button", { name: "Activity" });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    press(trigger);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("Entries")).toBeVisible();
   });
 });

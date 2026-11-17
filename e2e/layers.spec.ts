@@ -18,3 +18,4 @@ test("the editor's format bar is on top of the modal panel it opens from", async
   });
   expect(onTop, "format bar is the topmost element across its whole width").toBe(true);
 });
+

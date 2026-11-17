@@ -34,7 +34,7 @@ export const { meta, examples } = defineExamples(
       "Light, contextual content anchored to a control — use Popover.",
     ],
     keyboard: ["Escape — close", "Tab / Shift+Tab — cycle focus inside (trapped)"],
-    tokens: ["popover", "overlay", "border", "shadow-dialog", "radius-dialog", "z-overlay"],
+    tokens: ["popover", "overlay", "border", "shadow-dialog", "radius-dialog", "z-modal"],
     subcomponents: [
       "DialogTrigger",
       "DialogHeader",

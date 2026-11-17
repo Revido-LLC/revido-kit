@@ -4,6 +4,7 @@ import { relative, resolve } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { domAnimation, LazyMotion, MotionGlobalConfig } from "motion/react";
 import ts from "typescript";
+import { useState } from "react";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { Button } from "./components/button/button";
 import { Dialog } from "./components/dialog/dialog";
@@ -81,6 +82,23 @@ describe("Kit semantic layers", () => {
     fireEvent.click(screen.getByRole("button", { name: "Actions" }));
     expect(document.querySelector('[data-slot="sheet-panel"]')).toContainElement(document.querySelector('[data-slot="menu-popover"]'));
     expect(document.querySelector('[data-slot="menu-popover"]')).toHaveClass("z-popover");
+  });
+
+  it("puts every modal root on one layer, so the one opened later is on top", () => {
+    function DrawerOpensDialog() {
+      const [open, setOpen] = useState(false);
+      return <Sheet isOpen aria-label="Drawer"><Button onPress={() => setOpen(true)}>Answer questions</Button><Dialog isOpen={open} onOpenChange={setOpen} aria-label="Questions">Ready</Dialog></Sheet>;
+    }
+    render(<LazyMotion features={domAnimation}><DrawerOpensDialog /></LazyMotion>);
+    fireEvent.click(screen.getByRole("button", { name: "Answer questions" }));
+    const sheetRoot = document.querySelector('[data-slot="sheet-overlay"]');
+    const dialogRoot = document.querySelector('[data-slot="dialog-overlay"]');
+    expect(sheetRoot).toHaveClass("z-modal");
+    expect(dialogRoot).toHaveClass("z-modal");
+    // Same layer: a dialog opened from the drawer is either portalled into the drawer's panel (a descendant paints
+    // above its container) or mounted after it at the root (DOM order decides) — never before it.
+    const relation = sheetRoot!.compareDocumentPosition(dialogRoot!);
+    expect(sheetRoot!.contains(dialogRoot) || Boolean(relation & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
   });
 
   it("orders popover above modal: a popover opened from a drawer or dialog may portal to the page root", () => {

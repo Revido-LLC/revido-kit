@@ -206,7 +206,7 @@ export function Sheet({
           isKeyboardDismissDisabled={isKeyboardDismissDisabled}
           shouldCloseOnInteractOutside={shouldCloseModalOnInteractOutside}
           data-slot="sheet-overlay"
-          className="pointer-events-auto fixed inset-0 z-overlay bg-overlay"
+          className="pointer-events-auto fixed inset-0 z-modal bg-overlay"
           // motion-exception: mounts after interaction
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

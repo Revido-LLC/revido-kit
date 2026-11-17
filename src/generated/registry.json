@@ -25,7 +25,7 @@
         "popover",
         "overlay",
         "destructive-subtle",
-        "z-overlay"
+        "z-modal"
       ],
       "related": [
         "Dialog",
@@ -8871,7 +8871,7 @@
         "border",
         "shadow-dialog",
         "radius-dialog",
-        "z-overlay"
+        "z-modal"
       ],
       "related": [
         "AlertDialog",
@@ -9050,7 +9050,7 @@
         "border",
         "shadow-dialog",
         "radius-dialog",
-        "z-overlay"
+        "z-modal"
       ],
       "related": [
         "AlertDialog",
@@ -9115,7 +9115,7 @@
         "border",
         "shadow-dialog",
         "radius-dialog",
-        "z-overlay"
+        "z-modal"
       ],
       "related": [
         "AlertDialog",
@@ -9244,7 +9244,7 @@
         "border",
         "shadow-dialog",
         "radius-dialog",
-        "z-overlay"
+        "z-modal"
       ],
       "related": [
         "AlertDialog",
@@ -9309,7 +9309,7 @@
         "border",
         "shadow-dialog",
         "radius-dialog",
-        "z-overlay"
+        "z-modal"
       ],
       "related": [
         "AlertDialog",
@@ -9374,7 +9374,7 @@
         "border",
         "shadow-dialog",
         "radius-dialog",
-        "z-overlay"
+        "z-modal"
       ],
       "related": [
         "AlertDialog",
@@ -9439,7 +9439,7 @@
         "border",
         "shadow-dialog",
         "radius-dialog",
-        "z-overlay"
+        "z-modal"
       ],
       "related": [
         "AlertDialog",
@@ -9520,7 +9520,7 @@
         "border",
         "shadow-dialog",
         "radius-dialog",
-        "z-overlay"
+        "z-modal"
       ],
       "related": [
         "AlertDialog",

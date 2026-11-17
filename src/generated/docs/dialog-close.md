@@ -57,7 +57,7 @@ Shows DialogClose in the Dialog pattern. Use it when composing that part of Dial
 - `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--shadow-dialog` — Dialogs, sheets and the peek panel. (0 4px 8px 0px oklch(0.25 0.02 75 / 6%), 0 24px 48px -8px oklch(0.25 0.02 75 / 20%) / dark 0 0 0 1px oklch(1 0 0 / 7%), 0 24px 48px -8px oklch(0 0 0 / 60%))
 - `--radius-dialog` — Dialogs and sheets. (0.625rem)
-- `z-overlay`
+- `z-modal`
 
 ## Related
 

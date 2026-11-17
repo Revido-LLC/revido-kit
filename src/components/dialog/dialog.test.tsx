@@ -40,7 +40,7 @@ describe("Dialog", () => {
   it("puts the backdrop below the modal panel while retaining dismissal", async () => {
     const onOpenChange = vi.fn();
     render(<Dialog isOpen aria-label="Image preview" onOpenChange={onOpenChange}><DialogBody>Preview</DialogBody></Dialog>);
-    expect(document.querySelector('[data-slot="dialog-overlay"]')).toHaveClass("z-overlay");
+    expect(document.querySelector('[data-slot="dialog-overlay"]')).toHaveClass("z-modal");
     expect(document.querySelector('[data-slot="dialog-overlay"] > *')).toHaveClass("z-modal");
     fireEvent.keyDown(screen.getByRole("dialog", { name: "Image preview" }), { key: "Escape" });
     await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
@@ -62,7 +62,7 @@ describe("Dialog", () => {
     render(<Example />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));
     const overlay = document.querySelector('[data-slot="dialog-overlay"]');
-    expect(overlay?.className).toContain("z-overlay");
+    expect(overlay?.className).toContain("z-modal");
     expect(overlay?.className).toContain("bg-overlay");
   });
 

@@ -148,7 +148,9 @@ export function Dialog({
       data-slot="dialog-overlay"
       className={cn(
         "pointer-events-auto fixed inset-0 flex justify-center overflow-y-auto bg-overlay p-4",
-        "z-overlay",
+        // Every modal root (Dialog, Sheet overlay, Peek, non-modal Sheet panel) shares the modal layer, so the one
+        // opened later — later in the DOM — paints on top: a dialog opened from a drawer always covers that drawer.
+        "z-modal",
         placement === "top" ? "items-start pt-[15vh]" : "items-center",
         // The enter animation is unconditional and there is no exit animation. React Aria keeps a closing overlay
         // mounted until the animations running at close finish; a `data-entering`-keyed animation is cancelled when

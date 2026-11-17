@@ -116,7 +116,7 @@ function RailFixture() {
     </PropertyGrid><PropertySelect label="Committed" layout="field" value={null} onChange={() => {}} options={[]} placeholder="Add committed" /></RecordSection>
     <Wrapped title="Wrapped" />
     <RecordSection title="Nested host" defaultExpanded><RecordSection title="Nested" defaultExpanded><PropertyValue>Child</PropertyValue></RecordSection></RecordSection>
-    <>{<RecordSection title="Fragment" defaultExpanded><StatGroup layout="rows" items={[{ label: "Steps", value: "3" }, { label: "Hours", value: null }, { label: "Recorded", value: <Button variant="ghost" size="sm">0 SP</Button> }]} /></RecordSection>}</>
+    <>{<RecordSection title="Fragment" defaultExpanded><StatGroup layout="rows" items={[{ label: "Steps", value: "3" }, { label: "Hours", value: null }, { label: "Recorded", value: <Button variant="ghost" size="sm">0 SP</Button> }, { label: "Custom", value: <span>4–7 SP</span> }]} /></RecordSection>}</>
     <p>Plain rail content</p>
     <RecordSection title="After plain" defaultExpanded><PropertyGrid><PropertyField label="Created"><PropertyValue>Today</PropertyValue></PropertyField></PropertyGrid></RecordSection>
   </>;

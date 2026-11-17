@@ -26,6 +26,14 @@ describe("Disclosure", () => {
     expect(screen.getByRole("button", { name: /Bugs/ })).toHaveAttribute("aria-expanded", String(defaultExpanded));
   });
 
+  it("marks its title with a stable slot, so apps find a section by name without reading its markup", () => {
+    render(<Disclosure title="Tracking" count={2} description="Measured work"><p>Body</p></Disclosure>);
+    const title = document.querySelector('[data-slot="disclosure-title"]');
+    expect(title).toHaveTextContent("Tracking");
+    expect(title?.textContent).toBe("Tracking");
+    expect(title?.closest("button")).toHaveAttribute("slot", "trigger");
+  });
+
   it("expands an untouched initially empty section when its first item arrives, only once", () => {
     const { rerender } = render(<Disclosure title="Bugs" count={0}>{null}</Disclosure>);
     const header = screen.getByRole("button", { name: /Bugs/ });

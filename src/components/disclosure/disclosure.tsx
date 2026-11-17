@@ -169,7 +169,7 @@ export function Disclosure({
                 )}
               >
                 <span className="flex h-lh shrink-0 items-center"><ChevronDown aria-hidden className={cn("-rotate-90 transition-transform duration-(--duration-base) ease-standard group-data-[expanded]/disclosure:rotate-0 motion-reduce:transition-none", compact ? "size-(--size-step-3-5)" : "size-(--size-step-4)")} /></span>
-                <span className="text-start whitespace-normal">{title}</span>
+                <span data-slot="disclosure-title" className="text-start whitespace-normal">{title}</span>
                 {count !== undefined ? <span className="flex h-lh shrink-0 items-center"><Badge size="sm" tone="neutral" aria-label={t("{count} items", { count })} className="tabular-nums">{count}</Badge></span> : null}
               </AriaButton>
             </Heading>

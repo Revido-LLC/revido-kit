@@ -1003,7 +1003,7 @@
       "name": "property-grid",
       "type": "registry:ui",
       "title": "PropertyGrid",
-      "description": "One or two tightly spaced columns of record property fields with spanning rows."
+      "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track."
     },
     {
       "name": "property-link",
@@ -1093,7 +1093,7 @@
       "name": "record-drawer",
       "type": "registry:ui",
       "title": "RecordDrawer",
-      "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots."
+      "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType and title. The drawer owns one rail label track, section widths, dividers and compact rows."
     },
     {
       "name": "record-footer",
@@ -1141,7 +1141,7 @@
       "name": "record-section",
       "type": "registry:ui",
       "title": "RecordSection",
-      "description": "Collapsible RecordDrawer list or rail group with count, independent add action, and placement-based emptiness; empty lists start collapsed."
+      "description": "Collapsible RecordDrawer list or rail group. Drawer placement is inferred through wrappers and fragments; nested sections indent one step."
     },
     {
       "name": "resizable-group",
@@ -1387,7 +1387,7 @@
       "name": "stat-group",
       "type": "registry:ui",
       "title": "StatGroup",
-      "description": "Equal compact metric tiles on one surface, with values above labels and source hints."
+      "description": "Equal compact metric tiles by default, or label/value rows aligned with RecordDrawer properties via layout=rows."
     },
     {
       "name": "status-icon",

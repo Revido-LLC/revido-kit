@@ -33,14 +33,15 @@ function TrackingRailExample({ disabled = false }: { disabled?: boolean }) {
 
 export const { meta, examples } = defineExamples({
   component: "StatGroup", category: "data-display", status: "stable",
-  description: "Equal compact metric tiles on one surface, with values above labels and source hints.",
-  whenToUse: ["Record rails and compact tracking summaries with two or three related numbers.", "Drawer and page summaries of up to four or five numbers: the group fits its container, one row when there is room and two per row when not."],
+  description: "Equal compact metric tiles by default, or label/value rows aligned with RecordDrawer properties via layout=rows.",
+  whenToUse: ["Use layout=rows inside a RecordDrawer rail so stats share the property label track and no card surface.", "Use default tiles for drawer and page summaries of up to four or five numbers."],
   whenNotToUse: ["Dashboard headlines — use StatCard.", "Prose properties — use PropertyGrid."],
   tokens: ["background-canvas", "border-subtle", "foreground", "foreground-tertiary", "radius-card"],
   related: ["StatCard", "Meter", "Notice"],
   keyboard: ["Tab — focus a metric and show its source hint", "Enter / Space — toggle the hint", "Escape — dismiss the hint"],
   preview: () => <StatGroup items={[{ label: "Estimate", value: "4–7 SP" }, { label: "Recorded", value: "3 SP" }, { label: "Completed", value: "2 SP" }]} />,
 }, [
+  { name: "Property rail rows", description: "Muted labels and values share the drawer's property track; null values use the empty tone.", render: () => <div className="w-(--size-step-80)"><StatGroup layout="rows" items={[{ label: "Steps", value: 3 }, { label: "Hours", value: null }]} /></div>, code: `<StatGroup layout="rows" items={[{ label: "Steps", value: 3 }, { label: "Hours", value: null }]} />` },
   { name: "Tracking strip",
   description: "Shows tracking strip with StatGroup. Use it for record rails and compact tracking summaries with two or three related numbers.", render: () => <StatGroup items={[{ label: "Estimate", value: "4–7 SP", hint: "Sum of the task estimates. Edit the tasks to change it." }, { label: "Recorded", value: "3 SP", hint: "All recorded delivery measurements." }, { label: "Completed", value: "2 SP", hint: "Recorded measurements from completed delivery work." }]} />,
     code: `<StatGroup items={[{ label: "Estimate", value: "4–7 SP", hint: "Sum of task estimates." }, { label: "Recorded", value: "3 SP" }, { label: "Completed", value: "2 SP" }]} />` },

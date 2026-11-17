@@ -15,8 +15,8 @@ function ListExample({ placement = "main", empty = false, defaultExpanded }: { p
 export const { meta, examples } = defineExamples(
   {
     component: "RecordSection", category: "layout", status: "stable",
-    description: "Collapsible RecordDrawer list or rail group with count, independent add action, and placement-based emptiness; empty lists start collapsed.",
-    whenToUse: ["Record child lists: always pass count, including zero, and use addAction for creation.", "Property rail groups: placement rail supplies compact gutters; omit count for groups of fields.", "Use gaps between sibling sections and container padding for insets; RecordSection never needs an outer margin."],
+    description: "Collapsible RecordDrawer list or rail group. Drawer placement is inferred through wrappers and fragments; nested sections indent one step.",
+    whenToUse: ["Record child lists: always pass count, including zero, and use addAction for creation.", "Property rail groups inside RecordDrawer inherit compact placement; omit count for groups of fields. Use placement only outside the drawer.", "The drawer owns section edges and dividers; nest a RecordSection inside another section body for one indentation step."],
     whenNotToUse: ["Switching views — use Tabs.", "Standalone groups outside a record — use Disclosure."],
     keyboard: ["Enter / Space — toggle the heading or activate an independent add button", "Tab — move between the heading and actions"],
     tokens: ["border-subtle", "foreground-tertiary", "ring"], related: ["RecordDrawer", "Disclosure", "PropertyField"],

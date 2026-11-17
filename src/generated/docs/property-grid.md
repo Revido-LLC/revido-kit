@@ -1,6 +1,6 @@
 # PropertyGrid
 
-> One or two tightly spaced columns of record property fields with spanning rows.
+> One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.
 
 - Status: **stable**
 - Category: Layout
@@ -8,12 +8,12 @@
 - Live docs: /design/components/property-grid
 
 One or two tightly spaced columns of record properties. Use inside a
-compact Disclosure. RecordSection rail placement always uses one column.
+compact Disclosure. RecordDrawer rail placement always uses one shared label track.
 Use a regular form layout for long data-entry forms.
 
 ## When to use
 
-- RecordSection rail placement automatically keeps a single property column, including existing two-column callers.
+- RecordDrawer rail placement automatically keeps one shared property label track, including existing two-column callers and direct field selects.
 - Tracking and metadata groups in a record property rail.
 
 ## When not to use

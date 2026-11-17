@@ -31,6 +31,7 @@ PropertyNumber when the viewer can change the value.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | Content rendered inside the property value; provide it when composing its body or slots. |
 | `icon` | `ReactNode` |  | Icon shown by property value; choose it when the item needs a recognizable visual cue. |
+| `isEmpty` | `boolean` | `false` | Read-only placeholder state, such as an unassigned owner. |
 | `leading` | `OptionLeading` |  | Semantic value visual (status, avatar, priority, color or custom icon); takes precedence over icon. |
 | `unit` | `ReactNode` |  | Inline unit for a computed fact, e.g. 7 SP. |
 
@@ -306,6 +307,11 @@ export default function PropertyAnatomy() { return <PropertyValue>Ada</PropertyV
         }
       ],
       "description": "Semantic value visual (status, avatar, priority, color or custom icon); takes precedence over icon."
+    },
+    "isEmpty": {
+      "type": "boolean",
+      "description": "Read-only placeholder state, such as an unassigned owner.",
+      "default": false
     }
   },
   "additionalProperties": false,

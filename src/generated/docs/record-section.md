@@ -1,6 +1,6 @@
 # RecordSection
 
-> Collapsible RecordDrawer list or rail group with count, independent add action, and placement-based emptiness; empty lists start collapsed.
+> Collapsible RecordDrawer list or rail group. Drawer placement is inferred through wrappers and fragments; nested sections indent one step.
 
 - Status: **stable**
 - Category: Layout
@@ -20,8 +20,8 @@ it while an inline draft is open. Use headerActions for independent controls.
 ## When to use
 
 - Record child lists: always pass count, including zero, and use addAction for creation.
-- Property rail groups: placement rail supplies compact gutters; omit count for groups of fields.
-- Use gaps between sibling sections and container padding for insets; RecordSection never needs an outer margin.
+- Property rail groups inside RecordDrawer inherit compact placement; omit count for groups of fields. Use placement only outside the drawer.
+- The drawer owns section edges and dividers; nest a RecordSection inside another section body for one indentation step.
 
 ## When not to use
 
@@ -50,7 +50,7 @@ it while an inline draft is open. Use headerActions for independent controls.
 | `id` | `string` |  | Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key. |
 | `isExpanded` | `boolean` |  | Controlled expanded for the disclosure; provide it when the application owns this state. |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the disclosure; use it to synchronize controlled state. |
-| `placement` | `"main" \| "rail"` | `"main"` | Main or rail placement of record section; choose it to match the containing drawer column. |
+| `placement` | `"main" \| "rail"` |  | Main or rail placement outside RecordDrawer; inside the drawer it is inferred from the column. |
 
 ## Examples
 
@@ -192,8 +192,7 @@ Shows disabled creation with reason with RecordSection. Use it for record child 
         "main",
         "rail"
       ],
-      "description": "Main or rail placement of record section; choose it to match the containing drawer column.",
-      "default": "main"
+      "description": "Main or rail placement outside RecordDrawer; inside the drawer it is inferred from the column."
     }
   },
   "additionalProperties": false,

@@ -36,8 +36,8 @@ export const { meta, examples } = defineExamples(
   {
     preview: () => <GridDemo preview />,
     component: "PropertyGrid", category: "layout", status: "stable",
-    description: "One or two tightly spaced columns of record property fields with spanning rows.",
-    whenToUse: ["RecordSection rail placement automatically keeps a single property column, including existing two-column callers.", "Tracking and metadata groups in a record property rail."],
+    description: "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
+    whenToUse: ["RecordDrawer rail placement automatically keeps one shared property label track, including existing two-column callers and direct field selects.", "Tracking and metadata groups in a record property rail."],
     whenNotToUse: ["Page layout — use Page.", "Long data-entry forms — use a regular form layout."],
     keyboard: ["Tab — move through child controls in reading order"],
     tokens: ["spacing"], related: ["PropertyField", "Disclosure"],

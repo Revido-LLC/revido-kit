@@ -6543,7 +6543,8 @@
         "Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.",
         "Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.",
         "Property chips and progress wrap inline at the main column’s top. The canvas rail starts on that same line and scrolls independently.",
-        "The drawer groups ordinary content into padded regions; RecordSection owns its header and body insets. Use gaps between siblings and no outer margins.",
+        "Place RecordSection directly or through a wrapper or Fragment. Drawer placement is inferred, and nested RecordSection is the one indented level. The drawer owns section edges and dividers.",
+        "Use PropertyField isEmpty for app-supplied empty date or credential triggers, PropertyValue isEmpty for read-only placeholders, and StatGroup layout=rows for metrics. A Switch inside PropertyField uses the same label track.",
         "Inspect and edit a work item while keeping the list or board usable.",
         "Use mode=create for a new record and supply its title editor and footer action; register pending edits so navigation waits for saves."
       ],
@@ -21378,6 +21379,14 @@
           "source": "kit"
         },
         {
+          "name": "isEmpty",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Mark an app-supplied date, credential or inline action as empty. The Kit applies the rail placeholder tone.",
+          "source": "kit"
+        },
+        {
           "name": "labelAdornment",
           "type": "ReactNode",
           "required": false,
@@ -21389,7 +21398,7 @@
           "type": "\"stacked\" | \"row\"",
           "required": false,
           "default": "\"row\"",
-          "description": "Single-line label and value. Rail labels share a content-sized column capped at 40% / 7rem; tall values align to the first control line.",
+          "description": "Single-line label and value. Rail labels share the drawer's 7rem track; tall values align to the first control line.",
           "source": "kit"
         },
         {
@@ -21407,10 +21416,10 @@
       "component": "PropertyGrid",
       "category": "layout",
       "status": "stable",
-      "description": "One or two tightly spaced columns of record property fields with spanning rows.",
-      "docs": "One or two tightly spaced columns of record properties. Use inside a\ncompact Disclosure. RecordSection rail placement always uses one column.\nUse a regular form layout for long data-entry forms.",
+      "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
+      "docs": "One or two tightly spaced columns of record properties. Use inside a\ncompact Disclosure. RecordDrawer rail placement always uses one shared label track.\nUse a regular form layout for long data-entry forms.",
       "whenToUse": [
-        "RecordSection rail placement automatically keeps a single property column, including existing two-column callers.",
+        "RecordDrawer rail placement automatically keeps one shared property label track, including existing two-column callers and direct field selects.",
         "Tracking and metadata groups in a record property rail."
       ],
       "whenNotToUse": [
@@ -22374,6 +22383,14 @@
           "source": "kit"
         },
         {
+          "name": "isEmpty",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Read-only placeholder state, such as an unassigned owner.",
+          "source": "kit"
+        },
+        {
           "name": "leading",
           "type": "OptionLeading",
           "required": false,
@@ -23316,7 +23333,8 @@
         "Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.",
         "Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.",
         "Property chips and progress wrap inline at the main column’s top. The canvas rail starts on that same line and scrolls independently.",
-        "The drawer groups ordinary content into padded regions; RecordSection owns its header and body insets. Use gaps between siblings and no outer margins.",
+        "Place RecordSection directly or through a wrapper or Fragment. Drawer placement is inferred, and nested RecordSection is the one indented level. The drawer owns section edges and dividers.",
+        "Use PropertyField isEmpty for app-supplied empty date or credential triggers, PropertyValue isEmpty for read-only placeholders, and StatGroup layout=rows for metrics. A Switch inside PropertyField uses the same label track.",
         "Inspect and edit a work item while keeping the list or board usable.",
         "Use mode=create for a new record and supply its title editor and footer action; register pending edits so navigation waits for saves."
       ],
@@ -23443,7 +23461,8 @@
         "Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.",
         "Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.",
         "Property chips and progress wrap inline at the main column’s top. The canvas rail starts on that same line and scrolls independently.",
-        "The drawer groups ordinary content into padded regions; RecordSection owns its header and body insets. Use gaps between siblings and no outer margins.",
+        "Place RecordSection directly or through a wrapper or Fragment. Drawer placement is inferred, and nested RecordSection is the one indented level. The drawer owns section edges and dividers.",
+        "Use PropertyField isEmpty for app-supplied empty date or credential triggers, PropertyValue isEmpty for read-only placeholders, and StatGroup layout=rows for metrics. A Switch inside PropertyField uses the same label track.",
         "Inspect and edit a work item while keeping the list or board usable.",
         "Use mode=create for a new record and supply its title editor and footer action; register pending edits so navigation waits for saves."
       ],
@@ -23531,13 +23550,14 @@
       "component": "RecordDrawer",
       "category": "overlays",
       "status": "stable",
-      "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots.",
+      "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType and title. The drawer owns one rail label track, section widths, dividers and compact rows.",
       "docs": "Non-modal record layout on Peek. Without identity the title shares the toolbar;\nwith a breadcrumb or record ID it occupies a separate row above the content.\nBelow 44rem the main column precedes the rail. Wider containers align their\ntops and scroll independently; propertyBar belongs inside the main column.\nNever repeat the ID (breadcrumb owns it) or any property shown in the properties bar.\nPut unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.",
       "whenToUse": [
         "Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.",
         "Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.",
         "Property chips and progress wrap inline at the main column’s top. The canvas rail starts on that same line and scrolls independently.",
-        "The drawer groups ordinary content into padded regions; RecordSection owns its header and body insets. Use gaps between siblings and no outer margins.",
+        "Place RecordSection directly or through a wrapper or Fragment. Drawer placement is inferred, and nested RecordSection is the one indented level. The drawer owns section edges and dividers.",
+        "Use PropertyField isEmpty for app-supplied empty date or credential triggers, PropertyValue isEmpty for read-only placeholders, and StatGroup layout=rows for metrics. A Switch inside PropertyField uses the same label track.",
         "Inspect and edit a work item while keeping the list or board usable.",
         "Use mode=create for a new record and supply its title editor and footer action; register pending edits so navigation waits for saves."
       ],
@@ -23617,6 +23637,11 @@
           "name": "A complete feature",
           "description": "Property bar, description and content sections, then one chronological comment and event stream with its composer last. A quiet property rail scrolls alongside the main column.",
           "code": "<RecordDrawer isOpen={open} onOpenChange={setOpen} recordType=\"feature\" title={<EditableTitle value={title} onChange={setTitle} />} recordId={{ label: \"ACME-13\", copyValue: \"/projects/acme?feature=ACME-13\" }} propertyBar={properties} comments={comments} rail={rail}>\n  <RecordSection title=\"Tasks\" count={3}>{tasks}</RecordSection>\n</RecordDrawer>"
+        },
+        {
+          "name": "Aligned rail contract",
+          "description": "Sections, a nested subsection, empty values, date and switch rows, and stat rows share one drawer-owned rail.",
+          "code": "<RecordDrawer rail={<>\n  <RecordSection title=\"Properties\"><PropertyGrid>\n    <PropertyField label=\"Owner\"><PropertySelect label=\"Owner\" value={owner} onChange={setOwner} options={people} placeholder=\"Unassigned\" /></PropertyField>\n    <PropertyField label=\"Milestone\"><PropertyValue isEmpty>No milestone</PropertyValue></PropertyField>\n    <PropertyField label=\"Dates\" isEmpty><DatePicker aria-label=\"Dates\" size=\"sm\" variant=\"ghost\" /></PropertyField>\n    <PropertyField label=\"Public\"><Switch aria-label=\"Public\" size=\"sm\" isSelected={isPublic} onChange={setPublic} /></PropertyField>\n  </PropertyGrid></RecordSection>\n  <RecordSection title=\"Tracking\"><StatGroup layout=\"rows\" items={stats} />\n    <RecordSection title=\"Review\">{review}</RecordSection>\n  </RecordSection>\n</>} {...recordProps}>{content}</RecordDrawer>"
         },
         {
           "name": "Create a feature",
@@ -23826,7 +23851,8 @@
         "Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.",
         "Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.",
         "Property chips and progress wrap inline at the main column’s top. The canvas rail starts on that same line and scrolls independently.",
-        "The drawer groups ordinary content into padded regions; RecordSection owns its header and body insets. Use gaps between siblings and no outer margins.",
+        "Place RecordSection directly or through a wrapper or Fragment. Drawer placement is inferred, and nested RecordSection is the one indented level. The drawer owns section edges and dividers.",
+        "Use PropertyField isEmpty for app-supplied empty date or credential triggers, PropertyValue isEmpty for read-only placeholders, and StatGroup layout=rows for metrics. A Switch inside PropertyField uses the same label track.",
         "Inspect and edit a work item while keeping the list or board usable.",
         "Use mode=create for a new record and supply its title editor and footer action; register pending edits so navigation waits for saves."
       ],
@@ -24228,7 +24254,8 @@
         "Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.",
         "Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.",
         "Property chips and progress wrap inline at the main column’s top. The canvas rail starts on that same line and scrolls independently.",
-        "The drawer groups ordinary content into padded regions; RecordSection owns its header and body insets. Use gaps between siblings and no outer margins.",
+        "Place RecordSection directly or through a wrapper or Fragment. Drawer placement is inferred, and nested RecordSection is the one indented level. The drawer owns section edges and dividers.",
+        "Use PropertyField isEmpty for app-supplied empty date or credential triggers, PropertyValue isEmpty for read-only placeholders, and StatGroup layout=rows for metrics. A Switch inside PropertyField uses the same label track.",
         "Inspect and edit a work item while keeping the list or board usable.",
         "Use mode=create for a new record and supply its title editor and footer action; register pending edits so navigation waits for saves."
       ],
@@ -24490,12 +24517,12 @@
       "component": "RecordSection",
       "category": "layout",
       "status": "stable",
-      "description": "Collapsible RecordDrawer list or rail group with count, independent add action, and placement-based emptiness; empty lists start collapsed.",
+      "description": "Collapsible RecordDrawer list or rail group. Drawer placement is inferred through wrappers and fragments; nested sections indent one step.",
       "docs": "Collapsible child lists or compact property groups in a RecordDrawer.\nLists pass count (including zero) and addAction for a consistent header and\nan inline empty message in the rail, or a stacked compact EmptyState in the main\ncolumn, selected automatically from placement. Empty lists start collapsed;\nuntouched empty lists expand on their first item, while caller defaults and\nuser toggles win. The add action is always visible in the header and opens an\nempty body for inline creation. Main headings use text-body, rail headings text-xs.\nCustomize its message with emptyState and icon with emptyIcon; null suppresses\nit while an inline draft is open. Use headerActions for independent controls.",
       "whenToUse": [
         "Record child lists: always pass count, including zero, and use addAction for creation.",
-        "Property rail groups: placement rail supplies compact gutters; omit count for groups of fields.",
-        "Use gaps between sibling sections and container padding for insets; RecordSection never needs an outer margin."
+        "Property rail groups inside RecordDrawer inherit compact placement; omit count for groups of fields. Use placement only outside the drawer.",
+        "The drawer owns section edges and dividers; nest a RecordSection inside another section body for one indentation step."
       ],
       "whenNotToUse": [
         "Switching views — use Tabs.",
@@ -24643,8 +24670,7 @@
           "name": "placement",
           "type": "\"main\" | \"rail\"",
           "required": false,
-          "default": "\"main\"",
-          "description": "Main or rail placement of record section; choose it to match the containing drawer column.",
+          "description": "Main or rail placement outside RecordDrawer; inside the drawer it is inferred from the column.",
           "source": "kit"
         }
       ]
@@ -29021,11 +29047,11 @@
       "component": "StatGroup",
       "category": "data-display",
       "status": "stable",
-      "description": "Equal compact metric tiles on one surface, with values above labels and source hints.",
-      "docs": "Compact metrics for a rail, drawer or record summary: values first, labels\nbelow, with hairline dividers on one surface. Null values show an em dash.\nFits its own container: every tile shares one row when there is room and\ntiles pair up two per row when there is not, so values never truncate and\nlabels wrap instead of cutting off. Use StatCard for dashboard headlines;\nuse PropertyGrid for prose properties.",
+      "description": "Equal compact metric tiles by default, or label/value rows aligned with RecordDrawer properties via layout=rows.",
+      "docs": "Compact metrics for a drawer or record summary. The default tiles put values\nfirst with labels below; layout=\"rows\" uses the RecordDrawer rail label track.\nNull values show an em dash.\nFits its own container: every tile shares one row when there is room and\ntiles pair up two per row when there is not, so values never truncate and\nlabels wrap instead of cutting off. Use StatCard for dashboard headlines;\nuse PropertyGrid for prose properties.",
       "whenToUse": [
-        "Record rails and compact tracking summaries with two or three related numbers.",
-        "Drawer and page summaries of up to four or five numbers: the group fits its container, one row when there is room and two per row when not."
+        "Use layout=rows inside a RecordDrawer rail so stats share the property label track and no card surface.",
+        "Use default tiles for drawer and page summaries of up to four or five numbers."
       ],
       "whenNotToUse": [
         "Dashboard headlines — use StatCard.",
@@ -29054,6 +29080,11 @@
       "hasPreview": true,
       "source": "src/components/stat-group/stat-group.examples.tsx",
       "examples": [
+        {
+          "name": "Property rail rows",
+          "description": "Muted labels and values share the drawer's property track; null values use the empty tone.",
+          "code": "<StatGroup layout=\"rows\" items={[{ label: \"Steps\", value: 3 }, { label: \"Hours\", value: null }]} />"
+        },
         {
           "name": "Tracking strip",
           "description": "Shows tracking strip with StatGroup. Use it for record rails and compact tracking summaries with two or three related numbers.",
@@ -29086,6 +29117,14 @@
           "type": "readonly StatGroupItem[]",
           "required": true,
           "description": "Items rendered by the stat group; provide them when configuring its content.",
+          "source": "kit"
+        },
+        {
+          "name": "layout",
+          "type": "\"tiles\" | \"rows\"",
+          "required": false,
+          "default": "\"tiles\"",
+          "description": "Render each metric as a rail property row. The default divided tile surface is unchanged.",
           "source": "kit"
         },
         {

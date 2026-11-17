@@ -1,5 +1,12 @@
 # @revido-llc/kit
 
+## 0.10.0
+
+### Minor Changes
+
+- a4899ed: Add `OneTimeCodeField`: a segmented one-time-code input for 2FA / TOTP and verification codes. One box per digit (`length`, default 6), optional `groupSize` for the grouped `123 456` look, digits only (`inputMode="numeric"`, `autoComplete="one-time-code"`). Typing advances, Backspace on an empty box goes back, arrow keys move, and pasting or autofilling a full code into any box fills every box. `onComplete(code)` fires when the last box is filled. Supports `value` / `defaultValue` / `onChange`, `label`, `description`, `errorMessage`, `isInvalid`, `isDisabled`, `isRequired`, `autoFocus`, `name` (one hidden input with the whole code) and `size` (`sm` / `md` / `lg`). Box names come from the new `Digit {index} of {count}` message.
+- 0fc610e: Add `PhoneField`: a searchable country code picker plus a national number input that formats as you type, with an E.164 value, paste detection for international numbers, built-in validation and translatable errors. Add the server-safe `@revido-llc/kit/phone` entry (`parsePhoneNumber`, `isValidPhoneNumber`, `getPhoneCountries`, `getPhoneCallingCode`, `isPhoneCountryCode`), also exported from the package root. New dependency: `libphonenumber-js` (full metadata).
+
 ## 0.9.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 # @revido-llc/kit
 
-## 0.7.0 (draft; not released)
+## 0.7.0
 
 ### Added
 
@@ -33,6 +33,50 @@
 - Surface overrides use tier tokens: old `bg-card`/`bg-muted`/`bg-popover` applied to controls or modal panels → `background-raised`/`background-control`/`background-dialog` through the owning Kit component.
 - Table zebra tint is removed: old `striped` visual reliance → use the default page-surface rows and shared hover/selected states.
 - JS initial-hidden entrances on server content are unsupported: old `motion` `initial={{ opacity: 0 }}` → `<Reveal>` or `animate-enter`.
+
+### Minor Changes
+
+- 4559420: `AttachmentChip` and `AttachmentList`: file chips with a type icon, name, size, upload progress, error and remove. `EditorComposer`: `attachments` and an attach action (picker, paste and drop), and sending with attachments and no text. `Message`: `attachments`, shown on a sent message.
+- 829bb5d: Add transport-independent attachment previews, open actions for sent and draft files, and image thumbnails in composer chips.
+- 829bb5d: Redesign the conversation composer with a compact toolbar, model picker, and context usage ring.
+  Make the context usage ring read as a static meter with a visible track and optional remaining-context label.
+  Allow assistant messages to hide their visual identity, and make the model picker trigger smaller by default.
+
+  The resize grip sits on the composer's top edge, since the composer grows upward from the bottom: drag up or press Up to make it taller.
+
+- d914a88: Add visual-viewport-aware composer suggestion placement, configurable reference type filters and type words, separate `$` and `/` reference menus, deliberate keyboard selection with no automatic highlight, paste-safe trigger matching, and an opt-out for built-in slash formatting commands.
+- 73d4f26: Add conversation components: `Conversation`, `ConversationEmpty`, `Message`, `TypingIndicator`, `WorkSteps`, `Prose` and `InlineRichText`, and a `stopAction` on `EditorComposer`.
+- 69bf006: Conversation: `outline` prop and `ConversationOutline` (a minimised table of contents of the user's messages, top right, with a hover list and jump-to). `Message`: `copyText` and `MessageCopyButton`. `Prose`: `measure="readable"`. `EditorComposer`: `elevation="raised"`. `Conversation` no longer re-measures the scroll position on every render.
+- 51f632e: Add TierStepper and CitationMarker, plus bottom Sheet swipe close, a 95vh height limit and a safe area footer for decision drawers.
+- dc573d5: Editor:
+  - A new controlled `value` is applied just after React commits, so reference chips and media no longer trigger React's "flushSync was called from inside a lifecycle method" error. If the user typed in that moment, their text wins.
+  - `EditorHandle.focus(position?: "start" | "end")` places the caret.
+  - A `ReferenceSource` can set `trigger: false`: it is never offered in a menu and only resolves chips already saved with its id (for example after a record type is renamed).
+- 4fcf268: Add an inline TypingIndicator variant with a visible polite status for comment threads.
+- aec0884: Message: user messages show `actions` in their meta row, and a new `editor` prop swaps a user message for an inline editor (for example a prefilled `EditorComposer`) while it is edited. New `MessageEditButton` is the quiet Edit action for that row.
+- ba00c5f: Message: time and actions float on hover/focus instead of taking a row.
+- 4559420: Place message times and assistant actions in a shared meta row below the body. Show sent attachments below message text as file cards or image thumbnails, while draft attachments keep compact chips.
+- dc573d5: RecordDrawer: the header is one row at every width (the breadcrumb truncates, actions fold into the menu when narrow). A `RecordAction` can set `placement: "menu"` to stay in the ⋯ menu at every width; other actions never take its place as an icon.
+- b1cc7b4: Records share one icon per type and label their context; floating message toolbars sit clear of the text; PageHeader accessoryPlacement inline.
+- 4f851ef: Add beta record rows, cards, previews, list loading states, read-only peek history, provider wiring, and a rich non-modal HoverCard.
+- dc48eeb: Editor references: a `ReferenceItem` can carry `leading` (an avatar, status or icon) so a menu row needs no custom `renderItem`, and its description shows once beside the label. A source with no results is left out of the `@` menu instead of showing "No {group} results"; one "No results" status remains when every source is empty.
+- 1ad0644: Draft P1–P6 of the Rev page polish, status **beta**. This changes the default user `Message` bubble from muted to a raised, bordered card. Before 1.0, consumer-visible default changes are minor releases.
+
+  **P5 consumer inventory:** Portal `apps/web/src/features/chat/components/message-bubble.tsx` renders the user turn for the full Rev page (`rev-page-client.tsx` via `chat-widget.tsx`), the floating and docked panel (`dashboard-layout.tsx` via `chat-widget.tsx`), and the embedded client-project Rev chat (`client-project-rev-chat.tsx` via `chat-widget.tsx`). `apps/web/src/features/brain-plans/components/plan-workspace.tsx` also renders `MessageBubble` and therefore receives the new user bubble. Kit's own `Message` and `Conversation` examples receive it. `ChatThread` and `ChatBubble` use separate components.
+
+  P1 adds a 36rem readable column, aligned composer footer and gutter-aware outline controls. P2 adds the brand mark, grouped turn Copy, inline identity and floating per-message actions. P3 adds opt-in conversation prose and lead. P4 adds a single overflow menu, compact bar layout and labelled, disabled sidebar rows. P6 adds catalog `shortLabel`, a `max-w-48` trigger, hover/focus grabber and warning-threshold context text. **P6 remains gated by approval of the inline chips and reasoning UI from Kit-first K4.** These drafts are for local dev packs and rendered UI review; they are not approved for merge or publication.
+
+### Patch Changes
+
+- bf90d9b: AttachmentPreview: a PDF is framed only from a same-origin path, an http(s) URL or a blob: URL, and the frame sends no referrer. Other schemes (javascript:, data:, protocol-relative) show "Preview unavailable".
+- 9f59e81: Place breadcrumb-free record titles in the toolbar with Expand and Close. Align record footer hints and actions in one row at wider container widths while retaining the narrow stacked layout.
+- 395b9fe: EditableTitle: `size="compact"` matches the one-row record header (text-lg), so an always-editable name can share the toolbar row with Expand and Close.
+- 3727117: EditableTitle: maxRows and truncate for long names in one-row headers.
+- dc573d5: ESLint restrictions: the hint now names the Kit component first and the app's shadcn copy last.
+- ed9235a: Restore the Tabs segment indicator behavior from before the Rev polish changes. Keep keyboard focus in the compact questions menu when Kit messages translate its labels.
+- 382f833: RecordChip and RecordPreview for read-only references; multi-line rows align their icon to the first line; quieter user message bubble.
+- 1ea2fbe: Record previews use the copy table's context labels and align values; rows truncate the title first; chip and toolbar semantics.
+- 0b21e33: Record surfaces only link to, open or copy a safe href (an in-app path or http(s)). A record whose href is anything else, such as javascript: or data:, behaves exactly like a record with no link. The check is shared with InlineRichText.
 
 ## 0.6.1
 

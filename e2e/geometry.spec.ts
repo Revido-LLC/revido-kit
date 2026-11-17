@@ -181,21 +181,44 @@ const DISCLOSURE_PROBES = `
 `;
 
 for (const theme of ["light", "dark"] as const) {
-  test(`inset="none" disclosures start at the container's content edge, nested or not (${theme})`, async ({ page }) => {
+  test(`inset="none" disclosures nest as an outline: chevron at the edge, content under the title (${theme})`, async ({ page }) => {
     await page.goto(`/?disclosure&theme=${theme}`);
     const r = await page.evaluate(`(() => { ${DISCLOSURE_PROBES}
       const container = fixture("disclosure-container");
       const style = getComputedStyle(container);
+      const titleLeft = (trigger) => { const t = trigger.querySelector('[data-slot="disclosure-title"]'); const range = document.createRange(); range.selectNodeContents(t); return range.getBoundingClientRect().left; };
+      const triggers = Array.from(container.querySelectorAll('button[slot="trigger"]'));
       return {
         contentLeft: container.getBoundingClientRect().left + Number.parseFloat(style.borderInlineStartWidth) + Number.parseFloat(style.paddingInlineStart),
-        chevrons: Array.from(container.querySelectorAll('button[slot="trigger"] svg')).map((svg) => svg.getBoundingClientRect().left),
+        chevrons: triggers.map((t) => t.querySelector("svg").getBoundingClientRect().left),
+        titles: triggers.map(titleLeft),
         bodies: ["disclosure-body", "disclosure-nested-body"].map((name) => left(fixture(name))),
       };
-    })()`) as { contentLeft: number; chevrons: number[]; bodies: number[] };
+    })()`) as { contentLeft: number; chevrons: number[]; titles: number[]; bodies: number[] };
     expect(r.chevrons).toHaveLength(2);
     expect(r.bodies).toHaveLength(2);
-    const offenders = [...r.chevrons.map((value) => ["chevron", value] as const), ...r.bodies.map((value) => ["panel content", value] as const)].filter(([, value]) => !(Math.abs(value - r.contentLeft) <= 0.5)).map(([name, value]) => `${name} at ${value}px, container content edge ${r.contentLeft}px`);
+    const near = (a: number, b: number) => Math.abs(a - b) <= 0.5;
+    const offenders = [
+      ...(near(r.chevrons[0]!, r.contentLeft) ? [] : [`outer chevron at ${r.chevrons[0]}px, container content edge ${r.contentLeft}px`]),
+      // The nested disclosure lives in the outer panel, so its chevron sits under the outer title.
+      ...(near(r.chevrons[1]!, r.titles[0]!) ? [] : [`nested chevron at ${r.chevrons[1]}px, outer title at ${r.titles[0]}px`]),
+      ...(near(r.bodies[0]!, r.titles[0]!) ? [] : [`outer panel content at ${r.bodies[0]}px, outer title at ${r.titles[0]}px`]),
+      ...(near(r.bodies[1]!, r.titles[1]!) ? [] : [`nested panel content at ${r.bodies[1]}px, nested title at ${r.titles[1]}px`]),
+    ];
     expect(offenders).toEqual([]);
+  });
+
+  test(`a collapsed disclosure inside an expanded one shows a closed chevron (${theme})`, async ({ page }) => {
+    await page.goto(`/?disclosure&theme=${theme}`);
+    // Collapse the nested one: its chevron must turn closed although its parent stays open.
+    await page.getByRole("button", { name: "Entries" }).click();
+    // Tailwind v4 rotate-* sets the individual CSS `rotate` property ("none" or "-90deg"), not `transform`.
+    const angle = (name: string) => page.getByRole("button", { name }).locator('[data-slot="disclosure-chevron"]').evaluate((svg) => {
+      const rotate = getComputedStyle(svg).rotate;
+      return rotate === "none" ? 0 : Math.round(Number.parseFloat(rotate));
+    });
+    await expect.poll(() => angle("Entries")).toBe(-90);
+    expect(await angle("Activity")).toBe(0);
   });
 
   test(`a disclosure description starts at the title text, outside the trigger (${theme})`, async ({ page }) => {

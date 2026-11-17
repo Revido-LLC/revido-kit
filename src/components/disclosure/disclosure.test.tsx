@@ -26,6 +26,19 @@ describe("Disclosure", () => {
     expect(screen.getByRole("button", { name: /Bugs/ })).toHaveAttribute("aria-expanded", String(defaultExpanded));
   });
 
+  it("turns each chevron by its own state, also inside an expanded parent", () => {
+    // A group-data selector matches any expanded ancestor, so a nested, collapsed disclosure's
+    // chevron used to read as open. The chevron follows its own disclosure only.
+    render(<Disclosure title="Log" defaultExpanded><Disclosure title="Entry" defaultExpanded={false} inset="none"><p>Detail</p></Disclosure></Disclosure>);
+    const chevron = (name: string) => screen.getByRole("button", { name }).querySelector('[data-slot="disclosure-chevron"]');
+    expect(chevron("Log")).toHaveClass("rotate-0");
+    expect(chevron("Entry")).toHaveClass("-rotate-90");
+    fireEvent.click(screen.getByRole("button", { name: "Entry" }));
+    expect(chevron("Entry")).toHaveClass("rotate-0");
+    fireEvent.click(screen.getByRole("button", { name: "Log" }));
+    expect(chevron("Log")).toHaveClass("-rotate-90");
+  });
+
   it("marks its title with a stable slot, so apps find a section by name without reading its markup", () => {
     render(<Disclosure title="Tracking" count={2} description="Measured work"><p>Body</p></Disclosure>);
     const title = document.querySelector('[data-slot="disclosure-title"]');

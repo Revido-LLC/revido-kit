@@ -168,7 +168,7 @@ export function Disclosure({
                   "hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35",
                 )}
               >
-                <span className="flex h-lh shrink-0 items-center"><ChevronDown aria-hidden className={cn("-rotate-90 transition-transform duration-(--duration-base) ease-standard group-data-[expanded]/disclosure:rotate-0 motion-reduce:transition-none", compact ? "size-(--size-step-3-5)" : "size-(--size-step-4)")} /></span>
+                <span className="flex h-lh shrink-0 items-center"><ChevronDown aria-hidden data-slot="disclosure-chevron" className={cn("transition-transform duration-(--duration-base) ease-standard motion-reduce:transition-none", expanded ? "rotate-0" : "-rotate-90", compact ? "size-(--size-step-3-5)" : "size-(--size-step-4)")} /></span>
                 <span data-slot="disclosure-title" className="text-start whitespace-normal">{title}</span>
                 {count !== undefined ? <span className="flex h-lh shrink-0 items-center"><Badge size="sm" tone="neutral" aria-label={t("{count} items", { count })} className="tabular-nums">{count}</Badge></span> : null}
               </AriaButton>
@@ -186,7 +186,9 @@ export function Disclosure({
               transition={reduceMotion ? { duration: 0 } : springs.panel}
               className="overflow-hidden"
             >
-              <div className={cn(compact ? "pb-3" : "pb-4", sectionInset && (compact ? "px-4" : "px-6"))}>
+              {/* Flush (inset none): the content starts where the title text starts, one chevron
+                  column in, so a nested log reads as an outline and details sit under their heading. */}
+              <div className={cn(compact ? "pb-3" : "pb-4", sectionInset ? (compact ? "px-4" : "px-6") : "ps-(--disclosure-title-start)")}>
                 {empty && emptyMessage != null ? <div data-slot="disclosure-empty"><EmptyState icon={emptyIcon} title={emptyMessage} density={compact ? "inline" : "compact"} actionLabel={compact ? undefined : addAction?.label} onAction={compact ? undefined : addAction?.onPress} actionVariant="secondary" isActionDisabled={addAction?.isDisabled} actionDisabledReason={addAction?.disabledReason} /></div> : null}
                 {children}
               </div>

@@ -1,8 +1,9 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
+import { flattenChildren } from "../../lib/flatten-children";
 import { surfaceTier } from "../../lib/surface-styles";
-import { Children, Fragment, isValidElement, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { isValidElement, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AlertDialog } from "../alert-dialog/alert-dialog";
 import { useShortcut } from "../kbd/use-shortcut";
 import { Peek } from "../peek/peek";
@@ -19,14 +20,7 @@ export interface RecordNavigation {
 
 /** Group ordinary drawer content into padded regions; RecordSection already pads its own header and body. */
 function insetContent(children: ReactNode, placement: "main" | "rail") {
-  const flat: ReactNode[] = [];
-  const flatten = (nodes: ReactNode) => {
-    for (const child of Children.toArray(nodes)) {
-      if (isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment) flatten(child.props.children);
-      else flat.push(child);
-    }
-  };
-  flatten(children);
+  const flat = flattenChildren(children);
   const output: ReactNode[] = [];
   let run: ReactNode[] = [];
   const flush = () => {

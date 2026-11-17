@@ -2,7 +2,8 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import { createKitMessageFormatter, type KitMessageFormatter } from "../../lib/messages";
-import { Children, Fragment, cloneElement, isValidElement, useLayoutEffect, useState, type ReactElement, type ReactNode, type RefObject } from "react";
+import { cloneElement, isValidElement, useLayoutEffect, useState, type ReactElement, type ReactNode, type RefObject } from "react";
+import { flattenChildren } from "../../lib/flatten-children";
 import { Focusable } from "react-aria-components";
 import { Button } from "../button/button";
 import { Avatar } from "../avatar/avatar";
@@ -17,7 +18,7 @@ import { Tooltip } from "../tooltip/tooltip";
 type NodeProps = { children?: ReactNode; role?: string; "aria-valuenow"?: number; "aria-label"?: string };
 
 function nodes(value: ReactNode): ReactNode[] {
-  return Children.toArray(value).flatMap((node) => isValidElement<NodeProps>(node) && node.type === Fragment ? nodes(node.props.children) : [node]);
+  return flattenChildren(value);
 }
 
 function text(value: ReactNode): string {

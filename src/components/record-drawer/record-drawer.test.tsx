@@ -520,3 +520,23 @@ describe("RecordDrawer embedded", () => {
     expect(container).toBeEmptyDOMElement();
   });
 });
+
+describe("RecordDrawer content grouping", () => {
+  it("keeps sibling keys unique when content mixes fragments and plain children", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <RecordDrawer isOpen onOpenChange={() => {}} recordType="feature" title="Saved cards" rail={<><p>Status</p><p>Owner</p></>}>
+        <p>Description</p>
+        <>
+          <p>Estimate</p>
+          <p>Notes</p>
+        </>
+        {[<p key="a">One</p>, <p key="b">Two</p>]}
+      </RecordDrawer>,
+    );
+    const duplicateKeys = error.mock.calls.filter((call) => String(call[0]).includes("same key"));
+    error.mockRestore();
+    expect(duplicateKeys).toEqual([]);
+    for (const text of ["Description", "Estimate", "Notes", "One", "Two", "Status", "Owner"]) expect(screen.getByText(text)).toBeInTheDocument();
+  });
+});

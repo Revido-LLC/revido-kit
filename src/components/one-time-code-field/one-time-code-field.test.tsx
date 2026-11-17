@@ -145,13 +145,6 @@ describe("OneTimeCodeField", () => {
     expect(values()).toBe("123456");
   });
 
-  it("upper-cases alphanumeric codes and uses the text keyboard", () => {
-    render(<OneTimeCodeField aria-label="Code" length={4} characters="alphanumeric" />);
-    paste(boxes()[0]!, "ab-12");
-    expect(values()).toBe("AB12");
-    expect(boxes()[0]).toHaveAttribute("inputmode", "text");
-  });
-
   it("focuses the first empty box with autoFocus", () => {
     render(<OneTimeCodeField aria-label="Code" defaultValue="12" autoFocus />);
     expect(document.activeElement).toBe(boxes()[2]);

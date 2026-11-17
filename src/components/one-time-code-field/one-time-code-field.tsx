@@ -18,45 +18,43 @@ import { controlInputVariants, type ControlVariant } from "../../lib/control-sty
 import { useKitMessages } from "../../providers/kit-messages";
 import { FieldLabel, fieldStyles } from "../field/field";
 
-/** `sm` 28px, `md` 32px (default) or `lg` boxes: the shared control-height scale. */
+/** Box size on the shared control-height scale. */
 export type OneTimeCodeFieldSize = "sm" | "md" | "lg";
-
-/** Which characters a box accepts. Pasted separators (spaces, dashes) are always dropped. */
-export type OneTimeCodeCharacters = "digits" | "alphanumeric";
 
 export interface OneTimeCodeFieldProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "defaultValue" | "onChange" | "onPaste" | "role"> {
   ref?: Ref<HTMLDivElement>;
-  /** Number of boxes. Default `6`. */
+  /** Number of boxes. Default 6. */
   length?: number;
-  /** Visual groups, e.g. `3` renders `123 456` with a gap between the groups. Off by default. */
+  /** Boxes per visual group (3: `123 456`). */
   groupSize?: number;
-  /** `digits` (default, numeric keypad) or `alphanumeric` (letters are upper-cased). */
-  characters?: OneTimeCodeCharacters;
-  /** Controlled code: the entered characters, without gaps, at most `length` long. */
+  /** Controlled code. */
   value?: string;
-  /** Uncontrolled initial code. */
+  /** Initial code. */
   defaultValue?: string;
-  /** Called with the whole code after every edit. */
+  /** Called with the code on every edit. */
   onChange?: (code: string) => void;
-  /** Called once each time the last box is filled; use it to auto-submit. */
+  /** Fires when the last box fills. */
   onComplete?: (code: string) => void;
-  /** Visible label for the group. Without one, pass `aria-label`. */
+  /** Group label. */
   label?: ReactNode;
-  /** One short sentence of help under the boxes. */
+  /** Help text. */
   description?: ReactNode;
-  /** Shown (and announced) while `isInvalid`. */
+  /** Shown while invalid. */
   errorMessage?: ReactNode;
+  /** Error state. */
   isInvalid?: boolean;
+  /** Disable every box. */
   isDisabled?: boolean;
+  /** Mark as required. */
   isRequired?: boolean;
   /** Focus the first empty box on mount. */
   autoFocus?: boolean;
-  /** Form field name: one hidden input carries the whole code. */
+  /** Hidden input with the whole code. */
   name?: string;
-  /** Box size on the shared control-height scale. */
+  /** Box size. */
   size?: OneTimeCodeFieldSize;
-  /** Visual treatment for the boxes; choose the variant that matches its context and emphasis. */
+  /** Box surface. */
   variant?: ControlVariant;
 }
 
@@ -66,23 +64,20 @@ const boxSize = {
   lg: "w-(--control-height-lg) text-xl",
 } as const;
 
-const patterns = { digits: /[^0-9]/g, alphanumeric: /[^0-9A-Za-z]/g } as const;
-
 /**
- * A segmented one-time-code input: one box per character for 2FA / TOTP,
+ * A segmented one-time-code input: one box per digit for 2FA / TOTP,
  * email or SMS verification codes. Typing advances, Backspace on an empty box
  * goes back, ← / → move, and pasting or autofilling a full code anywhere fills
  * every box. `onComplete` fires when the last box is filled, so a sign-in step
  * can submit without a button press.
  *
- * Use for short fixed-length codes (4–8 characters). Not for passwords, PINs
- * that must stay hidden, or variable-length references (use TextField).
+ * Use for short fixed-length numeric codes (4–8 digits). Not for passwords,
+ * PINs that must stay hidden, or variable-length references (use TextField).
  */
 export function OneTimeCodeField({
   ref,
   length = 6,
   groupSize,
-  characters = "digits",
   value: controlledValue,
   defaultValue = "",
   onChange,
@@ -107,10 +102,7 @@ export function OneTimeCodeField({
   const descriptionId = `${id}-description`;
   const errorId = `${id}-error`;
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
-  const clean = (text: string) => {
-    const kept = text.replace(patterns[characters], "");
-    return (characters === "alphanumeric" ? kept.toUpperCase() : kept).slice(0, length);
-  };
+  const clean = (text: string) => text.replace(/\D/g, "").slice(0, length);
   const [uncontrolled, setUncontrolled] = useState(() => clean(defaultValue));
   const code = clean(controlledValue ?? uncontrolled);
   const showError = isInvalid && errorMessage != null;
@@ -243,9 +235,8 @@ export function OneTimeCodeField({
                 aria-invalid={isInvalid || undefined}
                 aria-required={isRequired || undefined}
                 aria-describedby={describedBy}
-                inputMode={characters === "digits" ? "numeric" : "text"}
+                inputMode="numeric"
                 autoComplete={index === 0 ? "one-time-code" : "off"}
-                autoCapitalize={characters === "alphanumeric" ? "characters" : "off"}
                 autoCorrect="off"
                 spellCheck={false}
                 enterKeyHint={index === length - 1 ? "done" : "next"}

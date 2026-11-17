@@ -38,25 +38,12 @@ export const { meta, examples } = defineExamples(
     component: "OneTimeCodeField",
     category: "forms",
     status: "beta",
-    description:
-      "Segmented one-time-code input for 2FA / TOTP and verification codes: one box per digit, auto-advance, paste and autofill fill every box.",
-    whenToUse: [
-      "Two-factor sign-in with an authenticator app (6-digit TOTP).",
-      "Email or SMS verification codes of a fixed length.",
-    ],
-    whenNotToUse: [
-      "Passwords or PINs that must be masked — use a password TextField.",
-      "Variable-length references, IDs or vouchers — use TextField.",
-    ],
-    keyboard: [
-      "0–9 — fill the box and move to the next",
-      "Backspace — clear the box; on an empty box, go back and clear the previous one",
-      "← / → — move between boxes",
-      "Home / End — first box / first empty box",
-      "⌘V / Ctrl+V — paste a whole code into every box",
-    ],
-    tokens: ["background-control", "input", "ring", "destructive", "radius-control", "size-control"],
-    related: ["TextField", "NumberField"],
+    description: "Segmented 2FA / TOTP code input, one box per digit.",
+    whenToUse: ["2FA and verification codes."],
+    whenNotToUse: ["Passwords or variable-length IDs — use TextField."],
+    keyboard: ["0–9 — fill and advance", "Backspace — clear, or go back", "← / → — move", "Paste — fill every box"],
+    tokens: ["input", "ring", "radius-control", "size-control"],
+    related: ["TextField"],
     controls: {
       size: { type: "select", options: SIZES, default: "md" },
       length: { type: "number", default: 6, min: 4, max: 8, step: 1 },
@@ -85,7 +72,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Sizes",
-      description: "The three control heights; boxes stay square and the digit scales with them.",
+      description: "Square boxes per size.",
       render: () => (
         <ExampleMatrix
           label="OneTimeCodeField sizes"
@@ -98,7 +85,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "States",
-      description: "Disabled while a code is being checked; invalid with an announced error after a wrong code.",
+      description: "Disabled and invalid.",
       render: () => (
         <ExampleMatrix
           label="OneTimeCodeField states"
@@ -113,17 +100,11 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Two-factor sign-in",
-      description: "Auto-submits with `onComplete`; type or paste 123456 to verify, any other code shows the error.",
+      description: "Auto-submits on complete; 123456 verifies.",
       render: () => <VerifyStep />,
       code: `<OneTimeCodeField label="Authentication code" groupSize={3} name="code"
   value={code} onChange={setCode} onComplete={verify}
   isInvalid={failed} errorMessage="That code didn't work." autoFocus />`,
-    },
-    {
-      name: "Letters and digits",
-      description: "`characters=\"alphanumeric\"` for codes like recovery keys; letters are upper-cased.",
-      render: () => <OneTimeCodeField label="Recovery code" length={8} groupSize={4} characters="alphanumeric" />,
-      code: `<OneTimeCodeField label="Recovery code" length={8} groupSize={4} characters="alphanumeric" />`,
     },
   ],
 );

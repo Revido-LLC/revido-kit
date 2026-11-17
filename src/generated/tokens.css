@@ -143,9 +143,9 @@
   --layer-sticky: 20;
   --layer-sticky-header: 30;
   --layer-sticky-corner: 40;
-  --layer-popover: 50;
-  --layer-overlay: 60;
-  --layer-modal: 70;
+  --layer-overlay: 50;
+  --layer-modal: 60;
+  --layer-popover: 70;
   --layer-toast: 80;
   --layer-tooltip: 90;
   --overlay: oklch(0.13 0.0044 75 / 45%);

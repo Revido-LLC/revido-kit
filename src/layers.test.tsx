@@ -16,7 +16,7 @@ import { renderThemeCss } from "./tokens/render";
 import { revidoTheme } from "./tokens/theme";
 
 const root = resolve(__dirname, "..");
-const layers = ["raised", "sticky", "sticky-header", "sticky-corner", "popover", "overlay", "modal", "toast", "tooltip"] as const;
+const layers = ["raised", "sticky", "sticky-header", "sticky-corner", "overlay", "modal", "popover", "toast", "tooltip"] as const;
 
 function filesUnder(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -81,6 +81,13 @@ describe("Kit semantic layers", () => {
     fireEvent.click(screen.getByRole("button", { name: "Actions" }));
     expect(document.querySelector('[data-slot="sheet-panel"]')).toContainElement(document.querySelector('[data-slot="menu-popover"]'));
     expect(document.querySelector('[data-slot="menu-popover"]')).toHaveClass("z-popover");
+  });
+
+  it("orders popover above modal: a popover opened from a drawer or dialog may portal to the page root", () => {
+    const values = new Map(defineTokens(revidoTheme).filter((token) => token.path.startsWith("layer.")).map((token) => [token.name, Number(token.light)]));
+    expect(values.get("layer-modal")).toBeGreaterThan(values.get("layer-overlay")!);
+    expect(values.get("layer-popover")).toBeGreaterThan(values.get("layer-modal")!);
+    expect(values.get("layer-toast")).toBeGreaterThan(values.get("layer-popover")!);
   });
 
   it("orders tooltip above popover and toast above modal", () => {

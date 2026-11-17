@@ -960,6 +960,12 @@
         "description": "PeekTitle is a part of Peek."
       },
       {
+        "name": "phone-field",
+        "type": "registry:ui",
+        "title": "PhoneField",
+        "description": "Phone number field: searchable country code picker plus a national number input that formats as you type; the value is E.164."
+      },
+      {
         "name": "popover",
         "type": "registry:ui",
         "title": "Popover",
@@ -6144,6 +6150,34 @@
         "status": "stable",
         "docs": "/design/components/peek-title",
         "import": "import { PeekTitle } from \"@revido-llc/kit\";"
+      }
+    },
+    "phone-field": {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "phone-field",
+      "type": "registry:ui",
+      "title": "PhoneField",
+      "description": "Phone number field: searchable country code picker plus a national number input that formats as you type; the value is E.164.",
+      "dependencies": [
+        "@revido-llc/kit"
+      ],
+      "registryDependencies": [
+        "text-field",
+        "combo-box",
+        "number-field"
+      ],
+      "files": [
+        {
+          "path": "components/phone-field.tsx",
+          "type": "registry:ui",
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/phone-field\nimport { PhoneField } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PhoneField label=\"Phone\" defaultCountry=\"NL\" preferredCountries={[\"NL\", \"BE\", \"DE\"]}\n      value={phone} onChange={(value, { isValid }) => setPhone(value)} />\n  );\n}\n"
+        }
+      ],
+      "meta": {
+        "category": "forms",
+        "status": "beta",
+        "docs": "/design/components/phone-field",
+        "import": "import { PhoneField } from \"@revido-llc/kit\";"
       }
     },
     "popover": {

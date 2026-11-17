@@ -42,6 +42,7 @@ export * from "./number-field";
 export * from "./page";
 export * from "./pagination";
 export * from "./peek";
+export * from "./phone-field";
 export * from "./popover";
 export * from "./project-card";
 export * from "./radio-group";

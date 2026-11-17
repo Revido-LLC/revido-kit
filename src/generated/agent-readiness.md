@@ -161,6 +161,7 @@
 - **PeekFooter — composable:** No declared agent action or target adapter.
 - **PeekHeader — composable:** No declared agent action or target adapter.
 - **PeekTitle — composable:** No declared agent action or target adapter.
+- **PhoneField — composable:** No declared agent action or target adapter.
 - **Popover — composable:** No declared agent action or target adapter.
 - **PopoverTrigger — composable:** No declared agent action or target adapter.
 - **PriorityIcon — composable:** No declared agent action or target adapter.

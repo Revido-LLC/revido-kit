@@ -958,6 +958,12 @@
       "description": "PeekTitle is a part of Peek."
     },
     {
+      "name": "phone-field",
+      "type": "registry:ui",
+      "title": "PhoneField",
+      "description": "Phone number field: searchable country code picker plus a national number input that formats as you type; the value is E.164."
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",

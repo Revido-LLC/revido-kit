@@ -964,6 +964,15 @@ Runtime export gaps: none.
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
 
+## PhoneField
+
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `errorMessage` — Function/render prop requires application code; it is not a literal or binding.
+- `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onCountryChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `validate` — Function/render prop requires application code; it is not a literal or binding.
+- `onBlur` — Event handlers are not settable props; use component events/actions with an app binding.
+
 ## Popover
 
 - `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

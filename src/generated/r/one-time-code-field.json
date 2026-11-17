@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "one-time-code-field",
+  "type": "registry:ui",
+  "title": "OneTimeCodeField",
+  "description": "Segmented one-time-code input for 2FA / TOTP and verification codes: one box per digit, auto-advance, paste and autofill fill every box.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "text-field",
+    "number-field"
+  ],
+  "files": [
+    {
+      "path": "components/one-time-code-field.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/one-time-code-field\nimport { OneTimeCodeField } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <OneTimeCodeField aria-label=\"Code\" size=\"lg\" groupSize={3} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "/design/components/one-time-code-field",
+    "import": "import { OneTimeCodeField } from \"@revido-llc/kit\";"
+  }
+}

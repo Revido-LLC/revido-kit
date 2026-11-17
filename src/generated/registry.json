@@ -18503,6 +18503,236 @@
       ]
     },
     {
+      "slug": "one-time-code-field",
+      "component": "OneTimeCodeField",
+      "category": "forms",
+      "status": "beta",
+      "description": "Segmented one-time-code input for 2FA / TOTP and verification codes: one box per digit, auto-advance, paste and autofill fill every box.",
+      "docs": "A segmented one-time-code input: one box per character for 2FA / TOTP,\nemail or SMS verification codes. Typing advances, Backspace on an empty box\ngoes back, ← / → move, and pasting or autofilling a full code anywhere fills\nevery box. `onComplete` fires when the last box is filled, so a sign-in step\ncan submit without a button press.\n\nUse for short fixed-length codes (4–8 characters). Not for passwords, PINs\nthat must stay hidden, or variable-length references (use TextField).",
+      "whenToUse": [
+        "Two-factor sign-in with an authenticator app (6-digit TOTP).",
+        "Email or SMS verification codes of a fixed length."
+      ],
+      "whenNotToUse": [
+        "Passwords or PINs that must be masked — use a password TextField.",
+        "Variable-length references, IDs or vouchers — use TextField."
+      ],
+      "keyboard": [
+        "0–9 — fill the box and move to the next",
+        "Backspace — clear the box; on an empty box, go back and clear the previous one",
+        "← / → — move between boxes",
+        "Home / End — first box / first empty box",
+        "⌘V / Ctrl+V — paste a whole code into every box"
+      ],
+      "tokens": [
+        "background-control",
+        "input",
+        "ring",
+        "destructive",
+        "radius-control",
+        "size-control"
+      ],
+      "related": [
+        "TextField",
+        "NumberField"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "size": {
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        "length": {
+          "type": "number",
+          "default": 6,
+          "min": 4,
+          "max": 8,
+          "step": 1
+        },
+        "groupSize": {
+          "type": "select",
+          "options": [
+            "none",
+            "3",
+            "2"
+          ],
+          "default": "3"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "invalid": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/one-time-code-field/one-time-code-field.examples.tsx",
+      "examples": [
+        {
+          "name": "Sizes",
+          "description": "The three control heights; boxes stay square and the digit scales with them.",
+          "code": "<OneTimeCodeField aria-label=\"Code\" size=\"lg\" groupSize={3} />"
+        },
+        {
+          "name": "States",
+          "description": "Disabled while a code is being checked; invalid with an announced error after a wrong code.",
+          "code": "<OneTimeCodeField label=\"Code\" isInvalid errorMessage=\"That code didn't work.\" />"
+        },
+        {
+          "name": "Two-factor sign-in",
+          "description": "Auto-submits with `onComplete`; type or paste 123456 to verify, any other code shows the error.",
+          "code": "<OneTimeCodeField label=\"Authentication code\" groupSize={3} name=\"code\"\n  value={code} onChange={setCode} onComplete={verify}\n  isInvalid={failed} errorMessage=\"That code didn't work.\" autoFocus />"
+        },
+        {
+          "name": "Letters and digits",
+          "description": "`characters=\"alphanumeric\"` for codes like recovery keys; letters are upper-cased.",
+          "code": "<OneTimeCodeField label=\"Recovery code\" length={8} groupSize={4} characters=\"alphanumeric\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Focus the first empty box on mount.",
+          "source": "kit"
+        },
+        {
+          "name": "characters",
+          "type": "OneTimeCodeCharacters",
+          "required": false,
+          "default": "\"digits\"",
+          "description": "`digits` (default, numeric keypad) or `alphanumeric` (letters are upper-cased).",
+          "source": "kit"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "default": "\"\"",
+          "description": "Uncontrolled initial code.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "One short sentence of help under the boxes.",
+          "source": "kit"
+        },
+        {
+          "name": "errorMessage",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Shown (and announced) while `isInvalid`.",
+          "source": "kit"
+        },
+        {
+          "name": "groupSize",
+          "type": "number",
+          "required": false,
+          "description": "Visual groups, e.g. `3` renders `123 456` with a gap between the groups. Off by default.",
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "source": "kit"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "source": "kit"
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible label for the group. Without one, pass `aria-label`.",
+          "source": "kit"
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "required": false,
+          "default": "6",
+          "description": "Number of boxes. Default `6`.",
+          "source": "kit"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form field name: one hidden input carries the whole code.",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "((code: string) => void)",
+          "required": false,
+          "description": "Called with the whole code after every edit.",
+          "source": "kit"
+        },
+        {
+          "name": "onComplete",
+          "type": "((code: string) => void)",
+          "required": false,
+          "description": "Called once each time the last box is filled; use it to auto-submit.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "OneTimeCodeFieldSize",
+          "required": false,
+          "default": "\"md\"",
+          "description": "Box size on the shared control-height scale.",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Controlled code: the entered characters, without gaps, at most `length` long.",
+          "source": "kit"
+        },
+        {
+          "name": "variant",
+          "type": "ControlVariant",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Visual treatment for the boxes; choose the variant that matches its context and emphasis.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "option",
       "component": "Option",
       "category": "data-display",

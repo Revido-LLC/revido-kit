@@ -361,6 +361,10 @@ regenerates token CSS on save; `build` regenerates tokens and docs;
 `build:package` builds `dist/` (what `pnpm pack` ships) and `smoke` proves the
 packed tarball in fresh Next.js and Vite apps.
 
+## One-time codes
+
+`OneTimeCodeField` is the segmented "one box per digit" input for 2FA / TOTP and email or SMS verification codes. `length` defaults to 6 and `groupSize={3}` renders `123 456`. Typing advances, Backspace on an empty box goes back, ← / → move, and pasting or autofilling a whole code into any box fills every box (spaces and dashes are dropped). Use `onComplete(code)` to submit as soon as the last box is filled, `name` to post the whole code through one hidden input, and `isInvalid` with `errorMessage` after a rejected code. Each box is named from the `Digit {index} of {count}` message.
+
 ## Chat conversations
 
 Use the [chat component family](./CHAT.md) for incoming/outgoing conversations:

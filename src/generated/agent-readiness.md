@@ -139,6 +139,7 @@
 - **MultiComboBox — composable:** No declared agent action or target adapter.
 - **Notice — composable:** No declared agent action or target adapter.
 - **NumberField — composable:** No declared agent action or target adapter.
+- **OneTimeCodeField — composable:** No declared agent action or target adapter.
 - **Option — documented:** No valid candidate tree: Example requires local variables, functions or state.; Prop leading is not a literal or binding.; Parent example does not contain Option.; Public data model has no runtime component to compose.
 - **OptionItemContent — composable:** No declared agent action or target adapter.
 - **OptionLeadingContent — composable:** No declared agent action or target adapter.

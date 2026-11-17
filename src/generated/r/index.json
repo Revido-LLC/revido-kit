@@ -826,6 +826,12 @@
       "description": "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons."
     },
     {
+      "name": "one-time-code-field",
+      "type": "registry:ui",
+      "title": "OneTimeCodeField",
+      "description": "Segmented one-time-code input for 2FA / TOTP and verification codes: one box per digit, auto-advance, paste and autofill fill every box."
+    },
+    {
       "name": "option",
       "type": "registry:ui",
       "title": "Option",

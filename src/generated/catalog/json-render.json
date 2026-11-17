@@ -16038,6 +16038,112 @@
       "description": "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
       "events": []
     },
+    "OneTimeCodeField": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "length": {
+            "type": "number",
+            "description": "Number of boxes. Default `6`.",
+            "default": 6
+          },
+          "groupSize": {
+            "type": "number",
+            "description": "Visual groups, e.g. `3` renders `123 456` with a gap between the groups. Off by default."
+          },
+          "characters": {
+            "type": "string",
+            "enum": [
+              "digits",
+              "alphanumeric"
+            ],
+            "description": "`digits` (default, numeric keypad) or `alphanumeric` (letters are upper-cased).",
+            "default": "digits"
+          },
+          "value": {
+            "type": "string",
+            "description": "Controlled code: the entered characters, without gaps, at most `length` long."
+          },
+          "defaultValue": {
+            "type": "string",
+            "description": "Uncontrolled initial code.",
+            "default": ""
+          },
+          "label": {
+            "x-kit": "node",
+            "description": "Visible label for the group. Without one, pass `aria-label`."
+          },
+          "description": {
+            "x-kit": "node",
+            "description": "One short sentence of help under the boxes."
+          },
+          "errorMessage": {
+            "x-kit": "node",
+            "description": "Shown (and announced) while `isInvalid`."
+          },
+          "isInvalid": {
+            "type": "boolean",
+            "default": false
+          },
+          "isDisabled": {
+            "type": "boolean",
+            "default": false
+          },
+          "isRequired": {
+            "type": "boolean",
+            "default": false
+          },
+          "autoFocus": {
+            "type": "boolean",
+            "description": "Focus the first empty box on mount.",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "description": "Form field name: one hidden input carries the whole code."
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg"
+            ],
+            "description": "Box size on the shared control-height scale.",
+            "default": "md"
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "default",
+              "subtle",
+              "ghost"
+            ],
+            "description": "Visual treatment for the boxes; choose the variant that matches its context and emphasis.",
+            "default": "default"
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true
+      },
+      "slots": [
+        "label",
+        "description",
+        "errorMessage"
+      ],
+      "description": "Segmented one-time-code input for 2FA / TOTP and verification codes: one box per digit, auto-advance, paste and autofill fill every box.",
+      "events": [
+        "onChange",
+        "onComplete"
+      ]
+    },
     "Option": {
       "props": {
         "type": "object",
@@ -36702,6 +36808,64 @@
             "props": {
               "aria-label": "Estimate",
               "size": "compact"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "one-time-code-field/sizes",
+      "description": "The three control heights; boxes stay square and the digit scales with them.",
+      "spec": {
+        "kitVersion": "0.8.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "OneTimeCodeField",
+            "props": {
+              "aria-label": "Code",
+              "size": "lg",
+              "groupSize": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "one-time-code-field/states",
+      "description": "Disabled while a code is being checked; invalid with an announced error after a wrong code.",
+      "spec": {
+        "kitVersion": "0.8.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "OneTimeCodeField",
+            "props": {
+              "label": "Code",
+              "isInvalid": true,
+              "errorMessage": "That code didn't work."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "one-time-code-field/letters-and-digits",
+      "description": "`characters=\"alphanumeric\"` for codes like recovery keys; letters are upper-cased.",
+      "spec": {
+        "kitVersion": "0.8.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "OneTimeCodeField",
+            "props": {
+              "label": "Recovery code",
+              "length": 8,
+              "groupSize": 4,
+              "characters": "alphanumeric"
             }
           }
         }

@@ -68,6 +68,7 @@ import * as modelPickerExamples from "../components/model-picker/model-picker.ex
 import * as multiComboBoxExamples from "../components/multi-combobox/multi-combobox.examples";
 import * as noticeExamples from "../components/notice/notice.examples";
 import * as numberFieldExamples from "../components/number-field/number-field.examples";
+import * as oneTimeCodeFieldExamples from "../components/one-time-code-field/one-time-code-field.examples";
 import * as optionExamples from "../components/option/option.examples";
 import * as overlayHostExamples from "../components/providers/overlay-host.examples";
 import * as pageExamples from "../components/page/page.examples";
@@ -280,6 +281,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "multi-combo-box": multiComboBoxExamples,
   "notice": noticeExamples,
   "number-field": numberFieldExamples,
+  "one-time-code-field": oneTimeCodeFieldExamples,
   "option": optionExamples,
   "option-item-content": optionExamples,
   "option-leading-content": optionExamples,

@@ -141,6 +141,7 @@ export const kitMessageKeys = [
   "Delete",
   "Descending",
   "Descending — click for ascending",
+  "Digit {index} of {count}",
   "Direction",
   "Discard",
   "Discard changes?",

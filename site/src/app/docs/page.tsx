@@ -1,10 +1,11 @@
-import {Card, Icon, Link} from '@revido-llc/kit';
+import {Card, Icon, Link, Prose} from '@revido-llc/kit';
 import {ArrowLeft, ArrowUpRight} from 'lucide-react';
 export default function Docs() {
   return <main className="document">
     <Link href="/" className="document-back"><Icon as={ArrowLeft} size="sm" /> Revido Kit</Link>
     <div className="document-head"><span>GETTING STARTED</span><h1>Make it yours.</h1><p>Revido Kit brings together React components, design tokens, and themes.</p></div>
-    <Card className="doc-panel">
+    <Card className="doc-panel" padding="lg">
+      <Prose>
       <h2>Before you start</h2>
       <p>The public package is being prepared. After the npm release, select a published version and install it in your React application:</p>
       <pre><code>npm install --save-exact @revido-llc/kit@&lt;version&gt;</code></pre>
@@ -30,6 +31,7 @@ export default function Docs() {
       <h2>Compose a page</h2>
       <p>The page composer uses Kit components and synthetic sample data. The preview is a front-end starting point; connecting it to a production backend is separate work.</p>
       <Link href="/build">Explore the composer <Icon as={ArrowUpRight} size="sm" /></Link>
+      </Prose>
     </Card>
   </main>;
 }

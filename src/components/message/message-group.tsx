@@ -69,7 +69,7 @@ export interface MessageGroupProps extends HTMLAttributes<HTMLDivElement> {
  * Use it around consecutive Rev messages from one model; start a new group
  * after a user turn or model notice. Do not wrap a user message in it.
  */
-export function MessageGroup({ children, copyText, copyTexts, copyLabel, model, modelNotice, sentAt, now = new Date(), timeZone, identity: _identity = "shown", className, ref, ...props }: MessageGroupProps) {
+export function MessageGroup({ children, copyText, copyTexts, copyLabel, model, modelNotice, sentAt, now = new Date(), timeZone, identity = "shown", className, ref, ...props }: MessageGroupProps) {
   const t = useKitMessages();
   const { locale } = useLocale();
   const groupRef = useRef<HTMLDivElement>(null);
@@ -109,7 +109,11 @@ export function MessageGroup({ children, copyText, copyTexts, copyLabel, model, 
     {children}
     {!streaming && (groupCopy != null || model || shownTime) ? <div data-slot="message-group-meta" data-floating="true" data-touch-open={touchOpen || undefined} role="group" aria-label="Answer actions" className={cn(
     // position-exception: answer actions float below their message
-    "pointer-events-none absolute start-0 bottom-0 z-raised flex min-h-(--size-step-7) max-w-full translate-y-[calc(100%+0.25rem)] items-center gap-2 rounded-control border border-border-subtle bg-popover px-1 text-xs text-foreground-tertiary shadow-popover opacity-0 transition-opacity duration-(--duration-fast) pointer-fine:group-hover/message-group:pointer-events-auto pointer-fine:group-hover/message-group:opacity-100 group-focus-within/message-group:pointer-events-auto group-focus-within/message-group:opacity-100 motion-reduce:transition-none", touchOpen && "pointer-coarse:pointer-events-auto pointer-coarse:opacity-100")}>
+    "pointer-events-none absolute start-0 bottom-0 z-raised flex min-h-(--size-step-7) max-w-full translate-y-[calc(100%+0.25rem)] items-center gap-2 rounded-control border border-border-subtle bg-popover px-1 text-xs text-foreground-tertiary shadow-popover opacity-0 transition-opacity duration-(--duration-fast) pointer-fine:group-hover/message-group:pointer-events-auto pointer-fine:group-hover/message-group:opacity-100 group-focus-within/message-group:pointer-events-auto group-focus-within/message-group:opacity-100 motion-reduce:transition-none",
+    // position-exception: with the avatar column shown (md+), the toolbar's time sits on the text gutter
+    // (the 28px mark + the 12px gap), less the toolbar's own inline padding and border.
+    identity === "shown" && "md:start-[calc(var(--size-step-7)+var(--spacing)*3-var(--spacing)-1px)]",
+    touchOpen && "pointer-coarse:pointer-events-auto pointer-coarse:opacity-100")}>
       {shownTime ? <time dateTime={sentAt}>{shownTime}</time> : null}
       {groupCopy != null ? <MessageCopyButton text={groupCopy} label={copyLabel ?? t("Copy answer")} /> : null}
       {model ? <span>{model}</span> : null}

@@ -101,7 +101,7 @@ test('Rev page polish: compact and default links are visibly identified in both 
   }
 });
 
-test('Rev page polish: on touch, floating actions stay out of the text and a hold opens them, while answer text remains selectable',async({browser})=>{
+test('Rev page polish: on touch, floating actions stay out of the text and a tap shows them, while answer text remains selectable',async({browser})=>{
   const context=await browser.newContext({viewport:{width:375,height:812},hasTouch:true,isMobile:true});
   const page=await context.newPage();
   try{
@@ -116,24 +116,29 @@ test('Rev page polish: on touch, floating actions stay out of the text and a hol
       const selection=getSelection()!;selection.removeAllRanges();selection.addRange(range);
       return {coarse:matchMedia('(pointer: coarse)').matches,position:getComputedStyle(meta).position,actionOpacity:getComputedStyle(meta).opacity,touchAction:getComputedStyle(body).touchAction,selected:selection.toString(),slack:root.textContent!.includes('From Slack')};
     });
-    // Approved D04: per-message actions never add a row on touch; a 500 ms hold opens them in a menu.
+    // Owner decision 2026-11-17: per-message actions never add a row on touch; a tap shows them, a tap elsewhere hides them.
     expect(state.coarse).toBe(true);
     expect(state.position).toBe('absolute');
     expect(state.actionOpacity).toBe('0');
     expect(state.touchAction).toBe('auto');
     expect(state.selected).toBe('The s');
     expect(state.slack).toBe(true);
-    await message.locator('[data-slot="message-body"]').evaluate(body=>{
-      const rect=body.getBoundingClientRect();
-      body.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:7,pointerType:'touch',isPrimary:true,clientX:rect.x+4,clientY:rect.y+4}));
+    const body=message.locator('[data-slot="message-body"]');
+    const meta=message.locator('[data-slot="message-meta"]');
+    await body.evaluate(node=>{
+      const rect=node.getBoundingClientRect();
+      const at={bubbles:true,pointerId:7,pointerType:'touch',isPrimary:true,clientX:rect.x+4,clientY:rect.y+4};
+      node.dispatchEvent(new PointerEvent('pointerdown',at));
+      node.dispatchEvent(new PointerEvent('pointerup',at));
     });
-    const menu=page.getByRole('menu',{name:'Message actions'});
-    await expect(menu).toBeVisible();
-    await expect(menu.getByRole('menuitem',{name:'Copy'})).toBeVisible();
+    await expect(meta).toHaveAttribute('data-touch-open','true');
+    await expect(meta.getByRole('button',{name:'Copy'})).toBeVisible();
+    await page.evaluate(()=>document.body.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerType:'touch'})));
+    await expect(meta).not.toHaveAttribute('data-touch-open','true');
   }finally{await context.close();}
 });
 
-test('Rev page polish: grouped time uses the text gutter and desktop actions float above text',async({page})=>{
+test('Rev page polish: grouped time uses the text gutter and desktop actions float clear of text',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/preview/message/6');
   const group=page.locator('[data-slot="example-canvas"] [data-slot="message-group"]').first();
@@ -147,5 +152,13 @@ test('Rev page polish: grouped time uses the text gutter and desktop actions flo
   expect(layout.groupTime).toContain('9:53');
   expect(layout.actionPosition).toBe('absolute');
   expect(layout.actionTop).toBeGreaterThanOrEqual(layout.logTop);
-  expect(layout.actionBottom).toBeLessThanOrEqual(layout.bodyTop);
+  // Floating actions (Kit: time and actions float on hover/focus) never cover any message text.
+  const overlaps=await group.evaluate(root=>{
+    const action=root.querySelector('[data-slot="message-meta"]')!.getBoundingClientRect();
+    return [...root.closest('[data-slot="conversation-log"]')!.querySelectorAll('[data-slot="message-body"]')].some(node=>{
+      const r=node.getBoundingClientRect();
+      return action.left<r.right&&action.right>r.left&&action.top<r.bottom&&action.bottom>r.top;
+    });
+  });
+  expect(overlaps).toBe(false);
 });

@@ -62,7 +62,7 @@ for (const theme of ["light", "dark"] as const) {
       ];
       const rows = [...rail.querySelectorAll('[data-slot="property-field"]'), ...rail.querySelectorAll('[data-slot="stat-group"][data-layout="rows"] [data-slot="stat-group-item"]')].filter((item) => !item.closest('[data-slot="record-section"] [data-slot="record-section"]'));
       const chevrons = [...rail.querySelectorAll('[data-slot="property-control"] button svg.lucide-chevron-down')].map((item) => ({ width: box(item).width, height: box(item).height }));
-      const empty = [...rail.querySelectorAll('[data-slot="property-value"][data-empty="true"], [data-slot="property-select"] button[data-empty="true"], [data-slot="property-link"] button[data-empty="true"], [data-slot="property-field"][data-empty="true"] button, [data-slot="stat-group-item"][data-empty="true"] dd')].map((item) => getComputedStyle(item).color);
+      const empty = [...rail.querySelectorAll('[data-slot="property-value"][data-empty="true"], [data-slot="property-select"] button[data-empty="true"], [data-slot="property-link"] button[data-empty="true"], [data-slot="date-control"][data-empty="true"] [data-slot="date-trigger"], [data-slot="property-field"][data-empty="true"] button, [data-slot="stat-group-item"][data-empty="true"] dd')].map((item) => getComputedStyle(item).color);
       const set = getComputedStyle(rail.querySelector('[data-slot="property-value"]:not([data-empty])')!).color;
       return {
         railWidth: box(rail).width,

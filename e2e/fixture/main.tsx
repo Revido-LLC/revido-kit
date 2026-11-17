@@ -20,6 +20,7 @@ import { PropertyValue } from "../../src/components/property/property-value";
 import { PropertyLink } from "../../src/components/property/property-link";
 import { StatGroup } from "../../src/components/stat-group/stat-group";
 import { Switch } from "../../src/components/switch/switch";
+import { DatePicker } from "../../src/components/date-picker/date-picker";
 import { ChevronDown, Home, Inbox } from "lucide-react";
 import "./style.css";
 const params = new URLSearchParams(location.search);
@@ -82,8 +83,9 @@ function RailFixture() {
       <PropertyField label="Milestone"><PropertySelect label="Milestone" value={null} onChange={() => {}} options={[]} placeholder="No milestone" /></PropertyField>
       <PropertyField label="QA"><PropertySelect label="QA" value="ready" onChange={() => {}} options={[{ id: "ready", label: "Ready" }]} /></PropertyField>
       <PropertyField label="Preview"><PropertyLink label="Preview" value="" onChange={() => {}} /></PropertyField>
-      <PropertyField label="Due" isEmpty><Button variant="ghost" size="sm">Add dates <ChevronDown /></Button></PropertyField>
-      <PropertyField label="Public"><Switch aria-label="Public" size="sm" /></PropertyField>
+      <PropertyField label="Due"><DatePicker aria-label="Due date" variant="ghost" /></PropertyField>
+      <PropertyField label="Credential" isEmpty><Button variant="ghost" size="sm">Add credential <ChevronDown /></Button></PropertyField>
+      <PropertyField label="Public"><Switch aria-label="Public" /></PropertyField>
     </PropertyGrid><PropertySelect label="Committed" layout="field" value={null} onChange={() => {}} options={[]} placeholder="Add committed" /></RecordSection>
     <Wrapped title="Wrapped" />
     <RecordSection title="Nested host" defaultExpanded><RecordSection title="Nested" defaultExpanded><PropertyValue>Child</PropertyValue></RecordSection></RecordSection>

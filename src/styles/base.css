@@ -53,7 +53,8 @@
 /* State on app-supplied triggers must win over their own utility colours. */
 [data-slot="property-field"][data-empty="true"] [data-slot="property-control"] button,
 [data-slot="property-field"][data-empty="true"] [data-slot="property-value"],
-[data-slot="property-field"][data-empty="true"] [data-slot="property-editor"] {
+[data-slot="property-field"][data-empty="true"] [data-slot="property-editor"],
+[data-slot="date-control"][data-empty="true"] [data-slot="date-trigger"] {
   color: var(--color-foreground-tertiary);
   font-weight: 400;
 }

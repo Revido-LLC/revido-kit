@@ -12,7 +12,7 @@
 
 ### Changed
 
-- RecordDrawer now owns section widths, insets and dividers across direct sections, wrappers and fragments. `RecordSection` inherits main or rail placement inside the drawer; nested sections indent one step. In a rail, field `PropertySelect` controls use the compact 28px size and 14px chevron even when a larger size was requested.
+- RecordDrawer now owns section widths, insets and dividers across direct sections, wrappers and fragments. `RecordSection` inherits main or rail placement inside the drawer; nested sections indent one step. In a rail, field `PropertySelect`, date pickers and `Switch` controls use the compact 28px size even when a larger size was requested; trigger chevrons are 14px.
 
 - Inputs, text fields, textareas, select/combobox, search, number, date, color and model pickers now share `sm`/`md`/`lg` control heights, `default`/`subtle`/`ghost` variants, focus, disabled, invalid and read-only states, and size-linked icons. `compact` and DatePicker `outline` remain compatibility aliases.
 - Button, SegmentedControl and Toggle use the semantic control-height scale. Badge and CountChip share a compact-label scale. Cards, controls, floating surfaces and modal panels use their documented surface tier.

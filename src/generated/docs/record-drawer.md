@@ -86,8 +86,8 @@ Sections, a nested subsection, empty values, date and switch rows, and stat rows
   <RecordSection title="Properties"><PropertyGrid>
     <PropertyField label="Owner"><PropertySelect label="Owner" value={owner} onChange={setOwner} options={people} placeholder="Unassigned" /></PropertyField>
     <PropertyField label="Milestone"><PropertyValue isEmpty>No milestone</PropertyValue></PropertyField>
-    <PropertyField label="Dates" isEmpty><DatePicker aria-label="Dates" size="sm" variant="ghost" /></PropertyField>
-    <PropertyField label="Public"><Switch aria-label="Public" size="sm" isSelected={isPublic} onChange={setPublic} /></PropertyField>
+    <PropertyField label="Dates"><DatePicker aria-label="Dates" variant="ghost" /></PropertyField>
+    <PropertyField label="Public"><Switch aria-label="Public" isSelected={isPublic} onChange={setPublic} /></PropertyField>
   </PropertyGrid></RecordSection>
   <RecordSection title="Tracking"><StatGroup layout="rows" items={stats} />
     <RecordSection title="Review">{review}</RecordSection>

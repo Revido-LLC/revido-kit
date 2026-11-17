@@ -16407,11 +16407,6 @@
       "source": "src/components/message/message.examples.tsx",
       "examples": [
         {
-          "name": "User and assistant in both themes",
-          "description": "Hover, focus, or tap either message to reveal its floating time and actions.",
-          "code": "<Message from=\"user\" sentAt={sentAt} actions={<MessageEditButton onPress={edit} />}>Can you find the latest proposal?</Message><Message from=\"assistant\" sentAt={sentAt} copyText={reply.text} model=\"Claude Sonnet 5\">{reply.text}</Message>"
-        },
-        {
           "name": "Text with two files",
           "description": "The user text stays in its bubble; sent file cards follow below it.",
           "code": "<Message from=\"user\" attachments={message.attachments} onOpenAttachment={setPreviewItem}><p>Summarise the report and notes.</p></Message>"
@@ -16455,6 +16450,11 @@
           "name": "Model switch inside one answer",
           "description": "A model notice splits one uninterrupted answer into two copyable groups with their own model labels.",
           "code": "<MessageGroup model=\"DeepSeek Flash\">{firstPart}</MessageGroup><MessageGroup modelNotice=\"Now answering with Claude Sonnet 5\" model=\"Claude Sonnet 5\">{nextPart}</MessageGroup>"
+        },
+        {
+          "name": "User and assistant in both themes",
+          "description": "Hover, focus, or tap either message to reveal its floating time and actions.",
+          "code": "<Message from=\"user\" sentAt={sentAt} actions={<MessageEditButton onPress={edit} />}>Can you find the latest proposal?</Message><Message from=\"assistant\" sentAt={sentAt} copyText={reply.text} model=\"Claude Sonnet 5\">{reply.text}</Message>"
         }
       ],
       "props": [
@@ -16810,9 +16810,9 @@
       "source": "src/components/message/message.examples.tsx",
       "examples": [
         {
-          "name": "User and assistant in both themes",
+          "name": "User message being edited",
           "description": "Shows MessageEditButton in the Message pattern. Use it when composing that part of Message.",
-          "code": "<Message from=\"user\" sentAt={sentAt} actions={<MessageEditButton onPress={edit} />}>Can you find the latest proposal?</Message><Message from=\"assistant\" sentAt={sentAt} copyText={reply.text} model=\"Claude Sonnet 5\">{reply.text}</Message>"
+          "code": "<Message from=\"user\" actions={<MessageEditButton onPress={startEditing} />} editor={editing ? <EditorComposer aria-label=\"Edit message\" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={resend} sendAction={{ onPress: resend, label: \"Save and resend\" }} footer={{ left: <Button variant=\"ghost\" size=\"sm\" onPress={cancel}>Cancel</Button> }} /> : undefined}><p>{message.text}</p></Message>"
         }
       ],
       "props": [
@@ -19359,16 +19359,6 @@
           "code": "<PageHeader title={title} accessory={<>{audienceBadge}{context}{saveState}</>} secondaryActionsFrom=\"lg\" secondaryActions={[{ label: \"Sources\", onPress: openSources }]} overflowActions={[{ label: \"Export\", onPress: exportChat }]} />"
         },
         {
-          "name": "Inline accessory at 320px",
-          "description": "The title truncates beside the badge in one row at 320px; focus or hover the title to read it in full.",
-          "code": "<div style={{ width: 320 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement=\"inline\" accessory={<Badge>Only you</Badge>} /></PageProvider></div>"
-        },
-        {
-          "name": "Inline accessory at 375px",
-          "description": "The same title and badge stay on one row at 375px.",
-          "code": "<div style={{ width: 375 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement=\"inline\" accessory={<Badge>Only you</Badge>} /></PageProvider></div>"
-        },
-        {
           "name": "Audience states",
           "description": "Only you, Slack transcript and Shared project keep the audience visible at every width; project scope follows the badge.",
           "code": "<PageHeader title={title} accessory={<><Badge>{audience}</Badge><span>{scope}</span></>} overflowActions={actions} />"
@@ -19392,6 +19382,16 @@
           "name": "Rev page focus order",
           "description": "A composed Kit page with the Rev sidebar, bar, outline, grouped answer and composer for recording keyboard order.",
           "code": "<SidebarProvider><SidebarColumn><Sidebar /></SidebarColumn><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>"
+        },
+        {
+          "name": "Inline accessory at 320px",
+          "description": "The title truncates beside the badge in one row at 320px; focus or hover the title to read it in full.",
+          "code": "<div style={{ width: 320 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement=\"inline\" accessory={<Badge>Only you</Badge>} /></PageProvider></div>"
+        },
+        {
+          "name": "Inline accessory at 375px",
+          "description": "The same title and badge stay on one row at 375px.",
+          "code": "<div style={{ width: 375 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement=\"inline\" accessory={<Badge>Only you</Badge>} /></PageProvider></div>"
         }
       ],
       "props": [

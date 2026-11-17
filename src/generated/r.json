@@ -5198,7 +5198,7 @@
         {
           "path": "components/message.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message\nimport { Message, MessageEditButton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" sentAt={sentAt} actions={<MessageEditButton onPress={edit} />}>Can you find the latest proposal?</Message><Message from=\"assistant\" sentAt={sentAt} copyText={reply.text} model=\"Claude Sonnet 5\">{reply.text}</Message>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message\nimport { Message } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" attachments={message.attachments} onOpenAttachment={setPreviewItem}><p>Summarise the report and notes.</p></Message>\n  );\n}\n"
         }
       ],
       "meta": {
@@ -5260,7 +5260,7 @@
         {
           "path": "components/message-edit-button.tsx",
           "type": "registry:ui",
-          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message-edit-button\nimport { MessageEditButton, Message } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" sentAt={sentAt} actions={<MessageEditButton onPress={edit} />}>Can you find the latest proposal?</Message><Message from=\"assistant\" sentAt={sentAt} copyText={reply.text} model=\"Claude Sonnet 5\">{reply.text}</Message>\n  );\n}\n"
+          "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/message-edit-button\nimport { MessageEditButton, Message, Button } from \"@revido-llc/kit\";\nimport { EditorComposer } from \"@revido-llc/kit/editor\";\n\nexport function Example() {\n  return (\n    <Message from=\"user\" actions={<MessageEditButton onPress={startEditing} />} editor={editing ? <EditorComposer aria-label=\"Edit message\" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={resend} sendAction={{ onPress: resend, label: \"Save and resend\" }} footer={{ left: <Button variant=\"ghost\" size=\"sm\" onPress={cancel}>Cancel</Button> }} /> : undefined}><p>{message.text}</p></Message>\n  );\n}\n"
         }
       ],
       "meta": {

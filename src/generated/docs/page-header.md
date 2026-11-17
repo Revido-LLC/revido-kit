@@ -62,22 +62,6 @@ Saved, saving, not saved yet and save failed with Retry. Resize the preview to 3
 <PageHeader title={title} accessory={<>{audienceBadge}{context}{saveState}</>} secondaryActionsFrom="lg" secondaryActions={[{ label: "Sources", onPress: openSources }]} overflowActions={[{ label: "Export", onPress: exportChat }]} />
 ```
 
-### Inline accessory at 320px
-
-The title truncates beside the badge in one row at 320px; focus or hover the title to read it in full.
-
-```tsx
-<div style={{ width: 320 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement="inline" accessory={<Badge>Only you</Badge>} /></PageProvider></div>
-```
-
-### Inline accessory at 375px
-
-The same title and badge stay on one row at 375px.
-
-```tsx
-<div style={{ width: 375 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement="inline" accessory={<Badge>Only you</Badge>} /></PageProvider></div>
-```
-
 ### Audience states
 
 Only you, Slack transcript and Shared project keep the audience visible at every width; project scope follows the badge.
@@ -116,6 +100,22 @@ A composed Kit page with the Rev sidebar, bar, outline, grouped answer and compo
 
 ```tsx
 <SidebarProvider><SidebarColumn><Sidebar /></SidebarColumn><PageProvider><PageBar /><PageHeader /><Conversation outline={questions} footer={<EditorComposer />}>…</Conversation></PageProvider></SidebarProvider>
+```
+
+### Inline accessory at 320px
+
+The title truncates beside the badge in one row at 320px; focus or hover the title to read it in full.
+
+```tsx
+<div style={{ width: 320 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement="inline" accessory={<Badge>Only you</Badge>} /></PageProvider></div>
+```
+
+### Inline accessory at 375px
+
+The same title and badge stay on one row at 375px.
+
+```tsx
+<div style={{ width: 375 }}><PageProvider><PageBar crumbs={[{ label: title }]} /><PageHeader title={title} accessoryPlacement="inline" accessory={<Badge>Only you</Badge>} /></PageProvider></div>
 ```
 
 ## Tokens

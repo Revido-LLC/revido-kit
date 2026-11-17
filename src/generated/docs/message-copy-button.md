@@ -148,7 +148,7 @@ Shows MessageCopyButton in the Message pattern. Use it when composing that part 
 
 ## Candidates
 
-- `message-copy-button/user-and-assistant-in-both-themes#can-you-find-the-latest-proposal` — Hover, focus, or tap either message to reveal its floating time and actions. (documented: Prop sentAt is not a literal or binding.)
+- `message-copy-button/text-with-two-files` — The user text stays in its bubble; sent file cards follow below it. (documented: Prop attachments is not a literal or binding.)
 
 ## Unsupported props
 

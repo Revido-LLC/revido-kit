@@ -36,12 +36,12 @@ application can replace the message, for example to resend it with changes.
 
 ## Examples
 
-### User and assistant in both themes
+### User message being edited
 
 Shows MessageEditButton in the Message pattern. Use it when composing that part of Message.
 
 ```tsx
-<Message from="user" sentAt={sentAt} actions={<MessageEditButton onPress={edit} />}>Can you find the latest proposal?</Message><Message from="assistant" sentAt={sentAt} copyText={reply.text} model="Claude Sonnet 5">{reply.text}</Message>
+<Message from="user" actions={<MessageEditButton onPress={startEditing} />} editor={editing ? <EditorComposer aria-label="Edit message" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={resend} sendAction={{ onPress: resend, label: "Save and resend" }} footer={{ left: <Button variant="ghost" size="sm" onPress={cancel}>Cancel</Button> }} /> : undefined}><p>{message.text}</p></Message>
 ```
 
 ## Tokens
@@ -124,7 +124,7 @@ Shows MessageEditButton in the Message pattern. Use it when composing that part 
 
 ## Candidates
 
-- `message-edit-button/user-and-assistant-in-both-themes#can-you-find-the-latest-proposal` — Hover, focus, or tap either message to reveal its floating time and actions. (documented: Prop sentAt is not a literal or binding.)
+- `message-edit-button/text-with-two-files` — The user text stays in its bubble; sent file cards follow below it. (documented: Prop attachments is not a literal or binding.)
 
 ## Unsupported props
 

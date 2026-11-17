@@ -58,14 +58,6 @@ use TypingIndicator before the assistant has begun a reply.
 
 ## Examples
 
-### User and assistant in both themes
-
-Hover, focus, or tap either message to reveal its floating time and actions.
-
-```tsx
-<Message from="user" sentAt={sentAt} actions={<MessageEditButton onPress={edit} />}>Can you find the latest proposal?</Message><Message from="assistant" sentAt={sentAt} copyText={reply.text} model="Claude Sonnet 5">{reply.text}</Message>
-```
-
 ### Text with two files
 
 The user text stays in its bubble; sent file cards follow below it.
@@ -136,6 +128,14 @@ A model notice splits one uninterrupted answer into two copyable groups with the
 
 ```tsx
 <MessageGroup model="DeepSeek Flash">{firstPart}</MessageGroup><MessageGroup modelNotice="Now answering with Claude Sonnet 5" model="Claude Sonnet 5">{nextPart}</MessageGroup>
+```
+
+### User and assistant in both themes
+
+Hover, focus, or tap either message to reveal its floating time and actions.
+
+```tsx
+<Message from="user" sentAt={sentAt} actions={<MessageEditButton onPress={edit} />}>Can you find the latest proposal?</Message><Message from="assistant" sentAt={sentAt} copyText={reply.text} model="Claude Sonnet 5">{reply.text}</Message>
 ```
 
 ## Tokens

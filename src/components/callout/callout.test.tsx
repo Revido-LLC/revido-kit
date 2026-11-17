@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { Bell } from "lucide-react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Callout } from "./callout";
 import { Checklist, ChecklistProgress, type ChecklistItem } from "./checklist";
@@ -285,5 +286,87 @@ describe("Callout labels", () => {
     fireEvent.click(disclosure);
     expect(screen.getByRole("button", { name: "Verberg details" })).toHaveAttribute("aria-expanded", "true");
     expect(screen.queryByRole("button", { name: "Hide details" })).toBeNull();
+  });
+});
+
+describe("Callout layout=\"banner\"", () => {
+  const banner = (props: Partial<Parameters<typeof Callout>[0]> = {}) => render(
+    <Callout layout="banner" tone="warning" density="compact" collapsible title="Viewing as Petra" summary={<Badge size="sm">View only</Badge>} description="Changes are blocked." actions={<><Button variant="outline" size="sm">Allow changes</Button><Button size="sm">Back</Button></>} {...props} />,
+  );
+
+  it("defaults to the stack layout so existing callouts keep their geometry", () => {
+    render(<Callout tone="info" title="Stack">Body</Callout>);
+    const message = screen.getByRole("status");
+    expect(message).toHaveAttribute("data-layout", "stack");
+    expect(message).toHaveClass("p-4");
+    expect(message.querySelector('[data-slot="callout-lead"]')).toBeNull();
+  });
+
+  it("keeps icon, title and summary together at the start and centres the row", () => {
+    banner();
+    const message = screen.getByRole("status", { name: "Viewing as Petra" });
+    expect(message).toHaveAttribute("data-layout", "banner");
+    const header = message.querySelector('[data-slot="callout-header"]')!;
+    expect(header).toHaveClass("items-center", "justify-between");
+    const lead = header.querySelector('[data-slot="callout-lead"]')!;
+    expect(lead).toHaveClass("items-center", "grow", "min-h-control-height-sm");
+    expect(lead.querySelector(".lucide-triangle-alert")).not.toBeNull();
+    expect(within(lead as HTMLElement).getByText("Viewing as Petra")).not.toHaveClass("grow");
+    expect(lead.querySelector('[data-slot="callout-summary"]')).toHaveTextContent("View only");
+  });
+
+  it("groups actions, then the details toggle, then dismiss at the end in DOM order", () => {
+    banner({ onDismiss: () => {} });
+    const controls = document.querySelector('[data-slot="callout-controls"]')!;
+    expect(controls.parentElement).toHaveAttribute("data-slot", "callout-header");
+    expect(controls).toHaveClass("items-center", "min-h-control-height-sm");
+    expect(within(controls as HTMLElement).getAllByRole("button").map((b) => b.getAttribute("aria-label") ?? b.textContent)).toEqual(["Allow changes", "Back", "Show details", "Dismiss message"]);
+    const lead = document.querySelector('[data-slot="callout-lead"]')!;
+    expect(lead.compareDocumentPosition(controls) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("uses balanced padding and hides the empty details panel while collapsed", () => {
+    banner();
+    const message = screen.getByRole("status");
+    expect(message).toHaveClass("px-3", "py-2", "flex", "flex-col");
+    const panel = message.querySelector('[data-slot="callout-panel"]')!;
+    expect(panel).toBeEmptyDOMElement();
+    expect(panel).toHaveClass("empty:hidden");
+    expect(screen.getByRole("button", { name: "Show details" })).toHaveAttribute("aria-controls", panel.id);
+  });
+
+  it("aligns the expanded details with the title when there is an icon", () => {
+    banner({ defaultExpanded: true });
+    const panel = document.querySelector('[data-slot="callout-panel"]')!;
+    expect(panel).toHaveTextContent("Changes are blocked.");
+    expect(panel).toHaveClass("ps-(--size-step-6)");
+  });
+
+  it("does not indent the details without an icon", () => {
+    banner({ defaultExpanded: true, icon: null });
+    expect(document.querySelector('[data-slot="callout-panel"]')).not.toHaveClass("ps-(--size-step-6)");
+  });
+
+  it("shows a title-free description inline in the lead", () => {
+    render(<Callout layout="banner" tone="info" description="Maintenance tonight at 22:00." actions={<Button size="sm">Details</Button>} />);
+    const lead = document.querySelector('[data-slot="callout-lead"]')!;
+    expect(lead).toHaveTextContent("Maintenance tonight at 22:00.");
+    expect(document.querySelector('[data-slot="callout-panel"]')).toBeNull();
+  });
+
+  it("uses the default density padding when not compact", () => {
+    banner({ density: "default" });
+    expect(screen.getByRole("status")).toHaveClass("px-4", "py-3");
+  });
+});
+
+describe("Callout badge contrast", () => {
+  it.each(["info", "success", "warning", "danger"] as const)("outlines neutral soft badges on the %s tint", (tone) => {
+    render(<Callout tone={tone} title="Tinted" summary={<Badge size="sm">View only</Badge>} />);
+    expect(document.querySelector('[data-slot="callout"]')!.className).toContain("[&_[data-slot=badge][data-tone=neutral][data-variant=soft]]:border-border");
+  });
+  it("leaves badges alone on the neutral surface", () => {
+    render(<Callout tone="neutral" title="Plain" summary={<Badge size="sm">View only</Badge>} />);
+    expect(document.querySelector('[data-slot="callout"]')!.className).not.toContain("data-slot=badge");
   });
 });

@@ -377,6 +377,11 @@ Runtime export gaps: none.
 - `onRowSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onSortingChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onPaginationChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `maxHeight` — `${number}rem` is not a supported JSON type.
+- `maxHeight` — `${number}vh` is not a supported JSON type.
+- `maxHeight` — `${number}dvh` is not a supported JSON type.
+- `maxHeight` — `var(--${string})` is not a supported JSON type.
+- `maxHeight` — `calc(${string})` is not a supported JSON type.
 - `firstColumnWidth` — `${number}rem` is not a supported JSON type.
 - `firstColumnWidth` — `var(--${string})` is not a supported JSON type.
 - `onRowAction.payload` — Unresolved generic TData requires an app binding.

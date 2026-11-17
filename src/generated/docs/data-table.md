@@ -45,6 +45,7 @@
 | `loadingRows` | `number` | `5` | Placeholder row count while loading. |
 | `manualPagination` | `boolean` | `false` | Data already contains the current page; do not slice it again. |
 | `manualSorting` | `boolean` | `false` | Preserve application/server row order while reporting header sort changes. |
+| `maxHeight` | `DataTableMaxHeight` |  | Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside. Turns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly. Accepts rem, vh, dvh, a CSS variable or calc(), for example "32rem" or "calc(100dvh - 12rem)". |
 | `onPaginationChange` | `((pagination: PaginationState) => void)` |  | Atomic page/size change; adapt pageIndex + 1 to a one-based URL page. |
 | `onRowAction` | `((row: TData) => void)` |  | Activate a record through React Aria pointer/keyboard row actions. |
 | `onRowPress` | `((row: TData, event: DataTableRowPressEvent) => void)` |  | Row press with modifier keys and its DOM row. Prefer onRowAction when no event is needed. |
@@ -57,13 +58,13 @@
 | `renderRowDetails` | `((row: TData) => ReactNode)` |  | Full-width content after a row; return null while collapsed. Expansion state stays with the owner. |
 | `rowDataAttributes` | `((row: TData) => DataTableDataAttributes)` |  | Domain metadata (data-testid, data-person, etc.) for real data rows only. |
 | `rowSelection` | `RowSelectionState` |  | Controlled selection (row id → selected). |
-| `scrollClassName` | `string` |  | Layout classes for the table scroll area, for example max-h-80. |
+| `scrollClassName` | `string` |  | Layout classes for the table scroll area. Prefer `maxHeight` for bounding its height. |
 | `selectable` | `boolean` | `false` | Enable multi-row checkbox selection (React Aria Table selection). |
 | `sorting` | `SortingState` |  | Controlled sorting shared with agent adapters and application toolbars. |
 | `stickyBottomRowId` | `string` |  | Pin a designated data row's cells at the bottom of the scroll area (for a total kept as a data row). |
 | `stickyFirstColumn` | `boolean` | `false` | Pin the first data column and any selection column during horizontal scroll. |
-| `stickyFooter` | `boolean` | `false` | Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName. |
-| `stickyHeader` | `boolean` | `false` | Pin headers inside the scroll area. Set a max height with scrollClassName. |
+| `stickyFooter` | `boolean` | `` true when `maxHeight` is set, else false `` | Pin the footer (totals) row at the bottom of the scroll area. Needs a bounded scroll area. |
+| `stickyHeader` | `boolean` |  | Pin headers inside the scroll area. Needs a bounded scroll area: set `maxHeight` (which turns this on by default) or a max height via scrollClassName. |
 | `striped` | `boolean` | `false` | Compatibility marker for alternating rows; no background tint is applied so every body row stays on the page surface. |
 | `total` | `number` |  | Total rows across all pages when manualPagination is enabled. |
 
@@ -103,7 +104,7 @@ Shows selectable with DataTable. Use it for admin lists, reports and dense tabul
 Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.
 
 ```tsx
-<DataTable aria-label="Entries" data={entries} columns={columns} stickyHeader scrollClassName="max-h-(--size-step-80)" stickyFirstColumn hidePagination
+<DataTable aria-label="Entries" data={entries} columns={columns} maxHeight="20rem" stickyFirstColumn hidePagination
   columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: total }]} stickyFooter
   onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />
 <DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />
@@ -353,8 +354,7 @@ const columns = helper.columns([
     },
     "stickyHeader": {
       "type": "boolean",
-      "description": "Pin headers inside the scroll area. Set a max height with scrollClassName.",
-      "default": false
+      "description": "Pin headers inside the scroll area. Needs a bounded scroll area: set `maxHeight` (which turns this on by default) or a max height via scrollClassName."
     },
     "stickyBottomRowId": {
       "type": "string",
@@ -362,8 +362,8 @@ const columns = helper.columns([
     },
     "stickyFooter": {
       "type": "boolean",
-      "description": "Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName.",
-      "default": false
+      "description": "Pin the footer (totals) row at the bottom of the scroll area. Needs a bounded scroll area.",
+      "default": true
     },
     "columnAlign": {
       "type": "object",
@@ -378,9 +378,29 @@ const columns = helper.columns([
       "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
       "default": "start"
     },
+    "maxHeight": {
+      "anyOf": [
+        {
+          "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+        },
+        {
+          "x-kit-unsupported": "`${number}vh` is not a supported JSON type."
+        },
+        {
+          "x-kit-unsupported": "`${number}dvh` is not a supported JSON type."
+        },
+        {
+          "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+        },
+        {
+          "x-kit-unsupported": "`calc(${string})` is not a supported JSON type."
+        }
+      ],
+      "description": "Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside.\nTurns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly.\nAccepts rem, vh, dvh, a CSS variable or calc(), for example \"32rem\" or \"calc(100dvh - 12rem)\"."
+    },
     "scrollClassName": {
       "type": "string",
-      "description": "Layout classes for the table scroll area, for example max-h-80."
+      "description": "Layout classes for the table scroll area. Prefer `maxHeight` for bounding its height."
     },
     "firstColumnWidth": {
       "anyOf": [
@@ -723,6 +743,11 @@ Commands validate shape only. The app authorizes and persists them; destructive 
 - `onRowSelectionChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onSortingChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `onPaginationChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `maxHeight` — `${number}rem` is not a supported JSON type.
+- `maxHeight` — `${number}vh` is not a supported JSON type.
+- `maxHeight` — `${number}dvh` is not a supported JSON type.
+- `maxHeight` — `var(--${string})` is not a supported JSON type.
+- `maxHeight` — `calc(${string})` is not a supported JSON type.
 - `firstColumnWidth` — `${number}rem` is not a supported JSON type.
 - `firstColumnWidth` — `var(--${string})` is not a supported JSON type.
 - `onRowAction.payload` — Unresolved generic TData requires an app binding.

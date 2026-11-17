@@ -87,4 +87,15 @@ describe("Callout tone matrix", () => {
     expect(within(matrix).getByRole("alert")).toHaveAttribute("data-tone", "danger");
     expect(container.querySelector(".flex-wrap:not([data-slot=callout-header])")).toBeNull();
   });
+  it("shows the banner layout collapsed at full width and expanded in a narrow container", () => {
+    const { container } = render(<>{examples.find(({ name }) => name === "Banner layout")!.render()}</>);
+    const banners = within(container).getAllByRole("status");
+    expect(banners).toHaveLength(2);
+    for (const banner of banners) {
+      expect(banner).toHaveAttribute("data-layout", "banner");
+      expect(banner.querySelector('[data-slot="callout-lead"] [data-slot="badge"]')).toHaveTextContent("View only");
+    }
+    expect(within(banners[0]!).getByRole("button", { name: "Show details" })).toHaveAttribute("aria-expanded", "false");
+    expect(within(banners[1]!).getByRole("button", { name: "Hide details" })).toHaveAttribute("aria-expanded", "true");
+  });
 });

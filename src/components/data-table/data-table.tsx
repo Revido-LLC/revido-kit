@@ -61,6 +61,9 @@ export type DataTableDataAttributes = Record<`data-${string}`, string | number |
 export type DataTableRowPressEvent = PressEvent & { currentTarget: HTMLTableRowElement };
 
 /** One totals cell; spans allow a leading label to cover multiple columns. */
+/** A bounded CSS length for `DataTable` `maxHeight`: rem, vh, dvh, a custom property or calc(). */
+export type DataTableMaxHeight = `${number}rem` | `${number}vh` | `${number}dvh` | `var(--${string})` | `calc(${string})`;
+
 export interface DataTableFooterCell {
   content: ReactNode;
   colSpan?: number;
@@ -117,11 +120,11 @@ export interface DataTableProps<TData extends { id: string }> {
   striped?: boolean;
   /** Pin the first data column and any selection column during horizontal scroll. */
   stickyFirstColumn?: boolean;
-  /** Pin headers inside the scroll area. Set a max height with scrollClassName. */
+  /** Pin headers inside the scroll area. Needs a bounded scroll area: set `maxHeight` (which turns this on by default) or a max height via scrollClassName. */
   stickyHeader?: boolean;
   /** Pin a designated data row's cells at the bottom of the scroll area (for a total kept as a data row). */
   stickyBottomRowId?: string;
-  /** Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName. @default false */
+  /** Pin the footer (totals) row at the bottom of the scroll area. Needs a bounded scroll area. @default true when `maxHeight` is set, else false */
   stickyFooter?: boolean;
   /**
    * Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons
@@ -130,7 +133,13 @@ export interface DataTableProps<TData extends { id: string }> {
    * @default "start"
    */
   columnAlign?: Readonly<Partial<Record<string, DataTableAlign>>>;
-  /** Layout classes for the table scroll area, for example max-h-80. */
+  /**
+   * Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside.
+   * Turns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly.
+   * Accepts rem, vh, dvh, a CSS variable or calc(), for example "32rem" or "calc(100dvh - 12rem)".
+   */
+  maxHeight?: DataTableMaxHeight;
+  /** Layout classes for the table scroll area. Prefer `maxHeight` for bounding its height. */
   scrollClassName?: string;
   /** First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. */
   firstColumnWidth?: `${number}rem` | `var(--${string})`;
@@ -253,10 +262,11 @@ export function DataTable<TData extends { id: string }>({
   density = "compact",
   striped = false,
   stickyFirstColumn = false,
-  stickyHeader = false,
+  stickyHeader: stickyHeaderProp,
   stickyBottomRowId,
-  stickyFooter = false,
+  stickyFooter: stickyFooterProp,
   columnAlign,
+  maxHeight,
   scrollClassName,
   firstColumnWidth,
   emptyState,
@@ -352,6 +362,8 @@ export function DataTable<TData extends { id: string }>({
   const rows = table.getRowModel().rows;
   const headerGroup = table.getHeaderGroups()[0];
   const columnIds = [...(selectable ? [undefined] : []), ...(headerGroup?.headers.map((header) => header.column.id) ?? [])];
+  const stickyHeader = stickyHeaderProp ?? maxHeight !== undefined;
+  const stickyFooter = stickyFooterProp ?? maxHeight !== undefined;
   const footerRow = footer && !loading ? footerLayout(footer, columnIds, columnAlign, stickyFooter && stickyFirstColumn, selectable) : null;
 
   return (
@@ -359,6 +371,7 @@ export function DataTable<TData extends { id: string }>({
       {loading ? <span role="status" className="sr-only">{t("Loading {label}", { label: ariaLabel })}</span> : null}
       <div
         data-slot="data-table-scroll"
+        style={maxHeight ? { maxHeight } : undefined}
         onScroll={(event) => setScrolled(event.currentTarget.scrollLeft > 0)}
         className={cn("isolate overflow-auto rounded-card border border-border scrollbar-subtle", scrollClassName)}
       >

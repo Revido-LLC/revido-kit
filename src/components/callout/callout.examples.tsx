@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { ExampleMatrix } from "../../lib/example-matrix";
+import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { getChecklistSummary } from "./checklist-summary";
-import { Callout, type CalloutTone } from "./callout";
+import { Callout, type CalloutLayout, type CalloutTone } from "./callout";
 import { Checklist, ChecklistProgress, type ChecklistItem } from "./checklist";
 
 const TONES = ["neutral", "info", "success", "warning", "danger"] as const;
@@ -26,7 +27,7 @@ function DismissibleMessage() {
 export const { meta, examples } = defineExamples({
   component: "Callout", category: "feedback", status: "stable",
   description: "Inline contextual feedback: set tone, optional title, and description or children. Place follow-up controls in actions; nest Checklist with items for completion requirements.",
-  whenToUse: ["Explain a recoverable issue or contextual status in a page or record drawer.", "Explain completion requirements with Checklist items and actions; bind onDismiss when the message can be cleared."],
+  whenToUse: ["Explain a recoverable issue or contextual status in a page or record drawer.", "A one-line page notice with actions (impersonation, maintenance, read-only mode): layout=\"banner\".", "Explain completion requirements with Checklist items and actions; bind onDismiss when the message can be cleared."],
   whenNotToUse: ["Transient feedback: use Toaster.", "An interrupting confirmation: use AlertDialog.", "User-owned toggles: use Checkbox instead of Checklist."],
   keyboard: ["Tab — focus actions and dismiss.", "Enter / Space — toggle details, done groups and actions; Enter — follow links."],
   tokens: ["background-canvas", "info-subtle", "success-subtle", "warning-subtle", "destructive-subtle", "foreground-secondary", "radius-card"],
@@ -36,9 +37,10 @@ export const { meta, examples } = defineExamples({
   controls: {
     tone: { type: "select", options: TONES, default: "warning" },
     density: { type: "select", options: ["default", "compact"], default: "default" },
+    layout: { type: "select", options: ["stack", "banner"], default: "stack" },
     title: { type: "text", default: "Transition requirements" },
   },
-  playground: ({ tone, density, title }) => <Callout tone={tone as CalloutTone} density={density as "default" | "compact"} title={title}>Complete the required fields to continue.</Callout>,
+  playground: ({ tone, density, layout, title }) => <Callout tone={tone as CalloutTone} density={density as "default" | "compact"} layout={layout as CalloutLayout} title={title}>Complete the required fields to continue.</Callout>,
 }, [
   { name: "Tones",
   description: "Compares the semantic tones of Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.", render: () => <ExampleMatrix label="Callout tones" rows={TONES} columns={["Message"] as const}
@@ -49,6 +51,7 @@ export const { meta, examples } = defineExamples({
   description: "Shows actions and dismiss with Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.", render: () => <DismissibleMessage />, code: '<Callout tone="info" title="Preview available" onDismiss={dismiss} actions={<Button href={previewUrl}>Open preview</Button>}>Review the latest changes.</Callout>' },
   { name: "Long title in a narrow container", description: "Titles wrap rather than truncate. Below the sm container width the actions move to their own line under the title, primary last.", render: () => <div className="flex flex-col gap-3">{["w-(--size-step-80)", "w-full max-w-3xl"].map((width) => <Callout key={width} className={width} tone="warning" density="compact" title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>} />)}</div>, code: '<Callout tone="warning" density="compact" title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>} />' },
   { name: "Narrow container with every control", description: "Actions, details toggle and dismiss stay in one group in reading order; below the sm container width the group takes its own line under the title.", render: () => <Callout className="w-(--size-step-80)" tone="warning" density="compact" collapsible onDismiss={() => {}} title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>}>Bugs go to the repair queue; new scope goes to the next estimate.</Callout>, code: '<Callout tone="warning" density="compact" collapsible onDismiss={dismiss} title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>}>Bugs go to the repair queue.</Callout>' },
+  { name: "Banner layout", description: "A one-line page notice: icon, title and summary badge together at the start, actions and the details toggle grouped at the end, all vertically centred. Expanded details align with the title. In a narrow container the controls wrap below.", render: () => <div className="flex flex-col gap-3">{["w-full max-w-3xl", "w-(--size-step-80)"].map((width) => <Callout key={width} className={width} layout="banner" tone="warning" density="compact" collapsible defaultExpanded={width !== "w-full max-w-3xl"} title="You are viewing the portal as Petra de Vries (Bakkerij De Vries)" summary={<Badge size="sm">View only</Badge>} description="Changes are blocked until you allow them; every action is logged under your staff account." actions={<><Button variant="outline" size="sm">Allow changes</Button><Button size="sm">Back to customers</Button></>} />)}</div>, code: '<Callout layout="banner" tone="warning" density="compact" collapsible title="You are viewing the portal as Petra de Vries" summary={<Badge size="sm">View only</Badge>} description="Changes are blocked until you allow them." actions={<><Button variant="outline" size="sm">Allow changes</Button><Button size="sm">Back to customers</Button></>} />' },
   ...[false, true].map((expanded) => ({
     name: `Transition requirements · ${expanded ? "expanded" : "collapsed"}`,
     description: expanded

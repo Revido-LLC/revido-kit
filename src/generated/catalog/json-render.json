@@ -16038,6 +16038,106 @@
       "description": "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.",
       "events": []
     },
+    "OneTimeCodeField": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "length": {
+            "type": "number",
+            "description": "Number of boxes. Default 6.",
+            "default": 6
+          },
+          "groupSize": {
+            "type": "number",
+            "description": "Boxes per visual group (3: `123 456`)."
+          },
+          "value": {
+            "type": "string",
+            "description": "Controlled code."
+          },
+          "defaultValue": {
+            "type": "string",
+            "description": "Initial code.",
+            "default": ""
+          },
+          "label": {
+            "x-kit": "node",
+            "description": "Group label."
+          },
+          "description": {
+            "x-kit": "node",
+            "description": "Help text."
+          },
+          "errorMessage": {
+            "x-kit": "node",
+            "description": "Shown while invalid."
+          },
+          "isInvalid": {
+            "type": "boolean",
+            "description": "Error state.",
+            "default": false
+          },
+          "isDisabled": {
+            "type": "boolean",
+            "description": "Disable every box.",
+            "default": false
+          },
+          "isRequired": {
+            "type": "boolean",
+            "description": "Mark as required.",
+            "default": false
+          },
+          "autoFocus": {
+            "type": "boolean",
+            "description": "Focus the first empty box on mount.",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "description": "Hidden input with the whole code."
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg"
+            ],
+            "description": "Box size.",
+            "default": "md"
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "default",
+              "subtle",
+              "ghost"
+            ],
+            "description": "Box surface.",
+            "default": "default"
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true
+      },
+      "slots": [
+        "label",
+        "description",
+        "errorMessage"
+      ],
+      "description": "Segmented 2FA / TOTP code input, one box per digit.",
+      "events": [
+        "onChange",
+        "onComplete"
+      ]
+    },
     "Option": {
       "props": {
         "type": "object",
@@ -17590,6 +17690,132 @@
       ],
       "description": "PeekTitle is a part of Peek.",
       "events": []
+    },
+    "PhoneField": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "className": {
+            "type": "string",
+            "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "label": {
+            "x-kit": "node",
+            "description": "Visible label. Without one, pass `aria-label`."
+          },
+          "description": {
+            "x-kit": "node",
+            "description": "One short sentence of help under the field."
+          },
+          "errorMessage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
+              }
+            ],
+            "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`"
+          },
+          "value": {
+            "type": "string",
+            "description": "The E.164 value (controlled), e.g. `\"+31612345678\"`; `\"\"` when empty."
+          },
+          "defaultValue": {
+            "type": "string",
+            "description": "The initial E.164 value (uncontrolled)."
+          },
+          "defaultCountry": {
+            "type": "string",
+            "description": "Country selected while the value doesn't name one (ISO 3166-1 alpha-2).",
+            "default": "NL"
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Restrict the country list to these codes, in this order. Defaults to every country, by localized name."
+          },
+          "preferredCountries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Countries pinned above the rest of the list, in this order."
+          },
+          "validate": {
+            "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
+            "description": "Extra rule on top of the built-in check, run on the E.164 value of a real number.\nReturn an error message to fail, or `true`/`null`/`undefined` to pass."
+          },
+          "isRequired": {
+            "type": "boolean",
+            "description": "Marks the field required; an empty field shows the required error after it is left or its form is submitted."
+          },
+          "isDisabled": {
+            "type": "boolean",
+            "description": "Disables the country picker and the number input."
+          },
+          "isReadOnly": {
+            "type": "boolean",
+            "description": "Shows the value without allowing edits."
+          },
+          "isInvalid": {
+            "type": "boolean",
+            "description": "Forces the invalid state (server errors). Otherwise the field validates itself when it is left or its form is submitted, never mid-typing."
+          },
+          "name": {
+            "type": "string",
+            "description": "Form field name; the form receives the E.164 value, not the formatted text."
+          },
+          "placeholder": {
+            "type": "string",
+            "description": "Hint shown in the number input while it is empty, e.g. `\"06 12345678\"`."
+          },
+          "autoFocus": {
+            "type": "boolean",
+            "description": "Moves focus to the number input on mount."
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg"
+            ],
+            "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px.",
+            "default": "md"
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "default",
+              "subtle",
+              "ghost"
+            ],
+            "description": "Visual treatment for both controls; choose the variant that matches its context and emphasis.",
+            "default": "default"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "patternProperties": {
+          "^aria-(label)$": {
+            "type": "string"
+          }
+        }
+      },
+      "slots": [
+        "label",
+        "description"
+      ],
+      "description": "Phone number field: searchable country code picker plus a national number input that formats as you type; the value is E.164.",
+      "events": [
+        "onChange",
+        "onCountryChange",
+        "onBlur"
+      ]
     },
     "Popover": {
       "props": {
@@ -36582,6 +36808,44 @@
       }
     },
     {
+      "id": "one-time-code-field/sizes",
+      "description": "Square boxes per size.",
+      "spec": {
+        "kitVersion": "0.9.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "OneTimeCodeField",
+            "props": {
+              "aria-label": "Code",
+              "size": "lg",
+              "groupSize": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "one-time-code-field/states",
+      "description": "Disabled and invalid.",
+      "spec": {
+        "kitVersion": "0.9.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "OneTimeCodeField",
+            "props": {
+              "label": "Code",
+              "isInvalid": true,
+              "errorMessage": "That code didn't work."
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "option-item-content/literal-anatomy#projects",
       "description": "Static row, registered icon name, leading and property primitives; bind events in the consuming app.",
       "spec": {
@@ -37629,6 +37893,54 @@
             "type": "PeekClose",
             "props": {
               "children": "Close"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phone-field/dutch-default-foreign-numbers-welcome",
+      "description": "NL is preselected and `06 12345678` formats as typed; pasting `+44 20 7946 0958` switches the picker to GB. Neighbours are pinned on top.",
+      "spec": {
+        "kitVersion": "0.9.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "PhoneField",
+            "props": {
+              "className": "w-(--size-step-80)",
+              "label": "Telefoonnummer",
+              "defaultCountry": "NL",
+              "preferredCountries": [
+                "NL",
+                "BE",
+                "DE"
+              ],
+              "placeholder": "06 12345678"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phone-field/restricted-countries-and-sizes",
+      "description": "`countries` limits and orders the list (a pasted number from another country is invalid); sizes follow the shared control scale.",
+      "spec": {
+        "kitVersion": "0.9.0",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "PhoneField",
+            "props": {
+              "aria-label": "Phone",
+              "size": "sm",
+              "countries": [
+                "NL",
+                "BE",
+                "LU"
+              ]
             }
           }
         }

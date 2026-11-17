@@ -68,11 +68,13 @@ For each row below, the prop is `KitProvider.messages[key]` (also `NextKitProvid
 | menu/menu | `Context menu` |
 | meter/meter | `Not started`; `Remaining`; `projected` |
 | multi-combobox/multi-combobox | `Could not load options`; `Create`; `Loading options`; `Loading…`; `No results`; `Options unavailable`; `Remove`; `Retry`; `Selected values`; `Show options` |
+| one-time-code-field/one-time-code-field | `Digit {index} of {count}` |
 | option/option | `High`; `Low`; `Medium`; `No priority`; `Urgent` |
 | page/page-bar and page/page-header | `Back`; `Back to {label}`; `Breadcrumb`; `More page actions`; `Your questions`; `previous page` |
 | page/page-header | `More page actions` |
 | conversation/conversation-outline | `Your questions` |
 | message/message-group | `Copy answer` |
+| phone-field/phone-field | `Country code: {country} (+{code})`; `Enter a phone number.`; `Enter a valid phone number.` |
 | pagination/cursor-pagination | `Next results`; `Pagination`; `Previous results` |
 | pagination/pagination | `Clear`; `Clear selection`; `Next page`; `Page {page}`; `Page {page} of {count}`; `Pagination`; `Previous page`; `Rows per page`; `Rows {count}`; `rows`; `{count} selected`; `{start}–{end} of {total} {itemLabel}` |
 | peek/peek | `Resize peek` |

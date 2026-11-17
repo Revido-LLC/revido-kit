@@ -68,12 +68,14 @@ import * as modelPickerExamples from "../components/model-picker/model-picker.ex
 import * as multiComboBoxExamples from "../components/multi-combobox/multi-combobox.examples";
 import * as noticeExamples from "../components/notice/notice.examples";
 import * as numberFieldExamples from "../components/number-field/number-field.examples";
+import * as oneTimeCodeFieldExamples from "../components/one-time-code-field/one-time-code-field.examples";
 import * as optionExamples from "../components/option/option.examples";
 import * as overlayHostExamples from "../components/providers/overlay-host.examples";
 import * as pageExamples from "../components/page/page.examples";
 import * as pageHeaderExamples from "../components/page/page-header.examples";
 import * as paginationExamples from "../components/pagination/pagination.examples";
 import * as peekExamples from "../components/peek/peek.examples";
+import * as phoneFieldExamples from "../components/phone-field/phone-field.examples";
 import * as popoverExamples from "../components/popover/popover.examples";
 import * as progressPillExamples from "../components/progress-pill/progress-pill.examples";
 import * as projectCardExamples from "../components/project-card/project-card.examples";
@@ -279,6 +281,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "multi-combo-box": multiComboBoxExamples,
   "notice": noticeExamples,
   "number-field": numberFieldExamples,
+  "one-time-code-field": oneTimeCodeFieldExamples,
   "option": optionExamples,
   "option-item-content": optionExamples,
   "option-leading-content": optionExamples,
@@ -303,6 +306,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "peek-body": peekExamples,
   "peek-footer": peekExamples,
   "peek-close": peekExamples,
+  "phone-field": phoneFieldExamples,
   "popover": popoverExamples,
   "popover-trigger": popoverExamples,
   "progress-pill": progressPillExamples,

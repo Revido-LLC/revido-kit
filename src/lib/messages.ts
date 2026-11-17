@@ -141,6 +141,7 @@ export const kitMessageKeys = [
   "Delete",
   "Descending",
   "Descending — click for ascending",
+  "Digit {index} of {count}",
   "Direction",
   "Discard",
   "Discard changes?",
@@ -474,6 +475,9 @@ export const kitMessageKeys = [
   "{emoji}, {count} reactions",
   "Open {name}",
   "Message attachments",
+  "Country code: {country} (+{code})",
+  "Enter a phone number.",
+  "Enter a valid phone number.",
 ] as const;
 
 /** Kit-owned copy. App labels, errors and React Aria translations remain app/locale owned. */

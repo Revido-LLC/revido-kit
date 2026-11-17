@@ -13,7 +13,7 @@ const componentFiles = (dir: string): string[] => readdirSync(resolve(__dirname,
 describe("input family contract", () => {
   const members = [
     "input/input", "input/text-field", "textarea/textarea", "select/select", "combobox/combobox",
-    "multi-combobox/multi-combobox", "date-picker/date-picker", "number-field/number-field",
+    "multi-combobox/multi-combobox", "date-picker/date-picker", "number-field/number-field", "one-time-code-field/one-time-code-field",
     "search-field/search-field", "color-picker/color-picker", "model-picker/model-picker",
     "property/property-number", "property/property-select", "property/property-link",
     "property/property-editor", "property/property-toggle", "editable-title/editable-title",

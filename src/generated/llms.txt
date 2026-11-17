@@ -57,6 +57,8 @@ fill that grows across the button while you hold.
 - [ModelPicker](/design/components/model-picker.md) [beta]: A compact model choice with vendor groups, search and keyboard selection.
 - [MultiComboBox](/design/components/multi-combo-box.md) [beta]: Searchable multiple selection with removable chips, async loading and record creation.
 - [NumberField](/design/components/number-field.md): Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons.
+- [OneTimeCodeField](/design/components/one-time-code-field.md) [beta]: Segmented 2FA / TOTP code input, one box per digit.
+- [PhoneField](/design/components/phone-field.md) [beta]: Phone number field: searchable country code picker plus a national number input that formats as you type; the value is E.164.
 - [PropertyEditor](/design/components/property-editor.md): A compact rich-text rail value that expands on focus while keeping the editor and draft mounted.
 - [PropertyField](/design/components/property-field.md): Associated property label and value. Rail groups share a content-sized label column capped at 40% / 7rem, giving values the remaining width; long values wrap or expose their complete text.
 - [PropertyLink](/design/components/property-link.md): Quiet link or branch value in a property row; editing opens a compact TextField popover.

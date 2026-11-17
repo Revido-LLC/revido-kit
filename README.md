@@ -37,7 +37,7 @@ The `/design` hub and MCP resolve their data from the installed package:
 `/examples`, `/registry.json`, `/docs.json`, `/r.json`, `/manifest.json`,
 `/tokens.json`, `/llms.txt`, and `/docs/<component>.md`. The ERP drawer fixture
 uses `/examples/record-drawer`. Server tools use
-`/editor/codec`, `/compose/validate-spec`, `/compose/adapters` and
+`/editor/codec`, `/compose/validate-spec`, `/compose/adapters`, `/phone` and
 `/agent/validate-command` without loading React UI.
 
 ## Setup
@@ -361,6 +361,10 @@ regenerates token CSS on save; `build` regenerates tokens and docs;
 `build:package` builds `dist/` (what `pnpm pack` ships) and `smoke` proves the
 packed tarball in fresh Next.js and Vite apps.
 
+## One-time codes
+
+`OneTimeCodeField` is the segmented "one box per digit" input for 2FA / TOTP and email or SMS verification codes. `length` defaults to 6 and `groupSize={3}` renders `123 456`. Typing advances, Backspace on an empty box goes back, ← / → move, and pasting or autofilling a whole code into any box fills every box (spaces and dashes are dropped). Use `onComplete(code)` to submit as soon as the last box is filled, `name` to post the whole code through one hidden input, and `isInvalid` with `errorMessage` after a rejected code. Each box is named from the `Digit {index} of {count}` message.
+
 ## Chat conversations
 
 Use the [chat component family](./CHAT.md) for incoming/outgoing conversations:
@@ -384,3 +388,9 @@ Use `SegmentedControl emphasis="primary" size="lg"` for the main workspace view.
 `ChatBubble` accepts semantic outgoing `tone`, a single `accent`, and `header`, `media` and `footer` slots. Consumers must sanitize rich HTML before passing children; Kit does not parse email or choose recipients. `Notice actionLayout="separate"` keeps Undo/Retry as a distinct focusable button; its message is not an action. All draft, quote approval and delivery state stays with the application.
 
 `ResponsivePanel` keeps inline content in the document on larger screens and owns focus containment, restoration and the named dialog on phones. The application decides whether dismissal is allowed and retains its controlled draft. Use the existing `ChatComposerShell` for editor/action layout inside it; use `Sheet` for content that is always modal.
+
+## Phone numbers
+
+`PhoneField` pairs a searchable dialling code picker (`+31`, with the country name in the list) with a national number input that formats as you type (`06 12345678` in NL). Its value is E.164 (`+31612345678`) or `""`; pasting `+44 20 7946 0958` or `0031 6 …` switches the country. `defaultCountry` (default `NL`), `countries` and `preferredCountries` shape the list, and the field shows an error after it is left or its form is submitted when the number isn't a real number for its country. Error texts and the picker's name come from the message catalog (`Country code: {country} (+{code})`, `Enter a phone number.`, `Enter a valid phone number.`) or `errorMessage`.
+
+Validate on the server with the same rules, without React: `import { isValidPhoneNumber, parsePhoneNumber } from "@revido-llc/kit/phone"`. Both use `libphonenumber-js` full metadata, which rejects unallocated ranges rather than only checking length (about 56 kB gzip, loaded only when PhoneField or `/phone` is imported).

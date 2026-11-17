@@ -18503,6 +18503,220 @@
       ]
     },
     {
+      "slug": "one-time-code-field",
+      "component": "OneTimeCodeField",
+      "category": "forms",
+      "status": "beta",
+      "description": "Segmented 2FA / TOTP code input, one box per digit.",
+      "docs": "A segmented one-time-code input: one box per digit for 2FA / TOTP,\nemail or SMS verification codes. Typing advances, Backspace on an empty box\ngoes back, ← / → move, and pasting or autofilling a full code anywhere fills\nevery box. `onComplete` fires when the last box is filled, so a sign-in step\ncan submit without a button press.\n\nUse for short fixed-length numeric codes (4–8 digits). Not for passwords,\nPINs that must stay hidden, or variable-length references (use TextField).",
+      "whenToUse": [
+        "2FA and verification codes."
+      ],
+      "whenNotToUse": [
+        "Passwords or variable-length IDs — use TextField."
+      ],
+      "keyboard": [
+        "0–9 — fill and advance",
+        "Backspace — clear, or go back",
+        "← / → — move",
+        "Paste — fill every box"
+      ],
+      "tokens": [
+        "input",
+        "ring",
+        "radius-control",
+        "size-control"
+      ],
+      "related": [
+        "TextField"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "size": {
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        "length": {
+          "type": "number",
+          "default": 6,
+          "min": 4,
+          "max": 8,
+          "step": 1
+        },
+        "groupSize": {
+          "type": "select",
+          "options": [
+            "none",
+            "3",
+            "2"
+          ],
+          "default": "3"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "invalid": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/one-time-code-field/one-time-code-field.examples.tsx",
+      "examples": [
+        {
+          "name": "Sizes",
+          "description": "Square boxes per size.",
+          "code": "<OneTimeCodeField aria-label=\"Code\" size=\"lg\" groupSize={3} />"
+        },
+        {
+          "name": "States",
+          "description": "Disabled and invalid.",
+          "code": "<OneTimeCodeField label=\"Code\" isInvalid errorMessage=\"That code didn't work.\" />"
+        },
+        {
+          "name": "Two-factor sign-in",
+          "description": "Auto-submits on complete; 123456 verifies.",
+          "code": "<OneTimeCodeField label=\"Authentication code\" groupSize={3} name=\"code\"\n  value={code} onChange={setCode} onComplete={verify}\n  isInvalid={failed} errorMessage=\"That code didn't work.\" autoFocus />"
+        }
+      ],
+      "props": [
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Focus the first empty box on mount.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "default": "\"\"",
+          "description": "Initial code.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Help text.",
+          "source": "kit"
+        },
+        {
+          "name": "errorMessage",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Shown while invalid.",
+          "source": "kit"
+        },
+        {
+          "name": "groupSize",
+          "type": "number",
+          "required": false,
+          "description": "Boxes per visual group (3: `123 456`).",
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Disable every box.",
+          "source": "kit"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Error state.",
+          "source": "kit"
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Mark as required.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Group label.",
+          "source": "kit"
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "required": false,
+          "default": "6",
+          "description": "Number of boxes. Default 6.",
+          "source": "kit"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Hidden input with the whole code.",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "((code: string) => void)",
+          "required": false,
+          "description": "Called with the code on every edit.",
+          "source": "kit"
+        },
+        {
+          "name": "onComplete",
+          "type": "((code: string) => void)",
+          "required": false,
+          "description": "Fires when the last box fills.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "OneTimeCodeFieldSize",
+          "required": false,
+          "default": "\"md\"",
+          "description": "Box size.",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Controlled code.",
+          "source": "kit"
+        },
+        {
+          "name": "variant",
+          "type": "ControlVariant",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Box surface.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "dom"
+        }
+      ]
+    },
+    {
       "slug": "option",
       "component": "Option",
       "category": "data-display",
@@ -20604,6 +20818,271 @@
           "type": "ReactNode",
           "required": false,
           "source": "dom"
+        }
+      ]
+    },
+    {
+      "slug": "phone-field",
+      "component": "PhoneField",
+      "category": "forms",
+      "status": "beta",
+      "description": "Phone number field: searchable country code picker plus a national number input that formats as you type; the value is E.164.",
+      "docs": "A phone number field: a searchable dialling code picker (`+31`; the list adds country names) then the\nnational number input, formatted as you type (`06 12345678` in NL). Pasting `+44 20 7946 0958` or\n`0031 6 …` switches the country. The value is E.164 (`+31612345678`) or `\"\"`, and the field shows\nan error after it is left (or its form is submitted) when the number isn't a real number for the country (libphonenumber\nfull metadata). Validate on the server with `isValidPhoneNumber` from `@revido-llc/kit/phone`.\n\nUse for any phone number a person enters. Not for short codes, extensions or free-form contact\nnotes (TextField).",
+      "whenToUse": [
+        "Any phone number a person enters: contact persons, sign-up, delivery and invoice addresses.",
+        "Dutch apps that must also accept foreign numbers — paste `+44 20 7946 0958` or `0031 6 …` and the country follows."
+      ],
+      "whenNotToUse": [
+        "Short codes, extensions or free-form contact notes — use TextField.",
+        "Displaying a stored number — format it with `parsePhoneNumber(value)?.international`."
+      ],
+      "keyboard": [
+        "Tab — country code picker, then the number input",
+        "Type in the picker — filter by country name or dialling code (31, +31)",
+        "↓ / Alt+↓ — open the country list; Enter — pick; Escape — close"
+      ],
+      "tokens": [
+        "background-control",
+        "input",
+        "ring",
+        "destructive",
+        "radius-control",
+        "size-control"
+      ],
+      "related": [
+        "TextField",
+        "ComboBox",
+        "NumberField"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "size": {
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        "defaultCountry": {
+          "type": "select",
+          "options": [
+            "NL",
+            "BE",
+            "DE",
+            "GB",
+            "FR",
+            "US"
+          ],
+          "default": "NL"
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "readOnly": {
+          "type": "boolean",
+          "default": false
+        },
+        "invalid": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/phone-field/phone-field.examples.tsx",
+      "examples": [
+        {
+          "name": "Dutch default, foreign numbers welcome",
+          "description": "NL is preselected and `06 12345678` formats as typed; pasting `+44 20 7946 0958` switches the picker to GB. Neighbours are pinned on top.",
+          "code": "<PhoneField label=\"Phone\" defaultCountry=\"NL\" preferredCountries={[\"NL\", \"BE\", \"DE\"]}\n  value={phone} onChange={(value, { isValid }) => setPhone(value)} />"
+        },
+        {
+          "name": "Controlled E.164 value",
+          "description": "The form state holds E.164 (`+31612345678`); `onChange` also reports the country and whether the number is real.",
+          "code": "const [phone, setPhone] = useState(\"+31612345678\");\n<PhoneField label=\"Mobile\" value={phone} onChange={(value) => setPhone(value)} />"
+        },
+        {
+          "name": "States",
+          "description": "Invalid after leaving the field, required, disabled and read-only. Error texts come from the Kit catalog or `errorMessage`.",
+          "code": "<PhoneField label=\"Phone\" isRequired\n  errorMessage={({ reason }) => reason === \"required\" ? t(\"phone.required\") : t(\"phone.invalid\")} />"
+        },
+        {
+          "name": "Restricted countries and sizes",
+          "description": "`countries` limits and orders the list (a pasted number from another country is invalid); sizes follow the shared control scale.",
+          "code": "<PhoneField aria-label=\"Phone\" size=\"sm\" countries={[\"NL\", \"BE\", \"LU\"]} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name of the number input when there is no visible label.",
+          "source": "kit"
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false,
+          "description": "Moves focus to the number input on mount.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Classes for the root (label + controls + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "countries",
+          "type": "readonly PhoneFieldCountry[]",
+          "required": false,
+          "description": "Restrict the country list to these codes, in this order. Defaults to every country, by localized name.",
+          "source": "kit"
+        },
+        {
+          "name": "defaultCountry",
+          "type": "PhoneFieldCountry",
+          "required": false,
+          "default": "\"NL\"",
+          "description": "Country selected while the value doesn't name one (ISO 3166-1 alpha-2).",
+          "source": "kit"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "The initial E.164 value (uncontrolled).",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "One short sentence of help under the field.",
+          "source": "kit"
+        },
+        {
+          "name": "errorMessage",
+          "type": "string | ((validation: PhoneFieldValidation) => ReactNode)",
+          "required": false,
+          "description": "Error text while invalid. A string replaces every message; a function receives why the field is\ninvalid, so apps can translate `\"required\"` and `\"invalid\"` separately. Defaults come from the Kit\ncatalog: `Enter a phone number.` and `Enter a valid phone number.`",
+          "source": "kit"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables the country picker and the number input.",
+          "source": "kit"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Forces the invalid state (server errors). Otherwise the field validates itself when it is left or its form is submitted, never mid-typing.",
+          "source": "kit"
+        },
+        {
+          "name": "isReadOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Shows the value without allowing edits.",
+          "source": "kit"
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the field required; an empty field shows the required error after it is left or its form is submitted.",
+          "source": "kit"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible label. Without one, pass `aria-label`.",
+          "source": "kit"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form field name; the form receives the E.164 value, not the formatted text.",
+          "source": "kit"
+        },
+        {
+          "name": "onBlur",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when the number input loses focus.",
+          "source": "kit"
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string, details: PhoneFieldChangeDetails) => void)",
+          "required": false,
+          "description": "Called with the E.164 value (`\"\"` when empty) on every edit, plus the country and validity.",
+          "source": "kit"
+        },
+        {
+          "name": "onCountryChange",
+          "type": "((country: PhoneFieldCountry) => void)",
+          "required": false,
+          "description": "Called when the country changes, by the picker or by a pasted international number.",
+          "source": "kit"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Hint shown in the number input while it is empty, e.g. `\"06 12345678\"`.",
+          "source": "kit"
+        },
+        {
+          "name": "preferredCountries",
+          "type": "readonly PhoneFieldCountry[]",
+          "required": false,
+          "description": "Countries pinned above the rest of the list, in this order.",
+          "source": "kit"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "default": "\"md\"",
+          "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px.",
+          "source": "kit"
+        },
+        {
+          "name": "validate",
+          "type": "((value: string, details: PhoneFieldChangeDetails) => string | true)",
+          "required": false,
+          "description": "Extra rule on top of the built-in check, run on the E.164 value of a real number.\nReturn an error message to fail, or `true`/`null`/`undefined` to pass.",
+          "source": "kit"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "The E.164 value (controlled), e.g. `\"+31612345678\"`; `\"\"` when empty.",
+          "source": "kit"
+        },
+        {
+          "name": "variant",
+          "type": "ControlVariant",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Visual treatment for both controls; choose the variant that matches its context and emphasis.",
+          "source": "kit"
         }
       ]
     },

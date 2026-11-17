@@ -4,6 +4,9 @@ import { buildManifest, candidateFromExample, candidatesFromExample, renderCatal
 import { extendManifest, getComponent } from "../../src/manifest/index";
 import type { KitManifest } from "../../src/manifest/types";
 
+/** Byte budget for the published manifest.json. Raised from 1,000,000 to 1,050,000 for PhoneField + OneTimeCodeField (approved by Caio). */
+const MANIFEST_BYTE_BUDGET = 1_050_000;
+
 let rendered: ReturnType<typeof renderAllDocs> | undefined;
 const docs = () => rendered ??= renderAllDocs();
 
@@ -25,7 +28,7 @@ describe("manifest artifact serialization", () => {
     expect(JSON.parse(published)).toEqual(typedManifest);
     expect(published).toBe(`${JSON.stringify(typedManifest)}\n`);
     expect(published.endsWith("\n\n")).toBe(false);
-    expect(Buffer.byteLength(published)).toBeLessThan(1_000_000);
+    expect(Buffer.byteLength(published)).toBeLessThan(MANIFEST_BYTE_BUDGET);
     expect((await renderAllDocs())["manifest.json"]).toBe(published);
   }, 120_000);
 });
@@ -123,7 +126,7 @@ describe("buildManifest", () => {
     expect(getComponent("Button", manifest)?.props.properties).not.toHaveProperty("aria-label");
     expect(getComponent("Button", manifest)?.props["x-kit-aria"]).toBe(true);
     expect(Object.keys(getComponent("Button", manifest)!.props.properties!).length).toBeLessThan(15);
-    expect(Buffer.byteLength(files["manifest.json"]!)).toBeLessThan(1_000_000);
+    expect(Buffer.byteLength(files["manifest.json"]!)).toBeLessThan(MANIFEST_BYTE_BUDGET);
     expect(getComponent("Button", manifest)?.candidates.some((entry) => entry.id === "button/variants#primary" && !entry.unsupported)).toBe(true);
     expect(getComponent("Button", manifest)?.candidates.every((entry) => !entry.unsupported)).toBe(true);
     // Literal order follows the source (cva variants: the config's key order), never the checker's type-id order.

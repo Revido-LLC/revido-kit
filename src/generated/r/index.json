@@ -826,6 +826,12 @@
       "description": "Localized number input for money and quantities: Intl formatting, locale parsing, clamping, optional − / + buttons."
     },
     {
+      "name": "one-time-code-field",
+      "type": "registry:ui",
+      "title": "OneTimeCodeField",
+      "description": "Segmented 2FA / TOTP code input, one box per digit."
+    },
+    {
       "name": "option",
       "type": "registry:ui",
       "title": "Option",
@@ -956,6 +962,12 @@
       "type": "registry:ui",
       "title": "PeekTitle",
       "description": "PeekTitle is a part of Peek."
+    },
+    {
+      "name": "phone-field",
+      "type": "registry:ui",
+      "title": "PhoneField",
+      "description": "Phone number field: searchable country code picker plus a national number input that formats as you type; the value is E.164."
     },
     {
       "name": "popover",

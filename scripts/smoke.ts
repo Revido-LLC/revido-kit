@@ -60,7 +60,7 @@ function checkTarball(tgz: string) {
   if (problems.length) fail(problems);
 
   run(join(BIN, "publint"), ["--strict"], { cwd: join(extract, "package") });
-  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./examples", "./examples/record-drawer", "./compose", "./compose/validate-spec", "./compose/adapters", "./compose/editor", "./agent", "./agent/validate-command", "./manifest", "./editor", "./editor/codec", "./tokens", "./next", "./next/font", "./email", "./eslint", "./eslint/restrictions", "./eslint/restyle"]);
+  run(join(BIN, "attw"), [tgz, "--profile", "esm-only", "--entrypoints", ".", "./examples", "./examples/record-drawer", "./compose", "./compose/validate-spec", "./compose/adapters", "./compose/editor", "./phone", "./agent", "./agent/validate-command", "./manifest", "./editor", "./editor/codec", "./tokens", "./next", "./next/font", "./email", "./eslint", "./eslint/restrictions", "./eslint/restyle"]);
 }
 
 function checkLint(nextDir: string) {
@@ -148,6 +148,8 @@ function nodeChecks(nextDir: string, viteDir: string) {
     await import("@revido-llc/kit/editor/codec");
     await import("@revido-llc/kit/compose/validate-spec");
     await import("@revido-llc/kit/compose/adapters");
+    const phone = await import("@revido-llc/kit/phone");
+    if (!phone.isValidPhoneNumber("06 12345678", "NL") || phone.parsePhoneNumber("0031 20 123 4567")?.e164 !== "+31201234567") throw new Error("Phone entry cannot validate on the server");
     await import("@revido-llc/kit/agent/validate-command");
     if (manifest.schemaVersion !== 1 || getComponent("Editor").import !== "@revido-llc/kit/editor") throw new Error("Manifest entry is incomplete");
     if (extendManifest(manifest, []).components.length !== manifest.components.length) throw new Error("Manifest extension failed");

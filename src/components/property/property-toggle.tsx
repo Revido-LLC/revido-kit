@@ -38,7 +38,7 @@ export function PropertyToggle({ label, icon, isSelected, onChange, isDisabled =
   const controlId = useContext(PropertyControlContext);
   const reasonId = useId();
   const layout = layoutProp ?? (controlId ? "field" : "chip");
-  if (layout === "field") return <span data-slot="property-toggle" data-layout="field" className="inline-flex items-center px-2 py-1.5">
+  if (layout === "field") return <span data-slot="property-toggle" data-layout="field" className="inline-flex items-center ps-2">
     <Switch id={controlId} aria-label={label} size={size} isSelected={isSelected} isDisabled={isDisabled && !disabledReason} isReadOnly={isDisabled && !!disabledReason} className={isDisabled ? "opacity-50 cursor-not-allowed" : undefined} aria-describedby={isDisabled && disabledReason ? reasonId : undefined} onChange={(next) => { if (!isDisabled) onChange(next); }} />
     {isDisabled && disabledReason ? <span id={reasonId} className="sr-only">{disabledReason}</span> : null}
   </span>;

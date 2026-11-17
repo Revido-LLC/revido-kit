@@ -22,6 +22,8 @@ export interface StatGroupProps extends HTMLAttributes<HTMLDListElement> {
   ref?: Ref<HTMLDListElement>;
   /** Items rendered by the stat group; provide them when configuring its content. */
   items: readonly StatGroupItem[];
+  /** Render each metric as a rail property row. The default divided tile surface is unchanged. */
+  layout?: "tiles" | "rows";
 }
 
 /**
@@ -88,15 +90,22 @@ function StatTile({ label, value, unit, hint, valueText, layout }: StatGroupItem
 }
 
 /**
- * Compact metrics for a rail, drawer or record summary: values first, labels
- * below, with hairline dividers on one surface. Null values show an em dash.
+ * Compact metrics for a drawer or record summary. The default tiles put values
+ * first with labels below; layout="rows" uses the RecordDrawer rail label track.
+ * Null values show an em dash.
  * Fits its own container: every tile shares one row when there is room and
  * tiles pair up two per row when there is not, so values never truncate and
  * labels wrap instead of cutting off. Use StatCard for dashboard headlines;
  * use PropertyGrid for prose properties.
  */
-export function StatGroup({ items, className, ref, ...props }: StatGroupProps) {
-  return <dl {...props} ref={ref} role="group" data-slot="stat-group" className={cn("@container/stat-group flex min-w-0 flex-wrap rounded-card border border-border-subtle bg-background-canvas p-1", className)}>
+export function StatGroup({ items, layout = "tiles", className, ref, ...props }: StatGroupProps) {
+  if (layout === "rows") return <dl {...props} ref={ref} role="group" data-slot="stat-group" data-layout="rows" className={cn("grid min-w-0 gap-y-0.5", className)}>
+    {items.map(({ label, value, unit }) => <div key={label} data-slot="stat-group-item" data-empty={value == null || undefined} className="grid min-h-control-height-sm min-w-0 items-center gap-2" style={{ gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" }}>
+      <dt title={label} className="min-w-0 truncate text-xs leading-4 text-foreground-tertiary">{label}</dt>
+      <dd className={cn("min-w-0 truncate text-xs leading-4 font-normal tabular-nums", value == null ? "text-foreground-tertiary" : "text-foreground-secondary")}>{value ?? "—"}{value != null && unit ? <> <span data-slot="stat-group-unit" className="text-foreground-tertiary">{unit}</span></> : null}</dd>
+    </div>)}
+  </dl>;
+  return <dl {...props} ref={ref} role="group" data-slot="stat-group" data-layout="tiles" className={cn("@container/stat-group flex min-w-0 flex-wrap rounded-card border border-border-subtle bg-background-canvas p-1", className)}>
     {items.map((item, index) => <StatTile key={item.label} {...item} layout={tileLayout(index, items.length)} />)}
   </dl>;
 }

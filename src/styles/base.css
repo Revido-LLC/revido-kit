@@ -34,3 +34,31 @@
     letter-spacing: -0.012em;
   }
 }
+
+@layer components {
+  /* The drawer column owns the inset. Rendered sections occupy its full width,
+     including when a component or Fragment returned the section. */
+  [data-slot="record-main-content"] > :not([data-slot="record-section"]) {
+    padding-inline: var(--size-step-6);
+  }
+  [data-slot="record-rail"] > :not([data-slot="record-section"]) {
+    padding-inline: var(--size-step-4);
+  }
+  :is([data-slot="record-main-content"], [data-slot="record-rail"]) > [data-slot="record-section"] + *,
+  :is([data-slot="record-main-content"], [data-slot="record-rail"]) > * + [data-slot="record-section"] {
+    border-block-start: 1px solid var(--color-border-subtle);
+  }
+}
+
+/* State on app-supplied triggers must win over their own utility colours. */
+[data-slot="property-field"][data-empty="true"] [data-slot="property-control"] button,
+[data-slot="property-field"][data-empty="true"] [data-slot="property-value"],
+[data-slot="property-field"][data-empty="true"] [data-slot="property-editor"] {
+  color: var(--color-foreground-tertiary);
+  font-weight: 400;
+}
+[data-slot="record-rail"] [data-slot="property-control"] button svg.lucide-chevron-down,
+[data-slot="record-rail"] [data-slot="property-select"] button svg.lucide-chevron-down {
+  inline-size: var(--size-step-3-5);
+  block-size: var(--size-step-3-5);
+}

@@ -2,7 +2,7 @@
 
 import {useState} from 'react';
 import {ArrowRight, LayoutDashboard, Sparkles, SwatchBook, WandSparkles} from 'lucide-react';
-import {Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Icon, Label, Link, Textarea} from '@revido-llc/kit';
+import {Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Icon, InlineStatus, Label, Link, Textarea} from '@revido-llc/kit';
 import {StudioSlot, useStudio} from '../../features/studio/provider';
 import {BrandGuideDialog} from '../../features/brand/brand-guide';
 import styles from './workspace.module.css';
@@ -39,9 +39,9 @@ export default function Build() {
             <Label htmlFor="build-prompt">What page do you want to build?</Label>
             <Textarea id="build-prompt" value={prompt} onChange={event => setPrompt(event.target.value)} placeholder="A dashboard to track projects, deadlines and tasks…" rows={6} />
             <div className={styles.actionRow}><Button variant="outline" size="sm" onPress={() => setBrandOpen(true)} title="Brand guide"><Icon as={SwatchBook} size="sm" />{brand?.name ?? 'Brand guide'}</Button><Button onPress={generationAvailable ? submit : () => setNoted(true)}>Generate a page <Icon as={ArrowRight} size="sm" /></Button></div>
-            {error && <p role="alert" className={styles.error}>{error}</p>}
+            {error && <InlineStatus tone="danger" role="alert">{error}</InlineStatus>}
             <BrandGuideDialog isOpen={brandOpen} onOpenChange={setBrandOpen} value={brand} onChange={setBrand} />
-            {!generationAvailable && !error && <p role="status" className={styles.muted}>{noted ? <>Still connecting. In the meantime, <Link href="/examples">explore the curated examples</Link>.</> : 'Page generation is being connected.'}</p>}
+            {!generationAvailable && !error && <InlineStatus tone="info" role="status">{noted ? <>Still connecting. In the meantime, <Link href="/examples">explore the curated examples</Link>.</> : 'Page generation is being connected.'}</InlineStatus>}
           </CardContent>
         </Card>
 

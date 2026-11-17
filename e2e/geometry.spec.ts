@@ -96,3 +96,39 @@ for (const theme of ["light", "dark"] as const) {
     expect(result.empty[0]).not.toBe(result.set);
   });
 }
+
+for (const theme of ["light", "dark"] as const) {
+  test(`banner callout centres one row and aligns its details with the title (${theme})`, async ({ page }) => {
+    await page.goto(`/?geometry&theme=${theme}`);
+    const r = await page.evaluate(() => {
+      const root = document.querySelector<HTMLElement>('[data-geometry="callout-banner"]')!;
+      const box = (sel: string) => root.querySelector(sel)!.getBoundingClientRect();
+      const header = box('[data-slot="callout-header"]');
+      const mid = (b: DOMRect) => b.y + b.height / 2;
+      const icon = box('[data-slot="callout-lead"] svg');
+      const title = box('[data-slot="callout-lead"] > [id]');
+      const badge = box('[data-slot="badge"]');
+      const buttons = [...root.querySelectorAll('[data-slot="callout-controls"] button')].map((b) => b.getBoundingClientRect());
+      const panel = box('[data-slot="callout-panel"] > div');
+      const style = getComputedStyle(root);
+      const badgeBorder = getComputedStyle(root.querySelector('[data-slot="badge"]')!).borderTopColor;
+      return {
+        headerHeight: header.height, headerMid: mid(header),
+        mids: [icon, title, badge, ...buttons].map(mid),
+        badgeGap: badge.x - (title.x + title.width),
+        panelX: panel.x, titleX: title.x,
+        pad: [style.paddingTop, style.paddingBottom],
+        badgeBorder,
+      };
+    });
+    // One row: the tallest part is the 28px sm control, everything shares its centre line.
+    expect(r.headerHeight).toBe(28);
+    for (const m of r.mids) expect(Math.abs(m - r.headerMid)).toBeLessThanOrEqual(1);
+    // The summary sits next to the title, not pushed to the far end beside the actions.
+    expect(r.badgeGap).toBeLessThanOrEqual(8.5);
+    expect(r.pad).toEqual(["8px", "8px"]);
+    // Expanded details start under the title, not under the icon.
+    expect(Math.abs(r.panelX - r.titleX)).toBeLessThanOrEqual(0.5);
+    expect(r.badgeBorder).not.toBe("rgba(0, 0, 0, 0)");
+  });
+}

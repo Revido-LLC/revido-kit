@@ -1628,6 +1628,15 @@
           ],
           "description": "Row spacing for the callout; use compact in dense lists and default or comfortable where space allows."
         },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "stack",
+            "banner"
+          ],
+          "description": "`stack` (default): the title takes the free width and the details sit below the whole header.\n`banner`: one centred row for page-level notices: icon, title and summary together at the start,\nactions and the details/dismiss buttons grouped at the end, details aligned with the title.",
+          "default": "stack"
+        },
         "children": {
           "x-kit": "node"
         },
@@ -5495,8 +5504,7 @@
         },
         "stickyHeader": {
           "type": "boolean",
-          "description": "Pin headers inside the scroll area. Set a max height with scrollClassName.",
-          "default": false
+          "description": "Pin headers inside the scroll area. Needs a bounded scroll area: set `maxHeight` (which turns this on by default) or a max height via scrollClassName."
         },
         "stickyBottomRowId": {
           "type": "string",
@@ -5504,8 +5512,8 @@
         },
         "stickyFooter": {
           "type": "boolean",
-          "description": "Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName.",
-          "default": false
+          "description": "Pin the footer (totals) row at the bottom of the scroll area. Needs a bounded scroll area.",
+          "default": true
         },
         "columnAlign": {
           "type": "object",
@@ -5520,9 +5528,29 @@
           "description": "Alignment per column id. \"end\" aligns the header (the sort icon leads), cells, loading skeletons\nand footer cells to the inline end (right in left-to-right pages, left in right-to-left ones) —\nuse it for numbers and amounts.",
           "default": "start"
         },
+        "maxHeight": {
+          "anyOf": [
+            {
+              "x-kit-unsupported": "`${number}rem` is not a supported JSON type."
+            },
+            {
+              "x-kit-unsupported": "`${number}vh` is not a supported JSON type."
+            },
+            {
+              "x-kit-unsupported": "`${number}dvh` is not a supported JSON type."
+            },
+            {
+              "x-kit-unsupported": "`var(--${string})` is not a supported JSON type."
+            },
+            {
+              "x-kit-unsupported": "`calc(${string})` is not a supported JSON type."
+            }
+          ],
+          "description": "Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside.\nTurns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly.\nAccepts rem, vh, dvh, a CSS variable or calc(), for example \"32rem\" or \"calc(100dvh - 12rem)\"."
+        },
         "scrollClassName": {
           "type": "string",
-          "description": "Layout classes for the table scroll area, for example max-h-80."
+          "description": "Layout classes for the table scroll area. Prefer `maxHeight` for bounding its height."
         },
         "firstColumnWidth": {
           "anyOf": [

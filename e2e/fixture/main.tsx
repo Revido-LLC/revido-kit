@@ -10,6 +10,8 @@ import { Dialog } from "../../src/components/dialog/dialog";
 import { Link } from "../../src/components/link/link";
 import { Button } from "../../src/components/button/button";
 import { Input } from "../../src/components/input/input";
+import { Badge } from "../../src/components/badge/badge";
+import { Callout } from "../../src/components/callout/callout";
 import { LauncherButton } from "../../src/components/launcher-button/launcher-button";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider } from "../../src/components/sidebar/sidebar";
 import { RecordDrawer } from "../../src/components/record-drawer/record-drawer";
@@ -70,6 +72,9 @@ function GeometryFixture() {
       {(["icon-sm", "icon", "icon-lg"] as const).map((size) => <Button key={size} data-geometry={`button-${size}`} size={size} variant="ghost" aria-label="Add"><Home /></Button>)}
       <LauncherButton data-geometry="launcher" className="w-(--size-step-120)" leading={<span className="flex size-full rounded-full bg-primary" />} title="Ask Rev anything…" description="Projects · clients · meetings · docs" shortcut="mod+j" />
       {(["sm", "md", "lg"] as const).map((size) => <Input key={size} data-geometry={`input-${size}`} size={size} aria-label={`Input ${size}`} />)}
+    </div>
+    <div className="flex w-(--size-step-192) flex-col gap-3">
+      <Callout data-geometry="callout-banner" layout="banner" tone="warning" density="compact" collapsible defaultExpanded title="Viewing the portal as Petra" summary={<Badge size="sm">View only</Badge>} description="Changes are blocked until you allow them." actions={<><Button variant="outline" size="sm">Allow changes</Button><Button size="sm">Back to customers</Button></>} />
     </div>
   </main>;
 }

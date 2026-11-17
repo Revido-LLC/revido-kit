@@ -8,6 +8,7 @@ export {
   type DataTableRowPressEvent,
   type DataTableAlign,
   type DataTableFooterCell,
+  type DataTableMaxHeight,
   type PaginationState,
   type RowSelectionState,
   type SortingState,

@@ -503,4 +503,38 @@ describe("DataTable", () => {
       expect(rest).not.toHaveAttribute("data-sticky-shadow");
     });
   });
+
+  describe("maxHeight", () => {
+    it("bounds the scroll area with an inline max-height and no classes", () => {
+      const { container } = render(<DataTable aria-label="People" data={DATA} columns={columns} maxHeight="calc(100dvh - 12rem)" />);
+      const scroll = container.querySelector('[data-slot="data-table-scroll"]') as HTMLElement;
+      expect(scroll.style.maxHeight).toBe("calc(100dvh - 12rem)");
+      expect(scroll.className).not.toMatch(/max-h/);
+    });
+
+    it("pins header and footer by default, with opaque footer cells", () => {
+      const { container } = render(<DataTable aria-label="People" data={DATA} columns={columns} maxHeight="20rem" hidePagination footer={[{ content: "Total" }, { content: "5" }]} />);
+      expect(screen.getByRole("columnheader", { name: "Name" })).toHaveClass("sticky", "top-0", "z-sticky");
+      for (const cell of container.querySelectorAll('[data-slot="data-table-footer"] td')) {
+        expect(cell).toHaveClass("sticky", "bottom-0", "z-sticky", "bg-background");
+      }
+    });
+
+    it("lets explicit false opt out and leaves tables without maxHeight unpinned", () => {
+      const { container, rerender } = render(<DataTable aria-label="People" data={DATA} columns={columns} maxHeight="20rem" stickyHeader={false} stickyFooter={false} footer={[{ content: "Total" }]} />);
+      expect(screen.getByRole("columnheader", { name: "Name" })).not.toHaveClass("sticky");
+      expect(container.querySelector('[data-slot="data-table-footer"] td')).not.toHaveClass("sticky");
+      rerender(<DataTable aria-label="People" data={DATA} columns={columns} footer={[{ content: "Total" }]} />);
+      expect(screen.getByRole("columnheader", { name: "Name" })).not.toHaveClass("sticky");
+      expect((container.querySelector('[data-slot="data-table-scroll"]') as HTMLElement).style.maxHeight).toBe("");
+    });
+
+    it("keeps pagination outside the scroll area", () => {
+      const { container } = render(<DataTable aria-label="People" data={DATA} columns={columns} maxHeight="20rem" pageSize={2} />);
+      const scroll = container.querySelector('[data-slot="data-table-scroll"]') as HTMLElement;
+      const pagination = container.querySelector('[data-slot="pagination"]');
+      expect(pagination).not.toBeNull();
+      expect(scroll.contains(pagination)).toBe(false);
+    });
+  });
 });

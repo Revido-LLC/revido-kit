@@ -79,7 +79,7 @@ function PressTotalsDemo() {
   return <div className="flex flex-col gap-2">
     <DataTable aria-label="Sticky totals" data={entries} columns={[{ accessorKey: "name", header: "Entry" }, { accessorKey: "amount", header: "pts" }]}
       stickyHeader stickyFirstColumn stickyFooter columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: 16 }]}
-      scrollClassName="max-h-(--size-step-32)" hidePagination
+      maxHeight="8rem" hidePagination
       onRowPress={(row, event) => setPressed(`${row.name} · ${event.pointerType}${event.shiftKey ? " · Shift" : ""}${event.metaKey || event.ctrlKey ? " · Command/Ctrl" : ""}`)} />
     <p role="status" className="text-xs text-foreground-tertiary">{pressed}</p>
   </div>;
@@ -193,7 +193,7 @@ const columns = helper.columns([
         <DataTable aria-label="Loading people" data={[]} columns={previewColumns} loading loadingRows={3} />
         <DataTable aria-label="Empty people" data={[]} columns={previewColumns} emptyState={<EmptyState icon={Users} title="No people found" />} />
       </div>,
-      code: '<DataTable aria-label="Entries" data={entries} columns={columns} stickyHeader scrollClassName="max-h-(--size-step-80)" stickyFirstColumn hidePagination\n  columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />',
+      code: '<DataTable aria-label="Entries" data={entries} columns={columns} maxHeight="20rem" stickyFirstColumn hidePagination\n  columnAlign={{ amount: "end" }} footer={[{ content: "All entries" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label="Team" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label="Team" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title="No people found" />} />',
     },
     {
       name: "URL-controlled rows",

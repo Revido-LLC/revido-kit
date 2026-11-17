@@ -14,6 +14,7 @@ when an explicit decision must interrupt the flow.
 ## When to use
 
 - Explain a recoverable issue or contextual status in a page or record drawer.
+- A one-line page notice with actions (impersonation, maintenance, read-only mode): layout="banner".
 - Explain completion requirements with Checklist items and actions; bind onDismiss when the message can be cleared.
 
 ## When not to use
@@ -41,6 +42,7 @@ when an explicit decision must interrupt the flow.
 | `expandLabel` | `string` | `"Show details"` | Accessible name of the disclosure button while the details are hidden (it expands them). Pass a translation for non-English UIs. |
 | `icon` | `LucideIcon` |  | Override the tone's glyph, or pass null for a quiet message. |
 | `isExpanded` | `boolean` |  | Controlled expanded for the callout; provide it when the application owns this state. |
+| `layout` | `CalloutLayout` | `"stack"` | `stack` (default): the title takes the free width and the details sit below the whole header. `banner`: one centred row for page-level notices: icon, title and summary together at the start, actions and the details/dismiss buttons grouped at the end, details aligned with the title. |
 | `onDismiss` | `(() => void)` |  | Handle dismiss from the callout; provide it when the application needs to respond to that interaction. |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the callout; use it to synchronize controlled state. |
 | `persistenceKey` | `string` |  | Viewer-scoped key supplied by the app; storage denial never blocks disclosure. |
@@ -90,6 +92,14 @@ Actions, details toggle and dismiss stay in one group in reading order; below th
 
 ```tsx
 <Callout tone="warning" density="compact" collapsible onDismiss={dismiss} title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>}>Bugs go to the repair queue.</Callout>
+```
+
+### Banner layout
+
+A one-line page notice: icon, title and summary badge together at the start, actions and the details toggle grouped at the end, all vertically centred. Expanded details align with the title. In a narrow container the controls wrap below.
+
+```tsx
+<Callout layout="banner" tone="warning" density="compact" collapsible title="You are viewing the portal as Petra de Vries" summary={<Badge size="sm">View only</Badge>} description="Changes are blocked until you allow them." actions={<><Button variant="outline" size="sm">Allow changes</Button><Button size="sm">Back to customers</Button></>} />
 ```
 
 ### Transition requirements · collapsed
@@ -242,6 +252,15 @@ Pass done and total counts from getChecklistSummary(items) to show readiness pro
         "compact"
       ],
       "description": "Row spacing for the callout; use compact in dense lists and default or comfortable where space allows."
+    },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "stack",
+        "banner"
+      ],
+      "description": "`stack` (default): the title takes the free width and the details sit below the whole header.\n`banner`: one centred row for page-level notices: icon, title and summary together at the start,\nactions and the details/dismiss buttons grouped at the end, details aligned with the title.",
+      "default": "stack"
     },
     "children": {
       "x-kit": "node"

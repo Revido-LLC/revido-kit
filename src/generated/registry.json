@@ -2396,6 +2396,7 @@
       "docs": "Inline context, feedback or a recoverable problem within a region.\nUse Checklist for readiness, Toaster for transient feedback and AlertDialog\nwhen an explicit decision must interrupt the flow.",
       "whenToUse": [
         "Explain a recoverable issue or contextual status in a page or record drawer.",
+        "A one-line page notice with actions (impersonation, maintenance, read-only mode): layout=\"banner\".",
         "Explain completion requirements with Checklist items and actions; bind onDismiss when the message can be cleared."
       ],
       "whenNotToUse": [
@@ -2446,6 +2447,14 @@
           ],
           "default": "default"
         },
+        "layout": {
+          "type": "select",
+          "options": [
+            "stack",
+            "banner"
+          ],
+          "default": "stack"
+        },
         "title": {
           "type": "text",
           "default": "Transition requirements"
@@ -2479,6 +2488,11 @@
           "name": "Narrow container with every control",
           "description": "Actions, details toggle and dismiss stay in one group in reading order; below the sm container width the group takes its own line under the title.",
           "code": "<Callout tone=\"warning\" density=\"compact\" collapsible onDismiss={dismiss} title=\"Classify this report as a bug or new scope before it is assigned to the team\" actions={<><Button variant=\"secondary\" size=\"sm\">Not now</Button><Button size=\"sm\">Review</Button></>}>Bugs go to the repair queue.</Callout>"
+        },
+        {
+          "name": "Banner layout",
+          "description": "A one-line page notice: icon, title and summary badge together at the start, actions and the details toggle grouped at the end, all vertically centred. Expanded details align with the title. In a narrow container the controls wrap below.",
+          "code": "<Callout layout=\"banner\" tone=\"warning\" density=\"compact\" collapsible title=\"You are viewing the portal as Petra de Vries\" summary={<Badge size=\"sm\">View only</Badge>} description=\"Changes are blocked until you allow them.\" actions={<><Button variant=\"outline\" size=\"sm\">Allow changes</Button><Button size=\"sm\">Back to customers</Button></>} />"
         },
         {
           "name": "Transition requirements · collapsed",
@@ -2573,6 +2587,14 @@
           "type": "boolean",
           "required": false,
           "description": "Controlled expanded for the callout; provide it when the application owns this state.",
+          "source": "kit"
+        },
+        {
+          "name": "layout",
+          "type": "CalloutLayout",
+          "required": false,
+          "default": "\"stack\"",
+          "description": "`stack` (default): the title takes the free width and the details sit below the whole header.\n`banner`: one centred row for page-level notices: icon, title and summary together at the start,\nactions and the details/dismiss buttons grouped at the end, details aligned with the title.",
           "source": "kit"
         },
         {
@@ -5019,6 +5041,7 @@
       "whenToUse": [
         "Use Checklist when composing Callout.",
         "Explain a recoverable issue or contextual status in a page or record drawer.",
+        "A one-line page notice with actions (impersonation, maintenance, read-only mode): layout=\"banner\".",
         "Explain completion requirements with Checklist items and actions; bind onDismiss when the message can be cleared."
       ],
       "whenNotToUse": [
@@ -5129,6 +5152,7 @@
       "whenToUse": [
         "Use ChecklistProgress when composing Callout.",
         "Explain a recoverable issue or contextual status in a page or record drawer.",
+        "A one-line page notice with actions (impersonation, maintenance, read-only mode): layout=\"banner\".",
         "Explain completion requirements with Checklist items and actions; bind onDismiss when the message can be cleared."
       ],
       "whenNotToUse": [
@@ -8056,7 +8080,7 @@
         {
           "name": "Sticky totals, row presses and loading",
           "description": "Names, headers and the totals row stay visible while scrolling; the amount column is end-aligned. Row presses retain modifier keys and the row element. Loading and empty results retain headers.",
-          "code": "<DataTable aria-label=\"Entries\" data={entries} columns={columns} stickyHeader scrollClassName=\"max-h-(--size-step-80)\" stickyFirstColumn hidePagination\n  columnAlign={{ amount: \"end\" }} footer={[{ content: \"All entries\" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title=\"No people found\" />} />"
+          "code": "<DataTable aria-label=\"Entries\" data={entries} columns={columns} maxHeight=\"20rem\" stickyFirstColumn hidePagination\n  columnAlign={{ amount: \"end\" }} footer={[{ content: \"All entries\" }, { content: total }]} stickyFooter\n  onRowPress={(row, event) => openRecord(row.id, { trigger: event.currentTarget, newTab: event.metaKey || event.ctrlKey })} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} loading loadingRows={5} />\n<DataTable aria-label=\"Team\" data={[]} columns={columns} emptyState={<EmptyState icon={Users} title=\"No people found\" />} />"
         },
         {
           "name": "URL-controlled rows",
@@ -8198,6 +8222,13 @@
           "source": "kit"
         },
         {
+          "name": "maxHeight",
+          "type": "DataTableMaxHeight",
+          "required": false,
+          "description": "Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside.\nTurns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly.\nAccepts rem, vh, dvh, a CSS variable or calc(), for example \"32rem\" or \"calc(100dvh - 12rem)\".",
+          "source": "kit"
+        },
+        {
           "name": "onPaginationChange",
           "type": "((pagination: PaginationState) => void)",
           "required": false,
@@ -8285,7 +8316,7 @@
           "name": "scrollClassName",
           "type": "string",
           "required": false,
-          "description": "Layout classes for the table scroll area, for example max-h-80.",
+          "description": "Layout classes for the table scroll area. Prefer `maxHeight` for bounding its height.",
           "source": "kit"
         },
         {
@@ -8322,16 +8353,15 @@
           "name": "stickyFooter",
           "type": "boolean",
           "required": false,
-          "default": "false",
-          "description": "Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName.",
+          "default": "true when `maxHeight` is set, else false",
+          "description": "Pin the footer (totals) row at the bottom of the scroll area. Needs a bounded scroll area.",
           "source": "kit"
         },
         {
           "name": "stickyHeader",
           "type": "boolean",
           "required": false,
-          "default": "false",
-          "description": "Pin headers inside the scroll area. Set a max height with scrollClassName.",
+          "description": "Pin headers inside the scroll area. Needs a bounded scroll area: set `maxHeight` (which turns this on by default) or a max height via scrollClassName.",
           "source": "kit"
         },
         {

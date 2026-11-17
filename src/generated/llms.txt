@@ -28,6 +28,7 @@ Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProv
 - [HoldToConfirmButton](/design/components/hold-to-confirm-button.md): A button that only fires `onConfirm` after being pressed and held, with a
 fill that grows across the button while you hold.
 - [InlineAddRow](/design/components/inline-add-row.md): Inline creation at the end of a related-item list, with retained drafts and an optional full form.
+- [LauncherButton](/design/components/launcher-button.md): Floating pill that opens an assistant or composer: leading mark, prompt with a hint line, and its shortcut.
 - [SplitButton](/design/components/split-button.md) [beta]: Primary action plus alternatives in one pill: label names the action, onPress runs it (or href navigates), and children are MenuItem options dispatched through onAction.
 - [Toolbar](/design/components/toolbar.md): A row of controls that is one tab stop with arrow-key navigation — filter and display bars.
 - [ToolbarSeparator](/design/components/toolbar-separator.md): A thin divider between groups of toolbar controls (orientation follows the toolbar).

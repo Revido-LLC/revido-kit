@@ -16,6 +16,12 @@ for (const theme of ["light", "dark"] as const) {
       const icon = await box(`[data-geometry="button-${size === "md" ? "icon" : `icon-${size}`}"]`);
       expect([icon.width, icon.height], `icon Button ${size}`).toEqual([px, px]);
     }
+    // The launcher is a large control from its content alone, its mark inset evenly.
+    const launcher = await box('[data-geometry="launcher"]');
+    const mark = await box('[data-geometry="launcher"] [data-slot="launcher-button-leading"]');
+    expect(launcher.height).toBe(CONTROL.lg);
+    expect(Math.round(mark.y - launcher.y)).toBe(Math.round(mark.x - launcher.x) - 0);
+    expect(Math.round(launcher.y + launcher.height - (mark.y + mark.height))).toBe(Math.round(mark.y - launcher.y));
     // In the 48px rail an item is a square control, centred in the rail.
     const rail = await box('[data-slot="sidebar-panel"]');
     const item = await box('[data-slot="sidebar-item"]');

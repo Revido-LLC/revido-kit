@@ -694,6 +694,12 @@
       "description": "Field label: 12px medium text, wired automatically inside React Aria fields."
     },
     {
+      "name": "launcher-button",
+      "type": "registry:ui",
+      "title": "LauncherButton",
+      "description": "Floating pill that opens an assistant or composer: leading mark, prompt with a hint line, and its shortcut."
+    },
+    {
       "name": "link",
       "type": "registry:ui",
       "title": "Link",

@@ -13564,6 +13564,67 @@
       "description": "Field label: 12px medium text, wired automatically inside React Aria fields.",
       "events": []
     },
+    "LauncherButton": {
+      "props": {
+        "type": "object",
+        "properties": {
+          "leading": {
+            "x-kit": "node",
+            "description": "A 28px round mark at the start (an avatar or brand mark); the launcher insets it 6px on every side."
+          },
+          "title": {
+            "type": "string",
+            "description": "The prompt, e.g. \"Ask Rev anything…\". Also the accessible name unless `aria-label` is given."
+          },
+          "description": {
+            "type": "string",
+            "description": "One quiet line under the title naming what it covers, e.g. \"Projects · clients · meetings · docs\"."
+          },
+          "shortcut": {
+            "type": "string",
+            "description": "Keyboard shortcut that opens the same thing, e.g. `\"mod+j\"` (platform-aware keycaps; hidden on touch)."
+          },
+          "className": {
+            "type": "string",
+            "description": "Placement only (width, position); the launcher owns its padding, height and surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+          },
+          "id": {
+            "type": "string"
+          },
+          "isDisabled": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "button",
+              "submit",
+              "reset"
+            ],
+            "default": "button"
+          },
+          "form": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-kit-aria": true,
+        "required": [
+          "title"
+        ]
+      },
+      "slots": [
+        "leading"
+      ],
+      "description": "Floating pill that opens an assistant or composer: leading mark, prompt with a hint line, and its shortcut.",
+      "events": []
+    },
     "Link": {
       "props": {
         "type": "object",
@@ -35346,6 +35407,25 @@
             "type": "Label",
             "props": {
               "children": "Name"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "launcher-button/title-only",
+      "description": "Without a hint line or mark the launcher keeps its height and insets the text from the start.",
+      "spec": {
+        "kitVersion": "0.6.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "LauncherButton",
+            "props": {
+              "className": "w-(--size-step-80)",
+              "title": "Write a reply…",
+              "shortcut": "mod+enter"
             }
           }
         }

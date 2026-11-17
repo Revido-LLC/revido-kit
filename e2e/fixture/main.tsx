@@ -8,6 +8,7 @@ import { EditorComposer } from "../../src/editor/composer";
 import { Link } from "../../src/components/link/link";
 import { Button } from "../../src/components/button/button";
 import { Input } from "../../src/components/input/input";
+import { LauncherButton } from "../../src/components/launcher-button/launcher-button";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider } from "../../src/components/sidebar/sidebar";
 import { Home, Inbox } from "lucide-react";
 import "./style.css";
@@ -51,6 +52,7 @@ function GeometryFixture() {
     <div className="flex flex-col items-start gap-3">
       {(["sm", "md", "lg"] as const).map((size) => <Button key={size} data-geometry={`button-${size}`} size={size} variant="outline">Search</Button>)}
       {(["icon-sm", "icon", "icon-lg"] as const).map((size) => <Button key={size} data-geometry={`button-${size}`} size={size} variant="ghost" aria-label="Add"><Home /></Button>)}
+      <LauncherButton data-geometry="launcher" className="w-(--size-step-120)" leading={<span className="flex size-full rounded-full bg-primary" />} title="Ask Rev anything…" description="Projects · clients · meetings · docs" shortcut="mod+j" />
       {(["sm", "md", "lg"] as const).map((size) => <Input key={size} data-geometry={`input-${size}`} size={size} aria-label={`Input ${size}`} />)}
     </div>
   </main>;

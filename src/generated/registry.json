@@ -14560,6 +14560,172 @@
       ]
     },
     {
+      "slug": "launcher-button",
+      "component": "LauncherButton",
+      "category": "actions",
+      "status": "stable",
+      "description": "Floating pill that opens an assistant or composer: leading mark, prompt with a hint line, and its shortcut.",
+      "docs": "A floating pill that opens an assistant or composer: leading mark, a prompt with an\noptional hint line, and its shortcut. It sits on the popover tier so it reads above page\ncontent. Height comes from its content (28px mark + even 6px inset = the large control\nheight), so never set one. For a plain action use Button; for search use CommandTrigger.",
+      "whenToUse": [
+        "A persistent entry point to an assistant or composer floating over page content."
+      ],
+      "whenNotToUse": [
+        "A plain action — use Button.",
+        "Searching the app — use CommandTrigger."
+      ],
+      "keyboard": [
+        "Tab — focus the launcher",
+        "Enter / Space — open it",
+        "The shortcut opens it from anywhere (wire it with useShortcut)"
+      ],
+      "tokens": [
+        "popover",
+        "border",
+        "background-hover",
+        "background-active",
+        "shadow-popover",
+        "radius-pill",
+        "ring",
+        "foreground-tertiary"
+      ],
+      "related": [
+        "Button",
+        "CommandTrigger",
+        "KbdGroup"
+      ],
+      "subcomponents": [],
+      "controls": {
+        "title": {
+          "type": "text",
+          "default": "Ask Rev anything…"
+        },
+        "description": {
+          "type": "text",
+          "default": "Projects · clients · meetings · docs"
+        },
+        "shortcut": {
+          "type": "text",
+          "default": "mod+j"
+        }
+      },
+      "hasPlayground": true,
+      "hasPreview": true,
+      "source": "src/components/launcher-button/launcher-button.examples.tsx",
+      "examples": [
+        {
+          "name": "Assistant launcher",
+          "description": "Mark, prompt, hint line and shortcut, evenly inset. Use it as the floating entry point to an assistant.",
+          "code": "<LauncherButton\n  leading={<RevMarkCircle />}\n  title=\"Ask Rev anything…\"\n  description=\"Projects · clients · meetings · docs\"\n  shortcut=\"mod+j\"\n  onPress={openRev}\n/>"
+        },
+        {
+          "name": "Title only",
+          "description": "Without a hint line or mark the launcher keeps its height and insets the text from the start.",
+          "code": "<LauncherButton title=\"Write a reply…\" shortcut=\"mod+enter\" onPress={openComposer} />"
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "The prompt, e.g. \"Ask Rev anything…\". Also the accessible name unless `aria-label` is given.",
+          "source": "kit"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Placement only (width, position); the launcher owns its padding, height and surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape.",
+          "source": "kit"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "One quiet line under the title naming what it covers, e.g. \"Projects · clients · meetings · docs\".",
+          "source": "kit"
+        },
+        {
+          "name": "leading",
+          "type": "ReactNode",
+          "required": false,
+          "description": "A 28px round mark at the start (an avatar or brand mark); the launcher insets it 6px on every side.",
+          "source": "kit"
+        },
+        {
+          "name": "shortcut",
+          "type": "string",
+          "required": false,
+          "description": "Keyboard shortcut that opens the same thing, e.g. `\"mod+j\"` (platform-aware keycaps; hidden on touch).",
+          "source": "kit"
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the element should receive focus on render.",
+          "source": "react-aria"
+        },
+        {
+          "name": "form",
+          "type": "string",
+          "required": false,
+          "description": "The `<form>` element to associate the button with.\nThe value of this attribute must be the id of a `<form>` in the same document.\nSee [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#form).",
+          "source": "react-aria"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the button is disabled.",
+          "source": "react-aria"
+        },
+        {
+          "name": "isPending",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the button is in a pending state. This disables press and hover events\nwhile retaining focusability, and announces the pending state to screen readers.",
+          "source": "react-aria"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Submitted as a pair with the button's value as part of the form data.",
+          "source": "react-aria"
+        },
+        {
+          "name": "onPress",
+          "type": "((e: PressEvent) => void)",
+          "required": false,
+          "description": "Handler that is called when the press is released over the target.",
+          "source": "react-aria"
+        },
+        {
+          "name": "render",
+          "type": "DOMRenderFunction<\"button\", ButtonRenderProps>",
+          "required": false,
+          "description": "Overrides the default DOM element with a custom render function.\nThis allows rendering existing components with built-in styles and behaviors\nsuch as router links, animation libraries, and pre-styled components.\n\nRequirements:\n\n- You must render the expected element type (e.g. if `<button>` is expected, you cannot render an\n  `<a>`).\n- Only a single root DOM element can be rendered (no fragments).\n- You must pass through props and ref to the underlying DOM element, merging with your own prop\n  as appropriate.",
+          "source": "react-aria"
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "required": false,
+          "default": "'button'",
+          "description": "The behavior of the button when used in an HTML form.",
+          "source": "react-aria"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "The value associated with the button's name when it's submitted with the form data.",
+          "source": "react-aria"
+        }
+      ]
+    },
+    {
       "slug": "link",
       "component": "Link",
       "category": "navigation",

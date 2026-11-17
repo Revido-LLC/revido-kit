@@ -117,6 +117,7 @@
 - **KbdGroup — composable:** No declared agent action or target adapter.
 - **KitProvider — composable:** No declared agent action or target adapter.
 - **Label — composable:** No declared agent action or target adapter.
+- **LauncherButton — composable:** No declared agent action or target adapter.
 - **Link — composable:** No declared agent action or target adapter.
 - **ListRow — composable:** No declared agent action or target adapter.
 - **ListRowButton — documented:** No valid candidate tree: Prop description is not a literal or binding.

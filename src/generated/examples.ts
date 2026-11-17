@@ -56,6 +56,7 @@ import * as kanbanBoardExamples from "../components/kanban/kanban.examples";
 import * as kbdExamples from "../components/kbd/kbd.examples";
 import * as kitProviderExamples from "../components/providers/kit-provider.examples";
 import * as labelExamples from "../components/label/label.examples";
+import * as launcherButtonExamples from "../components/launcher-button/launcher-button.examples";
 import * as linkExamples from "../components/link/link.examples";
 import * as listRowButtonExamples from "../components/list-view/list-row-button.examples";
 import * as listViewExamples from "../components/list-view/list-view.examples";
@@ -254,6 +255,7 @@ export const kitExamples: Record<string, KitExamplesModule> = {
   "kbd-group": kbdExamples,
   "kit-provider": kitProviderExamples,
   "label": labelExamples,
+  "launcher-button": launcherButtonExamples,
   "link": linkExamples,
   "list-row-button": listRowButtonExamples,
   "list-view": listViewExamples,

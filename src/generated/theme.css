@@ -193,6 +193,11 @@
 
   --spacing-control: var(--size-control);
   --spacing-control-compact: var(--size-control-compact);
+  --spacing-control-lg: var(--size-control-lg);
+  /* The shared control scale (h-/min-h-/size-control-height-*): one height per control size, used by every input and button. */
+  --spacing-control-height-sm: var(--control-height-sm);
+  --spacing-control-height-md: var(--control-height-md);
+  --spacing-control-height-lg: var(--control-height-lg);
   --spacing-row: var(--size-row);
 
   --ease-standard: var(--ease-standard);

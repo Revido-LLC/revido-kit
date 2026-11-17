@@ -30,7 +30,7 @@ const DENSITY = {
 } as const;
 
 /** Existing inner-part dimensions, held on the Kit 4px scale. Roots never use these. */
-const INTERNAL_SIZE_STEPS = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24, 28, 30, 32, 36, 40, 44, 45, 48, 52, 55, 56, 60, 64, 69, 72, 80, 96, 120, 128, 130, 136, 144, 160, 192] as const;
+const INTERNAL_SIZE_STEPS = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 6.5, 7, 8, 8.5, 9, 10, 11, 12, 14, 16, 20, 24, 28, 30, 32, 36, 40, 44, 45, 48, 52, 55, 56, 60, 64, 69, 72, 80, 96, 120, 128, 130, 136, 144, 160, 192] as const;
 
 const px = (n: number) => `${n / 16}rem`;
 

@@ -6,6 +6,10 @@ import { ChatBubble, ChatDaySeparator, ChatMessageGroup } from "../../src/compon
 import { ChatThread } from "../../src/components/chat/chat-thread";
 import { EditorComposer } from "../../src/editor/composer";
 import { Link } from "../../src/components/link/link";
+import { Button } from "../../src/components/button/button";
+import { Input } from "../../src/components/input/input";
+import { Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider } from "../../src/components/sidebar/sidebar";
+import { Home, Inbox } from "lucide-react";
 import "./style.css";
 const params = new URLSearchParams(location.search);
 document.documentElement.classList.toggle("dark", params.get("theme") === "dark");
@@ -38,4 +42,17 @@ function PlacementFixture() {
     </div>
   </main>;
 }
-createRoot(document.getElementById("root")!).render(<KitProvider locale={rtl ? "ar" : "en-GB"} motion={false}>{params.has("composer-placement") ? <PlacementFixture /> : <main className="mx-auto max-w-3xl space-y-6 p-4 text-foreground sm:p-8"><div className="text-lg font-medium">Message actions</div><ChatActionsExample /><div className="text-sm font-medium">Inline metadata · direct conversation</div><ChatThread variant="direct" messageIds={["short", "wrapped", "long", "rich", "attachment"]} className="h-80"><ChatDaySeparator>Today</ChatDaySeparator><ChatMessageGroup sender="Jan" direction="in"><ChatBubble messageId="short" sender="Jan" time="17:57" direction="in" text={rtl ? "مرحبا" : "Hi"} /><ChatBubble messageId="wrapped" sender="Jan" time="17:58" direction="in" text={rtl ? "هذا نص طويل للتحقق من التفاف السطر الأخير ومكان الوقت" : "The preview is ready. Can you review the welcome screen with me tomorrow morning?"} status="read" edited /><ChatBubble messageId="long" sender="Jan" time="17:59" direction="in" text={"Superlongunbrokenword".repeat(7)} /><ChatBubble messageId="rich" sender="Jan" time="18:00" direction="in" text="Rich body summary" bodyClassName="[&_p]:m-0"><p>A <strong>rich body</strong> with block composition.</p></ChatBubble><ChatBubble messageId="attachment" sender="Jan" time="18:01" direction="in" text="Here it is" attachments={[{ id: "doc", kind: "document", name: "Brief.pdf", size: "240 KB" }]} /></ChatMessageGroup></ChatThread></main>}</KitProvider>);
+/** Rendered geometry the Kit promises: one control height per size, square rail items. */
+function GeometryFixture() {
+  return <main className="flex gap-8 bg-background p-6 text-foreground">
+    <SidebarProvider collapsed onCollapsedChange={() => {}}>
+      <div className="h-(--size-step-96) w-(--sidebar-width-collapsed)"><Sidebar aria-label="Main"><SidebarContent><SidebarGroup label="Workspace"><SidebarItem icon={<Home />} isActive>Home</SidebarItem><SidebarItem icon={<Inbox />}>Inbox</SidebarItem></SidebarGroup></SidebarContent></Sidebar></div>
+    </SidebarProvider>
+    <div className="flex flex-col items-start gap-3">
+      {(["sm", "md", "lg"] as const).map((size) => <Button key={size} data-geometry={`button-${size}`} size={size} variant="outline">Search</Button>)}
+      {(["icon-sm", "icon", "icon-lg"] as const).map((size) => <Button key={size} data-geometry={`button-${size}`} size={size} variant="ghost" aria-label="Add"><Home /></Button>)}
+      {(["sm", "md", "lg"] as const).map((size) => <Input key={size} data-geometry={`input-${size}`} size={size} aria-label={`Input ${size}`} />)}
+    </div>
+  </main>;
+}
+createRoot(document.getElementById("root")!).render(<KitProvider locale={rtl ? "ar" : "en-GB"} motion={false}>{params.has("geometry") ? <GeometryFixture /> : params.has("composer-placement") ? <PlacementFixture /> : <main className="mx-auto max-w-3xl space-y-6 p-4 text-foreground sm:p-8"><div className="text-lg font-medium">Message actions</div><ChatActionsExample /><div className="text-sm font-medium">Inline metadata · direct conversation</div><ChatThread variant="direct" messageIds={["short", "wrapped", "long", "rich", "attachment"]} className="h-80"><ChatDaySeparator>Today</ChatDaySeparator><ChatMessageGroup sender="Jan" direction="in"><ChatBubble messageId="short" sender="Jan" time="17:57" direction="in" text={rtl ? "مرحبا" : "Hi"} /><ChatBubble messageId="wrapped" sender="Jan" time="17:58" direction="in" text={rtl ? "هذا نص طويل للتحقق من التفاف السطر الأخير ومكان الوقت" : "The preview is ready. Can you review the welcome screen with me tomorrow morning?"} status="read" edited /><ChatBubble messageId="long" sender="Jan" time="17:59" direction="in" text={"Superlongunbrokenword".repeat(7)} /><ChatBubble messageId="rich" sender="Jan" time="18:00" direction="in" text="Rich body summary" bodyClassName="[&_p]:m-0"><p>A <strong>rich body</strong> with block composition.</p></ChatBubble><ChatBubble messageId="attachment" sender="Jan" time="18:01" direction="in" text="Here it is" attachments={[{ id: "doc", kind: "document", name: "Brief.pdf", size: "240 KB" }]} /></ChatMessageGroup></ChatThread></main>}</KitProvider>);

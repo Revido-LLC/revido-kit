@@ -297,7 +297,7 @@ export function SidebarGroup({ label, className, children, ...props }: SidebarGr
       data-slot="sidebar-group"
       aria-labelledby={label ? labelId : undefined}
       // The first group needs no rule above it in the rail.
-      className={cn("flex flex-col gap-3 px-2 first:[&>[data-slot=sidebar-group-rule]]:hidden", className)}
+      className={cn("flex flex-col gap-3 first:[&>[data-slot=sidebar-group-rule]]:hidden", className)}
       {...props}
     >
       {label ? (

@@ -39,7 +39,7 @@ describe("AttachmentChip", () => {
   it("shows an error and retries when possible", () => {
     const onRetry = vi.fn();
     const { container } = render(<AttachmentChip item={{ ...item, status: "error", error: "Upload failed" }} onRetry={onRetry} />);
-    expect(container.querySelector('[data-slot="attachment-chip"]')).toHaveClass("border-danger");
+    expect(container.querySelector('[data-slot="attachment-chip"]')).toHaveClass("border-destructive");
     expect(screen.getByRole("button", { name: `Retry ${item.name}` })).toHaveAccessibleDescription("Upload failed");
     fireEvent.click(screen.getByRole("button", { name: `Retry ${item.name}` }));
     expect(onRetry).toHaveBeenCalledOnce();

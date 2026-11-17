@@ -96,7 +96,6 @@ function scanStyles(): Violation[] {
 const KIT_OWNED_DECLARATION = /\b(background|background-color|border-radius|box-shadow|outline)\s*:/;
 const documentedExceptions: Record<string, string> = {
   'css:composer': 'the composer card is the single input surface; its shadow is the focus ring',
-  'css:window': 'decorative browser-chrome wrapper for the example thumbnails',
   'input:composer-input': 'the composer is one input surface, so its field drops its own chrome',
 };
 

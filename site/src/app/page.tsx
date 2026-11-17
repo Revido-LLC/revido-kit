@@ -2,7 +2,8 @@
 
 import {useEffect, useState} from 'react';
 import {
-  Avatar, Badge, Button, Card, DataTable, Icon, InlineStatus, Link, SegmentedControl, StatCard,
+  Avatar, Badge, Button, Card, DataTable, Icon, InlineStatus, Link, SegmentedControl, Sidebar,
+  SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarProvider, StatCard,
   Tab, TabList, TabPanel, Tabs, TextField, createDataTableColumnHelper,
 } from '@revido-llc/kit';
 import {ArrowUpRight, ChevronDown, CircleDashed, LayoutGrid, ListTodo, Monitor, Settings, Smartphone, SwatchBook, Users} from 'lucide-react';
@@ -78,7 +79,11 @@ export default function Home() {
         <SegmentedControl aria-label="Preview size" size="sm" iconOnly value={mode} onChange={setMode} options={previewOptions}/><span className="stage-sub">Sample data</span>
       </div></div>
       <div className="canvas"><div className={'app-preview '+styles.appPreview+' '+(mode==='mobile'?'preview-mobile '+styles.mobile:'')}>
-        <aside className="sidebar"><div className="app-brand"><span className="app-icon">R</span> Revido <Icon as={ChevronDown} size="xs" /></div><div className="workspace-label">WORKSPACE</div>{sideItems.map(({icon,label,active})=><div className={'side-item '+(active?'active':'')} key={label}><Icon as={icon} size="xs" /> {label}</div>)}<div className="sidebar-bottom"><Icon as={Settings} size="xs" /> &nbsp; Settings</div></aside>
+        <SidebarProvider><Sidebar aria-label="Project workspace">
+          <SidebarHeader><span className="app-icon">R</span> Revido <Icon as={ChevronDown} size="xs" /></SidebarHeader>
+          <SidebarContent><SidebarGroup label="Workspace">{sideItems.map(({icon,label,active})=><SidebarItem key={label} icon={<Icon as={icon} size="xs" />} isActive={active}>{label}</SidebarItem>)}</SidebarGroup></SidebarContent>
+          <SidebarFooter><SidebarItem icon={<Icon as={Settings} size="xs" />}>Settings</SidebarItem></SidebarFooter>
+        </Sidebar></SidebarProvider>
         <div className="app-main"><div className="app-bar"><span>Projects <span className="muted"> / </span> <strong>Website refresh</strong></span><Avatar name="Alex Lee" size="sm"/></div>
           <div className="app-content"><div className="breadcrumbs">PROJECT OVERVIEW <Icon as={ArrowUpRight} size="xs" /></div><div className="project-title"><div><h2>Website refresh</h2><p>A better home for everything we do.</p></div><Badge tone="success">On track</Badge></div>
             <Tabs defaultSelectedKey="overview" className={styles.previewTabs}>

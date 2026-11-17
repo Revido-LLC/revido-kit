@@ -202,6 +202,8 @@ export function Sidebar({ className, children, ...props }: SidebarProps) {
       data-peeking={peeking || undefined}
       className={cn(
         "relative max-md:hidden min-w-0 shrink-0 self-stretch transition-[width] duration-(--duration-base) ease-standard motion-reduce:transition-none",
+        // size-exception: rail vs full width is the Sidebar's own collapsed state, which a parent can't see.
+        collapsed ? "w-(--sidebar-width-collapsed)" : "w-(--sidebar-width)",
         className,
       )}
       {...props}

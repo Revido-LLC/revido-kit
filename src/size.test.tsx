@@ -10,6 +10,8 @@ const identity = new Set(["avatar", "badge", "count-chip", "icon", "icon-tile", 
 const overlays = new Set(["Popover", "Menu", "Dialog", "Sheet", "Peek"]);
 const overlayRoots = new Set(["popover", "menu", "dialog", "sheet", "peek", "tooltip"]);
 const positionedRoots = new Set(["count-chip", "responsive-panel"]);
+// Roots whose size is their own state (sidebar rail vs full width): token values only, with a `// size-exception:` reason.
+const stateSizedRoots = new Set(["sidebar"]);
 const readingSurfaces = new Set(["conversation-empty", "prose"]);
 const dimension = /(?:^|:)(?:!?-?)(?:w|h|min-w|max-w|min-h|max-h|size)-(.+)$/;
 const rawFixed = /(?:^|:)(?:!?-?)(?:w|h|min-w|max-w|min-h|max-h|size)-(?:\d+(?:\.\d+)?|\[\d+(?:\.\d+)?(?:px|rem|em|%)\])(?:!|$)/;
@@ -57,7 +59,8 @@ function violations(file: string, source: string): string[] {
             // Reading surfaces may cap their measure; overlays map size props to tokens and viewport caps.
             const readingCap = readingSurfaces.has(stem ?? "") && token.startsWith("max-w-");
             const overlayCap = overlayRoots.has(stem ?? "") && (value.startsWith("(") || value === "full");
-            if (!readingCap && !overlayCap) errors.push(`${file}:${parsed.getLineAndCharacterOfPosition(classes.getStart(parsed)).line + 1}: root ${token}`);
+            const stateSize = stateSizedRoots.has(stem ?? "") && value.startsWith("(--") && classes.getText(parsed).includes("// size-exception:");
+            if (!readingCap && !overlayCap && !stateSize) errors.push(`${file}:${parsed.getLineAndCharacterOfPosition(classes.getStart(parsed)).line + 1}: root ${token}`);
           }
           if (overlays.has(tag) && /^(?:\d|\[)/.test(value)) errors.push(`${file}:${parsed.getLineAndCharacterOfPosition(classes.getStart(parsed)).line + 1}: overlay ${token}`);
         }

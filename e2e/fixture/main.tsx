@@ -46,7 +46,7 @@ function PlacementFixture() {
 function GeometryFixture() {
   return <main className="flex gap-8 bg-background p-6 text-foreground">
     <SidebarProvider collapsed onCollapsedChange={() => {}}>
-      <div className="h-(--size-step-96) w-(--sidebar-width-collapsed)"><Sidebar aria-label="Main"><SidebarContent><SidebarGroup label="Workspace"><SidebarItem icon={<Home />} isActive>Home</SidebarItem><SidebarItem icon={<Inbox />}>Inbox</SidebarItem></SidebarGroup></SidebarContent></Sidebar></div>
+      <div className="h-(--size-step-96)"><Sidebar aria-label="Main"><SidebarContent><SidebarGroup label="Workspace"><SidebarItem icon={<Home />} isActive>Home</SidebarItem><SidebarItem icon={<Inbox />}>Inbox</SidebarItem></SidebarGroup></SidebarContent></Sidebar></div>
     </SidebarProvider>
     <div className="flex flex-col items-start gap-3">
       {(["sm", "md", "lg"] as const).map((size) => <Button key={size} data-geometry={`button-${size}`} size={size} variant="outline">Search</Button>)}

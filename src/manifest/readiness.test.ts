@@ -8,6 +8,9 @@ import { READINESS_GAPS } from "./readiness-gaps";
 import { blockedPropReason } from "./prop-policy";
 import type { Registry } from "../../scripts/build-docs";
 
+/** Byte budget for the published manifest.json. Raised from 1,000,000 to 1,050,000 for PhoneField + OneTimeCodeField (approved by Caio). */
+const MANIFEST_BYTE_BUDGET = 1_050_000;
+
 const registry = JSON.parse(readFileSync(new URL("../generated/registry.json", import.meta.url), "utf8")) as Registry;
 
 /** Shrink only: existing infrastructure exports without a docs/examples page. */
@@ -44,9 +47,9 @@ describe("manifest readiness", () => {
     expect(JSON.parse(published)).toEqual(manifest);
     expect(published).toBe(`${JSON.stringify(manifest)}\n`);
   });
-  it("keeps the published agent contract under one megabyte with a compact Button API", () => {
+  it("keeps the published agent contract under the 1.05 MB budget with a compact Button API", () => {
     const published = readFileSync(new URL("../generated/manifest.json", import.meta.url), "utf8");
-    expect(Buffer.byteLength(published)).toBeLessThan(1_000_000);
+    expect(Buffer.byteLength(published)).toBeLessThan(MANIFEST_BYTE_BUDGET);
     expect(JSON.parse(published)).toEqual(manifest);
     const button = manifest.components.find((component) => component.name === "Button")!;
     expect(Object.keys(button.props.properties!).length).toBeLessThan(15);

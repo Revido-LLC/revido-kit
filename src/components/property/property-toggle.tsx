@@ -2,10 +2,11 @@
 
 import { useContext, useId, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { railValueInset } from "../../lib/rail-value";
 import { controlVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { Button } from "../button/button";
 import { Switch } from "../switch/switch";
-import { PropertyControlContext } from "./property-field";
+import { PropertyControlContext, PropertyRailContext } from "./property-field";
 
 export interface PropertyToggleProps {
   /** Accessible name for the property toggle; provide it when the control needs a clear label. */
@@ -36,9 +37,10 @@ export interface PropertyToggleProps {
  */
 export function PropertyToggle({ label, icon, isSelected, onChange, isDisabled = false, disabledReason, layout: layoutProp, size = "sm", variant = "default" }: PropertyToggleProps) {
   const controlId = useContext(PropertyControlContext);
+  const inRail = useContext(PropertyRailContext);
   const reasonId = useId();
   const layout = layoutProp ?? (controlId ? "field" : "chip");
-  if (layout === "field") return <span data-slot="property-toggle" data-layout="field" className="inline-flex items-center ps-2">
+  if (layout === "field") return <span data-slot="property-toggle" data-layout="field" className={cn("inline-flex items-center", !inRail && railValueInset)}>
     <Switch id={controlId} aria-label={label} size={size} isSelected={isSelected} isDisabled={isDisabled && !disabledReason} isReadOnly={isDisabled && !!disabledReason} className={isDisabled ? "opacity-50 cursor-not-allowed" : undefined} aria-describedby={isDisabled && disabledReason ? reasonId : undefined} onChange={(next) => { if (!isDisabled) onChange(next); }} />
     {isDisabled && disabledReason ? <span id={reasonId} className="sr-only">{disabledReason}</span> : null}
   </span>;

@@ -20,6 +20,7 @@ import {
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { controlAffordanceVariants, controlVariants } from "../../lib/control-styles";
+import { railValueControl } from "../../lib/rail-value";
 import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
 import { useMediaQuery } from "../../lib/use-media-query";
 import { Calendar, RangeCalendar } from "../calendar/calendar";
@@ -80,6 +81,7 @@ function GhostDateControl({ children, name, isOpen, isDisabled, isEmpty, onOpen,
   suffix?: ReactNode;
   size?: FieldSize;
 }) {
+  const inRail = useContext(PropertyRailContext);
   const [tooltipOpen, setTooltipOpen] = useState(false);
   const openCalendar = () => { setTooltipOpen(false); onOpen(); };
   return <Group className="flex min-w-0 items-center gap-1">
@@ -89,7 +91,7 @@ function GhostDateControl({ children, name, isOpen, isDisabled, isEmpty, onOpen,
         if (event.key === "ArrowDown" && !isDisabled) { event.preventDefault(); openCalendar(); }
       }}
       data-slot="date-trigger"
-      className={cn(controlVariants({ size, variant: "ghost" }), "inline-flex max-w-full cursor-pointer items-center gap-1.5 pressed:bg-background-active", isOpen && "bg-background-selected hover:bg-background-selected", className)}>
+      className={cn(controlVariants({ size, variant: "ghost" }), "inline-flex max-w-full cursor-pointer items-center gap-1.5 pressed:bg-background-active", inRail && railValueControl, isOpen && "bg-background-selected hover:bg-background-selected", className)}>
       <span data-slot="date-display" className="min-w-0 truncate text-start">{children}</span>
       <CalendarDays aria-hidden className="shrink-0 text-foreground-tertiary" />
     </AriaButton></Tooltip></span>

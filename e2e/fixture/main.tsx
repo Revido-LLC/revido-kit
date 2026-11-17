@@ -14,12 +14,14 @@ import { Badge } from "../../src/components/badge/badge";
 import { Callout } from "../../src/components/callout/callout";
 import { LauncherButton } from "../../src/components/launcher-button/launcher-button";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider } from "../../src/components/sidebar/sidebar";
+import { Disclosure } from "../../src/components/disclosure/disclosure";
 import { RecordDrawer } from "../../src/components/record-drawer/record-drawer";
 import { RecordSection } from "../../src/components/record-drawer/record-section";
 import { PropertyField, PropertyGrid } from "../../src/components/property/property-field";
 import { PropertySelect } from "../../src/components/property/property-select";
 import { PropertyValue } from "../../src/components/property/property-value";
 import { PropertyLink } from "../../src/components/property/property-link";
+import { PropertyToggle } from "../../src/components/property/property-toggle";
 import { StatGroup } from "../../src/components/stat-group/stat-group";
 import { Switch } from "../../src/components/switch/switch";
 import { DatePicker } from "../../src/components/date-picker/date-picker";
@@ -79,6 +81,24 @@ function GeometryFixture() {
   </main>;
 }
 
+/** A disclosure placed inside padded content: the container owns the inline padding. */
+function DisclosureFixture() {
+  return <main className="flex flex-col gap-8 bg-background p-6 text-foreground">
+    <div data-geometry="disclosure-container" className="w-(--size-step-96) px-(--size-step-5)">
+      <Disclosure inset="none" title="Activity" defaultExpanded>
+        <p data-geometry="disclosure-body">Outer panel content</p>
+        <Disclosure inset="none" title="Entries" density="compact" defaultExpanded><p data-geometry="disclosure-nested-body">Nested panel content</p></Disclosure>
+      </Disclosure>
+    </div>
+    <div data-geometry="disclosure-description" className="w-(--size-step-96)">
+      <Disclosure title="Approvals" count={2} description="Who signed off, and when. Stays visible while the section is collapsed." defaultExpanded={false}>Body</Disclosure>
+    </div>
+    <div data-geometry="disclosure-wrapped" className="w-(--size-step-48)">
+      <Disclosure title="A deliberately long disclosure title that wraps onto several lines" count={3} defaultExpanded>Body</Disclosure>
+    </div>
+  </main>;
+}
+
 function Wrapped({ title }: { title: string }) { return <RecordSection title={title}><PropertyGrid><PropertyField label="Wrapped"><PropertyValue>Present</PropertyValue></PropertyField></PropertyGrid></RecordSection>; }
 function RailFixture() {
   const rail = <>
@@ -91,10 +111,12 @@ function RailFixture() {
       <PropertyField label="Due"><DatePicker aria-label="Due date" variant="ghost" /></PropertyField>
       <PropertyField label="Credential" isEmpty><Button variant="ghost" size="sm">Add credential <ChevronDown /></Button></PropertyField>
       <PropertyField label="Public"><Switch aria-label="Public" /></PropertyField>
+      <PropertyField label="Billable"><PropertyToggle label="Billable" isSelected={false} onChange={() => {}} /></PropertyField>
+      <PropertyField label="Action"><Button variant="ghost" size="sm">Open board</Button></PropertyField>
     </PropertyGrid><PropertySelect label="Committed" layout="field" value={null} onChange={() => {}} options={[]} placeholder="Add committed" /></RecordSection>
     <Wrapped title="Wrapped" />
     <RecordSection title="Nested host" defaultExpanded><RecordSection title="Nested" defaultExpanded><PropertyValue>Child</PropertyValue></RecordSection></RecordSection>
-    <>{<RecordSection title="Fragment" defaultExpanded><StatGroup layout="rows" items={[{ label: "Steps", value: "3" }, { label: "Hours", value: null }]} /></RecordSection>}</>
+    <>{<RecordSection title="Fragment" defaultExpanded><StatGroup layout="rows" items={[{ label: "Steps", value: "3" }, { label: "Hours", value: null }, { label: "Recorded", value: <Button variant="ghost" size="sm">0 SP</Button> }]} /></RecordSection>}</>
     <p>Plain rail content</p>
     <RecordSection title="After plain" defaultExpanded><PropertyGrid><PropertyField label="Created"><PropertyValue>Today</PropertyValue></PropertyField></PropertyGrid></RecordSection>
   </>;
@@ -107,4 +129,4 @@ function RailFixture() {
     <RecordSection title="After plain" defaultExpanded><p>Main final body</p></RecordSection>
   </RecordDrawer></main>;
 }
-createRoot(document.getElementById("root")!).render(<KitProvider locale={rtl ? "ar" : "en-GB"} motion={false}>{params.has("rail") ? <RailFixture /> : params.has("layers") ? <LayersFixture /> : params.has("geometry") ? <GeometryFixture /> : params.has("composer-placement") ? <PlacementFixture /> : <main className="mx-auto max-w-3xl space-y-6 p-4 text-foreground sm:p-8"><div className="text-lg font-medium">Message actions</div><ChatActionsExample /><div className="text-sm font-medium">Inline metadata · direct conversation</div><ChatThread variant="direct" messageIds={["short", "wrapped", "long", "rich", "attachment"]} className="h-80"><ChatDaySeparator>Today</ChatDaySeparator><ChatMessageGroup sender="Jan" direction="in"><ChatBubble messageId="short" sender="Jan" time="17:57" direction="in" text={rtl ? "مرحبا" : "Hi"} /><ChatBubble messageId="wrapped" sender="Jan" time="17:58" direction="in" text={rtl ? "هذا نص طويل للتحقق من التفاف السطر الأخير ومكان الوقت" : "The preview is ready. Can you review the welcome screen with me tomorrow morning?"} status="read" edited /><ChatBubble messageId="long" sender="Jan" time="17:59" direction="in" text={"Superlongunbrokenword".repeat(7)} /><ChatBubble messageId="rich" sender="Jan" time="18:00" direction="in" text="Rich body summary" bodyClassName="[&_p]:m-0"><p>A <strong>rich body</strong> with block composition.</p></ChatBubble><ChatBubble messageId="attachment" sender="Jan" time="18:01" direction="in" text="Here it is" attachments={[{ id: "doc", kind: "document", name: "Brief.pdf", size: "240 KB" }]} /></ChatMessageGroup></ChatThread></main>}</KitProvider>);
+createRoot(document.getElementById("root")!).render(<KitProvider locale={rtl ? "ar" : "en-GB"} motion={false}>{params.has("disclosure") ? <DisclosureFixture /> : params.has("rail") ? <RailFixture /> : params.has("layers") ? <LayersFixture /> : params.has("geometry") ? <GeometryFixture /> : params.has("composer-placement") ? <PlacementFixture /> : <main className="mx-auto max-w-3xl space-y-6 p-4 text-foreground sm:p-8"><div className="text-lg font-medium">Message actions</div><ChatActionsExample /><div className="text-sm font-medium">Inline metadata · direct conversation</div><ChatThread variant="direct" messageIds={["short", "wrapped", "long", "rich", "attachment"]} className="h-80"><ChatDaySeparator>Today</ChatDaySeparator><ChatMessageGroup sender="Jan" direction="in"><ChatBubble messageId="short" sender="Jan" time="17:57" direction="in" text={rtl ? "مرحبا" : "Hi"} /><ChatBubble messageId="wrapped" sender="Jan" time="17:58" direction="in" text={rtl ? "هذا نص طويل للتحقق من التفاف السطر الأخير ومكان الوقت" : "The preview is ready. Can you review the welcome screen with me tomorrow morning?"} status="read" edited /><ChatBubble messageId="long" sender="Jan" time="17:59" direction="in" text={"Superlongunbrokenword".repeat(7)} /><ChatBubble messageId="rich" sender="Jan" time="18:00" direction="in" text="Rich body summary" bodyClassName="[&_p]:m-0"><p>A <strong>rich body</strong> with block composition.</p></ChatBubble><ChatBubble messageId="attachment" sender="Jan" time="18:01" direction="in" text="Here it is" attachments={[{ id: "doc", kind: "document", name: "Brief.pdf", size: "240 KB" }]} /></ChatMessageGroup></ChatThread></main>}</KitProvider>);

@@ -64,7 +64,31 @@ for (const theme of ["light", "dark"] as const) {
       const chevrons = [...rail.querySelectorAll('[data-slot="property-control"] button svg.lucide-chevron-down')].map((item) => ({ width: box(item).width, height: box(item).height }));
       const empty = [...rail.querySelectorAll('[data-slot="property-value"][data-empty="true"], [data-slot="property-select"] button[data-empty="true"], [data-slot="property-link"] button[data-empty="true"], [data-slot="date-control"][data-empty="true"] [data-slot="date-trigger"], [data-slot="property-field"][data-empty="true"] button, [data-slot="stat-group-item"][data-empty="true"] dd')].map((item) => getComputedStyle(item).color);
       const set = getComputedStyle(rail.querySelector('[data-slot="property-value"]:not([data-empty])')!).color;
+      // Content start: the left edge of the first painted thing in a value, i.e. its first visible
+      // text glyph or its first icon/switch track, whichever comes first in DOM order. The value
+      // containers can share an x while their content sits at different insets.
+      const contentStart = (value: Element) => {
+        const walker = document.createTreeWalker(value, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (node instanceof Element) {
+            if (node.matches("svg, [data-slot=switch-track]") && !node.closest(".sr-only")) return box(node).left;
+          } else if (node.textContent?.trim() && !node.parentElement?.closest(".sr-only")) {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            const first = Array.from(range.getClientRects()).find((rect) => rect.width > 0);
+            if (first) return first.left;
+          }
+        }
+        return Number.NaN;
+      };
+      const probe = document.createElement("div");
+      probe.style.cssText = "position:absolute;width:var(--size-step-2)";
+      document.body.append(probe);
+      const insetToken = probe.getBoundingClientRect().width;
+      probe.remove();
+      const contentValues = valueNodes.map((node) => ({ value: node.closest('[data-slot="property-field"], [data-slot="stat-group-item"]')?.textContent?.trim().slice(0, 28) ?? node.tagName, inset: contentStart(node) - x(node) }));
       return {
+        contentValues, insetToken,
         railWidth: box(rail).width,
         railSections: sectionBoxes(rail), mainSections: sectionBoxes(main),
         railNames: names(rail), mainNames: names(main),
@@ -87,6 +111,12 @@ for (const theme of ["light", "dark"] as const) {
     }
     expect(result.values.length).toBeGreaterThanOrEqual(9);
     expect(result.values.every((value) => Math.abs(value - result.values[0]!) <= 0.5)).toBe(true);
+    // Equal containers are not enough: the first painted thing inside every value starts at the one
+    // rail inset (--size-step-2), measured from the value container.
+    expect(result.insetToken).toBe(8);
+    expect(result.contentValues.length).toBeGreaterThanOrEqual(15);
+    const offenders = result.contentValues.filter((item) => Math.abs(item.inset - result.insetToken) > 0.5).map((item) => `${item.value}: +${item.inset}px`);
+    expect(offenders, `values whose content does not start at +${result.insetToken}px`).toEqual([]);
     expect(result.chevrons.length).toBeGreaterThanOrEqual(3);
     expect(result.chevrons.every((icon) => icon.width === 14 && icon.height === 14)).toBe(true);
     expect(result.rows.length).toBeGreaterThanOrEqual(9);
@@ -130,5 +160,77 @@ for (const theme of ["light", "dark"] as const) {
     // Expanded details start under the title, not under the icon.
     expect(Math.abs(r.panelX - r.titleX)).toBeLessThanOrEqual(0.5);
     expect(r.badgeBorder).not.toBe("rgba(0, 0, 0, 0)");
+  });
+}
+
+/** Rendered text geometry of a Disclosure fixture: glyph lines of an element's first text node, or none when absent. */
+const DISCLOSURE_PROBES = `
+  const lines = (element) => {
+    if (!element) return [];
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.textContent.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return Array.from(range.getClientRects()).filter((rect) => rect.width > 0);
+    }
+    return [];
+  };
+  const left = (element) => lines(element)[0]?.left ?? Number.NaN;
+  const fixture = (name) => document.querySelector('[data-geometry="' + name + '"]');
+`;
+
+for (const theme of ["light", "dark"] as const) {
+  test(`inset="none" disclosures start at the container's content edge, nested or not (${theme})`, async ({ page }) => {
+    await page.goto(`/?disclosure&theme=${theme}`);
+    const r = await page.evaluate(`(() => { ${DISCLOSURE_PROBES}
+      const container = fixture("disclosure-container");
+      const style = getComputedStyle(container);
+      return {
+        contentLeft: container.getBoundingClientRect().left + Number.parseFloat(style.borderInlineStartWidth) + Number.parseFloat(style.paddingInlineStart),
+        chevrons: Array.from(container.querySelectorAll('button[slot="trigger"] svg')).map((svg) => svg.getBoundingClientRect().left),
+        bodies: ["disclosure-body", "disclosure-nested-body"].map((name) => left(fixture(name))),
+      };
+    })()`) as { contentLeft: number; chevrons: number[]; bodies: number[] };
+    expect(r.chevrons).toHaveLength(2);
+    expect(r.bodies).toHaveLength(2);
+    const offenders = [...r.chevrons.map((value) => ["chevron", value] as const), ...r.bodies.map((value) => ["panel content", value] as const)].filter(([, value]) => !(Math.abs(value - r.contentLeft) <= 0.5)).map(([name, value]) => `${name} at ${value}px, container content edge ${r.contentLeft}px`);
+    expect(offenders).toEqual([]);
+  });
+
+  test(`a disclosure description starts at the title text, outside the trigger (${theme})`, async ({ page }) => {
+    await page.goto(`/?disclosure&theme=${theme}`);
+    const r = await page.evaluate(`(() => { ${DISCLOSURE_PROBES}
+      const root = fixture("disclosure-description");
+      const trigger = root.querySelector('button[slot="trigger"]');
+      const description = root.querySelector('[data-slot="disclosure-description"]');
+      return {
+        expanded: trigger.getAttribute("aria-expanded"),
+        titleLeft: left(trigger.querySelector("span:nth-child(2)")),
+        descriptionLeft: left(description),
+        visible: (description?.getBoundingClientRect().height ?? 0) > 0,
+        inTrigger: description ? trigger.contains(description) : false,
+        triggerName: trigger.textContent,
+        describedBy: document.getElementById(trigger.getAttribute("aria-describedby") ?? "")?.textContent ?? null,
+      };
+    })()`) as { expanded: string; titleLeft: number; descriptionLeft: number; visible: boolean; inTrigger: boolean; triggerName: string; describedBy: string | null };
+    expect(r.expanded).toBe("false");
+    expect(r.visible, "the description stays visible while collapsed").toBe(true);
+    expect(r.inTrigger).toBe(false);
+    expect(Math.abs(r.descriptionLeft - r.titleLeft) <= 0.5, `description text at ${r.descriptionLeft}px, title text at ${r.titleLeft}px`).toBe(true);
+    expect(r.triggerName).not.toContain("Who signed off");
+    expect(r.describedBy).toContain("Who signed off");
+  });
+
+  test(`the chevron sits on the first line of a wrapped title (${theme})`, async ({ page }) => {
+    await page.goto(`/?disclosure&theme=${theme}`);
+    const r = await page.evaluate(`(() => { ${DISCLOSURE_PROBES}
+      const root = fixture("disclosure-wrapped");
+      const title = lines(root.querySelector('button[slot="trigger"] > span:nth-child(2)'));
+      const chevron = root.querySelector('button[slot="trigger"] svg').getBoundingClientRect();
+      return { lineCount: title.length, first: { top: title[0].top, bottom: title[0].bottom }, centre: chevron.top + chevron.height / 2 };
+    })()`) as { lineCount: number; first: { top: number; bottom: number }; centre: number };
+    expect(r.lineCount, "the title wraps").toBeGreaterThanOrEqual(2);
+    expect(r.centre >= r.first.top && r.centre <= r.first.bottom, `chevron centre ${r.centre}px, first line box ${r.first.top}-${r.first.bottom}px`).toBe(true);
   });
 }

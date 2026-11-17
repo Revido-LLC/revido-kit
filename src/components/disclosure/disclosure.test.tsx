@@ -82,7 +82,7 @@ describe("Disclosure", () => {
   it.each(["default", "compact"] as const)("sizes %s headers for their column", (density) => {
     render(<Disclosure title="Bugs" density={density}>Body</Disclosure>);
     const header = screen.getByRole("button", { name: "Bugs" });
-    expect(header).toHaveClass(density === "compact" ? "text-xs" : "text-body", "font-medium", "items-center");
+    expect(header).toHaveClass(density === "compact" ? "text-xs" : "text-body", "font-medium", "items-start");
     expect(header.querySelector("svg")).toHaveClass(density === "compact" ? "size-(--size-step-3-5)" : "size-(--size-step-4)");
   });
 
@@ -174,5 +174,28 @@ describe("Disclosure", () => {
     press(add);
     expect(onAdd).toHaveBeenCalledOnce();
     expect(header).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("describes the trigger with the description without changing its name", () => {
+    render(<Disclosure title="Approvals" description="Who signed off, and when." defaultExpanded={false}>Body</Disclosure>);
+    const trigger = screen.getByRole("button", { name: "Approvals" });
+    expect(trigger).toHaveAccessibleDescription("Who signed off, and when.");
+    expect(within(trigger).queryByText("Who signed off, and when.")).toBeNull();
+    expect(screen.getByText("Who signed off, and when.")).toBeVisible();
+  });
+
+  it("renders no description element or described-by reference without a description", () => {
+    render(<Disclosure title="Approvals">Body</Disclosure>);
+    expect(screen.getByRole("button", { name: "Approvals" })).not.toHaveAttribute("aria-describedby");
+    expect(document.querySelector('[data-slot="disclosure-description"]')).toBeNull();
+  });
+
+  it("keeps the same content and toggle behaviour with inset none", () => {
+    render(<Disclosure title="Activity" inset="none" defaultExpanded={false}>Entries</Disclosure>);
+    const trigger = screen.getByRole("button", { name: "Activity" });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    press(trigger);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("Entries")).toBeVisible();
   });
 });

@@ -4,8 +4,9 @@ import { useContext, useState, type ReactNode, type Ref } from "react";
 import { SwitchButton, SwitchField, type SwitchFieldProps, type SwitchRenderProps } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { controlHeight, type ControlSize } from "../../lib/control-styles";
+import { railValueInset } from "../../lib/rail-value";
 import { FieldDescription, splitDataAttributes } from "../field/field";
-import { PropertyRailContext } from "../property/property-field";
+import { PropertyControlContext, PropertyRailContext } from "../property/property-field";
 
 /** Classes for a pill track computed from React Aria state; sm fits record rails. */
 export function switchTrackClassName({
@@ -97,6 +98,8 @@ export function Switch({
   ...rest
 }: SwitchProps) {
   const inRail = useContext(PropertyRailContext);
+  // A bare switch is the whole value of a rail row: its track starts at the shared rail inset.
+  const inRailValue = useContext(PropertyControlContext) !== undefined && inRail;
   const size = inRail ? "sm" : sizeProp;
   const { data, rest: props } = splitDataAttributes(rest);
   const [uncontrolled, setUncontrolled] = useState(defaultSelected ?? defaultChecked ?? false);
@@ -133,7 +136,7 @@ export function Switch({
                 state.isDisabled && "cursor-not-allowed text-foreground-tertiary",
                 className,
               )
-            : cn("relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control outline-none", controlHeight[size], size === "sm" || size === "compact" ? "min-w-(--size-step-7)" : size === "lg" ? "min-w-(--size-step-10)" : "min-w-(--size-step-8)", state.isDisabled && "cursor-not-allowed", className)
+            : cn("relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control outline-none", controlHeight[size], size === "sm" || size === "compact" ? "min-w-(--size-step-7)" : size === "lg" ? "min-w-(--size-step-10)" : "min-w-(--size-step-8)", state.isDisabled && "cursor-not-allowed", inRailValue && railValueInset, className)
         }
       >
         {(state) =>

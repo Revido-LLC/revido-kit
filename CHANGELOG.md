@@ -1,5 +1,15 @@
 # @revido-llc/kit
 
+## 0.8.0
+
+### Minor Changes
+
+- bae54ff: DataTable: `maxHeight` prop enables sticky header/footer without classes. Setting it bounds the scroll area and turns `stickyHeader`/`stickyFooter` on by default (pass `false` to opt out); pagination stays outside the scroll area. `DataTableMaxHeight` is exported.
+
+### Patch Changes
+
+- bae54ff: Callout: opt-in `layout="banner"` for one-line page notices — icon, title and summary stay together at the start, actions plus the details/dismiss buttons are grouped at the end, everything is vertically centred, padding is balanced against the `sm` control height, and expanded details align with the title. Neutral soft Badges inside a tinted Callout get a hairline border so they no longer disappear on warning/info/success/danger surfaces. The default `stack` layout is unchanged.
+
 ## 0.7.0
 
 ### Added

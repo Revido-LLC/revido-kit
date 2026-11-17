@@ -2,15 +2,21 @@
 
 import {useEffect, useState} from 'react';
 import {
-  Avatar, Badge, Button, DataTable, Label, Link, SegmentedControl, StatCard,
+  Avatar, Badge, Button, DataTable, Icon, Label, Link, SegmentedControl, StatCard,
   Tab, TabList, TabPanel, Tabs, Textarea, createDataTableColumnHelper,
 } from '@revido-llc/kit';
-import {Monitor, Smartphone} from 'lucide-react';
+import {ArrowUpRight, ChevronDown, CircleDashed, LayoutGrid, ListTodo, Monitor, Settings, Smartphone, Users} from 'lucide-react';
 import {StudioSlot, useStudio} from '../features/studio/provider';
 import {positioning} from '../features/home/positioning';
 import styles from './home.module.css';
 
 const examples = ['Project dashboard', 'Client portal', 'Task board', 'Settings'];
+const sideItems = [
+  {icon: LayoutGrid, label: 'Overview', active: false},
+  {icon: ListTodo, label: 'Projects', active: true},
+  {icon: CircleDashed, label: 'Tasks', active: false},
+  {icon: Users, label: 'Team', active: false},
+] as const;
 type Task = {id:string;name:string;owner:string;status:string;tone:'info'|'warning'|'success';date:string};
 const tasks:Task[] = [
   {id:'foundations', name:'Design system foundations', owner:'Alex Lee', status:'In progress', tone:'info', date:'Nov 12'},
@@ -45,15 +51,15 @@ export default function Home() {
       <Badge tone="primary" className={styles.eyebrow}>{positioning.eyebrow}</Badge>
       <h1>Beautiful components.<br/><span>Pages you can make your own.</span></h1>
       <p>{positioning.description}</p>
-      <Link href="/components">Explore components <span aria-hidden="true">↗</span></Link>
+      <Link href="/components">Explore components <Icon as={ArrowUpRight} size="sm" /></Link>
     </div>
     <div className="composer">
       <Label htmlFor="prompt" className={styles.promptLabel}>What page do you want to build?</Label>
       <div className="prompt-row">
         <Textarea id="prompt" value={prompt} onChange={event=>updatePrompt(event.target.value)} placeholder="A client dashboard with project progress, invoices, and recent activity"/>
-        <Button disabled={!generationAvailable} onPress={submit} title={generationAvailable ? undefined : 'The page composer is being connected'}>{positioning.submit} <span aria-hidden="true">↗</span></Button>
+        <Button size="lg" disabled={!generationAvailable} onPress={submit} title={generationAvailable ? undefined : 'The page composer is being connected'}>{positioning.submit} <Icon as={ArrowUpRight} size="sm" /></Button>
       </div>
-      <div className="composer-foot"><span>Try an example</span>{examples.map(item=><Button key={item} variant="outline" size="xs" onPress={()=>updatePrompt(`Create a ${item.toLowerCase()}`)}>{item} <span aria-hidden="true">↗</span></Button>)}</div>
+      <div className="composer-foot"><span>Try an example</span>{examples.map(item=><Button key={item} variant="outline" size="xs" onPress={()=>updatePrompt(`Create a ${item.toLowerCase()}`)}>{item}</Button>)}</div>
       {studioError && <p className="availability" role="alert">{studioError}</p>}
       {!generationAvailable && <p className="availability">Page generation is being connected. Explore the curated example below.</p>}
     </div>
@@ -63,9 +69,9 @@ export default function Home() {
         <SegmentedControl aria-label="Preview size" size="sm" iconOnly value={mode} onChange={setMode} options={previewOptions}/><span className="stage-sub">Sample data</span>
       </div></div>
       <div className="canvas"><div className={'app-preview '+styles.appPreview+' '+(mode==='mobile'?'preview-mobile '+styles.mobile:'')}>
-        <aside className="sidebar"><div className="app-brand"><span className="app-icon">R</span> Revido <span>⌄</span></div><div className="workspace-label">WORKSPACE</div>{['◈  Overview','▧  Projects','◷  Tasks','◉  Team'].map((item,index)=><div className={'side-item '+(index===1?'active':'')} key={item}>{item}</div>)}<div className="sidebar-bottom">◌ &nbsp; Settings</div></aside>
+        <aside className="sidebar"><div className="app-brand"><span className="app-icon">R</span> Revido <Icon as={ChevronDown} size="xs" /></div><div className="workspace-label">WORKSPACE</div>{sideItems.map(({icon,label,active})=><div className={'side-item '+(active?'active':'')} key={label}><Icon as={icon} size="xs" /> {label}</div>)}<div className="sidebar-bottom"><Icon as={Settings} size="xs" /> &nbsp; Settings</div></aside>
         <div className="app-main"><div className="app-bar"><span>Projects <span className="muted"> / </span> <strong>Website refresh</strong></span><Avatar name="Alex Lee" size="sm"/></div>
-          <div className="app-content"><div className="breadcrumbs">PROJECT OVERVIEW <span>↗</span></div><div className="project-title"><div><h2>Website refresh</h2><p>A better home for everything we do.</p></div><Badge tone="success">On track</Badge></div>
+          <div className="app-content"><div className="breadcrumbs">PROJECT OVERVIEW <Icon as={ArrowUpRight} size="xs" /></div><div className="project-title"><div><h2>Website refresh</h2><p>A better home for everything we do.</p></div><Badge tone="success">On track</Badge></div>
             <Tabs defaultSelectedKey="overview" className={styles.previewTabs}>
               <TabList aria-label="Project sections"><Tab id="overview">Overview</Tab><Tab id="tasks" isDisabled={!hydrated}>Tasks</Tab></TabList>
               <TabPanel id="overview"><div className={styles.metrics}>
@@ -78,10 +84,10 @@ export default function Home() {
           </div>
         </div>
       </div></div>
-      <div className="stage-bottom"><span>✳ &nbsp; Built with Revido Kit</span><span>Explore what’s possible &nbsp; ↗</span></div>
+      <div className="stage-bottom"><span>✳ &nbsp; Built with Revido Kit</span><span>Explore what’s possible &nbsp;<Icon as={ArrowUpRight} size="xs" /></span></div>
     </div>
   </section>
-  <section className="intro"><div><span className="section-number">01 / THE KIT</span><h2>Everything you need<br/><em>to make it yours.</em></h2></div><div><p>Thoughtful foundations for the details that matter. Explore real components, bring ideas together, and build something people love to use.</p><Link href="/components">Browse the kit <span aria-hidden="true">↗</span></Link></div></section>
-  <section className="features"><article><span>01</span><h3>Explore components</h3><p>Discover the building blocks behind every interface.</p><Link href="/components">Browse components <span aria-hidden="true">↗</span></Link></article><article><span>02</span><h3>Start with a page</h3><p>See complete interfaces made with the same kit.</p><Link href="/examples">Explore examples <span aria-hidden="true">↗</span></Link></article><article><span>03</span><h3>Make it yours</h3><p>Install the kit and bring your idea into React.</p><Link href="/docs">Read the docs <span aria-hidden="true">↗</span></Link></article></section>
+  <section className="intro"><div><span className="section-number">01 / THE KIT</span><h2>Everything you need<br/><em>to make it yours.</em></h2></div><div><p>Thoughtful foundations for the details that matter. Explore real components, bring ideas together, and build something people love to use.</p><Link href="/components">Browse the kit <Icon as={ArrowUpRight} size="sm" /></Link></div></section>
+  <section className="features"><article><span>01</span><h3>Explore components</h3><p>Discover the building blocks behind every interface.</p><Link href="/components">Browse components <Icon as={ArrowUpRight} size="sm" /></Link></article><article><span>02</span><h3>Start with a page</h3><p>See complete interfaces made with the same kit.</p><Link href="/examples">Explore examples <Icon as={ArrowUpRight} size="sm" /></Link></article><article><span>03</span><h3>Make it yours</h3><p>Install the kit and bring your idea into React.</p><Link href="/docs">Read the docs <Icon as={ArrowUpRight} size="sm" /></Link></article></section>
   </main>;
 }

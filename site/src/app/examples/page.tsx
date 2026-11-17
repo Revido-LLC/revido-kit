@@ -1,6 +1,7 @@
 'use client';
 
-import {Avatar, Badge, Button, Card, Link, StatCard} from '@revido-llc/kit';
+import {Avatar, Badge, Button, Card, Icon, Link, StatCard} from '@revido-llc/kit';
+import {ArrowUpRight, Sparkles} from 'lucide-react';
 import {useRouter} from 'next/navigation';
 import {useStudio} from '../../features/studio/provider';
 import styles from './examples.module.css';
@@ -24,7 +25,7 @@ export default function Examples(){
       {examples.map(example=><article className={styles.example} key={example.id}>
         <div className={`${styles.canvas} ${styles[example.id]}`}>
           <Card className={styles.window} aria-label={`${example.title} example preview`}>
-            <div className={styles.windowBar}><span className={styles.dots} aria-hidden="true"><i/><i/><i/></span><span>WORKSPACE / {example.category}</span><span>✦</span></div>
+            <div className={styles.windowBar}><span className={styles.dots} aria-hidden="true"><i/><i/><i/></span><span>WORKSPACE / {example.category}</span><Icon as={Sparkles} size="xs" /></div>
             <div className={styles.previewBody}>
               <div className={styles.previewHeading}><div><span className={styles.previewOverline}>OVERVIEW</span><h3>{example.title}</h3></div><Badge size="sm" tone="neutral">Sample</Badge></div>
               <div className={styles.metric}><StatCard label={example.metric} value={example.value} detail={example.detail}/></div>
@@ -33,9 +34,9 @@ export default function Examples(){
             </div>
           </Card>
         </div>
-        <div className={styles.exampleInfo}><div><span className={styles.exampleMeta}>{example.number} / {example.category}</span><h2>{example.title}</h2><p>{example.description}</p></div><Button variant="outline" className={styles.start} onPress={()=>start(example.prompt)} aria-label={`Start with ${example.title}`}>Start with this idea <span aria-hidden="true">↗</span></Button></div>
+        <div className={styles.exampleInfo}><div><span className={styles.exampleMeta}>{example.number} / {example.category}</span><h2>{example.title}</h2><p>{example.description}</p></div><Button variant="outline" className={styles.start} onPress={()=>start(example.prompt)} aria-label={`Start with ${example.title}`}>Start with this idea <Icon as={ArrowUpRight} size="sm" /></Button></div>
       </article>)}
     </div>
-    <div className={styles.bottom}><div><span className={styles.eyebrow}>MAKE SOMETHING YOURS</span><h2>Start with a page.<br/>Make it your own.</h2><p>These are curated examples using sample data. Starting an idea opens the composer with a suggested prompt; it won&apos;t generate a page until you choose to.</p></div><Link href="/components">Explore the components <span aria-hidden="true">↗</span></Link></div>
+    <div className={styles.bottom}><div><span className={styles.eyebrow}>MAKE SOMETHING YOURS</span><h2>Start with a page.<br/>Make it your own.</h2><p>These are curated examples using sample data. Starting an idea opens the composer with a suggested prompt; it won&apos;t generate a page until you choose to.</p></div><Link href="/components">Explore the components <Icon as={ArrowUpRight} size="sm" /></Link></div>
   </main>
 }

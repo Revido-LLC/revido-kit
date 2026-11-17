@@ -113,6 +113,7 @@ function RailFixture() {
       <PropertyField label="Public"><Switch aria-label="Public" /></PropertyField>
       <PropertyField label="Billable"><PropertyToggle label="Billable" isSelected={false} onChange={() => {}} /></PropertyField>
       <PropertyField label="Action"><Button variant="ghost" size="sm">Open board</Button></PropertyField>
+      <PropertyField label="Ask"><Button variant="outline" size="sm">1 question</Button></PropertyField>
     </PropertyGrid><PropertySelect label="Committed" layout="field" value={null} onChange={() => {}} options={[]} placeholder="Add committed" /></RecordSection>
     <Wrapped title="Wrapped" />
     <RecordSection title="Nested host" defaultExpanded><RecordSection title="Nested" defaultExpanded><PropertyValue>Child</PropertyValue></RecordSection></RecordSection>

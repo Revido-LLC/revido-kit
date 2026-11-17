@@ -44,10 +44,12 @@ it while an inline draft is open. Use headerActions for independent controls.
 | `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `count` | `number` |  | Numeric total shown by disclosure; provide it when users need the size of the associated set. |
 | `defaultExpanded` | `boolean` |  | Defaults to open without a count, otherwise count > 0. Explicit values always win. |
+| `description` | `ReactNode` |  | One quiet secondary line under the title, clamped to two lines. It starts at the title text and stays visible while collapsed. It sits outside the trigger, which it describes without changing its name. |
 | `emptyIcon` | `LucideIcon` |  | Icon for the compact count-zero EmptyState. Defaults to Inbox. |
 | `emptyState` | `ReactNode` |  | Compact count-zero message. Defaults to "No {title} yet"; null suppresses it for an inline draft. |
 | `headerActions` | `ReactNode` |  | Extra independent header controls, alongside the standard list add action. |
 | `id` | `string` |  | Stable identifier for disclosure; provide it when selection, linking or accessibility needs a persistent key. |
+| `inset` | `"section" \| "none"` | `"section"` | Inline padding of the header and panel. `section` (default) pads them for a section that touches the panel edge; `none` leaves the inline edges to the container, for a disclosure placed inside padded content or nested in another one. Vertical rhythm is the same either way. |
 | `isExpanded` | `boolean` |  | Controlled expanded for the disclosure; provide it when the application owns this state. |
 | `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the disclosure; use it to synchronize controlled state. |
 | `placement` | `"main" \| "rail"` |  | Main or rail placement outside RecordDrawer; inside the drawer it is inferred from the column. |
@@ -112,7 +114,7 @@ Shows disabled creation with reason with RecordSection. Use it for record child 
 - Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
 - Component entry: `@revido-llc/kit`
 
-- Slots: `title`, `actions`, `headerActions`, `emptyState`, `children`
+- Slots: `title`, `actions`, `headerActions`, `emptyState`, `description`, `children`
 
 ### Props schema
 
@@ -173,6 +175,19 @@ Shows disabled creation with reason with RecordSection. Use it for record child 
     "isExpanded": {
       "type": "boolean",
       "description": "Controlled expanded for the disclosure; provide it when the application owns this state."
+    },
+    "inset": {
+      "type": "string",
+      "enum": [
+        "section",
+        "none"
+      ],
+      "description": "Inline padding of the header and panel. `section` (default) pads them for a section that touches\nthe panel edge; `none` leaves the inline edges to the container, for a disclosure placed inside\npadded content or nested in another one. Vertical rhythm is the same either way.",
+      "default": "section"
+    },
+    "description": {
+      "x-kit": "node",
+      "description": "One quiet secondary line under the title, clamped to two lines. It starts at the title text and stays\nvisible while collapsed. It sits outside the trigger, which it describes without changing its name."
     },
     "children": {
       "x-kit": "node",

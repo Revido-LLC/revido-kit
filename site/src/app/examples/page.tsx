@@ -34,7 +34,7 @@ export default function Examples(){
             </div>
           </Card>
         </div>
-        <div className={styles.exampleInfo}><div><span className={styles.exampleMeta}>{example.number} / {example.category}</span><h2>{example.title}</h2><p>{example.description}</p></div><Button variant="outline" className={styles.start} onPress={()=>start(example.prompt)} aria-label={`Start with ${example.title}`}>Start with this idea <Icon as={ArrowUpRight} size="sm" /></Button></div>
+        <div className={styles.exampleInfo}><div><span className={styles.exampleMeta}>{example.number} / {example.category}</span><h2>{example.title}</h2><p>{example.description}</p></div><Button variant="outline" size="sm" onPress={()=>start(example.prompt)} aria-label={`Start with ${example.title}`}>Start with this idea <Icon as={ArrowUpRight} size="sm" /></Button></div>
       </article>)}
     </div>
     <div className={styles.bottom}><div><span className={styles.eyebrow}>MAKE SOMETHING YOURS</span><h2>Start with a page.<br/>Make it your own.</h2><p>These are curated examples using sample data. Starting an idea opens the composer with a suggested prompt; it won&apos;t generate a page until you choose to.</p></div><Link href="/components">Explore the components <Icon as={ArrowUpRight} size="sm" /></Link></div>

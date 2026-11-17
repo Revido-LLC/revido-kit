@@ -2,7 +2,7 @@
 
 import {useEffect, useState} from 'react';
 import {
-  Avatar, Badge, Button, ColorPicker, Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Icon, Input, Label, NumberField, SegmentedControl, Switch, TextField,
+  Avatar, Badge, Button, Card, ColorPicker, Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Icon, Input, Label, NumberField, SegmentedControl, Switch, TextField,
 } from '@revido-llc/kit';
 import {Maximize2, Minimize2, Moon, SwatchBook, Sun} from 'lucide-react';
 import { createTheme, themeVariables, type ThemeInput, type Mode } from '@revido-llc/kit/tokens';
@@ -231,8 +231,9 @@ export function BrandGuideDialog({ isOpen, onOpenChange, value, onChange }: Bran
             <Label>Preview</Label>
             <SegmentedControl aria-label="Preview mode" size="sm" iconOnly value={mode} onChange={(next: Mode) => setMode(next)} options={MODE_OPTIONS} />
           </div>
-          <div
-            className="flex h-full min-h-80 flex-col justify-center gap-4 rounded-(--radius-card) border border-(--border) bg-(--background) p-5 text-(--foreground) [--font-sans:var(--font-inter)]"
+          <Card
+            className="flex h-full min-h-80 flex-col justify-center gap-4 [--font-sans:var(--font-inter)]"
+            padding="md"
             style={{ ...previewVars, fontFamily: 'var(--font-sans)' }}
             data-preview-mode={mode}
           >
@@ -251,7 +252,7 @@ export function BrandGuideDialog({ isOpen, onOpenChange, value, onChange }: Bran
               <Badge tone="warning">Beta</Badge>
               <Badge tone="info">New</Badge>
             </div>
-          </div>
+          </Card>
           <p className="text-xs text-foreground-secondary">Rendered from the Kit's own token engine as you edit — colors, radius, density and type all update live.</p>
         </div>
       </DialogBody>

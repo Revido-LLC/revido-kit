@@ -45,6 +45,18 @@ export interface DisclosureProps {
   onExpandedChange?: (expanded: boolean) => void;
   /** Main sections use default; property rail groups use compact. */
   density?: "default" | "compact";
+  /**
+   * Inline padding of the header and panel. `section` (default) pads them for a section that touches
+   * the panel edge; `none` leaves the inline edges to the container, for a disclosure placed inside
+   * padded content or nested in another one. Vertical rhythm is the same either way.
+   * @default "section"
+   */
+  inset?: "section" | "none";
+  /**
+   * One quiet secondary line under the title, clamped to two lines. It starts at the title text and stays
+   * visible while collapsed. It sits outside the trigger, which it describes without changing its name.
+   */
+  description?: ReactNode;
   /** Content stays mounted while collapsed, preserving draft edits. */
   children: ReactNode;
   className?: string;
@@ -56,6 +68,10 @@ export interface DisclosureProps {
  * A collapsible record section with a count and independent header actions.
  * Content stays mounted and hidden when collapsed. Use compact density for
  * property rails; use Tabs for switching views rather than collapsing them.
+ * Section inset pads the header and panel for a section at the panel edge; use
+ * inset="none" when the disclosure sits inside padded content or inside another
+ * disclosure, so the container owns the inline padding and levels do not stack.
+ * The chevron aligns to the title's first line, so a wrapped title keeps it at the top.
  * Height motion runs under KitProvider's LazyMotion and respects reduced motion.
  * Count zero starts collapsed unless defaultExpanded/isExpanded is supplied.
  * An untouched, implicitly collapsed empty section opens when its first item arrives;
@@ -76,6 +92,8 @@ export function Disclosure({
   isExpanded,
   onExpandedChange,
   density = "default",
+  inset = "section",
+  description,
   children,
   className,
   id,
@@ -84,6 +102,9 @@ export function Disclosure({
   const reduceMotion = useReducedMotion();
   const compact = density === "compact";
   const reasonId = useId();
+  const descriptionId = useId();
+  const sectionInset = inset === "section";
+  const hasHeaderActions = Boolean(actions || headerActions || addAction);
   const empty = count === 0;
   const [expansion, setExpansion] = useState(() => ({
     expanded: defaultExpanded ?? (count === undefined ? true : count > 0),
@@ -131,26 +152,29 @@ export function Disclosure({
       onExpandedChange={changeExpanded}
       data-slot="disclosure"
       data-density={density}
-      className={cn("group/disclosure min-w-0", className)}
+      className={cn("group/disclosure min-w-0", compact ? "[--disclosure-title-start:calc(var(--size-step-3-5)+var(--size-step-2))]" : "[--disclosure-title-start:calc(var(--size-step-4)+var(--size-step-2))]", className)}
     >
       {({ isExpanded: expanded }) => (
         <>
-          <div className={cn("flex min-w-0 items-center gap-2", compact ? "px-4 py-2" : "px-6 py-3")}>
-            <Heading level={3} className="min-w-0 flex-1">
+          <div className={cn("grid min-w-0 items-start", hasHeaderActions ? "grid-cols-[minmax(0,1fr)_auto] gap-x-2" : "grid-cols-[minmax(0,1fr)]", compact ? "py-2" : "py-3", sectionInset && (compact ? "px-4" : "px-6"))}>
+            <Heading level={3} className="col-start-1 row-start-1 min-w-0">
               <AriaButton
                 slot="trigger"
+                aria-describedby={description ? descriptionId : undefined}
                 className={cn(
-                  "flex min-h-control-compact max-w-full cursor-pointer items-center gap-2 rounded-control font-medium text-foreground-secondary outline-none",
+                  // The chevron and count sit on the title's first line; padding centres that line in the control height.
+                  "flex max-w-full cursor-pointer items-start gap-(--size-step-2) rounded-control py-[calc((var(--size-control-compact)-1lh)/2)] font-medium text-foreground-secondary outline-none",
                   compact ? "text-xs" : "text-body",
                   "hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35",
                 )}
               >
-                <ChevronDown aria-hidden className={cn("shrink-0 -rotate-90 transition-transform duration-(--duration-base) ease-standard group-data-[expanded]/disclosure:rotate-0 motion-reduce:transition-none", compact ? "size-(--size-step-3-5)" : "size-(--size-step-4)")} />
-                <span className="text-start whitespace-normal">{title}</span>
-                {count !== undefined ? <Badge size="sm" tone="neutral" aria-label={t("{count} items", { count })} className="tabular-nums">{count}</Badge> : null}
+                <span className="flex h-lh shrink-0 items-center"><ChevronDown aria-hidden data-slot="disclosure-chevron" className={cn("transition-transform duration-(--duration-base) ease-standard motion-reduce:transition-none", expanded ? "rotate-0" : "-rotate-90", compact ? "size-(--size-step-3-5)" : "size-(--size-step-4)")} /></span>
+                <span data-slot="disclosure-title" className="text-start whitespace-normal">{title}</span>
+                {count !== undefined ? <span className="flex h-lh shrink-0 items-center"><Badge size="sm" tone="neutral" aria-label={t("{count} items", { count })} className="tabular-nums">{count}</Badge></span> : null}
               </AriaButton>
             </Heading>
-            {actions || headerActions || addAction ? <div data-slot="disclosure-actions" className="flex shrink-0 items-center gap-1">
+            {description ? <p id={descriptionId} data-slot="disclosure-description" className={cn("col-start-1 row-start-2 line-clamp-2 ps-(--disclosure-title-start) font-normal text-foreground-tertiary", compact ? "text-xs" : "text-body")}>{description}</p> : null}
+            {hasHeaderActions ? <div data-slot="disclosure-actions" className="col-start-2 row-start-1 flex min-h-control-compact items-center gap-1">
               {actions}{headerActions}
               {addAction ? <span data-slot="disclosure-add" className="inline-flex">{renderAdd()}</span> : null}
             </div> : null}
@@ -162,7 +186,9 @@ export function Disclosure({
               transition={reduceMotion ? { duration: 0 } : springs.panel}
               className="overflow-hidden"
             >
-              <div className={cn(compact ? "px-4 pb-3" : "px-6 pb-4")}>
+              {/* Flush (inset none): the content starts where the title text starts, one chevron
+                  column in, so a nested log reads as an outline and details sit under their heading. */}
+              <div className={cn(compact ? "pb-3" : "pb-4", sectionInset ? (compact ? "px-4" : "px-6") : "ps-(--disclosure-title-start)")}>
                 {empty && emptyMessage != null ? <div data-slot="disclosure-empty"><EmptyState icon={emptyIcon} title={emptyMessage} density={compact ? "inline" : "compact"} actionLabel={compact ? undefined : addAction?.label} onAction={compact ? undefined : addAction?.onPress} actionVariant="secondary" isActionDisabled={addAction?.isDisabled} actionDisabledReason={addAction?.disabledReason} /></div> : null}
                 {children}
               </div>

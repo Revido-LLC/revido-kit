@@ -1,5 +1,5 @@
 {
-  "catalogId": "urn:revido-kit:0.8.0:manifest:1",
+  "catalogId": "urn:revido-kit:0.9.0:manifest:1",
   "components": {
     "AlertDialog": {
       "type": "object",
@@ -6259,6 +6259,19 @@
           ],
           "description": "Main sections use default; property rail groups use compact.",
           "default": "default"
+        },
+        "inset": {
+          "type": "string",
+          "enum": [
+            "section",
+            "none"
+          ],
+          "description": "Inline padding of the header and panel. `section` (default) pads them for a section that touches\nthe panel edge; `none` leaves the inline edges to the container, for a disclosure placed inside\npadded content or nested in another one. Vertical rhythm is the same either way.",
+          "default": "section"
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One quiet secondary line under the title, clamped to two lines. It starts at the title text and stays\nvisible while collapsed. It sits outside the trigger, which it describes without changing its name."
         },
         "children": {
           "x-kit": "node",
@@ -20177,6 +20190,19 @@
         "isExpanded": {
           "type": "boolean",
           "description": "Controlled expanded for the disclosure; provide it when the application owns this state."
+        },
+        "inset": {
+          "type": "string",
+          "enum": [
+            "section",
+            "none"
+          ],
+          "description": "Inline padding of the header and panel. `section` (default) pads them for a section that touches\nthe panel edge; `none` leaves the inline edges to the container, for a disclosure placed inside\npadded content or nested in another one. Vertical rhythm is the same either way.",
+          "default": "section"
+        },
+        "description": {
+          "x-kit": "node",
+          "description": "One quiet secondary line under the title, clamped to two lines. It starts at the title text and stays\nvisible while collapsed. It sits outside the trigger, which it describes without changing its name."
         },
         "children": {
           "x-kit": "node",

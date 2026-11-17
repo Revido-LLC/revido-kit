@@ -6,6 +6,7 @@ import { useContext, useId, useRef, useState, type ReactNode } from "react";
 import { Autocomplete, Collection, ListBox, useFilter } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { controlVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { railValueControl } from "../../lib/rail-value";
 import { optionMatches } from "../option/option-filter";
 import { OptionItemContent, OptionLeadingContent } from "../option/option-item-content";
 import type { Option, OptionLeading, OptionSection } from "../option/option";
@@ -212,6 +213,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
             "aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed",
             presentation === "icon" ? "shrink-0 justify-center gap-0 p-0" : "w-fit justify-start gap-1.5 px-2",
             presentation !== "icon" && layout === "field" && "shrink",
+            inRail && layout === "field" && presentation !== "icon" && (variant ?? "ghost") === "ghost" && railValueControl,
             isOpen && "bg-background-active",
             isDisabled && "opacity-50",
             className,

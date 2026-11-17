@@ -4,11 +4,15 @@
 
 ### Added
 
+- Added the RecordDrawer rail contract: one label track across property grids, field selects and stat rows; `PropertyField isEmpty`, `PropertyValue isEmpty`, and `StatGroup layout="rows"` for consistent empty states and metrics.
+
 - Added `Reveal`, the CSS-only `animate-enter` utility, and `animate-enter-stagger` for server-rendered entrances that finish visibly without hydration.
 - Added `PageEdge` and the explicit page-padding model, semantic surface tokens `background-control` and `background-dialog`, a plain `Table` family, and shared input, surface, table and compact-label style sources with guard tests.
 - Added conversation and editor components, TierStepper, CitationMarker, bottom Sheet support, record chips and previews, and inline page-header accessories developed since 0.6.1.
 
 ### Changed
+
+- RecordDrawer now owns section widths, insets and dividers across direct sections, wrappers and fragments. `RecordSection` inherits main or rail placement inside the drawer; nested sections indent one step. In a rail, field `PropertySelect`, date pickers and `Switch` controls use the compact 28px size even when a larger size was requested; trigger chevrons are 14px.
 
 - Inputs, text fields, textareas, select/combobox, search, number, date, color and model pickers now share `sm`/`md`/`lg` control heights, `default`/`subtle`/`ghost` variants, focus, disabled, invalid and read-only states, and size-linked icons. `compact` and DatePicker `outline` remain compatibility aliases.
 - Button, SegmentedControl and Toggle use the semantic control-height scale. Badge and CountChip share a compact-label scale. Cards, controls, floating surfaces and modal panels use their documented surface tier.

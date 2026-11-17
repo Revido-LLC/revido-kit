@@ -150,7 +150,7 @@ property slots.
 - [StackedBarChart](/design/components/stacked-bar-chart.md) [beta]: One bar per category, split into its parts, with the total at the bar's end (revenue split into profit and expenses by month).
 - [StatCard](/design/components/stat-card.md): Labelled metric on a Card — pipeline totals, forecast, overdue counts.
 - [StatCardAction](/design/components/stat-card-action.md): Compact ghost button for a StatCard footer.
-- [StatGroup](/design/components/stat-group.md): Equal compact metric tiles on one surface, with values above labels and source hints.
+- [StatGroup](/design/components/stat-group.md): Equal compact metric tiles by default, or label/value rows aligned with RecordDrawer properties via layout=rows.
 - [StatusIcon](/design/components/status-icon.md): Workflow status glyph with per-status hue and position fill; StatusLabel adds its name.
 - [StatusLabel](/design/components/status-label.md): Status icon + status name — the standard way to show a work item's status.
 - [Table](/design/components/table.md): A plain semantic table with the same compact header and page-surface rows as DataTable and DataGrid.
@@ -219,7 +219,7 @@ Space or ArrowDown.
 - [PopoverTrigger](/design/components/popover-trigger.md): Opens a `Popover` placed after its trigger.
 - [RecordCommentStream](/design/components/record-comment-stream.md): One chronological conversation after the record body: quiet interleaved events, expandable history, composer last.
 - [RecordDecisionBar](/design/components/record-decision-bar.md): The current viewer's decision: one primary, one secondary and a concise reason.
-- [RecordDrawer](/design/components/record-drawer.md): Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots.
+- [RecordDrawer](/design/components/record-drawer.md): Non-modal record inspector. Control isOpen/onOpenChange; provide recordType and title. The drawer owns one rail label track, section widths, dividers and compact rows.
 - [RecordFooter](/design/components/record-footer.md): Record create/edit footer: leading danger action, then cancel and primary.
 - [RecordPropertyBarEnd](/design/components/record-property-bar-end.md): Inline property-bar group for progress or a compact summary, immediately after the chips.
 - [Sheet](/design/components/sheet.md): Side or bottom panel with a scrolling body, pinned footer and optional swipe close guard.
@@ -314,8 +314,8 @@ one (a layout's header under a page's header).
 - [PageTitle](/design/components/page-title.md): Names the page in the `PageBar` (title, count, accessory, ancestors) and
 renders nothing — for record pages whose body shows its own record heading
 (an editable title, a hero).
-- [PropertyGrid](/design/components/property-grid.md): One or two tightly spaced columns of record property fields with spanning rows.
-- [RecordSection](/design/components/record-section.md): Collapsible RecordDrawer list or rail group with count, independent add action, and placement-based emptiness; empty lists start collapsed.
+- [PropertyGrid](/design/components/property-grid.md): One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.
+- [RecordSection](/design/components/record-section.md): Collapsible RecordDrawer list or rail group. Drawer placement is inferred through wrappers and fragments; nested sections indent one step.
 - [ResizableGroup](/design/components/resizable-group.md) [beta]: Panels split by a 1px handle the user can drag or move with arrow keys; layout persisted by the app.
 - [ResizableHandle](/design/components/resizable-handle.md) [beta]: The divider between panels: a 1px line with a grip, a 12px-wide hit area and
 a resize cursor; hover → stronger, dragging → primary, keyboard focus → soft

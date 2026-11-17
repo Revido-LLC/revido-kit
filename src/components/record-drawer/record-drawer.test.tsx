@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { EditableTitle } from "../editable-title/editable-title";
 import { Breadcrumbs } from "../breadcrumbs/breadcrumbs";
@@ -40,6 +40,16 @@ function horizontalInsets(element: Element, boundary: Element) {
 }
 
 describe("RecordDrawer", () => {
+  it("infers section placement after wrappers, fragments and plain children", () => {
+    function Wrapped({ title }: { title: string }) { return <RecordSection title={title}>Body</RecordSection>; }
+    const rail = [<RecordSection key="direct" title="Direct">Body</RecordSection>, <Wrapped key="wrapped" title="Wrapped" />, <Fragment key="fragment"><RecordSection title="Fragment">Body</RecordSection></Fragment>, <p key="plain">Plain</p>, <RecordSection key="last" title="Last"><RecordSection title="Nested">Body</RecordSection></RecordSection>];
+    const { container } = render(<RecordDrawer embedded isOpen onOpenChange={vi.fn()} recordType="feature" title="Feature" rail={rail}><Wrapped title="Main wrapped" /></RecordDrawer>);
+    const railRoot = container.querySelector('[data-slot="record-rail"]')!;
+    expect(railRoot.querySelectorAll(':scope > [data-slot="record-section"]')).toHaveLength(4);
+    expect(Array.from(railRoot.querySelectorAll('[data-slot="record-section"]')).map((item) => item.getAttribute("data-placement"))).toEqual(["rail", "rail", "rail", "rail", "rail"]);
+    expect(container.querySelector('[data-slot="record-main-content"] > [data-slot="record-section"]')).toHaveAttribute("data-placement", "main");
+    expect(railRoot.querySelector('[data-slot="record-section"] [data-slot="record-section"]')).toBeInTheDocument();
+  });
   it("owns the raised record surface so resting inputs are only one sunken step below it", () => {
     const { container } = render(<RecordDrawer isOpen onOpenChange={vi.fn()} recordType="module" title="Onboarding">Description</RecordDrawer>);
     expect(document.querySelector('[data-slot="record-drawer"]')).toHaveClass("bg-background-dialog");
@@ -163,15 +173,10 @@ describe("RecordDrawer", () => {
     </RecordDrawer>);
     const main = screen.getByRole("dialog").querySelector('[data-slot="record-main"]')!;
     const header = screen.getByRole("dialog").querySelector('[data-slot="record-header"]')!;
-    const mainBlocks = [
-      screen.getByText("Status"),
-      screen.getByText("Description"),
-      screen.getByRole("button", { name: /^Features\s*1 items$/ }),
-      screen.getByText("Feature list"),
-      screen.getByText("No files yet").closest('[data-slot="disclosure-empty"]')!,
-      screen.getByText("Comment composer"),
-    ];
-    for (const block of mainBlocks) expect(horizontalInsets(block, main)).toEqual({ left: 6, right: 6 });
+    const content = main.querySelector('[data-slot="record-main-content"]')!;
+    expect(screen.getByText("Description").parentElement).toBe(content);
+    expect(content.querySelectorAll(':scope > [data-slot="record-section"]')).toHaveLength(2);
+    expect(screen.getByRole("button", { name: /^Features\s*1 items$/ }).closest('[data-slot="record-section"]')?.parentElement).toBe(content);
     expect(horizontalInsets(screen.getByRole("heading", { name: "Onboarding" }), header)).toEqual({ left: 6, right: 6 });
     expect(horizontalInsets(screen.getByRole("navigation", { name: "Breadcrumbs" }), header)).toEqual({ left: 6, right: 6 });
     expect(screen.getByText("Feature list").compareDocumentPosition(screen.getByText("Comment composer")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -240,13 +245,10 @@ describe("RecordDrawer", () => {
       <RecordSection title="Links" placement="rail" count={0} defaultExpanded><div /></RecordSection>
     </>}>Description</RecordDrawer>);
     const rail = screen.getByRole("complementary", { name: "Record properties" });
-    const railBlocks = [
-      screen.getByText("Tracking summary"),
-      screen.getByRole("button", { name: "Tracking" }),
-      screen.getByText("QA due"),
-      screen.getByText("No links yet").closest('[data-slot="disclosure-empty"]')!,
-    ];
-    for (const block of railBlocks) expect(horizontalInsets(block, rail)).toEqual({ left: 4, right: 4 });
+    expect(screen.getByText("Tracking summary").parentElement).toBe(rail);
+    expect(rail.querySelectorAll(':scope > [data-slot="record-section"]')).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "Tracking" }).closest('[data-slot="record-section"]')?.parentElement).toBe(rail);
+    expect(screen.getByText("No links yet").closest('[data-slot="record-section"]')?.parentElement).toBe(rail);
   });
 
   it("aligns banners with the title and property gutter", () => {

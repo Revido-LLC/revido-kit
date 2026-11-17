@@ -31,6 +31,12 @@ DataTable, DataGrid and plain Table share `tableStyle`: 11px medium header and f
 
 The source and slot guards live in `src/consistency-guard.test.ts`.
 
+## RecordDrawer rail
+
+`RecordDrawer` owns one rail label track (`--record-label-width`, backed by `size-step-28`), a 28px single-line row, a 14px compact trigger chevron, and the tertiary empty-value tone. `PropertyGrid`, `PropertyField`, direct `PropertySelect layout="field"`, and `StatGroup layout="rows"` consume the same track. `DatePicker`, `DateRangePicker`, and `Switch` consume the rail's compact size. Mark app-supplied empty date, credential, or inline controls with `PropertyField isEmpty`; use `PropertyValue isEmpty` for read-only placeholders. Kit-owned `PropertySelect`, `PropertyLink`, and the ghost date control set `data-empty` from their value.
+
+The drawer columns own insets and section dividers. `RecordSection` inherits rail or main placement through wrapper components and fragments. Direct sections take the full column width; a section inside another section body is indented one step and has no own divider. The first top-level section has no divider, and each boundary touching a section has exactly one. Plain content gets the column inset. Do not add outer section padding or margins in an app.
+
 ### Motion audit
 
 | Kit file | Hidden state | Resolution |

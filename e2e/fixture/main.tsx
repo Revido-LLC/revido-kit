@@ -12,7 +12,16 @@ import { Button } from "../../src/components/button/button";
 import { Input } from "../../src/components/input/input";
 import { LauncherButton } from "../../src/components/launcher-button/launcher-button";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider } from "../../src/components/sidebar/sidebar";
-import { Home, Inbox } from "lucide-react";
+import { RecordDrawer } from "../../src/components/record-drawer/record-drawer";
+import { RecordSection } from "../../src/components/record-drawer/record-section";
+import { PropertyField, PropertyGrid } from "../../src/components/property/property-field";
+import { PropertySelect } from "../../src/components/property/property-select";
+import { PropertyValue } from "../../src/components/property/property-value";
+import { PropertyLink } from "../../src/components/property/property-link";
+import { StatGroup } from "../../src/components/stat-group/stat-group";
+import { Switch } from "../../src/components/switch/switch";
+import { DatePicker } from "../../src/components/date-picker/date-picker";
+import { ChevronDown, Home, Inbox } from "lucide-react";
 import "./style.css";
 const params = new URLSearchParams(location.search);
 document.documentElement.classList.toggle("dark", params.get("theme") === "dark");
@@ -64,4 +73,33 @@ function GeometryFixture() {
     </div>
   </main>;
 }
-createRoot(document.getElementById("root")!).render(<KitProvider locale={rtl ? "ar" : "en-GB"} motion={false}>{params.has("layers") ? <LayersFixture /> : params.has("geometry") ? <GeometryFixture /> : params.has("composer-placement") ? <PlacementFixture /> : <main className="mx-auto max-w-3xl space-y-6 p-4 text-foreground sm:p-8"><div className="text-lg font-medium">Message actions</div><ChatActionsExample /><div className="text-sm font-medium">Inline metadata · direct conversation</div><ChatThread variant="direct" messageIds={["short", "wrapped", "long", "rich", "attachment"]} className="h-80"><ChatDaySeparator>Today</ChatDaySeparator><ChatMessageGroup sender="Jan" direction="in"><ChatBubble messageId="short" sender="Jan" time="17:57" direction="in" text={rtl ? "مرحبا" : "Hi"} /><ChatBubble messageId="wrapped" sender="Jan" time="17:58" direction="in" text={rtl ? "هذا نص طويل للتحقق من التفاف السطر الأخير ومكان الوقت" : "The preview is ready. Can you review the welcome screen with me tomorrow morning?"} status="read" edited /><ChatBubble messageId="long" sender="Jan" time="17:59" direction="in" text={"Superlongunbrokenword".repeat(7)} /><ChatBubble messageId="rich" sender="Jan" time="18:00" direction="in" text="Rich body summary" bodyClassName="[&_p]:m-0"><p>A <strong>rich body</strong> with block composition.</p></ChatBubble><ChatBubble messageId="attachment" sender="Jan" time="18:01" direction="in" text="Here it is" attachments={[{ id: "doc", kind: "document", name: "Brief.pdf", size: "240 KB" }]} /></ChatMessageGroup></ChatThread></main>}</KitProvider>);
+
+function Wrapped({ title }: { title: string }) { return <RecordSection title={title}><PropertyGrid><PropertyField label="Wrapped"><PropertyValue>Present</PropertyValue></PropertyField></PropertyGrid></RecordSection>; }
+function RailFixture() {
+  const rail = <>
+    <RecordSection title="Direct" defaultExpanded><PropertyGrid>
+      <PropertyField label="Parent"><PropertyValue>Portal</PropertyValue></PropertyField>
+      <PropertyField label="Owner"><PropertyValue isEmpty>Unassigned</PropertyValue></PropertyField>
+      <PropertyField label="Milestone"><PropertySelect label="Milestone" value={null} onChange={() => {}} options={[]} placeholder="No milestone" /></PropertyField>
+      <PropertyField label="QA"><PropertySelect label="QA" value="ready" onChange={() => {}} options={[{ id: "ready", label: "Ready" }]} /></PropertyField>
+      <PropertyField label="Preview"><PropertyLink label="Preview" value="" onChange={() => {}} /></PropertyField>
+      <PropertyField label="Due"><DatePicker aria-label="Due date" variant="ghost" /></PropertyField>
+      <PropertyField label="Credential" isEmpty><Button variant="ghost" size="sm">Add credential <ChevronDown /></Button></PropertyField>
+      <PropertyField label="Public"><Switch aria-label="Public" /></PropertyField>
+    </PropertyGrid><PropertySelect label="Committed" layout="field" value={null} onChange={() => {}} options={[]} placeholder="Add committed" /></RecordSection>
+    <Wrapped title="Wrapped" />
+    <RecordSection title="Nested host" defaultExpanded><RecordSection title="Nested" defaultExpanded><PropertyValue>Child</PropertyValue></RecordSection></RecordSection>
+    <>{<RecordSection title="Fragment" defaultExpanded><StatGroup layout="rows" items={[{ label: "Steps", value: "3" }, { label: "Hours", value: null }]} /></RecordSection>}</>
+    <p>Plain rail content</p>
+    <RecordSection title="After plain" defaultExpanded><PropertyGrid><PropertyField label="Created"><PropertyValue>Today</PropertyValue></PropertyField></PropertyGrid></RecordSection>
+  </>;
+  return <main style={{ width: 960 }} className="bg-background text-foreground"><RecordDrawer embedded isOpen onOpenChange={() => {}} recordType="feature" title="Rail geometry" rail={rail}>
+    <RecordSection title="Direct" defaultExpanded><p>Main direct body</p></RecordSection>
+    <Wrapped title="Wrapped" />
+    <RecordSection title="Nested host" defaultExpanded><RecordSection title="Nested" defaultExpanded><p>Child body</p></RecordSection></RecordSection>
+    <><RecordSection title="Fragment" defaultExpanded><p>Main fragment body</p></RecordSection></>
+    <p>Plain main content</p>
+    <RecordSection title="After plain" defaultExpanded><p>Main final body</p></RecordSection>
+  </RecordDrawer></main>;
+}
+createRoot(document.getElementById("root")!).render(<KitProvider locale={rtl ? "ar" : "en-GB"} motion={false}>{params.has("rail") ? <RailFixture /> : params.has("layers") ? <LayersFixture /> : params.has("geometry") ? <GeometryFixture /> : params.has("composer-placement") ? <PlacementFixture /> : <main className="mx-auto max-w-3xl space-y-6 p-4 text-foreground sm:p-8"><div className="text-lg font-medium">Message actions</div><ChatActionsExample /><div className="text-sm font-medium">Inline metadata · direct conversation</div><ChatThread variant="direct" messageIds={["short", "wrapped", "long", "rich", "attachment"]} className="h-80"><ChatDaySeparator>Today</ChatDaySeparator><ChatMessageGroup sender="Jan" direction="in"><ChatBubble messageId="short" sender="Jan" time="17:57" direction="in" text={rtl ? "مرحبا" : "Hi"} /><ChatBubble messageId="wrapped" sender="Jan" time="17:58" direction="in" text={rtl ? "هذا نص طويل للتحقق من التفاف السطر الأخير ومكان الوقت" : "The preview is ready. Can you review the welcome screen with me tomorrow morning?"} status="read" edited /><ChatBubble messageId="long" sender="Jan" time="17:59" direction="in" text={"Superlongunbrokenword".repeat(7)} /><ChatBubble messageId="rich" sender="Jan" time="18:00" direction="in" text="Rich body summary" bodyClassName="[&_p]:m-0"><p>A <strong>rich body</strong> with block composition.</p></ChatBubble><ChatBubble messageId="attachment" sender="Jan" time="18:01" direction="in" text="Here it is" attachments={[{ id: "doc", kind: "document", name: "Brief.pdf", size: "240 KB" }]} /></ChatMessageGroup></ChatThread></main>}</KitProvider>);

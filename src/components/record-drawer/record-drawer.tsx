@@ -1,14 +1,14 @@
 "use client";
 
 import { useKitMessages } from "../../providers/kit-messages";
-import { flattenChildren } from "../../lib/flatten-children";
 import { surfaceTier } from "../../lib/surface-styles";
-import { isValidElement, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AlertDialog } from "../alert-dialog/alert-dialog";
 import { useShortcut } from "../kbd/use-shortcut";
 import { Peek } from "../peek/peek";
 import { RecordHeader } from "./record-header";
-import { RecordSection } from "./record-section";
+import { RecordSectionPlacementContext } from "./record-section";
+import { PropertyRailContext } from "../property/property-field";
 import { RecordEditsContext, usePendingEdits } from "./use-pending-edits";
 
 export interface RecordNavigation {
@@ -16,23 +16,6 @@ export interface RecordNavigation {
   total: number;
   onPrevious: () => void;
   onNext: () => void;
-}
-
-/** Group ordinary drawer content into padded regions; RecordSection already pads its own header and body. */
-function insetContent(children: ReactNode, placement: "main" | "rail") {
-  const flat = flattenChildren(children);
-  const output: ReactNode[] = [];
-  let run: ReactNode[] = [];
-  const flush = () => {
-    if (run.length) output.push(<div key={`inset-${output.length}`} data-slot="record-inset" className={placement === "main" ? "flex flex-col gap-4 px-6" : "px-4"}>{run}</div>);
-    run = [];
-  };
-  for (const child of flat) {
-    if (isValidElement(child) && child.type === RecordSection) { flush(); output.push(child); }
-    else run.push(child);
-  }
-  flush();
-  return output;
 }
 
 export interface RecordAction {
@@ -210,10 +193,10 @@ export function RecordDrawer({ isOpen, embedded = false, onExitComplete, onOpenC
           <div className={rail ? "grid min-h-full @[44rem]:h-full @[44rem]:min-h-0 @[44rem]:grid-cols-3" : "min-h-full"}>
             <div data-slot="record-main" className="min-w-0 @[44rem]:col-span-2 @[44rem]:overflow-y-auto scrollbar-subtle">
               {propertyBar ? <div data-slot="record-property-bar" className="flex flex-wrap items-center gap-1.5 border-b border-border-subtle px-6 py-2">{propertyBar}</div> : null}
-              <div data-slot="record-main-content" className="flex flex-col gap-4 py-4">{insetContent(children, "main")}</div>
+              <RecordSectionPlacementContext.Provider value="main"><div data-slot="record-main-content" className="flex flex-col gap-4 py-4">{children}</div></RecordSectionPlacementContext.Provider>
               {comments ? <div data-slot="record-comments" className="border-t border-border-subtle px-6 py-4">{comments}</div> : null}
             </div>
-            {rail ? <aside aria-label={t("Record properties")} data-slot="record-rail" className={`min-w-0 border-t border-border-subtle ${surfaceTier.inset} py-2 @[44rem]:overflow-y-auto @[44rem]:border-t-0 @[44rem]:border-s scrollbar-subtle`}>{insetContent(rail, "rail")}</aside> : null}
+            {rail ? <RecordSectionPlacementContext.Provider value="rail"><PropertyRailContext.Provider value><aside aria-label={t("Record properties")} data-slot="record-rail" className={`min-w-0 border-t border-border-subtle ${surfaceTier.inset} py-2 @[44rem]:overflow-y-auto @[44rem]:border-t-0 @[44rem]:border-s scrollbar-subtle`} style={{ "--record-label-width": "var(--size-step-28)" } as React.CSSProperties}>{rail}</aside></PropertyRailContext.Provider></RecordSectionPlacementContext.Provider> : null}
           </div>
         </div>
         {footer ? <div data-slot="record-footer-slot" className="shrink-0 border-t border-border-subtle">{footer}</div> : null}

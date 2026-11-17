@@ -24,6 +24,15 @@ const open = (button: HTMLElement) => {
 };
 
 describe("PropertySelect", () => {
+  it("sets empty state on the field and trigger from the selected value", () => {
+    const props = { label: "QA", options: [{ id: "ready", label: "Ready" }], onChange: vi.fn() };
+    const { container, rerender } = render(<PropertySelect {...props} value={null} layout="field" />);
+    expect(container.querySelector('[data-slot="property-select"]')).toHaveAttribute("data-empty", "true");
+    expect(screen.getByRole("button", { name: "QA: Select…" })).toHaveAttribute("data-empty", "true");
+    rerender(<PropertySelect {...props} value="ready" layout="field" />);
+    expect(container.querySelector('[data-slot="property-select"]')).not.toHaveAttribute("data-empty");
+    expect(screen.getByRole("button", { name: "QA: Ready" })).not.toHaveAttribute("data-empty");
+  });
   it("keeps wrapped rail pickers and their error messages on the shared grid tracks", () => {
     const { container } = render(<PropertyRailContext.Provider value><PropertyGrid><div className="flex flex-col gap-1"><PropertySelect label="Reviewer" layout="field" value={null} options={[]} allowNone noneLabel="Unassigned" onChange={vi.fn()} /><p role="alert">Couldn&apos;t save the reviewer.</p></div></PropertyGrid></PropertyRailContext.Provider>);
     const grid = container.querySelector('[data-slot="property-grid"]')!;
@@ -80,7 +89,7 @@ describe("PropertySelect", () => {
     const select = container.querySelector('[data-slot="property-select"]')!;
     expect(select).toHaveClass("grid");
     expect(select).not.toHaveClass("grid-cols-subgrid");
-    expect(select).toHaveStyle({ gridTemplateColumns: "fit-content(40%) minmax(0, 1fr)" });
+    expect(select).toHaveStyle({ gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" });
     expect(select.querySelector('[data-slot="property-label"]')).toHaveClass("max-w-(--size-step-28)");
   });
 

@@ -17909,7 +17909,7 @@
               "stacked",
               "row"
             ],
-            "description": "Single-line label and value. Rail labels share a content-sized column capped at 40% / 7rem; tall values align to the first control line.",
+            "description": "Single-line label and value. Rail labels share the drawer's 7rem track; tall values align to the first control line.",
             "default": "row"
           },
           "htmlFor": {
@@ -17919,6 +17919,11 @@
           "labelAdornment": {
             "x-kit": "node",
             "description": "Content beside the field label in property field; use it for a required marker or hint."
+          },
+          "isEmpty": {
+            "type": "boolean",
+            "description": "Mark an app-supplied date, credential or inline action as empty. The Kit applies the rail placeholder tone.",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -17965,7 +17970,7 @@
       "slots": [
         "default"
       ],
-      "description": "One or two tightly spaced columns of record property fields with spanning rows.",
+      "description": "One or two tightly spaced columns of record property fields. In a RecordDrawer rail, every grid shares the drawer's token-backed label track.",
       "events": []
     },
     "PropertyLink": {
@@ -18847,6 +18852,11 @@
               }
             ],
             "description": "Semantic value visual (status, avatar, priority, color or custom icon); takes precedence over icon."
+          },
+          "isEmpty": {
+            "type": "boolean",
+            "description": "Read-only placeholder state, such as an unassigned owner.",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -20103,7 +20113,7 @@
         "rail",
         "footer"
       ],
-      "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots.",
+      "description": "Non-modal record inspector. Control isOpen/onOpenChange; provide recordType and title. The drawer owns one rail label track, section widths, dividers and compact rows.",
       "events": [
         "onExitComplete",
         "onOpenChange",
@@ -21418,8 +21428,7 @@
               "main",
               "rail"
             ],
-            "description": "Main or rail placement of record section; choose it to match the containing drawer column.",
-            "default": "main"
+            "description": "Main or rail placement outside RecordDrawer; inside the drawer it is inferred from the column."
           }
         },
         "additionalProperties": false,
@@ -21435,7 +21444,7 @@
         "emptyState",
         "default"
       ],
-      "description": "Collapsible RecordDrawer list or rail group with count, independent add action, and placement-based emptiness; empty lists start collapsed.",
+      "description": "Collapsible RecordDrawer list or rail group. Drawer placement is inferred through wrappers and fragments; nested sections indent one step.",
       "events": [
         "onExpandedChange"
       ]
@@ -24772,6 +24781,15 @@
             },
             "description": "Items rendered by the stat group; provide them when configuring its content."
           },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "tiles",
+              "rows"
+            ],
+            "description": "Render each metric as a rail property row. The default divided tile surface is unchanged.",
+            "default": "tiles"
+          },
           "children": {
             "x-kit": "node"
           },
@@ -24792,7 +24810,7 @@
       "slots": [
         "default"
       ],
-      "description": "Equal compact metric tiles on one surface, with values above labels and source hints.",
+      "description": "Equal compact metric tiles by default, or label/value rows aligned with RecordDrawer properties via layout=rows.",
       "events": []
     },
     "StatusIcon": {
@@ -41375,6 +41393,33 @@
               "value": "$42k",
               "detail": "+8%",
               "valueClassName": "text-success"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stat-group/property-rail-rows",
+      "description": "Muted labels and values share the drawer's property track; null values use the empty tone.",
+      "spec": {
+        "kitVersion": "0.6.1",
+        "schemaVersion": 1,
+        "root": "element-0",
+        "elements": {
+          "element-0": {
+            "type": "StatGroup",
+            "props": {
+              "layout": "rows",
+              "items": [
+                {
+                  "label": "Steps",
+                  "value": 3
+                },
+                {
+                  "label": "Hours",
+                  "value": null
+                }
+              ]
             }
           }
         }

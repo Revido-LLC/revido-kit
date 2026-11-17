@@ -113,6 +113,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
   const inRail = useContext(PropertyRailContext);
   const inGrid = useContext(PropertyGridContext);
   const layout = layoutProp ?? (inheritedControlId ? "field" : "chip");
+  const controlSize = inRail && layout === "field" ? "sm" : size;
   const triggerRef = useRef<HTMLButtonElement>(null);
   const id = useId();
   const controlId = inheritedControlId ?? `${id}-control`;
@@ -187,14 +188,15 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
   );
 
   return (
-    <span data-slot="property-select" data-layout={layout} data-presentation={presentation} style={layout === "field" && inRail && !inheritedControlId && !inGrid ? { gridTemplateColumns: "fit-content(40%) minmax(0, 1fr)" } : undefined} className={layout === "field" && presentation !== "icon" ? cn("min-w-0 items-center gap-2", inRail && !inheritedControlId ? cn("col-span-full grid", inGrid && "grid-cols-subgrid") : "flex") : "contents"}>
+    <span data-slot="property-select" data-layout={layout} data-presentation={presentation} data-empty={selected.length === 0 || undefined} style={layout === "field" && inRail && !inheritedControlId && !inGrid ? { gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" } : undefined} className={layout === "field" && presentation !== "icon" ? cn("min-w-0 items-center gap-2", inRail && !inheritedControlId ? cn("col-span-full grid", inGrid && "grid-cols-subgrid") : "flex") : "contents"}>
       {layout === "field" && presentation !== "icon" && !inheritedControlId ? <label htmlFor={controlId} title={label} data-slot="property-label" className={cn("flex h-control-height-sm min-w-0 shrink-0 items-center gap-1.5 text-xs leading-4 text-foreground-tertiary", inRail ? "max-w-(--size-step-28)" : "w-(--size-step-32)")}><OptionLeadingContent leading={icon ? { kind: "icon", icon } : undefined} /><span className="truncate">{label}</span></label> : null}
       <Tooltip content={tooltip}>
         <Button
           id={controlId}
+          data-empty={selected.length === 0 || undefined}
           ref={triggerRef}
           variant="ghost"
-          size={presentation === "icon" ? "icon-sm" : size === "xs" || size === "compact" ? "sm" : size}
+          size={presentation === "icon" ? "icon-sm" : controlSize === "xs" || controlSize === "compact" ? "sm" : controlSize}
           aria-label={accessibleName}
           title={tooltip}
           aria-haspopup="listbox"
@@ -204,8 +206,9 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
           aria-describedby={isDisabled && disabledReason ? reasonId : undefined}
           onPress={() => { if (!isDisabled) setOpen((open) => !open); }}
           className={cn(
-            controlVariants({ size: size === "xs" ? "sm" : size, variant: variant ?? (layout === "field" || presentation === "icon" ? "ghost" : "default") }),
-            "max-w-full min-w-0 font-normal tabular-nums text-foreground-secondary leading-4 hover:bg-background-hover pressed:bg-background-active",
+            controlVariants({ size: controlSize === "xs" ? "sm" : controlSize, variant: variant ?? (layout === "field" || presentation === "icon" ? "ghost" : "default") }),
+            "max-w-full min-w-0 font-normal tabular-nums leading-4 hover:bg-background-hover pressed:bg-background-active",
+            selected.length === 0 ? "text-foreground-tertiary" : "text-foreground-secondary",
             "aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed",
             presentation === "icon" ? "shrink-0 justify-center gap-0 p-0" : "w-fit justify-start gap-1.5 px-2",
             presentation !== "icon" && layout === "field" && "shrink",
@@ -217,7 +220,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
           {presentation === "icon" ? <PropertyIconValue leading={iconLeading} /> : <span className="flex min-w-0 items-center gap-1.5">
             <OptionItemContent presentation="value" label={display} leading={leading} labelClassName={cn("leading-4", !current && "text-foreground-tertiary")} />
             {selected.length > 1 ? <span aria-hidden data-slot="property-overflow" className="text-2xs text-foreground-tertiary">+{selected.length - 1}</span> : null}
-            <ChevronDown aria-hidden className="size-(--size-step-3) shrink-0 text-foreground-quaternary" />
+            <ChevronDown aria-hidden className={cn("shrink-0 text-foreground-quaternary", inRail && layout === "field" ? "size-(--size-step-3-5)" : controlSize === "lg" ? "size-(--size-step-5)" : controlSize === "md" ? "size-(--size-step-4)" : "size-(--size-step-3)")} />
           </span>}
         </Button>
       </Tooltip>

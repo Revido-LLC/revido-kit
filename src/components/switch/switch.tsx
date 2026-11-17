@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, type ReactNode, type Ref } from "react";
+import { useContext, useState, type ReactNode, type Ref } from "react";
 import { SwitchButton, SwitchField, type SwitchFieldProps, type SwitchRenderProps } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import { controlHeight, type ControlSize } from "../../lib/control-styles";
 import { FieldDescription, splitDataAttributes } from "../field/field";
+import { PropertyRailContext } from "../property/property-field";
 
 /** Classes for a pill track computed from React Aria state; sm fits record rails. */
 export function switchTrackClassName({
@@ -83,7 +84,7 @@ export function Switch({
   ref,
   className,
   children,
-  size = "md",
+  size: sizeProp = "md",
   isSelected: isSelectedProp,
   defaultSelected,
   onChange,
@@ -95,6 +96,8 @@ export function Switch({
   description,
   ...rest
 }: SwitchProps) {
+  const inRail = useContext(PropertyRailContext);
+  const size = inRail ? "sm" : sizeProp;
   const { data, rest: props } = splitDataAttributes(rest);
   const [uncontrolled, setUncontrolled] = useState(defaultSelected ?? defaultChecked ?? false);
   const controlledValue = isSelectedProp ?? checked;

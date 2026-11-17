@@ -3,6 +3,7 @@ import { act, cleanup, createEvent, fireEvent, render, screen } from "@testing-l
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Switch, switchTrackClassName } from "./switch";
+import { PropertyField, PropertyRailContext } from "../property/property-field";
 
 afterEach(cleanup);
 
@@ -20,6 +21,12 @@ function pressLabel(label: HTMLElement) {
 }
 
 describe("Switch", () => {
+  it("occupies a property value cell while the field owns its muted label", () => {
+    const { container } = render(<PropertyRailContext.Provider value><PropertyField label="Public"><Switch aria-label="Public" /></PropertyField></PropertyRailContext.Provider>);
+    expect(container.querySelector('[data-slot="property-field"]')).toHaveAttribute("data-rail", "true");
+    expect(container.querySelector('[data-slot="property-control"] [data-slot="switch"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-slot="property-control"]')).toContainElement(screen.getByRole("switch", { name: "Public" }));
+  });
   it("offers a small labelled switch with a compact track and a usable focus target", () => {
     const onChange = vi.fn();
     const { container, rerender } = render(<Switch size="sm" onChange={onChange}>Billable</Switch>);

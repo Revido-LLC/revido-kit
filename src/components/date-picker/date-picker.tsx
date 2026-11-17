@@ -2,7 +2,7 @@
 
 import { useKitMessages } from "../../providers/kit-messages";
 import { CalendarDays } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { useContext, useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import {
   Button as AriaButton,
   DateField,
@@ -25,6 +25,7 @@ import { useMediaQuery } from "../../lib/use-media-query";
 import { Calendar, RangeCalendar } from "../calendar/calendar";
 import { Button } from "../button/button";
 import { Tooltip } from "../tooltip/tooltip";
+import { PropertyRailContext } from "../property/property-field";
 import {
   FieldHelp,
   FieldLabel,
@@ -68,11 +69,12 @@ const popoverClassName = cn(
   "entering:animate-in entering:fade-in-0 entering:zoom-in-95 exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95 duration-(--duration-base)",
 );
 
-function GhostDateControl({ children, name, isOpen, isDisabled, onOpen, className, suffix, size }: {
+function GhostDateControl({ children, name, isOpen, isDisabled, isEmpty, onOpen, className, suffix, size }: {
   children: ReactNode;
   name?: string;
   isOpen: boolean;
   isDisabled: boolean;
+  isEmpty: boolean;
   onOpen: () => void;
   className?: string;
   suffix?: ReactNode;
@@ -81,7 +83,7 @@ function GhostDateControl({ children, name, isOpen, isDisabled, onOpen, classNam
   const [tooltipOpen, setTooltipOpen] = useState(false);
   const openCalendar = () => { setTooltipOpen(false); onOpen(); };
   return <Group className="flex min-w-0 items-center gap-1">
-    <Tooltip content={children} isOpen={!isOpen && !isDisabled && tooltipOpen} onOpenChange={setTooltipOpen} isDisabled={isOpen || isDisabled}><AriaButton slot={null} aria-label={name} aria-haspopup="dialog" aria-expanded={isOpen} isDisabled={isDisabled}
+    <span data-slot="date-control" data-empty={isEmpty || undefined} className="contents"><Tooltip content={children} isOpen={!isOpen && !isDisabled && tooltipOpen} onOpenChange={setTooltipOpen} isDisabled={isOpen || isDisabled}><AriaButton slot={null} aria-label={name} aria-haspopup="dialog" aria-expanded={isOpen} isDisabled={isDisabled}
       onPress={openCalendar}
       onKeyDown={(event) => {
         if (event.key === "ArrowDown" && !isDisabled) { event.preventDefault(); openCalendar(); }
@@ -90,7 +92,7 @@ function GhostDateControl({ children, name, isOpen, isDisabled, onOpen, classNam
       className={cn(controlVariants({ size, variant: "ghost" }), "inline-flex max-w-full cursor-pointer items-center gap-1.5 pressed:bg-background-active", isOpen && "bg-background-selected hover:bg-background-selected", className)}>
       <span data-slot="date-display" className="min-w-0 truncate text-start">{children}</span>
       <CalendarDays aria-hidden className="shrink-0 text-foreground-tertiary" />
-    </AriaButton></Tooltip>
+    </AriaButton></Tooltip></span>
     {suffix}
   </Group>;
 }
@@ -160,7 +162,7 @@ export function DatePicker<T extends DateValue>({
   ref,
   className,
   controlClassName,
-  size = "md",
+  size: sizeProp = "md",
   displayFormat = "numeric",
   variant = "default",
   emptyLabel: emptyLabelMessageOverride,
@@ -171,6 +173,8 @@ export function DatePicker<T extends DateValue>({
   errorMessage,
   ...props
 }: DatePickerProps<T>) {
+  const inRail = useContext(PropertyRailContext);
+  const size = inRail ? "sm" : sizeProp;
   const portalContainer = useModalPortalContainer();
   const t = useKitMessages();
   const emptyLabel = emptyLabelMessageOverride === undefined ? t("Add date") : emptyLabelMessageOverride;
@@ -183,7 +187,7 @@ export function DatePicker<T extends DateValue>({
           <>
             {variant === "ghost" ? <GhostDateCommit isOpen={state.isOpen} value={state.value} isInvalid={state.isInvalid} onCommit={onCommit} /> : null}
             {label ? <FieldLabel>{label}</FieldLabel> : null}
-            {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} onOpen={() => state.setOpen(true)} className={controlClassName} suffix={suffix} size={size}>
+            {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} isEmpty={state.value == null} onOpen={() => state.setOpen(true)} className={controlClassName} suffix={suffix} size={size}>
               {state.value ? formatDisplayDate(state.value, displayFormat === "numeric" ? "day-month" : displayFormat, locale) : <span className="text-foreground-tertiary">{emptyLabel}</span>}
             </GhostDateControl> : <Group className={cn(fieldControlVariants({ size, variant: variant === "outline" ? "default" : variant }), "w-auto pe-1", controlClassName)}>
               <div className="grid min-w-0">
@@ -245,7 +249,7 @@ export function DateRangePicker<T extends DateValue>({
   ref,
   className,
   controlClassName,
-  size = "md",
+  size: sizeProp = "md",
   displayFormat = "numeric",
   variant = "default",
   emptyLabel: emptyLabelMessageOverride,
@@ -254,6 +258,8 @@ export function DateRangePicker<T extends DateValue>({
   errorMessage,
   ...props
 }: DateRangePickerProps<T>) {
+  const inRail = useContext(PropertyRailContext);
+  const size = inRail ? "sm" : sizeProp;
   const portalContainer = useModalPortalContainer();
   const t = useKitMessages();
   const emptyLabel = emptyLabelMessageOverride === undefined ? t("Add dates") : emptyLabelMessageOverride;
@@ -273,7 +279,7 @@ export function DateRangePicker<T extends DateValue>({
         return (
           <>
             {label ? <FieldLabel>{label}</FieldLabel> : null}
-            {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} onOpen={() => state.setOpen(true)} className={controlClassName} size={size}>
+            {variant === "ghost" ? <GhostDateControl name={props["aria-label"] ?? (typeof label === "string" ? label : undefined)} isOpen={state.isOpen} isDisabled={!!(props.isDisabled || props.isReadOnly)} isEmpty={state.value?.start == null || state.value.end == null} onOpen={() => state.setOpen(true)} className={controlClassName} size={size}>
               {state.value?.start && state.value.end ? <>{formatDisplayDate(state.value.start, displayFormat === "numeric" ? "day-month" : displayFormat, locale)} – {formatDisplayDate(state.value.end, displayFormat === "numeric" ? "day-month" : displayFormat, locale)}</> : <span className="text-foreground-tertiary">{emptyLabel}</span>}
             </GhostDateControl> : <Group className={cn(fieldControlVariants({ size, variant: variant === "outline" ? "default" : variant }), "w-auto pe-1", controlClassName)}>
               <div className="grid min-w-0">

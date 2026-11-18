@@ -71,13 +71,12 @@ test.describe('components browser sidebar',()=>{
 
  test('the rail fills exactly the visible height while the header scrolls away',async({page})=>{
   await page.goto('/components');
+  const box=()=>rail(page).evaluate(element=>{const r=element.getBoundingClientRect();return {top:Math.round(r.top),bottom:Math.round(r.bottom),viewport:innerHeight}});
   for(const y of [0,40,200]){
    await page.evaluate(top=>window.scrollTo(0,top),y);
-   await page.waitForTimeout(150);
-   const box=await rail(page).evaluate(element=>{const r=element.getBoundingClientRect();return {top:Math.round(r.top),bottom:Math.round(r.bottom),viewport:innerHeight}});
-   expect(box.bottom,`bottom at scroll ${y}`).toBeLessThanOrEqual(box.viewport+1);
-   expect(box.bottom,`bottom at scroll ${y}`).toBeGreaterThanOrEqual(box.viewport-1);
-   expect(box.top,`top at scroll ${y}`).toBeLessThanOrEqual(Math.max(0,76-y)+1);
+   // The rail's height follows the header through an animation frame, so wait for it to settle instead of sleeping.
+   await expect.poll(async()=>{const b=await box();return Math.abs(b.bottom-b.viewport)<=1},{message:`bottom at scroll ${y}`,timeout:5000}).toBe(true);
+   expect((await box()).top,`top at scroll ${y}`).toBeLessThanOrEqual(Math.max(0,76-y)+1);
   }
  });
 

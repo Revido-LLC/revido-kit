@@ -1,3 +1,4 @@
+import {existsSync} from 'node:fs';
 import {expect,test,type Locator,type Page} from '@playwright/test';
 import registry from '@revido-llc/kit/registry.json' with {type:'json'};
 import {neighbors,toBrowseComponents} from '../src/features/catalog/browse';
@@ -129,7 +130,11 @@ test.describe('components without a live preview',()=>{
   await expect(block.getByRole('button',{name:'Show live preview'})).toHaveCount(0);
  });
 
+ // Against the production export: 264 pages through `next dev` takes longer than CI allows, and the export is what ships.
+ test.describe('every component page, as shipped',()=>{
+ test.use({baseURL:'http://localhost:3188'});
  test('no component page opens a dialog, takes focus or scrolls by itself',async({context})=>{
+  test.skip(!existsSync(new URL('../out/components/button.html',import.meta.url)),'needs the production export: run pnpm build first');
   test.setTimeout(300000);
   const registry=(await import('@revido-llc/kit/registry.json',{with:{type:'json'}})).default;
   const queue=registry.components.map(item=>item.slug);
@@ -152,5 +157,6 @@ test.describe('components without a live preview',()=>{
    await tab.close();
   }));
   expect(offenders.sort()).toEqual([]);
+ });
  });
 });

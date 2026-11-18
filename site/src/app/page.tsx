@@ -11,6 +11,7 @@ import {StudioSlot, useStudio} from '../features/studio/provider';
 import {BrandGuideDialog} from '../features/brand/brand-guide';
 import {positioning} from '../features/home/positioning';
 import styles from './home.module.css';
+import {RevidoMark} from '../features/brand/revido-mark';
 
 const examples = ['Project dashboard', 'Client portal', 'Task board', 'Settings'];
 const sideItems = [
@@ -98,7 +99,7 @@ export default function Home() {
           </div>
         </div>
       </div></div>
-      <div className="stage-bottom"><span>✳ &nbsp; Built with Revido Kit</span><span>Explore what’s possible &nbsp;<Icon as={ArrowUpRight} size="xs" /></span></div>
+      <div className="stage-bottom"><span className="stage-brand"><RevidoMark size={14} /> Built with Revido Kit</span><span>Explore what’s possible &nbsp;<Icon as={ArrowUpRight} size="xs" /></span></div>
     </div>
   </section>
   <section className="intro"><div><span className="section-number">01 / THE KIT</span><h2>Everything you need<br/><em>to make it yours.</em></h2></div><div><p>Thoughtful foundations for the details that matter. Explore real components, bring ideas together, and build something people love to use.</p><Link href="/components">Browse the kit <Icon as={ArrowUpRight} size="sm" /></Link></div></section>

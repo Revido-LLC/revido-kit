@@ -81,6 +81,17 @@ function GeometryFixture() {
   </main>;
 }
 
+/** Every Button size, spaced so neighbouring hit areas never overlap; one is placed by the caller with `absolute`. */
+const TOUCH_SIZES = ["xs", "sm", "md", "lg", "icon-xs", "icon-sm", "icon", "icon-lg"] as const;
+function TouchFixture() {
+  return <main className="relative flex h-(--size-step-96) flex-col items-start gap-(--size-step-16) bg-background p-(--size-step-8) text-foreground">
+    {TOUCH_SIZES.map((size) => size.startsWith("icon")
+      ? <Button key={size} data-touch={size} size={size} variant="outline" aria-label="Add"><Home /></Button>
+      : <Button key={size} data-touch={size} size={size} variant="outline">Search</Button>)}
+    <Button data-touch="placed" size="sm" variant="outline" className="absolute end-(--size-step-8) top-(--size-step-8)">Placed</Button>
+  </main>;
+}
+
 /** A disclosure placed inside padded content: the container owns the inline padding. */
 function DisclosureFixture() {
   return <main className="flex flex-col gap-8 bg-background p-6 text-foreground">
@@ -130,4 +141,4 @@ function RailFixture() {
     <RecordSection title="After plain" defaultExpanded><p>Main final body</p></RecordSection>
   </RecordDrawer></main>;
 }
-createRoot(document.getElementById("root")!).render(<KitProvider locale={rtl ? "ar" : "en-GB"} motion={false}>{params.has("disclosure") ? <DisclosureFixture /> : params.has("rail") ? <RailFixture /> : params.has("layers") ? <LayersFixture /> : params.has("geometry") ? <GeometryFixture /> : params.has("composer-placement") ? <PlacementFixture /> : <main className="mx-auto max-w-3xl space-y-6 p-4 text-foreground sm:p-8"><div className="text-lg font-medium">Message actions</div><ChatActionsExample /><div className="text-sm font-medium">Inline metadata · direct conversation</div><ChatThread variant="direct" messageIds={["short", "wrapped", "long", "rich", "attachment"]} className="h-80"><ChatDaySeparator>Today</ChatDaySeparator><ChatMessageGroup sender="Jan" direction="in"><ChatBubble messageId="short" sender="Jan" time="17:57" direction="in" text={rtl ? "مرحبا" : "Hi"} /><ChatBubble messageId="wrapped" sender="Jan" time="17:58" direction="in" text={rtl ? "هذا نص طويل للتحقق من التفاف السطر الأخير ومكان الوقت" : "The preview is ready. Can you review the welcome screen with me tomorrow morning?"} status="read" edited /><ChatBubble messageId="long" sender="Jan" time="17:59" direction="in" text={"Superlongunbrokenword".repeat(7)} /><ChatBubble messageId="rich" sender="Jan" time="18:00" direction="in" text="Rich body summary" bodyClassName="[&_p]:m-0"><p>A <strong>rich body</strong> with block composition.</p></ChatBubble><ChatBubble messageId="attachment" sender="Jan" time="18:01" direction="in" text="Here it is" attachments={[{ id: "doc", kind: "document", name: "Brief.pdf", size: "240 KB" }]} /></ChatMessageGroup></ChatThread></main>}</KitProvider>);
+createRoot(document.getElementById("root")!).render(<KitProvider locale={rtl ? "ar" : "en-GB"} motion={false}>{params.has("touch") ? <TouchFixture /> : params.has("disclosure") ? <DisclosureFixture /> : params.has("rail") ? <RailFixture /> : params.has("layers") ? <LayersFixture /> : params.has("geometry") ? <GeometryFixture /> : params.has("composer-placement") ? <PlacementFixture /> : <main className="mx-auto max-w-3xl space-y-6 p-4 text-foreground sm:p-8"><div className="text-lg font-medium">Message actions</div><ChatActionsExample /><div className="text-sm font-medium">Inline metadata · direct conversation</div><ChatThread variant="direct" messageIds={["short", "wrapped", "long", "rich", "attachment"]} className="h-80"><ChatDaySeparator>Today</ChatDaySeparator><ChatMessageGroup sender="Jan" direction="in"><ChatBubble messageId="short" sender="Jan" time="17:57" direction="in" text={rtl ? "مرحبا" : "Hi"} /><ChatBubble messageId="wrapped" sender="Jan" time="17:58" direction="in" text={rtl ? "هذا نص طويل للتحقق من التفاف السطر الأخير ومكان الوقت" : "The preview is ready. Can you review the welcome screen with me tomorrow morning?"} status="read" edited /><ChatBubble messageId="long" sender="Jan" time="17:59" direction="in" text={"Superlongunbrokenword".repeat(7)} /><ChatBubble messageId="rich" sender="Jan" time="18:00" direction="in" text="Rich body summary" bodyClassName="[&_p]:m-0"><p>A <strong>rich body</strong> with block composition.</p></ChatBubble><ChatBubble messageId="attachment" sender="Jan" time="18:01" direction="in" text="Here it is" attachments={[{ id: "doc", kind: "document", name: "Brief.pdf", size: "240 KB" }]} /></ChatMessageGroup></ChatThread></main>}</KitProvider>);

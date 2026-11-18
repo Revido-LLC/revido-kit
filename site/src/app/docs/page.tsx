@@ -29,6 +29,12 @@ export default function Docs() {
       <pre><code>{`import { Button } from "@revido-llc/kit";\n\n<Button onPress={() => saveChanges()}>Save changes</Button>`}</code></pre>
       <p>Use labels for form fields and accessible names for icon-only controls. Each component reference includes its documented keyboard behavior and usage guidance where available.</p>
       <Link href="/components">Browse components <Icon as={ArrowUpRight} size="sm" /></Link>
+      <h2>Use the Kit with AI agents</h2>
+      <p>Every component page has a <strong>Use with AI</strong> menu: copy a ready-made prompt for Claude Code, Cursor, Codex or Lovable, copy the page as Markdown, or open it in Claude, ChatGPT or Cursor. Agents can also read the Kit directly:</p>
+      <ul>
+        <li><Link href="/llms.txt">llms.txt</Link>: the Kit-wide styling rules and an index of every component.</li>
+        <li>Each component as Markdown at <code>/components/&lt;name&gt;.md</code>, with props, keyboard behaviour and every example.</li>
+      </ul>
       <h2>Compose a page</h2>
       <p>The page composer uses Kit components and synthetic sample data. The preview is a front-end starting point; connecting it to a production backend is separate work.</p>
       <Link href="/build">Explore the composer <Icon as={ArrowUpRight} size="sm" /></Link>

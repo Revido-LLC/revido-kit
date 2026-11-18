@@ -37,6 +37,7 @@
 .components-card-link{display:flex;flex-direction:column;gap:2px;font-size:13px}
 .components-card-link span{color:var(--site-muted);font-size:12px}
 .components-card-link::after{content:"";position:absolute;inset:0}
-.thumbnail{position:relative;display:flex;height:148px;overflow:hidden;contain:layout paint;pointer-events:none;background:var(--background-sunken);border-bottom:1px solid var(--border-subtle)}
-.thumbnail-stage{flex:none;width:200%;padding:20px;transform:scale(.5);transform-origin:top left;pointer-events:none}
+.thumbnail{position:relative;display:grid;place-items:center;height:148px;overflow:hidden;contain:layout paint;pointer-events:none;background:var(--background-sunken);border-bottom:1px solid var(--border-subtle)}
+/* The preview keeps its natural size, then shrinks around its centre so it sits in the middle of the frame. */
+.thumbnail-stage{width:max-content;max-width:220%;padding:20px;transform:scale(.62);transform-origin:center;pointer-events:none}
 .thumbnail-fallback{padding:14px;font-size:12px;line-height:1.5;color:var(--site-muted);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}

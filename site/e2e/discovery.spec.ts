@@ -3,7 +3,8 @@ import kitPackage from '@revido-llc/kit/package.json' with { type: 'json' };
 
 test('searches components with an accessible empty state', async ({ page }) => {
   await page.goto('/components');
-  const search = page.getByRole('searchbox', { name: 'Search components' });
+  // The components pages have a sidebar with its own search; scope to it.
+  const search = page.locator('aside[data-slot="sidebar"]').getByRole('searchbox', { name: 'Search components' });
   await search.fill('badge');
   await expect(page.getByRole('link', { name: /badge/i }).first()).toBeVisible();
   await search.fill('not-a-real-component-xyz');
@@ -31,6 +32,13 @@ test('documentation explains setup and prototype scope honestly', async ({ page 
   await expect(page.getByText(/synthetic/i)).toBeVisible();
 });
 
+test('documentation tells AI agents where to read the Kit', async ({ page }) => {
+  await page.goto('/docs');
+  await expect(page.getByRole('heading', { name: 'Use the Kit with AI agents' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'llms.txt' })).toHaveAttribute('href', '/llms.txt');
+  await expect(page.getByText('Use with AI', { exact: false }).first()).toBeVisible();
+});
+
 test('the generation prompt has a visible keyboard focus indicator', async ({ page }) => {
   await page.goto('/');
   const prompt = page.getByRole('textbox', { name: 'What page do you want to build?' });
@@ -46,4 +54,11 @@ test('the generation prompt has a visible keyboard focus indicator', async ({ pa
   // The visible focus indicator lives on the composer box (focus-within), not the borderless field.
   const focused = await box.evaluate(el => getComputedStyle(el).boxShadow);
   expect(focused).not.toBe(idle);
+});
+
+test('the docs eyebrow keeps its small uppercase style', async ({ page }) => {
+  await page.goto('/docs');
+  const eyebrow = page.locator('.document-head > span').first();
+  await expect(eyebrow).toHaveCSS('font-size', '10px');
+  await expect(eyebrow).toHaveCSS('text-transform', 'uppercase');
 });

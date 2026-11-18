@@ -1,9 +1,27 @@
-import {Icon, Link} from '@revido-llc/kit';
-import {ArrowLeft} from 'lucide-react';
 import registry from '@revido-llc/kit/registry.json';
-import { ComponentCatalog } from '../../features/catalog/component-catalog';
+import {groupByCategory, toBrowseComponents} from '../../features/catalog/browse';
+import {ComponentCard} from '../../features/catalog/component-card';
 
 export default function ComponentsPage() {
-  const components = registry.components.map(({ slug, component, category, description }) => ({ slug, component, category, description }));
-  return <main className="document"><Link href="/" className="document-back"><Icon as={ArrowLeft} size="sm" /> Revido Kit</Link><div className="document-head"><span>THE KIT / COMPONENTS</span><h1>Made to fit together.</h1><p>Explore the components and patterns behind Revido Kit.</p></div><ComponentCatalog components={components}/></main>;
+  const components = toBrowseComponents(registry.components);
+  const groups = groupByCategory(components);
+  return (
+    <main className="components-overview">
+      <header className="components-intro">
+        <h1>Components</h1>
+        <p>{components.length} components, each with live examples and code you can copy.</p>
+      </header>
+      {groups.map(group => (
+        <section key={group.category} aria-labelledby={`category-${group.category}`} className="components-category">
+          <div className="components-category-head">
+            <h2 id={`category-${group.category}`}>{group.label}</h2>
+            <span>{group.components.length}</span>
+          </div>
+          <div className="components-grid">
+            {group.components.map(component => <ComponentCard key={component.slug} component={component} />)}
+          </div>
+        </section>
+      ))}
+    </main>
+  );
 }

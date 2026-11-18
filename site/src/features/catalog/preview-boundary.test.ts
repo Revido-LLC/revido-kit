@@ -10,7 +10,13 @@ function Boom():never{throw new Error('boom')}
 // A thumbnail asks the example module for its preview; this one hands back a component that throws while rendering.
 vi.mock('../examples/load-preview',()=>({loadPreview:async()=>({meta:{preview:()=>createElement(Boom)},examples:[]})}));
 
-afterEach(()=>vi.restoreAllMocks());
+// The Kit's provider loads its animation features with a dynamic import and sets state when it lands. On a loaded machine
+// that can happen after the file finishes and jsdom is gone ("window is not defined"), so let it land inside the test.
+afterEach(async()=>{
+ vi.restoreAllMocks();
+ await vi.dynamicImportSettled();
+ await new Promise(resolve=>setTimeout(resolve,0));
+});
 
 describe('PreviewBoundary',()=>{
  it('shows its fallback and keeps the rest of the page when a preview throws while rendering',()=>{

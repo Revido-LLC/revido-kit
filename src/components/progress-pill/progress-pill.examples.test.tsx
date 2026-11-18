@@ -9,7 +9,7 @@ afterEach(cleanup);
 describe("ProgressPill preview", () => {
   it("renders one compact sample inside the overview card", () => {
     expect(meta.preview).toBeTypeOf("function");
-    const { container } = render(<div className="w-80 p-4">{meta.preview!()}</div>);
+    const { container } = render(<div className="w-(--size-step-80) p-4">{meta.preview!()}</div>);
     expect(screen.getByRole("progressbar", { name: "Progress" })).toHaveAttribute("aria-valuenow", "42");
     expect(container.querySelectorAll('[data-slot="progress-pill"]')).toHaveLength(1);
     expect(container.querySelector("table, [role=table], .flex-wrap, .overflow-x-auto, .overflow-x-scroll")).not.toBeInTheDocument();

@@ -7,7 +7,7 @@
 - Import: `import { TopProgressBar } from "@revido-llc/kit";`
 - Live docs: /design/components/top-progress-bar
 
-A 2px primary bar pinned to the top of the viewport for page-level loading
+A 2px primary bar for page-level loading. Its parent places it at the viewport top
 (navigations, route data). Appears only after `delay`, trickles toward 90%
 while `active`, then completes and fades. Reduced motion: a static bar, no
 trickle.
@@ -25,14 +25,18 @@ button work (use Button `loading`).
 - Loading inside a region — use Skeleton.
 - Button work — use Button `loading`.
 
+## Keyboard
+
+- The progress bar adds no keyboard action; progress is exposed to assistive technology.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `active` (required) | `boolean` |  | True while work (usually a navigation) is in progress. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `delay` | `number` | `120` | Wait this long (ms) before showing, so fast work shows nothing. Default 120. |
-| `label` | `string` | `"Loading"` | Accessible name. Default "Loading". |
+| `label` | `string` |  | Accessible name. Default "Loading". |
 
 ## Examples
 
@@ -41,7 +45,7 @@ button work (use Button `loading`).
 The bar runs along the top of this preview (in an app it pins to the top of the viewport). Fast work (< 120ms) shows nothing.
 
 ```tsx
-<TopProgressBar active={isNavigating} />
+<div className="fixed inset-x-0 top-0 z-toast"><TopProgressBar active={isNavigating} /></div>
 // Next.js root layout:
 <NextTopProgressBar />
 ```
@@ -56,7 +60,7 @@ Static component anatomy; bind events in the consuming app.
 
 ## Tokens
 
-- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--duration-slow` — Large surfaces when not spring-animated. (260ms)
 - `z-toast`
 
@@ -88,11 +92,11 @@ Static component anatomy; bind events in the consuming app.
     },
     "label": {
       "type": "string",
-      "description": "Accessible name. Default \"Loading\".",
-      "default": "Loading"
+      "description": "Accessible name. Default \"Loading\"."
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

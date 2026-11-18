@@ -7,7 +7,7 @@ import { defineExamples } from "../../lib/examples";
 import { Button } from "./button";
 import { HoldToConfirmButton } from "./hold-to-confirm-button";
 
-const VARIANTS = ["primary", "secondary", "outline", "ghost", "danger", "link"] as const;
+const VARIANTS = ["primary", "secondary", "outline", "ghost", "quiet", "danger", "link"] as const;
 const SIZES = ["xs", "sm", "md", "lg"] as const;
 const ICON_POSITIONS = ["none", "leading", "trailing", "only"] as const;
 /** Text size → the square icon-only size of the same height. */
@@ -30,7 +30,7 @@ export const { meta, examples } = defineExamples(
     component: "Button",
     category: "actions",
     status: "stable",
-    description: "Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent.",
+    description: "Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
     whenToUse: [
       "The main action of a view or dialog (one primary per area).",
       "Secondary actions next to a primary one (secondary, outline or ghost).",
@@ -112,6 +112,7 @@ export const { meta, examples } = defineExamples(
 <Button variant="secondary">Cancel</Button>
 <Button variant="outline">Export</Button>
 <Button variant="ghost">More</Button>
+<Button variant="quiet">Edit</Button>
 <Button variant="danger">Delete</Button>
 <Button variant="link">Learn more</Button>`,
     },
@@ -212,6 +213,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "States",
+      description: "Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).",
       render: () => (
         <ExampleMatrix label="Button states" rows={["Loading", "Disabled", "Navigation"] as const} columns={["Action"] as const}
           renderCell={(state) => state === "Loading" ? <Button loading>Saving</Button> : state === "Disabled" ? <Button disabled>Disabled</Button> : <Button href="/design">As link</Button>} />

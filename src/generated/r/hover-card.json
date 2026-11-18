@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-card",
+  "type": "registry:ui",
+  "title": "HoverCard",
+  "description": "A non-modal, hoverable rich preview beside a trigger.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "popover",
+    "record-preview",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "components/hover-card.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/hover-card\nimport { HoverCard, RecordPreview } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <HoverCard trigger={<a href={href}>@Performance Optimization</a>} mention loaded={loaded}><RecordPreview summary={summary} /></HoverCard>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "beta",
+    "docs": "/design/components/hover-card",
+    "import": "import { HoverCard } from \"@revido-llc/kit\";"
+  }
+}

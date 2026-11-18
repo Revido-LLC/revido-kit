@@ -1,13 +1,14 @@
 # RecordDrawer
 
-> Non-modal record inspector. Control isOpen/onOpenChange; provide recordType, title and body children. propertyBar, comments, rail and footer are optional content slots.
+> Non-modal record inspector. Control isOpen/onOpenChange; provide recordType and title. The drawer owns one rail label track, section widths, dividers and compact rows.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { RecordDrawer, RecordPropertyBarEnd, RecordSection, RecordDecisionBar, RecordFooter, RecordCommentStream, CommentVisibilityBadge, usePendingEdits, useRecordPendingEdits } from "@revido-llc/kit";`
 - Live docs: /design/components/record-drawer
 
-Non-modal record layout on Peek. Header: breadcrumb + title across both columns.
+Non-modal record layout on Peek. Without identity the title shares the toolbar;
+with a breadcrumb or record ID it occupies a separate row above the content.
 Below 44rem the main column precedes the rail. Wider containers align their
 tops and scroll independently; propertyBar belongs inside the main column.
 Never repeat the ID (breadcrumb owns it) or any property shown in the properties bar.
@@ -16,7 +17,10 @@ Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
 ## When to use
 
 - Description and content sections precede comments; the comment stream precedes its composer. Supply recordId to copy a link beside the current breadcrumb with toast feedback.
+- Without breadcrumb or recordId, the title shares the toolbar with Expand and Close. A string title truncates; a custom title can supply its own icon and name.
 - Property chips and progress wrap inline at the main column’s top. The canvas rail starts on that same line and scrolls independently.
+- Place RecordSection directly or through a wrapper or Fragment. Drawer placement is inferred, and nested RecordSection is the one indented level. The drawer owns section edges and dividers.
+- Use PropertyField isEmpty for app-supplied empty date or credential triggers, PropertyValue isEmpty for read-only placeholders, and StatGroup layout=rows for metrics. A Switch inside PropertyField uses the same label track.
 - Inspect and edit a work item while keeping the list or board usable.
 - Use mode=create for a new record and supply its title editor and footer action; register pending edits so navigation waits for saves.
 
@@ -38,28 +42,28 @@ Put unique metadata in propertyBar or rail. Use Sheet for unrelated modal forms.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode` |  |  |
-| `isOpen` (required) | `boolean` |  |  |
-| `onOpenChange` (required) | `(open: boolean) => void` |  |  |
-| `recordType` (required) | `string` |  |  |
-| `title` (required) | `ReactNode` |  |  |
-| `actions` | `RecordAction[]` |  |  |
-| `aria-label` | `string` |  |  |
-| `banner` | `ReactNode` |  |  |
+| `children` (required) | `ReactNode` |  | Content rendered inside the record drawer; provide it when composing its body or slots. |
+| `isOpen` (required) | `boolean` |  | Controlled open for the record drawer; provide it when the application owns this state. |
+| `onOpenChange` (required) | `(open: boolean) => void` |  | Receive open changes from the record drawer; use it to synchronize controlled state. |
+| `recordType` (required) | `string` |  | Human-readable record type shown in the header and announcements; set it for the opened record. |
+| `title` (required) | `ReactNode` |  | Record title shown in the drawer header; set it for every opened record. |
+| `actions` | `RecordAction[]` |  | Header actions for this record; provide them when users can operate on the open record. |
+| `aria-label` | `string` |  | Accessible name for the record drawer; provide it when the control needs a clear label. |
+| `banner` | `ReactNode` |  | Optional full-width status or warning above the record content; use it for record-level context. |
 | `breadcrumb` | `ReactNode` |  | Parent trail ending in the record ID. The breadcrumb owns identity. |
 | `comments` | `ReactNode` |  | Chronological activity after the content sections; the composer follows the newest entry. |
 | `embedded` | `boolean` | `false` | Render inside an existing overlay; the host owns focus, scrolling and keyboard events. |
-| `expanded` | `boolean` |  |  |
-| `footer` | `ReactNode` |  |  |
-| `mode` | `"view" \| "create"` | `"view"` |  |
-| `navigation` | `RecordNavigation` |  |  |
-| `onBack` | `(() => void)` |  |  |
+| `expanded` | `boolean` |  | Whether record drawer uses its expanded layout; set it from the owning expansion state. |
+| `footer` | `ReactNode` |  | Actions or summary below the record content; use it when the drawer needs a persistent footer. |
+| `mode` | `"view" \| "create"` | `"view"` | View or create mode of record drawer; set it to match the record workflow. |
+| `navigation` | `RecordNavigation` |  | Previous and next record controls; provide them when the drawer sits in a result set. |
+| `onBack` | `(() => void)` |  | Handle back from the record drawer; provide it when the application needs to respond to that interaction. |
 | `onExitComplete` | `(() => void)` |  | Forwarded to Peek — keep the drawer mounted until this fires so close can slide out. |
-| `onExpandedChange` | `((expanded: boolean) => void)` |  |  |
+| `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the record drawer; use it to synchronize controlled state. |
 | `propertyBar` | `ReactNode` |  | Compact, wrapping chips at the top of the main column; progress stays inline. |
 | `rail` | `ReactNode` |  | Independently scrolling canvas rail aligned with the main column below the header. |
 | `recordId` | `{ label: string; copyValue: string; }` |  | Current breadcrumb identity and link. Relative links resolve in the browser; feedback names the display ID. |
-| `size` | `"record" \| "md" \| "sm"` | `"record"` |  |
+| `size` | `"record" \| "md" \| "sm"` | `"record"` | Control size for the record drawer; choose a compact size in dense layouts or a larger size for touch targets. |
 
 ## Examples
 
@@ -73,9 +77,27 @@ Property bar, description and content sections, then one chronological comment a
 </RecordDrawer>
 ```
 
+### Aligned rail contract
+
+Sections, a nested subsection, empty values, date and switch rows, and stat rows share one drawer-owned rail.
+
+```tsx
+<RecordDrawer rail={<>
+  <RecordSection title="Properties"><PropertyGrid>
+    <PropertyField label="Owner"><PropertySelect label="Owner" value={owner} onChange={setOwner} options={people} placeholder="Unassigned" /></PropertyField>
+    <PropertyField label="Milestone"><PropertyValue isEmpty>No milestone</PropertyValue></PropertyField>
+    <PropertyField label="Dates"><DatePicker aria-label="Dates" variant="ghost" /></PropertyField>
+    <PropertyField label="Public"><Switch aria-label="Public" isSelected={isPublic} onChange={setPublic} /></PropertyField>
+  </PropertyGrid></RecordSection>
+  <RecordSection title="Tracking"><StatGroup layout="rows" items={stats} />
+    <RecordSection title="Review">{review}</RecordSection>
+  </RecordSection>
+</>} {...recordProps}>{content}</RecordDrawer>
+```
+
 ### Create a feature
 
-The title receives focus. A clear footer explains when creation becomes available.
+The title receives focus. The footer places its reason beside the actions at wider widths and above them on narrow screens.
 
 ```tsx
 <RecordDrawer isOpen={open} onOpenChange={setOpen} mode="create" recordType="feature" title={<EditableTitle mode="input" value={title} onChange={setTitle} />} footer={<RecordFooter primary={{ label: "Create feature", onPress: create, isDisabled: !title.trim(), disabledReason: "Give the feature a title." }} cancel={{ onPress: close }} />}>{description}</RecordDrawer>
@@ -83,7 +105,7 @@ The title receives focus. A clear footer explains when creation becomes availabl
 
 ### Compact peek
 
-Rail groups stack beneath the main column; the title keeps two lines instead of truncating early.
+Rail groups stack beneath the main column; with a breadcrumb, the title keeps two lines instead of truncating early.
 
 ```tsx
 <RecordDrawer size="sm" isOpen={open} onOpenChange={setOpen} recordType="feature" title={title} rail={rail}>{description}</RecordDrawer>
@@ -162,7 +184,8 @@ A title value; bind changes in the consuming app.
   "type": "object",
   "properties": {
     "isOpen": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Controlled open for the record drawer; provide it when the application owns this state."
     },
     "embedded": {
       "type": "boolean",
@@ -170,7 +193,8 @@ A title value; bind changes in the consuming app.
       "default": false
     },
     "recordType": {
-      "type": "string"
+      "type": "string",
+      "description": "Human-readable record type shown in the header and announcements; set it for the opened record."
     },
     "size": {
       "type": "string",
@@ -179,6 +203,7 @@ A title value; bind changes in the consuming app.
         "md",
         "sm"
       ],
+      "description": "Control size for the record drawer; choose a compact size in dense layouts or a larger size for touch targets.",
       "default": "record"
     },
     "mode": {
@@ -187,6 +212,7 @@ A title value; bind changes in the consuming app.
         "view",
         "create"
       ],
+      "description": "View or create mode of record drawer; set it to match the record workflow.",
       "default": "view"
     },
     "breadcrumb": {
@@ -211,7 +237,8 @@ A title value; bind changes in the consuming app.
       "description": "Current breadcrumb identity and link. Relative links resolve in the browser; feedback names the display ID."
     },
     "title": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Record title shown in the drawer header; set it for every opened record."
     },
     "actions": {
       "type": "array",
@@ -245,6 +272,14 @@ A title value; bind changes in the consuming app.
           },
           "isHidden": {
             "type": "boolean"
+          },
+          "placement": {
+            "type": "string",
+            "enum": [
+              "header",
+              "menu"
+            ],
+            "description": "`menu` keeps a secondary action in ⋯ at every width. By default the first two actions show as icons."
           }
         },
         "required": [
@@ -253,7 +288,8 @@ A title value; bind changes in the consuming app.
           "icon"
         ],
         "additionalProperties": false
-      }
+      },
+      "description": "Header actions for this record; provide them when users can operate on the open record."
     },
     "navigation": {
       "type": "object",
@@ -269,13 +305,16 @@ A title value; bind changes in the consuming app.
         "index",
         "total"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "Previous and next record controls; provide them when the drawer sits in a result set."
     },
     "expanded": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Whether record drawer uses its expanded layout; set it from the owning expansion state."
     },
     "banner": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Optional full-width status or warning above the record content; use it for record-level context."
     },
     "propertyBar": {
       "x-kit": "node",
@@ -286,14 +325,16 @@ A title value; bind changes in the consuming app.
       "description": "Chronological activity after the content sections; the composer follows the newest entry."
     },
     "children": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Content rendered inside the record drawer; provide it when composing its body or slots."
     },
     "rail": {
       "x-kit": "node",
       "description": "Independently scrolling canvas rail aligned with the main column below the header."
     },
     "footer": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Actions or summary below the record content; use it when the drawer needs a persistent footer."
     }
   },
   "additionalProperties": false,

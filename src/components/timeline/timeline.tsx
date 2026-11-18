@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { Bot, Circle, type LucideIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useLocale } from "react-aria";
@@ -67,10 +69,14 @@ function previousDayKey(key: string) {
 }
 
 /** Shared activity row for Timeline and interleaved RecordCommentStream events; use as="div" outside a list. */
-export function TimelineItem({ event, as: Element = "li", now = new Date(), density = "compact", timeZone, timeFormat = "relative", timeUnavailableLabel = "Time unavailable" }: {
+export function TimelineItem({ event, as: Element = "li", now = new Date(), density = "compact", timeZone, timeFormat = "relative", timeUnavailableLabel: timeUnavailableLabelMessageOverride }: {
+  /** Timeline event rendered by timeline item; provide it when showing activity history. */
   event: TimelineEvent;
+  /** Element type rendered by timeline item; choose it when semantic HTML needs a different tag. */
   as?: "li" | "div";
+  /** Reference time used by timeline item for relative labels; provide it for deterministic rendering or tests. */
   now?: Date;
+  /** Row spacing for the timeline item; use compact in dense lists and default or comfortable where space allows. */
   density?: "default" | "compact";
   /** IANA zone for the absolute and time-of-day text. @default the browser zone @throws RangeError for an unknown zone: there is no silent fallback. */
   timeZone?: string;
@@ -79,6 +85,8 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
   /** Shown instead of the time when `createdAt` is not a valid date. Pass a translation for non-English UIs. @default "Time unavailable" */
   timeUnavailableLabel?: string;
 }) {
+  const t = useKitMessages();
+  const timeUnavailableLabel = timeUnavailableLabelMessageOverride === undefined ? t("Time unavailable") : timeUnavailableLabelMessageOverride;
   const { locale } = useLocale();
   const tone = event.tone ?? "default";
   const leading = event.leading;
@@ -86,31 +94,36 @@ export function TimelineItem({ event, as: Element = "li", now = new Date(), dens
   const validDate = !Number.isNaN(date.getTime());
   const absolute = validDate ? cachedDateTimeFormat(locale, { timeZone, dateStyle: "medium", timeStyle: "short" }).format(date) : timeUnavailableLabel;
   const shownTime = validDate ? (timeFormat === "time" ? cachedDateTimeFormat(locale, { timeZone, timeStyle: "short" }).format(date) : relativeTime(date, now, locale)) : absolute;
-  return <Element role={Element === "li" ? "listitem" : undefined} data-slot="timeline-item" data-tone={tone} className={cn("relative flex min-w-0 gap-2 border-l pl-3 text-body", density === "compact" ? "py-2" : "py-3", tone === "warning" ? "border-warning/25" : tone === "danger" ? "border-destructive/25" : "border-border-subtle")}>
-    <span data-slot="timeline-marker" className={cn("mt-0.5 inline-flex size-4 shrink-0 items-center justify-center", tone === "warning" ? "text-warning" : tone === "danger" ? "text-destructive" : "text-foreground-tertiary")}>
-      {leading?.kind === "avatar" ? <Avatar name={leading.name} src={leading.src} size="xs" className="size-4" /> : leading?.kind === "status" ? <StatusIcon category={leading.category} className="size-4 text-current" /> : <Icon as={leading?.kind === "bot" ? Bot : leading?.kind === "icon" ? leading.icon : Circle} className="text-current" />}
+  return <Element role={Element === "li" ? "listitem" : undefined} data-slot="timeline-item" data-tone={tone} className={cn("relative flex min-w-0 gap-2 border-s ps-3 text-body", density === "compact" ? "py-2" : "py-3", tone === "warning" ? "border-warning/25" : tone === "danger" ? "border-destructive/25" : "border-border-subtle")}>
+    <span data-slot="timeline-marker" className={cn("inline-flex h-[1lh] w-(--size-step-4) shrink-0 items-center justify-center", tone === "warning" ? "text-warning" : tone === "danger" ? "text-destructive" : "text-foreground-tertiary")}>
+      {leading?.kind === "avatar" ? <Avatar name={leading.name} src={leading.src} size="xs" className="size-(--size-step-4)" /> : leading?.kind === "status" ? <StatusIcon category={leading.category} className="size-(--size-step-4) text-current" /> : <Icon as={leading?.kind === "bot" ? Bot : leading?.kind === "icon" ? leading.icon : Circle} className="text-current" />}
     </span>
-    <div className="min-w-0 flex-1 space-y-0.5">
+    <div className="min-w-0 flex-1 flex flex-col gap-0.5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1 text-foreground">{event.actor ? <><span className="font-medium">{event.actor}</span>{" "}</> : null}{event.action}</div>
         {event.trailing != null && event.trailing !== false ? <span data-slot="timeline-trailing" className="shrink-0 whitespace-nowrap tabular-nums text-body text-foreground">{event.trailing}</span> : null}
       </div>
-      {event.details ? <div data-slot="timeline-details" className="space-y-1 text-xs text-foreground-secondary">{event.details}</div> : null}
+      {event.details ? <div data-slot="timeline-details" className="flex flex-col gap-1 text-xs text-foreground-secondary">{event.details}</div> : null}
       {validDate ? <Tooltip content={absolute}><Button variant="link" size="xs" className="h-auto p-0 font-normal text-foreground-tertiary"><time dateTime={event.createdAt} title={absolute} className="inline-block rounded-control text-xs text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{shownTime}</time></Button></Tooltip> : <span className="text-xs text-foreground-tertiary">{absolute}</span>}
     </div>
   </Element>;
 }
 
 /** A compact activity list grouped by day. Use for event history; editable conversations belong in RecordCommentStream. */
-export function Timeline({ items, now = new Date(), limit = 5, density = "compact", timeZone, timeFormat = "relative", "aria-label": label = "Activity", earlierLabel = "Earlier", showMoreLabel = (hidden) => `Show ${hidden} more`, showLessLabel = "Show less", timeUnavailableLabel, className }: {
+export function Timeline({ items, now = new Date(), limit = 5, density = "compact", timeZone, timeFormat = "relative", "aria-label": labelMessageOverride, earlierLabel: earlierLabelMessageOverride, showMoreLabel = (hidden) => `Show ${hidden} more`, showLessLabel: showLessLabelMessageOverride, timeUnavailableLabel, className }: {
+  /** Items rendered by the timeline; provide them when configuring its content. */
   items: readonly TimelineEvent[];
+  /** Reference time used by timeline for relative labels; provide it for deterministic rendering or tests. */
   now?: Date;
+  /** Maximum events shown by timeline; set it when older activity should be collapsed. */
   limit?: number;
+  /** Row spacing for the timeline; use compact in dense lists and default or comfortable where space allows. */
   density?: "default" | "compact";
   /** IANA zone for day groups, "Today"/"Yesterday" (named in the Kit locale) and absolute times. @default the browser zone @throws RangeError for an unknown zone: there is no silent fallback. */
   timeZone?: string;
   /** "relative" ("3 hours ago") or "time" (time of day; the day heading already carries the date, for histories reviewed after the fact). @default "relative" */
   timeFormat?: "relative" | "time";
+  /** Accessible name for the timeline; provide it when the control needs a clear label. */
   "aria-label"?: string;
   /** Heading of the group for events whose `createdAt` is not a valid date. Pass a translation for non-English UIs. @default "Earlier" */
   earlierLabel?: string;
@@ -122,6 +135,10 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
   timeUnavailableLabel?: string;
   className?: string;
 }) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Activity") : labelMessageOverride;
+  const earlierLabel = earlierLabelMessageOverride === undefined ? t("Earlier") : earlierLabelMessageOverride;
+  const showLessLabel = showLessLabelMessageOverride === undefined ? t("Show less") : showLessLabelMessageOverride;
   const { locale } = useLocale();
   const [expanded, setExpanded] = useState(false);
   const shown = expanded ? items : items.slice(0, limit);
@@ -138,9 +155,9 @@ export function Timeline({ items, now = new Date(), limit = 5, density = "compac
     const last = groups.at(-1);
     if (last?.key === key) last.events.push(event); else groups.push({ key, title, events: [event] });
   }
-  return <div role="list" data-slot="timeline" aria-label={label} className={cn("min-w-0 space-y-3", className)}>
+  return <div role="list" data-slot="timeline" aria-label={label} className={cn("min-w-0 flex flex-col gap-3", className)}>
     {groups.map((group, index) => <section role="group" key={`${group.key}:${index}`} aria-label={group.title}>
-      <h4 className="mb-1 text-xs font-medium text-foreground-tertiary">{group.title}</h4>
+      <h4 className=" text-xs font-medium text-foreground-tertiary">{group.title}</h4>
       <ol role="presentation">{group.events.map((event) => <TimelineItem key={event.id} event={event} now={now} density={density} timeZone={timeZone} timeFormat={timeFormat} timeUnavailableLabel={timeUnavailableLabel} />)}</ol>
     </section>)}
     {hidden > 0 ? <Button variant="ghost" size="xs" aria-expanded={expanded} onPress={() => setExpanded(!expanded)}>{expanded ? showLessLabel : showMoreLabel(hidden)}</Button> : null}

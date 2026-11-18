@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slot",
+  "type": "registry:ui",
+  "title": "Slot",
+  "description": "Merges props into its single child for Kit asChild compositions.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "button",
+    "link"
+  ],
+  "files": [
+    {
+      "path": "components/slot.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/slot\nimport { Slot, Button } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Slot><Button>Open</Button></Slot>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "layout",
+    "status": "stable",
+    "docs": "/design/components/slot",
+    "import": "import { Slot } from \"@revido-llc/kit\";"
+  }
+}

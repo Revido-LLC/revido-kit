@@ -27,15 +27,17 @@
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` (required) | `BreadcrumbItem[]` |  |  |
+| `items` (required) | `BreadcrumbItem[]` |  | Items rendered by the breadcrumbs; provide them when configuring its content. |
 | `aria-label` | `string` |  | Accessible name of the navigation landmark. Default "Breadcrumbs". |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `endsAtCurrent` | `boolean` | `true` | The last item is the current page (default). Pass false when the trail holds only ancestors and the page renders its own title (PageBar): every item stays a link and a chevron follows the last one. |
 | `maxItems` | `number` | `4` | Most items shown before the middle collapses into a "…" menu. Default 4: with more, it shows the first item, "…", and the last two. |
 
 ## Examples
 
 ### Short trail
+
+Shows short trail with Breadcrumbs. Use it for the 44px page top bar of nested pages (client → project → task).
 
 ```tsx
 <Breadcrumbs
@@ -69,7 +71,7 @@ Open a parent in the current drawer through onAction, without changing the route
 
 ## Tokens
 
-- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `--foreground-quaternary` — Disabled text, placeholders and decorative icons. Not for information that must be read. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
 
@@ -115,7 +117,8 @@ Open a parent in the current drawer through onAction, without changing the route
           "label"
         ],
         "additionalProperties": false
-      }
+      },
+      "description": "Items rendered by the breadcrumbs; provide them when configuring its content."
     },
     "maxItems": {
       "type": "number",
@@ -128,7 +131,8 @@ Open a parent in the current drawer through onAction, without changing the route
       "default": true
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -146,7 +150,7 @@ Open a parent in the current drawer through onAction, without changing the route
 
 ## Candidates
 
-- `breadcrumbs/short-trail` — Short trail
+- `breadcrumbs/short-trail` — Shows short trail with Breadcrumbs. Use it for the 44px page top bar of nested pages (client → project → task).
 
 ## Unsupported props
 

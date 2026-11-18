@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-indicator",
+  "type": "registry:ui",
+  "title": "CheckboxIndicator",
+  "description": "Check / dash glyph for a checkbox box — used by DataTable selection slots.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "switch",
+    "radio-group"
+  ],
+  "files": [
+    {
+      "path": "components/checkbox-indicator.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/checkbox-indicator\nimport { CheckboxIndicator } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <CheckboxIndicator isSelected isIndeterminate={false} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/checkbox-indicator",
+    "import": "import { CheckboxIndicator } from \"@revido-llc/kit\";"
+  }
+}

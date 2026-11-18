@@ -22,13 +22,14 @@ export const { meta, examples } = defineExamples(
       disabled: { type: "boolean", default: false },
     },
     playground: ({ value, step, showValue, disabled }) => (
-      <Slider className="w-72" label="Zoom" defaultValue={value} step={step} showValue={showValue} isDisabled={disabled} />
+      <Slider className="w-(--size-step-72)" label="Zoom" defaultValue={value} step={step} showValue={showValue} isDisabled={disabled} />
     ),
   },
   [
     {
       name: "Single value",
-      render: () => <Slider className="w-72" label="Confidence" showValue defaultValue={60} />,
+      description: "Shows single value with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).",
+      render: () => <Slider className="w-(--size-step-72)" label="Confidence" showValue defaultValue={60} />,
       code: `<Slider label="Confidence" showValue value={value} onChange={setValue} />`,
     },
     {
@@ -36,7 +37,7 @@ export const { meta, examples } = defineExamples(
       description: "Pass an array for one thumb per entry.",
       render: () => (
         <Slider
-          className="w-72"
+          className="w-(--size-step-72)"
           label="Budget"
           showValue
           defaultValue={[2000, 8000]}
@@ -51,7 +52,8 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Disabled",
-      render: () => <Slider className="w-72" aria-label="Level" defaultValue={30} isDisabled />,
+      description: "Shows disabled with Slider. Use it for approximate values where position matters more than the exact number (zoom, thresholds, filter ranges).",
+      render: () => <Slider className="w-(--size-step-72)" aria-label="Level" defaultValue={30} isDisabled />,
       code: `<Slider aria-label="Level" defaultValue={30} isDisabled />`,
     },
   ],

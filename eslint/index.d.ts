@@ -1,6 +1,8 @@
 import type { Linter } from "eslint";
 export { VARIANT, PALETTE, COLOR_UTILS, SIZE_UTILS, DEFAULT_DOCS, restrictions, withoutScales, designRestrictions, designRestrictionsWithoutScales, SYNTAX_RULES, type DesignRestriction, type SyntaxRule, type SyntaxRuleKind } from "./restrictions.js";
 
+export { classifyClass, findRestyle, COMPONENT_ALLOWANCES, RESTYLE_HINTS, DEFAULT_KIT_SOURCES, type RestyleGroup } from "./restyle.js";
+
 export interface KitEslintOptions {
   files?: string[];
   ignores?: string[];
@@ -9,6 +11,16 @@ export interface KitEslintOptions {
   uiImportHint?: string;
   /** Where fix instructions point for token docs. */
   docsHint?: string;
+  /** Severity of no-kit-restyle (default "warn"); "off" does not disable strictRestyle components. */
+  restyle?: "warn" | "error" | "off";
+  /**
+   * Kit components held to the strict restyle contract (`revido-kit/no-kit-restyle-strict`); always "error", even when
+   * restyle is "off". When you add a component to `strictRestyle`, rename its disable comments to
+   * `revido-kit/no-kit-restyle-strict`.
+   */
+  strictRestyle?: string[];
+  /** Extra import sources whose components count as Kit components (for re-export shims). An entry ending in `*` is a prefix match, e.g. `"@/components/ui/*"`. */
+  kitImportSources?: string[];
 }
 
 export type KitEslintBlock = Linter.Config & {

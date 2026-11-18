@@ -9,6 +9,7 @@ export const { meta, examples } = defineExamples(
   {
     preview: () => <Label isRequired>Email</Label>,
     component: "Label",
+    keyboard: ["The text label adds no focus stop; Tab reaches any associated control."],
     category: "forms",
     status: "stable",
     description: "Field label: 12px medium text, wired automatically inside React Aria fields.",
@@ -31,7 +32,7 @@ export const { meta, examples } = defineExamples(
       description:
         "`isRequired` appends a destructive `*`. It is visual only: also set `isRequired` on the control for `aria-required` and validation. TextField, Select and the other Kit fields show the marker automatically.",
       render: () => (
-        <div className="flex w-64 flex-col gap-4">
+        <div className="flex w-(--size-step-64) flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="example-required-email" isRequired>
               Email
@@ -48,10 +49,25 @@ export const { meta, examples } = defineExamples(
 <TextField label="Company" isRequired />`,
     },
     {
+      name: "Tone and size",
+      description:
+        "`tone=\"muted\"` is tertiary text (the same colour apps used to get from `text-muted-foreground`); `size=\"md\"` is body size. Use these instead of `className` overrides.",
+      render: () => (
+        <div className="flex flex-col gap-3">
+          <Label>Default label</Label>
+          <Label tone="muted">Muted label</Label>
+          <Label size="md">Body-size label</Label>
+        </div>
+      ),
+      code: `<Label>Default label</Label>
+<Label tone="muted">Muted label</Label>
+<Label size="md">Body-size label</Label>`,
+    },
+    {
       name: "With an input",
       description: "Bare Input + Label pair, linked with `htmlFor`/`id`.",
       render: () => (
-        <div className="flex w-64 flex-col gap-1.5">
+        <div className="flex w-(--size-step-64) flex-col gap-1.5">
           <Label htmlFor="example-email">Email</Label>
           <Input id="example-email" type="email" placeholder="name@company.com" />
         </div>

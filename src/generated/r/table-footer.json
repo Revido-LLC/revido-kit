@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-footer",
+  "type": "registry:ui",
+  "title": "TableFooter",
+  "description": "TableFooter is a part of Table.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "data-table",
+    "data-grid"
+  ],
+  "files": [
+    {
+      "path": "components/table-footer.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/table-footer\nimport { TableFooter, Table, TableRow, TableCell } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Table><TableFooter><TableRow><TableCell>12 results</TableCell></TableRow></TableFooter></Table>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/table-footer",
+    "import": "import { TableFooter } from \"@revido-llc/kit\";"
+  }
+}

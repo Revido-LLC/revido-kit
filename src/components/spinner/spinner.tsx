@@ -1,4 +1,6 @@
-import type { HTMLAttributes } from "react";
+
+
+import { useKitMessages } from "../../providers/kit-messages";import type { HTMLAttributes } from "react";
 import { cn } from "../../lib/cn";
 
 export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
@@ -8,13 +10,15 @@ export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
   label?: string;
 }
 
-const SIZES = { sm: "size-3.5", md: "size-4", lg: "size-6" } as const;
+const SIZES = { sm: "size-(--size-step-3-5)", md: "size-(--size-step-4)", lg: "size-(--size-step-6)" } as const;
 
 /**
  * Indeterminate activity indicator. Use inside buttons and tiny inline waits;
  * page and panel loading uses Skeleton (layout-shaped placeholders) instead.
  */
-export function Spinner({ size = "md", label = "Loading", className, ...props }: SpinnerProps) {
+export function Spinner({ size = "md", label: labelMessageOverride, className, ...props }: SpinnerProps) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Loading") : labelMessageOverride;
   return (
     <span
       role={label ? "status" : undefined}

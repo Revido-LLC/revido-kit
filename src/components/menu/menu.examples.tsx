@@ -35,6 +35,7 @@ export const { meta, examples } = defineExamples(
       "Row and record actions behind a \"more\" button.",
       "Display options (group by, visible properties) with selection.",
       "Right-click menus via ContextMenu — always mirrored in a visible menu.",
+      "Menu sections own item insets; separators span the menu width without margins.",
     ],
     whenNotToUse: [
       "Choosing a form value — use Select or ComboBox.",
@@ -179,7 +180,7 @@ function ContextMenuExample() {
     <>
       <div
         {...menu.triggerProps}
-        className="flex h-24 w-64 items-center justify-center rounded-card border border-dashed border-border text-foreground-tertiary"
+        className="flex h-(--size-step-24) w-(--size-step-64) items-center justify-center rounded-card border border-dashed border-border text-foreground-tertiary"
       >
         Right-click here
       </div>

@@ -1,0 +1,55 @@
+"use client";
+
+import { createKitMessageFormatter, type KitMessageFormatter } from "../lib/messages";
+import { useKitMessages } from "../providers/kit-messages";
+import type { Editor } from "@tiptap/core";
+import { lazy, Suspense, type ComponentType } from "react";
+import { Bold, Italic, Underline, Strikethrough, Code, List, ListOrdered, Quote, Link, Undo, Redo, RemoveFormatting, AlignLeft, AlignCenter, AlignRight, AlignJustify } from "lucide-react";
+import { Toolbar } from "../components/toolbar/toolbar";
+import { Button } from "../components/button/button";
+import { Tooltip } from "../components/tooltip/tooltip";
+import { allowsMark, allowsNode, type EditorProfile } from "./profiles";
+
+/** Shared mark actions keep selection, context and fixed controls on the same vocabulary. */
+export function markActions(editor: Editor, t: KitMessageFormatter = createKitMessageFormatter()) {
+  return [
+    { name: t("Bold"), mark: "bold", icon: Bold, run: () => editor.chain().focus().toggleBold().run() },
+    { name: t("Italic"), mark: "italic", icon: Italic, run: () => editor.chain().focus().toggleItalic().run() },
+    { name: t("Underline"), mark: "underline", icon: Underline, run: () => editor.chain().focus().toggleUnderline().run() },
+    { name: t("Strikethrough"), mark: "strike", icon: Strikethrough, run: () => editor.chain().focus().toggleStrike().run() },
+    { name: t("Code"), mark: "code", icon: Code, run: () => editor.chain().focus().toggleCode().run() },
+  ];
+}
+/** Paragraph alignment is an allowlisted attribute, never arbitrary CSS from a pasted document. */
+export function alignmentActions(editor: Editor, t: KitMessageFormatter = createKitMessageFormatter()) {
+  return ([{ value: "left", icon: AlignLeft }, { value: "center", icon: AlignCenter }, { value: "right", icon: AlignRight }, { value: "justify", icon: AlignJustify }]).map(({ value, icon }) => ({ name: ({ left: t("Align left"), center: t("Align center"), right: t("Align right"), justify: t("Align justify") })[value as "left" | "center" | "right" | "justify"], icon, run: () => editor.chain().focus().updateAttributes("paragraph", { textAlign: value }).run(), active: editor.isActive("paragraph", { textAlign: value }) }));
+}
+// The font, size and colour controls load on demand: an editor without them never loads the colour, slider and select
+// stack they are built on.
+// If the chunk cannot load (an old tab after a deploy), the toolbar shows no text style controls rather than failing.
+type TextStyleControlsProps = { editor: Editor; isDisabled?: boolean };
+const TextStyleControls = lazy(() => import("./text-style-controls")
+  .then((module): { default: ComponentType<TextStyleControlsProps> } => ({ default: module.TextStyleControls }))
+  .catch(() => ({ default: () => null })));
+/** Persistent formatting controls using Kit's React Aria roving-focus toolbar and tooltips. */
+export function FixedToolbar({ editor, profile, isDisabled, onLink }: { editor: Editor; profile: EditorProfile; isDisabled?: boolean; onLink: () => void }) {
+  const t = useKitMessages();
+  const controls = [
+    ...markActions(editor, t).filter((action) => allowsMark(profile, action.mark)).map((action) => ({ ...action, active: editor.isActive(action.mark) })),
+    ...[
+      { name: t("Bullet list"), node: "bulletList", icon: List, run: () => editor.chain().focus().toggleBulletList().run() },
+      { name: t("Numbered list"), node: "orderedList", icon: ListOrdered, run: () => editor.chain().focus().toggleOrderedList().run() },
+      { name: t("Quote"), node: "blockquote", icon: Quote, run: () => editor.chain().focus().toggleBlockquote().run() },
+    ].filter((action) => allowsNode(profile, action.node)).map((action) => ({ ...action, active: editor.isActive(action.node) })),
+    ...(allowsMark(profile, "link") ? [{ name: t("Link"), icon: Link, run: onLink, active: editor.isActive("link") }] : []),
+    ...(profile.alignment !== false ? alignmentActions(editor, t) : []),
+    { name: t("Undo"), icon: Undo, run: () => editor.chain().focus().undo().run(), disabled: !editor.can().undo() },
+    { name: t("Redo"), icon: Redo, run: () => editor.chain().focus().redo().run(), disabled: !editor.can().redo() },
+    { name: t("Clear formatting"), icon: RemoveFormatting, run: () => editor.chain().focus().unsetAllMarks().clearNodes().updateAttributes("paragraph", { textAlign: null }).run() },
+  ];
+  return <Toolbar aria-label={t("Editor formatting")} data-slot="editor-toolbar" className="flex-wrap border-b border-border-subtle pb-2">
+    {/* Only a profile that lists textStyle (email) adds the controls; an editor without a profile keeps styles without them. */}
+    {profile.allowedMarks?.includes("textStyle") ? <Suspense fallback={null}><TextStyleControls editor={editor} isDisabled={isDisabled} /></Suspense> : null}
+    {controls.map((control) => <Tooltip key={control.name} content={control.name}><Button aria-label={control.name} aria-pressed={"active" in control ? control.active : undefined} disabled={isDisabled || ("disabled" in control && control.disabled)} variant="ghost" size="icon-sm" onPress={control.run}><control.icon aria-hidden /></Button></Tooltip>)}
+  </Toolbar>;
+}

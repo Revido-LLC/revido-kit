@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog-body",
+  "type": "registry:ui",
+  "title": "DialogBody",
+  "description": "Scrollable content area between header and footer.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "alert-dialog",
+    "sheet",
+    "popover",
+    "command-dialog"
+  ],
+  "files": [
+    {
+      "path": "components/dialog-body.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/dialog-body\nimport { DialogBody, Dialog } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label=\"Attachment preview\">\n      <DialogBody>{image}</DialogBody>\n    </Dialog>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "stable",
+    "docs": "/design/components/dialog-body",
+    "import": "import { DialogBody } from \"@revido-llc/kit\";"
+  }
+}

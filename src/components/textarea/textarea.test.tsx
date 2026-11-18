@@ -23,7 +23,8 @@ describe("Textarea", () => {
     render(<Textarea aria-label="Notes" />);
     const className = screen.getByRole("textbox").className;
     expect(className).toContain("rounded-control");
-    expect(className).toContain("min-h-20");
+    expect(screen.getByRole("textbox")).toHaveAttribute("rows", "4");
+    expect(className).not.toContain("min-h-(--size-step-20)");
     expect(className).toContain("aria-invalid:border-destructive");
   });
 });

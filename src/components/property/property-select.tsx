@@ -1,9 +1,12 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronDown, Minus } from "lucide-react";
 import { useContext, useId, useRef, useState, type ReactNode } from "react";
 import { Autocomplete, Collection, ListBox, useFilter } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { controlVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
+import { railValueControl } from "../../lib/rail-value";
 import { optionMatches } from "../option/option-filter";
 import { OptionItemContent, OptionLeadingContent } from "../option/option-item-content";
 import type { Option, OptionLeading, OptionSection } from "../option/option";
@@ -30,6 +33,7 @@ interface PropertySelectBaseProps {
   /** Offer a neutral None choice. Clearing returns null (single) or [] (multiple). @default false */
   allowNone?: boolean;
   /** @default "None" */
+  /** Text for the none control in the property select; customize it for the surrounding action. */
   noneLabel?: string;
   /** Empty text when allowNone is off. @default "Select…" */
   placeholder?: string;
@@ -42,7 +46,9 @@ interface PropertySelectBaseProps {
   /** Icon-only quick control for compact work rows; the value stays in its accessible name and tooltip. @default "value" */
   presentation?: "value" | "icon";
   /** xs is 24px; sm is the existing 28px chip. @default "sm" */
-  size?: "xs" | "sm";
+  size?: ControlSize | "xs";
+  /** Visual treatment for the property select; choose the variant that matches its context and emphasis. */
+  variant?: ControlVariant;
   /** Show search when the option count exceeds this value. @default 7 */
   searchThreshold?: number;
   /** Always show search, including small people lists. Filters labels, email keywords and role metadata. */
@@ -84,6 +90,7 @@ export type PropertySelectProps = PropertySelectBaseProps & (
  */
 // A generic constraint lets the docs see both modes while retaining their correlated value/callback types.
 export function PropertySelect<T extends PropertySelectProps>(props: T) {
+  const t = useKitMessages();
   const {
     label,
     icon,
@@ -97,6 +104,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
     layout: layoutProp,
     presentation = "value",
     size = "sm",
+    variant,
     searchThreshold = 7,
     searchable = false,
     className,
@@ -106,6 +114,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
   const inRail = useContext(PropertyRailContext);
   const inGrid = useContext(PropertyGridContext);
   const layout = layoutProp ?? (inheritedControlId ? "field" : "chip");
+  const controlSize = inRail && layout === "field" ? "sm" : size;
   const triggerRef = useRef<HTMLButtonElement>(null);
   const id = useId();
   const controlId = inheritedControlId ?? `${id}-control`;
@@ -172,22 +181,23 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
         });
         props.onChange(next);
       } : undefined}
-      renderEmptyState={() => <p className="px-2 py-3 text-xs text-foreground-tertiary">No options found.</p>}
-      className="max-h-72 min-w-45 overflow-auto p-1 outline-none"
+      renderEmptyState={() => <p className="px-2 py-3 text-xs text-foreground-tertiary">{t("No options found.")}</p>}
+      className="max-h-(--size-step-72) min-w-(--size-step-45) overflow-auto p-1 outline-none"
     >
       {(option) => "options" in option ? <SelectSection id={option.key} title={option.label}><Collection items={option.options}>{renderOption}</Collection></SelectSection> : renderOption(option)}
     </ListBox>
   );
 
   return (
-    <span data-slot="property-select" data-layout={layout} data-presentation={presentation} style={layout === "field" && inRail && !inheritedControlId && !inGrid ? { gridTemplateColumns: "fit-content(40%) minmax(0, 1fr)" } : undefined} className={layout === "field" && presentation !== "icon" ? cn("min-w-0 items-center gap-2", inRail && !inheritedControlId ? cn("col-span-full grid", inGrid && "grid-cols-subgrid") : "flex") : "contents"}>
-      {layout === "field" && presentation !== "icon" && !inheritedControlId ? <label htmlFor={controlId} title={label} data-slot="property-label" className={cn("flex h-control-compact min-w-0 shrink-0 items-center gap-1.5 text-xs leading-4 text-foreground-tertiary", inRail ? "max-w-28" : "w-32")}><OptionLeadingContent leading={icon ? { kind: "icon", icon } : undefined} /><span className="truncate">{label}</span></label> : null}
+    <span data-slot="property-select" data-layout={layout} data-presentation={presentation} data-empty={selected.length === 0 || undefined} style={layout === "field" && inRail && !inheritedControlId && !inGrid ? { gridTemplateColumns: "var(--record-label-width, var(--size-step-28)) minmax(0, 1fr)" } : undefined} className={layout === "field" && presentation !== "icon" ? cn("min-w-0 items-center gap-2", inRail && !inheritedControlId ? cn("col-span-full grid", inGrid && "grid-cols-subgrid") : "flex") : "contents"}>
+      {layout === "field" && presentation !== "icon" && !inheritedControlId ? <label htmlFor={controlId} title={label} data-slot="property-label" className={cn("flex h-control-height-sm min-w-0 shrink-0 items-center gap-1.5 text-xs leading-4 text-foreground-tertiary", inRail ? "max-w-(--size-step-28)" : "w-(--size-step-32)")}><OptionLeadingContent leading={icon ? { kind: "icon", icon } : undefined} /><span className="truncate">{label}</span></label> : null}
       <Tooltip content={tooltip}>
         <Button
           id={controlId}
+          data-empty={selected.length === 0 || undefined}
           ref={triggerRef}
           variant="ghost"
-          size={presentation === "icon" ? (size === "xs" ? "icon-xs" : "icon-sm") : size}
+          size={presentation === "icon" ? "icon-sm" : controlSize === "xs" || controlSize === "compact" ? "sm" : controlSize}
           aria-label={accessibleName}
           title={tooltip}
           aria-haspopup="listbox"
@@ -197,10 +207,13 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
           aria-describedby={isDisabled && disabledReason ? reasonId : undefined}
           onPress={() => { if (!isDisabled) setOpen((open) => !open); }}
           className={cn(
-            "max-w-full min-w-0 font-normal tabular-nums text-foreground-secondary leading-4 hover:bg-background-hover pressed:bg-background-active",
+            controlVariants({ size: controlSize === "xs" ? "sm" : controlSize, variant: variant ?? (layout === "field" || presentation === "icon" ? "ghost" : "default") }),
+            "max-w-full min-w-0 font-normal tabular-nums leading-4 hover:bg-background-hover pressed:bg-background-active",
+            selected.length === 0 ? "text-foreground-tertiary" : "text-foreground-secondary",
             "aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed",
             presentation === "icon" ? "shrink-0 justify-center gap-0 p-0" : "w-fit justify-start gap-1.5 px-2",
-            presentation !== "icon" && (layout === "field" ? "shrink rounded-control bg-transparent" : "border border-input hover:border-border-strong"),
+            presentation !== "icon" && layout === "field" && "shrink",
+            inRail && layout === "field" && presentation !== "icon" && (variant ?? "ghost") === "ghost" && railValueControl,
             isOpen && "bg-background-active",
             isDisabled && "opacity-50",
             className,
@@ -209,7 +222,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
           {presentation === "icon" ? <PropertyIconValue leading={iconLeading} /> : <span className="flex min-w-0 items-center gap-1.5">
             <OptionItemContent presentation="value" label={display} leading={leading} labelClassName={cn("leading-4", !current && "text-foreground-tertiary")} />
             {selected.length > 1 ? <span aria-hidden data-slot="property-overflow" className="text-2xs text-foreground-tertiary">+{selected.length - 1}</span> : null}
-            <ChevronDown aria-hidden className="size-3 shrink-0 text-foreground-quaternary" />
+            <ChevronDown aria-hidden className={cn("shrink-0 text-foreground-quaternary", inRail && layout === "field" ? "size-(--size-step-3-5)" : controlSize === "lg" ? "size-(--size-step-5)" : controlSize === "md" ? "size-(--size-step-4)" : "size-(--size-step-3)")} />
           </span>}
         </Button>
       </Tooltip>
@@ -218,7 +231,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
         triggerRef={triggerRef}
         isOpen={isOpen && !isDisabled}
         onOpenChange={setOpen}
-        aria-label={`Choose ${label.toLowerCase()}`}
+        aria-label={t("Choose {label}", { label: label.toLowerCase() })}
         className="p-0"
       >
         <div onKeyDownCapture={(event) => {
@@ -230,7 +243,7 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
         }}>
           {showSearch ? (
             <Autocomplete<(typeof flatEntries)[number]> filter={(text, query, node) => optionMatches(node.value ?? { label: text }, query, contains)}>
-              <SearchField aria-label={`Search ${label.toLowerCase()}`} placeholder="Search…" size="compact" autoFocus className="m-1" />
+              <SearchField aria-label={t("Search {label}", { label: label.toLowerCase() })} placeholder={t("Search…")} size="compact" autoFocus className="" />
               {list}
             </Autocomplete>
           ) : list}
@@ -243,9 +256,9 @@ export function PropertySelect<T extends PropertySelectProps>(props: T) {
 /** Closed compact visuals; open lists keep OptionLeadingContent's normal metrics. */
 function PropertyIconValue({ leading }: { leading: OptionLeading }) {
   if (leading.kind === "avatar") return <Avatar size="sm" name={leading.name} src={leading.src} shape={leading.shape} aria-hidden />;
-  return <span aria-hidden data-slot="property-icon-value" data-kind={leading.kind} className="flex size-3.5 shrink-0 items-center justify-center [&_svg]:size-3.5 [&_[data-slot=option-leading]]:size-3.5 [&_[data-slot=priority-icon]]:size-3.5">
+  return <span aria-hidden data-slot="property-icon-value" data-kind={leading.kind} className="flex size-(--size-step-3-5) shrink-0 items-center justify-center [&_svg]:size-(--size-step-3-5) [&_[data-slot=option-leading]]:size-(--size-step-3-5) [&_[data-slot=priority-icon]]:size-(--size-step-3-5)">
     {leading.kind === "status"
-      ? <StatusIcon category={leading.category} color={leading.color} progress={leading.progress} size={14} className="size-3.5" />
+      ? <StatusIcon category={leading.category} color={leading.color} progress={leading.progress} size={14} className="size-(--size-step-3-5)" />
       : <OptionLeadingContent leading={leading} />}
   </span>;
 }

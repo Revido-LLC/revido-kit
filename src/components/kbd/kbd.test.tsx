@@ -40,3 +40,10 @@ describe("Kbd", () => {
     expect(group.textContent).toMatch(/^(⌘K|CtrlK)$/);
   });
 });
+
+describe("shortcutKeys localization", () => {
+  it("localizes named keys in shortcut formatters", () => {
+    expect(shortcutKeys("mod+shift+space", { mac: false, messages: { "Space": "Spatie", "Shift": "Omschakelen" } })).toEqual(["Ctrl", "Omschakelen", "Spatie"]);
+    expect(formatShortcut("mod+space", { mac: false, messages: { "Space": "Spatie" } })).toBe("Ctrl+Spatie");
+  });
+});

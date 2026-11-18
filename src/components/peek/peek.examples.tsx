@@ -58,7 +58,7 @@ export const { meta, examples } = defineExamples(
       "Escape — close when focus is inside",
       "← / → on resize handle — nudge width",
     ],
-    tokens: ["popover", "shadow-dialog", "z-drawer", "border", "rounded-card"],
+    tokens: ["popover", "shadow-dialog", "z-modal", "border", "rounded-card"],
     related: ["Sheet", "ListView", "EditableTitle", "Dialog"],
     subcomponents: [
       "PeekHeader",
@@ -74,6 +74,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Resizable peek",
+      description: "Shows resizable peek with Peek. Use it for space-to-peek on a list row (details beside the list).",
       render: () => <PeekDemo />,
       code: `<Peek isOpen={open} onOpenChange={setOpen} widthCookie="revido-peek-width">
   <PeekHeader>

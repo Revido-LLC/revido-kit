@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "review-values",
+  "type": "registry:ui",
+  "title": "ReviewValues",
+  "description": "Consumer-formatted values.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "message-preview",
+    "list-row-button"
+  ],
+  "files": [
+    {
+      "path": "components/review-values.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/review-values\nimport { ReviewValues } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ReviewValues items={[{ label: \"Status\", value: \"Ready\" }]} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/review-values",
+    "import": "import { ReviewValues } from \"@revido-llc/kit\";"
+  }
+}

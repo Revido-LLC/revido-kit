@@ -2,8 +2,12 @@ name: Kit release
 on:
   workflow_dispatch:
     inputs:
+      version:
+        description: Exact version already prepared in package.json
+        type: string
+        required: true
       publish:
-        description: Publish the prepared version privately to npm after validation
+        description: Publish the validated artifact publicly to npm
         type: boolean
         default: false
 permissions:
@@ -12,50 +16,101 @@ concurrency:
   group: kit-release
   cancel-in-progress: false
 jobs:
-  version:
-    if: inputs.publish == false && github.ref == 'refs/heads/staging'
-    runs-on: boat
-    timeout-minutes: 10
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-      - run: pnpm install --frozen-lockfile
-      - uses: changesets/action@v1
-        with:
-          version: pnpm version:kit
-          title: 'chore(kit): release'
-          commit: 'chore(kit): release'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  publish:
-    if: inputs.publish == true && github.ref == 'refs/heads/staging'
+  validate:
+    if: github.ref == 'refs/heads/staging'
     runs-on: boat-large
     timeout-minutes: 25
-    environment: npm-private-release
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - run: pnpm build && pnpm typecheck && pnpm test
-      - run: pnpm smoke --no-browser
-      - name: Publish a restricted immutable version
+      - name: Pack reviewed version once
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          EXPECTED_VERSION: ${{ inputs.version }}
         run: |
-          test -n "$NODE_AUTH_TOKEN"
-          test "$(node -p 'require("./package.json").publishConfig.access')" = restricted
+          node -e 'if (require("./package.json").version !== process.env.EXPECTED_VERSION) process.exit(1)'
           if find .changeset -name '*.md' ! -name README.md | read -r pending; then
             echo 'Pending changesets must be versioned first.' >&2
             exit 1
           fi
-          pnpm publish --access restricted --tag next --no-git-checks
+          mkdir -p "$RUNNER_TEMP/kit-artifact"
+          pnpm pack --pack-destination "$RUNNER_TEMP/kit-artifact"
+          cd "$RUNNER_TEMP/kit-artifact"
+          set -- ./*.tgz
+          [ "$#" -eq 1 ] && [ -f "$1" ]
+          ARTIFACT_PATH="$PWD/$1"
+          sha256sum "$1" > SHA256SUMS
+          # The same verifier the publish job runs, so a dry run catches a package file the allow-list doesn't know.
+          node "$GITHUB_WORKSPACE/scripts/release-artifact.ts" "$ARTIFACT_PATH" "$(cut -d ' ' -f 1 SHA256SUMS)" "$EXPECTED_VERSION"
+          cd "$GITHUB_WORKSPACE"
+          pnpm smoke --no-browser --tarball "$ARTIFACT_PATH"
+          cd "$RUNNER_TEMP/kit-artifact"
+          sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kit-release-${{ github.run_id }}
+          path: ${{ runner.temp }}/kit-artifact/
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    if: inputs.publish == true && github.ref == 'refs/heads/staging'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm-public-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: kit-release-${{ github.run_id }}
+          path: ${{ runner.temp }}/kit-artifact
+      - name: Require a Node that npm 12.2.2 supports (^22.22.2 || ^24.15.0 || >=26)
+        run: |
+          node -e '
+            const [major, minor, patch] = process.versions.node.split(".").map(Number);
+            const ok = (major === 22 && (minor > 22 || (minor === 22 && patch >= 2))) || (major === 24 && minor >= 15) || major >= 26;
+            if (!ok) { console.error(`Node ${process.version} is outside npm 12.2.2 engines (^22.22.2 || ^24.15.0 || >=26)`); process.exit(1); }
+            console.log(`Node ${process.version} satisfies npm 12.2.2`);'
+      - name: Install npm 12 for staged publishing
+        run: |
+          npm install --global npm@12.2.2
+          test "$(npm --version)" = 12.2.2
+      - name: Verify artifact and stage immutable version
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/kit-artifact"
+          sha256sum --check SHA256SUMS
+          set -- ./*.tgz
+          [ "$#" -eq 1 ] && [ -f "$1" ]
+          ARTIFACT_PATH="$PWD/$1"
+          ARTIFACT_SHA=$(sha256sum "$ARTIFACT_PATH" | cut -d ' ' -f 1)
+          node "$GITHUB_WORKSPACE/scripts/release-artifact.ts" "$ARTIFACT_PATH" "$ARTIFACT_SHA" "$EXPECTED_VERSION"
+          if npm view "@revido-llc/kit@$EXPECTED_VERSION" version > /dev/null 2> "$RUNNER_TEMP/npm-view-error"; then
+            echo 'Version already exists; refusing to overwrite.' >&2
+            exit 1
+          elif ! grep -q 'E404' "$RUNNER_TEMP/npm-view-error"; then
+            cat "$RUNNER_TEMP/npm-view-error" >&2
+            exit 1
+          fi
+          # Trusted publishing (OIDC, id-token: write) authenticates this step with stage-publish-only permission; no npm token is stored.
+          # npm adds a provenance attestation by itself when the source repository is public;
+          # an explicit --provenance fails with E422 while revido-kit is private.
+          npm stage publish "$ARTIFACT_PATH" --ignore-scripts --access public --tag next

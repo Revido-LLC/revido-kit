@@ -2,7 +2,7 @@ name: Kit checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, staging]
 permissions:
   contents: read
 concurrency:
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   package-contract:
-    if: vars.CI_CELESTO_ENABLED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.event_name == 'push' && vars.CI_CELESTO_ENABLED == 'true'
     runs-on: [self-hosted, celesto-micro]
     timeout-minutes: 5
     steps:
@@ -24,7 +24,7 @@ jobs:
       - name: Validate standalone package and private runner policy
         run: node --test scripts/ci-policy.test.mjs
   package:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'push'
     runs-on: boat-large
     timeout-minutes: 25
     steps:
@@ -44,3 +44,150 @@ jobs:
       - run: pnpm --filter @revido-kit/playground build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm smoke
+  # Pull requests run on GitHub-hosted runners only (fork code never reaches private runners) and split the
+  # old single 19-minute job into parallel ones. The Playwright image ships the exact browsers for the pinned
+  # Playwright version, so there is no flaky apt/browser download (that step swung between 22s and 9min).
+  # Browser jobs pin Ubuntu 24.04: ubuntu-latest became 26.04 in November 2026 and Playwright 1.59 cannot
+  # install Chromium there. Move to ubuntu-latest and a newer image together with a Playwright upgrade.
+  changes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      kit: ${{ steps.scope.outputs.kit }}
+      site: ${{ steps.scope.outputs.site }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - id: scope
+        name: Decide which checks this change needs
+        run: |
+          set -eu
+          # A pull request checks out its merge commit; the first parent is the base branch tip.
+          if git rev-parse --verify --quiet HEAD^2 >/dev/null; then
+            git diff -z --name-only HEAD^1 HEAD | node scripts/ci-changes.mjs >> "$GITHUB_OUTPUT"
+          else
+            printf 'kit=true\nsite=true\n' >> "$GITHUB_OUTPUT"
+          fi
+  pr-kit-static:
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.kit == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: node --test scripts/ci-policy.test.mjs
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm --filter @revido-kit/playground build
+  pr-kit-test:
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.kit == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # `pnpm test --shard` fails: pnpm 9 rejects the flag as its own unknown option, so call vitest directly.
+      - run: pnpm exec vitest run --shard=${{ matrix.shard }}/4
+  pr-kit-smoke:
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.kit == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.59.1-noble
+      options: --ipc=host
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm smoke
+  site:
+    needs: changes
+    if: ${{ !cancelled() && (github.event_name == 'push' || needs.changes.outputs.site == 'true') }}
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.59.1-noble
+      options: --ipc=host
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter @revido-kit/site test
+      - run: pnpm --filter @revido-kit/site typecheck
+      - run: pnpm --filter @revido-kit/site lint
+      - run: pnpm --filter @revido-kit/site build
+      - run: pnpm --filter @revido-kit/site test:e2e
+  kit-checks:
+    if: always()
+    needs: [changes, package, package-contract, pr-kit-static, pr-kit-test, pr-kit-smoke, site]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check applicable jobs
+        env:
+          EVENT: ${{ github.event_name }}
+          CHANGES_RESULT: ${{ needs.changes.result }}
+          NEED_KIT: ${{ needs.changes.outputs.kit }}
+          NEED_SITE: ${{ needs.changes.outputs.site }}
+          TRUSTED_RESULT: ${{ needs.package.result }}
+          CONTRACT_RESULT: ${{ needs.package-contract.result }}
+          STATIC_RESULT: ${{ needs.pr-kit-static.result }}
+          TEST_RESULT: ${{ needs.pr-kit-test.result }}
+          SMOKE_RESULT: ${{ needs.pr-kit-smoke.result }}
+          SITE_RESULT: ${{ needs.site.result }}
+        run: |
+          passed() {
+            if [ "$2" = true ]; then [ "$1" = success ]; else [ "$1" = success ] || [ "$1" = skipped ]; fi
+          }
+          if [ "$EVENT" = push ]; then
+            [ "$SITE_RESULT" = success ] && [ "$TRUSTED_RESULT" = success ] || exit 1
+            [ "$STATIC_RESULT" = skipped ] && [ "$TEST_RESULT" = skipped ] && [ "$SMOKE_RESULT" = skipped ] || exit 1
+            case "$CONTRACT_RESULT" in success|skipped) exit 0 ;; esac
+            exit 1
+          fi
+          [ "$CHANGES_RESULT" = success ] || exit 1
+          [ "$TRUSTED_RESULT" = skipped ] && [ "$CONTRACT_RESULT" = skipped ] || exit 1
+          passed "$STATIC_RESULT" "$NEED_KIT" && passed "$TEST_RESULT" "$NEED_KIT" && passed "$SMOKE_RESULT" "$NEED_KIT" && passed "$SITE_RESULT" "$NEED_SITE" || exit 1

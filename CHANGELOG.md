@@ -1,5 +1,212 @@
 # @revido-llc/kit
 
+## 0.10.3
+
+### Patch Changes
+
+- b1f6da5: Every `Button` size, icon sizes included, now has a hit area of at least 44×44px on coarse pointers (`@media (pointer: coarse)`), so apps no longer need `min-h-11` overrides for touch. The hit area is an invisible `::after` pseudo-element centred on the button; the visible size and layout are unchanged on every pointer type. Buttons placed closer than 44px apart (dense toolbars) get overlapping hit areas. A caller's `absolute`, `fixed` or `sticky` class still replaces the button's own `relative` and positions the hit area with it.
+
+## 0.10.2
+
+### Patch Changes
+
+- a1588c2: Importing the Kit no longer crashes Node scripts run through some CommonJS loaders (for example `tsx`). PhoneField's helpers built their country list on import from `libphonenumber-js/max`, which `require`s its metadata JSON; tsx returns that JSON as `{ default: data }`, so the library threw "not a valid metadata" before any component was used. The helpers now pass the `metadata.max` data explicitly to the `core` functions and unwrap a `{ default }` wrapper. Validation rules are unchanged (still the max metadata).
+
+## 0.10.1
+
+### Patch Changes
+
+- 2d8fbf0: Tabs and SegmentedControl show the selected segment in dark mode again. The track goes back to the recessed `sunken` surface under the raised pill; 0.9.0 had moved it to the `control` surface, which in dark mode matches the pill exactly while `shadow-card` is off, so the active tab could not be seen. A token-level test now fails if the pill and track surfaces ever stop contrasting in any theme or mode.
+
+## 0.10.0
+
+### Minor Changes
+
+- a4899ed: Add `OneTimeCodeField`: a segmented one-time-code input for 2FA / TOTP and verification codes. One box per digit (`length`, default 6), optional `groupSize` for the grouped `123 456` look, digits only (`inputMode="numeric"`, `autoComplete="one-time-code"`). Typing advances, Backspace on an empty box goes back, arrow keys move, and pasting or autofilling a full code into any box fills every box. `onComplete(code)` fires when the last box is filled. Supports `value` / `defaultValue` / `onChange`, `label`, `description`, `errorMessage`, `isInvalid`, `isDisabled`, `isRequired`, `autoFocus`, `name` (one hidden input with the whole code) and `size` (`sm` / `md` / `lg`). Box names come from the new `Digit {index} of {count}` message.
+- 0fc610e: Add `PhoneField`: a searchable country code picker plus a national number input that formats as you type, with an E.164 value, paste detection for international numbers, built-in validation and translatable errors. Add the server-safe `@revido-llc/kit/phone` entry (`parsePhoneNumber`, `isValidPhoneNumber`, `getPhoneCountries`, `getPhoneCallingCode`, `isPhoneCountryCode`), also exported from the package root. New dependency: `libphonenumber-js` (full metadata).
+
+## 0.9.0
+
+### Minor Changes
+
+- 443db07: Rail values share one content inset, and Disclosure nests inside padded content.
+
+  - Every RecordDrawer rail value now starts its content at `--size-step-2` (8px) inside the value track: `PropertyValue`, `PropertySelect`, `PropertyLink`, `PropertyToggle`, a bare `Switch`, the `DatePicker` ghost trigger, a text `Button` placed in a `PropertyField`, and `StatGroup layout="rows"` values. Previously the value containers lined up while the content inside them started at +0, +8, +9 or +12px. `StatGroup` rows inset every value; only a direct text `Button` carries the inset itself. An `outline` Button keeps its 1px border, so its padding is the inset minus that border. Ghost select, link and date triggers in a rail no longer reserve a transparent start border, so padding alone places their content. The shared constants live in `src/lib/rail-value.ts`.
+  - `Disclosure` gains `inset?: "section" | "none"` (default `"section"`, today's behaviour). `"none"` removes the inline padding of the header so the chevron sits at the container's edge, and starts the panel content under the title text, so nested disclosures read as an outline instead of indenting at every level.
+  - `Disclosure` gains `description?: ReactNode`: one quiet secondary line under the title, clamped to two lines, starting at the title text and visible while collapsed. It sits outside the trigger, which references it with `aria-describedby`, so the button's accessible name stays the title.
+  - The `Disclosure` chevron (and count) now align to the first line of a wrapped title instead of centring on the whole paragraph.
+
+  - `Disclosure` marks its title with `data-slot="disclosure-title"`, a stable hook for finding a section by name.
+  - The `Disclosure` chevron turns by its own expanded state. A collapsed disclosure inside an expanded one used to show an open chevron.
+
+## 0.8.0
+
+### Minor Changes
+
+- bae54ff: DataTable: `maxHeight` prop enables sticky header/footer without classes. Setting it bounds the scroll area and turns `stickyHeader`/`stickyFooter` on by default (pass `false` to opt out); pagination stays outside the scroll area. `DataTableMaxHeight` is exported.
+
+### Patch Changes
+
+- bae54ff: Callout: opt-in `layout="banner"` for one-line page notices — icon, title and summary stay together at the start, actions plus the details/dismiss buttons are grouped at the end, everything is vertically centred, padding is balanced against the `sm` control height, and expanded details align with the title. Neutral soft Badges inside a tinted Callout get a hairline border so they no longer disappear on warning/info/success/danger surfaces. The default `stack` layout is unchanged.
+
+## 0.7.0
+
+### Added
+
+- Added the RecordDrawer rail contract: one label track across property grids, field selects and stat rows; `PropertyField isEmpty`, `PropertyValue isEmpty`, and `StatGroup layout="rows"` for consistent empty states and metrics.
+
+- Added `Reveal`, the CSS-only `animate-enter` utility, and `animate-enter-stagger` for server-rendered entrances that finish visibly without hydration.
+- Added `PageEdge` and the explicit page-padding model, semantic surface tokens `background-control` and `background-dialog`, a plain `Table` family, and shared input, surface, table and compact-label style sources with guard tests.
+- Added conversation and editor components, TierStepper, CitationMarker, bottom Sheet support, record chips and previews, and inline page-header accessories developed since 0.6.1.
+
+### Changed
+
+- RecordDrawer now owns section widths, insets and dividers across direct sections, wrappers and fragments. `RecordSection` inherits main or rail placement inside the drawer; nested sections indent one step. In a rail, field `PropertySelect`, date pickers and `Switch` controls use the compact 28px size even when a larger size was requested; trigger chevrons are 14px.
+
+- Inputs, text fields, textareas, select/combobox, search, number, date, color and model pickers now share `sm`/`md`/`lg` control heights, `default`/`subtle`/`ghost` variants, focus, disabled, invalid and read-only states, and size-linked icons. `compact` and DatePicker `outline` remain compatibility aliases.
+- Button, SegmentedControl and Toggle use the semantic control-height scale. Badge and CountChip share a compact-label scale. Cards, controls, floating surfaces and modal panels use their documented surface tier.
+- DataTable, DataGrid and plain Table use 11px medium header and footer labels; only header bands use `background-sunken`. Body, detail and footer rows use `background`, with shared hover, pressed and selected states. Alternating rows no longer receive a dark tint.
+- Spacing follows parent gaps and owned padding; layout uses flex/grid alignment, logical inline properties and semantic stacking layers.
+
+### Fixed
+
+- Callout bodies without titles sit beside the icon for both supported body props.
+- Page content keeps one padding owner while true edge surfaces break out through `PageEdge`.
+- Hover-revealed Kit actions remain available through keyboard focus. Server-rendered entrances no longer depend on a JavaScript opacity transition.
+
+### Breaking
+
+- `Page` bleed now belongs to `PageEdge`: old page or child bleed classes → wrap the full-width surface in `PageEdge` and leave content in `PageContent`/`PageInset`.
+- Input-like size props use one semantic scale: old `size="compact"` → `size="sm"`; old custom large height classes → `size="lg"`.
+- Date picker variants use the shared names: old `variant="outline"` → `variant="default"`; old property-specific transparent overrides → `variant="ghost"`.
+- Surface overrides use tier tokens: old `bg-card`/`bg-muted`/`bg-popover` applied to controls or modal panels → `background-raised`/`background-control`/`background-dialog` through the owning Kit component.
+- Table zebra tint is removed: old `striped` visual reliance → use the default page-surface rows and shared hover/selected states.
+- JS initial-hidden entrances on server content are unsupported: old `motion` `initial={{ opacity: 0 }}` → `<Reveal>` or `animate-enter`.
+
+### Minor Changes
+
+- 4559420: `AttachmentChip` and `AttachmentList`: file chips with a type icon, name, size, upload progress, error and remove. `EditorComposer`: `attachments` and an attach action (picker, paste and drop), and sending with attachments and no text. `Message`: `attachments`, shown on a sent message.
+- 829bb5d: Add transport-independent attachment previews, open actions for sent and draft files, and image thumbnails in composer chips.
+- 829bb5d: Redesign the conversation composer with a compact toolbar, model picker, and context usage ring.
+  Make the context usage ring read as a static meter with a visible track and optional remaining-context label.
+  Allow assistant messages to hide their visual identity, and make the model picker trigger smaller by default.
+
+  The resize grip sits on the composer's top edge, since the composer grows upward from the bottom: drag up or press Up to make it taller.
+
+- d914a88: Add visual-viewport-aware composer suggestion placement, configurable reference type filters and type words, separate `$` and `/` reference menus, deliberate keyboard selection with no automatic highlight, paste-safe trigger matching, and an opt-out for built-in slash formatting commands.
+- 73d4f26: Add conversation components: `Conversation`, `ConversationEmpty`, `Message`, `TypingIndicator`, `WorkSteps`, `Prose` and `InlineRichText`, and a `stopAction` on `EditorComposer`.
+- 69bf006: Conversation: `outline` prop and `ConversationOutline` (a minimised table of contents of the user's messages, top right, with a hover list and jump-to). `Message`: `copyText` and `MessageCopyButton`. `Prose`: `measure="readable"`. `EditorComposer`: `elevation="raised"`. `Conversation` no longer re-measures the scroll position on every render.
+- 51f632e: Add TierStepper and CitationMarker, plus bottom Sheet swipe close, a 95vh height limit and a safe area footer for decision drawers.
+- dc573d5: Editor:
+  - A new controlled `value` is applied just after React commits, so reference chips and media no longer trigger React's "flushSync was called from inside a lifecycle method" error. If the user typed in that moment, their text wins.
+  - `EditorHandle.focus(position?: "start" | "end")` places the caret.
+  - A `ReferenceSource` can set `trigger: false`: it is never offered in a menu and only resolves chips already saved with its id (for example after a record type is renamed).
+- 4fcf268: Add an inline TypingIndicator variant with a visible polite status for comment threads.
+- aec0884: Message: user messages show `actions` in their meta row, and a new `editor` prop swaps a user message for an inline editor (for example a prefilled `EditorComposer`) while it is edited. New `MessageEditButton` is the quiet Edit action for that row.
+- ba00c5f: Message: time and actions float on hover/focus instead of taking a row.
+- 4559420: Place message times and assistant actions in a shared meta row below the body. Show sent attachments below message text as file cards or image thumbnails, while draft attachments keep compact chips.
+- dc573d5: RecordDrawer: the header is one row at every width (the breadcrumb truncates, actions fold into the menu when narrow). A `RecordAction` can set `placement: "menu"` to stay in the ⋯ menu at every width; other actions never take its place as an icon.
+- b1cc7b4: Records share one icon per type and label their context; floating message toolbars sit clear of the text; PageHeader accessoryPlacement inline.
+- 4f851ef: Add beta record rows, cards, previews, list loading states, read-only peek history, provider wiring, and a rich non-modal HoverCard.
+- dc48eeb: Editor references: a `ReferenceItem` can carry `leading` (an avatar, status or icon) so a menu row needs no custom `renderItem`, and its description shows once beside the label. A source with no results is left out of the `@` menu instead of showing "No {group} results"; one "No results" status remains when every source is empty.
+- 1ad0644: Draft P1–P6 of the Rev page polish, status **beta**. This changes the default user `Message` bubble from muted to a raised, bordered card. Before 1.0, consumer-visible default changes are minor releases.
+
+  **P5 consumer inventory:** Portal `apps/web/src/features/chat/components/message-bubble.tsx` renders the user turn for the full Rev page (`rev-page-client.tsx` via `chat-widget.tsx`), the floating and docked panel (`dashboard-layout.tsx` via `chat-widget.tsx`), and the embedded client-project Rev chat (`client-project-rev-chat.tsx` via `chat-widget.tsx`). `apps/web/src/features/brain-plans/components/plan-workspace.tsx` also renders `MessageBubble` and therefore receives the new user bubble. Kit's own `Message` and `Conversation` examples receive it. `ChatThread` and `ChatBubble` use separate components.
+
+  P1 adds a 36rem readable column, aligned composer footer and gutter-aware outline controls. P2 adds the brand mark, grouped turn Copy, inline identity and floating per-message actions. P3 adds opt-in conversation prose and lead. P4 adds a single overflow menu, compact bar layout and labelled, disabled sidebar rows. P6 adds catalog `shortLabel`, a `max-w-48` trigger, hover/focus grabber and warning-threshold context text. **P6 remains gated by approval of the inline chips and reasoning UI from Kit-first K4.** These drafts are for local dev packs and rendered UI review; they are not approved for merge or publication.
+
+### Patch Changes
+
+- bf90d9b: AttachmentPreview: a PDF is framed only from a same-origin path, an http(s) URL or a blob: URL, and the frame sends no referrer. Other schemes (javascript:, data:, protocol-relative) show "Preview unavailable".
+- 9f59e81: Place breadcrumb-free record titles in the toolbar with Expand and Close. Align record footer hints and actions in one row at wider container widths while retaining the narrow stacked layout.
+- 395b9fe: EditableTitle: `size="compact"` matches the one-row record header (text-lg), so an always-editable name can share the toolbar row with Expand and Close.
+- 3727117: EditableTitle: maxRows and truncate for long names in one-row headers.
+- dc573d5: ESLint restrictions: the hint now names the Kit component first and the app's shadcn copy last.
+- ed9235a: Restore the Tabs segment indicator behavior from before the Rev polish changes. Keep keyboard focus in the compact questions menu when Kit messages translate its labels.
+- 382f833: RecordChip and RecordPreview for read-only references; multi-line rows align their icon to the first line; quieter user message bubble.
+- 1ea2fbe: Record previews use the copy table's context labels and align values; rows truncate the title first; chip and toolbar semantics.
+- 0b21e33: Record surfaces only link to, open or copy a safe href (an in-app path or http(s)). A record whose href is anything else, such as javascript: or data:, behaves exactly like a record with no link. The check is shared with InlineRichText.
+
+## 0.6.1
+
+### Patch Changes
+
+- c16446b: Agent-facing material now states the styling contract: use props for colour, type, spacing, size and shape, and keep `className` for placement. `llms.txt`, the README agent section and every `className` prop description say so and point to `revido-kit/no-kit-restyle`; Card `padding` is now documented in the props table and manifest, the Popover surface docs no longer invite padding overrides, and the contributor and eval guides require restyle-clean (`--max-warnings 0`) code.
+
+## 0.6.0
+
+### Minor Changes
+
+- 98800a1: Add the `revido-kit/no-kit-restyle` ESLint rule, which reports classes passed through `className` to Kit components that override colour, type, spacing, size or shape (placement classes stay allowed) and suggests the matching prop. `kitEslint()` enables it as a warning by default; set `restyle` to `"warn"`, `"error"` or `"off"`, list migrated components in `strictRestyle` to make them always error (even when `restyle` is `"off"`, via `revido-kit/no-kit-restyle-strict`), and add re-export shims to `kitImportSources` (they are matched alongside `@revido-llc/kit` and `@revido-llc/kit/next`; an entry ending in `*` is a prefix match). The classifier is exported from `@revido-llc/kit/eslint/restyle`. Apps should enable it, start with warnings, and move components to `strictRestyle` as they are cleaned up. When you add a component to `strictRestyle`, rename its disable comments to `revido-kit/no-kit-restyle-strict`.
+
+  Add the props the rule points to: `Card` `padding="none" | "sm" | "md" | "lg"`, `Label` `tone="default" | "muted"` and `size="sm" | "md"`, `Button` `variant="quiet"`, and `Input` `size="md" | "compact"`. Kit examples and copyable snippets now follow the rule; the chat "Mixed thread" composer uses the standard bordered `Input` and record-drawer list rows use `ListRowButton`.
+
+  `Input` gains `size="md" | "compact"`. A numeric `size` keeps working: it is forwarded to the native `size` attribute and the field stays `md`. Numeric `size` is deprecated; pass `"md"` or `"compact"`.
+
+## 0.5.0
+
+### Minor Changes
+
+- ffb00e4: Add reusable project summaries and optional comfortable, striped data-table rows.
+
+### Patch Changes
+
+- ffb00e4: Allow meters to show formatted scale endpoints so threshold comparisons are easier to read.
+- ffb00e4: Anchor meter tooltips to the active segment while preserving the full-bar keyboard summary.
+- 33cdd19: `RecordDrawer` keeps its one-row header at the default drawer's smallest width (560px). The header now stacks the breadcrumb and moves every action into the menu only below 480px, so medium drawers on narrow viewports and small drawers still use the compact layout.
+
+## 0.4.1
+
+### Patch Changes
+
+- Releases are now staged through npm trusted publishing (`npm stage publish`, approved by the owner with 2FA). No package API or behaviour changes.
+
+## 0.4.0
+
+### Minor Changes
+
+- ef096b5: Add a localized chat component family with DST-safe message grouping, anchored scrolling and keyboard navigation, rich bubbles, delivery receipts, quoted replies, reactions, media slots and a safe-area-aware composer shell.
+- ef096b5: Add accessible message actions with touch long-press, an anchored searchable reaction picker, and reply/edit composer previews. Tighten plain-text bubbles with inline metadata reservation, add direct-thread attribution, bubble highlight/selection states and reaction callbacks, and remove the sticky day separator's opaque band.
+- ef096b5: Add DataGrid with typed cell editors, virtualized keyboard navigation and optimistic save recovery, MultiComboBox with async multiple selection, and FileDropZone with accessible file validation.
+- ef096b5: Add email and WhatsApp editor profiles, configurable literal markup rules, safe HTML and WhatsApp codecs, composer ref/paste/disabled/submit hooks, and an accessible optional fixed formatting toolbar.
+- 287e3b8: Add literal text style to the editor: TipTap's `textStyle` mark with `color`, `backgroundColor`, `fontSize` and `fontFamily`, plus validated paragraph and table-cell alignment.
+
+  - **Upgrade servers before clients.** `fromHtml`, `toHtml` and the editor now produce and keep `textStyle` marks. Older `validateRichDoc` versions refuse documents containing them, so deploy this version wherever documents are validated before clients start sending them.
+  - **Behaviour change for editors without a profile (0.3.x consumers):** no profile still means the full schema, which now includes text style. Pasted colours, highlights, font sizes and font families are kept and stored. Pass a profile to restrict them: the WhatsApp profiles and custom profiles whose `allowedMarks` do not list `textStyle` strip text style from a paste (keeping the rest of it, such as marks and lists), drop stored text style and make `setTextStyle` return false. Profiles without alignment strip pasted alignment the same way. The `email` profile keeps text style.
+  - **Paste follows the browser and TipTap**, as BUZ's editor did: ProseMirror parses the clipboard HTML, and the `textStyle` mark reads `<span style>` and legacy `<font color face>` (a nested span keeps its styled parent's values unless it sets its own). Block styles are not carried down to the text, and tables, headings and images are not flattened: a fragment with content the profile cannot represent still degrades entirely to plain text. Paragraph alignment also reads the legacy `align` attribute.
+  - With `toolbar` and a profile that lists `textStyle` (the `email` profile), the fixed toolbar adds font and font size selects (BUZ's presets), text colour and highlight pickers. When a picker closes after a colour was picked, focus returns to the text, so typing continues in that colour; closing without a pick (Escape) leaves focus on the picker. The controls follow `isDisabled` and load on demand, so an editor without them does not load the colour, slider and select stack (about 35–40 KB gzip in a Vite build; esbuild keeps it in the shared chunk). If that chunk cannot load, the toolbar shows no text style controls rather than failing. Each change while dragging a colour is its own undo step, and a colour or highlight can only be removed with Clear formatting. `ColorPicker` gains `isDisabled` and `onOpenChange`.
+  - Style values are read with linear-time helpers and normalized: literal and CSS named colours (stored as hex), `px`/`pt` sizes clamped to 8–72 and rounded to two decimals, the safe names of a font-family list (within 10 names and 1,000 characters), `!important` ignored, Word/Outlook highlight (`background`, `mso-highlight`, colour values only) and the size and family of the `font` shorthand; the last of repeated declarations wins.
+  - `fromHtml` keeps the reader it had before and reads the styles of inline elements (`<span>`, `<font>`, `<b>`, `<a>`, …) into text style. Links beyond 200 keep their text, and every result passes `validateRichDoc` (otherwise it throws `RangeError("HTML cannot be stored: …")`; it also throws for input over 1,000,000 characters or nesting deeper than 100 elements). Three of its patterns that took quadratic time (long runs of unclosed tags, spaces inside a tag, long attribute names) were made linear. Like a browser, it skips `<!DOCTYPE>`, `<?xml?>`, `<![CDATA[…]]>` and Outlook/Word conditionals (`<![if …]>`, `<![endif]>`), and alignment ignores `!important`.
+  - `validateRichDoc` is a strict gate: text style attributes must be known (own keys only, so names such as `constructor` are refused without throwing) and already canonical; anything it would have to rewrite is refused. Paragraph and table alignment (`textAlign`, and TipTap's table-cell `align`, both rendered into CSS) must be `left`, `center`, `right` or `justify`; the editor reads and renders cell alignment only as those values. A document over 100,000 nodes is refused with its own reason ("Document has more than 100,000 nodes"). `Editor` and `EditorReadOnly` show a stored style in its safe, normalized form, or drop it or an invalid alignment, instead of failing to render.
+  - `/editor/codec` exports `safeTextColor`, `safeFontSize`, `safeFontFamily`, `FONT_SIZE_PRESETS` and `FONT_FAMILY_PRESETS`; the editor adds a validated `setTextStyle` command.
+  - Documents saved with the 0.4.0-heedbox.8 text colour validate unchanged when their values are canonical, which is what that version's codec and editor wrote, and keep their colours through edits in an editor without a profile. The editor normalizes any other stored value on load and saves the normalized value on the next change.
+
+  **Known gaps.** `fromHtml` is a small subset reader, not a browser HTML parser, and is not hardened for hostile or unusual HTML. Do not use it as a server-side gate for untrusted HTML; validate its output with `validateRichDoc`. Known differences from a browser: omitted or misnested end tags are not closed as a browser closes them (`<p>One<p>Two`, `<td>a<td>b` and `<li>a<li>b` nest, and deep nesting soon reaches the 100-element limit); a rule or block inside an inline wrapper or paragraph joins the text around it into one paragraph; only `&amp; &lt; &gt; &quot; &apos; &nbsp;` and numeric character references are decoded (`&rsquo;`, `&mdash;`, `&eacute;` stay as written); markup inside attribute values can be read as tags (`<img alt="<script>">` drops the rest of the input); `<head>`/`<title>` text and `<noscript>` content are shown; a list nested directly in a `<ul>` (Gmail) loses its items; CSS-only bold, italic and underline are not read; a coloured span around a link colours the link; `<!-->` swallows the text up to the next `-->` or the end of the input; Word's `<o:p>` and other namespaced tags (such as `<o:p></o:p>`) show as literal text; `display:none` preheader text, `<textarea>` and `<option>` text are shown; styled HTML near the 1,000,000-byte document size (about 600 KB of styled mail) throws `RangeError("HTML cannot be stored: …")` instead of being truncated. Paste follows the browser and TipTap, so Chrome's copied white backgrounds become highlights, as in BUZ. Styled HTML grows about 1.6 times as JSON, so roughly 600 KB of styled mail fits the 1,000,000-byte document limit. Reading HTML with a WHATWG parser shared with paste is planned as a follow-up.
+
+- ef096b5: Add reusable prepared-message presentation and a command-palette trigger; support primary segmented views, clean counter overlays, separate inline notice actions, and transport-independent chat tone/header/media/footer/accent slots. Preserve consumer-owned sending, pricing, draft state, and sanitized rich content.
+
+  Also fix packed draft-hook declaration imports under Node ESM and verify consumer smoke fixtures against the repository’s patched Next.js version.
+
+  Add ResponsivePanel for shared desktop/phone composer and detail presentation, with React Aria focus containment and restoration, and a ListRowButton counterpart to the selectable ListView family.
+
+  Add a container-responsive ReviewRow and consumer-formatted ReviewValues for source/prepared-content/explicit-action queues, preserving all values in narrow reading panes.
+
+- ef096b5: Add typed, scoped message overrides for Kit-owned accessible names, announcements and actions, including DisplayOptions, DataGrid, MultiComboBox, FileDropZone and editor controls. Preserve English defaults and existing consumer label props. Add localized priority/keyboard helpers and a customizable renderer fallback, with a complete localization catalog and Dutch examples.
+- 65c87a0: Expose individual component example modules for lazy-loading without importing the aggregate gallery or optional editor.
+- 91a6500: Prepare Revido Kit for public distribution under the MIT license.
+- ef096b5: Add transport-independent useDraftSync/createDraftSync with optimistic editor integration, initial-load write fencing, debounced coalescing, transient backoff, offline recovery, flush and app-owned version/conflict hooks. Add localized DraftStatus for saved, saving, offline and retry feedback, with English/Dutch examples.
+
+### Patch Changes
+
+- ef096b5: Give sticky chat date rows an opaque surface and breathing room, remove detached bubble tails in favor of logical grouped corners, and align outgoing retry actions beneath their bubbles.
+- 5a01cd3: Document `ReviewValues` and `ReviewSummaryButton` as `ReviewRow` subcomponents and register `ReviewSummaryButton` for composed pages.
+
+## 0.3.2
+
+### Patch Changes
+
+- 1afc8ad: Give soft Badge fills opaque, theme-derived surfaces so notification counts hide the bell beneath them. Preserve the Badge API, tone contrast, and intentional outline/dot transparency. Add an overlapping-count example and opacity/contrast regression coverage.
+
 ## 0.3.1
 
 ### Patch Changes

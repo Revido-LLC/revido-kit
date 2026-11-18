@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { Search, X } from "lucide-react";
 import type { Ref } from "react";
 import {
@@ -10,6 +12,7 @@ import {
   type SearchFieldProps as AriaSearchFieldProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { controlAffordanceVariants, type ControlVariant } from "../../lib/control-styles";
 import {
   FieldHelp,
   FieldLabel,
@@ -28,7 +31,10 @@ export interface SearchFieldProps extends Omit<AriaSearchFieldProps, "className"
   controlClassName?: string;
   /** `md` 32px (default) or `compact` 28px for toolbars. */
   size?: FieldSize;
+  /** Visual treatment for the search field; choose the variant that matches its context and emphasis. */
+  variant?: ControlVariant;
   /** @default "Search" */
+  /** Hint shown before a value is entered; use it to suggest the expected search field input. */
   placeholder?: string;
 }
 
@@ -45,7 +51,8 @@ export function SearchField({
   className,
   controlClassName,
   size = "md",
-  placeholder = "Search",
+  variant = "default",
+  placeholder: placeholderMessageOverride,
   label,
   description,
   errorMessage,
@@ -53,6 +60,8 @@ export function SearchField({
   isInvalid,
   ...props
 }: SearchFieldProps) {
+  const t = useKitMessages();
+  const placeholder = placeholderMessageOverride === undefined ? t("Search") : placeholderMessageOverride;
   return (
     <AriaSearchField
       {...props}
@@ -66,16 +75,12 @@ export function SearchField({
       <Group
         isDisabled={isDisabled}
         isInvalid={isInvalid}
-        className={cn(fieldControlVariants({ size }), "pr-1", controlClassName)}
+        className={cn(fieldControlVariants({ size, variant }), "pe-1", controlClassName)}
       >
         <Search aria-hidden className="text-foreground-tertiary" />
         <Input placeholder={placeholder} className={fieldInputClassName} />
         <AriaButton
-          className={cn(
-            "inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
-            "hover:bg-background-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed",
-            "group-data-[empty]/search:invisible [&_svg]:size-3.5",
-          )}
+          className={cn(controlAffordanceVariants({ size }), "group-data-[empty]/search:invisible")}
         >
           <X aria-hidden />
         </AriaButton>

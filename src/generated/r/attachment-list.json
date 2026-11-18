@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment-list",
+  "type": "registry:ui",
+  "title": "AttachmentList",
+  "description": "A wrapping row of draft chips or sent file cards.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "attachment-list",
+    "editor-composer",
+    "message",
+    "button",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "components/attachment-list.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/attachment-list\nimport { AttachmentList } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <AttachmentList variant=\"card\" items={message.attachments} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/attachment-list",
+    "import": "import { AttachmentList } from \"@revido-llc/kit\";"
+  }
+}

@@ -5,16 +5,14 @@ apps Revido builds: cobalt on warm grays, Inter, an 11px text floor, WCAG 2.2
 AA in light and dark. The live reference is the team-only hub at `/design`;
 agents read `src/generated/llms.txt` and `src/generated/docs/<component>.md`.
 
-This private repository owns the single `@revido-llc/kit` package. Components,
+This repository owns the single `@revido-llc/kit` package. Components,
 themes, editor, agent contracts and optional framework adapters use subpath exports.
-Publication is prepared for **restricted npm access**; the first npm release still
-requires organization credentials. Existing ERP consumers retain their published
-GitHub Packages pin until that release exists.
+Public npm distribution is being prepared. Existing ERP consumers retain their
+private GitHub Packages pins until upgraded through their normal release process.
 
 ## Install
 
-Authenticate to npm using an account permitted to read the private package. Choose
-an **existing published version** and install it exactly:
+After the public npm release, choose an **existing published version** and install it exactly without registry credentials:
 
 ```bash
 npm install --save-exact @revido-llc/kit@<version>
@@ -39,7 +37,7 @@ The `/design` hub and MCP resolve their data from the installed package:
 `/examples`, `/registry.json`, `/docs.json`, `/r.json`, `/manifest.json`,
 `/tokens.json`, `/llms.txt`, and `/docs/<component>.md`. The ERP drawer fixture
 uses `/examples/record-drawer`. Server tools use
-`/editor/codec`, `/compose/validate-spec`, `/compose/adapters` and
+`/editor/codec`, `/compose/validate-spec`, `/compose/adapters`, `/phone` and
 `/agent/validate-command` without loading React UI.
 
 ## Setup
@@ -68,12 +66,37 @@ import { KitProvider } from "@revido-llc/kit";
 <KitProvider navigate={(href) => router.push(href)} locale="nl-NL">{children}</KitProvider>
 ```
 
+`locale` controls React Aria translations and date/number formatting. Translate
+Kit-owned copy separately with `messages`; use existing `label`, `emptyState`,
+`cancelLabel`, and similar props for app-owned labels and content:
+
+```tsx
+import { KitProvider, type KitMessages } from "@revido-llc/kit";
+
+const messages = {
+  "Display options": "Weergaveopties",
+  "{label}, customised": "{label}, aangepast",
+  "Select row {row}": "Rij {row} selecteren",
+  "Retry": "Opnieuw proberen",
+} satisfies KitMessages;
+
+<KitProvider locale="nl-NL" messages={messages}>{children}</KitProvider>;
+```
+
+`NextKitProvider` accepts the same `messages` prop. Missing keys keep English
+defaults. Nested `KitProvider messages={...} motion={false}` merges overrides for a subtree.
+Message values are strings with `{name}` placeholders or functions for plural
+rules. See [LOCALIZATION.md](./LOCALIZATION.md) for every component/key and the
+existing override props, also shipped as `@revido-llc/kit/docs/localization.md`.
+
 The provider also sets up motion: `LazyMotion` (features load after the first
 paint) and `MotionConfig reducedMotion="user"`. Sheet, Peek, Calendar and
 Disclosure animate with motion's `m` components, which don't move without
 `LazyMotion`. If your app already wraps the tree in its own `LazyMotion` (the
-ERP does), pass `motion={false}`. Animate your own elements with `m.div` so they
-share the lazily loaded features.
+ERP does), pass `motion={false}`. Animate interaction-mounted elements with
+`m.div` so they share the lazily loaded features. Server-rendered content uses
+`<Reveal>` or `animate-enter` for an entrance; its CSS ends visibly without
+hydration and shows content immediately under reduced motion.
 
 Next.js doesn't need `transpilePackages` for the published package (the smoke
 test builds without it). Server components can import pure components (Badge,
@@ -122,6 +145,17 @@ The rules are the same ones the Revido ERP runs. Messages are written as fix
 instructions for people and coding agents; `eslint --fix` applies the safe
 rewrites.
 
+`revido-kit/no-kit-restyle` reports `className` classes that override what a Kit
+component owns (colour, type, spacing, size, shape) and names the prop to use.
+Options:
+
+- `restyle`: `"warn"` (default), `"error"` or `"off"`.
+- `strictRestyle`: components that always error (`revido-kit/no-kit-restyle-strict`),
+  even when `restyle` is `"off"`. When you add a component here, rename its disable
+  comments to `revido-kit/no-kit-restyle-strict`.
+- `kitImportSources`: extra import paths (re-export shims) whose components count as
+  Kit components; an entry ending in `*` is a prefix match.
+
 ## For coding agents
 
 Start with `@revido-llc/kit/llms.txt` and `@revido-llc/kit/docs/<component>.md`
@@ -130,6 +164,52 @@ When the Revido MCP gateway is connected, use `search_kit`,
 `get_kit_component`, `get_kit_tokens`, and `validate_kit_snippet` to look up
 components and tokens and check UI snippets. Run `validate_kit_snippet` (or the
 Kit ESLint preset) before finishing, and fix every issue.
+
+Use props for visual styling (colour, type, spacing, size, shape) and keep
+`className` for placement only (width, position, flex/grid placement):
+Card `padding`, Label `tone`/`size`, Button `variant`, Input `size`. The
+`revido-kit/no-kit-restyle` rule warns by default; fix each warning by switching to the
+prop it names. Use `// eslint-disable-next-line revido-kit/no-kit-restyle -- <reason>`
+only when no prop fits. `validate_kit_snippet` does not check restyles, so run ESLint
+with `--max-warnings 0`.
+
+For layout spacing, use a parent `gap-*` first, then padding on the container
+that owns an inset. Component roots have no outer margins. `space-x-*` and
+`space-y-*` are disallowed. The only Kit margins are the marked `PageEdge` and
+`KanbanBoard` breakouts; padding cannot widen those children through a page gutter.
+
+Input-like controls use `size="sm" | "md" | "lg"` and
+`variant="default" | "subtle" | "ghost"` where applicable. Follow the
+[surface tier and motion rules](./docs/consistency-rules.md): page `background`,
+card `background-raised`, input `background-control`, floating `popover`, and
+modal `background-dialog`. Table bodies stay on `background`; compact headers
+use `background-sunken`. Server-rendered entrances use `Reveal` or
+`animate-enter`, never JS initial opacity zero.
+
+The parent owns a component's outer width, height, minimum/maximum size, and
+position. Put readable width caps on an inner content container. Internal
+controls use Kit size tokens such as `--size-control`; fixed internal marks and
+handles use `--size-step-*`. Fixed-size identities such as Avatar and Icon use
+their `size` prop. Set overlay widths with `size`
+props mapped to Kit tokens: Popover, Menu, Dialog, Sheet, and Peek accept them.
+Do not pass raw width classes to overlay surfaces.
+
+Align with flex/grid and gaps, without `top-px`, `-top-0.5`, translation nudges,
+or absolute positioning for ordinary layout. Use `absolute` only for genuine
+overlays such as focus rings, scroll fades, badges, and drag handles. Put
+`// position-exception: <reason>` immediately before each overlay class.
+
+Use Kit's semantic stacking layers: `z-raised`, `z-sticky`,
+`z-sticky-header`, `z-sticky-corner`, `z-popover`, `z-overlay`, `z-modal`,
+`z-toast`, and `z-tooltip`. Backdrops sit at `z-overlay`, panels at
+`z-modal`, and nested menus/popovers mount inside the panel. Avoid numeric
+z-index utilities and inline numeric `zIndex`.
+
+Use logical direction classes for reading order: `ps`/`pe`, `ms`/`me`,
+`start-*`/`end-*`, `border-s`/`border-e`, `rounded-s`/`rounded-e`,
+`text-start`/`text-end`, and `scroll-ps`/`scroll-pe`. Use logical inline
+properties such as `insetInlineStart`. Physical left/right is for chart axes
+and fixed screen edges only, with a `// direction-exception: <reason>` comment.
 
 ## Compose pages from a manifest
 
@@ -280,3 +360,37 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md). `pnpm --filter @revido-llc/kit dev`
 regenerates token CSS on save; `build` regenerates tokens and docs;
 `build:package` builds `dist/` (what `pnpm pack` ships) and `smoke` proves the
 packed tarball in fresh Next.js and Vite apps.
+
+## One-time codes
+
+`OneTimeCodeField` is the segmented "one box per digit" input for 2FA / TOTP and email or SMS verification codes. `length` defaults to 6 and `groupSize={3}` renders `123 456`. Typing advances, Backspace on an empty box goes back, ← / → move, and pasting or autofilling a whole code into any box fills every box (spaces and dashes are dropped). Use `onComplete(code)` to submit as soon as the last box is filled, `name` to post the whole code through one hidden input, and `isInvalid` with `errorMessage` after a rejected code. Each box is named from the `Digit {index} of {count}` message.
+
+## Chat conversations
+
+Use the [chat component family](./CHAT.md) for incoming/outgoing conversations:
+`ChatThread`, `ChatMessageGroup`, `ChatBubble`, `ChatDaySeparator`,
+`ChatUnreadDivider`, `ChatSystemNotice`, `ChatComposerShell` and the pure
+`groupChatMessages` helper are exported from the package root. See the generated
+`docs/chat-thread.md` and the mixed EN/NL examples for composition and localization.
+
+For controlled comment, chat or document editors, root exports `useDraftSync`,
+`createDraftSync` and `DraftStatus` coordinate debounced saves, transient retries,
+offline recovery and app-owned version conflicts. The editor remains immediately
+editable while the initial server load fences writes. See [draft persistence](./CHAT.md#draft-persistence)
+for load/save contracts, late-load merging, flush and English/Dutch status copy.
+
+## Message review and shell controls
+
+Use `SegmentedControl emphasis="primary" size="lg"` for the main workspace view. Its default neutral treatment is unchanged. `CommandTrigger` opens an app-owned command palette; it is a button, with optional `onSearchText` for type-to-search.
+
+`MessagePreview` separates editable prepared prose from an always-visible `supporting` slot (for example a calculated quote), with independent `details`, `notice` and `actions` slots. It never parses prices or initiates sending. `ListRowButton` is the button counterpart of the GridList-backed `ListRow`, for ordinary lists that do not need grid selection.
+
+`ChatBubble` accepts semantic outgoing `tone`, a single `accent`, and `header`, `media` and `footer` slots. Consumers must sanitize rich HTML before passing children; Kit does not parse email or choose recipients. `Notice actionLayout="separate"` keeps Undo/Retry as a distinct focusable button; its message is not an action. All draft, quote approval and delivery state stays with the application.
+
+`ResponsivePanel` keeps inline content in the document on larger screens and owns focus containment, restoration and the named dialog on phones. The application decides whether dismissal is allowed and retains its controlled draft. Use the existing `ChatComposerShell` for editor/action layout inside it; use `Sheet` for content that is always modal.
+
+## Phone numbers
+
+`PhoneField` pairs a searchable dialling code picker (`+31`, with the country name in the list) with a national number input that formats as you type (`06 12345678` in NL). Its value is E.164 (`+31612345678`) or `""`; pasting `+44 20 7946 0958` or `0031 6 …` switches the country. `defaultCountry` (default `NL`), `countries` and `preferredCountries` shape the list, and the field shows an error after it is left or its form is submitted when the number isn't a real number for its country. Error texts and the picker's name come from the message catalog (`Country code: {country} (+{code})`, `Enter a phone number.`, `Enter a valid phone number.`) or `errorMessage`.
+
+Validate on the server with the same rules, without React: `import { isValidPhoneNumber, parsePhoneNumber } from "@revido-llc/kit/phone"`. Both use `libphonenumber-js` full metadata, which rejects unallocated ranges rather than only checking length (about 56 kB gzip, loaded only when PhoneField or `/phone` is imported).

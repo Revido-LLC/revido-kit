@@ -18,6 +18,11 @@ defaults, and the panel then offers **Reset to default**.
 Controlled — persist `value` per view (URL / cookie / user settings). Pass it
 as the `ViewToolbar` `display` slot, right next to `FilterButton` (filtering).
 
+Localize Kit-owned accessible names, actions and announcements with
+`KitProvider messages` (or nested `KitProvider messages`). Existing
+label/empty-state props still take precedence. The complete catalog is in
+`@revido-llc/kit/docs/localization.md`.
+
 ## When to use
 
 - The single Display control of every list page's ViewToolbar, right next to Filter — layout, grouping and ordering live here, not in separate buttons.
@@ -40,13 +45,13 @@ as the `ViewToolbar` `display` slot, right next to `FilterButton` (filtering).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `defaultValue` (required) | `DisplayValue` |  | The view's defaults: the button shows a dot when customised, and "Reset" returns here. |
-| `onChange` (required) | `(next: DisplayValue) => void` |  |  |
-| `value` (required) | `DisplayValue` |  |  |
-| `className` | `string` |  |  |
+| `onChange` (required) | `(next: DisplayValue) => void` |  | Receive changes from the display options; use it to update controlled application state. |
+| `value` (required) | `DisplayValue` |  | Controlled value displayed by the display options; provide it when the application owns the current value. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `groupingRequired` | `boolean` | `false` | The view is always grouped: no "No grouping" choice. |
 | `groupOptions` | `readonly DisplayChoice[]` |  | Fields a list can be grouped by ("No grouping" is offered unless `groupingRequired`). |
-| `label` | `string` | `"Display"` |  |
-| `layoutLabel` | `string` | `"Layout"` | Label of the layout row when the choices aren't layouts (e.g. "View" for report types). |
+| `label` | `string` |  | Accessible name for the display options; provide it when the control needs a clear label. |
+| `layoutLabel` | `string` |  | Label of the layout row when the choices aren't layouts (e.g. "View" for report types). |
 | `layouts` | `readonly DisplayChoice[]` |  | Layouts of the same data (Board / List): the first setting row, with each layout's icon. |
 | `orderings` | `readonly DisplayChoice[]` |  | Fields a list can be ordered by; a button beside the select flips the direction. |
 | `properties` | `readonly DisplayChoice[]` | `[]` | Row / card properties the user can show or hide. |
@@ -54,6 +59,22 @@ as the `ViewToolbar` `display` slot, right next to `FilterButton` (filtering).
 | `toggles` | `readonly DisplayChoice[]` | `[]` | On/off view options, e.g. "Show archived". |
 
 ## Examples
+
+### Dutch localization
+
+Translate the popover name, customised trigger and panel copy as well as the visible label. A partial catalog keeps English defaults for omitted keys.
+
+```tsx
+<KitProvider locale="nl-NL" messages={{
+  "Display options": "Weergaveopties",
+  "{label}, customised": "{label}, aangepast",
+  "Grouping": "Groepering",
+  "No grouping": "Geen groepering",
+  "Reset to default": "Standaard herstellen",
+}}>
+  <DisplayOptions label="Weergave" value={display} defaultValue={defaults} onChange={setDisplay} />
+</KitProvider>
+```
 
 ### Layout, grouping, ordering and options
 
@@ -99,9 +120,9 @@ Static component anatomy; bind events in the consuming app.
 ## Tokens
 
 - `--primary-subtle` — Tinted accent background (badges, highlights). (oklch(0.548 0.205 269.41 / 10%) / dark oklch(0.548 0.205 269.41 / 20%))
-- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
-- `--secondary` — Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--secondary` — Role: neutral control fill tier, visible on popovers and dialogs. Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 
 ## Related
 
@@ -130,8 +151,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "layoutLabel": {
       "type": "string",
-      "description": "Label of the layout row when the choices aren't layouts (e.g. \"View\" for report types).",
-      "default": "Layout"
+      "description": "Label of the layout row when the choices aren't layouts (e.g. \"View\" for report types)."
     },
     "groupOptions": {
       "type": "array",
@@ -215,22 +235,23 @@ Static component anatomy; bind events in the consuming app.
           "description": "Show groups that have no rows."
         },
         "ordering": {
-          "$ref": "#/definitions/shared14"
+          "$ref": "#/definitions/shared22"
         },
         "properties": {
-          "$ref": "#/definitions/shared15"
+          "$ref": "#/definitions/shared23"
         },
         "options": {
-          "$ref": "#/definitions/shared16"
+          "$ref": "#/definitions/shared24"
         },
         "settings": {
-          "$ref": "#/definitions/shared17"
+          "$ref": "#/definitions/shared25"
         }
       },
       "required": [
         "properties"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "Controlled value displayed by the display options; provide it when the application owns the current value."
     },
     "defaultValue": {
       "type": "object",
@@ -248,16 +269,16 @@ Static component anatomy; bind events in the consuming app.
           "description": "Show groups that have no rows."
         },
         "ordering": {
-          "$ref": "#/definitions/shared14"
+          "$ref": "#/definitions/shared22"
         },
         "properties": {
-          "$ref": "#/definitions/shared15"
+          "$ref": "#/definitions/shared23"
         },
         "options": {
-          "$ref": "#/definitions/shared16"
+          "$ref": "#/definitions/shared24"
         },
         "settings": {
-          "$ref": "#/definitions/shared17"
+          "$ref": "#/definitions/shared25"
         }
       },
       "required": [
@@ -268,10 +289,11 @@ Static component anatomy; bind events in the consuming app.
     },
     "label": {
       "type": "string",
-      "default": "Display"
+      "description": "Accessible name for the display options; provide it when the control needs a clear label."
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,
@@ -286,9 +308,21 @@ Static component anatomy; bind events in the consuming app.
     },
     "shared3": {
       "type": "string",
-      "description": "Compact list-only metadata, such as a person's project or organization role."
+      "description": "Stable identifier for option; provide it when selection, linking or accessibility needs a persistent key."
+    },
+    "shared4": {
+      "type": "string",
+      "description": "Accessible name for the option; provide it when the control needs a clear label."
+    },
+    "shared5": {
+      "type": "string",
+      "description": "Supporting description below the option title; provide it when the title needs context."
     },
     "shared6": {
+      "type": "string",
+      "description": "Compact list-only metadata, such as a person's project or organization role."
+    },
+    "shared9": {
       "type": "string",
       "enum": [
         "bell",
@@ -320,7 +354,7 @@ Static component anatomy; bind events in the consuming app.
         "x"
       ]
     },
-    "shared7": {
+    "shared10": {
       "type": "string",
       "enum": [
         "danger",
@@ -333,7 +367,7 @@ Static component anatomy; bind events in the consuming app.
         "warning"
       ]
     },
-    "shared5": {
+    "shared8": {
       "type": "object",
       "properties": {
         "kind": {
@@ -341,10 +375,10 @@ Static component anatomy; bind events in the consuming app.
           "const": "icon"
         },
         "icon": {
-          "$ref": "#/definitions/shared6"
+          "$ref": "#/definitions/shared9"
         },
         "tone": {
-          "$ref": "#/definitions/shared7"
+          "$ref": "#/definitions/shared10"
         }
       },
       "required": [
@@ -353,7 +387,7 @@ Static component anatomy; bind events in the consuming app.
       ],
       "additionalProperties": false
     },
-    "shared9": {
+    "shared12": {
       "type": "string",
       "enum": [
         "backlog",
@@ -365,7 +399,7 @@ Static component anatomy; bind events in the consuming app.
         "todo"
       ]
     },
-    "shared8": {
+    "shared11": {
       "type": "object",
       "properties": {
         "kind": {
@@ -373,7 +407,7 @@ Static component anatomy; bind events in the consuming app.
           "const": "status"
         },
         "category": {
-          "$ref": "#/definitions/shared9"
+          "$ref": "#/definitions/shared12"
         },
         "color": {
           "type": "string"
@@ -388,7 +422,7 @@ Static component anatomy; bind events in the consuming app.
       ],
       "additionalProperties": false
     },
-    "shared10": {
+    "shared13": {
       "type": "object",
       "properties": {
         "kind": {
@@ -415,7 +449,7 @@ Static component anatomy; bind events in the consuming app.
       ],
       "additionalProperties": false
     },
-    "shared11": {
+    "shared14": {
       "type": "object",
       "properties": {
         "kind": {
@@ -432,7 +466,7 @@ Static component anatomy; bind events in the consuming app.
       ],
       "additionalProperties": false
     },
-    "shared13": {
+    "shared16": {
       "type": "string",
       "enum": [
         "none",
@@ -442,7 +476,7 @@ Static component anatomy; bind events in the consuming app.
         "urgent"
       ]
     },
-    "shared12": {
+    "shared15": {
       "type": "object",
       "properties": {
         "kind": {
@@ -450,7 +484,7 @@ Static component anatomy; bind events in the consuming app.
           "const": "priority"
         },
         "level": {
-          "$ref": "#/definitions/shared13"
+          "$ref": "#/definitions/shared16"
         }
       },
       "required": [
@@ -459,24 +493,52 @@ Static component anatomy; bind events in the consuming app.
       ],
       "additionalProperties": false
     },
-    "shared4": {
+    "shared7": {
       "oneOf": [
         {
-          "$ref": "#/definitions/shared5"
-        },
-        {
           "$ref": "#/definitions/shared8"
-        },
-        {
-          "$ref": "#/definitions/shared10"
         },
         {
           "$ref": "#/definitions/shared11"
         },
         {
-          "$ref": "#/definitions/shared12"
+          "$ref": "#/definitions/shared13"
+        },
+        {
+          "$ref": "#/definitions/shared14"
+        },
+        {
+          "$ref": "#/definitions/shared15"
         }
-      ]
+      ],
+      "description": "Content placed before the main label in option; use it for an icon, avatar or other identifier."
+    },
+    "shared17": {
+      "type": "string",
+      "description": "Keyboard shortcut displayed by option; set it when the same action also has a registered shortcut."
+    },
+    "shared18": {
+      "type": "boolean",
+      "description": "Disable interaction with the option; use it when the action is unavailable."
+    },
+    "shared19": {
+      "type": "string",
+      "description": "Explain why the option cannot be used; provide it when disabling an available-looking action."
+    },
+    "shared20": {
+      "type": "string",
+      "enum": [
+        "default",
+        "danger"
+      ],
+      "description": "Semantic colour treatment for the option; choose it to convey status or action intent."
+    },
+    "shared21": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Extra search terms for option; provide them when users may search by synonyms."
     },
     "shared1": {
       "type": "object",
@@ -485,41 +547,34 @@ Static component anatomy; bind events in the consuming app.
           "$ref": "#/definitions/shared2"
         },
         "id": {
-          "type": "string"
-        },
-        "label": {
-          "type": "string"
-        },
-        "description": {
-          "type": "string"
-        },
-        "meta": {
           "$ref": "#/definitions/shared3"
         },
-        "leading": {
+        "label": {
           "$ref": "#/definitions/shared4"
         },
+        "description": {
+          "$ref": "#/definitions/shared5"
+        },
+        "meta": {
+          "$ref": "#/definitions/shared6"
+        },
+        "leading": {
+          "$ref": "#/definitions/shared7"
+        },
         "shortcut": {
-          "type": "string"
+          "$ref": "#/definitions/shared17"
         },
         "isDisabled": {
-          "type": "boolean"
+          "$ref": "#/definitions/shared18"
         },
         "disabledReason": {
-          "type": "string"
+          "$ref": "#/definitions/shared19"
         },
         "tone": {
-          "type": "string",
-          "enum": [
-            "default",
-            "danger"
-          ]
+          "$ref": "#/definitions/shared20"
         },
         "keywords": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "$ref": "#/definitions/shared21"
         }
       },
       "required": [
@@ -528,7 +583,7 @@ Static component anatomy; bind events in the consuming app.
       ],
       "additionalProperties": false
     },
-    "shared14": {
+    "shared22": {
       "type": "object",
       "properties": {
         "field": {
@@ -549,21 +604,21 @@ Static component anatomy; bind events in the consuming app.
       "additionalProperties": false,
       "description": "Sort field (from `orderings`) and direction."
     },
-    "shared15": {
+    "shared23": {
       "type": "array",
       "items": {
         "type": "string"
       },
       "description": "Property ids shown on each row / card, in display order."
     },
-    "shared16": {
+    "shared24": {
       "type": "array",
       "items": {
         "type": "string"
       },
       "description": "Ids of the view options (`toggles`) that are on, e.g. \"archived\"."
     },
-    "shared17": {
+    "shared25": {
       "type": "object",
       "properties": {},
       "additionalProperties": {
@@ -651,6 +706,7 @@ Static component anatomy; bind events in the consuming app.
 
 ## Candidates
 
+- `display-options/dutch-localization` — Translate the popover name, customised trigger and panel copy as well as the visible label. A partial catalog keeps English defaults for omitted keys.
 - `display-options/literal-anatomy` — Static component anatomy; bind events in the consuming app.
 
 ## Unsupported props

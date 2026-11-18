@@ -22,6 +22,10 @@ authentication in the app. Use Page inside an authenticated app shell.
 - Authenticated pages inside a sidebar shell — use Page.
 - Dialogs or cards — they already have a containing surface.
 
+## Keyboard
+
+- The layout adds no focus stop; Tab moves through the supplied form controls and links.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -33,11 +37,13 @@ authentication in the app. Use Page inside an authenticated app shell.
 | `footer` | `ReactNode` |  | Optional reassurance or legal links below the content. |
 | `header` | `ReactNode` |  | Product identity and utilities, such as a theme switch. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Sign in
+
+Shows sign in with AuthLayout. Use it for sign-in, account recovery and workspace setup outside the application shell.
 
 ```tsx
 <AuthLayout title="Welcome back" eyebrow="Sign in" description="Continue to your workspace." header={<Brand />} footer={<PrivacyLinks />}>
@@ -60,15 +66,15 @@ The content column owns the gap even when chooser and error panels appear condit
 ## Tokens
 
 - `--background-canvas` — App shell behind the inset panel: sidebar and outer frame. (oklch(0.964 0.0027 75) / dark oklch(0.145 0.0046 75))
-- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--primary-text` — Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
+- `--primary-text` — Role: brand text on page and raised surface tiers. Accent-coloured text and links on surfaces (AA). (oklch(0.48 0.2065 269.41) / dark oklch(0.79 0.1055 269.41))
 
 ## Related
 
 - [Card](/design/components/card.md)
-- TextField (not in the Kit yet)
+- [TextField](/design/components/text-field.md)
 - [Button](/design/components/button.md)
 - [Page](/design/components/page.md)
 
@@ -114,7 +120,8 @@ The content column owns the gap even when chooser and error panels appear condit
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -130,7 +137,7 @@ The content column owns the gap even when chooser and error panels appear condit
 
 ## Candidates
 
-- `auth-layout/sign-in` — Sign in (documented: Prop header is not a literal or binding.)
+- `auth-layout/sign-in` — Shows sign in with AuthLayout. Use it for sign-in, account recovery and workspace setup outside the application shell. (documented: Prop header is not a literal or binding.)
 
 ## Unsupported props
 

@@ -13,7 +13,7 @@ const DEFAULTS: NumberSettings = { suffix: "SP", disabled: false, locale: "en-US
 function NumberDemo({ settings = DEFAULTS, initial = 3.5 }: { settings?: NumberSettings; initial?: number }) {
   const [value, setValue] = useState<number | null>(settings.empty ? null : initial);
   const field = <PropertyNumber label="Estimate" value={value} onChange={setValue} suffix={settings.suffix} min={settings.min} max={settings.max} step={settings.step} isDisabled={settings.disabled} locale={settings.locale} />;
-  return <div className={settings.withPropertyIcon ? "w-48" : "w-28"}>{settings.withPropertyIcon ? <PropertyField label="Estimate" icon={<Icon as={Clock} tone="tertiary" />}>{field}</PropertyField> : field}</div>;
+  return <div className={settings.withPropertyIcon ? "w-(--size-step-48)" : "w-(--size-step-28)"}>{settings.withPropertyIcon ? <PropertyField label="Estimate" icon={<Icon as={Clock} tone="tertiary" />}>{field}</PropertyField> : field}</div>;
 }
 function numberCode(settings: NumberSettings, initial = 3.5): string {
   const field = `<PropertyNumber label="Estimate" value={estimate} onChange={setEstimate}\n      suffix=${JSON.stringify(settings.suffix)} min={${settings.min}} max={${settings.max}} step={${settings.step}}\n      locale=${JSON.stringify(settings.locale)} isDisabled={${settings.disabled}} />`;
@@ -38,12 +38,16 @@ export const { meta, examples } = defineExamples(
     playgroundCode: (settings) => numberCode(settings),
   },
   [
-    { name: "Suffix and bounds", render: () => <NumberDemo />, code: numberCode(DEFAULTS) },
-    { name: "Decimal comma", render: () => <NumberDemo settings={{ ...DEFAULTS, locale: "nl-NL", suffix: "h", max: 8 }} />, code: numberCode({ ...DEFAULTS, locale: "nl-NL", suffix: "h", max: 8 }) },
+    { name: "Suffix and bounds",
+    description: "Shows suffix and bounds with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.", render: () => <NumberDemo />, code: numberCode(DEFAULTS) },
+    { name: "Decimal comma",
+    description: "Shows decimal comma with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.", render: () => <NumberDemo settings={{ ...DEFAULTS, locale: "nl-NL", suffix: "h", max: 8 }} />, code: numberCode({ ...DEFAULTS, locale: "nl-NL", suffix: "h", max: 8 }) },
     { name: "Empty and zero", description: "Clear the input to return null. A zero estimate stays visible.", render: () => <ExampleMatrix label="PropertyNumber states" rows={["Empty", "Zero"] as const} columns={["Estimate"] as const}
       renderCell={(state) => <NumberDemo settings={{ ...DEFAULTS, empty: state === "Empty" }} initial={0} />} />, code: numberCode({ ...DEFAULTS, empty: true }) },
-    { name: "Property icon in the label", render: () => <NumberDemo settings={{ ...DEFAULTS, withPropertyIcon: true }} />, code: numberCode({ ...DEFAULTS, withPropertyIcon: true }) },
-    { name: "Disabled", render: () => <NumberDemo settings={{ ...DEFAULTS, disabled: true }} />, code: numberCode({ ...DEFAULTS, disabled: true }) },
+    { name: "Property icon in the label",
+    description: "Shows property icon in the label with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.", render: () => <NumberDemo settings={{ ...DEFAULTS, withPropertyIcon: true }} />, code: numberCode({ ...DEFAULTS, withPropertyIcon: true }) },
+    { name: "Disabled",
+    description: "Shows disabled with PropertyNumber. Use it for estimate, actual effort, hours and quantities in a record rail.", render: () => <NumberDemo settings={{ ...DEFAULTS, disabled: true }} />, code: numberCode({ ...DEFAULTS, disabled: true }) },
 
     { name: "Literal anatomy", description: "Bind a localized number property in the consuming app.", render: () => (<PropertyNumber label="Estimate" value={3} suffix="points" onChange={() => {}} />), code: "import { useState } from \"react\";\nimport { PropertyNumber } from \"@revido-llc/kit\";\nexport default function PropertyAnatomy() {\n  const [value, setValue] = useState<number | null>(3);\n  return <PropertyNumber label=\"Estimate\" value={value} suffix=\"points\" onChange={setValue} />;\n}" },
   ],

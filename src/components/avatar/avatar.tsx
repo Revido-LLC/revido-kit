@@ -1,8 +1,10 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import {
   Children,
   createContext,
+  isValidElement,
   useContext,
   useEffect,
   useState,
@@ -21,12 +23,13 @@ export const AVATAR_SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 
 /** 16 · 20 · 24 · 32 · 40 px, with an initials size that fits each. */
 const SIZE: Record<AvatarSize, string> = {
-  xs: "size-4 text-2xs",
-  sm: "size-5 text-2xs",
-  md: "size-6 text-2xs",
-  lg: "size-8 text-xs",
-  xl: "size-10 text-sm",
+  xs: "size-(--size-step-4) text-2xs",
+  sm: "size-(--size-step-5) text-2xs",
+  md: "size-(--size-step-6) text-2xs",
+  lg: "size-(--size-step-8) text-xs",
+  xl: "size-(--size-step-10) text-sm",
 };
+const OVERLAP_WIDTH: Record<AvatarSize, string> = { xs: "w-(--size-step-2-5)", sm: "w-(--size-step-3-5)", md: "w-(--size-step-4-5)", lg: "w-(--size-step-6-5)", xl: "w-(--size-step-8-5)" };
 
 const SHAPE: Record<AvatarShape, Record<AvatarSize, string>> = {
   person: { xs: "rounded-pill", sm: "rounded-pill", md: "rounded-pill", lg: "rounded-pill", xl: "rounded-pill" },
@@ -200,7 +203,9 @@ export interface AvatarGroupProps extends ComponentProps<"div"> {
   max?: number;
   /** Size for every Avatar in the group (an Avatar's own `size` wins). Default `md`. */
   size?: AvatarSize;
+  /** Avatar outline shape in avatar group; choose it to match the identity treatment. */
   shape?: AvatarShape;
+  /** Content rendered inside the avatar group; provide it when composing its body or slots. */
   children: ReactNode;
 }
 
@@ -210,6 +215,7 @@ export interface AvatarGroupProps extends ComponentProps<"div"> {
  * `className="*:ring-card"`.
  */
 export function AvatarGroup({ max, size = "md", shape, className, children, ...props }: AvatarGroupProps) {
+  const t = useKitMessages();
   const items = Children.toArray(children);
   const visible = max !== undefined ? items.slice(0, max) : items;
   const overflow = items.length - visible.length;
@@ -218,10 +224,13 @@ export function AvatarGroup({ max, size = "md", shape, className, children, ...p
     <AvatarGroupContext.Provider value={{ size, shape }}>
       <div
         data-slot="avatar-group"
-        className={cn("flex items-center -space-x-1.5 *:ring-2 *:ring-background", className)}
+        className={cn("flex items-center [&_[data-slot=avatar]]:ring-2 [&_[data-slot=avatar]]:ring-background [&_[data-slot=avatar-overflow]]:ring-2 [&_[data-slot=avatar-overflow]]:ring-background", className)}
         {...props}
       >
-        {visible}
+        {visible.map((child, index) => {
+          const childSize = isValidElement<AvatarProps>(child) && child.type === Avatar ? child.props.size ?? size : size;
+          return <span key={isValidElement(child) ? child.key ?? index : index} className={cn("relative inline-flex shrink-0", index < visible.length - 1 || overflow > 0 ? OVERLAP_WIDTH[childSize] : undefined)}>{child}</span>;
+        })}
         {overflow > 0 && (
           <span
             data-slot="avatar-overflow"
@@ -232,7 +241,7 @@ export function AvatarGroup({ max, size = "md", shape, className, children, ...p
             )}
           >
             <span aria-hidden>+{overflow}</span>
-            <span className="sr-only">{overflow} more</span>
+            <span className="sr-only">{t("{count} more", { count: overflow })}</span>
           </span>
         )}
       </div>

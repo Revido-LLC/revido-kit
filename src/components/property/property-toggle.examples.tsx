@@ -32,11 +32,15 @@ export const { meta, examples } = defineExamples(
     playgroundCode: ({ selected, disabled, withIcon, disabledReason }) => toggleCode(selected, disabled, withIcon, disabledReason),
   },
   [
-    { name: "Off and on with icons", render: () => <ExampleMatrix label="PropertyToggle states" rows={["Off", "On"] as const} columns={["Billable"] as const}
+    { name: "Off and on with icons",
+    description: "Shows off and on with icons with PropertyToggle. Use it for boolean property-bar chips; use PropertyField to render a rail Switch.", render: () => <ExampleMatrix label="PropertyToggle states" rows={["Off", "On"] as const} columns={["Billable"] as const}
       renderCell={(state) => <ToggleDemo selected={state === "On"} />} />, code: toggleCode(false, false, true, "Only finance can change billing") },
-    { name: "Text only", render: () => <ToggleDemo withIcon={false} />, code: toggleCode(false, false, false, "") },
-    { name: "Disabled with reason", render: () => <ToggleDemo selected disabled />, code: toggleCode(true, true, true, "Only finance can change billing") },
-    { name: "Labelled property rail", render: () => <PropertyField label="Billing" layout="row"><ToggleDemo selected /></PropertyField>, code: `"use client";
+    { name: "Text only",
+    description: "Shows text only with PropertyToggle. Use it for boolean property-bar chips; use PropertyField to render a rail Switch.", render: () => <ToggleDemo withIcon={false} />, code: toggleCode(false, false, false, "") },
+    { name: "Disabled with reason",
+    description: "Shows disabled with reason with PropertyToggle. Use it for boolean property-bar chips; use PropertyField to render a rail Switch.", render: () => <ToggleDemo selected disabled />, code: toggleCode(true, true, true, "Only finance can change billing") },
+    { name: "Labelled property rail",
+    description: "Shows labelled property rail with PropertyToggle. Use it for boolean property-bar chips; use PropertyField to render a rail Switch.", render: () => <PropertyField label="Billing" layout="row"><ToggleDemo selected /></PropertyField>, code: `"use client";
 import { useState } from "react";
 import { Receipt } from "lucide-react";
 ${RAIL_IMPORT}

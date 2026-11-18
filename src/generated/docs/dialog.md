@@ -8,7 +8,7 @@
 - Live docs: /design/components/dialog
 
 Modal dialog: a focused task or decision that blocks the page until done.
-10px radius, popover surface, dimmed backdrop, zoom/fade in (reduced motion:
+10px radius, popover surface, dimmed backdrop, zoom/fade in and an instant close (reduced motion:
 none). CSS, not a motion spring: React Aria unmounts it the moment it closes,
 so the page is never left inert behind an exiting dialog. Compose with `DialogHeader`/`DialogTitle`/`DialogDescription`,
 `DialogBody` and `DialogFooter`; `DialogClose` closes it.
@@ -21,6 +21,7 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 
 - A short blocking decision or one-field task that must finish (or be cancelled) before returning to the page: rename, pick an option.
 - Content that needs the user's full attention.
+- DialogBody uses a column gap for sibling content and owns its inset with padding; nested narrow Pages center themselves.
 
 ## When not to use
 
@@ -38,14 +39,13 @@ Put it inside a `DialogTrigger` next to its trigger button, or control it with
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name when the dialog has no `DialogTitle`. |
-| `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  |  |
-| `className` | `string` |  | Classes for the dialog surface. |
-| `defaultOpen` | `boolean` |  |  |
+| `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | Content rendered inside the dialog; provide it when composing its body or slots. |
+| `className` | `string` |  | Classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `defaultOpen` | `boolean` |  | Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes. |
 | `isDismissable` | `boolean` | `true` | Close when the backdrop is clicked. Default true. |
 | `isKeyboardDismissDisabled` | `boolean` |  | Disable closing with Escape. |
 | `isOpen` | `boolean` |  | Controlled open state (only when not inside a `DialogTrigger`). |
-| `layer` | `"dialog" \| "lightbox" \| "confirmation"` | `"dialog"` | Layer tier. lightbox sits above dialogs/drawers; confirmation remains above it. |
-| `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the dialog; use it to synchronize controlled state. |
 | `overlayClassName` | `string` |  | Classes for the backdrop. |
 | `placement` | `"center" \| "top"` | `"center"` | `center` (default) or `top` (15vh from the top — command palettes, search). |
 | `role` | `"dialog" \| "alertdialog"` | `"dialog"` | ARIA role. AlertDialog passes `alertdialog`. |
@@ -78,7 +78,7 @@ const [open, setOpen] = useState(false);
 A lightbox stays above the record dialog; closing the preview returns focus to its trigger.
 
 ```tsx
-<Dialog layer="lightbox" isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label="Attachment preview">
+<Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen} aria-label="Attachment preview">
   <DialogBody>{image}</DialogBody>
 </Dialog>
 ```
@@ -93,19 +93,19 @@ Static component anatomy; bind events in the consuming app.
 
 ## Tokens
 
-- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
-- `--overlay` — Modal backdrop. (oklch(0.13 0.0044 75 / 45%) / dark oklch(0.13 0.0044 75 / 60%))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--overlay` — Role: modal backdrop tier below dialog panels. Modal backdrop. (oklch(0.13 0.0044 75 / 45%) / dark oklch(0.13 0.0044 75 / 60%))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--shadow-dialog` — Dialogs, sheets and the peek panel. (0 4px 8px 0px oklch(0.25 0.02 75 / 6%), 0 24px 48px -8px oklch(0.25 0.02 75 / 20%) / dark 0 0 0 1px oklch(1 0 0 / 7%), 0 24px 48px -8px oklch(0 0 0 / 60%))
 - `--radius-dialog` — Dialogs and sheets. (0.625rem)
-- `z-dialog`
+- `z-modal`
 
 ## Related
 
 - [AlertDialog](/design/components/alert-dialog.md)
 - [Sheet](/design/components/sheet.md)
 - [Popover](/design/components/popover.md)
-- CommandDialog (not in the Kit yet)
+- [CommandDialog](/design/components/command-dialog.md)
 
 ## Agent readiness
 
@@ -129,7 +129,8 @@ Static component anatomy; bind events in the consuming app.
         {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
-      ]
+      ],
+      "description": "Content rendered inside the dialog; provide it when composing its body or slots."
     },
     "size": {
       "type": "string",
@@ -151,16 +152,6 @@ Static component anatomy; bind events in the consuming app.
       ],
       "description": "`center` (default) or `top` (15vh from the top — command palettes, search).",
       "default": "center"
-    },
-    "layer": {
-      "type": "string",
-      "enum": [
-        "dialog",
-        "lightbox",
-        "confirmation"
-      ],
-      "description": "Layer tier. lightbox sits above dialogs/drawers; confirmation remains above it.",
-      "default": "dialog"
     },
     "role": {
       "type": "string",
@@ -185,11 +176,12 @@ Static component anatomy; bind events in the consuming app.
       "description": "Controlled open state (only when not inside a `DialogTrigger`)."
     },
     "defaultOpen": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Initial uncontrolled open for the dialog; use it when the application does not control subsequent changes."
     },
     "className": {
       "type": "string",
-      "description": "Classes for the dialog surface."
+      "description": "Classes for the dialog surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "overlayClassName": {
       "type": "string",

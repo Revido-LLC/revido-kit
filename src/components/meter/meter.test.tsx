@@ -39,7 +39,7 @@ describe("Meter", () => {
   ])("shows the %s breakdown on hover", (id, text) => {
     const { container } = render(<Meter label="Features" value={6} max={26} segments={segments} />);
     const target = container.querySelector(`[data-meter-segment="${id}"]`)!;
-    expect(target).toHaveClass("min-h-4");
+    expect(target).toHaveClass("min-h-(--size-step-4)");
     fireEvent.mouseEnter(target);
     expect(screen.getByRole("tooltip")).toHaveTextContent(text);
     fireEvent.mouseLeave(screen.getByRole("progressbar"));
@@ -115,9 +115,9 @@ describe("Meter", () => {
 
   it("uses semantic fills, surface gaps, neutral legend text and bounded widths", () => {
     const { container } = render(<Meter label="Features" value={6} max={26} segments={segments} />);
-    expect(container.querySelector('[data-tone="success"][data-slot="meter-fill"]')).toHaveClass("bg-success", "border-r-2", "border-background");
-    expect(container.querySelector('[data-tone="info"][data-slot="meter-fill"]')).toHaveClass("border-r-2", "border-background", "rounded-r-pill");
-    expect(container.querySelector('[data-slot="meter-track"]')).toHaveClass("h-2");
+    expect(container.querySelector('[data-tone="success"][data-slot="meter-fill"]')).toHaveClass("bg-success", "border-e-2", "border-background");
+    expect(container.querySelector('[data-tone="info"][data-slot="meter-fill"]')).toHaveClass("border-e-2", "border-background", "rounded-e-pill");
+    expect(container.querySelector('[data-slot="meter-track"]')).toHaveClass("h-(--size-step-2)");
     expect(screen.getByRole("list")).toHaveClass("text-foreground-tertiary");
     expect(screen.getByText("In progress: 15 of 26")).toBeInTheDocument();
     expect(container.innerHTML).not.toMatch(/(?:bg|text)-(?:red|blue|green|amber|gray)-\d/);
@@ -138,7 +138,7 @@ describe("Meter", () => {
 
   it("supports single, empty and small meters with wrapping headers and supporting content", () => {
     const { container } = render(<Meter label="A long upload label" value={0} size="sm" details="5 failed" trailing={<span>Retry available</span>} />);
-    expect(container.querySelector('[data-slot="meter-track"]')).toHaveClass("h-1");
+    expect(container.querySelector('[data-slot="meter-track"]')).toHaveClass("h-(--size-step-1)");
     expect(screen.getByText("A long upload label")).toHaveClass("whitespace-normal");
     expect(screen.getByText("5 failed")).toBeInTheDocument();
     expect(screen.getByText("Retry available")).toBeInTheDocument();
@@ -279,11 +279,11 @@ describe("Meter target, markers and projected segments", () => {
   });
   it("defaults a marker id to its label and sizes marks with the meter", () => {
     const { container, rerender } = render(<Meter label="Goal" value={10} target={goal} markers={[{ value: 120, label: "Stretch" }]} />);
-    expect(container.querySelector('[data-meter-marker="Stretch"]')).toHaveClass("h-3");
-    expect(container.querySelector("[data-meter-target]")).toHaveClass("h-4");
+    expect(container.querySelector('[data-meter-marker="Stretch"]')).toHaveClass("h-(--size-step-3)");
+    expect(container.querySelector("[data-meter-target]")).toHaveClass("h-(--size-step-4)");
     rerender(<Meter label="Goal" value={10} size="sm" target={goal} markers={[{ value: 120, label: "Stretch" }]} />);
-    expect(container.querySelector('[data-meter-marker="Stretch"]')).toHaveClass("h-2");
-    expect(container.querySelector("[data-meter-target]")).toHaveClass("h-3");
+    expect(container.querySelector('[data-meter-marker="Stretch"]')).toHaveClass("h-(--size-step-2)");
+    expect(container.querySelector("[data-meter-target]")).toHaveClass("h-(--size-step-3)");
   });
   it("keeps marks without a tooltip", () => {
     const { container } = render(<Meter label="Goal" value={10} tooltip={false} target={goal} markers={milestones} />);
@@ -460,5 +460,19 @@ describe("Meter polish", () => {
     expect(container.querySelector("[data-meter-remainder]")).toBeNull();
     expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).not.toContain("Not started");
     for (const segment of container.querySelectorAll<HTMLElement>("[data-meter-segment]")) expect(parseFloat(segment.style.width)).toBeGreaterThan(0);
+  });
+});
+
+
+describe("Meter scale labels", () => {
+  it("shows formatted scale endpoints when requested", () => {
+    render(<Meter label="Margin" value={30} max={100} target={{ value: 12, label: "Hurdle" }} showScaleLabels valueFormat={(n) => `${n}%`} />);
+    expect(screen.getByText("0%")).toBeInTheDocument();
+    expect(screen.getByText("100%")).toBeInTheDocument();
+    expect(screen.getByRole("progressbar", { name: "Margin" })).toHaveAttribute("aria-valuemax", "100");
+  });
+  it("does not add scale labels by default", () => {
+    const { container } = render(<Meter label="Progress" value={30} />);
+    expect(container.querySelector('[data-slot="meter-scale-labels"]')).toBeNull();
   });
 });

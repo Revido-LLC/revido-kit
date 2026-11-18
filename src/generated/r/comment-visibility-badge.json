@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "comment-visibility-badge",
+  "type": "registry:ui",
+  "title": "CommentVisibilityBadge",
+  "description": "One visibility treatment for comments and replies.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "peek",
+    "editable-title",
+    "property-select",
+    "disclosure",
+    "progress-pill"
+  ],
+  "files": [
+    {
+      "path": "components/comment-visibility-badge.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/comment-visibility-badge\nimport { CommentVisibilityBadge } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <CommentVisibilityBadge isInternal />\n    <CommentVisibilityBadge isInternal inherited />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "stable",
+    "docs": "/design/components/comment-visibility-badge",
+    "import": "import { CommentVisibilityBadge } from \"@revido-llc/kit\";"
+  }
+}

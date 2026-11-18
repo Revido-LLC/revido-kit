@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-item",
+  "type": "registry:ui",
+  "title": "SidebarItem",
+  "description": "One navigation row: icon + label, 32px, tinted when active.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "tooltip",
+    "breadcrumbs",
+    "tabs"
+  ],
+  "files": [
+    {
+      "path": "components/sidebar-item.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sidebar-item\nimport { SidebarItem, SidebarGroup } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    const [active, setActive] = useState(\"home\");\n    <SidebarGroup label=\"Workspace\">\n      <SidebarItem onPress={() => setActive(\"home\")} icon={<Home />} isActive={active === \"home\"}>Home</SidebarItem>\n      <SidebarItem onPress={() => setActive(\"inbox\")} icon={<Inbox />} badge={4} isActive={active === \"inbox\"}>Inbox</SidebarItem>\n    </SidebarGroup>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "navigation",
+    "status": "stable",
+    "docs": "/design/components/sidebar-item",
+    "import": "import { SidebarItem } from \"@revido-llc/kit\";"
+  }
+}

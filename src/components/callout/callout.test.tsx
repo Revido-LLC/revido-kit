@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { Bell } from "lucide-react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Callout } from "./callout";
 import { Checklist, ChecklistProgress, type ChecklistItem } from "./checklist";
@@ -48,6 +49,17 @@ describe("Callout", () => {
     expect(message.querySelector(".lucide-bell")).not.toBeNull();
   });
 
+  it.each([
+    ["children", <Callout key="c" tone="info" density="compact">PO decisions move the item to QA Review.</Callout>],
+    ["description and children", <Callout key="d" tone="info" description="First line." >Second line.</Callout>],
+  ])("puts a title-free %s body beside the icon, not below it", (_label, element) => {
+    render(element);
+    const header = screen.getByRole("status").querySelector('[data-slot="callout-header"]')!;
+    expect(header.querySelector(".lucide-info")).not.toBeNull();
+    expect(header).toHaveTextContent(header.textContent!.includes("First") ? "First line.Second line." : "PO decisions move the item to QA Review.");
+    expect(screen.getByRole("status").querySelector('[data-slot="callout-header"] ~ div')?.textContent ?? "").toBe("");
+  });
+
   it("wraps long titles instead of truncating", () => {
     render(<Callout tone="info" density="compact" title={"Classify this report. ".repeat(8)} actions={<Button>Act</Button>} />);
     const title = document.querySelector('[data-slot="callout-header"] [id]')!;
@@ -70,7 +82,7 @@ describe("Callout", () => {
     const { rerender } = render(<Callout tone="info" collapsible onDismiss={() => {}} title="Bug or new scope?" actions={<Button>Act</Button>} />);
     const controls = () => document.querySelector('[data-slot="callout-controls"]')!;
     expect(document.querySelector('[data-slot="callout-header"]')!.className).toMatch(/flex-wrap/);
-    expect(controls()).toHaveClass("ml-auto", "shrink-0", "@max-sm/callout:basis-full", "flex-wrap", "justify-end");
+    expect(controls()).toHaveClass("shrink-0", "@max-sm/callout:basis-full", "flex-wrap", "justify-end");
     rerender(<Callout tone="info" collapsible onDismiss={() => {}} title="Bug or new scope?" />);
     expect(controls().className).not.toMatch(/basis-full/);
     rerender(<Callout tone="info" onDismiss={() => {}} title="Bug or new scope?" />);
@@ -82,9 +94,9 @@ describe("Callout", () => {
     render(<Callout tone="info" onDismiss={() => {}} title="Bug or new scope?" />);
     const header = document.querySelector('[data-slot="callout-header"]')!;
     expect(header).toHaveClass("items-start");
-    expect(header.querySelector(".lucide-info")!.parentElement).toHaveClass("h-7", "items-center");
-    expect(header.querySelector("[id]")).toHaveClass("py-1", "@sm/callout:min-w-40");
-    expect(screen.getByRole("button", { name: "Dismiss message" })).toHaveClass("mt-0.5");
+    expect(header.querySelector(".lucide-info")!.parentElement).toHaveClass("h-(--size-step-7)", "items-center");
+    expect(header.querySelector("[id]")).toHaveClass("py-1", "@sm/callout:min-w-(--size-step-40)");
+    expect(screen.getByRole("button", { name: "Dismiss message" }).parentElement).toHaveClass("h-(--size-step-7)", "items-center");
     expect(header.className + header.innerHTML).not.toMatch(/\[\d+px\]/);
   });
   it("lets an unbroken inline description break instead of overflowing", () => {
@@ -126,7 +138,7 @@ describe("Checklist", () => {
     const list = screen.getByRole("list", { name: "Requirements" });
     expect(within(list).getAllByRole("listitem")).toHaveLength(4);
     for (const state of ["Done", "Missing", "Blocked", "Optional"]) {
-      expect(within(list).getByRole("img", { name: state })).toHaveClass("size-4");
+      expect(within(list).getByRole("img", { name: state })).toHaveClass("size-(--size-step-4)");
     }
     expect(screen.getByText("Share a working preview.")).toBeInTheDocument();
   });
@@ -226,7 +238,7 @@ describe("Callout polish", () => {
     // basis-32 is the width the title claims before siblings wrap; min-w-0 still lets it shrink when alone.
     render(<Callout tone="warning" collapsible title="Ready for QA Review — 2 to go" summary={<span>2/4</span>} />);
     const title = document.querySelector('[data-slot="callout-header"] [id]')!;
-    expect(title).toHaveClass("grow", "basis-32", "min-w-0", "@sm/callout:min-w-40");
+    expect(title).toHaveClass("grow", "basis-32", "min-w-0", "@sm/callout:min-w-(--size-step-40)");
     expect(title).not.toHaveClass("flex-1");
     cleanup();
     render(<Callout tone="info" description="Saved a minute ago" />);
@@ -239,7 +251,7 @@ describe("Callout polish", () => {
   });
   it("lets the first-line cells size the header instead of a header minimum height", () => {
     render(<Callout tone="info" title="Bug or new scope?" />);
-    expect(document.querySelector('[data-slot="callout-header"]')).not.toHaveClass("min-h-7");
+    expect(document.querySelector('[data-slot="callout-header"]')).not.toHaveClass("min-h-(--size-step-7)");
   });
   it("renders no summary box for a summary that renders nothing", () => {
     const { rerender } = render(<Callout tone="info" title="Ready" summary={() => <></>} />);
@@ -274,5 +286,87 @@ describe("Callout labels", () => {
     fireEvent.click(disclosure);
     expect(screen.getByRole("button", { name: "Verberg details" })).toHaveAttribute("aria-expanded", "true");
     expect(screen.queryByRole("button", { name: "Hide details" })).toBeNull();
+  });
+});
+
+describe("Callout layout=\"banner\"", () => {
+  const banner = (props: Partial<Parameters<typeof Callout>[0]> = {}) => render(
+    <Callout layout="banner" tone="warning" density="compact" collapsible title="Viewing as Petra" summary={<Badge size="sm">View only</Badge>} description="Changes are blocked." actions={<><Button variant="outline" size="sm">Allow changes</Button><Button size="sm">Back</Button></>} {...props} />,
+  );
+
+  it("defaults to the stack layout so existing callouts keep their geometry", () => {
+    render(<Callout tone="info" title="Stack">Body</Callout>);
+    const message = screen.getByRole("status");
+    expect(message).toHaveAttribute("data-layout", "stack");
+    expect(message).toHaveClass("p-4");
+    expect(message.querySelector('[data-slot="callout-lead"]')).toBeNull();
+  });
+
+  it("keeps icon, title and summary together at the start and centres the row", () => {
+    banner();
+    const message = screen.getByRole("status", { name: "Viewing as Petra" });
+    expect(message).toHaveAttribute("data-layout", "banner");
+    const header = message.querySelector('[data-slot="callout-header"]')!;
+    expect(header).toHaveClass("items-center", "justify-between");
+    const lead = header.querySelector('[data-slot="callout-lead"]')!;
+    expect(lead).toHaveClass("items-center", "grow", "min-h-control-height-sm");
+    expect(lead.querySelector(".lucide-triangle-alert")).not.toBeNull();
+    expect(within(lead as HTMLElement).getByText("Viewing as Petra")).not.toHaveClass("grow");
+    expect(lead.querySelector('[data-slot="callout-summary"]')).toHaveTextContent("View only");
+  });
+
+  it("groups actions, then the details toggle, then dismiss at the end in DOM order", () => {
+    banner({ onDismiss: () => {} });
+    const controls = document.querySelector('[data-slot="callout-controls"]')!;
+    expect(controls.parentElement).toHaveAttribute("data-slot", "callout-header");
+    expect(controls).toHaveClass("items-center", "min-h-control-height-sm");
+    expect(within(controls as HTMLElement).getAllByRole("button").map((b) => b.getAttribute("aria-label") ?? b.textContent)).toEqual(["Allow changes", "Back", "Show details", "Dismiss message"]);
+    const lead = document.querySelector('[data-slot="callout-lead"]')!;
+    expect(lead.compareDocumentPosition(controls) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("uses balanced padding and hides the empty details panel while collapsed", () => {
+    banner();
+    const message = screen.getByRole("status");
+    expect(message).toHaveClass("px-3", "py-2", "flex", "flex-col");
+    const panel = message.querySelector('[data-slot="callout-panel"]')!;
+    expect(panel).toBeEmptyDOMElement();
+    expect(panel).toHaveClass("empty:hidden");
+    expect(screen.getByRole("button", { name: "Show details" })).toHaveAttribute("aria-controls", panel.id);
+  });
+
+  it("aligns the expanded details with the title when there is an icon", () => {
+    banner({ defaultExpanded: true });
+    const panel = document.querySelector('[data-slot="callout-panel"]')!;
+    expect(panel).toHaveTextContent("Changes are blocked.");
+    expect(panel).toHaveClass("ps-(--size-step-6)");
+  });
+
+  it("does not indent the details without an icon", () => {
+    banner({ defaultExpanded: true, icon: null });
+    expect(document.querySelector('[data-slot="callout-panel"]')).not.toHaveClass("ps-(--size-step-6)");
+  });
+
+  it("shows a title-free description inline in the lead", () => {
+    render(<Callout layout="banner" tone="info" description="Maintenance tonight at 22:00." actions={<Button size="sm">Details</Button>} />);
+    const lead = document.querySelector('[data-slot="callout-lead"]')!;
+    expect(lead).toHaveTextContent("Maintenance tonight at 22:00.");
+    expect(document.querySelector('[data-slot="callout-panel"]')).toBeNull();
+  });
+
+  it("uses the default density padding when not compact", () => {
+    banner({ density: "default" });
+    expect(screen.getByRole("status")).toHaveClass("px-4", "py-3");
+  });
+});
+
+describe("Callout badge contrast", () => {
+  it.each(["info", "success", "warning", "danger"] as const)("outlines neutral soft badges on the %s tint", (tone) => {
+    render(<Callout tone={tone} title="Tinted" summary={<Badge size="sm">View only</Badge>} />);
+    expect(document.querySelector('[data-slot="callout"]')!.className).toContain("[&_[data-slot=badge][data-tone=neutral][data-variant=soft]]:border-border");
+  });
+  it("leaves badges alone on the neutral surface", () => {
+    render(<Callout tone="neutral" title="Plain" summary={<Badge size="sm">View only</Badge>} />);
+    expect(document.querySelector('[data-slot="callout"]')!.className).not.toContain("data-slot=badge");
   });
 });

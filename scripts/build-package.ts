@@ -31,7 +31,7 @@ const walk = (dir: string): string[] =>
   });
 
 const DIRECTIVE = /^\s*["']use client["'];?/;
-const SPECIFIER = /((?:from|import)\s*\(?\s*["'])(\.{1,2}\/[^"']+)(["'])/g;
+const SPECIFIER = /((?:from|import)\s*\(?\s*["'])(\.{1,2}(?:\/[^"']*)?)(["'])/g;
 
 export function rewriteSpecifiers(file: string, code: string): string {
   return code.replace(SPECIFIER, (match, open: string, spec: string, close: string) => {

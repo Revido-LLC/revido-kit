@@ -83,6 +83,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Orientations",
+      description: "Shows orientations with StackedBarChart. Use it to show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining.",
       render: () => (
         <ExampleMatrix
           label="StackedBarChart orientations"
@@ -90,7 +91,7 @@ export const { meta, examples } = defineExamples(
           columns={["Chart"] as const}
           renderCell={(orientation) => (
             <StackedBarChart
-              className="w-96"
+              className="w-(--size-step-96)"
               data={months}
               series={series}
               orientation={orientation}
@@ -138,6 +139,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "No measurements",
+      description: "Shows no measurements with StackedBarChart. Use it to show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining.",
       render: () => (
         <StackedBarChart
           data={[

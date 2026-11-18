@@ -52,6 +52,19 @@ describe("createSuggestion", () => {
   });
 });
 describe("suggestionKeyDown", () => {
+  it("starts Tab at the first @ group and Shift+Tab at the last when nothing is highlighted", () => {
+    const { bridge, editor } = slash("/");
+    const state = { editor, kind: "reference" as const, trigger: "@", items: [
+      { id: "user:u1", label: "Ana", sourceId: "user" },
+      { id: "doc:d1", label: "Spec", sourceId: "doc" },
+    ], index: -1, rect: null, choose: () => {}, dismiss: () => {} };
+    bridge.publish(state);
+    suggestionKeyDown(bridge, new KeyboardEvent("keydown", { key: "Tab" }));
+    expect(bridge.current?.index).toBe(0);
+    bridge.publish(state);
+    suggestionKeyDown(bridge, new KeyboardEvent("keydown", { key: "Tab", shiftKey: true }));
+    expect(bridge.current?.index).toBe(1);
+  });
   it("uses Tab and Shift+Tab to move between reference groups", () => {
     const { bridge, editor } = slash("/");
     bridge.publish({ editor, kind: "reference", items: [

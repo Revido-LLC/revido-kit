@@ -1,6 +1,6 @@
 # Button
 
-> Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent.
+> Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.
 
 - Status: **stable**
 - Category: Actions
@@ -14,11 +14,17 @@ Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
 toggle; the pressed state is styled and announced. Don't pair it with
 `aria-expanded` on the same button.
 
+Touch targets: on coarse pointers (`@media (pointer: coarse)`) every size, icon sizes included, gets an
+invisible hit area of at least 44×44px, centred on the button, through an `::after` pseudo-element. The visible
+size and layout never change. Dense toolbars that place buttons closer than 44px apart get overlapping hit areas
+(the later button in DOM order wins the overlap). The button is its own positioning context (`relative`); a
+caller's `absolute`/`fixed`/`sticky` replaces it, but `static` would detach the hit area.
+
 Disabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and
 touch users can learn why an action is unavailable, instead of a dead native `disabled` button.
 It then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:
 wrap it (for example in a `<span className="inline-flex">`) where a parent styles or counts its direct
-children (`:last-child`, `divide-*`, `space-x-*`) or expects a single child element.
+children (`:last-child`, `divide-*`, sibling spacing selectors) or expects a single child element.
 
 Renders a native `<button>` driven by React Aria's `useButton`, with DOM
 props merged in. That keeps it usable both inside React Aria triggers
@@ -52,10 +58,10 @@ props merged in. That keeps it usable both inside React Aria triggers
 | `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. |
 | `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
 | `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` |  |
-| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "danger" \| "link"` | `"primary"` |  |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` | Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` | `"primary"` | Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -71,6 +77,7 @@ Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tin
 <Button variant="secondary">Cancel</Button>
 <Button variant="outline">Export</Button>
 <Button variant="ghost">More</Button>
+<Button variant="quiet">Edit</Button>
 <Button variant="danger">Delete</Button>
 <Button variant="link">Learn more</Button>
 ```
@@ -137,6 +144,8 @@ const [open, setOpen] = useState(false);
 
 ### States
 
+Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).
+
 ```tsx
 <Button loading>Saving</Button>
 <Button disabled>Disabled</Button>
@@ -163,12 +172,12 @@ Static component anatomy; bind events in the consuming app.
 
 ## Tokens
 
-- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
 - `--primary-hover` — Hovered primary fill. (oklch(0.48 0.2065 269.41) / dark oklch(0.68 0.168 269.41))
-- `--secondary` — Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
+- `--secondary` — Role: neutral control fill tier, visible on popovers and dialogs. Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
 - `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 - `--size-control` — Default control height. (2rem)
 
@@ -202,6 +211,7 @@ Static component anatomy; bind events in the consuming app.
             "secondary",
             "outline",
             "ghost",
+            "quiet",
             "danger",
             "link"
           ]
@@ -210,6 +220,7 @@ Static component anatomy; bind events in the consuming app.
           "type": "null"
         }
       ],
+      "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions.",
       "default": "primary"
     },
     "size": {
@@ -231,6 +242,7 @@ Static component anatomy; bind events in the consuming app.
           "type": "null"
         }
       ],
+      "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls.",
       "default": "md"
     },
     "asChild": {
@@ -255,7 +267,8 @@ Static component anatomy; bind events in the consuming app.
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -335,14 +348,15 @@ Static component anatomy; bind events in the consuming app.
 - `button/variants#secondary` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
 - `button/variants#outline` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
 - `button/variants#ghost` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
+- `button/variants#quiet` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
 - `button/variants#danger` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
 - `button/variants#link` — Every variant in xs, sm, md and lg. One primary per area; danger uses a soft tint.
 - `button/sizes#sm` — md (32px) is the default; sm (28px) for toolbars and dense tables.
 - `button/sizes#primary` — md (32px) is the default; sm (28px) for toolbars and dense tables.
 - `button/sizes#lg` — md (32px) is the default; sm (28px) for toolbars and dense tables.
-- `button/states#primary` — States
-- `button/states#primary-2` — States
-- `button/states#primary-3` — States
+- `button/states#primary` — Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).
+- `button/states#primary-2` — Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).
+- `button/states#primary-3` — Compares the available states of Button. Use it for the main action of a view or dialog (one primary per area).
 - `button/disabled-with-a-reason` — `disabled` with `disabledReason` keeps the button focusable (aria-disabled), ignores presses and explains why in a tooltip on hover and focus, so keyboard and screen reader users learn the reason. Without a reason it stays a native disabled button.
 
 ## Unsupported props

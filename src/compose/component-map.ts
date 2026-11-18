@@ -1,5 +1,28 @@
+import { ReviewRow, ReviewSummaryButton, ReviewValues } from "../components/review-row/review-row";
+import { ResponsivePanel } from "../components/responsive-panel/responsive-panel";
+import { Reveal } from "../components/reveal/reveal";
+import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell } from "../components/table/table";
+import { CommandTrigger } from "../components/command/command-trigger";
+import { MessagePreview } from "../components/message-preview/message-preview";
+import { ListRowButton } from "../components/list-view/list-row-button";
+import { HoverCard } from "../components/hover-card/hover-card";
+import { CitationMarker } from "../components/citation-marker/citation-marker";
+import { TierStepper } from "../components/tier-stepper/tier-stepper";
+import { RecordCard, RecordChip, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow } from "../components/records";
 import type { ElementType } from "react";
+import { ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatUnreadDivider } from "../components/chat/chat";
+import { ChatMessageActions } from "../components/chat/chat-message-actions";
+import { ChatReactionPicker } from "../components/chat/chat-reaction-picker";
+import { ChatReplyPreview } from "../components/chat/chat-reply-preview";
+import { ChatThread } from "../components/chat/chat-thread";
+import { DataGrid } from "../components/data-grid/data-grid";
+import { FileDropZone } from "../components/file-drop-zone/file-drop-zone";
+import { MultiComboBox } from "../components/multi-combobox/multi-combobox";
 import { AlertDialog } from "../components/alert-dialog/alert-dialog";
+import { AttachmentChip } from "../components/attachment/attachment-chip";
+import { AttachmentCard } from "../components/attachment/attachment-card";
+import { AttachmentList } from "../components/attachment/attachment-list";
+import { AttachmentPreview } from "../components/attachment/attachment-preview";
 import { AuthLayout } from "../components/auth-layout/auth-layout";
 import { Amount } from "../components/amount/amount";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../components/avatar/avatar";
@@ -24,8 +47,11 @@ import { DatePicker, DateRangePicker } from "../components/date-picker/date-pick
 import { Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "../components/dialog/dialog";
 import { Disclosure } from "../components/disclosure/disclosure";
 import { DisplayOptions } from "../components/display-options/display-options";
+import { DraftStatus } from "../components/draft-status/draft-status";
 import { EditableTitle } from "../components/editable-title/editable-title";
+import { CountChip } from "../components/count-chip/count-chip";
 import { EmptyState } from "../components/empty-state/empty-state";
+import { FilePreview } from "../components/file-preview/file-preview";
 import { FieldDescription, FieldError, FieldLabel } from "../components/field/field";
 import { FilterBar, FilterButton, FilterChips } from "../components/filter-bar/filter-bar";
 import { IconTile } from "../components/icon/icon-tile";
@@ -44,17 +70,23 @@ import { Link } from "../components/link/link";
 import { ListRow, ListRowGroup, ListView } from "../components/list-view/list-view";
 import { ContextMenu, Menu, MenuItem, MenuSection, MenuSeparator, MenuTrigger, SubmenuTrigger } from "../components/menu/menu";
 import { Meter } from "../components/meter/meter";
+import { ContextMeter } from "../components/context-meter/context-meter";
+import { ModelPicker } from "../components/model-picker/model-picker";
 import { NumberField } from "../components/number-field/number-field";
+import { OneTimeCodeField } from "../components/one-time-code-field/one-time-code-field";
+import { PhoneField } from "../components/phone-field/phone-field";
+import { ProjectCard } from "../components/project-card/project-card";
 import { OptionItemContent, OptionLeadingContent, PriorityIcon } from "../components/option/option-item-content";
 import { PageBar } from "../components/page/page-bar";
 import { PageProvider } from "../components/page/page-context";
 import { PageCount, PageHeader, PageTitle } from "../components/page/page-header";
-import { Page, PageContent, PageInset, PageSummary } from "../components/page/page";
+import { Page, PageContent, PageEdge, PageInset, PageSummary } from "../components/page/page";
 import { Pagination } from "../components/pagination/pagination";
 import { CursorPagination } from "../components/pagination/cursor-pagination";
 import { Peek, PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader, PeekTitle } from "../components/peek/peek";
 import { Popover, PopoverTrigger } from "../components/popover/popover";
 import { ProgressPill } from "../components/progress-pill/progress-pill";
+import { LauncherButton } from "../components/launcher-button/launcher-button";
 import { PropertyEditor } from "../components/property/property-editor";
 import { PropertyField, PropertyGrid } from "../components/property/property-field";
 import { PropertyLink } from "../components/property/property-link";
@@ -90,25 +122,38 @@ import { Timeline, TimelineItem } from "../components/timeline/timeline";
 import { Toaster } from "../components/toast/toast";
 import { Toolbar, ToolbarSeparator } from "../components/toolbar/toolbar";
 import { Tooltip } from "../components/tooltip/tooltip";
+import { Conversation } from "../components/conversation/conversation";
+import { ConversationOutline, ConversationOutlineButton, ConversationOutlineMenu } from "../components/conversation/conversation-outline";
+import { ConversationEmpty } from "../components/conversation-empty/conversation-empty";
+import { InlineRichText } from "../components/inline-rich-text/inline-rich-text";
+import { Message, MessageCopyButton, MessageEditButton, MessageMark } from "../components/message/message";
+import { MessageGroup } from "../components/message/message-group";
+import { Prose } from "../components/prose/prose";
+import { TypingIndicator } from "../components/typing-indicator/typing-indicator";
+import { WorkSteps } from "../components/work-steps/work-steps";
 import { TopProgressBar } from "../components/top-progress-bar/top-progress-bar";
 import { ViewToolbar } from "../components/view-toolbar/view-toolbar";
 import { WorkItemList, WorkItemRow } from "../components/work-item/work-item";
+import { KitProvider } from "../providers/kit-provider";
+import { OverlayHost } from "../providers/overlay-host";
+import { Slot } from "../lib/slot";
 
 /** An application may register React components, never intrinsic tag names. */
 export type ComponentMap = Readonly<Record<string, Exclude<ElementType, string>>>;
 
 /** Explicit Kit components; spec strings are keys in this map, never module paths. */
 export const componentMap: ComponentMap = Object.freeze({
-  AlertDialog, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
+  DataGrid, FileDropZone, MultiComboBox,
+  AlertDialog, AttachmentCard, AttachmentChip, AttachmentList, AttachmentPreview, AuthLayout, Amount, Avatar, AvatarFallback, AvatarGroup, AvatarImage,
   Badge, BarChart, Breadcrumbs, Breakdown, Button, Calendar, GroupedBarChart, StackedBarChart,
-  Callout, Card, CardAction, CardContent, CardDescription,
+  Callout, Card, CardAction, CardContent, CardDescription, CitationMarker,
   CardFooter, CardHeader, CardTitle, Checkbox, CheckboxGroup,
   CheckboxIndicator, Checklist, ChecklistProgress, ColorPicker, ComboBox,
   Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput,
   CommandItem, CommandList, CommandLoading, CommandSeparator, CommentVisibilityBadge, ContextMenu,
   DataTable, DatePicker, DateRangePicker, Dialog, DialogBody,
   DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
-  DialogTrigger, Disclosure, DisplayOptions, EditableTitle,
+  DialogTrigger, Disclosure, DisplayOptions, CountChip, DraftStatus, EditableTitle, FilePreview,
   EmptyState, FieldDescription,
   FieldError, FieldLabel, FilterBar, FilterButton, FilterChips,
   HoldToConfirmButton, Icon, IconTile, InlineAddRow, InlineStatus, Input, KanbanBoard,
@@ -116,11 +161,11 @@ export const componentMap: ComponentMap = Object.freeze({
   KanbanCardTags, KanbanCardTitle, KanbanColumn, KanbanEmptyState, Kbd,
   KbdGroup, Label, Link, ListRow, ListRowGroup,
   ListView, Menu, MenuItem, MenuSection, MenuSeparator,
-  MenuTrigger, Meter, Notice, NumberField, OptionItemContent, OptionLeadingContent, Page,
-  PageBar, PageContent, PageCount, PageHeader, PageInset,
+  MenuTrigger, Meter, ContextMeter, ModelPicker, Notice, NumberField, OneTimeCodeField, PhoneField, OptionItemContent, OptionLeadingContent, Page,
+  PageBar, PageContent, PageCount, PageEdge, PageHeader, PageInset,
   PageProvider, PageSummary, PageTitle, Pagination, CursorPagination, Peek,
   PeekBody, PeekClose, PeekDescription, PeekFooter, PeekHeader,
-  PeekTitle, Popover, PopoverTrigger, PriorityIcon, ProgressPill,
+  PeekTitle, Popover, PopoverTrigger, PriorityIcon, ProgressPill, LauncherButton,
   PropertyEditor, PropertyField, PropertyGrid, PropertyLink, PropertyNumber,
   PropertySelect, PropertyToggle, PropertyValue, Radio, RadioGroup,
   RadioGroupItem, RangeCalendar, RecordCommentStream, RecordDecisionBar, RecordDrawer,
@@ -130,9 +175,14 @@ export const componentMap: ComponentMap = Object.freeze({
   SheetDescription, SheetFooter, SheetHeader, SheetTitle, Sidebar,
   SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem,
   SidebarProvider, SidebarSection, SidebarToggle, SidebarTrigger, Skeleton,
-  Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup,
+  Slider, SortMenu, Spinner, SplitButton, StatCard, StatCardAction, StatGroup, ProjectCard,
   StatusIcon, StatusLabel, SubmenuTrigger, Switch, Tab,
-  TabList, TabPanel, Tabs, TextField, Textarea,
+  TabList, TabPanel, Tabs, TextField, Textarea, TierStepper,
+  CommandTrigger, MessagePreview, ListRowButton, ResponsivePanel, ReviewRow, ReviewSummaryButton, ReviewValues,
+  HoverCard, RecordCard, RecordChip, RecordList, RecordPeek, RecordPreview, RecordProvider, RecordRow,
+  ChatMessageActions, ChatReactionPicker, ChatReplyPreview, ChatBubble, ChatComposerShell, ChatDaySeparator, ChatMessageGroup, ChatSystemNotice, ChatThread, ChatUnreadDivider,
   Timeline, TimelineItem, Toaster, Toolbar, ToolbarSeparator,
   Tooltip, TopProgressBar, ViewToolbar, WorkItemKanbanCard, WorkItemList, WorkItemRow,
+  Conversation, ConversationOutline, ConversationOutlineMenu, ConversationOutlineButton, ConversationEmpty, InlineRichText, Message, MessageGroup, MessageCopyButton, MessageEditButton, MessageMark, Prose, TypingIndicator, WorkSteps,
+  Reveal, Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, KitProvider, OverlayHost, Slot,
 });

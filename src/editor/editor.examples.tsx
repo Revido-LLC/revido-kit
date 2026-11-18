@@ -1,11 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Send, Lock, Users, FileText, CircleDot, FolderKanban } from "lucide-react";
+import { Lock, Users, FileText, CircleDot, FolderKanban } from "lucide-react";
 import { Avatar } from "../components/avatar/avatar";
 import { Badge } from "../components/badge/badge";
 import { Button } from "../components/button/button";
 import { Switch } from "../components/switch/switch";
+import { ModelPicker } from "../components/model-picker/model-picker";
+import { ContextMeter } from "../components/context-meter/context-meter";
 import { defineExamples } from "../lib/examples";
 import {
   Editor,
@@ -14,6 +16,9 @@ import {
   EditorReadOnly,
   fromMarkdown,
   type EditorProps,
+  type EditorHandle,
+  toHtml,
+  toWhatsAppMarkup,
   type ReferenceItem,
   type ReferenceSource,
 } from "./index";
@@ -72,7 +77,7 @@ const docsSource: ReferenceSource = {
   label: "Docs",
   icon: <FileText aria-hidden />,
   search: searchFixture(docs),
-  renderChip: (item) => <><FileText aria-hidden className="size-3" />{item.label}</>,
+  renderChip: (item) => <><FileText aria-hidden className="size-(--size-step-3)" />{item.label}</>,
   href: (item) => `/docs/${item.id}`,
 };
 const issuesSource: ReferenceSource = {
@@ -82,7 +87,7 @@ const issuesSource: ReferenceSource = {
   search: searchFixture(issues),
   renderItem: (item) => (
     <span className="flex min-w-0 flex-col">
-      <span className="flex items-center gap-2"><CircleDot aria-hidden className="size-4" />{item.label}</span>
+      <span className="flex items-center gap-2"><CircleDot aria-hidden className="size-(--size-step-4)" />{item.label}</span>
       <span className="text-xs text-foreground-tertiary">{item.description}</span>
     </span>
   ),
@@ -94,7 +99,7 @@ const projectsSource: ReferenceSource = {
   label: "Projects",
   icon: <FolderKanban aria-hidden />,
   search: searchFixture(projects),
-  renderChip: (item) => <><FolderKanban aria-hidden className="size-3" />{item.label}</>,
+  renderChip: (item) => <><FolderKanban aria-hidden className="size-(--size-step-3)" />{item.label}</>,
   href: (item) => `/projects/${item.id}`,
 };
 const allSources = [usersSource, docsSource, issuesSource, projectsSource];
@@ -204,20 +209,14 @@ function CommentExample({ compact = false, label = "Comment", initialDraft = "",
         sources={allSources}
         onUploadImage={uploadDemoImage}
         storageKey="kit-editor-example-height"
-        sendAction={compact ? { onPress: submit } : undefined}
+        sendAction={compact ? { onPress: submit, label: "Send comment" } : undefined}
         footer={{
           left: (
             <span className="flex items-center gap-1 text-xs text-foreground-tertiary">
-              <Lock aria-hidden className="size-3" />
+              <Lock aria-hidden className="size-(--size-step-3)" />
               Internal only
             </span>
           ),
-          right: !compact ? (
-            <Button size={compact ? "icon-sm" : "sm"} aria-label="Send comment" onPress={submit}>
-              <Send aria-hidden />
-              {!compact ? "Send" : null}
-            </Button>
-          ) : undefined,
         }}
       />
       {sent ? (
@@ -229,10 +228,37 @@ function CommentExample({ compact = false, label = "Comment", initialDraft = "",
 
 function CompactCommentStates() {
   return <div className="grid gap-6">
-    <div className="space-y-2"><p className="text-xs text-foreground-tertiary">Rest · one line</p><CommentExample compact label="Resting comment" /></div>
-    <div className="space-y-2"><p className="text-xs text-foreground-tertiary">Focus · reveal tools</p><CommentExample compact label="Focus comment" focusControl /></div>
-    <div className="space-y-2"><p className="text-xs text-foreground-tertiary">Draft · stays expanded after blur</p><CommentExample compact label="Draft comment" initialDraft="Ready for review" /></div>
-    <div className="dark space-y-2 rounded-card bg-popover p-4 text-foreground"><p className="text-xs text-foreground-tertiary">Dark · same semantic surfaces</p><CommentExample compact label="Dark comment" /></div>
+    <div className="flex flex-col gap-2"><p className="text-xs text-foreground-tertiary">Rest · one line</p><CommentExample compact label="Resting comment" /></div>
+    <div className="flex flex-col gap-2"><p className="text-xs text-foreground-tertiary">Focus · reveal tools</p><CommentExample compact label="Focus comment" focusControl /></div>
+    <div className="flex flex-col gap-2"><p className="text-xs text-foreground-tertiary">Draft · stays expanded after blur</p><CommentExample compact label="Draft comment" initialDraft="Ready for review" /></div>
+    <div className="dark flex flex-col gap-2 rounded-card bg-popover p-4 text-foreground"><p className="text-xs text-foreground-tertiary">Dark · same semantic surfaces</p><CommentExample compact label="Dark comment" /></div>
+  </div>;
+}
+
+function ChatComposerExample() {
+  const [model, setModel] = useState("sonnet");
+  return <EditorComposer aria-label="Message" placeholder="Ask anything…" attachAction={{ onFiles: () => {}, multiple: true }} onSubmit={() => {}} footer={{
+    left: <ModelPicker models={[{ id: "sonnet", label: "Claude Sonnet", vendor: "Anthropic", contextLength: 200000 }, { id: "opus", label: "Claude Opus", vendor: "Anthropic", contextLength: 200000 }, { id: "gpt", label: "GPT", vendor: "OpenAI", contextLength: 128000 }]} value={model} onChange={setModel} defaultModel="sonnet" size="sm" />,
+    right: <ContextMeter value={42} label="Context used" tooltipText="~10k used of 24k" />,
+  }} />;
+}
+
+function ChannelReplyExample({ email = false }: { email?: boolean }) {
+  const editor = useRef<EditorHandle>(null);
+  const [value, setValue] = useState(fromMarkdown("Ready for **review**."));
+  const [sent, setSent] = useState(false);
+  return <div className="flex flex-col gap-3">
+    <EditorComposer ref={editor} aria-label={email ? "Email reply" : "WhatsApp reply"}
+      profile={email ? "email" : "whatsapp-markup-literal"} toolbar={email}
+      submitShortcut={email ? "mod-enter" : "none"} value={value}
+      textboxAttributes={{ "aria-describedby": email ? "email-shortcut" : "whatsapp-shortcut" }}
+      onChange={({ json }) => { setValue(json); setSent(false); }}
+      onSubmit={() => setSent(true)}
+      sendAction={{ onPress: () => setSent(true), label: "Send reply" }} />
+    <p id={email ? "email-shortcut" : "whatsapp-shortcut"} className="text-xs text-foreground-tertiary">{email ? "Cmd/Ctrl+Enter sends; Enter starts a new line." : "Enter starts a new line. Typed *asterisks* remain literal."}</p>
+    <Button size="sm" variant="outline" onPress={() => editor.current?.focus()}>Focus reply</Button>
+    <pre className="overflow-x-auto rounded-control bg-muted p-3 text-xs text-foreground-secondary">{email ? toHtml(value, { profile: "email" }) : toWhatsAppMarkup(value)}</pre>
+    {sent ? <p role="status" className="text-xs text-foreground-secondary">Reply sent</p> : null}
   </div>;
 }
 const editorExamples = defineExamples(
@@ -241,10 +267,18 @@ const editorExamples = defineExamples(
     category: "forms",
     status: "beta",
     description:
-      "Selection formatting, project-configured references, inline media and / commands with canonical JSON and portable derived Markdown; no fixed toolbar.",
+      "Selection formatting, project-configured references, inline media and / commands with channel profiles, optional fixed toolbar, canonical JSON and portable transport codecs.",
     subcomponents: ["EditorComposer", "EditorReadOnly", "EditorProvider"],
     whenToUse: [
       "Record descriptions, documents, and comment composers.",
+      "Use profile=email for email formatting/alignment, profile=whatsapp for WhatsApp-supported formatting, or profile=whatsapp-markup-literal to preserve typed markup. Custom profiles accept allowedMarks/allowedNodes and inputRules; inputRules on Editor overrides the profile.",
+      "Profiles govern initial/controlled content, menus, shortcuts, rules and paste. A pasted fragment with unsupported content degrades entirely to plain text; text style and alignment the profile does not allow are stripped instead, keeping the rest of the paste. Changing profile normalizes the current draft; changing input rules preserves the engine, selection and undo history.",
+      "Use toolbar for fixed controls, textboxClassName/textboxAttributes for textbox hooks, ref for focus/blur/getText, isDisabled to block edits, and onPaste to intercept paste (return true or preventDefault).",
+      "Composer submitShortcut is enter, mod-enter or none; onSubmit receives the original KeyboardEvent. Omit to retain legacy submission. Shift+Enter adds a block; Mod+Shift+Enter also submits in mod-enter mode.",
+      "Import toHtml/fromHtml and toWhatsAppMarkup/fromWhatsAppMarkup from @revido-llc/kit/editor/codec on the server. HTML is a minimal sanitized email subset with safe hrefs. Codecs omit persistence IDs and unsupported formatting, so keep JSON as the source of truth.",
+      "Call fromHtml inside try/catch: it throws a RangeError for input over 1,000,000 characters, nesting deeper than 100 elements, or HTML whose document would fail validateRichDoc (over 100,000 nodes or 1,000,000 bytes of JSON). Links beyond 200 keep their text. It is a small subset reader, not a browser parser: do not use it as a server-side gate for untrusted HTML; validate with validateRichDoc.",
+      "Text style is the textStyle mark (color, backgroundColor, fontSize, fontFamily) plus paragraph textAlign. Without a profile the full schema applies and text style is kept; profile=email keeps it and adds font, size, text colour and highlight toolbar controls; WhatsApp and custom profiles that do not list textStyle strip pasted styles and keep the rest of the paste. Paste follows the browser and TipTap (span styles and <font> attributes, nested spans merged); fromHtml reads the styles of inline elements. Safe values are normalized (named colours to hex, sizes clamped to 8–72 px/pt, unsafe font names left out); validateRichDoc accepts only canonical values. safeTextColor, safeFontSize, safeFontFamily and FONT_SIZE_PRESETS/FONT_FAMILY_PRESETS come from /editor/codec; setTextStyle sets or clears (null) values.",
+      "WhatsApp codecs support backslash escapes for literal delimiters and block prefixes; transport normalizes marks and omits code language/alignment. They are a codec pair, not a full WhatsApp client parser. Inputs over 1,000,000 characters or 100 nested levels are refused.",
       "Configure reference sources once with EditorProvider; editor sources extend the provider and replace sources with the same id for a project.",
       "Use value JSON for saved records; defaultMarkdown loads legacy records. onChange emits both; servers re-derive Markdown from validated JSON.",
       "Paste, drop or pick inline images with onUploadImage; paste YouTube, Vimeo or Loom URLs on their own line, or use /video and onUploadVideo.",
@@ -258,19 +292,21 @@ const editorExamples = defineExamples(
       "Persisting private signed URLs or local previews: upload callbacks return a durable src, with an optional signed displaySrc for immediate preview.",
     ],
     keyboard: [
-      "⌘B / ⌘I / ⌘U / ⌘⇧X — formatting",
+      "⌘B / ⌘I / ⌘U / ⌘⇧S — formatting",
       "⌘K — inline link field",
       "⌘E — code",
       "⌥F10 — focus the format bar",
       "/ after whitespace or at a block start — insert a block; unmatched commands close the menu",
       "@ — search configured sources; # / [[ — dedicated triggers when configured",
+      "@ type words and Ctrl+Shift+← / → — filter reference results when configured",
       "Arrow keys / Tab / Enter / Escape — navigate reference groups, choose or dismiss suggestions",
-      "Composer Enter — send; Shift+Enter — new line",
+      "Composer Enter — send by default; submitShortcut chooses Enter, Cmd/Ctrl+Enter or none; Shift+Enter — new line",
+      "Fixed toolbar arrows — move between controls; Tab — leave toolbar",
       "Resize handle ↑ / ↓ — 16px; Home / End — minimum / maximum",
     ],
     tokens: [
       "foreground", "foreground-secondary", "foreground-tertiary",
-      "background-raised", "background-sunken", "primary-subtle", "primary-text", "border", "border-subtle", "radius-control",
+      "background-raised", "background-sunken", "muted", "background-hover", "primary-subtle", "primary-text", "border", "border-subtle", "radius-control",
       "warning-subtle", "radius-card", "shadow-popover",
     ],
     related: ["Popover", "Toolbar", "TextField", "Menu", "Avatar", "Badge", "Switch"],
@@ -291,6 +327,7 @@ const editorExamples = defineExamples(
   [
     {
       name: "Descriptions and documents",
+      description: "Shows descriptions and documents with Editor. Use it for record descriptions, documents, and comment composers.",
       render: () => (
         <div className="flex flex-col gap-6">
           <Editor aria-label="Description" defaultMarkdown="Select a few words to format them. Type / for blocks." />
@@ -314,6 +351,31 @@ const editorExamples = defineExamples(
         </div>
       ),
       code: 'import { Editor, type ReferenceSource } from "@revido-llc/kit/editor";\nconst usersSource: ReferenceSource = {\n  id: "user", label: "People",\n  search: (query, { signal }) => api.searchPeople(query, { signal }),\n  renderItem: (item) => <PersonRow person={item} />,\n  renderChip: (item) => <PersonChip name={item.label} />,\n  href: (item) => `/people/${item.id}`,\n};\n<Editor aria-label="Description" sources={[usersSource, docsSource, issuesSource, projectsSource]} />',
+    },
+    {
+      name: "Composer triggers",
+      description: "A Rev-style composer with typed @ filters, $ agents and / skills. Slash formatting is disabled only here.",
+      render: () => <EditorComposer aria-label="Rev message" menuPlacement="auto" slashCommands={false} placeholder="Ask Rev… @ $ /" sources={[
+        { ...usersSource, id: "person" },
+        { ...docsSource, id: "doc" },
+        { id: "deal", label: "Deals", search: searchFixture([{ id: "acme", label: "Acme retainer", description: "Proposal sent" }]) },
+        { id: "agent", label: "Agents", trigger: "$", search: searchFixture([{ id: "developer", label: "Developer advocate", description: "Rev agent · Delivery risk and effort" }]) },
+        { id: "skill", label: "Skills", trigger: "/", search: searchFixture([{ id: "fibonacci", label: "Fibonacci sizing", description: "Skill · Size features" }]) },
+      ]} triggerMenus={{
+        "@": { label: "People and records", filters: [
+          { id: "people", label: "People", sourceIds: ["person"], typeWords: ["person", "people"] },
+          { id: "clients", label: "Clients", sourceIds: ["client"], typeWords: ["client", "clients"] },
+          { id: "projects", label: "Projects", sourceIds: ["project"], typeWords: ["project", "projects"] },
+          { id: "deals", label: "Deals", sourceIds: ["deal"], typeWords: ["deal", "deals"] },
+          { id: "proposals", label: "Proposals", sourceIds: ["proposal"], typeWords: ["proposal", "proposals"] },
+          { id: "work", label: "Work", sourceIds: ["task", "feature"], typeWords: ["work", "task", "tasks", "feature", "features"] },
+          { id: "meetings", label: "Meetings", sourceIds: ["meeting"], typeWords: ["meeting", "meetings"] },
+          { id: "docs", label: "Docs", sourceIds: ["doc"], typeWords: ["doc", "docs"] },
+        ] },
+        "$": { label: "Agents", loadingLabel: "Loading agents…", errorLabel: "Couldn't load agents. Try again." },
+        "/": { label: "Skills", loadingLabel: "Loading skills…", errorLabel: "Couldn't load skills. Try again.", footer: <div className="px-2 py-1 text-xs text-foreground-tertiary">To format, select text.</div> },
+      }} />,
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Rev message" menuPlacement="auto" slashCommands={false} sources={[people, deals, agentsWithDollarTrigger, skillsWithSlashTrigger]} triggerMenus={{ "@": { label: "People and records", filters }, "$": { label: "Agents" }, "/": { label: "Skills" } }} />',
     },
     {
       name: "Per-project setup",
@@ -369,17 +431,43 @@ const editorExamples = defineExamples(
     },
     {
       name: "Comment composer",
+      description: "Shows comment composer with Editor. Use it for record descriptions, documents, and comment composers.",
       render: () => <CommentExample />,
-      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Comment" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly />, right: <Send /> }} />',
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Comment" sources={projectSources} value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} storageKey="comment-height" footer={{ left: <InternalOnly /> }} />',
+    },
+    {
+      name: "Chat composer with model and context",
+      description: "A calm empty composer with model selection and a context ring in its toolbar.",
+      render: () => <ChatComposerExample />,
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\nimport { ModelPicker, ContextMeter } from "@revido-llc/kit";\n<EditorComposer aria-label="Message" onSubmit={send} attachAction={{ onFiles: addFiles }} footer={{ left: <ModelPicker models={models} value={modelId} onChange={setModelId} />, right: <ContextMeter value={usage} label="Context used" tooltipText={usageText} /> }} />',
+    },
+    {
+      name: "Raised page composer",
+      description: "A page-level composer with a Kit card shadow and a built-in send action.",
+      render: () => <EditorComposer size="default" elevation="raised" aria-label="Message" defaultMarkdown="Ready to send." sendAction={{ onPress: () => {} }} />,
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer size="default" elevation="raised" aria-label="Message" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: send }} />',
+    },
+    {
+      name: "Composer with attachments",
+      description: "The file picker and queued PDF stay with an empty message and keep send available.",
+      render: () => <EditorComposer size="compact" aria-label="Message" attachments={{ items: [{ id: "report", name: "report.pdf", type: "application/pdf", size: 12288 }], onRemove: () => {} }} attachAction={{ onFiles: () => {}, accept: ".pdf,.docx,.xlsx,.csv,.txt,.md", multiple: true }} sendAction={{ onPress: () => {} }} />,
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Message" attachments={{ items: files, onRemove: removeFile, onRetry: retryFile }} attachAction={{ onFiles: addFiles, multiple: true }} sendAction={{ onPress: send }} />',
     },
     {
       name: "Compact record comment",
-      description: "Rest, focus, retained draft and dark states. One centred 20px line on a subtle sunken surface; the ghost send becomes primary for content, and focus reveals tools beneath it.",
+      description: "Rest, focus, retained draft and dark states in a compact side panel shell.",
       render: () => <CompactCommentStates />,
       code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer size="compact" aria-label="Comment" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={send} sendAction={{ onPress: send, loading: sending }} storageKey="record-comment-height" footer={{ left: <InternalOnly /> }} />',
     },
     {
+      name: "Composer with stop",
+      description: "While a response is running the send button becomes a stop button.",
+      render: () => <EditorComposer size="compact" aria-label="Message" stopAction={{ onPress: () => {} }} />,
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer size="compact" aria-label="Message" stopAction={{ onPress: () => {} }} />',
+    },
+    {
       name: "Read-only with identity links and anchors",
+      description: "Shows read-only with identity links and anchors with Editor. Use it for record descriptions, documents, and comment composers.",
       render: () => (
         <EditorReadOnly
           markdown={"## Decision\n\n@[Ana Torres](user:ana) approved [[id:spec|Delivery spec]]."}
@@ -390,6 +478,18 @@ const editorExamples = defineExamples(
       code: 'import { EditorProvider, EditorReadOnly } from "@revido-llc/kit/editor";\n<EditorProvider sources={projectSources}>\n  <EditorReadOnly value={record.description_json} markdown={record.description} />\n</EditorProvider>',
     },
     {
+      name: "Email reply with fixed toolbar",
+      description: "Email controls and paragraph alignment, a focus ref and Cmd/Ctrl+Enter submission. The preview is the sanitized transport HTML.",
+      render: () => <ChannelReplyExample email />,
+      code: 'import { EditorComposer } from "@revido-llc/kit/editor";\nimport { toHtml, fromHtml, fromMarkdown } from "@revido-llc/kit/editor/codec";\n<EditorComposer aria-label="Email reply" profile="email" toolbar submitShortcut="mod-enter" value={draft} onChange={({ json }) => setDraft(json)} onSubmit={(event) => send(toHtml(draft, { profile: "email" }), event.shiftKey)} />;\n// Restore a received message; fromHtml throws a RangeError for input over its limits.\nlet restored;\ntry { restored = fromHtml(html); } catch (error) { if (!(error instanceof RangeError)) throw error; restored = fromMarkdown(plainText); }',
+    },
+    {
+      name: "WhatsApp reply with literal typing",
+      description: "Supported WhatsApp formatting with automatic typing rules disabled. Enter remains available for newlines and Send is explicit.",
+      render: () => <ChannelReplyExample />,
+      code: 'import { EditorComposer, type EditorHandle } from "@revido-llc/kit/editor";\nimport { toWhatsAppMarkup, fromWhatsAppMarkup } from "@revido-llc/kit/editor/codec";\nconst editor = useRef<EditorHandle>(null);\n<EditorComposer ref={editor} aria-label="WhatsApp reply" profile="whatsapp-markup-literal" submitShortcut="none" value={draft} onChange={({ json }) => setDraft(json)} sendAction={{ onPress: () => send(toWhatsAppMarkup(draft)) }} />;\n// Restore transport markup with fromWhatsAppMarkup(text).',
+    },
+    {
       name: "Portable description",
       description: "A literal Markdown seed composes without application callbacks or reference sources.",
       render: () => <Editor aria-label="Portable description" defaultMarkdown="Write the delivery plan here." />,
@@ -397,11 +497,13 @@ const editorExamples = defineExamples(
     },
     {
       name: "Portable composer",
+      description: "Shows portable composer with Editor. Use it for record descriptions, documents, and comment composers.",
       render: () => <EditorComposer aria-label="Portable comment" defaultMarkdown="Please review the plan." />,
       code: 'import { EditorComposer } from "@revido-llc/kit/editor";\n<EditorComposer aria-label="Portable comment" defaultMarkdown="Please review the plan." />',
     },
     {
       name: "Portable read-only document",
+      description: "Shows portable read-only document with Editor. Use it for record descriptions, documents, and comment composers.",
       render: () => <EditorReadOnly value={{ type: "doc", content: [{ type: "paragraph", attrs: { blockId: "summary" }, content: [{ type: "text", text: "Delivery is ready for review." }] }] }} />,
       code: 'import { EditorReadOnly } from "@revido-llc/kit/editor";\n<EditorReadOnly value={{ type: "doc", content: [{ type: "paragraph", attrs: { blockId: "summary" }, content: [{ type: "text", text: "Delivery is ready for review." }] }] }} />',
     },

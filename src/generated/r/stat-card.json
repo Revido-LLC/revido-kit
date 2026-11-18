@@ -9,8 +9,10 @@
   ],
   "registryDependencies": [
     "card",
+    "page-summary",
     "badge",
-    "button"
+    "button",
+    "stat-card-action"
   ],
   "files": [
     {

@@ -28,13 +28,16 @@ export interface StatCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "tit
 }
 
 export interface StatCardActionProps {
+  /** Content rendered inside the stat card action; provide it when composing its body or slots. */
   children: ReactNode;
   /** In-app press handler (filter, switch tab, open a related list). */
   onPress?: () => void;
   /** Navigate through the Kit router when set. */
   href?: string;
   className?: string;
+  /** Accessible name for the stat card action; provide it when the control needs a clear label. */
   "aria-label"?: string;
+  /** Disable interaction with the stat card action; use it when the action is unavailable. */
   isDisabled?: boolean;
 }
 
@@ -53,8 +56,8 @@ export function StatCardAction({
 }: StatCardActionProps) {
   const classes = cn(
     buttonVariants({ variant: "ghost", size: "xs" }),
-    // Sit flush under the metric; cobalt label signals “opens something”.
-    "-ml-2.5 text-primary-text hover:text-primary-text",
+    // Align the action text with the metric; cobalt signals “opens something”.
+    "ps-0 text-primary-text hover:text-primary-text",
     className,
   );
 
@@ -107,11 +110,11 @@ export function StatCard({
     <Card
       ref={ref}
       data-slot="stat-card"
-      className={cn("flex h-full min-w-0 flex-col gap-1 p-4", className)}
+      className={cn("flex min-w-0 flex-col gap-1 p-4", className)}
       {...props}
     >
       <p className="flex items-center gap-1.5 text-xs text-foreground-tertiary">
-        {Icon ? <Icon aria-hidden className="size-3.5" /> : null}
+        {Icon ? <Icon aria-hidden className="size-(--size-step-3-5)" /> : null}
         {label}
       </p>
       <p className={cn("break-words text-xl font-semibold tabular-nums text-foreground", valueClassName)}>
@@ -123,7 +126,7 @@ export function StatCard({
         </div>
       ) : null}
       {action != null ? (
-        <div data-slot="stat-card-action-row" className="mt-auto flex pt-2">
+        <div data-slot="stat-card-action-row" className="flex grow items-end pt-2">
           {action}
         </div>
       ) : null}

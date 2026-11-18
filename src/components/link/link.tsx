@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from "react-aria-components";
@@ -27,6 +28,7 @@ const UNDERLINE = [
 const INTERACTION = `${UNDERLINE} pressed:opacity-70`;
 
 export interface LinkProps extends Omit<AriaLinkProps, "className" | "children"> {
+  /** Content rendered inside the link; provide it when composing its body or slots. */
   children?: ReactNode;
   /** `default` cobalt text; `subtle` secondary text for dense UI and metadata. */
   variant?: keyof typeof VARIANTS;
@@ -48,6 +50,7 @@ const ABSOLUTE = /^https?:\/\//i;
  * navigation that should look like a button (use `<Button href>`).
  */
 export function Link({ variant = "default", external, href, target, rel, className, children, ...props }: LinkProps) {
+  const t = useKitMessages();
   const isExternal = external ?? (href !== undefined && ABSOLUTE.test(href));
   return (
     <AriaLink
@@ -68,8 +71,8 @@ export function Link({ variant = "default", external, href, target, rel, classNa
       {children}
       {isExternal ? (
         <>
-          <ArrowUpRight aria-hidden className="ml-0.5 inline-block size-3.5 align-middle" />
-          <span className="sr-only"> (opens in a new tab)</span>
+          <ArrowUpRight aria-hidden className="ps-0.5 inline-block size-(--size-step-3-5) align-middle" />
+          <span className="sr-only"> {t("(opens in a new tab)")}</span>
         </>
       ) : null}
     </AriaLink>

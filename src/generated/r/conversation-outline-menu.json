@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "conversation-outline-menu",
+  "type": "registry:ui",
+  "title": "ConversationOutlineMenu",
+  "description": "Your questions as a submenu inside the page's single overflow Menu.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "message",
+    "typing-indicator",
+    "work-steps",
+    "conversation-empty",
+    "prose",
+    "inline-rich-text"
+  ],
+  "files": [
+    {
+      "path": "components/conversation-outline-menu.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/conversation-outline-menu\nimport { ConversationOutlineMenu, PageHeader } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <PageHeader title=\"Portal access overview\" overflowMenuLeading={<ConversationOutlineMenu items={questions} scrollContainer={logRef} />} secondaryActions={[{ label: \"Sources\" }]} overflowActions={[{ label: \"Export\" }]} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/conversation-outline-menu",
+    "import": "import { ConversationOutlineMenu } from \"@revido-llc/kit\";"
+  }
+}

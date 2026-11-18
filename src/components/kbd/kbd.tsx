@@ -1,6 +1,8 @@
 "use client";
 
 import { useSyncExternalStore, type ComponentProps } from "react";
+import { createKitMessageFormatter, type KitMessageFormatter, type KitMessageKey, type KitMessages } from "../../lib/messages";
+import { useKitMessages } from "../../providers/kit-messages";
 import { cn } from "../../lib/cn";
 
 /** True on macOS / iOS. Always false on the server. */
@@ -73,13 +75,19 @@ const SHARED: Record<string, string> = {
 export interface ShortcutOptions {
   /** Force the platform. Defaults to detecting it (non-mac on the server). */
   mac?: boolean;
+  /** Translations for named keys such as Space and Enter; glyphs remain platform specific. */
+  messages?: KitMessages;
 }
 
 /**
  * Split a shortcut like `"mod+shift+k"` into display keys for the platform:
  * mac `["⌘", "⇧", "K"]`, others `["Ctrl", "Shift", "K"]`.
  */
-export function shortcutKeys(shortcut: string, { mac = isMacPlatform() }: ShortcutOptions = {}): string[] {
+export function shortcutKeys(shortcut: string, { mac = isMacPlatform(), messages }: ShortcutOptions = {}): string[] {
+  return translatedShortcutKeys(shortcut, mac, createKitMessageFormatter(messages));
+}
+
+function translatedShortcutKeys(shortcut: string, mac: boolean, t: KitMessageFormatter): string[] {
   const names = mac ? MAC : OTHER;
   return shortcut
     .split("+")
@@ -87,7 +95,10 @@ export function shortcutKeys(shortcut: string, { mac = isMacPlatform() }: Shortc
     .filter(Boolean)
     .map((part) => {
       const key = part.toLowerCase();
-      return names[key] ?? SHARED[key] ?? (part.length === 1 ? part.toUpperCase() : part[0]!.toUpperCase() + part.slice(1));
+      const known = names[key] ?? SHARED[key];
+      // Only the named keys in our platform maps are catalog messages; app-defined keys stay literal.
+      if (known) return /^[A-Za-z]+$/.test(known) ? t(known as KitMessageKey) : known;
+      return part.length === 1 ? part.toUpperCase() : part[0]!.toUpperCase() + part.slice(1);
     });
 }
 
@@ -97,7 +108,7 @@ export function shortcutKeys(shortcut: string, { mac = isMacPlatform() }: Shortc
  */
 export function formatShortcut(shortcut: string, options: ShortcutOptions = {}): string {
   const mac = options.mac ?? isMacPlatform();
-  return shortcutKeys(shortcut, { mac }).join(mac ? "" : "+");
+  return shortcutKeys(shortcut, { mac, messages: options.messages }).join(mac ? "" : "+");
 }
 
 /**
@@ -112,9 +123,9 @@ export function Kbd({ className, ...props }: ComponentProps<"kbd">) {
     <kbd
       data-slot="kbd"
       className={cn(
-        "inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-sm border border-border bg-background-sunken px-1",
+        "inline-flex shrink-0 items-center justify-center rounded-sm border border-border bg-background-sunken px-1 py-px",
         "font-sans text-2xs font-medium text-foreground-secondary select-none",
-        "[&_svg:not([class*='size-'])]:size-3",
+        "[&_svg:not([class*='size-'])]:size-(--size-step-3)",
         className,
       )}
       {...props}
@@ -132,6 +143,7 @@ export interface KbdGroupProps extends ComponentProps<"span"> {
  * (⌘ on mac, Ctrl elsewhere — hydration-safe), or Kbd children.
  */
 export function KbdGroup({ shortcut, className, children, ...props }: KbdGroupProps) {
+  const t = useKitMessages();
   const mac = useIsMac();
   return (
     <span
@@ -139,7 +151,7 @@ export function KbdGroup({ shortcut, className, children, ...props }: KbdGroupPr
       className={cn("inline-flex items-center gap-0.5", className)}
       {...props}
     >
-      {shortcut ? shortcutKeys(shortcut, { mac }).map((key, i) => <Kbd key={i}>{key}</Kbd>) : children}
+      {shortcut ? translatedShortcutKeys(shortcut, mac, t).map((key, i) => <Kbd key={i}>{key}</Kbd>) : children}
     </span>
   );
 }

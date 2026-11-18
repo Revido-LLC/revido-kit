@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { Node } from "@tiptap/core";
 import {
   NodeViewWrapper,
@@ -10,34 +11,34 @@ import { Button } from "../../components/button/button";
 import { removeUpload, retryUpload } from "./upload-image";
 
 function UploadPlaceholder({ node, editor }: NodeViewProps) {
+  const t = useKitMessages();
   const attrs = node.attrs;
   const video = node.type.name === "videoUpload";
   return (
     <NodeViewWrapper
       as={video ? "div" : "span"}
       contentEditable={false}
-      className="my-2 inline-flex max-w-full flex-col gap-2 rounded-card border border-border bg-background-raised p-2 align-middle"
+      className="inline-flex max-w-full flex-col gap-2 rounded-card border border-border bg-background-raised p-2 align-middle"
     >
       {attrs.src && !video ? (
         <img
           src={String(attrs.src)}
           alt={String(attrs.alt)}
-          className="max-h-64 max-w-full rounded-control object-contain"
+          className="max-h-(--size-step-64) max-w-full rounded-control object-contain"
         />
       ) : null}
       {attrs.src && video ? (
         <video
           src={String(attrs.src)}
           aria-label={String(attrs.alt)}
-          className="aspect-video max-h-64 max-w-full rounded-control"
+          className="aspect-video max-h-(--size-step-64) max-w-full rounded-control"
           muted
         />
       ) : null}
       {attrs.status === "error" ? (
         <span className="flex items-center gap-2">
           <span role="alert" className="text-xs text-destructive">
-            {video ? "Video" : "Image"} upload failed
-          </span>
+            {video ? t("Video upload failed") : t("Image upload failed")}</span>
           <Button
             variant="outline"
             size="xs"
@@ -45,26 +46,26 @@ function UploadPlaceholder({ node, editor }: NodeViewProps) {
               void retryUpload(editor, String(attrs.uploadId));
             }}
           >
-            Retry
+            {t("Retry")}
           </Button>
           <Button
             variant="ghost"
             size="xs"
             onPress={() => removeUpload(editor, String(attrs.uploadId))}
           >
-            Remove
+            {t("Remove")}
           </Button>
         </span>
       ) : (
         <span
           role="progressbar"
-          aria-label={`Uploading ${String(attrs.alt)}`}
+          aria-label={t("Uploading {label}", { label: String(attrs.alt) })}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Number(attrs.progress)}
           className="text-xs text-foreground-tertiary"
         >
-          Uploading {String(attrs.alt)} · {Number(attrs.progress)}%
+          {t("Uploading {label} · {progress}%", { label: String(attrs.alt), progress: Number(attrs.progress) })}
         </span>
       )}
     </NodeViewWrapper>

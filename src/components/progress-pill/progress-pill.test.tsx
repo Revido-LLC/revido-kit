@@ -44,7 +44,7 @@ describe("ProgressPill", () => {
   it("uses a chip-less ghost track when composed inside a rail value", () => {
     render(<ProgressPill value={11} variant="ghost" />);
     expect(screen.getByRole("progressbar")).not.toHaveClass("border", "border-input");
-    expect(screen.getByRole("progressbar")).toHaveClass("h-control-compact");
+    expect(screen.getByRole("progressbar")).toHaveClass("py-1.5");
   });
   it("exposes progress and shows detail on focus", async () => {
     render(<ProgressPill value={42} label="Progress" detail="5 of 12 features done" />);
@@ -52,7 +52,7 @@ describe("ProgressPill", () => {
     expect(bar).toHaveAttribute("aria-valuenow", "42");
     expect(bar).toHaveAttribute("aria-valuemin", "0");
     expect(bar).toHaveAttribute("aria-valuemax", "100");
-    expect(bar).toHaveClass("tabular-nums", "h-control-compact", "border", "border-input", "rounded-pill", "items-center");
+    expect(bar).toHaveClass("tabular-nums", "py-1.25", "border", "border-input", "rounded-pill", "items-center");
     fireEvent.focus(bar);
     expect(await screen.findByText("5 of 12 features done")).toBeInTheDocument();
     expect(screen.getByRole("tooltip")).toHaveTextContent("5 of 12 features done");
@@ -88,7 +88,7 @@ describe("ProgressPill", () => {
     render(<ProgressPill value={11} label="Planned progress" variant="ghost" />);
     const bar = screen.getByRole("progressbar", { name: "Planned progress" });
     expect(bar).toHaveAttribute("aria-valuenow", "11");
-    expect(bar).toHaveClass("bg-transparent", "hover:bg-background-hover", "h-control-compact", "items-center", "leading-4");
+    expect(bar).toHaveClass("bg-transparent", "hover:bg-background-hover", "py-1.5", "items-center", "leading-4");
     expect(bar).not.toHaveClass("border", "border-input");
     expect(bar).toHaveTextContent("11%");
   });

@@ -12,8 +12,9 @@ border, soft shadow in light mode. `variant="interactive"` adds a hover
 border for cards that open something (wrap or contain the link/button).
 
 Compose with CardHeader/CardTitle/CardDescription/CardAction/CardContent/
-CardFooter. The Card itself has no padding, so raw children (tables, lists,
-`p-4` tiles) sit flush. The parts own the rhythm — 24px (`p-6`) outer edge,
+CardFooter. The Card itself has no padding, so raw children (tables, lists)
+sit flush; for a self-padded tile use `padding` (`sm` 12px, `md` 16px, `lg` 24px)
+instead of a `p-*` class. The parts own the rhythm — 24px (`p-6`) outer edge,
 16px between header and body: CardHeader `px-6 pt-6 pb-4`, CardContent
 `px-6 pb-6`, CardFooter `px-6 pb-6`. Don't add `py-*`/`gap-*` on the Card
 when using the parts (it double-pads); a Card with no CardHeader should give
@@ -32,21 +33,26 @@ Don't nest cards, and don't use one just to add a border around a list
 - Inside another card — flatten with a separator instead.
 - Dialog bodies — the dialog is already a surface.
 
+## Keyboard
+
+- Card is a non-focusable surface. When interactive, place a real link or button inside; Tab reaches it and Enter or Space activates it.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `accent` | `{ color: string; width?: 2 \| 3; }` |  | Stored entity-identification edge. Width 2 or 3 uses the existing border scale. |
 | `colors` | `{ background: string; foreground: string; }` |  | Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens. |
-| `variant` | `"default" \| "interactive"` | `"default"` |  |
+| `padding` | `"none" \| "sm" \| "md" \| "lg"` | `"none"` | Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class. |
+| `variant` | `"default" \| "interactive"` | `"default"` | Surface interaction treatment; use interactive when the card contains or opens a link or button. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Anatomy
 
-Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card.
+Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card. Space content siblings with flex/grid gaps, then container padding; cards have no outer margins.
 
 ```tsx
 <Card className="w-full max-w-sm">
@@ -96,6 +102,16 @@ Hover strengthens the border; put the link or button inside.
 ```tsx
 <Card variant="interactive">
   <CardHeader className="pb-6">…</CardHeader>
+</Card>
+```
+
+### Padding
+
+`padding` (`sm` 12px, `md` 16px, `lg` 24px) pads a Card whose children are raw content, instead of a `p-*` class. Default `none` keeps tables and lists flush; don't combine with the Card parts, which own their padding.
+
+```tsx
+<Card padding="md">
+  <span className="text-body text-foreground-secondary">Raw content padded by the Card.</span>
 </Card>
 ```
 
@@ -153,9 +169,9 @@ Only the preview banner uses the stored business fill and contrasting text. Ordi
 
 ## Tokens
 
-- `--card` — shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--card-foreground` — Text on cards. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--card` — Role: raised surface tier; alias of background-raised. shadcn alias of background-raised for Card. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
+- `--card-foreground` — Role: primary text on the raised card tier. Text on cards. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--border-strong` — Emphasised borders: hovered inputs, split views. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 14%))
 - `--shadow-card` — Card elevation. Light only — dark cards separate by lightness + border. (0 1px 2px 0px oklch(0.25 0.02 75 / 6%), 0 1px 3px 0px oklch(0.25 0.02 75 / 8%) / dark none)
 - `--radius-card` — Cards and panels. (0.5rem)
@@ -192,7 +208,26 @@ Only the preview banner uses the stored business fill and contrasting text. Ordi
           "type": "null"
         }
       ],
+      "description": "Surface interaction treatment; use interactive when the card contains or opens a link or button.",
       "default": "default"
+    },
+    "padding": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "none",
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class.",
+      "default": "none"
     },
     "colors": {
       "type": "object",
@@ -235,7 +270,8 @@ Only the preview banner uses the stored business fill and contrasting text. Ordi
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

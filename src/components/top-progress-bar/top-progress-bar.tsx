@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
 
@@ -29,7 +31,7 @@ function prefersReducedMotion() {
 }
 
 /**
- * A 2px primary bar pinned to the top of the viewport for page-level loading
+ * A 2px primary bar for page-level loading. Its parent places it at the viewport top
  * (navigations, route data). Appears only after `delay`, trickles toward 90%
  * while `active`, then completes and fades. Reduced motion: a static bar, no
  * trickle.
@@ -38,7 +40,9 @@ function prefersReducedMotion() {
  * `@revido-llc/kit/next` instead. Not for in-place loading (use Skeleton) or
  * button work (use Button `loading`).
  */
-export function TopProgressBar({ active, delay = 120, label = "Loading", className }: TopProgressBarProps) {
+export function TopProgressBar({ active, delay = 120, label: labelMessageOverride, className }: TopProgressBarProps) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Loading") : labelMessageOverride;
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState(0);
   const phaseRef = useRef<Phase>("idle");
@@ -95,13 +99,13 @@ export function TopProgressBar({ active, delay = 120, label = "Loading", classNa
       data-slot="top-progress-bar"
       data-phase={phase}
       className={cn(
-        "pointer-events-none fixed inset-x-0 top-0 z-toast h-0.5 transition-opacity duration-(--duration-slow) ease-exit",
+        "pointer-events-none transition-opacity duration-(--duration-slow) ease-exit",
         phase === "fading" ? "opacity-0" : "opacity-100",
         className,
       )}
     >
       <div
-        className="h-full origin-left bg-primary transition-transform duration-(--duration-slow) ease-standard motion-reduce:transition-none"
+        className="h-(--size-progress-track) origin-left bg-primary transition-transform duration-(--duration-slow) ease-standard motion-reduce:transition-none"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>

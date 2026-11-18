@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type RefObject } from "react";
 import { cn } from "../../lib/cn";
+import { segmentStyles } from "./segment-styles";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 
 /**
@@ -116,7 +117,12 @@ export function SegmentIndicator({ box, animated, slot, className }: SegmentIndi
       aria-hidden="true"
       data-slot={slot}
       className={cn(
-        "pointer-events-none absolute top-0 left-0 rounded-pill bg-background-raised shadow-card",
+
+        // direction-exception: indicator uses measured physical coordinates
+
+        // position-exception: animated indicator overlays measured tabs
+        "pointer-events-none absolute top-0 left-0 rounded-pill",
+        segmentStyles.pill,
         animated && "transition-[transform,width,height] duration-(--duration-base) ease-emphasized motion-reduce:transition-none",
         className,
       )}

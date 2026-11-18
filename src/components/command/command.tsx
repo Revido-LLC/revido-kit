@@ -1,11 +1,14 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { Command as Cmdk } from "cmdk";
 import { Search } from "lucide-react";
 import { createContext, useCallback, useContext, useId, useMemo, type ComponentProps, type ReactNode, type Ref } from "react";
 import { mergeRefs } from "react-aria";
 import { OverlayTriggerStateContext } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { surfaceTier } from "../../lib/surface-styles";
 import { OptionItemContent, type OptionItemContentProps } from "../option/option-item-content";
 import { Dialog } from "../dialog/dialog";
 
@@ -52,7 +55,7 @@ export function Command({ className, ...props }: CommandProps) {
   return (
     <Cmdk
       data-slot="command"
-      className={cn("relative flex w-full flex-col overflow-hidden bg-popover text-body text-popover-foreground", className)}
+      className={cn("relative flex flex-col overflow-hidden text-body text-popover-foreground", surfaceTier.popover, className)}
       {...props}
     />
   );
@@ -65,12 +68,14 @@ export function CommandInput({ className, autoFocus, ...props }: CommandInputPro
   const inDialog = useContext(InDialogContext);
   return (
     <div data-slot="command-input" className="flex h-row shrink-0 items-center gap-2 border-b border-border-subtle px-3">
-      <Search aria-hidden className="size-4 shrink-0 text-foreground-tertiary" />
+      <Search aria-hidden className="size-(--size-step-4) shrink-0 text-foreground-tertiary" />
       <Cmdk.Input
         autoFocus={autoFocus ?? inDialog}
         className={cn(
-          "h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none",
+          "h-full min-w-0 flex-1 appearance-none border-0! bg-transparent text-body text-foreground shadow-none! ring-0 outline-none!",
           "placeholder:text-foreground-tertiary disabled:opacity-50",
+          "focus:border-0! focus:shadow-none! focus:ring-0 focus:outline-none!",
+          "focus-visible:border-0! focus-visible:shadow-none! focus-visible:ring-0 focus-visible:outline-none!",
           className,
         )}
         {...props}
@@ -86,7 +91,7 @@ export function CommandList({ className, ...props }: CommandListProps) {
   return (
     <Cmdk.List
       data-slot="command-list"
-      className={cn("max-h-80 scroll-py-1 overflow-x-hidden overflow-y-auto p-1", className)}
+      className={cn("max-h-(--size-step-80) scroll-py-1 overflow-x-hidden overflow-y-auto py-1", className)}
       {...props}
     />
   );
@@ -115,7 +120,7 @@ export function CommandGroup({ className, ref, ...props }: CommandGroupProps) {
       ref={confinedRef}
       data-slot="command-group"
       className={cn(
-        "not-first:mt-1",
+        "px-1 not-first:pt-1 [&_[data-slot=command-item]]:px-2",
         "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pt-1.5 [&_[cmdk-group-heading]]:pb-1",
         "[&_[cmdk-group-heading]]:text-2xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wide",
         "[&_[cmdk-group-heading]]:text-foreground-tertiary [&_[cmdk-group-heading]]:uppercase",
@@ -153,9 +158,9 @@ export function CommandItem({ className, leading, description, disabledReason, t
         if (inDialog && closeOnSelect) overlay?.close();
       }}
       className={cn(
-        "flex min-h-row cursor-pointer select-none items-center gap-2 rounded-sm px-2 text-body text-foreground outline-none",
-        "data-[selected=true]:bg-background-hover data-[disabled=true]:cursor-not-allowed data-[disabled=true]:text-foreground-quaternary",
-        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "flex min-h-row cursor-pointer select-none items-center gap-2 rounded-sm px-3 text-body text-foreground outline-none",
+        "data-[selected=true]:bg-background-hover data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50",
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--size-step-4)",
         className,
       )}
       {...props}
@@ -165,10 +170,15 @@ export function CommandItem({ className, leading, description, disabledReason, t
   );
 }
 
-export type CommandLoadingProps = ComponentProps<typeof Cmdk.Loading>;
+export interface CommandLoadingProps extends ComponentProps<typeof Cmdk.Loading> {
+  /** Accessible name for progress; defaults to the localized "Loading…" message. */
+  label?: string;
+}
 
 /** Shown while results load (async search). Renders as a progressbar; put it in the list. */
-export function CommandLoading({ className, label = "Loading…", children, ...props }: CommandLoadingProps) {
+export function CommandLoading({ className, label: labelMessageOverride, children, ...props }: CommandLoadingProps) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Loading…") : labelMessageOverride;
   return (
     <Cmdk.Loading
       data-slot="command-loading"
@@ -186,14 +196,18 @@ export type CommandSeparatorProps = ComponentProps<typeof Cmdk.Separator>;
 /** A hairline between groups. */
 export function CommandSeparator({ className, ...props }: CommandSeparatorProps) {
   return (
-    <Cmdk.Separator data-slot="command-separator" className={cn("-mx-1 my-1 h-px bg-border-subtle", className)} {...props} />
+    <Cmdk.Separator data-slot="command-separator" className={cn("flex h-[calc(0.5rem+1px)] items-center", className)} {...props}><span aria-hidden className="h-px w-full bg-border-subtle" /></Cmdk.Separator>
   );
 }
 
 export interface CommandDialogProps extends Omit<CommandProps, "children"> {
+  /** Content rendered inside the command dialog; provide it when composing its body or slots. */
   children?: ReactNode;
+  /** Controlled open for the command dialog; provide it when the application owns this state. */
   isOpen?: boolean;
+  /** Initial uncontrolled open for the command dialog; use it when the application does not control subsequent changes. */
   defaultOpen?: boolean;
+  /** Receive open changes from the command dialog; use it to synchronize controlled state. */
   onOpenChange?: (isOpen: boolean) => void;
   /** Accessible name of the dialog and the search. Default "Command palette". */
   label?: string;
@@ -210,11 +224,13 @@ export function CommandDialog({
   isOpen,
   defaultOpen,
   onOpenChange,
-  label = "Command palette",
+  label: labelMessageOverride,
   children,
   className,
   ...props
 }: CommandDialogProps) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Command palette") : labelMessageOverride;
   return (
     <Dialog
       size="md"

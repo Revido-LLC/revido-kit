@@ -12,7 +12,7 @@ import { DisplayOptions, type DisplayChoice, type DisplayValue } from "../displa
 import { StatusIcon } from "../status-icon/status-icon";
 import { TextField } from "../input/text-field";
 import { ViewToolbar } from "../view-toolbar/view-toolbar";
-import { Page, PageContent, PageInset, PageSummary } from "./page";
+import { Page, PageContent, PageEdge, PageInset, PageSummary } from "./page";
 import { PageBar } from "./page-bar";
 import { PageHeader } from "./page-header";
 import { PageProvider } from "./page-context";
@@ -35,7 +35,7 @@ function ListPageExample() {
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState<FilterValue>({});
   return (
-    <div className="w-full overflow-hidden rounded-card border border-border bg-background text-left">
+    <div className="w-full overflow-hidden rounded-card border border-border bg-background text-start">
       <PageProvider>
         <PageBar crumbs={[{ label: "Revenue", href: "#" }, { label: "Deals" }]} trailing={<Badge size="sm">app controls</Badge>} />
         <PageContent>
@@ -60,20 +60,20 @@ function ListPageExample() {
                 />
               }
             >
-              <SearchField aria-label="Search deals" placeholder="Search deals…" value={query} onChange={setQuery} className="min-w-32 flex-1 basis-48 sm:max-w-sm" />
+              <SearchField aria-label="Search deals" placeholder="Search deals…" value={query} onChange={setQuery} className="min-w-(--size-step-32) flex-1 basis-48 sm:max-w-sm" />
               <FilterButton fields={DEMO_FIELDS} value={filters} onChange={setFilters} />
             </ViewToolbar>
             <PageSummary
               items={[
                 { value: "€48,000", label: "pipeline" },
                 { value: "€21,300", label: "forecast", tone: "primary" },
-                { value: "1", label: "overdue", tone: "danger", icon: <Clock className="size-3" /> },
+                { value: "1", label: "overdue", tone: "danger", icon: <Clock className="size-(--size-step-3)" /> },
               ]}
             />
             <ul className="overflow-hidden rounded-card border border-border-subtle">
               {DEALS.map((deal) => (
                 <li key={deal.id} className="flex h-row items-center gap-3 border-b border-border-subtle px-3 text-body last:border-b-0">
-                  <span className="w-12 shrink-0 text-xs tabular-nums text-foreground-tertiary">{deal.id}</span>
+                  <span className="w-(--size-step-12) shrink-0 text-xs tabular-nums text-foreground-tertiary">{deal.id}</span>
                   <StatusIcon category={deal.status} />
                   <span className="min-w-0 flex-1 truncate text-foreground" title={deal.title}>{deal.title}</span>
                   <span className="text-xs tabular-nums text-foreground-secondary">{deal.value}</span>
@@ -89,7 +89,7 @@ function ListPageExample() {
 
 function NarrowPageExample() {
   return (
-    <div className="w-full overflow-hidden rounded-card border border-border bg-background text-left">
+    <div className="w-full overflow-hidden rounded-card border border-border bg-background text-start">
       <PageProvider>
         <PageBar crumbs={[{ label: "Settings", href: "#" }, { label: "Profile" }]} />
         <PageContent>
@@ -106,21 +106,21 @@ function NarrowPageExample() {
 
 function BleedPageExample() {
   return (
-    <div className="flex h-80 w-full flex-col overflow-hidden rounded-card border border-border bg-background text-left">
+    <div className="flex h-(--size-step-80) w-full flex-col overflow-hidden rounded-card border border-border bg-background text-start">
       <PageProvider>
         <PageBar crumbs={[{ label: "Projects", href: "#" }, { label: "Delivery" }]} />
         <PageContent>
           <Page bleed fill>
             <PageHeader title="Delivery" primaryAction={{ label: "New task" }} />
             <ViewToolbar aria-label="Delivery filters"><SearchField aria-label="Search tasks" placeholder="Search tasks…" /></ViewToolbar>
-            <div className="scrollbar-subtle flex min-h-0 flex-1 gap-4 overflow-x-auto">
+            <PageEdge><div className="scrollbar-subtle flex min-h-0 flex-1 gap-4 overflow-x-auto">
               {["Planned", "In progress", "Done"].map((status) => (
-                <section key={status} className="w-64 shrink-0 rounded-card border border-border-subtle bg-background-raised p-4">
+                <section key={status} className="w-(--size-step-64) shrink-0 rounded-card border border-border-subtle bg-background-raised p-4">
                   <h2 className="text-body font-medium">{status}</h2>
                 </section>
               ))}
-            </div>
-            <PageInset className="text-xs text-foreground-tertiary">Custom footer aligned with the toolbar.</PageInset>
+            </div></PageEdge>
+            <div className="text-xs text-foreground-tertiary">A custom footer row needs no spacing of its own.</div>
           </Page>
         </PageContent>
       </PageProvider>
@@ -144,7 +144,8 @@ export const { meta, examples } = defineExamples(
       </div>
     ),
     component: "Page",
-    subcomponents: ["PageBar", "PageHeader", "PageTitle", "PageProvider", "PageContent", "PageInset", "PageSummary", "PageCount"],
+    keyboard: ["The layout adds no focus stop; Tab follows links and controls supplied in its slots."],
+    subcomponents: ["PageBar", "PageHeader", "PageTitle", "PageProvider", "PageContent", "PageEdge", "PageInset", "PageSummary", "PageCount"],
     category: "layout",
     status: "stable",
     description: "The page frame every screen uses: top bar (title, count, page actions) → view toolbar → summary → content.",
@@ -152,12 +153,12 @@ export const { meta, examples } = defineExamples(
       "Every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
       "Lists: PageHeader count + ViewToolbar (search, filters, view switch) + optional PageSummary.",
       "Forms, settings, documents: <Page width=\"narrow\">.",
-      "Boards, tables, split views: <Page bleed fill>. Kit headers/toolbars/summaries keep the gutter; custom chrome uses PageInset.",
+      "Boards and split views: <Page bleed fill> with the edge surface wrapped in <PageEdge> (Kanban boards mark themselves). Every other child — headers, toolbars, tables, cards, custom rows — keeps the gutter automatically.",
     ],
     whenNotToUse: [
       "A second h1 in the body — the bar's title is the page's only h1.",
       "Repeating the item count in the body (it's the count badge) or putting view switches in PageHeader (they go in ViewToolbar).",
-      "Route-owned padding or containers: PageContent owns the single 16px / md:24px inset, and Page owns gap-4.",
+      "Route-owned padding or containers: PageContent owns the single 16px / md:24px inset, and Page owns gap-4. Use gaps between siblings, then container padding; only PageEdge and edge Kanban boards use breakout margins.",
     ],
     tokens: ["header-height", "border-border-subtle", "background"],
     related: ["ViewToolbar", "Breadcrumbs", "SegmentedControl", "Sidebar"],
@@ -165,7 +166,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "List page",
-      description: "PageBar + Page: the title and count become the bar's h1; page actions are labelled buttons in the bar wherever the sidebar shows (md+) and collapse to a '+' (primary) and a ⋯ menu next to the title on phones. Layout, grouping and ordering live in one Display control in the ViewToolbar; metrics in PageSummary.",
+      description: "PageBar + Page: the title and count become the bar's h1; page actions are labelled buttons in the bar wherever the sidebar shows (md+) and collapse to a '+' (primary) and a far-end ⋯ menu after app controls on phones. Layout, grouping and ordering live in one Display control in the ViewToolbar; metrics in PageSummary.",
       render: () => <ListPageExample />,
       code: `// app shell, once
 <PageProvider>
@@ -191,6 +192,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Narrow page (settings, forms)",
+      description: "Shows narrow page (settings, forms) with Page. Use it for every page. Wrap the app shell in PageProvider with one PageBar; each page renders <Page> with a <PageHeader>.",
       render: () => <NarrowPageExample />,
       code: `<Page width="narrow">
   <PageHeader title="Profile" primaryAction={{ label: "Save", icon: <Check />, onPress: save }} />
@@ -199,14 +201,14 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Full-bleed board",
-      description: "The board scrolls to the panel edges while the toolbar stays aligned with the PageBar. Use PageInset only for custom chrome or panes inside a bleed view; ordinary pages inherit the shell gutter.",
+      description: "The page keeps one padding. Only the PageEdge board breaks out to the panel edges; every other row — even custom ones — stays aligned with the PageBar without spacing of its own.",
       render: () => <BleedPageExample />,
       code: `<PageContent>
   <Page bleed fill>
     <PageHeader title="Delivery" primaryAction={{ label: "New task" }} />
     <ViewToolbar aria-label="Delivery filters"><SearchField aria-label="Search tasks" /></ViewToolbar>
-    <Board />
-    <PageInset>Custom footer</PageInset>
+    <PageEdge><Board /></PageEdge>
+    <p>Any other row keeps the gutter</p>
   </Page>
 </PageContent>`,
     },
@@ -217,7 +219,7 @@ export const { meta, examples } = defineExamples(
     {
       name: "Long record title",
       description: "A narrow record frame preserves the full title on pointer hover and keyboard focus.",
-      render: () => <div className="w-80 max-w-full overflow-hidden rounded-card border border-border"><PageProvider><PageBar crumbs={[{ label: "Projects", href: "#" }, { label: "Acme Mobile App — delivery and implementation" }]} /><PageContent><Page><PageHeader title="Acme Mobile App — delivery and implementation" count={12} /><p className="text-xs text-foreground-tertiary">Focus or hover the title to read the complete name.</p></Page></PageContent></PageProvider></div>,
+      render: () => <div className="w-(--size-step-80) max-w-full overflow-hidden rounded-card border border-border"><PageProvider><PageBar crumbs={[{ label: "Projects", href: "#" }, { label: "Acme Mobile App — delivery and implementation" }]} /><PageContent><Page><PageHeader title="Acme Mobile App — delivery and implementation" count={12} /><p className="text-xs text-foreground-tertiary">Focus or hover the title to read the complete name.</p></Page></PageContent></PageProvider></div>,
       code: '<PageProvider>\n  <PageBar crumbs={[{ label: "Projects", href: "/projects" }, { label: record.name }]} />\n  <PageContent><Page><PageHeader title={record.name} /></Page></PageContent>\n</PageProvider>',
     },
   ],

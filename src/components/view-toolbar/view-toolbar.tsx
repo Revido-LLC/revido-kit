@@ -55,9 +55,7 @@ export function ViewToolbar({ children, display, actions, filters, "aria-label":
         </div>
       ) : null}
       {actions ? (
-        <div data-slot="view-toolbar-actions" className="order-1 ml-auto flex shrink-0 items-center gap-2">
-          {actions}
-        </div>
+        <div data-slot="view-toolbar-actions" className="order-1 flex flex-1 shrink-0 items-center justify-end gap-2">{actions}</div>
       ) : null}
       {filters ? (
         <div data-slot="view-toolbar-filters" className="order-2 min-w-0 basis-full empty:hidden">

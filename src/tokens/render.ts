@@ -69,6 +69,7 @@ export function renderTokensCss(themes: ThemeInput[], transform: ColorTransform 
 export function renderThemeCss(theme: ThemeInput = revidoTheme): string {
   const tokens = defineTokens(theme);
   const colors = tokens.filter((t) => t.type === "color").map((t) => `  --color-${t.name}: var(--${t.name});`);
+  const layers = tokens.filter((t) => t.path.startsWith("layer.")).map((t) => `  --z-index-${t.name.slice("layer-".length)}: var(--${t.name});`);
   colors.push(...scaleEntries(theme).map(({ name }) => `  --color-${name}: var(--${name});`));
   return `${HEADER("Tailwind v4 @theme mapping for the Revido Kit tokens (utilities like bg-background-canvas, text-foreground-tertiary).")}
 @theme inline {
@@ -104,19 +105,19 @@ ${colors.join("\n")}
 
   --spacing-control: var(--size-control);
   --spacing-control-compact: var(--size-control-compact);
+  --spacing-control-lg: var(--size-control-lg);
+  /* The shared control scale (h-/min-h-/size-control-height-*): one height per control size, used by every input and button. */
+  --spacing-control-height-sm: var(--control-height-sm);
+  --spacing-control-height-md: var(--control-height-md);
+  --spacing-control-height-lg: var(--control-height-lg);
   --spacing-row: var(--size-row);
 
   --ease-standard: var(--ease-standard);
   --ease-emphasized: var(--ease-emphasized);
   --ease-exit: var(--ease-exit);
 
-  /* Overlay tiers: drawer < dialog/lightbox < confirmation < popover < toast. */
-  --z-index-drawer: 400;
-  --z-index-dialog: 500;
-  --z-index-lightbox: 550;
-  --z-index-confirmation: 600;
-  --z-index-popover: 700;
-  --z-index-toast: 800;
+  /* Semantic layer tiers from the token manifest. */
+${layers.join("\n")}
 }
 
 /* v1 control surfaces (deprecated → bg-background-raised / bg-background-hover). */
@@ -151,8 +152,18 @@ export function renderTokensJson(theme: ThemeInput = revidoTheme, transform: Col
       },
     };
   }
-  const scales = Object.fromEntries(scaleEntries(theme).map(({ name, value }) => [name, transform(value)]));
-  return `${JSON.stringify({ $description: `Revido Kit tokens — theme "${theme.name}". Generated; do not edit.`, ...root, scales }, null, 2)}\n`;
+  for (const { name, value } of scaleEntries(theme)) {
+    const [family, step] = name.split("-");
+    const color = root.color as Record<string, Record<string, unknown>>;
+    const ramp = color[family!] ??= {};
+    ramp[step!] = {
+      $type: "color",
+      $value: transform(value),
+      $description: `${family === "gray" ? "Neutral" : family === "brand" ? "Brand accent" : `${family} feedback`} ramp step ${step}; a raw lightness and chroma reference. Use semantic colour tokens in components instead of this primitive.`,
+      $extensions: { "dev.revido.kit": { cssVar: `--${name}` } },
+    };
+  }
+  return `${JSON.stringify({ $description: `Revido Kit tokens — theme "${theme.name}". Generated; do not edit.`, ...root }, null, 2)}\n`;
 }
 
 /** Hex values for email clients (no CSS variables or OKLCH support). */

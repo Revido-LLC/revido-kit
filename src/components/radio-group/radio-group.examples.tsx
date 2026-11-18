@@ -47,6 +47,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Basic",
+      description: "Shows a basic RadioGroup configuration. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       render: () => (
         <RadioGroup label="Billing" defaultValue="hourly">
           <Radio value="hourly">Hourly</Radio>
@@ -63,6 +64,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "With descriptions",
+      description: "Shows with descriptions with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       render: () => (
         <RadioGroup label="Rule type" defaultValue="any">
           <Radio value="any" description="The parent moves when one child reaches the status.">
@@ -77,6 +79,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Horizontal",
+      description: "Shows horizontal with RadioGroup. Use it for 2–5 mutually exclusive options that should all be visible (rule type, destination).",
       render: () => (
         <RadioGroup label="Size" orientation="horizontal" defaultValue="m">
           <Radio value="s">Small</Radio>
@@ -90,13 +93,13 @@ export const { meta, examples } = defineExamples(
       name: "Card options (RadioGroupItem)",
       description: "Bare circles paired with your own `<label htmlFor>` — the Radix-era pattern.",
       render: () => (
-        <RadioGroup aria-label="Destination" defaultValue="create" className="w-80">
+        <RadioGroup aria-label="Destination" defaultValue="create" className="w-(--size-step-80)">
           {[
             { value: "create", title: "Create new project" },
             { value: "existing", title: "Add to existing project" },
           ].map((option) => (
             <div key={option.value} className="flex items-start gap-3 rounded-card border border-border p-3">
-              <RadioGroupItem value={option.value} id={`dest-${option.value}`} className="mt-0.5" />
+              <div className="flex h-[1lh] items-center"><RadioGroupItem value={option.value} id={`dest-${option.value}`} /></div>
               <label htmlFor={`dest-${option.value}`} className="flex-1 text-body text-foreground">
                 {option.title}
               </label>

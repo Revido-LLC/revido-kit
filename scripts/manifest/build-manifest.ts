@@ -169,6 +169,7 @@ function literalMatches(schema: JSONSchema7, value: unknown, root = schema): boo
 }
 
 export function buildManifest(components: RegistryComponent[], types: Map<string, ComponentTypeInfo>, kitVersion: string, declarations: ActionDeclaration[] = []): KitManifest {
+  const ownPages = new Set(components.map((entry) => entry.component));
   const known = new Set(components.flatMap((entry) => [entry.component, ...entry.subcomponents.filter((name) => /^[A-Z]/.test(name))]));
   const typeOnly = new Set(components.filter((entry) => entry.isTypeOnly).map((entry) => entry.component));
   const contracts = new Map([...known].map((name) => [name, checkpointSchema(name, types.get(name)?.manifestProps)]));
@@ -194,7 +195,7 @@ export function buildManifest(components: RegistryComponent[], types: Map<string
   const entries: ManifestComponent[] = [];
   for (const entry of components) {
     const previews = literalPreviews(entry.source);
-    for (const name of [entry.component, ...entry.subcomponents.filter((name) => /^[A-Z]/.test(name))]) {
+    for (const name of [entry.component, ...entry.subcomponents.filter((name) => /^[A-Z]/.test(name) && !ownPages.has(name))]) {
       const info = contracts.get(name);
       const props = info?.schema ?? { type: "object" as const, properties: {}, additionalProperties: false };
       const defaults = Object.fromEntries(Object.entries(entry.controls).filter(([key]) => key in (props.properties ?? {})).map(([key, control]) => [key, control.default]));
@@ -226,8 +227,10 @@ export function buildManifest(components: RegistryComponent[], types: Map<string
       const stateKeys = ["value", "selectedKey", "selectedKeys", "isOpen", "open", "isExpanded", "isSelected"].filter((key) => props.properties?.[key] && props.properties[key]!["x-kit-codec"] !== "richDoc");
       entries.push({
         name, slug: slug(name), status: entry.status === "stable" ? "stable" : "beta", category: entry.category,
-        import: entry.importPath ?? "@revido-llc/kit", description: name === entry.component ? entry.description : types.get(name)?.docs ?? `${name} is a part of ${entry.component}.`,
-        whenToUse: entry.whenToUse, whenNotToUse: entry.whenNotToUse, props: compactSchema(props),
+        import: entry.importPath ?? "@revido-llc/kit", description: name === entry.component ? entry.description : types.get(name)?.docs?.split(/\n\s*\n|(?<=\.)\s/)[0] ?? `${name} is a part of ${entry.component}.`,
+        whenToUse: name === entry.component ? entry.whenToUse : [`Use ${name} in ${entry.component}.`],
+        whenNotToUse: name === entry.component ? entry.whenNotToUse : [`Use ${entry.component} for the full pattern.`],
+        props: compactSchema(props),
         ...(info?.aria ? { aria: info.aria } : {}), ...(info?.inherits ? { inherits: info.inherits } : {}),
         slots: info?.slots ?? [], events: info?.events ?? [], actions: actions.get(name) ?? [],
         ...(stateKeys.length ? { state: compactSchema({ type: "object", properties: Object.fromEntries(stateKeys.map((key) => [key, props.properties![key]!])), additionalProperties: false }) } : {}),
@@ -246,6 +249,17 @@ export function buildManifest(components: RegistryComponent[], types: Map<string
       component.candidates = [{ ...candidate, id: `${component.slug}/${candidate.id}` }];
       component.readiness = component.actions.length ? "agent-actionable" : "composable";
     }
+  }
+  for (const component of entries.filter((item) => item.actions.length)) {
+    const source = components.find((entry) => entry.component === component.name || entry.subcomponents.includes(component.name));
+    const missing = [
+      ...(!source?.keyboard.length ? ["keyboard guidance"] : []),
+      ...(source?.examples.some((example) => !example.description?.trim()) ? ["described examples"] : []),
+      ...(types.get(component.name)?.props.some((prop) => prop.source === "kit" && !prop.description?.trim()) ? ["Kit prop descriptions"] : []),
+      ...((component.props.required ?? []).some((key) => component.props.properties?.[key]?.["x-kit-unsupported"]) ? ["supported required props"] : []),
+      ...(!component.candidates.some((candidate) => !candidate.unsupported) ? ["a valid literal candidate"] : []),
+    ];
+    if (missing.length) throw new Error(`${component.name} cannot be agent-actionable without ${missing.join(", ")}.`);
   }
   return { kitVersion, schemaVersion: 1, components: entries.sort((a, b) => a.name.localeCompare(b.name)) };
 }

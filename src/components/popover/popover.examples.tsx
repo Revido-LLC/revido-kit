@@ -6,7 +6,7 @@ import { ExampleMatrix } from "../../lib/example-matrix";
 import { Button } from "../button/button";
 import { Popover, PopoverTrigger } from "./popover";
 
-const PLACEMENTS = ["bottom start", "bottom", "top", "right", "left"] as const;
+const PLACEMENTS = ["bottom start", "bottom", "top", "end", "start"] as const;
 
 export const { meta, examples } = defineExamples(
   {
@@ -54,6 +54,7 @@ const [open, setOpen] = useState(false);
     },
     {
       name: "Placements",
+      description: "Shows placements with Popover. Use it for inline editing of one property (assignee, due date, estimate).",
       render: () => (
         <ExampleMatrix label="Popover placements" rows={PLACEMENTS} columns={["Popover"] as const} renderCell={(placement) => (
             <PopoverTrigger>
@@ -81,7 +82,7 @@ function QuickEdit() {
       <Button variant="outline" size="sm">
         Estimate: {points} pts
       </Button>
-      <Popover aria-label="Edit estimate" className="w-64">
+      <Popover aria-label="Edit estimate" size="xs">
         <div className="flex flex-col gap-3">
           <p className="font-medium">Estimate</p>
           <div className="flex gap-1">

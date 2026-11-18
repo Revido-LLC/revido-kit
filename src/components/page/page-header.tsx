@@ -1,13 +1,15 @@
 "use client";
 
-import { MoreHorizontal, Plus } from "lucide-react";
-import { Children, useId, type ReactNode } from "react";
+import { useKitMessages } from "../../providers/kit-messages";
+import { ArrowLeft, MoreHorizontal, Plus } from "lucide-react";
+import { Children, isValidElement, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../../lib/cn";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
-import { Menu, MenuItem, MenuTrigger } from "../menu/menu";
+import { Menu, MenuItem, MenuSeparator, MenuTrigger } from "../menu/menu";
 import { Tooltip } from "../tooltip/tooltip";
+import { ConversationOutlineMenu, jumpToQuestion, renderConversationOutlineMenu, type ConversationOutlineControlProps } from "../conversation/conversation-outline";
 import {
   useActivePage,
   useIsDesktopBar,
@@ -18,9 +20,13 @@ import {
 } from "./page-context";
 
 /** A list page's item count after its title — the same badge on every page. */
-export function PageCount({ count, title }: { count: number; title: string }) {
+export function PageCount({ count, title }: {
+  /** Numeric total shown by page count; provide it when users need the size of the associated set. */
+  count: number;
+  /** Visible title of the page count; provide it when the item needs a named heading. */
+  title: string }) {
   return (
-    <Badge size="sm" tone="neutral" aria-label={`${count} ${title.toLowerCase()}`} className="min-w-5 justify-center tabular-nums">
+    <Badge size="sm" tone="neutral" aria-label={`${count} ${title.toLowerCase()}`} className="min-w-(--size-step-5) justify-center tabular-nums">
       {count}
     </Badge>
   );
@@ -46,6 +52,8 @@ export interface PageAction {
   /** Navigates instead of pressing (Kit router). */
   href?: string;
   disabled?: boolean;
+  /** Why a disabled action cannot run; shown in the control tooltip and description. */
+  disabledReason?: string;
 }
 
 export interface PageHeaderProps {
@@ -55,6 +63,8 @@ export interface PageHeaderProps {
   count?: number;
   /** Small extra after the title (status badge, star). Keep it short. */
   accessory?: ReactNode;
+  /** Keep the title and accessory on one row at every width; the title truncates. @default "below" */
+  accessoryPlacement?: "below" | "inline";
   /**
    * The trail before the title when the route can't name it (folders, parent
    * records): replaces the PageBar's route-derived ancestors.
@@ -68,12 +78,18 @@ export interface PageHeaderProps {
   description?: ReactNode;
   /**
    * The page's main action ("New deal"). A labelled button on the right of the
-   * bar from `md` (where the sidebar shows); below `md` a "+" icon button right after the title (tooltip
+   * bar from `md` (where the sidebar shows); below `md` a "+" icon button after app controls (tooltip
    * and accessible name = label). Never an extra row.
    */
   primaryAction?: PageAction;
-  /** Other page actions ("Export", "Automations"): buttons from `md`, a ⋯ menu after the title below. */
+  /** Other page actions ("Export", "Automations"): buttons from `secondaryActionsFrom`, otherwise in the far-end ⋯ menu. */
   secondaryActions?: PageAction[];
+  /** Actions kept inside one ⋯ menu at every width. */
+  overflowActions?: PageAction[];
+  /** Menu items before structured actions in the same ⋯, for example ConversationOutlineMenu. */
+  overflowMenuLeading?: ReactNode;
+  /** Width at which secondary actions become labelled buttons. @default "md" */
+  secondaryActionsFrom?: "md" | "lg";
   /**
    * Custom page actions that can't be a `PageAction` (a dropdown trigger).
    * Prefer `primaryAction` / `secondaryActions`: custom actions need their own
@@ -85,14 +101,61 @@ export interface PageHeaderProps {
 
 function ActionButton({ action, primary }: { action: PageAction; primary?: boolean }) {
   return (
-    <Button size="sm" variant={primary ? "primary" : "secondary"} href={action.href} onPress={action.onPress} disabled={action.disabled}>
+    <Button size="sm" variant={primary ? "primary" : "secondary"} href={action.href} onPress={action.onPress} disabled={action.disabled} disabledReason={action.disabledReason}>
       {action.icon ?? (primary ? <Plus /> : null)}
       {action.label}
     </Button>
   );
 }
 
-function CompactActions({ primary, secondary }: { primary?: PageAction; secondary: PageAction[] }) {
+function OverflowMenu({ secondary, overflow, leading, className, compact = false }: { secondary: PageAction[]; overflow: PageAction[]; leading?: ReactNode; className?: string; compact?: boolean }) {
+  const t = useKitMessages();
+  const [open, setOpen] = useState(false);
+  const [questionsOpen, setQuestionsOpen] = useState(false);
+  const switchingView = useRef(false);
+  const questionsEntryRef = useRef<HTMLDivElement>(null);
+  const questionsBackRef = useRef<HTMLDivElement>(null);
+  const outline = isValidElement<ConversationOutlineControlProps>(leading) && leading.type === ConversationOutlineMenu ? leading.props : null;
+  const outlineLabel = outline?.label ?? t("Your questions");
+  const switchView = (next: boolean) => {
+    switchingView.current = true;
+    setQuestionsOpen(next);
+    requestAnimationFrame(() => { switchingView.current = false; });
+  };
+  useEffect(() => {
+    if (!compact || !open || !questionsOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      switchView(false);
+      requestAnimationFrame(() => questionsEntryRef.current?.focus());
+    };
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => document.removeEventListener("keydown", onKeyDown, true);
+  }, [compact, open, questionsOpen]);
+  // React Aria's collection only sees direct menu nodes, so unwrap the Kit
+  // outline control before giving it to Menu.
+  const leadingNode = isValidElement<ConversationOutlineControlProps>(leading) && leading.type === ConversationOutlineMenu
+    ? renderConversationOutlineMenu({ ...leading.props, label: leading.props.label ?? t("Your questions") })
+    : leading;
+  if (!secondary.length && !overflow.length && !leadingNode) return null;
+  return <span className={className}><MenuTrigger isOpen={open} onOpenChange={(next) => { if (!next && switchingView.current) return; setOpen(next); if (!next) setQuestionsOpen(false); }}><Button size="icon-xs" variant="ghost" aria-label={t("More page actions")}><MoreHorizontal /></Button><Menu key={questionsOpen ? "questions" : "actions"} placement="bottom end" aria-label={questionsOpen ? outlineLabel : t("More page actions")}>
+    {compact && questionsOpen && outline ? <>
+      <MenuItem key="back" ref={questionsBackRef} leading={{ kind: "icon", icon: <ArrowLeft /> }} onAction={() => { switchView(false); requestAnimationFrame(() => questionsEntryRef.current?.focus()); }}>{t("Back")}</MenuItem>
+      <MenuSeparator />
+      {outline.items.map((item) => <MenuItem key={item.targetId} onAction={() => { setOpen(false); setQuestionsOpen(false); jumpToQuestion(item, outline.scrollContainer); }}>{item.label}</MenuItem>)}
+    </> : <>
+    {secondary.map((action) => <MenuItem key={`secondary-${action.label}`} leading={{ kind: "icon", icon: action.icon }} href={action.href} onAction={action.onPress} isDisabled={action.disabled} disabledReason={action.disabledReason}>{action.label}</MenuItem>)}
+    {secondary.length > 0 && overflow.length > 0 ? <MenuSeparator /> : null}
+    {overflow.map((action) => <MenuItem key={`overflow-${action.label}`} leading={{ kind: "icon", icon: action.icon }} href={action.href} onAction={action.onPress} isDisabled={action.disabled} disabledReason={action.disabledReason}>{action.label}</MenuItem>)}
+    {(secondary.length > 0 || overflow.length > 0) && leadingNode ? <MenuSeparator /> : null}
+    {compact && outline ? <MenuItem key="questions" ref={questionsEntryRef} data-slot="page-questions-entry" onAction={() => { switchView(true); requestAnimationFrame(() => questionsBackRef.current?.focus()); }}>{outlineLabel}</MenuItem> : leadingNode}
+    </>}
+  </Menu></MenuTrigger></span>;
+}
+
+function CompactActions({ primary, secondary, overflow, leading }: { primary?: PageAction; secondary: PageAction[]; overflow: PageAction[]; leading?: ReactNode }) {
   return (
     <>
       {primary ? (
@@ -104,25 +167,13 @@ function CompactActions({ primary, secondary }: { primary?: PageAction; secondar
             href={primary.href}
             onPress={primary.onPress}
             disabled={primary.disabled}
+            disabledReason={primary.disabledReason}
           >
             {primary.icon ?? <Plus />}
           </Button>
         </Tooltip>
       ) : null}
-      {secondary.length > 0 ? (
-        <MenuTrigger>
-          <Button size="icon-xs" variant="ghost" aria-label="More page actions">
-            <MoreHorizontal />
-          </Button>
-          <Menu placement="bottom start">
-            {secondary.map((action) => (
-              <MenuItem key={action.label} leading={{ kind: "icon", icon: action.icon }} href={action.href} onAction={action.onPress} isDisabled={action.disabled}>
-                {action.label}
-              </MenuItem>
-            ))}
-          </Menu>
-        </MenuTrigger>
-      ) : null}
+      <OverflowMenu secondary={secondary} overflow={overflow} leading={leading} compact />
     </>
   );
 }
@@ -133,7 +184,7 @@ function CompactActions({ primary, secondary }: { primary?: PageAction; secondar
  * Inside a `PageProvider` + `PageBar` shell it renders nothing of its own: the
  * title becomes the bar's h1; from `md` the actions are labelled buttons on the
  * right of the bar (secondary first, primary last); below `md` the primary
- * action becomes a "+" right after the title and the secondary ones a ⋯ menu —
+ * action becomes a "+" after app controls and the secondary ones join the far-end ⋯ menu —
  * no extra row. Only custom `children` actions still take a row below `md`.
  * The innermost PageHeader wins (a layout's header under a page's header).
  *
@@ -144,28 +195,32 @@ export function PageHeader({
   title,
   count,
   accessory,
+  accessoryPlacement = "below",
   ancestors,
   description,
   primaryAction,
   secondaryActions = [],
+  overflowActions = [],
+  overflowMenuLeading,
+  secondaryActionsFrom = "md",
   children,
   className,
 }: PageHeaderProps) {
   const id = useId();
   const context = usePageContext();
-  usePageRegistration({ id, title, count, accessory, ancestors });
+  usePageRegistration({ id, title, count, accessory, accessoryPlacement, ancestors });
   const active = useActivePage();
   const mounted = useMounted();
   const isDesktop = useIsDesktopBar();
   const hasCustom = Children.toArray(children).length > 0;
-  const hasStructured = Boolean(primaryAction) || secondaryActions.length > 0;
+  const hasStructured = Boolean(primaryAction) || secondaryActions.length > 0 || overflowActions.length > 0 || Boolean(overflowMenuLeading);
 
   const fullActions = (
     <>
       {children}
-      {secondaryActions.map((action) => (
-        <ActionButton key={action.label} action={action} />
-      ))}
+      {secondaryActions.map((action) => <span key={action.label} className={secondaryActionsFrom === "lg" ? "hidden lg:inline-flex" : "inline-flex"}><ActionButton action={action} /></span>)}
+      {secondaryActionsFrom === "lg" ? <OverflowMenu secondary={secondaryActions} overflow={overflowActions} leading={overflowMenuLeading} className="hidden md:inline-flex lg:hidden" /> : null}
+      <OverflowMenu secondary={[]} overflow={overflowActions} leading={overflowMenuLeading} className={secondaryActionsFrom === "lg" ? "hidden lg:inline-flex" : "inline-flex"} />
       {primaryAction ? <ActionButton action={primaryAction} primary /> : null}
     </>
   );
@@ -178,7 +233,7 @@ export function PageHeader({
     return (
       <>
         {hasStructured && context.titleActionsSlot
-          ? createPortal(<CompactActions primary={primaryAction} secondary={secondaryActions} />, context.titleActionsSlot)
+          ? createPortal(<CompactActions primary={primaryAction} secondary={secondaryActions} overflow={overflowActions} leading={overflowMenuLeading} />, context.titleActionsSlot)
           : null}
         {hasCustom ? <CustomRow className={className}>{children}</CustomRow> : null}
       </>
@@ -188,10 +243,10 @@ export function PageHeader({
   return (
     <div data-slot="page-header" className={cn("flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between", className)}>
       <div className="flex min-w-0 flex-col gap-1">
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <h1 className="break-words text-xl font-semibold text-foreground">{title}</h1>
+        <div className={cn("flex min-w-0 items-center gap-2", accessoryPlacement === "inline" ? "flex-nowrap" : "flex-wrap")}>
+          <h1 title={accessoryPlacement === "inline" ? title : undefined} className={cn("text-xl font-semibold text-foreground", accessoryPlacement === "inline" ? "min-w-0 truncate" : "break-words")}>{title}</h1>
           {count !== undefined ? <PageCount count={count} title={title} /> : null}
-          {accessory}
+          {accessoryPlacement === "inline" && accessory ? <span className="flex shrink-0 items-center gap-2 whitespace-nowrap">{accessory}</span> : accessory}
         </div>
         {description ? <p className="text-body text-foreground-secondary">{description}</p> : null}
       </div>

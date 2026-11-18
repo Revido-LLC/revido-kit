@@ -1,41 +1,30 @@
 "use client";
 
-import { SuggestionMenu } from "./suggestion-menu";
+import { SuggestionMenu, type MenuPlacement } from "./suggestion-menu";
 import type { SuggestionMenuState } from "./extensions/suggestions";
 import { SelectItem, SelectSection } from "../components/select/select";
-import { Skeleton } from "../components/skeleton/skeleton";
-/** Reference results keep app-defined groups visible during loading and empty searches. */
-export function ReferenceMenu({
-  state,
-  optionPrefix,
-}: {
+import { cn } from "../lib/cn";
+import type { ComponentPropsWithRef, RefObject } from "react";
+
+/** Keeps app-defined source groups, while the trigger chooses its own heading and states. */
+export function ReferenceMenu({ state, optionPrefix, placement = "auto", anchorRef }: {
   state: SuggestionMenuState;
   optionPrefix: string;
+  placement?: MenuPlacement;
+  anchorRef?: RefObject<HTMLElement | null>;
 }) {
-  return (
-    <SuggestionMenu
-      state={state}
-      label="References"
-      optionPrefix={optionPrefix}
-      footer={!state.loading && !state.items.length ? <p role="status" className="px-2 py-3 text-body text-foreground-tertiary">No results</p> : undefined}
-    >
-      {(state.groups ?? []).map((group) => <SelectSection key={group.id} id={group.id} title={<span className="flex items-center gap-2">{group.icon ? <span aria-hidden className="flex shrink-0 [&_svg]:size-4">{group.icon}</span> : null}{group.label}</span>}>
-        {group.items.map((item) => {
-          const index = state.items.indexOf(item);
-          const descriptionId = `${optionPrefix}-${index}-description`;
-          return <SelectItem key={item.id} id={item.id} textValue={item.label}
-            description={item.description ? <span id={descriptionId}>{item.description}</span> : undefined}
-            render={(props) => "href" in props ? <a {...props} aria-describedby={item.description ? descriptionId : undefined} /> : <div {...props} aria-describedby={item.description ? descriptionId : undefined} />}
-            leading={!item.render && item.icon ? { kind: "icon", icon: item.icon } : undefined} className={index === state.index ? "bg-background-hover" : undefined}>
-            <span id={`${optionPrefix}-${index}`}>{item.render ?? item.label}</span>
-          </SelectItem>;
-        })}
-        {group.loading ? <SelectItem key={`${group.id}:loading`} id={`${group.id}:loading`} textValue={`Loading ${group.label}`} isDisabled>
-          <span className="sr-only">Loading {group.label}</span><Skeleton className="my-1 h-4 w-full" />
-        </SelectItem> : !group.items.length ? <SelectItem key={`${group.id}:empty`} id={`${group.id}:empty`} textValue={`No ${group.label} results`} isDisabled>
-          <span className="text-foreground-tertiary">No {group.label} results</span>
-        </SelectItem> : null}
-      </SelectSection>)}
-    </SuggestionMenu>
-  );
+  const groups = (state.groups ?? []).filter((group) => group.items.length);
+  return <SuggestionMenu state={state} label={state.label ?? "References"} optionPrefix={optionPrefix} placement={placement} anchorRef={anchorRef}>
+    {groups.map((group) => <SelectSection key={group.id} id={group.id} title={state.trigger !== "@" && groups.length === 1 ? undefined : <span className="flex items-center gap-2">{group.icon ? <span aria-hidden>{group.icon}</span> : null}{group.label}</span>}>
+      {group.items.map((item) => {
+        const index = state.items.indexOf(item);
+        return <SelectItem key={item.id} id={item.id} textValue={item.label} description={item.description} leading={item.leading ?? (!item.render && item.icon ? { kind: "icon", icon: item.icon } : undefined)} render={(props) => "href" in props ? <a {...props} id={`${optionPrefix}-${index}`} aria-labelledby={undefined} aria-label={[item.label, item.description].filter(Boolean).join(", ")} /> : <div {...props} id={`${optionPrefix}-${index}`} aria-labelledby={undefined} aria-label={[item.label, item.description].filter(Boolean).join(", ")} />} className={cn("min-w-0 pointer-coarse:min-h-(--size-step-11)", index === state.index && "bg-background-hover")}><span className="block min-w-0 truncate" title={item.label}>{item.render ?? item.label}</span></SelectItem>;
+      })}
+    </SelectSection>)}
+    {state.items.filter((item) => item.id.startsWith("__")).map((item) => {
+      const index = state.items.indexOf(item);
+      const emptyHref = item.id === "__empty" ? state.emptyAction?.href : undefined;
+      return <SelectItem key={item.id} id={item.id} href={emptyHref} textValue={item.label} render={(props) => emptyHref ? <a {...props as ComponentPropsWithRef<"a">} id={`${optionPrefix}-${index}`} href={emptyHref} target="_blank" rel="noopener noreferrer" aria-labelledby={undefined} aria-label={`${item.label}, opens in a new tab`} onClick={(event) => { event.preventDefault(); (props as ComponentPropsWithRef<"a">).onClick?.(event); }} /> : "href" in props ? <a {...props} id={`${optionPrefix}-${index}`} /> : <div {...props} id={`${optionPrefix}-${index}`} />} className={cn("pointer-coarse:min-h-(--size-step-11) focus-visible:ring-3 focus-visible:ring-ring/35", index === state.index && "bg-background-hover")}>{emptyHref ? <span className="inline-flex items-center gap-1">{item.label}<span aria-hidden="true">↗</span></span> : item.id === "__error" ? <span className="inline-flex items-center gap-1"><span aria-hidden="true">↻</span> {item.label}</span> : item.label}</SelectItem>;
+    })}
+  </SuggestionMenu>;
 }

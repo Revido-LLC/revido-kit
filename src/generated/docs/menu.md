@@ -21,6 +21,7 @@ navigation lists (use links).
 - Row and record actions behind a "more" button.
 - Display options (group by, visible properties) with selection.
 - Right-click menus via ContextMenu — always mirrored in a visible menu.
+- Menu sections own item insets; separators span the menu width without margins.
 
 ## When not to use
 
@@ -41,11 +42,12 @@ navigation lists (use links).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Classes for the popover surface. |
+| `className` | `string` |  | Classes for the popover surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `isOpen` | `boolean` |  | Controlled visibility when using a custom trigger instead of MenuTrigger. |
 | `offset` | `number` |  | Distance from the trigger in px. Default 6. |
 | `onOpenChange` | `((isOpen: boolean) => void)` |  | Visibility changes for a custom trigger (Escape, outside press, dismissal). |
 | `placement` | `Placement` |  | Popover placement relative to the trigger. Default `bottom start`. |
+| `size` | `"auto" \| "compact" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"auto"` | Width from Kit layout tokens; auto follows content. |
 | `triggerRef` | `RefObject<Element>` |  | Anchor for a custom trigger, such as the overflow segment in a TabList. |
 | `autoFocus` | `boolean \| FocusStrategy` |  | Where the focus should be set. |
 | `children` | `ReactNode \| ((item: T) => ReactNode)` |  | The contents of the collection. |
@@ -136,9 +138,9 @@ Static component anatomy; bind events in the consuming app.
 
 ## Tokens
 
-- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--background-hover` — Hover state layer for rows, menu items and ghost controls. Translucent: stacks on any surface. (oklch(0.13 0.0044 75 / 4.5%) / dark oklch(1 0 75 / 6%))
-- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
 - `--destructive-subtle` — Soft destructive tint for badges, callouts and the soft-tint danger button. (oklch(0.6 0.15 27 / 10%) / dark oklch(0.65 0.15 27 / 18%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
 - `z-popover`
@@ -163,6 +165,20 @@ Static component anatomy; bind events in the consuming app.
 {
   "type": "object",
   "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "compact",
+        "lg",
+        "md",
+        "sm",
+        "xl",
+        "xs"
+      ],
+      "description": "Width from Kit layout tokens; auto follows content.",
+      "default": "auto"
+    },
     "triggerRef": {
       "x-kit-unsupported": "React refs point to mounted objects; wire them in the app.",
       "description": "Anchor for a custom trigger, such as the overflow segment in a TabList."
@@ -205,7 +221,7 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the popover surface."
+      "description": "Classes for the popover surface. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

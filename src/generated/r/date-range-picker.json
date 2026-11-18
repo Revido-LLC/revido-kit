@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-range-picker",
+  "type": "registry:ui",
+  "title": "DateRangePicker",
+  "description": "Start and end date segments in one field with a range-calendar popover.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "calendar",
+    "range-calendar"
+  ],
+  "files": [
+    {
+      "path": "components/date-range-picker.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/date-range-picker\nimport { DateRangePicker } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <DateRangePicker label=\"Reporting period\" value={range} onChange={setRange} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "stable",
+    "docs": "/design/components/date-range-picker",
+    "import": "import { DateRangePicker } from \"@revido-llc/kit\";"
+  }
+}

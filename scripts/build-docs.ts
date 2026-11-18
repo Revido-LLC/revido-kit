@@ -18,6 +18,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
 import type { Control, Example, ExamplesMeta } from "../src/lib/examples";
+import { classNameDescription } from "./class-name-doc";
 import { memberComparator, sortPropsBySource, sortUnionText, sourceDeclarations } from "./manifest/source-order";
 import { literalValue, propsToJsonSchema, throwsText, type PropsSchemaResult } from "./manifest/props-schema";
 import { buildManifest, renderCatalogs } from "./manifest/build-manifest";
@@ -90,6 +91,22 @@ export interface Registry {
     zIndex: { name: string; className: string; value: number }[];
   };
 }
+
+/** Parts absent from a parent's snippets still get a real copyable usage shape. */
+const PART_EXAMPLES: Record<string, string> = {
+  ChatSystemNotice: `<ChatSystemNotice>Alex joined the conversation.</ChatSystemNotice>`,
+  ChatUnreadDivider: `<ChatUnreadDivider count={3}>Unread messages</ChatUnreadDivider>`,
+  ConversationOutline: `<ConversationOutline items={questions} scrollContainer={scrollRef} />`,
+  ConversationOutlineButton: `<ConversationOutlineButton items={questions} scrollContainer={scrollRef} />`,
+  MessageCopyButton: `<MessageCopyButton text="The assistant answer" />`,
+  MessageMark: `<MessageMark tone="brand" />`,
+  RecordCard: `<RecordCard summary={recordSummary} />`,
+  RecordPeek: `<RecordPeek summary={recordSummary} loadDetail={loadDetail} onClose={closePeek} />`,
+  RecordProvider: `<RecordProvider loadSummaries={loadSummaries} loadDetail={loadDetail}><RecordList refs={recordRefs} /></RecordProvider>`,
+  ReviewSummaryButton: `<ReviewSummaryButton>Review proposed changes</ReviewSummaryButton>`,
+  ReviewValues: `<ReviewValues items={[{ label: "Status", value: "Ready" }]} />`,
+  TableFooter: `<Table><TableFooter><TableRow><TableCell>12 results</TableCell></TableRow></TableFooter></Table>`,
+};
 
 interface LoadedExamples {
   file: string;
@@ -299,7 +316,7 @@ export function extractComponentTypes(names: string[], onExpansion?: (component:
           type: cleanType(typeText, optional),
           required: !optional,
           default: tagText(prop, checker, "default") ?? defaults.get(prop.name),
-          description: docText(prop, checker),
+          description: prop.name === "className" ? classNameDescription(docText(prop, checker), source === "kit") : docText(prop, checker),
           ...(deprecated ? { deprecated } : {}),
           ...(throws ? { throws } : {}),
           source,
@@ -521,9 +538,11 @@ function renderLlms(components: RegistryComponent[]): string {
     "",
     "> Themable React Aria component system for the Revido ERP and the client apps Revido builds. Cobalt on warm grays, Inter, 11px text floor, WCAG 2.2 AA in light and dark.",
     "",
-    'Import components from "@revido-llc/kit", tokens from "@revido-llc/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). Every component page below is Markdown with props, examples and tokens; the live hub is team-only at /design.',
+    'Import components from "@revido-llc/kit", tokens from "@revido-llc/kit/tokens". Style with Kit token utilities only (no hex, no palette colours, no arbitrary px). On Kit components, use props for colour, type, spacing, size and shape — Card `padding`, Label `tone`/`size`, Button `variant`, Input `size` — and keep `className` for placement (width, position, flex/grid placement). Space siblings with parent gaps, then use container padding; only PageEdge and KanbanBoard edge breakouts use margins. Inputs use sm/md/lg and default/subtle/ghost from the shared control contract. Surfaces follow the semantic tiers: background, background-canvas, background-raised, background-control, popover and background-dialog. For server-rendered entrances use Reveal or animate-enter; never motion initial opacity zero, since content must become visible without hydration. `revido-kit/no-kit-restyle` (in `kitEslint()`) reports other classes and names the prop to use; treat its warnings as errors in generated code. Every component page below is Markdown with props, examples and tokens; the live hub is team-only at /design.',
     "",
     'Fonts: the Kit ships Inter 4.1 (cv11 + ss01 via @revido-llc/kit/css/base.css). Next.js: `import { revidoFont } from "@revido-llc/kit/next/font"` and `<html className={revidoFont.variable}>`; other bundlers: `@import "@revido-llc/kit/css/fonts.css"`. Never load Inter from Google Fonts/Fontsource (they drop cv11/ss01). Client typeface: `createTheme({ font: { sans, features: "normal" } })`. Full setup: packages/kit/README.md.',
+    "",
+    'Localization: pass `messages` to KitProvider/NextKitProvider or a nested KitProvider; English defaults remain. Full catalog and existing label props: `@revido-llc/kit/docs/localization.md`.',
     "",
     "## Foundations",
     "",
@@ -552,16 +571,20 @@ function renderLlms(components: RegistryComponent[]): string {
 }
 
 function renderExamplesModule(loaded: LoadedExamples[]): string {
-  const entries = loaded.map(({ file, meta }) => {
+  const ownPages = new Set(loaded.map(({ meta }) => meta.component));
+  const entries = loaded.flatMap(({ file, meta }) => {
     const rel = `../${relative(SRC, file).replace(/\\/g, "/").replace(/\.tsx$/, "")}`;
-    return { slug: toSlug(meta.component), id: `${toSlug(meta.component).replace(/-(\w)/g, (_, ch: string) => ch.toUpperCase())}Examples`, rel };
+    const id = `${toSlug(meta.component).replace(/-(\w)/g, (_, ch: string) => ch.toUpperCase())}Examples`;
+    return [meta.component, ...(meta.subcomponents ?? []).filter((name) => /^[A-Z]/.test(name) && !ownPages.has(name))]
+      .map((name) => ({ slug: toSlug(name), id, rel }));
   });
+  const imports = [...new Map(entries.map((entry) => [entry.id, entry])).values()];
   return [
     "// GENERATED by packages/kit/scripts/build-docs.ts — do not edit.",
     "// Static import map of every Kit examples file; the /design hub renders it live (HMR).",
     'import type { ReactNode } from "react";',
     'import type { Example, ExamplesMeta } from "../lib/examples";',
-    ...entries.map((e) => `import * as ${e.id} from "${e.rel}";`),
+    ...imports.map((e) => `import * as ${e.id} from "${e.rel}";`),
     "",
     "/** An examples module with its control types erased (call `playground` with the control values). */",
     "export interface KitExamplesModule {",
@@ -590,7 +613,7 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   const types = extractComponentTypes([...loaded.map((l) => l.meta.component), ...loaded.flatMap((l) => l.meta.subcomponents ?? [])]);
   const tokens = flattenTokens(JSON.parse(readFileSync(resolve(GENERATED, "tokens.json"), "utf8")));
 
-  const components: RegistryComponent[] = loaded.map(({ file, meta, examples }) => {
+  const roots: RegistryComponent[] = loaded.map(({ file, meta, examples }) => {
     const info = types.get(meta.component);
     const source = relative(root, file).replace(/\\/g, "/");
     const importPath = componentImportPath(source);
@@ -621,6 +644,36 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
       }),
     ) as RegistryComponent;
   });
+  const byName = new Map(roots.map((entry) => [entry.component, entry]));
+  const childEntries: RegistryComponent[] = roots.flatMap((parent) => parent.subcomponents
+    .filter((name) => /^[A-Z]/.test(name) && name !== parent.component && !byName.has(name))
+    .map((name) => {
+      const info = types.get(name);
+      const sourceExamples = roots.flatMap((entry) => entry.examples).filter((example) => new RegExp(`<${name}(?:[\\s/>])`).test(example.code));
+      const chosen = sourceExamples[0];
+      const description = info?.docs?.split(/\n\s*\n|(?<=\.)\s/)[0]?.trim() || `${name} is a part of ${parent.component}.`;
+      return {
+        ...parent,
+        component: name,
+        slug: toSlug(name),
+        description,
+        docs: info?.docs,
+        ...(info?.isTypeOnly ? { isTypeOnly: true } : {}),
+        whenToUse: [`Use ${name} when composing ${parent.component}.`, ...parent.whenToUse],
+        whenNotToUse: [`Use ${parent.component} for the complete pattern rather than ${name} alone.`, ...parent.whenNotToUse],
+        subcomponents: [],
+        controls: {},
+        hasPlayground: false,
+        hasPreview: parent.hasPreview,
+        examples: [{
+          name: chosen?.name ?? `${name} part`,
+          description: `Shows ${name} in the ${parent.component} pattern. Use it when composing that part of ${parent.component}.`,
+          code: chosen?.code ?? PART_EXAMPLES[name] ?? `<${name} />`,
+        }],
+        props: info?.props ?? [],
+      };
+    }));
+  const components = [...roots, ...childEntries].sort((a, b) => a.component.localeCompare(b.component));
 
   const registry: Registry = {
     $description: "Revido Kit component registry. Generated by packages/kit/scripts/build-docs.ts from *.examples.tsx + TypeScript; do not edit.",
@@ -629,7 +682,21 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   };
 
   const version = (JSON.parse(readFileSync(resolve(root, "package.json"), "utf8")) as { version: string }).version;
-  const manifest = buildManifest(components, types, version, await loadActionDeclarations(SRC));
+  const manifest = buildManifest(roots, types, version, await loadActionDeclarations(SRC));
+  const readinessReport = [
+    "# Agent readiness by component",
+    "",
+    "`agent-actionable` requires a declared agent action and target adapter, documented Kit props and examples, keyboard guidance, supported required props, and a valid candidate tree. `composable` entries can be placed in a tree but have no declared agent action. `documented` entries need an app binding or another representable example before composition.",
+    "",
+    ...manifest.components.map((component) => {
+      if (component.readiness === "agent-actionable") return `- **${component.name} — agent-actionable:** ${component.actions.map((action) => action.name).join(", ")}.`;
+      const reason = component.readiness === "documented"
+        ? `No valid candidate tree: ${component.readinessReasons?.join("; ") || "the examples need application state"}`
+        : "No declared agent action or target adapter.";
+      return `- **${component.name} — ${component.readiness}:** ${reason}`;
+    }),
+    "",
+  ].join("\n");
   const catalogs = renderCatalogs(manifest);
   const known = new Set(components.map((c) => c.component));
   const markdown = Object.fromEntries(components.map((c) => [c.slug, renderMarkdown(c, tokens, known, manifest.components.find((entry) => entry.name === c.component)!)]));
@@ -695,7 +762,9 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
   };
 
   const files: Record<string, string> = {
-    "manifest-unsupported.md": `# Manifest extraction gaps\n\nReadiness allow-list (shrink only): ${READINESS_GAPS.join(", ")}.\n\n${manifest.components.filter((component) => component.unsupported.length).map((component) => `## ${component.name}\n\n${component.unsupported.map((prop) => `- \`${prop.prop}\` — ${prop.reason}`).join("\n")}`).join("\n\n")}\n`,
+    "docs/localization.md": readFileSync(resolve(root, "LOCALIZATION.md"), "utf8"),
+    "manifest-unsupported.md": `# Manifest extraction gaps\n\nRuntime export gaps: ${READINESS_GAPS.length ? READINESS_GAPS.join(", ") : "none"}.\n\n${manifest.components.filter((component) => component.unsupported.length).map((component) => `## ${component.name}\n\n${component.unsupported.map((prop) => `- \`${prop.prop}\` — ${prop.reason}`).join("\n")}`).join("\n\n")}\n`,
+    "agent-readiness.md": readinessReport,
     // Agents consume this artifact over npm/MCP; compact JSON preserves every field within the byte budget.
     "manifest.json": `${JSON.stringify(manifest)}\n`,
     "manifest.ts": `// GENERATED by build-docs.ts — do not edit.\nimport type { KitManifest } from "../manifest/types";\n\nexport const manifest: KitManifest = JSON.parse(${JSON.stringify(JSON.stringify(manifest))}) as KitManifest;\n`,
@@ -708,6 +777,16 @@ export async function renderAllDocs(): Promise<Record<string, string>> {
     "r.json": `${JSON.stringify(rBundle, null, 2)}\n`,
     "r/index.json": `${JSON.stringify(shadcnIndex, null, 2)}\n`,
   };
+  // Individual entrypoints keep importing one example independent from the full
+  // hub (in particular its optional editor peers).
+  for (const { file, meta } of loaded) {
+    const path = relative(SRC, file).replace(/\\/g, "/").replace(/\.tsx$/, "");
+    files[`examples/${toSlug(meta.component)}.ts`] = `// GENERATED by build-docs.ts — do not edit.\nexport { meta, examples } from "../../${path}";\n`;
+  }
+  for (const child of childEntries) {
+    const path = child.source.replace(/^src\//, "").replace(/\.tsx$/, "");
+    files[`examples/${child.slug}.ts`] = `// GENERATED by build-docs.ts — do not edit.\nexport { meta, examples } from "../../${path}";\n`;
+  }
   for (const [slug, md] of Object.entries(markdown)) files[`docs/${slug}.md`] = md;
   for (const [slug, json] of Object.entries(shadcnItems)) files[`r/${slug}.json`] = json;
   return files;
@@ -717,6 +796,7 @@ async function write() {
   const files = await renderAllDocs();
   mkdirSync(resolve(GENERATED, "docs"), { recursive: true });
   mkdirSync(resolve(GENERATED, "r"), { recursive: true });
+  mkdirSync(resolve(GENERATED, "examples"), { recursive: true });
   const changed: string[] = [];
   for (const [file, content] of Object.entries(files)) {
     const path = resolve(GENERATED, file);
@@ -725,7 +805,7 @@ async function write() {
     writeFileSync(path, content);
     changed.push(file);
   }
-  for (const dir of ["docs", "r"] as const) {
+  for (const dir of ["docs", "r", "examples"] as const) {
     for (const stale of readdirSync(resolve(GENERATED, dir))) {
       if (!(`${dir}/${stale}` in files)) {
         rmSync(resolve(GENERATED, dir, stale));

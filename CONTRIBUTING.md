@@ -28,22 +28,52 @@ Register the folder once in `src/components/index.ts` (`export * from "./<name>"
   (10px), `rounded-pill`, `shadow-popover`, `h-control` (32), `h-control-compact` (28),
   `text-body` (13), `text-xs`, `text-2xs` (11 = floor). No palette colours, no hex,
   no arbitrary px values, no `dark:` variants (tokens already switch per mode).
+- **Space with gaps, then container padding.** Use `flex` or `grid` with `gap-*`
+  between siblings. If a region needs an inset, put padding on the region that
+  owns it. Never put an outer margin on a component root or use `space-x-*` /
+  `space-y-*`. The only margin utilities in Kit are the marked edge breakouts
+  in `PageEdge` and `KanbanBoard`, where padding cannot make a child wider than
+  its padded parent. This applies to example render code and rich text too.
 - **States via React Aria render-prop data attributes** with the
   `tailwindcss-react-aria-components` variants: `hover:`, `focus:`, `pressed:`,
   `focus-visible:`, `selected:`, `disabled:`, `invalid:`, `open:`, `entering:`,
   `exiting:`, `placeholder-shown:`. (`data-[...]:` works too.)
 - **Focus**: `outline-none focus-visible:ring-3 focus-visible:ring-ring/35`.
-- **Overlay layering**: popovers/menus/tooltips `z-popover`, modal dialogs
-  `z-dialog`, sheets `z-drawer`, toasts `z-toast`.
+- **Align, don't nudge**: use flex/grid alignment and gaps. Small positional
+  offsets and `absolute` layout are forbidden. Genuine overlays (badges,
+  focus rings, fades, drag handles) need an adjacent
+  `// position-exception: <reason>` comment on their class string. The
+  `src/position.test.ts` guard checks components and example render code.
+- **Parent-owned size**: component roots do not choose their outer dimensions
+  or position. Give a child its frame in the parent layout; put readable caps
+  on inner content. Control and fixed-identity parts use Kit size tokens;
+  internal fixed marks use `--size-step-*` rather than raw `w-*`/`h-*` numbers.
+  Popover, Menu, Dialog, Sheet and Peek widths come from their `size` props;
+  never pass a numeric width class to an overlay. `src/size.test.tsx` guards
+  roots and overlay calls, including examples.
+- **Layers from semantic tokens**: use `z-raised` for in-flow overlap,
+  `z-sticky` for frozen rows/columns, `z-sticky-header` for page and grid
+  headers, and `z-sticky-corner` for cells frozen on both axes. Floating
+  surfaces use `z-popover`; modal backdrops use `z-overlay` and panels
+  `z-modal`; toasts use `z-toast` and tooltips `z-tooltip`. Floating children
+  mount inside their parent modal panel. Never use numeric `z-*` or inline
+  numeric `zIndex`.
+- **Use logical direction**: write `ps`/`pe`, `ms`/`me`, `start-*`/`end-*`,
+  `border-s`/`border-e`, `rounded-s`/`rounded-e`, `text-start`/`text-end`,
+  and `scroll-ps`/`scroll-pe`. Use `insetInlineStart`/`insetInlineEnd` in
+  inline styles. Physical left/right is reserved for real viewport or chart
+  coordinates, with an adjacent `// direction-exception: <reason>` comment.
 - **Motion**: menus/popovers use CSS (`entering:animate-in exiting:animate-out
   fade-in-0 zoom-in-95` from tw-animate-css, `duration-(--duration-base)`).
   Sheets, dialogs and the peek panel may use `motion/react` with `springs` from
   `src/motion.ts` (always respect reduced motion).
 - `className` merges last via `cn()` from `src/lib/cn.ts`. Accept `ref` as a prop
   (React 19); forward DOM props.
+- Localize Kit-owned copy with `useKitMessages()` from `src/providers/kit-messages.tsx`; add full English templates to `kitMessageKeys` in `src/lib/messages.ts`. Keep machine ids and keyboard event values untranslated. Existing consumer label props take precedence. Add accessible-name/announcement override tests and update `LOCALIZATION.md`.
 - Add `data-slot="<name>"` on the root (tests and app CSS hook onto it).
 - No `next/*`, no `@/` imports, no Supabase, no app code (a test enforces this).
   Routing goes through React Aria's RouterProvider (KitProvider).
+- If apps restyle a component with `className`, add a variant or prop and a hint in `eslint/restyle.js` instead; examples must pass `no-kit-restyle`.
 - Every exported component gets a JSDoc block: what it is, when to use, when not.
 
 ## Examples file contract (`src/lib/examples.ts`)
@@ -91,3 +121,7 @@ For consumer-visible changes add a changeset with `pnpm changeset`.
 Before 1.0, breaking changes are minor. See [release instructions](docs/releases.md)
 for version PRs, the manual private release workflow, and consumer upgrades.
 Use `pnpm pack`/`pnpm publish` so built exports replace source exports.
+
+## CI for contributions
+
+Pull requests run on GitHub-hosted runners without publication credentials. Trusted pushes to staging and main also run on the configured Boat and Celesto runners. Please run `pnpm build`, `pnpm typecheck`, `pnpm test`, and `pnpm smoke` before requesting review.

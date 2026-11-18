@@ -91,7 +91,18 @@ export function resolver(theme: ThemeInput, mode: Mode) {
     return clampToSrgb(value);
   };
   const solid = (name: string, over = "background"): RgbColor => {
-    const color = oklchToSrgb(parseOklch(raw(name)));
+    const value = raw(name);
+    // Opaque badge surfaces mix two opaque literals in encoded sRGB. This is
+    // the same compositing space used for the translucent tint below.
+    const mixture = /^color-mix\(in srgb, (oklch\([\d. ]+\)) ([\d.]+)%, (oklch\([\d. ]+\))\)$/.exec(value);
+    if (mixture) {
+      const tint = oklchToSrgb(parseOklch(clampToSrgb(mixture[1]!)));
+      const base = oklchToSrgb(parseOklch(clampToSrgb(mixture[3]!)));
+      const weight = Number(mixture[2]) / 100;
+      const channel = (key: "r" | "g" | "b") => tint[key] * weight + base[key] * (1 - weight);
+      return { mode: "rgb", r: channel("r"), g: channel("g"), b: channel("b"), alpha: 1 };
+    }
+    const color = oklchToSrgb(parseOklch(value));
     const alpha = color.alpha ?? 1;
     if (alpha >= 1) return { ...color, alpha: 1 };
     const base = solid(over);
@@ -109,6 +120,11 @@ export const CONTRAST_PAIRS: ReadonlyArray<{ foreground: string; background: str
   ...(["primary", "destructive", "success", "warning", "info"] as const).map((fill) => ({ foreground: `${fill}-foreground`, background: fill, minimum: 4.5 })),
   ...(["destructive", "success", "warning", "info"] as const).map((role) => ({ foreground: role, background: `${role}-subtle`, minimum: 4.5 })),
   { foreground: "primary-text", background: "primary-subtle", minimum: 4.5 },
+  ...(["neutral", "primary", "success", "warning", "danger", "info"] as const).map((tone) => ({
+    foreground: tone === "neutral" ? "foreground-secondary" : tone === "primary" ? "primary-text" : tone === "danger" ? "destructive" : tone,
+    background: `badge-${tone}`,
+    minimum: 4.5,
+  })),
   { foreground: "muted-foreground", background: "muted", minimum: 4.5 },
   { foreground: "secondary-foreground", background: "secondary", minimum: 4.5 },
   { foreground: "ring", background: "background", minimum: 3 },

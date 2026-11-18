@@ -54,8 +54,14 @@ export function ResizableHandle({ className, ...props }: ResizableHandleProps) {
         "relative shrink-0 bg-border outline-none transition-colors duration-(--duration-fast) ease-standard",
         "aria-[orientation=vertical]:w-px aria-[orientation=horizontal]:h-px",
         "aria-[orientation=vertical]:cursor-col-resize aria-[orientation=horizontal]:cursor-row-resize",
+
+        // position-exception: drag target and grip overlay the divider
         "after:absolute after:content-[''] aria-[orientation=vertical]:after:inset-y-0 aria-[orientation=vertical]:after:-inset-x-1.5 aria-[orientation=horizontal]:after:inset-x-0 aria-[orientation=horizontal]:after:-inset-y-1.5",
-        "before:absolute before:top-1/2 before:left-1/2 before:z-10 before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-pill before:bg-border-strong before:content-[''] before:transition-colors aria-[orientation=vertical]:before:h-6 aria-[orientation=vertical]:before:w-1 aria-[orientation=horizontal]:before:h-1 aria-[orientation=horizontal]:before:w-6 data-[separator=hover]:before:bg-foreground-tertiary data-[separator=active]:before:bg-primary",
+
+        // direction-exception: resize handle center uses physical coordinates
+
+        // position-exception: drag target and grip overlay the divider
+        "before:absolute before:top-1/2 before:left-1/2 before:z-raised before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-pill before:bg-border-strong before:content-[''] before:transition-colors aria-[orientation=vertical]:before:h-(--size-step-6) aria-[orientation=vertical]:before:w-(--size-step-1) aria-[orientation=horizontal]:before:h-(--size-step-1) aria-[orientation=horizontal]:before:w-(--size-step-6) data-[separator=hover]:before:bg-foreground-tertiary data-[separator=active]:before:bg-primary",
         "data-[separator=hover]:bg-border-strong data-[separator=active]:bg-primary",
         "focus-visible:bg-primary focus-visible:ring-3 focus-visible:ring-ring/35",
         className,

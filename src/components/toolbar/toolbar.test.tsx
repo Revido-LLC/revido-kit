@@ -121,7 +121,7 @@ describe("Toolbar", () => {
     const toolbar = screen.getByRole("toolbar", { name: "Actions" });
     expect(toolbar).toHaveClass("flex", "items-center", "gap-1", "flex-wrap");
     expect(toolbar.className).not.toMatch(/(?:bg-|rounded-|shadow-)/);
-    expect(screen.getByRole("button", { name: "Refresh" })).toHaveClass("h-control");
+    expect(screen.getByRole("button", { name: "Refresh" })).toHaveClass("h-control-height-md");
   });
 
   it.each(["Enter", " ", "ArrowDown"])("opens a menu with %s and restores focus on Escape", async (key) => {

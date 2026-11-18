@@ -26,6 +26,10 @@ AvatarGroup. Not for icons or logos without a fallback — use an icon.
 - Generic icons or status — use an icon or StatusIcon.
 - Large profile pictures in a hero — use an image.
 
+## Keyboard
+
+- The avatar has no focus stop or keyboard action; its accessible name is read in document order.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -35,7 +39,7 @@ AvatarGroup. Not for icons or logos without a fallback — use an icon.
 | `size` | `AvatarSize` |  | 16 · 20 · 24 · 32 · 40 px. Default `lg` (32px, the old shadcn size) or the AvatarGroup's size. |
 | `src` | `string` |  | Image URL. With `src`/`name` and no children, the Avatar renders image + initials itself. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
@@ -86,11 +90,11 @@ Static component anatomy; bind events in the consuming app.
 
 ## Tokens
 
-- `--secondary` — Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
+- `--secondary` — Role: neutral control fill tier, visible on popovers and dialogs. Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
 - `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
-- `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
 
 ## Related
 
@@ -155,7 +159,8 @@ Static component anatomy; bind events in the consuming app.
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"

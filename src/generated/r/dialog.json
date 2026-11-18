@@ -10,7 +10,8 @@
   "registryDependencies": [
     "alert-dialog",
     "sheet",
-    "popover"
+    "popover",
+    "command-dialog"
   ],
   "files": [
     {

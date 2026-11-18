@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "launcher-button",
+  "type": "registry:ui",
+  "title": "LauncherButton",
+  "description": "Floating pill that opens an assistant or composer: leading mark, prompt with a hint line, and its shortcut.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "button",
+    "command-trigger",
+    "kbd-group"
+  ],
+  "files": [
+    {
+      "path": "components/launcher-button.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/launcher-button\nimport { LauncherButton } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <LauncherButton\n      leading={<RevMarkCircle />}\n      title=\"Ask Rev anything…\"\n      description=\"Projects · clients · meetings · docs\"\n      shortcut=\"mod+j\"\n      onPress={openRev}\n    />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "actions",
+    "status": "stable",
+    "docs": "/design/components/launcher-button",
+    "import": "import { LauncherButton } from \"@revido-llc/kit\";"
+  }
+}

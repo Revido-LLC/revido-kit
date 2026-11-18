@@ -43,7 +43,7 @@ describe("AlertDialog", () => {
     render(<AlertDialog isOpen title="Delete project?" description="This cannot be undone." danger />);
     const dialog = screen.getByRole("alertdialog", { name: "Delete project?" });
     expect(dialog).toHaveAccessibleDescription("This cannot be undone.");
-    expect(document.querySelector('[data-slot="dialog-overlay"]')?.className).toContain("z-confirmation");
+    expect(document.querySelector('[data-slot="dialog-overlay"]')?.className).toContain("z-modal");
   });
 
   it("uses the danger variant for danger confirms and focuses Cancel", () => {

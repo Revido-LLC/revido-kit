@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { useContext, useRef, useState, type ReactNode, type RefObject } from "react";
 import { OverlayTriggerStateContext } from "react-aria-components";
 import { Button } from "../button/button";
@@ -60,7 +61,9 @@ export interface AlertDialogProps {
   onCancel?: () => void;
   /** Controlled open state (only when not inside a `DialogTrigger`). */
   isOpen?: boolean;
+  /** Initial uncontrolled open for the alert dialog; use it when the application does not control subsequent changes. */
   defaultOpen?: boolean;
+  /** Receive open changes from the alert dialog; use it to synchronize controlled state. */
   onOpenChange?: (isOpen: boolean) => void;
   className?: string;
 }
@@ -78,7 +81,7 @@ export function AlertDialog({
   description,
   children,
   confirmLabel,
-  cancelLabel = "Cancel",
+  cancelLabel: cancelLabelMessageOverride,
   danger = false,
   confirmMode = "click",
   holdDurationMs = DEFAULT_HOLD_DURATION_MS,
@@ -92,6 +95,8 @@ export function AlertDialog({
   onOpenChange,
   className,
 }: AlertDialogProps) {
+  const t = useKitMessages();
+  const cancelLabel = cancelLabelMessageOverride === undefined ? t("Cancel") : cancelLabelMessageOverride;
   const [internalPending, setInternalPending] = useState(false);
   const pending = isPending || internalPending;
   const confirmedRef = useRef(false);
@@ -101,7 +106,6 @@ export function AlertDialog({
     <Dialog
       role="alertdialog"
       size="sm"
-      layer="confirmation"
       isDismissable={false}
       isKeyboardDismissDisabled={pending}
       isOpen={isOpen}
@@ -128,7 +132,7 @@ export function AlertDialog({
             // Sighted hint; screen readers get the same instruction on the button itself.
             // Spacing from optional body children comes from DialogBody's flex gap.
             <p aria-hidden data-slot="alert-dialog-hold-hint" className="text-xs text-foreground-tertiary">
-              Press and hold the button for {formatSeconds(holdDurationMs)} seconds to confirm.
+              {t("Press and hold the button for {seconds} seconds to confirm.", { seconds: formatSeconds(holdDurationMs) })}
             </p>
           ) : null}
         </DialogBody>
@@ -154,7 +158,7 @@ export function AlertDialog({
           onConfirm={onConfirm}
           confirmedRef={confirmedRef}
         >
-          {confirmLabel ?? (danger ? "Delete" : "Confirm")}
+          {confirmLabel ?? (danger ? t("Delete") : t("Confirm"))}
         </ConfirmButton>
       </DialogFooter>
     </Dialog>

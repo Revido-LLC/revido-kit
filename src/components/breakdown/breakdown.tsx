@@ -36,11 +36,13 @@ export interface BreakdownProps extends Omit<HTMLAttributes<HTMLDivElement>, "ch
   ref?: Ref<HTMLDivElement>;
   /** Names the calculation for assistive technology (on the group that wraps the list). */
   "aria-label": string;
+  /** Lines rendered by the breakdown; provide them when configuring its content. */
   lines: readonly BreakdownLine[];
   /** The result, under a rule, in semibold; spoken with "equals". */
   result?: Omit<BreakdownLine, "operator" | "level">;
   /** Intermediate results: line ids after which a hairline subtotal rule is drawn. */
   subtotalAfter?: readonly string[];
+  /** Row spacing for the breakdown; use compact in dense lists and default or comfortable where space allows. */
   density?: "default" | "compact";
   /** Spoken operator words. @default { plus: "plus", minus: "minus", times: "times", divide: "divided by", result: "equals" } */
   operatorLabels?: BreakdownOperatorLabels;
@@ -67,10 +69,10 @@ function BreakdownRow({ label, value, operatorKey, operatorWord, detail, level =
       <span data-slot="breakdown-operator" aria-hidden="true" className={cn("flex items-center justify-center text-foreground-tertiary", rowHeight)}>{operatorKey ? operatorGlyphs[operatorKey] : null}</span>
       <div data-slot="breakdown-label" className={cn("min-w-0 text-body", level === 1 && "ps-4", muted ? "text-foreground-tertiary" : rule === "result" ? "text-foreground" : "text-foreground-secondary")}>
         <div className={cn("flex items-center", rowHeight)}>{label}</div>
-        {detail != null && <div data-slot="breakdown-detail" className="-mt-1 pb-1.5 text-xs break-words text-foreground-tertiary">{detail}</div>}
+        {detail != null && <div data-slot="breakdown-detail" className="pb-1.5 text-xs break-words text-foreground-tertiary">{detail}</div>}
       </div>
     </dt>
-    <dd className={cn("m-0 flex items-center justify-end self-start text-end text-body whitespace-nowrap tabular-nums", rowHeight, muted ? "text-foreground-tertiary" : "text-foreground")}>
+    <dd className={cn("flex items-center justify-end self-start text-end text-body whitespace-nowrap tabular-nums", rowHeight, muted ? "text-foreground-tertiary" : "text-foreground")}>
       {operatorWord && <span className="sr-only">{operatorWord} </span>}
       {value}
     </dd>
@@ -106,7 +108,7 @@ export function Breakdown({ lines, result, subtotalAfter, density = "default", o
   const words = { ...defaultOperatorLabels, ...operatorLabels };
   // A dl has no role that takes a name, so the label sits on a group around it (ARIA in HTML).
   return <div {...props} ref={ref} role="group" data-slot="breakdown" data-density={density} className={cn("min-w-0", className)}>
-    <dl className="m-0 grid min-w-0 grid-cols-[1.5rem_minmax(0,1fr)_auto] gap-x-2">
+    <dl className="grid min-w-0 grid-cols-[1.5rem_minmax(0,1fr)_auto] gap-x-2">
       {lines.map(({ id, operator, ...line }) => <BreakdownRow key={id} {...line} operatorKey={operator} operatorWord={operator && words[operator]} compact={compact} rule={subtotalAfter?.includes(id) ? "subtotal" : undefined} />)}
       {result && <BreakdownRow key={result.id} {...result} operatorKey="result" operatorWord={words.result} compact={compact} rule="result" />}
     </dl>

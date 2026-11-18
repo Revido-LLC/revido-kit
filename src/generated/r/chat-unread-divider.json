@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-unread-divider",
+  "type": "registry:ui",
+  "title": "ChatUnreadDivider",
+  "description": "Unread boundary.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "editor",
+    "timeline",
+    "badge",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "components/chat-unread-divider.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/chat-unread-divider\nimport { ChatUnreadDivider } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ChatUnreadDivider count={3}>Unread messages</ChatUnreadDivider>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/chat-unread-divider",
+    "import": "import { ChatUnreadDivider } from \"@revido-llc/kit\";"
+  }
+}

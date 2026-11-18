@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "review-row",
+  "type": "registry:ui",
+  "title": "ReviewRow",
+  "description": "Source, prepared content and explicit action aligned in a responsive review row.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "message-preview",
+    "list-row-button"
+  ],
+  "files": [
+    {
+      "path": "components/review-row.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/review-row\nimport { ReviewRow } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ReviewRow context={source} summary={preparedContent} review={explicitAction} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/review-row",
+    "import": "import { ReviewRow } from \"@revido-llc/kit\";"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tier-stepper",
+  "type": "registry:ui",
+  "title": "TierStepper",
+  "description": "A labelled spinbutton for an ordered set of named tiers, with visible reasons at its limits.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "number-field",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "components/tier-stepper.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/tier-stepper\nimport { TierStepper } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <TierStepper label=\"Size\" size=\"lg\" options={sizeTiers} value={size} onChange={setSize}\n      minReason=\"Tiny is the smallest size.\" maxReason=\"Huge is the largest size.\"\n      description=\"was Medium · Changed\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "/design/components/tier-stepper",
+    "import": "import { TierStepper } from \"@revido-llc/kit\";"
+  }
+}

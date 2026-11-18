@@ -26,17 +26,18 @@ export const { meta, examples } = defineExamples(
     component: "Sheet",
     category: "overlays",
     status: "stable",
-    description: "Side panel that springs in from an edge; modal by default, non-modal for the peek panel.",
+    description: "Side or bottom panel with a scrolling body, pinned footer and optional swipe close guard.",
     whenToUse: [
       "Record details or edits next to the list the user came from.",
       "Create / edit forms (the default home for forms), long forms, filters and settings that need more room than a dialog.",
+      "SheetBody owns its padding and column gap; let the body space children and center nested narrow Pages.",
     ],
     whenNotToUse: [
       "Short blocking decisions or confirmations — use Dialog / AlertDialog.",
       "Permanent navigation — use the sidebar.",
     ],
-    keyboard: ["Escape — close", "Tab — cycle focus (trapped when modal)"],
-    tokens: ["popover", "overlay", "shadow-dialog", "drawer-width-sm", "drawer-width-md", "drawer-width-lg", "drawer-width-xl", "z-drawer"],
+    keyboard: ["Escape — close", "Tab — cycle focus (trapped when modal)", "Swipe down on the bottom grabber — request close"],
+    tokens: ["popover", "overlay", "shadow-dialog", "drawer-width-sm", "drawer-width-md", "drawer-width-lg", "drawer-width-xl", "z-overlay"],
     subcomponents: ["SheetHeader", "SheetTitle", "SheetDescription", "SheetBody", "SheetFooter", "SheetClose"],
     related: ["Dialog", "DialogTrigger", "ResizableGroup"],
     controls: {
@@ -63,9 +64,24 @@ export const { meta, examples } = defineExamples(
   },
   [
     {
+      name: "Decision phone sheet",
+      description: "The bottom sheet stops at 95vh; a grabber requests close, and the footer remains visible above the safe area while the body scrolls.",
+      render: () => (
+        <DialogTrigger>
+          <Button>Open decision</Button>
+          <Sheet side="bottom" onRequestClose={() => true}>
+            <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>
+            <SheetBody><p>Size · Large</p><p>Why · three cited reasons</p></SheetBody>
+            <SheetFooter aria-label="Decide"><Button>Approve</Button><SheetClose>Close</SheetClose></SheetFooter>
+          </Sheet>
+        </DialogTrigger>
+      ),
+      code: '<Sheet side="bottom" maxHeight="95vh" onRequestClose={() => !hasUnsavedEdits}>\n  <SheetHeader><SheetTitle>Estimate review</SheetTitle></SheetHeader>\n  <SheetBody>…</SheetBody>\n  <SheetFooter aria-label="Decide">…</SheetFooter>\n</Sheet>',
+    },
+    {
       name: "Form drawer",
       description:
-        "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the left and one primary action on the right.",
+        "Create/edit forms open in a right-side Sheet, not a Dialog: header, scrolling body, footer with cancel on the start and one primary action on the right.",
       render: () => (
         <DialogTrigger>
           <Button>New client</Button>
@@ -131,6 +147,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Edit record",
+      description: "Shows edit record with Sheet. Use it for record details or edits next to the list the user came from.",
       render: () => (
         <DialogTrigger>
           <Button>Edit deal</Button>

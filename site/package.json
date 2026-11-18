@@ -1,0 +1,38 @@
+{
+  "name": "@revido-kit/site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/studio-proxy.mjs & proxy_pid=$!; next dev; status=$?; kill $proxy_pid 2>/dev/null; exit $status",
+    "lint": "eslint .",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "build:previews": "tsx scripts/build-preview-map.ts",
+    "prebuild": "pnpm build:previews && pnpm build:agent-docs",
+    "build:agent-docs": "tsx scripts/build-agent-docs.ts",
+    "predev": "pnpm build:agent-docs"
+  },
+  "dependencies": {
+    "@revido-llc/kit": "workspace:*",
+    "lucide-react": "1.54.0",
+    "motion": "14.0.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.59.1",
+    "@tailwindcss/postcss": "4.2.2",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@typescript-eslint/parser": "8.73.0",
+    "eslint": "^9.39.4",
+    "eslint-plugin-better-tailwindcss": "^4.9.0",
+    "tailwindcss": "4.2.2",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}

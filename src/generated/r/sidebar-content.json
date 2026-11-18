@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-content",
+  "type": "registry:ui",
+  "title": "SidebarContent",
+  "description": "Scrollable middle: groups 24px apart (12px with a hairline in the rail).",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "tooltip",
+    "breadcrumbs",
+    "tabs"
+  ],
+  "files": [
+    {
+      "path": "components/sidebar-content.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/sidebar-content\nimport { SidebarContent, SidebarProvider, SidebarTrigger, Sidebar } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <div className=\"flex h-(--size-step-12) items-center gap-2 border-b border-border px-2\">\n        <SidebarTrigger className=\"inline-flex\" />\n        <span>Acme</span>\n      </div>\n      <SidebarColumn><Sidebar aria-label=\"Main\">\n        <Brand />\n        <SidebarContent>…</SidebarContent>\n      </Sidebar></SidebarColumn>\n    </SidebarProvider>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "navigation",
+    "status": "stable",
+    "docs": "/design/components/sidebar-content",
+    "import": "import { SidebarContent } from \"@revido-llc/kit\";"
+  }
+}

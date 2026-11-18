@@ -8,7 +8,7 @@
 - Live docs: /design/components/textarea
 
 Multi-line text input: a native `<textarea>` (every textarea prop and
-`ref`) styled like Input, at least 80px tall and growing with its content
+`ref`) styled like Input, with four rows by default and growing with its content
 where `field-sizing` is supported.
 
 For new forms with a label and validation, use `<TextField multiline>`.
@@ -31,12 +31,16 @@ For new forms with a label and validation, use `<TextField multiline>`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `size` | `ControlSize` | `"md"` | Control size for the textarea; choose a compact size in dense layouts or a larger size for touch targets. |
+| `variant` | `ControlVariant` | `"default"` | Visual treatment for the textarea; choose the variant that matches its context and emphasis. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Default
+
+Shows Textarea with its default props. Use it for notes, descriptions and comments — free text longer than one line.
 
 ```tsx
 <Label htmlFor="notes">Notes</Label>
@@ -44,6 +48,8 @@ For new forms with a label and validation, use `<TextField multiline>`.
 ```
 
 ### States
+
+Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.
 
 ```tsx
 <Textarea aria-invalid />
@@ -53,15 +59,15 @@ For new forms with a label and validation, use `<TextField multiline>`.
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
-- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 
 ## Related
 
 - [Input](/design/components/input.md)
-- TextField (not in the Kit yet)
+- [TextField](/design/components/text-field.md)
 
 ## Agent readiness
 
@@ -77,6 +83,27 @@ For new forms with a label and validation, use `<TextField multiline>`.
 {
   "type": "object",
   "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg",
+        "compact"
+      ],
+      "description": "Control size for the textarea; choose a compact size in dense layouts or a larger size for touch targets.",
+      "default": "md"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle",
+        "ghost"
+      ],
+      "description": "Visual treatment for the textarea; choose the variant that matches its context and emphasis.",
+      "default": "default"
+    },
     "children": {
       "x-kit": "node"
     },
@@ -100,7 +127,8 @@ For new forms with a label and validation, use `<TextField multiline>`.
       ]
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -122,6 +150,10 @@ For new forms with a label and validation, use `<TextField multiline>`.
     },
     "required": {
       "type": "boolean"
+    },
+    "rows": {
+      "type": "number",
+      "default": 4
     },
     "value": {
       "anyOf": [
@@ -147,8 +179,8 @@ For new forms with a label and validation, use `<TextField multiline>`.
 
 ## Candidates
 
-- `textarea/states#textarea` — States
-- `textarea/states#textarea-2` — States
+- `textarea/states#textarea` — Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.
+- `textarea/states#textarea-2` — Compares the available states of Textarea. Use it for notes, descriptions and comments — free text longer than one line.
 
 ## Unsupported props
 

@@ -2,17 +2,15 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import ts from "typescript";
 import { beforeAll, describe, expect, it } from "vitest";
-import { loadExamples, renderAllDocs } from "../scripts/build-docs";
+import { loadExamples, renderAllDocs, type Registry } from "../scripts/build-docs";
 import * as kit from "./index";
+import * as editor from "./editor/index";
 
 /**
  * Every Kit component ships a co-located `*.examples.tsx` (see CONTRIBUTING.md).
  * The /design hub, the generated Markdown docs and llms.txt are built from them,
  * so an export without examples is invisible to people and agents.
  */
-
-/** PascalCase exports that are not components with their own docs page. */
-const NOT_DOCUMENTED = new Set(["KitProvider", "OverlayHost", "Slot"]);
 
 const REACT_WRAPPERS = new Set([Symbol.for("react.forward_ref"), Symbol.for("react.memo"), Symbol.for("react.lazy")]);
 
@@ -22,6 +20,7 @@ function isComponent(value: unknown): boolean {
 }
 
 const generated = resolve(__dirname, "generated");
+const registry = JSON.parse(readFileSync(resolve(generated, "registry.json"), "utf8")) as Registry;
 
 let exportNames: Set<string> | undefined;
 /** The package entry's export names; one TypeScript program serves every test. */
@@ -61,10 +60,46 @@ describe("Kit export coverage", () => {
     const loaded = await loadExamples();
     const covered = new Set(loaded.flatMap(({ meta }) => [meta.component, ...(meta.subcomponents ?? [])]));
     const missing = Object.entries(kit)
-      .filter(([name, value]) => /^[A-Z]/.test(name) && !NOT_DOCUMENTED.has(name) && isComponent(value))
+      .filter(([name, value]) => /^[A-Z]/.test(name) && isComponent(value))
       .map(([name]) => name)
       .filter((name) => !covered.has(name))
       .sort();
+    expect(missing).toEqual([]);
+  });
+
+  it("gives every runtime export its own registry entry, props and an example", () => {
+    const entries = new Map(registry.components.map((entry) => [entry.component, entry]));
+    expect(entries.size).toBe(registry.components.length);
+    const { EditorAgentTarget: _adapter, ...editorComponents } = editor;
+    expect(typeof _adapter).toBe("function");
+    const missing = Object.entries({ ...kit, ...editorComponents })
+      .filter(([name, value]) => /^[A-Z]/.test(name) && isComponent(value))
+      .map(([name]) => name)
+      .filter((name) => !entries.has(name));
+    expect(missing).toEqual([]);
+    for (const entry of registry.components) {
+      expect(entry.props.length, `${entry.component} props`).toBeGreaterThan(0);
+      expect(entry.examples.length, `${entry.component} examples`).toBeGreaterThan(0);
+      for (const part of entry.subcomponents.filter((name) => /^[A-Z]/.test(name))) {
+        expect(entries.has(part), `${entry.component}.${part} entry`).toBe(true);
+        expect(entries.get(part)?.examples.some((example) => new RegExp(`<${part}(?:[\\s/>])`).test(example.code)), `${part} appears in its example`).toBe(true);
+      }
+    }
+  });
+
+  it("describes every Kit-owned prop and every copyable example", () => {
+    const propGaps = registry.components.flatMap((entry) => entry.props
+      .filter((prop) => prop.source === "kit" && !prop.description?.trim())
+      .map((prop) => `${entry.component}.${prop.name}`));
+    const exampleGaps = registry.components.flatMap((entry) => entry.examples
+      .filter((example) => !example.description?.trim())
+      .map((example) => `${entry.component}: ${example.name}`));
+    expect(propGaps).toEqual([]);
+    expect(exampleGaps).toEqual([]);
+  });
+
+  it("documents keyboard behavior or explicitly states its absence for every entry", () => {
+    const missing = registry.components.filter((entry) => !entry.keyboard.some((note) => note.trim())).map((entry) => entry.component);
     expect(missing).toEqual([]);
   });
 

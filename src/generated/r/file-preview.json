@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-preview",
+  "type": "registry:ui",
+  "title": "FilePreview",
+  "description": "In-app previewer for PDFs (clean fit-to-width pages, zoom), images (click to zoom), video, audio and text.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "dialog",
+    "empty-state"
+  ],
+  "files": [
+    {
+      "path": "components/file-preview.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/file-preview\nimport { FilePreview } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <FilePreview src={objectUrl} name=\"photo.jpg\" type=\"image/jpeg\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/file-preview",
+    "import": "import { FilePreview } from \"@revido-llc/kit\";"
+  }
+}

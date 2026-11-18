@@ -1,5 +1,7 @@
 "use client";
 
+import { type KitMessageFormatter } from "../../lib/messages";
+import { useKitMessages } from "../../providers/kit-messages";
 import { ArrowLeft, ChevronRight, ListFilter, X } from "lucide-react";
 import { useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { cn } from "../../lib/cn";
@@ -90,9 +92,9 @@ function summary(field: FilterField, values: string[]) {
   return `${labels.slice(0, 2).join(", ")} +${labels.length - 2}`;
 }
 
-function operatorLabel(operator: FilterOperator, count: number) {
-  if (operator === "is-not") return count > 1 ? "is none of" : "is not";
-  return count > 1 ? "is any of" : "is";
+function operatorLabel(operator: FilterOperator, count: number, t: KitMessageFormatter) {
+  if (operator === "is-not") return count > 1 ? t("is none of") : t("is not");
+  return count > 1 ? t("is any of") : t("is");
 }
 
 function toggle(field: FilterField, clause: FilterClause | undefined, value: string): FilterClause {
@@ -133,13 +135,14 @@ function OptionList({
   fill?: boolean;
   isDisabled?: boolean;
 }) {
+  const t = useKitMessages();
   const [localQuery, setQuery] = useState("");
   const query = field.searchValue ?? localQuery;
   const selected = clause?.values ?? [];
   const multiple = field.multiple !== false;
   if (field.renderValueControl) {
     return (
-      <fieldset disabled={isDisabled} data-slot="filter-value-control" className={cn("flex flex-col gap-2 p-3", fill && "h-full min-h-0")}>
+      <fieldset disabled={isDisabled} data-slot="filter-value-control" className={cn("flex min-w-0 flex-col gap-2 border-0 p-3 shadow-none outline-none", fill && "h-full min-h-0")}>
         <span className="text-xs font-medium text-foreground-tertiary">{field.label}</span>
         {field.renderValueControl({
           value: selected[0] ?? "",
@@ -155,7 +158,7 @@ function OptionList({
         disabled={isDisabled}
         ref={inputRef}
         autoFocus={autoFocus}
-        placeholder={`Search ${field.label.toLowerCase()}…`}
+        placeholder={t("Search {label}…", { label: field.label.toLowerCase() })}
         value={query}
         onValueChange={(next) => {
           if (isDisabled) return;
@@ -174,9 +177,9 @@ function OptionList({
           {field.searchError}
         </p>
       ) : null}
-      <CommandList className={cn(fill ? "max-h-none min-h-0 flex-1" : "max-h-72")}>
-        <CommandEmpty>{field.loading ? "Loading options…" : (field.emptyMessage ?? "No matching options.")}</CommandEmpty>
-        <CommandGroup heading={multiple ? `${field.label} · any of` : field.label}>
+      <CommandList className={cn(fill ? "max-h-none min-h-0 flex-1" : "max-h-(--size-step-72)")}>
+        <CommandEmpty>{field.loading ? t("Loading options…") : (field.emptyMessage ?? t("No matching options."))}</CommandEmpty>
+        <CommandGroup heading={multiple ? t("{label} · any of", { label: field.label }) : field.label}>
           {field.options.map((option) => {
             const isSelected = selected.includes(option.value);
             return (
@@ -193,7 +196,7 @@ function OptionList({
                 tone={option.tone}
                 selectionMode={multiple ? "multiple" : "single"}
                 isSelected={isSelected}
-                trailing={option.count !== undefined ? <span className="ml-auto text-xs text-foreground-tertiary tabular-nums">{option.count}</span> : undefined}
+                trailing={option.count !== undefined ? <span className="self-end text-xs text-foreground-tertiary tabular-nums">{option.count}</span> : undefined}
               >
                 {option.label}
               </CommandItem>
@@ -202,20 +205,20 @@ function OptionList({
         </CommandGroup>
       </CommandList>
       {field.pagination ? (
-        <div className="flex h-9 shrink-0 items-center justify-end gap-1 border-t border-border-subtle px-2">
-          <Button variant="ghost" size="xs" disabled={isDisabled || !field.pagination.hasPrevious || field.loading} onPress={field.pagination.onPrevious} aria-label="Previous results">
-            Previous
+        <div className="flex h-(--size-step-9) shrink-0 items-center justify-end gap-1 border-t border-border-subtle px-2">
+          <Button variant="ghost" size="xs" disabled={isDisabled || !field.pagination.hasPrevious || field.loading} onPress={field.pagination.onPrevious} aria-label={t("Previous results")}>
+            {t("Previous")}
           </Button>
-          <Button variant="ghost" size="xs" disabled={isDisabled || !field.pagination.hasNext || field.loading} onPress={field.pagination.onNext} aria-label="Next results">
-            Next
+          <Button variant="ghost" size="xs" disabled={isDisabled || !field.pagination.hasNext || field.loading} onPress={field.pagination.onNext} aria-label={t("Next results")}>
+            {t("Next")}
           </Button>
         </div>
       ) : null}
       {selected.length > 0 && onClear ? (
-        <div className="flex h-9 shrink-0 items-center justify-between border-t border-border-subtle px-3 text-xs text-foreground-tertiary">
-          <span className="tabular-nums">{selected.length} selected</span>
+        <div className="flex h-(--size-step-9) shrink-0 items-center justify-between border-t border-border-subtle px-3 text-xs text-foreground-tertiary">
+          <span className="tabular-nums">{t("{count} selected", { count: selected.length })}</span>
           <Button variant="ghost" size="xs" disabled={isDisabled} onPress={onClear}>
-            Clear
+            {t("Clear")}
           </Button>
         </div>
       ) : null}
@@ -240,6 +243,7 @@ function FieldPicker({
   onChange: (next: FilterValue) => void;
   isDisabled?: boolean;
 }) {
+  const t = useKitMessages();
   // The right pane previews the field highlighted on the left (hover, arrows).
   const [activeId, setActiveId] = useState<string | undefined>(
     () => fields.find((f) => isFieldActive(f, value[f.id]))?.id ?? fields[0]?.id,
@@ -253,9 +257,9 @@ function FieldPicker({
   const active = fields.find((f) => f.id === activeId);
   const groups = useMemo(() => {
     const map = new Map<string, FilterField[]>();
-    for (const f of fields) map.set(f.group ?? "Filters", [...(map.get(f.group ?? "Filters") ?? []), f]);
+    for (const f of fields) map.set(f.group ?? t("Filters"), [...(map.get(f.group ?? t("Filters")) ?? []), f]);
     return [...map.entries()];
-  }, [fields]);
+  }, [fields, t]);
 
   const activeCount = fields.filter((f) => isFieldActive(f, value[f.id])).length;
   const set = (field: FilterField, optionValue: string) =>
@@ -273,7 +277,7 @@ function FieldPicker({
   };
 
   return (
-    <div className="flex h-96 min-w-0 flex-col">
+    <div className="flex h-(--size-step-96) min-w-0 flex-col">
       <div className="flex min-h-0 flex-1">
       <Command
         value={highlighted}
@@ -281,13 +285,13 @@ function FieldPicker({
           setHighlighted(v);
           if (v.startsWith("field:")) setActiveId(v.slice("field:".length));
         }}
-        className={cn("w-56 shrink-0 border-r border-border-subtle bg-transparent max-sm:w-full max-sm:border-r-0", drilled && "max-sm:hidden")}
+        className={cn("w-(--size-step-56) shrink-0 border-e border-border-subtle bg-transparent max-sm:w-full max-sm:border-e-0", drilled && "max-sm:hidden")}
       >
         <CommandInput
           disabled={isDisabled}
           ref={fieldsInput}
           autoFocus
-          placeholder="Filter…"
+          placeholder={t("Filter…")}
           value={query}
           onValueChange={setQuery}
           onKeyDown={(event) => {
@@ -298,7 +302,7 @@ function FieldPicker({
           }}
         />
         <CommandList className="max-h-none flex-1">
-          <CommandEmpty>No matching filters.</CommandEmpty>
+          <CommandEmpty>{t("No matching filters.")}</CommandEmpty>
           {groups.map(([group, groupFields]) => (
             <CommandGroup key={group} heading={group}>
               {groupFields.map((field) => {
@@ -320,13 +324,13 @@ function FieldPicker({
                     <span className="flex w-full min-w-0 items-center gap-2">
                       <span className="truncate" title={field.label}>{field.label}</span>
                       {isFieldActive(field, clause) ? (
-                        <span className="ml-auto rounded-pill bg-primary-subtle px-1.5 text-2xs leading-4 text-primary-text tabular-nums">
+                        <span className="rounded-pill bg-primary-subtle px-1.5 text-2xs leading-4 text-primary-text tabular-nums">
                           {clause.values.length}
                         </span>
                       ) : null}
                       <ChevronRight
                         aria-hidden
-                        className={cn("size-3.5 shrink-0 text-foreground-tertiary", !isFieldActive(field, clause) && "ml-auto")}
+                        className={cn("size-(--size-step-3-5) shrink-0 text-foreground-tertiary", !isFieldActive(field, clause) && "self-end")}
                       />
                     </span>
                   </CommandItem>
@@ -338,7 +342,7 @@ function FieldPicker({
           {query
             ? fields.map((field) =>
                 field.onSearchChange || field.renderValueControl ? null : (
-                  <CommandGroup key={`values-${field.id}`} heading={`${field.label} values`}>
+                  <CommandGroup key={`values-${field.id}`} heading={t("{label} values", { label: field.label })}>
                     {field.options.map((option) => {
                       const isSelected = value[field.id]?.values.includes(option.value) ?? false;
                       return (
@@ -375,10 +379,9 @@ function FieldPicker({
             setDrilled(false);
             fieldsInput.current?.focus();
           }}
-          className="m-1 self-start text-foreground-tertiary sm:hidden"
+          className="self-start text-foreground-tertiary sm:hidden"
         >
-          <ArrowLeft /> All filters
-        </Button>
+          <ArrowLeft /> {t("All filters")}</Button>
         {active ? (
           <OptionList
             isDisabled={isDisabled}
@@ -402,18 +405,18 @@ function FieldPicker({
           and display keep their own reset) · this field's selection. */}
       <div
         data-slot="filter-picker-footer"
-        className="flex h-10 shrink-0 items-center gap-2 border-t border-border-subtle px-2 text-xs text-foreground-tertiary"
+        className="flex h-(--size-step-10) shrink-0 items-center gap-2 border-t border-border-subtle px-2 text-xs text-foreground-tertiary"
       >
         <Button variant="ghost" size="xs" disabled={isDisabled || activeCount === 0} onPress={() => onChange({})}>
-          Clear all filters{activeCount > 0 ? ` (${activeCount})` : ""}
+          {t("Clear all filters")}{activeCount > 0 ? ` (${activeCount})` : ""}
         </Button>
         {active && isFieldActive(active, value[active.id]) ? (
           <>
-            <span className="ml-auto tabular-nums">
-              {value[active.id]!.values.length} selected in {active.label}
+            <span className="self-end tabular-nums">
+              {t("{count} selected in {label}", { count: value[active.id]!.values.length, label: active.label })}
             </span>
             <Button variant="ghost" size="xs" disabled={isDisabled} onPress={() => clear(active)}>
-              Clear
+              {t("Clear")}
             </Button>
           </>
         ) : null}
@@ -442,17 +445,18 @@ function FilterChip({
   onRemove: () => void;
   isDisabled?: boolean;
 }) {
+  const t = useKitMessages();
   const operator = clause.operator ?? "is";
-  const opText = operatorLabel(operator, clause.values.length);
+  const opText = operatorLabel(operator, clause.values.length, t);
   const firstLeading = field.options.find((o) => o.value === clause.values[0])?.leading;
   return (
     <div
       role="group"
-      aria-label={`${field.label} ${opText} ${summary(field, clause.values)}`}
+      aria-label={t("{label} {operator} {values}", { label: field.label, operator: opText, values: summary(field, clause.values) })}
       data-slot="filter-chip"
-      className="inline-flex h-control-compact max-w-80 items-stretch divide-x divide-border-subtle overflow-hidden rounded-control border border-border bg-background-raised text-xs text-foreground"
+      className="inline-flex h-control-compact max-w-(--size-step-80) items-stretch divide-x divide-border-subtle overflow-hidden rounded-control border border-border bg-background-raised text-xs text-foreground"
     >
-      <span className={cn(segment, "text-foreground-secondary [&_svg]:size-3.5")}>
+      <span className={cn(segment, "text-foreground-secondary [&_svg]:size-(--size-step-3-5)")}>
         {field.icon}
         {field.label}
       </span>
@@ -464,7 +468,7 @@ function FilterChip({
             {opText}
           </Button>
           <Menu
-            aria-label={`${field.label} operator`}
+            aria-label={t("{label} operator", { label: field.label })}
             selectionMode="single"
             selectedKeys={[operator]}
             onSelectionChange={(keys) => {
@@ -472,8 +476,8 @@ function FilterChip({
               if (next) onChange({ ...clause, operator: next });
             }}
           >
-            <MenuItem id="is" isDisabled={isDisabled}>{clause.values.length > 1 ? "is any of" : "is"}</MenuItem>
-            <MenuItem id="is-not" isDisabled={isDisabled}>{clause.values.length > 1 ? "is none of" : "is not"}</MenuItem>
+            <MenuItem id="is" isDisabled={isDisabled}>{clause.values.length > 1 ? t("is any of") : t("is")}</MenuItem>
+            <MenuItem id="is-not" isDisabled={isDisabled}>{clause.values.length > 1 ? t("is none of") : t("is not")}</MenuItem>
           </Menu>
         </MenuTrigger>
       )}
@@ -482,7 +486,7 @@ function FilterChip({
           <OptionLeadingContent leading={firstLeading} />
           <span className="truncate" title={summary(field, clause.values)}>{summary(field, clause.values)}</span>
         </Button>
-        <Popover aria-label={`${field.label} values`} className="w-72 p-0">
+        <Popover aria-label={t("{label} values", { label: field.label })} size="sm" className="p-0">
           <OptionList
             isDisabled={isDisabled}
             field={field}
@@ -497,11 +501,11 @@ function FilterChip({
         disabled={isDisabled}
         variant="ghost"
         size="xs"
-        aria-label={`Remove ${field.label} filter`}
+        aria-label={t("Remove {label} filter", { label: field.label })}
         onPress={onRemove}
         className={cn(segment, "rounded-none px-1.5 text-foreground-tertiary hover:text-foreground")}
       >
-        <X className="size-3" />
+        <X className="size-(--size-step-3)" />
       </Button>
     </div>
   );
@@ -512,9 +516,11 @@ function FilterChip({
 /* ------------------------------------------------------------------------- */
 
 export interface FilterControlProps {
+  /** Fields rendered by the filter bar; provide them when configuring its content. */
   fields: readonly FilterField[];
   /** Active filters (controlled). Keep it in the URL so views are shareable. */
   value: FilterValue;
+  /** Receive changes from the filter bar; use it to update controlled application state. */
   onChange: (next: FilterValue) => void;
   /** Disable every trigger, chip and open picker while a query/mutation is pending. */
   isDisabled?: boolean;
@@ -531,9 +537,13 @@ export function FilterButton({
   value,
   onChange,
   isDisabled = false,
-  label = "Filter",
+  label: labelMessageOverride,
   className,
-}: FilterControlProps & { label?: string }) {
+}: FilterControlProps & {
+  /** Accessible name for the filter button; provide it when the control needs a clear label. */
+  label?: string }) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Filter") : labelMessageOverride;
   const count = fields.filter((f) => isFieldActive(f, value[f.id])).length;
   const change = (next: FilterValue) => { if (!isDisabled) onChange(next); };
   return (
@@ -543,7 +553,7 @@ export function FilterButton({
         variant="outline"
         size="sm"
         data-active={count > 0 || undefined}
-        aria-label={count ? `${label}, ${count} active` : label}
+        aria-label={count ? t("{label}, {count} active", { label, count }) : label}
         className={cn(viewControlClass(count > 0), className)}
       >
         <ListFilter /> <span className="max-sm:sr-only">{label}</span>
@@ -553,7 +563,7 @@ export function FilterButton({
           </span>
         ) : null}
       </Button>
-      <Popover aria-label="Add filter" className="w-136 max-w-[95vw] p-0">
+      <Popover aria-label={t("Add filter")} size="xl" className="p-0">
         <FieldPicker fields={fields} value={value} onChange={change} isDisabled={isDisabled} />
       </Popover>
     </PopoverTrigger>
@@ -565,6 +575,7 @@ export function FilterButton({
  * plus **Clear filters**. Renders nothing when no filter applies.
  */
 export function FilterChips({ fields, value, onChange: onChangeProp, isDisabled = false, className }: FilterControlProps) {
+  const t = useKitMessages();
   const onChange = (next: FilterValue) => { if (!isDisabled) onChangeProp(next); };
   const active = fields.filter((f) => isFieldActive(f, value[f.id]));
   if (active.length === 0) return null;
@@ -576,7 +587,7 @@ export function FilterChips({ fields, value, onChange: onChangeProp, isDisabled 
   return (
     <div
       role="group"
-      aria-label="Active filters"
+      aria-label={t("Active filters")}
       data-slot="filter-chips"
       className={cn("flex min-w-0 flex-wrap items-center gap-1.5", className)}
     >
@@ -591,7 +602,7 @@ export function FilterChips({ fields, value, onChange: onChangeProp, isDisabled 
         />
       ))}
       <Button variant="ghost" size="xs" disabled={isDisabled} onPress={() => onChange({})} className="text-foreground-tertiary">
-        Clear filters
+        {t("Clear filters")}
       </Button>
     </div>
   );
@@ -615,7 +626,9 @@ export interface FilterBarProps extends FilterControlProps {
  * below. Not for a single on/off toggle (Switch / segmented Tabs) or free-text
  * search (SearchField).
  */
-export function FilterBar({ fields, value, onChange, label = "Filter", isDisabled = false, className }: FilterBarProps) {
+export function FilterBar({ fields, value, onChange, label: labelMessageOverride, isDisabled = false, className }: FilterBarProps) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Filter") : labelMessageOverride;
   return (
     <div data-slot="filter-bar" className={cn("flex min-w-0 flex-wrap items-center gap-1.5", className)}>
       <FilterButton fields={fields} value={value} onChange={onChange} label={label} isDisabled={isDisabled} />

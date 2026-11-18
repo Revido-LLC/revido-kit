@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "record-decision-bar",
+  "type": "registry:ui",
+  "title": "RecordDecisionBar",
+  "description": "The current viewer's decision: one primary, one secondary and a concise reason.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "peek",
+    "editable-title",
+    "property-select",
+    "disclosure",
+    "progress-pill"
+  ],
+  "files": [
+    {
+      "path": "components/record-decision-bar.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-decision-bar\nimport { RecordDecisionBar, RecordDrawer } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordDrawer banner={<RecordDecisionBar tone=\"warning\" message=\"Finish the handoff before QA review.\" checklist={requirements} primary={submitForQa} />} … />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "stable",
+    "docs": "/design/components/record-decision-bar",
+    "import": "import { RecordDecisionBar } from \"@revido-llc/kit\";"
+  }
+}

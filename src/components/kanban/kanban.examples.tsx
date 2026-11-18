@@ -5,15 +5,15 @@ import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { ExampleMatrix } from "../../lib/example-matrix";
 import { Badge } from "../badge/badge";
-import { Page, PageContent, PageInset } from "../page/page";
+import { Page, PageContent } from "../page/page";
 import { KanbanBoard, KanbanColumn, KanbanEmptyState } from "./kanban";
 import { KanbanCard, KanbanCardTitle, WorkItemKanbanCard } from "./kanban-card";
 
 function BoardExample() {
   const [selected, setSelected] = useState(false);
-  return <div className="flex h-80 w-full flex-col rounded-card border border-border bg-background">
+  return <div className="flex h-(--size-step-80) w-full flex-col rounded-card border border-border bg-background">
     <PageContent><Page bleed fill>
-      <PageInset className="text-body font-medium">Project delivery</PageInset>
+      <div className="text-body font-medium">Project delivery</div>
       <KanbanBoard aria-label="Project delivery">
         <KanbanColumn name="Todo" count={1} secondaryCount={{ value: 3, label: "3 features in Todo modules" }} addAction={{ label: "Add to Todo" }}>
           <WorkItemKanbanCard displayId="ACME-12" title="Client portal" priority={<Badge tone="warning" size="sm">High</Badge>}
@@ -41,21 +41,24 @@ export const { meta, examples } = defineExamples(
     related: ["Page", "StatusIcon", "Tooltip", "Card"],
   },
   [
-    { name: "Workflow board", render: () => <BoardExample />, code: `<Page bleed fill>
+    { name: "Workflow board",
+    description: "Shows workflow board with KanbanBoard. Use it for workflow boards with a status lane per column, inside Page bleed fill.", render: () => <BoardExample />, code: `<Page bleed fill>
   <KanbanBoard aria-label="Project delivery">
     <KanbanColumn name="Todo" count={items.length} addAction={{ label: "Add to Todo", onPress: addItem }}>
       {items.map(item => <WorkItemKanbanCard key={item.id} title={item.name} />)}
     </KanbanColumn>
   </KanbanBoard>
 </Page>` },
-    { name: "Card states", render: () => <ExampleMatrix label="Kanban card states" rows={["Default", "Selected", "Dragging", "Overlay"] as const} columns={["Card"] as const}
-      renderCell={(state) => <KanbanCard className="w-64" tabIndex={state === "Default" ? 0 : undefined} isSelected={state === "Selected"} isDragging={state === "Dragging"} isOverlay={state === "Overlay"}>
+    { name: "Card states",
+    description: "Shows card states with KanbanBoard. Use it for workflow boards with a status lane per column, inside Page bleed fill.", render: () => <ExampleMatrix label="Kanban card states" rows={["Default", "Selected", "Dragging", "Overlay"] as const} columns={["Card"] as const}
+      renderCell={(state) => <KanbanCard className="w-(--size-step-64)" tabIndex={state === "Default" ? 0 : undefined} isSelected={state === "Selected"} isDragging={state === "Dragging"} isOverlay={state === "Overlay"}>
         <KanbanCardTitle>Client portal</KanbanCardTitle>
       </KanbanCard>} />, code: `<KanbanCard isSelected={selected} isDragging={isDragging} setNodeRef={setNodeRef} tabIndex={0}>
   <KanbanCardTitle>Client portal</KanbanCardTitle>
 </KanbanCard>` },
-    { name: "Drop and empty states", render: () => <ExampleMatrix label="Kanban drop states" rows={["Empty", "Drag over"] as const} columns={["Lane"] as const}
-      renderCell={(state) => <div className="flex h-48 w-72">
+    { name: "Drop and empty states",
+    description: "Shows drop and empty states with KanbanBoard. Use it for workflow boards with a status lane per column, inside Page bleed fill.", render: () => <ExampleMatrix label="Kanban drop states" rows={["Empty", "Drag over"] as const} columns={["Lane"] as const}
+      renderCell={(state) => <div className="flex h-(--size-step-48) w-(--size-step-72)">
         <KanbanColumn name={state === "Empty" ? "Todo" : "Doing"} count={0} statusIcon={state === "Empty" ? "todo" : "in-progress"} isOver={state === "Drag over"}>
           <KanbanEmptyState isOver={state === "Drag over"} message="No items" onAction={state === "Empty" ? () => {} : undefined} actionLabel="Add item" />
         </KanbanColumn>

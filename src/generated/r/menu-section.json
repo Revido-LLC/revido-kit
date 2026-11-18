@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu-section",
+  "type": "registry:ui",
+  "title": "MenuSection",
+  "description": "Groups related items under an optional heading.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "button",
+    "command",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "components/menu-section.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/menu-section\nimport { MenuSection, Menu, MenuItem } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Menu aria-label=\"Display options\">\n      <MenuSection title=\"Group by\" selectionMode=\"single\" selectedKeys={groupBy} onSelectionChange={setGroupBy}>\n        <MenuItem id=\"status\">Status</MenuItem>\n      </MenuSection>\n    </Menu>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "stable",
+    "docs": "/design/components/menu-section",
+    "import": "import { MenuSection } from \"@revido-llc/kit\";"
+  }
+}

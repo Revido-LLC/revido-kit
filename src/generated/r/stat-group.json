@@ -3,7 +3,7 @@
   "name": "stat-group",
   "type": "registry:ui",
   "title": "StatGroup",
-  "description": "Equal compact metric tiles on one surface, with values above labels and source hints.",
+  "description": "Equal compact metric tiles by default, or label/value rows aligned with RecordDrawer properties via layout=rows.",
   "dependencies": [
     "@revido-llc/kit"
   ],
@@ -16,7 +16,7 @@
     {
       "path": "components/stat-group.tsx",
       "type": "registry:ui",
-      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/stat-group\nimport { StatGroup } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <StatGroup items={[{ label: \"Estimate\", value: \"4–7 SP\", hint: \"Sum of task estimates.\" }, { label: \"Recorded\", value: \"3 SP\" }, { label: \"Completed\", value: \"2 SP\" }]} />\n  );\n}\n"
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/stat-group\nimport { StatGroup } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <StatGroup layout=\"rows\" items={[{ label: \"Steps\", value: 3 }, { label: \"Hours\", value: null }]} />\n  );\n}\n"
     }
   ],
   "meta": {

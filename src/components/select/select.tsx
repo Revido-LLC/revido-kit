@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { ChevronDown } from "lucide-react";
 import { useContext, useId, type ReactNode, type Ref } from "react";
 import {
@@ -18,9 +20,11 @@ import {
   type SelectProps as AriaSelectProps,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import type { ControlVariant } from "../../lib/control-styles";
+import { surfaceTier } from "../../lib/surface-styles";
 import { OptionItemContent } from "../option/option-item-content";
 import type { Option, OptionLeading, OptionSection } from "../option/option";
-import { kitLayerStyle } from "../../lib/overlay";
+import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
 import {
   FieldHelp,
   FieldLabel,
@@ -53,21 +57,27 @@ const isSection = (entry: SelectOption | SelectOptionSection | OptionSection): e
 
 /** Popover surface for listbox overlays (Select, ComboBox). */
 export const listBoxPopoverClassName = cn(
-  "z-popover min-w-(--trigger-width) overflow-hidden rounded-control border border-border-subtle bg-popover text-popover-foreground shadow-popover outline-none",
+  `z-popover min-w-(--trigger-width) overflow-hidden rounded-control border border-border-subtle ${surfaceTier.popover} text-popover-foreground shadow-popover outline-none`,
   "entering:animate-in entering:fade-in-0 entering:zoom-in-95 exiting:animate-out exiting:fade-out-0 exiting:zoom-out-95 duration-(--duration-base)",
 );
 
-export const listBoxClassName = "max-h-72 overflow-auto p-1 outline-none";
+export const listBoxClassName = "max-h-(--size-step-72) overflow-auto p-1 outline-none";
 
 export interface SelectItemProps extends Omit<ListBoxItemProps<object>, "className" | "children" | "style"> {
   className?: string;
+  /** Content rendered inside the select item; provide it when composing its body or slots. */
   children?: ReactNode;
+  /** Supporting description below the select item title; provide it when the title needs context. */
   description?: ReactNode;
   /** Compact neutral metadata, rendered only in the option list. */
   meta?: string;
+  /** Content placed before the main label in select item; use it for an icon, avatar or other identifier. */
   leading?: OptionLeading;
+  /** Keyboard shortcut displayed by select item; set it when the same action also has a registered shortcut. */
   shortcut?: string;
+  /** Explain why the select item cannot be used; provide it when disabling an available-looking action. */
   disabledReason?: string;
+  /** Semantic colour treatment for the select item; choose it to convey status or action intent. */
   tone?: "default" | "danger";
 }
 
@@ -87,7 +97,7 @@ export function SelectItem({ className, children, description, meta, leading, sh
       data-slot="select-item"
       className={cn(
         "relative flex min-h-control-compact cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1 text-body text-foreground outline-none",
-        "focus:bg-background-hover pressed:bg-background-active disabled:cursor-not-allowed disabled:text-foreground-quaternary",
+        "focus:bg-background-hover pressed:bg-background-active disabled:cursor-not-allowed disabled:opacity-50",
         tone === "danger" && "text-destructive focus:bg-destructive-subtle",
         className,
       )}
@@ -98,9 +108,11 @@ export function SelectItem({ className, children, description, meta, leading, sh
 }
 
 export interface SelectSectionProps {
+  /** Stable identifier for select section; provide it when selection, linking or accessibility needs a persistent key. */
   id?: Key;
   /** Small heading above the group. */
   title?: ReactNode;
+  /** Content rendered inside the select section; provide it when composing its body or slots. */
   children: ReactNode;
   className?: string;
 }
@@ -108,7 +120,7 @@ export interface SelectSectionProps {
 /** A titled group of SelectItems. */
 export function SelectSection({ id, title, children, className }: SelectSectionProps) {
   return (
-    <ListBoxSection id={id} className={cn("not-first:mt-1 not-first:border-t not-first:border-border-subtle not-first:pt-1", className)}>
+    <ListBoxSection id={id} className={cn("not-first:border-t not-first:border-border-subtle not-first:pt-1 not-first:border-t not-first:border-border-subtle not-first:pt-1", className)}>
       {title ? <Header className="px-2 pt-1.5 pb-1 text-2xs font-medium text-foreground-tertiary">{title}</Header> : null}
       {children}
     </ListBoxSection>
@@ -187,6 +199,8 @@ export interface SelectProps
   placeholder?: string;
   /** `md` 32px (default) or `compact` 28px for tables, filters and toolbars. */
   size?: FieldSize;
+  /** Visual treatment for the select; choose the variant that matches its context and emphasis. */
+  variant?: ControlVariant;
 }
 
 /**
@@ -208,13 +222,17 @@ export function Select({
   selectedKey,
   defaultSelectedKey,
   onSelectionChange,
-  placeholder = "Select…",
+  placeholder: placeholderMessageOverride,
   size = "md",
+  variant = "default",
   label,
   description,
   errorMessage,
   ...props
 }: SelectProps) {
+  const portalContainer = useModalPortalContainer();
+  const t = useKitMessages();
+  const placeholder = placeholderMessageOverride === undefined ? t("Select…") : placeholderMessageOverride;
   return (
     <AriaSelect<SelectOption, "single">
       {...props}
@@ -230,9 +248,9 @@ export function Select({
       <AriaButton
         data-slot="select-trigger"
         className={cn(
-          fieldControlVariants({ size }),
-          "cursor-pointer justify-between text-left",
-          "focus:border-ring focus:ring-3 focus:ring-ring/35 pressed:bg-background-hover",
+          fieldControlVariants({ size, variant }),
+          "cursor-pointer justify-between text-start",
+          "pressed:bg-background-active",
           "group-data-[open]/select:border-ring group-data-[invalid]/select:border-destructive",
           triggerClassName,
         )}
@@ -243,7 +261,7 @@ export function Select({
       <FieldHelp description={description} errorMessage={errorMessage} />
       {/* Non-modal so selects nested in Sheet/Dialog don't mount a full underlay
           that fights the parent modal (ComboBox already sets this via context). */}
-      <Popover isNonModal offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+      <Popover UNSTABLE_portalContainer={portalContainer} isNonModal offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
         {items ? (
           <ListBox items={items} className={listBoxClassName}>
             {renderSelectItems}

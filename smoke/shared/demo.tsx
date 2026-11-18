@@ -5,6 +5,7 @@
  * a client project would use them. kit.spec.ts asserts on the data-testids.
  */
 import { useState } from "react";
+import { Bell } from "lucide-react";
 import { kitExamples } from "@revido-llc/kit/examples";
 import registry from "@revido-llc/kit/registry.json";
 import docs from "@revido-llc/kit/docs.json";
@@ -12,7 +13,9 @@ import recipe from "@revido-llc/kit/r.json";
 import { manifest } from "@revido-llc/kit/manifest";
 import { KitRenderer, validateSpec, type PageSpec } from "@revido-llc/kit/compose";
 import {
-  Button,
+  Badge,
+  BADGE_TONES,
+  Button, CommandTrigger, MessagePreview, Notice, SegmentedControl, ListRowButton, ChatBubble, ResponsivePanel,
   DialogTrigger,
   FilterBar,
   Menu,
@@ -62,6 +65,7 @@ const INVALID_PAGE: PageSpec = {
 };
 
 export function Demo() {
+  const [panelOpen, setPanelOpen] = useState(false);
   const [picked, setPicked] = useState("nothing");
   const [filters, setFilters] = useState<FilterValue>({});
   if (!kitExamples.button || !registry.components.length || !docs.components.button || !recipe) throw new Error("Missing published hub subpaths");
@@ -85,6 +89,24 @@ export function Demo() {
       </div>
       <div className="flex flex-col items-start gap-4">
         <Button data-testid="primary-button">Save changes</Button>
+        <div className="flex gap-6 p-2" data-testid="notification-counts">
+          {BADGE_TONES.map((tone) => (
+            <Button key={tone} variant="ghost" size="icon-sm" className="relative" aria-label={`${tone} notifications (62 unread)`}>
+              <Bell aria-hidden />
+              <Badge tone={tone} size="sm" className="absolute -top-1 -right-1" aria-hidden="true">62</Badge>
+            </Button>
+          ))}
+        </div>
+        <section data-testid="message-review" className="grid w-full max-w-lg gap-3">
+          <Button onPress={()=>setPanelOpen(true)}>Open portable composer</Button>
+          <ResponsivePanel active={panelOpen} hidden={!panelOpen} label="Portable composer" onDismiss={()=>setPanelOpen(false)}><input aria-label="Portable reply" /><Button onPress={()=>setPanelOpen(false)}>Close portable composer</Button></ResponsivePanel>
+          <CommandTrigger label="Search messages" shortcut="⌘ K" onPress={()=>setPicked("search")} onSearchText={text=>setPicked(text)} />
+          <SegmentedControl emphasis="primary" size="lg" aria-label="Message views" value="ready" options={[{value:"ready",label:"Ready"},{value:"all",label:"All"}]} onChange={()=>{}} />
+          <ListRowButton title="Customer enquiry" description="Please prepare an estimate for the requested work." meta="10:32" onPress={()=>setPicked("open")} />
+          <MessagePreview density="compact" text={"Thanks for your request. ".repeat(20)} supporting="Service: € 208.00" onOpen={()=>setPicked("edit")} openLabel="Edit prepared reply" actions={<Button onPress={()=>setPicked("send")}>Send prepared reply</Button>} />
+          <Notice actionLayout="separate" showIcon={false} action={{label:"Undo prepared reply",onPress:()=>setPicked("undo")}}>Sending in 5 seconds</Notice>
+          <ChatBubble messageId="review-email" sender="Customer" time="10:32" direction="in" accent header="Customer" text="Can you send an estimate?" />
+        </section>
         <p data-testid="compose-validation">{validateSpec(manifest, COMPOSED_PAGE).ok ? "valid" : "invalid"}</p>
         <div data-testid="composed-page">
           <KitRenderer manifest={manifest} spec={COMPOSED_PAGE} data={{ title: "Published composition" }} />

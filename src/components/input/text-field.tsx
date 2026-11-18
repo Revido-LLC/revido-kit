@@ -11,8 +11,9 @@ import {
   type ValidationResult,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { controlInputVariants, controlMultilineVariants, type ControlSize, type ControlVariant } from "../../lib/control-styles";
 import { Label } from "../label/label";
-import { inputStyles, singleLineStyles } from "./input";
+import { singleLineStyles } from "./input";
 
 export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
   /** Visible label. Without one, pass `aria-label`. */
@@ -21,11 +22,16 @@ export interface TextFieldProps extends Omit<AriaTextFieldProps, "children"> {
   description?: ReactNode;
   /** Shown when the field is invalid; defaults to the browser/validator message. */
   errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
+  /** Hint shown before a value is entered; use it to suggest the expected text field input. */
   placeholder?: string;
   /** Render a multi-line TextArea instead of an input. */
   multiline?: boolean;
   /** Classes for the input/textarea element (className styles the wrapper). */
   inputClassName?: string;
+  /** Control size for the text field; choose a compact size in dense layouts or a larger size for touch targets. */
+  size?: ControlSize;
+  /** Visual treatment for the text field; choose the variant that matches its context and emphasis. */
+  variant?: ControlVariant;
 }
 
 /**
@@ -43,6 +49,8 @@ export function TextField({
   multiline = false,
   className,
   inputClassName,
+  size = "md",
+  variant = "default",
   ...props
 }: TextFieldProps) {
   return (
@@ -52,10 +60,10 @@ export function TextField({
         <AriaTextArea
           data-slot="textarea"
           placeholder={placeholder}
-          className={cn(inputStyles, "min-h-20 py-1.5", inputClassName)}
+          className={cn(controlMultilineVariants({ size, variant }), "min-h-(--size-step-20) py-1.5", inputClassName)}
         />
       ) : (
-        <AriaInput data-slot="input" placeholder={placeholder} className={cn(inputStyles, singleLineStyles, inputClassName)} />
+        <AriaInput data-slot="input" placeholder={placeholder} className={cn(controlInputVariants({ size, variant }), singleLineStyles, inputClassName)} />
       )}
       {description != null && (
         <Text slot="description" className="text-xs text-foreground-tertiary">

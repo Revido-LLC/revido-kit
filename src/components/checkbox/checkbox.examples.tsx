@@ -21,7 +21,7 @@ function SelectAll() {
       >
         All tasks
       </Checkbox>
-      <div className="flex flex-col gap-2 pl-6">
+      <div className="flex flex-col gap-2 ps-6">
         {Object.keys(rows).map((key) => (
           <Checkbox key={key} isSelected={rows[key]} onChange={(next) => setRows({ ...rows, [key]: next })}>
             Task {key.toUpperCase()}
@@ -48,7 +48,7 @@ export const { meta, examples } = defineExamples(
       "Choosing exactly one option — use RadioGroup or Select.",
     ],
     keyboard: ["Space — toggle", "Tab — move focus"],
-    tokens: ["primary", "primary-foreground", "input", "border-strong", "background-raised", "ring", "radius-sm"],
+    tokens: ["primary", "primary-foreground", "border-strong", "background", "ring", "radius-sm"],
     subcomponents: ["CheckboxGroup", "CheckboxIndicator", "checkboxBoxClassName"],
     related: ["Switch", "RadioGroup"],
     preview: () => (
@@ -76,6 +76,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "States",
+      description: "Compares the available states of Checkbox. Use it for independent yes/no answers in a form that is submitted later.",
       render: () => (
         <ExampleMatrix label="Checkbox states" rows={["Unchecked", "Checked", "Indeterminate", "Disabled", "Invalid"] as const} columns={["Selection"] as const}
           renderCell={(state) => <Checkbox aria-label={state} defaultSelected={state === "Checked" || state === "Disabled"}
@@ -88,6 +89,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "With description",
+      description: "Shows with description with Checkbox. Use it for independent yes/no answers in a form that is submitted later.",
       render: () => (
         <Checkbox defaultSelected description="The client sees this item on the proposal.">
           Visible to client

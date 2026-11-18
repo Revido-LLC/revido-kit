@@ -8,7 +8,7 @@ afterEach(cleanup);
 describe("Resizable", () => {
   it("renders panels and a focusable separator handle", () => {
     render(
-      <ResizableGroup id="split" className="h-96">
+      <ResizableGroup id="split" className="h-(--size-step-96)">
         <ResizablePanel id="list" defaultSize="40%">
           List
         </ResizablePanel>

@@ -1,0 +1,8 @@
+import { defineConfig } from "@playwright/test";
+const port = Number(process.env.HEEDBOX_E2E_PORT ?? 4327);
+export default defineConfig({
+  testDir: ".", testMatch: ["chat-actions.spec.ts", "composer-placement.spec.ts", "decision-sheet.spec.ts", "geometry.spec.ts", "layers.spec.ts", "touch-target.spec.ts"], workers: 2,
+  use: { baseURL: `http://127.0.0.1:${port}`, reducedMotion: "reduce" },
+  reporter: "list",
+  webServer: { command: "node server.mjs", cwd: import.meta.dirname, url: `http://127.0.0.1:${port}`, reuseExistingServer: false },
+});

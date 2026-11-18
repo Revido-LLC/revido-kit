@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { PanelRightOpen, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
@@ -10,16 +11,20 @@ import { TextField } from "../input/text-field";
 export interface InlineAddRowProps {
   /** Visible ghost-row action and accessible field label, e.g. "Add task". */
   label: string;
+  /** Hint shown before a value is entered; use it to suggest the expected inline add row input. */
   placeholder?: string;
   /** Creates by name. Reject to keep the draft for retry. */
   onCreate?: (name: string) => void | Promise<void>;
   /** Optional canonical form for details beyond the name. */
   onOpenFullForm?: () => void;
+  /** Text for the full Form control in the inline add row; customize it for the surrounding action. */
   fullFormLabel?: string;
+  /** Use the denser presentation of inline add row; enable it in narrow or information-dense layouts. */
   compact?: boolean;
   className?: string;
   /** Controlled editor state, for a collection's section-header add action. */
   isOpen?: boolean;
+  /** Receive open changes from the inline add row; use it to synchronize controlled state. */
   onOpenChange?: (open: boolean) => void;
   /** A section can own the trigger while this component owns the draft. */
   hideTrigger?: boolean;
@@ -33,7 +38,9 @@ export interface InlineAddRowProps {
  * Name-only creation requires onCreate; without it the row opens the full form.
  * Not for complex validation or mandatory additional fields: use a drawer form.
  */
-export function InlineAddRow({ label, placeholder, onCreate, onOpenFullForm, fullFormLabel = "Open full form", compact = false, className, isOpen, onOpenChange, hideTrigger = false }: InlineAddRowProps) {
+export function InlineAddRow({ label, placeholder, onCreate, onOpenFullForm, fullFormLabel: fullFormLabelMessageOverride, compact = false, className, isOpen, onOpenChange, hideTrigger = false }: InlineAddRowProps) {
+  const t = useKitMessages();
+  const fullFormLabel = fullFormLabelMessageOverride === undefined ? t("Open full form") : fullFormLabelMessageOverride;
   const [open, setOpen] = useState(false);
   const editing = isOpen ?? open;
   const [draft, setDraft] = useState("");
@@ -61,7 +68,7 @@ export function InlineAddRow({ label, placeholder, onCreate, onOpenFullForm, ful
       setDraft("");
       rootRef.current?.querySelector("input")?.focus();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Could not create the item. Try again.");
+      setError(cause instanceof Error ? cause.message : t("Could not create the item. Try again."));
     } finally {
       saving.current = false;
       setPending(false);

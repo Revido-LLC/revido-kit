@@ -1,0 +1,96 @@
+# AvatarFallback
+
+> Initials (or an icon) shown while the image loads, or when there is none.
+
+- Status: **stable**
+- Category: Data display
+- Import: `import { AvatarFallback } from "@revido-llc/kit";`
+- Live docs: /design/components/avatar-fallback
+
+Initials (or an icon) shown while the image loads, or when there is none.
+
+## When to use
+
+- Use AvatarFallback in Avatar.
+
+## When not to use
+
+- Use Avatar for the full pattern.
+
+## Keyboard
+
+- The avatar has no focus stop or keyboard action; its accessible name is read in document order.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `delayMs` | `number` |  | Wait this long before showing the fallback, to avoid a flash on fast image loads (Radix-compatible). |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### Image with fallback
+
+Shows AvatarFallback in the Avatar pattern. Use it when composing that part of Avatar.
+
+```tsx
+<Avatar name={user.name} src={user.avatarUrl} />
+// shadcn-compatible compound form:
+<Avatar><AvatarImage src={url} alt={name} /><AvatarFallback>GH</AvatarFallback></Avatar>
+```
+
+## Tokens
+
+- `--secondary` — Role: neutral control fill tier, visible on popovers and dialogs. Secondary (neutral) control fill. Dark: one step above popovers, so it still shows in dialogs, sheets and menus. (oklch(0.95 0.0029 75) / dark oklch(0.31 0.007 75))
+- `--foreground-secondary` — Secondary text: labels, metadata that still matters. AA on every surface. (oklch(0.4 0.0077 75) / dark oklch(0.85 0.0047 75))
+- `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
+- `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
+- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+
+## Related
+
+- [Badge](/design/components/badge.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "delayMs": {
+      "type": "number",
+      "description": "Wait this long before showing the fallback, to avoid a flash on fast image loads (Radix-compatible)."
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+## Candidates
+
+- `avatar-fallback/literal-anatomy-2` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.

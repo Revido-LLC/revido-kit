@@ -1,0 +1,231 @@
+# PeekClose
+
+> PeekClose is a part of Peek.
+
+- Status: **stable**
+- Category: Overlays
+- Import: `import { PeekClose } from "@revido-llc/kit";`
+- Live docs: /design/components/peek-close
+
+## When to use
+
+- Use PeekClose in Peek.
+
+## When not to use
+
+- Use Peek for the full pattern.
+
+## Keyboard
+
+- Enter — expand / collapse to full width (focus inside)
+- Escape — close when focus is inside
+- ← / → on resize handle — nudge width
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `asChild` | `boolean` |  | Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`. |
+| `disabledReason` | `string` |  | With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this reason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a non-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`. |
+| `href` | `string` |  | Navigate on press through the Kit router (client-side in Next via NextKitProvider). |
+| `loading` | `boolean` |  | Shows a spinner, keeps the width, and blocks presses. |
+| `onPress` | `(() => void)` |  | React Aria press handler (mouse, touch, keyboard, screen reader). `onClick` works too, keyboard included. |
+| `onPressEnd` | `((event: PressEvent) => void)` |  | React Aria press end (release, pointer leaving the button, or key up). |
+| `onPressStart` | `((event: PressEvent) => void)` |  | React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` |  | Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls. |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "quiet" \| "danger" \| "link"` |  | Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions. |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### Resizable peek
+
+Shows PeekClose in the Peek pattern. Use it when composing that part of Peek.
+
+```tsx
+<Peek isOpen={open} onOpenChange={setOpen} widthCookie="revido-peek-width">
+  <PeekHeader>
+    <EditableTitle value={title} onChange={setTitle} />
+    <PeekClose />
+  </PeekHeader>
+  <PeekBody>…</PeekBody>
+</Peek>
+```
+
+## Tokens
+
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--shadow-dialog` — Dialogs, sheets and the peek panel. (0 4px 8px 0px oklch(0.25 0.02 75 / 6%), 0 24px 48px -8px oklch(0.25 0.02 75 / 20%) / dark 0 0 0 1px oklch(1 0 0 / 7%), 0 24px 48px -8px oklch(0 0 0 / 60%))
+- `z-modal`
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `rounded-card`
+
+## Related
+
+- [Sheet](/design/components/sheet.md)
+- [ListView](/design/components/list-view.md)
+- [EditableTitle](/design/components/editable-title.md)
+- [Dialog](/design/components/dialog.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "variant": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost",
+            "quiet",
+            "danger",
+            "link"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Visual action priority; choose primary for the main action, secondary or ghost for quieter actions, and danger for destructive actions.",
+      "default": "secondary"
+    },
+    "size": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "icon-xs",
+            "icon-sm",
+            "icon",
+            "icon-lg"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Button height and icon treatment; choose a compact size for dense toolbars and an icon size for icon-only controls."
+    },
+    "asChild": {
+      "type": "boolean",
+      "description": "Render the single child (e.g. a Next `<Link>`) with button styles instead of a `<button>`."
+    },
+    "href": {
+      "type": "string",
+      "description": "Navigate on press through the Kit router (client-side in Next via NextKitProvider)."
+    },
+    "loading": {
+      "type": "boolean",
+      "description": "Shows a spinner, keeps the width, and blocks presses."
+    },
+    "disabledReason": {
+      "type": "string",
+      "description": "With `disabled`, keeps the button focusable (`aria-disabled`), ignores presses and shows this\nreason in a tooltip on hover and focus, announced through `aria-describedby`. With an `href` it renders as a\nnon-link `button` element (role button) and does not navigate. Has no effect while `loading` or with `asChild`."
+    },
+    "children": {
+      "x-kit": "node"
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    },
+    "id": {
+      "type": "string"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "form": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "submit",
+        "reset",
+        "button"
+      ]
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "number"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-kit-aria": true
+}
+```
+
+### Events
+
+```json
+[
+  {
+    "name": "onPress",
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "onPressStart",
+    "payload": {
+      "x-kit-unsupported": "PressEvent contains browser objects; bind the event in the app."
+    }
+  },
+  {
+    "name": "onPressEnd",
+    "payload": {
+      "x-kit-unsupported": "PressEvent contains browser objects; bind the event in the app."
+    }
+  }
+]
+```
+
+## Candidates
+
+- `peek-close/literal-anatomy` — Static component anatomy; bind events in the consuming app.
+
+## Unsupported props
+
+- `$inherits` — Inherited handlers and DOM escape hatches are not settable; wire standard events in the app. Standard attributes are accepted but omitted from this contract.
+- `ref` — DOM escape hatches and mounted references are not settable manifest props.
+- `onPress` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressStart.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressStart` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onPressEnd.payload` — PressEvent contains browser objects; bind the event in the app.
+- `onPressEnd` — Event handlers are not settable props; use component events/actions with an app binding.

@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronLeft } from "lucide-react";
 import { useCallback, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
@@ -24,7 +25,7 @@ export interface PageBarProps {
 }
 
 /**
- * The app shell's 44px top bar: breadcrumb trail ending in the page title (the
+ * The app shell's compact top bar: breadcrumb trail ending in the page title (the
  * page's only h1), the page's count, the page's actions (from `PageHeader`, on
  * `md` up, where the sidebar shows) and app-wide controls on the right. Below `md` the trail
  * collapses to a back link to the parent and the title.
@@ -33,9 +34,10 @@ export interface PageBarProps {
  *
  * Needs a `PageProvider` above both the bar and the pages. The root carries
  * `group/page-bar`, so trailing controls can compact themselves while a page
- * has bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-9`.
+ * has bar actions: `md:group-has-[[data-slot=page-bar-actions]:not(:empty)]/page-bar:w-(--size-step-9)`.
  */
 export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) {
+  const t = useKitMessages();
   const context = usePageContext();
   const active = useActivePage();
   const setActionsSlot = context?.setActionsSlot;
@@ -55,33 +57,33 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
     <header
       role="banner"
       data-slot="page-bar"
-      className={cn("group/page-bar relative z-30 h-(--header-height) shrink-0 border-b border-border-subtle bg-background", className)}
+      className={cn("@container/page-bar group/page-bar relative z-sticky-header shrink-0 border-b border-border-subtle bg-background", className)}
     >
-      <div className="flex h-full items-center justify-between gap-3 px-4 md:px-6">
-        {/* The title keeps at least min-w-32; only the page actions shrink (they scroll). */}
-        <div className="flex min-w-32 flex-1 items-center gap-2">
+      <div className="flex min-h-(--header-height) items-center justify-between gap-3 px-4 py-1 md:px-6">
+        {/* The title keeps at least min-w-(--size-step-32); only the page actions shrink (they scroll). */}
+        <div className="flex min-w-(--size-step-32) flex-1 items-center gap-2">
           {leading}
           <div className="flex min-w-0 flex-1 items-center gap-1">
             {parent?.href ? (
               // Phones hide the trail; one back link to the parent replaces it (no ad-hoc "← Back to …" links in pages).
-              <Button variant="ghost" size="icon-sm" href={parent.href} aria-label={`Back to ${parentLabel ?? "previous page"}`} className="-ml-1 md:hidden">
+              <Button variant="ghost" size="icon-sm" href={parent.href} aria-label={t("Back to {label}", { label: parentLabel ?? t("previous page") })} className="md:hidden">
                 <ChevronLeft />
               </Button>
             ) : null}
             {ancestors.length > 0 ? (
               <>
-                <Breadcrumbs items={ancestors} endsAtCurrent={false} className="hidden md:block" aria-label="Breadcrumb" />
+                <Breadcrumbs items={ancestors} endsAtCurrent={false} className="hidden md:block" aria-label={t("Breadcrumb")} />
               </>
             ) : null}
             {title ? (
-              <div className="flex min-w-0 items-center gap-2">
-                <Tooltip content={title}><h1 aria-current="page" title={title} className="truncate text-body font-medium text-foreground">
+              <div data-slot="page-bar-title-block" className={cn("flex min-w-0 items-center gap-2", active?.accessoryPlacement === "inline" ? "flex-1 flex-nowrap" : "@max-[40rem]/page-bar:flex-col @max-[40rem]/page-bar:items-start @max-[40rem]/page-bar:gap-0.5")}>
+                <Tooltip content={title}><h1 aria-current="page" title={title} className={cn("max-w-full truncate text-body font-medium text-foreground", active?.accessoryPlacement === "inline" && "min-w-0 shrink")}>
                   {title}
                 </h1></Tooltip>
-                {active?.count !== undefined ? <PageCount count={active.count} title={active.title} /> : null}
-                {active?.accessory}
-                {/* Below md (no sidebar): the primary action as "+" and the others in a ⋯ menu — no extra row. */}
-                <div ref={titleSlotRef} data-slot="page-bar-title-actions" className="flex shrink-0 items-center gap-0.5 empty:hidden md:hidden" />
+                {active?.count !== undefined || active?.accessory ? <div data-slot="page-bar-accessory" className={cn("flex items-center gap-2", active?.accessoryPlacement === "inline" ? "shrink-0 flex-nowrap whitespace-nowrap" : "min-w-0 flex-wrap")}>
+                  {active?.count !== undefined ? <PageCount count={active.count} title={active.title} /> : null}
+                  {active?.accessory}
+                </div> : null}
               </div>
             ) : null}
           </div>
@@ -90,9 +92,11 @@ export function PageBar({ crumbs, leading, trailing, className }: PageBarProps) 
           <div
             ref={slotRef}
             data-slot="page-bar-actions"
-            className="hidden min-w-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x empty:hidden md:flex md:border-r md:border-border-subtle md:pr-3 [&::-webkit-scrollbar]:hidden"
+            className="hidden min-w-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] scroll-fade-x empty:hidden md:flex md:border-e md:border-border-subtle md:pe-3 [&::-webkit-scrollbar]:hidden"
           />
           {trailing}
+          {/* Compact page actions follow app controls, so the one ⋯ is at the far end on phones. */}
+          <div ref={titleSlotRef} data-slot="page-bar-title-actions" className="flex shrink-0 items-center gap-0.5 empty:hidden md:hidden" />
         </div>
       </div>
     </header>

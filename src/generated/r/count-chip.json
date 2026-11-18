@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "count-chip",
+  "type": "registry:ui",
+  "title": "CountChip",
+  "description": "Readable count pill for tabs, nav items and section headers, with a solid attention tone and an icon overlay.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "badge",
+    "tabs",
+    "sidebar"
+  ],
+  "files": [
+    {
+      "path": "components/count-chip.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/count-chip\nimport { CountChip } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <CountChip count={12} />\n    <CountChip count={unread} tone=\"attention\" />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "stable",
+    "docs": "/design/components/count-chip",
+    "import": "import { CountChip } from \"@revido-llc/kit\";"
+  }
+}

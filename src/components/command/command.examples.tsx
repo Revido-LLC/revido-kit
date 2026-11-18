@@ -66,7 +66,7 @@ export const { meta, examples } = defineExamples(
     category: "navigation",
     status: "stable",
     description: "Searchable action list (cmdk) and the ⌘K palette (CommandDialog).",
-    whenToUse: ["The global ⌘K palette (open it with `useShortcut(\"mod+k\")`).", "\"Jump to\" and \"move to\" pickers over many targets."],
+    whenToUse: ["The global ⌘K palette (open it with `useShortcut(\"mod+k\")`).", "\"Jump to\" and \"move to\" pickers over many targets.", "Groups own their horizontal inset so separators span the list width without margins."],
     whenNotToUse: ["Choosing a form value — use ComboBox.", "A handful of actions — use Menu."],
     keyboard: [
       "Type — filter (items also match their keywords)",
@@ -90,14 +90,16 @@ export const { meta, examples } = defineExamples(
     preview: () => <PreviewPalette />,
     controls: { placeholder: { type: "text", default: "Search…" } },
     playground: ({ placeholder }) => (
-      <Command label="Commands" className="w-96 rounded-card border border-border">
-        <CommandInput placeholder={placeholder} />
-        <CommandList>
-          <CommandEmpty>No results.</CommandEmpty>
-          <CommandItem>Projects</CommandItem>
-          <CommandItem>Clients</CommandItem>
-        </CommandList>
-      </Command>
+      <div className="w-(--size-step-96) overflow-hidden rounded-card border border-border">
+        <Command label="Commands">
+          <CommandInput placeholder={placeholder} />
+          <CommandList>
+            <CommandEmpty>No results.</CommandEmpty>
+            <CommandItem>Projects</CommandItem>
+            <CommandItem>Clients</CommandItem>
+          </CommandList>
+        </Command>
+      </div>
     ),
   },
   [
@@ -105,9 +107,11 @@ export const { meta, examples } = defineExamples(
       name: "Inline",
       description: "A \"jump to\" picker in the page. Groups, keywords, shortcut hints and the empty state; the list scrolls inside itself.",
       render: () => (
-        <Command label="Commands" className="w-96 rounded-card border border-border">
-          <PaletteContent />
-        </Command>
+        <div className="w-(--size-step-96) overflow-hidden rounded-card border border-border">
+          <Command label="Commands">
+            <PaletteContent />
+          </Command>
+        </div>
       ),
       code: `<Command label="Commands">
   <CommandInput placeholder="Type a command or search…" />
@@ -204,19 +208,21 @@ function RemoteExample() {
   }, [query]);
 
   return (
-    <Command label="Search projects" shouldFilter={false} className="w-96 rounded-card border border-border">
-      <CommandInput value={query} onValueChange={setQuery} placeholder="Search projects…" />
-      <CommandList>
-        {loading ? <CommandLoading>Searching…</CommandLoading> : null}
-        {!loading ? <CommandEmpty>No projects match.</CommandEmpty> : null}
-        {!loading
-          ? results.map((name) => (
-              <CommandItem key={name} value={name} leading={{ kind: "icon", icon: <FolderKanban /> }}>
-                {name}
-              </CommandItem>
-            ))
-          : null}
-      </CommandList>
-    </Command>
+    <div className="w-(--size-step-96) overflow-hidden rounded-card border border-border">
+      <Command label="Search projects" shouldFilter={false}>
+        <CommandInput value={query} onValueChange={setQuery} placeholder="Search projects…" />
+        <CommandList>
+          {loading ? <CommandLoading>Searching…</CommandLoading> : null}
+          {!loading ? <CommandEmpty>No projects match.</CommandEmpty> : null}
+          {!loading
+            ? results.map((name) => (
+                <CommandItem key={name} value={name} leading={{ kind: "icon", icon: <FolderKanban /> }}>
+                  {name}
+                </CommandItem>
+              ))
+            : null}
+        </CommandList>
+      </Command>
+    </div>
   );
 }

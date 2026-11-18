@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../providers/kit-messages";
 import { useState } from "react";
 import type { Editor } from "@tiptap/core";
 import { Button } from "../components/button/button";
@@ -13,6 +14,7 @@ export function LinkField({
   editor: Editor;
   onClose: () => void;
 }) {
+  const t = useKitMessages();
   const [url, setUrl] = useState(
     String(editor.getAttributes("link").href ?? "")
   );
@@ -38,7 +40,7 @@ export function LinkField({
       }}
     >
       <TextField
-        aria-label="Link URL"
+        aria-label={t("Link URL")}
         value={url}
         onChange={(v) => {
           setUrl(v);
@@ -47,14 +49,14 @@ export function LinkField({
         placeholder="https://…"
         autoFocus
         isInvalid={invalid}
-        errorMessage="Use https://, mailto:, or a relative URL."
+        errorMessage={t("Use https://, mailto:, or a relative URL.")}
       />
       <div className="flex justify-end gap-1">
         <Button variant="ghost" size="xs" onPress={onClose}>
-          Cancel
+          {t("Cancel")}
         </Button>
         <Button size="xs" onPress={apply}>
-          Apply link
+          {t("Apply link")}
         </Button>
       </div>
     </div>

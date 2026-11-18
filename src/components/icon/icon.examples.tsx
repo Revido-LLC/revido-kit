@@ -21,6 +21,7 @@ export const { meta, examples } = defineExamples(
       </div>
     ),
     component: "Icon",
+    keyboard: ["The icon adds no keyboard action; decorative icons are hidden from assistive technology."],
     subcomponents: ["IconTile"],
     category: "data-display",
     status: "stable",

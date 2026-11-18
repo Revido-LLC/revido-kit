@@ -24,7 +24,7 @@ const FORMAT_OPTIONS: Record<
 
 export const { meta, examples } = defineExamples(
   {
-    preview: () => <NumberField className="w-48" label="Seats" defaultValue={3} minValue={1} maxValue={50} showStepper />,
+    preview: () => <NumberField className="w-(--size-step-48)" label="Seats" defaultValue={3} minValue={1} maxValue={50} showStepper />,
     component: "NumberField",
     category: "forms",
     status: "stable",
@@ -72,7 +72,7 @@ export const { meta, examples } = defineExamples(
       invalid,
     }) => (
       <NumberField
-        className="w-48"
+        className="w-(--size-step-48)"
         label="Value"
         defaultValue={format === "percent" ? 0.15 : 8}
         formatOptions={FORMAT_OPTIONS[format as (typeof FORMATS)[number]]}
@@ -112,7 +112,7 @@ export const { meta, examples } = defineExamples(
       render: () => (
         <I18nProvider locale="nl-NL">
           <NumberField
-            className="w-48"
+            className="w-(--size-step-48)"
             label="Bedrag"
             defaultValue={1234.5}
             align="end"
@@ -125,9 +125,10 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Quantity with stepper",
+      description: "Shows quantity with stepper with NumberField. Use it for money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
       render: () => (
         <NumberField
-          className="w-40"
+          className="w-(--size-step-40)"
           label="Seats"
           showStepper
           defaultValue={3}
@@ -139,19 +140,21 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Percentage and validation",
+      description: "Shows percentage and validation with NumberField. Use it for money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
       render: () => (
         <ExampleMatrix label="NumberField formatting and validation" rows={["Percentage", "Invalid rate"] as const} columns={["Value"] as const}
           renderCell={(kind) => kind === "Percentage"
-            ? <NumberField className="w-40" label="Discount" defaultValue={0.15} formatOptions={{ style: "percent" }} />
-            : <NumberField className="w-40" label="Rate" isInvalid errorMessage="Enter a rate." description="Per hour" />} />
+            ? <NumberField className="w-(--size-step-40)" label="Discount" defaultValue={0.15} formatOptions={{ style: "percent" }} />
+            : <NumberField className="w-(--size-step-40)" label="Rate" isInvalid errorMessage="Enter a rate." description="Per hour" />} />
       ),
       code: `<NumberField label="Discount" formatOptions={{ style: "percent" }} />`,
     },
     {
       name: "Compact",
+      description: "Shows compact with NumberField. Use it for money (`formatOptions={{ style: \"currency\", currency: \"EUR\" }}`), hours, quantities, percentages.",
       render: () => (
         <NumberField
-          className="w-32"
+          className="w-(--size-step-32)"
           aria-label="Estimate"
           size="compact"
           defaultValue={13}

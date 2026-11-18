@@ -23,26 +23,29 @@ export const { meta, examples } = defineExamples(
       placeholder: { type: "text", default: "Search tasks" },
     },
     playground: ({ size, placeholder }) => (
-      <SearchField className="w-72" aria-label="Search" size={size as (typeof SIZES)[number]} placeholder={placeholder} />
+      <SearchField className="w-(--size-step-72)" aria-label="Search" size={size as (typeof SIZES)[number]} placeholder={placeholder} />
     ),
   },
   [
     {
       name: "Toolbar filter",
-      render: () => <SearchField className="w-64" aria-label="Search tasks" placeholder="Search tasks" defaultValue="invoice" />,
+      description: "Shows toolbar filter with SearchField. Use it for filtering a list or table in place.",
+      render: () => <SearchField className="w-(--size-step-64)" aria-label="Search tasks" placeholder="Search tasks" defaultValue="invoice" />,
       code: `<SearchField aria-label="Search tasks" placeholder="Search tasks" value={query} onChange={setQuery} />`,
     },
     {
       name: "Sizes",
+      description: "Shows sizes with SearchField. Use it for filtering a list or table in place.",
       render: () => (
         <ExampleMatrix label="SearchField sizes" rows={SIZES} columns={["Search"] as const}
-          renderCell={(size) => <SearchField className="w-64" aria-label={`Search ${size}`} size={size} />} />
+          renderCell={(size) => <SearchField className="w-(--size-step-64)" aria-label={`Search ${size}`} size={size} />} />
       ),
       code: `<SearchField aria-label="Search" size="compact" />`,
     },
     {
       name: "With label",
-      render: () => <SearchField className="w-72" label="Find a client" description="Name, email or KvK number." />,
+      description: "Shows with label with SearchField. Use it for filtering a list or table in place.",
+      render: () => <SearchField className="w-(--size-step-72)" label="Find a client" description="Name, email or KvK number." />,
       code: `<SearchField label="Find a client" description="Name, email or KvK number." />`,
     },
   ],

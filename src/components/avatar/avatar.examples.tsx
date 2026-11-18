@@ -10,6 +10,7 @@ const TEAM = ["Ada Lovelace", "Grace Hopper", "Alan Turing", "Katherine Johnson"
 export const { meta, examples } = defineExamples(
   {
     component: "Avatar",
+    keyboard: ["The avatar has no focus stop or keyboard action; its accessible name is read in document order."],
     category: "data-display",
     status: "stable",
     description: "Picture of a person (circle) or company (rounded square) with an initials fallback.",

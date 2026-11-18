@@ -1,0 +1,93 @@
+import { cva } from "class-variance-authority";
+
+/** The three semantic control heights. `compact` remains an alias for existing consumers. */
+export type ControlSize = "sm" | "md" | "lg" | "compact";
+export type ControlVariant = "default" | "subtle" | "ghost";
+
+export const controlHeight = {
+  sm: "h-control-height-sm",
+  md: "h-control-height-md",
+  lg: "h-control-height-lg",
+  compact: "h-control-height-sm",
+} as const;
+
+export const controlIconSize = {
+  sm: "[&_svg:not([class*='size-'])]:size-(--size-step-3-5)",
+  md: "[&_svg:not([class*='size-'])]:size-(--size-step-4)",
+  lg: "[&_svg:not([class*='size-'])]:size-(--size-step-5)",
+  compact: "[&_svg:not([class*='size-'])]:size-(--size-step-3-5)",
+} as const;
+
+const common = [
+  "min-w-0 rounded-control border text-foreground",
+  "transition-[border-color,box-shadow,background-color] duration-(--duration-fast) ease-standard",
+  "outline-none hover:border-border-strong focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/35",
+  "[&:has(:focus-visible)]:border-ring [&:has(:focus-visible)]:ring-3 [&:has(:focus-visible)]:ring-ring/35",
+  "aria-invalid:border-destructive data-invalid:border-destructive invalid:border-destructive",
+  "aria-invalid:focus-visible:ring-destructive/25 data-invalid:focus-visible:ring-destructive/25",
+  "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  "read-only:cursor-default data-readonly:cursor-default",
+];
+
+const surfaces = {
+  default: "border-input bg-background-control",
+  subtle: "border-border-subtle bg-background-input-subtle focus-visible:bg-background-control [&:has(:focus-visible)]:bg-background-control",
+  ghost: "border-transparent bg-transparent hover:border-transparent hover:bg-background-hover focus-visible:border-transparent [&:has(:focus-visible)]:border-transparent",
+} as const;
+
+export const controlVariants = cva(common, {
+  variants: {
+    size: {
+      sm: `${controlHeight.sm} px-2 text-xs ${controlIconSize.sm}`,
+      md: `${controlHeight.md} px-2.5 text-body ${controlIconSize.md}`,
+      lg: `${controlHeight.lg} px-3 text-sm ${controlIconSize.lg}`,
+      compact: `${controlHeight.sm} px-2 text-xs ${controlIconSize.sm}`,
+    },
+    variant: surfaces,
+  },
+  defaultVariants: { size: "md", variant: "default" },
+});
+
+/** Bare text inputs use the same frame with placeholder and selection styling. */
+export const controlInputVariants = cva([
+  ...common,
+  "w-full placeholder:text-foreground-quaternary selection:bg-primary selection:text-primary-foreground",
+], {
+  variants: {
+    size: {
+      sm: `${controlHeight.sm} px-2 text-xs`,
+      md: `${controlHeight.md} px-2.5 text-body`,
+      lg: `${controlHeight.lg} px-3 text-sm`,
+      compact: `${controlHeight.sm} px-2 text-xs`,
+    },
+    variant: surfaces,
+  },
+  defaultVariants: { size: "md", variant: "default" },
+});
+
+/** Multiline text uses the same surface and type scale without a fixed single-line height. */
+export const controlMultilineVariants = cva([
+  ...common,
+  "w-full placeholder:text-foreground-quaternary selection:bg-primary selection:text-primary-foreground",
+], {
+  variants: {
+    size: {
+      sm: "px-2 text-xs",
+      md: "px-2.5 text-body",
+      lg: "px-3 text-sm",
+      compact: "px-2 text-xs",
+    },
+    variant: surfaces,
+  },
+  defaultVariants: { size: "md", variant: "default" },
+});
+
+export const controlAffordanceVariants = cva(
+  "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-foreground-tertiary outline-none hover:bg-background-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50",
+  { variants: { size: {
+    sm: "size-(--size-step-5) [&_svg]:size-(--size-step-3)",
+    md: "size-(--size-step-5) [&_svg]:size-(--size-step-3-5)",
+    lg: "size-(--size-step-6) [&_svg]:size-(--size-step-4)",
+    compact: "size-(--size-step-5) [&_svg]:size-(--size-step-3)",
+  } }, defaultVariants: { size: "md" } },
+);

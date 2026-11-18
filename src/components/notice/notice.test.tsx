@@ -30,3 +30,9 @@ describe("Notice", () => {
     expect(screen.getByRole("alert")).not.toHaveClass("cursor-pointer", "hover:bg-background-hover", "active:bg-background-active");
   });
 });
+
+it("keeps a separate Undo button focusable without making status copy clickable", () => {
+ const undo=vi.fn(); const {container}=render(<Notice tone="primary" actionLayout="separate" showIcon={false} action={{label:"Undo",onPress:undo,autoFocus:true}}>Sending in 5 seconds</Notice>);
+ expect(screen.getByRole("button",{name:"Undo"})).toHaveFocus(); expect(screen.getByRole("button",{name:"Undo"})).not.toHaveTextContent("Sending"); expect(container.querySelector("svg")).toBeNull();
+ fireEvent.click(screen.getByText("Sending in 5 seconds")); expect(undo).not.toHaveBeenCalled(); fireEvent.click(screen.getByRole("button",{name:"Undo"})); expect(undo).toHaveBeenCalledOnce();
+});

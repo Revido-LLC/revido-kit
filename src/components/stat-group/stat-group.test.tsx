@@ -8,6 +8,14 @@ import { examples } from "./stat-group.examples";
 afterEach(cleanup);
 
 describe("StatGroup", () => {
+  it("renders semantic label/value rows with an empty marker", () => {
+    const { container } = render(<StatGroup layout="rows" items={[{ label: "Steps", value: 3 }, { label: "Hours", value: null }]} />);
+    const group = screen.getByRole("group");
+    expect(group).toHaveAttribute("data-slot", "stat-group");
+    expect(group).toHaveAttribute("data-layout", "rows");
+    expect(container.querySelectorAll("dt, dd")).toHaveLength(4);
+    expect(container.querySelector('[data-slot="stat-group-item"][data-empty="true"]')).toHaveTextContent("Hours—");
+  });
   it("keeps units quiet, includes them in the full-value hint, and omits them for missing values", async () => {
     const { container } = render(<StatGroup items={[{ label: "Estimate", value: "4–7", unit: "SP" }, { label: "Recorded", value: null, unit: "SP" }]} />);
     const unit = container.querySelector('[data-slot="stat-group-unit"]');

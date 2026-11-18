@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ArrowDown, ArrowDownUp, ArrowUp, RotateCcw } from "lucide-react";
 import { cn } from "../../lib/cn";
 import type { Option } from "../option/option";
@@ -20,11 +21,15 @@ export interface SortValue {
 }
 
 export interface SortMenuProps {
+  /** Options rendered by the sort menu; provide them when configuring its content. */
   options: readonly SortOption[];
+  /** Controlled value displayed by the sort menu; provide it when the application owns the current value. */
   value: SortValue;
+  /** Receive changes from the sort menu; use it to update controlled application state. */
   onChange: (next: SortValue) => void;
   /** The view's default order: the button shows the sort only when it differs, and "Reset" returns here. */
   defaultValue: SortValue;
+  /** Accessible name for the sort menu; provide it when the control needs a clear label. */
   label?: string;
   className?: string;
 }
@@ -38,10 +43,12 @@ export interface SortMenuProps {
  * `Toolbar` after the filter trigger. Not for column-header sorting in a data
  * table (the table owns that).
  */
-export function SortMenu({ options, value, onChange, defaultValue, label = "Sort", className }: SortMenuProps) {
+export function SortMenu({ options, value, onChange, defaultValue, label: labelMessageOverride, className }: SortMenuProps) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Sort") : labelMessageOverride;
   const current = options.find((o) => o.id === value.field) ?? options[0];
   const isCustom = !sameView(value, defaultValue);
-  const [ascLabel, descLabel] = current?.directionLabels ?? ["Ascending", "Descending"];
+  const [ascLabel, descLabel] = current?.directionLabels ?? [t("Ascending"), t("Descending")];
   const DirectionIcon = value.direction === "asc" ? ArrowUp : ArrowDown;
   const directionWord = value.direction === "asc" ? ascLabel : descLabel;
 
@@ -51,27 +58,27 @@ export function SortMenu({ options, value, onChange, defaultValue, label = "Sort
         variant="outline"
         size="sm"
         data-active={isCustom || undefined}
-        aria-label={isCustom ? `${label}: ${current?.label}, ${directionWord}` : `${label}: default order`}
+        aria-label={isCustom ? t("{label}: {field}, {direction}", { label, field: current?.label ?? "", direction: directionWord }) : t("{label}: default order", { label })}
         className={cn(viewControlClass(isCustom), className)}
       >
         <ArrowDownUp />
         {isCustom && current ? (
           <>
             {current.label}
-            <DirectionIcon aria-hidden className="-ml-0.5 size-3.5" />
+            <DirectionIcon aria-hidden className="size-(--size-step-3-5)" />
           </>
         ) : (
           label
         )}
       </Button>
       <Menu
-        aria-label="Sort by"
+        aria-label={t("Sort by")}
         onAction={(key) => {
           if (key === "reset") onChange(defaultValue);
         }}
       >
         <MenuSection
-          title="Order by"
+          title={t("Order by")}
           selectionMode="single"
           selectedKeys={[value.field]}
           onSelectionChange={(keys) => {
@@ -87,7 +94,7 @@ export function SortMenu({ options, value, onChange, defaultValue, label = "Sort
         </MenuSection>
         <MenuSeparator />
         <MenuSection
-          title="Direction"
+          title={t("Direction")}
           selectionMode="single"
           selectedKeys={[value.direction]}
           onSelectionChange={(keys) => {
@@ -104,7 +111,7 @@ export function SortMenu({ options, value, onChange, defaultValue, label = "Sort
         </MenuSection>
         <MenuSeparator />
         <MenuItem id="reset" leading={{ kind: "icon", icon: <RotateCcw /> }} isDisabled={!isCustom}>
-          Reset to default
+          {t("Reset to default")}
         </MenuItem>
       </Menu>
     </MenuTrigger>

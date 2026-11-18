@@ -1,24 +1,29 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, CSSProperties } from "react";
 import { cn } from "../../lib/cn";
+import { surfaceTier } from "../../lib/surface-styles";
 
 /** Card surface classes, exported for elements that must look like a Card. */
 export const cardVariants = cva(
   // shadow-card is a soft warm shadow in light mode and none in dark mode (token).
-  "flex flex-col rounded-card border border-border bg-card text-card-foreground shadow-card",
+  `flex flex-col rounded-card border border-border ${surfaceTier.raised} text-card-foreground shadow-card`,
   {
     variants: {
+      /** Surface interaction treatment; use interactive when the card contains or opens a link or button. */
       variant: {
         default: "",
         interactive:
           "transition-[border-color,box-shadow] duration-(--duration-fast) ease-standard hover:border-border-strong",
       },
+      padding: { none: "", sm: "p-3", md: "p-4", lg: "p-6" },
     },
-    defaultVariants: { variant: "default" },
+    defaultVariants: { variant: "default", padding: "none" },
   },
 );
 
 export interface CardProps extends ComponentProps<"div">, VariantProps<typeof cardVariants> {
+  /** Self-padding: `none` (default; flush tables and lists), `sm` 12px, `md` 16px, `lg` 24px. Use instead of a `p-*` class. */
+  padding?: VariantProps<typeof cardVariants>["padding"];
   /** Stored business-brand preview fill and contrasting text; ordinary surfaces use theme tokens. */
   colors?: { background: string; foreground: string };
   /** Stored entity-identification edge. Width 2 or 3 uses the existing border scale. */
@@ -42,8 +47,9 @@ const brandClasses = "bg-(--card-brand-background) text-(--card-brand-foreground
  * border for cards that open something (wrap or contain the link/button).
  *
  * Compose with CardHeader/CardTitle/CardDescription/CardAction/CardContent/
- * CardFooter. The Card itself has no padding, so raw children (tables, lists,
- * `p-4` tiles) sit flush. The parts own the rhythm — 24px (`p-6`) outer edge,
+ * CardFooter. The Card itself has no padding, so raw children (tables, lists)
+ * sit flush; for a self-padded tile use `padding` (`sm` 12px, `md` 16px, `lg` 24px)
+ * instead of a `p-*` class. The parts own the rhythm — 24px (`p-6`) outer edge,
  * 16px between header and body: CardHeader `px-6 pt-6 pb-4`, CardContent
  * `px-6 pb-6`, CardFooter `px-6 pb-6`. Don't add `py-*`/`gap-*` on the Card
  * when using the parts (it double-pads); a Card with no CardHeader should give
@@ -51,12 +57,13 @@ const brandClasses = "bg-(--card-brand-background) text-(--card-brand-foreground
  * Don't nest cards, and don't use one just to add a border around a list
  * (use a plain bordered container).
  */
-export function Card({ className, variant, colors, accent, style, ...props }: CardProps) {
+export function Card({ className, variant, padding, colors, accent, style, ...props }: CardProps) {
   return (
     <div
       data-slot="card"
       data-variant={variant ?? "default"}
-      className={cn(cardVariants({ variant }), colors && brandClasses, accent && ["border-l-(--card-accent)", accent.width === 3 ? "border-l-3" : "border-l-2"], className)}
+      data-padding={padding ?? "none"}
+      className={cn(cardVariants({ variant, padding }), colors && brandClasses, accent && ["border-s-(--card-accent)", accent.width === 3 ? "border-s-3" : "border-s-2"], className)}
       style={{ ...brandStyle(colors, style), ...(accent ? { "--card-accent": accent.color } : {}) } as CSSProperties}
       {...props}
     />

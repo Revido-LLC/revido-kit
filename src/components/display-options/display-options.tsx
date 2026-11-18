@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ArrowDownUp, ArrowDownWideNarrow, ArrowUpNarrowWide, Eye, Layers, LayoutTemplate, RotateCcw, SlidersHorizontal } from "lucide-react";
 import type { ReactNode } from "react";
 import { ToggleButton } from "react-aria-components";
@@ -65,10 +66,13 @@ export interface DisplayOptionsProps {
   properties?: readonly DisplayChoice[];
   /** On/off view options, e.g. "Show archived". */
   toggles?: readonly DisplayChoice[];
+  /** Controlled value displayed by the display options; provide it when the application owns the current value. */
   value: DisplayValue;
+  /** Receive changes from the display options; use it to update controlled application state. */
   onChange: (next: DisplayValue) => void;
   /** The view's defaults: the button shows a dot when customised, and "Reset" returns here. */
   defaultValue: DisplayValue;
+  /** Accessible name for the display options; provide it when the control needs a clear label. */
   label?: string;
   className?: string;
 }
@@ -79,7 +83,7 @@ const NO_GROUPING = "__none";
 function SettingRow({ label, icon, children }: { label: string; icon: ReactNode; children: ReactNode }) {
   return (
     <div data-slot="display-setting" className="flex min-h-control items-center gap-3 px-3">
-      <span className="flex min-w-0 flex-1 items-center gap-2 text-body text-foreground-secondary [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-foreground-tertiary">
+      <span className="flex min-w-0 flex-1 items-center gap-2 text-body text-foreground-secondary [&_svg]:size-(--size-step-4) [&_svg]:shrink-0 [&_svg]:text-foreground-tertiary">
         {icon}
         <span className="truncate">{label}</span>
       </span>
@@ -99,7 +103,7 @@ function SwitchRow({ label, leading, isSelected, onChange }: { label: string; le
   </Switch>;
 }
 
-const SETTING_SELECT = "w-36";
+const SETTING_SELECT = "w-(--size-step-36)";
 
 /**
  * Everything about how a list looks, in one compact panel (Linear's Display):
@@ -112,10 +116,15 @@ const SETTING_SELECT = "w-36";
  *
  * Controlled — persist `value` per view (URL / cookie / user settings). Pass it
  * as the `ViewToolbar` `display` slot, right next to `FilterButton` (filtering).
+ *
+ * Localize Kit-owned accessible names, actions and announcements with
+ * `KitProvider messages` (or nested `KitProvider messages`). Existing
+ * label/empty-state props still take precedence. The complete catalog is in
+ * `@revido-llc/kit/docs/localization.md`.
  */
 export function DisplayOptions({
   layouts,
-  layoutLabel = "Layout",
+  layoutLabel: layoutLabelMessageOverride,
   groupOptions,
   groupingRequired = false,
   orderings,
@@ -125,9 +134,12 @@ export function DisplayOptions({
   value,
   onChange,
   defaultValue,
-  label = "Display",
+  label: labelMessageOverride,
   className,
 }: DisplayOptionsProps) {
+  const t = useKitMessages();
+  const layoutLabel = layoutLabelMessageOverride === undefined ? t("Layout") : layoutLabelMessageOverride;
+  const label = labelMessageOverride === undefined ? t("Display") : labelMessageOverride;
   const isCustom = !sameView(normalize(value), normalize(defaultValue));
   const hasGrouping = Boolean(groupOptions && groupOptions.length > 0);
   const orderField = orderings?.find((o) => o.id === value.ordering?.field) ?? orderings?.[0];
@@ -153,13 +165,13 @@ export function DisplayOptions({
         variant="outline"
         size="sm"
         data-active={isCustom || undefined}
-        aria-label={isCustom ? `${label}, customised` : label}
+        aria-label={isCustom ? t("{label}, customised", { label }) : label}
         className={cn(viewControlClass(isCustom), className)}
       >
         <SlidersHorizontal /> <span className="max-sm:sr-only">{label}</span>
-        {isCustom ? <span aria-hidden className="size-1.5 rounded-pill bg-primary" /> : null}
+        {isCustom ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary" /> : null}
       </Button>
-      <Popover aria-label="Display options" className="w-80 max-w-[95vw] p-0">
+      <Popover aria-label={t("Display options")} size="md" className="p-0">
         <div className="flex flex-col divide-y divide-border-subtle">
           {hasSettings ? (
             <div data-slot="display-settings" className="py-1.5">
@@ -176,9 +188,9 @@ export function DisplayOptions({
                 </SettingRow>
               ) : null}
               {hasGrouping ? (
-                <SettingRow label="Grouping" icon={<Layers />}>
+                <SettingRow label={t("Grouping")} icon={<Layers />}>
                   <Select
-                    aria-label="Grouping"
+                    aria-label={t("Grouping")}
                     size="compact"
                     className={SETTING_SELECT}
                     selectedKey={value.groupBy ?? NO_GROUPING}
@@ -186,18 +198,18 @@ export function DisplayOptions({
                       onChange({ ...value, groupBy: key === NO_GROUPING || key === null ? undefined : String(key) })
                     }
                     items={[
-                      ...(groupingRequired ? [] : [{ id: NO_GROUPING, label: "No grouping" }]),
+                      ...(groupingRequired ? [] : [{ id: NO_GROUPING, label: t("No grouping") }]),
                       ...groupOptions!,
                     ]}
                   />
                 </SettingRow>
               ) : null}
               {orderField ? (
-                <SettingRow label="Ordering" icon={<ArrowDownUp />}>
+                <SettingRow label={t("Ordering")} icon={<ArrowDownUp />}>
                   <Select
-                    aria-label="Ordering"
+                    aria-label={t("Ordering")}
                     size="compact"
-                    className={orderField.directional === false ? SETTING_SELECT : "w-28"}
+                    className={orderField.directional === false ? SETTING_SELECT : "w-(--size-step-28)"}
                     selectedKey={orderField.id}
                     onSelectionChange={(key) =>
                       key === null ? undefined : onChange({ ...value, ordering: { field: String(key), direction } })
@@ -205,11 +217,11 @@ export function DisplayOptions({
                     items={[...orderings!]}
                   />
                   {orderField.directional === false ? null : (
-                    <Tooltip content={direction === "asc" ? "Ascending — click for descending" : "Descending — click for ascending"}>
+                    <Tooltip content={direction === "asc" ? t("Ascending — click for descending") : t("Descending — click for ascending")}>
                       <Button
                         variant="outline"
                         size="icon-sm"
-                        aria-label={direction === "asc" ? "Ascending" : "Descending"}
+                        aria-label={direction === "asc" ? t("Ascending") : t("Descending")}
                         onPress={() =>
                           onChange({ ...value, ordering: { field: orderField.id, direction: direction === "asc" ? "desc" : "asc" } })
                         }
@@ -239,7 +251,7 @@ export function DisplayOptions({
               {hasGrouping && value.groupBy ? (
                 <SwitchRow
                   leading={{ kind: "icon", icon: <Eye /> }}
-                  label="Show empty groups"
+                  label={t("Show empty groups")}
                   isSelected={Boolean(value.showEmptyGroups)}
                   onChange={(on) => onChange({ ...value, showEmptyGroups: on })}
                 />
@@ -261,7 +273,7 @@ export function DisplayOptions({
           ) : null}
           {properties.length > 0 ? (
             <div data-slot="display-properties" className="flex flex-col gap-2 p-3">
-              <span className="text-xs font-medium text-foreground-tertiary">Display properties</span>
+              <span className="text-xs font-medium text-foreground-tertiary">{t("Display properties")}</span>
               <div className="flex flex-wrap gap-1.5">
                 {properties.map((p) => (
                   <ToggleButton
@@ -269,7 +281,7 @@ export function DisplayOptions({
                     isSelected={value.properties.includes(p.id)}
                     onChange={() => toggleProperty(p.id)}
                     className={cn(
-                      "inline-flex h-6 cursor-pointer items-center gap-1 rounded-pill border border-border px-2.5 text-xs text-foreground-secondary outline-none",
+                      "inline-flex h-(--size-step-6) cursor-pointer items-center gap-1 rounded-pill border border-border px-2.5 text-xs text-foreground-secondary outline-none",
                       "transition-[background-color,border-color,color] duration-(--duration-fast) ease-standard",
                       "hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
                       "selected:border-primary/30 selected:bg-primary-subtle selected:text-primary-text",
@@ -284,8 +296,7 @@ export function DisplayOptions({
           {isCustom ? (
             <div data-slot="display-footer" className="flex justify-end px-2 py-1.5">
               <Button variant="ghost" size="xs" onPress={() => onChange(defaultValue)}>
-                <RotateCcw /> Reset to default
-              </Button>
+                <RotateCcw /> {t("Reset to default")}</Button>
             </div>
           ) : null}
         </div>

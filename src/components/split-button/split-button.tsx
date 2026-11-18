@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { Check, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { Button as AriaButton, Link as AriaLink, type Key } from "react-aria-components";
@@ -72,12 +73,12 @@ export function SplitButton({
   rel,
   children,
   onAction,
-  menuLabel = "More options",
+  menuLabel: menuLabelMessageOverride,
   variant = "primary",
   size = "md",
   isPending = false,
-  successLabel = "Done",
-  errorMessage = "Unable to complete the action. Try again.",
+  successLabel: successLabelMessageOverride,
+  errorMessage: errorMessageMessageOverride,
   isDisabled = false,
   menuDisabled = false,
   className,
@@ -85,6 +86,10 @@ export function SplitButton({
   ref,
   ...props
 }: SplitButtonProps) {
+  const t = useKitMessages();
+  const menuLabel = menuLabelMessageOverride === undefined ? t("More options") : menuLabelMessageOverride;
+  const successLabel = successLabelMessageOverride === undefined ? t("Done") : successLabelMessageOverride;
+  const errorMessage = errorMessageMessageOverride === undefined ? t("Unable to complete the action. Try again.") : errorMessageMessageOverride;
   const [status, setStatus] = useState<"idle" | "pending" | "success" | "error">("idle");
   const [menuOpen, setMenuOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -93,7 +98,7 @@ export function SplitButton({
   const mounted = useRef(true);
   const pending = isPending || status === "pending";
   const succeeded = status === "success" && !pending;
-  const completionLabel = successLabel || "Done";
+  const completionLabel = successLabel || t("Done");
 
   useEffect(() => {
     mounted.current = true;
@@ -128,7 +133,10 @@ export function SplitButton({
 
   const content = (
     <>
-      {href && pending ? <Spinner size="sm" label="" className="absolute" /> : null}
+      {href && pending ? <Spinner size="sm" label="" className={
+        // position-exception: pending spinner overlays the reserved label
+        "absolute"
+      } /> : null}
       {/* Both labels stay in the same grid cell, reserving width through all feedback states. */}
       <span className="grid items-center">
         <span
@@ -155,7 +163,7 @@ export function SplitButton({
     "aria-label": succeeded ? completionLabel : label,
     "aria-busy": pending || undefined,
     onPress: () => void runAction(onPress),
-    className: cn(buttonVariants({ variant, size }), "h-full rounded-r-none border-0"),
+    className: cn(buttonVariants({ variant, size }), "h-full rounded-e-none border-0"),
   };
 
   return (
@@ -165,7 +173,7 @@ export function SplitButton({
       data-variant={variant}
       data-size={size}
       role="group"
-      aria-label={`${label} actions`}
+      aria-label={t("{label} actions", { label })}
       {...props}
       className={cn(buttonVariants({ variant, size }), "gap-0 p-0", className)}
       onKeyDownCapture={(event) => {
@@ -195,7 +203,7 @@ export function SplitButton({
           aria-label={menuLabel}
           aria-haspopup="menu"
           isDisabled={isDisabled || menuDisabled}
-          className={cn(buttonVariants({ variant, size: ICON_SIZES[size] }), "h-full rounded-l-none border-0 border-l", DIVIDERS[variant])}
+          className={cn(buttonVariants({ variant, size: ICON_SIZES[size] }), "h-full rounded-s-none border-0 border-s", DIVIDERS[variant])}
         >
           <ChevronDown aria-hidden />
         </AriaButton>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
+
 import { useRef, useState, type ReactNode } from "react";
 import { Focusable, ProgressBar } from "react-aria-components";
 import { useFocusRing } from "react-aria";
@@ -11,11 +13,13 @@ export interface ProgressPillProps {
   value: number;
   /** Accessible name. @default "Progress" */
   label?: string;
+  /** Supporting detail shown by progress pill; provide it when the main value needs clarification. */
   detail?: ReactNode;
   /** Visible and accessible completion text, e.g. "11% of items". */
   valueText?: string;
   /** Reveal detail or descriptive valueText on hover/focus. Defaults on for detail or text longer than the percentage. */
   tooltip?: boolean;
+  /** Semantic colour treatment for the progress pill; choose it to convey status or action intent. */
   tone?: "primary" | "success" | "warning";
   /** Bordered bar chip, or a chip-less ghost track inside a rail value. @default "outline" */
   variant?: "outline" | "ghost";
@@ -29,7 +33,9 @@ const FILLS = { primary: "bg-primary", success: "bg-success", warning: "bg-warni
  * Optional detail appears in a tooltip on hover or focus. Use for known
  * completion; omit when there is no scope, and use Spinner for pending actions.
  */
-export function ProgressPill({ value, label = "Progress", detail, valueText: customValueText, tooltip, tone = "primary", variant = "outline", className }: ProgressPillProps) {
+export function ProgressPill({ value, label: labelMessageOverride, detail, valueText: customValueText, tooltip, tone = "primary", variant = "outline", className }: ProgressPillProps) {
+  const t = useKitMessages();
+  const label = labelMessageOverride === undefined ? t("Progress") : labelMessageOverride;
   const { focusProps, isFocusVisible } = useFocusRing();
   const [isOpen, setOpen] = useState(false);
   const focused = useRef(false);
@@ -61,15 +67,15 @@ export function ProgressPill({ value, label = "Progress", detail, valueText: cus
         />
       ) : undefined}
       className={cn(
-        "inline-flex h-control-compact shrink-0 items-center gap-2 rounded-pill px-2 text-xs leading-4 tabular-nums text-foreground-secondary outline-none",
+        "inline-flex shrink-0 items-center gap-2 rounded-pill px-2 text-xs leading-4 tabular-nums text-foreground-secondary outline-none",
         "hover:bg-background-hover focus-visible:ring-3 focus-visible:ring-ring/35",
-        variant === "outline" ? "border border-input hover:border-border-strong" : "bg-transparent",
+        variant === "outline" ? "border border-input py-1.25 hover:border-border-strong" : "bg-transparent py-1.5",
         className,
       )}
     >
       {({ percentage, valueText }) => (
         <>
-          <span aria-hidden data-slot="progress-pill-track" className={cn("h-1 overflow-hidden rounded-pill bg-background-active", variant === "ghost" ? "w-8" : "w-16")}>
+          <span aria-hidden data-slot="progress-pill-track" className={cn("h-(--size-step-1) overflow-hidden rounded-pill bg-background-active", variant === "ghost" ? "w-(--size-step-8)" : "w-(--size-step-16)")}>
             <span data-slot="progress-pill-fill" className={cn("block h-full rounded-pill", FILLS[tone])} style={{ width: `${percentage ?? 0}%` }} />
           </span>
           <span aria-hidden data-slot="progress-pill-value">{customValueText ?? valueText}</span>

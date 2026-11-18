@@ -15,6 +15,7 @@ export const { meta, examples } = defineExamples(
       </span>
     ),
     component: "Spinner",
+    keyboard: ["The loading indicator adds no focus stop or keyboard action."],
     category: "feedback",
     status: "stable",
     description: "Indeterminate activity indicator for buttons and tiny inline waits.",

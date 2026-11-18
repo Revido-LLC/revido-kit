@@ -5,11 +5,22 @@ import { describe, expect, it } from "vitest";
 // Types a consumer needs to type its own data for the components added in this release. A type that is
 // exported from a component file but not from the package root cannot be imported by apps.
 const RELEASE_TYPES = [
+  "HoverCardProps", "RecordRowProps", "RecordCardProps", "RecordPreviewProps", "RecordListProps", "RecordPeekProps", "RecordProviderProps", "RecordContextValue", "RecordHistory", "RecordSummary", "RecordRef", "RecordResult", "RecordDetail", "RecordDetailResult", "RecordSectionData", "RecordType",
   "AmountFormat", "AmountFormatOptions", "AmountProps", "AmountTone",
   "BreakdownLine", "BreakdownOperator", "BreakdownOperatorLabels", "BreakdownProps",
   "DataTableAlign", "DataTableFooterCell",
   "MeterMark", "MeterProps", "MeterSegment", "MeterTone",
+  "ContextMeterProps", "ModelOption", "ModelPickerProps",
   "TimelineEvent",
+  "ConversationProps", "ConversationOutlineItem", "ConversationOutlineProps", "ConversationOutlineControlProps", "ConversationEmptyProps", "ConversationSuggestion",
+  "MessageProps", "MessageMarkProps", "MessageStatus", "MessageCopyButtonProps", "MessageEditButtonProps", "MessageGroupProps", "ConversationTurnMessage", "ConversationTurnGroup",
+  "AttachmentItem", "AttachmentCardProps", "AttachmentChipProps", "AttachmentListProps", "AttachmentPreviewContent", "AttachmentPreviewProps",
+  "TypingIndicatorProps", "WorkStep", "WorkStepsProps",
+  "ProseProps", "InlineRichTextProps", "InlineRichTextToken",
+  "ChatMessage", "ChatSenderGroup", "ChatDaySection", "GroupChatMessagesOptions",
+  "ChatThreadProps", "ChatBubbleProps", "ChatBubblePosition", "ChatDeliveryStatus",
+  "ChatMessageAction", "ChatMessageActionsProps", "ChatReactionPickerProps", "ChatReplyPreviewProps", "ChatEmoji",
+  "ChatQuote", "ChatReaction", "ChatAttachment", "ChatMessageGroupProps", "ChatComposerShellProps",
 ];
 
 describe("package root types", () => {

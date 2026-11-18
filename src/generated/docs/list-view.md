@@ -34,8 +34,8 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` (required) | `ReactNode \| ((item: T) => ReactNode)` |  |  |
-| `className` | `string` |  |  |
+| `children` (required) | `ReactNode \| ((item: T) => ReactNode)` |  | Content rendered inside the list view; provide it when composing its body or slots. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `density` | `"default" \| "compact"` | `"default"` | Dense 36px rows (default) matching DESIGN.md list density. |
 | `autoFocus` | `boolean \| FocusStrategy` |  | Whether to auto focus the gridlist or an option. |
 | `defaultSelectedKeys` | `"all" \| Iterable<Key>` |  | The initial selected keys in the collection (uncontrolled). |
@@ -60,7 +60,17 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 
 ## Examples
 
+### Icon beside first line
+
+A two-line row keeps its leading icon beside the title.
+
+```tsx
+<ListView aria-label="Projects"><ListRow id="mobile" title="Mobile app" subtitle="Acme · In progress" leading={{ kind: "icon", icon: "folder-kanban" }} /></ListView>
+```
+
 ### With property slots
+
+Shows with property slots with ListView. Use it for issue / task / lead lists with inline status and assignee.
 
 ```tsx
 <ListView aria-label="Tasks" items={tasks} selectionMode="single">
@@ -75,6 +85,8 @@ Use for issues, tasks and leads. Data-heavy admin tables should use
 ```
 
 ### Grouped
+
+Shows grouped with ListView. Use it for issue / task / lead lists with inline status and assignee.
 
 ```tsx
 <ListRowGroup label="In progress" count={3} />
@@ -98,9 +110,9 @@ Static component anatomy; bind events in the consuming app.
 
 ## Related
 
-- ListRow (not in the Kit yet)
+- [ListRow](/design/components/list-row.md)
 - [DataTable](/design/components/data-table.md)
-- StatusLabel (not in the Kit yet)
+- [StatusLabel](/design/components/status-label.md)
 - [Badge](/design/components/badge.md)
 - [Peek](/design/components/peek.md)
 
@@ -119,7 +131,8 @@ Static component anatomy; bind events in the consuming app.
   "type": "object",
   "properties": {
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "children": {
       "anyOf": [
@@ -129,7 +142,8 @@ Static component anatomy; bind events in the consuming app.
         {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
-      ]
+      ],
+      "description": "Content rendered inside the list view; provide it when composing its body or slots."
     },
     "density": {
       "type": "string",
@@ -204,6 +218,7 @@ Static component anatomy; bind events in the consuming app.
 
 ## Candidates
 
+- `list-view/icon-beside-first-line` — A two-line row keeps its leading icon beside the title.
 - `list-view/literal-anatomy` — Static component anatomy; bind events in the consuming app.
 
 ## Unsupported props

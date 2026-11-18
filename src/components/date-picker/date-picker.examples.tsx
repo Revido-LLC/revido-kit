@@ -73,6 +73,7 @@ const value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : 
     },
     {
       name: "Range",
+      description: "Shows range with DatePicker. Use it for dates in forms and filters (due date, invoice date).",
       render: () => (
         <DateRangePicker
           label="Reporting period"
@@ -83,6 +84,7 @@ const value: CalendarDateTime | null = localValue ? parseDateTime(localValue) : 
     },
     {
       name: "Compact and invalid",
+      description: "Shows compact and invalid with DatePicker. Use it for dates in forms and filters (due date, invoice date).",
       render: () => (
         <ExampleMatrix label="DatePicker states" rows={["Compact", "Invalid"] as const} columns={["Date"] as const}
           renderCell={(state) => state === "Compact" ? <DatePicker aria-label="Start" size="compact" /> : <DatePicker label="Deadline" isInvalid errorMessage="Pick a date after the start." />} />

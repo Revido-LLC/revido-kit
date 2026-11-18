@@ -39,7 +39,7 @@ describe("RadioGroup", () => {
           className="gap-2"
         >
           <div>
-            <RadioGroupItem value="create" id="dest-create" className="mt-0.5" />
+            <div className="flex h-[1lh] items-center"><RadioGroupItem value="create" id="dest-create" /></div>
             <label htmlFor="dest-create">Create new project</label>
           </div>
           <div>

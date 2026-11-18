@@ -42,7 +42,7 @@ describe("EmptyState", () => {
     expect(container.querySelector("[data-slot=empty-state]")?.getAttribute("data-density")).toBe("compact");
     expect(container.querySelector("[data-slot=empty-state]")).toHaveClass("flex-col", "items-center", "text-center", "py-4");
     expect(container.querySelector("[data-slot=empty-state]")).not.toHaveClass("flex-row", "py-16");
-    expect(container.querySelector("svg")?.parentElement).toHaveClass("size-9");
+    expect(container.querySelector("svg")?.parentElement).toHaveClass("size-(--size-step-9)");
   });
 
   it("renders inline emptiness as a muted line without the icon tile", () => {

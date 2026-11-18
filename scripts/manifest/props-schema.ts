@@ -1,6 +1,7 @@
 import ts from "typescript";
 import type { JSONSchema7, ManifestComponent } from "../../src/manifest/types";
 import { blockedPropReason } from "../../src/manifest/prop-policy";
+import { classNameDescription } from "../class-name-doc";
 import { literalKey, memberComparator, sortPropsBySource, sourceDeclarations, typeComparator, type MemberComparator } from "./source-order";
 
 export interface PropsSchemaResult {
@@ -148,7 +149,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
     if (isNode(value) || value.symbol?.name === "ReactPortal") return { "x-kit": "node" };
     if (["Ref", "RefObject", "RefCallback"].includes(value.aliasSymbol?.name ?? value.symbol?.name ?? "")) return fail(path, "React refs point to mounted objects; wire them in the app.");
     if (["Set", "Map", "ReadonlySet", "ReadonlyMap", "Iterable", "IterableIterator", "Iterator", "IteratorObject"].includes(value.symbol?.name ?? "")) return fail(path, `${value.symbol!.name} is a runtime collection; supply a JSON array or object binding.`);
-    if (value.symbol?.name === "CSSProperties") return fail(path, "CSSProperties requires app styling; use Kit token className for composed elements.");
+    if (value.symbol?.name === "CSSProperties") return fail(path, "CSSProperties requires app styling; use the component's props; keep className for placement.");
     if (value.flags & ts.TypeFlags.TypeParameter) {
       const constraint = checker.getBaseConstraintOfType(value);
       if (constraint && (constraint.isUnion() ? constraint.types : [constraint]).every((part) => part.flags & (ts.TypeFlags.StringLike | ts.TypeFlags.NumberLike | ts.TypeFlags.BooleanLike | ts.TypeFlags.Null))) return convert(constraint, path, ancestors);
@@ -314,6 +315,10 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
         const payload = eventPayload(callable, prop.name);
         result.events.push({ name: prop.name, payload });
         schema = { "x-kit": "event" };
+      } else if (symbol.name === "KitProvider" && prop.name === "messages") {
+        // The runtime catalog also accepts formatter functions. The portable
+        // manifest deliberately exposes only literal string translations.
+        schema = { type: "object", additionalProperties: { type: "string" } };
       } else {
         schema = underProp(prop, () => convert(value, prop.name));
         const nodeSlot = (entry: JSONSchema7): boolean => entry["x-kit"] === "node" || !!(entry.items && nodeSlot(entry.items)) || !!entry.anyOf?.some(nodeSlot) || !!entry.oneOf?.some(nodeSlot);
@@ -327,7 +332,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
         schema = { "x-kit": "event" };
       }
     }
-    const description = own(prop) || defaults.has(prop.name) ? doc(prop) : "";
+    const description = prop.name === "className" ? classNameDescription(doc(prop), own(prop)) : own(prop) || defaults.has(prop.name) ? doc(prop) : "";
     if (description) schema.description = description;
     if (defaults.has(prop.name)) schema.default = defaults.get(prop.name);
     const defaultTag = prop.getJsDocTags(checker).find((tag) => tag.name === "default");
@@ -369,7 +374,7 @@ export function propsToJsonSchema(program: ts.Program, componentExport: ts.Symbo
           visited = 0;
           try { properties[prop.name] = underProp(prop, () => convert(propType(prop), prop.name)); }
           catch { properties[prop.name] = fail(prop.name, EXPANSION_LIMIT_REASON); }
-          const description = own(prop) || defaults.has(prop.name) ? doc(prop) : "";
+          const description = prop.name === "className" ? classNameDescription(doc(prop), own(prop)) : own(prop) || defaults.has(prop.name) ? doc(prop) : "";
           if (description) properties[prop.name]!.description = description;
           if (defaults.has(prop.name)) properties[prop.name]!.default = defaults.get(prop.name);
         }

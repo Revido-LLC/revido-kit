@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../providers/kit-messages";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { PropertySelect, type PropertySelectProps } from "../components/property/property-select";
 import { PropertyNumber, type PropertyNumberProps } from "../components/property/property-number";
@@ -43,6 +44,7 @@ function navigationFailure(navigation: RecordDrawerProps["navigation"], directio
 
 /** Optional agent adapter for PropertySelect. Validates available, enabled options before proposing or applying a change. */
 export function AgentPropertySelect(props: PropertySelectProps & AgentProposalTargetProps) {
+  const t = useKitMessages();
   const { instanceId, target, version, reviewer, onProposalDecision, ...control } = props;
   const proposals = useAgentProposals({ instanceId, target, version, reviewer, onProposalDecision });
   const controlRef = useCurrentProps(control);
@@ -53,13 +55,13 @@ export function AgentPropertySelect(props: PropertySelectProps & AgentProposalTa
       if (failure) return { status: "rejected", reason: failure };
       const options = control.options.flatMap((option) => "options" in option ? option.options : [option]);
       const ids = Array.isArray(value) ? value : value === null ? [] : [value];
-      const label = ids.map((id) => options.find((option) => String(option.id) === id)!.label).join(", ") || control.noneLabel || "None";
+      const label = ids.map((id) => options.find((option) => String(option.id) === id)!.label).join(", ") || control.noneLabel || t("None");
       return proposals.handle(context, async () => {
         const current = controlRef.current;
         const failure = selectFailure(current, value);
         if (failure) return { status: "rejected", reason: failure };
         await (current.onChange as (value: string | string[] | null) => void)(value);
-      }, `set ${control.label.toLowerCase()} to ${label}`, label);
+      }, t("set {label} to {value}", { label: control.label.toLowerCase(), value: label }), label);
     },
   } });
   return <div data-slot="agent-property-select" className="min-w-0 space-y-1"><PropertySelect {...control} />{proposals.propertyProposal}</div>;
@@ -67,6 +69,7 @@ export function AgentPropertySelect(props: PropertySelectProps & AgentProposalTa
 
 /** Optional agent adapter for bounded, localized numeric properties. The application owns persistence. */
 export function AgentPropertyNumber(props: PropertyNumberProps & AgentProposalTargetProps) {
+  const t = useKitMessages();
   const { instanceId, target, version, reviewer, onProposalDecision, ...control } = props;
   const proposals = useAgentProposals({ instanceId, target, version, reviewer, onProposalDecision });
   const controlRef = useCurrentProps(control);
@@ -80,7 +83,7 @@ export function AgentPropertyNumber(props: PropertyNumberProps & AgentProposalTa
         const failure = numberFailure(current, value);
         if (failure) return { status: "rejected", reason: failure };
         await current.onChange(value);
-      }, `set ${control.label.toLowerCase()} to ${value ?? "None"}`, value ?? "None");
+      }, t("set {label} to {value}", { label: control.label.toLowerCase(), value: value ?? t("None") }), value ?? t("None"));
     },
   } });
   return <div data-slot="agent-property-number" className="min-w-0 space-y-1"><PropertyNumber {...control} />{proposals.propertyProposal}</div>;
@@ -88,6 +91,7 @@ export function AgentPropertyNumber(props: PropertyNumberProps & AgentProposalTa
 
 /** Optional agent adapter for record comments. The app authorizes the audience and persists the plain-text body. */
 export function AgentRecordCommentStream(props: RecordCommentStreamProps & AgentProposalTargetProps & { onAdd: (body: string, command: AgentCommand) => Promise<void> | void }) {
+  const t = useKitMessages();
   const { instanceId, target, version, reviewer, onProposalDecision, onAdd, ...stream } = props;
   const proposals = useAgentProposals({ instanceId, target, version, reviewer, onProposalDecision });
   const onAddRef = useCurrentProps(onAdd);
@@ -95,7 +99,7 @@ export function AgentRecordCommentStream(props: RecordCommentStreamProps & Agent
     "comments.add": async (args, context) => {
       const body = (args as { body: string }).body;
       if (!body.trim()) return { status: "rejected", reason: "empty-comment" };
-      return proposals.handle(context, async () => { await onAddRef.current(body, context.command); }, `add a comment: ${body}`);
+      return proposals.handle(context, async () => { await onAddRef.current(body, context.command); }, t("add a comment: {body}", { body }));
     },
   } });
   return <div data-slot="agent-record-comments" className="space-y-3">{proposals.recordProposal}<RecordCommentStream {...stream} /></div>;
@@ -103,6 +107,7 @@ export function AgentRecordCommentStream(props: RecordCommentStreamProps & Agent
 
 /** Optional agent adapter for Tabs. allowedKeys lists selectable keys; disabledKeys remain unavailable to commands. */
 export function AgentTabs(props: TabsProps & AgentTargetProps & Partial<Pick<AgentProposalTargetProps, "reviewer" | "onProposalDecision">> & { allowedKeys: readonly (string | number)[] }) {
+  const t = useKitMessages();
   const { instanceId, target, version, reviewer, onProposalDecision, allowedKeys, ...tabs } = props;
   const [localKey, setLocalKey] = useState(tabs.defaultSelectedKey);
   const proposals = useAgentProposals({ instanceId, target, version, reviewer, onProposalDecision });
@@ -121,7 +126,7 @@ export function AgentTabs(props: TabsProps & AgentTargetProps & Partial<Pick<Age
         const failure = tabFailure(tabsRef.current, key);
         if (failure) return { status: "rejected", reason: failure };
         select(key);
-      }, `select the ${key} tab`);
+      }, t("select the {key} tab", { key }));
     },
   } });
   return <div data-slot="agent-tabs" className="min-w-0 space-y-3">{proposals.recordProposal}<Tabs {...tabs} selectedKey={tabs.selectedKey ?? localKey} onSelectionChange={select} /></div>;
@@ -129,6 +134,7 @@ export function AgentTabs(props: TabsProps & AgentTargetProps & Partial<Pick<Age
 
 /** Optional agent adapter for collapsible sections. Explicit expanded values are safe to retry. */
 export function AgentDisclosure(props: DisclosureProps & AgentTargetProps & Partial<Pick<AgentProposalTargetProps, "reviewer" | "onProposalDecision">>) {
+  const t = useKitMessages();
   const { instanceId, target, version, reviewer, onProposalDecision, ...disclosure } = props;
   const [localExpanded, setLocalExpanded] = useState(disclosure.defaultExpanded ?? true);
   const expanded = disclosure.isExpanded ?? localExpanded;
@@ -142,7 +148,7 @@ export function AgentDisclosure(props: DisclosureProps & AgentTargetProps & Part
   useAgentTarget("Disclosure", instanceId, { target, version, actions: {
     "disclosure.toggle": (args, context) => {
       const next = (args as { expanded?: boolean }).expanded ?? !expanded;
-      return proposals.handle(context, () => { change(next); }, `${next ? "expand" : "collapse"} this section`);
+      return proposals.handle(context, () => { change(next); }, next ? t("expand this section") : t("collapse this section"));
     },
   } });
   return <div data-slot="agent-disclosure" className="min-w-0 space-y-3">{proposals.recordProposal}<Disclosure {...disclosure} isExpanded={expanded} onExpandedChange={change} /></div>;
@@ -171,6 +177,7 @@ function DrawerNavigationProposal({ children }: { children: ReactNode }) {
 
 /** Optional agent adapter for record peeks. All agent close/navigation requests use the record's pending-edit guard. */
 export function AgentRecordDrawer(props: RecordDrawerProps & AgentTargetProps & Partial<Pick<AgentProposalTargetProps, "reviewer" | "onProposalDecision">>) {
+  const t = useKitMessages();
   const { instanceId, target, version, reviewer, onProposalDecision, ...drawer } = props;
   const guardRef = useRef<LeaveGuard | null>(null);
   const proposals = useAgentProposals({ instanceId, target, version, reviewer, onProposalDecision });
@@ -190,8 +197,8 @@ export function AgentRecordDrawer(props: RecordDrawerProps & AgentTargetProps & 
     return left ? { status: "applied" } : { status: "rejected", reason: "pending-edits" };
   }
   useAgentTarget("RecordDrawer", instanceId, { target, version, actions: {
-    "recordDrawer.open": (_args, context) => proposals.handle(context, () => { drawerRef.current.onOpenChange(true); }, "open this record"),
-    "recordDrawer.close": (_args, context) => proposals.handle(context, () => leave(() => drawerRef.current.onOpenChange(false), context.signal), "close this record"),
+    "recordDrawer.open": (_args, context) => proposals.handle(context, () => { drawerRef.current.onOpenChange(true); }, t("open this record")),
+    "recordDrawer.close": (_args, context) => proposals.handle(context, () => leave(() => drawerRef.current.onOpenChange(false), context.signal), t("close this record")),
     "recordDrawer.navigate": (args, context) => {
       const direction = (args as { direction: "previous" | "next" }).direction;
       const failure = navigationFailure(drawerRef.current.navigation, direction);
@@ -201,7 +208,7 @@ export function AgentRecordDrawer(props: RecordDrawerProps & AgentTargetProps & 
         const failure = navigationFailure(navigation, direction);
         if (failure || !navigation) return { status: "rejected", reason: failure ?? "navigation-boundary" };
         (direction === "previous" ? navigation.onPrevious : navigation.onNext)();
-      }, context.signal), `navigate to the ${direction} record`);
+      }, context.signal), direction === "previous" ? t("navigate to the previous record") : t("navigate to the next record"));
     },
   } });
   return <>{!drawer.isOpen ? proposals.recordProposal : null}<RecordDrawer {...drawer} banner={<>{drawer.banner}<DrawerNavigationProposal>{proposals.recordProposal}</DrawerNavigationProposal></>}><DrawerGuard guardRef={guardRef} />{drawer.children}</RecordDrawer></>;

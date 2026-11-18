@@ -52,7 +52,7 @@ describe("ReferenceSearch", () => {
     expect(publish).not.toHaveBeenCalled();
     search.cancel();
   });
-  it("handles a failing source as empty without hiding successful source results", async () => {
+  it("reports a failing source separately without hiding successful source results", async () => {
     vi.useFakeTimers();
     const search = new ReferenceSearch();
     const publish = vi.fn();
@@ -60,12 +60,50 @@ describe("ReferenceSearch", () => {
     await vi.advanceTimersByTimeAsync(150);
     expect(publish).toHaveBeenLastCalledWith([
       expect.objectContaining({ id: "user", items: [expect.objectContaining({ label: "Ana" })] }),
-      expect.objectContaining({ id: "doc", loading: false, items: [] }),
+      expect.objectContaining({ id: "doc", loading: false, error: true, items: [] }),
     ]);
     search.cancel();
   });
 });
 describe("findReferenceMatch", () => {
+  const triggerSources: ReferenceSource[] = [
+    { id: "deal", label: "Deals", search: async () => [] },
+    { id: "agent", label: "Agents", trigger: "$", search: async () => [] },
+    { id: "skill", label: "Skills", trigger: "/", search: async () => [] },
+  ];
+  const menus = { "@": { label: "People and records", filters: [{ id: "deals", label: "Deals", sourceIds: ["deal"], typeWords: ["deal", "deals"] }] } };
+  function match(text: string) {
+    const editor = new Editor({ extensions: [EditorStarterKit] });
+    editor.commands.insertContent(text);
+    const result = findReferenceMatch(editor.state, triggerSources, menus);
+    editor.destroy();
+    return result;
+  }
+  it.each([
+    ["$", "$", ""], ["$dev", "$", "dev"], ["/", "/", ""], ["/esti", "/", "esti"],
+    ["@deal acme", "@", "deal acme"], ["@deal ", "@", "deal "], ["@deals ACME", "@", "deals ACME"],
+  ])("matches typed word starts and one type-word space: %s", (input, trigger, query) => {
+    expect(match(input)).toMatchObject({ trigger, query });
+  });
+  it.each(["budget $20", "$1.5k", "US$20", "($dev", "price$", "/dash/admin", "/docs/plans", "/v1.2", "/file.md", "and/or", "dash/admin", "1/2", "w/o", "/2026", "rod@revido.io", "@deal acme corp"])("rejects false trigger %s", (input) => {
+    expect(match(input)).toBeNull();
+  });
+  it("respects a source's canOpen rule", () => {
+    const editor = new Editor({ extensions: [EditorStarterKit] });
+    editor.commands.insertContent("$dev");
+    expect(findReferenceMatch(editor.state, [{ ...triggerSources[1]!, canOpen: () => false }])).toBeNull();
+    editor.destroy();
+  });
+  it("does not open inside inline code or a code block", () => {
+    const editor = new Editor({ extensions: [EditorStarterKit] });
+    editor.commands.setContent("<p><code>@ana</code></p>");
+    editor.commands.setTextSelection(5);
+    expect(findReferenceMatch(editor.state, triggerSources)).toBeNull();
+    editor.commands.setContent("<pre><code>/fib</code></pre>");
+    editor.commands.setTextSelection(5);
+    expect(findReferenceMatch(editor.state, triggerSources)).toBeNull();
+    editor.destroy();
+  });
   it("shares @ among default sources and confines dedicated triggers to their sources", () => {
     const editor = new Editor({ extensions: [EditorStarterKit] });
     editor.commands.insertContent("@an");

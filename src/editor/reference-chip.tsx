@@ -2,6 +2,7 @@
 
 import { isSafeRichUrl } from "./codec/schema";
 import { cn } from "../lib/cn";
+import { recordChipClassName } from "../components/records/record-chip-style";
 import type { ReferenceAttrs, ReferenceSource } from "./types";
 
 /** The same project-configurable chip appears in the composer and in read-only documents. */
@@ -15,8 +16,7 @@ export function ReferenceChip({ attrs, sources = [], editable = false, onNavigat
   const target = source?.href?.(attrs);
   const href = isSafeRichUrl(target) ? target : undefined;
   const className = cn(
-    "inline-flex items-center gap-1 rounded-control px-1 text-body align-baseline",
-    source ? "bg-primary-subtle text-primary-text" : "bg-muted text-foreground-secondary",
+    recordChipClassName,
     href && "cursor-pointer outline-none focus-visible:ring-3 focus-visible:ring-ring/35",
   );
   const content = source?.renderChip?.(attrs) ?? attrs.label;

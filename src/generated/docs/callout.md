@@ -14,6 +14,7 @@ when an explicit decision must interrupt the flow.
 ## When to use
 
 - Explain a recoverable issue or contextual status in a page or record drawer.
+- A one-line page notice with actions (impersonation, maintenance, read-only mode): layout="banner".
 - Explain completion requirements with Checklist items and actions; bind onDismiss when the message can be cleared.
 
 ## When not to use
@@ -34,25 +35,28 @@ when an explicit decision must interrupt the flow.
 | `actions` | `ReactNode` |  | Kit Buttons, ordered secondary first and primary last. |
 | `collapseLabel` | `string` | `"Hide details"` | Accessible name of the disclosure button while the details are shown (it collapses them). Pass a translation for non-English UIs. |
 | `collapsible` | `boolean` |  | Collapse long supporting content into a single header. |
-| `defaultExpanded` | `boolean` |  |  |
-| `density` | `"default" \| "compact"` |  |  |
-| `description` | `ReactNode` |  |  |
+| `defaultExpanded` | `boolean` |  | Initial uncontrolled expanded for the callout; use it when the application does not control subsequent changes. |
+| `density` | `"default" \| "compact"` |  | Row spacing for the callout; use compact in dense lists and default or comfortable where space allows. |
+| `description` | `ReactNode` |  | Supporting description below the callout title; provide it when the title needs context. |
 | `dismissLabel` | `string` | `"Dismiss message"` | Accessible name of the dismiss button. Pass a translation for non-English UIs. |
 | `expandLabel` | `string` | `"Show details"` | Accessible name of the disclosure button while the details are hidden (it expands them). Pass a translation for non-English UIs. |
 | `icon` | `LucideIcon` |  | Override the tone's glyph, or pass null for a quiet message. |
-| `isExpanded` | `boolean` |  |  |
-| `onDismiss` | `(() => void)` |  |  |
-| `onExpandedChange` | `((expanded: boolean) => void)` |  |  |
+| `isExpanded` | `boolean` |  | Controlled expanded for the callout; provide it when the application owns this state. |
+| `layout` | `CalloutLayout` | `"stack"` | `stack` (default): the title takes the free width and the details sit below the whole header. `banner`: one centred row for page-level notices: icon, title and summary together at the start, actions and the details/dismiss buttons grouped at the end, details aligned with the title. |
+| `onDismiss` | `(() => void)` |  | Handle dismiss from the callout; provide it when the application needs to respond to that interaction. |
+| `onExpandedChange` | `((expanded: boolean) => void)` |  | Receive expanded changes from the callout; use it to synchronize controlled state. |
 | `persistenceKey` | `string` |  | Viewer-scoped key supplied by the app; storage denial never blocks disclosure. |
 | `summary` | `ReactNode \| ((state: { isExpanded: boolean; setExpanded: (expanded: boolean) => void; }) => ReactNode)` |  | Header content beside the title: progress, compact chips, or other concise context. |
-| `title` | `ReactNode` |  |  |
-| `tone` | `CalloutTone` |  |  |
+| `title` | `ReactNode` |  | Visible title of the callout; provide it when the item needs a named heading. |
+| `tone` | `CalloutTone` |  | Semantic colour treatment for the callout; choose it to convey status or action intent. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Tones
+
+Compares the semantic tones of Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.
 
 ```tsx
 <Callout tone="warning" title="Requirements missing">Complete the handoff to continue.</Callout>
@@ -60,11 +64,15 @@ when an explicit decision must interrupt the flow.
 
 ### Without title · compact
 
+Shows without title · compact with Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.
+
 ```tsx
 <Callout tone="success" density="compact" description="Preview link saved." />
 ```
 
 ### Actions and dismiss
+
+Shows actions and dismiss with Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.
 
 ```tsx
 <Callout tone="info" title="Preview available" onDismiss={dismiss} actions={<Button href={previewUrl}>Open preview</Button>}>Review the latest changes.</Callout>
@@ -86,7 +94,17 @@ Actions, details toggle and dismiss stay in one group in reading order; below th
 <Callout tone="warning" density="compact" collapsible onDismiss={dismiss} title="Classify this report as a bug or new scope before it is assigned to the team" actions={<><Button variant="secondary" size="sm">Not now</Button><Button size="sm">Review</Button></>}>Bugs go to the repair queue.</Callout>
 ```
 
+### Banner layout
+
+A one-line page notice: icon, title and summary badge together at the start, actions and the details toggle grouped at the end, all vertically centred. Expanded details align with the title. In a narrow container the controls wrap below.
+
+```tsx
+<Callout layout="banner" tone="warning" density="compact" collapsible title="You are viewing the portal as Petra de Vries" summary={<Badge size="sm">View only</Badge>} description="Changes are blocked until you allow them." actions={<><Button variant="outline" size="sm">Allow changes</Button><Button size="sm">Back to customers</Button></>} />
+```
+
 ### Transition requirements · collapsed
+
+Shows the collapsed requirement summary for a transition. Use it when a compact callout should preserve access to the full checklist.
 
 ```tsx
 <Callout tone="warning" collapsible defaultExpanded={false} title="Ready for QA Review — 2 to go" summary={<ChecklistProgress {...getChecklistSummary(requirements)} />}>
@@ -95,6 +113,8 @@ Actions, details toggle and dismiss stay in one group in reading order; below th
 ```
 
 ### Transition requirements · expanded
+
+Shows the full requirements checklist for a transition. Use it when reviewers need to inspect each missing or completed item.
 
 ```tsx
 <Callout tone="warning" collapsible defaultExpanded={true} title="Ready for QA Review — 2 to go" summary={<ChecklistProgress {...getChecklistSummary(requirements)} />}>
@@ -157,7 +177,8 @@ Pass done and total counts from getChecklistSummary(items) to show readiness pro
         "success",
         "warning",
         "danger"
-      ]
+      ],
+      "description": "Semantic colour treatment for the callout; choose it to convey status or action intent."
     },
     "icon": {
       "anyOf": [
@@ -171,10 +192,12 @@ Pass done and total counts from getChecklistSummary(items) to show readiness pro
       "description": "Override the tone's glyph, or pass null for a quiet message."
     },
     "title": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Visible title of the callout; provide it when the item needs a named heading."
     },
     "description": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Supporting description below the callout title; provide it when the title needs context."
     },
     "actions": {
       "x-kit": "node",
@@ -200,10 +223,12 @@ Pass done and total counts from getChecklistSummary(items) to show readiness pro
       "default": "Hide details"
     },
     "defaultExpanded": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Initial uncontrolled expanded for the callout; use it when the application does not control subsequent changes."
     },
     "isExpanded": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Controlled expanded for the callout; provide it when the application owns this state."
     },
     "persistenceKey": {
       "type": "string",
@@ -225,13 +250,24 @@ Pass done and total counts from getChecklistSummary(items) to show readiness pro
       "enum": [
         "default",
         "compact"
-      ]
+      ],
+      "description": "Row spacing for the callout; use compact in dense lists and default or comfortable where space allows."
+    },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "stack",
+        "banner"
+      ],
+      "description": "`stack` (default): the title takes the free width and the details sit below the whole header.\n`banner`: one centred row for page-level notices: icon, title and summary together at the start,\nactions and the details/dismiss buttons grouped at the end, details aligned with the title.",
+      "default": "stack"
     },
     "children": {
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -270,8 +306,8 @@ Pass done and total counts from getChecklistSummary(items) to show readiness pro
 
 ## Candidates
 
-- `callout/tones` — Tones
-- `callout/without-title-compact` — Without title · compact
+- `callout/tones` — Compares the semantic tones of Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.
+- `callout/without-title-compact` — Shows without title · compact with Callout. Use it to explain a recoverable issue or contextual status in a page or record drawer.
 
 ## Unsupported props
 

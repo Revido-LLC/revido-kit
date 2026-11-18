@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "peek-title",
+  "type": "registry:ui",
+  "title": "PeekTitle",
+  "description": "PeekTitle is a part of Peek.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "sheet",
+    "list-view",
+    "editable-title",
+    "dialog"
+  ],
+  "files": [
+    {
+      "path": "components/peek-title.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/peek-title\nimport { PeekTitle, Peek, PeekHeader, PeekDescription, PeekBody, PeekFooter, PeekClose } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "overlays",
+    "status": "stable",
+    "docs": "/design/components/peek-title",
+    "import": "import { PeekTitle } from \"@revido-llc/kit\";"
+  }
+}

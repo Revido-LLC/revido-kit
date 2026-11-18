@@ -116,7 +116,7 @@ describe("Button", () => {
   it("maps deprecated variant names to the Kit look", () => {
     expect(buttonVariants({ variant: "primary" })).toContain("bg-primary");
     expect(buttonVariants({ variant: "danger" })).toContain("bg-destructive-subtle");
-    expect(buttonVariants({ size: "md" })).toContain("h-control");
+    expect(buttonVariants({ size: "md" })).toContain("h-control-height-md");
   });
 });
 
@@ -254,7 +254,7 @@ describe("Button disabledReason", () => {
   });
 
   it("neutralises hover visuals while explaining why it is disabled", () => {
-    const rest = { primary: "aria-disabled:hover:bg-primary", secondary: "aria-disabled:hover:bg-secondary", outline: "aria-disabled:hover:bg-background-raised", ghost: "aria-disabled:hover:bg-transparent", danger: "aria-disabled:hover:bg-destructive-subtle", link: "aria-disabled:hover:no-underline" } as const;
+    const rest = { primary: "aria-disabled:hover:bg-primary", secondary: "aria-disabled:hover:bg-secondary", outline: "aria-disabled:hover:bg-background-control", ghost: "aria-disabled:hover:bg-transparent", quiet: "aria-disabled:hover:bg-transparent aria-disabled:hover:text-foreground-tertiary", danger: "aria-disabled:hover:bg-destructive-subtle", link: "aria-disabled:hover:no-underline" } as const;
     for (const [variant, className] of Object.entries(rest)) {
       const { unmount } = render(<Button variant={variant as keyof typeof rest} disabled disabledReason={REASON}>Send reminder</Button>);
       expect(screen.getByRole("button", { name: "Send reminder" })).toHaveClass(className);
@@ -262,6 +262,13 @@ describe("Button disabledReason", () => {
     }
     const plain = render(<><Button>Enabled</Button><Button disabled>Native</Button></>);
     for (const button of plain.getAllByRole("button")) expect(button.className).not.toMatch(/aria-disabled:hover:/);
+  });
+
+  it("exposes a quiet variant: muted text that turns foreground on hover", () => {
+    render(<Button variant="quiet">Edit</Button>);
+    const button = screen.getByRole("button", { name: "Edit" });
+    expect(button).toHaveAttribute("data-variant", "quiet");
+    expect(button).toHaveClass("text-foreground-tertiary", "hover:text-foreground", "hover:bg-background-hover", "pressed:bg-background-active");
   });
 
   it("keeps a pressed toggle's look on hover while explaining why it is disabled", () => {

@@ -46,7 +46,7 @@ export function ToolbarSeparator({ className }: { className?: string }) {
       orientation={toolbarOrientation === "horizontal" ? "vertical" : "horizontal"}
       className={cn(
         "shrink-0 border-none bg-border",
-        toolbarOrientation === "horizontal" ? "mx-1 h-4 w-px" : "my-1 h-px w-full",
+        toolbarOrientation === "horizontal" ? "h-(--size-step-4) w-px" : "h-px w-full",
         className,
       )}
     />

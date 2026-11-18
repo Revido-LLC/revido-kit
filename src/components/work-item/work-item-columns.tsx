@@ -1,6 +1,9 @@
 "use client";
 
-import { Children, Fragment, cloneElement, isValidElement, useLayoutEffect, useState, type ReactElement, type ReactNode, type RefObject } from "react";
+import { useKitMessages } from "../../providers/kit-messages";
+import { createKitMessageFormatter, type KitMessageFormatter } from "../../lib/messages";
+import { cloneElement, isValidElement, useLayoutEffect, useState, type ReactElement, type ReactNode, type RefObject } from "react";
+import { flattenChildren } from "../../lib/flatten-children";
 import { Focusable } from "react-aria-components";
 import { Button } from "../button/button";
 import { Avatar } from "../avatar/avatar";
@@ -15,7 +18,7 @@ import { Tooltip } from "../tooltip/tooltip";
 type NodeProps = { children?: ReactNode; role?: string; "aria-valuenow"?: number; "aria-label"?: string };
 
 function nodes(value: ReactNode): ReactNode[] {
-  return Children.toArray(value).flatMap((node) => isValidElement<NodeProps>(node) && node.type === Fragment ? nodes(node.props.children) : [node]);
+  return flattenChildren(value);
 }
 
 function text(value: ReactNode): string {
@@ -27,11 +30,11 @@ function options(values: Array<Option | OptionSection>): Option[] {
 }
 
 /** Normalize Kit visuals and property controls supplied through the row's composition slots. */
-export function workItemColumns(leading: ReactNode | OptionLeading, metadata: ReactNode, actions: ReactNode, item?: object) {
+export function workItemColumns(leading: ReactNode | OptionLeading, metadata: ReactNode, actions: ReactNode, item?: object, t: KitMessageFormatter = createKitMessageFormatter()) {
   const columns: Record<"estimate" | "status" | "assignee" | "priority", ReactNode> = { estimate: null, status: null, assignee: null, priority: null };
   const rest = { leading: [] as ReactNode[], metadata: [] as ReactNode[], actions: [] as ReactNode[] };
   let progress: number | undefined;
-  let progressLabel = "Progress";
+  let progressLabel = t("Progress");
   let category: string | undefined;
   const visual = typeof leading === "object" && leading !== null && "kind" in leading
     ? <OptionLeadingContent leading={leading as OptionLeading} /> : leading as ReactNode;
@@ -42,7 +45,7 @@ export function workItemColumns(leading: ReactNode | OptionLeading, metadata: Re
       if (node.type === ProgressPill || node.props.role === "progressbar") {
         const props = node.props as NodeProps & { value?: number; label?: string };
         progress = props.value ?? props["aria-valuenow"];
-        progressLabel = props.label ?? props["aria-label"] ?? "Progress";
+        progressLabel = props.label ?? props["aria-label"] ?? t("Progress");
       } else if (node.type === PropertySelect) {
         const element = node as ReactElement<PropertySelectProps>;
         const selected = options(element.props.options).find((option) => option.id === element.props.value)?.leading;
@@ -65,7 +68,7 @@ export function workItemColumns(leading: ReactNode | OptionLeading, metadata: Re
         columns.assignee = node;
       } else if (node.type === PropertyValue && (node.props as PropertyValueProps).leading?.kind === "priority") {
         const props = node.props as PropertyValueProps;
-        columns.priority = <Tooltip content={props.children}><Button variant="ghost" size="icon-xs" aria-label={`Priority: ${text(props.children)}`}><OptionLeadingContent leading={props.leading!} /></Button></Tooltip>;
+        columns.priority = <Tooltip content={props.children}><Button variant="ghost" size="icon-xs" aria-label={t("Priority: {label}", { label: text(props.children) })}><OptionLeadingContent leading={props.leading!} /></Button></Tooltip>;
       } else if (source === "metadata" && /\bSP\b/.test(text(node))) {
         columns.estimate = node;
       } else {
@@ -80,7 +83,7 @@ export function workItemColumns(leading: ReactNode | OptionLeading, metadata: Re
     const record = item as Record<string, unknown>;
     const estimates = ["estimated_units", "estimated_min_units", "estimated_max_units"]
       .filter((key) => Object.hasOwn(record, key)).map((key) => record[key]).filter((value) => value != null);
-    if (estimates.length > 0 && estimates.every((value) => value === 0)) columns.estimate = <span aria-label="Estimate: 0 story points">0 SP</span>;
+    if (estimates.length > 0 && estimates.every((value) => value === 0)) columns.estimate = <span aria-label={t("Estimate: 0 story points")}>{t("0 SP")}</span>;
   }
 
   // Completion already has a check/cancel glyph; only partial active progress adds information.
@@ -103,16 +106,17 @@ export function workItemColumns(leading: ReactNode | OptionLeading, metadata: Re
 
 /** Five fixed trailing tracks; empty cells retain width and never reserve hover controls. */
 export function WorkItemColumns({ value }: { value: ReturnType<typeof workItemColumns> }) {
+  const t = useKitMessages();
   const { columns, progress, progressLabel } = value;
-  return <div data-slot="work-item-columns" className="contents text-right text-2xs tabular-nums text-foreground-tertiary">
-    <div data-work-item-column="estimate" style={{ gridColumn: 3, gridRow: "var(--work-item-metadata-row)" }} className="flex w-16 shrink-0 items-center justify-end whitespace-nowrap">{columns.estimate}</div>
-    <div data-work-item-column="progress" style={{ gridColumn: 4, gridRow: "var(--work-item-metadata-row)" }} className="flex w-7 shrink-0 items-center justify-end">
-      {progress !== undefined ? <Tooltip content={`Progress · ${progress}%`}><Focusable><span tabIndex={0} role="progressbar" aria-label={progressLabel} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} className="text-2xs tabular-nums text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{progress}%</span></Focusable></Tooltip> : null}
+  return <div data-slot="work-item-columns" className="contents text-end text-2xs tabular-nums text-foreground-tertiary">
+    <div data-work-item-column="estimate" style={{ gridColumn: 3, gridRow: "var(--work-item-metadata-row)" }} className="flex w-(--size-step-16) shrink-0 items-center justify-end whitespace-nowrap">{columns.estimate}</div>
+    <div data-work-item-column="progress" style={{ gridColumn: 4, gridRow: "var(--work-item-metadata-row)" }} className="flex w-(--size-step-7) shrink-0 items-center justify-end">
+      {progress !== undefined ? <Tooltip content={t("Progress · {progress}%", { progress })}><Focusable><span tabIndex={0} role="progressbar" aria-label={progressLabel} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} className="text-2xs tabular-nums text-foreground-tertiary outline-none focus-visible:ring-3 focus-visible:ring-ring/35">{progress}%</span></Focusable></Tooltip> : null}
     </div>
     <div data-slot="work-item-actions" className="contents">
-    <div data-work-item-column="status" style={{ gridColumn: 5, gridRow: "var(--work-item-metadata-row)" }} className="flex size-6 shrink-0 items-center justify-end">{columns.status}</div>
-    <div data-work-item-column="assignee" style={{ gridColumn: 6, gridRow: "var(--work-item-metadata-row)" }} className="flex size-6 shrink-0 items-center justify-end">{columns.assignee}</div>
-    <div data-work-item-column="priority" style={{ gridColumn: 7, gridRow: "var(--work-item-metadata-row)" }} className="flex size-6 shrink-0 items-center justify-end">{columns.priority}</div>
+    <div data-work-item-column="status" style={{ gridColumn: 5, gridRow: "var(--work-item-metadata-row)" }} className="flex size-(--size-step-6) shrink-0 items-center justify-end">{columns.status}</div>
+    <div data-work-item-column="assignee" style={{ gridColumn: 6, gridRow: "var(--work-item-metadata-row)" }} className="flex size-(--size-step-6) shrink-0 items-center justify-end">{columns.assignee}</div>
+    <div data-work-item-column="priority" style={{ gridColumn: 7, gridRow: "var(--work-item-metadata-row)" }} className="flex size-(--size-step-6) shrink-0 items-center justify-end">{columns.priority}</div>
     </div>
   </div>;
 }

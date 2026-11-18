@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-thread",
+  "type": "registry:ui",
+  "title": "ChatThread",
+  "description": "Real chat threads with grouped incoming/outgoing bubbles, localized day sections, delivery receipts, media and anchored scrolling.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "editor",
+    "timeline",
+    "badge",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "components/chat-thread.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/chat-thread\nimport { ChatThread, ChatBubble } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <ChatThread messageIds={[\"m1\"]} className=\"h-(--size-step-72)\">\n      <ChatBubble messageId=\"m1\" sender=\"You\" direction=\"out\" time=\"17:57\" text=\"The preview is ready.\" status=\"read\" />\n    </ChatThread>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/chat-thread",
+    "import": "import { ChatThread } from \"@revido-llc/kit\";"
+  }
+}

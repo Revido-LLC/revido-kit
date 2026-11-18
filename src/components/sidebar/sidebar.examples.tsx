@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, FolderKanban, Home, Inbox, Settings, Shield, Users } from "lucide-react";
+import { BarChart3, FolderKanban, Home, Inbox, Pin, Settings, Shield, Users } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { defineExamples } from "../../lib/examples";
 import {
@@ -19,7 +19,12 @@ import {
 
 /** Examples render in a fixed frame; in an app the sidebar fills the viewport height. */
 function Frame({ children }: { children: ReactNode }) {
-  return <div className="flex h-96 w-full min-w-120 overflow-hidden rounded-card border border-border bg-background-canvas">{children}</div>;
+  return <div className="flex h-(--size-step-96) w-full min-w-0 overflow-hidden rounded-card border border-border bg-background-canvas">{children}</div>;
+}
+
+function SidebarColumn({ children }: { children: ReactNode }) {
+  const { collapsed } = useSidebar();
+  return <div className={collapsed ? "w-(--sidebar-width-collapsed) shrink-0 max-md:hidden" : "w-(--sidebar-width) shrink-0 max-md:hidden"}>{children}</div>;
 }
 
 function Brand() {
@@ -30,11 +35,11 @@ function Brand() {
         <SidebarToggle />
       ) : (
         <>
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-sm bg-primary text-2xs font-semibold text-primary-foreground">
+          <span className="flex size-(--size-step-6) shrink-0 items-center justify-center rounded-sm bg-primary text-2xs font-semibold text-primary-foreground">
             R
           </span>
           <span className="truncate text-body font-semibold">Acme</span>
-          <SidebarToggle className="ml-auto" />
+          <span className="flex-1" /><SidebarToggle />
         </>
       )}
     </SidebarHeader>
@@ -45,7 +50,7 @@ function NavContents() {
   const [active, setActive] = useState("Home");
   return (
     <>
-      <Sidebar aria-label="Main">
+      <SidebarColumn><Sidebar aria-label="Main">
         <Brand />
         <SidebarContent>
           <SidebarGroup label="Workspace">
@@ -78,7 +83,7 @@ function NavContents() {
             Settings
           </SidebarItem>
         </SidebarFooter>
-      </Sidebar>
+      </Sidebar></SidebarColumn>
       <div className="flex-1 bg-background p-4 text-xs text-foreground-tertiary">{active} page content</div>
     </>
   );
@@ -112,7 +117,7 @@ function SidebarPreview() {
   return (
     <div className="w-full overflow-hidden rounded-card border border-border bg-background-canvas">
       <SidebarProvider>
-        <Sidebar aria-label="Preview navigation" className="w-full max-md:block">
+        <Sidebar aria-label="Preview navigation" className="max-md:block">
           <SidebarContent>
             <SidebarGroup label="Workspace">
               <SidebarItem icon={<Home />} isActive={active === "Home"} onPress={() => setActive("Home")}>Home</SidebarItem>
@@ -131,7 +136,7 @@ export const { meta, examples } = defineExamples(
     component: "Sidebar",
     category: "navigation",
     status: "stable",
-    description: "App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.",
+    description: "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.",
     whenToUse: [
       "The primary navigation of an app shell (one per app).",
       "Collapse to the rail when screen space matters; the user's choice should persist (cookie) to avoid a flash on load.",
@@ -171,15 +176,15 @@ export const { meta, examples } = defineExamples(
     ),
     playgroundCode: ({ collapsed }) => `// In the rail, show only the toggle so it can always expand again (const { isRail } = useSidebar()).
 <SidebarProvider${collapsed ? " defaultCollapsed" : ""}>
-  <Sidebar aria-label="Main">
-    <SidebarHeader>{isRail ? <SidebarToggle /> : <>{logo}<SidebarToggle className="ml-auto" /></>}</SidebarHeader>
+  <SidebarColumn><Sidebar aria-label="Main">
+    <SidebarHeader>{isRail ? <SidebarToggle /> : <>{logo}<span className="flex-1" /><SidebarToggle /></>}</SidebarHeader>
     <SidebarContent>
       <SidebarGroup label="Workspace">
         <SidebarItem href="/home" icon={<Home />} isActive>Home</SidebarItem>
       </SidebarGroup>
     </SidebarContent>
     <SidebarFooter>…</SidebarFooter>
-  </Sidebar>
+  </Sidebar></SidebarColumn>
 </SidebarProvider>`,
   },
   [
@@ -199,14 +204,14 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Icon rail",
-      description: "48px rail: icons only, labels as right-hand tooltips (and still in the accessible name). Click Admin to peek.",
+      description: "48px rail: icons only, labels as inline-end tooltips (and still in the accessible name). Click Admin to peek.",
       render: () => (
         <Frame>
           <RailNav />
         </Frame>
       ),
       code: `<SidebarProvider collapsed={collapsed} onCollapsedChange={saveToCookie}>
-  <Sidebar aria-label="Main">…</Sidebar>
+  <SidebarColumn><Sidebar aria-label="Main">…</Sidebar></SidebarColumn>
 </SidebarProvider>`,
     },
     {
@@ -216,7 +221,7 @@ export const { meta, examples } = defineExamples(
         <Frame>
           <SidebarProvider>
             <div className="flex min-w-0 flex-1 flex-col">
-              <div className="flex h-12 items-center gap-2 border-b border-border px-2">
+              <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2">
                 <SidebarTrigger className="inline-flex" />
                 <span className="text-body font-semibold">Acme</span>
               </div>
@@ -228,14 +233,14 @@ export const { meta, examples } = defineExamples(
         </Frame>
       ),
       code: `<SidebarProvider>
-  <div className="flex h-12 items-center gap-2 border-b border-border px-2">
+  <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2">
     <SidebarTrigger className="inline-flex" />
     <span>Acme</span>
   </div>
-  <Sidebar aria-label="Main">
+  <SidebarColumn><Sidebar aria-label="Main">
     <Brand />
     <SidebarContent>…</SidebarContent>
-  </Sidebar>
+  </Sidebar></SidebarColumn>
 </SidebarProvider>`,
     },
     {
@@ -244,7 +249,7 @@ export const { meta, examples } = defineExamples(
       render: () => (
         <Frame>
           <SidebarProvider>
-            <Sidebar aria-label="Example">
+            <SidebarColumn><Sidebar aria-label="Example">
               <SidebarContent>
                 <SidebarGroup label="Workspace">
                   <SidebarItem asChild icon={<Home />} isActive>
@@ -255,7 +260,7 @@ export const { meta, examples } = defineExamples(
                   </SidebarItem>
                 </SidebarGroup>
               </SidebarContent>
-            </Sidebar>
+            </Sidebar></SidebarColumn>
           </SidebarProvider>
         </Frame>
       ),
@@ -265,6 +270,13 @@ export const { meta, examples } = defineExamples(
 </SidebarItem>`,
     },
 
-    { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<SidebarProvider><Sidebar><SidebarHeader>Workspace</SidebarHeader><SidebarContent><SidebarGroup label="Work"><SidebarSection label="Drafts"><SidebarItem href="/drafts">All drafts</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>), code: "<SidebarProvider><Sidebar><SidebarHeader>Workspace</SidebarHeader><SidebarContent><SidebarGroup label=\"Work\"><SidebarSection label=\"Drafts\"><SidebarItem href=\"/drafts\">All drafts</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarProvider>" },
+    { name: "Rev current, pinned, disabled and empty", description: "A current chat, readable Pinned badge, disabled row with reason, View more and an empty Recents state. Open the phone sheet with the navigation trigger.", render: () => (
+      <SidebarProvider><div className="flex h-(--size-step-96) w-full flex-col overflow-hidden rounded-card border border-border-subtle bg-background md:flex-row">
+        <div className="flex h-(--size-step-12) items-center gap-2 border-b border-border px-2 md:hidden"><SidebarTrigger /><span className="text-body font-semibold">Rev</span></div>
+        <SidebarColumn><Sidebar aria-label="Rev"><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarItem icon={<Home />} isActive>Overview</SidebarItem><SidebarItem icon={<FolderKanban />} isDisabled disabledReason="Reports are paused while the workspace reconnects">Reports</SidebarItem></SidebarGroup><SidebarGroup label="Recents"><SidebarItem icon={<Pin />} badge="Pinned" badgeLabel="Pinned" trailing={<span className="text-2xs">Today</span>} trailingLabel="Updated today" isActive>Portal access overview</SidebarItem><SidebarItem onPress={() => {}}>View more</SidebarItem></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /><SidebarTrigger /></SidebarFooter></Sidebar></SidebarColumn>
+      </div></SidebarProvider>
+    ), code: `// The parent app shell gives Sidebar its width using --sidebar-width or --sidebar-width-collapsed.
+<SidebarProvider><SidebarTrigger /><Sidebar><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Rev"><SidebarSection label="More"><SidebarItem href="/reports" isDisabled disabledReason="Reports are paused">Reports</SidebarItem></SidebarSection></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarProvider>` },
+    { name: "Rev empty recents", description: "The empty state appears only when there are no saved chats.", render: () => <SidebarProvider><div className="flex h-(--size-step-96) w-full flex-col overflow-hidden rounded-card border border-border-subtle bg-background md:flex-row"><div className="flex h-(--size-step-12) items-center border-b border-border px-2 md:hidden"><SidebarTrigger /></div><SidebarColumn><Sidebar aria-label="Rev empty"><SidebarHeader>Rev</SidebarHeader><SidebarContent><SidebarGroup label="Recents"><p className="px-2 text-xs text-foreground-tertiary">Saved chats appear here.</p></SidebarGroup></SidebarContent><SidebarFooter><SidebarToggle /></SidebarFooter></Sidebar></SidebarColumn></div></SidebarProvider>, code: `<SidebarGroup label="Recents"><p>Saved chats appear here.</p></SidebarGroup>` },
   ],
 );

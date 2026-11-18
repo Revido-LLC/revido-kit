@@ -140,7 +140,7 @@ function collapsedContent(tab: TabProps): { label: ReactNode; leading?: OptionLe
 }
 
 function OverflowDot() {
-  return <span aria-hidden="true" data-slot="tab-overflow-badge" className="size-1.5 shrink-0 rounded-pill bg-primary" />;
+  return <span aria-hidden="true" data-slot="tab-overflow-badge" className="size-(--size-step-1-5) shrink-0 rounded-pill bg-primary" />;
 }
 
 function cancelDisabledPress(event: SyntheticEvent<HTMLElement>) {
@@ -252,7 +252,7 @@ export function TabList<T extends object>({ className, children, items, overflow
     // track: React Aria's TabList only renders collection items as children.
     // `data-pill` tells the tabs (via `group-data-pill`) the pill now paints the raised surface.
     <div data-slot="tab-list-frame" data-pill={box ? "" : undefined} className="group/segments relative isolate w-fit min-w-0 max-w-full">
-      <SegmentIndicator box={box && variant === "secondary" ? { ...box, y: 0 } : box} animated={animated} slot="tab-indicator" className={variant === "secondary" ? "top-auto bottom-0 h-0.5! rounded-none bg-foreground shadow-none" : undefined} />
+      <SegmentIndicator box={box && variant === "secondary" ? { ...box, y: 0 } : box} animated={animated} slot="tab-indicator" className={variant === "secondary" ? "top-auto bottom-0 h-(--size-step-0-5)! rounded-none bg-foreground shadow-none" : undefined} />
       <AriaTabList ref={trackRef} data-slot="tab-list" className={cn(variant === "secondary" ? "inline-flex w-fit max-w-full items-center gap-0.5 border-b border-border-subtle" : segmentStyles.track, className)} {...props}>
         {visibleTabs}
         {showMore ? (
@@ -291,7 +291,9 @@ export function TabList<T extends object>({ className, children, items, overflow
         ) : null}
       </AriaTabList>
       {!showMore ? (
-        <span ref={measureRef} aria-hidden="true" data-slot="tab-overflow-measure" className={cn(...segmentStyles.segment, variant === "secondary" && secondaryTabStyles, segmentStyles.sizes[size], "pointer-events-none invisible absolute top-0 left-0")}>
+        <span ref={measureRef} aria-hidden="true" data-slot="tab-overflow-measure" className={cn(...segmentStyles.segment, variant === "secondary" && secondaryTabStyles, segmentStyles.sizes[size],
+        // position-exception: hidden measurement element overlays no visible content
+        "pointer-events-none invisible absolute top-0 start-0")}>
           {moreLabel}<ChevronDown />
         </span>
       ) : null}
@@ -357,7 +359,7 @@ export function TabPanel({ className, children, ...props }: TabPanelProps) {
   return (
     <AriaTabPanel
       data-slot="tab-panel"
-      className={cn("min-w-0 rounded-card outline-none focus-visible:ring-3 focus-visible:ring-ring/35", className)}
+      className={cn("flex min-w-0 flex-col rounded-card outline-none focus-visible:ring-3 focus-visible:ring-ring/35", className)}
       {...props}
     >
       {typeof children === "function"

@@ -37,11 +37,11 @@ function Example({ onOpenChange }: { onOpenChange?: (open: boolean) => void }) {
 }
 
 describe("Dialog", () => {
-  it("puts lightbox previews above ordinary dialogs while retaining dismissal", async () => {
+  it("puts the backdrop below the modal panel while retaining dismissal", async () => {
     const onOpenChange = vi.fn();
-    render(<Dialog isOpen layer="lightbox" aria-label="Image preview" onOpenChange={onOpenChange}><DialogBody>Preview</DialogBody></Dialog>);
-    expect(document.querySelector('[data-slot="dialog-overlay"]')).toHaveClass("z-lightbox");
-    expect(document.querySelector('[data-slot="dialog-overlay"]')).not.toHaveClass("z-dialog", "z-confirmation");
+    render(<Dialog isOpen aria-label="Image preview" onOpenChange={onOpenChange}><DialogBody>Preview</DialogBody></Dialog>);
+    expect(document.querySelector('[data-slot="dialog-overlay"]')).toHaveClass("z-modal");
+    expect(document.querySelector('[data-slot="dialog-overlay"] > *')).toHaveClass("z-modal");
     fireEvent.keyDown(screen.getByRole("dialog", { name: "Image preview" }), { key: "Escape" });
     await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
   });
@@ -62,8 +62,22 @@ describe("Dialog", () => {
     render(<Example />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));
     const overlay = document.querySelector('[data-slot="dialog-overlay"]');
-    expect(overlay?.className).toContain("z-dialog");
+    expect(overlay?.className).toContain("z-modal");
     expect(overlay?.className).toContain("bg-overlay");
+  });
+
+  // Regression: React Aria keeps a closing overlay mounted until the animations running at close settle. An enter
+  // animation keyed on data-entering/data-exiting could be cancelled mid-close, never settle, and leave an invisible
+  // overlay intercepting every click. jsdom has no Web Animations, so this pins the class contract instead.
+  it("never ties its animations to the entering or exiting state", () => {
+    render(<Example />);
+    fireEvent.click(screen.getByRole("button", { name: "Open" }));
+    const overlay = document.querySelector('[data-slot="dialog-overlay"]');
+    const modal = overlay?.firstElementChild;
+    for (const element of [overlay, modal]) {
+      expect(element?.className).toContain("animate-in");
+      expect(element?.className).not.toMatch(/(^|\s)(data-)?(entering|exiting):/);
+    }
   });
 
   it("closes on Escape", async () => {

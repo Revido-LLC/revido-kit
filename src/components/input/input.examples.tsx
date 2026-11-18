@@ -1,9 +1,9 @@
 "use client";
 
-import { Search } from "lucide-react";
 import { defineExamples } from "../../lib/examples";
 import { ExampleMatrix } from "../../lib/example-matrix";
 import { Label } from "../label/label";
+import { SearchField } from "../search-field/search-field";
 import { Input } from "./input";
 import { TextField } from "./text-field";
 
@@ -37,7 +37,7 @@ export const { meta, examples } = defineExamples(
     },
     playground: ({ label, placeholder, description, required, disabled }) => (
       <TextField
-        className="w-72"
+        className="w-(--size-step-72)"
         label={label}
         placeholder={placeholder}
         description={description || undefined}
@@ -51,7 +51,7 @@ export const { meta, examples } = defineExamples(
       name: "TextField",
       description: "Label, description and validation in one component — the default for new forms.",
       render: () => (
-        <div className="flex w-72 flex-col gap-4">
+        <div className="flex w-(--size-step-72) flex-col gap-4">
           <TextField label="Project name" placeholder="e.g. Website redesign" description="Visible to the client." />
           <TextField label="Email" type="email" defaultValue="not-an-email" isInvalid errorMessage="Enter a valid email." />
         </div>
@@ -63,7 +63,7 @@ export const { meta, examples } = defineExamples(
       name: "Bare input",
       description: "For existing forms: pair with Label via `htmlFor`; set `aria-invalid` for the error border.",
       render: () => (
-        <div className="flex w-72 flex-col gap-1.5">
+        <div className="flex w-(--size-step-72) flex-col gap-1.5">
           <Label htmlFor="example-client">Client</Label>
           <Input id="example-client" placeholder="Acme B.V." />
         </div>
@@ -72,10 +72,22 @@ export const { meta, examples } = defineExamples(
 <Input id="client" {...register("client")} />`,
     },
     {
+      name: "Compact",
+      description: "`size=\"compact\"` is 28px for dense toolbars and filter rows; prefer it over `className=\"h-(--size-step-7)\"`.",
+      render: () => (
+        <div className="flex w-(--size-step-72) flex-col gap-2">
+          <Input aria-label="Default" placeholder="Default (32px)" />
+          <Input size="compact" aria-label="Compact" placeholder="Compact (28px)" />
+        </div>
+      ),
+      code: `<Input size="compact" placeholder="Filter tasks" aria-label="Filter tasks" />`,
+    },
+    {
       name: "States",
+      description: "Compares the available states of Input. Use it for new forms: TextField (label, description, error wired by React Aria).",
       render: () => (
         <ExampleMatrix label="Input states" rows={["Placeholder", "Invalid", "Disabled"] as const} columns={["Input"] as const}
-          renderCell={(state) => <Input className="w-72" aria-label={state} placeholder={state === "Placeholder" ? "Placeholder" : undefined}
+          renderCell={(state) => <Input className="w-(--size-step-72)" aria-label={state} placeholder={state === "Placeholder" ? "Placeholder" : undefined}
             defaultValue={state === "Invalid" ? "Invalid value" : state === "Disabled" ? "Disabled" : undefined}
             aria-invalid={state === "Invalid" || undefined} disabled={state === "Disabled"} />} />
       ),
@@ -83,18 +95,10 @@ export const { meta, examples } = defineExamples(
 <Input disabled />`,
     },
     {
-      name: "With icon",
-      description: "Position an icon over the padding; prefer SearchField for real search.",
-      render: () => (
-        <div className="relative w-72">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-foreground-tertiary" />
-          <Input className="pl-8" placeholder="Filter tasks" aria-label="Filter tasks" />
-        </div>
-      ),
-      code: `<div className="relative">
-  <Search className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-foreground-tertiary" />
-  <Input className="pl-8" placeholder="Filter tasks" aria-label="Filter tasks" />
-</div>`,
+      name: "Search",
+      description: "A search box wants SearchField: it brings the leading magnifier and the clear button. Don't position an icon over an Input.",
+      render: () => <SearchField className="w-(--size-step-72)" aria-label="Filter tasks" placeholder="Filter tasks" />,
+      code: `<SearchField aria-label="Filter tasks" placeholder="Filter tasks" />`,
     },
   ],
 );

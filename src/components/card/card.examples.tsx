@@ -26,6 +26,7 @@ export const { meta, examples } = defineExamples(
       "Inside another card — flatten with a separator instead.",
       "Dialog bodies — the dialog is already a surface.",
     ],
+    keyboard: ["Card is a non-focusable surface. When interactive, place a real link or button inside; Tab reaches it and Enter or Space activates it."],
     tokens: ["card", "card-foreground", "border", "border-strong", "shadow-card", "radius-card"],
     subcomponents: ["CardHeader", "CardTitle", "CardDescription", "CardAction", "CardContent", "CardFooter"],
     related: ["Separator", "Skeleton"],
@@ -35,7 +36,7 @@ export const { meta, examples } = defineExamples(
           <CardTitle>Pipeline</CardTitle>
           <CardDescription>Open deals</CardDescription>
         </CardHeader>
-        <CardContent className="text-2xl font-semibold tabular-nums">€48,000</CardContent>
+        <CardContent><div className="text-2xl font-semibold tabular-nums">€48,000</div></CardContent>
       </Card>
     ),
     controls: {
@@ -48,14 +49,14 @@ export const { meta, examples } = defineExamples(
           <CardTitle>{title}</CardTitle>
           <CardDescription>Invoiced, excl. VAT</CardDescription>
         </CardHeader>
-        <CardContent className="text-2xl font-semibold tabular-nums">€ 48.250</CardContent>
+        <CardContent><div className="text-2xl font-semibold tabular-nums">€ 48.250</div></CardContent>
       </Card>
     ),
   },
   [
     {
       name: "Anatomy",
-      description: "Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card.",
+      description: "Header (title, description, action), content and footer. The parts own the padding: 24px outer edge, 16px between header and body — don't add `py-*` to the Card. Space content siblings with flex/grid gaps, then container padding; cards have no outer margins.",
       render: () => (
         <Card className="w-full max-w-sm">
           <CardHeader>
@@ -145,7 +146,7 @@ export const { meta, examples } = defineExamples(
       name: "Interactive",
       description: "Hover strengthens the border; put the link or button inside.",
       render: () => (
-        <Card variant="interactive" className="w-72">
+        <Card variant="interactive" className="w-(--size-step-72)">
           <CardHeader className="pb-6">
             <CardTitle>Acme B.V.</CardTitle>
             <CardDescription>3 active projects</CardDescription>
@@ -154,6 +155,18 @@ export const { meta, examples } = defineExamples(
       ),
       code: `<Card variant="interactive">
   <CardHeader className="pb-6">…</CardHeader>
+</Card>`,
+    },
+    {
+      name: "Padding",
+      description: "`padding` (`sm` 12px, `md` 16px, `lg` 24px) pads a Card whose children are raw content, instead of a `p-*` class. Default `none` keeps tables and lists flush; don't combine with the Card parts, which own their padding.",
+      render: () => (
+        <Card padding="md" className="w-full max-w-sm">
+          <span className="text-body text-foreground-secondary">Raw content padded by the Card.</span>
+        </Card>
+      ),
+      code: `<Card padding="md">
+  <span className="text-body text-foreground-secondary">Raw content padded by the Card.</span>
 </Card>`,
     },
     {
@@ -197,8 +210,10 @@ export const { meta, examples } = defineExamples(
         "CardContent has no top padding by design (header owns the top edge). Without CardHeader, add `pt-6` on the first CardContent — or prefer CardHeader + CardTitle for titled sections.",
       render: () => (
         <Card className="w-full max-w-sm">
-          <CardContent className="pt-6 text-body text-foreground-secondary">
-            Untitled body: first CardContent needs <code className="text-xs">pt-6</code>.
+          <CardContent className="pt-6">
+            <p className="text-body text-foreground-secondary">
+              Untitled body: first CardContent needs <code className="text-xs">pt-6</code>.
+            </p>
           </CardContent>
         </Card>
       ),

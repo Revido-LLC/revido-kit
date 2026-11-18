@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import { ChevronDown } from "lucide-react";
 import { useContext, useState, type ReactNode, type Ref } from "react";
 import {
@@ -15,10 +16,12 @@ import {
   type Key,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import type { ControlVariant } from "../../lib/control-styles";
+import { controlAffordanceVariants } from "../../lib/control-styles";
 import { optionMatches } from "../option/option-filter";
 import { OptionLeadingContent } from "../option/option-item-content";
 import type { OptionSection } from "../option/option";
-import { kitLayerStyle } from "../../lib/overlay";
+import { kitLayerStyle, useModalPortalContainer } from "../../lib/overlay";
 import {
   FieldHelp,
   FieldLabel,
@@ -86,9 +89,12 @@ export interface ComboBoxProps
   isLoading?: boolean;
   /** Shown in the popover when nothing matches. @default "No results" */
   emptyState?: ReactNode;
+  /** Hint shown before a value is entered; use it to suggest the expected combo box input. */
   placeholder?: string;
   /** `md` 32px (default) or `compact` 28px. */
   size?: FieldSize;
+  /** Visual treatment for the combo box; choose the variant that matches its context and emphasis. */
+  variant?: ControlVariant;
 }
 
 /**
@@ -110,9 +116,10 @@ export function ComboBox({
   defaultSelectedKey,
   onSelectionChange,
   isLoading = false,
-  emptyState = "No results",
+  emptyState: emptyStateMessageOverride,
   placeholder,
   size = "md",
+  variant = "default",
   label,
   description,
   errorMessage,
@@ -124,6 +131,9 @@ export function ComboBox({
   onOpenChange,
   ...props
 }: ComboBoxProps) {
+  const portalContainer = useModalPortalContainer();
+  const t = useKitMessages();
+  const emptyState = emptyStateMessageOverride === undefined ? t("No results") : emptyStateMessageOverride;
   const { contains, startsWith } = useFilter({ sensitivity: "base" });
   const filtering = filter !== "none";
   const options = items.flatMap((entry) => "items" in entry ? entry.items : "options" in entry ? entry.options : [entry]);
@@ -173,27 +183,24 @@ export function ComboBox({
       <Group
         isDisabled={isDisabled}
         isInvalid={isInvalid}
-        className={cn(fieldControlVariants({ size }), "pr-1", controlClassName)}
+        className={cn(fieldControlVariants({ size, variant }), "pe-1", controlClassName)}
       >
         <SelectedLeading />
         <Input placeholder={placeholder} className={fieldInputClassName} />
-        {isLoading ? <Spinner size="sm" label="Loading" className="text-foreground-tertiary" /> : null}
+        {isLoading ? <Spinner size="sm" label={t("Loading")} className="text-foreground-tertiary" /> : null}
         <AriaButton
-          className={cn(
-            "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-foreground-tertiary outline-none",
-            "hover:bg-background-hover hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed",
-          )}
+          className={controlAffordanceVariants({ size })}
         >
           <ChevronDown aria-hidden />
         </AriaButton>
       </Group>
       <FieldHelp description={description} errorMessage={errorMessage} />
-      <Popover offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
+      <Popover UNSTABLE_portalContainer={portalContainer} offset={4} style={kitLayerStyle} className={listBoxPopoverClassName}>
         <ListBox<Entry>
           className={listBoxClassName}
           renderEmptyState={() => (
             <div data-slot="combobox-empty" className="px-2 py-1.5 text-body text-foreground-tertiary">
-              {isLoading ? "Loading…" : emptyState}
+              {isLoading ? t("Loading…") : emptyState}
             </div>
           )}
         >

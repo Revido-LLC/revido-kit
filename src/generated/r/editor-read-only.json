@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "editor-read-only",
+  "type": "registry:ui",
+  "title": "EditorReadOnly",
+  "description": "Read-only canonical JSON, with Markdown fallback for records awaiting backfill.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "popover",
+    "toolbar",
+    "text-field",
+    "menu",
+    "avatar",
+    "badge",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "components/editor-read-only.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/editor-read-only\nimport { EditorReadOnly, EditorProvider } from \"@revido-llc/kit/editor\";\n\nexport function Example() {\n  return (\n    <EditorProvider sources={projectSources}>\n      <EditorReadOnly value={record.description_json} markdown={record.description} />\n    </EditorProvider>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "/design/components/editor-read-only",
+    "import": "import { EditorReadOnly } from \"@revido-llc/kit/editor\";"
+  }
+}

@@ -1,0 +1,89 @@
+# PageInset
+
+> Gives the page padding (16px, 24px from md) back inside an edge surface: a
+readable split-view pane or a row inside a PageEdge.
+
+- Status: **stable**
+- Category: Layout
+- Import: `import { PageInset } from "@revido-llc/kit";`
+- Live docs: /design/components/page-inset
+
+Gives the page padding (16px, 24px from md) back inside an edge surface: a
+readable split-view pane or a row inside a PageEdge. Adds no vertical padding.
+Never use it as a direct child of a Page — the page already has the padding.
+
+## When to use
+
+- Use PageInset in Page.
+
+## When not to use
+
+- Use Page for the full pattern.
+
+## Keyboard
+
+- The layout adds no focus stop; Tab follows links and controls supplied in its slots.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` (required) | `ReactNode` |  | Content rendered inside the page inset; provide it when composing its body or slots. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+
+## Examples
+
+### Literal anatomy 1
+
+Shows PageInset in the Page pattern. Use it when composing that part of Page.
+
+```tsx
+<PageProvider><PageBar crumbs={[{ label: "Drafts" }]} /><PageContent><Page><PageHeader title="Drafts" count={1} /><PageSummary items={[{ label: "Ready", value: "1" }]} /><PageInset>Draft proposal</PageInset></Page></PageContent></PageProvider>
+```
+
+## Tokens
+
+- `--header-height` — Compact top bar height (breadcrumb + actions). (44px)
+- `border-border-subtle`
+- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+
+## Related
+
+- [ViewToolbar](/design/components/view-toolbar.md)
+- [Breadcrumbs](/design/components/breadcrumbs.md)
+- [SegmentedControl](/design/components/segmented-control.md)
+- [Sidebar](/design/components/sidebar.md)
+
+## Agent readiness
+
+- Readiness: **composable**
+- Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
+- Component entry: `@revido-llc/kit`
+
+- Slots: `children`
+
+### Props schema
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "children": {
+      "x-kit": "node",
+      "description": "Content rendered inside the page inset; provide it when composing its body or slots."
+    },
+    "className": {
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "children"
+  ]
+}
+```
+
+## Candidates
+
+- `page-inset/literal-anatomy-1` — Static component anatomy; bind events in the consuming app.

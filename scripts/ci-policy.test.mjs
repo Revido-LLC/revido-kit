@@ -1,63 +1,154 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-
+import { spawnSync } from 'node:child_process';
+import { classifyChanges, classifyEvent } from './ci-policy.mjs';
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const pkg = JSON.parse(read('package.json'));
 const ci = read('.github/workflows/ci.yml');
-const release = read('.github/workflows/release.yml');
-const job = (workflow, name) => workflow.split("\njobs:\n")[1]?.split(`  ${name}:\n`)[1]?.split(/\n  [a-z][a-z-]*:\n/)[0];
-const forkGuard = "github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository";
-
-test('the standalone package cannot publish publicly or resolve a monorepo dependency', () => {
-  assert.equal(pkg.publishConfig.access, 'restricted');
-  assert.equal(pkg.publishConfig.registry, 'https://registry.npmjs.org');
-  assert.equal(pkg.repository.url, 'https://github.com/Revido-LLC/revido-kit.git');
-  for (const dependencies of [pkg.dependencies, pkg.peerDependencies, pkg.devDependencies]) {
-    assert.doesNotMatch(JSON.stringify(dependencies), /workspace:|link:/);
+const pkg = JSON.parse(read('package.json'));
+const job = (name) => ci.split('\njobs:\n')[1]?.split(`  ${name}:\n`)[1]?.split(/\n  [a-z][a-z-]*:\n/)[0];
+const repo = 'Revido-LLC/revido-kit';
+test('event classification rejects privileged unknown events and isolates forks', () => {
+  assert.equal(classifyEvent({eventName:'pull_request',repository:repo,headRepository:repo,ref:'refs/pull/1/merge'}),'trusted');
+  assert.equal(classifyEvent({eventName:'pull_request',repository:repo,headRepository:'another/fork',ref:'refs/pull/1/merge'}),'fork');
+  assert.equal(classifyEvent({eventName:'pull_request',repository:repo,ref:'refs/pull/1/merge'}),'blocked');
+  assert.equal(classifyEvent({eventName:'pull_request_target',repository:repo,ref:'refs/heads/staging'}),'blocked');
+  assert.equal(classifyEvent({eventName:'push',repository:repo,ref:'refs/heads/staging'}),'trusted');
+  assert.equal(classifyEvent({eventName:'push',repository:repo,ref:'refs/heads/other'}),'blocked');
+});
+const prJobs = ['changes', 'pr-kit-static', 'pr-kit-test', 'pr-kit-smoke'];
+test('pull-request jobs use credential-free hosted runners and never touch private ones', () => {
+  for (const name of prJobs) {
+    const body = job(name);
+    assert.ok(body, `${name} exists`);
+    assert.match(body,/runs-on: ubuntu-24\.04/,name);
+    assert.match(body,/if: github.event_name == 'pull_request'/,name);
+    assert.match(body,/persist-credentials: false/,name);
+    assert.doesNotMatch(body,/secrets\.|environment:|id-token:|boat|celesto|self-hosted/,name);
   }
-  assert.doesNotMatch(read('tsconfig.json'), /@revido\/tsconfig/);
+  assert.match(job('package'),/if: github.event_name == 'push'/);
+  assert.match(job('package-contract'),/github.event_name == 'push'/);
+  assert.match(job('package'),/runs-on: boat-large/);
+  assert.match(job('package-contract'),/celesto-micro/);
+  assert.doesNotMatch(ci,/pull_request_target/);
 });
-
-test('all package entry points have corresponding built distribution exports', () => {
-  assert.deepEqual(Object.keys(pkg.exports).sort(), Object.keys(pkg.publishConfig.exports).sort());
-  assert.doesNotMatch(JSON.stringify(pkg.publishConfig.exports), /\.\/src\//);
-  for (const peer of ['next', ...Object.keys(pkg.peerDependencies).filter((name) => name.startsWith('@tiptap/'))]) {
-    assert.equal(pkg.peerDependenciesMeta[peer].optional, true, peer);
+test('pull requests keep every Kit check, now split across parallel jobs', () => {
+  assert.match(job('pr-kit-static'),/node --test scripts\/ci-policy\.test\.mjs/);
+  for (const command of ['pnpm typecheck','pnpm --filter @revido-kit/playground build']) assert.ok(job('pr-kit-static').includes(command),command);
+  assert.match(job('pr-kit-smoke'),/pnpm smoke/);
+  // The unit tests are sharded; every shard in the command must be in the matrix or tests silently go unrun.
+  const test = job('pr-kit-test');
+  // Sharding calls vitest directly (pnpm rejects --shard), so `pnpm test` must stay plain `vitest run`.
+  assert.equal(pkg.scripts.test,'vitest run');
+  const total = Number(/pnpm exec vitest run --shard=\$\{\{ matrix\.shard \}\}\/(\d+)/.exec(test)?.[1]);
+  const shards = (/shard: \[([^\]]+)\]/.exec(test)?.[1] ?? '').split(',').map(Number);
+  assert.ok(total >= 2);
+  assert.deepEqual(shards,Array.from({length:total},(_, i)=>i+1));
+  assert.match(test,/fail-fast: false/);
+});
+test('browser jobs use the Playwright image that matches the pinned Playwright version', () => {
+  const version = (pkg.devDependencies ?? {})['@playwright/test'];
+  assert.match(version,/^\d+\.\d+\.\d+$/);
+  assert.equal(JSON.parse(read('site/package.json')).devDependencies['@playwright/test'],version);
+  for (const name of ['pr-kit-smoke','site']) {
+    const body = job(name);
+    assert.ok(body.includes(`image: mcr.microsoft.com/playwright:v${version}-noble`),`${name} image tracks Playwright ${version}`);
+    assert.match(body,/runs-on: ubuntu-24\.04/,name);
+    assert.doesNotMatch(body,/playwright install/,name);
   }
 });
-
-test('Micro validates real package contracts without installing or building dependencies', () => {
-  const contract = job(ci, 'package-contract');
-  assert.ok(contract);
-  assert.match(contract, /runs-on: \[self-hosted, celesto-micro\]/);
-  assert.ok(contract.includes(`if: vars.CI_CELESTO_ENABLED == 'true' && (${forkGuard})`));
-  assert.match(contract, /persist-credentials: false/);
-  assert.match(contract, /run: node --test scripts\/ci-policy.test.mjs/);
-  assert.doesNotMatch(contract, /pnpm |npm (install|ci)|celesto-(memory|large)/);
+test('site checks run on an isolated hosted runner and gate Kit checks', () => {
+  const site = job('site');
+  assert.match(site,/runs-on: ubuntu-24\.04/);
+  assert.match(site,/persist-credentials: false/);
+  assert.doesNotMatch(site,/secrets\.|environment:|id-token:|boat|celesto/);
+  assert.match(site,/pnpm install --frozen-lockfile/);
+  for (const command of ['test','typecheck','build','test:e2e']) assert.match(site,new RegExp(`pnpm --filter @revido-kit/site ${command}`));
+  // Always runs after a push; on a pull request only when the change touches the site or the Kit.
+  assert.match(site,/github\.event_name == 'push' \|\| needs\.changes\.outputs\.site == 'true'/);
+  assert.match(job('kit-checks'),/needs\.site\.result/);
 });
-
-test('heavy package and release validation use Boat, and forks get no private runner', () => {
-  const heavy = job(ci, 'package');
-  assert.ok(heavy);
-  assert.match(heavy, /runs-on: boat-large/);
-  assert.ok(heavy.includes(forkGuard));
-  assert.match(heavy, /node --test scripts\/ci-policy.test.mjs/);
-  assert.match(heavy, /pnpm test/);
-  assert.match(heavy, /pnpm smoke/);
-  assert.match(job(release, 'version'), /runs-on: boat\n/);
-  assert.match(job(release, 'publish'), /runs-on: boat-large/);
-  assert.doesNotMatch(ci + release, /runs-on: ubuntu|celesto-memory|celesto-large/);
+test('a change decides which checks it needs, failing open to more checks', () => {
+  assert.deepEqual(classifyChanges(['site/src/app/page.tsx','site/public/_headers']),{kit:false,site:true});
+  assert.deepEqual(classifyChanges(['docs/releases.md','docs/superpowers/specs/x.md']),{kit:false,site:false});
+  for (const path of ['src/components/button.tsx','scripts/smoke.ts','package.json','pnpm-lock.yaml','.github/workflows/ci.yml','CHAT.md','LOCALIZATION.md','README.md','playground/src/main.tsx'])
+    assert.deepEqual(classifyChanges([path]),{kit:true,site:true},path);
+  assert.deepEqual(classifyChanges(['docs/a.md','site/x.ts']),{kit:false,site:true});
+  assert.deepEqual(classifyChanges(['docs/a.md','site/x.ts','src/y.ts']),{kit:true,site:true});
+  assert.deepEqual(classifyChanges([]),{kit:true,site:true});
+  assert.deepEqual(classifyChanges(['']),{kit:true,site:true});
+  assert.deepEqual(classifyChanges(['sitemap.xml']),{kit:true,site:true},'a path merely starting with "site" is not site/');
+  assert.deepEqual(classifyChanges(['docs-extra/a.md']),{kit:true,site:true},'a path merely starting with "docs" is not docs/');
 });
-
-test('release remains manual and restricted with bounded, cancellable PR checks', () => {
-  assert.match(release, /workflow_dispatch:/);
-  assert.doesNotMatch(release, /\n  (push|pull_request|schedule):/);
-  assert.match(release, /pnpm publish --access restricted/);
-  assert.match(release, /environment: npm-private-release/);
-  assert.match(ci, /cancel-in-progress: true/);
-  assert.match(ci, /push:\n    branches: \[main\]/);
-  for (const body of [job(ci, 'package-contract'), job(ci, 'package'), job(release, 'version'), job(release, 'publish')]) {
-    assert.match(body, /timeout-minutes: \d+/);
+test('required gate passes only when every job this change needs passed', () => {
+  const gate = job('kit-checks').split('        run: |\n')[1].split('\n').map(x => x.trimStart()).join('\n');
+  const S = 'success', K = 'skipped', F = 'failure';
+  // [name, event, changes, needKit, needSite, trusted, contract, static, test, smoke, site, expected exit status]
+  const push = (name, trusted, contract, st, te, sm, site, status) => [name,'push',K,'','',trusted,contract,st,te,sm,site,status];
+  const pr = (name, changes, needKit, needSite, st, te, sm, site, status, trusted = K, contract = K) => [name,'pull_request',changes,needKit,needSite,trusted,contract,st,te,sm,site,status];
+  for (const [name, event, changes, needKit, needSite, trusted, contract, st, te, sm, site, status] of [
+    push('push passes on the trusted runner', S, S, K, K, K, S, 0),
+    push('push passes without the opt-in contract job', S, K, K, K, K, S, 0),
+    push('push fails when the trusted job fails', F, K, K, K, K, S, 1),
+    push('push fails when the contract job fails', S, F, K, K, K, S, 1),
+    push('push fails when the site fails', S, K, K, K, K, F, 1),
+    push('push fails when the site is skipped', S, K, K, K, K, K, 1),
+    push('push fails if a PR-only job ran', S, K, S, K, K, S, 1),
+    push('push fails if the trusted job was skipped', K, K, K, K, K, S, 1),
+    pr('PR touching the Kit passes when everything passes', S, 'true', 'true', S, S, S, S, 0),
+    pr('PR touching the Kit fails when a test shard fails', S, 'true', 'true', S, F, S, S, 1),
+    pr('PR touching the Kit fails when smoke fails', S, 'true', 'true', S, S, F, S, 1),
+    pr('PR touching the Kit fails when static checks fail', S, 'true', 'true', F, S, S, S, 1),
+    pr('PR touching the Kit fails when the site fails', S, 'true', 'true', S, S, S, F, 1),
+    pr('PR touching the Kit fails if a needed job was skipped', S, 'true', 'true', S, K, S, S, 1),
+    pr('PR touching the Kit fails if a needed job was cancelled', S, 'true', 'true', S, S, 'cancelled', S, 1),
+    pr('PR touching the Kit fails if the site was skipped', S, 'true', 'true', S, S, S, K, 1),
+    pr('site-only PR passes with the Kit jobs skipped', S, 'false', 'true', K, K, K, S, 0),
+    pr('site-only PR fails when the site fails', S, 'false', 'true', K, K, K, F, 1),
+    pr('site-only PR fails if the site was skipped', S, 'false', 'true', K, K, K, K, 1),
+    pr('docs-only PR passes with everything skipped', S, 'false', 'false', K, K, K, K, 0),
+    pr('a job that was not needed may still pass', S, 'false', 'false', S, K, K, K, 0),
+    pr('a job that was not needed still fails the gate if it fails', S, 'false', 'false', F, K, K, K, 1),
+    pr('PR fails when change detection fails', F, 'true', 'true', S, S, S, S, 1),
+    pr('PR fails when change detection was skipped', K, 'true', 'true', S, S, S, S, 1),
+    pr('PR fails if a push-only job ran', S, 'true', 'true', S, S, S, S, 1, S),
+    pr('PR fails if the contract job ran', S, 'true', 'true', S, S, S, S, 1, K, S),
+  ]) {
+    const result = spawnSync('sh',['-c',gate],{env:{...process.env,EVENT:event,CHANGES_RESULT:changes,NEED_KIT:needKit,NEED_SITE:needSite,TRUSTED_RESULT:trusted,CONTRACT_RESULT:contract,STATIC_RESULT:st,TEST_RESULT:te,SMOKE_RESULT:sm,SITE_RESULT:site}});
+    assert.equal(result.status,status,name);
   }
+});
+test('package exports remain built and publicly distributable', () => {
+  assert.equal(pkg.publishConfig.access,'public');
+  assert.deepEqual(Object.keys(pkg.exports).sort(),Object.keys(pkg.publishConfig.exports).sort());
+  assert.doesNotMatch(JSON.stringify(pkg.publishConfig.exports),/\.\/src\//);
+});
+
+test('public publication is an explicit protected OIDC job using an exact artifact', () => {
+  const release = read('.github/workflows/release.yml');
+  assert.match(release,/environment: npm-public-release/);
+  assert.match(release,/id-token: write/);
+  assert.match(release,/actions\/download-artifact@v4/);
+  assert.match(release,/release-artifact\.ts/);
+  // validate runs the publish job's verifier too, so a dry run proves the artifact passes it.
+  assert.equal(release.match(/scripts\/release-artifact\.ts" "\$ARTIFACT_PATH"/g)?.length, 2);
+  // The trusted publisher allows `npm stage publish` only (the owner approves with 2FA); --provenance fails (E422) while the repo is private.
+  assert.match(release,/npm stage publish .*--ignore-scripts.*--access public.*--tag next/);
+  assert.doesNotMatch(release,/^\s*npm (publish|dist-tag) /m);
+  assert.doesNotMatch(release,/^\s*npm [^\n#]*--provenance/m);
+  assert.match(release,/npm install --global npm@12\.2\.2/);
+  // npm 12.2.2 engines: ^22.22.2 || ^24.15.0 || >=26. The publish job pins a matching Node and checks it before installing npm.
+  assert.match(release,/node-version: '24\.15\.0'/);
+  assert.match(release,/outside npm 12\.2\.2 engines/);
+  assert.match(release,/test "\$\(npm --version\)" = 12\.2\.2/);
+  assert.match(release,/runs-on: boat-large/);
+  assert.match(release,/runs-on: ubuntu-latest/);
+});
+test('release validates the exact packed tarball that it uploads', () => {
+  const release = read('.github/workflows/release.yml');
+  const pack = release.indexOf('pnpm pack --pack-destination');
+  const smoke = release.indexOf('pnpm smoke --no-browser --tarball');
+  const upload = release.indexOf('actions/upload-artifact@v4');
+  assert.ok(pack >= 0 && smoke > pack && upload > smoke);
+  assert.match(release, /pnpm smoke --no-browser --tarball "\$ARTIFACT_PATH"/);
 });

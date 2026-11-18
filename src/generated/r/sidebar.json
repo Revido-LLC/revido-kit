@@ -3,7 +3,7 @@
   "name": "sidebar",
   "type": "registry:ui",
   "title": "Sidebar",
-  "description": "App navigation: 220px full width or a 48px icon rail with tooltips; sections peek open from the rail.",
+  "description": "App navigation whose parent allocates 220px or a 48px icon rail; sections peek open from the rail.",
   "dependencies": [
     "@revido-llc/kit"
   ],

@@ -42,17 +42,17 @@ numeric display format; timestamp/timezone conversion stays in the app.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `className` | `string` |  | Classes for the root (label + field + help). |
+| `className` | `string` |  | Classes for the root (label + field + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `controlClassName` | `string` |  | Classes for the bordered field. |
 | `description` | `ReactNode` |  | One short sentence of help under the control. |
 | `displayFormat` | `DisplayFormat` | `"numeric"` | How the chosen date reads when the field isn't being edited. `numeric` (default): the typeable segments in locale order (dd-mm-jjjj in nl-NL). `month-day`: "Sep 26th, 2026" (ordinal suffix in English locales only). `day-month`: "26 Sep, 2026". Outline fields expose segments on focus; ghost controls open a popover containing the typeable segments. |
-| `emptyLabel` | `string` | `"Add date"` | Empty ghost trigger text; typing is available inside the popover. |
+| `emptyLabel` | `string` |  | Empty ghost trigger text; typing is available inside the popover. |
 | `errorMessage` | `string \| ((validation: ValidationResult) => string)` |  | Error text shown while the field is invalid (or a function of the validation result). |
 | `label` | `ReactNode` |  | Visible label. Omit only when an `aria-label` names the field. |
 | `onCommit` | `((value: DateValue) => void)` |  | Final value when ghost editing closes, including calendar selection and Clear. |
-| `size` | `FieldSize` | `"md"` | `md` 32px (default) or `compact` 28px. |
+| `size` | `ControlSize` | `"md"` | `md` 32px (default) or `compact` 28px. |
 | `suffix` | `ReactNode` |  | Quiet context inside the control, before its calendar action (for example Auto). |
-| `variant` | `"outline" \| "ghost"` | `"outline"` | Outline form field or chip-less ghost value in a property rail. |
+| `variant` | `"default" \| "outline" \| "subtle" \| "ghost"` | `"default"` | Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default. |
 | `autoComplete` | `string` |  | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
 | `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
 | `defaultValue` | `T` |  | The default value (uncontrolled). |
@@ -92,11 +92,15 @@ Shown when the field isn't being edited; focus it to type.
 
 ### Range
 
+Shows range with DatePicker. Use it for dates in forms and filters (due date, invoice date).
+
 ```tsx
 <DateRangePicker label="Reporting period" value={range} onChange={setRange} />
 ```
 
 ### Compact and invalid
+
+Shows compact and invalid with DatePicker. Use it for dates in forms and filters (due date, invoice date).
 
 ```tsx
 <DatePicker aria-label="Start" size="compact" />
@@ -123,9 +127,9 @@ Press the value to open date fields above the calendar. Clear or Done closes the
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
-- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
-- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
@@ -133,7 +137,7 @@ Press the value to open date fields above the calendar. Clear or Done closes the
 ## Related
 
 - [Calendar](/design/components/calendar.md)
-- RangeCalendar (not in the Kit yet)
+- [RangeCalendar](/design/components/range-calendar.md)
 
 ## Agent readiness
 
@@ -151,7 +155,7 @@ Press the value to open date fields above the calendar. Clear or Done closes the
   "properties": {
     "className": {
       "type": "string",
-      "description": "Classes for the root (label + field + help)."
+      "description": "Classes for the root (label + field + help). Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "controlClassName": {
       "type": "string",
@@ -160,7 +164,9 @@ Press the value to open date fields above the calendar. Clear or Done closes the
     "size": {
       "type": "string",
       "enum": [
+        "sm",
         "md",
+        "lg",
         "compact"
       ],
       "description": "`md` 32px (default) or `compact` 28px.",
@@ -169,16 +175,17 @@ Press the value to open date fields above the calendar. Clear or Done closes the
     "variant": {
       "type": "string",
       "enum": [
+        "default",
         "outline",
+        "subtle",
         "ghost"
       ],
-      "description": "Outline form field or chip-less ghost value in a property rail.",
-      "default": "outline"
+      "description": "Shared default/subtle/ghost control surface. `outline` is a compatibility alias of default.",
+      "default": "default"
     },
     "emptyLabel": {
       "type": "string",
-      "description": "Empty ghost trigger text; typing is available inside the popover.",
-      "default": "Add date"
+      "description": "Empty ghost trigger text; typing is available inside the popover."
     },
     "suffix": {
       "x-kit": "node",
@@ -295,7 +302,7 @@ Press the value to open date fields above the calendar. Clear or Done closes the
 
 ## Candidates
 
-- `date-picker/compact-and-invalid#compact` — Compact and invalid
+- `date-picker/compact-and-invalid#compact` — Shows compact and invalid with DatePicker. Use it for dates in forms and filters (due date, invoice date).
 
 ## Unsupported props
 

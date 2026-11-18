@@ -36,15 +36,17 @@ or interactive content — tooltips are invisible on touch; use a `Popover`.
 |---|---|---|---|
 | `children` (required) | `ReactNode` |  | One trigger: Kit control, clipped text, native link, or a link component forwarding DOM props/ref. |
 | `content` (required) | `ReactNode` |  | Short label shown in the tooltip. |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `closeDelay` | `number` | `0` | Delay before closing, ms. Default 0. |
-| `defaultOpen` | `boolean` |  |  |
+| `crossOffset` | `number` |  | Shift the tooltip along the trigger's cross axis, in CSS pixels. |
+| `defaultOpen` | `boolean` |  | Initial uncontrolled open for the tooltip; use it when the application does not control subsequent changes. |
 | `delay` | `number` | `500` | Hover delay before opening, ms. Default 500 (keyboard focus opens immediately). |
-| `isDisabled` | `boolean` |  |  |
-| `isOpen` | `boolean` |  |  |
-| `onOpenChange` | `((isOpen: boolean) => void)` |  |  |
+| `isDisabled` | `boolean` |  | Disable interaction with the tooltip; use it when the action is unavailable. |
+| `isOpen` | `boolean` |  | Controlled open for the tooltip; provide it when the application owns this state. |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Receive open changes from the tooltip; use it to synchronize controlled state. |
 | `placement` | `Placement` | `"top"` | Default `top`. |
 | `shortcut` | `string \| string[]` |  | Keyboard shortcut rendered as keys after the label, e.g. `["⌘", "K"]` or `"E"`. |
+| `size` | `"compact" \| "wide"` | `"compact"` | Maximum width from Kit layout tokens. |
 
 ## Examples
 
@@ -71,16 +73,16 @@ Static component anatomy; bind events in the consuming app.
 Text becomes focusable without an action role. Native or router links must forward DOM props and their ref.
 
 ```tsx
-<Tooltip content={document.title}><span className="max-w-48 truncate">{document.title}</span></Tooltip>
+<Tooltip content={document.title}><span className="max-w-(--size-step-48) truncate">{document.title}</span></Tooltip>
 <Tooltip content="Open document"><Link href={href}>{document.title}</Link></Tooltip>
 ```
 
 ## Tokens
 
-- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
-- `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
 - `radius-sm`
-- `z-popover`
+- `z-tooltip`
 
 ## Related
 
@@ -124,6 +126,15 @@ Text becomes focusable without an action role. Native or router links must forwa
       ],
       "description": "Keyboard shortcut rendered as keys after the label, e.g. `[\"⌘\", \"K\"]` or `\"E\"`."
     },
+    "size": {
+      "type": "string",
+      "enum": [
+        "compact",
+        "wide"
+      ],
+      "description": "Maximum width from Kit layout tokens.",
+      "default": "compact"
+    },
     "placement": {
       "type": "string",
       "enum": [
@@ -153,6 +164,10 @@ Text becomes focusable without an action role. Native or router links must forwa
       "description": "Default `top`.",
       "default": "top"
     },
+    "crossOffset": {
+      "type": "number",
+      "description": "Shift the tooltip along the trigger's cross axis, in CSS pixels."
+    },
     "delay": {
       "type": "number",
       "description": "Hover delay before opening, ms. Default 500 (keyboard focus opens immediately).",
@@ -164,16 +179,20 @@ Text becomes focusable without an action role. Native or router links must forwa
       "default": 0
     },
     "isDisabled": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Disable interaction with the tooltip; use it when the action is unavailable."
     },
     "isOpen": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Controlled open for the tooltip; provide it when the application owns this state."
     },
     "defaultOpen": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Initial uncontrolled open for the tooltip; use it when the application does not control subsequent changes."
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     }
   },
   "additionalProperties": false,

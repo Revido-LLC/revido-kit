@@ -23,7 +23,7 @@ describe("OptionLeadingContent", () => {
   it.each(kinds)("gives $kind the same decorative 16px box", (leading) => {
     const { container } = render(<OptionLeadingContent leading={leading} />);
     const box = container.querySelector('[data-slot="option-leading"]');
-    expect(box).toHaveClass("size-4", "shrink-0");
+    expect(box).toHaveClass("size-(--size-step-4)", "shrink-0");
     expect(box).toHaveAttribute("data-kind", leading.kind);
     expect(box).toHaveAttribute("aria-hidden", "true");
   });
@@ -60,7 +60,7 @@ describe("OptionItemContent", () => {
     expect(role).toHaveAttribute("data-slot", "badge");
     expect(role).toHaveAttribute("data-tone", "neutral");
     expect(role).toHaveAttribute("data-variant", "soft");
-    expect(role).toHaveClass("min-w-0", "shrink", "max-w-24", "truncate");
+    expect(role).toHaveClass("min-w-0", "shrink", "max-w-(--size-step-24)", "truncate");
     expect(screen.getByText("Ada Lovelace")).toBeInTheDocument();
     rerender(<OptionItemContent label="Ada Lovelace" meta="QA" trailing={<span>List action</span>} presentation="value" />);
     expect(screen.queryByText("QA")).toBeNull();
@@ -71,6 +71,7 @@ describe("OptionItemContent", () => {
     const { container } = render(<OptionItemContent label="In progress" description="Work has started" leading={{ kind: "status", category: "in-progress" }} shortcut="S" selectionMode="single" isSelected />);
     const content = container.querySelector('[data-slot="option-item-content"]')!;
     expect(content).toHaveClass("text-start");
+    expect(content).toHaveClass("items-start");
     expect([...content.children].map((child) => child.getAttribute("data-slot"))).toEqual(["option-leading", "option-text", "option-shortcut", "option-selection"]);
     expect(screen.getByText("In progress")).toHaveClass("truncate");
     expect(screen.getByText("Work has started")).toHaveClass("text-foreground-tertiary");
@@ -116,5 +117,13 @@ describe("option presets", () => {
   it("builds status and person options without ad-hoc leading props", () => {
     expect(statusOption("started", "Not started", "todo")).toEqual({ id: "started", label: "Not started", leading: { kind: "status", category: "todo" } });
     expect(personOption({ id: "ada", name: "Ada Lovelace", src: "/ada.png" })).toEqual({ id: "ada", label: "Ada Lovelace", leading: { kind: "avatar", name: "Ada Lovelace", src: "/ada.png" } });
+  });
+});
+
+
+describe("priorityOptions localization", () => {
+  it("accepts translated option labels without changing option ids", () => {
+    const result = priorityOptions({ "No priority": "Geen prioriteit", "Low": "Laag", "Medium": "Gemiddeld", "High": "Hoog", "Urgent": "Dringend" });
+    expect(result.map((option) => [option.id, option.label])).toEqual([["none", "Geen prioriteit"], ["low", "Laag"], ["medium", "Gemiddeld"], ["high", "Hoog"], ["urgent", "Dringend"]]);
   });
 });

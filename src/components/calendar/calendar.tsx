@@ -1,5 +1,7 @@
 "use client";
 
+import type { KitMessageKey } from "../../lib/messages";
+import { useKitMessages } from "../../providers/kit-messages";
 import {
   DateFormatter,
   endOfMonth,
@@ -55,10 +57,10 @@ function useCalendarState(): { state: AnyCalendarState | RangeState; range: Rang
 // ── Header ──────────────────────────────────────────────────────────────────
 
 const iconButtonClassName = cn(
-  "inline-flex size-7 cursor-pointer items-center justify-center rounded-pill text-foreground-tertiary outline-none",
+  "inline-flex size-(--size-step-7) cursor-pointer items-center justify-center rounded-pill text-foreground-tertiary outline-none",
   "transition-colors duration-(--duration-fast) ease-standard",
   "hover:bg-background-hover hover:text-foreground pressed:bg-background-active",
-  "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-40",
+  "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50",
 );
 
 const captionClassName = cn(
@@ -86,7 +88,7 @@ function Caption({
         aria-hidden
         strokeWidth={1.5}
         className={cn(
-          "size-3.5 text-foreground-quaternary transition-transform duration-(--duration-fast) ease-standard",
+          "size-(--size-step-3-5) text-foreground-quaternary transition-transform duration-(--duration-fast) ease-standard",
           expanded && "rotate-180",
         )}
       />
@@ -95,6 +97,7 @@ function Caption({
 }
 
 function CalendarHeader({ view, setView }: { view: View; setView: (view: View) => void }) {
+  const t = useKitMessages();
   const { state } = useCalendarState();
   const { locale } = useLocale();
   const { start, end } = state.visibleRange;
@@ -125,12 +128,12 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
       {/* The accessible month/year heading the grid is labelled by. */}
       <Heading className="sr-only">{title}</Heading>
       {view === "month" ? (
-        <AriaButton slot={null} aria-label="Back to days" onPress={() => setView("day")} className={iconButtonClassName}>
-          <ChevronLeft aria-hidden className="size-4" strokeWidth={1.5} />
+        <AriaButton slot={null} aria-label={t("Back to days")} onPress={() => setView("day")} className={iconButtonClassName}>
+          <ChevronLeft aria-hidden className="size-(--size-step-4)" strokeWidth={1.5} />
         </AriaButton>
       ) : null}
       {view === "day" ? (
-        <Caption label={`Choose month, ${month}`} expanded={false} onPress={() => setView("month")}>
+        <Caption label={t("Choose month, {month}", { month })} expanded={false} onPress={() => setView("month")}>
           <span className="whitespace-nowrap capitalize">
             {titleParts.map((part, index) => (
               <span key={index} className={part.type === "year" ? "font-normal tabular-nums text-foreground-tertiary" : undefined}>
@@ -141,40 +144,40 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
         </Caption>
       ) : (
         <Caption
-          label={view === "month" ? `Choose year, ${start.year}` : "Back to days"}
+          label={view === "month" ? t("Choose year, {year}", { year: start.year }) : t("Back to days")}
           expanded={view === "year"}
           onPress={() => setView(view === "month" ? "year" : "day")}
         >
           <span className="tabular-nums">{start.year}</span>
         </Caption>
       )}
-      <div className="ml-auto flex items-center gap-0.5">
+      <div className="flex items-center gap-0.5">
         {view === "day" ? (
           <>
             <AriaButton slot="previous" className={iconButtonClassName}>
-              <ChevronLeft aria-hidden className="size-4" strokeWidth={1.5} />
+              <ChevronLeft aria-hidden className="size-(--size-step-4)" strokeWidth={1.5} />
             </AriaButton>
             <AriaButton slot="next" className={iconButtonClassName}>
-              <ChevronRight aria-hidden className="size-4" strokeWidth={1.5} />
+              <ChevronRight aria-hidden className="size-(--size-step-4)" strokeWidth={1.5} />
             </AriaButton>
           </>
         ) : (
           <>
             <AriaButton
               slot={null}
-              aria-label={view === "month" ? "Previous year" : "Earlier years"}
+              aria-label={view === "month" ? t("Previous year") : t("Earlier years")}
               onPress={() => move(-1)}
               className={iconButtonClassName}
             >
-              <ChevronLeft aria-hidden className="size-4" strokeWidth={1.5} />
+              <ChevronLeft aria-hidden className="size-(--size-step-4)" strokeWidth={1.5} />
             </AriaButton>
             <AriaButton
               slot={null}
-              aria-label={view === "month" ? "Next year" : "Later years"}
+              aria-label={view === "month" ? t("Next year") : t("Later years")}
               onPress={() => move(1)}
               className={iconButtonClassName}
             >
-              <ChevronRight aria-hidden className="size-4" strokeWidth={1.5} />
+              <ChevronRight aria-hidden className="size-(--size-step-4)" strokeWidth={1.5} />
             </AriaButton>
           </>
         )}
@@ -187,20 +190,24 @@ function CalendarHeader({ view, setView }: { view: View; setView: (view: View) =
 
 // Separate the inner current-date marker from the outer keyboard focus ring.
 const currentSelectionClassName =
+
+  // position-exception: date markers and pickers overlay their calendar cells
   "before:absolute before:inset-0.5 before:rounded-pill before:ring-1 before:ring-inset before:ring-primary-foreground/60 before:content-['']";
 
 function pickerItemClassName(isSelected: boolean, isCurrent: boolean) {
   return cn(
-    "relative inline-flex h-9 cursor-pointer items-center justify-center rounded-pill text-body outline-none",
+    "relative inline-flex h-(--size-step-9) cursor-pointer items-center justify-center rounded-pill text-body outline-none",
     "transition-colors duration-(--duration-fast) ease-standard",
-    "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:text-foreground-quaternary",
+    "focus-visible:ring-3 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50",
     isSelected
       ? "bg-primary font-medium text-primary-foreground hover:bg-primary-hover"
       : "text-foreground hover:bg-background-hover pressed:bg-background-active",
     isCurrent && !isSelected && "font-semibold text-primary-text",
     isCurrent && isSelected && currentSelectionClassName,
     isCurrent && !isSelected &&
-      "after:absolute after:bottom-1 after:size-1 after:rounded-pill after:bg-current after:content-['']",
+
+      // position-exception: date markers and pickers overlay their calendar cells
+      "after:absolute after:bottom-1 after:size-(--size-step-1) after:rounded-pill after:bg-current after:content-['']",
   );
 }
 
@@ -218,7 +225,7 @@ function MonthPicker({ onDone }: { onDone: () => void }) {
   return (
     <CalendarMonthPicker format="short">
       {({ items, value, onChange, "aria-label": label }) => (
-        <div role="group" aria-label={label} data-slot="calendar-months" className="mx-auto grid size-full max-w-72 grid-cols-3 content-center gap-1">
+        <div role="group" aria-label={label} data-slot="calendar-months" className="grid size-full max-w-(--size-step-72) grid-cols-3 content-center gap-1">
           {items.map((item) => (
             <AriaButton
               key={item.id}
@@ -247,7 +254,7 @@ function YearPicker({ onDone }: { onDone: () => void }) {
   return (
     <CalendarYearPicker visibleYears={YEARS_PER_PAGE}>
       {({ items, value, onChange, "aria-label": label }) => (
-        <div role="group" aria-label={label} data-slot="calendar-years" className="mx-auto grid size-full max-w-72 grid-cols-4 content-center gap-1">
+        <div role="group" aria-label={label} data-slot="calendar-years" className="grid size-full max-w-(--size-step-72) grid-cols-4 content-center gap-1">
           {items.map((item) => (
             <AriaButton
               key={item.id}
@@ -285,13 +292,13 @@ function cellClassName(state: CalendarCellRenderProps, date: CalendarDate, { ran
   const rowStart = weekday === 0 || date.day === 1;
   const rowEnd = weekday === 6 || date.day === date.calendar.getDaysInMonth(date);
   return cn(
-    "group/cell relative flex size-9 cursor-pointer items-center justify-center outline-none",
+    "group/cell relative flex size-(--size-step-9) cursor-pointer items-center justify-center outline-none",
     inBand && !isSelectionStart && !isSelectionEnd && "bg-primary-subtle",
     // Range ends: the band starts/stops at the middle of the cell, behind the cobalt cap.
-    inBand && isSelectionStart && "bg-linear-to-r from-transparent from-50% to-primary-subtle to-50%",
-    inBand && isSelectionEnd && "bg-linear-to-l from-transparent from-50% to-primary-subtle to-50%",
-    inBand && rowStart && "rounded-l-pill",
-    inBand && rowEnd && "rounded-r-pill",
+    inBand && isSelectionStart && "bg-linear-to-r rtl:bg-linear-to-l from-transparent from-50% to-primary-subtle to-50%",
+    inBand && isSelectionEnd && "bg-linear-to-l rtl:bg-linear-to-r from-transparent from-50% to-primary-subtle to-50%",
+    inBand && rowStart && "rounded-s-pill",
+    inBand && rowEnd && "rounded-e-pill",
     isOutsideMonth && (multiMonth ? "invisible" : "pointer-events-none"),
     (isDisabled || isUnavailable) && "cursor-not-allowed",
   );
@@ -315,7 +322,7 @@ function dayClassName(state: CalendarCellRenderProps, date: CalendarDate, { rang
   const isCap = isSelected && !isOutsideMonth && (!range || isSelectionStart || isSelectionEnd);
   const muted = isDisabled || isUnavailable || isOutsideMonth;
   return cn(
-    "relative flex size-9 items-center justify-center rounded-pill text-body tabular-nums",
+    "relative flex size-(--size-step-9) items-center justify-center rounded-pill text-body tabular-nums",
     "transition-[background-color,color,box-shadow] duration-(--duration-fast) ease-standard",
     !isCap && (isWeekend(date, locale) ? "text-foreground-secondary" : "text-foreground"),
     !isCap && !muted && isHovered && (isSelected ? "bg-background-selected" : "bg-background-hover"),
@@ -327,10 +334,12 @@ function dayClassName(state: CalendarCellRenderProps, date: CalendarDate, { rang
     isToday && !isCap && !muted && "font-semibold text-primary-text",
     isToday && isSelected && !isOutsideMonth && cn(currentSelectionClassName, !isCap && "before:ring-primary-text/35"),
     isToday && !isSelected && !isOutsideMonth &&
-      "after:absolute after:bottom-1 after:size-1 after:rounded-pill after:bg-current after:content-['']",
+
+      // position-exception: date markers and pickers overlay their calendar cells
+      "after:absolute after:bottom-1 after:size-(--size-step-1) after:rounded-pill after:bg-current after:content-['']",
     muted && "text-foreground-quaternary",
     isUnavailable && "line-through",
-    isFocusVisible && "z-10 ring-3 ring-ring/35",
+    isFocusVisible && "z-raised ring-3 ring-ring/35",
   );
 }
 
@@ -350,7 +359,7 @@ function MonthGrid({ offset, ctx, label }: { offset: number; ctx: CellContext; l
       <CalendarGrid offset={{ months: offset }} weekdayStyle="short" className="border-collapse [&_td]:p-0 [&_td]:py-0.5">
         <CalendarGridHeader>
           {(day) => (
-            <CalendarHeaderCell className="size-9 pb-2 text-2xs font-medium text-foreground-quaternary">
+            <CalendarHeaderCell className="size-(--size-step-9) pb-2 text-2xs font-medium text-foreground-quaternary">
               {day}
             </CalendarHeaderCell>
           )}
@@ -373,10 +382,11 @@ const footerButtonClassName = cn(
   "inline-flex h-control-compact cursor-pointer items-center rounded-pill px-2.5 text-xs font-medium text-foreground-secondary outline-none",
   "transition-colors duration-(--duration-fast) ease-standard",
   "hover:bg-background-hover hover:text-foreground pressed:bg-background-active focus-visible:ring-3 focus-visible:ring-ring/35",
-  "disabled:cursor-not-allowed disabled:opacity-40",
+  "disabled:cursor-not-allowed disabled:opacity-50",
 );
 
 function CalendarFooter({ hidden }: { hidden: boolean }) {
+  const t = useKitMessages();
   const { state, range } = useCalendarState();
   const { locale } = useLocale();
   const now = today(state.timeZone);
@@ -387,9 +397,9 @@ function CalendarFooter({ hidden }: { hidden: boolean }) {
     const value = range.value;
     if (value?.start && value.end) {
       const days = value.end.compare(value.start) + 1;
-      summary = `${days} ${days === 1 ? "day" : "days"}`;
+      summary = days === 1 ? t("{count} day", { count: days }) : t("{count} days", { count: days });
     } else if (range.anchorDate) {
-      summary = "Pick an end date";
+      summary = t("Pick an end date");
     }
   } else {
     const value = (state as AnyCalendarState).value;
@@ -414,7 +424,7 @@ function CalendarFooter({ hidden }: { hidden: boolean }) {
         }}
         className={footerButtonClassName}
       >
-        Today
+        {t("Today")}
       </AriaButton>
     </footer>
   );
@@ -450,12 +460,13 @@ export const defaultRangePresets: RangePreset[] = [
 ];
 
 function Presets({ presets }: { presets: RangePreset[] }) {
+  const t = useKitMessages();
   const { state, range } = useCalendarState();
   if (!range) return null;
   const now = today(state.timeZone);
   const value = range.value;
   return (
-    <div role="group" aria-label="Quick ranges" data-slot="calendar-presets" className="grid w-full shrink-0 grid-cols-2 gap-0.5 border-b border-border-subtle pb-2 sm:flex sm:w-36 sm:flex-col sm:border-r sm:border-b-0 sm:pr-2 sm:pb-0">
+    <div role="group" aria-label={t("Quick ranges")} data-slot="calendar-presets" className="grid w-full shrink-0 grid-cols-2 gap-0.5 border-b border-border-subtle pb-2 sm:flex sm:w-(--size-step-36) sm:flex-col sm:border-e sm:border-b-0 sm:pe-2 sm:pb-0">
       {presets.map((preset) => {
         const { start, end } = preset.range(now);
         const active = !!value?.start && !!value.end && value.start.compare(start) === 0 && value.end.compare(end) === 0;
@@ -470,9 +481,9 @@ function Presets({ presets }: { presets: RangePreset[] }) {
               range.setFocusedDate(start);
             }}
             className={cn(
-              "inline-flex h-control-compact w-full cursor-pointer items-center rounded-control px-2 text-left text-body outline-none",
+              "inline-flex h-control-compact w-full cursor-pointer items-center rounded-control px-2 text-start text-body outline-none",
               "transition-colors duration-(--duration-fast) ease-standard focus-visible:ring-3 focus-visible:ring-ring/35",
-              "disabled:cursor-not-allowed disabled:opacity-40",
+              "disabled:cursor-not-allowed disabled:opacity-50",
               active
                 ? "bg-background-selected font-medium text-foreground"
                 : "text-foreground-secondary hover:bg-background-hover hover:text-foreground",
@@ -548,12 +559,18 @@ function CalendarBody({
             ))}
           </m.div>
           {view === "month" ? (
-            <div className="absolute inset-0">
+            <div className={
+              // position-exception: date markers and pickers overlay their calendar cells
+              "absolute inset-0 flex justify-center"
+            }>
               <MonthPicker onDone={() => setView("day")} />
             </div>
           ) : null}
           {view === "year" ? (
-            <div className="absolute inset-0">
+            <div className={
+              // position-exception: date markers and pickers overlay their calendar cells
+              "absolute inset-0 flex justify-center"
+            }>
               <YearPicker onDone={() => setView("month")} />
             </div>
           ) : null}
@@ -612,7 +629,7 @@ export function Calendar<T extends DateValue>({
       ref={ref}
       visibleDuration={{ months: visibleMonths }}
       data-slot="calendar"
-      className={cn("w-fit", className)}
+      className={cn("inline-block", className)}
     >
       <CalendarBody range={false} visibleMonths={visibleMonths} showFooter={showFooter} errorMessage={errorMessage} />
     </AriaCalendar>
@@ -625,7 +642,7 @@ export interface RangeCalendarProps<T extends DateValue>
   /**
    * Quick ranges on the left (two columns above the month on phones). `true` uses `defaultRangePresets`
    * (Today, Last 7/30 days, This/Last month, This quarter, Year to date);
-   * pass your own list to translate or change them.
+   * built-in labels use the Kit message catalog; custom list labels remain app owned.
    */
   presets?: boolean | RangePreset[];
 }
@@ -646,7 +663,8 @@ export function RangeCalendar<T extends DateValue>({
   presets,
   ...props
 }: RangeCalendarProps<T>) {
-  const presetList = presets === true ? defaultRangePresets : presets || undefined;
+  const t = useKitMessages();
+  const presetList = presets === true ? defaultRangePresets.map((preset) => ({ ...preset, label: t(preset.label as KitMessageKey) })) : presets || undefined;
   return (
     <AriaRangeCalendar<T>
       {...props}

@@ -7,7 +7,7 @@ import { InlineAddRow } from "./inline-add-row";
 function CreateDemo({ compact = true, fail = false }: { compact?: boolean; fail?: boolean }) {
   const [created, setCreated] = useState<string[]>([]);
   const [form, setForm] = useState(false);
-  return <div className="w-full space-y-2">
+  return <div className="w-full flex flex-col gap-2">
     {created.map((name, index) => <p key={index} className="text-body text-foreground">{name}</p>)}
     <InlineAddRow label="Add task" compact={compact} onCreate={async (name) => { if (fail) throw new Error("Could not create the task. Retry or open the full form."); setCreated((items) => [...items, name]); }} onOpenFullForm={() => setForm(true)} />
     {form && <p role="status" className="text-xs text-foreground-tertiary">Full form requested</p>}
@@ -30,8 +30,11 @@ export const { meta, examples } = defineExamples(
     playground: (props) => <CreateDemo {...props} />,
   },
   [
-    { name: "Create repeatedly", render: () => <CreateDemo />, code: `<InlineAddRow label="Add task" onCreate={createTask} onOpenFullForm={openTaskForm} compact />` },
-    { name: "Failed draft", render: () => <CreateDemo fail />, code: `<InlineAddRow label="Add task" onCreate={createTask} />` },
-    { name: "Full form only", render: () => <InlineAddRow label="Add feature" onOpenFullForm={() => {}} />, code: `<InlineAddRow label="Add feature" onOpenFullForm={openFeatureForm} />` },
+    { name: "Create repeatedly",
+    description: "Shows create repeatedly with InlineAddRow. Use it to create several child records using only their names.", render: () => <CreateDemo />, code: `<InlineAddRow label="Add task" onCreate={createTask} onOpenFullForm={openTaskForm} compact />` },
+    { name: "Failed draft",
+    description: "Shows failed draft with InlineAddRow. Use it to create several child records using only their names.", render: () => <CreateDemo fail />, code: `<InlineAddRow label="Add task" onCreate={createTask} />` },
+    { name: "Full form only",
+    description: "Shows full form only with InlineAddRow. Use it to create several child records using only their names.", render: () => <InlineAddRow label="Add feature" onOpenFullForm={() => {}} />, code: `<InlineAddRow label="Add feature" onOpenFullForm={openFeatureForm} />` },
   ],
 );

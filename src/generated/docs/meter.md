@@ -29,29 +29,40 @@
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `label` (required) | `string` |  |  |
-| `value` (required) | `number` |  |  |
-| `className` | `string` |  |  |
-| `details` | `ReactNode` |  |  |
+| `label` (required) | `string` |  | Accessible name for the meter; provide it when the control needs a clear label. |
+| `value` (required) | `number` |  | Controlled value displayed by the meter; provide it when the application owns the current value. |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `details` | `ReactNode` |  | Secondary details displayed by meter; provide them when the main text needs more context. |
 | `markers` | `readonly MeterMark[]` |  | Ticks on the scale, for example milestones beyond the target. Ids (or labels) must be unique. |
 | `max` | `number` | `100` | Positive upper bound of the scale. When `target` is set and `max` is omitted, the scale extends to the largest of target, value, segment total and markers, so progress past the target never throws. An explicit max still throws on overflow. |
 | `projectedLabel` | `string` | `"projected"` | Word after a projected segment's label, shown in parentheses. Pass a translation for non-English UIs. |
 | `remainderLabel` | `string` | `"Not started"` | Name of the unfilled part; "Remaining" when `target` is set. |
-| `segments` | `readonly MeterSegment[]` |  |  |
+| `segments` | `readonly MeterSegment[]` |  | Segments rendered by the meter; provide them when configuring its content. |
 | `showHeader` | `boolean` | `true` | Show the label and summary above the track. |
 | `showLegend` | `boolean` | `true` | Show a neutral-text legend with token swatches. |
 | `showMarkLabels` | `boolean` | `false` | Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend. A label that would overlap another at the current width is hidden (target first, then scale order); its tick stays, and every mark is still named in the tooltip, the legend (when shown) and accessible text. |
+| `showScaleLabels` | `boolean` | `false` | Show the formatted zero and maximum under the scale. Useful for percentages and thresholds. |
 | `size` | `"sm" \| "md"` | `"md"` | Fill thickness: sm = 4px, md = 8px. Hover targets remain 16px tall. |
 | `target` | `MeterMark` |  | Goal line. Percentages in the summary, tooltip and breakdown are measured against it, so they can exceed 100%. |
 | `tooltip` | `boolean` | `true` | Hover, keyboard and tap breakdown. |
-| `trailing` | `ReactNode` |  |  |
+| `trailing` | `ReactNode` |  | Content placed after the main label in meter; use it for metadata or a secondary control. |
 | `valueFormat` | `((value: number) => string)` | `KitProvider locale number format, up to 6 fraction digits` | Formats every number in the tooltip, legend and accessible text. |
 | `valueOfLabel` | `((value: string, total: string) => string)` | `` (value, total) => `${value} of ${total}` `` | Joins an amount and the total it is measured against, both already formatted. Pass a translation for non-English UIs. |
 | `valueText` | `string` |  | Summary shared by the visible header and assistive technology. |
 
 ## Examples
 
+### Threshold with a percentage scale
+
+Shows threshold with a percentage scale with Meter. Use it for known progress against a positive maximum.
+
+```tsx
+<Meter label="Operating margin" value={30} max={100} target={{ value: 12, label: "Hurdle" }} showMarkLabels showScaleLabels />
+```
+
 ### Single and stacked
+
+Shows single and stacked with Meter. Use it for known progress against a positive maximum.
 
 ```tsx
 <Meter label="Upload" value={65} valueText="13 of 20 files" />
@@ -97,12 +108,16 @@ Values may pass the target; the summary can exceed 100%. An explicit max still r
 
 ### Sizes
 
+Shows sizes with Meter. Use it for known progress against a positive maximum.
+
 ```tsx
 <Meter label="Small" value={40} size="sm" />
 <Meter label="Medium" value={40} size="md" />
 ```
 
 ### Empty
+
+Shows empty with Meter. Use it for known progress against a positive maximum.
 
 ```tsx
 <Meter label="Upload" value={0} max={20} valueText="0 of 20 files" />
@@ -118,17 +133,17 @@ Values above max and overflowing segment totals are rejected with RangeError; va
 
 ## Tokens
 
-- `--primary` — Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
-- `--success` — success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
-- `--warning` — warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
-- `--info` — info text, icons and solid fills (AA on surfaces). (oklch(0.52 0.1309 245) / dark oklch(0.79 0.1141 245))
-- `--destructive` — destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
+- `--primary` — Role: brand action fill tier. Brand accent: primary buttons, focus, selection. (oklch(0.548 0.205 269.41))
+- `--success` — Role: success feedback tier. success text, icons and solid fills (AA on surfaces). (oklch(0.5 0.13 150) / dark oklch(0.79 0.13 150))
+- `--warning` — Role: warning feedback tier. warning text, icons and solid fills (AA on surfaces). (oklch(0.5 0.1083 70) / dark oklch(0.79 0.12 70))
+- `--info` — Role: informational feedback tier. info text, icons and solid fills (AA on surfaces). (oklch(0.52 0.1309 245) / dark oklch(0.79 0.1141 245))
+- `--destructive` — Role: destructive feedback tier. destructive text, icons and solid fills (AA on surfaces). (oklch(0.52 0.19 27) / dark oklch(0.68 0.19 27))
 - `--foreground-quaternary` — Disabled text, placeholders and decorative icons. Not for information that must be read. (oklch(0.6 0.0077 75) / dark oklch(0.5 0.008 75))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--foreground` — Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
+- `--foreground` — Role: primary text tier on page, raised and overlay surfaces. Primary text and icons. (oklch(0.165 0.005 75) / dark oklch(0.95 0.0029 75))
 - `--background-active` — Pressed / current-page state layer (e.g. active sidebar item). (oklch(0.13 0.0044 75 / 8%) / dark oklch(1 0 75 / 10%))
-- `--background` — Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--background` — Role: page surface tier. Main content surface (the inset panel). Default page background. (oklch(0.99 0.0022 75) / dark oklch(0.165 0.005 75))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-pill` — Buttons, chips, badges and segmented tabs (always pills). (9999px)
 
 ## Related
@@ -152,10 +167,12 @@ Values above max and overflowing segment totals are rejected with RangeError; va
   "type": "object",
   "properties": {
     "label": {
-      "type": "string"
+      "type": "string",
+      "description": "Accessible name for the meter; provide it when the control needs a clear label."
     },
     "value": {
-      "type": "number"
+      "type": "number",
+      "description": "Controlled value displayed by the meter; provide it when the application owns the current value."
     },
     "max": {
       "type": "number",
@@ -212,6 +229,11 @@ Values above max and overflowing segment totals are rejected with RangeError; va
     "showMarkLabels": {
       "type": "boolean",
       "description": "Print target and marker labels under the track (use at most 4 marks). Otherwise labels appear only in the tooltip and legend.\nA label that would overlap another at the current width is hidden (target first, then scale order); its tick stays,\nand every mark is still named in the tooltip, the legend (when shown) and accessible text.",
+      "default": false
+    },
+    "showScaleLabels": {
+      "type": "boolean",
+      "description": "Show the formatted zero and maximum under the scale. Useful for percentages and thresholds.",
       "default": false
     },
     "valueFormat": {
@@ -282,7 +304,8 @@ Values above max and overflowing segment totals are rejected with RangeError; va
           "tone"
         ],
         "additionalProperties": false
-      }
+      },
+      "description": "Segments rendered by the meter; provide them when configuring its content."
     },
     "showLegend": {
       "type": "boolean",
@@ -290,10 +313,12 @@ Values above max and overflowing segment totals are rejected with RangeError; va
       "default": true
     },
     "details": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Secondary details displayed by meter; provide them when the main text needs more context."
     },
     "trailing": {
-      "x-kit": "node"
+      "x-kit": "node",
+      "description": "Content placed after the main label in meter; use it for metadata or a secondary control."
     },
     "size": {
       "type": "string",
@@ -315,7 +340,8 @@ Values above max and overflowing segment totals are rejected with RangeError; va
       "default": true
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -338,14 +364,15 @@ Values above max and overflowing segment totals are rejected with RangeError; va
 
 ## Candidates
 
-- `meter/single-and-stacked#upload` — Single and stacked
-- `meter/single-and-stacked#features` — Single and stacked
+- `meter/threshold-with-a-percentage-scale` — Shows threshold with a percentage scale with Meter. Use it for known progress against a positive maximum.
+- `meter/single-and-stacked#upload` — Shows single and stacked with Meter. Use it for known progress against a positive maximum.
+- `meter/single-and-stacked#features` — Shows single and stacked with Meter. Use it for known progress against a positive maximum.
 - `meter/with-legend#delivery` — A legend with token swatches under the track. valueFormat (here euros) formats every number; build it from the Kit locale inside a component, e.g. `const euros = useAmountFormatter({ format: { style: "currency", currency: "EUR", maximumFractionDigits: 0 } })`.
 - `meter/target-and-markers` — Progress toward a goal line with ticks beyond it. Without max, the scale extends to the furthest mark; percentages are measured against the target.
 - `meter/over-target` — Values may pass the target; the summary can exceed 100%. An explicit max still rejects overflow.
-- `meter/sizes#sm` — Sizes
-- `meter/sizes#md` — Sizes
-- `meter/empty` — Empty
+- `meter/sizes#sm` — Shows sizes with Meter. Use it for known progress against a positive maximum.
+- `meter/sizes#md` — Shows sizes with Meter. Use it for known progress against a positive maximum.
+- `meter/empty` — Shows empty with Meter. Use it for known progress against a positive maximum.
 - `meter/overflow-guard` — Values above max and overflowing segment totals are rejected with RangeError; validate data before rendering.
 
 ## Unsupported props

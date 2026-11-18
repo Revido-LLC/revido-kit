@@ -1,5 +1,6 @@
 "use client";
 
+import { useKitMessages } from "../../providers/kit-messages";
 import {
   createColumnHelper,
   createPaginatedRowModel,
@@ -30,14 +31,19 @@ import {
   type Selection,
 } from "react-aria-components";
 import { cn } from "../../lib/cn";
+import { rowState, tableStyle } from "../../lib/surface-styles";
 import { checkboxBoxClassName, CheckboxIndicator } from "../checkbox/checkbox";
 import { Pagination } from "../pagination/pagination";
 import { Skeleton } from "../skeleton/skeleton";
 
 const selectionWidth = "2.5rem";
 // The opaque base blocks scrolled content; the overlay preserves translucent row states.
-const stickyCellClassName = "sticky isolate z-10 bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-10 group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected";
-const stickyShadowClassName = "after:pointer-events-none after:absolute after:inset-y-0 after:-right-2 after:w-2 after:bg-linear-to-r after:from-border-strong/30 after:to-transparent";
+const stickyCellClassName =
+// position-exception: sticky cell state and scroll fade overlay table cells
+"sticky isolate z-sticky bg-background before:pointer-events-none before:absolute before:inset-0 before:-z-raised group-hover/row:before:bg-background-hover group-focus-visible/row:before:bg-background-hover group-selected/row:before:bg-background-selected";
+const stickyShadowClassName =
+// position-exception: sticky cell state and scroll fade overlay table cells
+"after:pointer-events-none after:absolute after:inset-y-0 after:-end-2 after:w-(--size-step-2) after:bg-linear-to-r after:from-border-strong/30 after:to-transparent";
 
 const features = tableFeatures({
   rowSortingFeature,
@@ -55,6 +61,9 @@ export type DataTableDataAttributes = Record<`data-${string}`, string | number |
 export type DataTableRowPressEvent = PressEvent & { currentTarget: HTMLTableRowElement };
 
 /** One totals cell; spans allow a leading label to cover multiple columns. */
+/** A bounded CSS length for `DataTable` `maxHeight`: rem, vh, dvh, a custom property or calc(). */
+export type DataTableMaxHeight = `${number}rem` | `${number}vh` | `${number}dvh` | `var(--${string})` | `calc(${string})`;
+
 export interface DataTableFooterCell {
   content: ReactNode;
   colSpan?: number;
@@ -105,13 +114,17 @@ export interface DataTableProps<TData extends { id: string }> {
   hidePagination?: boolean;
   /** Plural noun in the range summary. @default "rows" */
   itemLabel?: string;
+  /** Add room for multi-line data and embedded meters. @default "compact" */
+  density?: "compact" | "comfortable";
+  /** Compatibility marker for alternating rows; no background tint is applied so every body row stays on the page surface. @default false */
+  striped?: boolean;
   /** Pin the first data column and any selection column during horizontal scroll. */
   stickyFirstColumn?: boolean;
-  /** Pin headers inside the scroll area. Set a max height with scrollClassName. */
+  /** Pin headers inside the scroll area. Needs a bounded scroll area: set `maxHeight` (which turns this on by default) or a max height via scrollClassName. */
   stickyHeader?: boolean;
   /** Pin a designated data row's cells at the bottom of the scroll area (for a total kept as a data row). */
   stickyBottomRowId?: string;
-  /** Pin the footer (totals) row at the bottom of the scroll area. Pair with scrollClassName. @default false */
+  /** Pin the footer (totals) row at the bottom of the scroll area. Needs a bounded scroll area. @default true when `maxHeight` is set, else false */
   stickyFooter?: boolean;
   /**
    * Alignment per column id. "end" aligns the header (the sort icon leads), cells, loading skeletons
@@ -120,7 +133,13 @@ export interface DataTableProps<TData extends { id: string }> {
    * @default "start"
    */
   columnAlign?: Readonly<Partial<Record<string, DataTableAlign>>>;
-  /** Layout classes for the table scroll area, for example max-h-80. */
+  /**
+   * Caps the height of the scroll area so long tables scroll inside it. Pagination stays outside.
+   * Turns on `stickyHeader` and `stickyFooter` (when a `footer` exists) unless set to false explicitly.
+   * Accepts rem, vh, dvh, a CSS variable or calc(), for example "32rem" or "calc(100dvh - 12rem)".
+   */
+  maxHeight?: DataTableMaxHeight;
+  /** Layout classes for the table scroll area. Prefer `maxHeight` for bounding its height. */
   scrollClassName?: string;
   /** First data-column width, in rem or a CSS token. Defaults to 14rem when pinned. */
   firstColumnWidth?: `${number}rem` | `var(--${string})`;
@@ -189,12 +208,12 @@ function footerCells(cells: readonly DataTableFooterCell[], columnCount: number)
   return [...cells.slice(0, -1), { ...last, colSpan: (last.colSpan ?? 1) + columnCount - covered }];
 }
 
-/** A footer cell with its resolved alignment and, when pinned, its sticky left offset. */
+/** A footer cell with its resolved alignment and, when pinned, its sticky inline-start offset. */
 interface FooterCellLayout {
   cell: DataTableFooterCell;
   align: DataTableAlign;
   /** Set when the cell starts in a pinned column (selection or first data column). */
-  left?: number | string;
+  insetInlineStart?: number | string;
   /** The cell's right edge is the pinned column's edge, where the scroll divider belongs. */
   edgeOfPinnedColumns: boolean;
 }
@@ -214,7 +233,7 @@ function footerLayout(cells: readonly DataTableFooterCell[], columnIds: readonly
     const align = cell.align ?? (columnId === undefined ? undefined : columnAlign?.[columnId]) ?? "start";
     // A cell that reaches past the pinned columns would drag unpinned columns over the scroll area: leave it unpinned.
     const pinned = pinFirstColumns && start <= firstDataColumn && start + span <= firstDataColumn + 1;
-    const layout = { cell, align, left: pinned ? (start === 0 ? 0 : selectionWidth) : undefined, edgeOfPinnedColumns: pinned && start + span > firstDataColumn };
+    const layout = { cell, align, insetInlineStart: pinned ? (start === 0 ? 0 : selectionWidth) : undefined, edgeOfPinnedColumns: pinned && start + span > firstDataColumn };
     start += span;
     return layout;
   });
@@ -240,11 +259,14 @@ export function DataTable<TData extends { id: string }>({
   pageSizeOptions,
   hidePagination = false,
   itemLabel,
+  density = "compact",
+  striped = false,
   stickyFirstColumn = false,
-  stickyHeader = false,
+  stickyHeader: stickyHeaderProp,
   stickyBottomRowId,
-  stickyFooter = false,
+  stickyFooter: stickyFooterProp,
   columnAlign,
+  maxHeight,
   scrollClassName,
   firstColumnWidth,
   emptyState,
@@ -260,6 +282,7 @@ export function DataTable<TData extends { id: string }>({
   footerDataAttributes,
   className,
 }: DataTableProps<TData>) {
+  const t = useKitMessages();
   // Collections are scoped to each table; stable type prefixes survive SSR/hydration.
   const auxiliaryRowPrefix = "kit-data-table";
   const rowKey = (id: string) => `${auxiliaryRowPrefix}:row:${id}`;
@@ -291,16 +314,17 @@ export function DataTable<TData extends { id: string }>({
   };
   const width = firstColumnWidth ?? (stickyFirstColumn ? "14rem" : undefined);
   const firstColumnStyle = {
-    left: stickyFirstColumn ? (selectable ? selectionWidth : 0) : undefined,
+    insetInlineStart: stickyFirstColumn ? (selectable ? selectionWidth : 0) : undefined,
     width,
     minWidth: width,
     maxWidth: width,
   };
   const selectionStyle = stickyFirstColumn
-    ? { left: 0, width: selectionWidth, minWidth: selectionWidth, maxWidth: selectionWidth }
+    ? { insetInlineStart: 0, width: selectionWidth, minWidth: selectionWidth, maxWidth: selectionWidth }
     : undefined;
   const showShadow = stickyFirstColumn && scrolled;
   const selectedCount = selectable ? Object.values(rowSelection).filter(Boolean).length : 0;
+  const rowHeight = density === "comfortable" ? "h-(--size-step-12)" : "h-row";
 
   function changeSelection(next: RowSelectionState) {
     if (controlledSelection === undefined) setUncontrolledSelection(next);
@@ -338,13 +362,16 @@ export function DataTable<TData extends { id: string }>({
   const rows = table.getRowModel().rows;
   const headerGroup = table.getHeaderGroups()[0];
   const columnIds = [...(selectable ? [undefined] : []), ...(headerGroup?.headers.map((header) => header.column.id) ?? [])];
+  const stickyHeader = stickyHeaderProp ?? maxHeight !== undefined;
+  const stickyFooter = stickyFooterProp ?? maxHeight !== undefined;
   const footerRow = footer && !loading ? footerLayout(footer, columnIds, columnAlign, stickyFooter && stickyFirstColumn, selectable) : null;
 
   return (
     <div data-slot="data-table" aria-busy={loading || undefined} className={cn("flex min-w-0 flex-col gap-3", className)}>
-      {loading ? <span role="status" className="sr-only">Loading {ariaLabel}</span> : null}
+      {loading ? <span role="status" className="sr-only">{t("Loading {label}", { label: ariaLabel })}</span> : null}
       <div
         data-slot="data-table-scroll"
+        style={maxHeight ? { maxHeight } : undefined}
         onScroll={(event) => setScrolled(event.currentTarget.scrollLeft > 0)}
         className={cn("isolate overflow-auto rounded-card border border-border scrollbar-subtle", scrollClassName)}
       >
@@ -372,11 +399,11 @@ export function DataTable<TData extends { id: string }>({
           }
           className="w-full border-separate border-spacing-0 bg-background text-body"
         >
-          <TableHeader className="bg-muted">
+          <TableHeader className={tableStyle.header}>
             {selectable ? (
               <Column
                 style={selectionStyle}
-                className={cn("h-row w-10 border-b border-border px-2 bg-muted", stickyFirstColumn && "sticky left-0 z-20", stickyHeader && "sticky top-0 z-20", stickyFirstColumn && stickyHeader && "z-30")}
+                className={cn("h-row w-(--size-step-10) border-b border-border px-2", tableStyle.header, stickyFirstColumn && "sticky start-0 z-sticky", stickyHeader && "sticky top-0 z-sticky", stickyFirstColumn && stickyHeader && "z-sticky-corner")}
               >
                 <AriaCheckbox slot="selection" isDisabled={loading} className="flex items-center justify-center">
                   {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
@@ -409,11 +436,11 @@ export function DataTable<TData extends { id: string }>({
                   style={index === 0 ? firstColumnStyle : undefined}
                   data-sticky-shadow={(index === 0 && showShadow) || undefined}
                   className={cn(
-                    "h-row border-b border-border bg-muted px-3 text-start text-xs font-medium whitespace-nowrap text-foreground-secondary",
+                    "h-row border-b border-border px-3 text-start whitespace-nowrap", tableStyle.header,
                     end && "text-end",
-                    index === 0 && stickyFirstColumn && "sticky z-20",
-                    stickyHeader && "sticky top-0 z-20",
-                    index === 0 && stickyFirstColumn && stickyHeader && "z-30",
+                    index === 0 && stickyFirstColumn && "sticky z-sticky",
+                    stickyHeader && "sticky top-0 z-sticky",
+                    index === 0 && stickyFirstColumn && stickyHeader && "z-sticky-corner",
                     index === 0 && showShadow && stickyShadowClassName,
                   )}
                 >
@@ -426,11 +453,11 @@ export function DataTable<TData extends { id: string }>({
                     >
                       <table.FlexRender header={header} />
                       {sorted === "asc" ? (
-                        <ChevronUp className="size-3.5" aria-hidden />
+                        <ChevronUp className="size-(--size-step-3-5)" aria-hidden />
                       ) : sorted === "desc" ? (
-                        <ChevronDown className="size-3.5" aria-hidden />
+                        <ChevronDown className="size-(--size-step-3-5)" aria-hidden />
                       ) : (
-                        <ChevronsUpDown className="size-3.5 text-foreground-quaternary" aria-hidden />
+                        <ChevronsUpDown className="size-(--size-step-3-5) text-foreground-quaternary" aria-hidden />
                       )}
                     </AriaButton>
                   ) : (
@@ -441,11 +468,11 @@ export function DataTable<TData extends { id: string }>({
             })}
           </TableHeader>
           <TableBody renderEmptyState={() => <div data-slot="data-table-empty" className="p-6">{emptyState ?? "No rows"}</div>}>
-            {loading ? Array.from({ length: Math.max(1, Math.floor(loadingRows)) }, (_, index) => <Row key={`loading-${index}`} id={`loading-${index}`} data-slot="data-table-loading-row" className="h-row" textValue="Loading" isDisabled>
-              {selectable ? <Cell style={selectionStyle} className={cn("border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-4" /></Cell> : null}
+            {loading ? Array.from({ length: Math.max(1, Math.floor(loadingRows)) }, (_, index) => <Row key={`loading-${index}`} id={`loading-${index}`} data-slot="data-table-loading-row" className={rowHeight} textValue={t("Loading")} isDisabled>
+              {selectable ? <Cell style={selectionStyle} className={cn("border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName)}><Skeleton className="size-(--size-step-4)" /></Cell> : null}
               {headerGroup?.headers.map((header, cellIndex) => {
                 const end = columnAlign?.[header.column.id] === "end";
-                return <Cell key={header.id} style={cellIndex === 0 ? firstColumnStyle : undefined} className={cn("border-b border-border-subtle px-3", end && "text-end", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-3.5 w-full min-w-16", end && "ms-auto w-2/3")} /></Cell>;
+                return <Cell key={header.id} style={cellIndex === 0 ? firstColumnStyle : undefined} className={cn("border-b border-border-subtle px-3", end && "text-end", cellIndex === 0 && stickyFirstColumn && stickyCellClassName)}><Skeleton className={cn("h-(--size-step-3-5) w-full min-w-(--size-step-16)", end && "inline-block w-2/3")} /></Cell>;
               })}
             </Row>) : rows.flatMap((row, rowIndex) => {
               const groupHeader = renderGroupHeader?.(row.original, rows[rowIndex - 1]?.original);
@@ -455,24 +482,26 @@ export function DataTable<TData extends { id: string }>({
               const stickyBottom = row.original.id === stickyBottomRowId;
               return [
               groupHeader != null && groupHeader !== false ? <Row key={`${auxiliaryRowPrefix}-group-${row.id}`} id={`${auxiliaryRowPrefix}-group-${row.id}`} data-slot="data-table-group" isDisabled>
-                <Cell colSpan={columnCount} className="border-b border-border bg-muted px-3 py-2 text-xs font-medium text-foreground-secondary">{groupHeader}</Cell>
+                <Cell colSpan={columnCount} className={cn("border-b border-border px-3 py-2", tableStyle.groupHeader)}>{groupHeader}</Cell>
               </Row> : null,
               <Row
                 {...rowDataAttributes?.(row.original)}
                 key={row.id}
                 id={rowKey(row.id)}
                 isDisabled={disabled}
+                data-striped={(striped && rowIndex % 2 === 1) || undefined}
                 onAction={onRowPress && !disabled ? () => undefined : undefined}
                 onPress={onRowPress && !disabled ? (event) => onRowPress(row.original, Object.assign(event, { currentTarget: event.target as HTMLTableRowElement })) : undefined}
                 className={cn(
-                  "group/row h-row outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
-                  "hover:bg-background-hover focus-visible:bg-background-hover selected:bg-background-selected",
-                  !disabled && (onRowAction || onRowPress) && "cursor-pointer pressed:bg-background-active",
+                  "group/row", rowHeight, tableStyle.row,
+                  "outline-none transition-colors duration-(--duration-fast) ease-standard motion-reduce:transition-none",
+                  rowState,
+                  !disabled && (onRowAction || onRowPress) && "cursor-pointer",
                 )}
               >
                 {selectable ? (
-                  <Cell style={selectionStyle} className={cn("w-10 border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyBottom && "sticky bottom-0 z-20 bg-background", stickyFirstColumn && stickyBottom && "z-30")}>
-                    <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={`Select ${row.id}`}>
+                  <Cell style={selectionStyle} className={cn("w-(--size-step-10) border-b border-border-subtle px-2", stickyFirstColumn && stickyCellClassName, stickyBottom && "sticky bottom-0 z-sticky bg-background", stickyFirstColumn && stickyBottom && "z-sticky-corner")}>
+                    <AriaCheckbox slot="selection" className="flex items-center justify-center" aria-label={t("Select {row}", { row: row.id })}>
                       {({ isSelected, isIndeterminate, isHovered, isFocusVisible, isDisabled }) => (
                         <span
                           className={checkboxBoxClassName({
@@ -504,8 +533,8 @@ export function DataTable<TData extends { id: string }>({
                         stickyFirstColumn && "whitespace-nowrap",
                         index === 0 && stickyFirstColumn && stickyCellClassName,
                         index === 0 && showShadow && stickyShadowClassName,
-                        stickyBottom && "sticky bottom-0 z-20 bg-background",
-                        index === 0 && stickyFirstColumn && stickyBottom && "z-30",
+                        stickyBottom && "sticky bottom-0 z-sticky bg-background",
+                        index === 0 && stickyFirstColumn && stickyBottom && "z-sticky-corner",
                       )}
                     >
                       {truncate ? (
@@ -518,23 +547,23 @@ export function DataTable<TData extends { id: string }>({
                 })}
               </Row>,
               details != null && details !== false ? <Row key={`${auxiliaryRowPrefix}-details-${row.id}`} id={`${auxiliaryRowPrefix}-details-${row.id}`} data-slot="data-table-details" isDisabled>
-                <Cell colSpan={columnCount} className="border-b border-border-subtle bg-background-canvas p-4 text-body text-foreground">{details}</Cell>
+                <Cell colSpan={columnCount} className={cn("border-b border-border-subtle p-4 text-body text-foreground", tableStyle.row)}>{details}</Cell>
               </Row> : null,
               ];
             })}
           </TableBody>
           {footerRow ? <TableFooter data-slot="data-table-footer">
             <Row {...footerDataAttributes} id={`${auxiliaryRowPrefix}-footer`} isDisabled>
-              {footerRow.map(({ cell, align, left, edgeOfPinnedColumns }, index) => <Cell
+              {footerRow.map(({ cell, align, insetInlineStart, edgeOfPinnedColumns }, index) => <Cell
                 key={`footer-${index}`}
                 colSpan={cell.colSpan}
-                style={left === undefined ? undefined : { left }}
+                style={insetInlineStart === undefined ? undefined : { insetInlineStart }}
                 data-sticky-shadow={(edgeOfPinnedColumns && showShadow) || undefined}
                 className={cn(
-                  "border-t border-border bg-muted px-3 py-2 text-xs font-medium text-foreground",
+                  "border-t border-border px-3 py-2", tableStyle.footer,
                   align === "end" && endAlignClassName,
-                  stickyFooter && "sticky bottom-0 z-20",
-                  left !== undefined && "z-30",
+                  stickyFooter && "sticky bottom-0 z-sticky",
+                  insetInlineStart !== undefined && "z-sticky-corner",
                   edgeOfPinnedColumns && showShadow && stickyShadowClassName,
                 )}
               >{cell.content}</Cell>)}

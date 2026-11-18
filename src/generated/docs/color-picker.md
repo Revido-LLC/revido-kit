@@ -40,8 +40,12 @@ color descriptions and keyboard behavior for each channel.
 | `aria-label` (required) | `string` |  | Accessible name for the swatch trigger and its popover. |
 | `onChange` (required) | `(hex: string) => void` |  | Called with an uppercase six-digit hex string when a color is picked. |
 | `value` (required) | `string` |  | Current color as a hex string. |
-| `className` | `string` |  | Classes for the swatch trigger. |
+| `className` | `string` |  | Classes for the swatch trigger. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `isDisabled` | `boolean` |  | Disables the swatch trigger. |
+| `onOpenChange` | `((isOpen: boolean) => void)` |  | Called when the popover opens or closes, for example to return focus to the content being edited. |
 | `presets` | `string[]` |  | Optional hex colors offered as quick picks inside the popover. |
+| `size` | `ControlSize` | `"md"` | Control size for the color picker; choose a compact size in dense layouts or a larger size for touch targets. |
+| `variant` | `ControlVariant` | `"default"` | Visual treatment for the color picker; choose the variant that matches its context and emphasis. |
 
 ## Examples
 
@@ -72,17 +76,17 @@ Static component anatomy; bind events in the consuming app.
 ## Tokens
 
 - `--background-raised` — Cards and raised panels. Light: lifted by shadow-card. Dark: lifted by lightness + border. (oklch(1 0 75) / dark oklch(0.225 0.0059 75))
-- `--input` — Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
-- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--input` — Role: control border tier. Form control border. (oklch(0.13 0.0044 75 / 15%) / dark oklch(1 0 75 / 12%))
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `--size-control` — Default control height. (2rem)
 
 ## Related
 
 - [Popover](/design/components/popover.md)
-- TextField (not in the Kit yet)
+- [TextField](/design/components/text-field.md)
 - [Select](/design/components/select.md)
 
 ## Agent readiness
@@ -110,7 +114,32 @@ Static component anatomy; bind events in the consuming app.
     },
     "className": {
       "type": "string",
-      "description": "Classes for the swatch trigger."
+      "description": "Classes for the swatch trigger. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
+    },
+    "isDisabled": {
+      "type": "boolean",
+      "description": "Disables the swatch trigger."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg",
+        "compact"
+      ],
+      "description": "Control size for the color picker; choose a compact size in dense layouts or a larger size for touch targets.",
+      "default": "md"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "subtle",
+        "ghost"
+      ],
+      "description": "Visual treatment for the color picker; choose the variant that matches its context and emphasis.",
+      "default": "default"
     }
   },
   "additionalProperties": false,
@@ -136,6 +165,12 @@ Static component anatomy; bind events in the consuming app.
     "payload": {
       "type": "string"
     }
+  },
+  {
+    "name": "onOpenChange",
+    "payload": {
+      "type": "boolean"
+    }
   }
 ]
 ```
@@ -147,4 +182,5 @@ Static component anatomy; bind events in the consuming app.
 ## Unsupported props
 
 - `onChange` — Event handlers are not settable props; use component events/actions with an app binding.
+- `onOpenChange` — Event handlers are not settable props; use component events/actions with an app binding.
 - `ref` — DOM escape hatches and mounted references are not settable manifest props.

@@ -97,6 +97,11 @@ describe("prop expansion limit", () => {
     const over = [...peaks].filter(([key, steps]) => !AUTHORED.has(key) && steps > MARGIN);
     expect(over, "props within 8 steps of the expansion limit").toEqual([]);
   }, 60_000);
+  it("exposes literal provider translations without expanding formatter callbacks", () => {
+    const manifest = JSON.parse(files["manifest.json"]!);
+    const provider = manifest.components.find((component: { name: string }) => component.name === "KitProvider");
+    expect(provider.props.properties.messages).toMatchObject({ type: "object", additionalProperties: { type: "string" } });
+  });
 });
 
 describe("thrown errors", () => {
@@ -139,5 +144,15 @@ describe("registry items", () => {
       for (const [, tag] of body.matchAll(/<([A-Z]\w*)/g)) if (kitNames.has(tag!) && !imported.has(tag!)) missing.push(`${key}: ${tag}`);
     }
     expect([...new Set(missing)]).toEqual([]);
+  });
+});
+
+describe("individual example entries", () => {
+  it("emits independent exports for every catalog example including optional editor", () => {
+    expect(files["examples/badge.ts"]).toContain('export { meta, examples } from "../../components/badge/badge.examples"');
+    expect(files["examples/editor.ts"]).toContain('export { meta, examples } from "../../editor/editor.examples"');
+    expect(files["examples/badge.ts"]).not.toContain("editor");
+    const registry = JSON.parse(files["registry.json"]!) as {components:{slug:string}[]};
+    for(const component of registry.components) expect(files[`examples/${component.slug}.ts`], component.slug).toBeDefined();
   });
 });

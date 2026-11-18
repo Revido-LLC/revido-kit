@@ -23,13 +23,55 @@ describe("Input", () => {
   });
 
   it("uses Kit field tokens and lets className win", () => {
-    render(<Input aria-label="Name" className="h-9" />);
+    render(<Input aria-label="Name" className="h-(--size-step-9)" />);
     const className = screen.getByRole("textbox").className;
     expect(className).toContain("rounded-control");
-    expect(className).toContain("bg-background-raised");
+    expect(className).toContain("bg-background-control");
     expect(className).toContain("aria-invalid:border-destructive");
-    expect(className).toContain("h-9");
-    expect(className).not.toContain("h-control");
+    expect(className).toContain("h-(--size-step-9)");
+    expect(className).not.toContain("h-control-height-md");
+  });
+});
+
+describe("Input size", () => {
+  it("defaults to md with h-control and data-size", () => {
+    render(<Input aria-label="Name" />);
+    const input = screen.getByRole("textbox");
+    expect(input.getAttribute("data-size")).toBe("md");
+    expect(input.className).toContain("h-control-height-md");
+    expect(input.className).not.toContain("h-control-height-sm");
+    expect(input.className).toContain("px-2.5");
+    expect(input.className).toContain("text-body");
+  });
+
+  it("compact swaps to the compact height, padding and text like Select", () => {
+    render(<Input aria-label="Name" size="compact" />);
+    const input = screen.getByRole("textbox");
+    expect(input.getAttribute("data-size")).toBe("compact");
+    const tokens = input.className.split(/\s+/);
+    expect(tokens).toContain("h-control-height-sm");
+    expect(tokens).not.toContain("h-control-height-md");
+    expect(tokens).toContain("px-2");
+    expect(tokens).not.toContain("px-2.5");
+    expect(tokens).toContain("text-xs");
+    expect(tokens).not.toContain("text-body");
+  });
+
+  it("never forwards a Kit size as a native attribute", () => {
+    render(<Input aria-label="Name" size="compact" />);
+    expect(screen.getByRole("textbox").hasAttribute("size")).toBe(false);
+  });
+
+  it("forwards a numeric size to the native attribute and keeps md (deprecated compatibility)", () => {
+    render(<Input aria-label="Name" size={20} />);
+    const input = screen.getByRole("textbox");
+    expect(input.getAttribute("size")).toBe("20");
+    expect(input.getAttribute("data-size")).toBe("md");
+    const tokens = input.className.split(/\s+/);
+    expect(tokens).toContain("h-control-height-md");
+    expect(tokens).toContain("px-2.5");
+    expect(tokens).toContain("text-body");
+    expect(tokens).not.toContain("h-control-height-sm");
   });
 });
 

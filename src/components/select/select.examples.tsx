@@ -52,7 +52,7 @@ export const { meta, examples } = defineExamples(
     },
     playground: ({ size, label, disabled }) => (
       <Select
-        className="w-60"
+        className="w-(--size-step-60)"
         label={label}
         items={STATUSES}
         defaultSelectedKey="doing"
@@ -64,7 +64,8 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Status with glyphs and sections",
-      render: () => <Select className="w-60" label="Status" items={STATUSES} defaultSelectedKey="doing" />,
+      description: "Shows status with glyphs and sections with Select. Use it to choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections.",
+      render: () => <Select className="w-(--size-step-60)" label="Status" items={STATUSES} defaultSelectedKey="doing" />,
       code: `const statuses = [{ id: "open", title: "Open", items: [
   statusOption("todo", "Not started", "todo"),
   statusOption("doing", "In progress", "in-progress"),
@@ -73,9 +74,10 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Icons and descriptions",
+      description: "Shows icons and descriptions with Select. Use it to choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections.",
       render: () => (
         <Select
-          className="w-64"
+          className="w-(--size-step-64)"
           label="Visibility"
           defaultSelectedKey="team"
           items={[
@@ -88,18 +90,20 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Compact, placeholder and error",
+      description: "Shows compact, placeholder and error with Select. Use it to choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections.",
       render: () => (
         <ExampleMatrix label="Select states" rows={["Compact placeholder", "Required error"] as const} columns={["Select"] as const}
           renderCell={(state) => state === "Compact placeholder"
-            ? <Select className="w-44" aria-label="Priority" size="compact" placeholder="Priority" items={priorityOptions()} />
-            : <Select className="w-52" label="Owner" isRequired isInvalid errorMessage="Pick an owner." items={[{ id: "a", label: "Anna" }]} />} />
+            ? <Select className="w-(--size-step-44)" aria-label="Priority" size="compact" placeholder="Priority" items={priorityOptions()} />
+            : <Select className="w-(--size-step-52)" label="Owner" isRequired isInvalid errorMessage="Pick an owner." items={[{ id: "a", label: "Anna" }]} />} />
       ),
       code: `<Select aria-label="Priority" size="compact" placeholder="Priority" items={priorityOptions()} />`,
     },
     {
       name: "Hand-written sections",
+      description: "Shows hand-written sections with Select. Use it to choose among more than five options or save space. Supply label or aria-label; items support leading, description and grouped sections.",
       render: () => (
-        <Select className="w-56" label="Assignee" defaultSelectedKey="rodrigo">
+        <Select className="w-(--size-step-56)" label="Assignee" defaultSelectedKey="rodrigo">
           <SelectSection title="Design">
             <SelectItem id="rodrigo" leading={personOption({ id: "rodrigo", name: "Rodrigo" }).leading}>Rodrigo</SelectItem>
           </SelectSection>

@@ -8,7 +8,13 @@ const emptySources: ReferenceSource[] = [];
 const ReferenceContext = createContext<ReferenceSource[]>(emptySources);
 
 /** Configure reference search, chip rendering and navigation once for an app or project. */
-export function EditorProvider({ sources = emptySources, resolveMediaSrc, children }: { sources?: ReferenceSource[]; resolveMediaSrc?: MediaSrcResolver; children: ReactNode }) {
+export function EditorProvider({ sources = emptySources, resolveMediaSrc, children }: {
+  /** Reference sources available to editor provider; provide them when mentions or linked records can be inserted. */
+  sources?: ReferenceSource[];
+  /** Resolver for private media URLs in editor provider; provide it when stored paths need signed display URLs. */
+  resolveMediaSrc?: MediaSrcResolver;
+  /** Content rendered inside the editor provider; provide it when composing its body or slots. */
+  children: ReactNode }) {
   const resolved = useReferenceSources(sources);
   const media = useMediaSession(resolveMediaSrc);
   return <ReferenceContext.Provider value={resolved}><MediaSessionProvider value={media}>{children}</MediaSessionProvider></ReferenceContext.Provider>;

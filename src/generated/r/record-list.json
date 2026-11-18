@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "record-list",
+  "type": "registry:ui",
+  "title": "RecordList",
+  "description": "Reply surface: ordered mixed records, final-size loading rows, retry, and in-place expansion.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "list-row",
+    "work-item-row",
+    "kanban-card",
+    "record-drawer",
+    "hover-card"
+  ],
+  "files": [
+    {
+      "path": "components/record-list.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/record-list\nimport { RecordList } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <RecordList refs={refs} results={results} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "data-display",
+    "status": "beta",
+    "docs": "/design/components/record-list",
+    "import": "import { RecordList } from \"@revido-llc/kit\";"
+  }
+}

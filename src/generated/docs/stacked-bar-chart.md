@@ -42,11 +42,13 @@ stays in the accessible summary and data table.
 | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Vertical for short sequences; horizontal when category labels are long. |
 | `valueFormat` | `((value: number) => string)` |  | Formats axis ticks, totals, tooltips and the accessible table. |
 | `children` | `ReactNode` |  |  |
-| `className` | `string` |  |  |
+| `className` | `string` |  | Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 
 ## Examples
 
 ### Orientations
+
+Shows orientations with StackedBarChart. Use it to show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining.
 
 ```tsx
 <StackedBarChart
@@ -78,6 +80,8 @@ Each bar is the month's revenue; its parts are the profit kept and the expenses 
 
 ### No measurements
 
+Shows no measurements with StackedBarChart. Use it to show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining.
+
 ```tsx
 <StackedBarChart data={[{ label: "Jul", values: { profit: 0, expenses: 0 } }]} series={series} />
 ```
@@ -96,7 +100,7 @@ Static component anatomy; bind onCategoryPress in the consuming app.
 - `--chart-4` — Chart series 4 (sequential cobalt). (oklch(0.875 0.0607 269.41) / dark oklch(0.79 0.1055 269.41))
 - `--border-subtle` — Quiet separators inside a surface. (oklch(0.13 0.0044 75 / 6%) / dark oklch(1 0 75 / 5.5%))
 - `--foreground-tertiary` — Tertiary text: timestamps, IDs, helper text. AA on every surface. (oklch(0.5 0.008 75) / dark oklch(0.66 0.0073 75))
-- `--ring` — Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
+- `--ring` — Role: focus indicator tier above controls. Focus ring colour. Apply as a soft halo: `ring-3 ring-ring/35`. (oklch(0.548 0.205 269.41) / dark oklch(0.68 0.168 269.41))
 
 ## Related
 
@@ -197,7 +201,8 @@ Static component anatomy; bind onCategoryPress in the consuming app.
       "x-kit": "node"
     },
     "className": {
-      "type": "string"
+      "type": "string",
+      "description": "Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "id": {
       "type": "string"
@@ -227,7 +232,7 @@ Static component anatomy; bind onCategoryPress in the consuming app.
 
 ## Candidates
 
-- `stacked-bar-chart/orientations` — Orientations
+- `stacked-bar-chart/orientations` — Shows orientations with StackedBarChart. Use it to show a whole and what it is made of: revenue = profit + expenses, budget = spent + remaining.
 
 ## Unsupported props
 

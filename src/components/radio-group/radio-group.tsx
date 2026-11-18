@@ -29,7 +29,7 @@ export function radioCircleClassName({
   isDisabled,
 }: Pick<RadioRenderProps, "isSelected" | "isHovered" | "isFocusVisible" | "isInvalid" | "isDisabled">) {
   return cn(
-    "inline-flex size-4 shrink-0 items-center justify-center rounded-pill border",
+    "inline-flex size-(--size-step-4) shrink-0 items-center justify-center rounded-pill border",
     "transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-standard",
     isSelected
       ? "border-primary bg-primary"
@@ -41,7 +41,7 @@ export function radioCircleClassName({
 }
 
 function RadioDot({ isSelected }: Pick<RadioRenderProps, "isSelected">) {
-  return isSelected ? <span aria-hidden className="size-1.5 rounded-pill bg-primary-foreground" /> : null;
+  return isSelected ? <span aria-hidden className="size-(--size-step-1-5) rounded-pill bg-primary-foreground" /> : null;
 }
 
 export interface RadioGroupProps
@@ -180,7 +180,7 @@ export function Radio({ ref, className, children, disabled, isDisabled, descript
           )
         }
       </RadioButton>
-      {description && hasLabel ? <FieldDescription className="pl-6">{description}</FieldDescription> : null}
+      {description && hasLabel ? <FieldDescription className="ps-6">{description}</FieldDescription> : null}
     </RadioField>
   );
 }

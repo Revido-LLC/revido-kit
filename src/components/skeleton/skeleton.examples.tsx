@@ -7,12 +7,13 @@ export const { meta, examples } = defineExamples(
   {
     preview: () => (
       <div role="status" aria-label="Loading task" className="flex h-row w-full items-center gap-3">
-        <Skeleton className="size-5 rounded-pill" />
-        <Skeleton className="h-3.5 flex-1" />
-        <Skeleton className="h-3.5 w-12" />
+        <Skeleton className="size-(--size-step-5) rounded-pill" />
+        <Skeleton className="h-(--size-step-3-5) flex-1" />
+        <Skeleton className="h-(--size-step-3-5) w-(--size-step-12)" />
       </div>
     ),
     component: "Skeleton",
+    keyboard: ["The loading placeholder adds no focus stop or keyboard action."],
     category: "feedback",
     status: "stable",
     description: "Layout-shaped pulsing placeholder for loading content; still under reduced motion.",
@@ -27,31 +28,33 @@ export const { meta, examples } = defineExamples(
       variant: { type: "select", options: ["list", "table", "card", "stat"], default: "list" },
       rows: { type: "number", default: 3, min: 1, max: 8 },
     },
-    playground: ({ variant, rows }) => <div role="status" aria-label="Loading content" className="w-96 max-w-full"><Skeleton variant={variant as "list" | "table" | "card" | "stat"} rows={rows} /></div>,
+    playground: ({ variant, rows }) => <div role="status" aria-label="Loading content" className="w-(--size-step-96) max-w-full"><Skeleton variant={variant as "list" | "table" | "card" | "stat"} rows={rows} /></div>,
   },
   [
     {
       name: "List rows",
       description: "Match the row height (36px) and the avatar/title layout of the real list.",
-      render: () => <div role="status" aria-label="Loading tasks" className="w-96 max-w-full"><Skeleton variant="list" rows={3} /></div>,
+      render: () => <div role="status" aria-label="Loading tasks" className="w-(--size-step-96) max-w-full"><Skeleton variant="list" rows={3} /></div>,
       code: `<div role="status" aria-label="Loading tasks">
   <Skeleton variant="list" rows={3} />
 </div>`,
     },
     {
       name: "Card",
-      render: () => <Skeleton variant="card" className="w-96 max-w-full" />,
+      description: "Shows card with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.",
+      render: () => <Skeleton variant="card" className="w-(--size-step-96) max-w-full" />,
       code: '<Skeleton variant="card" />',
     },
     {
       name: "Table rows",
       description: "A shared header and four cells per row. DataTable loading retains the real column geometry.",
-      render: () => <Skeleton variant="table" rows={3} columns={4} className="w-96 max-w-full" />,
+      render: () => <Skeleton variant="table" rows={3} columns={4} className="w-(--size-step-96) max-w-full" />,
       code: '<Skeleton variant="table" rows={3} columns={4} />',
     },
     {
       name: "Stat",
-      render: () => <Skeleton variant="stat" className="w-96 max-w-full" />,
+      description: "Shows stat with Skeleton. Use it for page, panel and list loading — shape it like the content that will appear.",
+      render: () => <Skeleton variant="stat" className="w-(--size-step-96) max-w-full" />,
       code: '<Skeleton variant="stat" />',
     },
   ],

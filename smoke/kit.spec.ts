@@ -102,6 +102,45 @@ test("dark mode switches the tokens", async ({ page }) => {
   expect(await bg(page, "probe-background")).not.toBe(light);
 });
 
+test("notification count surfaces are opaque and readable in both themes", async ({ page }) => {
+  for (const dark of [false, true]) {
+    await page.evaluate((value) => document.documentElement.classList.toggle("dark", value), dark);
+    // Badge uses transition-colors. Poll until the new theme has settled so
+    // a frame mixing an old surface and new text does not fail contrast.
+    let results: { tone: string | null; alpha: number; contrast: number }[] = [];
+    await expect.poll(async () => {
+      results = await page.getByTestId("notification-counts").locator('[data-slot="badge"]').evaluateAll((badges) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 1;
+      const context = canvas.getContext("2d")!;
+      const rgba = (color: string) => {
+        context.clearRect(0, 0, 1, 1);
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+        return [...context.getImageData(0, 0, 1, 1).data];
+      };
+      const luminance = (channels: number[]) => channels.slice(0, 3).map((byte) => {
+        const value = byte / 255;
+        return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+      }).reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index]!, 0);
+      return badges.map((badge) => {
+        const style = getComputedStyle(badge);
+        const fill = rgba(style.backgroundColor);
+        const foreground = luminance(rgba(style.color));
+        const background = luminance(fill);
+        return { tone: badge.getAttribute("data-tone"), alpha: fill[3], contrast: (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05) };
+      });
+      });
+      return results.length === 6 && results.every((result) => result.alpha === 255 && result.contrast >= 4.5);
+    }).toBe(true);
+    expect(results).toHaveLength(6);
+    for (const result of results) {
+      expect(result.alpha, `${dark ? "dark" : "light"} ${result.tone}`).toBe(255);
+      expect(result.contrast, `${dark ? "dark" : "light"} ${result.tone}`).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});
+
 test("Inter loads with the Revido stylistic features", async ({ page }) => {
   const font = await page.evaluate(async () => {
     await document.fonts.ready;
@@ -129,3 +168,19 @@ test("Kit utilities: scroll-fade-x fades only where there is more to scroll; scr
   expect(await fadeEnd("fit-row")).toBe("0px");
   expect(await page.getByTestId("subtle-scroll").evaluate((el) => getComputedStyle(el).scrollbarWidth)).toBe("thin");
 });
+
+for (const width of [1440,820,390]) for (const theme of ["light","dark"]) {
+ test(`portable message review is readable and keyboard accessible at ${width}px in ${theme}`,async({page})=>{
+  await page.setViewportSize({width,height:1000});await page.locator("html").evaluate((el,theme)=>el.setAttribute("data-theme",theme),theme);
+  const panel=page.getByTestId("message-review");
+  await expect(panel.getByText("Service: € 208.00",{exact:true})).toBeVisible();
+  await expect(panel.getByRole("radio",{name:"Ready",exact:true})).toHaveAttribute("aria-checked","true");
+  const search=panel.getByRole("button",{name:"Search messages"});await search.focus();await page.keyboard.press("a");await expect(page.getByTestId("picked")).toHaveText("picked: a");
+  await panel.getByRole("button",{name:"Edit prepared reply"}).click();await expect(page.getByTestId("picked")).toHaveText("picked: edit");
+  await panel.getByRole("button",{name:"Undo prepared reply"}).click();await expect(page.getByTestId("picked")).toHaveText("picked: undo");
+  await panel.getByRole("button",{name:"Open portable composer",exact:true}).click();
+  if(width<640){ const dialog=page.getByRole("dialog",{name:"Portable composer"});await expect(dialog).toBeVisible();await expect(page.getByRole("textbox",{name:"Portable reply"})).toBeFocused();await page.keyboard.press("Shift+Tab");await expect(page.getByRole("button",{name:"Close portable composer"})).toBeFocused();await page.keyboard.press("Escape");await expect(dialog).toHaveCount(0);await expect(panel.getByRole("button",{name:"Open portable composer",exact:true})).toBeFocused(); }
+  else await panel.getByRole("button",{name:"Close portable composer"}).click();
+  const geometry=await panel.evaluate(el=>({scroll:el.scrollWidth,width:el.clientWidth}));expect(geometry.scroll).toBeLessThanOrEqual(geometry.width+1);
+ });
+}

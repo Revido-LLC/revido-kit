@@ -7,6 +7,7 @@ export const { meta, examples } = defineExamples(
   {
     preview: () => <KbdGroup shortcut="mod+k" />,
     component: "Kbd",
+    keyboard: ["The shortcut label displays keys but does not register them; the owning control handles keyboard input."],
     category: "data-display",
     status: "stable",
     description: "Keycap for showing keyboard shortcuts; KbdGroup renders a platform-aware shortcut.",
@@ -33,6 +34,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "Single keys",
+      description: "Shows single keys with Kbd. Use it for shortcuts in tooltips, menus, the command palette and the ? help sheet.",
       render: () => (
         <div className="flex items-center gap-1">
           <Kbd>J</Kbd>
@@ -44,8 +46,9 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "In a menu item",
+      description: "Shows in a menu item with Kbd. Use it for shortcuts in tooltips, menus, the command palette and the ? help sheet.",
       render: () => (
-        <div className="flex h-control w-56 items-center justify-between rounded-control px-2 text-body hover:bg-background-hover">
+        <div className="flex h-control w-(--size-step-56) items-center justify-between rounded-control px-2 text-body hover:bg-background-hover">
           <span>Search</span>
           <KbdGroup shortcut="mod+k" />
         </div>

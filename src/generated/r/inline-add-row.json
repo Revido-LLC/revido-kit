@@ -9,6 +9,8 @@
   ],
   "registryDependencies": [
     "work-item-row",
+    "work-item-list",
+    "text-field",
     "button"
   ],
   "files": [

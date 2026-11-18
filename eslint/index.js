@@ -1,6 +1,13 @@
 import betterTailwind from "eslint-plugin-better-tailwindcss";
+import noKitRestyle from "./no-kit-restyle.js";
 import { DEFAULT_DOCS, restrictions, withoutScales, SYNTAX_RULES } from "./restrictions.js";
 export { VARIANT, PALETTE, COLOR_UTILS, SIZE_UTILS, DEFAULT_DOCS, restrictions, withoutScales, designRestrictions, designRestrictionsWithoutScales, SYNTAX_RULES } from "./restrictions.js";
+import { DEFAULT_KIT_SOURCES } from "./restyle.js";
+export { classifyClass, findRestyle, COMPONENT_ALLOWANCES, RESTYLE_HINTS, DEFAULT_KIT_SOURCES } from "./restyle.js";
+
+// One plugin object for every kitEslint() block: ESLint refuses two different
+// objects under the same plugin name when blocks overlap.
+const revidoKitPlugin = { rules: { "no-kit-restyle": noKitRestyle, "no-kit-restyle-strict": noKitRestyle } };
 
 /** @typedef {{ pattern: string, message: string, fix?: string }} DesignRestriction */
 /**
@@ -11,6 +18,9 @@ export { VARIANT, PALETTE, COLOR_UTILS, SIZE_UTILS, DEFAULT_DOCS, restrictions, 
  * @property {string} [tailwindEntry] Tailwind CSS entry point for class checks.
  * @property {string} [uiImportHint] Import path named in fix instructions.
  * @property {string} [docsHint] Where fix instructions point for token docs.
+ * @property {"warn" | "error" | "off"} [restyle] Severity of no-kit-restyle (default "warn"); "off" does not disable strictRestyle components.
+ * @property {string[]} [strictRestyle] Kit components held to the strict restyle contract (`revido-kit/no-kit-restyle-strict`); always "error", even when restyle is "off". When you add a component to `strictRestyle`, rename its disable comments to `revido-kit/no-kit-restyle-strict`.
+ * @property {string[]} [kitImportSources] Extra import sources whose components count as Kit components (for re-export shims). An entry ending in `*` is a prefix match, e.g. `"@/components/ui/*"`.
  */
 
 /**
@@ -28,15 +38,26 @@ export function kitEslint(options = {}) {
     tailwindEntry,
     uiImportHint = "@revido-llc/kit",
     docsHint = DEFAULT_DOCS,
+    restyle = "warn",
+    strictRestyle = [],
+    kitImportSources = [],
   } = options;
+  const importSources = [...DEFAULT_KIT_SOURCES, ...kitImportSources];
   const restrict = restrictions(docsHint);
 
   const base = {
     files,
     ignores,
-    plugins: { "better-tailwindcss": betterTailwind },
+    plugins: {
+      "better-tailwindcss": betterTailwind,
+      "revido-kit": revidoKitPlugin,
+    },
     ...(tailwindEntry ? { settings: { "better-tailwindcss": { entryPoint: tailwindEntry } } } : {}),
     rules: {
+      "revido-kit/no-kit-restyle": restyle === "off" ? "off" : [restyle, { importSources, except: strictRestyle }],
+      ...(strictRestyle.length
+        ? { "revido-kit/no-kit-restyle-strict": ["error", { importSources, only: strictRestyle }] }
+        : {}),
       ...(tailwindEntry
         ? {
             "better-tailwindcss/no-restricted-classes": ["error", { restrict }],

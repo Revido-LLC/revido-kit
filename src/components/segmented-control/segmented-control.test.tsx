@@ -20,7 +20,7 @@ describe("SegmentedControl", () => {
     expect(within(group).getByRole("radio", { name: "List" })).toHaveAttribute("aria-checked", "false");
     for (const radio of within(group).getAllByRole("radio")) {
       expect(radio.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
-      expect(radio.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+      expect(radio.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
       expect(radio.querySelector('[data-slot="option-leading"]')).toHaveAttribute("data-kind", "icon");
     }
   });
@@ -146,4 +146,9 @@ describe("SegmentedControl", () => {
     render(<SegmentedControl aria-label="Project view" value="board" onChange={vi.fn()} options={options} hideLabelsBelow="md" />);
     expect(within(screen.getByRole("radio", { name: "Board" })).getByText("Board").className).toContain("max-md:sr-only");
   });
+});
+
+it("supports a prominent primary view switch without changing radio semantics", () => {
+ const {container}=render(<SegmentedControl emphasis="primary" size="lg" aria-label="Views" value="board" onChange={vi.fn()} options={options} />);
+ expect(screen.getByRole("radiogroup",{name:"Views"})).toHaveAttribute("data-emphasis","primary"); expect(screen.getByRole("radio",{name:"Board"})).toHaveClass("h-control-height-lg","selected:text-primary-foreground"); expect(container.firstElementChild).toHaveClass("border-border","rounded-control");
 });

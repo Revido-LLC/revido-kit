@@ -8,8 +8,8 @@
 - Live docs: /design/components/popover
 
 Floating, non-blocking panel anchored to a trigger: quick edits, pickers,
-small forms, previews. Contents are wrapped in a dialog, so focus moves in and
-Escape / outside click close it.
+small forms, previews. Interactive contents are wrapped in a dialog, so focus
+moves in. `preview` uses React Aria's preview mode and keeps trigger focus.
 
 Put it inside a `DialogTrigger` after the trigger button (or pass
 `triggerRef` + `isOpen`). Not for lists of actions (use `Menu`), hints (use
@@ -36,8 +36,10 @@ Put it inside a `DialogTrigger` after the trigger button (or pass
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `aria-label` | `string` |  | Accessible name for the popover dialog when its content has no heading. |
-| `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  |  |
-| `className` | `string` |  | Classes for the popover surface (padding defaults to `p-3`). |
+| `children` | `ReactNode \| ((opts: DialogRenderProps) => ReactNode)` |  | Content rendered inside the popover; provide it when composing its body or slots. |
+| `className` | `string` |  | Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
+| `preview` | `boolean` | `false` | Non-interactive preview: keep trigger focus and let React Aria label the popover itself. |
+| `size` | `"auto" \| "compact" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` | `"auto"` | Width from Kit layout tokens; auto follows content up to the wide limit. |
 | `arrowBoundaryOffset` | `number` | `0` | The minimum distance the arrow's edge should be from the edge of the overlay element. |
 | `arrowRef` | `RefObject<Element>` |  | A ref for the popover arrow element. |
 | `boundaryElement` | `Element` | `document.body` | Element that that serves as the positioning boundary. |
@@ -83,6 +85,8 @@ const [open, setOpen] = useState(false);
 
 ### Placements
 
+Shows placements with Popover. Use it for inline editing of one property (assignee, due date, estimate).
+
 ```tsx
 <Popover placement="top" aria-label="Details">…</Popover>
 ```
@@ -97,8 +101,8 @@ Static component anatomy; bind events in the consuming app.
 
 ## Tokens
 
-- `--popover` — Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
-- `--border` — Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
+- `--popover` — Role: popover surface tier, above raised cards. Menus, popovers, comboboxes. Dark: one step above cards so a menu over a card separates. (oklch(1 0 75) / dark oklch(0.27 0.0065 75))
+- `--border` — Role: default separator tier across surfaces. Default hairline: dividers, card and input borders. (oklch(0.13 0.0044 75 / 9%) / dark oklch(1 0 75 / 8%))
 - `--shadow-popover` — Menus, popovers, tooltips. (0 2px 4px 0px oklch(0.25 0.02 75 / 6%), 0 8px 24px -4px oklch(0.25 0.02 75 / 14%) / dark 0 0 0 1px oklch(1 0 0 / 6%), 0 8px 24px -4px oklch(0 0 0 / 50%))
 - `--radius-control` — Inputs, selects, menus items and other non-button controls. (0.375rem)
 - `z-popover`
@@ -123,6 +127,20 @@ Static component anatomy; bind events in the consuming app.
 {
   "type": "object",
   "properties": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "compact",
+        "lg",
+        "md",
+        "sm",
+        "xl",
+        "xs"
+      ],
+      "description": "Width from Kit layout tokens; auto follows content up to the wide limit.",
+      "default": "auto"
+    },
     "children": {
       "anyOf": [
         {
@@ -131,11 +149,17 @@ Static component anatomy; bind events in the consuming app.
         {
           "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding."
         }
-      ]
+      ],
+      "description": "Content rendered inside the popover; provide it when composing its body or slots."
+    },
+    "preview": {
+      "type": "boolean",
+      "description": "Non-interactive preview: keep trigger focus and let React Aria label the popover itself.",
+      "default": false
     },
     "className": {
       "type": "string",
-      "description": "Classes for the popover surface (padding defaults to `p-3`)."
+      "description": "Classes for the popover surface, which already has its own padding. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape."
     },
     "offset": {
       "type": "number",
@@ -203,7 +227,7 @@ Static component anatomy; bind events in the consuming app.
 
 ## Candidates
 
-- `popover/placements` — Placements
+- `popover/placements` — Shows placements with Popover. Use it for inline editing of one property (assignee, due date, estimate).
 - `popover/literal-anatomy` — Static component anatomy; bind events in the consuming app.
 
 ## Unsupported props

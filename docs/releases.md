@@ -1,74 +1,91 @@
 # Releases and consumer upgrades
 
-The repository is private. The package is prepared for restricted npm publication;
-no public repository or package is authorized. Keep `publishConfig.access` set to
-`restricted`. Publishing requires an npm organization with private package support,
-a token permitted to publish `@revido-llc/kit`, and the `NPM_TOKEN` repository secret.
-Create the `npm-private-release` environment with reviewers before enabling releases.
-GitHub's `GITHUB_TOKEN` cannot publish to npm. No package was published during extraction.
+Revido Kit is being prepared for public distribution under the MIT license. The
+first public npm version is not yet published. Existing GitHub Packages versions
+remain available to consumers pinned to that registry; an npm release does not
+change ERP or MCP pins automatically.
 
-## Develop
+## Development
 
-Use Node 22 and pnpm 9.15 (`corepack enable`). Run `pnpm install`, `pnpm build`,
-`pnpm test`, and `pnpm typecheck`. `pnpm playground` starts the independent Vite
-playground; it uses the local workspace package, so edit source for instant updates.
-Run `pnpm --filter @revido-kit/playground build` to verify the playground.
-`pnpm smoke` packs the package, checks exports and types, then installs it outside
-this workspace into fresh npm/Vite and pnpm/Next applications and tests both in a
-browser. `pnpm smoke --no-browser` runs the same installation/build checks without
-the browser stage. Smoke `file:` dependencies are disposable artifact tests, not
-production consumer pins.
+Use Node 22 and pnpm 9.15. Run `pnpm install --frozen-lockfile`, `pnpm build`,
+`pnpm typecheck`, and `pnpm test`. `pnpm playground` runs the independent Vite
+playground. `pnpm smoke` packs the Kit and builds fresh Next and Vite consumers;
+`pnpm smoke --no-browser` skips only the browser stage.
 
-## Release
+## Preparing a release
 
-1. Add a changeset with `pnpm changeset`; breaking changes before 1.0 are minor.
-2. Merge features into `staging`. Run the Kit release workflow with publish off to
-   open the version PR, or run `pnpm version:kit` locally.
-3. Review the version, changelog, generated contracts, and CI. Merge the version PR.
-4. Run Kit release on staging with publish on. It validates and publishes the
-   immutable package to npm with restricted access and the `next` tag.
-5. After consumer validation, promote the same artifact with
-   `npm dist-tag add @revido-llc/kit@<version> latest --registry=https://registry.npmjs.org`.
-   Never rebuild or republish an existing version. Creating a public package or
-   making the repository public requires the owner's separate approval.
+1. Add a changeset with `pnpm changeset`, then merge feature work to `staging`.
+2. Run `pnpm version:kit` on a release branch, review the version, changelog and
+   generated contracts, and merge the release branch to `staging`. Ensure the
+   modular examples intended for the initial release are included before packing.
+3. Configure npm trusted publishing for `Revido-LLC/revido-kit`, workflow
+   `release.yml`, and protected GitHub environment `npm-public-release`. The npm
+   organization must authorize the package name. OIDC requires a supported
+   GitHub-hosted runner; the validated build and tests run on Boat.
+4. Dispatch the release workflow from `staging` with the exact version and
+   `publish` false. Verify all checks and the uploaded artifact digest. With
+   `publish` true, the hosted publisher verifies the exact artifact and publishes
+   it with public access and the `next` tag. A pre-existing version or registry
+   error stops the workflow; it never rebuilds an artifact or overwrites a release.
+5. Verify the registry artifact integrity and clean, unauthenticated consumer
+   installs. Promote `latest` only after acceptance; manage dist-tags through an
+   authorized npm account or trusted publisher with dist-tag permission. Recover
+   by restoring a previous tag or publishing a new version, never replacing bytes.
+
+Before making the repository public, review all reachable history, source, bundled
+assets and licenses. Record redacted evidence and resolve findings. The release
+workflow does not itself authorize a visibility change or supply npm scope access.
+If npm requires an initial token-based bootstrap before configuring trusted
+publishing, use a narrowly scoped, temporary credential and revoke it afterward.
+
+## Shipping kit.revido.co
+
+The site (`site/`, Worker `revido-kit-site-production`) and the private builder
+(`Revido-LLC/revido-kit-builder`, Worker `revido-kit-builder-production`) must run
+the **same Kit version**. The site follows this repository's version through
+`workspace:*`; the builder pins `@revido-llc/kit` exactly and exposes it as
+`kitVersion` in `/api/studio-manifest`. In production the site accepts the Studio
+only when the two are equal (`parseStudioManifest`, strict outside `next dev`), so a
+mismatch shows "The builder could not connect" in the composer while the static
+pages keep working.
+
+1. Release the Kit and merge it to `staging` (above), and publish it to npm.
+2. Builder: bump the pin, run `scripts/update-catalog-hash.ts` and
+   `scripts/build-export-runtime.ts`, merge to its `staging`, then run its staging
+   release and production release workflows with the reviewed commit SHA.
+3. Site: from `site/`, run `pnpm build`, then `pnpm exec wrangler deploy --config
+   wrangler.production.jsonc`. Do steps 2 and 3 back to back; either order leaves
+   the composer unavailable until both are live.
+4. Verify: `curl https://kit.revido.co/api/studio-manifest` reports the new
+   `kitVersion`, `/docs` shows the install line for that version, and the security
+   headers from `site/public/_headers` are present on `/`.
+
+Roll back by redeploying the previous commit of each Worker. Shared links live for
+seven days and are bound to the Kit version that created them, so links made before
+an upgrade stop opening after it.
+
+`npm install @revido-llc/kit` resolves the `latest` dist-tag. Releases publish with
+the `next` tag, so promote `latest` only after acceptance (see step 5 above);
+until then the docs pin the exact version.
 
 ## Consumers
 
-Use an exact published version in every application:
+After public publication, install the verified exact version without credentials:
 
 ```sh
 npm install --save-exact @revido-llc/kit@<version>
 pnpm add -E @revido-llc/kit@<version>
-yarn add --exact @revido-llc/kit@<version>
-bun add --exact @revido-llc/kit@<version>
 ```
 
-Authenticate to npm for private package access. Existing GitHub Packages consumers
-must remove `@revido-llc:registry=https://npm.pkg.github.com` when switching this scope
-to npm and configure npm credentials in local development, CI and deployment builds.
-The ERP and MCP API currently remain pinned to the existing published GitHub version
-0.2.1 until a private npm release is available. Do not point them to an unpublished
-version or a local workspace. After publication, deliberately upgrade both pins and
-lockfile, regenerate the MCP Kit snapshot, and run each consumer's checks.
-
-The first extracted source version is 0.3.1. A source version does not imply an npm
-release exists. Verify it with `npm view @revido-llc/kit@<version> version` before
-changing consumer pins. Package runtime imports and CSS subpaths are standard ESM
-and work independently of which package manager installs them. The Next adapter
-and editor peers are optional; plain React consumers do not need Next or TipTap.
+Existing consumers using GitHub Packages should keep their current pins until a
+separate reviewed upgrade. Switching to npm requires updating their scope mapping,
+lockfile and relevant CI/build credentials. Verify the chosen version with
+`npm view @revido-llc/kit@<version> version` first; a source version alone does not
+establish that the version has been published. The Next adapter and editor peers
+remain optional.
 
 ## History
 
-The package directory history is imported from revido-app's staging branch with
-`git filter-repo --path packages/kit/ --path-rename packages/kit/:`. Original authors, dates and messages
-remain reachable in Git; rewritten paths are rooted at this repository. Shared
-release/evaluation tooling was copied alongside the package during migration.
-
-Source snapshot: `Revido-LLC/revido-app` staging commit
-`9d494d5be2243a067b54588fad61890fa3378e42` (31 October 2026). Existing release workflow behavior and
-Changesets configuration were adapted from that repository; publish is now manual
-and uses npm credentials instead of GitHub Packages credentials.
-
-Imported package history: 172 commits. The final source tree was checked against
-the source snapshot before adapting standalone configuration. The former private
-repository placeholder is retained as a second parent of the extraction commit.
+The package directory history was imported from the revido-app staging branch,
+rooted at this repository. Public visibility must follow a complete review of the
+actual reachable refs and any imported client or internal material.

@@ -82,14 +82,14 @@ describe("FilterBar", () => {
     render(<Harness initial={{ status: { values: ["doing"] } }} />);
     const chip = screen.getByRole("group", { name: /Status is In progress/ });
     const chipLeading = within(chip).getByRole("button", { name: "In progress" }).querySelector('[data-slot="option-leading"]');
-    expect(chipLeading).toHaveClass("size-4");
+    expect(chipLeading).toHaveClass("size-(--size-step-4)");
     expect(chipLeading).toHaveAttribute("data-kind", "status");
     expect(chipLeading?.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
     press(screen.getByRole("button", { name: "Filter, 1 active" }));
     const row = valuesPane().getByRole("option", { name: /In progress/ });
     expect(row).toHaveAttribute("aria-checked", "true");
     expect(row.querySelector('[data-slot="option-item-content"]')).not.toBeNull();
-    expect(row.querySelector('[data-slot="option-leading"]')).toHaveClass("size-4");
+    expect(row.querySelector('[data-slot="option-leading"]')).toHaveClass("size-(--size-step-4)");
     expect(row.querySelector('[data-slot="status-icon"]')).toHaveAttribute("data-category", "in-progress");
     expect(row.querySelectorAll('[data-slot="option-selection"]')).toHaveLength(1);
     expect(row.querySelector('[data-slot="option-item-content"]')?.firstElementChild).toHaveAttribute("data-slot", "option-selection");
@@ -218,6 +218,8 @@ describe("FilterBar", () => {
     }
     render(<Free />);
     press(screen.getByRole("button", { name: "Filter" }));
+    const valuePane = document.querySelector('[data-slot="filter-value-control"]');
+    expect(valuePane).toHaveClass("border-0", "min-w-0", "shadow-none");
     fireEvent.change(screen.getByLabelText("Minimum points"), { target: { value: "5" } });
     expect(onChange).toHaveBeenLastCalledWith({ minPoints: { operator: "is", values: ["5"] } });
     expect(screen.getByRole("group", { name: /Min points is ≥ 5 SP/, hidden: true })).toBeInTheDocument();

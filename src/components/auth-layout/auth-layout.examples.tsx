@@ -8,6 +8,7 @@ import { AuthLayout } from "./auth-layout";
 export const { meta, examples } = defineExamples(
   {
     component: "AuthLayout",
+    keyboard: ["The layout adds no focus stop; Tab moves through the supplied form controls and links."],
     category: "layout",
     status: "beta",
     description:
@@ -44,6 +45,7 @@ export const { meta, examples } = defineExamples(
   [
     {
       name: "Sign in",
+      description: "Shows sign in with AuthLayout. Use it for sign-in, account recovery and workspace setup outside the application shell.",
       render: () => (
         <AuthLayout
           title="Welcome back"

@@ -20,7 +20,7 @@ export const { meta, examples } = defineExamples(
     category: "navigation",
     status: "stable",
     description: "Section navigation with panels: nest Tab elements in a labelled TabList and matching TabPanel ids. Initialize defaultSelectedKey or control selectedKey/onSelectionChange.",
-    whenToUse: ["Up to ~7 primary sections; the rest go in More.", "Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.", "Use variant=\"secondary\" for second-level navigation beneath primary tabs, such as a month or sub-section switch.", "Use TabList overflow items for secondary sections when more than seven choices cannot fit."],
+    whenToUse: ["Up to ~7 primary sections; the rest go in More.", "Sections of one object that each have their own content (Overview / Activity / Files) — tabs own a tabpanel.", "TabPanel is a flex column so nested narrow Pages can center; use gaps for sibling spacing and container padding for insets.", "Use variant=\"secondary\" for second-level navigation beneath primary tabs, such as a month or sub-section switch.", "Use TabList overflow items for secondary sections when more than seven choices cannot fit."],
     whenNotToUse: ["Never use the secondary variant as the only tab row.", "Choosing how the same data is presented (Board / List, Day / Week / Month) with no panels — use SegmentedControl.", "Navigating between unrelated pages — use the sidebar or links.", "On/off settings — use Switch."],
     keyboard: ["ArrowLeft / ArrowRight — move and select", "Home / End — first / last tab", "Enter / Space / ArrowDown on More — open the menu", "Escape in More — close and return focus", "Tab — into the panel"],
     tokens: ["background-sunken", "background-raised", "shadow-card", "foreground-secondary", "foreground", "border-subtle", "radius-pill"],
@@ -42,7 +42,7 @@ export const { meta, examples } = defineExamples(
       name: "Secondary navigation",
       description: "A quiet month switch beneath primary section tabs. Never use secondary as the only tab row.",
       render: () => (
-        <Tabs defaultSelectedKey="month-close" className="w-80">
+        <Tabs defaultSelectedKey="month-close" className="w-(--size-step-80)">
           <TabList aria-label="Finance sections">
             <Tab id="summary">Summary</Tab>
             <Tab id="month-close">Month close</Tab>
@@ -84,7 +84,7 @@ export const { meta, examples } = defineExamples(
       render: () => (
         <div className="flex w-full min-w-0 flex-col gap-4">
           <OverflowExample />
-          <div className="w-64 max-w-full">
+          <div className="w-(--size-step-64) max-w-full">
             <OverflowExample narrow />
           </div>
         </div>
@@ -103,6 +103,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "With panels",
+      description: "Shows with panels with Tabs. Use it for up to ~7 primary sections; the rest go in More.",
       render: () => (
         <Tabs defaultSelectedKey="overview">
           <TabList aria-label="Deal">
@@ -112,11 +113,11 @@ export const { meta, examples } = defineExamples(
               Files
             </Tab>
           </TabList>
-          <TabPanel id="overview" className="text-foreground-secondary">
-            Stage, value and owner.
+          <TabPanel id="overview">
+            <p className="text-foreground-secondary">Stage, value and owner.</p>
           </TabPanel>
-          <TabPanel id="activity" className="text-foreground-secondary">
-            Emails, calls and notes.
+          <TabPanel id="activity">
+            <p className="text-foreground-secondary">Emails, calls and notes.</p>
           </TabPanel>
           <TabPanel id="files">Files</TabPanel>
         </Tabs>

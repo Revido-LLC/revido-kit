@@ -5,6 +5,7 @@ import {Button, Icon, Link, Popover, PopoverTrigger} from '@revido-llc/kit';
 import {ArrowUpRight, Menu, Moon, Sun} from 'lucide-react';
 import {usePathname} from 'next/navigation';
 import {useStudio} from '../studio/provider';
+import {RevidoMark} from '../brand/revido-mark';
 
 const links = [
   {href: '/components', label: 'Components'},
@@ -19,7 +20,7 @@ export function SiteShell({children}:{children:React.ReactNode}) {
   const navLinks=links.map(({href,label})=><Link variant="subtle" key={href} href={href} aria-current={pathname===href||pathname.startsWith(`${href}/`)?'page':undefined} onPress={()=>setMenuOpen(false)}>{label}</Link>);
   return <div className="site" data-theme={theme}>
     <header className="nav">
-      <Link variant="subtle" className="brand" href="/" aria-label="Revido Kit home" onPress={()=>setMenuOpen(false)}><span className="brand-mark" aria-hidden="true">✳</span><span>revido <b>kit</b></span></Link>
+      <Link variant="subtle" className="brand" href="/" aria-label="Revido Kit home" onPress={()=>setMenuOpen(false)}><RevidoMark size={26} className="brand-mark" /><span>Revido <b>Kit</b></span></Link>
       <nav aria-label="Main navigation">{navLinks}</nav>
       <div className="nav-end">
         <PopoverTrigger isOpen={menuOpen} onOpenChange={setMenuOpen}>
@@ -36,6 +37,6 @@ export function SiteShell({children}:{children:React.ReactNode}) {
       </div>
     </header>
     {children}
-    <footer><Link variant="subtle" href="/" className="brand">✳ &nbsp;revido kit</Link><span>Made for building, by Revido.</span><Link variant="subtle" href="https://revido.co">Meet Revido</Link></footer>
+    <footer><Link variant="subtle" href="/" className="brand"><RevidoMark size={20} className="brand-mark" /><span>Revido <b>Kit</b></span></Link><span>Made for building, by Revido.</span><Link variant="subtle" href="https://revido.co">Meet Revido</Link></footer>
   </div>;
 }

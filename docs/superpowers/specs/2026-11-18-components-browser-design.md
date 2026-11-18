@@ -63,3 +63,25 @@ built from the Kit itself, browsable by category, with big live previews.
 ## Left to the builder
 Exact card sizing and thumbnail scale, the lazy-render mechanism (IntersectionObserver), collapse
 defaults, and how the Code tab sources its snippet from the registry's `examples[].code`.
+
+## Addendum: hand a component to your AI agent (2026-11-18, requested by the product owner)
+
+**Research** (sources checked 2026-11-18): documentation sites converge on one pattern, a per-page
+menu with *Copy page as Markdown*, *View as Markdown*, and *Open in Claude / ChatGPT / Cursor* buttons that
+prefill a short prompt pointing at the page's `.md` URL. Cursor documents `https://cursor.com/link/prompt?text=`
+and `cursor://anysphere.cursor-deeplink/prompt?text=` (10,000 characters after URL-encoding; the user confirms
+before it runs). Claude documents `claude://claude.ai/new?q=` (about 14,000 characters); `https://claude.ai/new?q=`
+and `https://chatgpt.com/?q=` are widely used but not officially documented. `llms.txt` is the lightweight index
+agents read; `llms-full.txt` is usually too big for a context window.
+
+**Decision (builder's call, delegated by the owner):**
+- The Kit already publishes a Markdown page per component (`@revido-llc/kit/docs/<slug>.md`: description,
+  when to use, keyboard, props, every example with code, tokens, related) and an `llms.txt` with the Kit-wide
+  styling rules. The site serves them at `/components/<slug>.md` and `/llms.txt`, generated at build time with
+  links rewritten from the Kit's own `/design/...` paths to `https://kit.revido.co/...`.
+- A **Use with AI** menu on every component page: *Copy prompt* (works with any agent: Claude Code, Cursor, Codex,
+  Lovable), *Copy page as Markdown*, *View as Markdown*, and *Open in Claude / ChatGPT / Cursor*. Deep links carry a
+  short prompt that points at the `.md` URL, so they stay far below every length limit.
+- *Copy prompt* is self-contained: task, exact install (`@revido-llc/kit@<version>`), provider and CSS setup,
+  the import and a representative example, the Kit's styling rules quoted from `llms.txt`, and the two URLs.
+- Not in scope: an MCP server, `llms-full.txt`, per-example prompts.

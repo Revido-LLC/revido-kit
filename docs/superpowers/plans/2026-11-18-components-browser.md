@@ -149,3 +149,20 @@
 - [ ] **Step 3: Push and open a PR into `staging`** (`gh pr create`), enable Auto-fix, wait for required `kit-checks`, then merge.
 - [ ] **Step 4: Deploy the site only** from merged `staging` (no builder change, so no version lockstep): `cd site && pnpm build && pnpm dlx wrangler@4.157.0 deploy --config wrangler.production.jsonc` with `CLOUDFLARE_ACCOUNT_ID=1d2bc8e0d0a0d8b38bcab4e9d73b3d65`. Record the previous site version first (`wrangler deployments status --name revido-kit-site-production`) for `wrangler rollback`.
 - [ ] **Step 4b: Verify live:** `/components` and `/components/button` return 200 with the security headers, the sidebar and cards render in the browser, and `/api/health` still reports generation on.
+
+---
+
+### Task 6: Hand a component to your AI agent (addendum, after Task 4)
+
+**Files:**
+- Create: `site/src/features/catalog/agent-prompt.ts`, `site/scripts/build-agent-docs.ts`, `site/src/features/catalog/agent-menu.tsx`
+- Modify: `site/package.json` (`prebuild` and `predev` run `build:agent-docs`), `site/.gitignore` (generated Markdown), `site/public/_headers` (+ its test), `site/src/app/docs/page.tsx` (short "Use with AI agents" section), the header placement in `[slug]/page.tsx`
+- Test: `agent-prompt.test.ts`, `build-agent-docs.test.ts`, `e2e/components-agent.spec.ts`
+
+**Interfaces:**
+- Produces: `buildAgentPrompt(input: {name; slug; description; version; importLine; exampleName?; exampleCode?; baseUrl?}): string`; `agentLinks(input: {slug; name; baseUrl?}): {markdownUrl; claude; chatgpt; cursor}`; `rewriteKitLinks(markdown: string, baseUrl?: string): string`; `AgentMenu({component, example}): JSX.Element`.
+- Consumes: Task 1 (`BrowseComponent`), Task 4 (`ComponentHeader` gains an `actions?: ReactNode` slot).
+
+**Review Focus:** URL-encoding of prompts with quotes/newlines/unicode; deep-link URLs stay under 8,000 characters for every component; clipboard denied falls back to a visible, selectable prompt; components with no examples still produce a valid prompt; `.md` opens as text in a browser (content type); every rewritten link in the generated Markdown resolves to a real file.
+
+- [ ] Steps: TDD each builder (RED, GREEN), then the generator, then the menu with its e2e, then `_headers` and docs; verify live after deploy with `curl` on `/llms.txt` and `/components/button.md`.

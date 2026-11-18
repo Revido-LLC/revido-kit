@@ -199,4 +199,25 @@ describe("PhoneField", () => {
     render(<PhoneField label="Phone" size="lg" />);
     expect(numberInput().className).toContain("h-control-height-lg");
   });
+
+  it.each(["sm", "md", "lg"] as const)("keeps the dial-code picker compact and gives the number the width (%s)", (size) => {
+    const { container } = render(<PhoneField label="Phone" size={size} />);
+    const controls = container.querySelector<HTMLElement>("[data-slot=phone-field-controls]")!;
+    const picker = controls.querySelector<HTMLElement>("[data-slot=combobox]")!;
+    const pickerClasses = picker.className.split(/\s+/);
+    // The picker never grows or stretches, and has no fixed rem width: its input is as wide as the longest code.
+    expect(pickerClasses).toContain("shrink-0");
+    expect(pickerClasses.filter((name) => /^(?:flex-1|flex-auto|grow|flex-grow|w-)/.test(name))).toEqual([]);
+    expect(countryInput().closest("[role=group]")!.className).toContain("[&_input]:w-(--phone-code-width)");
+    // Longest dialling code in the full list is 3 digits (+358, +998): 4 characters plus half a ch of room.
+    expect(controls.style.getPropertyValue("--phone-code-width")).toBe("4.5ch");
+    const numberClasses = numberInput().className.split(/\s+/);
+    expect(numberClasses).toContain("flex-1");
+    expect(numberClasses).toContain("min-w-0");
+  });
+
+  it("sizes the picker to the longest code it can show", () => {
+    const { container } = render(<PhoneField label="Phone" countries={["NL", "BE"]} />);
+    expect(container.querySelector<HTMLElement>("[data-slot=phone-field-controls]")!.style.getPropertyValue("--phone-code-width")).toBe("3.5ch");
+  });
 });

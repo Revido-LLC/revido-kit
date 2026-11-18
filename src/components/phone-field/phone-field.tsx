@@ -229,6 +229,13 @@ export function PhoneField({
       caretDigits -= 1;
     }
     const formatted = formatPhoneInput(text, state.country);
+    // A full number takes no more typed digits: keep it as it was instead of pushing its last digit out.
+    const typedDigits = digitCount(text);
+    if (!pasted.current && digitCount(formatted.text) < typedDigits && digitCount(previous) >= digitCount(formatted.text)) {
+      pendingCaret.current = Math.max(0, caretDigits - (typedDigits - digitCount(previous)));
+      setState({ ...state });
+      return;
+    }
     const detected = formatted.country && allowed(formatted.country) ? formatted.country : undefined;
     // A number from a country outside `countries` is never valid here.
     const isValid = formatted.isValid && (!formatted.country || Boolean(detected));

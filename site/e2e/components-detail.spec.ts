@@ -129,20 +129,28 @@ test.describe('components without a live preview',()=>{
   await expect(block.getByRole('button',{name:'Show live preview'})).toHaveCount(0);
  });
 
- test('no component page opens a dialog, takes focus or scrolls by itself',async({page})=>{
-  test.setTimeout(420000);
+ test('no component page opens a dialog, takes focus or scrolls by itself',async({context})=>{
+  test.setTimeout(300000);
   const registry=(await import('@revido-llc/kit/registry.json',{with:{type:'json'}})).default;
+  const queue=registry.components.map(item=>item.slug);
   const offenders:string[]=[];
-  for(const {slug} of registry.components){
-   await page.goto(`/components/${slug}`);
-   await page.waitForTimeout(450);
-   const state=await page.evaluate(()=>({
-    dialogs:document.querySelectorAll('[role="dialog"]').length>1?document.querySelectorAll('[role="dialog"]').length:0,
-    focused:!!document.activeElement?.closest('[data-example-block]'),
-    scrolled:scrollY>50,
-   }));
-   if(state.dialogs||state.focused||state.scrolled)offenders.push(`${slug} ${JSON.stringify(state)}`);
-  }
-  expect(offenders).toEqual([]);
+  // 264 pages one after another is too slow for CI's dev server, so scan with a small pool of tabs.
+  await Promise.all(Array.from({length:8},async()=>{
+   const tab=await context.newPage();
+   for(let slug=queue.shift();slug;slug=queue.shift()){
+    await tab.goto(`/components/${slug}`,{waitUntil:'domcontentloaded'});
+    // Wait until the example blocks have actually rendered (a late modal would otherwise be missed), then let effects run.
+    await tab.waitForFunction(()=>{const canvases=[...document.querySelectorAll('[data-example-block] .example-canvas')];return canvases.length>0&&canvases.every(canvas=>!canvas.textContent?.includes('Loading preview'))},undefined,{timeout:20000}).catch(()=>undefined);
+    await tab.waitForTimeout(500);
+    const state=await tab.evaluate(()=>({
+     dialogs:document.querySelectorAll('[role="dialog"]').length>1?document.querySelectorAll('[role="dialog"]').length:0,
+     focused:!!document.activeElement?.closest('[data-example-block]'),
+     scrolled:scrollY>50,
+    }));
+    if(state.dialogs||state.focused||state.scrolled)offenders.push(`${slug} ${JSON.stringify(state)}`);
+   }
+   await tab.close();
+  }));
+  expect(offenders.sort()).toEqual([]);
  });
 });

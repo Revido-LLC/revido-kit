@@ -6,7 +6,11 @@ import { surfaceTier } from "../../lib/surface-styles";
  * look lives here; the sliding selected pill lives in `segment-indicator.tsx`.
  */
 export const segmentStyles = {
-  track: `inline-flex w-fit max-w-full items-center gap-0.5 rounded-pill ${surfaceTier.control} p-0.5`,
+  // A recessed track under a raised pill. The track is not an input surface: in dark mode
+  // the control tier equals the raised tier and shadow-card is off, so the pill would vanish.
+  track: `inline-flex w-fit max-w-full items-center gap-0.5 rounded-pill ${surfaceTier.inset} p-0.5`,
+  /** The selected pill's surface, painted by `SegmentIndicator` once it is measured. */
+  pill: `${surfaceTier.raised} shadow-card`,
   segment: [
     // `relative` lifts the label above the sliding pill (a positioned sibling rendered before the segments).
     "relative inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-pill font-medium",

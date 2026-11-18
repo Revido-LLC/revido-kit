@@ -262,7 +262,7 @@ describe("Tabs", () => {
     render(<Example />);
     const list = screen.getByRole("tablist", { name: "Project" });
     expect(list.className).toContain("rounded-pill");
-    expect(list.className).toContain("bg-background-control");
+    expect(list.className).toContain("bg-background-sunken");
     const overview = screen.getByRole("tab", { name: "Overview" });
     expect(overview).toHaveAttribute("aria-selected", "true");
     expect(overview.className).toContain("selected:bg-background-raised");
@@ -345,7 +345,7 @@ describe("Tabs", () => {
       const list = screen.getByRole("tablist", { name: "Sub-sections" });
       expect(list).toHaveClass("border-b", "border-border-subtle");
       expect(list).not.toHaveClass("rounded-pill");
-      expect(list).not.toHaveClass("bg-background-control");
+      expect(list).not.toHaveClass("bg-background-sunken");
       const overview = screen.getByRole("tab", { name: "Overview" });
       expect(overview).toHaveAttribute("aria-selected", "true");
       expect(overview).toHaveClass("text-foreground-secondary", "selected:text-foreground", "selected:font-medium", "h-control-height-md", "focus-visible:ring-3");

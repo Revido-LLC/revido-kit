@@ -1,0 +1,97 @@
+import {expect,test,type Locator,type Page} from '@playwright/test';
+import registry from '@revido-llc/kit/registry.json' with {type:'json'};
+import {neighbors,toBrowseComponents} from '../src/features/catalog/browse';
+
+const all=toBrowseComponents(registry.components);
+const header=(page:Page)=>page.locator('[data-component-header]');
+const block=(page:Page,index:number)=>page.locator('[data-example-block]').nth(index);
+// Retry the click until the tab is selected: a click before hydration is silently ignored.
+const selectTab=(tab:Locator)=>expect(async()=>{await tab.click();await expect(tab).toHaveAttribute('aria-selected','true',{timeout:1500})}).toPass({timeout:15000});
+
+test.describe('component detail header',()=>{
+ test('shows breadcrumb, status and neighbours',async({page})=>{
+  await page.goto('/components/button');
+  const crumbs=header(page).getByRole('navigation',{name:'Breadcrumbs'});
+  await expect(crumbs.getByRole('link',{name:'Components',exact:true})).toBeVisible();
+  await expect(crumbs.getByRole('link',{name:'Actions',exact:true})).toBeVisible();
+  await expect(header(page).getByRole('heading',{level:1,name:'Button',exact:true})).toBeVisible();
+  await expect(header(page).locator('[data-slot="badge"]',{hasText:'stable'})).toBeVisible();
+  const around=neighbors(all,'button')!;
+  await expect(header(page).getByRole('link',{name:/^Previous:/})).toHaveCount(around.prev?1:0);
+  const next=header(page).getByRole('link',{name:`Next: ${around.next!.component}`});
+  await expect(next).toHaveAttribute('href',`/components/${around.next!.slug}`);
+ });
+ test('the last component of a category has no next link and never crosses categories',async({page})=>{
+  const actions=all.filter(item=>item.category==='actions').sort((a,b)=>a.component.localeCompare(b.component,'en',{sensitivity:'base'}));
+  const last=actions.at(-1)!;
+  await page.goto(`/components/${last.slug}`);
+  await expect(header(page).getByRole('link',{name:/^Next:/})).toHaveCount(0);
+  await expect(header(page).getByRole('link',{name:`Previous: ${actions.at(-2)!.component}`})).toBeVisible();
+ });
+});
+
+test.describe('component examples',()=>{
+ test('switch between preview and code, with the keyboard too',async({page})=>{
+  await page.goto('/components/button');
+  const first=block(page,0);
+  await expect(first.getByRole('tab',{name:'Preview'})).toHaveAttribute('aria-selected','true');
+  await expect(first.locator('[data-slot="button"]').first()).toBeVisible();
+  await selectTab(first.getByRole('tab',{name:'Code'}));
+  await expect(first.locator('pre')).toContainText('<Button');
+  await first.getByRole('tab',{name:'Preview'}).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(first.getByRole('tab',{name:'Code'})).toHaveAttribute('aria-selected','true');
+  await page.keyboard.press('ArrowLeft');
+  await expect(first.getByRole('tab',{name:'Preview'})).toHaveAttribute('aria-selected','true');
+ });
+ test('copy code puts the snippet on the clipboard',async({page,context})=>{
+  await context.grantPermissions(['clipboard-read','clipboard-write']);
+  await page.goto('/components/button');
+  const first=block(page,0);
+  await selectTab(first.getByRole('tab',{name:'Code'}));
+  const snippet=(await first.locator('pre').innerText()).trim();
+  await first.getByRole('button',{name:'Copy code'}).click();
+  await expect(first.getByRole('button',{name:'Copied'})).toBeVisible();
+  expect((await page.evaluate(()=>navigator.clipboard.readText())).trim()).toBe(snippet);
+ });
+ test('every registry example gets its own block',async({page})=>{
+  const button=registry.components.find(item=>item.slug==='button')!;
+  await page.goto('/components/button');
+  await expect(page.locator('[data-example-block]')).toHaveCount(button.examples.length);
+  await expect(block(page,0).getByRole('heading',{level:3,name:button.examples[0]!.name})).toBeVisible();
+ });
+});
+
+test.describe('components without a live preview',()=>{
+ const missing=registry.components.filter(item=>!item.hasPreview);
+ test('there are exactly the four editor components',()=>{
+  expect(missing.map(item=>item.slug)).toEqual(['editor','editor-composer','editor-provider','editor-read-only']);
+ });
+ for(const component of missing){
+  test(`${component.slug} still shows the docs and the code, without errors`,async({page})=>{
+   const problems:string[]=[];
+   page.on('pageerror',error=>problems.push(error.message));
+   // Only this site's own failures count: the Editor example embeds a third-party video with a placeholder id that 404s by design,
+   // and /api/* 404s in dev because there is no builder.
+   page.on('response',response=>{const url=new URL(response.url());if(response.status()>=400&&url.origin===new URL(page.url()).origin&&!url.pathname.startsWith('/api/'))problems.push(`${response.status()} ${response.url()}`)});
+   const response=await page.goto(`/components/${component.slug}`);
+   expect(response?.status()).toBe(200);
+   await expect(header(page).getByRole('heading',{level:1,name:component.component,exact:true})).toBeVisible();
+   await expect(page.getByRole('heading',{name:'Import',exact:true})).toBeVisible();
+   const first=block(page,0);
+   await selectTab(first.getByRole('tab',{name:'Code'}));
+   await expect(first.locator('pre')).not.toBeEmpty();
+   expect(problems).toEqual([]);
+  });
+ }
+ test('an example with no matching live render says so instead of staying blank',async({page})=>{
+  await page.goto('/components/editor-composer');
+  await expect(block(page,0).getByText('No live preview for this example.')).toBeVisible();
+ });
+ test('the hero preview stops saying "Loading" when the component has no preview',async({page})=>{
+  await page.goto('/components/editor-composer');
+  // In dev the Editor chunk (TipTap) can take ~15s to compile on first load; production serves it as a static chunk.
+  await expect(page.locator('.doc-preview')).toContainText('Preview unavailable',{timeout:40000});
+  await expect(page.locator('.doc-preview')).not.toContainText('Loading preview');
+ });
+});

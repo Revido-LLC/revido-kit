@@ -1,0 +1,18 @@
+/* Component detail pages: header, Preview | Code example blocks, then the reference sections. Kit tokens only. */
+.component-detail{display:flex;flex-direction:column;gap:32px;max-width:960px;margin-inline:auto;padding:32px max(24px,3vw) 96px}
+.component-header{display:flex;flex-direction:column;gap:14px}
+.component-header-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.component-header-title h1{margin:0;font-size:clamp(28px,3vw,36px);letter-spacing:-.04em;line-height:1.1}
+.component-header p{margin:0;max-width:70ch;color:var(--site-muted);font-size:15px;line-height:1.6}
+.component-header-nav{display:flex;flex-wrap:wrap;gap:20px;font-size:13px}
+.example-blocks{display:flex;flex-direction:column;gap:28px}
+.example-blocks>h2{margin:0;font-size:20px;letter-spacing:-.03em}
+.example-block{display:flex;flex-direction:column;gap:12px}
+.example-block-head h3{margin:0;font-size:15px}
+.example-block-head p{margin:4px 0 0;max-width:70ch;color:var(--site-muted);font-size:13px;line-height:1.6}
+.example-canvas{display:flex;align-items:center;justify-content:center;min-height:200px;margin-top:12px;padding:32px;overflow:auto;background:var(--background-sunken);border:1px solid var(--border-subtle);border-radius:var(--radius-card)}
+.example-note{margin:0;color:var(--site-muted);font-size:13px}
+.example-code{position:relative;margin-top:12px}
+.example-code pre{margin:0;padding:16px;overflow:auto;background:var(--background-sunken);border:1px solid var(--border-subtle);border-radius:var(--radius-card);font-family:var(--font-mono);font-size:12px;line-height:1.7}
+.example-copy{position:absolute;top:8px;inset-inline-end:8px}
+.component-detail .doc-preview{margin:0}

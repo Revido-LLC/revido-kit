@@ -21,7 +21,7 @@ const rawElementFix: Record<string, string> = {
   dialog: '<Dialog> from the kit',
   details: '<Disclosure> from the kit',
 };
-// Glyphs used as icons in JSX text. ✳ is the brand mark and stays.
+// Glyphs used as icons in JSX text. The brand mark is the <RevidoMark> SVG, never a glyph.
 const glyphIcons = /[◐☀☰↗←→✦◈▧◷◉◌⌄×✖☎✚]/;
 
 function collectFiles(directory: string, extension: RegExp): string[] {

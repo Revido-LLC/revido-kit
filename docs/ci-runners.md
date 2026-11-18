@@ -1,13 +1,41 @@
 # CI runners
 
-Pull requests run package checks; pushes to main validate the resulting integration.
-Staging pushes do not repeat the same heavy checks already triggered by their PR.
+Every change is checked twice on purpose: once as a pull request (the merge gate) and once
+after it merges to `staging` (a trusted re-run on the combined result).
 
-Kit's package checks use Boat Large for component tests, TypeScript, playground
-and packed Next/Vite browser checks. Manual version preparation uses Boat;
-manual private release validation uses Boat Large. Fork PRs do not receive private
-runners. Runner routing is tested by `node --test scripts/ci-policy.test.mjs`,
-which runs on Boat before dependency installation.
+## Pull requests
+
+Pull requests run on GitHub-hosted `ubuntu-24.04` runners only, so fork code never reaches
+private runners, and they never use secrets. The required check is `kit-checks`, which passes
+only when every job the change needs has passed (a needed job that was skipped fails it).
+
+A `changes` job reads the changed paths (`scripts/ci-changes.mjs`, `classifyChanges` in
+`scripts/ci-policy.mjs`) and decides what is needed:
+
+| Changed paths | Kit jobs | `site` job |
+| --- | --- | --- |
+| only `docs/**` | skipped | skipped |
+| only `site/**` | skipped | runs |
+| anything else (`src/`, `scripts/`, `package.json`, the lockfile, workflows, root Markdown) | run | runs |
+
+Nothing in the Kit or the site reads `docs/`, and the Kit's tests and typecheck never include
+`site/`, which is why those are safe to skip. Root Markdown such as `LOCALIZATION.md` feeds the
+generated docs, so it is not. An empty or unknown change runs everything.
+
+The Kit checks are separate parallel jobs: `pr-kit-static` (policy test, typecheck, playground
+build), `pr-kit-test` (the unit tests, sharded 4 ways with `vitest --shard`) and `pr-kit-smoke`
+(the packed Next and Vite consumers in a browser). The browser jobs (`pr-kit-smoke`, `site`) run in
+the `mcr.microsoft.com/playwright` image whose tag matches the pinned Playwright version, so they no
+longer download browsers with apt on every run (that step varied between 22 seconds and 9 minutes).
+A policy test fails if the image tag, the Playwright version or the shard matrix drift apart.
+Move the browser jobs off Ubuntu 24.04 only together with a Playwright upgrade.
+
+## After merge
+
+Pushes to `main` and `staging` run `package` on Boat Large (component tests, TypeScript,
+playground and packed Next/Vite browser checks) plus `site`. Manual version preparation uses
+Boat; manual private release validation uses Boat Large. Runner routing is tested by
+`node --test scripts/ci-policy.test.mjs`, which runs before dependency installation.
 
 An additional package-contract job is configured for Celesto Micro. It validates
 package boundaries, published exports, optional framework peers, restricted

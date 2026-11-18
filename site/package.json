@@ -10,7 +10,9 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "build:previews": "tsx scripts/build-preview-map.ts",
-    "prebuild": "pnpm build:previews"
+    "prebuild": "pnpm build:previews && pnpm build:agent-docs",
+    "build:agent-docs": "tsx scripts/build-agent-docs.ts",
+    "predev": "pnpm build:agent-docs"
   },
   "dependencies": {
     "@revido-llc/kit": "workspace:*",

@@ -22,6 +22,9 @@ export const buttonVariants = cva(
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     "cursor-pointer select-none",
+    // Coarse pointers get a 44px hit area through an invisible pseudo-element centred on the button.
+    // position-exception: invisible touch-target pseudo-element; the button's own `relative` is its containing block
+    "pointer-coarse:after:absolute pointer-coarse:after:inset-[min(0px,calc((100%_-_var(--size-step-11))/2))]",
   ],
   {
     variants: {
@@ -109,6 +112,12 @@ export interface ButtonProps extends NativeButtonProps, VariantProps<typeof butt
  * Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
  * toggle; the pressed state is styled and announced. Don't pair it with
  * `aria-expanded` on the same button.
+ *
+ * Touch targets: on coarse pointers (`@media (pointer: coarse)`) every size, icon sizes included, gets an
+ * invisible hit area of at least 44×44px, centred on the button, through an `::after` pseudo-element. The visible
+ * size and layout never change. Dense toolbars that place buttons closer than 44px apart get overlapping hit areas
+ * (the later button in DOM order wins the overlap). The button is its own positioning context (`relative`); a
+ * caller's `absolute`/`fixed`/`sticky` replaces it, but `static` would detach the hit area.
  *
  * Disabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and
  * touch users can learn why an action is unavailable, instead of a dead native `disabled` button.

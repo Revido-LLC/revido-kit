@@ -35,7 +35,7 @@ describe('Kit site security headers',()=>{
  });
 
  it('only caches fingerprinted or versioned-by-path assets as immutable',()=>{
-  expect([...rules.keys()].sort()).toEqual(['/*','/_next/static/*','/fonts/*']);
+  expect([...rules.keys()].sort()).toEqual(['/*','/_next/static/*','/components/*.md','/fonts/*','/llms.txt']);
   expect(rules.get('/_next/static/*')?.get('cache-control')).toContain('immutable');
   expect(all?.has('cache-control')).toBe(false);
  });
@@ -44,5 +44,11 @@ describe('Kit site security headers',()=>{
   expect(rules.size).toBeLessThanOrEqual(100);
   expect(text.split('\n').every(line=>line.length<=2000)).toBe(true);
   expect(existsSync('wrangler.production.jsonc')).toBe(true);
+ });
+
+ it('serves the agent Markdown as readable plain text and keeps duplicate pages out of search',()=>{
+  for(const path of ['/components/*.md','/llms.txt'])expect(rules.get(path)?.get('content-type'),path).toBe('text/plain; charset=utf-8');
+  expect(rules.get('/components/*.md')?.get('x-robots-tag')).toBe('noindex');
+  expect(rules.get('/llms.txt')?.has('x-robots-tag')).toBe(false);
  });
 });

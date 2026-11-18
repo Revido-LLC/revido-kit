@@ -114,7 +114,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm test --shard=${{ matrix.shard }}/4
+      # `pnpm test --shard` fails: pnpm 9 rejects the flag as its own unknown option, so call vitest directly.
+      - run: pnpm exec vitest run --shard=${{ matrix.shard }}/4
   pr-kit-smoke:
     needs: changes
     if: github.event_name == 'pull_request' && needs.changes.outputs.kit == 'true'

@@ -38,7 +38,9 @@ test('pull requests keep every Kit check, now split across parallel jobs', () =>
   assert.match(job('pr-kit-smoke'),/pnpm smoke/);
   // The unit tests are sharded; every shard in the command must be in the matrix or tests silently go unrun.
   const test = job('pr-kit-test');
-  const total = Number(/pnpm test --shard=\$\{\{ matrix\.shard \}\}\/(\d+)/.exec(test)?.[1]);
+  // Sharding calls vitest directly (pnpm rejects --shard), so `pnpm test` must stay plain `vitest run`.
+  assert.equal(pkg.scripts.test,'vitest run');
+  const total = Number(/pnpm exec vitest run --shard=\$\{\{ matrix\.shard \}\}\/(\d+)/.exec(test)?.[1]);
   const shards = (/shard: \[([^\]]+)\]/.exec(test)?.[1] ?? '').split(',').map(Number);
   assert.ok(total >= 2);
   assert.deepEqual(shards,Array.from({length:total},(_, i)=>i+1));

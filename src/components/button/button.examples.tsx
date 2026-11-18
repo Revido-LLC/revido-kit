@@ -30,7 +30,7 @@ export const { meta, examples } = defineExamples(
     component: "Button",
     category: "actions",
     status: "stable",
-    description: "Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent.",
+    description: "Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
     whenToUse: [
       "The main action of a view or dialog (one primary per area).",
       "Secondary actions next to a primary one (secondary, outline or ghost).",

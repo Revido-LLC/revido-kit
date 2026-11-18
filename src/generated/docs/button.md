@@ -1,6 +1,6 @@
 # Button
 
-> Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent.
+> Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.
 
 - Status: **stable**
 - Category: Actions
@@ -13,6 +13,12 @@ soft-tint `danger`.
 Toggle: pass `aria-pressed` (true/false) for an on/off button such as a panel
 toggle; the pressed state is styled and announced. Don't pair it with
 `aria-expanded` on the same button.
+
+Touch targets: on coarse pointers (`@media (pointer: coarse)`) every size, icon sizes included, gets an
+invisible hit area of at least 44×44px, centred on the button, through an `::after` pseudo-element. The visible
+size and layout never change. Dense toolbars that place buttons closer than 44px apart get overlapping hit areas
+(the later button in DOM order wins the overlap). The button is its own positioning context (`relative`); a
+caller's `absolute`/`fixed`/`sticky` replaces it, but `static` would detach the hit area.
 
 Disabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and
 touch users can learn why an action is unavailable, instead of a dead native `disabled` button.

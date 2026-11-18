@@ -4,13 +4,25 @@
 // `libphonenumber-js/max` rather than `/min`: min metadata only checks a number's length, so it
 // accepts unallocated ranges (NL 069…, 081…, 099…) that are exactly what typos look like. Max checks
 // the real number patterns for about 20 kB more gzip, and only when PhoneField or these helpers are imported.
+//
+// The metadata is passed explicitly to the `core` functions instead of importing `libphonenumber-js/max`,
+// which requires its JSON internally: some CommonJS loaders (tsx running a Node script) return that
+// JSON as `{ default: data }`, and the library then throws on first use.
 import {
   AsYouType,
-  getCountries,
-  getCountryCallingCode,
-  parsePhoneNumberFromString,
+  getCountries as coreGetCountries,
+  getCountryCallingCode as coreGetCountryCallingCode,
+  parsePhoneNumberFromString as coreParsePhoneNumberFromString,
   type CountryCode,
-} from "libphonenumber-js/max";
+  type MetadataJson,
+} from "libphonenumber-js/core";
+import rawMetadata from "libphonenumber-js/metadata.max";
+
+/** The metadata object, unwrapped when a CommonJS loader delivered the JSON module as `{ default: data }`. */
+const metadata = (("countries" in rawMetadata ? rawMetadata : (rawMetadata as { default: MetadataJson }).default)) as MetadataJson;
+const getCountries = () => coreGetCountries(metadata);
+const getCountryCallingCode = (country: CountryCode) => coreGetCountryCallingCode(country, metadata);
+const parsePhoneNumberFromString = (text: string, country?: CountryCode) => coreParsePhoneNumberFromString(text, country ?? {}, metadata);
 
 /** ISO 3166-1 alpha-2 region code that has a dialling code, e.g. `"NL"`, `"GB"`, `"US"`. */
 export type PhoneCountryCode = CountryCode;
@@ -103,7 +115,7 @@ export function formatPhoneInput(input: string, country: PhoneCountryCode): Phon
   const international = normalized.startsWith("+");
   const digits = normalized.replace(/\D/g, "");
   if (!digits) return { text: international ? "+" : "", e164: "", isValid: false };
-  const formatter = international ? new AsYouType() : new AsYouType(country);
+  const formatter = international ? new AsYouType(undefined, metadata) : new AsYouType(country, metadata);
   const text = formatter.input(international ? `+${digits}` : digits);
   const number = formatter.getNumber();
   const detected = international ? number?.country ?? formatter.getCountry() : undefined;

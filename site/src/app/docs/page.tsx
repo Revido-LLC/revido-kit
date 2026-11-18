@@ -1,4 +1,5 @@
 import {Card, Icon, Link, Prose} from '@revido-llc/kit';
+import kitPackage from '@revido-llc/kit/package.json';
 import {ArrowLeft, ArrowUpRight} from 'lucide-react';
 export default function Docs() {
   return <main className="document">
@@ -7,8 +8,8 @@ export default function Docs() {
     <Card className="doc-panel" padding="lg">
       <Prose>
       <h2>Before you start</h2>
-      <p>The public package is being prepared. After the npm release, select a published version and install it in your React application:</p>
-      <pre><code>npm install --save-exact @revido-llc/kit@&lt;version&gt;</code></pre>
+      <p>Install the exact version this site documents in your React application:</p>
+      <pre><code>{`npm install --save-exact @revido-llc/kit@${kitPackage.version}`}</code></pre>
       <p>The Kit uses React 19, Tailwind CSS v4, <code>lucide-react</code> and <code>motion</code>. Next.js is optional and is needed for the Next.js adapter. The editor is a separate optional entry point.</p>
       <h2>1. Add styles</h2>
       <p>Import Tailwind and the Kit styles once in your global stylesheet:</p>

@@ -38,6 +38,36 @@ workflow does not itself authorize a visibility change or supply npm scope acces
 If npm requires an initial token-based bootstrap before configuring trusted
 publishing, use a narrowly scoped, temporary credential and revoke it afterward.
 
+## Shipping kit.revido.co
+
+The site (`site/`, Worker `revido-kit-site-production`) and the private builder
+(`Revido-LLC/revido-kit-builder`, Worker `revido-kit-builder-production`) must run
+the **same Kit version**. The site follows this repository's version through
+`workspace:*`; the builder pins `@revido-llc/kit` exactly and exposes it as
+`kitVersion` in `/api/studio-manifest`. In production the site accepts the Studio
+only when the two are equal (`parseStudioManifest`, strict outside `next dev`), so a
+mismatch shows "The builder could not connect" in the composer while the static
+pages keep working.
+
+1. Release the Kit and merge it to `staging` (above), and publish it to npm.
+2. Builder: bump the pin, run `scripts/update-catalog-hash.ts` and
+   `scripts/build-export-runtime.ts`, merge to its `staging`, then run its staging
+   release and production release workflows with the reviewed commit SHA.
+3. Site: from `site/`, run `pnpm build`, then `pnpm exec wrangler deploy --config
+   wrangler.production.jsonc`. Do steps 2 and 3 back to back; either order leaves
+   the composer unavailable until both are live.
+4. Verify: `curl https://kit.revido.co/api/studio-manifest` reports the new
+   `kitVersion`, `/docs` shows the install line for that version, and the security
+   headers from `site/public/_headers` are present on `/`.
+
+Roll back by redeploying the previous commit of each Worker. Shared links live for
+seven days and are bound to the Kit version that created them, so links made before
+an upgrade stop opening after it.
+
+`npm install @revido-llc/kit` resolves the `latest` dist-tag. Releases publish with
+the `next` tag, so promote `latest` only after acceptance (see step 5 above);
+until then the docs pin the exact version.
+
 ## Consumers
 
 After public publication, install the verified exact version without credentials:

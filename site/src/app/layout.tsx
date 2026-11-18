@@ -4,7 +4,9 @@ import {NextKitProvider} from '@revido-llc/kit/next';
 import {revidoFont} from '@revido-llc/kit/next/font';
 import {StudioProvider} from '../features/studio/provider';
 import {SiteShell} from '../features/navigation/site-shell';
-export const metadata: Metadata = {title:'Revido Kit — Build something beautiful',description:'Free React components and an AI page composer.'};
+const title='Revido Kit — Build something beautiful';
+const description='Free React components and an AI page composer.';
+export const metadata: Metadata = {metadataBase:new URL('https://kit.revido.co'),title,description,openGraph:{type:'website',siteName:'Revido Kit',title,description,url:'/'},twitter:{card:'summary',title,description}};
 // Browser extensions can add attributes to <html> before React hydrates.
 // Suppression is limited to the root: descendants still report mismatches.
 // The inline theme script runs before first paint so a saved dark theme

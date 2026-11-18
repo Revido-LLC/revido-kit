@@ -1,0 +1,23 @@
+# Cloudflare static-assets headers for kit.revido.co (copied into out/ by `next build`).
+# Worker-routed paths (/api/*, /studio-assets/*) are answered by the private builder
+# and set their own headers; /share goes through ASSETS and picks these up too.
+#
+# The enforced CSP is deliberately limited to directives that cannot break the
+# site: Next's static export and the theme bootstrap use inline scripts, and the
+# studio bundle is loaded from /studio-assets, so a full script-src policy needs
+# hashes or nonces first. Add one as Content-Security-Policy-Report-Only before
+# enforcing it.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+
+# Fingerprinted build output never changes under the same URL.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

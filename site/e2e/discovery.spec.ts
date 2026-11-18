@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import kitPackage from '@revido-llc/kit/package.json' with { type: 'json' };
 
 test('searches components with an accessible empty state', async ({ page }) => {
   await page.goto('/components');
@@ -23,8 +24,8 @@ test('mobile navigation exposes component, example and documentation links', asy
 
 test('documentation explains setup and prototype scope honestly', async ({ page }) => {
   await page.goto('/docs');
-  await expect(page.getByText('The public package is being prepared.', {exact:false})).toBeVisible();
-  await expect(page.getByText('npm install --save-exact @revido-llc/kit', {exact:false})).toBeVisible();
+  await expect(page.getByText('Install the exact version this site documents', {exact:false})).toBeVisible();
+  await expect(page.getByText(`npm install --save-exact @revido-llc/kit@${kitPackage.version}`, {exact:false})).toBeVisible();
   await expect(page.getByText('@revido-llc/kit/css', {exact:false}).first()).toBeVisible();
   await expect(page.getByText('KitProvider', {exact:false}).first()).toBeVisible();
   await expect(page.getByText(/synthetic/i)).toBeVisible();

@@ -14,7 +14,7 @@ class PreviewBoundary extends Component<{children: ReactNode}, {failed: boolean}
   render() { return this.state.failed ? <p className="example-note">This example could not be rendered. The code is still available.</p> : this.props.children; }
 }
 
-function ExampleBlock({example, loading}: {example: PairedExample; loading: boolean}) {
+function ExampleBlock({example, loading, note}: {example: PairedExample; loading: boolean; note: string}) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -37,7 +37,7 @@ function ExampleBlock({example, loading}: {example: PairedExample; loading: bool
           <div className="example-canvas">
             {example.render
               ? <KitProvider><PreviewBoundary>{example.render()}</PreviewBoundary></KitProvider>
-              : <p className="example-note">{loading ? 'Loading preview…' : 'No live preview for this example.'}</p>}
+              : <p className="example-note">{loading ? 'Loading preview…' : note}</p>}
           </div>
         </TabPanel>
         <TabPanel id="code">
@@ -52,22 +52,28 @@ function ExampleBlock({example, loading}: {example: PairedExample; loading: bool
 }
 
 /** One Preview | Code block per documented example; the live render is paired to the documentation by name. */
-export function ExampleBlocks({slug, examples}: {slug: string; examples: readonly RegistryExample[]}) {
+/**
+ * `previewAbove` is for pages whose live examples already render full width at the top of the page: the blocks then
+ * show only the code and point there, so no example is rendered twice.
+ */
+export function ExampleBlocks({slug, examples, previewAbove = false}: {slug: string; examples: readonly RegistryExample[]; previewAbove?: boolean}) {
   const [live, setLive] = useState<Live | null>(null);
   useEffect(() => {
+    if (previewAbove) { setLive({examples: [], preview: null}); return; }
     let active = true;
     setLive(null);
     loadPreview(slug)
       .then(module => { if (active) setLive({examples: module ? module.examples : [], preview: module && typeof module.meta.preview === 'function' ? module.meta.preview : null}); })
       .catch(() => { if (active) setLive({examples: [], preview: null}); });
     return () => { active = false; };
-  }, [slug]);
+  }, [slug, previewAbove]);
+  const note = previewAbove ? 'Shown full width under Live examples above.' : 'No live preview for this example.';
   const paired = pairExamples(examples, live?.examples ?? [], live?.preview ?? null);
   if (paired.length === 0) return null;
   return (
     <section className="example-blocks" aria-labelledby="examples-heading">
       <h2 id="examples-heading">Examples</h2>
-      {paired.map(example => <ExampleBlock key={example.name} example={example} loading={live === null} />)}
+      {paired.map(example => <ExampleBlock key={example.name} example={example} loading={live === null} note={note} />)}
     </section>
   );
 }

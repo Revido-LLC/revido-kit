@@ -94,4 +94,20 @@ test.describe('components without a live preview',()=>{
   await expect(page.locator('.doc-preview')).toContainText('Preview unavailable',{timeout:40000});
   await expect(page.locator('.doc-preview')).not.toContainText('Loading preview');
  });
+
+ test('pages whose live examples render above show each example once',async({page})=>{
+  // The 12 draft-review components render their examples full width at the top; the example blocks must not repeat them.
+  await page.goto('/components/record-row');
+  await expect(page.locator('[data-slot="live-examples"] [data-slot="record-row"]').first()).toBeVisible();
+  await expect(page.locator('[data-example-block] [data-slot="record-row"]')).toHaveCount(0);
+  // The code-only block is also a region with that name, so what must be unique is the rendered row inside it.
+  await expect(page.getByRole('region',{name:'Long meeting title and metric'}).locator('[data-slot="record-row"]')).toHaveCount(1);
+  // The code is still there for every one of them.
+  await expect(page.locator('[data-example-block]').first()).toBeVisible();
+ });
+
+ test('other pages render each live example inside its block',async({page})=>{
+  await page.goto('/components/badge');
+  await expect(page.locator('[data-example-block] [data-slot="badge"]').first()).toBeVisible();
+ });
 });

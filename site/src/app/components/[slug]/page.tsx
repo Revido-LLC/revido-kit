@@ -4,8 +4,10 @@ import { notFound } from 'next/navigation';
 import registry from '@revido-llc/kit/registry.json';
 import '../../../features/catalog/component-detail.css';
 import { ComponentPreview } from '../../../features/examples/component-preview';
+import { revDraftSlugs } from '../../../features/examples/rev-draft-slugs';
 import { neighbors, toBrowseComponents } from '../../../features/catalog/browse';
 import { componentImport, relatedComponentPath } from '../../../features/catalog/documentation';
+import { AgentMenu } from '../../../features/catalog/agent-menu';
 import { ComponentHeader } from '../../../features/catalog/component-header';
 import { ExampleBlocks } from '../../../features/catalog/example-blocks';
 import { PropsTable } from '../../../features/catalog/props-table';
@@ -23,9 +25,14 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const browse = toBrowseComponents(registry.components);
   const around = neighbors(browse, slug);
   return <main className="component-detail">
-    <ComponentHeader component={browse.find(item => item.slug === slug)!} prev={around?.prev ?? null} next={around?.next ?? null} />
+    <ComponentHeader
+      component={browse.find(item => item.slug === slug)!}
+      prev={around?.prev ?? null}
+      next={around?.next ?? null}
+      actions={<AgentMenu slug={slug} name={component.component} description={component.description} importLine={componentImport(component)} example={component.examples[0] ? { name: component.examples[0].name, code: component.examples[0].code } : undefined} />}
+    />
     <ComponentPreview slug={slug}/>
-    <ExampleBlocks slug={slug} examples={component.examples.map(example => ({ name: example.name, description: 'description' in example && example.description ? String(example.description) : undefined, code: example.code }))} />
+    <ExampleBlocks slug={slug} previewAbove={revDraftSlugs.has(slug)} examples={component.examples.map(example => ({ name: example.name, description: 'description' in example && example.description ? String(example.description) : undefined, code: example.code }))} />
     <Prose>
       <h2>When to use</h2><ul>{component.whenToUse.map(item => <li key={item}>{item}</li>)}</ul>
       {component.whenNotToUse.length > 0 && <><h2>Consider an alternative</h2><ul>{component.whenNotToUse.map(item => <li key={item}>{item}</li>)}</ul></>}

@@ -1,9 +1,10 @@
+import type {ReactNode} from 'react';
 import {Badge, Breadcrumbs, Icon, Link} from '@revido-llc/kit';
 import {ArrowLeft, ArrowRight} from 'lucide-react';
 import {categoryLabel, type BrowseComponent} from './browse';
 
 /** Breadcrumb, title with status, description, and previous/next within the category. */
-export function ComponentHeader({component, prev, next}: {component: BrowseComponent; prev: BrowseComponent | null; next: BrowseComponent | null}) {
+export function ComponentHeader({component, prev, next, actions}: {component: BrowseComponent; prev: BrowseComponent | null; next: BrowseComponent | null; actions?: ReactNode}) {
   return (
     <header data-component-header className="component-header">
       <Breadcrumbs items={[
@@ -11,9 +12,12 @@ export function ComponentHeader({component, prev, next}: {component: BrowseCompo
         {label: categoryLabel(component.category), href: `/components#category-${component.category}`},
         {label: component.component},
       ]} />
-      <div className="component-header-title">
-        <h1>{component.component}</h1>
-        <Badge tone={component.status === 'stable' ? 'success' : 'warning'}>{component.status}</Badge>
+      <div className="component-header-row">
+        <div className="component-header-title">
+          <h1>{component.component}</h1>
+          <Badge tone={component.status === 'stable' ? 'success' : 'warning'}>{component.status}</Badge>
+        </div>
+        {actions}
       </div>
       <p>{component.description}</p>
       {(prev || next) && (

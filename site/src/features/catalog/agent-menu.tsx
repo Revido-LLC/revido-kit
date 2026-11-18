@@ -1,0 +1,75 @@
+'use client';
+import {useEffect, useRef, useState} from 'react';
+import {Button, Icon, InlineStatus, Menu, MenuItem, MenuSeparator, MenuTrigger, Textarea} from '@revido-llc/kit';
+import {Copy, ExternalLink, FileText, Sparkles} from 'lucide-react';
+import kitPackage from '@revido-llc/kit/package.json';
+import {agentLinks, buildAgentPrompt} from './agent-prompt';
+
+export interface AgentMenuProps {
+  slug: string;
+  name: string;
+  description: string;
+  importLine: string;
+  /** A representative example to put in the prompt; the first one by default. */
+  example?: {name: string; code: string};
+}
+
+/**
+ * "Use with AI": hands this component to a coding agent. The prompt and Markdown copy work in any agent; the
+ * Open in links prefill Claude, ChatGPT or Cursor with a short prompt that cites the component's Markdown page.
+ * If the browser blocks clipboard access the text is shown, selected, instead of failing silently.
+ */
+export function AgentMenu({slug, name, description, importLine, example}: AgentMenuProps) {
+  const links = agentLinks({slug, name});
+  const [status, setStatus] = useState<{tone: 'success' | 'danger'; text: string} | null>(null);
+  const [manual, setManual] = useState<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const announce = (tone: 'success' | 'danger', text: string, keep = false) => {
+    setStatus({tone, text});
+    clearTimeout(timer.current);
+    if (!keep) timer.current = setTimeout(() => setStatus(null), 2500);
+  };
+  const copy = async (text: string, done: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setManual(null);
+      announce('success', done);
+    } catch {
+      setManual(text);
+      announce('danger', 'Your browser blocked copying. The text is below, ready to select.', true);
+    }
+  };
+  const copyPrompt = () => copy(buildAgentPrompt({name, slug, description, importLine, version: kitPackage.version, exampleName: example?.name, exampleCode: example?.code}), 'Prompt copied. Paste it into your AI agent.');
+  const copyMarkdown = async () => {
+    try {
+      const response = await fetch(`/components/${slug}.md`);
+      if (!response.ok) throw new Error(String(response.status));
+      await copy(await response.text(), 'Markdown copied.');
+    } catch {
+      announce('danger', 'Could not load the Markdown page.');
+    }
+  };
+
+  return (
+    <div className="agent-menu">
+      <MenuTrigger>
+        <Button variant="outline" size="sm"><Icon as={Sparkles} size="sm" /> Use with AI</Button>
+        <Menu aria-label="Use with your AI agent" placement="bottom end">
+          <MenuItem onAction={copyPrompt} leading={{kind: 'icon', icon: <Copy />}} description="Works in Claude Code, Cursor, Codex, Lovable">Copy prompt for your AI agent</MenuItem>
+          <MenuItem onAction={copyMarkdown} leading={{kind: 'icon', icon: <FileText />}}>Copy page as Markdown</MenuItem>
+          <MenuItem href={links.markdownUrl.replace(/^https:\/\/kit\.revido\.co/, '')} target="_blank" leading={{kind: 'icon', icon: <FileText />}}>View as Markdown</MenuItem>
+          <MenuSeparator />
+          <MenuItem href={links.claude} target="_blank" rel="noopener noreferrer" leading={{kind: 'icon', icon: <ExternalLink />}}>Open in Claude</MenuItem>
+          <MenuItem href={links.chatgpt} target="_blank" rel="noopener noreferrer" leading={{kind: 'icon', icon: <ExternalLink />}}>Open in ChatGPT</MenuItem>
+          <MenuItem href={links.cursor} target="_blank" rel="noopener noreferrer" leading={{kind: 'icon', icon: <ExternalLink />}}>Open in Cursor</MenuItem>
+        </Menu>
+      </MenuTrigger>
+      <div role="status" aria-live="polite" className="agent-menu-status">
+        {status ? <InlineStatus tone={status.tone === 'success' ? 'success' : 'danger'}>{status.text}</InlineStatus> : null}
+      </div>
+      {manual ? <Textarea aria-label="Text to copy" readOnly value={manual} rows={8} className="agent-menu-manual" onFocus={event => event.currentTarget.select()} /> : null}
+    </div>
+  );
+}

@@ -32,6 +32,13 @@ test('documentation explains setup and prototype scope honestly', async ({ page 
   await expect(page.getByText(/synthetic/i)).toBeVisible();
 });
 
+test('documentation tells AI agents where to read the Kit', async ({ page }) => {
+  await page.goto('/docs');
+  await expect(page.getByRole('heading', { name: 'Use the Kit with AI agents' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'llms.txt' })).toHaveAttribute('href', '/llms.txt');
+  await expect(page.getByText('Use with AI', { exact: false }).first()).toBeVisible();
+});
+
 test('the generation prompt has a visible keyboard focus indicator', async ({ page }) => {
   await page.goto('/');
   const prompt = page.getByRole('textbox', { name: 'What page do you want to build?' });

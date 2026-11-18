@@ -9,6 +9,7 @@ import {
   getCountries,
   getCountryCallingCode,
   parsePhoneNumberFromString,
+  validatePhoneNumberLength,
   type CountryCode,
 } from "libphonenumber-js/max";
 
@@ -96,12 +97,40 @@ export interface PhoneInputState {
   isValid: boolean;
 }
 
+/** E.164 caps a number at 15 digits, dialling code included. */
+const E164_MAX_DIGITS = 15;
+
+function isTooLong(digits: string, international: boolean, country: PhoneCountryCode): boolean {
+  if (international) {
+    if (digits.length > E164_MAX_DIGITS) return true;
+    return validatePhoneNumberLength(`+${digits}`) === "TOO_LONG";
+  }
+  // National input may carry a trunk prefix (NL `0`) that E.164 drops: count the significant digits.
+  const formatter = new AsYouType(country);
+  formatter.input(digits);
+  const significant = formatter.getNumberValue()?.replace(/\D/g, "").length ?? getCountryCallingCode(country).length + digits.length;
+  if (significant > E164_MAX_DIGITS) return true;
+  return validatePhoneNumberLength(digits, country) === "TOO_LONG";
+}
+
+/**
+ * The first digits of `digits` that still fit the longest possible number: the region's metadata
+ * (libphonenumber possible lengths; the dialling code's region for international input), and never more
+ * than E.164's 15 digits. Formatting characters are not digits, so they never count. @internal
+ */
+export function limitPhoneDigits(digits: string, country: PhoneCountryCode, international = false): string {
+  let kept = digits.slice(0, E164_MAX_DIGITS + 5);
+  while (kept && isTooLong(kept, international, country)) kept = kept.slice(0, -1);
+  return kept;
+}
+
 /** Format partial input in the region's national format, or internationally after a `+`/`00`. @internal */
 export function formatPhoneInput(input: string, country: PhoneCountryCode): PhoneInputState {
   // Keep digits and one leading +: letters and punctuation from pasted text never reach the formatter.
   const normalized = normalizeInput(input);
   const international = normalized.startsWith("+");
-  const digits = normalized.replace(/\D/g, "");
+  // Digits past the longest possible number for the region are dropped, so a field can't grow forever.
+  const digits = limitPhoneDigits(normalized.replace(/\D/g, ""), country, international);
   if (!digits) return { text: international ? "+" : "", e164: "", isValid: false };
   const formatter = international ? new AsYouType() : new AsYouType(country);
   const text = formatter.input(international ? `+${digits}` : digits);

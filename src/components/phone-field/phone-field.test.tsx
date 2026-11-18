@@ -53,6 +53,45 @@ describe("PhoneField", () => {
     expect(onChange).toHaveBeenLastCalledWith("+442079460958", { country: "GB", isValid: true });
   });
 
+  it("stops taking digits at the longest NL number, without counting the formatting", () => {
+    const onChange = vi.fn();
+    render(<PhoneField label="Phone" onChange={onChange} />);
+    // NL numbers have at most 11 significant digits (metadata), so 12 with the trunk 0.
+    type(numberInput(), "06123456789999");
+    expect(numberInput()).toHaveValue("061234567899");
+    expect(onChange).toHaveBeenLastCalledWith("+3161234567899", { country: "NL", isValid: false });
+    // Another digit typed into a full number is refused, not swapped for the last one.
+    type(numberInput(), "0612345678997");
+    expect(numberInput()).toHaveValue("061234567899");
+    // A formatted number keeps its spaces and still takes every allowed digit.
+    type(numberInput(), "06 12345678");
+    expect(numberInput()).toHaveValue("06 12345678");
+  });
+
+  it("uses the selected country's own maximum", () => {
+    const onChange = vi.fn();
+    render(<PhoneField label="Phone" defaultCountry="GB" onChange={onChange} />);
+    type(numberInput(), "02079460958999");
+    expect(numberInput()).toHaveValue("020 7946 0958");
+    expect(onChange).toHaveBeenLastCalledWith("+442079460958", { country: "GB", isValid: true });
+  });
+
+  it("keeps the first allowed digits of a long paste, after switching to the pasted country", () => {
+    const onChange = vi.fn();
+    render(<PhoneField label="Phone" onChange={onChange} />);
+    paste(numberInput(), "+44 20 7946 0958 123 456");
+    expect(countryInput()).toHaveValue("+44");
+    expect(numberInput()).toHaveValue("020 7946 0958");
+    expect(onChange).toHaveBeenLastCalledWith("+442079460958", { country: "GB", isValid: true });
+  });
+
+  it("falls back to E.164's 15 digits when the metadata has no limit", () => {
+    const onChange = vi.fn();
+    render(<PhoneField label="Phone" onChange={onChange} />);
+    paste(numberInput(), "+999 1234 5678 9012 3456");
+    expect(onChange).toHaveBeenLastCalledWith("+999123456789012", { country: "NL", isValid: false });
+  });
+
   it("reads a 00 international prefix as +", () => {
     const onChange = vi.fn();
     render(<PhoneField label="Phone" defaultCountry="BE" onChange={onChange} />);
@@ -198,5 +237,26 @@ describe("PhoneField", () => {
   it("sizes both controls on the shared scale", () => {
     render(<PhoneField label="Phone" size="lg" />);
     expect(numberInput().className).toContain("h-control-height-lg");
+  });
+
+  it.each(["sm", "md", "lg"] as const)("keeps the dial-code picker compact and gives the number the width (%s)", (size) => {
+    const { container } = render(<PhoneField label="Phone" size={size} />);
+    const controls = container.querySelector<HTMLElement>("[data-slot=phone-field-controls]")!;
+    const picker = controls.querySelector<HTMLElement>("[data-slot=combobox]")!;
+    const pickerClasses = picker.className.split(/\s+/);
+    // The picker never grows or stretches, and has no fixed rem width: its input is as wide as the longest code.
+    expect(pickerClasses).toContain("shrink-0");
+    expect(pickerClasses.filter((name) => /^(?:flex-1|flex-auto|grow|flex-grow|w-)/.test(name))).toEqual([]);
+    expect(countryInput().closest("[role=group]")!.className).toContain("[&_input]:w-(--phone-code-width)");
+    // Longest dialling code in the full list is 3 digits (+358, +998): 4 characters plus half a ch of room.
+    expect(controls.style.getPropertyValue("--phone-code-width")).toBe("4.5ch");
+    const numberClasses = numberInput().className.split(/\s+/);
+    expect(numberClasses).toContain("flex-1");
+    expect(numberClasses).toContain("min-w-0");
+  });
+
+  it("sizes the picker to the longest code it can show", () => {
+    const { container } = render(<PhoneField label="Phone" countries={["NL", "BE"]} />);
+    expect(container.querySelector<HTMLElement>("[data-slot=phone-field-controls]")!.style.getPropertyValue("--phone-code-width")).toBe("3.5ch");
   });
 });

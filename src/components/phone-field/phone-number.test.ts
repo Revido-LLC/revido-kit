@@ -3,7 +3,7 @@ import { dirname, join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import pkg from "../../../package.json";
 import * as kit from "../../index";
-import { getPhoneCallingCode, getPhoneCountries, isPhoneCountryCode, isValidPhoneNumber, parsePhoneNumber } from "./phone-number";
+import { getPhoneCallingCode, getPhoneCountries, isPhoneCountryCode, isValidPhoneNumber, limitPhoneDigits, parsePhoneNumber } from "./phone-number";
 
 const DIRECTIVE = /^\s*["']use client["']/;
 const sourceOf = (file: string) => readFileSync(file, "utf8");
@@ -69,5 +69,20 @@ describe("phone number helpers (server-safe module)", () => {
     });
     expect(kit.isValidPhoneNumber).toBe(isValidPhoneNumber);
     expect(kit.parsePhoneNumber).toBe(parsePhoneNumber);
+  });
+});
+
+describe("limitPhoneDigits", () => {
+  it("keeps the digits that fit the region's longest number", () => {
+    expect(limitPhoneDigits("06123456789999", "NL")).toBe("061234567899");
+    expect(limitPhoneDigits("612345678999", "NL")).toBe("61234567899");
+    expect(limitPhoneDigits("02079460958999", "GB")).toBe("02079460958");
+    expect(limitPhoneDigits("12125551234999", "US", true)).toBe("12125551234");
+  });
+
+  it("never exceeds E.164's 15 digits, dialling code included", () => {
+    expect(limitPhoneDigits("99912345678901234567", "NL", true)).toBe("999123456789012");
+    // DE metadata allows 15 significant digits; with +49 that would break E.164.
+    expect(limitPhoneDigits("0301234567890123456", "DE")).toBe("03012345678901");
   });
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type ReactNode, type Ref } from "react";
+import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type CSSProperties, type ReactNode, type Ref } from "react";
 import {
   Input as AriaInput,
   TextField as AriaTextField,
@@ -107,7 +107,11 @@ export interface PhoneFieldProps {
   variant?: ControlVariant;
 }
 
-const PICKER_WIDTH = { sm: "w-(--size-step-20)", md: "w-(--size-step-24)", lg: "w-(--size-step-28)" } as const;
+/**
+ * The picker is as wide as its longest dialling code (`+358`, `+1 684`) plus the chevron, measured in `ch` of
+ * its own font so it follows sm/md/lg. It never grows: the number input takes the rest of the row.
+ */
+const pickerCodeWidth = (chars: number) => `${chars + 0.5}ch`;
 
 const digitCount = (text: string) => text.replace(/\D/g, "").length;
 /** Caret index just after the `digits`-th digit (or after a leading `+` when no digit precedes it). */
@@ -225,6 +229,13 @@ export function PhoneField({
       caretDigits -= 1;
     }
     const formatted = formatPhoneInput(text, state.country);
+    // A full number takes no more typed digits: keep it as it was instead of pushing its last digit out.
+    const typedDigits = digitCount(text);
+    if (!pasted.current && digitCount(formatted.text) < typedDigits && digitCount(previous) >= digitCount(formatted.text)) {
+      pendingCaret.current = Math.max(0, caretDigits - (typedDigits - digitCount(previous)));
+      setState({ ...state });
+      return;
+    }
     const detected = formatted.country && allowed(formatted.country) ? formatted.country : undefined;
     // A number from a country outside `countries` is never valid here.
     const isValid = formatted.isValid && (!formatted.country || Boolean(detected));
@@ -304,6 +315,8 @@ export function PhoneField({
     ];
     return sections;
   }, [allowed, allowedList, countries, countryNames, locale, preferredCountries]);
+  // Size the picker to the longest code it can show, so switching countries never moves the number input.
+  const codeChars = useMemo(() => allowedList.reduce((longest, code) => Math.max(longest, getPhoneCallingCode(code).length + 1), 2), [allowedList]);
 
   return (
     <AriaTextField
@@ -325,6 +338,7 @@ export function PhoneField({
       <div
         data-slot="phone-field-controls"
         className="flex min-w-0 items-start gap-1.5"
+        style={{ "--phone-code-width": pickerCodeWidth(codeChars) } as CSSProperties}
         onFocus={(event) => {
           // Typing in the picker searches: select "NL +31" on focus so the first key replaces it.
           const target = event.target;
@@ -348,7 +362,8 @@ export function PhoneField({
           isReadOnly={isReadOnly}
           size={size}
           variant={variant}
-          className={cn("shrink-0", PICKER_WIDTH[size])}
+          className="shrink-0"
+          controlClassName="[&_input]:w-(--phone-code-width) [&_input]:flex-none [&_input]:tabular-nums"
         />
         <AriaInput
           ref={inputRef}

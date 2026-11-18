@@ -1,21 +1,16 @@
 'use client';
-import {Component, useEffect, useState, type ErrorInfo, type ReactNode} from 'react';
+import {useEffect, useState, type ReactNode} from 'react';
 import {Button, KitProvider, Tab, TabList, TabPanel, Tabs} from '@revido-llc/kit';
 import {loadPreview} from '../examples/load-preview';
+import {PreviewBoundary} from './preview-boundary';
+import {ACTS_ON_MOUNT} from './preview-policy';
 import {pairExamples, type LiveExample, type PairedExample, type RegistryExample} from './pair-examples';
 
 type Live = {examples: LiveExample[]; preview: (() => ReactNode) | null};
 
-/** A misbehaving example must not take the page down: show a note and keep the docs and code. */
-class PreviewBoundary extends Component<{children: ReactNode}, {failed: boolean}> {
-  state = {failed: false};
-  static getDerivedStateFromError() { return {failed: true}; }
-  componentDidCatch(_error: Error, _info: ErrorInfo) { /* the note below is the report */ }
-  render() { return this.state.failed ? <p className="example-note">This example could not be rendered. The code is still available.</p> : this.props.children; }
-}
-
-function ExampleBlock({example, loading, note}: {example: PairedExample; loading: boolean; note: string}) {
+function ExampleBlock({example, loading, note, onDemand, codeFirst}: {example: PairedExample; loading: boolean; note: string; onDemand: boolean; codeFirst: boolean}) {
   const [copied, setCopied] = useState(false);
+  const [started, setStarted] = useState(!onDemand);
   useEffect(() => {
     if (!copied) return;
     const timer = setTimeout(() => setCopied(false), 1500);
@@ -28,7 +23,7 @@ function ExampleBlock({example, loading, note}: {example: PairedExample; loading
         <h3>{example.name}</h3>
         {example.description && <p>{example.description}</p>}
       </div>
-      <Tabs defaultSelectedKey="preview">
+      <Tabs defaultSelectedKey={codeFirst ? 'code' : 'preview'}>
         <TabList aria-label={`${example.name} view`}>
           <Tab id="preview">Preview</Tab>
           <Tab id="code">Code</Tab>
@@ -36,7 +31,12 @@ function ExampleBlock({example, loading, note}: {example: PairedExample; loading
         <TabPanel id="preview">
           <div className="example-canvas">
             {example.render
-              ? <KitProvider><PreviewBoundary>{example.render()}</PreviewBoundary></KitProvider>
+              ? started
+                ? <KitProvider><PreviewBoundary fallback={<p className="example-note">This example could not be rendered. The code is still available.</p>}>{example.render()}</PreviewBoundary></KitProvider>
+                : <div className="example-ondemand">
+                    <p className="example-note">This example opens a dialog or takes focus as soon as it runs, so it starts when you ask.</p>
+                    <Button variant="outline" size="sm" onPress={() => setStarted(true)}>Show live preview</Button>
+                  </div>
               : <p className="example-note">{loading ? 'Loading preview…' : note}</p>}
           </div>
         </TabPanel>
@@ -73,7 +73,7 @@ export function ExampleBlocks({slug, examples, previewAbove = false}: {slug: str
   return (
     <section className="example-blocks" aria-labelledby="examples-heading">
       <h2 id="examples-heading">Examples</h2>
-      {paired.map(example => <ExampleBlock key={example.name} example={example} loading={live === null} note={note} />)}
+      {paired.map(example => <ExampleBlock key={example.name} example={example} loading={live === null} note={note} onDemand={ACTS_ON_MOUNT.has(slug)} codeFirst={previewAbove} />)}
     </section>
   );
 }

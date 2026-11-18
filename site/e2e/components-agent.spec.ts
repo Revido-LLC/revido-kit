@@ -44,6 +44,30 @@ test.describe('use a component with your AI agent',()=>{
   expect(text).not.toContain('/design/');
  });
 
+ test('copying the Markdown starts the clipboard write before the download finishes',async({page})=>{
+  // Safari drops the click's permission if the write waits for the network, so the write has to begin first.
+  await page.addInitScript(()=>{
+   const log:string[]=[];(window as unknown as {__clip:string[]}).__clip=log;
+   const realFetch=window.fetch.bind(window);
+   window.fetch=async(input:RequestInfo|URL,init?:RequestInit)=>{
+    const url=String(input instanceof Request?input.url:input);
+    if(!url.endsWith('.md'))return realFetch(input,init);
+    log.push('fetch-start');await new Promise(resolve=>setTimeout(resolve,600));
+    const response=await realFetch(input,init);log.push('fetch-done');return response;
+   };
+   const clip=navigator.clipboard;const write=clip.write.bind(clip);const writeText=clip.writeText.bind(clip);
+   clip.write=(data:ClipboardItems)=>{log.push('write');return write(data)};
+   clip.writeText=(text:string)=>{log.push('writeText');return writeText(text)};
+  });
+  await open(page);
+  await page.getByRole('menuitem',{name:/Copy page as Markdown/}).click();
+  await expect(page.getByText('Markdown copied')).toBeVisible();
+  const log=await page.evaluate(()=>(window as unknown as {__clip:string[]}).__clip);
+  expect(log).toContain('write');
+  expect(log.indexOf('write')).toBeLessThan(log.indexOf('fetch-done'));
+  expect((await clipboard(page)).startsWith('# Button')).toBe(true);
+ });
+
  test('open-in links carry a short prompt that cites the Markdown page',async({page})=>{
   await open(page);
   const cases:[string,string][]=[['Open in Cursor','https://cursor.com/link/prompt?text='],['Open in Claude','https://claude.ai/new?q='],['Open in ChatGPT','https://chatgpt.com/?q=']];

@@ -55,3 +55,10 @@ test('the generation prompt has a visible keyboard focus indicator', async ({ pa
   const focused = await box.evaluate(el => getComputedStyle(el).boxShadow);
   expect(focused).not.toBe(idle);
 });
+
+test('the docs eyebrow keeps its small uppercase style', async ({ page }) => {
+  await page.goto('/docs');
+  const eyebrow = page.locator('.document-head > span').first();
+  await expect(eyebrow).toHaveCSS('font-size', '10px');
+  await expect(eyebrow).toHaveCSS('text-transform', 'uppercase');
+});

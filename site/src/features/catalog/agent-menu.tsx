@@ -43,12 +43,23 @@ export function AgentMenu({slug, name, description, importLine, example}: AgentM
   };
   const copyPrompt = () => copy(buildAgentPrompt({name, slug, description, importLine, version: kitPackage.version, exampleName: example?.name, exampleCode: example?.code}), 'Prompt copied. Paste it into your AI agent.');
   const copyMarkdown = async () => {
-    try {
-      const response = await fetch(`/components/${slug}.md`);
+    const markdown = fetch(`/components/${slug}.md`).then(response => {
       if (!response.ok) throw new Error(String(response.status));
-      await copy(await response.text(), 'Markdown copied.');
+      return response.text();
+    });
+    try {
+      if (typeof ClipboardItem !== 'undefined' && navigator.clipboard?.write) {
+        // The write starts now, inside the click, and takes the text as a promise: Safari drops the click's permission
+        // if the write waits for the download first.
+        await navigator.clipboard.write([new ClipboardItem({'text/plain': markdown.then(text => new Blob([text], {type: 'text/plain'}))})]);
+        setManual(null);
+        announce('success', 'Markdown copied.');
+      } else {
+        await copy(await markdown, 'Markdown copied.');
+      }
     } catch {
-      announce('danger', 'Could not load the Markdown page.');
+      // A blocked clipboard still gets the visible, selectable fallback; a failed download says so.
+      try { await copy(await markdown, 'Markdown copied.'); } catch { announce('danger', 'Could not load the Markdown page.'); }
     }
   };
 

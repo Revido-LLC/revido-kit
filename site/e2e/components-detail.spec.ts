@@ -110,4 +110,39 @@ test.describe('components without a live preview',()=>{
   await page.goto('/components/badge');
   await expect(page.locator('[data-example-block] [data-slot="badge"]').first()).toBeVisible();
  });
+
+ test('examples that act on their own wait to be asked',async({page})=>{
+  await page.goto('/components/attachment-preview');
+  // Wait until the example blocks have finished loading, or a late modal would be missed.
+  await expect(page.locator('[data-example-block] .example-canvas').first()).not.toContainText('Loading preview',{timeout:30000});
+  await page.waitForTimeout(800);
+  // Modals portal to <body>, so count them anywhere. The page's own hero preview may open one (it always has); the example blocks must add none.
+  expect(await page.locator('[role="dialog"]').count()).toBeLessThanOrEqual(1);
+  await page.goto('/components/editable-title');
+  await expect(page.locator('[data-example-block] .example-canvas').first()).not.toContainText('Loading preview',{timeout:30000});
+  await page.waitForTimeout(800);
+  await expect(page.locator('[data-example-block] :focus')).toHaveCount(0);
+  expect(await page.evaluate(()=>scrollY)).toBeLessThan(50);
+  const block=page.locator('[data-example-block]').first();
+  await expect(block.getByRole('button',{name:'Show live preview'})).toBeVisible();
+  await block.getByRole('button',{name:'Show live preview'}).click();
+  await expect(block.getByRole('button',{name:'Show live preview'})).toHaveCount(0);
+ });
+
+ test('no component page opens a dialog, takes focus or scrolls by itself',async({page})=>{
+  test.setTimeout(420000);
+  const registry=(await import('@revido-llc/kit/registry.json',{with:{type:'json'}})).default;
+  const offenders:string[]=[];
+  for(const {slug} of registry.components){
+   await page.goto(`/components/${slug}`);
+   await page.waitForTimeout(450);
+   const state=await page.evaluate(()=>({
+    dialogs:document.querySelectorAll('[role="dialog"]').length>1?document.querySelectorAll('[role="dialog"]').length:0,
+    focused:!!document.activeElement?.closest('[data-example-block]'),
+    scrolled:scrollY>50,
+   }));
+   if(state.dialogs||state.focused||state.scrolled)offenders.push(`${slug} ${JSON.stringify(state)}`);
+  }
+  expect(offenders).toEqual([]);
+ });
 });

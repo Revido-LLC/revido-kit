@@ -2,13 +2,9 @@
 import {useEffect, useState, type ReactNode} from 'react';
 import {KitProvider} from '@revido-llc/kit';
 import {loadPreview} from '../examples/load-preview';
+import {PreviewBoundary} from './preview-boundary';
+import {ACTS_ON_MOUNT} from './preview-policy';
 import {useInView} from './use-in-view';
-
-/** Slugs whose real preview misbehaves as a card thumbnail (for example a modal); they show their description instead. */
-export const STATIC_THUMBNAILS: ReadonlySet<string> = new Set([
-  // Its preview renders an already-open file-preview modal that portals to <body> and locks page scroll.
-  'attachment-preview',
-]);
 
 type ThumbnailState = 'pending' | 'ready' | 'static' | 'failed';
 
@@ -19,11 +15,11 @@ type ThumbnailState = 'pending' | 'ready' | 'static' | 'failed';
  */
 export function ComponentThumbnail({slug, fallback}: {slug: string; fallback?: string}) {
   const [ref, inView] = useInView<HTMLDivElement>();
-  const [state, setState] = useState<ThumbnailState>(STATIC_THUMBNAILS.has(slug) ? 'static' : 'pending');
+  const [state, setState] = useState<ThumbnailState>(ACTS_ON_MOUNT.has(slug) ? 'static' : 'pending');
   const [preview, setPreview] = useState<ReactNode>(null);
 
   useEffect(() => {
-    if (!inView || STATIC_THUMBNAILS.has(slug)) return;
+    if (!inView || ACTS_ON_MOUNT.has(slug)) return;
     let active = true;
     loadPreview(slug)
       .then(module => {
@@ -40,7 +36,7 @@ export function ComponentThumbnail({slug, fallback}: {slug: string; fallback?: s
   return (
     <div ref={ref} data-thumbnail={state} className="thumbnail" aria-hidden="true" inert>
       {state === 'ready'
-        ? <KitProvider><div className="thumbnail-stage">{preview}</div></KitProvider>
+        ? <KitProvider><PreviewBoundary fallback={<span className="thumbnail-fallback">{fallback}</span>} onError={() => setState('failed')}><div className="thumbnail-stage">{preview}</div></PreviewBoundary></KitProvider>
         : <span className="thumbnail-fallback">{state === 'pending' ? '' : fallback}</span>}
     </div>
   );

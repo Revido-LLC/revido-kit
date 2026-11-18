@@ -16,3 +16,10 @@
 .catalog-field{max-width:480px}
 
 @media(max-width:360px){.nav-action{display:none}}
+/* Components browser: Kit sidebar on the left, the page on the right. Header is 76px tall. */
+.components-shell{display:flex;align-items:flex-start;max-width:1480px;margin-inline:auto}
+.components-rail{position:sticky;top:76px;align-self:flex-start;height:calc(100vh - 76px);border-inline-end:1px solid var(--border-subtle)}
+.components-main{flex:1;min-width:0}
+.components-empty{padding:12px;color:var(--site-muted);font-size:12px}
+.components-mobilebar{display:flex;align-items:center;gap:8px;padding:10px 20px;border-bottom:1px solid var(--border-subtle);font-size:13px;font-weight:600}
+@media(min-width:768px){.components-mobilebar{display:none}}

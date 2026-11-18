@@ -3,7 +3,8 @@ import kitPackage from '@revido-llc/kit/package.json' with { type: 'json' };
 
 test('searches components with an accessible empty state', async ({ page }) => {
   await page.goto('/components');
-  const search = page.getByRole('searchbox', { name: 'Search components' });
+  // The components pages have a sidebar with its own search; scope to it.
+  const search = page.locator('aside[data-slot="sidebar"]').getByRole('searchbox', { name: 'Search components' });
   await search.fill('badge');
   await expect(page.getByRole('link', { name: /badge/i }).first()).toBeVisible();
   await search.fill('not-a-real-component-xyz');

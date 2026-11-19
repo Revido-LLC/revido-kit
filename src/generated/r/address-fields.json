@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "address-fields",
+  "type": "registry:ui",
+  "title": "AddressFields",
+  "description": "Postal address form that follows the selected country: fields, order, required parts, labels, postcode pattern, state list and house number split, from Google's address metadata.",
+  "dependencies": [
+    "@revido-llc/kit"
+  ],
+  "registryDependencies": [
+    "text-field",
+    "combo-box",
+    "select",
+    "phone-field"
+  ],
+  "files": [
+    {
+      "path": "components/address-fields.tsx",
+      "type": "registry:ui",
+      "content": "// Install: pnpm add @revido-llc/kit\n// Docs: /design/components/address-fields\nimport { AddressFields } from \"@revido-llc/kit\";\n\nexport function Example() {\n  return (\n    <AddressFields value={{ country: \"US\" }} onChange={setAddress} />\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "forms",
+    "status": "beta",
+    "docs": "/design/components/address-fields",
+    "import": "import { AddressFields } from \"@revido-llc/kit\";"
+  }
+}

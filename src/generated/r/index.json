@@ -4,6 +4,12 @@
   "homepage": "/design",
   "items": [
     {
+      "name": "address-fields",
+      "type": "registry:ui",
+      "title": "AddressFields",
+      "description": "Postal address form that follows the selected country: fields, order, required parts, labels, postcode pattern, state list and house number split, from Google's address metadata."
+    },
+    {
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "AlertDialog",

@@ -64,6 +64,7 @@
     "./compose/validate-spec": "./src/compose/validate-spec.ts",
     "./compose/adapters": "./src/compose/adapters.ts",
     "./phone": "./src/components/phone-field/phone-number.ts",
+    "./address": "./src/components/address-fields/address-format.ts",
     "./examples/record-drawer": "./src/components/record-drawer/record-drawer.examples.tsx",
     "./examples/*": "./src/generated/examples/*.ts"
   },
@@ -163,6 +164,10 @@
         "types": "./dist/components/phone-field/phone-number.d.ts",
         "default": "./dist/components/phone-field/phone-number.js"
       },
+      "./address": {
+        "types": "./dist/components/address-fields/address-format.d.ts",
+        "default": "./dist/components/address-fields/address-format.js"
+      },
       "./examples/record-drawer": {
         "types": "./dist/components/record-drawer/record-drawer.examples.d.ts",
         "default": "./dist/components/record-drawer/record-drawer.examples.js"
@@ -180,6 +185,7 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit",
     "build:docs": "tsx scripts/build-docs.ts",
     "build:package": "tsx scripts/build-package.ts",
+    "build:address-data": "tsx scripts/build-address-data.ts",
     "prepack": "pnpm run build:package",
     "smoke": "tsx scripts/smoke.ts",
     "eval": "tsx evals/kit/run.ts",

@@ -1,0 +1,5 @@
+---
+"@revido-llc/kit": minor
+---
+
+Add `AddressFields`: a postal address form that follows the selected country (fields, rows and order, required parts, labels, postcode pattern with a real example as placeholder, a state/province list where the country has one, and a separate house number and addition in NL, BE, DE …). Controlled `value`/`onChange` with a plain `AddressValue`, per-field `errors`, built-in errors after blur or submit, `countries`/`preferredCountries`, `houseNumber`, `addressLine2`, `name`, `autoCompleteSection`, `size` and `variant`. Labels and errors are catalog messages; `addressMessagesNl` is the Dutch catalog. Add the server-safe `@revido-llc/kit/address` entry (`addressFormatFor`, `validatePostcode`, `validateAddress`, `normalizePostcode`, `findSubdivision`, `changeAddressCountry`, `formatAddressLines`, `getAddressCountries`, `isAddressCountry`), also exported from the package root. The data is a trimmed, offline snapshot of Google's address metadata (CC BY 4.0, attributed in THIRD_PARTY_NOTICES.md); no new dependency.

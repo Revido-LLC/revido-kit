@@ -4,6 +4,7 @@
  */
 export * from "./alert-dialog";
 export * from "./auth-layout";
+export * from "./address-fields";
 export * from "./amount";
 export * from "./avatar";
 export * from "./badge";

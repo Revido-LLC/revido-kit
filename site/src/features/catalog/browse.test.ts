@@ -27,7 +27,7 @@ describe('groupByCategory',()=>{
   const groups=groupByCategory(all);
   expect(groups.map(group=>group.category)).toEqual([...CATEGORY_ORDER]);
   expect(groups.map(group=>group.label)).toEqual(['Actions','Forms','Data display','Navigation','Layout','Feedback','Overlays']);
-  expect(Object.fromEntries(groups.map(group=>[group.category,group.components.length]))).toEqual({actions:8,forms:43,'data-display':80,navigation:35,layout:40,feedback:15,overlays:43});
+  expect(Object.fromEntries(groups.map(group=>[group.category,group.components.length]))).toEqual({actions:8,forms:44,'data-display':80,navigation:35,layout:40,feedback:15,overlays:43});
  });
  it('sorts the components of each group by name, ignoring case',()=>{
   for(const group of groupByCategory(all)){

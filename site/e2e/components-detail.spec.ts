@@ -130,7 +130,7 @@ test.describe('components without a live preview',()=>{
   await expect(block.getByRole('button',{name:'Show live preview'})).toHaveCount(0);
  });
 
- // Against the production export: 264 pages through `next dev` takes longer than CI allows, and the export is what ships.
+ // Against the production export: 265 pages through `next dev` takes longer than CI allows, and the export is what ships.
  test.describe('every component page, as shipped',()=>{
  test.use({baseURL:'http://localhost:3188'});
  test('no component page opens a dialog, takes focus or scrolls by itself',async({context})=>{
@@ -139,7 +139,7 @@ test.describe('components without a live preview',()=>{
   const registry=(await import('@revido-llc/kit/registry.json',{with:{type:'json'}})).default;
   const queue=registry.components.map(item=>item.slug);
   const offenders:string[]=[];
-  // 264 pages one after another is too slow for CI's dev server, so scan with a small pool of tabs.
+  // 265 pages one after another is too slow for CI's dev server, so scan with a small pool of tabs.
   await Promise.all(Array.from({length:8},async()=>{
    const tab=await context.newPage();
    for(let slug=queue.shift();slug;slug=queue.shift()){

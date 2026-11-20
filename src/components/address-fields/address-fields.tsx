@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type Ref } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { useLocale, type Key } from "react-aria-components";
 import { cn } from "../../lib/cn";
 import type { ControlVariant } from "../../lib/control-styles";
@@ -16,12 +16,16 @@ import {
   getAddressCountries,
   isAddressCountry,
   normalizePostcode,
+  subdivisionValue,
   validateAddress,
   type AddressCountry,
   type AddressFieldName,
+  type AddressFieldRules,
   type AddressFieldSpec,
   type AddressFormat,
+  type AddressFormatOptions,
   type AddressIssue,
+  type AddressStateValue,
   type AddressValue,
 } from "./address-format";
 
@@ -46,6 +50,9 @@ export interface AddressFieldsValidation extends AddressIssue {
   example?: string;
 }
 
+/** Content keyed by field: placed in its own row before (or after) the row holding that field. */
+export type AddressFieldsInserts = Partial<Record<AddressFieldsField, ReactNode>>;
+
 export interface AddressFieldsProps {
   ref?: Ref<HTMLDivElement>;
   /** Classes for the root group. */
@@ -63,8 +70,8 @@ export interface AddressFieldsProps {
   errors?: Partial<Record<AddressFieldsField, string>>;
   /**
    * Text for the built-in errors, which appear after a field is left or its form is submitted.
-   * Defaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.` and
-   * `Choose an option from the list.`
+   * Defaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.`,
+   * `Choose an option from the list.` and `Use at most {maxLength} characters.`
    */
   errorMessage?: (validation: AddressFieldsValidation) => string;
   /** Restrict the country list to these codes, in this order. Defaults to every country, by localized name. */
@@ -73,8 +80,35 @@ export interface AddressFieldsProps {
   preferredCountries?: readonly AddressCountry[];
   /** `auto` (default): a separate house number field in NL, BE, DE … (`HOUSE_NUMBER_COUNTRIES`); `separate` / `inline` force it. */
   houseNumber?: "auto" | "separate" | "inline";
-  /** Show the second address line. Defaults to on where the house number is part of the street line. */
+  /**
+   * Street lines to show: the street line, then `addressLine2` and `addressLine3`. Defaults to 2 where
+   * the house number is part of the street line, 1 where it has its own field. Wins over `addressLine2`.
+   */
+  addressLines?: 1 | 2 | 3;
+  /** Shorthand for `addressLines`: `true` is 2, `false` is 1. */
   addressLine2?: boolean;
+  /**
+   * Per-field app rules on top of the country's: `maxLength` (sets the input's limit and fails
+   * validation with `tooLong`), `required` and `hidden`. Pass the same table to `validateAddress`
+   * on the server, e.g. `{ street: { maxLength: 35 }, addressLine2: { maxLength: 35 } }`.
+   */
+  fields?: AddressFieldRules;
+  /** `hide` leaves out every field that isn't required (addition, second line, district …). @default "show" */
+  optionalFields?: "show" | "hide";
+  /** What `value.state` stores for a listed state: its libaddressinput `key` (default), `isoCode` or display `name`. */
+  stateValue?: AddressStateValue;
+  /** `false` shows a free-text state field instead of the country's list, without the list check. @default true */
+  stateList?: boolean;
+  /** Where the country picker goes; `none` hides it and the app sets `value.country`. @default "start" */
+  countryPosition?: "start" | "end" | "none";
+  /** Content above every field, inside the group (e.g. recipient name and company). */
+  leading?: ReactNode;
+  /** Content below every field, inside the group (e.g. a phone field or delivery note). */
+  trailing?: ReactNode;
+  /** Content in its own row before the row holding a field, e.g. `{ street: <Notice … /> }`. Dropped while the field isn't shown. */
+  before?: AddressFieldsInserts;
+  /** Content in its own row after the row holding a field. Dropped while the field isn't shown. */
+  after?: AddressFieldsInserts;
   /** Disables every control. */
   isDisabled?: boolean;
   /** Shows the address without allowing edits. */
@@ -113,7 +147,17 @@ export function AddressFields({
   countries,
   preferredCountries,
   houseNumber = "auto",
+  addressLines,
   addressLine2,
+  fields,
+  optionalFields,
+  stateValue,
+  stateList,
+  countryPosition = "start",
+  leading,
+  trailing,
+  before,
+  after,
   isDisabled,
   isReadOnly,
   name,
@@ -123,7 +167,10 @@ export function AddressFields({
 }: AddressFieldsProps) {
   const t = useKitMessages();
   const { locale } = useLocale();
-  const options = useMemo(() => ({ houseNumber, ...(addressLine2 === undefined ? {} : { addressLine2 }) }), [houseNumber, addressLine2]);
+  const options = useMemo<AddressFormatOptions>(
+    () => ({ houseNumber, addressLines, addressLine2, fields, optionalFields, stateValue, stateList }),
+    [houseNumber, addressLines, addressLine2, fields, optionalFields, stateValue, stateList],
+  );
   const format = useMemo(() => addressFormatFor(value.country || "ZZ", options), [value.country, options]);
   const issues = useMemo(() => validateAddress(value, options), [value, options]);
   // Like other Kit fields, errors appear when the person leaves a field or submits the form, never mid-typing.
@@ -168,6 +215,7 @@ export function AddressFields({
     const validation: AddressFieldsValidation = { ...issue, label, ...(example ? { example } : {}) };
     if (errorMessage) return errorMessage(validation);
     if (issue.reason === "required") return t("{label} is required.", { label });
+    if (issue.reason === "tooLong") return t("Use at most {maxLength} characters.", { maxLength: issue.maxLength ?? 0 });
     return field === "postalCode" && example ? t("Use a format like {example}.", { example }) : t("Choose an option from the list.");
   };
 
@@ -219,7 +267,8 @@ export function AddressFields({
           selectedKey={findSubdivision(format.country, value.state ?? "")?.key ?? null}
           onSelectionChange={(key) => {
             touch(spec.name);
-            setField("state", key === null ? "" : String(key));
+            const entry = format.subdivisions.find((subdivision) => subdivision.key === String(key));
+            setField("state", entry ? subdivisionValue(entry, format.stateValue) : "");
           }}
         />
       );
@@ -231,6 +280,7 @@ export function AddressFields({
         validationBehavior="aria"
         autoComplete={autoComplete(spec.autoComplete)}
         placeholder={spec.example}
+        maxLength={spec.maxLength}
         value={value[spec.name] ?? ""}
         onChange={(text) => setField(spec.name, text)}
         onBlur={() => {
@@ -244,15 +294,9 @@ export function AddressFields({
     );
   };
 
-  return (
-    <div
-      ref={setRoot}
-      role="group"
-      aria-label={ariaLabel ?? t("Address")}
-      data-slot="address-fields"
-      data-country={format.country}
-      className={cn("@container flex min-w-0 flex-col gap-3", className)}
-    >
+  const countryPicker = (
+    <>
+      {before?.country}
       <ComboBox
         label={countryLabel}
         items={countryItems}
@@ -269,15 +313,37 @@ export function AddressFields({
         size={size}
         variant={variant}
       />
+      {after?.country}
+    </>
+  );
+
+  return (
+    <div
+      ref={setRoot}
+      role="group"
+      aria-label={ariaLabel ?? t("Address")}
+      data-slot="address-fields"
+      data-country={format.country}
+      className={cn("@container flex min-w-0 flex-col gap-3", className)}
+    >
+      {leading}
+      {countryPosition === "start" && countryPicker}
+      {countryPosition === "none" && name && <input type="hidden" name={fieldName("country")} value={format.country} disabled={isDisabled} />}
       {format.rows.map((row) => (
-        <div key={row.map((field) => field.name).join("-")} data-slot="address-fields-row" className="flex flex-col gap-3 @md:flex-row @md:items-start">
-          {row.map((spec) => (
-            <div key={spec.name} className={SPAN[spec.span]}>
-              {renderField(spec)}
-            </div>
-          ))}
-        </div>
+        <Fragment key={row.map((field) => field.name).join("-")}>
+          {row.map((spec) => <Fragment key={spec.name}>{before?.[spec.name]}</Fragment>)}
+          <div data-slot="address-fields-row" className="flex flex-col gap-3 @md:flex-row @md:items-start">
+            {row.map((spec) => (
+              <div key={spec.name} className={SPAN[spec.span]}>
+                {renderField(spec)}
+              </div>
+            ))}
+          </div>
+          {row.map((spec) => <Fragment key={spec.name}>{after?.[spec.name]}</Fragment>)}
+        </Fragment>
       ))}
+      {countryPosition === "end" && countryPicker}
+      {trailing}
     </div>
   );
 }

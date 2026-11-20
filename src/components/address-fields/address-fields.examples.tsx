@@ -4,13 +4,17 @@ import { useState } from "react";
 import { defineExamples } from "../../lib/examples";
 import { ExampleMatrix } from "../../lib/example-matrix";
 import { KitProvider } from "../../providers/kit-provider";
+import { TextField } from "../input/text-field";
 import { AddressFields } from "./address-fields";
-import { formatAddressLines, type AddressValue } from "./address-format";
+import { formatAddressLines, type AddressFieldRules, type AddressValue } from "./address-format";
 import { addressMessagesNl } from "./address-messages";
 
 const COUNTRIES = ["NL", "BE", "DE", "GB", "FR", "US", "CA", "IT", "ES", "AU", "JP"] as const;
 const SIZES = ["sm", "md", "lg"] as const;
 const HOUSE_NUMBER = ["auto", "separate", "inline"] as const;
+const ADDRESS_LINES = ["1", "2", "3"] as const;
+// One table for the form and the server: validateAddress(value, { addressLines: 3, fields: CARRIER_LIMITS }).
+const CARRIER_LIMITS: AddressFieldRules = { street: { maxLength: 35 }, addressLine2: { maxLength: 35 }, addressLine3: { maxLength: 35 }, city: { maxLength: 30 } };
 
 function ControlledAddress({ initial }: { initial: AddressValue }) {
   const [address, setAddress] = useState(initial);
@@ -61,17 +65,28 @@ export const { meta, examples } = defineExamples(
     controls: {
       country: { type: "select", options: COUNTRIES, default: "NL" },
       houseNumber: { type: "select", options: HOUSE_NUMBER, default: "auto" },
+      addressLines: { type: "select", options: ADDRESS_LINES, default: "2" },
+      hideOptional: { type: "boolean", default: false },
       size: { type: "select", options: SIZES, default: "md" },
       disabled: { type: "boolean", default: false },
       readOnly: { type: "boolean", default: false },
     },
-    playground: ({ country, houseNumber, size, disabled, readOnly }) => (
+    playground: ({ country, houseNumber, addressLines, hideOptional, size, disabled, readOnly }) => (
       <div className="w-(--size-step-96)">
-        <ControlledPlayground key={`${country}`} country={country as string} houseNumber={houseNumber as (typeof HOUSE_NUMBER)[number]} size={size as (typeof SIZES)[number]} isDisabled={disabled as boolean} isReadOnly={readOnly as boolean} />
+        <ControlledPlayground
+          key={`${country}`}
+          country={country as string}
+          houseNumber={houseNumber as (typeof HOUSE_NUMBER)[number]}
+          {...(addressLines === undefined || addressLines === "2" ? {} : { addressLines: Number(addressLines) as 1 | 3 })}
+          {...(hideOptional ? { optionalFields: "hide" as const } : {})}
+          size={size as (typeof SIZES)[number]}
+          isDisabled={disabled as boolean}
+          isReadOnly={readOnly as boolean}
+        />
       </div>
     ),
-    playgroundCode: ({ country, houseNumber, size, disabled, readOnly }) =>
-      `<AddressFields value={address} onChange={(value, { isValid }) => setAddress(value)}${houseNumber === "auto" ? "" : ` houseNumber="${houseNumber}"`}${size === "md" ? "" : ` size="${size}"`}${disabled ? " isDisabled" : ""}${readOnly ? " isReadOnly" : ""} />\n// const [address, setAddress] = useState<AddressValue>({ country: "${country}" });`,
+    playgroundCode: ({ country, houseNumber, addressLines, hideOptional, size, disabled, readOnly }) =>
+      `<AddressFields value={address} onChange={(value, { isValid }) => setAddress(value)}${houseNumber === "auto" ? "" : ` houseNumber="${houseNumber}"`}${addressLines === undefined || addressLines === "2" ? "" : ` addressLines={${addressLines}}`}${hideOptional ? ` optionalFields="hide"` : ""}${size === "md" ? "" : ` size="${size}"`}${disabled ? " isDisabled" : ""}${readOnly ? " isReadOnly" : ""} />\n// const [address, setAddress] = useState<AddressValue>({ country: "${country}" });`,
   },
   [
     {
@@ -95,6 +110,28 @@ export const { meta, examples } = defineExamples(
       code: `const [address, setAddress] = useState<AddressValue>({ country: "NL" });
 <AddressFields value={address} preferredCountries={["NL", "BE", "DE"]}
   onChange={(value, { isValid }) => { setAddress(value); setValid(isValid); }} />`,
+    },
+    {
+      name: "App rules and slots",
+      description:
+        "Three street lines with a carrier's character limits (the same `fields` table validates on the server), the country picker last, and app fields placed before and after the address with `leading`, `after` and `trailing`.",
+      render: () => (
+        <div className="w-(--size-step-96)">
+          <AddressFields
+            value={{ country: "GB", street: "Unit 4, Riverside Business Park, Long Lane" }}
+            addressLines={3}
+            fields={CARRIER_LIMITS}
+            countryPosition="end"
+            leading={<TextField label="Recipient" />}
+            after={{ addressLine3: <TextField label="Delivery note" description="Shown to the driver" /> }}
+          />
+        </div>
+      ),
+      code: `const CARRIER_LIMITS: AddressFieldRules = { street: { maxLength: 35 }, addressLine2: { maxLength: 35 }, addressLine3: { maxLength: 35 }, city: { maxLength: 30 } };
+<AddressFields value={address} onChange={setAddress} addressLines={3} fields={CARRIER_LIMITS}
+  countryPosition="end" leading={<RecipientFields />}
+  after={{ addressLine3: <DeliveryNote /> }} />
+// Server: validateAddress(address, { addressLines: 3, fields: CARRIER_LIMITS })`,
     },
     {
       name: "Errors",
@@ -124,7 +161,7 @@ export const { meta, examples } = defineExamples(
   ],
 );
 
-function ControlledPlayground({ country, ...props }: { country: string } & Pick<Parameters<typeof AddressFields>[0], "houseNumber" | "size" | "isDisabled" | "isReadOnly">) {
+function ControlledPlayground({ country, ...props }: { country: string } & Pick<Parameters<typeof AddressFields>[0], "houseNumber" | "addressLines" | "optionalFields" | "size" | "isDisabled" | "isReadOnly">) {
   const [address, setAddress] = useState<AddressValue>({ country });
   return <AddressFields {...props} value={address} onChange={setAddress} />;
 }

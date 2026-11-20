@@ -13,6 +13,7 @@ export const addressMessagesNl = {
   "House number": "Huisnummer",
   Addition: "Toevoeging",
   "Apartment, suite, etc.": "Appartement, verdieping, etc.",
+  "Address line 3": "Adresregel 3",
   City: "Plaats",
   District: "District",
   "Post town": "Plaats",
@@ -39,4 +40,5 @@ export const addressMessagesNl = {
   "{label} is required.": "{label} is verplicht.",
   "Use a format like {example}.": "Gebruik de notatie {example}.",
   "Choose an option from the list.": "Kies een optie uit de lijst.",
+  "Use at most {maxLength} characters.": "Gebruik maximaal {maxLength} tekens.",
 } as const satisfies KitMessages;

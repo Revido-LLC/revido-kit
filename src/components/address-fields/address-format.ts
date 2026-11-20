@@ -15,6 +15,7 @@ export type AddressFieldName =
   | "houseNumber"
   | "houseNumberAddition"
   | "addressLine2"
+  | "addressLine3"
   | "dependentLocality"
   | "city"
   | "state"
@@ -33,11 +34,17 @@ export interface AddressValue {
   houseNumberAddition?: string;
   /** Second address line: apartment, suite, building. */
   addressLine2?: string;
+  /** Third address line, where the app asks for one (`addressLines: 3`). */
+  addressLine3?: string;
   /** District or neighbourhood below the city, where the country uses one (IE townland, KR district …). */
   dependentLocality?: string;
   /** City, post town or suburb. */
   city?: string;
-  /** State, province, county … as its libaddressinput key (`"CA"`, `"ON"`, `"Co. Dublin"`). */
+  /**
+   * State, province, county … By default its libaddressinput key (`"CA"`, `"ON"`, `"Co. Dublin"`, `"東京都"`);
+   * with `stateValue: "isoCode"` or `"name"` the ISO code (`"13"`) or display name (`"Tokyo"`). Free text
+   * where the country has no list (or with `stateList: false`).
+   */
   state?: string;
   /** Postal code, ZIP code, PIN code or Eircode. */
   postalCode?: string;
@@ -50,7 +57,7 @@ export interface AddressValue {
  * translation from `KitProvider messages` (`addressMessagesNl` ships the Dutch catalog).
  */
 export type AddressFieldLabel =
-  | "Street" | "Street address" | "House number" | "Addition" | "Apartment, suite, etc."
+  | "Street" | "Street address" | "House number" | "Addition" | "Apartment, suite, etc." | "Address line 3"
   | "City" | "District" | "Post town" | "Suburb" | "Neighbourhood" | "Townland" | "Village / township"
   | "Area" | "County" | "Department" | "Do/Si" | "Emirate" | "Island" | "Oblast" | "Parish" | "Prefecture" | "Province" | "State"
   | "Postal code" | "ZIP code" | "PIN code" | "Eircode" | "Sorting code";
@@ -76,6 +83,8 @@ export interface AddressFieldSpec {
   example?: string;
   /** Relative width when the field shares a row: 1 narrow, 2 medium, 3 wide. */
   span: 1 | 2 | 3;
+  /** Most characters the field takes, from `AddressFormatOptions.fields`. */
+  maxLength?: number;
 }
 
 /** How a country's address form looks and what it requires. */
@@ -93,15 +102,49 @@ export interface AddressFormat {
   postalCodePattern?: RegExp;
   /** A real postcode of the country, e.g. `"1234 AB"`. */
   postalCodeExample?: string;
-  /** Choices for `state`; empty when the country has no list (or no state field). */
+  /** Choices for `state`; empty when the country has no list, no state field, or `stateList: false`. */
   subdivisions: AddressSubdivision[];
+  /** Which form of a subdivision `AddressValue.state` holds (`AddressFormatOptions.stateValue`). */
+  stateValue: AddressStateValue;
 }
+
+/** Which form of a subdivision `AddressValue.state` stores: libaddressinput key, ISO 3166-2 code or display name. */
+export type AddressStateValue = "key" | "isoCode" | "name";
+
+/** App rules for one field, on top of the country's. */
+export interface AddressFieldRule {
+  /** Most characters the field takes (trimmed), e.g. a carrier's label limit. Longer values fail with `tooLong`. */
+  maxLength?: number;
+  /** Overrides whether the country requires the field. */
+  required?: boolean;
+  /**
+   * `true` leaves the field out even where the country has it; `false` keeps an optional field that
+   * `optionalFields: "hide"` would drop. It never adds a field the country's form doesn't have.
+   */
+  hidden?: boolean;
+}
+
+/** Per-field app rules, keyed by field name. Share one table between AddressFields and server validation. */
+export type AddressFieldRules = Partial<Record<AddressFieldName, AddressFieldRule>>;
 
 export interface AddressFormatOptions {
   /** `auto` (default) splits the house number off in the countries listed in `HOUSE_NUMBER_COUNTRIES`. */
   houseNumber?: "auto" | "separate" | "inline";
-  /** Show the second address line. Defaults to `true` where the house number is inline, `false` where it is separate. */
+  /**
+   * How many street lines to show: the street line plus `addressLine2` and `addressLine3`. Defaults to
+   * 2 where the house number is inline, 1 where it is separate. Wins over `addressLine2`.
+   */
+  addressLines?: 1 | 2 | 3;
+  /** Shorthand for `addressLines`: `true` is 2, `false` is 1. */
   addressLine2?: boolean;
+  /** Per-field limits and overrides (`maxLength`, `required`, `hidden`), applied after the country's rules. */
+  fields?: AddressFieldRules;
+  /** `hide` leaves out every field that isn't required (after `fields` overrides). @default "show" */
+  optionalFields?: "show" | "hide";
+  /** Which form of the subdivision `state` stores. @default "key" */
+  stateValue?: AddressStateValue;
+  /** `false` turns the state list into free text, without the list check. @default true */
+  stateList?: boolean;
 }
 
 /** Countries whose forms ask for the house number in its own field (Kit convention; carriers there expect it). */
@@ -159,7 +202,7 @@ export function addressFormatFor(country: AddressCountry, options: AddressFormat
   const require = data?.require ?? ADDRESS_DEFAULTS.require;
   const mode = options.houseNumber ?? "auto";
   const houseNumber = mode === "auto" ? (HOUSE_NUMBER_COUNTRIES.includes(code) ? "separate" : "inline") : mode;
-  const showLine2 = options.addressLine2 ?? houseNumber === "inline";
+  const lineCount = options.addressLines ?? (options.addressLine2 === undefined ? (houseNumber === "inline" ? 2 : 1) : options.addressLine2 ? 2 : 1);
   const postalCodeExample = data?.zipExample;
 
   const spec = (name: AddressFieldName): AddressFieldSpec => {
@@ -172,6 +215,8 @@ export function addressFormatFor(country: AddressCountry, options: AddressFormat
         return { name, label: "Addition", required: false, span: 1 };
       case "addressLine2":
         return { name, label: "Apartment, suite, etc.", required: false, autoComplete: "address-line2", span: 3 };
+      case "addressLine3":
+        return { name, label: "Address line 3", required: false, autoComplete: "address-line3", span: 3 };
       case "city":
         return { name, label: LOCALITY_LABELS[data?.localityNameType ?? ADDRESS_DEFAULTS.localityNameType] ?? "City", required: require.includes("C"), autoComplete: "address-level2", span: 2 };
       case "dependentLocality":
@@ -198,27 +243,51 @@ export function addressFormatFor(country: AddressCountry, options: AddressFormat
         // The street line starts its own row; anything after it on the same format line follows on the next.
         if (row.length) rows.push(row.splice(0));
         rows.push(street);
-        if (showLine2) rows.push([spec("addressLine2")]);
+        if (lineCount >= 2) rows.push([spec("addressLine2")]);
+        if (lineCount >= 3) rows.push([spec("addressLine3")]);
       } else if (TOKEN_FIELDS[token!]) {
         row.push(spec(TOKEN_FIELDS[token!]!));
       }
     }
     if (row.length) rows.push(row);
   }
+  // App rules: required and length overrides, then hidden and optional fields drop out.
+  const shownRows: AddressFieldSpec[][] = [];
+  for (const row of rows) {
+    const kept: AddressFieldSpec[] = [];
+    for (const field of row) {
+      const rule = options.fields?.[field.name];
+      const next: AddressFieldSpec = { ...field, ...(rule?.required === undefined ? {} : { required: rule.required }), ...(rule?.maxLength ? { maxLength: rule.maxLength } : {}) };
+      const hidden = rule?.hidden ?? (options.optionalFields === "hide" && !next.required);
+      if (!hidden) kept.push(next);
+    }
+    if (kept.length) shownRows.push(kept);
+  }
   // A lone field takes the whole row.
-  for (const row of rows) if (row.length === 1) row[0] = { ...row[0]!, span: 3 };
+  for (const row of shownRows) if (row.length === 1) row[0] = { ...row[0]!, span: 3 };
 
-  const subdivisions = (data?.subdivisions ?? []).map(([key, name, isoCode]) => ({ key, name: name ?? key, ...(isoCode ? { isoCode } : {}) }));
+  const hasState = shownRows.some((row) => row.some((field) => field.name === "state"));
+  const subdivisions = hasState && options.stateList !== false
+    ? (data?.subdivisions ?? []).map(([key, name, isoCode]) => ({ key, name: name ?? key, ...(isoCode ? { isoCode } : {}) }))
+    : [];
   return {
     country: code,
     isKnownCountry: Boolean(data),
-    rows,
-    fields: rows.flat(),
+    rows: shownRows,
+    fields: shownRows.flat(),
     houseNumber,
     ...(postalPattern(data) ? { postalCodePattern: postalPattern(data)! } : {}),
     ...(postalCodeExample ? { postalCodeExample } : {}),
-    subdivisions: rows.some((row) => row.some((field) => field.name === "state")) ? subdivisions : [],
+    subdivisions,
+    stateValue: options.stateValue ?? "key",
   };
+}
+
+/** The form of a subdivision that `stateValue` stores; a subdivision without an ISO code falls back to its key. */
+export function subdivisionValue(subdivision: AddressSubdivision, stateValue: AddressStateValue = "key"): string {
+  if (stateValue === "name") return subdivision.name;
+  if (stateValue === "isoCode") return subdivision.isoCode ?? subdivision.key;
+  return subdivision.key;
 }
 
 /** Trims, collapses inner whitespace and upper-cases a postcode (`" 1234ab "` → `"1234AB"`). */
@@ -249,13 +318,20 @@ export function findSubdivision(country: AddressCountry, state: string): Address
 /** One problem `validateAddress` found. */
 export interface AddressIssue {
   field: AddressFieldName | "country";
-  /** `required`: empty but the country requires it; `invalid`: postcode pattern or unknown state. */
-  reason: "required" | "invalid";
+  /**
+   * `required`: empty but required; `invalid`: postcode pattern or unknown state; `tooLong`: more
+   * characters than the field's `maxLength` (from `AddressFormatOptions.fields`).
+   */
+  reason: "required" | "invalid" | "tooLong";
+  /** The limit that was exceeded, for `tooLong`. */
+  maxLength?: number;
 }
 
 /**
- * Validates an address against its country's rules: required fields, postcode pattern and state
- * list. Fields the country's form doesn't show are ignored. Returns `[]` when valid.
+ * Validates an address against its country's rules and the app's `fields` rules: required fields,
+ * lengths, postcode pattern and state list. Fields the form doesn't show are ignored. Returns `[]`
+ * when valid. A state passes as its key, ISO code or name whatever `stateValue` is; `normalizeAddress`
+ * rewrites it to the stored form.
  */
 export function validateAddress(value: AddressValue, options: AddressFormatOptions = {}): AddressIssue[] {
   if (!filled(value.country)) return [{ field: "country", reason: "required" }];
@@ -265,6 +341,8 @@ export function validateAddress(value: AddressValue, options: AddressFormatOptio
     const text = value[field.name] ?? "";
     if (!filled(text)) {
       if (field.required) issues.push({ field: field.name, reason: "required" });
+    } else if (field.maxLength && text.trim().length > field.maxLength) {
+      issues.push({ field: field.name, reason: "tooLong", maxLength: field.maxLength });
     } else if (field.name === "postalCode" && !validatePostcode(format.country, text)) {
       issues.push({ field: field.name, reason: "invalid" });
     } else if (field.name === "state" && format.subdivisions.length && !findSubdivision(format.country, text)) {
@@ -292,8 +370,27 @@ export function changeAddressCountry(value: AddressValue, country: AddressCountr
   }
   if (next.state && after.subdivisions.length) {
     const match = findSubdivision(after.country, next.state);
-    if (match) next.state = match.key;
+    if (match) next.state = subdivisionValue(match, after.stateValue);
     else delete next.state;
+  }
+  return next;
+}
+
+/**
+ * The address as an app would store it: parts trimmed (the postcode also normalized like
+ * `normalizePostcode`), empty parts and parts the form doesn't show dropped, and a state from the
+ * country's list rewritten to the `stateValue` form. Pure; run it on the server before saving.
+ */
+export function normalizeAddress(value: AddressValue, options: AddressFormatOptions = {}): AddressValue {
+  const format = addressFormatFor(value.country || "ZZ", options);
+  const next: AddressValue = { country: filled(value.country) ? format.country : "" };
+  for (const field of format.fields) {
+    const text = (value[field.name] ?? "").trim();
+    if (text) next[field.name] = field.name === "postalCode" ? normalizePostcode(text) : text;
+  }
+  if (next.state && format.subdivisions.length) {
+    const match = findSubdivision(format.country, next.state);
+    if (match) next.state = subdivisionValue(match, format.stateValue);
   }
   return next;
 }
@@ -319,7 +416,7 @@ export function formatAddressLines(value: AddressValue, options: AddressFormatOp
   for (const line of fmt.split("%n")) {
     if (/^\s*%[NO]\s*$/.test(line)) continue;
     if (line.includes("%A")) {
-      for (const text of [part("A", streetLine), part("A", value.addressLine2)]) if (text) lines.push(text);
+      for (const text of [part("A", streetLine), part("A", value.addressLine2), part("A", value.addressLine3)]) if (text) lines.push(text);
       // Parts after the street on the same format line (JP "%A, %S") join the street line.
       const rest = line.replace(/.*%A/, "");
       const [tail] = renderLine(rest);

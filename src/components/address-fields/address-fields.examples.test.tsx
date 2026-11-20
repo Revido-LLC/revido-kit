@@ -5,7 +5,7 @@ import { examples, meta } from "./address-fields.examples";
 
 afterEach(cleanup);
 
-const values = { country: "NL", houseNumber: "auto", size: "md", disabled: false, readOnly: false };
+const values = { country: "NL", houseNumber: "auto", addressLines: "2", hideOptional: false, size: "md", disabled: false, readOnly: false };
 
 describe("AddressFields playground", () => {
   it("is beta until a product screen adopts it, with country, house number and state controls", () => {
@@ -18,6 +18,8 @@ describe("AddressFields playground", () => {
     expect(screen.getByRole("textbox", { name: "ZIP code" })).toBeInTheDocument();
     rerender(<>{meta.playground!({ ...values, houseNumber: "inline" }, () => {})}</>);
     expect(screen.getByRole("textbox", { name: "Street address" })).toBeInTheDocument();
+    rerender(<>{meta.playground!({ ...values, country: "GB", addressLines: "3" }, () => {})}</>);
+    expect(screen.getByRole("textbox", { name: "Address line 3" })).toBeInTheDocument();
     rerender(<>{meta.playground!({ ...values, disabled: true }, () => {})}</>);
     expect(screen.getByRole("textbox", { name: "Street" })).toBeDisabled();
   });
@@ -38,6 +40,14 @@ describe("AddressFields examples", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Postal code" }), { target: { value: "1012 LG" } });
     expect(screen.getByText(/1012 LG AMSTERDAM/)).toBeInTheDocument();
     expect(screen.getByText(/valid/)).toHaveTextContent(/\bvalid$/);
+  });
+
+  it("shows app rules and slots: three lines, limits, the country last", () => {
+    render(examples.find(({ name }) => name === "App rules and slots")!.render());
+    expect(screen.getByRole("textbox", { name: "Street address" })).toHaveAttribute("maxlength", "35");
+    expect(screen.getByRole("textbox", { name: "Address line 3" })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Recipient" })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Delivery note" })).toBeInTheDocument();
   });
 
   it("shows server errors and Dutch labels", () => {

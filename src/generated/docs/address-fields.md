@@ -39,20 +39,30 @@ location (TextField) or for showing a stored address (`formatAddressLines`).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `value` (required) | `AddressValue` |  | The address (controlled). `country` decides the layout. |
-| `addressLine2` | `boolean` |  | Show the second address line. Defaults to on where the house number is part of the street line. |
+| `addressLine2` | `boolean` |  | Shorthand for `addressLines`: `true` is 2, `false` is 1. |
+| `addressLines` | `1 \| 2 \| 3` |  | Street lines to show: the street line, then `addressLine2` and `addressLine3`. Defaults to 2 where the house number is part of the street line, 1 where it has its own field. Wins over `addressLine2`. |
+| `after` | `Partial<Record<AddressFieldsField, ReactNode>>` |  | Content in its own row after the row holding a field. Dropped while the field isn't shown. |
 | `aria-label` | `string` | `"Address" (Kit catalog)` | Accessible name of the group. |
 | `autoCompleteSection` | `string` |  | Autofill section, e.g. `"shipping"` or `"billing"`, prefixed to each field's `autocomplete` token. |
+| `before` | `Partial<Record<AddressFieldsField, ReactNode>>` |  | Content in its own row before the row holding a field, e.g. `{ street: <Notice … /> }`. Dropped while the field isn't shown. |
 | `className` | `string` |  | Classes for the root group. Placement only: width, position, flex/grid. Use parent gaps and owned padding; margins only for PageEdge/KanbanBoard breakouts. Use props for colour, type, spacing, size and shape. |
 | `countries` | `readonly string[]` |  | Restrict the country list to these codes, in this order. Defaults to every country, by localized name. |
-| `errorMessage` | `((validation: AddressFieldsValidation) => string)` |  | Text for the built-in errors, which appear after a field is left or its form is submitted. Defaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.` and `Choose an option from the list.` |
+| `countryPosition` | `"start" \| "end" \| "none"` | `"start"` | Where the country picker goes; `none` hides it and the app sets `value.country`. |
+| `errorMessage` | `((validation: AddressFieldsValidation) => string)` |  | Text for the built-in errors, which appear after a field is left or its form is submitted. Defaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.`, `Choose an option from the list.` and `Use at most {maxLength} characters.` |
 | `errors` | `Partial<Record<AddressFieldsField, string>>` |  | Errors per field, e.g. from the server. Shown at once and in place of the built-in message. Keys are `AddressValue` field names (`postalCode`, `houseNumber` …) or `country`. |
+| `fields` | `Partial<Record<AddressFieldName, AddressFieldRule>>` |  | Per-field app rules on top of the country's: `maxLength` (sets the input's limit and fails validation with `tooLong`), `required` and `hidden`. Pass the same table to `validateAddress` on the server, e.g. `{ street: { maxLength: 35 }, addressLine2: { maxLength: 35 } }`. |
 | `houseNumber` | `"auto" \| "separate" \| "inline"` | `"auto"` | `auto` (default): a separate house number field in NL, BE, DE … (`HOUSE_NUMBER_COUNTRIES`); `separate` / `inline` force it. |
 | `isDisabled` | `boolean` |  | Disables every control. |
 | `isReadOnly` | `boolean` |  | Shows the address without allowing edits. |
+| `leading` | `ReactNode` |  | Content above every field, inside the group (e.g. recipient name and company). |
 | `name` | `string` |  | Form field name prefix: inputs are named `<name>.country`, `<name>.postalCode` …; the country submits its code. |
 | `onChange` | `((value: AddressValue, details: AddressFieldsChangeDetails) => void)` |  | Called with the next address on every edit, plus whether it is valid for its country. |
+| `optionalFields` | `"show" \| "hide"` | `"show"` | `hide` leaves out every field that isn't required (addition, second line, district …). |
 | `preferredCountries` | `readonly string[]` |  | Countries pinned above the rest of the list, in this order. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px. |
+| `stateList` | `boolean` | `true` | `false` shows a free-text state field instead of the country's list, without the list check. |
+| `stateValue` | `AddressStateValue` |  | What `value.state` stores for a listed state: its libaddressinput `key` (default), `isoCode` or display `name`. |
+| `trailing` | `ReactNode` |  | Content below every field, inside the group (e.g. a phone field or delivery note). |
 | `variant` | `ControlVariant` | `"default"` | Visual treatment for every control; choose the variant that matches its context and emphasis. |
 
 ## Examples
@@ -73,6 +83,18 @@ The form state holds plain fields (`street`, `houseNumber`, `postalCode` …); `
 const [address, setAddress] = useState<AddressValue>({ country: "NL" });
 <AddressFields value={address} preferredCountries={["NL", "BE", "DE"]}
   onChange={(value, { isValid }) => { setAddress(value); setValid(isValid); }} />
+```
+
+### App rules and slots
+
+Three street lines with a carrier's character limits (the same `fields` table validates on the server), the country picker last, and app fields placed before and after the address with `leading`, `after` and `trailing`.
+
+```tsx
+const CARRIER_LIMITS: AddressFieldRules = { street: { maxLength: 35 }, addressLine2: { maxLength: 35 }, addressLine3: { maxLength: 35 }, city: { maxLength: 30 } };
+<AddressFields value={address} onChange={setAddress} addressLines={3} fields={CARRIER_LIMITS}
+  countryPosition="end" leading={<RecipientFields />}
+  after={{ addressLine3: <DeliveryNote /> }} />
+// Server: validateAddress(address, { addressLines: 3, fields: CARRIER_LIMITS })
 ```
 
 ### Errors
@@ -116,6 +138,8 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
 - Manifest import: `import { manifest, getComponent } from "@revido-llc/kit/manifest";`
 - Component entry: `@revido-llc/kit`
 
+- Slots: `leading`, `trailing`
+
 ### Props schema
 
 ```json
@@ -149,6 +173,10 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
           "type": "string",
           "description": "Second address line: apartment, suite, building."
         },
+        "addressLine3": {
+          "type": "string",
+          "description": "Third address line, where the app asks for one (`addressLines: 3`)."
+        },
         "dependentLocality": {
           "type": "string",
           "description": "District or neighbourhood below the city, where the country uses one (IE townland, KR district …)."
@@ -159,7 +187,7 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
         },
         "state": {
           "type": "string",
-          "description": "State, province, county … as its libaddressinput key (`\"CA\"`, `\"ON\"`, `\"Co. Dublin\"`)."
+          "description": "State, province, county … By default its libaddressinput key (`\"CA\"`, `\"ON\"`, `\"Co. Dublin\"`, `\"東京都\"`);\nwith `stateValue: \"isoCode\"` or `\"name\"` the ISO code (`\"13\"`) or display name (`\"Tokyo\"`). Free text\nwhere the country has no list (or with `stateList: false`)."
         },
         "postalCode": {
           "type": "string",
@@ -180,6 +208,9 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
       "type": "object",
       "properties": {
         "addressLine2": {
+          "type": "string"
+        },
+        "addressLine3": {
           "type": "string"
         },
         "city": {
@@ -215,7 +246,7 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
     },
     "errorMessage": {
       "x-kit-unsupported": "Function/render prop requires application code; it is not a literal or binding.",
-      "description": "Text for the built-in errors, which appear after a field is left or its form is submitted.\nDefaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.` and\n`Choose an option from the list.`"
+      "description": "Text for the built-in errors, which appear after a field is left or its form is submitted.\nDefaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.`,\n`Choose an option from the list.` and `Use at most {maxLength} characters.`"
     },
     "countries": {
       "type": "array",
@@ -241,9 +272,176 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
       "description": "`auto` (default): a separate house number field in NL, BE, DE … (`HOUSE_NUMBER_COUNTRIES`); `separate` / `inline` force it.",
       "default": "auto"
     },
+    "addressLines": {
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "description": "Street lines to show: the street line, then `addressLine2` and `addressLine3`. Defaults to 2 where\nthe house number is part of the street line, 1 where it has its own field. Wins over `addressLine2`."
+    },
     "addressLine2": {
       "type": "boolean",
-      "description": "Show the second address line. Defaults to on where the house number is part of the street line."
+      "description": "Shorthand for `addressLines`: `true` is 2, `false` is 1."
+    },
+    "fields": {
+      "type": "object",
+      "properties": {
+        "addressLine2": {
+          "$ref": "#/definitions/shared1"
+        },
+        "addressLine3": {
+          "$ref": "#/definitions/shared1"
+        },
+        "city": {
+          "$ref": "#/definitions/shared1"
+        },
+        "dependentLocality": {
+          "$ref": "#/definitions/shared1"
+        },
+        "houseNumber": {
+          "$ref": "#/definitions/shared1"
+        },
+        "houseNumberAddition": {
+          "$ref": "#/definitions/shared1"
+        },
+        "postalCode": {
+          "$ref": "#/definitions/shared1"
+        },
+        "sortingCode": {
+          "$ref": "#/definitions/shared1"
+        },
+        "state": {
+          "$ref": "#/definitions/shared1"
+        },
+        "street": {
+          "$ref": "#/definitions/shared1"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Per-field app rules on top of the country's: `maxLength` (sets the input's limit and fails\nvalidation with `tooLong`), `required` and `hidden`. Pass the same table to `validateAddress`\non the server, e.g. `{ street: { maxLength: 35 }, addressLine2: { maxLength: 35 } }`."
+    },
+    "optionalFields": {
+      "type": "string",
+      "enum": [
+        "show",
+        "hide"
+      ],
+      "description": "`hide` leaves out every field that isn't required (addition, second line, district …).",
+      "default": "show"
+    },
+    "stateValue": {
+      "type": "string",
+      "enum": [
+        "key",
+        "isoCode",
+        "name"
+      ],
+      "description": "What `value.state` stores for a listed state: its libaddressinput `key` (default), `isoCode` or display `name`."
+    },
+    "stateList": {
+      "type": "boolean",
+      "description": "`false` shows a free-text state field instead of the country's list, without the list check.",
+      "default": true
+    },
+    "countryPosition": {
+      "type": "string",
+      "enum": [
+        "start",
+        "end",
+        "none"
+      ],
+      "description": "Where the country picker goes; `none` hides it and the app sets `value.country`.",
+      "default": "start"
+    },
+    "leading": {
+      "x-kit": "node",
+      "description": "Content above every field, inside the group (e.g. recipient name and company)."
+    },
+    "trailing": {
+      "x-kit": "node",
+      "description": "Content below every field, inside the group (e.g. a phone field or delivery note)."
+    },
+    "before": {
+      "type": "object",
+      "properties": {
+        "addressLine2": {
+          "x-kit": "node"
+        },
+        "addressLine3": {
+          "x-kit": "node"
+        },
+        "city": {
+          "x-kit": "node"
+        },
+        "country": {
+          "x-kit": "node"
+        },
+        "dependentLocality": {
+          "x-kit": "node"
+        },
+        "houseNumber": {
+          "x-kit": "node"
+        },
+        "houseNumberAddition": {
+          "x-kit": "node"
+        },
+        "postalCode": {
+          "x-kit": "node"
+        },
+        "sortingCode": {
+          "x-kit": "node"
+        },
+        "state": {
+          "x-kit": "node"
+        },
+        "street": {
+          "x-kit": "node"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Content in its own row before the row holding a field, e.g. `{ street: <Notice … /> }`. Dropped while the field isn't shown."
+    },
+    "after": {
+      "type": "object",
+      "properties": {
+        "addressLine2": {
+          "x-kit": "node"
+        },
+        "addressLine3": {
+          "x-kit": "node"
+        },
+        "city": {
+          "x-kit": "node"
+        },
+        "country": {
+          "x-kit": "node"
+        },
+        "dependentLocality": {
+          "x-kit": "node"
+        },
+        "houseNumber": {
+          "x-kit": "node"
+        },
+        "houseNumberAddition": {
+          "x-kit": "node"
+        },
+        "postalCode": {
+          "x-kit": "node"
+        },
+        "sortingCode": {
+          "x-kit": "node"
+        },
+        "state": {
+          "x-kit": "node"
+        },
+        "street": {
+          "x-kit": "node"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Content in its own row after the row holding a field. Dropped while the field isn't shown."
     },
     "isDisabled": {
       "type": "boolean",
@@ -291,7 +489,36 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
   },
   "required": [
     "value"
-  ]
+  ],
+  "definitions": {
+    "shared2": {
+      "type": "number",
+      "description": "Most characters the field takes (trimmed), e.g. a carrier's label limit. Longer values fail with `tooLong`."
+    },
+    "shared3": {
+      "type": "boolean",
+      "description": "Overrides whether the country requires the field."
+    },
+    "shared4": {
+      "type": "boolean",
+      "description": "`true` leaves the field out even where the country has it; `false` keeps an optional field that\n`optionalFields: \"hide\"` would drop. It never adds a field the country's form doesn't have."
+    },
+    "shared1": {
+      "type": "object",
+      "properties": {
+        "maxLength": {
+          "$ref": "#/definitions/shared2"
+        },
+        "required": {
+          "$ref": "#/definitions/shared3"
+        },
+        "hidden": {
+          "$ref": "#/definitions/shared4"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
 }
 ```
 
@@ -327,6 +554,10 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
               "type": "string",
               "description": "Second address line: apartment, suite, building."
             },
+            "addressLine3": {
+              "type": "string",
+              "description": "Third address line, where the app asks for one (`addressLines: 3`)."
+            },
             "dependentLocality": {
               "type": "string",
               "description": "District or neighbourhood below the city, where the country uses one (IE townland, KR district …)."
@@ -337,7 +568,7 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
             },
             "state": {
               "type": "string",
-              "description": "State, province, county … as its libaddressinput key (`\"CA\"`, `\"ON\"`, `\"Co. Dublin\"`)."
+              "description": "State, province, county … By default its libaddressinput key (`\"CA\"`, `\"ON\"`, `\"Co. Dublin\"`, `\"東京都\"`);\nwith `stateValue: \"isoCode\"` or `\"name\"` the ISO code (`\"13\"`) or display name (`\"Tokyo\"`). Free text\nwhere the country has no list (or with `stateList: false`)."
             },
             "postalCode": {
               "type": "string",
@@ -372,6 +603,7 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
                       "houseNumber",
                       "houseNumberAddition",
                       "addressLine2",
+                      "addressLine3",
                       "dependentLocality",
                       "city",
                       "state",
@@ -384,9 +616,14 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
                     "type": "string",
                     "enum": [
                       "required",
-                      "invalid"
+                      "invalid",
+                      "tooLong"
                     ],
-                    "description": "`required`: empty but the country requires it; `invalid`: postcode pattern or unknown state."
+                    "description": "`required`: empty but required; `invalid`: postcode pattern or unknown state; `tooLong`: more\ncharacters than the field's `maxLength` (from `AddressFormatOptions.fields`)."
+                  },
+                  "maxLength": {
+                    "type": "number",
+                    "description": "The limit that was exceeded, for `tooLong`."
                   }
                 },
                 "required": [
@@ -421,6 +658,7 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
                             "houseNumber",
                             "houseNumberAddition",
                             "addressLine2",
+                            "addressLine3",
                             "dependentLocality",
                             "city",
                             "state",
@@ -436,6 +674,7 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
                             "House number",
                             "Addition",
                             "Apartment, suite, etc.",
+                            "Address line 3",
                             "City",
                             "District",
                             "Post town",
@@ -480,6 +719,10 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
                             3
                           ],
                           "description": "Relative width when the field shares a row: 1 narrow, 2 medium, 3 wide."
+                        },
+                        "maxLength": {
+                          "type": "number",
+                          "description": "Most characters the field takes, from `AddressFormatOptions.fields`."
                         }
                       },
                       "required": [
@@ -505,6 +748,7 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
                           "houseNumber",
                           "houseNumberAddition",
                           "addressLine2",
+                          "addressLine3",
                           "dependentLocality",
                           "city",
                           "state",
@@ -520,6 +764,7 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
                           "House number",
                           "Addition",
                           "Apartment, suite, etc.",
+                          "Address line 3",
                           "City",
                           "District",
                           "Post town",
@@ -564,6 +809,10 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
                           3
                         ],
                         "description": "Relative width when the field shares a row: 1 narrow, 2 medium, 3 wide."
+                      },
+                      "maxLength": {
+                        "type": "number",
+                        "description": "Most characters the field takes, from `AddressFormatOptions.fields`."
                       }
                     },
                     "required": [
@@ -611,7 +860,16 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
                     ],
                     "additionalProperties": false
                   },
-                  "description": "Choices for `state`; empty when the country has no list (or no state field)."
+                  "description": "Choices for `state`; empty when the country has no list, no state field, or `stateList: false`."
+                },
+                "stateValue": {
+                  "type": "string",
+                  "enum": [
+                    "key",
+                    "isoCode",
+                    "name"
+                  ],
+                  "description": "Which form of a subdivision `AddressValue.state` holds (`AddressFormatOptions.stateValue`)."
                 }
               },
               "required": [
@@ -620,7 +878,8 @@ Field labels and errors are Kit messages; `addressMessagesNl` is the Dutch catal
                 "rows",
                 "fields",
                 "houseNumber",
-                "subdivisions"
+                "subdivisions",
+                "stateValue"
               ],
               "additionalProperties": false,
               "description": "The layout of the address's country."

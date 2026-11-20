@@ -64,6 +64,19 @@
           ],
           "default": "auto"
         },
+        "addressLines": {
+          "type": "select",
+          "options": [
+            "1",
+            "2",
+            "3"
+          ],
+          "default": "2"
+        },
+        "hideOptional": {
+          "type": "boolean",
+          "default": false
+        },
         "size": {
           "type": "select",
           "options": [
@@ -97,6 +110,11 @@
           "code": "const [address, setAddress] = useState<AddressValue>({ country: \"NL\" });\n<AddressFields value={address} preferredCountries={[\"NL\", \"BE\", \"DE\"]}\n  onChange={(value, { isValid }) => { setAddress(value); setValid(isValid); }} />"
         },
         {
+          "name": "App rules and slots",
+          "description": "Three street lines with a carrier's character limits (the same `fields` table validates on the server), the country picker last, and app fields placed before and after the address with `leading`, `after` and `trailing`.",
+          "code": "const CARRIER_LIMITS: AddressFieldRules = { street: { maxLength: 35 }, addressLine2: { maxLength: 35 }, addressLine3: { maxLength: 35 }, city: { maxLength: 30 } };\n<AddressFields value={address} onChange={setAddress} addressLines={3} fields={CARRIER_LIMITS}\n  countryPosition=\"end\" leading={<RecipientFields />}\n  after={{ addressLine3: <DeliveryNote /> }} />\n// Server: validateAddress(address, { addressLines: 3, fields: CARRIER_LIMITS })"
+        },
+        {
           "name": "Errors",
           "description": "Built-in errors appear after a field is left or the form is submitted; `errors` shows server messages at once.",
           "code": "<AddressFields value={address} onChange={setAddress}\n  errors={{ postalCode: serverErrors.postalCode }} />"
@@ -119,7 +137,21 @@
           "name": "addressLine2",
           "type": "boolean",
           "required": false,
-          "description": "Show the second address line. Defaults to on where the house number is part of the street line.",
+          "description": "Shorthand for `addressLines`: `true` is 2, `false` is 1.",
+          "source": "kit"
+        },
+        {
+          "name": "addressLines",
+          "type": "1 | 2 | 3",
+          "required": false,
+          "description": "Street lines to show: the street line, then `addressLine2` and `addressLine3`. Defaults to 2 where\nthe house number is part of the street line, 1 where it has its own field. Wins over `addressLine2`.",
+          "source": "kit"
+        },
+        {
+          "name": "after",
+          "type": "Partial<Record<AddressFieldsField, ReactNode>>",
+          "required": false,
+          "description": "Content in its own row after the row holding a field. Dropped while the field isn't shown.",
           "source": "kit"
         },
         {
@@ -138,6 +170,13 @@
           "source": "kit"
         },
         {
+          "name": "before",
+          "type": "Partial<Record<AddressFieldsField, ReactNode>>",
+          "required": false,
+          "description": "Content in its own row before the row holding a field, e.g. `{ street: <Notice … /> }`. Dropped while the field isn't shown.",
+          "source": "kit"
+        },
+        {
           "name": "className",
           "type": "string",
           "required": false,
@@ -152,10 +191,18 @@
           "source": "kit"
         },
         {
+          "name": "countryPosition",
+          "type": "\"start\" | \"end\" | \"none\"",
+          "required": false,
+          "default": "\"start\"",
+          "description": "Where the country picker goes; `none` hides it and the app sets `value.country`.",
+          "source": "kit"
+        },
+        {
           "name": "errorMessage",
           "type": "((validation: AddressFieldsValidation) => string)",
           "required": false,
-          "description": "Text for the built-in errors, which appear after a field is left or its form is submitted.\nDefaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.` and\n`Choose an option from the list.`",
+          "description": "Text for the built-in errors, which appear after a field is left or its form is submitted.\nDefaults come from the Kit catalog: `{label} is required.`, `Use a format like {example}.`,\n`Choose an option from the list.` and `Use at most {maxLength} characters.`",
           "source": "kit"
         },
         {
@@ -163,6 +210,13 @@
           "type": "Partial<Record<AddressFieldsField, string>>",
           "required": false,
           "description": "Errors per field, e.g. from the server. Shown at once and in place of the built-in message.\nKeys are `AddressValue` field names (`postalCode`, `houseNumber` …) or `country`.",
+          "source": "kit"
+        },
+        {
+          "name": "fields",
+          "type": "Partial<Record<AddressFieldName, AddressFieldRule>>",
+          "required": false,
+          "description": "Per-field app rules on top of the country's: `maxLength` (sets the input's limit and fails\nvalidation with `tooLong`), `required` and `hidden`. Pass the same table to `validateAddress`\non the server, e.g. `{ street: { maxLength: 35 }, addressLine2: { maxLength: 35 } }`.",
           "source": "kit"
         },
         {
@@ -188,6 +242,13 @@
           "source": "kit"
         },
         {
+          "name": "leading",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content above every field, inside the group (e.g. recipient name and company).",
+          "source": "kit"
+        },
+        {
           "name": "name",
           "type": "string",
           "required": false,
@@ -199,6 +260,14 @@
           "type": "((value: AddressValue, details: AddressFieldsChangeDetails) => void)",
           "required": false,
           "description": "Called with the next address on every edit, plus whether it is valid for its country.",
+          "source": "kit"
+        },
+        {
+          "name": "optionalFields",
+          "type": "\"show\" | \"hide\"",
+          "required": false,
+          "default": "\"show\"",
+          "description": "`hide` leaves out every field that isn't required (addition, second line, district …).",
           "source": "kit"
         },
         {
@@ -214,6 +283,28 @@
           "required": false,
           "default": "\"md\"",
           "description": "Control height on the shared scale: `sm` 28px, `md` 32px (default), `lg` 40px.",
+          "source": "kit"
+        },
+        {
+          "name": "stateList",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "`false` shows a free-text state field instead of the country's list, without the list check.",
+          "source": "kit"
+        },
+        {
+          "name": "stateValue",
+          "type": "AddressStateValue",
+          "required": false,
+          "description": "What `value.state` stores for a listed state: its libaddressinput `key` (default), `isoCode` or display `name`.",
+          "source": "kit"
+        },
+        {
+          "name": "trailing",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content below every field, inside the group (e.g. a phone field or delivery note).",
           "source": "kit"
         },
         {

@@ -11,9 +11,12 @@ import {
   formatAddressLines,
   getAddressCountries,
   isAddressCountry,
+  normalizeAddress,
   normalizePostcode,
+  subdivisionValue,
   validateAddress,
   validatePostcode,
+  type AddressFieldRules,
 } from "./address-format";
 
 const DIRECTIVE = /^\s*["']use client["']/;
@@ -166,6 +169,62 @@ describe("formatAddressLines", () => {
     expect(formatAddressLines({ country: "US", street: "1600 Amphitheatre Pkwy", city: "Mountain View", state: "California", postalCode: "94043" })).toEqual(["1600 Amphitheatre Pkwy", "MOUNTAIN VIEW, CA 94043"]);
     expect(formatAddressLines({ country: "US", street: "1 Main St", city: "Springfield", postalCode: "62701" })).toEqual(["1 Main St", "SPRINGFIELD 62701"]);
     expect(formatAddressLines({ country: "GB", street: "10 Downing Street", city: "London", postalCode: "sw1a 2aa" })).toEqual(["10 Downing Street", "LONDON", "SW1A 2AA"]);
+  });
+});
+
+describe("app options", () => {
+  const names = (format: ReturnType<typeof addressFormatFor>) => format.rows.map((row) => row.map((field) => field.name));
+
+  it("shows one, two or three street lines; addressLine2 stays a shorthand", () => {
+    expect(names(addressFormatFor("NL", { addressLines: 3 }))).toEqual([["street", "houseNumber", "houseNumberAddition"], ["addressLine2"], ["addressLine3"], ["postalCode", "city"]]);
+    expect(names(addressFormatFor("GB", { addressLines: 1 }))).toEqual([["street"], ["city"], ["postalCode"]]);
+    expect(names(addressFormatFor("NL", { addressLine2: true }))).toContainEqual(["addressLine2"]);
+    expect(names(addressFormatFor("GB", { addressLine2: true, addressLines: 3 }))).toContainEqual(["addressLine3"]);
+    expect(addressFormatFor("US", { addressLines: 3 }).fields.find((field) => field.name === "addressLine3")).toMatchObject({ label: "Address line 3", required: false, autoComplete: "address-line3" });
+  });
+
+  it("applies per-field limits and required overrides, and validates them", () => {
+    const fields: AddressFieldRules = { street: { maxLength: 10 }, addressLine2: { required: true }, postalCode: { required: false } };
+    const format = addressFormatFor("GB", { fields });
+    expect(format.fields.find((field) => field.name === "street")).toMatchObject({ maxLength: 10 });
+    expect(format.fields.find((field) => field.name === "addressLine2")?.required).toBe(true);
+    expect(format.fields.find((field) => field.name === "postalCode")?.required).toBe(false);
+    expect(validateAddress({ country: "GB", street: "10 Downing Street", city: "London" }, { fields })).toEqual([
+      { field: "street", reason: "tooLong", maxLength: 10 },
+      { field: "addressLine2", reason: "required" },
+    ]);
+    expect(validateAddress({ country: "GB", street: " 10 Downing ", addressLine2: "Flat 1", city: "London" }, { fields })).toEqual([]);
+  });
+
+  it("hides fields, or every optional one, but never adds one the country lacks", () => {
+    expect(names(addressFormatFor("NL", { fields: { houseNumberAddition: { hidden: true } } }))[0]).toEqual(["street", "houseNumber"]);
+    expect(names(addressFormatFor("IE", { optionalFields: "hide" }))).toEqual([["street"], ["city"]]);
+    expect(names(addressFormatFor("IE", { optionalFields: "hide", fields: { postalCode: { hidden: false } } }))).toEqual([["street"], ["city"], ["postalCode"]]);
+    expect(names(addressFormatFor("NL", { fields: { state: { hidden: false } } })).flat()).not.toContain("state");
+    expect(names(addressFormatFor("US", { fields: { postalCode: { hidden: true } } }))).toEqual([["street"], ["addressLine2"], ["city", "state"]]);
+    expect(validateAddress({ country: "US", street: "1 Main St", city: "Springfield", state: "IL" }, { fields: { postalCode: { hidden: true } } })).toEqual([]);
+  });
+
+  it("stores the state as key, ISO code or name, and can make it free text", () => {
+    const tokyo = addressFormatFor("JP").subdivisions.find((entry) => entry.isoCode === "13")!;
+    expect([subdivisionValue(tokyo), subdivisionValue(tokyo, "isoCode"), subdivisionValue(tokyo, "name")]).toEqual(["東京都", "13", "Tokyo"]);
+    expect(subdivisionValue({ key: "AS", name: "American Samoa" }, "isoCode")).toBe("AS");
+    expect(addressFormatFor("US", { stateValue: "name" }).stateValue).toBe("name");
+    expect(changeAddressCountry({ country: "US", state: "Ontario" }, "CA", { stateValue: "name" }).state).toBe("Ontario");
+    expect(changeAddressCountry({ country: "US", state: "Co. Dublin" }, "IE", { stateValue: "isoCode" }).state).toBe("D");
+    expect(addressFormatFor("US", { stateList: false }).subdivisions).toEqual([]);
+    expect(validateAddress({ country: "US", street: "1 Main St", city: "Springfield", state: "Narnia", postalCode: "62701" }, { stateList: false })).toEqual([]);
+  });
+
+  it("normalizes an address for storage with the same options", () => {
+    expect(normalizeAddress({ country: "us", street: " 1 Main St ", city: "Springfield", state: "illinois", postalCode: " 62701 ", houseNumber: "1" }, { stateValue: "isoCode" })).toEqual({
+      country: "US", street: "1 Main St", city: "Springfield", state: "IL", postalCode: "62701",
+    });
+    expect(normalizeAddress({ country: "NL", postalCode: "1012lg", addressLine3: "x" }, { addressLines: 3 })).toEqual({ country: "NL", postalCode: "1012LG", addressLine3: "x" });
+  });
+
+  it("prints the extra address lines", () => {
+    expect(formatAddressLines({ country: "GB", street: "1 High St", addressLine2: "Unit 4", addressLine3: "Riverside Estate", city: "Leeds", postalCode: "LS1 1AA" })).toEqual(["1 High St", "Unit 4", "Riverside Estate", "LEEDS", "LS1 1AA"]);
   });
 });
 

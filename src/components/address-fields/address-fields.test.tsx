@@ -137,6 +137,61 @@ describe("AddressFields", () => {
     expect(textbox("City")).toHaveAttribute("readonly");
   });
 
+  it("shows up to three street lines", () => {
+    render(<AddressFields value={{ country: "NL" }} addressLines={3} />);
+    expect(labels()).toEqual(["Street", "House number", "Addition", "Apartment, suite, etc.", "Address line 3", "Postal code", "City"]);
+    expect(textbox("Address line 3")).toHaveAttribute("autocomplete", "address-line3");
+  });
+
+  it("applies per-field limits to the inputs and reports values over them", () => {
+    const onChange = vi.fn();
+    render(<Controlled initial={{ country: "GB" }} fields={{ street: { maxLength: 10 }, postalCode: { required: false } }} onChange={onChange} />);
+    expect(textbox("Street address")).toHaveAttribute("maxlength", "10");
+    expect(textbox("Postal code")).not.toBeRequired();
+    fireEvent.change(textbox("Street address"), { target: { value: "10 Downing Street" } });
+    expect(onChange.mock.lastCall![1].issues).toContainEqual({ field: "street", reason: "tooLong", maxLength: 10 });
+    fireEvent.blur(textbox("Street address"));
+    expect(screen.getByText("Use at most 10 characters.")).toBeInTheDocument();
+  });
+
+  it("hides chosen fields or every optional one", () => {
+    const { rerender } = render(<AddressFields value={{ country: "NL" }} fields={{ houseNumberAddition: { hidden: true } }} />);
+    expect(labels()).toEqual(["Street", "House number", "Postal code", "City"]);
+    rerender(<AddressFields value={{ country: "IE" }} optionalFields="hide" />);
+    expect(labels()).toEqual(["Street address", "City"]);
+  });
+
+  it("stores the chosen state in the requested form, or takes it as free text", () => {
+    const onChange = vi.fn();
+    render(<Controlled initial={{ country: "US" }} stateValue="name" onChange={onChange} />);
+    fireEvent.click(screen.getByRole("button", { name: /State/ }));
+    fireEvent.click(screen.getByRole("option", { name: "California" }));
+    expect(onChange.mock.lastCall![0]).toMatchObject({ state: "California" });
+    expect(screen.getByRole("button", { name: /California/ })).toBeInTheDocument();
+    cleanup();
+    render(<AddressFields value={{ country: "US", state: "Somewhere" }} stateList={false} />);
+    expect(textbox("State")).toHaveValue("Somewhere");
+  });
+
+  it("moves or hides the country picker and places app content between fields", () => {
+    const { rerender } = render(
+      <AddressFields
+        value={{ country: "NL" }}
+        countryPosition="end"
+        leading={<p>Recipient</p>}
+        trailing={<p>Phone</p>}
+        before={{ postalCode: <p>Before postcode</p> }}
+        after={{ street: <p>After street</p>, state: <p>Never shown</p> }}
+      />,
+    );
+    const order = () => [...screen.getByRole("group", { name: "Address" }).children].map((child) => child.textContent?.startsWith("Country") ? "country" : child.getAttribute("data-slot") === "address-fields-row" ? "row" : child.textContent).filter(Boolean);
+    expect(order()).toEqual(["Recipient", "row", "After street", "Before postcode", "row", "country", "Phone"]);
+    expect(screen.queryByText("Never shown")).toBeNull();
+    rerender(<AddressFields value={{ country: "NL" }} countryPosition="none" name="shipping" />);
+    expect(screen.queryByRole("combobox", { name: "Country" })).toBeNull();
+    expect(document.querySelector("input[type=hidden][name='shipping.country']")).toHaveValue("NL");
+  });
+
   it("translates labels and errors through the Kit catalog (Dutch ships with the Kit)", () => {
     render(
       <KitProvider locale="nl-NL" messages={addressMessagesNl}>

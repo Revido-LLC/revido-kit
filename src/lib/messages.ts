@@ -485,6 +485,7 @@ export const kitMessageKeys = [
   "House number",
   "Addition",
   "Apartment, suite, etc.",
+  "Address line 3",
   "City",
   "District",
   "Post town",
@@ -511,6 +512,7 @@ export const kitMessageKeys = [
   "{label} is required.",
   "Use a format like {example}.",
   "Choose an option from the list.",
+  "Use at most {maxLength} characters.",
 ] as const;
 
 /** Kit-owned copy. App labels, errors and React Aria translations remain app/locale owned. */

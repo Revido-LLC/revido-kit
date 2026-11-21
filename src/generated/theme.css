@@ -32,6 +32,7 @@
   --color-border: var(--border);
   --color-border-subtle: var(--border-subtle);
   --color-border-strong: var(--border-strong);
+  --color-border-graphic: var(--border-graphic);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-primary: var(--primary);

@@ -22,6 +22,22 @@ function PressedToggleDemo() {
   );
 }
 
+function PendingDemo() {
+  const [pending, setPending] = useState(false);
+  return (
+    <Button
+      variant="outline"
+      pending={pending}
+      onPress={() => {
+        setPending(true);
+        setTimeout(() => setPending(false), 1500);
+      }}
+    >
+      {pending ? "Checking outcome…" : "Check outcome"}
+    </Button>
+  );
+}
+
 type Variant = (typeof VARIANTS)[number];
 type Size = (typeof SIZES)[number];
 
@@ -30,7 +46,7 @@ export const { meta, examples } = defineExamples(
     component: "Button",
     category: "actions",
     status: "stable",
-    description: "Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
+    description: "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
     whenToUse: [
       "The main action of a view or dialog (one primary per area).",
       "Secondary actions next to a primary one (secondary, outline or ghost).",
@@ -59,9 +75,10 @@ export const { meta, examples } = defineExamples(
       label: { type: "text", default: "Save changes" },
       icon: { type: "select", options: ICON_POSITIONS, default: "none", description: "Icon position (Plus)" },
       loading: { type: "boolean", default: false },
+      pending: { type: "boolean", default: false, description: "In flight but still focusable (aria-busy + aria-disabled, no disabled attribute)" },
       disabled: { type: "boolean", default: false },
     },
-    playground: ({ variant, size, label, icon, loading, disabled }) => {
+    playground: ({ variant, size, label, icon, loading, pending, disabled }) => {
       const iconOnly = icon === "only";
       return (
         <Button
@@ -69,6 +86,7 @@ export const { meta, examples } = defineExamples(
           size={iconOnly ? ICON_SIZE[size as Size] : (size as Size)}
           aria-label={iconOnly ? label : undefined}
           loading={loading}
+          pending={pending}
           disabled={disabled}
         >
           {icon === "leading" || iconOnly ? <Plus /> : null}
@@ -77,13 +95,14 @@ export const { meta, examples } = defineExamples(
         </Button>
       );
     },
-    playgroundCode: ({ variant, size, label, icon, loading, disabled }) => {
+    playgroundCode: ({ variant, size, label, icon, loading, pending, disabled }) => {
       const iconOnly = icon === "only";
       const attrs = [
         variant !== "primary" && `variant="${variant}"`,
         iconOnly ? `size="${ICON_SIZE[size as Size]}"` : size !== "md" && `size="${size}"`,
         iconOnly && `aria-label=${JSON.stringify(label)}`,
         loading && "loading",
+        pending && "pending",
         disabled && "disabled",
       ].filter(Boolean);
       const open = ["Button", ...attrs].join(" ");
@@ -229,6 +248,15 @@ export const { meta, examples } = defineExamples(
       render: () => <Button disabled disabledReason="You can send another reminder in 5 hours.">Send reminder</Button>,
       code: `<Button disabled disabledReason="You can send another reminder in 5 hours.">
   Send reminder
+</Button>`,
+    },
+    {
+      name: "Pending without disabling",
+      description:
+        "`pending` marks an in-flight action while keeping the button focusable: `aria-busy` and `aria-disabled` are set, `disabled` is not, and click, Enter and Space are ignored. Focus stays on the button the person pressed, so a keyboard user does not lose their place. Replace the label while it is set. Use `loading` instead when the whole screen is blocked.",
+      render: () => <PendingDemo />,
+      code: `<Button pending={checking} onPress={check}>
+  {checking ? "Checking outcome…" : "Check outcome"}
 </Button>`,
     },
 

@@ -1799,7 +1799,12 @@
         },
         "loading": {
           "type": "boolean",
-          "description": "Shows a spinner, keeps the width, and blocks presses.",
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
+          "default": false
+        },
+        "pending": {
+          "type": "boolean",
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`.",
           "default": false
         },
         "disabledReason": {
@@ -1852,7 +1857,7 @@
       },
       "additionalProperties": false,
       "x-kit-aria": true,
-      "description": "Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning."
+      "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning."
     },
     "Calendar": {
       "type": "object",
@@ -4486,7 +4491,11 @@
         },
         "loading": {
           "type": "boolean",
-          "description": "Shows a spinner, keeps the width, and blocks presses."
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+        },
+        "pending": {
+          "type": "boolean",
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",
@@ -6426,7 +6435,11 @@
         },
         "loading": {
           "type": "boolean",
-          "description": "Shows a spinner, keeps the width, and blocks presses."
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+        },
+        "pending": {
+          "type": "boolean",
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",
@@ -12047,8 +12060,12 @@
         },
         "loading": {
           "type": "boolean",
-          "description": "Shows a spinner, keeps the width, and blocks presses.",
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
           "default": false
+        },
+        "pending": {
+          "type": "boolean",
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",
@@ -12763,7 +12780,11 @@
         },
         "loading": {
           "type": "boolean",
-          "description": "Shows a spinner, keeps the width, and blocks presses."
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+        },
+        "pending": {
+          "type": "boolean",
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",
@@ -13528,7 +13549,11 @@
         },
         "loading": {
           "type": "boolean",
-          "description": "Shows a spinner, keeps the width, and blocks presses."
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+        },
+        "pending": {
+          "type": "boolean",
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",
@@ -16777,7 +16802,11 @@
         },
         "loading": {
           "type": "boolean",
-          "description": "Shows a spinner, keeps the width, and blocks presses."
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+        },
+        "pending": {
+          "type": "boolean",
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",
@@ -21150,7 +21179,11 @@
         },
         "loading": {
           "type": "boolean",
-          "description": "Shows a spinner, keeps the width, and blocks presses."
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+        },
+        "pending": {
+          "type": "boolean",
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",
@@ -22552,7 +22585,11 @@
         },
         "loading": {
           "type": "boolean",
-          "description": "Shows a spinner, keeps the width, and blocks presses."
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard."
+        },
+        "pending": {
+          "type": "boolean",
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`."
         },
         "disabledReason": {
           "type": "string",

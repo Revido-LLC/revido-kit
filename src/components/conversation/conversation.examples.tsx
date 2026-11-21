@@ -79,7 +79,7 @@ export const { meta, examples } = defineExamples(
     whenToUse: ["Show the messages of one conversation in order, newest last.", "Keep streamed replies visible without moving a reader who has scrolled up."],
     whenNotToUse: ["Use ConversationEmpty before a thread has messages.", "Use Timeline for dated activity that is not a conversation."],
     keyboard: ["Tab — focus the log, then scroll with the arrow keys", "Tab — focus outline lines; Enter / Space — jump to a user message; Escape — close the outline list", "Enter / Space — jump to latest when the button has focus"],
-    tokens: ["conversation-width", "background", "shadow-popover", "radius-pill", "border-strong", "primary", "popover"],
+    tokens: ["conversation-width", "background", "shadow-popover", "radius-pill", "border-graphic", "primary", "popover"],
     related: ["Message", "TypingIndicator", "WorkSteps", "ConversationEmpty", "Prose", "InlineRichText"],
     preview: () => <div className="flex h-(--size-step-40) flex-col"><Conversation width="full" density="compact">
       <Message from="user">What changed in the project?</Message>
@@ -133,7 +133,7 @@ export const { meta, examples } = defineExamples(
     },
     {
       name: "With an outline",
-      description: "The lines stay at the top end of the conversation and reveal the user's questions on hover.",
+      description: "The lines stay at the top end of the conversation and reveal the user's questions on hover. Lines use the `border-graphic` token (3:1 on the page surface) so they stay visible at rest; the current line is wider and brand-coloured.",
       render: () => <div className="flex h-(--size-step-64) flex-col"><Conversation outline={OUTLINE_ITEMS}>
         <Message id={OUTLINE_QUESTIONS[0].id} from="user">{OUTLINE_QUESTIONS[0].text}</Message>
         <Message from="assistant" author="Rev">The review moved to Friday, and the team added an accessibility check before release.</Message>

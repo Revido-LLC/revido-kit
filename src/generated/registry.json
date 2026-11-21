@@ -2297,7 +2297,7 @@
       "component": "Button",
       "category": "actions",
       "status": "stable",
-      "description": "Action or styled navigation: bind onPress for actions, href for navigation, and loading while pending. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
+      "description": "Action or styled navigation: bind onPress for actions, href for navigation, loading while a save blocks the screen, and pending for an action the person just started from the keyboard. Pill-shaped with primary or soft-tint danger intent. On coarse pointers (@media (pointer: coarse)) every size, icon sizes included, gets an invisible hit area of at least 44×44px centred on the button, with no visual or layout change; buttons placed closer than 44px apart (dense toolbars) have overlapping hit areas, the later one in DOM order winning.",
       "docs": "The action primitive: pill-shaped, 32px by default, cobalt `primary`,\nsoft-tint `danger`.\n\nToggle: pass `aria-pressed` (true/false) for an on/off button such as a panel\ntoggle; the pressed state is styled and announced. Don't pair it with\n`aria-expanded` on the same button.\n\nTouch targets: on coarse pointers (`@media (pointer: coarse)`) every size, icon sizes included, gets an\ninvisible hit area of at least 44×44px, centred on the button, through an `::after` pseudo-element. The visible\nsize and layout never change. Dense toolbars that place buttons closer than 44px apart get overlapping hit areas\n(the later button in DOM order wins the overlap). The button is its own positioning context (`relative`); a\ncaller's `absolute`/`fixed`/`sticky` replaces it, but `static` would detach the hit area.\n\nDisabled with a reason: `disabled` plus `disabledReason` keeps the button focusable so keyboard and\ntouch users can learn why an action is unavailable, instead of a dead native `disabled` button.\nIt then renders two sibling nodes, the button and a visually hidden reason `<span>`, not one element:\nwrap it (for example in a `<span className=\"inline-flex\">`) where a parent styles or counts its direct\nchildren (`:last-child`, `divide-*`, sibling spacing selectors) or expects a single child element.\n\nRenders a native `<button>` driven by React Aria's `useButton`, with DOM\nprops merged in. That keeps it usable both inside React Aria triggers\n(MenuTrigger, DialogTrigger) and as the `asChild` child of a Radix trigger.",
       "whenToUse": [
         "The main action of a view or dialog (one primary per area).",
@@ -2375,6 +2375,11 @@
           "type": "boolean",
           "default": false
         },
+        "pending": {
+          "type": "boolean",
+          "default": false,
+          "description": "In flight but still focusable (aria-busy + aria-disabled, no disabled attribute)"
+        },
         "disabled": {
           "type": "boolean",
           "default": false
@@ -2430,6 +2435,11 @@
           "code": "<Button disabled disabledReason=\"You can send another reminder in 5 hours.\">\n  Send reminder\n</Button>"
         },
         {
+          "name": "Pending without disabling",
+          "description": "`pending` marks an in-flight action while keeping the button focusable: `aria-busy` and `aria-disabled` are set, `disabled` is not, and click, Enter and Space are ignored. Focus stays on the button the person pressed, so a keyboard user does not lose their place. Replace the label while it is set. Use `loading` instead when the whole screen is blocked.",
+          "code": "<Button pending={checking} onPress={check}>\n  {checking ? \"Checking outcome…\" : \"Check outcome\"}\n</Button>"
+        },
+        {
           "name": "Literal anatomy",
           "description": "Static component anatomy; bind events in the consuming app.",
           "code": "<HoldToConfirmButton variant=\"danger\">Delete draft</HoldToConfirmButton>"
@@ -2463,7 +2473,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Shows a spinner, keeps the width, and blocks presses.",
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
           "source": "kit"
         },
         {
@@ -2485,6 +2495,14 @@
           "type": "((event: PressEvent) => void)",
           "required": false,
           "description": "React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`.",
+          "source": "kit"
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`.",
           "source": "kit"
         },
         {
@@ -6810,7 +6828,7 @@
           "name": "loading",
           "type": "boolean",
           "required": false,
-          "description": "Shows a spinner, keeps the width, and blocks presses.",
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
           "source": "kit"
         },
         {
@@ -6839,6 +6857,13 @@
           "type": "((text: string) => void)",
           "required": false,
           "description": "Type-to-search while focused. The consumer opens its palette with this initial text.",
+          "source": "kit"
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "required": false,
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`.",
           "source": "kit"
         },
         {
@@ -7297,7 +7322,7 @@
         "background",
         "shadow-popover",
         "radius-pill",
-        "border-strong",
+        "border-graphic",
         "primary",
         "popover"
       ],
@@ -7352,7 +7377,7 @@
         },
         {
           "name": "With an outline",
-          "description": "The lines stay at the top end of the conversation and reveal the user's questions on hover.",
+          "description": "The lines stay at the top end of the conversation and reveal the user's questions on hover. Lines use the `border-graphic` token (3:1 on the page surface) so they stay visible at rest; the current line is wider and brand-coloured.",
           "code": "<Conversation outline={[{ targetId: \"scope\", label: \"What changed?\" }, { targetId: \"next\", label: \"What next?\" }]}>\n  <Message id=\"scope\" from=\"user\">What changed?</Message>\n  <Message from=\"assistant\">The review moved to Friday.</Message>\n  <Message id=\"next\" from=\"user\">What next?</Message>\n</Conversation>"
         },
         {
@@ -7633,7 +7658,7 @@
         "background",
         "shadow-popover",
         "radius-pill",
-        "border-strong",
+        "border-graphic",
         "primary",
         "popover"
       ],
@@ -7716,7 +7741,7 @@
         "background",
         "shadow-popover",
         "radius-pill",
-        "border-strong",
+        "border-graphic",
         "primary",
         "popover"
       ],
@@ -7792,7 +7817,7 @@
         "background",
         "shadow-popover",
         "radius-pill",
-        "border-strong",
+        "border-graphic",
         "primary",
         "popover"
       ],
@@ -9508,7 +9533,7 @@
           "name": "loading",
           "type": "boolean",
           "required": false,
-          "description": "Shows a spinner, keeps the width, and blocks presses.",
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
           "source": "kit"
         },
         {
@@ -9530,6 +9555,13 @@
           "type": "((event: PressEvent) => void)",
           "required": false,
           "description": "React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`.",
+          "source": "kit"
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "required": false,
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`.",
           "source": "kit"
         },
         {
@@ -12814,7 +12846,14 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Shows a spinner, keeps the width, and blocks presses.",
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
+          "source": "kit"
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "required": false,
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`.",
           "source": "kit"
         },
         {
@@ -14137,7 +14176,7 @@
           "name": "loading",
           "type": "boolean",
           "required": false,
-          "description": "Shows a spinner, keeps the width, and blocks presses.",
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
           "source": "kit"
         },
         {
@@ -14159,6 +14198,13 @@
           "type": "((event: PressEvent) => void)",
           "required": false,
           "description": "React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`.",
+          "source": "kit"
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "required": false,
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`.",
           "source": "kit"
         },
         {
@@ -15577,7 +15623,7 @@
           "name": "loading",
           "type": "boolean",
           "required": false,
-          "description": "Shows a spinner, keeps the width, and blocks presses.",
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
           "source": "kit"
         },
         {
@@ -15606,6 +15652,13 @@
           "type": "((event: PressEvent) => void)",
           "required": false,
           "description": "React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`.",
+          "source": "kit"
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "required": false,
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`.",
           "source": "kit"
         },
         {
@@ -20828,7 +20881,7 @@
           "name": "loading",
           "type": "boolean",
           "required": false,
-          "description": "Shows a spinner, keeps the width, and blocks presses.",
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
           "source": "kit"
         },
         {
@@ -20850,6 +20903,13 @@
           "type": "((event: PressEvent) => void)",
           "required": false,
           "description": "React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`.",
+          "source": "kit"
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "required": false,
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`.",
           "source": "kit"
         },
         {
@@ -26053,7 +26113,7 @@
           "name": "loading",
           "type": "boolean",
           "required": false,
-          "description": "Shows a spinner, keeps the width, and blocks presses.",
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
           "source": "kit"
         },
         {
@@ -26075,6 +26135,13 @@
           "type": "((event: PressEvent) => void)",
           "required": false,
           "description": "React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`.",
+          "source": "kit"
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "required": false,
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`.",
           "source": "kit"
         },
         {
@@ -27580,7 +27647,7 @@
           "name": "loading",
           "type": "boolean",
           "required": false,
-          "description": "Shows a spinner, keeps the width, and blocks presses.",
+          "description": "Shows a spinner, keeps the width, and blocks presses. The button is natively disabled, so it drops keyboard focus; use `pending` for an action the person just started from the keyboard.",
           "source": "kit"
         },
         {
@@ -27602,6 +27669,13 @@
           "type": "((event: PressEvent) => void)",
           "required": false,
           "description": "React Aria press start (pointer down, or Space/Enter down). Used by `HoldToConfirmButton`.",
+          "source": "kit"
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "required": false,
+          "description": "An action is in flight. Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`, shows a spinner before the label,\nand ignores click, Enter and Space, but never sets `disabled`, so focus stays on the button the person pressed.\nReplace the label while it is set (for example \"Checking outcome…\"); the spinner is decorative and adds no name.\nWith an `href` it renders as a non-link `button` and does not navigate. `loading` and `disabled` win over it;\nno effect with `asChild`.",
           "source": "kit"
         },
         {

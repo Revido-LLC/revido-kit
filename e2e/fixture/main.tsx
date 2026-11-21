@@ -14,6 +14,8 @@ import { Badge } from "../../src/components/badge/badge";
 import { Callout } from "../../src/components/callout/callout";
 import { LauncherButton } from "../../src/components/launcher-button/launcher-button";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarItem, SidebarProvider } from "../../src/components/sidebar/sidebar";
+import { Conversation } from "../../src/components/conversation/conversation";
+import { Message } from "../../src/components/message/message";
 import { Disclosure } from "../../src/components/disclosure/disclosure";
 import { RecordDrawer } from "../../src/components/record-drawer/record-drawer";
 import { RecordSection } from "../../src/components/record-drawer/record-section";
@@ -38,6 +40,15 @@ const placementSources = [
   { id: "agent", label: "Agents", trigger: "$", search: async () => oneAgentStatus ? [] : Array.from({ length: 15 }, (_, index) => ({ id: `a${index}`, label: `Agent ${index}` })) },
   { id: "skill", label: "Skills", trigger: "/", search: async () => Array.from({ length: 15 }, (_, index) => ({ id: `s${index}`, label: `Skill ${index}` })) },
 ];
+/** Conversation outline over the log surface: six gutter lines, the first current. */
+const OUTLINE_QUESTIONS = ["Scope", "Risks", "Budget", "Staffing", "Timeline", "Next steps"].map((label, index) => ({ targetId: `outline-q${index}`, label: `${label}?` }));
+function OutlineFixture() {
+  const logRef = useRef<HTMLDivElement>(null);
+  return <main className="flex h-screen bg-background text-foreground"><Conversation logRef={logRef} outline={OUTLINE_QUESTIONS}>
+    {OUTLINE_QUESTIONS.map((question) => <Message key={question.targetId} id={question.targetId} from="user">{question.label}</Message>)}
+  </Conversation></main>;
+}
+
 function PlacementFixture() {
   const composerRef = useRef<HTMLDivElement>(null);
   const surface = params.get("composer-placement");
@@ -141,4 +152,4 @@ function RailFixture() {
     <RecordSection title="After plain" defaultExpanded><p>Main final body</p></RecordSection>
   </RecordDrawer></main>;
 }
-createRoot(document.getElementById("root")!).render(<KitProvider locale={rtl ? "ar" : "en-GB"} motion={false}>{params.has("touch") ? <TouchFixture /> : params.has("disclosure") ? <DisclosureFixture /> : params.has("rail") ? <RailFixture /> : params.has("layers") ? <LayersFixture /> : params.has("geometry") ? <GeometryFixture /> : params.has("composer-placement") ? <PlacementFixture /> : <main className="mx-auto max-w-3xl space-y-6 p-4 text-foreground sm:p-8"><div className="text-lg font-medium">Message actions</div><ChatActionsExample /><div className="text-sm font-medium">Inline metadata · direct conversation</div><ChatThread variant="direct" messageIds={["short", "wrapped", "long", "rich", "attachment"]} className="h-80"><ChatDaySeparator>Today</ChatDaySeparator><ChatMessageGroup sender="Jan" direction="in"><ChatBubble messageId="short" sender="Jan" time="17:57" direction="in" text={rtl ? "مرحبا" : "Hi"} /><ChatBubble messageId="wrapped" sender="Jan" time="17:58" direction="in" text={rtl ? "هذا نص طويل للتحقق من التفاف السطر الأخير ومكان الوقت" : "The preview is ready. Can you review the welcome screen with me tomorrow morning?"} status="read" edited /><ChatBubble messageId="long" sender="Jan" time="17:59" direction="in" text={"Superlongunbrokenword".repeat(7)} /><ChatBubble messageId="rich" sender="Jan" time="18:00" direction="in" text="Rich body summary" bodyClassName="[&_p]:m-0"><p>A <strong>rich body</strong> with block composition.</p></ChatBubble><ChatBubble messageId="attachment" sender="Jan" time="18:01" direction="in" text="Here it is" attachments={[{ id: "doc", kind: "document", name: "Brief.pdf", size: "240 KB" }]} /></ChatMessageGroup></ChatThread></main>}</KitProvider>);
+createRoot(document.getElementById("root")!).render(<KitProvider locale={rtl ? "ar" : "en-GB"} motion={false}>{params.has("outline") ? <OutlineFixture /> : params.has("touch") ? <TouchFixture /> : params.has("disclosure") ? <DisclosureFixture /> : params.has("rail") ? <RailFixture /> : params.has("layers") ? <LayersFixture /> : params.has("geometry") ? <GeometryFixture /> : params.has("composer-placement") ? <PlacementFixture /> : <main className="mx-auto max-w-3xl space-y-6 p-4 text-foreground sm:p-8"><div className="text-lg font-medium">Message actions</div><ChatActionsExample /><div className="text-sm font-medium">Inline metadata · direct conversation</div><ChatThread variant="direct" messageIds={["short", "wrapped", "long", "rich", "attachment"]} className="h-80"><ChatDaySeparator>Today</ChatDaySeparator><ChatMessageGroup sender="Jan" direction="in"><ChatBubble messageId="short" sender="Jan" time="17:57" direction="in" text={rtl ? "مرحبا" : "Hi"} /><ChatBubble messageId="wrapped" sender="Jan" time="17:58" direction="in" text={rtl ? "هذا نص طويل للتحقق من التفاف السطر الأخير ومكان الوقت" : "The preview is ready. Can you review the welcome screen with me tomorrow morning?"} status="read" edited /><ChatBubble messageId="long" sender="Jan" time="17:59" direction="in" text={"Superlongunbrokenword".repeat(7)} /><ChatBubble messageId="rich" sender="Jan" time="18:00" direction="in" text="Rich body summary" bodyClassName="[&_p]:m-0"><p>A <strong>rich body</strong> with block composition.</p></ChatBubble><ChatBubble messageId="attachment" sender="Jan" time="18:01" direction="in" text="Here it is" attachments={[{ id: "doc", kind: "document", name: "Brief.pdf", size: "240 KB" }]} /></ChatMessageGroup></ChatThread></main>}</KitProvider>);

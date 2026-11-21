@@ -278,3 +278,72 @@ describe("Button disabledReason", () => {
     expect(button).not.toHaveClass("aria-disabled:hover:bg-transparent");
   });
 });
+
+describe("Button pending", () => {
+  it("marks an in-flight action without disabling: busy and aria-disabled, never the disabled attribute", () => {
+    render(<Button pending>Check outcome</Button>);
+    const button = screen.getByRole("button", { name: "Check outcome" });
+    expect(button).toHaveAttribute("aria-busy", "true");
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(button).not.toHaveAttribute("disabled");
+    expect(button).toHaveProperty("disabled", false);
+  });
+
+  it("ignores click, Enter and Space, and never submits a form", () => {
+    const onPress = vi.fn();
+    const onClick = vi.fn();
+    const onSubmit = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
+    render(<form onSubmit={onSubmit}><Button pending type="submit" onPress={onPress} onClick={onClick}>Check outcome</Button></form>);
+    const button = screen.getByRole("button", { name: "Check outcome" });
+    fireEvent.click(button);
+    fireEvent.keyDown(button, { key: "Enter" });
+    fireEvent.keyUp(button, { key: "Enter" });
+    fireEvent.keyDown(button, { key: " " });
+    fireEvent.keyUp(button, { key: " " });
+    expect(onPress).not.toHaveBeenCalled();
+    expect(onClick).not.toHaveBeenCalled();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("keeps focus on the pressed button through pending and settle, and presses work again after", () => {
+    const onPress = vi.fn();
+    const { rerender } = render(<Button onPress={onPress}>Check outcome</Button>);
+    const button = screen.getByRole("button", { name: "Check outcome" });
+    act(() => button.focus());
+    rerender(<Button pending onPress={onPress}>Checking outcome…</Button>);
+    expect(document.activeElement).toBe(button);
+    expect(screen.getByRole("button", { name: "Checking outcome…" })).toBe(button);
+    rerender(<Button onPress={onPress}>Check outcome</Button>);
+    expect(document.activeElement).toBe(button);
+    expect(button.getAttribute("aria-busy") === null || button.getAttribute("aria-busy") === "false").toBe(true);
+    expect(button).not.toHaveAttribute("aria-disabled");
+    fireEvent.click(button);
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it("lets the label be replaced, and the spinner adds no second accessible name", () => {
+    render(<Button pending>Checking outcome…</Button>);
+    const button = screen.getByRole("button");
+    expect(button).toHaveAccessibleName("Checking outcome…");
+    expect(button.querySelector('[data-slot="spinner"]')).not.toBeNull();
+    expect(button.querySelector('[role="status"], [aria-label]')).toBeNull();
+    expect(button.textContent).toBe("Checking outcome…");
+  });
+
+  it("does not overwrite a passed aria-busy while idle, and pending wins over it", () => {
+    const { rerender } = render(<Button aria-busy="false">Go</Button>);
+    expect(screen.getByRole("button")).toHaveAttribute("aria-busy", "false");
+    rerender(<Button aria-busy="false" pending>Go</Button>);
+    expect(screen.getByRole("button")).toHaveAttribute("aria-busy", "true");
+  });
+
+  it("does not navigate with an href while pending, and loading still wins", () => {
+    const navigate = vi.fn();
+    const { rerender } = render(<RouterProvider navigate={navigate}><Button href="/next" pending>Go</Button></RouterProvider>);
+    const button = screen.getByRole("button", { name: "Go" });
+    fireEvent.click(button);
+    expect(navigate).not.toHaveBeenCalled();
+    rerender(<Button loading pending>Save</Button>);
+    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+  });
+});

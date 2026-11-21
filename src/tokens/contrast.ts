@@ -127,6 +127,7 @@ export const CONTRAST_PAIRS: ReadonlyArray<{ foreground: string; background: str
   })),
   { foreground: "muted-foreground", background: "muted", minimum: 4.5 },
   { foreground: "secondary-foreground", background: "secondary", minimum: 4.5 },
+  ...(["background", "background-canvas"] as const).map((background) => ({ foreground: "border-graphic", background, minimum: 3 })),
   { foreground: "ring", background: "background", minimum: 3 },
   { foreground: "primary", background: "background", minimum: 3 },
 ];

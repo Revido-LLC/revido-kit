@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Peek, PeekBody, PeekTitle, peekWidthFromCookie } from "./peek";
+import { useState } from "react";
+import { Peek, PeekBody, PeekClose, PeekTitle, peekWidthFromCookie } from "./peek";
 
 afterEach(cleanup);
 
@@ -42,6 +43,66 @@ describe("Peek", () => {
       </Peek>,
     );
     expect(screen.getByRole("separator", { name: "Resize peek" })).toBeTruthy();
+  });
+
+  it("exposes the resize handle as a separator with a value, range and the controlled panel", () => {
+    render(
+      <Peek isOpen aria-label="Record">
+        <PeekBody>Details</PeekBody>
+      </Peek>,
+    );
+    const handle = screen.getByRole("separator", { name: "Resize peek" });
+    const panel = document.querySelector('[data-slot="peek"]') as HTMLElement;
+    expect(handle.getAttribute("aria-orientation")).toBe("vertical");
+    expect(handle.getAttribute("aria-controls")).toBe(panel.id);
+    expect(Number(handle.getAttribute("aria-valuemin"))).toBe(320);
+    expect(Number(handle.getAttribute("aria-valuemax"))).toBeGreaterThanOrEqual(320);
+    const before = Number(handle.getAttribute("aria-valuenow"));
+    expect(Number.isFinite(before)).toBe(true);
+    fireEvent.keyDown(handle, { key: "ArrowLeft" });
+    expect(Number(handle.getAttribute("aria-valuenow"))).toBeGreaterThan(before);
+    fireEvent.keyDown(handle, { key: "ArrowRight" });
+    expect(Number(handle.getAttribute("aria-valuenow"))).toBe(before);
+  });
+
+  it("is not modal while partial width and leaves the page out of inert", () => {
+    render(
+      <>
+        <button type="button">Page</button>
+        <Peek isOpen aria-label="Record">
+          <PeekBody>Details</PeekBody>
+        </Peek>
+      </>,
+    );
+    expect(screen.getByRole("dialog").hasAttribute("aria-modal")).toBe(false);
+    expect(document.querySelector("[inert]")).toBeNull();
+  });
+
+  it("returns focus to the opener on Escape and on the close button", () => {
+    function Harness() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>Open</button>
+          <Peek isOpen={open} onOpenChange={setOpen} aria-label="Record">
+            <PeekBody>Details</PeekBody>
+            <PeekClose>Close</PeekClose>
+          </Peek>
+        </>
+      );
+    }
+    render(<Harness />);
+    const opener = screen.getByRole("button", { name: "Open" });
+    for (const close of ["escape", "button"]) {
+      opener.focus();
+      fireEvent.click(opener);
+      const panel = document.querySelector('[data-slot="peek"]') as HTMLElement;
+      (screen.getByRole("button", { name: "Close" }) as HTMLElement).focus();
+      expect(panel.contains(document.activeElement)).toBe(true);
+      if (close === "escape") fireEvent.keyDown(document.activeElement!, { key: "Escape" });
+      else fireEvent.click(screen.getByRole("button", { name: "Close" }));
+      expect(document.activeElement).toBe(opener);
+    }
   });
 
   it("floats inset from the viewport with card chrome (not flush full-bleed)", () => {

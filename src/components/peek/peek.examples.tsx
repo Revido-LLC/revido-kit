@@ -7,7 +7,7 @@ import { Button } from "../button/button";
 import { EditableTitle } from "../editable-title/editable-title";
 import { Peek, PeekBody, PeekClose, PeekFooter, PeekHeader } from "./peek";
 
-function PeekDemo() {
+function PeekDemo({ defaultExpanded = false }: { defaultExpanded?: boolean }) {
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState("Ship peek resize");
   return (
@@ -15,15 +15,15 @@ function PeekDemo() {
       <Button variant="outline" onPress={() => setOpen(true)}>
         Open peek
       </Button>
-      <Peek isOpen={open} onOpenChange={setOpen} widthCookie="kit-peek-demo-width" aria-label="Task peek">
+      <Peek isOpen={open} onOpenChange={setOpen} widthCookie="kit-peek-demo-width" aria-label="Task peek" defaultExpanded={defaultExpanded}>
         <PeekHeader>
           <EditableTitle mode="clickToEdit" value={title} onChange={setTitle} />
           <PeekClose />
         </PeekHeader>
         <PeekBody>
           <p className="text-body text-foreground-secondary">
-            Non-modal panel — the page behind stays usable. Drag the left edge to resize; Enter expands to
-            full width; Escape closes when focus is inside.
+            The page beside the panel stays usable; controls under it are inert. Drag the left edge to
+            resize; Enter expands to full width (modal); Escape returns focus to the opener.
           </p>
         </PeekBody>
         <PeekFooter>
@@ -44,19 +44,20 @@ export const { meta, examples } = defineExamples(
     category: "overlays",
     status: "stable",
     description:
-      "Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset.",
+      "Record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Page controls under it are inert; at full viewport width it is a modal dialog. Enter expands within the same inset.",
     whenToUse: [
       "Space-to-peek on a list row (details beside the list).",
       "Quick inspection of a record without leaving the page.",
     ],
     whenNotToUse: [
-      "Modal forms that must trap focus — use Sheet or Dialog.",
+      "Forms that must block the page at every width — use Sheet or Dialog (Peek is modal only at full viewport width).",
       "Full-page records — use a route + Page frame.",
     ],
     keyboard: [
       "Enter — expand / collapse to full width (focus inside)",
-      "Escape — close when focus is inside",
-      "← / → on resize handle — nudge width",
+      "Escape — close when focus is inside; focus returns to the opener",
+      "Tab / Shift+Tab — stay in the peek and the visible page; from the last control Tab returns to the opener (wraps inside a full-width peek)",
+      "← / → on resize handle — nudge width (the handle is not a tab stop when the peek is full width)",
     ],
     tokens: ["popover", "shadow-dialog", "z-modal", "border", "rounded-card"],
     related: ["Sheet", "ListView", "EditableTitle", "Dialog"],
@@ -83,6 +84,12 @@ export const { meta, examples } = defineExamples(
   </PeekHeader>
   <PeekBody>…</PeekBody>
 </Peek>`,
+    },
+    {
+      name: "Full width is modal",
+      description: "At full viewport width the peek is a modal dialog: the rest of the app is inert and Tab wraps inside it.",
+      render: () => <PeekDemo defaultExpanded />,
+      code: `<Peek isOpen={open} onOpenChange={setOpen} defaultExpanded aria-label="Task peek">…</Peek>`,
     },
 
     { name: "Literal anatomy", description: "Static component anatomy; bind events in the consuming app.", render: () => (<Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>), code: "<Peek defaultOpen={false}><PeekHeader><PeekTitle>Draft</PeekTitle><PeekDescription>Inspect this draft.</PeekDescription></PeekHeader><PeekBody>Ready for review.</PeekBody><PeekFooter><PeekClose>Close</PeekClose></PeekFooter></Peek>" },

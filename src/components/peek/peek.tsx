@@ -21,7 +21,7 @@ import { ModalPortalContext } from "../../lib/overlay";
 import { springs } from "../../motion";
 import { useIsomorphicLayoutEffect } from "../../lib/use-isomorphic-layout-effect";
 import { getTabbables } from "../../lib/tabbable";
-import { inertCoveredControls, inertEverythingElse, reachablePageControls, releaseInert } from "./peek-containment";
+import { inertCoveredControls, inertEverythingElse, isOverlayAbovePeek, reachablePageControls, releaseInert } from "./peek-containment";
 import {
   DialogBody,
   DialogClose,
@@ -168,6 +168,8 @@ export function Peek({
   const panelId = useId();
   const openerRef = useRef<HTMLElement | null>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
+  /** Children of `<body>` when the peek opened: the page. Anything added later is an overlay above it. */
+  const pageRootsRef = useRef<ReadonlySet<Element>>(new Set());
   const [uncontrolledExpanded, setUncontrolledExpanded] = useState(defaultExpanded);
   const expanded = expandedProp ?? uncontrolledExpanded;
   const setExpanded = useCallback(
@@ -206,6 +208,7 @@ export function Peek({
     if (!state.isOpen) return;
     const active = document.activeElement as HTMLElement | null;
     openerRef.current = active && active !== document.body ? active : lastFocusedRef.current;
+    pageRootsRef.current = new Set(Array.from(document.body.children).filter((child) => child !== panelRef.current));
   }, [state.isOpen]);
   // Is the peek as wide as the viewport? Then it is modal.
   useIsomorphicLayoutEffect(() => {
@@ -236,8 +239,8 @@ export function Peek({
     let frame = 0;
     const apply = () => {
       frame = 0;
-      if (fullWidth) inertEverythingElse(panel, made);
-      else inertCoveredControls(panel, made);
+      if (fullWidth) inertEverythingElse(panel, made, pageRootsRef.current);
+      else inertCoveredControls(panel, made, pageRootsRef.current);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(apply);
@@ -287,23 +290,25 @@ export function Peek({
         event.preventDefault();
         element.focus();
       };
+      // A dialog, menu or toast above the peek owns focus: never wrap Tab out of it.
+      if (isOverlayAbovePeek(target, panel, pageRootsRef.current)) return;
       if (!inside) {
         if (fullWidth) return;
-        const page = reachablePageControls(panel);
+        const page = reachablePageControls(panel, pageRootsRef.current);
         if (event.shiftKey && (target === document.body || target === page[0])) go(lastInPeek);
         else if (!event.shiftKey && target === page[page.length - 1]) go(firstInPeek);
         return;
       }
       if (event.shiftKey && (target === firstInPeek || target === dialog)) {
         if (fullWidth) return go(lastInPeek);
-        const page = reachablePageControls(panel);
+        const page = reachablePageControls(panel, pageRootsRef.current);
         return go(page[page.length - 1] ?? lastInPeek);
       }
       if (!event.shiftKey && target === lastInPeek) {
         if (fullWidth) return go(firstInPeek);
         const opener = openerRef.current;
         const openerReachable = opener?.isConnected && !opener.closest("[inert]") && opener.getClientRects().length > 0;
-        go(openerReachable ? opener! : (reachablePageControls(panel)[0] ?? firstInPeek));
+        go(openerReachable ? opener! : (reachablePageControls(panel, pageRootsRef.current)[0] ?? firstInPeek));
       }
     };
     document.addEventListener("keydown", onKeyDown, true);

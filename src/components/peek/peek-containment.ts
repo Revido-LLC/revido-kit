@@ -1,8 +1,36 @@
+import { isInFloatingOverlay } from "../../lib/overlay";
 import { getTabbables } from "../../lib/tabbable";
 
 /** Marks nodes Peek made inert, so closing only undoes Peek's own work. */
 const MARK = "data-peek-inert";
 const FOREIGN_INERT = `[inert]:not([${MARK}])`;
+
+/** Kit and React Aria overlay markers: layers that sit above the Peek and own focus while open. */
+const OVERLAY_ABOVE_PEEK = [
+  '[role="dialog"]',
+  '[role="alertdialog"]',
+  '[aria-modal="true"]',
+  '[data-react-aria-top-layer]',
+  '[data-slot="dialog-overlay"]',
+  '[data-slot="sheet-overlay"]',
+  '[role="tooltip"]',
+  '[role="status"][aria-live]',
+  '[data-slot="toast"]',
+  '[data-slot="toast-region"]',
+].join(",");
+
+/**
+ * Page layers a Peek must leave alone: overlays marked above, floating Kit
+ * layers (popover, menu, listbox, tooltip) and anything portaled into `<body>`
+ * after the Peek opened. `pageRoots` are the body children present at open.
+ */
+export function isOverlayAbovePeek(element: Element, panel: HTMLElement, pageRoots: ReadonlySet<Element>): boolean {
+  if (panel.contains(element)) return false;
+  if (element.closest(OVERLAY_ABOVE_PEEK) || isInFloatingOverlay(element)) return true;
+  let root: Element | null = element;
+  while (root && root.parentElement !== document.body) root = root.parentElement;
+  return !!root && root !== panel && !pageRoots.has(root);
+}
 
 function setInert(element: Element, made: Set<Element>) {
   if (element.hasAttribute("inert")) return;
@@ -27,9 +55,9 @@ function panelRect(panel: HTMLElement) {
 }
 
 /** Full-width Peek: everything else in the document is inert, so Peek behaves as a modal. */
-export function inertEverythingElse(panel: HTMLElement, made: Set<Element>) {
+export function inertEverythingElse(panel: HTMLElement, made: Set<Element>, pageRoots: ReadonlySet<Element>) {
   for (const child of Array.from(document.body.children)) {
-    if (child === panel || child.contains(panel) || child.tagName === "SCRIPT" || child.tagName === "STYLE") continue;
+    if (child === panel || child.contains(panel) || !pageRoots.has(child) || child.tagName === "SCRIPT" || child.tagName === "STYLE") continue;
     setInert(child, made);
   }
 }
@@ -38,12 +66,12 @@ export function inertEverythingElse(panel: HTMLElement, made: Set<Element>) {
  * Partial-width Peek: only page controls whose centre lies under the panel are
  * inert; everything the user can still see and reach stays interactive.
  */
-export function inertCoveredControls(panel: HTMLElement, made: Set<Element>) {
+export function inertCoveredControls(panel: HTMLElement, made: Set<Element>, pageRoots: ReadonlySet<Element>) {
   const rect = panelRect(panel);
   const hasArea = rect.right > rect.left && rect.bottom > rect.top;
   const covered = new Set<Element>();
   for (const element of hasArea ? getTabbables(document.body, FOREIGN_INERT) : []) {
-    if (panel.contains(element) || element.contains(panel)) continue;
+    if (panel.contains(element) || element.contains(panel) || isOverlayAbovePeek(element, panel, pageRoots)) continue;
     const box = element.getBoundingClientRect();
     const x = box.left + box.width / 2;
     const y = box.top + box.height / 2;
@@ -55,6 +83,6 @@ export function inertCoveredControls(panel: HTMLElement, made: Set<Element>) {
 }
 
 /** Page controls that stay reachable while Peek is open, in DOM order (the Peek itself is excluded). */
-export function reachablePageControls(panel: HTMLElement): HTMLElement[] {
-  return getTabbables(document.body).filter((element) => !panel.contains(element) && !element.contains(panel));
+export function reachablePageControls(panel: HTMLElement, pageRoots: ReadonlySet<Element>): HTMLElement[] {
+  return getTabbables(document.body).filter((element) => !panel.contains(element) && !element.contains(panel) && !isOverlayAbovePeek(element, panel, pageRoots));
 }

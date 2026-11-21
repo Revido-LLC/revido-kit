@@ -145,3 +145,74 @@ test("resize handle: separator semantics, next to the Peek in tab order, arrows 
   await expect.poll(async () => Number(await handle.getAttribute("aria-valuenow"))).toBeLessThan(grown);
   expect(await page.locator('[data-slot="peek"]').evaluate((el) => Math.round(el.getBoundingClientRect().width))).toBeCloseTo(Number(await handle.getAttribute("aria-valuenow")), -1);
 });
+
+/** Where focus is, relative to the Peek and to a dialog layered above it. */
+const focusIn = (page: Page, selector: string) =>
+  page.evaluate((sel) => !!document.activeElement?.closest(sel), selector);
+
+for (const viewport of VIEWPORTS) {
+  test.describe(`overlays above the Peek at ${viewport.width}x${viewport.height}`, () => {
+    test("a Dialog opened from inside the Peek can be confirmed and keeps focus", async ({ page }) => {
+      await openPeek(page, viewport);
+      await page.getByRole("button", { name: "Move to PO Review" }).click();
+      const dialog = page.getByRole("alertdialog", { name: "Move to PO Review?" });
+      await expect(dialog).toBeVisible();
+      await expect.poll(() => focusIn(page, '[role="alertdialog"]')).toBe(true);
+      // Let the Peek re-evaluate what it covers after the dialog mounted.
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      expect(await page.evaluate(() => document.querySelectorAll('[role="alertdialog"] [inert], [role="alertdialog"][inert], [data-slot="dialog-overlay"][inert]').length)).toBe(0);
+      // Tab inside the dialog must stay in the dialog (the Peek must not steal it).
+      for (let press = 0; press < 6; press += 1) {
+        await page.keyboard.press("Tab");
+        expect(await focusIn(page, '[role="alertdialog"]'), `Tab ${press + 1}`).toBe(true);
+      }
+      for (let press = 0; press < 6; press += 1) {
+        await page.keyboard.press("Shift+Tab");
+        expect(await focusIn(page, '[role="alertdialog"]'), `Shift+Tab ${press + 1}`).toBe(true);
+      }
+      await dialog.getByRole("button", { name: "Confirm move" }).click();
+      await expect(dialog).toHaveCount(0);
+      await expect(page.getByTestId("status")).toHaveText("PO Review");
+      // Focus returns into the Peek, which is still open.
+      await expect.poll(() => focusIn(page, '[data-slot="peek"]')).toBe(true);
+      await expect(page.locator('[data-slot="peek"]')).toBeVisible();
+    });
+
+    test("Escape closes only the dialog, then focus is back in the Peek", async ({ page }) => {
+      await openPeek(page, viewport);
+      await page.getByRole("button", { name: "Move to PO Review" }).click();
+      await expect(page.getByRole("alertdialog")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("alertdialog")).toHaveCount(0);
+      await expect(page.locator('[data-slot="peek"]')).toBeVisible();
+      await expect.poll(() => focusIn(page, '[data-slot="peek"]')).toBe(true);
+    });
+
+    test("a layer portaled to <body> above the Peek stays interactive over the covered region", async ({ page }) => {
+      await openPeek(page, viewport);
+      await page.getByRole("button", { name: "Open layer" }).click();
+      const action = page.getByRole("button", { name: "Layer action" });
+      await expect(action).toBeVisible();
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      expect(await action.evaluate((element) => element.closest("[inert]") !== null)).toBe(false);
+      await action.click();
+      await expect(page.getByTestId("status")).toHaveText("Layer used");
+    });
+
+    test("a Menu opened from inside the Peek can pick an item", async ({ page }) => {
+      await openPeek(page, viewport);
+      await page.getByRole("button", { name: "Actions" }).click();
+      await page.getByRole("menuitem", { name: "Escalate" }).click();
+      await expect(page.getByTestId("status")).toHaveText("Escalated");
+      await expect(page.locator('[data-slot="peek"]')).toBeVisible();
+    });
+
+    test("a Select opened from inside the Peek can pick an option", async ({ page }) => {
+      await openPeek(page, viewport);
+      await page.getByRole("button", { name: /Stage/ }).click();
+      await page.getByRole("option", { name: "Beta" }).click();
+      await expect(page.getByTestId("status")).toHaveText("Stage beta");
+      await expect(page.locator('[data-slot="peek"]')).toBeVisible();
+    });
+  });
+}

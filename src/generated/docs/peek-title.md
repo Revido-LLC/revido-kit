@@ -18,8 +18,9 @@
 ## Keyboard
 
 - Enter — expand / collapse to full width (focus inside)
-- Escape — close when focus is inside
-- ← / → on resize handle — nudge width
+- Escape — close when focus is inside; focus returns to the opener
+- Tab / Shift+Tab — stay in the peek and the visible page; from the last control Tab returns to the opener (wraps inside a full-width peek)
+- ← / → on resize handle — nudge width (the handle is not a tab stop when the peek is full width)
 
 ## Props
 

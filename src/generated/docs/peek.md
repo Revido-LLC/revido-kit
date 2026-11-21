@@ -1,15 +1,22 @@
 # Peek
 
-> Non-modal record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Enter expands within the same inset.
+> Record peek — floats inset like the page shell (rounded card, shell inset), slides in/out from the right, resizable, cookie-persisted width. Page controls under it are inert; at full viewport width it is a modal dialog. Enter expands within the same inset.
 
 - Status: **stable**
 - Category: Overlays
 - Import: `import { Peek, PeekHeader, PeekTitle, PeekDescription, PeekBody, PeekFooter, PeekClose, peekWidthFromCookie } from "@revido-llc/kit";`
 - Live docs: /design/components/peek
 
-Non-modal record peek: springs in from the right, the page stays usable,
-drag (or ←/→ on the handle) resizes it, width is remembered in a cookie,
-Enter expands to full width when focus is inside.
+Record peek: springs in from the right beside the page, drag (or ←/→ on the
+handle) resizes it, width is remembered in a cookie, Enter expands to full
+width when focus is inside.
+
+Focus containment: page controls that sit under the Peek are made `inert`, so
+Tab never lands on something you cannot see. A partial-width Peek leaves the
+visible rest of the page usable (Tab from its last control returns to the
+opener). When the Peek is as wide as the viewport it is modal: `aria-modal`,
+the rest of the app is `inert`, and Tab wraps inside it. Escape and the close
+button return focus to the opener.
 
 Floats inset from the viewport like the dashboard content panel (`--shell-inset`
 / `--peek-inset`), with card radius and shadow — not flush full-bleed.
@@ -23,14 +30,15 @@ PeekTitle / PeekBody / PeekFooter. For modal forms use Sheet.
 
 ## When not to use
 
-- Modal forms that must trap focus — use Sheet or Dialog.
+- Forms that must block the page at every width — use Sheet or Dialog (Peek is modal only at full viewport width).
 - Full-page records — use a route + Page frame.
 
 ## Keyboard
 
 - Enter — expand / collapse to full width (focus inside)
-- Escape — close when focus is inside
-- ← / → on resize handle — nudge width
+- Escape — close when focus is inside; focus returns to the opener
+- Tab / Shift+Tab — stay in the peek and the visible page; from the last control Tab returns to the opener (wraps inside a full-width peek)
+- ← / → on resize handle — nudge width (the handle is not a tab stop when the peek is full width)
 
 ## Props
 
@@ -63,6 +71,14 @@ Shows resizable peek with Peek. Use it for space-to-peek on a list row (details 
   </PeekHeader>
   <PeekBody>…</PeekBody>
 </Peek>
+```
+
+### Full width is modal
+
+At full viewport width the peek is a modal dialog: the rest of the app is inert and Tab wraps inside it.
+
+```tsx
+<Peek isOpen={open} onOpenChange={setOpen} defaultExpanded aria-label="Task peek">…</Peek>
 ```
 
 ### Literal anatomy

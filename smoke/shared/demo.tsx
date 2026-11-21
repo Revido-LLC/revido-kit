@@ -89,6 +89,7 @@ export function Demo() {
       </div>
       <div className="flex flex-col items-start gap-4">
         <Button data-testid="primary-button">Save changes</Button>
+        <Button data-testid="pending-button" variant="outline" pending>Checking outcome…</Button>
         <div className="flex gap-6 p-2" data-testid="notification-counts">
           {BADGE_TONES.map((tone) => (
             <Button key={tone} variant="ghost" size="icon-sm" className="relative" aria-label={`${tone} notifications (62 unread)`}>

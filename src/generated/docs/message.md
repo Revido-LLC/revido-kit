@@ -438,7 +438,7 @@ Hover, focus, or tap either message to reveal its floating time and actions.
 
 ## Candidates
 
-- `message/conversation/with-an-outline` — The lines stay at the top end of the conversation and reveal the user's questions on hover.
+- `message/conversation/with-an-outline` — The lines stay at the top end of the conversation and reveal the user's questions on hover. Lines use the `border-graphic` token (3:1 on the page surface) so they stay visible at rest; the current line is wider and brand-coloured.
 
 ## Unsupported props
 

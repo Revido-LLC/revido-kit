@@ -42,6 +42,16 @@ test("Kit tokens and Tailwind utilities apply", async ({ page }) => {
   expect(height).toBe(32); // h-control from the Kit theme
 });
 
+test("a pending Button stays focusable and ignores presses", async ({ page }) => {
+  const pending = page.getByTestId("pending-button");
+  await expect(pending).toHaveAttribute("aria-busy", "true");
+  await expect(pending).toHaveAttribute("aria-disabled", "true");
+  await expect(pending).not.toHaveAttribute("disabled");
+  await pending.focus();
+  await page.keyboard.press("Enter");
+  await expect(pending).toBeFocused();
+});
+
 test("manifest and compose validate and render a portable page with an invalid-node placeholder", async ({ page }) => {
   await expect(page.getByTestId("compose-validation")).toHaveText("valid");
   const composed = page.getByTestId("composed-page");

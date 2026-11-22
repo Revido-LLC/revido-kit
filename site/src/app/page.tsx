@@ -3,19 +3,24 @@
 import {useState} from 'react';
 import {Button, Card, Icon, InlineStatus, Link, TextField} from '@revido-llc/kit';
 import {SwatchBook} from 'lucide-react';
+import {useRouter} from 'next/navigation';
 import {BrandGuideDialog} from '../features/brand/brand-guide';
 import {positioning} from '../features/home/positioning';
 import {ProjectWorkspace} from '../features/home/project-workspace';
-import {StudioSlot, useStudio} from '../features/studio/provider';
+import {useStudio} from '../features/studio/provider';
 
 const examples = ['Project dashboard', 'Client portal', 'Task board', 'Settings'];
 
 export default function Home() {
-  const {generationAvailable, prompt, error, setPrompt, submit, brand, setBrand} = useStudio();
+  const router = useRouter();
+  const {generationAvailable, prompt, error, setPrompt, submit, submitting, brand, setBrand} = useStudio();
   const [brandOpen, setBrandOpen] = useState(false);
   const generate = () => {
-    if (generationAvailable) submit();
-    else document.getElementById('curated-example')?.scrollIntoView({block: 'start'});
+    if (generationAvailable) {
+      if (submit() || !prompt.trim() || submitting) router.push('/build');
+      return;
+    }
+    document.getElementById('curated-example')?.scrollIntoView({block: 'start'});
   };
 
   return (
@@ -41,7 +46,6 @@ export default function Home() {
           {!generationAvailable && !error && <InlineStatus tone="info">Page generation is being connected. You can edit tasks in the example workspace above.</InlineStatus>}
           <BrandGuideDialog isOpen={brandOpen} onOpenChange={setBrandOpen} value={brand} onChange={setBrand} />
         </Card>
-        <StudioSlot mode="embedded" />
       </section>
     </main>
   );

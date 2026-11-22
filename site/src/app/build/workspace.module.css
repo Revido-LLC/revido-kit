@@ -1,77 +1,69 @@
 .workspace {
-  min-height: 100vh;
-  background: var(--background-canvas);
-  color: var(--foreground);
-  padding: 40px clamp(20px, 4vw, 64px) 80px;
-}
-
-.heading {
-  max-width: 1440px;
-  margin: 0 auto 32px;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
+  flex-direction: column;
+  gap: 16px;
+  max-inline-size: 1600px;
+  margin-inline: auto;
+  padding: 24px clamp(16px, 3vw, 48px) 48px;
 }
 
-.kicker, .sectionEyebrow, .canvasTitle {
+.heading, .toolbar, .composerActions, .toolbar h2 {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.kicker, .sectionEyebrow {
-  color: var(--foreground-secondary);
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: .08em;
-}
+.heading, .toolbar, .composerActions { justify-content: space-between; }
 
 .heading h1 {
-  margin: 16px 0 8px;
-  font-size: clamp(28px, 3vw, 40px);
-  line-height: 1.12;
-  letter-spacing: -.04em;
+  font-size: clamp(22px, 2.5vw, 30px);
   font-weight: 650;
+  line-height: 1.2;
 }
 
-.heading p, .suggestions p, .muted, .allowance {
-  color: var(--foreground-secondary);
-  line-height: 1.6;
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 21rem) minmax(0, 1fr);
+  gap: 16px;
+  height: max(620px, calc(100dvh - 185px));
 }
 
-.heading p { margin: 0; font-size: 14px; }
-.explore { white-space: nowrap; font-size: 13px; }
-.layout { max-width: 1440px; margin: auto; display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); align-items: start; gap: 24px; }
-.sidebar { display: grid; gap: 24px; min-width: 0; }
-.sectionEyebrow { margin-bottom: 12px; }
-.form { display: flex; flex-direction: column; gap: 12px; }
-.form textarea { width: 100%; min-height: 150px; resize: vertical; }
-.actionRow { display: flex; justify-content: flex-end; }
-.error { color: var(--destructive); font-size: 13px; margin: 0; }
-.muted { font-size: 13px; margin: 0; }
-.suggestions { padding: 0 4px; }
-.suggestionsTitle { font-size: 13px; font-weight: 650; }
-.suggestions p { font-size: 12px; margin: 6px 0 12px; }
-.exampleList { display: flex; flex-wrap: wrap; gap: 8px; }
-.allowance { font-size: 12px; margin: 0 4px; }
-.canvas { min-width: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--background); box-shadow: var(--shadow-card); overflow: hidden; }
-.canvasToolbar { min-height: 56px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--border); }
-.canvasTitle { color: var(--foreground); font-size: 13px; font-weight: 600; }
-.previewHint { color: var(--foreground-tertiary); font-size: 12px; }
-.canvasBody { min-height: 540px; padding: clamp(20px, 3vw, 40px); background: var(--background-canvas); }
-.empty { max-width: 420px; margin: 80px auto; }
-
-@media (max-width: 850px) {
-  .layout { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { gap: 20px; }
-  .canvasBody { min-height: 360px; }
+.chat, .preview {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
 }
-@media (max-width: 560px) {
-  .workspace { padding: 28px 16px 56px; }
-  .heading { align-items: flex-start; flex-direction: column; gap: 16px; }
-  .heading h1 { margin-top: 12px; }
-  .previewHint { display: none; }
-  .canvasToolbar { padding-inline: 16px; }
-  .canvasBody { padding: 20px 16px; }
+
+.toolbar {
+  min-block-size: 52px;
+  flex-shrink: 0;
+  padding-inline: 16px;
+  border-block-end: 1px solid var(--border);
+}
+
+.toolbar h2 { font-size: 14px; font-weight: 600; }
+.log { padding: 16px 12px 28px; }
+.log [data-slot="conversation-content"] { gap: 20px; }
+.welcome, .form { display: flex; flex-direction: column; gap: 12px; }
+.suggestions { display: flex; flex-wrap: wrap; gap: 6px; }
+.message { overflow-wrap: anywhere; }
+.form textarea { inline-size: 100%; min-block-size: 58px; max-block-size: 144px; resize: vertical; }
+.composerActions p { color: var(--foreground-secondary); font-size: 11px; line-height: 1.4; }
+
+.canvas {
+  flex: 1;
+  overflow: auto;
+  min-block-size: 0;
+  padding: clamp(12px, 2vw, 24px);
+  background: var(--background-canvas);
+}
+
+.empty { max-inline-size: 360px; margin-inline: auto; }
+
+@media (max-width: 840px) {
+  .layout { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .chat { height: clamp(340px, 55dvh, 520px); }
+  .canvas { min-block-size: 380px; }
 }

@@ -1,25 +1,22 @@
 # Revido Kit
 
-Tokens, themes and React Aria components for the Revido ERP and the client
-apps Revido builds: cobalt on warm grays, Inter, an 11px text floor, WCAG 2.2
-AA in light and dark. The live reference is the team-only hub at `/design`;
-agents read `src/generated/llms.txt` and `src/generated/docs/<component>.md`.
-
-This repository owns the single `@revido-llc/kit` package. Components,
-themes, editor, agent contracts and optional framework adapters use subpath exports.
-Public npm distribution is being prepared. Existing ERP consumers retain their
-private GitHub Packages pins until upgraded through their normal release process.
+Accessible React components, design tokens, and light and dark themes.
+Revido Kit is available on the [public npm registry](https://www.npmjs.com/package/@revido-llc/kit) under the MIT license.
 
 ## Install
 
-After the public npm release, choose an **existing published version** and install it exactly without registry credentials:
+Version 0.13.1 is verified in clean Vite and Next.js apps. Install it from npm without registry credentials.
 
 ```bash
-npm install --save-exact @revido-llc/kit@<version>
-pnpm add -E @revido-llc/kit@<version>
-yarn add --exact @revido-llc/kit@<version>
-bun add --exact @revido-llc/kit@<version>
+npm install --save-exact @revido-llc/kit@0.13.1
+pnpm add -E @revido-llc/kit@0.13.1
+yarn add --exact @revido-llc/kit@0.13.1
+bun add --exact @revido-llc/kit@0.13.1
 ```
+
+For a working Next.js project, use the [public starter template](https://github.com/Revido-LLC/revido-kit-starter-public).
+It includes a projects table, an edit drawer, and a repo-local guide for coding agents.
+The [quickstart](https://kit.revido.co/docs) covers CSS, fonts, and providers for existing apps.
 
 Peers are React 19, `lucide-react`, `motion` and Tailwind CSS v4. Next.js is optional
 and needed only for `/next`; TipTap is optional and needed only for `/editor`.
@@ -31,9 +28,11 @@ Use Node 22 and pnpm 9.15. Run `pnpm install`, `pnpm build`, `pnpm typecheck`,
 and `pnpm test`. Start the standalone Vite playground with `pnpm playground`.
 `pnpm smoke` builds and tests fresh npm/Vite and pnpm/Next consumers of the packed
 artifact. See [releases, local development and consumer upgrades](docs/releases.md)
-for changesets, private publication, credentials and the registry transition.
+for changesets, staged publication, dist-tag promotion, and consumer checks.
 
-The `/design` hub and MCP resolve their data from the installed package:
+Coding agents can read `dist/generated/llms.txt` and `dist/generated/docs/<component>.md`
+inside the installed package. The Markdown includes component APIs and examples.
+Those same resources are available through package subpaths:
 `/examples`, `/registry.json`, `/docs.json`, `/r.json`, `/manifest.json`,
 `/tokens.json`, `/llms.txt`, and `/docs/<component>.md`. The ERP drawer fixture
 uses `/examples/record-drawer`. Server tools use

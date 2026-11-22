@@ -84,20 +84,36 @@ only when the two are equal (`parseStudioManifest`, strict outside `next dev`), 
 mismatch shows "The builder could not connect" in the composer while the static
 pages keep working.
 
-1. Release the Kit and merge it to `staging` (above), and publish it to npm.
-2. Builder: bump the pin, run `scripts/update-catalog-hash.ts` and
-   `scripts/build-export-runtime.ts`, merge to its `staging`, then run its staging
-   release and production release workflows with the reviewed commit SHA.
-3. Site: from `site/`, run `pnpm build`, then `pnpm exec wrangler deploy --config
-   wrangler.production.jsonc`. Do steps 2 and 3 back to back; either order leaves
-   the composer unavailable until both are live.
-4. Verify: `curl https://kit.revido.co/api/studio-manifest` reports the new
-   `kitVersion`, `/docs` shows the install line for that version, and the security
-   headers from `site/public/_headers` are present on `/`.
+1. Verify the published npm release. In the builder, bump the exact pin, run
+   `scripts/update-catalog-hash.ts` and `scripts/build-export-runtime.ts`, and
+   merge the checked change to `staging`. Build the site export from the reviewed
+   site revision for the same Kit version.
+2. Record both active Cloudflare deployments and Worker version IDs. Upload the
+   reviewed builder candidate and its immutable Studio asset. Preserve the active
+   production bindings and generation controls. The builder's current production
+   workflow prepares a generation-disabled deployment. A release operator must
+   verify candidate readiness before assigning it production traffic.
+3. Keep the existing builder at 100% and attach the candidate at 0% using
+   [Cloudflare version overrides](https://developers.cloudflare.com/workers/versions-and-deployments/version-overrides/).
+   Deploy the site router against the existing static export first. Set
+   `STUDIO_ROUTE_VERSIONS` to a JSON string with `defaultKit`, `legacyKit`, and
+   `versions` (a map from the two Kit versions to their builder Worker version
+   IDs). Start with the existing Kit as the default. Use the current legacy
+   client mapping for browsers that predate the version header.
+4. Send `X-Revido-Studio-Kit: <candidate>` to `/api/studio-manifest` and
+   `/api/health`. Verify the version, Studio module integrity, and
+   `generationEnabled: true`. Complete a real generation through the candidate
+   before switching the site. Keep the older static chunks available to tabs
+   that already loaded the previous site.
+5. Deploy the new site export with the new `defaultKit`, keeping the routing map.
+   Move the matched builder to 100% with the previous version at 0% while it
+   serves older tabs. Verify the public manifest and health, the pinned install
+   line in `/docs`, and a create-and-edit session in the public builder.
 
-Roll back by redeploying the previous commit of each Worker. Shared links live for
-seven days and are bound to the Kit version that created them, so links made before
-an upgrade stop opening after it.
+To roll back this cutover, return the site to the bridge version first. Restore
+the previous default builder while keeping both versions addressable. Confirm
+generation through the restored site before removing either version. Shared
+links live for seven days and are bound to the Kit version that created them.
 
 Keep browser demo and generated project installs pinned to the Kit version
 they use. Moving npm's `latest` tag requires no site or builder deploy.

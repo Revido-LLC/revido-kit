@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 
 test('navigation and theme persist across the public site',async({page})=>{
   await page.goto('/');
-  await expect(page.getByRole('banner')).toHaveCount(1);
+  await expect(page.getByRole('banner', {name: 'Revido Kit'})).toHaveCount(1);
   await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Components'}).click();
   await expect(page).toHaveURL(/\/components$/);
   await expect(page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Components'})).toHaveAttribute('aria-current','page');

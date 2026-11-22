@@ -1,9 +1,8 @@
 # Releases and consumer upgrades
 
-Revido Kit is being prepared for public distribution under the MIT license. The
-first public npm version is not yet published. Existing GitHub Packages versions
-remain available to consumers pinned to that registry; an npm release does not
-change ERP or MCP pins automatically.
+[`@revido-llc/kit`](https://www.npmjs.com/package/@revido-llc/kit) is public on npm
+under the MIT license. Existing GitHub Packages consumers upgrade separately
+through their normal release process.
 
 ## Development
 
@@ -16,21 +15,57 @@ playground. `pnpm smoke` packs the Kit and builds fresh Next and Vite consumers;
 
 1. Add a changeset with `pnpm changeset`, then merge feature work to `staging`.
 2. Run `pnpm version:kit` on a release branch, review the version, changelog and
-   generated contracts, and merge the release branch to `staging`. Ensure the
-   modular examples intended for the initial release are included before packing.
+   generated contracts, and merge the release branch to `staging`.
 3. Configure npm trusted publishing for `Revido-LLC/revido-kit`, workflow
    `release.yml`, and protected GitHub environment `npm-public-release`. The npm
    organization must authorize the package name. OIDC requires a supported
    GitHub-hosted runner; the validated build and tests run on Boat.
 4. Dispatch the release workflow from `staging` with the exact version and
    `publish` false. Verify all checks and the uploaded artifact digest. With
-   `publish` true, the hosted publisher verifies the exact artifact and publishes
-   it with public access and the `next` tag. A pre-existing version or registry
-   error stops the workflow; it never rebuilds an artifact or overwrites a release.
-5. Verify the registry artifact integrity and clean, unauthenticated consumer
-   installs. Promote `latest` only after acceptance; manage dist-tags through an
-   authorized npm account or trusted publisher with dist-tag permission. Recover
-   by restoring a previous tag or publishing a new version, never replacing bytes.
+   `publish` true, the hosted publisher verifies and stages that artifact with
+   public access and the `next` tag. An authorized npm maintainer approves the
+   staged release. A pre-existing version or registry error stops the workflow.
+5. Verify the published artifact and promote the tag after acceptance.
+
+## Verifying and promoting a published version
+
+Use a clean npm configuration with the public registry and no registry
+credentials for the verification steps. Inspect the tags and published versions
+before choosing a candidate.
+
+```sh
+npm view @revido-llc/kit dist-tags versions --json
+npm view @revido-llc/kit@<version> dist.integrity
+npm pack @revido-llc/kit@<version>
+pnpm smoke --tarball /absolute/path/to/revido-llc-kit-<version>.tgz
+```
+
+Confirm the tarball matches the registry integrity. Run the full smoke suite
+with Chromium installed to verify the production builds, themes, and
+interactions in both consumers.
+
+Record the current `latest` target immediately before promotion. A package
+maintainer with npm write access can move `latest` to the verified artifact
+after signing in and completing any npm two-factor prompt. The trusted
+publisher in `release.yml` is configured for staging only. CI-based tag
+changes would require the separate **Allow npm dist-tag** permission and a
+reviewed tag operation in the protected release workflow.
+
+```sh
+npm dist-tag ls @revido-llc/kit
+npm dist-tag add @revido-llc/kit@<verified-version> latest
+npm dist-tag ls @revido-llc/kit
+```
+
+In a fresh directory with no lockfile or registry credentials, run
+`npm init -y`, `npm install @revido-llc/kit`, and
+`npm ls @revido-llc/kit --depth=0`. Confirm the install resolved to the promoted
+version. Roll back with `npm dist-tag add @revido-llc/kit@<previous-latest> latest`
+and repeat the tag and fresh-install checks.
+
+The verified candidate on 2026-11-22 was 0.13.1. The previous `latest` was 0.6.1,
+so the rollback command for this promotion is
+`npm dist-tag add @revido-llc/kit@0.6.1 latest`.
 
 Before making the repository public, review all reachable history, source, bundled
 assets and licenses. Record redacted evidence and resolve findings. The release
@@ -64,18 +99,21 @@ Roll back by redeploying the previous commit of each Worker. Shared links live f
 seven days and are bound to the Kit version that created them, so links made before
 an upgrade stop opening after it.
 
-`npm install @revido-llc/kit` resolves the `latest` dist-tag. Releases publish with
-the `next` tag, so promote `latest` only after acceptance (see step 5 above);
-until then the docs pin the exact version.
+Keep browser demo and generated project installs pinned to the Kit version
+they use. Moving npm's `latest` tag requires no site or builder deploy.
 
 ## Consumers
 
-After public publication, install the verified exact version without credentials:
+Install the verified public version without credentials:
 
 ```sh
-npm install --save-exact @revido-llc/kit@<version>
-pnpm add -E @revido-llc/kit@<version>
+npm install --save-exact @revido-llc/kit@0.13.1
+pnpm add -E @revido-llc/kit@0.13.1
 ```
+
+The [public Next.js starter](https://github.com/Revido-LLC/revido-kit-starter-public)
+pins this version and runs `pnpm check` in CI. It is a reviewed source snapshot
+of the private starter, with its own Git history.
 
 Existing consumers using GitHub Packages should keep their current pins until a
 separate reviewed upgrade. Switching to npm requires updating their scope mapping,
